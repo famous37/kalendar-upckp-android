@@ -2,10 +2,10 @@ name: Church Calendar Android
 on:
   push:
     branches: [main, 'redesign/calendar-beta2']
-    paths: ['app/**', '.github/workflows/android.yml', 'build.gradle', 'gradle.properties', 'settings.gradle']
+    paths: ['app/**', '.github/workflows/android.yml', '.github/scripts/check-month-sizes.sh', 'build.gradle', 'gradle.properties', 'settings.gradle']
   pull_request:
     branches: [main]
-    paths: ['app/**', '.github/workflows/android.yml', 'build.gradle', 'gradle.properties', 'settings.gradle']
+    paths: ['app/**', '.github/workflows/android.yml', '.github/scripts/check-month-sizes.sh', 'build.gradle', 'gradle.properties', 'settings.gradle']
   workflow_dispatch:
 permissions:
   contents: read
@@ -53,6 +53,7 @@ jobs:
           script: |
             gradle --no-daemon :app:connectedDebugAndroidTest
             mkdir -p screenshots
+            if [ "${{ matrix.api }}" = "37.0" ]; then bash .github/scripts/check-month-sizes.sh; fi
             if [ "${{ matrix.api }}" != "24" ]; then adb pull /sdcard/Pictures/KalendarThemeQA/. screenshots/; fi
       - uses: actions/upload-artifact@v4
         if: always()

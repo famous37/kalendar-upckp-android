@@ -1,0 +1,44 @@
+package com.shlemko.upckpcalendar;
+
+import android.view.View;
+import android.widget.LinearLayout;
+import androidx.test.ext.junit.rules.ActivityScenarioRule;
+import androidx.test.ext.junit.runners.AndroidJUnit4;
+import org.junit.Rule;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import static androidx.test.espresso.Espresso.onView;
+import static androidx.test.espresso.action.ViewActions.click;
+import static androidx.test.espresso.assertion.ViewAssertions.matches;
+import static androidx.test.espresso.matcher.ViewMatchers.*;
+import static org.junit.Assert.*;
+
+@RunWith(AndroidJUnit4.class)
+public class MonthGeometryTest {
+    @Rule public final ActivityScenarioRule<MainActivity> activity=new ActivityScenarioRule<>(MainActivity.class);
+
+    @Test public void novemberBeginningOnSundayHasSevenSpacedColumnsAndCompactWeeks() {
+        activity.getScenario().onActivity(a -> {
+            a.selectDay(CalendarMath.gregorianToJdn(2026,11,1));
+        });
+        onView(withContentDescription("Місяць")).perform(click());
+        onView(withId(R.id.month_grid)).check(matches(isDisplayed()));
+        activity.getScenario().onActivity(a -> {
+            LinearLayout grid=a.findViewById(R.id.month_grid);
+            assertNotNull(grid);
+            LinearLayout week=(LinearLayout)grid.getChildAt(2);
+            LinearLayout next=(LinearLayout)grid.getChildAt(4);
+            assertEquals(7,week.getChildCount());
+            assertEquals("Empty cells must not stretch the first week",next.getHeight(),week.getHeight(),a.ui.dp(2));
+            assertTrue("A week should fit its two dates and mark",week.getHeight()<a.ui.dp(106));
+            int previousRight=0;
+            for (int column=0; column<7; column++) {
+                View cell=next.getChildAt(column);
+                assertTrue("Every date has a 48dp-wide touch target",cell.getWidth()>=a.ui.dp(48)-1);
+                assertTrue("Every date has a 48dp-high touch target",cell.getHeight()>=a.ui.dp(48));
+                assertEquals(previousRight,cell.getLeft());
+                previousRight=cell.getRight();
+            }
+        });
+    }
+}

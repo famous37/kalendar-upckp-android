@@ -295,6 +295,12 @@ public final class MainActivity extends Activity {
         monthAnchor=CalendarMath.gregorianToJdn(nextYear,nextMonth,Math.min(d[2],MonthGrid.daysInMonth(nextYear,nextMonth)));
         monthScroll=0;render();enter(step);stage.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
     }
+    private boolean inNarrowGrid(float screenY) {
+        View grid=stage.findViewById(R.id.narrow_month);
+        if(grid==null) return false;
+        android.graphics.Rect visible=new android.graphics.Rect();
+        return grid.getGlobalVisibleRect(visible) && screenY>=visible.top && screenY<visible.bottom;
+    }
     @Override public boolean dispatchTouchEvent(MotionEvent e) {
         if(stage==null) return super.dispatchTouchEvent(e);
         switch(e.getActionMasked()) {
@@ -303,7 +309,7 @@ public final class MainActivity extends Activity {
                 downX=e.getRawX();downY=e.getRawY();
                 swipeEligible=(screen==Screen.DAY || screen==Screen.MONTH) && downY>=loc[1] && downY<loc[1]+stage.getHeight()
                     && downX>ui.dp(24) && downX<root.getWidth()-ui.dp(24)
-                    && !(screen==Screen.MONTH && getResources().getConfiguration().screenWidthDp<344);
+                    && !inNarrowGrid(downY);
                 break;
             case MotionEvent.ACTION_POINTER_DOWN: swipeEligible=false;break;
             case MotionEvent.ACTION_MOVE:

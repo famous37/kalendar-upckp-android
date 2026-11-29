@@ -13,15 +13,18 @@ final class MonthPage {
     private final MainActivity a;
     private final CalendarUi ui;
     private final int year,month,start;
+    private final boolean fixedCellWidth;
     MonthPage(MainActivity a) {
         this.a=a; ui=a.ui;
+        fixedCellWidth = a.getResources().getConfiguration().screenWidthDp < 344;
         int[] civil=CalendarMath.fromJulianDayGregorian(a.monthAnchor);
         year=civil[0];month=civil[1];start=CalendarMath.gregorianToJdn(year,month,1);
     }
     View build() {
         LinearLayout page=ui.page();
         int width=a.getResources().getConfiguration().screenWidthDp;
-        if (width<374) ui.pad(page,Math.max(4,(width-336)/2),8,Math.max(4,(width-336)/2),22);
+        int gutter=Math.min(ui.dp(20),Math.max(ui.dp(4),(ui.dp(width)-ui.dp(336))/2));
+        if(width<384) page.setPadding(gutter,ui.dp(8),gutter,ui.dp(22));
         LinearLayout title=ui.row();
         TextView heading=ui.serif(ChurchDate.MONTH_NAMES[month-1]+" "+year,26,ui.ink);
         heading.setGravity(Gravity.CENTER_VERTICAL); heading.setMinimumHeight(ui.dp(48));
@@ -32,10 +35,11 @@ final class MonthPage {
         title.addView(ui.icon(R.drawable.ic_right,ui.ink,a.getString(R.string.next_month),()->a.turnMonth(1)),ui.box(48,48));
         page.addView(title);
         LinearLayout grid=ui.column();
+        grid.setId(R.id.month_grid);
         LinearLayout weekhead=ui.row();
         for(int i=0;i<7;i++) {
             TextView header=ui.text(WEEK[i],13,i==6?ui.accent:ui.muted);
-            header.setGravity(Gravity.CENTER);ui.pad(header,0,8,0,8);weekhead.addView(header,ui.flex());
+            header.setGravity(Gravity.CENTER);ui.pad(header,0,8,0,8);weekhead.addView(header,cellParams(WRAP));
         }
         grid.addView(weekhead);ui.rule(grid);
         int[] cells=MonthGrid.days(year,month);
@@ -46,15 +50,22 @@ final class MonthPage {
             LinearLayout row=ui.row();
             for(int i=0;i<7;i++) {
                 int d=cells[r+i];
-                if(d==0) {row.addView(new View(a),ui.flex());continue;}
+                if(d==0) {
+                    // A plain View with wrap_content can take the entire height offered by a ScrollView.
+                    row.addView(new Space(a),cellParams(0));
+                    continue;
+                }
                 ChurchDate day=new ChurchDate(start+d-1);
                 if(!day.movable().isEmpty()||!day.record(a.data).feast.isEmpty())feasts.add(day);
-                row.addView(cell(day,today),ui.flex());
+                row.addView(cell(day,today),cellParams(WRAP));
             }
             grid.addView(row);ui.rule(grid);
         }
-        if(width<344) {
+        if(fixedCellWidth) {
             HorizontalScrollView narrow=new HorizontalScrollView(a);
+            narrow.setId(R.id.narrow_month);
+            narrow.setFillViewport(true);
+            grid.setMinimumWidth(ui.dp(336));
             narrow.addView(grid,new HorizontalScrollView.LayoutParams(ui.dp(336),WRAP));
             narrow.setHorizontalScrollBarEnabled(true);page.addView(narrow);
         } else page.addView(grid);
@@ -82,6 +93,11 @@ final class MonthPage {
             ui.rule(page);
         }
         return ui.scroll(page);
+    }
+    private LinearLayout.LayoutParams cellParams(int height) {
+        // A horizontal scroller measures its child with an unspecified width.
+        // Give each of the seven columns a real touch target in that mode.
+        return fixedCellWidth ? ui.box(48,height) : new LinearLayout.LayoutParams(0,height,1);
     }
     private View cell(ChurchDate d,int today) {
         LinearLayout v=ui.column();v.setGravity(Gravity.CENTER);ui.pad(v,0,4,0,3);v.setMinimumHeight(ui.dp(52));
