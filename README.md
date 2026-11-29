@@ -6,11 +6,25 @@
 
 ## Android · 4.0.0 Бета 2
 
-[Завантажити APK](https://github.com/famous37/kalendar-upckp-android/releases/download/v4.0.0-beta.2/Tserkovnyi-Kalendar-4.0.0-beta.2.apk) · [Сторінка випуску](https://github.com/famous37/kalendar-upckp-android/releases/tag/v4.0.0-beta.2)
+[Завантажити APK](https://github.com/famous37/kalendar-upckp-android/releases/download/v4.0.0-beta.2/Tserkovnyi-Kalendar-4.0.0-beta.2.apk) · [AAB для Google Play](https://github.com/famous37/kalendar-upckp-android/releases/download/v4.0.0-beta.2/Tserkovnyi-Kalendar-4.0.0-beta.2.aab) · [Сторінка випуску](https://github.com/famous37/kalendar-upckp-android/releases/tag/v4.0.0-beta.2)
 
 Церковний день відкривається з датами за двома стилями, пам’яттю святих і позначенням посту. У дні відповідних свят можна роздивитися історичну ікону на повному екрані. Походження кожного зображення зазначене у розділі «Про застосунок → Джерела та ліцензії».
 
 Місячний огляд показує великі свята, пости та суцільні періоди. Є пошук, вибране, три віджети й необов’язкове щоденне нагадування. Ікони, шрифт і календар доступні офлайн. Місяцеслов охоплює 366 юліянських дат. Біблійні читання подано для дат друкованого видання 2018 року.
+
+## Інтерфейс
+
+Знімки з Android 17. Різдво 25 грудня 2026 року за юліянським календарем припадає на четвер, 7 січня 2027 року за цивільним.
+
+| Світла тема | Темна тема | AMOLED |
+| --- | --- | --- |
+| ![Сторінка Різдва у світлій темі](screenshots/day-light.webp) | ![Сторінка Різдва у темній темі](screenshots/day-dark.webp) | ![Сторінка Різдва на чорному тлі](screenshots/day-amoled.webp) |
+
+| Календар місяця | Пошук | Налаштування |
+| --- | --- | --- |
+| ![Січень із двома датами та оглядом вибраного дня](screenshots/month.webp) | ![Пошук святих і свят](screenshots/search.webp) | ![Налаштування оформлення й читабельності](screenshots/settings.webp) |
+
+[Вибрані дні](screenshots/favorites.webp) · [Про застосунок](screenshots/about.webp) · [Перевірка збірки й оновлення](VALIDATION.md)
 
 ## Збірка
 
