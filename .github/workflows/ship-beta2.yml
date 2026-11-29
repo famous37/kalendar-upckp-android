@@ -1,0 +1,58 @@
+name: Publish the verified Church Calendar beta
+on:
+  push:
+    branches: [publish/calendar-beta2]
+permissions:
+  contents: write
+  actions: read
+env:
+  SOURCE_SHA: 'bbc2873e205067281f1b00eb34fba921f3ed0c8d'
+  RELEASE_SHA: '78703e0fd09bbda67fb39dda9287b8dbd49b3b9b'
+  BUILD_RUN: '46270627837'
+  UPDATE_RUN: '46270835623'
+  UPDATE_SHA: '0bb362c1da663c4535c4e8b25da9b21eb78bc308'
+  HOME_RUN: '46271132569'
+  HOME_SHA: 'b2a759a11b362d480e4e96d62d5b6ab8152e7fe0'
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: Match completed checks to commits and the release tree
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          check() {
+            result=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$1" --jq '[.conclusion,.head_sha] | join(" ")')
+            test "$result" = "success $2"
+          }
+          check "$BUILD_RUN" "$SOURCE_SHA"
+          check "$UPDATE_RUN" "$UPDATE_SHA"
+          check "$HOME_RUN" "$HOME_SHA"
+          git merge-base --is-ancestor "$SOURCE_SHA" "$RELEASE_SHA"
+          git diff --exit-code "$SOURCE_SHA" "$RELEASE_SHA" -- app build.gradle gradle.properties settings.gradle
+          git show "$RELEASE_SHA:RELEASE_NOTES.md" > "$RUNNER_TEMP/notes.md"
+      - name: Reconstitute and inspect the tested release assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/dist"
+          mkdir -p "$out"
+          git init -q "$out"
+          for ext in apk aab; do cat distribution/parts/$ext-*.part > "$out/Tserkovnyi-Kalendar-4.0.0-beta.2.$ext"; done
+          git -C "$out" apply --binary "$GITHUB_WORKSPACE/distribution/update.apk.patch" "$GITHUB_WORKSPACE/distribution/update.aab.patch"
+          (cd "$out" && sha256sum -c "$GITHUB_WORKSPACE/distribution/SHA256SUMS")
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$out"/*.apk | grep -F 'certificate SHA-256 digest: 4d70cfeb69d752660031aedd1dbbb526a28ec0db44ef680899bd6623a536bfe4'
+          "$ANDROID_HOME/build-tools/35.0.0/zipalign" -c -P 16 4 "$out"/*.apk
+          jarsigner -verify "$out"/*.aab | grep -F 'jar verified.'
+          unzip -p "$out"/*.apk META-INF/version-control-info.textproto | grep -F "$SOURCE_SHA"
+          unzip -p "$out"/*.aab base/root/META-INF/version-control-info.textproto | grep -F "$SOURCE_SHA"
+      - name: Publish the Ukrainian prerelease with APK and AAB
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v4.0.0-beta.2 "$RUNNER_TEMP"/dist/*.apk "$RUNNER_TEMP"/dist/*.aab \
+            --target "$RELEASE_SHA" --prerelease --title 'Церковний календар · 4.0.0 Бета 2' --notes-file "$RUNNER_TEMP/notes.md"
