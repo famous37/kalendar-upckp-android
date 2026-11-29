@@ -17,12 +17,15 @@ jobs:
         run: |
           mkdir -p dist
           for ext in apk aab; do cat distribution/parts/$ext-*.part > dist/Tserkovnyi-Kalendar-4.0.0-beta.2.$ext; done
+          (cd dist && git init -q && git apply --binary ../distribution/update.apk.patch && git apply --binary ../distribution/update.aab.patch)
           (cd dist && sha256sum -c ../distribution/SHA256SUMS)
           curl -fsSL --retry 3 'https://github.com/famous37/kalendar-upckp-android/releases/download/v4.0.0-beta.1/Tserkovnyi-Kalendar-4.0.0-beta.1.apk' -o "$RUNNER_TEMP/beta1.apk"
           echo "1ba13478ccccd6732198be272123d579b61ad32e878a831eb436676fac41c07c  $RUNNER_TEMP/beta1.apk" | sha256sum -c -
           for file in "$RUNNER_TEMP/beta1.apk" dist/*.apk; do
             "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$file" | grep -F 'certificate SHA-256 digest: 4d70cfeb69d752660031aedd1dbbb526a28ec0db44ef680899bd6623a536bfe4'
           done
+          unzip -p dist/*.apk META-INF/version-control-info.textproto | grep -F 'bbc2873e205067281f1b00eb34fba921f3ed0c8d'
+          unzip -p dist/*.aab base/root/META-INF/version-control-info.textproto | grep -F 'bbc2873e205067281f1b00eb34fba921f3ed0c8d'
           jarsigner -verify dist/*.aab | grep -F 'jar verified.'
       - name: Enable KVM
         run: |

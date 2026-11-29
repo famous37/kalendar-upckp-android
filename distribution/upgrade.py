@@ -6,6 +6,7 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from statistics import median
 
 pkg = 'com.shlemko.upckpcalendar.beta'
 out = Path('verification')
@@ -42,6 +43,16 @@ def swipe(up=True):
     adb('shell','input','swipe',w//2,int(h*y),w//2,int(h*z),355)
 def shot(name):
     (out/(name+'.png')).write_bytes(subprocess.check_output(['adb','exec-out','screencap','-p']))
+def verify_month_geometry(label,density):
+    """Check the installed release using date-cell accessibility bounds."""
+    day=re.compile(r"^(?:Понеділок|Вівторок|Середа|Четвер|П’ятниця|Субота|Неділя), ")
+    nodes=[n for n in dump().iter("node") if day.match(n.get("content-desc",""))]
+    assert len(nodes)>=(8 if label=="small" else 28), (label,len(nodes))
+    rects=[list(map(int,re.findall(r"-?\d+",n.get("bounds")))) for n in nodes]
+    widths=[(r-l)*160/density for l,t,r,b in rects]
+    heights=[(b-t)*160/density for l,t,r,b in rects]
+    assert median(widths)>=47 and 47<=median(heights)<106,(label,median(widths),median(heights))
+    print(label, len(nodes), "visible dates;",round(median(widths),1),"x",round(median(heights),1),"dp",flush=True)
 def civil():
     for n in dump().iter('node'):
         label=n.get('content-desc','')
@@ -88,12 +99,13 @@ if int(adb('shell','getprop','ro.build.version.sdk'))>=35:
     assert 'com.shlemko.upckpcalendar.DAILY' in alarms
     tap('Щоденне нагадування')
     adb('shell','input','keyevent',4)
-    for label,dimensions,density,scale in [('small','640x1136',320,'1.4'),('tablet','1600x1800',240,'1.0')]:
+    for label,dimensions,density,scale in [('small','640x1136',320,'1.4'),('foldable','1680x1840',400,'1.15'),('tablet','1600x1800',240,'1.0')]:
         adb('shell','wm','size',dimensions);adb('shell','wm','density',density)
         adb('shell','settings','put','system','font_scale',scale)
         launch();find('Церковний календар');find('Прибрати день із вибраного')
         shot(label+'-day')
         tap('Місяць');find('Наступний місяць')
+        verify_month_geometry(label,density)
         shot(label+'-month')
         tap('Наступний місяць')
         tap('Попередній місяць')
