@@ -1,0 +1,82 @@
+package com.shlemko.upckpcalendar;
+
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.util.LruCache;
+import android.widget.ImageView;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import java.io.InputStream;
+import java.util.LinkedHashMap;
+import java.util.Scanner;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+/** Offline catalogue. Decode off the UI thread, bounded independently of screen density. */
+final class Artwork {
+    static final class Work {
+        final String id, title, credit, source;
+        final int width, height;
+        Work(JSONObject row) throws Exception {
+            id = row.getString("id"); title = row.getString("title");
+            credit = row.getString("artist") + " · " + row.getString("license");
+            source = row.getString("source");
+            width = row.getInt("width"); height = row.getInt("height");
+        }
+    }
+    private static final LinkedHashMap<String, Work> works = new LinkedHashMap<>();
+    private static final ExecutorService decoder = Executors.newSingleThreadExecutor();
+    private static final LruCache<String,Bitmap> cache = new LruCache<String,Bitmap>(
+            (int)Math.min(16L * 1024 * 1024, Runtime.getRuntime().maxMemory()/12)) {
+        @Override protected int sizeOf(String key, Bitmap bitmap) { return bitmap.getAllocationByteCount(); }
+    };
+    static String assetText(Context ctx, String path) {
+        try (InputStream stream = ctx.getAssets().open(path); Scanner reader = new Scanner(stream, "UTF-8")) {
+            return reader.useDelimiter("\\A").next();
+        } catch (Exception e) { return ""; }
+    }
+    static synchronized java.util.Collection<Work> catalogue(Context ctx) {
+        if (works.isEmpty()) {
+            try {
+                JSONArray all = new JSONArray(assetText(ctx, "art/credits.json"));
+                for (int i=0; i<all.length(); i++) {
+                    Work w = new Work(all.getJSONObject(i));
+                    works.put(w.id,w);
+                }
+            } catch (Exception e) { android.util.Log.e("CalendarArt","Catalogue",e); }
+        }
+        return works.values();
+    }
+    static Work forDate(Context ctx, ChurchDate date) {
+        String key = FeastIcon.forDate(date);
+        if (key == null) return null;
+        catalogue(ctx);
+        return works.get(key);
+    }
+    static void load(ImageView view, Work work, boolean full) {
+        Context ctx = view.getContext().getApplicationContext();
+        final String key = work.id + (full ? "-full" : "-page");
+        view.setTag(key);
+        Bitmap ready = cache.get(key);
+        if (ready != null) { view.setImageBitmap(ready); return; }
+        decoder.execute(() -> {
+            Bitmap bitmap = cache.get(key);
+            if (bitmap == null) {
+                try (InputStream in = ctx.getAssets().open("art/" + work.id + ".webp")) {
+                    BitmapFactory.Options options = new BitmapFactory.Options();
+                    int limit = Math.min(960,ctx.getResources().getDisplayMetrics().widthPixels);
+                    int sample = 1;
+                    if (!full) while (work.width / (sample*2) >= limit) sample *= 2;
+                    options.inSampleSize = sample;
+                    bitmap = BitmapFactory.decodeStream(in,null,options);
+                    if (bitmap == null) return;
+                    cache.put(key, bitmap);
+                } catch (java.io.IOException e) { return; }
+            }
+            Bitmap decoded = bitmap;
+            view.post(() -> { if (key.equals(view.getTag())) view.setImageBitmap(decoded); });
+        });
+    }
+    static void trim() { cache.evictAll(); }
+}

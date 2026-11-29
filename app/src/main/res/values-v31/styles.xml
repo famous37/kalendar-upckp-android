@@ -1,0 +1,1 @@
+<resources><style name="CalendarLaunch" parent="@style/AppTheme"><item name="android:windowSplashScreenBackground">@color/launch_paper</item><item name="android:windowSplashScreenAnimatedIcon">@drawable/launcher_mark</item></style></resources>

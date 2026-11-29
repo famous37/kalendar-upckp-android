@@ -43,26 +43,30 @@ public class CalendarWidget extends AppWidgetProvider {
         RemoteViews views=new RemoteViews(context.getPackageName(),layout);
         boolean dark=UiTheme.isDark(context);
         views.setInt(R.id.widget_root,"setBackgroundResource",
-            dark?R.drawable.widget_background:R.drawable.widget_background_light);
-        views.setTextColor(R.id.widget_title,Color.parseColor(ThemeTokens.accent(dark)));
-        views.setTextViewText(R.id.widget_title, layout == R.layout.widget_calendar_compact ? "СТАРИЙ СТИЛЬ" : "Церковний календар · ст. ст.");
+            context.getSharedPreferences("calendar_settings",0).getInt("theme",0)==3 ? R.drawable.widget_background_black : dark?R.drawable.widget_background:R.drawable.widget_background_light);
+        int accent=Color.parseColor(ThemeTokens.accent(dark));
+        if(context.getSharedPreferences("calendar_settings",0).getBoolean("seasonal",false))
+            accent=DayAppearance.accent(new ChurchDate(ChurchDate.today()),dark,accent);
+        views.setTextColor(R.id.widget_title,accent);
+        views.setTextViewText(R.id.widget_title, layout == R.layout.widget_calendar_compact ? context.getString(R.string.old_style) : context.getString(R.string.widget_title_old));
         views.setTextColor(R.id.widget_date,Color.parseColor(ThemeTokens.ink(dark)));
         views.setTextColor(R.id.widget_saints,Color.parseColor(ThemeTokens.ink(dark)));
         if(layout==R.layout.widget_calendar_large){
             views.setTextColor(R.id.widget_civil,Color.parseColor(ThemeTokens.subtle(dark)));
-            views.setTextColor(R.id.widget_fast,Color.parseColor(ThemeTokens.accent(dark)));
+            views.setTextColor(R.id.widget_fast,accent);
         }
         views.setTextViewText(R.id.widget_date,String.format(Locale.forLanguageTag("uk-UA"),
             "%d %s",old[2],CalendarData.MONTHS[old[1]-1]));
         try{
             CalendarData.Day data=CalendarData.load(context).getOld(old[1],old[2]);
             String movable=LiturgicalCalendar.movableFeast(y,m,d);
-            views.setTextViewText(R.id.widget_saints,movable.isEmpty()?data.headline():movable);
-        }catch(Exception e){views.setTextViewText(R.id.widget_saints,"Відкрити календар");}
+            views.setTextViewText(R.id.widget_saints,DayAppearance.title(movable.isEmpty()?data.headline():movable));
+        }catch(Exception e){views.setTextViewText(R.id.widget_saints,context.getString(R.string.open_calendar));}
         if(layout==R.layout.widget_calendar_large){
-            views.setTextViewText(R.id.widget_civil, "Цивільна дата · "+
-                new SimpleDateFormat("d MMMM yyyy",Locale.forLanguageTag("uk-UA")).format(now.getTime()));
-            views.setTextViewText(R.id.widget_fast,LiturgicalCalendar.fastSummary(y,m,d));
+            views.setTextViewText(R.id.widget_civil, context.getString(R.string.civil_widget,new SimpleDateFormat("d MMMM yyyy",Locale.forLanguageTag("uk-UA")).format(now.getTime())));
+            String status=LiturgicalCalendar.fastSummary(y,m,d);
+            views.setTextViewText(R.id.widget_fast,status);
+            views.setViewVisibility(R.id.widget_fast,LiturgicalCalendar.NO_FAST_MARK.equals(status)?android.view.View.GONE:android.view.View.VISIBLE);
         }
         Intent open=new Intent(context,MainActivity.class);
         open.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP);

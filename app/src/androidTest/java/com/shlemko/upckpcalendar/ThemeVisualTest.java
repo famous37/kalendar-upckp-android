@@ -32,8 +32,10 @@ public class ThemeVisualTest {
     @Test public void screenshotLightAndDarkHomeAndMonth() throws Exception {
         org.junit.Assume.assumeTrue(Build.VERSION.SDK_INT >= 29);
         try{
-            verify(1,"light",Color.parseColor("#F8F5EF"));
-            verify(2,"dark",Color.parseColor("#1A1719"));
+            verify(1,"light",Color.parseColor("#F7F3EB"));
+            verify(2,"dark",Color.parseColor("#161416"));
+            verify(3,"amoled",Color.BLACK);
+            verify(0,"system",(InstrumentationRegistry.getInstrumentation().getTargetContext().getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK)==android.content.res.Configuration.UI_MODE_NIGHT_YES?Color.parseColor("#161416"):Color.parseColor("#F7F3EB"));
         } finally {
             Context context=InstrumentationRegistry.getInstrumentation().getTargetContext();
             context.getSharedPreferences("calendar_settings",Context.MODE_PRIVATE)
@@ -46,17 +48,44 @@ public class ThemeVisualTest {
         assertTrue(p.edit().putInt("theme",mode).commit());
         rule.getScenario().onActivity(activity->activity.recreate());
         onView(withText("Церковний календар")).check(matches(isDisplayed()));
-        rule.getScenario().onActivity(activity->
-            assertEquals("Page background "+tag,expectedBarColor,activity.ui.bg));
+        rule.getScenario().onActivity(activity->{
+            assertEquals("Page background "+tag,expectedBarColor,activity.ui.bg);
+            activity.selectDay(CalendarMath.gregorianToJdn(2027,1,7));
+        });
+        onView(withContentDescription("Відкрити ікону «Різдво Христове»")).check(matches(isDisplayed()));
+        awaitImage();
         capture(tag+"-home");
+        if(mode==1) {
+            onView(withContentDescription("Відкрити ікону «Різдво Христове»")).perform(click());
+            onView(withContentDescription("Збільшити")).perform(click());
+            onView(withContentDescription("Зменшити")).perform(click());
+            onView(withContentDescription("Закрити")).perform(click());
+        }
         onView(withContentDescription("Місяць")).perform(click());
         onView(withContentDescription("Попередній місяць")).check(matches(isDisplayed()));
         capture(tag+"-month");
         onView(withContentDescription("Налаштування")).perform(click());
-        onView(withText("Про застосунок")).perform(click());
+        if(mode==1) capture("light-settings");
+        onView(withText("Про застосунок")).perform(androidx.test.espresso.action.ViewActions.scrollTo(),click());
         onView(withText(R.string.dedication)).check(matches(isDisplayed()));
         capture(tag+"-about");
+        if(mode==1) {
+            onView(withContentDescription("Пошук")).perform(click());capture("light-search");
+            onView(withContentDescription("Вибране")).perform(click());capture("light-favorites");
+        }
         onView(withContentDescription("День")).perform(click());
+    }
+    private void awaitImage() throws Exception {
+        for(int i=0;i<80;i++) {
+            java.util.concurrent.atomic.AtomicBoolean ready=new java.util.concurrent.atomic.AtomicBoolean();
+            rule.getScenario().onActivity(a->{
+                android.widget.ImageView art=a.getWindow().getDecorView().findViewWithTag("nativity-page");
+                ready.set(art!=null && art.getDrawable()!=null);
+            });
+            if(ready.get())return;
+            android.os.SystemClock.sleep(50);
+        }
+        fail("The Nativity plate did not decode");
     }
     private void capture(String name) throws Exception{
         Bitmap bitmap=InstrumentationRegistry.getInstrumentation().getUiAutomation().takeScreenshot();

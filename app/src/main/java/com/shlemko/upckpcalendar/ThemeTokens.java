@@ -3,13 +3,13 @@ package com.shlemko.upckpcalendar;
 /** Single checked palette for Android 7+ (hex RGB, Android-independent for JVM tests). */
 public final class ThemeTokens {
     private ThemeTokens(){}
-    public static String background(boolean dark){return dark?"#1A1719":"#F8F5EF";}
-    public static String surface(boolean dark){return dark?"#242023":"#FFFCF7";}
-    public static String ink(boolean dark){return dark?"#F4EBDE":"#292321";}
-    public static String subtle(boolean dark){return dark?"#C4B6AF":"#675B58";}
-    public static String accent(boolean dark){return dark?"#EDB8B7":"#80394B";}
-    public static String border(boolean dark){return dark?"#463B3D":"#DDD3C8";}
-    public static String badge(boolean dark){return dark?"#392A30":"#F1E1E1";}
+    public static String background(boolean dark){return dark?"#161416":"#F7F3EB";}
+    public static String surface(boolean dark){return dark?"#211E20":"#FCF9F2";}
+    public static String ink(boolean dark){return dark?"#F4EBDB":"#2C2324";}
+    public static String subtle(boolean dark){return dark?"#C0B2AA":"#685955";}
+    public static String accent(boolean dark){return dark?"#DDC39D":"#602B3A";}
+    public static String border(boolean dark){return dark?"#493D3E":"#DCCFBC";}
+    public static String badge(boolean dark){return dark?"#38262C":"#F0E6D7";}
     /** WCAG 2.2 relative contrast. */
     public static double contrastRatio(String a,String b){
         double x=relativeLuminance(a),y=relativeLuminance(b);

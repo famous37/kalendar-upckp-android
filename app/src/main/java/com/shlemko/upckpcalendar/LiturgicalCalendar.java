@@ -48,6 +48,18 @@ public final class LiturgicalCalendar {
         return current;
     }
 
+    /** Fasting dispensation throughout a full week or at Christmastide. */
+    static boolean isFastFree(int year, int month, int day) {
+        int jdn = CalendarMath.gregorianToJdn(year, month, day);
+        int[] old = CalendarMath.gregorianToJulian(year,month,day);
+        return fastFreePeriod(jdn - CalendarMath.orthodoxPaschaJdn(year),old[1],old[2]);
+    }
+    private static boolean fastFreePeriod(int delta, int m, int d) {
+        return (m == 12 && d >= 25) || (m == 1 && d <= 4)
+                || (delta >= -69 && delta <= -63) || (delta >= 0 && delta <= 6)
+                || (delta >= 50 && delta <= 56);
+    }
+
     /** An informational summary, not precise food permissions. */
     public static String fastSummary(int year, int month, int day) {
         int jdn = CalendarMath.gregorianToJdn(year, month, day);
@@ -65,9 +77,7 @@ public final class LiturgicalCalendar {
             return "Одноденний піст";
         // Fast-free periods; the above fast checks take priority.
         if ((m == 12 && d >= 25) || (m == 1 && d <= 4)) return "Святки · суцільний період";
-        if ((jdn >= p - 69 && jdn <= p - 63) ||
-            (jdn >= p && jdn <= p + 6) ||
-            (jdn >= p + 50 && jdn <= p + 56)) return "Суцільний тиждень";
+        if (fastFreePeriod(jdn - p,m,d)) return "Суцільний тиждень";
         if (jdn >= p - 55 && jdn <= p - 49) return "Сирний тиждень · без м’яса";
         // ISO independent weekday: JDN % 7 = 0 Monday, 2 Wednesday, 4 Friday.
         int weekday = Math.floorMod(jdn, 7);

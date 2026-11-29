@@ -18,18 +18,21 @@ import android.widget.TextView;
 
 final class CalendarUi {
     static final int MATCH = -1, WRAP = -2;
-    static final int WINE = 0xff552534, GOLD = 0xffedc996, PAPER = 0xfffff5e5;
+    static final int WINE = 0xff602b3a, GOLD = 0xffc9ad83, PAPER = 0xfff4ebdb;
     final Activity activity;
-    final boolean dark;
-    final int bg, surface, ink, muted, accent, border, blush;
-    static final Typeface SERIF = Typeface.create("serif", Typeface.NORMAL);
+    final boolean dark, black;
+    final int bg, surface, ink, muted, border, blush;
+    int accent;
+    private static Typeface book;
     static final Typeface MEDIUM = Typeface.create("sans-serif-medium", Typeface.NORMAL);
 
     CalendarUi(Activity activity) {
         this.activity = activity;
         dark = UiTheme.isDark(activity);
-        bg = Color.parseColor(ThemeTokens.background(dark));
-        surface = Color.parseColor(ThemeTokens.surface(dark));
+        black = activity.getSharedPreferences("calendar_settings", 0).getInt("theme", 0) == 3;
+        if (book == null) book = Typeface.createFromAsset(activity.getAssets(), "fonts/NotoSerif-Regular.ttf");
+        bg = black ? Color.BLACK : Color.parseColor(ThemeTokens.background(dark));
+        surface = black ? 0xff100e10 : Color.parseColor(ThemeTokens.surface(dark));
         ink = Color.parseColor(ThemeTokens.ink(dark));
         muted = Color.parseColor(ThemeTokens.subtle(dark));
         accent = Color.parseColor(ThemeTokens.accent(dark));
@@ -60,7 +63,7 @@ final class CalendarUi {
         LinearLayout v = column();
         int width = activity.getResources().getConfiguration().screenWidthDp;
         int gutter = Math.max(width < 360 ? 14 : 20, (width - 640) / 2);
-        pad(v, gutter, 16, gutter, 28);
+        pad(v, gutter, 12, gutter, 24);
         return v;
     }
     ScrollView scroll(LinearLayout body) {
@@ -81,13 +84,13 @@ final class CalendarUi {
     }
     TextView serif(String value, float size, int color) {
         TextView v = text(value, size, color);
-        v.setTypeface(SERIF);
+        v.setTypeface(book);
         return v;
     }
     TextView small(String value, int color) {
         TextView v = text(value, 12, color);
         v.setTypeface(MEDIUM);
-        v.setLetterSpacing(0.075f);
+        v.setLetterSpacing(0.025f);
         return v;
     }
     GradientDrawable shape(int fill, int radius, int stroke) {
@@ -136,7 +139,7 @@ final class CalendarUi {
         parent.addView(line, new LinearLayout.LayoutParams(MATCH, Math.max(1, dp(.75f))));
     }
     void heading(LinearLayout parent, String title) {
-        TextView h = serif(title, 26, ink);
+        TextView h = serif(title, 23, ink);
         if (Build.VERSION.SDK_INT >= 28) h.setAccessibilityHeading(true);
         above(parent, h, 12);
     }

@@ -1,80 +1,117 @@
 package com.shlemko.upckpcalendar;
 
 import android.app.AlertDialog;
+import android.app.TimePickerDialog;
+import android.content.Intent;
+import android.net.Uri;
 import android.view.Gravity;
 import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.widget.*;
 import static com.shlemko.upckpcalendar.CalendarUi.*;
 
 final class InfoPages {
-    private static final String[] THEMES = {"Системна", "Світла", "Темна"};
-    private static final String[] SIZES = {"Малий", "Стандартний", "Збільшений", "Великий", "Дуже великий"};
-    private static final int[] SP = {16,18,20,24,28};
+    private static final int[] SP={16,18,20,24,28};
     private final MainActivity a;
     private final CalendarUi ui;
-    InfoPages(MainActivity a) { this.a = a; ui = a.ui; }
+    InfoPages(MainActivity a){this.a=a;ui=a.ui;}
     View settings() {
-        LinearLayout page = ui.page();
-        int theme = a.prefs.getInt("theme", 0);
-        if (theme < 0 || theme >= THEMES.length) theme = 0;
-        int size = 1;
-        for (int i = 0; i < SP.length; i++) if (a.fontSize() == SP[i]) size = i;
-        final int selectedTheme = theme, selectedSize = size;
-        page.addView(ui.link(R.drawable.ic_sun, "Оформлення", THEMES[theme], () ->
-                new AlertDialog.Builder(a).setTitle("Оформлення").setSingleChoiceItems(THEMES, selectedTheme, (d,i) -> {
-                    a.prefs.edit().putInt("theme",i).apply();
-                    d.dismiss();
-                    CalendarWidget.refreshAll(a);
-                    a.recreate();
-                }).setNegativeButton("Скасувати", null).show()));
+        LinearLayout page=ui.page();
+        String[] themes=a.getResources().getStringArray(R.array.themes),sizes=a.getResources().getStringArray(R.array.font_sizes);
+        int mode=Math.max(0,Math.min(3,a.prefs.getInt("theme",0))),index=1;
+        for(int i=0;i<SP.length;i++)if(a.fontSize()==SP[i])index=i;
+        final int size=index;
+        group(page,R.string.appearance);
+        page.addView(ui.link(R.drawable.ic_sun,a.getString(R.string.theme),themes[mode],()->new AlertDialog.Builder(a)
+            .setTitle(R.string.theme).setSingleChoiceItems(themes,mode,(dialog,which)->{
+                a.prefs.edit().putInt("theme",which).apply();dialog.dismiss();CalendarWidget.refreshAll(a);a.recreate();
+            }).setNegativeButton(R.string.cancel,null).show()));
+        group(page,R.string.dates);toggle(page,R.string.church_first,R.string.church_first_hint,"church_first",true);
+        group(page,R.string.readability);
+        page.addView(ui.link(R.drawable.ic_text_size,a.getString(R.string.font_size),sizes[size],()->new AlertDialog.Builder(a)
+            .setTitle(R.string.font_size).setSingleChoiceItems(sizes,size,(dialog,which)->{
+                a.prefs.edit().putInt("fontSize",SP[which]).apply();dialog.dismiss();a.refreshSettings();
+            }).setNegativeButton(R.string.cancel,null).show()));
+        group(page,R.string.colors);toggle(page,R.string.seasonal,R.string.seasonal_hint,"seasonal",false);
+        group(page,R.string.artwork);toggle(page,R.string.feast_icons,R.string.feast_icons_hint,"show_icons",true);
+        toggle(page,R.string.ornaments,0,"decor",true);
+        group(page,R.string.notifications);
+        boolean reminder=a.prefs.getBoolean("daily_reminder",false)&&DailyReminder.allowed(a);
+        switchRow(page,R.string.daily_reminder,R.string.reminder_hint,reminder,()->a.setReminder(!reminder));
+        if(reminder) {
+            int minutes=a.prefs.getInt("reminder_minutes",480);
+            page.addView(ui.link(R.drawable.ic_bell,a.getString(R.string.reminder_time),String.format(MainActivity.UK,"%02d:%02d",minutes/60,minutes%60),()->
+                new TimePickerDialog(a,(picker,h,m)->{
+                    a.prefs.edit().putInt("reminder_minutes",h*60+m).apply();DailyReminder.schedule(a);a.refreshSettings();
+                },minutes/60,minutes%60,true).show()));
+        }
+        group(page,R.string.language);
+        TextView lang=ui.text(a.getString(R.string.ukrainian),16,ui.ink);ui.pad(lang,0,10,0,12);page.addView(lang);
         ui.rule(page);
-        page.addView(ui.link(R.drawable.ic_text_size, "Розмір тексту", SIZES[size], () ->
-                new AlertDialog.Builder(a).setTitle("Розмір тексту").setSingleChoiceItems(SIZES, selectedSize, (d,i) -> {
-                    a.prefs.edit().putInt("fontSize",SP[i]).apply();
-                    d.dismiss();
-                    a.render();
-                }).setNegativeButton("Скасувати", null).show()));
-        ui.rule(page);
-        page.addView(ui.link(R.drawable.ic_info, "Про застосунок", "", a::about));
+        page.addView(ui.link(R.drawable.ic_info,a.getString(R.string.about),"",a::about));
         return ui.scroll(page);
+    }
+    private void group(LinearLayout page,int title) {
+        if(page.getChildCount()>0) ui.rule(page);
+        TextView label=ui.serif(a.getString(title),20,ui.accent);
+        if(android.os.Build.VERSION.SDK_INT>=28)label.setAccessibilityHeading(true);
+        ui.above(page,label,page.getChildCount()==0?1:11);
+    }
+    private void toggle(LinearLayout page,int title,int hint,String key,boolean defaultValue) {
+        boolean value=a.prefs.getBoolean(key,defaultValue);
+        switchRow(page,title,hint,value,()->{
+            a.prefs.edit().putBoolean(key,!value).apply();CalendarWidget.refreshAll(a);a.refreshSettings();
+        });
+    }
+    private void switchRow(LinearLayout page,int title,int hint,boolean checked,Runnable change) {
+        LinearLayout row=ui.row();ui.pad(row,0,9,0,9);row.setMinimumHeight(ui.dp(52));
+        LinearLayout words=ui.column();
+        words.addView(ui.text(a.getString(title),16,ui.ink));
+        if(hint!=0)ui.above(words,ui.text(a.getString(hint),14,ui.muted),2);
+        row.addView(words,ui.flex());
+        Switch control=new Switch(a);control.setChecked(checked);
+        control.setMinHeight(ui.dp(48));control.setMinWidth(ui.dp(48));
+        control.setContentDescription(a.getString(title));control.setOnClickListener(v->change.run());
+        row.addView(control);row.setOnClickListener(v->change.run());page.addView(row);
     }
     View about() {
-        LinearLayout page = ui.page();
-        LinearLayout cover = ui.column();
-        cover.setGravity(Gravity.CENTER);
-        ui.pad(cover, 18, 20, 18, 22);
-        cover.setBackground(ui.shape(WINE,18,0));
-        cover.addView(ui.image(R.drawable.church_engraving, 0), ui.box(105,98));
-        TextView name = ui.serif(a.getString(R.string.app_name), 28, PAPER);
-        name.setGravity(Gravity.CENTER);
-        ui.above(cover, name, 12);
-        TextView version = ui.text("Версія " + BuildConfig.VERSION_NAME.replace("-beta.", " · Бета "), 14, GOLD);
-        version.setGravity(Gravity.CENTER);
-        ui.above(cover, version, 6);
-        page.addView(cover);
-        TextView dedication = ui.serif(a.getString(R.string.dedication), 23, ui.ink);
-        dedication.setLineSpacing(ui.dp(3), 1f);
-        ui.pad(dedication, 0, 22, 0, 18);
-        page.addView(dedication);
-        ui.rule(page);
-        ui.above(page, ui.text(a.getString(R.string.calendar_source), 16, ui.muted), 18);
-        TextView author = ui.text(a.getString(R.string.developer_credit), 16, ui.ink);
-        author.setTypeface(MEDIUM);
-        ui.above(page, author, 20);
+        LinearLayout page=ui.page();
+        LinearLayout header=ui.column();ui.pad(header,16,18,16,18);header.setGravity(Gravity.CENTER);
+        header.setBackground(ui.shape(ui.black?0xff22131a:WINE,14,0));
+        header.addView(ui.image(R.drawable.ic_cross_book,GOLD),ui.box(38,38));
+        TextView name=ui.serif(a.getString(R.string.app_name),25,PAPER);name.setGravity(Gravity.CENTER);ui.above(header,name,9);
+        TextView version=ui.text(BuildConfig.VERSION_NAME.replace("-beta."," · Бета "),14,GOLD);version.setGravity(Gravity.CENTER);ui.above(header,version,6);
+        page.addView(header);
+        TextView dedication=ui.serif(a.getString(R.string.dedication),a.fontSize()+2,ui.ink);
+        dedication.setTextIsSelectable(true);ui.pad(dedication,0,16,0,14);page.addView(dedication);
+        TextView author=ui.text(a.getString(R.string.developer_credit),16,ui.muted);page.addView(author);
+        ui.above(page,ui.link(R.drawable.ic_book,a.getString(R.string.licenses),"",this::credits),12);
         return ui.scroll(page);
     }
-    static void pascha(MainActivity a, int year) {
-        int easter = CalendarMath.orthodoxPaschaJdn(year);
-        String[] names = {"Вербна неділя", "Пасха", "Вознесіння Господнє", "П’ятидесятниця"};
-        int[] offsets = {-7, 0, 39, 49};
-        String[] options = new String[names.length];
-        for (int i = 0; i < names.length; i++) {
-            ChurchDate d = new ChurchDate(easter + offsets[i]);
-            options[i] = names[i] + "\n" + ChurchDate.full(d.civil);
+    private void credits() {
+        LinearLayout body=ui.page();ui.pad(body,18,8,18,14);
+        body.addView(ui.text(a.getString(R.string.adaptations),14,ui.muted));
+        for(Artwork.Work work:Artwork.catalogue(a))
+            body.addView(ui.link(0,work.title,work.credit,()->open(work.source)));
+        ui.rule(body);
+        body.addView(ui.link(0,a.getString(R.string.font_credit),"SIL Open Font License 1.1",()->new AlertDialog.Builder(a)
+            .setTitle(R.string.font_credit).setMessage(Artwork.assetText(a,"fonts/LICENSE.txt")).setPositiveButton(R.string.close,null).show()));
+        body.addView(ui.link(0,a.getString(R.string.liturgical_source),"parafia.org.ua",()->open("https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/sluzhebnyk/navchalni-vidomosti/")));
+        new AlertDialog.Builder(a).setTitle(R.string.licenses).setView(ui.scroll(body)).setPositiveButton(R.string.close,null).show();
+    }
+    private void open(String url) {
+        Intent i=new Intent(Intent.ACTION_VIEW,Uri.parse(url));
+        try{a.startActivity(i);}catch(android.content.ActivityNotFoundException noBrowser){
+            new AlertDialog.Builder(a).setMessage(url).setPositiveButton(R.string.close,null).show();
         }
-        new AlertDialog.Builder(a).setTitle("Пасхалія · " + year)
-                .setItems(options, (dialog,i) -> a.selectDay(easter+offsets[i]))
-                .setNegativeButton("Закрити", null).show();
+    }
+    static void pascha(MainActivity a,int year) {
+        int pascha=CalendarMath.orthodoxPaschaJdn(year);int[] offsets={-7,0,39,49};
+        String[] options=new String[offsets.length];
+        for(int i=0;i<offsets.length;i++) {
+            ChurchDate d=new ChurchDate(pascha+offsets[i]);
+            options[i]=DayAppearance.title(d.movable())+"\n"+ChurchDate.full(d.civil);
+        }
+        new AlertDialog.Builder(a).setTitle(a.getString(R.string.paschal_table,year)).setItems(options,(dialog,i)->a.selectDay(pascha+offsets[i]))
+            .setNegativeButton(R.string.close,null).show();
     }
 }

@@ -65,6 +65,7 @@ public class CalendarUiTest {
                 assertEquals(cell.getWidth(), number.getLeft() + number.getRight(), 2);
             }
         }).perform(click());
+        onView(withText(R.string.open_day)).perform(scrollTo(),click());
         onView(withText("20 листопада")).check(matches(isDisplayed()));
         pressBack();
         onView(withText("Грудень 2026")).check(matches(isDisplayed()));
@@ -91,9 +92,8 @@ public class CalendarUiTest {
         pressBack();
         onView(withContentDescription("Пошук у календарі")).check(matches(withText("Пасха")));
         onView(withContentDescription("Налаштування")).perform(click());
-        onView(withText("Про застосунок")).perform(click());
+        onView(withText("Про застосунок")).perform(scrollTo(),click());
         onView(withText(R.string.dedication)).perform(scrollTo()).check(matches(isDisplayed()));
-        onView(withText(R.string.calendar_source)).perform(scrollTo()).check(matches(isDisplayed()));
         onView(withText("Розробник: Василь Шлемко")).perform(scrollTo()).check(matches(isDisplayed()));
         rule.getScenario().recreate();
         onView(withText(R.string.developer_credit)).perform(scrollTo()).check(matches(isDisplayed()));

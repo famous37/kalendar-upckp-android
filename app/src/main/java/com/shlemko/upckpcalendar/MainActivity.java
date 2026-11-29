@@ -12,6 +12,8 @@ import android.content.res.Configuration;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.Gravity;
+import android.view.MotionEvent;
+import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.inputmethod.InputMethodManager;
@@ -30,7 +32,7 @@ import static com.shlemko.upckpcalendar.CalendarUi.*;
 public final class MainActivity extends Activity {
     enum Screen { DAY, MONTH, SEARCH, FAVORITES, SETTINGS, ABOUT }
     private static final Screen[] TABS = {Screen.DAY, Screen.MONTH, Screen.SEARCH, Screen.FAVORITES};
-    private static final String[] TAB_NAMES = {"День", "Місяць", "Пошук", "Вибране"};
+    private static final int[] TAB_NAMES = {R.string.day_tab,R.string.month_tab,R.string.search_tab,R.string.favorites_tab};
     private static final int[] TAB_ICONS = {R.drawable.ic_book, R.drawable.ic_month, R.drawable.ic_search, R.drawable.ic_bookmark};
     static final Locale UK = Locale.forLanguageTag("uk-UA");
     CalendarUi ui;
@@ -38,10 +40,16 @@ public final class MainActivity extends Activity {
     SharedPreferences prefs;
     ChurchDate date;
     int monthAnchor, dayScroll, browseFirst, browseTop;
+    private int monthScroll, settingsScroll, searchFirst, searchTop, savedFirst, savedTop;
+    private float downX, downY;
+    private boolean swipeEligible;
+    private android.window.OnBackInvokedCallback backHandler;
+    private int previousAccent;
+    private android.animation.ValueAnimator accentAnimator;
     String query = "";
     Screen screen = Screen.DAY;
     private Screen detailOrigin = Screen.DAY, settingsOrigin = Screen.DAY;
-    private int observedToday;
+    private int observedToday, lastMonthDay;
     private LinearLayout root, bar, tabs;
     private FrameLayout stage;
     private View pageView;
@@ -54,7 +62,13 @@ public final class MainActivity extends Activity {
 
     @Override protected void attachBaseContext(Context base) {
         Configuration config = new Configuration(base.getResources().getConfiguration());
-        config.setLocale(UK);
+        Locale chosen = UK;
+        java.util.List<String> supported = java.util.Arrays.asList(base.getResources().getStringArray(R.array.supported_locales));
+        android.os.LocaleList requested = config.getLocales();
+        for (int i=0; i<requested.size(); i++) {
+            if (supported.contains(requested.get(i).getLanguage())) { chosen=requested.get(i);break; }
+        }
+        config.setLocale(chosen);
         super.attachBaseContext(base.createConfigurationContext(config));
     }
     @Override public void onCreate(Bundle saved) {
@@ -63,8 +77,8 @@ public final class MainActivity extends Activity {
         prefs = getSharedPreferences("calendar_settings", MODE_PRIVATE);
         try { data = CalendarData.load(this); }
         catch (Exception e) {
-            new AlertDialog.Builder(this).setMessage("Не вдалося відкрити календар.")
-                    .setPositiveButton("Закрити", (dialog, which) -> finish()).show();
+            new AlertDialog.Builder(this).setMessage(getString(R.string.load_failed))
+                    .setPositiveButton(getString(R.string.close), (dialog, which) -> finish()).show();
             return;
         }
         observedToday = ChurchDate.today();
@@ -74,9 +88,11 @@ public final class MainActivity extends Activity {
         date = new ChurchDate(last);
         dayScroll = last == prefs.getInt("civil_jdn", last) ? prefs.getInt("last_scroll", 0) : 0;
         monthAnchor = date.jdn;
+        lastMonthDay=date.jdn;
         if (saved != null) {
             date = new ChurchDate(saved.getInt("day", date.jdn));
             monthAnchor = saved.getInt("month", date.jdn);
+            lastMonthDay=saved.getInt("lastMonthDay",date.jdn);
             screen = Screen.valueOf(saved.getString("screen", Screen.DAY.name()));
             detailOrigin = Screen.valueOf(saved.getString("detailOrigin", Screen.DAY.name()));
             settingsOrigin = Screen.valueOf(saved.getString("settingsOrigin", Screen.DAY.name()));
@@ -84,21 +100,22 @@ public final class MainActivity extends Activity {
             query = saved.getString("query", "");
             browseFirst = saved.getInt("browseFirst");
             browseTop = saved.getInt("browseTop");
+            monthScroll=saved.getInt("monthScroll"); settingsScroll=saved.getInt("settingsScroll");
+            searchFirst=saved.getInt("searchFirst");searchTop=saved.getInt("searchTop");
+            savedFirst=saved.getInt("savedFirst");savedTop=saved.getInt("savedTop");
         }
         ui = new CalendarUi(this);
         browse = new BrowsePage(this);
         buildShell();
         render();
-        if (Build.VERSION.SDK_INT >= 33)
-            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
-                    android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::back);
+
     }
     private void buildShell() {
         root = ui.column();
         root.setBackgroundColor(ui.bg);
         root.setFocusableInTouchMode(true);
         bar = ui.row();
-        ui.pad(bar, 14, 3, 8, 3);
+        ui.pad(bar, 16, 1, 8, 1);
         root.addView(bar, ui.box(MATCH, WRAP));
         ui.rule(root);
         stage = new FrameLayout(this);
@@ -115,6 +132,15 @@ public final class MainActivity extends Activity {
         if (!ui.dark && Build.VERSION.SDK_INT >= 26) flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
         getWindow().getDecorView().setSystemUiVisibility(flags);
         if (Build.VERSION.SDK_INT >= 29) getWindow().setNavigationBarContrastEnforced(false);
+        if (Build.VERSION.SDK_INT < 30) {
+            getWindow().getDecorView().setSystemUiVisibility(flags | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
+            root.setOnApplyWindowInsetsListener((v,ins) -> {
+                int bottom=ins.getSystemWindowInsetBottom();
+                v.setPadding(ins.getSystemWindowInsetLeft(),ins.getSystemWindowInsetTop(),ins.getSystemWindowInsetRight(),bottom);
+                tabs.setVisibility(bottom > ui.dp(100) ? View.GONE : View.VISIBLE); return ins;
+            });
+        }
         setContentView(root);
         if (Build.VERSION.SDK_INT >= 30) {
             root.setOnApplyWindowInsetsListener((v, inset) -> {
@@ -130,17 +156,21 @@ public final class MainActivity extends Activity {
     private void toolbar() {
         bar.removeAllViews();
         boolean nested = screen == Screen.SETTINGS || screen == Screen.ABOUT;
-        if (nested) bar.addView(ui.icon(R.drawable.ic_left, ui.ink, "Назад", this::back), ui.box(48,48));
+        if (nested) bar.addView(ui.icon(R.drawable.ic_left, ui.ink, getString(R.string.back), this::back), ui.box(48,48));
         else {
             ImageView mark = ui.image(R.drawable.ic_cross_book, ui.accent);
             ui.pad(mark, 0, 1, 0, 1);
-            bar.addView(mark, ui.box(30,32));
+            bar.addView(mark, ui.box(26,30));
+            if (prefs.getBoolean("decor",true)) {
+                View divider = new View(this); divider.setBackgroundColor(ui.border);
+                LinearLayout.LayoutParams lp=ui.box(1,25);lp.leftMargin=ui.dp(10);bar.addView(divider,lp);
+            }
         }
-        String title = screen == Screen.ABOUT ? "Про застосунок" : screen == Screen.SETTINGS ? "Налаштування" : getString(R.string.app_name);
+        String title = screen == Screen.ABOUT ? getString(R.string.about) : screen == Screen.SETTINGS ? getString(R.string.settings) : getString(R.string.app_name);
         TextView name = ui.serif(title, 21, ui.ink);
         ui.pad(name, nested ? 2 : 11, 5, 0, 5);
         bar.addView(name, ui.flex());
-        if (!nested) bar.addView(ui.icon(R.drawable.ic_settings, ui.ink, "Налаштування", () -> {
+        if (!nested) bar.addView(ui.icon(R.drawable.ic_settings, ui.ink, getString(R.string.settings), () -> {
             settingsOrigin = screen;
             navigate(Screen.SETTINGS);
         }), ui.box(48,48));
@@ -158,27 +188,36 @@ public final class MainActivity extends Activity {
             ui.pad(glyph, 12, 2, 12, 2);
             if (active) glyph.setBackground(ui.shape(ui.blush, 14, 0));
             item.addView(glyph, ui.box(50,26));
-            TextView label = ui.text(TAB_NAMES[i], 12, active ? ui.accent : ui.muted);
+            TextView label = ui.text(getString(TAB_NAMES[i]), 12, active ? ui.accent : ui.muted);
             label.setGravity(Gravity.CENTER);
             if (active) label.setTypeface(MEDIUM);
             item.addView(label);
             item.setSelected(active);
             item.setFocusable(true);
-            item.setContentDescription(TAB_NAMES[i]);
+            item.setContentDescription(getString(TAB_NAMES[i]));
             item.setOnClickListener(v -> {
                 if (target == screen) return;
                 detailOrigin = Screen.DAY;
-                if (target == Screen.MONTH) monthAnchor = date.jdn;
-                navigate(target, target == Screen.SEARCH || target == Screen.FAVORITES);
+                if (target == Screen.MONTH && date.jdn != lastMonthDay) { monthAnchor = date.jdn; monthScroll=0; lastMonthDay=date.jdn; }
+                navigate(target);
             });
             tabs.addView(item, ui.flex());
         }
     }
     private void remember() {
         if (screen == Screen.DAY && pageView instanceof ScrollView) dayScroll = pageView.getScrollY();
-        if (screen == Screen.SEARCH || screen == Screen.FAVORITES) browse.remember();
+        if (screen == Screen.MONTH && pageView != null) monthScroll=pageView.getScrollY();
+        if (screen == Screen.SETTINGS && pageView != null) settingsScroll=pageView.getScrollY();
+        if (screen == Screen.SEARCH || screen == Screen.FAVORITES) {
+            browse.remember();
+            if(screen == Screen.SEARCH) {searchFirst=browseFirst;searchTop=browseTop;}
+            else {savedFirst=browseFirst;savedTop=browseTop;}
+        }
     }
     void render() {
+        int base=android.graphics.Color.parseColor(ThemeTokens.accent(ui.dark));
+        ChurchDate shown=screen==Screen.MONTH ? new ChurchDate(monthAnchor) : date;
+        ui.accent=prefs.getBoolean("seasonal",false)?DayAppearance.accent(shown,ui.dark,base):base;
         toolbar();
         navigation();
         stage.removeAllViews();
@@ -190,22 +229,112 @@ public final class MainActivity extends Activity {
             default: pageView = new DayPage(this).build();
         }
         stage.addView(pageView, new FrameLayout.LayoutParams(MATCH, MATCH));
-        if (screen == Screen.DAY && dayScroll > 0) {
+        int offset = screen==Screen.DAY ? dayScroll : screen==Screen.MONTH ? monthScroll : screen==Screen.SETTINGS ? settingsScroll : 0;
+        if (offset > 0) {
             View dayPage = pageView;
-            int y = dayScroll;
+            int y = offset;
             dayPage.post(() -> dayPage.scrollTo(0, y));
         }
+        updateBackHandler();
+        if(accentAnimator!=null)accentAnimator.cancel();
+        int targetColor=ui.accent;
+        if(previousAccent!=0 && previousAccent!=targetColor && animations() && screen==Screen.DAY) {
+            ImageView mark=(bar.getChildAt(0) instanceof ImageView)?(ImageView)bar.getChildAt(0):null;
+            if(mark!=null) {
+                accentAnimator=android.animation.ValueAnimator.ofArgb(previousAccent,targetColor);
+                accentAnimator.setDuration(210);
+                accentAnimator.addUpdateListener(anim->mark.setImageTintList(android.content.res.ColorStateList.valueOf((int)anim.getAnimatedValue())));
+                accentAnimator.start();
+            }
+        }
+        previousAccent=targetColor;
     }
-    void navigate(Screen target) { navigate(target, false); }
-    private void navigate(Screen target, boolean resetList) {
+    private void updateBackHandler() {
+        if (Build.VERSION.SDK_INT < 33) return;
+        boolean nested=screen!=Screen.DAY || detailOrigin!=Screen.DAY;
+        if (!nested && backHandler!=null) {
+            getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(backHandler);backHandler=null;
+        } else if (nested && backHandler==null) {
+            backHandler=Build.VERSION.SDK_INT>=34 ? animatedBack() : this::back;
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT,backHandler);
+        }
+    }
+    @android.annotation.TargetApi(34)
+    private android.window.OnBackInvokedCallback animatedBack() {
+        return new android.window.OnBackAnimationCallback() {
+            public void onBackProgressed(android.window.BackEvent event) {
+                if (animations() && pageView!=null) pageView.setTranslationX((event.getSwipeEdge()==android.window.BackEvent.EDGE_LEFT?1:-1)*ui.dp(32)*event.getProgress());
+            }
+            public void onBackCancelled() {
+                if(pageView!=null) pageView.animate().translationX(0).setDuration(animations()?120:0);
+            }
+            public void onBackInvoked() {back();}
+        };
+    }
+    private boolean animations() {
+        return Build.VERSION.SDK_INT>=26 ? android.animation.ValueAnimator.areAnimatorsEnabled() :
+            android.provider.Settings.Global.getFloat(getContentResolver(),android.provider.Settings.Global.ANIMATOR_DURATION_SCALE,1)>0;
+    }
+    private void enter(int direction) {
+        if (!animations()) return;
+        pageView.setTranslationX(ui.dp(direction==0?0:12*direction));
+        pageView.setAlpha(.9f);
+        pageView.animate().translationX(0).alpha(1).setDuration(155).setInterpolator(new android.view.animation.DecelerateInterpolator()).start();
+    }
+    void turnDay(int direction) {
+        selectDay(date.jdn+direction); enter(direction);
+        stage.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
+    }
+    void previewMonthDay(int jdn) {
+        remember(); monthAnchor=jdn; render();
+    }
+    void turnMonth(int step) {
+        int[] d=CalendarMath.fromJulianDayGregorian(monthAnchor);
+        int nextYear=d[0]+Math.floorDiv(d[1]-1+step,12);
+        int nextMonth=Math.floorMod(d[1]-1+step,12)+1;
+        monthAnchor=CalendarMath.gregorianToJdn(nextYear,nextMonth,Math.min(d[2],MonthGrid.daysInMonth(nextYear,nextMonth)));
+        monthScroll=0;render();enter(step);stage.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
+    }
+    @Override public boolean dispatchTouchEvent(MotionEvent e) {
+        if(stage==null) return super.dispatchTouchEvent(e);
+        switch(e.getActionMasked()) {
+            case MotionEvent.ACTION_DOWN:
+                int[] loc=new int[2];stage.getLocationOnScreen(loc);
+                downX=e.getRawX();downY=e.getRawY();
+                swipeEligible=(screen==Screen.DAY || screen==Screen.MONTH) && downY>=loc[1] && downY<loc[1]+stage.getHeight()
+                    && downX>ui.dp(24) && downX<root.getWidth()-ui.dp(24)
+                    && !(screen==Screen.MONTH && getResources().getConfiguration().screenWidthDp<344);
+                break;
+            case MotionEvent.ACTION_POINTER_DOWN: swipeEligible=false;break;
+            case MotionEvent.ACTION_MOVE:
+                if(Math.abs(e.getRawY()-downY)>ui.dp(32) && Math.abs(e.getRawY()-downY)>Math.abs(e.getRawX()-downX))swipeEligible=false;
+                break;
+            case MotionEvent.ACTION_UP:
+                float dx=e.getRawX()-downX,dy=e.getRawY()-downY;
+                if(swipeEligible && Math.abs(dx)>ui.dp(60) && Math.abs(dx)>1.8f*Math.abs(dy)) {
+                    MotionEvent cancel=MotionEvent.obtain(e);cancel.setAction(MotionEvent.ACTION_CANCEL);
+                    super.dispatchTouchEvent(cancel);cancel.recycle();
+                    if(screen==Screen.DAY)turnDay(dx<0?1:-1);else turnMonth(dx<0?1:-1);
+                    return true;
+                }
+        }
+        return super.dispatchTouchEvent(e);
+    }
+    @Override public void onTrimMemory(int level) {
+        super.onTrimMemory(level);
+        if(level>=android.content.ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN) Artwork.trim();
+    }
+    void refreshSettings() { remember(); render(); }
+    void navigate(Screen target) {
         remember();
-        if (resetList) { browseFirst = 0; browseTop = 0; }
+        if(target==Screen.SEARCH) {browseFirst=searchFirst;browseTop=searchTop;}
+        if(target==Screen.FAVORITES) {browseFirst=savedFirst;browseTop=savedTop;}
         if (screen == Screen.SEARCH) {
             ((InputMethodManager)getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(root.getWindowToken(), 0);
             root.requestFocus();
         }
         screen = target;
-        render();
+        render(); enter(0);
     }
     void selectDay(int jdn) {
         if (screen != Screen.DAY) {
@@ -226,7 +355,7 @@ public final class MainActivity extends Activity {
         int[] c = CalendarMath.fromJulianDayGregorian(initial);
         DatePickerDialog picker = new DatePickerDialog(this, (v, y, m, d) ->
                 selectDay(CalendarMath.gregorianToJdn(y, m + 1, d)), c[0], c[1]-1, c[2]);
-        picker.setTitle("Цивільна дата");
+        picker.setTitle(getString(R.string.civil_date));
         picker.show();
     }
     void about() { navigate(Screen.ABOUT); }
@@ -252,7 +381,7 @@ public final class MainActivity extends Activity {
         boolean added = keys.add(date.favoriteKey());
         if (!added) keys.remove(date.favoriteKey());
         prefs.edit().putStringSet("favorite_old_dates", keys).apply();
-        Toast.makeText(this, added ? "День додано до вибраного" : "День вилучено з вибраного", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, added ? getString(R.string.added) : getString(R.string.removed), Toast.LENGTH_SHORT).show();
         return added;
     }
     org.json.JSONObject readings() throws Exception {
@@ -268,13 +397,37 @@ public final class MainActivity extends Activity {
             if (!line.isEmpty()) msg.append("\n\n").append(line);
         for (String saint : item.saints) msg.append("\n\n").append(saint);
         Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, msg.toString());
-        startActivity(Intent.createChooser(send, "Поділитися днем"));
+        startActivity(Intent.createChooser(send, getString(R.string.share_day)));
+    }
+    void setReminder(boolean enabled) {
+        if (enabled && Build.VERSION.SDK_INT>=33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)!=android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS},673);return;
+        }
+        if(enabled && !DailyReminder.allowed(this)) {
+            Toast.makeText(this,R.string.reminder_blocked,Toast.LENGTH_LONG).show();
+            Intent settings=new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,android.net.Uri.parse("package:"+getPackageName()));
+            startActivity(settings);return;
+        }
+        prefs.edit().putBoolean("daily_reminder",enabled).apply();
+        DailyReminder.schedule(this);refreshSettings();
+    }
+    @Override public void onRequestPermissionsResult(int code,String[] names,int[] results) {
+        super.onRequestPermissionsResult(code,names,results);
+        if(code==673 && results.length>0) {
+            boolean granted=results[0]==android.content.pm.PackageManager.PERMISSION_GRANTED;
+            prefs.edit().putBoolean("daily_reminder",granted).apply();
+            DailyReminder.schedule(this);
+            if(!granted) Toast.makeText(this,R.string.reminder_blocked,Toast.LENGTH_SHORT).show();
+            refreshSettings();
+        }
     }
     int fontSize() { return prefs.getInt("fontSize", 18); }
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         if (date == null) return;
         remember();
+        out.putInt("lastMonthDay",lastMonthDay);out.putInt("monthScroll",monthScroll);out.putInt("settingsScroll",settingsScroll);
+        out.putInt("searchFirst",searchFirst);out.putInt("searchTop",searchTop);out.putInt("savedFirst",savedFirst);out.putInt("savedTop",savedTop);
         out.putInt("day", date.jdn); out.putInt("month", monthAnchor);
         out.putString("screen", screen.name()); out.putString("detailOrigin", detailOrigin.name());
         out.putString("settingsOrigin", settingsOrigin.name()); out.putInt("scroll", dayScroll);

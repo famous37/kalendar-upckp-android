@@ -38,7 +38,7 @@ final class BrowsePage {
     View build(boolean search) {
         LinearLayout page = ui.page();
         page.setPadding(page.getPaddingLeft(), page.getPaddingTop(), page.getPaddingRight(), 0);
-        page.addView(ui.serif(search ? "Пошук" : "Вибрані дні", 32, ui.ink));
+        page.addView(ui.serif(search ? a.getString(R.string.search_tab) : a.getString(R.string.favorites_title), 32, ui.ink));
         if (search) addSearchBox(page);
         section = ui.small("", ui.accent);
         ui.above(page, section, 16);
@@ -54,7 +54,7 @@ final class BrowsePage {
         empty = ui.column();
         empty.setGravity(Gravity.CENTER);
         ui.pad(empty, 16, 18, 16, 32);
-        empty.addView(ui.image(search ? R.drawable.ic_search : R.drawable.ic_bookmark, ui.accent), ui.box(34,34));
+        empty.addView(ui.image(search ? R.drawable.ic_search : R.drawable.ic_bookmark, ui.accent), ui.box(24,24));
         emptyTitle = ui.serif("", 23, ui.ink);
         emptyTitle.setGravity(Gravity.CENTER);
         ui.above(empty, emptyTitle, 15);
@@ -75,7 +75,7 @@ final class BrowsePage {
                 String movable = date.movable();
                 hits.add(new CalendarIndex.Result(date, movable.isEmpty() ? date.record(a.data).headline() : movable));
             }
-            display(hits, "ЗА СТАРИМ СТИЛЕМ", "Ще немає вибраних днів", "Торкніться закладки на сторінці дня, щоб зберегти його тут.");
+            display(hits, a.getString(R.string.old_style), a.getString(R.string.no_favorites), a.getString(R.string.save_hint));
         }
         list.setSelectionFromTop(a.browseFirst, a.browseTop);
         return page;
@@ -90,8 +90,8 @@ final class BrowsePage {
         input.setTextSize(16);
         input.setTextColor(ui.ink);
         input.setHintTextColor(ui.muted);
-        input.setHint("Ім’я святого або назва свята");
-        input.setContentDescription("Пошук у календарі");
+        input.setHint(a.getString(R.string.search_hint));
+        input.setContentDescription(a.getString(R.string.search_calendar));
         input.setInputType(InputType.TYPE_CLASS_TEXT);
         input.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
         input.setBackgroundColor(Color.TRANSPARENT);
@@ -105,7 +105,7 @@ final class BrowsePage {
             return true;
         });
         box.addView(input, ui.flex());
-        clear = ui.icon(R.drawable.ic_close, ui.muted, "Очистити пошук", () -> input.setText(""));
+        clear = ui.icon(R.drawable.ic_close, ui.muted, a.getString(R.string.clear_search), () -> input.setText(""));
         box.addView(clear, ui.box(48,48));
         ui.above(page, box, 13);
         input.addTextChangedListener(new TextWatcher() {
@@ -121,8 +121,8 @@ final class BrowsePage {
     private void filter(String value) {
         List<CalendarIndex.Result> hits = index.find(value);
         clear.setVisibility(value.isEmpty() ? View.GONE : View.VISIBLE);
-        String title = value.trim().isEmpty() ? "СВЯТА · " + index.year : "ЗНАЙДЕНО " + hits.size();
-        display(hits, title, "Нічого не знайдено", "Спробуйте частину імені, наприклад «Микола».");
+        String title = value.trim().isEmpty() ? a.getString(R.string.feasts_of_year,index.year) : a.getString(R.string.found_count,hits.size());
+        display(hits, title, a.getString(R.string.no_results), a.getString(R.string.search_examples));
     }
     private void display(List<CalendarIndex.Result> hits, String title, String headline, String hint) {
         rows.items = hits;
@@ -153,8 +153,7 @@ final class BrowsePage {
                 dates = ui.text("", 13, ui.accent);
                 dates.setTypeface(MEDIUM);
                 label = ui.serif("", 18, ui.ink);
-                label.setMaxLines(3);
-                label.setEllipsize(TextUtils.TruncateAt.END);
+                label.setMinHeight(ui.dp(24));
                 row.addView(dates);
                 ui.above(row, label, 4);
             } else {
@@ -164,8 +163,8 @@ final class BrowsePage {
             }
             CalendarIndex.Result value = getItem(index);
             ChurchDate d = value.date;
-            dates.setText(ChurchDate.format(d.old) + " ст. ст. · " + ChurchDate.full(d.civil));
-            label.setText(value.label);
+            dates.setText(a.getString(R.string.result_dates,ChurchDate.format(d.old),ChurchDate.full(d.civil)));
+            label.setText(DayAppearance.title(value.label));
             return row;
         }
     }

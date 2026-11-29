@@ -1,0 +1,86 @@
+<resources>
+    <string name="previous_day">Попередній день</string>
+    <string name="next_day">Наступний день</string>
+    <string name="today">Сьогодні</string>
+    <string name="previous_month">Попередній місяць</string>
+    <string name="next_month">Наступний місяць</string>
+    <string name="great_feast">Велике свято</string>
+    <string name="commemoration">Календарна пам’ять</string>
+    <string name="saints">Святі дня</string>
+    <string name="share_day">Поділитися днем</string>
+    <string name="choose_civil">Обрати цивільну дату, %s</string>
+    <string name="old_short">ст. ст.</string>
+    <string name="church_year">За старим стилем · %d</string>
+    <string name="civil_year">За цивільним календарем · %d</string>
+    <string name="add_saved">Додати день до вибраного</string>
+    <string name="remove_saved">Прибрати день із вибраного</string>
+    <string name="open_icon">Відкрити ікону «%s»</string>
+    <string name="readings">Читання дня</string>
+    <string name="reading_source">Календар УПЦ КП, 2018 · с. %s</string>
+    <string name="reading_failed">Не вдалося відкрити читання дня.</string>
+    <string name="close">Закрити</string>
+    <string name="zoom_in">Збільшити</string>
+    <string name="zoom_out">Зменшити</string>
+    <string name="open_day">Відкрити день</string>
+    <string name="month_year">Місяць і рік</string>
+    <string name="choose">Обрати</string>
+    <string name="cancel">Скасувати</string>
+    <string name="legend">Умовні позначення</string>
+    <string name="legend_text">Верхнє число — цивільна дата, нижнє — церковна. Ромб позначає велике свято, риска — піст, дві крапки — суцільний період. Рамкою виділено сьогодні, заливкою — вибраний день.</string>
+    <string name="appearance">Зовнішній вигляд</string>
+    <string name="theme">Оформлення</string>
+    <string-array name="themes"><item>Системна</item><item>Світла</item><item>Темна</item><item>AMOLED</item></string-array>
+    <string name="dates">Календар та дати</string>
+    <string name="church_first">Церковна дата на першому місці</string>
+    <string name="church_first_hint">Визначає, яку дату показувати великим шрифтом.</string>
+    <string name="readability">Шрифт і читабельність</string>
+    <string name="font_size">Розмір тексту</string>
+    <string-array name="font_sizes"><item>Малий</item><item>Стандартний</item><item>Збільшений</item><item>Великий</item><item>Дуже великий</item></string-array>
+    <string name="colors">Літургійні кольори</string>
+    <string name="seasonal">За святом і періодом</string>
+    <string name="seasonal_hint">Кольори риз зі Служебника підказують акцент дня.</string>
+    <string name="artwork">Ікони та зображення</string>
+    <string name="feast_icons">Великі ікони свят</string>
+    <string name="feast_icons_hint">Торкніться ікони, щоб роздивитися її повністю.</string>
+    <string name="ornaments">Оздоблення сторінки</string>
+    <string name="notifications">Сповіщення</string>
+    <string name="daily_reminder">Щоденне нагадування</string>
+    <string name="reminder_time">Час нагадування</string>
+    <string name="reminder_hint">Сповіщати про сьогоднішній церковний день.</string>
+    <string name="notification_channel">Церковний день</string>
+    <string name="reminder_blocked">Сповіщення вимкнено в Android</string>
+    <string name="language">Мова</string>
+    <string name="ukrainian">Українська</string>
+    <string name="about">Про застосунок</string>
+    <string name="licenses">Джерела та ліцензії</string>
+    <string name="font_credit">Noto Serif · The Noto Project Authors</string>
+    <string name="liturgical_source">Служебник · «Навчальні відомості», розділ «Колір риз»</string>
+    <string name="adaptations">У виданні використано зменшені копії у форматі WebP. На сторінці дня показано фрагмент. Повне зображення відкривається дотиком.</string>
+    <string name="day_tab">День</string><string name="month_tab">Місяць</string><string name="search_tab">Пошук</string><string name="favorites_tab">Вибране</string>
+    <string name="settings">Налаштування</string><string name="back">Назад</string>
+    <string name="select_month">Обрати місяць</string><string name="select_year">Обрати рік</string>
+    <string name="fast">Піст</string><string name="fast_free">Суцільний період</string>
+    <string name="month_feasts">Свята місяця</string>
+    <string name="paschal_table">Пасхалія на %d рік</string>
+    <string name="load_failed">Не вдалося відкрити календар.</string>
+    <string name="civil_date">Цивільна дата</string>
+    <string name="added">День додано до вибраного</string>
+    <string name="removed">День вилучено з вибраного</string>
+    <string name="favorites_title">Вибрані дні</string>
+    <string name="no_favorites">Ще немає вибраних днів</string>
+    <string name="save_hint">Торкніться закладки на сторінці дня, щоб зберегти його тут.</string>
+    <string name="old_style">За старим стилем</string>
+    <string name="search_hint">Ім’я святого або назва свята</string>
+    <string name="search_calendar">Пошук у календарі</string>
+    <string name="clear_search">Очистити пошук</string>
+    <string name="no_results">Нічого не знайдено</string>
+    <string name="search_examples">Спробуйте частину імені, наприклад «Микола».</string>
+    <string name="feasts_of_year">Свята · %d</string>
+    <string name="found_count">Знайдено · %d</string>
+    <string name="result_dates">%1$s ст. ст. · %2$s</string>
+    <string name="civil_secondary">%1$s · %2$s ст. ст.</string>
+    <string name="widget_title_old">Церковний календар · ст. ст.</string>
+    <string name="open_calendar">Відкрити календар</string>
+    <string name="civil_widget">Цивільна дата · %s</string>
+    <string-array name="supported_locales" translatable="false"><item>uk</item></string-array>
+</resources>
