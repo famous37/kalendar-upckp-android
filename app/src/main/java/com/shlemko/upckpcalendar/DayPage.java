@@ -24,17 +24,20 @@ final class DayPage {
         controls.addView(today,ui.flex());
         controls.addView(ui.icon(R.drawable.ic_right,ui.ink,a.getString(R.string.next_day),() -> a.turnDay(1)),ui.box(48,48));
         page.addView(controls);
-        if (a.prefs.getBoolean("show_icons",true)) {
-            Artwork.Work work=Artwork.forDate(a,date);
-            if (work!=null) illustration(page,work);
-        }
-
+        Artwork.Work work=a.prefs.getBoolean("show_icons",true)?Artwork.forDate(a,date):null;
         CalendarData.Day record=date.record(a.data);
         String movable=date.movable();
         if (!movable.isEmpty() || !record.feast.isEmpty()) {
             band(page, a.getString(DayAppearance.great(date) ? R.string.great_feast : R.string.commemoration));
             if (!movable.isEmpty()) feast(page,movable);
             if (!record.feast.isEmpty() && !record.feast.equals(movable)) feast(page,record.feast);
+        }
+        if(work!=null) illustration(page,work);
+        else if(a.prefs.getBoolean("show_icons",true)) {
+            LinearLayout emblem=ui.row(); emblem.setGravity(Gravity.CENTER);
+            ImageView mark=ui.image(R.drawable.ic_day_cross,ui.accent);
+            mark.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            emblem.addView(mark,ui.box(36,36)); ui.above(page,emblem,8);
         }
         if (!record.saints.isEmpty()) {
             ui.heading(page,a.getString(R.string.saints));
@@ -46,7 +49,10 @@ final class DayPage {
                 page.addView(entry); ui.rule(page);
             }
         }
-        page.addView(ui.link(R.drawable.ic_share,a.getString(R.string.share_day),"",a::share));
+        LinearLayout actions=ui.row(); actions.setGravity(Gravity.END);
+        actions.addView(ui.icon(R.drawable.ic_calculator,ui.accent,a.getString(R.string.feast_calculator),()->FeastCalculator.show(a,date.civil[0])),ui.box(48,48));
+        actions.addView(ui.icon(R.drawable.ic_share,ui.accent,a.getString(R.string.share_day),a::share),ui.box(48,48));
+        page.addView(actions);
         return ui.scroll(page);
     }
     private FrameLayout cover() {
@@ -78,7 +84,8 @@ final class DayPage {
         mark(bookmark,saved); bookmark.setOnClickListener(v -> mark(bookmark,a.toggleFavorite()));
         row.addView(bookmark,ui.box(48,48)); content.addView(row);
         boolean primaryOld=a.prefs.getBoolean("church_first",true);
-        if (!primaryOld) civil.setText(date.weekday()+" · "+ChurchDate.full(date.old));
+        if (!primaryOld && !java.util.Arrays.equals(date.old,date.civil)) civil.setText(date.weekday()+" · "+ChurchDate.full(date.old));
+        if (java.util.Arrays.equals(date.old,date.civil)) civil.setText(date.weekday());
         TextView headline=ui.serif(ChurchDate.format(primaryOld?date.old:date.civil),36,dateInk);
         content.addView(headline);
         TextView caption=ui.text(primaryOld?CalendarPreferences.label(a)+" · "+date.old[0]:a.getString(R.string.civil_year,date.civil[0]),14,smallInk);
@@ -92,13 +99,18 @@ final class DayPage {
     }
     private void illustration(LinearLayout page,Artwork.Work work) {
         FrameLayout frame=new FrameLayout(a);
-        frame.setBackground(ui.shape(0xff483726,12,0)); frame.setClipToOutline(true);
+        frame.setBackground(ui.shape(ui.surface,12,0)); frame.setClipToOutline(true);
         ImageView image=new ImageView(a);
-        image.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        image.setScaleType(ImageView.ScaleType.FIT_CENTER);
         image.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         frame.addView(image,new FrameLayout.LayoutParams(MATCH,MATCH));
-        int width=Math.min(640,a.getResources().getConfiguration().screenWidthDp-32);
-        page.addView(frame,ui.box(MATCH,Math.max(152,Math.min(275,width*54/100))));
+        int width=Math.max(100,Math.min(300,a.getResources().getConfiguration().screenWidthDp-40));
+        float ratio=(float)work.height/Math.max(1,work.width);
+        int height=Math.min(340,Math.max(120,Math.round(width*ratio)));
+        int imageWidth=Math.min(width,Math.max(1,Math.round(height/Math.max(.1f,ratio))));
+        LinearLayout.LayoutParams artSize=ui.box(imageWidth,height); artSize.gravity=Gravity.CENTER_HORIZONTAL;
+        artSize.topMargin=ui.dp(10); artSize.bottomMargin=ui.dp(4);
+        page.addView(frame,artSize);
         ImageView expand=ui.image(R.drawable.ic_expand,Color.WHITE);
         expand.setBackground(ui.shape(0xa3271c19,18,0)); ui.pad(expand,6,6,6,6);
         FrameLayout.LayoutParams at=new FrameLayout.LayoutParams(ui.dp(32),ui.dp(32),Gravity.BOTTOM|Gravity.END);

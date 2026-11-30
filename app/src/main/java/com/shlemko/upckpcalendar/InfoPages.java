@@ -33,6 +33,7 @@ final class InfoPages {
                 a.prefs.edit().putInt("calendar_style",which).apply();dialog.dismiss();CalendarWidget.refreshAll(a);a.recreate();
             }).setNegativeButton(R.string.cancel,null).show()));
         toggle(page,R.string.church_first,R.string.church_first_hint,"church_first",true);
+        page.addView(ui.link(R.drawable.ic_calculator,a.getString(R.string.feast_calculator),"",()->FeastCalculator.show(a,a.date.civil[0])));
         group(page,R.string.readability);
         page.addView(ui.link(R.drawable.ic_text_size,a.getString(R.string.font_size),sizes[size],()->new AlertDialog.Builder(a)
             .setTitle(R.string.font_size).setSingleChoiceItems(sizes,size,(dialog,which)->{
@@ -88,16 +89,15 @@ final class InfoPages {
     }
     View about() {
         LinearLayout page=ui.page();
-        LinearLayout header=ui.column();ui.pad(header,16,18,16,18);header.setGravity(Gravity.CENTER);
+        LinearLayout header=ui.column();ui.pad(header,16,12,16,12);header.setGravity(Gravity.CENTER);
         header.setBackground(ui.shape(ui.black?0xff22131a:WINE,14,0));
-        header.addView(ui.image(R.drawable.ic_cross_book,GOLD),ui.box(38,38));
-        TextView name=ui.serif(a.getString(R.string.app_name),25,PAPER);name.setGravity(Gravity.CENTER);ui.above(header,name,9);
-        TextView version=ui.text(BuildConfig.VERSION_NAME,14,GOLD);version.setGravity(Gravity.CENTER);ui.above(header,version,6);
+        header.addView(ui.image(R.drawable.ic_cross_book,GOLD),ui.box(32,32));
+        TextView name=ui.serif(a.getString(R.string.app_name),23,PAPER);name.setGravity(Gravity.CENTER);ui.above(header,name,5);
+        TextView version=ui.text(BuildConfig.VERSION_NAME,14,GOLD);version.setGravity(Gravity.CENTER);ui.above(header,version,3);
         page.addView(header);
-        TextView dedication=ui.serif(a.getString(R.string.dedication),a.fontSize()+2,ui.ink);
-        dedication.setTextIsSelectable(true);ui.pad(dedication,0,16,0,14);page.addView(dedication);
+        TextView dedication=ui.serif(a.getString(R.string.dedication),a.fontSize(),ui.ink);
+        dedication.setTextIsSelectable(true);ui.pad(dedication,0,16,0,12);page.addView(dedication);
         TextView author=ui.text(a.getString(R.string.developer_credit),16,ui.muted);page.addView(author);
-        ui.above(page,ui.link(R.drawable.ic_book,a.getString(R.string.licenses),"",this::credits),12);
         return ui.scroll(page);
     }
     private void credits() {
@@ -117,14 +117,5 @@ final class InfoPages {
             new AlertDialog.Builder(a).setMessage(url).setPositiveButton(R.string.close,null).show();
         }
     }
-    static void pascha(MainActivity a,int year) {
-        int pascha=CalendarPreferences.style(a).pascha(year);int[] offsets={-7,0,39,49};
-        String[] options=new String[offsets.length];
-        for(int i=0;i<offsets.length;i++) {
-            ChurchDate d=new ChurchDate(pascha+offsets[i]);
-            options[i]=DayAppearance.title(d.movable())+"\n"+ChurchDate.full(d.civil);
-        }
-        new AlertDialog.Builder(a).setTitle(a.getString(R.string.paschal_table,year)).setItems(options,(dialog,i)->a.selectDay(pascha+offsets[i]))
-            .setNegativeButton(R.string.close,null).show();
-    }
+    static void pascha(MainActivity a,int year) { FeastCalculator.show(a,year); }
 }

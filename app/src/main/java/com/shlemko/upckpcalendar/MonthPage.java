@@ -82,7 +82,7 @@ final class MonthPage {
         ui.above(page,preview,10);
         page.addView(ui.link(R.drawable.ic_info,a.getString(R.string.legend),"",()->new AlertDialog.Builder(a)
             .setTitle(R.string.legend).setMessage(R.string.legend_text).setPositiveButton(R.string.close,null).show()));
-        page.addView(ui.link(R.drawable.ic_cross_book,a.getString(R.string.paschal_table,year),"",()->InfoPages.pascha(a,year)));
+        page.addView(ui.link(R.drawable.ic_calculator,a.getString(R.string.feast_calculator),"",()->InfoPages.pascha(a,year)));
         if(!feasts.isEmpty())ui.heading(page,a.getString(R.string.month_feasts));
         for(ChurchDate day:feasts) {
             String movable=day.movable(), fixed=day.record(a.data).feast;

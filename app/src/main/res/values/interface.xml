@@ -87,4 +87,5 @@
     <string-array name="calendar_styles"><item>Юліанський</item><item>Новоюліанський</item><item>Григоріанський</item></string-array>
     <string name="translation_notice">Переклад інтерфейсу; неперекладені імена святих та свята залишено українською.</string>
     <string name="switch_language">Переключити на англійську</string>
+    <string name="feast_calculator">Калькулятор церковних свят</string>
 </resources>

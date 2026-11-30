@@ -88,14 +88,15 @@
     <string name="civil_widget">Civil date · %s</string>
     <string name="calendar_style">Calendar style</string>
     <string name="translation_notice">The interface is translated; feast names and saints without a verified English translation remain in Ukrainian.</string>
-    <string name="app_name">Church Calendar</string>
+    <string name="app_name">Orthodox Church Calendar</string>
     <string name="widget_description">Date and commemoration</string>
     <string name="widget_compact_description">Date and feast</string>
     <string name="widget_large_description">Feasts and saints of the day</string>
-    <string name="dedication">The Julian church calendar is based on the calendar of the Ukrainian Orthodox Church of the Kyiv Patriarchate and is dedicated to the memory of His Holiness Patriarch Filaret.</string>
+    <string name="dedication">The Julian calendar is based on the official ecclesiastical calendar of the Ukrainian Orthodox Church of the Kyiv Patriarchate and is dedicated to the memory of His Holiness Patriarch Filaret, who remained faithful to the Julian calendar until the final days of his life.\n\nThe Revised Julian and Gregorian calendars are calculated automatically using the menologion of the UOC-KP, according to the selected calendar system and Paschalion.</string>
     <string name="developer_credit">Developer: Vasyl Shlemko</string>
     <string-array name="themes"><item>System</item><item>Light</item><item>Dark</item><item>AMOLED</item></string-array>
     <string-array name="font_sizes"><item>Small</item><item>Standard</item><item>Medium</item><item>Large</item><item>Extra large</item></string-array>
     <string-array name="calendar_styles"><item>Julian</item><item>Revised Julian</item><item>Gregorian</item></string-array>
     <string name="switch_language">Switch to Ukrainian</string>
+    <string name="feast_calculator">Feast date calculator</string>
 </resources>

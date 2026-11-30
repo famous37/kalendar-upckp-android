@@ -109,23 +109,22 @@ public final class MainActivity extends Activity {
         root.setBackgroundColor(ui.bg);
         root.setFocusableInTouchMode(true);
         bar = ui.row();
-        ui.pad(bar, 16, 1, 8, 1);
+        ui.pad(bar, 12, 0, 6, 0);
+        bar.setBackgroundColor(android.graphics.Color.TRANSPARENT);
         root.addView(bar, ui.box(MATCH, WRAP));
-        ui.rule(root);
         stage = new FrameLayout(this);
         root.addView(stage, new LinearLayout.LayoutParams(MATCH, 0, 1));
-        ui.rule(root);
         tabs = ui.row();
-        ui.pad(tabs, 6, 4, 6, 4);
-        tabs.setBackgroundColor(ui.bg);
+        ui.pad(tabs, 6, 1, 6, 1);
+        tabs.setBackgroundColor(android.graphics.Color.TRANSPARENT);
         root.addView(tabs, ui.box(MATCH, WRAP));
         if (Build.VERSION.SDK_INT >= 30) getWindow().setDecorFitsSystemWindows(false);
-        getWindow().setStatusBarColor(ui.bg);
-        getWindow().setNavigationBarColor(!ui.dark && Build.VERSION.SDK_INT < 26 ? WINE : ui.bg);
+        getWindow().setStatusBarColor(android.graphics.Color.TRANSPARENT);
+        getWindow().setNavigationBarColor(!ui.dark && Build.VERSION.SDK_INT < 26 ? WINE : android.graphics.Color.TRANSPARENT);
         int flags = ui.dark ? 0 : View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
         if (!ui.dark && Build.VERSION.SDK_INT >= 26) flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
         getWindow().getDecorView().setSystemUiVisibility(flags);
-        if (Build.VERSION.SDK_INT >= 29) getWindow().setNavigationBarContrastEnforced(false);
+        if (Build.VERSION.SDK_INT >= 29) { getWindow().setNavigationBarContrastEnforced(false); getWindow().setStatusBarContrastEnforced(false); }
         if (Build.VERSION.SDK_INT < 30) {
             getWindow().getDecorView().setSystemUiVisibility(flags | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
                     | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
@@ -166,7 +165,9 @@ public final class MainActivity extends Activity {
         name.setMaxLines(2);
         bar.addView(name, ui.flex());
         TextView languageButton=ui.button(ChurchDate.language.getLanguage().equals("en")?"UA":"EN",this::toggleLanguage);
-        languageButton.setTextSize(13);
+        languageButton.setTextSize(12);
+        languageButton.setBackground(ui.pressed(0,12,0));
+        ui.pad(languageButton,0,0,0,0);
         languageButton.setGravity(android.view.Gravity.CENTER);
         languageButton.setContentDescription(getString(R.string.switch_language));
         bar.addView(languageButton,ui.box(48,48));
@@ -188,16 +189,12 @@ public final class MainActivity extends Activity {
             boolean active = screen == target;
             LinearLayout item = ui.column();
             item.setGravity(Gravity.CENTER);
-            item.setMinimumHeight(ui.dp(52));
+            item.setMinimumHeight(ui.dp(48));
             item.setBackground(ui.pressed(0, 14, 0));
             ImageView glyph = ui.image(TAB_ICONS[i], active ? ui.accent : ui.muted);
-            ui.pad(glyph, 12, 2, 12, 2);
+            ui.pad(glyph, 12, 8, 12, 8);
             if (active) glyph.setBackground(ui.shape(ui.blush, 14, 0));
-            item.addView(glyph, ui.box(50,26));
-            TextView label = ui.text(getString(TAB_NAMES[i]), 12, active ? ui.accent : ui.muted);
-            label.setGravity(Gravity.CENTER);
-            if (active) label.setTypeface(MEDIUM);
-            item.addView(label);
+            item.addView(glyph, ui.box(50,42));
             item.setSelected(active);
             item.setFocusable(true);
             item.setContentDescription(getString(TAB_NAMES[i]));
