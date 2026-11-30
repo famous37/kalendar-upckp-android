@@ -24,7 +24,7 @@ final class CalendarIndex {
             boolean feast = !record.feast.isEmpty() || (!movable.isEmpty() && !movable.equals("Світлий тиждень"));
             entries.add(new Entry(date, lines, feast));
         }
-        if (!hasLeapMemorial) {
+        if (!hasLeapMemorial && !ChurchDate.language.getLanguage().equals("en")) {
             ChurchDate leap = new ChurchDate(ChurchDate.favoriteInYear("02-29", year));
             entries.add(new Entry(leap, leap.record(data).saints, false));
         }

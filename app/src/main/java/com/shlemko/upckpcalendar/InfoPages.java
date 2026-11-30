@@ -104,7 +104,7 @@ final class InfoPages {
         LinearLayout body=ui.page();ui.pad(body,18,8,18,14);
         body.addView(ui.text(a.getString(R.string.adaptations),14,ui.muted));
         for(Artwork.Work work:Artwork.catalogue(a))
-            body.addView(ui.link(0,work.title,work.credit,()->open(work.source)));
+            body.addView(ui.link(0,Artwork.title(work),Artwork.credit(work),()->open(work.source)));
         ui.rule(body);
         body.addView(ui.link(0,a.getString(R.string.font_credit),"SIL Open Font License 1.1",()->new AlertDialog.Builder(a)
             .setTitle(R.string.font_credit).setMessage(Artwork.assetText(a,"fonts/LICENSE.txt")).setPositiveButton(R.string.close,null).show()));

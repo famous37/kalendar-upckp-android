@@ -104,7 +104,7 @@ final class DayPage {
         FrameLayout.LayoutParams at=new FrameLayout.LayoutParams(ui.dp(32),ui.dp(32),Gravity.BOTTOM|Gravity.END);
         at.rightMargin=at.bottomMargin=ui.dp(8);frame.addView(expand,at);
         frame.setForeground(ui.pressed(0,12,0)); frame.setFocusable(true);
-        frame.setContentDescription(a.getString(R.string.open_icon,work.title));
+        frame.setContentDescription(a.getString(R.string.open_icon,Artwork.title(work)));
         frame.setOnClickListener(v -> IconViewer.open(a,work));
         Artwork.load(image,work,false);
     }

@@ -59,8 +59,18 @@ public final class CalendarData {
     public Day getOld(int month, int day) { return months[month - 1][day - 1]; }
 
     Day localized(ChurchDate date) {
-        if(!ChurchDate.language.getLanguage().equals("en")) return getOld(date.old[1],date.old[2]);
         String key=String.format(java.util.Locale.ROOT,"%02d-%02d",date.old[1],date.old[2]);
+        if(!ChurchDate.language.getLanguage().equals("en")) {
+            Day day=getOld(date.old[1],date.old[2]);
+            if(!day.feast.isEmpty()) return day;
+            String title="";
+            switch(key) {
+                case "06-24": title="Різдво святого Іоана Предтечі"; break;
+                case "08-29": title="Усікновення глави Іоана Предтечі"; break;
+                case "10-01": title="Покрова Пресвятої Богородиці"; break;
+            }
+            return title.isEmpty()?day:new Day(title,day.saints,day.note);
+        }
         JSONArray values=englishFixed.optJSONArray(key);
         ArrayList<String> names=new ArrayList<>();
         if(values!=null) for(int i=0;i<values.length();i++) names.add(values.optString(i));
