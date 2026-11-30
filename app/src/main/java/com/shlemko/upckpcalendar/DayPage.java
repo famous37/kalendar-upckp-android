@@ -57,6 +57,7 @@ final class DayPage {
         JSONArray saints=day.optJSONArray("saints");
         if (saints.length()>0) {
             ui.heading(page,a.getString(R.string.saints));
+            if(a.english())texts.text(page,"Fixed saints: Ukrainian source text (English edition incomplete).",true);
             for (int i=0;i<saints.length();i++) {
                 String name=saints.optJSONObject(i).optString("title");
                 TextView entry=ui.serif(name,a.fontSize(),ui.ink);

@@ -20,6 +20,18 @@ jobs:
         with: {gradle-version: '8.11.1'}
       - run: node tools/edition/test-calendar-styles.js
       - run: gradle --no-daemon :app:lintDebug :app:testDebugUnitTest :app:assembleRelease :app:bundleRelease
+      - name: Build independently installable preview
+        run: |
+          gradle --no-daemon -PcalendarPreview :app:assembleDebug
+          mkdir -p preview
+          cp app/build/outputs/apk/debug/app-debug.apk preview/Tserkovnyi-Kalendar-4.1.0-preview.apk
+          apksigner=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)
+          "$apksigner" verify --verbose --print-certs preview/*.apk
+          (cd preview && sha256sum *.apk > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installable-preview-4.1.0
+          path: preview/
       - uses: actions/upload-artifact@v4
         with:
           name: unsigned-build
@@ -52,6 +64,12 @@ jobs:
           profile: pixel_2
           disable-animations: true
           script: |
+            # Resolve and compile before running tests; retry only the build, not test failures.
+            for attempt in 1 2 3; do
+              if gradle --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest; then break; fi
+              if [ "$attempt" = 3 ]; then exit 1; fi
+              sleep $((attempt * 20))
+            done
             gradle --no-daemon :app:connectedDebugAndroidTest
             mkdir -p screenshots
             if [ "${{ matrix.api }}" = "37.0" ]; then bash .github/scripts/check-month-sizes.sh; fi

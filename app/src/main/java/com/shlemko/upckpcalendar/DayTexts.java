@@ -59,7 +59,7 @@ final class DayTexts {
         for(int i=0;i<hymns.length();i++){
             JSONObject set=hymns.optJSONObject(i),h=set.optJSONObject("hymn");
             page.addView(ui.link(R.drawable.ic_book,set.optString("event"),(a.english()?"Troparion and Kontakion":"Тропар і кондак"),()->dialog(set.optString("event"),
-                "Тропар · глас "+h.optInt("troparionTone")+"\n"+h.optString("troparion")+"\n\nКондак · глас "+h.optInt("kontakionTone")+"\n"+h.optString("kontakion"),(a.english()?"Editorial Ukrainian translation":"Редакційний український переклад"))));
+                (a.english()?"Troparion · tone ":"Тропар · глас ")+h.optInt("troparionTone")+"\n"+h.optString("troparion")+"\n\n"+(a.english()?"Kontakion · tone ":"Кондак · глас ")+h.optInt("kontakionTone")+"\n"+h.optString("kontakion"),(a.english()?"Editorial English translation of the Ukrainian text":"Редакційний український переклад"))));
         }
         JSONArray lives=d.optJSONArray("lives");
         if(lives.length()>0)ui.heading(page,(a.english()?"Lives of the Saints":"Житія святих"));

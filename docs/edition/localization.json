@@ -312,5 +312,50 @@
       "page": 67,
       "ref": "Євр. 9:1–7; Лк. 10:38–42; 11:27–28"
     }
+  },
+  "lives": {
+    "antony": {
+      "title": "Venerable Anthony of the Kyiv Caves",
+      "years": "11th century",
+      "body": "After returning from Mount Athos, Anthony settled in a cave near Kyiv. A brotherhood gathered around him, from which the Kyiv Caves Monastery developed."
+    },
+    "theodosius": {
+      "title": "Venerable Theodosius of the Kyiv Caves",
+      "years": "† 1074",
+      "body": "Coming to Kyiv from Kursk, Theodosius became one of Anthony’s first disciples. As abbot of the Caves Monastery, he introduced a cenobitic rule and cared for those in need."
+    },
+    "mohyla": {
+      "title": "Saint Peter Mohyla, Metropolitan of Kyiv",
+      "years": "1597–1647",
+      "body": "As archimandrite of the Kyiv Caves Lavra, Peter founded a school there. Its merger with the brotherhood school in 1632 established the Kyiv Collegium. As metropolitan, he fostered clerical education, printing and the restoration of Kyiv’s holy sites."
+    },
+    "olha": {
+      "title": "Equal-to-the-Apostles Princess Olha",
+      "years": "† 969",
+      "body": "After the death of Prince Ihor, Olha ruled in Kyiv. Baptised with the name Helen, she professed Christianity before the baptism of Rus’ under her grandson Volodymyr."
+    },
+    "volodymyr": {
+      "title": "Equal-to-the-Apostles Prince Volodymyr",
+      "years": "† 1015",
+      "body": "During Volodymyr’s reign, Christianity became the faith of the state of Rus’. The chronicle tradition associates him with the baptism of the people of Kyiv in 988. He founded the Church of the Tithes in Kyiv."
+    }
+  },
+  "hymns": {
+    "pascha": {
+      "troparion": "Christ is risen from the dead, trampling down death by death, and upon those in the tombs bestowing life.",
+      "kontakion": "Though You descended into the tomb, O Immortal One, You destroyed the power of Hades and rose as Victor, O Christ God. You said to the myrrh-bearing women, ‘Rejoice!’ You grant peace to Your apostles and resurrection to the fallen."
+    },
+    "pentecost": {
+      "troparion": "Blessed are You, O Christ our God, who made the fishermen wise by sending down the Holy Spirit upon them, and through them drew the whole world into Your net. O Lover of mankind, glory to You!",
+      "kontakion": "When the Most High came down and confused the tongues, He divided the nations. But when He distributed the tongues of fire, He called all to unity. Therefore with one voice we glorify the All-Holy Spirit."
+    },
+    "ascension": {
+      "troparion": "You ascended in glory, O Christ our God, gladdening Your disciples with the promise of the Holy Spirit. Through the blessing they were confirmed in faith that You are the Son of God, the Deliverer of the world.",
+      "kontakion": "Having fulfilled the plan of salvation for us and united earthly things with heavenly things, You ascended in glory, O Christ our God. Without departing, You remain with us and call to those who love You: ‘I am with you, and no one is against you.’"
+    },
+    "baptism": {
+      "troparion": "When You were baptised in the Jordan, O Lord, the worship of the Trinity was made manifest. The voice of the Father bore witness to You, calling You His beloved Son, and the Spirit in the form of a dove confirmed the truth of His word. O Christ God, who appeared and enlightened the world, glory to You!",
+      "kontakion": "You have appeared today to the universe, O Lord, and Your light has been marked upon us who knowingly sing Your praise: You have come and appeared, O unapproachable Light."
+    }
   }
 }

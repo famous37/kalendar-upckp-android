@@ -30,7 +30,13 @@ android {
         }
     }
     buildTypes {
-        debug { minifyEnabled false }
+        debug {
+            minifyEnabled false
+            if (project.hasProperty('calendarPreview')) {
+                applicationIdSuffix '.preview'
+                resValue 'string', 'preview_label', 'Church Calendar 4.1.0 Preview'
+            }
+        }
         release {
             minifyEnabled false
             if (System.getenv('ANDROID_KEYSTORE_PATH')) {
