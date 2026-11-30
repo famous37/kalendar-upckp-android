@@ -1,7 +1,7 @@
 name: Church Calendar Android
 on:
   push:
-    branches: [main, 'redesign/calendar-beta2']
+    branches: [main, 'redesign/calendar-beta2', 'calendar-4.1-feasts']
     paths: ['app/**', '.github/workflows/android.yml', '.github/scripts/check-month-sizes.sh', 'build.gradle', 'gradle.properties', 'settings.gradle']
   pull_request:
     branches: [main]
@@ -68,3 +68,34 @@ jobs:
             app/build/outputs/androidTest-results/connected/
             app/build/reports/androidTests/connected/
           if-no-files-found: warn
+
+  publish-beta7:
+    if: github.ref == 'refs/heads/calendar-4.1-feasts' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    needs: [build, emulator]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: calendar-beta7-release
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: installable-test-apk
+          path: release-apk
+      - name: Publish verified beta 7
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          grep -Fq "versionName '4.1.0-beta.7'" app/build.gradle || exit 0
+          tag=v4.1.0-beta.7
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo 'Release already exists; not replacing its assets.'
+            exit 0
+          fi
+          apk=$(find release-apk -type f -name '*.apk' -print -quit)
+          test -n "$apk"
+          cp "$apk" Tserkovnyi-Kalendar-4.1.0-beta.7.apk
+          gh release create "$tag" Tserkovnyi-Kalendar-4.1.0-beta.7.apk --target "$GITHUB_SHA" --prerelease --title 'Церковний календар · 4.1.0 Бета 7' --notes 'Оновлені векторні піктограми, адаптивні більші шрифти віджетів, компактний напівпрозорий фон, локальні ефекти натискання. Тестовий APK із debug-підписом; не є збіркою Google Play.'
