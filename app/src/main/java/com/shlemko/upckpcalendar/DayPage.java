@@ -37,7 +37,7 @@ final class DayPage {
             LinearLayout emblem=ui.row(); emblem.setGravity(Gravity.CENTER);
             ImageView mark=ui.image(R.drawable.ic_day_cross,ui.accent);
             mark.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-            emblem.addView(mark,ui.box(36,36)); ui.above(page,emblem,8);
+            emblem.addView(mark,ui.box(26,26)); ui.above(page,emblem,4);
         }
         if (!record.saints.isEmpty()) {
             ui.heading(page,a.getString(R.string.saints));
@@ -45,7 +45,7 @@ final class DayPage {
                 TextView entry=ui.serif(name,a.fontSize(),ui.ink);
                 entry.setTextIsSelectable(true);
                 entry.setLineSpacing(ui.dp(2),1.05f);
-                ui.pad(entry,0,9,0,10);
+                ui.pad(entry,0,7,0,8);
                 page.addView(entry); ui.rule(page);
             }
         }
@@ -70,7 +70,7 @@ final class DayPage {
             corner.rightMargin=ui.dp(6); frame.addView(engraving,corner);
         }
         LinearLayout content=ui.column();
-        ui.pad(content,16,4,9,14);
+        ui.pad(content,14,2,8,10);
         LinearLayout row=ui.row();
         TextView civil=ui.text(date.weekday()+" · "+ChurchDate.full(date.civil),14,smallInk);
         civil.setGravity(Gravity.CENTER_VERTICAL);
@@ -86,7 +86,7 @@ final class DayPage {
         boolean primaryOld=a.prefs.getBoolean("church_first",true);
         if (!primaryOld && !java.util.Arrays.equals(date.old,date.civil)) civil.setText(date.weekday()+" · "+ChurchDate.full(date.old));
         if (java.util.Arrays.equals(date.old,date.civil)) civil.setText(date.weekday());
-        TextView headline=ui.serif(ChurchDate.format(primaryOld?date.old:date.civil),36,dateInk);
+        TextView headline=ui.serif(ChurchDate.format(primaryOld?date.old:date.civil),32,dateInk);
         content.addView(headline);
         TextView caption=ui.text(primaryOld?CalendarPreferences.label(a)+" · "+date.old[0]:a.getString(R.string.civil_year,date.civil[0]),14,smallInk);
         ui.above(content,caption,3);
@@ -106,10 +106,11 @@ final class DayPage {
         frame.addView(image,new FrameLayout.LayoutParams(MATCH,MATCH));
         int width=Math.max(100,Math.min(300,a.getResources().getConfiguration().screenWidthDp-40));
         float ratio=(float)work.height/Math.max(1,work.width);
-        int height=Math.min(340,Math.max(120,Math.round(width*ratio)));
+        int cap=Math.min(300,Math.max(112,Math.round(a.getResources().getConfiguration().screenHeightDp*.36f)));
+        int height=Math.min(cap,Math.max(90,Math.round(width*ratio)));
         int imageWidth=Math.min(width,Math.max(1,Math.round(height/Math.max(.1f,ratio))));
         LinearLayout.LayoutParams artSize=ui.box(imageWidth,height); artSize.gravity=Gravity.CENTER_HORIZONTAL;
-        artSize.topMargin=ui.dp(10); artSize.bottomMargin=ui.dp(4);
+        artSize.topMargin=ui.dp(5); artSize.bottomMargin=ui.dp(3);
         page.addView(frame,artSize);
         ImageView expand=ui.image(R.drawable.ic_expand,Color.WHITE);
         expand.setBackground(ui.shape(0xa3271c19,18,0)); ui.pad(expand,6,6,6,6);

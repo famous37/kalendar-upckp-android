@@ -1,25 +1,25 @@
 <resources>
     <style name="AppThemeBase" parent="android:style/Theme.Material.Light.NoActionBar">
-        <item name="android:fontFamily">sans</item>
+        <item name="android:fontFamily">serif</item>
         <item name="android:colorAccent">#602B3A</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowActionModeOverlay">true</item>
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowBackground">#F7F3EB</item>
-        <item name="android:statusBarColor">#F7F3EB</item>
-        <item name="android:navigationBarColor">#F7F3EB</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
     <style name="AppTheme" parent="@style/AppThemeBase" />
     <style name="AppThemeDark" parent="android:style/Theme.Material.NoActionBar">
-        <item name="android:fontFamily">sans</item>
+        <item name="android:fontFamily">serif</item>
         <item name="android:colorAccent">#C9AD83</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowActionModeOverlay">true</item>
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowBackground">#161416</item>
-        <item name="android:statusBarColor">#161416</item>
-        <item name="android:navigationBarColor">#161416</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
-    <style name="AppThemeBlack" parent="@style/AppThemeDark"><item name="android:windowBackground">#000000</item><item name="android:statusBarColor">#000000</item><item name="android:navigationBarColor">#000000</item></style>
+    <style name="AppThemeBlack" parent="@style/AppThemeDark"><item name="android:windowBackground">#000000</item><item name="android:statusBarColor">@android:color/transparent</item><item name="android:navigationBarColor">@android:color/transparent</item></style>
     <style name="CalendarLaunch" parent="@style/AppTheme"><item name="android:windowBackground">@color/launch_paper</item></style>
 </resources>

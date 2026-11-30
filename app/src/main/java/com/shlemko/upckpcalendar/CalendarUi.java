@@ -24,13 +24,14 @@ final class CalendarUi {
     final int bg, surface, ink, muted, border, blush;
     int accent;
     private static Typeface book;
-    static final Typeface MEDIUM = Typeface.create("sans-serif-medium", Typeface.NORMAL);
+    static Typeface MEDIUM;
+    Typeface readingFont(){return book;}
 
     CalendarUi(Activity activity) {
         this.activity = activity;
         dark = UiTheme.isDark(activity);
         black = activity.getSharedPreferences("calendar_settings", 0).getInt("theme", 0) == 3;
-        if (book == null) book = Typeface.createFromAsset(activity.getAssets(), "fonts/NotoSerif-Regular.ttf");
+        if (book == null) { book = Typeface.createFromAsset(activity.getAssets(), "fonts/NotoSerif-Regular.ttf"); MEDIUM=Typeface.create(book,Typeface.BOLD); }
         bg = black ? Color.BLACK : Color.parseColor(ThemeTokens.background(dark));
         surface = black ? 0xff100e10 : Color.parseColor(ThemeTokens.surface(dark));
         ink = Color.parseColor(ThemeTokens.ink(dark));
@@ -63,7 +64,7 @@ final class CalendarUi {
         LinearLayout v = column();
         int width = activity.getResources().getConfiguration().screenWidthDp;
         int gutter = Math.max(width < 360 ? 14 : 20, (width - 640) / 2);
-        pad(v, gutter, 12, gutter, 24);
+        pad(v, gutter, 8, gutter, 12);
         return v;
     }
     ScrollView scroll(LinearLayout body) {
@@ -75,11 +76,12 @@ final class CalendarUi {
     }
     TextView text(CharSequence value, float size, int color) {
         TextView v = new TextView(activity);
+        v.setTypeface(book);
         v.setText(value);
         v.setTextSize(size);
         v.setTextColor(color);
         v.setIncludeFontPadding(false);
-        v.setLineSpacing(dp(2), 1f);
+        v.setLineSpacing(dp(1), 1.02f);
         return v;
     }
     TextView serif(String value, float size, int color) {
@@ -145,13 +147,13 @@ final class CalendarUi {
     }
     LinearLayout link(int symbol, String title, String detail, Runnable action) {
         LinearLayout row = row();
-        pad(row, 0, 11, 0, 11);
-        row.setMinimumHeight(dp(58));
+        pad(row, 0, 8, 0, 8);
+        row.setMinimumHeight(dp(52));
         if (symbol != 0) {
             row.addView(image(symbol, accent), box(24,24));
         }
         LinearLayout words = column();
-        pad(words, symbol == 0 ? 0 : 14, 0, 8, 0);
+        pad(words, symbol == 0 ? 0 : 10, 0, 8, 0);
         TextView label = text(title, 16, ink);
         label.setTypeface(MEDIUM);
         words.addView(label);

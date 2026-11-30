@@ -89,10 +89,10 @@ final class InfoPages {
     }
     View about() {
         LinearLayout page=ui.page();
-        LinearLayout header=ui.column();ui.pad(header,16,12,16,12);header.setGravity(Gravity.CENTER);
+        LinearLayout header=ui.column();ui.pad(header,12,12,12,12);header.setGravity(Gravity.CENTER);
         header.setBackground(ui.shape(ui.black?0xff22131a:WINE,14,0));
-        header.addView(ui.image(R.drawable.ic_cross_book,GOLD),ui.box(32,32));
-        TextView name=ui.serif(a.getString(R.string.app_name),23,PAPER);name.setGravity(Gravity.CENTER);ui.above(header,name,5);
+        header.addView(ui.image(R.drawable.launcher_selected,0),ui.box(68,68));
+        TextView name=ui.serif(a.getString(R.string.app_name),23,PAPER);name.setGravity(Gravity.CENTER);ui.above(header,name,7);
         TextView version=ui.text(BuildConfig.VERSION_NAME,14,GOLD);version.setGravity(Gravity.CENTER);ui.above(header,version,3);
         page.addView(header);
         TextView dedication=ui.serif(a.getString(R.string.dedication),a.fontSize(),ui.ink);

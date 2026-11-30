@@ -111,13 +111,19 @@ public final class MainActivity extends Activity {
         bar = ui.row();
         ui.pad(bar, 12, 0, 6, 0);
         bar.setBackgroundColor(android.graphics.Color.TRANSPARENT);
-        root.addView(bar, ui.box(MATCH, WRAP));
+        FrameLayout shell=new FrameLayout(this);
+        root.addView(shell,new LinearLayout.LayoutParams(MATCH,0,1));
         stage = new FrameLayout(this);
-        root.addView(stage, new LinearLayout.LayoutParams(MATCH, 0, 1));
+        shell.addView(stage,new FrameLayout.LayoutParams(MATCH,MATCH));
+        shell.addView(bar,new FrameLayout.LayoutParams(MATCH,WRAP,Gravity.TOP));
         tabs = ui.row();
         ui.pad(tabs, 6, 1, 6, 1);
         tabs.setBackgroundColor(android.graphics.Color.TRANSPARENT);
-        root.addView(tabs, ui.box(MATCH, WRAP));
+        shell.addView(tabs,new FrameLayout.LayoutParams(MATCH,WRAP,Gravity.BOTTOM));
+        bar.setBackgroundColor((ui.bg & 0x00ffffff)|0xe6000000);
+        tabs.setBackgroundColor((ui.bg & 0x00ffffff)|0xe6000000);
+        bar.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->applyPanelInsets());
+        tabs.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->applyPanelInsets());
         if (Build.VERSION.SDK_INT >= 30) getWindow().setDecorFitsSystemWindows(false);
         getWindow().setStatusBarColor(android.graphics.Color.TRANSPARENT);
         getWindow().setNavigationBarColor(!ui.dark && Build.VERSION.SDK_INT < 26 ? WINE : android.graphics.Color.TRANSPARENT);
@@ -131,7 +137,7 @@ public final class MainActivity extends Activity {
             root.setOnApplyWindowInsetsListener((v,ins) -> {
                 int bottom=ins.getSystemWindowInsetBottom();
                 v.setPadding(ins.getSystemWindowInsetLeft(),ins.getSystemWindowInsetTop(),ins.getSystemWindowInsetRight(),bottom);
-                tabs.setVisibility(bottom > ui.dp(100) ? View.GONE : View.VISIBLE); return ins;
+                tabs.setVisibility(bottom > ui.dp(100) ? View.GONE : View.VISIBLE); v.post(this::applyPanelInsets); return ins;
             });
         }
         setContentView(root);
@@ -140,10 +146,23 @@ public final class MainActivity extends Activity {
                 android.graphics.Insets bars = inset.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
                 int keyboard = inset.getInsets(WindowInsets.Type.ime()).bottom;
                 v.setPadding(bars.left, bars.top, bars.right, Math.max(bars.bottom, keyboard));
-                tabs.setVisibility(keyboard > bars.bottom ? View.GONE : View.VISIBLE);
+                tabs.setVisibility(keyboard > bars.bottom ? View.GONE : View.VISIBLE); v.post(this::applyPanelInsets);
                 return inset;
             });
             root.requestApplyInsets();
+        }
+    }
+    private void applyPanelInsets() {
+        if(pageView==null||stage==null||bar==null||tabs==null)return;
+        int top=Math.max(ui.dp(48),bar.getHeight());
+        int bottom=tabs.getVisibility()==View.VISIBLE?Math.max(ui.dp(48),tabs.getHeight()):0;
+        if(pageView instanceof android.widget.ScrollView){
+            stage.setPadding(0,0,0,0);
+            android.widget.ScrollView scroll=(android.widget.ScrollView)pageView;
+            if(scroll.getPaddingTop()!=top||scroll.getPaddingBottom()!=bottom)scroll.setPadding(0,top,0,bottom);
+            scroll.setClipToPadding(false);
+        }else{
+            if(stage.getPaddingTop()!=top||stage.getPaddingBottom()!=bottom)stage.setPadding(0,top,0,bottom);
         }
     }
     private void toolbar() {
@@ -152,17 +171,18 @@ public final class MainActivity extends Activity {
         if (nested) bar.addView(ui.icon(R.drawable.ic_left, ui.ink, getString(R.string.back), this::back), ui.box(48,48));
         else {
             ImageView mark = ui.image(R.drawable.ic_cross_book, ui.accent);
-            ui.pad(mark, 0, 1, 0, 1);
-            bar.addView(mark, ui.box(26,30));
+            ui.pad(mark, 0, 0, 0, 0);
+            bar.addView(mark, ui.box(26,26));
             if (prefs.getBoolean("decor",true)) {
                 View divider = new View(this); divider.setBackgroundColor(ui.border);
                 LinearLayout.LayoutParams lp=ui.box(1,25);lp.leftMargin=ui.dp(10);bar.addView(divider,lp);
             }
         }
         String title = screen == Screen.ABOUT ? getString(R.string.about) : screen == Screen.SETTINGS ? getString(R.string.settings) : getString(R.string.app_name);
-        TextView name = ui.serif(title, 21, ui.ink);
-        ui.pad(name, nested ? 2 : 11, 5, 0, 5);
+        TextView name = ui.serif(title, getResources().getConfiguration().screenWidthDp<380?18:19, ui.ink);
+        ui.pad(name, nested ? 2 : 8, 5, 0, 5);
         name.setMaxLines(2);
+        name.setEllipsize(android.text.TextUtils.TruncateAt.END);
         bar.addView(name, ui.flex());
         TextView languageButton=ui.button(ChurchDate.language.getLanguage().equals("en")?"UA":"EN",this::toggleLanguage);
         languageButton.setTextSize(12);
@@ -170,7 +190,7 @@ public final class MainActivity extends Activity {
         ui.pad(languageButton,0,0,0,0);
         languageButton.setGravity(android.view.Gravity.CENTER);
         languageButton.setContentDescription(getString(R.string.switch_language));
-        bar.addView(languageButton,ui.box(48,48));
+        bar.addView(languageButton,ui.box(44,48));
         if (!nested) bar.addView(ui.icon(R.drawable.ic_settings, ui.ink, getString(R.string.settings), () -> {
             settingsOrigin = screen;
             navigate(Screen.SETTINGS);
@@ -192,9 +212,9 @@ public final class MainActivity extends Activity {
             item.setMinimumHeight(ui.dp(48));
             item.setBackground(ui.pressed(0, 14, 0));
             ImageView glyph = ui.image(TAB_ICONS[i], active ? ui.accent : ui.muted);
-            ui.pad(glyph, 12, 8, 12, 8);
+            ui.pad(glyph, 12, 6, 12, 6);
             if (active) glyph.setBackground(ui.shape(ui.blush, 14, 0));
-            item.addView(glyph, ui.box(50,42));
+            item.addView(glyph, ui.box(48,38));
             item.setSelected(active);
             item.setFocusable(true);
             item.setContentDescription(getString(TAB_NAMES[i]));
@@ -232,6 +252,7 @@ public final class MainActivity extends Activity {
             default: pageView = new DayPage(this).build();
         }
         stage.addView(pageView, new FrameLayout.LayoutParams(MATCH, MATCH));
+        applyPanelInsets();
         int offset = screen==Screen.DAY ? dayScroll : screen==Screen.MONTH ? monthScroll : screen==Screen.SETTINGS ? settingsScroll : 0;
         if (offset > 0) {
             View dayPage = pageView;

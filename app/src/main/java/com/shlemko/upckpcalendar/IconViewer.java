@@ -24,7 +24,7 @@ final class IconViewer {
         art.setContentDescription(Artwork.title(work));
         root.addView(art,new LinearLayout.LayoutParams(MATCH,0,1));
         LinearLayout bottom = ui.row();
-        ui.pad(bottom,12,3,8,7);
+        ui.pad(bottom,12,0,8,0);
         bottom.addView(ui.text(Artwork.credit(work),13,PAPER),ui.flex());
         bottom.addView(ui.icon(R.drawable.ic_minus,GOLD,a.getString(R.string.zoom_out),() -> art.zoom(.67f)),ui.box(48,48));
         bottom.addView(ui.icon(R.drawable.ic_plus,GOLD,a.getString(R.string.zoom_in),() -> art.zoom(1.5f)),ui.box(48,48));
@@ -38,7 +38,8 @@ final class IconViewer {
                 v.setPadding(bars.left,bars.top,bars.right,bars.bottom); return insets;
             });
         }
-        window.setStatusBarColor(0xff100e10); window.setNavigationBarColor(0xff100e10);
+        window.setStatusBarColor(android.graphics.Color.TRANSPARENT); window.setNavigationBarColor(android.graphics.Color.TRANSPARENT);
+        if(Build.VERSION.SDK_INT>=29){window.setNavigationBarContrastEnforced(false);window.setStatusBarContrastEnforced(false);}
         dialog.show();
         window.setLayout(MATCH,MATCH);
         Artwork.load(art,work,true);
