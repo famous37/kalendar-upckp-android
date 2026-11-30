@@ -156,7 +156,7 @@ public final class MainActivity extends Activity {
         if(pageView==null||stage==null||bar==null||tabs==null)return;
         int top=Math.max(ui.dp(48),bar.getHeight());
         int bottom=tabs.getVisibility()==View.VISIBLE?Math.max(ui.dp(48),tabs.getHeight()):0;
-        if(pageView instanceof android.widget.ScrollView){
+        if(screen==Screen.DAY && pageView instanceof android.widget.ScrollView){
             stage.setPadding(0,0,0,0);
             android.widget.ScrollView scroll=(android.widget.ScrollView)pageView;
             if(scroll.getPaddingTop()!=top||scroll.getPaddingBottom()!=bottom)scroll.setPadding(0,top,0,bottom);
