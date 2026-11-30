@@ -47,7 +47,12 @@ public final class UpdateWorker extends Worker {
         SharedPreferences prefs=state(c);
         long now=System.currentTimeMillis();
         if(automatic&&!enabled(c))return latest(c);
-        if(!force&&now-prefs.getLong("last_success",0)<DAY)return latest(c);
+        if(!force&&now-prefs.getLong("last_success",0)<DAY){
+            String cached=latest(c);
+            if(automatic&&enabled(c)&&!cached.isEmpty()&&!cached.equals(prefs.getString("notified",""))&&notifyUpdate(c,cached,releaseUrl(c)))
+                prefs.edit().putString("notified",cached).apply();
+            return cached;
+        }
         prefs.edit().putLong("last_attempt",now).apply();
         HttpURLConnection connection=(HttpURLConnection)new URL(API).openConnection();
         connection.setConnectTimeout(12000);connection.setReadTimeout(15000);

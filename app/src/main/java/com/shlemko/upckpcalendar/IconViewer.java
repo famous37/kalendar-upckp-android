@@ -31,17 +31,13 @@ final class IconViewer {
         root.addView(bottom);
         dialog.setContentView(root);
         Window window = dialog.getWindow();
-        if (Build.VERSION.SDK_INT >= 30) {
-            window.setDecorFitsSystemWindows(false);
-            root.setOnApplyWindowInsetsListener((v,insets) -> {
-                android.graphics.Insets bars = insets.getInsets(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout());
-                v.setPadding(bars.left,bars.top,bars.right,bars.bottom); return insets;
-            });
-        }
-        window.setStatusBarColor(android.graphics.Color.TRANSPARENT); window.setNavigationBarColor(android.graphics.Color.TRANSPARENT);
-        if(Build.VERSION.SDK_INT>=29){window.setNavigationBarContrastEnforced(false);window.setStatusBarContrastEnforced(false);}
+        SystemBars.configure(window,true);
+        SystemBars.listen(root,(left,topInset,right,bottomInset,keyboard)->
+            root.setPadding(left,topInset,right,Math.max(bottomInset,keyboard)));
         dialog.show();
         window.setLayout(MATCH,MATCH);
+        SystemBars.configure(window,true);
+        root.requestApplyInsets();
         Artwork.load(art,work,true);
     }
     private static final class ZoomArt extends ImageView {

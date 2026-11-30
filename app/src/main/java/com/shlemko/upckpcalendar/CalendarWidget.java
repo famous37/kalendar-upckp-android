@@ -92,7 +92,8 @@ public class CalendarWidget extends AppWidgetProvider {
             int textWidth=Math.max(45,Math.round((width-iconSize-padding*2-5)*density));
             int font=large?14:compact?11:12;
             android.text.TextPaint paint=new android.text.TextPaint(android.graphics.Paint.ANTI_ALIAS_FLAG);
-            paint.setTypeface(android.graphics.Typeface.create("serif",android.graphics.Typeface.NORMAL));paint.setTextSize(font*scaled);
+            paint.setTypeface(android.os.Build.VERSION.SDK_INT>=26?context.getResources().getFont(R.font.calendar_serif):android.graphics.Typeface.create("serif",android.graphics.Typeface.NORMAL));
+            paint.setTextSize(android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_SP,font,context.getResources().getDisplayMetrics()));
             int room=Math.max(1,Math.min(large?7:compact?2:3,(int)((height-padding*2-(compact?30:46))*density/Math.max(1,paint.getFontSpacing()))));
             String separator=large?"\n":" · ";
             List<String> chosen=new ArrayList<>();

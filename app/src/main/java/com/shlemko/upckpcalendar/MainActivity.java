@@ -52,6 +52,8 @@ public final class MainActivity extends Activity {
     private int observedToday, lastMonthDay;
     private LinearLayout root, bar, tabs;
     private FrameLayout stage;
+    private int safeTop,safeBottom;
+    private boolean keyboardVisible;
     private View pageView;
     private BrowsePage browse;
     private SourceYear2018 readings;
@@ -106,63 +108,51 @@ public final class MainActivity extends Activity {
 
     }
     private void buildShell() {
-        root = ui.column();
+        root=ui.column();
+        root.setTag("calendar_root");
         root.setBackgroundColor(ui.bg);
         root.setFocusableInTouchMode(true);
-        bar = ui.row();
-        ui.pad(bar, 12, 0, 6, 0);
-        bar.setBackgroundColor(android.graphics.Color.TRANSPARENT);
         FrameLayout shell=new FrameLayout(this);
         root.addView(shell,new LinearLayout.LayoutParams(MATCH,0,1));
-        stage = new FrameLayout(this);
+        stage=new FrameLayout(this);
+        stage.setTag("calendar_stage");
         shell.addView(stage,new FrameLayout.LayoutParams(MATCH,MATCH));
+        bar=ui.row();bar.setTag("calendar_top");
+        ui.pad(bar,12,0,6,0);
         shell.addView(bar,new FrameLayout.LayoutParams(MATCH,WRAP,Gravity.TOP));
-        tabs = ui.row();
-        ui.pad(tabs, 6, 1, 6, 1);
-        tabs.setBackgroundColor(android.graphics.Color.TRANSPARENT);
+        tabs=ui.row();tabs.setTag("calendar_bottom");
+        ui.pad(tabs,6,1,6,1);
         shell.addView(tabs,new FrameLayout.LayoutParams(MATCH,WRAP,Gravity.BOTTOM));
-        bar.setBackgroundColor((ui.bg & 0x00ffffff)|0xe6000000);
-        tabs.setBackgroundColor((ui.bg & 0x00ffffff)|0xe6000000);
+        bar.setBackground(SystemBars.scrim(ui.bg,true));
+        tabs.setBackground(SystemBars.scrim(ui.bg,false));
         bar.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->applyPanelInsets());
         tabs.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->applyPanelInsets());
-        if (Build.VERSION.SDK_INT >= 30) getWindow().setDecorFitsSystemWindows(false);
-        getWindow().setStatusBarColor(android.graphics.Color.TRANSPARENT);
-        getWindow().setNavigationBarColor(!ui.dark && Build.VERSION.SDK_INT < 26 ? WINE : android.graphics.Color.TRANSPARENT);
-        int flags = ui.dark ? 0 : View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
-        if (!ui.dark && Build.VERSION.SDK_INT >= 26) flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
-        getWindow().getDecorView().setSystemUiVisibility(flags);
-        if (Build.VERSION.SDK_INT >= 29) { getWindow().setNavigationBarContrastEnforced(false); getWindow().setStatusBarContrastEnforced(false); }
-        if (Build.VERSION.SDK_INT < 30) {
-            getWindow().getDecorView().setSystemUiVisibility(flags | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
-            root.setOnApplyWindowInsetsListener((v,ins) -> {
-                int bottom=ins.getSystemWindowInsetBottom();
-                v.setPadding(ins.getSystemWindowInsetLeft(),ins.getSystemWindowInsetTop(),ins.getSystemWindowInsetRight(),bottom);
-                tabs.setVisibility(bottom > ui.dp(100) ? View.GONE : View.VISIBLE); v.post(this::applyPanelInsets); return ins;
-            });
-        }
+        SystemBars.configure(getWindow(),ui.dark);
+        SystemBars.listen(root,(left,top,right,bottom,ime)->{
+            safeTop=top;safeBottom=bottom;keyboardVisible=ime>bottom;
+            // Keep the entire stage behind the transparent status/navigation bars.
+            // Only the side cutouts and the keyboard shrink the root.
+            root.setPadding(left,0,right,keyboardVisible?ime:0);
+            bar.setPadding(ui.dp(12),safeTop,ui.dp(6),0);
+            tabs.setPadding(ui.dp(6),ui.dp(1),ui.dp(6),safeBottom+ui.dp(1));
+            tabs.setVisibility(keyboardVisible?View.GONE:View.VISIBLE);
+            applyPanelInsets();
+            root.post(this::applyPanelInsets);
+        });
         setContentView(root);
-        if (Build.VERSION.SDK_INT >= 30) {
-            root.setOnApplyWindowInsetsListener((v, inset) -> {
-                android.graphics.Insets bars = inset.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
-                int keyboard = inset.getInsets(WindowInsets.Type.ime()).bottom;
-                v.setPadding(bars.left, bars.top, bars.right, Math.max(bars.bottom, keyboard));
-                tabs.setVisibility(keyboard > bars.bottom ? View.GONE : View.VISIBLE); v.post(this::applyPanelInsets);
-                return inset;
-            });
-            root.requestApplyInsets();
-        }
+        root.requestApplyInsets();
     }
     private void applyPanelInsets() {
         if(pageView==null||stage==null||bar==null||tabs==null)return;
-        int top=Math.max(ui.dp(48),bar.getHeight());
-        int bottom=tabs.getVisibility()==View.VISIBLE?Math.max(ui.dp(48),tabs.getHeight()):0;
-        if(screen==Screen.DAY && pageView instanceof android.widget.ScrollView){
-            stage.setPadding(0,0,0,0);
-            android.widget.ScrollView scroll=(android.widget.ScrollView)pageView;
+        int top=Math.max(safeTop+ui.dp(48),bar.getHeight());
+        int bottom=keyboardVisible?0:Math.max(safeBottom+ui.dp(48),tabs.getHeight());
+        if(screen==Screen.DAY && pageView instanceof ScrollView){
+            if(stage.getPaddingTop()!=0||stage.getPaddingBottom()!=0)stage.setPadding(0,0,0,0);
+            ScrollView scroll=(ScrollView)pageView;
             if(scroll.getPaddingTop()!=top||scroll.getPaddingBottom()!=bottom)scroll.setPadding(0,top,0,bottom);
             scroll.setClipToPadding(false);
         }else{
+            // Settings, month and lists retain an unobscured interactive viewport.
             if(stage.getPaddingTop()!=top||stage.getPaddingBottom()!=bottom)stage.setPadding(0,top,0,bottom);
         }
     }
@@ -191,7 +181,7 @@ public final class MainActivity extends Activity {
         ui.pad(languageButton,0,0,0,0);
         languageButton.setGravity(android.view.Gravity.CENTER);
         languageButton.setContentDescription(getString(R.string.switch_language));
-        bar.addView(languageButton,ui.box(44,48));
+        bar.addView(languageButton,ui.box(48,48));
         if (!nested) bar.addView(ui.icon(R.drawable.ic_settings, ui.ink, getString(R.string.settings), () -> {
             settingsOrigin = screen;
             navigate(Screen.SETTINGS);
@@ -483,6 +473,7 @@ public final class MainActivity extends Activity {
     }
     @Override protected void onStart() {
         super.onStart();
+        if(root!=null){SystemBars.configure(getWindow(),ui.dark);root.requestApplyInsets();}
         if (date == null) return;
         IntentFilter f = new IntentFilter(Intent.ACTION_DATE_CHANGED);
         f.addAction(Intent.ACTION_TIMEZONE_CHANGED);
