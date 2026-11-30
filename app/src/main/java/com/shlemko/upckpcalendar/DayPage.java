@@ -36,24 +36,6 @@ final class DayPage {
             if (!movable.isEmpty()) feast(page,movable);
             if (!record.feast.isEmpty() && !record.feast.equals(movable)) feast(page,record.feast);
         }
-        if (!record.note.isEmpty()) {
-            TextView note=ui.text(record.note,a.fontSize()-2,ui.muted);
-            note.setGravity(Gravity.CENTER); ui.above(page,note,6);
-        }
-        String fasting=date.fasting();
-        if (!LiturgicalCalendar.NO_FAST_MARK.equals(fasting)) {
-            LinearLayout wrap=ui.row();
-            wrap.setGravity(Gravity.CENTER);
-            LinearLayout pill=ui.row();
-            ui.pad(pill,12,6,12,6);
-            pill.setBackground(ui.shape(ui.blush,18,0));
-            pill.addView(ui.image(R.drawable.ic_leaf,ui.accent),ui.box(20,20));
-            TextView label=ui.text(fasting,14,ui.ink);
-            ui.pad(label,7,0,0,0);
-            pill.addView(label);
-            wrap.addView(pill,ui.box(WRAP,WRAP));
-            ui.above(page,wrap,9);
-        }
         if (!record.saints.isEmpty()) {
             ui.heading(page,a.getString(R.string.saints));
             for (String name: record.saints) {
@@ -64,7 +46,6 @@ final class DayPage {
                 page.addView(entry); ui.rule(page);
             }
         }
-        if (date.civil[0]==2018) readings(page);
         page.addView(ui.link(R.drawable.ic_share,a.getString(R.string.share_day),"",a::share));
         return ui.scroll(page);
     }
@@ -97,10 +78,10 @@ final class DayPage {
         mark(bookmark,saved); bookmark.setOnClickListener(v -> mark(bookmark,a.toggleFavorite()));
         row.addView(bookmark,ui.box(48,48)); content.addView(row);
         boolean primaryOld=a.prefs.getBoolean("church_first",true);
-        if (!primaryOld) civil.setText(a.getString(R.string.civil_secondary,date.weekday(),ChurchDate.full(date.old)));
+        if (!primaryOld) civil.setText(date.weekday()+" · "+ChurchDate.full(date.old));
         TextView headline=ui.serif(ChurchDate.format(primaryOld?date.old:date.civil),36,dateInk);
         content.addView(headline);
-        TextView caption=ui.text(a.getString(primaryOld?R.string.church_year:R.string.civil_year,(primaryOld?date.old:date.civil)[0]),14,smallInk);
+        TextView caption=ui.text(primaryOld?CalendarPreferences.label(a)+" · "+date.old[0]:a.getString(R.string.civil_year,date.civil[0]),14,smallInk);
         ui.above(content,caption,3);
         frame.addView(content,new FrameLayout.LayoutParams(MATCH,WRAP)); return frame;
     }
@@ -142,19 +123,5 @@ final class DayPage {
         TextView title=ui.serif(DayAppearance.title(name),a.fontSize()+6,ui.ink);
         title.setGravity(Gravity.CENTER); title.setTextIsSelectable(true);
         ui.above(page,title,3);
-    }
-    private void readings(LinearLayout page) {
-        try {
-            JSONObject entry=a.readings();
-            if (entry==null) return;
-            String lines=entry.optString("scripture_lines_2018").replace("\\n","\n").trim();
-            if (lines.isEmpty()) return;
-            ui.heading(page,a.getString(R.string.readings));
-            TextView text=ui.serif(lines,a.fontSize(),ui.ink);text.setTextIsSelectable(true);
-            ui.above(page,text,8);
-            JSONArray pages=entry.getJSONArray("source_pages");
-            int first=pages.getInt(0),last=pages.getInt(1);
-            ui.above(page,ui.text(a.getString(R.string.reading_source,first+(first==last?"":"–"+last)),13,ui.muted),5);
-        } catch (Exception e) {ui.above(page,ui.text(a.getString(R.string.reading_failed),14,ui.muted),8);}
     }
 }

@@ -26,7 +26,7 @@ final class MonthPage {
         int gutter=Math.min(ui.dp(20),Math.max(ui.dp(4),(ui.dp(width)-ui.dp(336))/2));
         if(width<384) page.setPadding(gutter,ui.dp(8),gutter,ui.dp(22));
         LinearLayout title=ui.row();
-        TextView heading=ui.serif(ChurchDate.MONTH_NAMES[month-1]+" "+year,26,ui.ink);
+        TextView heading=ui.serif(monthNames()[month-1]+" "+year,26,ui.ink);
         heading.setGravity(Gravity.CENTER_VERTICAL); heading.setMinimumHeight(ui.dp(48));
         heading.setContentDescription(a.getString(R.string.month_year)+", "+heading.getText());
         heading.setFocusable(true); heading.setOnClickListener(v->picker());
@@ -38,7 +38,7 @@ final class MonthPage {
         grid.setId(R.id.month_grid);
         LinearLayout weekhead=ui.row();
         for(int i=0;i<7;i++) {
-            TextView header=ui.text(WEEK[i],13,i==6?ui.accent:ui.muted);
+            TextView header=ui.text((ChurchDate.language.getLanguage().equals("en")?new String[]{"Mon","Tue","Wed","Thu","Fri","Sat","Sun"}[i]:WEEK[i]),13,i==6?ui.accent:ui.muted);
             header.setGravity(Gravity.CENTER);ui.pad(header,0,8,0,8);weekhead.addView(header,cellParams(WRAP));
         }
         grid.addView(weekhead);ui.rule(grid);
@@ -76,8 +76,6 @@ final class MonthPage {
         String name=selected.movable();
         if (name.isEmpty()) name=selected.record(a.data).headline();
         ui.above(preview,ui.serif(DayAppearance.title(name),a.fontSize()+1,ui.ink),4);
-        String fasting=selected.fasting();
-        if(!LiturgicalCalendar.NO_FAST_MARK.equals(fasting)) ui.above(preview,ui.text(fasting,13,ui.muted),3);
         TextView open=ui.button(a.getString(R.string.open_day),()->a.selectDay(selected.jdn));
         open.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);ui.pad(open,0,2,0,2);
         open.setBackground(ui.pressed(0,6,0));preview.addView(open);
@@ -105,13 +103,10 @@ final class MonthPage {
         int ink=selected?PAPER:great||Math.floorMod(d.jdn,7)==6?ui.accent:ui.ink;
         v.setBackground(ui.pressed(selected?WINE:0,10,current?(selected?GOLD:ui.accent):0));
         v.addView(ui.serif(String.valueOf(d.civil[2]),19,ink),ui.box(WRAP,WRAP));
-        v.addView(ui.text(String.valueOf(d.old[2]),12,selected?PAPER:ui.muted),ui.box(WRAP,WRAP));
-        String status=d.fasting();
-        boolean free=LiturgicalCalendar.isFastFree(d.civil[0],d.civil[1],d.civil[2]);
-        boolean fast=!free&&!LiturgicalCalendar.NO_FAST_MARK.equals(status);
-        v.addView(new Marks(a,ui,great,fast,free,selected),ui.box(26,6));
-        v.setContentDescription(d.weekday()+", "+ChurchDate.full(d.civil)+", "+a.getString(R.string.church_year,d.old[0])+", "+ChurchDate.format(d.old)
-            +(current?", "+a.getString(R.string.today):"")+(great?", "+a.getString(R.string.great_feast):"")+(free||fast?", "+status:""));
+        if(d.old[2]!=d.civil[2] || d.old[1]!=d.civil[1]) v.addView(ui.text(String.valueOf(d.old[2]),12,selected?PAPER:ui.muted),ui.box(WRAP,WRAP));
+        v.addView(new Marks(a,ui,great,false,false,selected),ui.box(26,6));
+        v.setContentDescription(d.weekday()+", "+ChurchDate.full(d.civil)+", "+CalendarPreferences.label(a)+", "+ChurchDate.format(d.old)
+            +(current?", "+a.getString(R.string.today):"")+(great?", "+a.getString(R.string.great_feast):""));
         v.setFocusable(true);v.setSelected(selected);v.setOnClickListener(view->a.previewMonthDay(d.jdn));
         return v;
     }
@@ -137,10 +132,11 @@ final class MonthPage {
             c.restore();
         }
     }
+    private String[] monthNames() { return ChurchDate.language.getLanguage().equals("en") ? java.util.Arrays.copyOf(new java.text.DateFormatSymbols(java.util.Locale.ENGLISH).getMonths(),12) : ChurchDate.MONTH_NAMES; }
     private void picker() {
         LinearLayout row=ui.row();row.setGravity(Gravity.CENTER);
         NumberPicker months=new NumberPicker(a),years=new NumberPicker(a);
-        months.setMinValue(1);months.setMaxValue(12);months.setDisplayedValues(ChurchDate.MONTH_NAMES);months.setValue(month);
+        months.setMinValue(1);months.setMaxValue(12);months.setDisplayedValues(monthNames());months.setValue(month);
         years.setMinValue(Math.min(1583,year));years.setMaxValue(Math.max(9999,year));years.setValue(year);years.setWrapSelectorWheel(false);
         months.setContentDescription(a.getString(R.string.select_month));years.setContentDescription(a.getString(R.string.select_year));
         row.addView(months);row.addView(years);

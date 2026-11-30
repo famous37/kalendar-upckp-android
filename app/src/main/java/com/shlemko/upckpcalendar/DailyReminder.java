@@ -37,6 +37,9 @@ public final class DailyReminder extends BroadcastReceiver {
         manager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP,next.getTimeInMillis(),intent);
     }
     @Override public void onReceive(Context c,Intent intent) {
+        c=CalendarPreferences.localized(c);
+        ChurchDate.style=CalendarPreferences.style(c);
+        ChurchDate.language=CalendarPreferences.language(c);
         if(FIRE.equals(intent.getAction()) && c.getSharedPreferences("calendar_settings",0).getBoolean("daily_reminder",false) && allowed(c)) {
             ChurchDate d=new ChurchDate(ChurchDate.today());
             try {
@@ -50,7 +53,7 @@ public final class DailyReminder extends BroadcastReceiver {
                 } else notification=new Notification.Builder(c);
                 Intent open=new Intent(c,MainActivity.class).putExtra("open_today",true).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP|Intent.FLAG_ACTIVITY_SINGLE_TOP);
                 notification.setSmallIcon(R.drawable.ic_notification).setColor(CalendarUi.WINE)
-                    .setContentTitle(d.weekday()+" · "+ChurchDate.format(d.old)+" "+c.getString(R.string.old_short))
+                    .setContentTitle(d.weekday()+" · "+ChurchDate.format(d.old)+" "+CalendarPreferences.label(c))
                     .setContentText(label).setStyle(new Notification.BigTextStyle().bigText(label))
                     .setContentIntent(PendingIntent.getActivity(c,673,open,PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT))
                     .setAutoCancel(true).setCategory(Notification.CATEGORY_REMINDER);

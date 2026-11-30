@@ -12,8 +12,11 @@ public final class LiturgicalCalendar {
 
     /** A name for major movable days. Empty string for ordinary days. */
     public static String movableFeast(int year, int month, int day) {
+        return movableFeast(year,month,day,CalendarStyle.JULIAN);
+    }
+    static String movableFeast(int year,int month,int day,CalendarStyle style) {
         int jdn = CalendarMath.gregorianToJdn(year, month, day);
-        int p = paschaForJdn(jdn);
+        int p = paschaForJdn(jdn,style);
         int delta = jdn - p;
         switch (delta) {
             case -70: return "Неділя про митаря і фарисея";
@@ -37,14 +40,14 @@ public final class LiturgicalCalendar {
         }
     }
 
-    private static int paschaForJdn(int jdn) {
+    private static int paschaForJdn(int jdn,CalendarStyle style) {
         int[] civil = CalendarMath.fromJulianDayGregorian(jdn);
         int year = civil[0];
-        int current = CalendarMath.orthodoxPaschaJdn(year);
+        int current = style.pascha(year);
         // Computed day may be in January/February: pick nearest applicable
         // Easter-year context for movable observances near year boundaries.
-        if (jdn < current - 70) return CalendarMath.orthodoxPaschaJdn(year - 1);
-        if (jdn > current + 300) return CalendarMath.orthodoxPaschaJdn(year + 1);
+        if (jdn < current - 70) return style.pascha(year - 1);
+        if (jdn > current + 300) return style.pascha(year + 1);
         return current;
     }
 

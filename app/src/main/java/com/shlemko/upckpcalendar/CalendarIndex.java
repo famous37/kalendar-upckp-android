@@ -20,7 +20,6 @@ final class CalendarIndex {
             String movable = date.movable();
             if (!movable.isEmpty()) lines.add(movable);
             if (!record.feast.isEmpty()) lines.add(record.feast);
-            if (!record.note.isEmpty()) lines.add(record.note);
             lines.addAll(record.saints);
             boolean feast = !record.feast.isEmpty() || (!movable.isEmpty() && !movable.equals("Світлий тиждень"));
             entries.add(new Entry(date, lines, feast));

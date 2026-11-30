@@ -27,6 +27,9 @@ public class CalendarWidget extends AppWidgetProvider {
     @Override public void onUpdate(Context context,AppWidgetManager manager,int[] ids){
         for(int id:ids)render(context,manager,id,layoutResource());
     }
+    @Override public void onAppWidgetOptionsChanged(Context context,AppWidgetManager manager,int id,android.os.Bundle options) {
+        render(context,manager,id,layoutResource());
+    }
     public static void refreshAll(Context context){
         AppWidgetManager manager=AppWidgetManager.getInstance(context);
         updateProvider(context,manager,CalendarWidget.class,R.layout.widget_calendar);
@@ -37,9 +40,13 @@ public class CalendarWidget extends AppWidgetProvider {
         for(int id:manager.getAppWidgetIds(new ComponentName(context,type)))render(context,manager,id,layout);
     }
     private static void render(Context context,AppWidgetManager manager,int id,int layout){
+        context=CalendarPreferences.localized(context);
+        ChurchDate.style=CalendarPreferences.style(context);
+        ChurchDate.language=CalendarPreferences.language(context);
         Calendar now=new java.util.GregorianCalendar();
         int y=now.get(Calendar.YEAR),m=now.get(Calendar.MONTH)+1,d=now.get(Calendar.DAY_OF_MONTH);
-        int[] old=CalendarMath.gregorianToJulian(y,m,d);
+        ChurchDate day=new ChurchDate(ChurchDate.today());
+        int[] old=day.old;
         RemoteViews views=new RemoteViews(context.getPackageName(),layout);
         boolean dark=UiTheme.isDark(context);
         views.setInt(R.id.widget_root,"setBackgroundResource",
@@ -48,25 +55,23 @@ public class CalendarWidget extends AppWidgetProvider {
         if(context.getSharedPreferences("calendar_settings",0).getBoolean("seasonal",false))
             accent=DayAppearance.accent(new ChurchDate(ChurchDate.today()),dark,accent);
         views.setTextColor(R.id.widget_title,accent);
-        views.setTextViewText(R.id.widget_title, layout == R.layout.widget_calendar_compact ? context.getString(R.string.old_style) : context.getString(R.string.widget_title_old));
+        views.setTextViewText(R.id.widget_title, CalendarPreferences.label(context));
         views.setTextColor(R.id.widget_date,Color.parseColor(ThemeTokens.ink(dark)));
         views.setTextColor(R.id.widget_saints,Color.parseColor(ThemeTokens.ink(dark)));
         if(layout==R.layout.widget_calendar_large){
             views.setTextColor(R.id.widget_civil,Color.parseColor(ThemeTokens.subtle(dark)));
             views.setTextColor(R.id.widget_fast,accent);
         }
-        views.setTextViewText(R.id.widget_date,String.format(Locale.forLanguageTag("uk-UA"),
-            "%d %s",old[2],CalendarData.MONTHS[old[1]-1]));
+        views.setTextViewText(R.id.widget_date,ChurchDate.format(old));
         try{
             CalendarData.Day data=CalendarData.load(context).getOld(old[1],old[2]);
-            String movable=LiturgicalCalendar.movableFeast(y,m,d);
+            String movable=day.movable();
             views.setTextViewText(R.id.widget_saints,DayAppearance.title(movable.isEmpty()?data.headline():movable));
         }catch(Exception e){views.setTextViewText(R.id.widget_saints,context.getString(R.string.open_calendar));}
         if(layout==R.layout.widget_calendar_large){
-            views.setTextViewText(R.id.widget_civil, context.getString(R.string.civil_widget,new SimpleDateFormat("d MMMM yyyy",Locale.forLanguageTag("uk-UA")).format(now.getTime())));
-            String status=LiturgicalCalendar.fastSummary(y,m,d);
-            views.setTextViewText(R.id.widget_fast,status);
-            views.setViewVisibility(R.id.widget_fast,LiturgicalCalendar.NO_FAST_MARK.equals(status)?android.view.View.GONE:android.view.View.VISIBLE);
+            views.setTextViewText(R.id.widget_civil, context.getString(R.string.civil_widget,new SimpleDateFormat("d MMMM yyyy",CalendarPreferences.language(context)).format(now.getTime())));
+            views.setViewVisibility(R.id.widget_fast,android.view.View.GONE);
+            views.setViewVisibility(R.id.widget_civil,java.util.Arrays.equals(day.old,day.civil)?android.view.View.GONE:android.view.View.VISIBLE);
         }
         Intent open=new Intent(context,MainActivity.class);
         open.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP);

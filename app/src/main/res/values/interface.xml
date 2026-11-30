@@ -26,7 +26,7 @@
     <string name="choose">Обрати</string>
     <string name="cancel">Скасувати</string>
     <string name="legend">Умовні позначення</string>
-    <string name="legend_text">Верхнє число — цивільна дата, нижнє — церковна. Ромб позначає велике свято, риска — піст, дві крапки — суцільний період. Рамкою виділено сьогодні, заливкою — вибраний день.</string>
+    <string name="legend_text">Верхнє число — цивільна дата, нижнє — церковна. Ромб позначає велике свято. Рамкою виділено сьогодні, заливкою — вибраний день.</string>
     <string name="appearance">Зовнішній вигляд</string>
     <string name="theme">Оформлення</string>
     <string-array name="themes"><item>Системна</item><item>Світла</item><item>Темна</item><item>AMOLED</item></string-array>
@@ -82,5 +82,8 @@
     <string name="widget_title_old">Церковний календар · ст. ст.</string>
     <string name="open_calendar">Відкрити календар</string>
     <string name="civil_widget">Цивільна дата · %s</string>
-    <string-array name="supported_locales" translatable="false"><item>uk</item></string-array>
+    <string-array name="supported_locales" translatable="false"><item>uk</item><item>en</item></string-array>
+    <string name="calendar_style">Календарний стиль</string>
+    <string-array name="calendar_styles"><item>Юліанський</item><item>Новоюліанський</item><item>Григоріанський</item></string-array>
+    <string name="translation_notice">Переклад інтерфейсу; неперекладені імена святих та свята залишено українською.</string>
 </resources>

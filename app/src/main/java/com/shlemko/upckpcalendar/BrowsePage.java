@@ -75,7 +75,7 @@ final class BrowsePage {
                 String movable = date.movable();
                 hits.add(new CalendarIndex.Result(date, movable.isEmpty() ? date.record(a.data).headline() : movable));
             }
-            display(hits, a.getString(R.string.old_style), a.getString(R.string.no_favorites), a.getString(R.string.save_hint));
+            display(hits, CalendarPreferences.label(a), a.getString(R.string.no_favorites), a.getString(R.string.save_hint));
         }
         list.setSelectionFromTop(a.browseFirst, a.browseTop);
         return page;
@@ -163,7 +163,7 @@ final class BrowsePage {
             }
             CalendarIndex.Result value = getItem(index);
             ChurchDate d = value.date;
-            dates.setText(a.getString(R.string.result_dates,ChurchDate.format(d.old),ChurchDate.full(d.civil)));
+            dates.setText(ChurchDate.format(d.old)+" · "+ChurchDate.full(d.civil));
             label.setText(DayAppearance.title(value.label));
             return row;
         }

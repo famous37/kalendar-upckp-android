@@ -61,20 +61,14 @@ public final class MainActivity extends Activity {
     };
 
     @Override protected void attachBaseContext(Context base) {
-        Configuration config = new Configuration(base.getResources().getConfiguration());
-        Locale chosen = UK;
-        java.util.List<String> supported = java.util.Arrays.asList(base.getResources().getStringArray(R.array.supported_locales));
-        android.os.LocaleList requested = config.getLocales();
-        for (int i=0; i<requested.size(); i++) {
-            if (supported.contains(requested.get(i).getLanguage())) { chosen=requested.get(i);break; }
-        }
-        config.setLocale(chosen);
-        super.attachBaseContext(base.createConfigurationContext(config));
+        super.attachBaseContext(CalendarPreferences.localized(base));
     }
     @Override public void onCreate(Bundle saved) {
         UiTheme.apply(this);
         super.onCreate(saved);
         prefs = getSharedPreferences("calendar_settings", MODE_PRIVATE);
+        ChurchDate.style=CalendarPreferences.style(this);
+        ChurchDate.language=CalendarPreferences.language(this);
         try { data = CalendarData.load(this); }
         catch (Exception e) {
             new AlertDialog.Builder(this).setMessage(getString(R.string.load_failed))
@@ -398,8 +392,8 @@ public final class MainActivity extends Activity {
     void share() {
         CalendarData.Day item = date.record(data);
         StringBuilder msg = new StringBuilder(date.weekday()).append(", ").append(ChurchDate.full(date.civil))
-                .append("\n").append(ChurchDate.full(date.old)).append(" за старим стилем");
-        for (String line : new String[]{date.movable(), item.feast, item.note})
+                .append("\n").append(ChurchDate.full(date.old)).append(" · ").append(CalendarPreferences.label(this));
+        for (String line : new String[]{date.movable(), item.feast})
             if (!line.isEmpty()) msg.append("\n\n").append(line);
         for (String saint : item.saints) msg.append("\n\n").append(saint);
         Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, msg.toString());
