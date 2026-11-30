@@ -107,5 +107,6 @@
   "icon.png",
   "index.html",
   "site.webmanifest",
-  "edition/reference2027.json"
+  "edition/reference2027.json",
+  "edition/localization.json"
 ]

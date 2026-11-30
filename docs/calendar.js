@@ -3,7 +3,7 @@ const book=CalendarBook, main=document.querySelector('#main'), panel=document.qu
 const months=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
 const monthTitles=['Січень','Лютий','Березень','Квітень','Травень','Червень','Липень','Серпень','Вересень','Жовтень','Листопад','Грудень'];
 const weekdays=['Понеділок','Вівторок','Середа','Четвер','П’ятниця','Субота','Неділя'];
-const assets=['saints','events','names','hymns','lives','quotes','lectionary','source2018','sources','reference2027'];
+const assets=['saints','events','names','hymns','lives','quotes','lectionary','source2018','sources','reference2027','localization'];
 const tabs=['day','month','search','saved','pascha'];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fd=a=>a[2]+' '+months[a[1]-1]+' '+a[0];
@@ -12,7 +12,7 @@ function get(k,d){try{return JSON.parse(localStorage.getItem('upckp_'+k))??d}cat
 function put(k,v){try{localStorage.setItem('upckp_'+k,JSON.stringify(v))}catch{}}
 const state={j:today(),view:'day',anchor:today(),year:book.parts(today(),false)[0],q:'',filter:'',limit:50,saved:get('saved',[]),theme:get('theme','auto'),scale:get('scale',100)};
 state.style=get('style','julian');state.paschalion=get('paschalion','orthodox');state.lang=get('lang','uk');
-book.configure(state.style==='both'?'julian':state.style,state.paschalion);
+book.configure(state.style==='both'?'julian':state.style,state.paschalion,state.lang);
 let art=[],ready=false;
 const bookFiles=new Map();
 const media=matchMedia('(prefers-color-scheme: dark)');
@@ -31,7 +31,7 @@ function dayPage(){
     const d=book.day(state.j,true), plan=book.readings(state.j), work=art.find(a=>a.id===d.icon);
     const key=book.parts(state.j,true).slice(1).join('-'),pin=state.saved.includes(key);
     let comparison='';
-    if(state.style==='both'){book.configure('revised',state.paschalion);try{const other=book.day(state.j,false);comparison=card('Новоюліанський календар',other.events.concat(other.saints).map(x=>'<p>'+esc(x.title)+'</p>').join('')+'<p>'+esc(other.fast.label)+'</p>');}finally{book.configure('julian',state.paschalion);}}
+    if(state.style==='both'){book.configure('revised',state.paschalion,state.lang);try{const other=book.day(state.j,false);comparison=card('Новоюліанський календар',other.events.concat(other.saints).map(x=>'<p>'+esc(x.title)+'</p>').join('')+'<p>'+esc(other.fast.label)+'</p>');}finally{book.configure('julian',state.paschalion,state.lang);}}
     const hero='<div class="hero"><div class="weekday">'+esc(weekdays[d.weekday])+'</div><h1>'+esc(d.old[2]+' '+months[d.old[1]-1])+'</h1><div>'+d.old[0]+' · '+esc(state.style==='revised'?'новоюліанський':state.style==='gregorian'?'григоріанський':'юліанський')+'</div><p>'+esc(fd(d.civil))+' · цивільна дата</p>'+(work?'<button class="art-open" data-art="'+esc(work.id)+'" aria-label="Відкрити ікону"><img class="art" src="art/'+esc(work.id)+'.webp" alt="'+esc(work.title)+'"></button>':'')+'</div>';
     const controls='<div class="controls">'+btn('prev','‹ Назад')+'<input id="date" type="date" min="1583-01-01" max="9999-12-31" aria-label="Цивільна дата" value="'+book.iso(d.civil)+'">'+btn('next','Далі ›')+'</div>';
     const actions='<div class="links">'+btn('today','Сьогодні')+btn('pin',pin?'Вилучити з вибраного':'До вибраного')+btn('share','Поділитися')+btn('copy','Копіювати')+btn('print','Друк')+'</div>';
@@ -40,11 +40,12 @@ function dayPage(){
     const events=d.events.map(e=>'<p class="reading">'+esc(e.title)+'</p>').join('');
     const archive=plan.archive?'<p class="minor">Календар УПЦ КП 2018 · с. '+esc([...new Set(plan.archive.pages)].join('–'))+'</p><p class="verses">'+esc(plan.archive.text)+'</p>':'';
     const reference=d.reference2027?sectionDetails('Календар-зразок 2027 · PDF '+d.reference2027.page,'<p class="verses">'+esc(d.reference2027.text)+'</p>'):'';
+    const selected=(plan.selected||[]).map(r=>'<p>'+esc(r.title+' · '+r.ref+' (PDF '+r.page+')')+'</p>').join('');
     const readings=plan.rows.map(r=>'<button class="entry" data-reading="'+esc(r.id)+'">'+esc(r.ref)+'<small>'+esc([r.service,r.occasion,r.numberLabel].filter(Boolean).join(' · '))+'</small></button>').join('');
     const hymns=d.hymns.map(({event,hymn:h})=>sectionDetails(event,'<h3>Тропар · глас '+h.troparionTone+'</h3><p class="reading">'+esc(h.troparion)+'</p><h3>Кондак · глас '+h.kontakionTone+'</h3><p class="reading">'+esc(h.kontakion)+'</p><p class="minor">Редакційний український переклад</p>')).join('');
     const lives=d.lives.map(l=>sectionDetails(l.title,'<p>'+esc(l.years)+'</p><p class="reading">'+esc(l.body)+'</p><small>'+refLink(l.source)+'</small>')).join('');
     const quote=d.quote?'<blockquote>'+esc(d.quote.text)+'</blockquote><p class="minor">'+esc(d.quote.by)+' · '+esc(d.quote.translation||'Переклад П. Куліша та І. Пулюя')+'</p>':'';
-    return '<div class="day-layout"><div>'+hero+controls+actions+card('Церковний день',events+dayRules)+card('Святі та ікони дня',people?'<ul class="saints">'+people+'</ul>':'')+card('Тропарі й кондаки',hymns)+card('Житія святих',lives)+comparison+'</div><aside>'+card('Читання дня',archive+(plan.unverifiedStyle?'<p class="minor">Читання для цього стилю ще не звірено.</p>':'<p class="minor">Слов’янський лекціонарій</p>'+readings))+reference+card('Іменини',esc(d.names.join(', ')))+card('Цитата дня',quote)+'</aside></div>';
+    return '<div class="day-layout"><div>'+hero+controls+actions+card('Церковний день',events+dayRules)+card('Святі та ікони дня',people?'<ul class="saints">'+people+'</ul>':'')+card('Тропарі й кондаки',hymns)+card('Житія святих',lives)+comparison+'</div><aside>'+card('Читання дня',archive+selected+(plan.unverifiedStyle?'<p class="minor">Читання для цього стилю ще не звірено.</p>':'<p class="minor">Слов’янський лекціонарій</p>'+readings))+reference+card('Іменини',esc(d.names.join(', ')))+card('Цитата дня',quote)+'</aside></div>';
 }
 function monthPage(){
     const [y,m]=book.parts(state.anchor,false), first=book.jdn(y,m,1,false),end=book.jdn(y+(m===12),m===12?1:m+1,1,false);
@@ -65,7 +66,7 @@ function paschaPage(){
     if(t.days)days.push(['apostles','Початок Петрового посту']);
     return '<h1>Пасхалія</h1><label>Рік <select id="year">'+options.join('')+'</select></label>'+card('Перехідні дати',days.map(([k,v])=>goDate(t[k],v,fd(book.parts(t[k],false))+' · '+fd(book.parts(t[k],true))+' ст. ст.')).join('')+'<p>Тривалість Петрового посту (днів) · '+t.days+'</p>');
 }
-function render(){if(!ready)return;localizeHeader();document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+state.view?'page':'false'));const pages={day:dayPage,month:monthPage,search:searchPage,saved:savedPage,pascha:paschaPage};main.innerHTML=pages[state.view]();localize(main);}
+function render(){if(!ready)return;book.configure(state.style==='both'?'julian':state.style,state.paschalion,state.lang);localizeHeader();document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+state.view?'page':'false'));const pages={day:dayPage,month:monthPage,search:searchPage,saved:savedPage,pascha:paschaPage};main.innerHTML=pages[state.view]();localize(main);}
 function route(){const hash=location.hash.slice(1),match=/^date=(\d{4})-(\d\d)-(\d\d)$/.exec(hash);if(match){const y=+match[1],m=+match[2],d=+match[3],j=book.jdn(y,m,d,false);if(y>=1583&&book.iso(book.parts(j,false))===hash.slice(5)){state.j=j;state.anchor=j;state.year=y;}state.view='day';}else state.view=tabs.includes(hash)?hash:'day';render();}
 function select(j){const civil=book.parts(j,false);if(civil[0]<1583||civil[0]>9999)return;const hash='#date='+book.iso(civil);if(location.hash===hash)route();else location.hash=hash;}
 async function openReading(id){
@@ -97,7 +98,7 @@ document.addEventListener('click',async e=>{
     }
 });
 document.addEventListener('input',e=>{if(e.target.id==='query'){state.q=e.target.value;state.limit=50;document.querySelector('#results').innerHTML=searchResults();}if(e.target.id==='scale'){state.scale=+e.target.value;put('scale',state.scale);theme();}});
-document.addEventListener('change',e=>{const v=e.target.value;switch(e.target.id){case 'date':{const [y,m,d]=v.split('-').map(Number);if(y&&m&&d)select(book.jdn(y,m,d,false));break;}case 'filter':state.filter=v;state.limit=50;document.querySelector('#results').innerHTML=searchResults();break;case 'year':state.year=+v;render();break;case 'style':case 'paschalion':state[e.target.id]=v;put(e.target.id,v);book.configure(state.style==='both'?'julian':state.style,state.paschalion);render();break;case 'theme':state.theme=v;put('theme',v);theme();break;}});
+document.addEventListener('change',e=>{const v=e.target.value;switch(e.target.id){case 'date':{const [y,m,d]=v.split('-').map(Number);if(y&&m&&d)select(book.jdn(y,m,d,false));break;}case 'filter':state.filter=v;state.limit=50;document.querySelector('#results').innerHTML=searchResults();break;case 'year':state.year=+v;render();break;case 'style':case 'paschalion':state[e.target.id]=v;put(e.target.id,v);book.configure(state.style==='both'?'julian':state.style,state.paschalion,state.lang);render();break;case 'theme':state.theme=v;put('theme',v);theme();break;}});
 window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
 async function boot(){
     try{const rows=await Promise.all(assets.map(name=>json('edition/'+name+'.json')));assets.forEach((n,i)=>book.install(n,rows[i]));book.data.bibleIndex=await json('edition/bible/index.json');art=await json('art/credits.json');ready=true;route();

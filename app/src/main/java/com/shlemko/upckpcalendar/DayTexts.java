@@ -36,32 +36,40 @@ final class DayTexts {
         if(plan.optBoolean("unverifiedStyle"))text(page,a.getString(R.string.unverified_readings),true);
         JSONObject ref=d.optJSONObject("reference2027");
         if(ref!=null)page.addView(ui.link(R.drawable.ic_book,a.english()?"2027 reference calendar":"Календар-зразок 2027","PDF · "+ref.optInt("page"),()->dialog(a.english()?"2027 reference calendar":"Календар-зразок 2027",ref.optString("text"),"PDF · "+ref.optInt("page"))));
+        JSONArray selected=plan.optJSONArray("selected");
+        if(selected!=null&&selected.length()>0){
+            text(page,a.english()?"Selected feast readings · 2027 reference PDF":"Вибрані читання свят · календар-зразок 2027",true);
+            for(int i=0;i<selected.length();i++){
+                JSONObject item=selected.optJSONObject(i);
+                text(page,item.optString("title")+" · "+item.optString("ref")+" (PDF "+item.optInt("page")+")",false);
+            }
+        }
         JSONArray readings=plan.optJSONArray("rows");
-        if(readings.length()>0)text(page,"Слов’янський лекціонарій",true);
+        if(readings.length()>0)text(page,(a.english()?"Slavonic lectionary":"Слов’янський лекціонарій"),true);
         for(int i=0;i<readings.length();i++){
             JSONObject r=readings.optJSONObject(i);
             String tag=r.optString("occasion"),num=r.optString("numberLabel");
             page.addView(ui.link(R.drawable.ic_book,r.optString("ref"),r.optString("service")+(tag.isEmpty()?"":" · "+tag)+(num.isEmpty()?"":" · "+num),()->{
                 String verses=a.edition.passage(r);
-                dialog(r.optString("ref"),verses.isEmpty()?"Для цього зачала подано біблійне посилання.":verses,verses.isEmpty()?"":"П. Куліш та І. Пулюй · історичний правопис");
+                dialog(r.optString("ref"),verses.isEmpty()?(a.english()?"Scripture reference only.":"Для цього зачала подано біблійне посилання."):verses,verses.isEmpty()?"":"П. Куліш та І. Пулюй · історичний правопис");
             }));
         }
         JSONArray hymns=d.optJSONArray("hymns");
-        if(hymns.length()>0)ui.heading(page,"Тропарі й кондаки");
+        if(hymns.length()>0)ui.heading(page,(a.english()?"Troparia and Kontakia":"Тропарі й кондаки"));
         for(int i=0;i<hymns.length();i++){
             JSONObject set=hymns.optJSONObject(i),h=set.optJSONObject("hymn");
-            page.addView(ui.link(R.drawable.ic_book,set.optString("event"),"Тропар і кондак",()->dialog(set.optString("event"),
-                "Тропар · глас "+h.optInt("troparionTone")+"\n"+h.optString("troparion")+"\n\nКондак · глас "+h.optInt("kontakionTone")+"\n"+h.optString("kontakion"),"Редакційний український переклад")));
+            page.addView(ui.link(R.drawable.ic_book,set.optString("event"),(a.english()?"Troparion and Kontakion":"Тропар і кондак"),()->dialog(set.optString("event"),
+                "Тропар · глас "+h.optInt("troparionTone")+"\n"+h.optString("troparion")+"\n\nКондак · глас "+h.optInt("kontakionTone")+"\n"+h.optString("kontakion"),(a.english()?"Editorial Ukrainian translation":"Редакційний український переклад"))));
         }
         JSONArray lives=d.optJSONArray("lives");
-        if(lives.length()>0)ui.heading(page,"Житія святих");
+        if(lives.length()>0)ui.heading(page,(a.english()?"Lives of the Saints":"Житія святих"));
         for(int i=0;i<lives.length();i++){
             JSONObject l=lives.optJSONObject(i);
             page.addView(ui.link(R.drawable.ic_book,l.optString("title"),l.optString("years"),()->dialog(l.optString("title"),l.optString("body"),l.optString("credit"))));
         }
         String names=join(d.optJSONArray("names"),null,", ");
-        if(!names.isEmpty()){ui.heading(page,"Іменини");text(page,names,false);}
+        if(!names.isEmpty()){ui.heading(page,(a.english()?"Name days":"Іменини"));text(page,names,false);}
         JSONObject q=d.optJSONObject("quote");
-        if(q!=null){ui.heading(page,"Цитата дня");text(page,q.optString("text"),false);text(page,q.optString("by")+" · "+q.optString("translation","Переклад П. Куліша та І. Пулюя"),true);}
+        if(q!=null){ui.heading(page,(a.english()?"Quote of the day":"Цитата дня"));text(page,q.optString("text"),false);text(page,q.optString("by")+" · "+q.optString("translation","Переклад П. Куліша та І. Пулюя"),true);}
     }
 }

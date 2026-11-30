@@ -1,0 +1,316 @@
+{
+  "events": {
+    "publican": "Sunday of the Publican and the Pharisee",
+    "prodigal": "Sunday of the Prodigal Son",
+    "meat-memorial": "Universal Memorial Saturday before Meatfare Sunday",
+    "judgement": "Meatfare Sunday, the Last Judgement",
+    "shio": "Venerable Shio of Mgvime",
+    "ascetic-fathers": "Synaxis of all the venerable ascetic fathers",
+    "forgiveness": "Cheesefare Sunday, Forgiveness Sunday",
+    "lent": "Beginning of Great Lent",
+    "theodore": "Saturday of the Great Martyr Theodore the Recruit",
+    "orthodoxy": "Triumph of Orthodoxy",
+    "stromyn": "Cyprus Icon of the Mother of God at Stromyn",
+    "lent-memorial-2": "Memorial Saturday of the second week of Great Lent",
+    "palamas": "Sunday of Saint Gregory Palamas",
+    "caves-fathers": "Synaxis of the venerable fathers of the Kyiv Caves",
+    "lent-memorial-3": "Memorial Saturday of the third week of Great Lent",
+    "veneration-cross": "Sunday of the Veneration of the Cross",
+    "lent-memorial-4": "Memorial Saturday of the fourth week of Great Lent",
+    "climacus": "Sunday of Saint John Climacus",
+    "great-canon": "Thursday of the Great Canon",
+    "akathist": "Akathist Saturday, Praise of the Most Holy Theotokos",
+    "mary-egypt": "Sunday of Saint Mary of Egypt",
+    "forty-end": "End of the Holy Forty Days",
+    "lazarus": "Lazarus Saturday",
+    "palm": "Entry of the Lord into Jerusalem, Palm Sunday",
+    "holy-mon": "Holy Monday",
+    "holy-tue": "Holy Tuesday",
+    "holy-wed": "Holy Wednesday",
+    "holy-thu": "Holy Thursday",
+    "holy-fri": "Holy Friday",
+    "holy-sat": "Holy Saturday",
+    "pascha": "The Bright Resurrection of Christ, Holy Pascha",
+    "bright-mon": "Bright Monday",
+    "bright-tue": "Bright Tuesday",
+    "bright-wed": "Bright Wednesday",
+    "bright-thu": "Bright Thursday",
+    "bright-fri": "Bright Friday",
+    "bright-sat": "Bright Saturday",
+    "iveron": "Iveron Icon of the Mother of God",
+    "shuya": "Shuya Icon of the Mother of God",
+    "gareja-martyrs": "Venerable Martyrs of David Gareja",
+    "sinai-fathers": "Synaxis of the venerable fathers of Sinai",
+    "kasper": "Kasperivka Icon of the Mother of God",
+    "fountain": "Life-Giving Spring Icon of the Mother of God",
+    "thomas": "Antipascha, Thomas Sunday",
+    "radonitsa": "Radonitsa, Commemoration of the Departed",
+    "myrrh": "Sunday of the Holy Myrrhbearers, Joseph of Arimathea and Nicodemus",
+    "tamara": "Saint Tamar, Queen of Georgia",
+    "paralytic": "Sunday of the Paralytic",
+    "abraham-relics": "Translation of the relics of Martyr Abraham of Bulgaria",
+    "tabitha": "Righteous Tabitha",
+    "midpentecost": "Mid-Pentecost",
+    "mozdok": "Mozdok Icon of the Mother of God",
+    "dubno": "Dubno-Krasnohirsk Icon of the Mother of God",
+    "samaritan": "Sunday of the Samaritan Woman",
+    "midpentecost-leave": "Leavetaking of Mid-Pentecost",
+    "blind": "Sunday of the Blind Man",
+    "pascha-leave": "Leavetaking of Pascha",
+    "ascension": "Ascension of the Lord",
+    "nicaea": "Sunday of the Holy Fathers of the First Ecumenical Council",
+    "chelna": "Chelna Icon of the Mother of God",
+    "dodo": "Venerable Dodo of David Gareja",
+    "david-gareja": "Venerable David of Gareja",
+    "ascension-leave": "Leavetaking of the Ascension",
+    "trinity-memorial": "Trinity Universal Memorial Saturday",
+    "pentecost": "Holy Pentecost, Trinity Sunday",
+    "spirit": "Day of the Holy Spirit",
+    "tupichev": "Tupychiv Icon of the Mother of God",
+    "cyprus": "Cyprus Icon of the Mother of God",
+    "pentecost-leave": "Leavetaking of Pentecost",
+    "all_saints": "Sunday of All Saints",
+    "soft-hearts": "Icon of the Mother of God, Softener of Evil Hearts",
+    "wall": "Icon of the Mother of God, Unbreakable Wall",
+    "apostles-fast": "Beginning of the Apostles’ Fast",
+    "tabyn": "Tabynsk Icon of the Mother of God",
+    "kursk": "Kursk Root Icon of the Mother of God",
+    "ukraine": "Synaxis of All Saints of Ukraine",
+    "new-martyrs": "Synaxis of the New Martyrs and Confessors of Ukraine",
+    "askold": "Blessed Prince Askold, First Martyr of Kyiv",
+    "athos": "Synaxis of the venerable fathers of Mount Athos",
+    "circumcision": "Circumcision of the Lord",
+    "baptism": "Theophany, Baptism of the Lord",
+    "baptist-synaxis": "Synaxis of Saint John the Forerunner and Baptist",
+    "meeting": "Meeting of the Lord",
+    "annunciation": "Annunciation of the Most Holy Theotokos",
+    "gabriel": "Synaxis of the Archangel Gabriel",
+    "george": "Great Martyr George the Victory-Bearer",
+    "john": "Nativity of Saint John the Forerunner",
+    "peter_paul": "Holy Chief Apostles Peter and Paul",
+    "apostles": "Synaxis of the Twelve Apostles",
+    "procession": "Procession of the Precious Wood of the Life-Giving Cross",
+    "transfiguration": "Transfiguration of the Lord",
+    "dormition": "Dormition of the Most Holy Theotokos",
+    "beheading": "Beheading of Saint John the Forerunner",
+    "indiction": "Beginning of the Indiction, Church New Year",
+    "nativity_mary": "Nativity of the Most Holy Theotokos",
+    "parents-mary": "Righteous Ancestors of God Joachim and Anna",
+    "cross": "Exaltation of the Precious and Life-Giving Cross",
+    "protection": "Protection of the Most Holy Theotokos",
+    "presentation": "Entry of the Most Holy Theotokos into the Temple",
+    "nicholas": "Saint Nicholas, Archbishop of Myra in Lycia",
+    "nativity": "Nativity of Christ",
+    "synaxis-mary": "Synaxis of the Most Holy Theotokos",
+    "nativity-before-5": "Saturday before the Nativity of Christ",
+    "nativity-before-6": "Sunday before the Nativity of Christ, Holy Fathers",
+    "nativity-after-5": "Saturday after the Nativity of Christ",
+    "nativity-after-6": "Sunday after the Nativity of Christ",
+    "baptism-before-5": "Saturday before Theophany",
+    "baptism-before-6": "Sunday before Theophany",
+    "baptism-after-5": "Saturday after Theophany",
+    "baptism-after-6": "Sunday after Theophany",
+    "cross-before-5": "Saturday before the Exaltation of the Cross",
+    "cross-before-6": "Sunday before the Exaltation of the Cross",
+    "cross-after-5": "Saturday after the Exaltation of the Cross",
+    "cross-after-6": "Sunday after the Exaltation of the Cross",
+    "forefathers": "Sunday of the Holy Forefathers",
+    "kinsmen": "Righteous Joseph the Betrothed, King David and James the Brother of the Lord",
+    "pachomius": "Venerable Pachomius of Kena",
+    "lviv-icon": "Lviv Icon of the Mother of God",
+    "michael-kyiv": "Restoration of Saint Michael’s Golden-Domed Cathedral in Kyiv",
+    "six-councils": "Holy Fathers of the Six Ecumenical Councils",
+    "seventh-council": "Holy Fathers of the Seventh Ecumenical Council",
+    "dimitry-memorial": "Demetrius Memorial Saturday",
+    "nativity-eve": "Eve of the Nativity of Christ",
+    "baptism-eve": "Eve of Theophany",
+    "zacchaeus": "Sunday of Zacchaeus"
+  },
+  "labels": {
+    "Посту немає": "No fast",
+    "Богоявлення · посту немає": "Theophany · no fast",
+    "Святки": "Nativity festive period",
+    "Одноденний піст": "One-day fast",
+    "Їжа з олією": "Food with oil",
+    "Суцільна седмиця": "Fast-free week",
+    "Сирна седмиця": "Cheesefare week",
+    "Без м’яса": "No meat",
+    "Страсна седмиця": "Holy Week",
+    "Лазарева субота": "Lazarus Saturday",
+    "Вербна неділя": "Palm Sunday",
+    "Великий піст": "Great Lent",
+    "Дозволяється риба": "Fish permitted",
+    "Успенський піст": "Dormition Fast",
+    "Різдвяний піст": "Nativity Fast",
+    "Петрів піст": "Apostles’ Fast",
+    "Пісна середа": "Wednesday fast",
+    "Пісна п’ятниця": "Friday fast",
+    "Світла седмиця": "Bright Week",
+    "Глас Октоїха": "Tone",
+    "Пасхальний глас": "Paschal tone",
+    "Неділя про митаря і фарисея": "Sunday of the Publican and Pharisee",
+    "Седмиця після неділі про митаря і фарисея": "Week after the Publican and Pharisee",
+    "Неділя про блудного сина": "Sunday of the Prodigal Son",
+    "М’ясопусна седмиця": "Meatfare week",
+    "Неділя м’ясопусна": "Meatfare Sunday",
+    "Неділя сиропусна": "Cheesefare Sunday",
+    "Церковний день": "Church day"
+  },
+  "readings": {
+    "nativity": {
+      "date": "2027-01-07",
+      "page": 5,
+      "ref": "Гал. 4:4–7; Мф. 2:1–12"
+    },
+    "baptism": {
+      "date": "2027-01-19",
+      "page": 7,
+      "ref": "Тит. 2:11–14; 3:4–7; Мф. 3:13–17"
+    },
+    "meeting": {
+      "date": "2027-02-15",
+      "page": 11,
+      "ref": "Євр. 7:7–17; Лк. 2:22–40"
+    },
+    "publican": {
+      "date": "2027-02-21",
+      "page": 12,
+      "ref": "2 Тим. 3:10–15; Лк. 18:10–14"
+    },
+    "prodigal": {
+      "date": "2027-02-28",
+      "page": 13,
+      "ref": "1 Кор. 6:12–20; Лк. 15:11–32"
+    },
+    "judgement": {
+      "date": "2027-03-07",
+      "page": 15,
+      "ref": "1 Кор. 8:8–9:2; Мф. 25:31–46"
+    },
+    "forgiveness": {
+      "date": "2027-03-14",
+      "page": 16,
+      "ref": "Рим. 13:11–14:4; Мф. 6:14–21"
+    },
+    "orthodoxy": {
+      "date": "2027-03-21",
+      "page": 17,
+      "ref": "Євр. 11:24–26, 32–12:2; Ін. 1:43–51"
+    },
+    "palamas": {
+      "date": "2027-03-28",
+      "page": 19,
+      "ref": "Євр. 1:10–2:3; Мк. 2:1–12"
+    },
+    "veneration-cross": {
+      "date": "2027-04-04",
+      "page": 21,
+      "ref": "Євр. 4:14–5:6; Мк. 8:34–9:1"
+    },
+    "annunciation": {
+      "date": "2027-04-07",
+      "page": 21,
+      "ref": "Євр. 2:11–18; Лк. 1:24–38"
+    },
+    "climacus": {
+      "date": "2027-04-11",
+      "page": 22,
+      "ref": "Євр. 6:13–20; Мк. 9:17–31"
+    },
+    "mary-egypt": {
+      "date": "2027-04-18",
+      "page": 23,
+      "ref": "Євр. 9:11–14; Мк. 10:32–45"
+    },
+    "lazarus": {
+      "date": "2027-04-24",
+      "page": 24,
+      "ref": "Євр. 12:28–13:8; Ін. 11:1–45"
+    },
+    "palm": {
+      "date": "2027-04-25",
+      "page": 24,
+      "ref": "Флп. 4:4–9; Ін. 12:1–18"
+    },
+    "pascha": {
+      "date": "2027-05-02",
+      "page": 26,
+      "ref": "Діян. 1:1–8; Ін. 1:1–17"
+    },
+    "thomas": {
+      "date": "2027-05-09",
+      "page": 28,
+      "ref": "Діян. 5:12–20; Ін. 20:19–31"
+    },
+    "myrrh": {
+      "date": "2027-05-16",
+      "page": 29,
+      "ref": "Діян. 6:1–7; Мк. 15:43–16:8"
+    },
+    "paralytic": {
+      "date": "2027-05-23",
+      "page": 30,
+      "ref": "Діян. 9:32–42; Ін. 5:1–15"
+    },
+    "midpentecost": {
+      "date": "2027-05-26",
+      "page": 30,
+      "ref": "Діян. 14:6–18; Ін. 7:14–30"
+    },
+    "samaritan": {
+      "date": "2027-05-30",
+      "page": 31,
+      "ref": "Діян. 11:19–26, 29–30; Ін. 4:5–42"
+    },
+    "blind": {
+      "date": "2027-06-06",
+      "page": 33,
+      "ref": "Діян. 16:16–34; Ін. 9:1–38"
+    },
+    "ascension": {
+      "date": "2027-06-10",
+      "page": 33,
+      "ref": "Діян. 1:1–12; Лк. 24:36–53"
+    },
+    "nicaea": {
+      "date": "2027-06-13",
+      "page": 34,
+      "ref": "Діян. 20:16–18, 28–36; Ін. 17:1–13"
+    },
+    "pentecost": {
+      "date": "2027-06-20",
+      "page": 35,
+      "ref": "Діян. 2:1–11; Ін. 7:37–52; 8:12"
+    },
+    "all_saints": {
+      "date": "2027-06-27",
+      "page": 36,
+      "ref": "Євр. 11:33–12:2; Мф. 10:32–33, 37–38; 19:27–30"
+    },
+    "transfiguration": {
+      "date": "2027-08-19",
+      "page": 47,
+      "ref": "2 Пет. 1:10–19; Мф. 17:1–9"
+    },
+    "dormition": {
+      "date": "2027-08-28",
+      "page": 48,
+      "ref": "Флп. 2:5–11; Лк. 10:38–42; 11:27–28"
+    },
+    "nativity_mary": {
+      "date": "2027-09-21",
+      "page": 52,
+      "ref": "Флп. 2:5–11; Лк. 10:38–42; 11:27–28"
+    },
+    "cross": {
+      "date": "2027-09-27",
+      "page": 53,
+      "ref": "1 Кор. 1:18–24; Ін. 19:6–11, 13–20, 25–28, 30–35"
+    },
+    "presentation": {
+      "date": "2027-12-04",
+      "page": 67,
+      "ref": "Євр. 9:1–7; Лк. 10:38–42; 11:27–28"
+    }
+  }
+}

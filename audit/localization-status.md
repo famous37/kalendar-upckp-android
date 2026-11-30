@@ -1,0 +1,3 @@
+# Localization and lectionary status
+
+English titles are supplied for all 124 explicit calendar event rules plus Zacchaeus Sunday, and for core fasting and weekly-cycle labels. The daily fixed saints, hymn bodies, quotations and source extracts remain Ukrainian and must not be represented as a complete English edition. The 31 selected readings were extracted from the supplied 2027 PDF and attached to their liturgical event IDs, so their references follow the event under calendar switching. They do not constitute an exhaustive daily lectionary or a verified typikon for coincidences. The existing full lectionary remains limited to the original Julian/Orthodox mode.

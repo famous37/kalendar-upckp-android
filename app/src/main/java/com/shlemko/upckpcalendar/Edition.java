@@ -16,7 +16,7 @@ import java.util.HashSet;
 /** Interprets the same offline calendar edition that the website loads. */
 final class Edition {
     private static Edition shared;
-    private String mode="", paschalion="";
+    private String mode="", paschalion="", language="";
     private final Context app;
     private final Scriptable scope, book, json;
     private final HashSet<String> loaded = new HashSet<>();
@@ -42,7 +42,7 @@ final class Edition {
             cx.evaluateReader(scope,src,"core.js",1,null);
             book=(Scriptable)ScriptableObject.getProperty(scope,"CalendarBook");
             json=(Scriptable)ScriptableObject.getProperty(scope,"JSON");
-            for(String key:new String[]{"events","saints","names","quotes","hymns","lives","lectionary","source2018","sources","reference2027"})
+            for(String key:new String[]{"events","saints","names","quotes","hymns","lives","lectionary","source2018","sources","reference2027","localization"})
                 install(cx,key,key);
         } catch(IOException ex){throw new IllegalStateException("Could not open calendar",ex);}
         finally {org.mozilla.javascript.Context.exit();}
@@ -66,8 +66,9 @@ final class Edition {
         finally{org.mozilla.javascript.Context.exit();}
     }
     private void setMode(String s,String p){
-        if(s.equals(mode)&&p.equals(paschalion))return;
-        ask("configure",0,new JSONArray().put(s).put(p).toString());mode=s;paschalion=p;days.evictAll();
+        String lang=app.getSharedPreferences("calendar_settings",0).getString("language","uk");
+        if(s.equals(mode)&&p.equals(paschalion)&&lang.equals(language))return;
+        ask("configure",0,new JSONArray().put(s).put(p).put(lang).toString());mode=s;paschalion=p;language=lang;days.evictAll();
     }
     private void syncMode(){
         android.content.SharedPreferences prefs=app.getSharedPreferences("calendar_settings",0);
