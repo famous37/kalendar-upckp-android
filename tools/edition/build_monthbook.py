@@ -52,7 +52,8 @@ known_moves={
  '05-14':('Відновлення Михайлівського',),'05-15':('Тупічевської',),'05-21':('злих сердець',),
  '05-26':('Табинської',),'05-28':('Оскольда','Горі Афонській','новомучеників','землі Української'),
  '07-16':('шістьох Вселенських',),'10-08':('Вселенського собору',)}
-months={}; details=[]; review=[]
+amendments=json.loads(Path(__file__).with_name('print_corrections.json').read_text())
+months={}; details=[]; review=[]; changes=[]
 for m,days in enumerate(original,1):
     for d,src in enumerate(days,1):
         key=f'{m:02}-{d:02}'
@@ -72,9 +73,23 @@ for m,days in enumerate(original,1):
             rawsaints=rawsaints.replace('Татіани і з нею в Римі замучених','Тетяни і тих з нею, що в Римі були замучені').replace('Бєлоєзерського','Білоозерського')
         if key=='08-02': notes.append('Відновлено єдиний титул та ім’я архідиякона Стефана (PDF 52).')
         saints=[]; unconfirmed=[]
-        for segment in re.split(r';|\.\s+(?='+titles+r'(?:\.|\s))',rawsaints):
-            label=clean(segment)
-            if not label:continue
+        segments=re.split(r';|\.\s+(?='+titles+r'(?:\.|\s))',rawsaints)
+        additions=amendments['add'].get(key,[])
+        for segment in segments+additions:
+            previous=clean(segment)
+            if not previous:continue
+            edits=amendments['replace'].get(key,{})
+            label=edits.get(previous,previous)
+            adjusted=previous in edits or segment in additions
+            if adjusted:
+                if label is None:
+                    reason=('Знято дубль перехідної пам’яті' if key in ('02-14','02-16','02-24')
+                            else 'Об’єднано фрагменти одного запису' if key in ('08-28','08-30','09-08')
+                            else 'Архівного запису під цією датою у друкованій книзі немає')
+                else:reason='Доповнено за друком' if segment in additions else 'Звірено з друком'
+                changes.append((key,page,'' if segment in additions else previous,label or '',reason))
+                notes.append(reason+' · '+previous+((' → '+label) if label and label!=previous else ''))
+                if not label:continue
             if any(fold(s) in fold(label) for s in known_moves.get(key,())):
                 notes.append('Пам’ять перенесена у відповідне правило буднього дня або пасхального циклу.')
                 continue
@@ -85,6 +100,7 @@ for m,days in enumerate(original,1):
             words=re.findall(r'[а-яА-ЯІіЇїЄєҐґ]{4,}',label)
             score=sum(fold(word) in hay for word in words)/max(len(words),1)
             status='збіг тексту' if fold(label) in hay else 'лексична відповідність' if score>=.72 else 'редакторська звірка'
+            if adjusted:status='звірено з друком'
             if status=='редакторська звірка':unconfirmed.append(label)
             ident='s-'+key+'-'+hashlib.sha256(label.encode()).hexdigest()[:10]
             saints.append(dict(id=ident,title=label,type='icon' if re.search(r'ікон[аиу]|ікон Божої',label,re.I) else 'saint',source='kp2018',page=page,status=status))
@@ -103,5 +119,5 @@ dump(out/'saints.json',months)
 audit=root/'audit';audit.mkdir(exist_ok=True)
 for m in range(1,13):dump(audit/f'month-{m:02}.json',[r for r in details if r['date'].startswith(f'{m:02}-')])
 dump(out/'source2018.json',{r['civil_date']:dict(text=r['scripture_lines_2018'].replace('\\n','\n'),pages=r['source_pages']) for r in json.loads((root/'app/src/main/assets/source_calendar_2018.json').read_text())['days']})
-(audit/'editorial.tsv').write_text('Юліанська дата\tСторінка PDF\tАрхівний запис із неповним лексичним збігом\n'+''.join(f'{k}\t{p}\t{s}\n' for k,p,s in review))
+(audit/'editorial.tsv').write_text('Юліанська дата\\tСторінка PDF\\tАрхівний текст\\tТекст у 4.1.0\\tПідстава\\n'+''.join('\\t'.join(map(str,row))+'\\n' for row in changes))
 print(len(months),'dates;',sum(len(x['saints']) for x in months.values()),'subjects;',len(review),'review rows')
