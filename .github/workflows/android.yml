@@ -2,10 +2,10 @@ name: Church Calendar Android
 on:
   push:
     branches: [main, 'redesign/calendar-beta2', 'release/calendar-410']
-    paths: ['app/**', 'docs/edition/**', 'docs/art/**', 'docs/fonts/**', '.github/workflows/android.yml', '.github/scripts/check-month-sizes.sh', 'build.gradle', 'gradle.properties', 'settings.gradle']
+    paths: ['app/**', 'docs/edition/**', 'docs/art/**', 'docs/fonts/**', '.github/workflows/android.yml', '.github/scripts/**', 'build.gradle', 'gradle.properties', 'settings.gradle']
   pull_request:
     branches: [main]
-    paths: ['app/**', 'docs/edition/**', 'docs/art/**', 'docs/fonts/**', '.github/workflows/android.yml', '.github/scripts/check-month-sizes.sh', 'build.gradle', 'gradle.properties', 'settings.gradle']
+    paths: ['app/**', 'docs/edition/**', 'docs/art/**', 'docs/fonts/**', '.github/workflows/android.yml', '.github/scripts/**', 'build.gradle', 'gradle.properties', 'settings.gradle']
   workflow_dispatch:
 permissions:
   contents: read
@@ -64,12 +64,7 @@ jobs:
           profile: pixel_2
           disable-animations: true
           script: |
-            # Resolve and compile before running tests; retry only the build, not test failures.
-            for attempt in 1 2 3; do
-              if gradle --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest; then break; fi
-              if [ "$attempt" = 3 ]; then exit 1; fi
-              sleep $((attempt * 20))
-            done
+            bash .github/scripts/prepare-emulator-build.sh
             gradle --no-daemon :app:connectedDebugAndroidTest
             mkdir -p screenshots
             if [ "${{ matrix.api }}" = "37.0" ]; then bash .github/scripts/check-month-sizes.sh; fi
