@@ -492,6 +492,7 @@ public final class MainActivity extends Activity {
         f.addAction(Intent.ACTION_TIME_CHANGED);
         registerReceiver(clock, f);
         checkToday();
+        UpdateCheck.schedule(this);
     }
     private void checkToday() {
         int now = ChurchDate.today();

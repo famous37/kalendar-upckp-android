@@ -59,6 +59,10 @@ public class CalendarWidget extends AppWidgetProvider {
             "%d %s",old[2],CalendarData.MONTHS[old[1]-1]));
         try{
             org.json.JSONObject day=Edition.get(context).day(CalendarMath.gregorianToJdn(y,m,d),false);
+            org.json.JSONArray fixed=day.optJSONArray("old");
+            String mode=context.getSharedPreferences("calendar_settings",0).getString("calendar_style","julian");
+            views.setTextViewText(R.id.widget_title,context.getResources().getStringArray(R.array.calendar_styles)[mode.equals("revised")?1:mode.equals("gregorian")?2:mode.equals("both")?3:0]);
+            views.setTextViewText(R.id.widget_date,fixed.optInt(2)+" "+CalendarData.MONTHS[fixed.optInt(1)-1]);
             views.setTextViewText(R.id.widget_saints,day.optString("title"));
             if(layout==R.layout.widget_calendar_large){
                 views.setTextViewText(R.id.widget_civil, context.getString(R.string.civil_widget,new SimpleDateFormat("d MMMM yyyy",Locale.forLanguageTag("uk-UA")).format(now.getTime())));

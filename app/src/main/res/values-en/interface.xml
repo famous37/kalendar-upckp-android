@@ -94,4 +94,13 @@
 <string-array name="themes"><item>System</item><item>Light</item><item>Dark</item><item>AMOLED</item></string-array>
 <string-array name="font_sizes"><item>Small</item><item>Standard</item><item>Large</item><item>Extra large</item><item>Very large</item></string-array>
 <string-array name="calendar_styles"><item>Julian</item><item>Revised Julian</item><item>Gregorian</item><item>Julian + Revised Julian</item></string-array>
-<string-array name="paschalions"><item>Traditional Orthodox</item><item>Gregorian</item></string-array></resources>
+<string-array name="paschalions"><item>Traditional Orthodox</item><item>Gregorian</item></string-array><string name="updates">Updates</string>
+<string name="daily_update">Daily update check</string>
+<string name="daily_update_hint">Check GitHub releases once a day when online.</string>
+<string name="check_updates">Check for updates</string>
+<string name="update_available">New version %s available</string>
+<string name="update_none">You have the latest version.</string>
+<string name="update_error">Could not check for updates.</string>
+<string name="update_open">Open release</string>
+<string name="update_channel">App updates</string>
+</resources>

@@ -54,7 +54,7 @@ public final class DailyReminder extends BroadcastReceiver {
                 } else notification=new Notification.Builder(c);
                 Intent open=new Intent(c,MainActivity.class).putExtra("reminder_jdn",d.jdn).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP|Intent.FLAG_ACTIVITY_SINGLE_TOP);
                 notification.setSmallIcon(R.drawable.ic_notification).setColor(CalendarUi.WINE)
-                    .setContentTitle(d.weekday()+" · "+ChurchDate.format(d.old)+" "+c.getString(R.string.old_short))
+                    .setContentTitle(d.weekday()+" · "+ChurchDate.full(d.civil))
                     .setContentText(label).setStyle(new Notification.BigTextStyle().bigText(label))
                     .setContentIntent(PendingIntent.getActivity(c,673,open,PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT))
                     .setAutoCancel(true).setCategory(Notification.CATEGORY_REMINDER);

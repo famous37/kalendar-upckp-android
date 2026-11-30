@@ -87,4 +87,13 @@
 <string name="calendar_style">Календарний стиль</string><string-array name="calendar_styles"><item>Юліанський</item><item>Новоюліанський</item><item>Григоріанський</item><item>Юліанський + новоюліанський</item></string-array>
 <string name="paschalion">Пасхалія</string><string-array name="paschalions"><item>Традиційна православна</item><item>Григоріанська</item></string-array>
 <string name="revised_comparison">Новоюліанський календар · той самий день</string><string name="unverified_readings">Читання для цього календарного стилю ще не звірено.</string>
+<string name="updates">Оновлення</string>
+<string name="daily_update">Щоденна перевірка</string>
+<string name="daily_update_hint">Перевіряти реліз GitHub раз на добу за наявності інтернету.</string>
+<string name="check_updates">Перевірити оновлення</string>
+<string name="update_available">Доступна нова версія %s</string>
+<string name="update_none">Встановлено актуальну версію.</string>
+<string name="update_error">Не вдалося перевірити оновлення.</string>
+<string name="update_open">Відкрити реліз</string>
+<string name="update_channel">Оновлення застосунку</string>
 </resources>

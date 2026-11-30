@@ -51,6 +51,9 @@ final class InfoPages {
         }
         group(page,R.string.language);
         page.addView(ui.link(0,a.getString(R.string.language),a.english()?"English":"Українська",a::chooseLanguage));
+        group(page,R.string.updates);
+        toggle(page,R.string.daily_update,R.string.daily_update_hint,"daily_updates",true);
+        page.addView(ui.link(0,a.getString(R.string.check_updates),BuildConfig.VERSION_NAME,()->UpdateCheck.manual(a)));
         ui.rule(page);
         page.addView(ui.link(R.drawable.ic_info,a.getString(R.string.about),"",a::about));
         return ui.scroll(page);
@@ -76,7 +79,7 @@ final class InfoPages {
     private void toggle(LinearLayout page,int title,int hint,String key,boolean defaultValue) {
         boolean value=a.prefs.getBoolean(key,defaultValue);
         switchRow(page,title,hint,value,()->{
-            a.prefs.edit().putBoolean(key,!value).apply();CalendarWidget.refreshAll(a);a.refreshSettings();
+            a.prefs.edit().putBoolean(key,!value).apply();CalendarWidget.refreshAll(a);UpdateCheck.schedule(a);a.refreshSettings();
         });
     }
     private void switchRow(LinearLayout page,int title,int hint,boolean checked,Runnable change) {
