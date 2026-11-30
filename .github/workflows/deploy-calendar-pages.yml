@@ -63,6 +63,15 @@ jobs:
           print('Website files verified')
           PY
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify calendar calculations and JavaScript
+        run: |
+          node --check docs/calendar.mjs
+          node docs/calendar.test.mjs
+          node --check docs/sw.js
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 

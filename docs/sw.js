@@ -1,6 +1,6 @@
 /* Постійна адреса календаря; кеш змінюється під час кожного розгортання. */
 const CACHE = 'upckp-site-__DEPLOY_REVISION__';
-const PRECACHE = ['./index.html', './site.webmanifest', './icon.png', './icon-192.png', './icon-512.png'];
+const PRECACHE = ["./index.html","./calendar.css","./calendar.mjs","./calendar-core.mjs","./site.webmanifest","./icon.png","./icon-192.png","./icon-512.png","./data/calendar.json","./data/calendar_en_2027.json","./data/fonts/NotoSerif-Regular.ttf","./data/art/all_saints.webp","./data/art/annunciation.webp","./data/art/apostles.webp","./data/art/ascension.webp","./data/art/baptism.webp","./data/art/basil.webp","./data/art/credits.json","./data/art/cross.webp","./data/art/dormition.webp","./data/art/george.webp","./data/art/john.webp","./data/art/meeting.webp","./data/art/nativity.webp","./data/art/nativity_mary.webp","./data/art/nicholas.webp","./data/art/palm.webp","./data/art/pascha.webp","./data/art/pentecost.webp","./data/art/peter_paul.webp","./data/art/presentation.webp","./data/art/transfiguration.webp"];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(PRECACHE)).then(() => self.skipWaiting()));
