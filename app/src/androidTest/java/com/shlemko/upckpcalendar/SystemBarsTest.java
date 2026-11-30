@@ -20,7 +20,7 @@ public class SystemBarsTest {
             View root=a.getWindow().getDecorView().findViewWithTag("calendar_root");
             View top=root.findViewWithTag("calendar_top"),bottom=root.findViewWithTag("calendar_bottom");
             assertNotNull(top);assertNotNull(bottom);
-            assertEquals(0,root.getPaddingTop());
+            if(Build.VERSION.SDK_INT>=30)assertEquals(0,root.getPaddingTop());
             if(Build.VERSION.SDK_INT<35){
                 assertEquals(Color.TRANSPARENT,a.getWindow().getStatusBarColor());
                 if(Build.VERSION.SDK_INT>=26)assertEquals(Color.TRANSPARENT,a.getWindow().getNavigationBarColor());

@@ -130,6 +130,14 @@ public final class MainActivity extends Activity {
         SystemBars.configure(getWindow(),ui.dark);
         SystemBars.listen(root,(left,top,right,bottom,ime)->{
             safeTop=top;safeBottom=bottom;keyboardVisible=ime>bottom;
+            if(Build.VERSION.SDK_INT<30){
+                root.setPadding(left,top,right,Math.max(bottom,ime));
+                safeTop=0;safeBottom=0;
+                bar.setPadding(ui.dp(12),0,ui.dp(6),0);
+                tabs.setPadding(ui.dp(6),ui.dp(1),ui.dp(6),ui.dp(1));
+                tabs.setVisibility(keyboardVisible?View.GONE:View.VISIBLE);
+                applyPanelInsets();root.post(this::applyPanelInsets);return;
+            }
             // Keep the entire stage behind the transparent status/navigation bars.
             // Only the side cutouts and the keyboard shrink the root.
             root.setPadding(left,0,right,keyboardVisible?ime:0);

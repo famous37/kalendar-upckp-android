@@ -13,6 +13,8 @@ import android.view.WindowManager;
 final class SystemBars {
     interface Insets { void apply(int left,int top,int right,int bottom,int keyboard); }
     static void configure(Window w,boolean dark) {
+        // Ensure PhoneWindow has installed its DecorView before using the controller.
+        w.getDecorView();
         w.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
         w.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS|WindowManager.LayoutParams.FLAG_TRANSLUCENT_NAVIGATION);
         if(Build.VERSION.SDK_INT>=28) {
