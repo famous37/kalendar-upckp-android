@@ -1,11 +1,11 @@
 name: Church Calendar Android
 on:
   push:
-    branches: [main, 'redesign/calendar-beta2']
-    paths: ['app/**', '.github/workflows/android.yml', '.github/scripts/check-month-sizes.sh', 'build.gradle', 'gradle.properties', 'settings.gradle']
+    branches: [main, 'redesign/calendar-beta2', 'release/calendar-410']
+    paths: ['app/**', 'docs/edition/**', 'docs/art/**', 'docs/fonts/**', '.github/workflows/android.yml', '.github/scripts/check-month-sizes.sh', 'build.gradle', 'gradle.properties', 'settings.gradle']
   pull_request:
     branches: [main]
-    paths: ['app/**', '.github/workflows/android.yml', '.github/scripts/check-month-sizes.sh', 'build.gradle', 'gradle.properties', 'settings.gradle']
+    paths: ['app/**', 'docs/edition/**', 'docs/art/**', 'docs/fonts/**', '.github/workflows/android.yml', '.github/scripts/check-month-sizes.sh', 'build.gradle', 'gradle.properties', 'settings.gradle']
   workflow_dispatch:
 permissions:
   contents: read

@@ -10,6 +10,7 @@ from pathlib import Path
 import subprocess
 import sys
 import struct
+from localize_readings import display
 home=Path(__file__).resolve().parents[2]
 out=home/'docs/edition'
 upstream=Path(sys.argv[1]).resolve()
@@ -59,7 +60,7 @@ def reference(r):
     label='; '.join(pretty) or p['sdisplay']
     return {'id':'r'+str(r['id']),'service':service[r['source']],'ref':label,'number':p['pericope'] if p['book'] in ('Apostol','Matthew','Mark','Luke','John') else '',
         'ranges':ranges,'assignment':r['desc'],'basis':'нерухома' if r['month'] else 'рухома','source':'orthocal','status':'слов’янський лекціонарій'}
-library={str(r['id']):reference(r) for arr in readings.values() for r in arr}
+library={str(r['id']):display(reference(r)) for arr in readings.values() for r in arr}
 groups={};plans=[]
 start=julian_to_gregorian(1800,1,1)
 for y in range(1800,2332):

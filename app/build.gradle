@@ -49,7 +49,7 @@ dependencies {
 
 // The native app and GitHub Pages load the same edition, byte for byte.
 def editionAssets = tasks.register('copyEditionAssets', Sync) {
-    from(rootProject.file('docs/edition')) { into 'edition' }
+    from(rootProject.file('docs')) { include 'edition/**', 'art/**', 'fonts/**' }
     into layout.buildDirectory.dir('generated/calendarAssets')
 }
 android.sourceSets.main.assets.srcDir(layout.buildDirectory.dir('generated/calendarAssets'))

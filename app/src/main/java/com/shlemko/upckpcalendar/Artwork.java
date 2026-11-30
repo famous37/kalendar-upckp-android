@@ -48,9 +48,8 @@ final class Artwork {
         }
         return works.values();
     }
-    static Work forDate(Context ctx, ChurchDate date) {
-        String key = FeastIcon.forDate(date);
-        if (key == null) return null;
+    static Work byId(Context ctx,String key) {
+        if (key.isEmpty()) return null;
         catalogue(ctx);
         return works.get(key);
     }

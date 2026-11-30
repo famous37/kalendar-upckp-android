@@ -39,7 +39,16 @@ final class BrowsePage {
         LinearLayout page = ui.page();
         page.setPadding(page.getPaddingLeft(), page.getPaddingTop(), page.getPaddingRight(), 0);
         page.addView(ui.serif(search ? a.getString(R.string.search_tab) : a.getString(R.string.favorites_title), 32, ui.ink));
-        if (search) addSearchBox(page);
+        if (search) {
+            addSearchBox(page);
+            String[] categories={"Усі","Святі та іменини","Свята","Ікони Богородиці","Поминальні дні"},keys={"","saint","feast","icon","memorial"};
+            int selected=Math.max(0,java.util.Arrays.asList(keys).indexOf(a.searchCategory));
+            TextView filter=ui.button(categories[selected]+" ▾",()->new android.app.AlertDialog.Builder(a)
+                .setTitle("Категорія пошуку").setSingleChoiceItems(categories,selected,(dialog,n)->{
+                    a.searchCategory=keys[n];a.browseFirst=0;a.browseTop=0;dialog.dismiss();a.render();
+                }).setNegativeButton(R.string.cancel,null).show());
+            page.addView(filter);
+        }
         section = ui.small("", ui.accent);
         ui.above(page, section, 16);
         list = new ListView(a);
@@ -64,7 +73,7 @@ final class BrowsePage {
         page.addView(empty, new LinearLayout.LayoutParams(MATCH, 0, 1));
 
         if (search) {
-            if (index == null || index.year != a.date.civil[0]) index = new CalendarIndex(a.data, a.date.civil[0]);
+            if (index == null || index.year != a.date.civil[0]) index = new CalendarIndex(a.edition, a.date.civil[0]);
             filter(a.query);
         } else {
             ArrayList<CalendarIndex.Result> hits = new ArrayList<>();
@@ -72,8 +81,7 @@ final class BrowsePage {
                 int jdn = ChurchDate.favoriteInYear(key, a.date.old[0]);
                 if (jdn == 0) continue;
                 ChurchDate date = new ChurchDate(jdn);
-                String movable = date.movable();
-                hits.add(new CalendarIndex.Result(date, movable.isEmpty() ? date.record(a.data).headline() : movable));
+                hits.add(new CalendarIndex.Result(date, a.edition.day(jdn,false).optString("title")));
             }
             display(hits, a.getString(R.string.old_style), a.getString(R.string.no_favorites), a.getString(R.string.save_hint));
         }
@@ -119,9 +127,9 @@ final class BrowsePage {
         });
     }
     private void filter(String value) {
-        List<CalendarIndex.Result> hits = index.find(value);
+        List<CalendarIndex.Result> hits = index.find(value,a.searchCategory);
         clear.setVisibility(value.isEmpty() ? View.GONE : View.VISIBLE);
-        String title = value.trim().isEmpty() ? a.getString(R.string.feasts_of_year,index.year) : a.getString(R.string.found_count,hits.size());
+        String title = value.trim().isEmpty() && a.searchCategory.isEmpty() ? a.getString(R.string.feasts_of_year,index.year) : a.getString(R.string.found_count,hits.size());
         display(hits, title, a.getString(R.string.no_results), a.getString(R.string.search_examples));
     }
     private void display(List<CalendarIndex.Result> hits, String title, String headline, String hint) {

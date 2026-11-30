@@ -36,7 +36,8 @@ public final class MainActivity extends Activity {
     private static final int[] TAB_ICONS = {R.drawable.ic_book, R.drawable.ic_month, R.drawable.ic_search, R.drawable.ic_bookmark};
     static final Locale UK = Locale.forLanguageTag("uk-UA");
     CalendarUi ui;
-    CalendarData data;
+    Edition edition;
+    String searchCategory="";
     SharedPreferences prefs;
     ChurchDate date;
     int monthAnchor, dayScroll, browseFirst, browseTop;
@@ -54,7 +55,6 @@ public final class MainActivity extends Activity {
     private FrameLayout stage;
     private View pageView;
     private BrowsePage browse;
-    private SourceYear2018 readings;
 
     private final BroadcastReceiver clock = new BroadcastReceiver() {
         @Override public void onReceive(Context context, Intent intent) { checkToday(); }
@@ -75,8 +75,9 @@ public final class MainActivity extends Activity {
         UiTheme.apply(this);
         super.onCreate(saved);
         prefs = getSharedPreferences("calendar_settings", MODE_PRIVATE);
-        try { data = CalendarData.load(this); }
+        try { edition = Edition.get(this); }
         catch (Exception e) {
+            android.util.Log.e("CalendarEdition","Load",e);
             new AlertDialog.Builder(this).setMessage(getString(R.string.load_failed))
                     .setPositiveButton(getString(R.string.close), (dialog, which) -> finish()).show();
             return;
@@ -85,6 +86,7 @@ public final class MainActivity extends Activity {
         int last = prefs.contains("civil_jdn") ? prefs.getInt("civil_jdn", observedToday)
                 : ChurchDate.fromMillis(prefs.getLong("last_selected_day", System.currentTimeMillis()));
         if (last == prefs.getInt("seen_today", observedToday) || getIntent().getBooleanExtra("open_today", false)) last = observedToday;
+        last=getIntent().getIntExtra("reminder_jdn",last);
         date = new ChurchDate(last);
         dayScroll = last == prefs.getInt("civil_jdn", last) ? prefs.getInt("last_scroll", 0) : 0;
         monthAnchor = date.jdn;
@@ -97,7 +99,7 @@ public final class MainActivity extends Activity {
             detailOrigin = Screen.valueOf(saved.getString("detailOrigin", Screen.DAY.name()));
             settingsOrigin = Screen.valueOf(saved.getString("settingsOrigin", Screen.DAY.name()));
             dayScroll = saved.getInt("scroll", 0);
-            query = saved.getString("query", "");
+            query = saved.getString("query", ""); searchCategory=saved.getString("category","");
             browseFirst = saved.getInt("browseFirst");
             browseTop = saved.getInt("browseTop");
             monthScroll=saved.getInt("monthScroll"); settingsScroll=saved.getInt("settingsScroll");
@@ -390,18 +392,15 @@ public final class MainActivity extends Activity {
         Toast.makeText(this, added ? getString(R.string.added) : getString(R.string.removed), Toast.LENGTH_SHORT).show();
         return added;
     }
-    org.json.JSONObject readings() throws Exception {
-        if (date.civil[0] != 2018) return null;
-        if (readings == null) readings = new SourceYear2018(this);
-        return readings.get(date.asCalendar());
-    }
     void share() {
-        CalendarData.Day item = date.record(data);
-        StringBuilder msg = new StringBuilder(date.weekday()).append(", ").append(ChurchDate.full(date.civil))
+        org.json.JSONObject day=edition.day(date.jdn,true);
+        StringBuilder msg=new StringBuilder(date.weekday()).append(", ").append(ChurchDate.full(date.civil))
                 .append("\n").append(ChurchDate.full(date.old)).append(" за старим стилем");
-        for (String line : new String[]{date.movable(), item.feast, item.note})
-            if (!line.isEmpty()) msg.append("\n\n").append(line);
-        for (String saint : item.saints) msg.append("\n\n").append(saint);
+        for(String key:new String[]{"events","saints"}){
+            String lines=DayTexts.join(day.optJSONArray(key),"title","\n");
+            if(!lines.isEmpty())msg.append("\n\n").append(lines);
+        }
+        msg.append("\n\n").append(day.optJSONObject("week").optString("text")).append(" · ").append(day.optJSONObject("fast").optString("label"));
         Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, msg.toString());
         startActivity(Intent.createChooser(send, getString(R.string.share_day)));
     }
@@ -437,6 +436,7 @@ public final class MainActivity extends Activity {
         out.putInt("day", date.jdn); out.putInt("month", monthAnchor);
         out.putString("screen", screen.name()); out.putString("detailOrigin", detailOrigin.name());
         out.putString("settingsOrigin", settingsOrigin.name()); out.putInt("scroll", dayScroll);
+        out.putString("category",searchCategory);
         out.putString("query", query); out.putInt("browseFirst", browseFirst); out.putInt("browseTop", browseTop);
     }
     @Override protected void onPause() {
@@ -450,10 +450,11 @@ public final class MainActivity extends Activity {
     @Override protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
-        if (intent.getBooleanExtra("open_today", false) && date != null) {
+        if ((intent.hasExtra("reminder_jdn") || intent.getBooleanExtra("open_today", false)) && date != null) {
             detailOrigin = Screen.DAY;
-            if (screen == Screen.DAY) selectDay(ChurchDate.today());
-            else navigateToDay(ChurchDate.today());
+            int target=intent.getIntExtra("reminder_jdn",ChurchDate.today());
+            if (screen == Screen.DAY) selectDay(target);
+            else navigateToDay(target);
         }
     }
     @Override protected void onStart() {

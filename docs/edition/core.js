@@ -3,7 +3,7 @@
  */
 (function (root) {
     "use strict";
-    var data = {}, cachedYears = {}, nameIndex = {}, floor = Math.floor;
+    var data = {}, cachedYears = {}, nameIndex = {}, nameForms = {}, searchYear, searchRows, floor = Math.floor;
     function mod(n, k) { return ((n % k) + k) % k; }
     function pad(n) { return (n < 10 ? "0" : "") + n; }
     function iso(a) { return a[0] + "-" + pad(a[1]) + "-" + pad(a[2]); }
@@ -52,10 +52,13 @@
     }
     function normalize(s){return (s||"").toLowerCase().replace(/['’ʼ]/g,"").replace(/i/g,"і").replace(/[-‑–]/g," ").replace(/\s+/g," ").trim();}
     function install(id,obj) {
-        data[id]=obj;cachedYears={};
+        data[id]=obj;if(/^[A-Z0-9]{3}$/.test(id))return;cachedYears={};searchYear=null;
         if(id==="names"){
-            nameIndex={};
-            obj.forEach(function(n){n.forms.concat(n.aliases).forEach(function(a){nameIndex[normalize(a)]=n;});});
+            nameIndex={};nameForms={};
+            obj.forEach(function(n){
+                n.forms.concat(n.aliases).forEach(function(a){nameIndex[normalize(a)]=n;});
+                n.forms.slice(1).forEach(function(a){nameForms[normalize(a)]=n;});
+            });
         }
     }
     function years(y) {
@@ -100,13 +103,13 @@
     function has(list,id){return list.some(function(e){return e.id===id;});}
     function details(delta,w,p,j,y) {
         var n;
-        if(delta>=-48 && delta<=-9){n=floor((delta+48)/7)+1;return {label:n+(w===6?"-ша неділя":"-ша седмиця"),number:n,cycle:w===6?"lent-sunday":"lent-week",text:(w===6?"Неділя ":"Седмиця ")+["перша","друга","третя","четверта","п’ята","шоста"][n-1]+" Великого посту"};}
+        if(delta>=-48 && delta<=-9){n=floor((delta+48)/7)+1;return {number:n,cycle:w===6?"lent-sunday":"lent-week",text:(w===6?"Неділя ":"Седмиця ")+["перша","друга","третя","четверта","п’ята","шоста"][n-1]+" Великого посту"};}
         if(delta===-8||delta===-7)return {cycle:"transition",text:delta===-8?"Лазарева субота":"Вербна неділя"};
         if(delta>=-6 && delta<0)return {cycle:"holy",text:"Страсна седмиця"};
         if(delta>=0 && delta<=6)return {cycle:"bright",text:"Світла седмиця"};
         if(delta>=7 && delta<=49){
             n=floor((delta-1)/7)+1+(w===6?1:0);
-            return {cycle:w===6?"paschal-sunday":"paschal-week",number:n,text:(w===6?"Неділя ":"Седмиця ")+n+"-га після Пасхи".replace(/-га/,"")};
+            return {cycle:w===6?"paschal-sunday":"paschal-week",number:n,text:(w===6?"Неділя ":"Седмиця ")+n+" після Пасхи"};
         }
         if(delta>=-70 && delta<-48){
             var phase=delta===-70?"Неділя про митаря і фарисея":delta<-63?"Седмиця після неділі про митаря і фарисея":delta===-63?"Неділя про блудного сина":delta<-56?"М’ясопусна седмиця":delta===-56?"Неділя м’ясопусна":delta===-49?"Неділя сиропусна":"Сирна седмиця";
@@ -118,7 +121,7 @@
     }
     function tone(j,y,delta,events) {
         if(delta>=0 && delta<=6)return {value:[1,2,3,4,5,6,8][delta],kind:"bright",label:"Пасхальний глас"};
-        if(delta>=-8 && delta<0 || events.some(function(e){return ["baptism","nativity","transfiguration","cross","ascension","pentecost"].indexOf(e.id)!==-1;}))return null;
+        if(delta>=-8 && delta<0)return null;
         var p=pascha(y); if(j<p+7)p=pascha(y-1);
         return {value:mod(floor((j-p-7)/7),8)+1,kind:"ordinary",label:"Глас Октоїха"};
     }
@@ -159,18 +162,21 @@
     function getNames(subjects) {
         var seen={},result=[];
         subjects.forEach(function(s){
-            if(s.type==="icon" || s.type==="phase")return;
-            var label=s.title.split(/\bXXX\b|, (?:матері|батька|сина|дочки|дружини) /)[0];
+            if(s.type!=="saint")return;
+            var label=s.title.split(/, (?:матері|батька|сина|дочки|дружини) /)[0];
             var tokens=normalize(label).split(/[^а-яіїєґ]+/);
-            tokens.forEach(function(t){var n=nameIndex[t];if(n&&!seen[n.name]){seen[n.name]=1;result.push(n.name);}});
+            tokens.forEach(function(t){var n=nameForms[t] || (s.rule && nameIndex[t]);if(n&&!seen[n.name]){seen[n.name]=1;result.push(n.name);}});
         });
         return result;
     }
     function quote(j){var q=data.quotes||[];return q.length?q[mod(j-2451545,q.length)]:null;}
     function day(j,full) {
         var civil=parts(j,false),old=parts(j,true),y=civil[0],p=pascha(y),delta=j-p,w=mod(j,7),ev=(years(y)[j]||[]).slice();
-        var zac=data.zacchaeus,oldIndex=j-jdn(old[0],1,1,true);
-        if(zac && zac[mod(old[0]-1800,532)].indexOf(oldIndex)!==-1)
+        var db=data.lectionary;
+        if(w===6 && db && delta<=-70 && delta>=-133 &&
+           db.groups[planGroup(db,old[0],j-jdn(old[0],1,1,true))].some(function(id){
+               var r=db.readings[id]; return r.service==="Літургія · Євангеліє" && !r.assignment && r.ref==="Лк. 19:1–10";
+           }))
             ev.push({id:"zacchaeus",type:"weekday",title:"Неділя про Закхея",priority:31,source:"orthocal"});
         ev.sort(function(a,b){return a.priority-b.priority;});
         var subjects=saints(old),art=null;
@@ -178,7 +184,11 @@
         var row={jdn:j,civil:civil,old:old,key:key(old),weekday:w,week:details(delta,w,p,j,y),tone:tone(j,y,delta,ev),events:ev,saints:subjects,fast:fast(j,old,delta,w,ev),memorial:ev.some(function(e){return e.type==="memorial";}),great:ev.some(function(e){return !!e.rank;}),icon:art||"",notes:notes(ev,old,delta),title:(ev[0]||subjects[0]||{title:"Церковний день"}).title};
         if(full){row.names=getNames(subjects.concat(ev));row.quote=quote(j);
             row.hymns=ev.filter(function(e){return (data.hymns||{})[e.id];}).map(function(e){return {event:e.title,hymn:data.hymns[e.id]};});
-            row.lives=(data.lives||[]).filter(function(l){return l.dates.indexOf(row.key)!==-1 || subjects.some(function(s){return l.match.every(function(m){return normalize(s.title).indexOf(normalize(m))!==-1;});});});
+            row.lives=(data.lives||[]).filter(function(l){return l.dates.indexOf(row.key)!==-1 || subjects.some(function(s){return l.match.length>1 && l.match.every(function(m){return normalize(s.title).indexOf(normalize(m))!==-1;});});});
+            row.lives=row.lives.map(function(l){
+                var result={};Object.keys(l).forEach(function(k){result[k]=l[k];});
+                var source=(data.sources||{})[l.source];result.credit=source?source[0]:"";return result;
+            });
         }
         return row;
     }
@@ -196,17 +206,45 @@
         return {archive:archive||null,rows:(db.groups[group]||[]).map(function(id){return db.readings[id];})};
     }
     function search(y,q,cat) {
-        q=normalize(q);var words=q?q.split(" "):[],hits=[],first=jdn(y,1,1,false),end=jdn(y+1,1,1,false),alias=nameIndex[q],queries=alias?alias.forms.map(normalize):[];
-        for(var j=first;j<end;j++){
-            var d=day(j,false),rows=d.events.concat(d.saints);
-            rows.forEach(function(r){
-                if(cat==="saint" && r.type!=="saint" || cat==="icon" && r.type!=="icon" || cat==="feast" && (r.type==="icon"||r.type==="saint"||r.type==="phase") || cat==="memorial" && r.type!=="memorial")return;
-                if(!q && !cat && !r.rule)return;
-                var t=normalize(r.title),tokens=t.split(/[^а-яіїєґ]+/);
-                if((!q || words.every(function(x){return t.indexOf(x)!==-1;}) || queries.some(function(x){return tokens.indexOf(x)!==-1;})))hits.push({jdn:j,id:r.id,title:r.title,type:r.type});
-            });
+        if(searchYear!==y){
+            searchRows=[];
+            for(var j=jdn(y,1,1,false),end=jdn(y+1,1,1,false);j<end;j++){
+                var d=day(j,false);
+                d.events.concat(d.saints).forEach(function(r){
+                    var t=normalize(r.title);
+                    searchRows.push({jdn:d.jdn,id:r.id,title:r.title,type:r.type,defaultRow:!!r.rule,text:t,words:t.split(/[^а-яіїєґ]+/)});
+                });
+            }
+            searchYear=y;
         }
-        return hits;
+        q=normalize(q);
+        var terms=q?q.split(" "):[], name=nameIndex[q], forms=name?name.forms.map(normalize):[];
+        return searchRows.filter(function(r){
+            if(cat==="feast" && ["feast","cycle","eve","weekday"].indexOf(r.type)===-1)return false;
+            if(cat && cat!=="feast" && cat!==r.type)return false;
+            if(!q && !cat && !r.defaultRow)return false;
+            return terms.every(function(t){return r.text.indexOf(t)!==-1;}) ||
+                (r.type==="saint" && forms.some(function(t){return r.words.indexOf(t)!==-1;}));
+        }).map(function(r){return {jdn:r.jdn,title:r.title,id:r.id,type:r.type};});
+    }
+    function passage(r,books) {
+        if(!r.ranges.length)return "";
+        var lines=[];
+        for(var i=0;i<r.ranges.length;i++){
+            var span=r.ranges[i],book=books[span[0]],start=span[1],end=span[2];
+            if(!book || end<start)return "";
+            for(var ch=floor(start/1000);ch<=floor(end/1000);ch++){
+                var chapter=book[ch];
+                if(!chapter)return "";
+                var first=ch===floor(start/1000)?start%1000:1;
+                var last=ch===floor(end/1000)?end%1000:Math.max.apply(null,Object.keys(chapter).map(Number));
+                for(var v=first;v<=last;v++){
+                    if(!chapter[v])return "";
+                    lines.push(ch+":"+v+"  "+chapter[v]);
+                }
+            }
+        }
+        return lines.join("\n");
     }
     function notify(j,types) {
         var d=day(j,true),out=[];
@@ -218,11 +256,12 @@
         if(types.indexOf("quote")!==-1 && d.quote)out.push(d.quote.text+" — "+d.quote.by);
         return out.join("\n");
     }
-    var api={install:install,data:data,jdn:jdn,parts:parts,iso:iso,key:key,mod:mod,pascha:pascha,table:table,day:day,observed:observed,readings:readings,search:search,notify:notify,normalize:normalize,ruleDate:ruleDate,getNames:getNames,planGroup:planGroup};
+    var api={passage:passage,install:install,data:data,jdn:jdn,parts:parts,iso:iso,key:key,mod:mod,pascha:pascha,table:table,day:day,observed:observed,readings:readings,search:search,notify:notify,normalize:normalize,ruleDate:ruleDate,getNames:getNames,planGroup:planGroup};
     root.CalendarBook=api;
     root.calendarDispatch=function(op,j,arg){
         if(op==="day")return JSON.stringify(day(j,!!arg));
         if(op==="readings")return JSON.stringify(readings(j));
+        if(op==="passage")return JSON.stringify(passage(data.lectionary.readings[j],data));
         if(op==="notify")return JSON.stringify(notify(j,String(arg).split(",")));
         if(op==="search"){var opts=JSON.parse(arg);return JSON.stringify(search(j,opts[0],opts[1]));}
         return JSON.stringify(table(j));

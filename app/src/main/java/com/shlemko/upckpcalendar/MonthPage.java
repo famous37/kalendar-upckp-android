@@ -56,7 +56,7 @@ final class MonthPage {
                     continue;
                 }
                 ChurchDate day=new ChurchDate(start+d-1);
-                if(!day.movable().isEmpty()||!day.record(a.data).feast.isEmpty())feasts.add(day);
+                if(a.edition.day(day.jdn,false).optJSONArray("events").length()>0)feasts.add(day);
                 row.addView(cell(day,today),cellParams(WRAP));
             }
             grid.addView(row);ui.rule(grid);
@@ -73,11 +73,9 @@ final class MonthPage {
         LinearLayout preview=ui.column();ui.pad(preview,14,9,14,5);
         preview.setBackground(ui.shape(ui.surface,12,ui.border));
         preview.addView(ui.text(selected.weekday()+" · "+ChurchDate.full(selected.civil),14,ui.accent));
-        String name=selected.movable();
-        if (name.isEmpty()) name=selected.record(a.data).headline();
-        ui.above(preview,ui.serif(DayAppearance.title(name),a.fontSize()+1,ui.ink),4);
-        String fasting=selected.fasting();
-        if(!LiturgicalCalendar.NO_FAST_MARK.equals(fasting)) ui.above(preview,ui.text(fasting,13,ui.muted),3);
+        org.json.JSONObject detail=a.edition.day(selected.jdn,false);
+        ui.above(preview,ui.serif(detail.optString("title"),a.fontSize()+1,ui.ink),4);
+        ui.above(preview,ui.text(detail.optJSONObject("fast").optString("label"),13,ui.muted),3);
         TextView open=ui.button(a.getString(R.string.open_day),()->a.selectDay(selected.jdn));
         open.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);ui.pad(open,0,2,0,2);
         open.setBackground(ui.pressed(0,6,0));preview.addView(open);
@@ -87,8 +85,7 @@ final class MonthPage {
         page.addView(ui.link(R.drawable.ic_cross_book,a.getString(R.string.paschal_table,year),"",()->InfoPages.pascha(a,year)));
         if(!feasts.isEmpty())ui.heading(page,a.getString(R.string.month_feasts));
         for(ChurchDate day:feasts) {
-            String movable=day.movable(), fixed=day.record(a.data).feast;
-            String feast=movable.isEmpty()?fixed:fixed.isEmpty()?movable:movable+" · "+fixed;
+            String feast=DayTexts.join(a.edition.day(day.jdn,false).optJSONArray("events"),"title"," · ");
             page.addView(ui.link(0,DayAppearance.title(feast),ChurchDate.format(day.civil)+" · "+day.weekday(),()->a.selectDay(day.jdn)));
             ui.rule(page);
         }
@@ -101,14 +98,14 @@ final class MonthPage {
     }
     private View cell(ChurchDate d,int today) {
         LinearLayout v=ui.column();v.setGravity(Gravity.CENTER);ui.pad(v,0,4,0,3);v.setMinimumHeight(ui.dp(52));
-        boolean selected=d.jdn==a.monthAnchor, current=d.jdn==today, great=DayAppearance.great(d);
+        boolean selected=d.jdn==a.monthAnchor, current=d.jdn==today, great=a.edition.day(d.jdn,false).optBoolean("great");
         int ink=selected?PAPER:great||Math.floorMod(d.jdn,7)==6?ui.accent:ui.ink;
         v.setBackground(ui.pressed(selected?WINE:0,10,current?(selected?GOLD:ui.accent):0));
         v.addView(ui.serif(String.valueOf(d.civil[2]),19,ink),ui.box(WRAP,WRAP));
         v.addView(ui.text(String.valueOf(d.old[2]),12,selected?PAPER:ui.muted),ui.box(WRAP,WRAP));
-        String status=d.fasting();
-        boolean free=LiturgicalCalendar.isFastFree(d.civil[0],d.civil[1],d.civil[2]);
-        boolean fast=!free&&!LiturgicalCalendar.NO_FAST_MARK.equals(status);
+        org.json.JSONObject fasting=a.edition.day(d.jdn,false).optJSONObject("fast");
+        String status=fasting.optString("label"),type=fasting.optString("type");
+        boolean free=type.equals("free"),fast=type.equals("fast")||type.equals("cheese");
         v.addView(new Marks(a,ui,great,fast,free,selected),ui.box(26,6));
         v.setContentDescription(d.weekday()+", "+ChurchDate.full(d.civil)+", "+a.getString(R.string.church_year,d.old[0])+", "+ChurchDate.format(d.old)
             +(current?", "+a.getString(R.string.today):"")+(great?", "+a.getString(R.string.great_feast):"")+(free||fast?", "+status:""));

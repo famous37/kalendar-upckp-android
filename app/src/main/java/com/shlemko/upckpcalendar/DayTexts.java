@@ -1,0 +1,64 @@
+package com.shlemko.upckpcalendar;
+
+import android.app.AlertDialog;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import java.util.ArrayList;
+
+final class DayTexts {
+    final MainActivity a;
+    final CalendarUi ui;
+    DayTexts(MainActivity a){this.a=a;ui=a.ui;}
+    static String join(JSONArray rows,String key,String separator){
+        ArrayList<String> lines=new ArrayList<>();
+        for(int i=0;rows!=null&&i<rows.length();i++)lines.add(key==null?rows.optString(i):rows.optJSONObject(i).optString(key));
+        return android.text.TextUtils.join(separator,lines);
+    }
+    void text(LinearLayout page,String value,boolean small){
+        if(value.isEmpty())return;
+        TextView v=small?ui.text(value,14,ui.muted):ui.serif(value,a.fontSize(),ui.ink);
+        v.setTextIsSelectable(true);v.setLineSpacing(ui.dp(2),1.04f);ui.above(page,v,6);
+    }
+    private void dialog(String title,String body,String source) {
+        LinearLayout box=ui.page();text(box,body,false);text(box,source,true);
+        new AlertDialog.Builder(a).setTitle(title).setView(ui.scroll(box)).setPositiveButton(R.string.close,null).show();
+    }
+    void add(LinearLayout page,JSONObject d) {
+        JSONObject plan=a.edition.readings(a.date.jdn), archive=plan.optJSONObject("archive");
+        ui.heading(page,a.getString(R.string.readings));
+        if(archive!=null){
+            JSONArray p=archive.optJSONArray("pages");
+            text(page,"Календар УПЦ КП 2018 · с. "+p.optInt(0)+(p.optInt(0)==p.optInt(1)?"":"–"+p.optInt(1)),true);
+            text(page,archive.optString("text"),false);
+        }
+        JSONArray readings=plan.optJSONArray("rows");
+        if(readings.length()>0)text(page,"Слов’янський лекціонарій",true);
+        for(int i=0;i<readings.length();i++){
+            JSONObject r=readings.optJSONObject(i);
+            String tag=r.optString("occasion"),num=r.optString("numberLabel");
+            page.addView(ui.link(R.drawable.ic_book,r.optString("ref"),r.optString("service")+(tag.isEmpty()?"":" · "+tag)+(num.isEmpty()?"":" · "+num),()->{
+                String verses=a.edition.passage(r);
+                dialog(r.optString("ref"),verses.isEmpty()?"Для цього зачала подано біблійне посилання.":verses,verses.isEmpty()?"":"П. Куліш та І. Пулюй · історичний правопис");
+            }));
+        }
+        JSONArray hymns=d.optJSONArray("hymns");
+        if(hymns.length()>0)ui.heading(page,"Тропарі й кондаки");
+        for(int i=0;i<hymns.length();i++){
+            JSONObject set=hymns.optJSONObject(i),h=set.optJSONObject("hymn");
+            page.addView(ui.link(R.drawable.ic_book,set.optString("event"),"Тропар і кондак",()->dialog(set.optString("event"),
+                "Тропар · глас "+h.optInt("troparionTone")+"\n"+h.optString("troparion")+"\n\nКондак · глас "+h.optInt("kontakionTone")+"\n"+h.optString("kontakion"),"Редакційний український переклад")));
+        }
+        JSONArray lives=d.optJSONArray("lives");
+        if(lives.length()>0)ui.heading(page,"Житія святих");
+        for(int i=0;i<lives.length();i++){
+            JSONObject l=lives.optJSONObject(i);
+            page.addView(ui.link(R.drawable.ic_book,l.optString("title"),l.optString("years"),()->dialog(l.optString("title"),l.optString("body"),l.optString("credit"))));
+        }
+        String names=join(d.optJSONArray("names"),null,", ");
+        if(!names.isEmpty()){ui.heading(page,"Іменини");text(page,names,false);}
+        JSONObject q=d.optJSONObject("quote");
+        if(q!=null){ui.heading(page,"Цитата дня");text(page,q.optString("text"),false);text(page,q.optString("by")+" · "+q.optString("translation","Переклад П. Куліша та І. Пулюя"),true);}
+    }
+}

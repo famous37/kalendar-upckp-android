@@ -1,41 +1,22 @@
-/* Постійна адреса календаря; кеш змінюється під час кожного розгортання. */
-const CACHE = 'upckp-site-__DEPLOY_REVISION__';
-const PRECACHE = ['./index.html', './site.webmanifest', './icon.png', './icon-192.png', './icon-512.png'];
-
-self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(PRECACHE)).then(() => self.skipWaiting()));
-});
-
-self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys().then(keys => Promise.all(
-      keys.filter(key => (key.startsWith('upckp-site-') || key.startsWith('upckp-html-')) && key !== CACHE)
-        .map(key => caches.delete(key))
-    )).then(() => self.clients.claim())
-  );
-});
-
-self.addEventListener('fetch', event => {
-  const request = event.request;
-  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
-
-  // Online users always get the latest version; saved files work offline.
-  event.respondWith((async () => {
-    const cache = await caches.open(CACHE);
-    try {
-      const response = await fetch(request, {cache: 'no-store'});
-      if (response.ok) {
-        await cache.put(request, response.clone());
-      }
-      return response;
-    } catch (error) {
-      const cached = await cache.match(request, {ignoreSearch: false});
-      if (cached) return cached;
-      if (request.mode === 'navigate') {
-        const home = await cache.match(new URL('index.html', self.registration.scope));
-        if (home) return home;
-      }
-      return Response.error();
-    }
-  })());
+const CACHE='upckp-site-4.1.0-__DEPLOY_REVISION__';
+const local=p=>new URL(p,self.registration.scope);
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+    const cache=await caches.open(CACHE);
+    const manifest=await fetch(local('offline.json'),{cache:'no-store'});
+    if(!manifest.ok)throw Error('offline.json');
+    const paths=await manifest.json();
+    await cache.addAll(paths.map(p=>new Request(local(p),{cache:'reload'})));
+    await self.skipWaiting();
+})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+    for(const k of await caches.keys())if(k!==CACHE&&(k.startsWith('upckp-site-')||k.startsWith('upckp-html-')))await caches.delete(k);
+    await self.clients.claim();
+})()));
+self.addEventListener('fetch',event=>{
+    const r=event.request,url=new URL(r.url);
+    if(r.method!=='GET'||url.origin!==self.location.origin||!url.href.startsWith(self.registration.scope))return;
+    event.respondWith((async()=>{const c=await caches.open(CACHE);
+        const key=r.mode==='navigate'?local('index.html'):r;
+        const hit=await c.match(key,{ignoreSearch:true});return hit||fetch(r);
+    })());
 });

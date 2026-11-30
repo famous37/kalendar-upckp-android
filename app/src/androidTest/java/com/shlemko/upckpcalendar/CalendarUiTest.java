@@ -44,10 +44,10 @@ public class CalendarUiTest {
             day.add(java.util.Calendar.DAY_OF_MONTH,1);
         }
         assertNull(source.get(day));
-        CalendarIndex index = new CalendarIndex(data, 2026);
-        assertTrue(index.find("ПАСХА").stream().anyMatch(r -> r.date.jdn == CalendarMath.gregorianToJdn(2026,4,12)));
-        assertTrue(index.find("Касіяна Римлянина").stream().anyMatch(r -> r.date.old[1] == 2 && r.date.old[2] == 29));
-        assertEquals(CalendarIndex.fold("пам’ять"),CalendarIndex.fold("пам'ять"));
+        CalendarIndex index = new CalendarIndex(Edition.get(ctx), 2026);
+        assertTrue(index.find("ПАСХА","feast").stream().anyMatch(r -> r.date.jdn == CalendarMath.gregorianToJdn(2026,4,12)));
+        assertTrue(index.find("Касіяна Римлянина","saint").stream().anyMatch(r -> r.date.old[1] == 2 && r.date.old[2] == 28));
+        assertEquals(index.find("пам’ять","").size(),index.find("памʼять","").size());
     }
 
     @Test public void monthSelectionAndBackKeepMonth() {

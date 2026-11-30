@@ -24,24 +24,24 @@ final class DayPage {
         controls.addView(today,ui.flex());
         controls.addView(ui.icon(R.drawable.ic_right,ui.ink,a.getString(R.string.next_day),() -> a.turnDay(1)),ui.box(48,48));
         page.addView(controls);
+        JSONObject day=a.edition.day(date.jdn,true);
+        DayTexts texts=new DayTexts(a);
         if (a.prefs.getBoolean("show_icons",true)) {
-            Artwork.Work work=Artwork.forDate(a,date);
+            Artwork.Work work=Artwork.byId(a,day.optString("icon"));
             if (work!=null) illustration(page,work);
         }
 
-        CalendarData.Day record=date.record(a.data);
-        String movable=date.movable();
-        if (!movable.isEmpty() || !record.feast.isEmpty()) {
-            band(page, a.getString(DayAppearance.great(date) ? R.string.great_feast : R.string.commemoration));
-            if (!movable.isEmpty()) feast(page,movable);
-            if (!record.feast.isEmpty() && !record.feast.equals(movable)) feast(page,record.feast);
+        JSONArray events=day.optJSONArray("events");
+        if(events.length()>0){
+            band(page,a.getString(day.optBoolean("great")?R.string.great_feast:R.string.commemoration));
+            for(int i=0;i<events.length();i++)feast(page,events.optJSONObject(i).optString("title"));
         }
-        if (!record.note.isEmpty()) {
-            TextView note=ui.text(record.note,a.fontSize()-2,ui.muted);
-            note.setGravity(Gravity.CENTER); ui.above(page,note,6);
-        }
-        String fasting=date.fasting();
-        if (!LiturgicalCalendar.NO_FAST_MARK.equals(fasting)) {
+        JSONObject tone=day.optJSONObject("tone");
+        texts.text(page,day.optJSONObject("week").optString("text")+(tone==null?"":" · "+tone.optString("label")+" "+tone.optInt("value")),true);
+        JSONObject fast=day.optJSONObject("fast");
+        String degree=fast.optString("degree"),fasting=fast.optString("label");
+        if(!degree.isEmpty()&&!degree.equals(fasting))fasting+=" · "+degree;
+        {
             LinearLayout wrap=ui.row();
             wrap.setGravity(Gravity.CENTER);
             LinearLayout pill=ui.row();
@@ -54,9 +54,11 @@ final class DayPage {
             wrap.addView(pill,ui.box(WRAP,WRAP));
             ui.above(page,wrap,9);
         }
-        if (!record.saints.isEmpty()) {
+        JSONArray saints=day.optJSONArray("saints");
+        if (saints.length()>0) {
             ui.heading(page,a.getString(R.string.saints));
-            for (String name: record.saints) {
+            for (int i=0;i<saints.length();i++) {
+                String name=saints.optJSONObject(i).optString("title");
                 TextView entry=ui.serif(name,a.fontSize(),ui.ink);
                 entry.setTextIsSelectable(true);
                 entry.setLineSpacing(ui.dp(2),1.05f);
@@ -64,7 +66,8 @@ final class DayPage {
                 page.addView(entry); ui.rule(page);
             }
         }
-        if (date.civil[0]==2018) readings(page);
+        texts.text(page,DayTexts.join(day.optJSONArray("notes"),null,"\n"),true);
+        texts.add(page,day);
         page.addView(ui.link(R.drawable.ic_share,a.getString(R.string.share_day),"",a::share));
         return ui.scroll(page);
     }
@@ -142,19 +145,5 @@ final class DayPage {
         TextView title=ui.serif(DayAppearance.title(name),a.fontSize()+6,ui.ink);
         title.setGravity(Gravity.CENTER); title.setTextIsSelectable(true);
         ui.above(page,title,3);
-    }
-    private void readings(LinearLayout page) {
-        try {
-            JSONObject entry=a.readings();
-            if (entry==null) return;
-            String lines=entry.optString("scripture_lines_2018").replace("\\n","\n").trim();
-            if (lines.isEmpty()) return;
-            ui.heading(page,a.getString(R.string.readings));
-            TextView text=ui.serif(lines,a.fontSize(),ui.ink);text.setTextIsSelectable(true);
-            ui.above(page,text,8);
-            JSONArray pages=entry.getJSONArray("source_pages");
-            int first=pages.getInt(0),last=pages.getInt(1);
-            ui.above(page,ui.text(a.getString(R.string.reading_source,first+(first==last?"":"–"+last)),13,ui.muted),5);
-        } catch (Exception e) {ui.above(page,ui.text(a.getString(R.string.reading_failed),14,ui.muted),8);}
     }
 }

@@ -58,16 +58,15 @@ public class CalendarWidget extends AppWidgetProvider {
         views.setTextViewText(R.id.widget_date,String.format(Locale.forLanguageTag("uk-UA"),
             "%d %s",old[2],CalendarData.MONTHS[old[1]-1]));
         try{
-            CalendarData.Day data=CalendarData.load(context).getOld(old[1],old[2]);
-            String movable=LiturgicalCalendar.movableFeast(y,m,d);
-            views.setTextViewText(R.id.widget_saints,DayAppearance.title(movable.isEmpty()?data.headline():movable));
-        }catch(Exception e){views.setTextViewText(R.id.widget_saints,context.getString(R.string.open_calendar));}
-        if(layout==R.layout.widget_calendar_large){
-            views.setTextViewText(R.id.widget_civil, context.getString(R.string.civil_widget,new SimpleDateFormat("d MMMM yyyy",Locale.forLanguageTag("uk-UA")).format(now.getTime())));
-            String status=LiturgicalCalendar.fastSummary(y,m,d);
-            views.setTextViewText(R.id.widget_fast,status);
-            views.setViewVisibility(R.id.widget_fast,LiturgicalCalendar.NO_FAST_MARK.equals(status)?android.view.View.GONE:android.view.View.VISIBLE);
-        }
+            org.json.JSONObject day=Edition.get(context).day(CalendarMath.gregorianToJdn(y,m,d),false);
+            views.setTextViewText(R.id.widget_saints,day.optString("title"));
+            if(layout==R.layout.widget_calendar_large){
+                views.setTextViewText(R.id.widget_civil, context.getString(R.string.civil_widget,new SimpleDateFormat("d MMMM yyyy",Locale.forLanguageTag("uk-UA")).format(now.getTime())));
+                org.json.JSONObject fast=day.optJSONObject("fast");
+                views.setTextViewText(R.id.widget_fast,fast.optString("label"));
+                views.setViewVisibility(R.id.widget_fast,fast.optString("type").equals("ordinary")?android.view.View.GONE:android.view.View.VISIBLE);
+            }
+        }catch(RuntimeException e){views.setTextViewText(R.id.widget_saints,context.getString(R.string.open_calendar));}
         Intent open=new Intent(context,MainActivity.class);
         open.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP);
         open.putExtra("open_today",true);

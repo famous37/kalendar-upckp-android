@@ -9,6 +9,9 @@ import java.util.Calendar;
 
 public final class DailyReminder extends BroadcastReceiver {
     private static final String FIRE="com.shlemko.upckpcalendar.DAILY", CHANNEL="church_day";
+    static final String[] KEYS={"day","great","fast","memorial","names","quote"};
+    static final String[] LABELS={"Пам’ять дня","Великі свята","Початок посту","Поминальні дні","Іменини","Цитата дня"};
+    static final java.util.Set<String> DEFAULT=java.util.Collections.singleton("day");
     private static PendingIntent alarm(Context c) {
         return PendingIntent.getBroadcast(c,672,new Intent(c,DailyReminder.class).setAction(FIRE),PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);
     }
@@ -38,17 +41,18 @@ public final class DailyReminder extends BroadcastReceiver {
     }
     @Override public void onReceive(Context c,Intent intent) {
         if(FIRE.equals(intent.getAction()) && c.getSharedPreferences("calendar_settings",0).getBoolean("daily_reminder",false) && allowed(c)) {
-            ChurchDate d=new ChurchDate(ChurchDate.today());
+            SharedPreferences prefs=c.getSharedPreferences("calendar_settings",0);
+            ChurchDate d=new ChurchDate(ChurchDate.today()+(prefs.getBoolean("reminder_tomorrow",false)?1:0));
             try {
-                CalendarData.Day record=d.record(CalendarData.load(c));
-                String label=DayAppearance.title(d.movable().isEmpty()?record.headline():d.movable());
+                String label=Edition.get(c).notify(d.jdn,android.text.TextUtils.join(",",prefs.getStringSet("reminder_types",DEFAULT)));
+                if(label.isEmpty()){schedule(c);return;}
                 NotificationManager manager=c.getSystemService(NotificationManager.class);
                 Notification.Builder notification;
                 if(Build.VERSION.SDK_INT>=26) {
                     manager.createNotificationChannel(new NotificationChannel(CHANNEL,c.getString(R.string.notification_channel),NotificationManager.IMPORTANCE_DEFAULT));
                     notification=new Notification.Builder(c,CHANNEL);
                 } else notification=new Notification.Builder(c);
-                Intent open=new Intent(c,MainActivity.class).putExtra("open_today",true).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP|Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                Intent open=new Intent(c,MainActivity.class).putExtra("reminder_jdn",d.jdn).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP|Intent.FLAG_ACTIVITY_SINGLE_TOP);
                 notification.setSmallIcon(R.drawable.ic_notification).setColor(CalendarUi.WINE)
                     .setContentTitle(d.weekday()+" · "+ChurchDate.format(d.old)+" "+c.getString(R.string.old_short))
                     .setContentText(label).setStyle(new Notification.BigTextStyle().bigText(label))
