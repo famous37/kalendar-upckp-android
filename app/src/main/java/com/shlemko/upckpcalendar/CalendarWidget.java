@@ -74,11 +74,44 @@ public class CalendarWidget extends AppWidgetProvider {
         views.setTextColor(R.id.widget_title,accent); views.setTextColor(R.id.widget_civil,accent);
         boolean churchFirst=CalendarPreferences.prefs(context).getBoolean("church_first",true);
         int[] primary=churchFirst?day.old:day.civil, secondary=churchFirst?day.civil:day.old;
-        views.setTextViewText(R.id.widget_date,compact||width<220?shortDate(primary):ChurchDate.full(primary));
-        views.setTextViewText(R.id.widget_title,CalendarPreferences.label(context));
-        views.setViewVisibility(R.id.widget_title,compact?android.view.View.GONE:android.view.View.VISIBLE);
-        views.setTextViewText(R.id.widget_civil,shortDate(secondary));
-        views.setViewVisibility(R.id.widget_civil,Arrays.equals(primary,secondary)||compact&&height<62?android.view.View.GONE:android.view.View.VISIBLE);
+        float density=context.getResources().getDisplayMetrics().density;
+        int iconSize=compact?26:large?44:36, padding=compact?6:large?10:8;
+        int textWidth=Math.max(24,Math.round((width-iconSize-padding*2-5-6)*density));
+        int available=Math.max(1,Math.round((height-padding*2-4)*density));
+        String dateText=compact||width<220?shortDate(primary):ChurchDate.full(primary);
+        String titleText=CalendarPreferences.label(context), civilText=shortDate(secondary);
+        boolean showTitle=!compact, showCivil=!Arrays.equals(primary,secondary)&&(!compact||height>=76);
+        int dateFont=large?24:compact?17:20, metaFont=compact?11:12, font=large?16:compact?14:15;
+        android.text.TextPaint datePaint=paint(context,dateFont,true), metaPaint=paint(context,metaFont,false), paint=paint(context,font,false);
+        // Measure with the actual scaled system font, including user accessibility settings.
+        if(lines(dateText,datePaint,textWidth)>2)dateText=shortDate(primary);
+        while(lines(dateText,datePaint,textWidth)>1 && dateFont>12)datePaint=paint(context,--dateFont,true);
+        if(lines(dateText,datePaint,textWidth)>1)dateText=shortDate(primary);
+        int header=headerHeight(dateText,datePaint,metaPaint,textWidth,showTitle,showCivil);
+        while(header+paint.getFontSpacing()+density*2>available && (font>11||dateFont>13||metaFont>10)){
+            if(font>11)paint=paint(context,--font,false);
+            if(dateFont>13)datePaint=paint(context,--dateFont,true);
+            if(metaFont>10)metaPaint=paint(context,--metaFont,false);
+            header=headerHeight(dateText,datePaint,metaPaint,textWidth,showTitle,showCivil);
+        }
+        if(header+paint.getFontSpacing()+density*2>available && showTitle){
+            showTitle=false;header=headerHeight(dateText,datePaint,metaPaint,textWidth,showTitle,showCivil);
+        }
+        if(header+paint.getFontSpacing()+density*2>available && showCivil){
+            showCivil=false;header=headerHeight(dateText,datePaint,metaPaint,textWidth,showTitle,showCivil);
+        }
+        int room=Math.max(1,Math.min(large?7:compact?2:4,
+            (int)((available-header-density*2)/Math.max(1,paint.getFontSpacing()))));
+        views.setTextViewText(R.id.widget_date,dateText);
+        views.setTextViewTextSize(R.id.widget_date,TypedValue.COMPLEX_UNIT_SP,dateFont);
+        views.setTextViewText(R.id.widget_title,titleText);
+        views.setTextViewTextSize(R.id.widget_title,TypedValue.COMPLEX_UNIT_SP,metaFont);
+        views.setViewVisibility(R.id.widget_title,showTitle?android.view.View.VISIBLE:android.view.View.GONE);
+        views.setTextViewText(R.id.widget_civil,civilText);
+        views.setTextViewTextSize(R.id.widget_civil,TypedValue.COMPLEX_UNIT_SP,metaFont);
+        views.setViewVisibility(R.id.widget_civil,showCivil?android.view.View.VISIBLE:android.view.View.GONE);
+        views.setTextViewTextSize(R.id.widget_saints,TypedValue.COMPLEX_UNIT_SP,font);
+        views.setInt(R.id.widget_saints,"setMaxLines",room);
         try {
             CalendarData.Day data=day.record(CalendarData.load(context));
             LinkedHashSet<String> names=new LinkedHashSet<>();
@@ -86,15 +119,6 @@ public class CalendarWidget extends AppWidgetProvider {
             if(!data.feast.isEmpty())names.add(DayAppearance.title(data.feast));
             names.addAll(data.saints);
             if(names.isEmpty())names.add(context.getString(R.string.open_calendar));
-            float density=context.getResources().getDisplayMetrics().density;
-            int iconSize=compact?26:large?44:36, padding=compact?6:large?10:8;
-            int textWidth=Math.max(45,Math.round((width-iconSize-padding*2-5)*density));
-            int font=large?14:compact?11:12;
-            android.text.TextPaint paint=new android.text.TextPaint(android.graphics.Paint.ANTI_ALIAS_FLAG);
-            paint.setTypeface(android.graphics.Typeface.create("sans-serif",android.graphics.Typeface.NORMAL));
-            paint.setTextSize(android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_SP,font,context.getResources().getDisplayMetrics()));
-            int header=compact?30:large?52:44;
-            int room=Math.max(1,Math.min(large?6:compact?2:4,(int)((height-padding*2-header)*density/Math.max(1,paint.getFontSpacing()))));
             String separator=large?"\n":" · ";
             List<String> chosen=new ArrayList<>();
             for(String name:names) {
@@ -120,6 +144,17 @@ public class CalendarWidget extends AppWidgetProvider {
             PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
         views.setOnClickPendingIntent(R.id.widget_card,click);
         manager.updateAppWidget(id,views);
+    }
+    private static android.text.TextPaint paint(Context context,int size,boolean bold) {
+        android.text.TextPaint p=new android.text.TextPaint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        p.setTypeface(android.graphics.Typeface.create("sans-serif",bold?android.graphics.Typeface.BOLD:android.graphics.Typeface.NORMAL));
+        p.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP,size,context.getResources().getDisplayMetrics()));
+        return p;
+    }
+    private static int headerHeight(String date,android.text.TextPaint datePaint,android.text.TextPaint meta,int width,boolean title,boolean civil) {
+        int dateHeight=android.text.StaticLayout.Builder.obtain(date,0,date.length(),datePaint,Math.max(1,width))
+            .setIncludePad(false).setMaxLines(2).build().getHeight();
+        return dateHeight+(int)Math.ceil(meta.getFontSpacing())*((title?1:0)+(civil?1:0));
     }
     private static int lines(String s,android.text.TextPaint p,int width) {
         return android.text.StaticLayout.Builder.obtain(s,0,s.length(),p,Math.max(1,width)).setIncludePad(false).build().getLineCount();

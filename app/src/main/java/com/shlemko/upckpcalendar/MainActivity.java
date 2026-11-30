@@ -212,7 +212,7 @@ public final class MainActivity extends Activity {
             item.setMinimumHeight(ui.dp(48));
             item.setBackgroundColor(android.graphics.Color.TRANSPARENT);
             ImageView glyph = ui.image(TAB_ICONS[i], active ? ui.accent : ui.muted);
-            ui.pad(glyph, 12, 6, 12, 6);
+            ui.pad(glyph, 10, 5, 10, 5);
             glyph.setDuplicateParentStateEnabled(true);
             glyph.setBackground(ui.pressed(active?ui.blush:0,12,0));
             item.addView(glyph, ui.box(48,38));
