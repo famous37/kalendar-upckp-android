@@ -1,0 +1,49 @@
+name: Sign calendar release with existing key
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  signed:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/release/calendar-410' || github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: gradle/actions/setup-gradle@v4
+        with: {gradle-version: '8.11.1'}
+      - name: Verify calendar dates
+        run: node tools/edition/test-calendar-styles.js
+      - name: Restore existing signing key and build
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$ANDROID_KEYSTORE_PASSWORD" ] || [ -z "$ANDROID_KEY_ALIAS" ] || [ -z "$ANDROID_KEY_PASSWORD" ]; then
+            echo "::error::Existing signing key is not configured. Do not generate a new key for an update."
+            exit 1
+          fi
+          export ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/calendar-release.jks"
+          trap 'rm -f "$ANDROID_KEYSTORE_PATH"' EXIT
+          umask 077
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$ANDROID_KEYSTORE_PATH"
+          gradle --no-daemon :app:testDebugUnitTest :app:lintDebug :app:assembleRelease :app:bundleRelease
+          apk=$(find app/build/outputs/apk/release -name '*.apk' -print -quit)
+          aab=$(find app/build/outputs/bundle/release -name '*.aab' -print -quit)
+          apksigner=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)
+          "$apksigner" verify --verbose --print-certs "$apk" | tee "$RUNNER_TEMP/signing-report.txt"
+          grep -iq '4d70cfeb69d752660031aedd1dbbb526a28ec0db44ef680899bd6623a536bfe4' "$RUNNER_TEMP/signing-report.txt"
+          jarsigner -verify "$aab"
+          mkdir -p signed
+          cp "$apk" signed/Tserkovnyi-Kalendar-4.1.0.apk
+          cp "$aab" signed/Tserkovnyi-Kalendar-4.1.0.aab
+          cp "$RUNNER_TEMP/signing-report.txt" signed/
+          (cd signed && sha256sum *.apk *.aab > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signed-calendar-4.1.0
+          path: signed/

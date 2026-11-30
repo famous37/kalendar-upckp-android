@@ -158,7 +158,7 @@
         if(md===106)return result("free","Богоявлення · посту немає","Посту немає");
         if(md>=1225||md<=104)return result("free","Святки","Посту немає");
         if(md===105||md===829||md===914)return result("fast","Одноденний піст","Їжа з олією");
-        if(delta>=0&&delta<=6||delta>=50&&delta<=56||delta>=-69&&delta<=-63)return result("free","Суцільна седмиця","Посту немає");
+        if(delta>=0&&delta<=6||delta>=49&&delta<=55||delta>=-69&&delta<=-63)return result("free","Суцільна седмиця","Посту немає");
         if(delta>=-55&&delta<=-49)return result("cheese","Сирна седмиця","Без м’яса");
         var label="",start=false,degree="";
         if(delta>=-48&&delta<0){label=delta>=-6?"Страсна седмиця":delta===-8?"Лазарева субота":delta===-7?"Вербна неділя":"Великий піст";start=delta===-48;

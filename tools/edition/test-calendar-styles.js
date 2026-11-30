@@ -20,3 +20,16 @@ assert.equal(civil(book.pascha(2027)),'2027-03-28');
 book.configure('julian','orthodox');
 assert.equal(civil(book.pascha(2027)),'2027-05-02');
 console.log('Calendar style and PDF 2027 reference checks passed');
+book.install('reference2027',require('../../docs/edition/reference2027.json'));
+book.install('events',require('../../docs/edition/events.json'));
+book.install('saints',require('../../docs/edition/saints.json'));
+assert.equal(Object.keys(book.data.reference2027).length,365);
+for(const [date,ref] of Object.entries(book.data.reference2027)){
+ const [y,m,d]=date.split('-').map(Number), day=book.day(book.jdn(y,m,d,false),true);
+ assert.equal(day.reference2027.text,ref.text,date);
+ const first=ref.text.split('\n')[0];
+ if(/Різдвяний піст|Великий піст|Страсна седмиця|Петрів піст|Успенський піст|Одноденний піст|Пісний день/.test(first))assert.equal(day.fast.type,'fast',date);
+ if(/Святки|Загальниця|Світла седмиця|Троїцька загальниця/.test(first))assert.equal(day.fast.type,'free',date);
+ if(/Сирна седмиця/.test(first))assert.equal(day.fast.type,'cheese',date);
+}
+console.log('365 PDF rows and explicitly labelled fasting days passed');
