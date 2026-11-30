@@ -42,7 +42,7 @@ final class Edition {
             cx.evaluateReader(scope,src,"core.js",1,null);
             book=(Scriptable)ScriptableObject.getProperty(scope,"CalendarBook");
             json=(Scriptable)ScriptableObject.getProperty(scope,"JSON");
-            for(String key:new String[]{"events","saints","names","quotes","hymns","lives","lectionary","source2018","sources"})
+            for(String key:new String[]{"events","saints","names","quotes","hymns","lives","lectionary","source2018","sources","reference2027"})
                 install(cx,key,key);
         } catch(IOException ex){throw new IllegalStateException("Could not open calendar",ex);}
         finally {org.mozilla.javascript.Context.exit();}

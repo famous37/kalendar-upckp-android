@@ -210,6 +210,7 @@
         ev.some(function(e){art=e.icon;return !!art;});
         var row={jdn:j,civil:civil,old:old,key:key(old),weekday:w,week:details(delta,w,p,j,y),tone:tone(j,y,delta,ev),events:ev,saints:subjects,fast:fast(j,old,delta,w,ev),memorial:ev.some(function(e){return e.type==="memorial";}),great:ev.some(function(e){return !!e.rank;}),icon:art||"",notes:notes(ev,old,delta),title:(ev[0]||subjects[0]||{title:"Церковний день"}).title};
         if(full){row.names=getNames(subjects.concat(ev));row.quote=quote(j);
+            if(style==="julian"&&!western&&data.reference2027)row.reference2027=data.reference2027[iso(civil)]||null;
             row.hymns=ev.filter(function(e){return (data.hymns||{})[e.id];}).map(function(e){return {event:e.title,hymn:data.hymns[e.id]};});
             row.lives=(data.lives||[]).filter(function(l){return l.dates.indexOf(row.key)!==-1 || subjects.some(function(s){return l.match.length>1 && l.match.every(function(m){return normalize(s.title).indexOf(normalize(m))!==-1;});});});
             row.lives=row.lives.map(function(l){

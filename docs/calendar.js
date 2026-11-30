@@ -3,7 +3,7 @@ const book=CalendarBook, main=document.querySelector('#main'), panel=document.qu
 const months=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
 const monthTitles=['Січень','Лютий','Березень','Квітень','Травень','Червень','Липень','Серпень','Вересень','Жовтень','Листопад','Грудень'];
 const weekdays=['Понеділок','Вівторок','Середа','Четвер','П’ятниця','Субота','Неділя'];
-const assets=['saints','events','names','hymns','lives','quotes','lectionary','source2018','sources'];
+const assets=['saints','events','names','hymns','lives','quotes','lectionary','source2018','sources','reference2027'];
 const tabs=['day','month','search','saved','pascha'];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fd=a=>a[2]+' '+months[a[1]-1]+' '+a[0];
@@ -39,11 +39,12 @@ function dayPage(){
     const people=d.saints.map(r=>'<li>'+esc(r.title)+'</li>').join('');
     const events=d.events.map(e=>'<p class="reading">'+esc(e.title)+'</p>').join('');
     const archive=plan.archive?'<p class="minor">Календар УПЦ КП 2018 · с. '+esc([...new Set(plan.archive.pages)].join('–'))+'</p><p class="verses">'+esc(plan.archive.text)+'</p>':'';
+    const reference=d.reference2027?sectionDetails('Календар-зразок 2027 · PDF '+d.reference2027.page,'<p class="verses">'+esc(d.reference2027.text)+'</p>'):'';
     const readings=plan.rows.map(r=>'<button class="entry" data-reading="'+esc(r.id)+'">'+esc(r.ref)+'<small>'+esc([r.service,r.occasion,r.numberLabel].filter(Boolean).join(' · '))+'</small></button>').join('');
     const hymns=d.hymns.map(({event,hymn:h})=>sectionDetails(event,'<h3>Тропар · глас '+h.troparionTone+'</h3><p class="reading">'+esc(h.troparion)+'</p><h3>Кондак · глас '+h.kontakionTone+'</h3><p class="reading">'+esc(h.kontakion)+'</p><p class="minor">Редакційний український переклад</p>')).join('');
     const lives=d.lives.map(l=>sectionDetails(l.title,'<p>'+esc(l.years)+'</p><p class="reading">'+esc(l.body)+'</p><small>'+refLink(l.source)+'</small>')).join('');
     const quote=d.quote?'<blockquote>'+esc(d.quote.text)+'</blockquote><p class="minor">'+esc(d.quote.by)+' · '+esc(d.quote.translation||'Переклад П. Куліша та І. Пулюя')+'</p>':'';
-    return '<div class="day-layout"><div>'+hero+controls+actions+card('Церковний день',events+dayRules)+card('Святі та ікони дня',people?'<ul class="saints">'+people+'</ul>':'')+card('Тропарі й кондаки',hymns)+card('Житія святих',lives)+comparison+'</div><aside>'+card('Читання дня',archive+(plan.unverifiedStyle?'<p class="minor">Читання для цього стилю ще не звірено.</p>':'<p class="minor">Слов’янський лекціонарій</p>'+readings))+card('Іменини',esc(d.names.join(', ')))+card('Цитата дня',quote)+'</aside></div>';
+    return '<div class="day-layout"><div>'+hero+controls+actions+card('Церковний день',events+dayRules)+card('Святі та ікони дня',people?'<ul class="saints">'+people+'</ul>':'')+card('Тропарі й кондаки',hymns)+card('Житія святих',lives)+comparison+'</div><aside>'+card('Читання дня',archive+(plan.unverifiedStyle?'<p class="minor">Читання для цього стилю ще не звірено.</p>':'<p class="minor">Слов’янський лекціонарій</p>'+readings))+reference+card('Іменини',esc(d.names.join(', ')))+card('Цитата дня',quote)+'</aside></div>';
 }
 function monthPage(){
     const [y,m]=book.parts(state.anchor,false), first=book.jdn(y,m,1,false),end=book.jdn(y+(m===12),m===12?1:m+1,1,false);

@@ -34,6 +34,8 @@ final class DayTexts {
             text(page,archive.optString("text"),false);
         }
         if(plan.optBoolean("unverifiedStyle"))text(page,a.getString(R.string.unverified_readings),true);
+        JSONObject ref=d.optJSONObject("reference2027");
+        if(ref!=null)page.addView(ui.link(R.drawable.ic_book,a.english()?"2027 reference calendar":"Календар-зразок 2027","PDF · "+ref.optInt("page"),()->dialog(a.english()?"2027 reference calendar":"Календар-зразок 2027",ref.optString("text"),"PDF · "+ref.optInt("page"))));
         JSONArray readings=plan.optJSONArray("rows");
         if(readings.length()>0)text(page,"Слов’янський лекціонарій",true);
         for(int i=0;i<readings.length();i++){
