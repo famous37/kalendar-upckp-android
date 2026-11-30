@@ -1,1 +1,1 @@
-<bitmap xmlns:android="http://schemas.android.com/apk/res/android" android:src="@drawable/launcher_selected" android:gravity="fill" android:filter="true"/>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android"><item android:drawable="@drawable/launcher_ground"/><item android:drawable="@drawable/launcher_mark"/></layer-list>

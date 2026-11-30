@@ -93,7 +93,7 @@ final class BrowsePage {
         input.setHint(a.getString(R.string.search_hint));
         input.setContentDescription(a.getString(R.string.search_calendar));
         input.setInputType(InputType.TYPE_CLASS_TEXT);
-        input.setTypeface(ui.readingFont());
+        input.setTypeface(ui.controlFont());
         input.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
         input.setBackgroundColor(Color.TRANSPARENT);
         ui.pad(input, 10, 6, 0, 6);

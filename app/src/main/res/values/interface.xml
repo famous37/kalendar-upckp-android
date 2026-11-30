@@ -88,4 +88,20 @@
     <string name="translation_notice">Переклад інтерфейсу; неперекладені імена святих та свята залишено українською.</string>
     <string name="switch_language">Переключити на англійську</string>
     <string name="feast_calculator">Калькулятор церковних свят</string>
+    <string name="updates">Оновлення</string>
+    <string name="auto_updates">Автоматична перевірка</string>
+    <string name="update_frequency">Раз на добу, за наявності інтернету</string>
+    <string name="check_now">Перевірити зараз</string>
+    <string name="current_version">Поточна версія: %s</string>
+    <string name="available_version">Доступна версія: %s</string>
+    <string name="last_check">Остання успішна перевірка: %s</string>
+    <string name="never_checked">Ще не перевірялося</string>
+    <string name="checking_updates">Перевіряємо оновлення…</string>
+    <string name="up_to_date">Нових версій немає</string>
+    <string name="update_error">Не вдалося перевірити. Перевірте інтернет і повторіть спробу.</string>
+    <string name="open_release">Відкрити нову версію</string>
+    <string name="update_channel">Оновлення застосунку</string>
+    <string name="update_available">Доступне оновлення</string>
+    <string name="update_notification">Нова версія: %s</string>
+    <string name="update_policy">Завантаження та встановлення виконуються лише за вашим підтвердженням.</string>
 </resources>

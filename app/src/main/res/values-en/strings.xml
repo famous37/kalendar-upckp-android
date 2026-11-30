@@ -99,4 +99,20 @@
     <string-array name="calendar_styles"><item>Julian</item><item>Revised Julian</item><item>Gregorian</item></string-array>
     <string name="switch_language">Switch to Ukrainian</string>
     <string name="feast_calculator">Feast date calculator</string>
+    <string name="updates">Updates</string>
+    <string name="auto_updates">Automatic checks</string>
+    <string name="update_frequency">Once a day when connected</string>
+    <string name="check_now">Check now</string>
+    <string name="current_version">Current version: %s</string>
+    <string name="available_version">Available version: %s</string>
+    <string name="last_check">Last successful check: %s</string>
+    <string name="never_checked">Not checked yet</string>
+    <string name="checking_updates">Checking for updates…</string>
+    <string name="up_to_date">You are up to date</string>
+    <string name="update_error">Unable to check. Check your connection and try again.</string>
+    <string name="open_release">Open new release</string>
+    <string name="update_channel">App updates</string>
+    <string name="update_available">Update available</string>
+    <string name="update_notification">New version: %s</string>
+    <string name="update_policy">Download and installation require your confirmation.</string>
 </resources>

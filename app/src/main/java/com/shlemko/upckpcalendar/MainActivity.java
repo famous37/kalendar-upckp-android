@@ -102,6 +102,7 @@ public final class MainActivity extends Activity {
         browse = new BrowsePage(this);
         buildShell();
         render();
+        UpdateWorker.schedule(this);
 
     }
     private void buildShell() {

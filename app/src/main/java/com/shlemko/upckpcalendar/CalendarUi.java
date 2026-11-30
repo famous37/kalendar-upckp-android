@@ -26,12 +26,13 @@ final class CalendarUi {
     private static Typeface book;
     static Typeface MEDIUM;
     Typeface readingFont(){return book;}
+    Typeface controlFont(){return Typeface.create("sans-serif",Typeface.NORMAL);}
 
     CalendarUi(Activity activity) {
         this.activity = activity;
         dark = UiTheme.isDark(activity);
         black = activity.getSharedPreferences("calendar_settings", 0).getInt("theme", 0) == 3;
-        if (book == null) { book = Typeface.createFromAsset(activity.getAssets(), "fonts/NotoSerif-Regular.ttf"); MEDIUM=Typeface.create(book,Typeface.BOLD); }
+        if (book == null) { book = Typeface.createFromAsset(activity.getAssets(), "fonts/NotoSerif-Regular.ttf"); MEDIUM=Typeface.create("sans-serif-medium",Typeface.NORMAL); }
         bg = black ? Color.BLACK : Color.parseColor(ThemeTokens.background(dark));
         surface = black ? 0xff100e10 : Color.parseColor(ThemeTokens.surface(dark));
         ink = Color.parseColor(ThemeTokens.ink(dark));
@@ -76,7 +77,7 @@ final class CalendarUi {
     }
     TextView text(CharSequence value, float size, int color) {
         TextView v = new TextView(activity);
-        v.setTypeface(book);
+        v.setTypeface(Typeface.create("sans-serif",Typeface.NORMAL));
         v.setText(value);
         v.setTextSize(size);
         v.setTextColor(color);
@@ -118,10 +119,13 @@ final class CalendarUi {
         ImageButton b = new ImageButton(activity);
         b.setImageResource(resource);
         b.setImageTintList(ColorStateList.valueOf(color));
-        b.setScaleType(ImageView.ScaleType.CENTER);
+        b.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        pad(b,12,12,12,12);
+        b.setMinimumWidth(dp(48)); b.setMinimumHeight(dp(48));
         b.setContentDescription(description);
         b.setBackground(pressed(0, 24, 0));
         b.setOnClickListener(v -> click.run());
+        b.setFocusable(true);
         return b;
     }
     TextView button(String label, Runnable click) {
