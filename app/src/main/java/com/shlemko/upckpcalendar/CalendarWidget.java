@@ -64,7 +64,7 @@ public class CalendarWidget extends AppWidgetProvider {
         }
         views.setTextViewText(R.id.widget_date,ChurchDate.format(old));
         try{
-            CalendarData.Day data=CalendarData.load(context).getOld(old[1],old[2]);
+            CalendarData.Day data=day.record(CalendarData.load(context));
             String movable=day.movable();
             views.setTextViewText(R.id.widget_saints,DayAppearance.title(movable.isEmpty()?data.headline():movable));
         }catch(Exception e){views.setTextViewText(R.id.widget_saints,context.getString(R.string.open_calendar));}

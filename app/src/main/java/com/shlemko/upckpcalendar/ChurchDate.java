@@ -32,7 +32,7 @@ final class ChurchDate {
     Calendar asCalendar() { return new GregorianCalendar(civil[0], civil[1] - 1, civil[2], 12, 0); }
     String movable() { String name=LiturgicalCalendar.movableFeast(civil[0], civil[1], civil[2],calendarStyle); return name.equals("Початок Великого посту") ? "" : name; }
     String fasting() { return LiturgicalCalendar.fastSummary(civil[0], civil[1], civil[2]); }
-    CalendarData.Day record(CalendarData data) { return data.getOld(old[1], old[2]); }
+    CalendarData.Day record(CalendarData data) { return data.localized(this); }
     static int favoriteInYear(String key, int oldYear) {
         String[] parts = key.split("-");
         if (parts.length != 2) return 0;

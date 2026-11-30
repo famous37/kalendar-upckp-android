@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="app_name">Церковний календар</string>
     <string name="widget_description">Дата і пам’ять святих</string>
     <string name="widget_compact_description">Дата та свято</string>

@@ -17,6 +17,7 @@ public final class CalendarData {
     private static final Pattern MARKS = Pattern.compile("^(?:r\\+|[+_%&-])+\\s*");
     private static volatile CalendarData cached;
     private final Day[][] months = new Day[12][];
+    private final JSONObject englishFixed, englishFeasts;
 
     public static CalendarData load(Context context) throws Exception {
         CalendarData result = cached;
@@ -30,6 +31,12 @@ public final class CalendarData {
     }
 
     private CalendarData(Context context) throws Exception {
+        try(InputStream in=context.getAssets().open("calendar_en_2027.json"); ByteArrayOutputStream out=new ByteArrayOutputStream()) {
+            byte[] buf=new byte[8192]; int n; while((n=in.read(buf))!=-1) out.write(buf,0,n);
+            JSONObject english=new JSONObject(out.toString(StandardCharsets.UTF_8.name()));
+            englishFixed=english.getJSONObject("fixed"); englishFeasts=english.getJSONObject("feasts");
+            if(englishFixed.length()!=366) throw new IllegalStateException("Incomplete English menologion");
+        }
         try (InputStream in = context.getAssets().open("calendar.json");
              ByteArrayOutputStream out = new ByteArrayOutputStream()) {
             byte[] buf = new byte[8192];
@@ -51,6 +58,19 @@ public final class CalendarData {
 
     public Day getOld(int month, int day) { return months[month - 1][day - 1]; }
 
+    Day localized(ChurchDate date) {
+        if(!ChurchDate.language.getLanguage().equals("en")) return getOld(date.old[1],date.old[2]);
+        String key=String.format(java.util.Locale.ROOT,"%02d-%02d",date.old[1],date.old[2]);
+        JSONArray values=englishFixed.optJSONArray(key);
+        ArrayList<String> names=new ArrayList<>();
+        if(values!=null) for(int i=0;i<values.length();i++) names.add(values.optString(i));
+        if(key.equals("02-28") && !date.calendarStyle.leap(date.old[0])) {
+            JSONArray leap=englishFixed.optJSONArray("02-29");
+            if(leap!=null) for(int i=0;i<leap.length();i++) names.add(leap.optString(i));
+        }
+        String feast=englishFeasts.optString(key,FeastNames.english(getOld(date.old[1],date.old[2]).feast));
+        return new Day(feast,names,"");
+    }
     private static String clean(String text) {
         return MARKS.matcher(TextCorrections.display(text).trim()).replaceFirst("").trim();
     }
@@ -67,6 +87,10 @@ public final class CalendarData {
                 if (!saint.isEmpty() && !saint.equals(feast)) list.add(saint);
             }
             saints = Collections.unmodifiableList(list);
+        }
+        Day(String feast,List<String> memorials,String note) {
+            this.feast=feast; this.note=note;
+            this.saints=Collections.unmodifiableList(new ArrayList<>(memorials));
         }
         public String headline() {
             if (!feast.isEmpty()) return feast;

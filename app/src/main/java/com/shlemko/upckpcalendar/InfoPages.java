@@ -58,7 +58,7 @@ final class InfoPages {
             .setTitle(R.string.language).setSingleChoiceItems(languages,lang,(dialog,which)->{
                 a.prefs.edit().putString("language",which==0?"uk":"en").apply();dialog.dismiss();CalendarWidget.refreshAll(a);a.recreate();
             }).setNegativeButton(R.string.cancel,null).show()));
-        if(lang==1) ui.above(page,ui.text(a.getString(R.string.translation_notice),14,ui.muted),4);
+
         ui.rule(page);
         page.addView(ui.link(R.drawable.ic_info,a.getString(R.string.about),"",a::about));
         return ui.scroll(page);

@@ -163,11 +163,23 @@ public final class MainActivity extends Activity {
         String title = screen == Screen.ABOUT ? getString(R.string.about) : screen == Screen.SETTINGS ? getString(R.string.settings) : getString(R.string.app_name);
         TextView name = ui.serif(title, 21, ui.ink);
         ui.pad(name, nested ? 2 : 11, 5, 0, 5);
+        name.setMaxLines(2);
         bar.addView(name, ui.flex());
+        TextView languageButton=ui.button(ChurchDate.language.getLanguage().equals("en")?"UA":"EN",this::toggleLanguage);
+        languageButton.setTextSize(13);
+        languageButton.setGravity(android.view.Gravity.CENTER);
+        languageButton.setContentDescription(getString(R.string.switch_language));
+        bar.addView(languageButton,ui.box(48,48));
         if (!nested) bar.addView(ui.icon(R.drawable.ic_settings, ui.ink, getString(R.string.settings), () -> {
             settingsOrigin = screen;
             navigate(Screen.SETTINGS);
         }), ui.box(48,48));
+    }
+    private void toggleLanguage() {
+        remember();
+        prefs.edit().putString("language",CalendarPreferences.language(this).getLanguage().equals("en")?"uk":"en").apply();
+        CalendarWidget.refreshAll(this);
+        recreate();
     }
     private void navigation() {
         tabs.removeAllViews();

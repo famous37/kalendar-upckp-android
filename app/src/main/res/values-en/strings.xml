@@ -97,4 +97,5 @@
     <string-array name="themes"><item>System</item><item>Light</item><item>Dark</item><item>AMOLED</item></string-array>
     <string-array name="font_sizes"><item>Small</item><item>Standard</item><item>Medium</item><item>Large</item><item>Extra large</item></string-array>
     <string-array name="calendar_styles"><item>Julian</item><item>Revised Julian</item><item>Gregorian</item></string-array>
+    <string name="switch_language">Switch to Ukrainian</string>
 </resources>
