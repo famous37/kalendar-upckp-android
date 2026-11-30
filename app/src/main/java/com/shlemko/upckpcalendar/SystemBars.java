@@ -39,7 +39,8 @@ final class SystemBars {
                 controller.setSystemBarsAppearance(dark?0:mask,mask);
             }
         }else{
-            int flags=View.SYSTEM_UI_FLAG_LAYOUT_STABLE|View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN|View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION;
+            int flags=View.SYSTEM_UI_FLAG_LAYOUT_STABLE|View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN;
+            if(Build.VERSION.SDK_INT>=26)flags|=View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION;
             if(!dark)flags|=View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
             if(!dark&&Build.VERSION.SDK_INT>=26)flags|=View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
             w.getDecorView().setSystemUiVisibility(flags);

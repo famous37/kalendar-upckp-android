@@ -6,7 +6,7 @@ import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.RippleDrawable;
+import android.graphics.drawable.StateListDrawable;
 import android.os.Build;
 import android.view.Gravity;
 import android.view.View;
@@ -104,8 +104,13 @@ final class CalendarUi {
         return d;
     }
     Drawable pressed(int fill, int radius, int stroke) {
-        return new RippleDrawable(ColorStateList.valueOf(dark ? 0x33ffffff : 0x2274354a),
-                shape(fill, radius, stroke), shape(Color.WHITE, radius, 0));
+        StateListDrawable states=new StateListDrawable();
+        int resting=fill==Color.TRANSPARENT?Color.TRANSPARENT:fill;
+        int feedback=dark?0xff30282a:0xffeaded5;
+        states.addState(new int[]{android.R.attr.state_pressed},shape(feedback,radius,stroke));
+        states.addState(new int[]{android.R.attr.state_focused},shape(feedback,radius,stroke));
+        states.addState(new int[]{},shape(resting,radius,stroke));
+        return states;
     }
     ImageView image(int resource, int color) {
         ImageView v = new ImageView(activity);

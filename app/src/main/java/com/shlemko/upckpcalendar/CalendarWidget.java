@@ -56,8 +56,8 @@ public class CalendarWidget extends AppWidgetProvider {
         int width=size.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH,0);
         int height=size.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT,0);
         if(width>0 && height>0) {
-            layout=height<90 || width<155 ? R.layout.widget_calendar_compact :
-                height>=165 && width>=240 ? R.layout.widget_calendar_large : R.layout.widget_calendar;
+            layout=height<76 || width<155 ? R.layout.widget_calendar_compact :
+                height>=120 && width>=240 ? R.layout.widget_calendar_large : R.layout.widget_calendar;
         }
         boolean compact=layout==R.layout.widget_calendar_compact, large=layout==R.layout.widget_calendar_large;
         if(width<=0)width=compact?130:large?260:180;
@@ -65,7 +65,7 @@ public class CalendarWidget extends AppWidgetProvider {
         ChurchDate day=new ChurchDate(ChurchDate.today());
         RemoteViews views=new RemoteViews(context.getPackageName(),layout);
         boolean dark=UiTheme.isDark(context);
-        views.setInt(R.id.widget_root,"setBackgroundResource",
+        views.setInt(R.id.widget_card,"setBackgroundResource",
             context.getSharedPreferences("calendar_settings",0).getInt("theme",0)==3 ? R.drawable.widget_background_black : dark?R.drawable.widget_background:R.drawable.widget_background_light);
         int accent=Color.parseColor(ThemeTokens.accent(dark)),ink=Color.parseColor(ThemeTokens.ink(dark));
         if(context.getSharedPreferences("calendar_settings",0).getBoolean("seasonal",false))
@@ -87,14 +87,14 @@ public class CalendarWidget extends AppWidgetProvider {
             names.addAll(data.saints);
             if(names.isEmpty())names.add(context.getString(R.string.open_calendar));
             float density=context.getResources().getDisplayMetrics().density;
-            float scaled=context.getResources().getDisplayMetrics().scaledDensity;
-            int iconSize=compact?30:large?60:42, padding=compact?4:large?8:6;
+            int iconSize=compact?26:large?44:36, padding=compact?6:large?10:8;
             int textWidth=Math.max(45,Math.round((width-iconSize-padding*2-5)*density));
             int font=large?14:compact?11:12;
             android.text.TextPaint paint=new android.text.TextPaint(android.graphics.Paint.ANTI_ALIAS_FLAG);
-            paint.setTypeface(android.os.Build.VERSION.SDK_INT>=26?context.getResources().getFont(R.font.calendar_serif):android.graphics.Typeface.create("serif",android.graphics.Typeface.NORMAL));
+            paint.setTypeface(android.graphics.Typeface.create("sans-serif",android.graphics.Typeface.NORMAL));
             paint.setTextSize(android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_SP,font,context.getResources().getDisplayMetrics()));
-            int room=Math.max(1,Math.min(large?7:compact?2:3,(int)((height-padding*2-(compact?30:46))*density/Math.max(1,paint.getFontSpacing()))));
+            int header=compact?30:large?52:44;
+            int room=Math.max(1,Math.min(large?6:compact?2:4,(int)((height-padding*2-header)*density/Math.max(1,paint.getFontSpacing()))));
             String separator=large?"\n":" · ";
             List<String> chosen=new ArrayList<>();
             for(String name:names) {
@@ -118,7 +118,7 @@ public class CalendarWidget extends AppWidgetProvider {
         open.putExtra("open_today",true);
         PendingIntent click=PendingIntent.getActivity(context,id,open,
             PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
-        views.setOnClickPendingIntent(R.id.widget_root,click);
+        views.setOnClickPendingIntent(R.id.widget_card,click);
         manager.updateAppWidget(id,views);
     }
     private static int lines(String s,android.text.TextPaint p,int width) {

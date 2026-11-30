@@ -131,7 +131,8 @@ public final class MainActivity extends Activity {
         SystemBars.listen(root,(left,top,right,bottom,ime)->{
             safeTop=top;safeBottom=bottom;keyboardVisible=ime>bottom;
             if(Build.VERSION.SDK_INT<30){
-                root.setPadding(left,top,right,Math.max(bottom,ime));
+                // Android 7 uses framework navigation-bar fitting to keep all tab hit targets visible.
+                root.setPadding(left,top,right,Build.VERSION.SDK_INT<26?0:Math.max(bottom,ime));
                 safeTop=0;safeBottom=0;
                 bar.setPadding(ui.dp(12),0,ui.dp(6),0);
                 tabs.setPadding(ui.dp(6),ui.dp(1),ui.dp(6),ui.dp(1));
@@ -209,10 +210,11 @@ public final class MainActivity extends Activity {
             LinearLayout item = ui.column();
             item.setGravity(Gravity.CENTER);
             item.setMinimumHeight(ui.dp(48));
-            item.setBackground(ui.pressed(0, 14, 0));
+            item.setBackgroundColor(android.graphics.Color.TRANSPARENT);
             ImageView glyph = ui.image(TAB_ICONS[i], active ? ui.accent : ui.muted);
             ui.pad(glyph, 12, 6, 12, 6);
-            if (active) glyph.setBackground(ui.shape(ui.blush, 14, 0));
+            glyph.setDuplicateParentStateEnabled(true);
+            glyph.setBackground(ui.pressed(active?ui.blush:0,12,0));
             item.addView(glyph, ui.box(48,38));
             item.setSelected(active);
             item.setFocusable(true);
@@ -301,8 +303,8 @@ public final class MainActivity extends Activity {
     private void enter(int direction) {
         if (!animations()) return;
         pageView.setTranslationX(ui.dp(direction==0?0:12*direction));
-        pageView.setAlpha(.9f);
-        pageView.animate().translationX(0).alpha(1).setDuration(155).setInterpolator(new android.view.animation.DecelerateInterpolator()).start();
+        pageView.setAlpha(.97f);
+        pageView.animate().translationX(0).alpha(1).setDuration(140).setInterpolator(new android.view.animation.DecelerateInterpolator()).start();
     }
     void turnDay(int direction) {
         selectDay(date.jdn+direction); enter(direction);
