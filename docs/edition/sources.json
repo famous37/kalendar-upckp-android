@@ -1,0 +1,42 @@
+{
+ "kp2018": [
+  "Православний церковний календар на 2018 рік · УПЦ Київського Патріархату",
+  "https://ukrcoc.org/wp-content/uploads/2017/10/Calendar-2018.pdf"
+ ],
+ "orthocal": [
+  "Orthocal · слов’янський лекціонарій, MIT, Brian Glass",
+  "https://github.com/brianglass/orthocal-python/tree/63f5aa7acaff1422bbb40c0e0a1b29aca05bbb0e"
+ ],
+ "kulish": [
+  "Святе Письмо · П. Куліш, І. Пулюй, І. Нечуй-Левицький. Історичний правопис, суспільне надбання",
+  "https://ebible.org/details.php?id=ukr1871"
+ ],
+ "ant": [
+  "Encyclopedia of Ukraine · Kyivan Cave Monastery",
+  "https://www.encyclopediaofukraine.com/pages/K/Y/KyivanCaveMonastery.htm"
+ ],
+ "theo": [
+  "Encyclopedia of Ukraine · Saint Theodosius of the Caves",
+  "https://www.encyclopediaofukraine.com/pages/S/A/SaintTheodosiusoftheCaves.htm"
+ ],
+ "mohyla": [
+  "Encyclopedia of Ukraine · Petro Mohyla",
+  "https://www.encyclopediaofukraine.com/pages/M/O/MohylaPetro.htm"
+ ],
+ "olha": [
+  "Encyclopedia of Ukraine · Olha",
+  "https://www.encyclopediaofukraine.com/pages/O/L/OlhaPrincess.htm"
+ ],
+ "rus": [
+  "Encyclopedia of Ukraine · Christianization of Ukraine",
+  "https://www.encyclopediaofukraine.com/pages/C/H/ChristianizationofUkraine.htm"
+ ],
+ "pent": [
+  "Цвітна Тріодь · власний український переклад давнього богослужбового тексту",
+  "https://www.oca.org/liturgics/music-downloads/pentecostarion"
+ ],
+ "menaion": [
+  "Мінея · власний український переклад давнього богослужбового тексту",
+  "https://www.oca.org/liturgics/music-downloads/theophany"
+ ]
+}

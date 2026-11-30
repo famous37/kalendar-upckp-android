@@ -1,0 +1,1823 @@
+{
+ "events": [
+  {
+   "id": "publican",
+   "title": "Неділя про митаря і фарисея",
+   "rule": [
+    "pascha",
+    -70
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 11
+  },
+  {
+   "id": "prodigal",
+   "title": "Неділя про блудного сина",
+   "rule": [
+    "pascha",
+    -63
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 12
+  },
+  {
+   "id": "meat-memorial",
+   "title": "М’ясопусна вселенська поминальна субота",
+   "rule": [
+    "pascha",
+    -57
+   ],
+   "type": "memorial",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 13
+  },
+  {
+   "id": "judgement",
+   "title": "Неділя м’ясопусна, про Страшний суд",
+   "rule": [
+    "pascha",
+    -56
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 13
+  },
+  {
+   "id": "shio",
+   "title": "Преподобний Шіо Мгвимський",
+   "rule": [
+    "pascha",
+    -52
+   ],
+   "type": "saint",
+   "priority": 45,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 14
+  },
+  {
+   "id": "ascetic-fathers",
+   "title": "Собор усіх преподобних отців, що в подвигу просяяли",
+   "rule": [
+    "pascha",
+    -50
+   ],
+   "type": "saint",
+   "priority": 45,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 15
+  },
+  {
+   "id": "forgiveness",
+   "title": "Неділя сиропусна. Прощена неділя",
+   "rule": [
+    "pascha",
+    -49
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 15
+  },
+  {
+   "id": "lent",
+   "title": "Початок Великого посту",
+   "rule": [
+    "pascha",
+    -48
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 16
+  },
+  {
+   "id": "theodore",
+   "title": "Субота великомученика Феодора Тирона",
+   "rule": [
+    "pascha",
+    -43
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 17
+  },
+  {
+   "id": "orthodoxy",
+   "title": "Торжество Православ’я",
+   "rule": [
+    "pascha",
+    -42
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 17
+  },
+  {
+   "id": "stromyn",
+   "title": "Кіпрська ікона Божої Матері у Стромині",
+   "rule": [
+    "pascha",
+    -42
+   ],
+   "type": "icon",
+   "priority": 45,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 17
+  },
+  {
+   "id": "lent-memorial-2",
+   "title": "Поминальна субота другої седмиці Великого посту",
+   "rule": [
+    "pascha",
+    -36
+   ],
+   "type": "memorial",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 18
+  },
+  {
+   "id": "palamas",
+   "title": "Неділя святителя Григорія Палами",
+   "rule": [
+    "pascha",
+    -35
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 18
+  },
+  {
+   "id": "caves-fathers",
+   "title": "Собор преподобних отців Києво-Печерських",
+   "rule": [
+    "pascha",
+    -35
+   ],
+   "type": "saint",
+   "priority": 45,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 18
+  },
+  {
+   "id": "lent-memorial-3",
+   "title": "Поминальна субота третьої седмиці Великого посту",
+   "rule": [
+    "pascha",
+    -29
+   ],
+   "type": "memorial",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 20
+  },
+  {
+   "id": "veneration-cross",
+   "title": "Неділя Хрестопоклонна",
+   "rule": [
+    "pascha",
+    -28
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 20
+  },
+  {
+   "id": "lent-memorial-4",
+   "title": "Поминальна субота четвертої седмиці Великого посту",
+   "rule": [
+    "pascha",
+    -22
+   ],
+   "type": "memorial",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 21
+  },
+  {
+   "id": "climacus",
+   "title": "Неділя преподобного Іоана Ліствичника",
+   "rule": [
+    "pascha",
+    -21
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 22
+  },
+  {
+   "id": "great-canon",
+   "title": "Четвер Великого канону",
+   "rule": [
+    "pascha",
+    -17
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 23
+  },
+  {
+   "id": "akathist",
+   "title": "Субота Акафіста. Похвала Пресвятої Богородиці",
+   "rule": [
+    "pascha",
+    -15
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 24
+  },
+  {
+   "id": "mary-egypt",
+   "title": "Неділя преподобної Марії Єгипетської",
+   "rule": [
+    "pascha",
+    -14
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 24
+  },
+  {
+   "id": "forty-end",
+   "title": "Завершення Святої Чотиридесятниці",
+   "rule": [
+    "pascha",
+    -9
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 25
+  },
+  {
+   "id": "lazarus",
+   "title": "Лазарева субота",
+   "rule": [
+    "pascha",
+    -8
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 25
+  },
+  {
+   "id": "palm",
+   "title": "Вхід Господній у Єрусалим. Вербна неділя",
+   "rule": [
+    "pascha",
+    -7
+   ],
+   "type": "cycle",
+   "priority": 5,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 26,
+   "icon": "palm",
+   "rank": "дванадесяте"
+  },
+  {
+   "id": "holy-mon",
+   "title": "Великий понеділок",
+   "rule": [
+    "pascha",
+    -6
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 26
+  },
+  {
+   "id": "holy-tue",
+   "title": "Великий вівторок",
+   "rule": [
+    "pascha",
+    -5
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 26
+  },
+  {
+   "id": "holy-wed",
+   "title": "Велика середа",
+   "rule": [
+    "pascha",
+    -4
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 27
+  },
+  {
+   "id": "holy-thu",
+   "title": "Великий четвер",
+   "rule": [
+    "pascha",
+    -3
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 27
+  },
+  {
+   "id": "holy-fri",
+   "title": "Велика п’ятниця",
+   "rule": [
+    "pascha",
+    -2
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 27
+  },
+  {
+   "id": "holy-sat",
+   "title": "Велика субота",
+   "rule": [
+    "pascha",
+    -1
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 28
+  },
+  {
+   "id": "pascha",
+   "title": "Світле Христове Воскресіння. Пасха",
+   "rule": [
+    "pascha",
+    0
+   ],
+   "type": "cycle",
+   "priority": 0,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 29,
+   "icon": "pascha",
+   "rank": "Пасха"
+  },
+  {
+   "id": "bright-mon",
+   "title": "Світлий понеділок",
+   "rule": [
+    "pascha",
+    1
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 29
+  },
+  {
+   "id": "bright-tue",
+   "title": "Світлий вівторок",
+   "rule": [
+    "pascha",
+    2
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 29
+  },
+  {
+   "id": "bright-wed",
+   "title": "Світла середа",
+   "rule": [
+    "pascha",
+    3
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 30
+  },
+  {
+   "id": "bright-thu",
+   "title": "Світлий четвер",
+   "rule": [
+    "pascha",
+    4
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 30
+  },
+  {
+   "id": "bright-fri",
+   "title": "Світла п’ятниця",
+   "rule": [
+    "pascha",
+    5
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 30
+  },
+  {
+   "id": "bright-sat",
+   "title": "Світла субота",
+   "rule": [
+    "pascha",
+    6
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 30
+  },
+  {
+   "id": "iveron",
+   "title": "Іверська ікона Божої Матері",
+   "rule": [
+    "pascha",
+    2
+   ],
+   "type": "icon",
+   "priority": 45,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 29
+  },
+  {
+   "id": "shuya",
+   "title": "Шуйська ікона Божої Матері",
+   "rule": [
+    "pascha",
+    2
+   ],
+   "type": "icon",
+   "priority": 45,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 29
+  },
+  {
+   "id": "gareja-martyrs",
+   "title": "Преподобномученики Давидо-Гареджийські",
+   "rule": [
+    "pascha",
+    2
+   ],
+   "type": "saint",
+   "priority": 45,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 29
+  },
+  {
+   "id": "sinai-fathers",
+   "title": "Собор преподобних отців Синайських",
+   "rule": [
+    "pascha",
+    3
+   ],
+   "type": "saint",
+   "priority": 45,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 30
+  },
+  {
+   "id": "kasper",
+   "title": "Касперівська ікона Божої Матері",
+   "rule": [
+    "pascha",
+    3
+   ],
+   "type": "icon",
+   "priority": 45,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 30
+  },
+  {
+   "id": "fountain",
+   "title": "Ікона Божої Матері «Живоносне джерело»",
+   "rule": [
+    "pascha",
+    5
+   ],
+   "type": "icon",
+   "priority": 45,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 30
+  },
+  {
+   "id": "thomas",
+   "title": "Антипасха. Фомина неділя",
+   "rule": [
+    "pascha",
+    7
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 30
+  },
+  {
+   "id": "radonitsa",
+   "title": "Радониця. Поминання спочилих",
+   "rule": [
+    "pascha",
+    9
+   ],
+   "type": "memorial",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 31
+  },
+  {
+   "id": "myrrh",
+   "title": "Неділя святих жон-мироносиць, праведних Йосифа Аримафейського та Никодима",
+   "rule": [
+    "pascha",
+    14
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 32
+  },
+  {
+   "id": "tamara",
+   "title": "Благовірна Тамара, цариця Грузинська",
+   "rule": [
+    "pascha",
+    14
+   ],
+   "type": "saint",
+   "priority": 45,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 32
+  },
+  {
+   "id": "paralytic",
+   "title": "Неділя про розслабленого",
+   "rule": [
+    "pascha",
+    21
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 33
+  },
+  {
+   "id": "abraham-relics",
+   "title": "Перенесення мощей мученика Авраамія Болгарського",
+   "rule": [
+    "pascha",
+    21
+   ],
+   "type": "saint",
+   "priority": 45,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 33
+  },
+  {
+   "id": "tabitha",
+   "title": "Праведна Тавифа",
+   "rule": [
+    "pascha",
+    21
+   ],
+   "type": "saint",
+   "priority": 45,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 33
+  },
+  {
+   "id": "midpentecost",
+   "title": "Переполовення П’ятидесятниці",
+   "rule": [
+    "pascha",
+    24
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 33
+  },
+  {
+   "id": "mozdok",
+   "title": "Моздокська ікона Божої Матері",
+   "rule": [
+    "pascha",
+    24
+   ],
+   "type": "icon",
+   "priority": 45,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 33
+  },
+  {
+   "id": "dubno",
+   "title": "Дубенсько-Красногорська ікона Божої Матері",
+   "rule": [
+    "pascha",
+    24
+   ],
+   "type": "icon",
+   "priority": 45,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 33
+  },
+  {
+   "id": "samaritan",
+   "title": "Неділя про самарянку",
+   "rule": [
+    "pascha",
+    28
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 34
+  },
+  {
+   "id": "midpentecost-leave",
+   "title": "Віддання Переполовення",
+   "rule": [
+    "pascha",
+    31
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 35
+  },
+  {
+   "id": "blind",
+   "title": "Неділя про сліпого",
+   "rule": [
+    "pascha",
+    35
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 35
+  },
+  {
+   "id": "pascha-leave",
+   "title": "Віддання Пасхи",
+   "rule": [
+    "pascha",
+    38
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 36
+  },
+  {
+   "id": "ascension",
+   "title": "Вознесіння Господнє",
+   "rule": [
+    "pascha",
+    39
+   ],
+   "type": "cycle",
+   "priority": 5,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 37,
+   "icon": "ascension",
+   "rank": "дванадесяте"
+  },
+  {
+   "id": "nicaea",
+   "title": "Неділя святих отців І Вселенського Собору",
+   "rule": [
+    "pascha",
+    42
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 37
+  },
+  {
+   "id": "chelna",
+   "title": "Челнська ікона Божої Матері",
+   "rule": [
+    "pascha",
+    42
+   ],
+   "type": "icon",
+   "priority": 45,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 37
+  },
+  {
+   "id": "dodo",
+   "title": "Преподобний Додо Давидо-Гареджийський",
+   "rule": [
+    "pascha",
+    45
+   ],
+   "type": "saint",
+   "priority": 45,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 38
+  },
+  {
+   "id": "david-gareja",
+   "title": "Преподобний Давид Гареджийський",
+   "rule": [
+    "pascha",
+    46
+   ],
+   "type": "saint",
+   "priority": 45,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 38
+  },
+  {
+   "id": "ascension-leave",
+   "title": "Віддання Вознесіння",
+   "rule": [
+    "pascha",
+    47
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 38
+  },
+  {
+   "id": "trinity-memorial",
+   "title": "Троїцька вселенська поминальна субота",
+   "rule": [
+    "pascha",
+    48
+   ],
+   "type": "memorial",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 39
+  },
+  {
+   "id": "pentecost",
+   "title": "П’ятидесятниця. День Святої Тройці",
+   "rule": [
+    "pascha",
+    49
+   ],
+   "type": "cycle",
+   "priority": 5,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 39,
+   "icon": "pentecost",
+   "rank": "дванадесяте"
+  },
+  {
+   "id": "spirit",
+   "title": "День Святого Духа",
+   "rule": [
+    "pascha",
+    50
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 39
+  },
+  {
+   "id": "tupichev",
+   "title": "Тупічевська ікона Божої Матері",
+   "rule": [
+    "pascha",
+    50
+   ],
+   "type": "icon",
+   "priority": 45,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 39
+  },
+  {
+   "id": "cyprus",
+   "title": "Кіпрська ікона Божої Матері",
+   "rule": [
+    "pascha",
+    50
+   ],
+   "type": "icon",
+   "priority": 45,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 39
+  },
+  {
+   "id": "pentecost-leave",
+   "title": "Віддання П’ятидесятниці",
+   "rule": [
+    "pascha",
+    55
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 40
+  },
+  {
+   "id": "all_saints",
+   "title": "Неділя всіх святих",
+   "rule": [
+    "pascha",
+    56
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 40,
+   "icon": "all_saints"
+  },
+  {
+   "id": "soft-hearts",
+   "title": "Ікона Божої Матері «Пом’якшення злих сердець»",
+   "rule": [
+    "pascha",
+    56
+   ],
+   "type": "icon",
+   "priority": 45,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 40
+  },
+  {
+   "id": "wall",
+   "title": "Ікона Божої Матері «Нерушима Стіна»",
+   "rule": [
+    "pascha",
+    56
+   ],
+   "type": "icon",
+   "priority": 45,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 40
+  },
+  {
+   "id": "apostles-fast",
+   "title": "Початок Петрового посту",
+   "rule": [
+    "pascha",
+    57
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 41
+  },
+  {
+   "id": "tabyn",
+   "title": "Табинська ікона Божої Матері",
+   "rule": [
+    "pascha",
+    61
+   ],
+   "type": "icon",
+   "priority": 45,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 41
+  },
+  {
+   "id": "kursk",
+   "title": "Курсько-Корінна ікона Божої Матері",
+   "rule": [
+    "pascha",
+    61
+   ],
+   "type": "icon",
+   "priority": 45,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 41
+  },
+  {
+   "id": "ukraine",
+   "title": "Собор усіх святих землі Української",
+   "rule": [
+    "pascha",
+    63
+   ],
+   "type": "cycle",
+   "priority": 24,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 42
+  },
+  {
+   "id": "new-martyrs",
+   "title": "Собор новомучеників і сповідників української землі",
+   "rule": [
+    "pascha",
+    63
+   ],
+   "type": "saint",
+   "priority": 45,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 42
+  },
+  {
+   "id": "askold",
+   "title": "Благовірний князь Оскольд, першомученик Київський",
+   "rule": [
+    "pascha",
+    63
+   ],
+   "type": "saint",
+   "priority": 45,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 42
+  },
+  {
+   "id": "athos",
+   "title": "Собор преподобних отців Афонських",
+   "rule": [
+    "pascha",
+    63
+   ],
+   "type": "saint",
+   "priority": 45,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 42
+  },
+  {
+   "id": "circumcision",
+   "title": "Обрізання Господнє",
+   "rule": [
+    "julian",
+    1,
+    1
+   ],
+   "type": "feast",
+   "priority": 16,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 7,
+   "icon": "basil",
+   "rank": "велике"
+  },
+  {
+   "id": "baptism",
+   "title": "Богоявлення. Хрещення Господнє",
+   "rule": [
+    "julian",
+    1,
+    6
+   ],
+   "type": "feast",
+   "priority": 6,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 9,
+   "icon": "baptism",
+   "rank": "дванадесяте"
+  },
+  {
+   "id": "baptist-synaxis",
+   "title": "Собор Предтечі і Хрестителя Господнього Іоана",
+   "rule": [
+    "julian",
+    1,
+    7
+   ],
+   "type": "saint",
+   "priority": 38,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 9
+  },
+  {
+   "id": "meeting",
+   "title": "Стрітення Господнє",
+   "rule": [
+    "julian",
+    2,
+    2
+   ],
+   "type": "feast",
+   "priority": 6,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 14,
+   "icon": "meeting",
+   "rank": "дванадесяте"
+  },
+  {
+   "id": "annunciation",
+   "title": "Благовіщення Пресвятої Богородиці",
+   "rule": [
+    "julian",
+    3,
+    25
+   ],
+   "type": "feast",
+   "priority": 6,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 28,
+   "icon": "annunciation",
+   "rank": "дванадесяте"
+  },
+  {
+   "id": "gabriel",
+   "title": "Собор архангела Гавриїла",
+   "rule": [
+    "julian",
+    3,
+    26
+   ],
+   "type": "saint",
+   "priority": 38,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 29
+  },
+  {
+   "id": "george",
+   "title": "Великомученик Георгій Переможець",
+   "rule": [
+    "julian",
+    4,
+    23
+   ],
+   "type": "saint",
+   "priority": 38,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 34,
+   "icon": "george"
+  },
+  {
+   "id": "john",
+   "title": "Різдво Іоана Предтечі",
+   "rule": [
+    "julian",
+    6,
+    24
+   ],
+   "type": "feast",
+   "priority": 16,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 46,
+   "icon": "john",
+   "rank": "велике"
+  },
+  {
+   "id": "peter_paul",
+   "title": "Святі первоверховні апостоли Петро і Павло",
+   "rule": [
+    "julian",
+    6,
+    29
+   ],
+   "type": "feast",
+   "priority": 16,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 46,
+   "icon": "peter_paul",
+   "rank": "велике"
+  },
+  {
+   "id": "apostles",
+   "title": "Собор дванадцяти апостолів",
+   "rule": [
+    "julian",
+    6,
+    30
+   ],
+   "type": "saint",
+   "priority": 38,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 46,
+   "icon": "apostles"
+  },
+  {
+   "id": "procession",
+   "title": "Винесення чесних древ Животворчого Хреста Господнього",
+   "rule": [
+    "julian",
+    8,
+    1
+   ],
+   "type": "saint",
+   "priority": 38,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 52
+  },
+  {
+   "id": "transfiguration",
+   "title": "Преображення Господнє",
+   "rule": [
+    "julian",
+    8,
+    6
+   ],
+   "type": "feast",
+   "priority": 6,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 53,
+   "icon": "transfiguration",
+   "rank": "дванадесяте"
+  },
+  {
+   "id": "dormition",
+   "title": "Успіння Пресвятої Богородиці",
+   "rule": [
+    "julian",
+    8,
+    15
+   ],
+   "type": "feast",
+   "priority": 6,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 54,
+   "icon": "dormition",
+   "rank": "дванадесяте"
+  },
+  {
+   "id": "beheading",
+   "title": "Усікновення глави Іоана Предтечі",
+   "rule": [
+    "julian",
+    8,
+    29
+   ],
+   "type": "feast",
+   "priority": 16,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 57,
+   "rank": "велике"
+  },
+  {
+   "id": "indiction",
+   "title": "Початок індикту. Церковне новоліття",
+   "rule": [
+    "julian",
+    9,
+    1
+   ],
+   "type": "saint",
+   "priority": 38,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 58
+  },
+  {
+   "id": "nativity_mary",
+   "title": "Різдво Пресвятої Богородиці",
+   "rule": [
+    "julian",
+    9,
+    8
+   ],
+   "type": "feast",
+   "priority": 6,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 59,
+   "icon": "nativity_mary",
+   "rank": "дванадесяте"
+  },
+  {
+   "id": "parents-mary",
+   "title": "Праведні богоотці Іоаким і Анна",
+   "rule": [
+    "julian",
+    9,
+    9
+   ],
+   "type": "saint",
+   "priority": 38,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 59
+  },
+  {
+   "id": "cross",
+   "title": "Воздвиження Чесного і Животворчого Хреста Господнього",
+   "rule": [
+    "julian",
+    9,
+    14
+   ],
+   "type": "feast",
+   "priority": 6,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 60,
+   "icon": "cross",
+   "rank": "дванадесяте"
+  },
+  {
+   "id": "protection",
+   "title": "Покрова Пресвятої Богородиці",
+   "rule": [
+    "julian",
+    10,
+    1
+   ],
+   "type": "feast",
+   "priority": 16,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 64,
+   "rank": "велике"
+  },
+  {
+   "id": "presentation",
+   "title": "Введення у храм Пресвятої Богородиці",
+   "rule": [
+    "julian",
+    11,
+    21
+   ],
+   "type": "feast",
+   "priority": 6,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 72,
+   "icon": "presentation",
+   "rank": "дванадесяте"
+  },
+  {
+   "id": "nicholas",
+   "title": "Святитель Миколай, архієпископ Мир Лікійських",
+   "rule": [
+    "julian",
+    12,
+    6
+   ],
+   "type": "saint",
+   "priority": 38,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 75,
+   "icon": "nicholas"
+  },
+  {
+   "id": "nativity",
+   "title": "Різдво Христове",
+   "rule": [
+    "julian",
+    12,
+    25
+   ],
+   "type": "feast",
+   "priority": 6,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 6,
+   "icon": "nativity",
+   "rank": "дванадесяте"
+  },
+  {
+   "id": "synaxis-mary",
+   "title": "Собор Пресвятої Богородиці",
+   "rule": [
+    "julian",
+    12,
+    26
+   ],
+   "type": "saint",
+   "priority": 38,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 6
+  },
+  {
+   "id": "nativity-before-5",
+   "title": "Субота перед Різдвом Христовим",
+   "rule": [
+    "weekday",
+    12,
+    25,
+    5,
+    "before"
+   ],
+   "type": "weekday",
+   "priority": 32,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 5
+  },
+  {
+   "id": "nativity-before-6",
+   "title": "Неділя перед Різдвом Христовим · святих отців",
+   "rule": [
+    "weekday",
+    12,
+    25,
+    6,
+    "before"
+   ],
+   "type": "weekday",
+   "priority": 32,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 5
+  },
+  {
+   "id": "nativity-after-5",
+   "title": "Субота після Різдва Христового",
+   "rule": [
+    "weekday",
+    12,
+    25,
+    5,
+    "after"
+   ],
+   "type": "weekday",
+   "priority": 32,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 5
+  },
+  {
+   "id": "nativity-after-6",
+   "title": "Неділя після Різдва Христового",
+   "rule": [
+    "weekday",
+    12,
+    25,
+    6,
+    "after"
+   ],
+   "type": "weekday",
+   "priority": 32,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 5
+  },
+  {
+   "id": "baptism-before-5",
+   "title": "Субота перед Богоявленням",
+   "rule": [
+    "weekday",
+    1,
+    6,
+    5,
+    "before"
+   ],
+   "type": "weekday",
+   "priority": 32,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 8
+  },
+  {
+   "id": "baptism-before-6",
+   "title": "Неділя перед Богоявленням",
+   "rule": [
+    "weekday",
+    1,
+    6,
+    6,
+    "before"
+   ],
+   "type": "weekday",
+   "priority": 32,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 8
+  },
+  {
+   "id": "baptism-after-5",
+   "title": "Субота після Богоявлення",
+   "rule": [
+    "weekday",
+    1,
+    6,
+    5,
+    "after"
+   ],
+   "type": "weekday",
+   "priority": 32,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 8
+  },
+  {
+   "id": "baptism-after-6",
+   "title": "Неділя після Богоявлення",
+   "rule": [
+    "weekday",
+    1,
+    6,
+    6,
+    "after"
+   ],
+   "type": "weekday",
+   "priority": 32,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 8
+  },
+  {
+   "id": "cross-before-5",
+   "title": "Субота перед Воздвиженням Хреста",
+   "rule": [
+    "weekday",
+    9,
+    14,
+    5,
+    "before"
+   ],
+   "type": "weekday",
+   "priority": 32,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 60
+  },
+  {
+   "id": "cross-before-6",
+   "title": "Неділя перед Воздвиженням Хреста",
+   "rule": [
+    "weekday",
+    9,
+    14,
+    6,
+    "before"
+   ],
+   "type": "weekday",
+   "priority": 32,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 60
+  },
+  {
+   "id": "cross-after-5",
+   "title": "Субота після Воздвиження Хреста",
+   "rule": [
+    "weekday",
+    9,
+    14,
+    5,
+    "after"
+   ],
+   "type": "weekday",
+   "priority": 32,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 60
+  },
+  {
+   "id": "cross-after-6",
+   "title": "Неділя після Воздвиження Хреста",
+   "rule": [
+    "weekday",
+    9,
+    14,
+    6,
+    "after"
+   ],
+   "type": "weekday",
+   "priority": 32,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 60
+  },
+  {
+   "id": "forefathers",
+   "title": "Неділя святих праотців",
+   "rule": [
+    "weekday",
+    12,
+    25,
+    6,
+    "before",
+    -7
+   ],
+   "type": "weekday",
+   "priority": 31,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 75
+  },
+  {
+   "id": "kinsmen",
+   "title": "Праведні Йосиф Обручник, Давид цар і Яків, брат Господній",
+   "rule": [
+    "kinsmen",
+    12,
+    25
+   ],
+   "type": "saint",
+   "priority": 41,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 6
+  },
+  {
+   "id": "pachomius",
+   "title": "Преподобний Пахомій Кенський",
+   "rule": [
+    "weekday",
+    1,
+    6,
+    5,
+    "after"
+   ],
+   "type": "saint",
+   "priority": 42,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 9
+  },
+  {
+   "id": "lviv-icon",
+   "title": "Львівська ікона Божої Матері",
+   "rule": [
+    "weekday",
+    4,
+    23,
+    6,
+    "after"
+   ],
+   "type": "icon",
+   "priority": 41,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 34
+  },
+  {
+   "id": "michael-kyiv",
+   "title": "Відновлення Михайлівського Золотоверхого собору в Києві",
+   "rule": [
+    "monthWeekday",
+    5,
+    6,
+    -1
+   ],
+   "type": "anniversary",
+   "priority": 38,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 39
+  },
+  {
+   "id": "six-councils",
+   "title": "Святі отці шістьох Вселенських Соборів",
+   "rule": [
+    "weekday",
+    7,
+    16,
+    6,
+    "nearest"
+   ],
+   "type": "weekday",
+   "priority": 33,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 49
+  },
+  {
+   "id": "seventh-council",
+   "title": "Святі отці VII Вселенського Собору",
+   "rule": [
+    "weekday",
+    10,
+    11,
+    6,
+    "nearest"
+   ],
+   "type": "weekday",
+   "priority": 33,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 65
+  },
+  {
+   "id": "dimitry-memorial",
+   "title": "Димитрівська поминальна субота",
+   "rule": [
+    "weekday",
+    10,
+    26,
+    5,
+    "before"
+   ],
+   "type": "memorial",
+   "priority": 27,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 67
+  },
+  {
+   "id": "nativity-eve",
+   "title": "Навечір’я Різдва Христового",
+   "rule": [
+    "julian",
+    12,
+    24
+   ],
+   "type": "eve",
+   "priority": 27,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 6
+  },
+  {
+   "id": "baptism-eve",
+   "title": "Навечір’я Богоявлення",
+   "rule": [
+    "julian",
+    1,
+    5
+   ],
+   "type": "eve",
+   "priority": 27,
+   "source": "kp2018",
+   "status": "звірено з календарним виданням",
+   "page": 8
+  }
+ ],
+ "periods": [
+  [
+   "nativity",
+   5,
+   6,
+   "Різдва Христового"
+  ],
+  [
+   "baptism",
+   4,
+   8,
+   "Богоявлення"
+  ],
+  [
+   "meeting",
+   1,
+   7,
+   "Стрітення Господнього"
+  ],
+  [
+   "annunciation",
+   1,
+   1,
+   "Благовіщення"
+  ],
+  [
+   "transfiguration",
+   1,
+   7,
+   "Преображення Господнього"
+  ],
+  [
+   "dormition",
+   1,
+   8,
+   "Успіння Пресвятої Богородиці"
+  ],
+  [
+   "nativity_mary",
+   1,
+   4,
+   "Різдва Пресвятої Богородиці"
+  ],
+  [
+   "cross",
+   1,
+   7,
+   "Воздвиження Хреста Господнього"
+  ],
+  [
+   "presentation",
+   1,
+   4,
+   "Введення у храм Пресвятої Богородиці"
+  ],
+  [
+   "ascension",
+   0,
+   8,
+   "Вознесіння Господнього"
+  ],
+  [
+   "pentecost",
+   0,
+   6,
+   "П’ятидесятниці"
+  ],
+  [
+   "midpentecost",
+   0,
+   7,
+   "Переполовення"
+  ]
+ ],
+ "exceptions": [
+  {
+   "event": "lviv-icon",
+   "year": 2018,
+   "civil": [
+    2018,
+    5,
+    6
+   ],
+   "reason": "Фактична дата видання, PDF 34; у примітці стоїть «після 23 квітня»."
+  }
+ ]
+}
