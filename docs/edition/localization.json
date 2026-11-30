@@ -1,361 +1,492 @@
 {
-  "events": {
-    "publican": "Sunday of the Publican and the Pharisee",
-    "prodigal": "Sunday of the Prodigal Son",
-    "meat-memorial": "Universal Memorial Saturday before Meatfare Sunday",
-    "judgement": "Meatfare Sunday, the Last Judgement",
-    "shio": "Venerable Shio of Mgvime",
-    "ascetic-fathers": "Synaxis of all the venerable ascetic fathers",
-    "forgiveness": "Cheesefare Sunday, Forgiveness Sunday",
-    "lent": "Beginning of Great Lent",
-    "theodore": "Saturday of the Great Martyr Theodore the Recruit",
-    "orthodoxy": "Triumph of Orthodoxy",
-    "stromyn": "Cyprus Icon of the Mother of God at Stromyn",
-    "lent-memorial-2": "Memorial Saturday of the second week of Great Lent",
-    "palamas": "Sunday of Saint Gregory Palamas",
-    "caves-fathers": "Synaxis of the venerable fathers of the Kyiv Caves",
-    "lent-memorial-3": "Memorial Saturday of the third week of Great Lent",
-    "veneration-cross": "Sunday of the Veneration of the Cross",
-    "lent-memorial-4": "Memorial Saturday of the fourth week of Great Lent",
-    "climacus": "Sunday of Saint John Climacus",
-    "great-canon": "Thursday of the Great Canon",
-    "akathist": "Akathist Saturday, Praise of the Most Holy Theotokos",
-    "mary-egypt": "Sunday of Saint Mary of Egypt",
-    "forty-end": "End of the Holy Forty Days",
-    "lazarus": "Lazarus Saturday",
-    "palm": "Entry of the Lord into Jerusalem, Palm Sunday",
-    "holy-mon": "Holy Monday",
-    "holy-tue": "Holy Tuesday",
-    "holy-wed": "Holy Wednesday",
-    "holy-thu": "Holy Thursday",
-    "holy-fri": "Holy Friday",
-    "holy-sat": "Holy Saturday",
-    "pascha": "The Bright Resurrection of Christ, Holy Pascha",
-    "bright-mon": "Bright Monday",
-    "bright-tue": "Bright Tuesday",
-    "bright-wed": "Bright Wednesday",
-    "bright-thu": "Bright Thursday",
-    "bright-fri": "Bright Friday",
-    "bright-sat": "Bright Saturday",
-    "iveron": "Iveron Icon of the Mother of God",
-    "shuya": "Shuya Icon of the Mother of God",
-    "gareja-martyrs": "Venerable Martyrs of David Gareja",
-    "sinai-fathers": "Synaxis of the venerable fathers of Sinai",
-    "kasper": "Kasperivka Icon of the Mother of God",
-    "fountain": "Life-Giving Spring Icon of the Mother of God",
-    "thomas": "Antipascha, Thomas Sunday",
-    "radonitsa": "Radonitsa, Commemoration of the Departed",
-    "myrrh": "Sunday of the Holy Myrrhbearers, Joseph of Arimathea and Nicodemus",
-    "tamara": "Saint Tamar, Queen of Georgia",
-    "paralytic": "Sunday of the Paralytic",
-    "abraham-relics": "Translation of the relics of Martyr Abraham of Bulgaria",
-    "tabitha": "Righteous Tabitha",
-    "midpentecost": "Mid-Pentecost",
-    "mozdok": "Mozdok Icon of the Mother of God",
-    "dubno": "Dubno-Krasnohirsk Icon of the Mother of God",
-    "samaritan": "Sunday of the Samaritan Woman",
-    "midpentecost-leave": "Leavetaking of Mid-Pentecost",
-    "blind": "Sunday of the Blind Man",
-    "pascha-leave": "Leavetaking of Pascha",
-    "ascension": "Ascension of the Lord",
-    "nicaea": "Sunday of the Holy Fathers of the First Ecumenical Council",
-    "chelna": "Chelna Icon of the Mother of God",
-    "dodo": "Venerable Dodo of David Gareja",
-    "david-gareja": "Venerable David of Gareja",
-    "ascension-leave": "Leavetaking of the Ascension",
-    "trinity-memorial": "Trinity Universal Memorial Saturday",
-    "pentecost": "Holy Pentecost, Trinity Sunday",
-    "spirit": "Day of the Holy Spirit",
-    "tupichev": "Tupychiv Icon of the Mother of God",
-    "cyprus": "Cyprus Icon of the Mother of God",
-    "pentecost-leave": "Leavetaking of Pentecost",
-    "all_saints": "Sunday of All Saints",
-    "soft-hearts": "Icon of the Mother of God, Softener of Evil Hearts",
-    "wall": "Icon of the Mother of God, Unbreakable Wall",
-    "apostles-fast": "Beginning of the Apostles’ Fast",
-    "tabyn": "Tabynsk Icon of the Mother of God",
-    "kursk": "Kursk Root Icon of the Mother of God",
-    "ukraine": "Synaxis of All Saints of Ukraine",
-    "new-martyrs": "Synaxis of the New Martyrs and Confessors of Ukraine",
-    "askold": "Blessed Prince Askold, First Martyr of Kyiv",
-    "athos": "Synaxis of the venerable fathers of Mount Athos",
-    "circumcision": "Circumcision of the Lord",
-    "baptism": "Theophany, Baptism of the Lord",
-    "baptist-synaxis": "Synaxis of Saint John the Forerunner and Baptist",
-    "meeting": "Meeting of the Lord",
-    "annunciation": "Annunciation of the Most Holy Theotokos",
-    "gabriel": "Synaxis of the Archangel Gabriel",
-    "george": "Great Martyr George the Victory-Bearer",
-    "john": "Nativity of Saint John the Forerunner",
-    "peter_paul": "Holy Chief Apostles Peter and Paul",
-    "apostles": "Synaxis of the Twelve Apostles",
-    "procession": "Procession of the Precious Wood of the Life-Giving Cross",
-    "transfiguration": "Transfiguration of the Lord",
-    "dormition": "Dormition of the Most Holy Theotokos",
-    "beheading": "Beheading of Saint John the Forerunner",
-    "indiction": "Beginning of the Indiction, Church New Year",
-    "nativity_mary": "Nativity of the Most Holy Theotokos",
-    "parents-mary": "Righteous Ancestors of God Joachim and Anna",
-    "cross": "Exaltation of the Precious and Life-Giving Cross",
-    "protection": "Protection of the Most Holy Theotokos",
-    "presentation": "Entry of the Most Holy Theotokos into the Temple",
-    "nicholas": "Saint Nicholas, Archbishop of Myra in Lycia",
-    "nativity": "Nativity of Christ",
-    "synaxis-mary": "Synaxis of the Most Holy Theotokos",
-    "nativity-before-5": "Saturday before the Nativity of Christ",
-    "nativity-before-6": "Sunday before the Nativity of Christ, Holy Fathers",
-    "nativity-after-5": "Saturday after the Nativity of Christ",
-    "nativity-after-6": "Sunday after the Nativity of Christ",
-    "baptism-before-5": "Saturday before Theophany",
-    "baptism-before-6": "Sunday before Theophany",
-    "baptism-after-5": "Saturday after Theophany",
-    "baptism-after-6": "Sunday after Theophany",
-    "cross-before-5": "Saturday before the Exaltation of the Cross",
-    "cross-before-6": "Sunday before the Exaltation of the Cross",
-    "cross-after-5": "Saturday after the Exaltation of the Cross",
-    "cross-after-6": "Sunday after the Exaltation of the Cross",
-    "forefathers": "Sunday of the Holy Forefathers",
-    "kinsmen": "Righteous Joseph the Betrothed, King David and James the Brother of the Lord",
-    "pachomius": "Venerable Pachomius of Kena",
-    "lviv-icon": "Lviv Icon of the Mother of God",
-    "michael-kyiv": "Restoration of Saint Michael’s Golden-Domed Cathedral in Kyiv",
-    "six-councils": "Holy Fathers of the Six Ecumenical Councils",
-    "seventh-council": "Holy Fathers of the Seventh Ecumenical Council",
-    "dimitry-memorial": "Demetrius Memorial Saturday",
-    "nativity-eve": "Eve of the Nativity of Christ",
-    "baptism-eve": "Eve of Theophany",
-    "zacchaeus": "Sunday of Zacchaeus"
+ "events": {
+  "publican": "Sunday of the Publican and the Pharisee",
+  "prodigal": "Sunday of the Prodigal Son",
+  "meat-memorial": "Universal Memorial Saturday before Meatfare Sunday",
+  "judgement": "Meatfare Sunday, the Last Judgement",
+  "shio": "Venerable Shio of Mgvime",
+  "ascetic-fathers": "Synaxis of all the venerable ascetic fathers",
+  "forgiveness": "Cheesefare Sunday, Forgiveness Sunday",
+  "lent": "Beginning of Great Lent",
+  "theodore": "Saturday of the Great Martyr Theodore the Recruit",
+  "orthodoxy": "Triumph of Orthodoxy",
+  "stromyn": "Cyprus Icon of the Mother of God at Stromyn",
+  "lent-memorial-2": "Memorial Saturday of the second week of Great Lent",
+  "palamas": "Sunday of Saint Gregory Palamas",
+  "caves-fathers": "Synaxis of the venerable fathers of the Kyiv Caves",
+  "lent-memorial-3": "Memorial Saturday of the third week of Great Lent",
+  "veneration-cross": "Sunday of the Veneration of the Cross",
+  "lent-memorial-4": "Memorial Saturday of the fourth week of Great Lent",
+  "climacus": "Sunday of Saint John Climacus",
+  "great-canon": "Thursday of the Great Canon",
+  "akathist": "Akathist Saturday, Praise of the Most Holy Theotokos",
+  "mary-egypt": "Sunday of Saint Mary of Egypt",
+  "forty-end": "End of the Holy Forty Days",
+  "lazarus": "Lazarus Saturday",
+  "palm": "Entry of the Lord into Jerusalem, Palm Sunday",
+  "holy-mon": "Holy Monday",
+  "holy-tue": "Holy Tuesday",
+  "holy-wed": "Holy Wednesday",
+  "holy-thu": "Holy Thursday",
+  "holy-fri": "Holy Friday",
+  "holy-sat": "Holy Saturday",
+  "pascha": "The Bright Resurrection of Christ, Holy Pascha",
+  "bright-mon": "Bright Monday",
+  "bright-tue": "Bright Tuesday",
+  "bright-wed": "Bright Wednesday",
+  "bright-thu": "Bright Thursday",
+  "bright-fri": "Bright Friday",
+  "bright-sat": "Bright Saturday",
+  "iveron": "Iveron Icon of the Mother of God",
+  "shuya": "Shuya Icon of the Mother of God",
+  "gareja-martyrs": "Venerable Martyrs of David Gareja",
+  "sinai-fathers": "Synaxis of the venerable fathers of Sinai",
+  "kasper": "Kasperivka Icon of the Mother of God",
+  "fountain": "Life-Giving Spring Icon of the Mother of God",
+  "thomas": "Antipascha, Thomas Sunday",
+  "radonitsa": "Radonitsa, Commemoration of the Departed",
+  "myrrh": "Sunday of the Holy Myrrhbearers, Joseph of Arimathea and Nicodemus",
+  "tamara": "Saint Tamar, Queen of Georgia",
+  "paralytic": "Sunday of the Paralytic",
+  "abraham-relics": "Translation of the relics of Martyr Abraham of Bulgaria",
+  "tabitha": "Righteous Tabitha",
+  "midpentecost": "Mid-Pentecost",
+  "mozdok": "Mozdok Icon of the Mother of God",
+  "dubno": "Dubno-Krasnohirsk Icon of the Mother of God",
+  "samaritan": "Sunday of the Samaritan Woman",
+  "midpentecost-leave": "Leavetaking of Mid-Pentecost",
+  "blind": "Sunday of the Blind Man",
+  "pascha-leave": "Leavetaking of Pascha",
+  "ascension": "Ascension of the Lord",
+  "nicaea": "Sunday of the Holy Fathers of the First Ecumenical Council",
+  "chelna": "Chelna Icon of the Mother of God",
+  "dodo": "Venerable Dodo of David Gareja",
+  "david-gareja": "Venerable David of Gareja",
+  "ascension-leave": "Leavetaking of the Ascension",
+  "trinity-memorial": "Trinity Universal Memorial Saturday",
+  "pentecost": "Holy Pentecost, Trinity Sunday",
+  "spirit": "Day of the Holy Spirit",
+  "tupichev": "Tupychiv Icon of the Mother of God",
+  "cyprus": "Cyprus Icon of the Mother of God",
+  "pentecost-leave": "Leavetaking of Pentecost",
+  "all_saints": "Sunday of All Saints",
+  "soft-hearts": "Icon of the Mother of God, Softener of Evil Hearts",
+  "wall": "Icon of the Mother of God, Unbreakable Wall",
+  "apostles-fast": "Beginning of the Apostles’ Fast",
+  "tabyn": "Tabynsk Icon of the Mother of God",
+  "kursk": "Kursk Root Icon of the Mother of God",
+  "ukraine": "Synaxis of All Saints of Ukraine",
+  "new-martyrs": "Synaxis of the New Martyrs and Confessors of Ukraine",
+  "askold": "Blessed Prince Askold, First Martyr of Kyiv",
+  "athos": "Synaxis of the venerable fathers of Mount Athos",
+  "circumcision": "Circumcision of the Lord",
+  "baptism": "Theophany, Baptism of the Lord",
+  "baptist-synaxis": "Synaxis of Saint John the Forerunner and Baptist",
+  "meeting": "Meeting of the Lord",
+  "annunciation": "Annunciation of the Most Holy Theotokos",
+  "gabriel": "Synaxis of the Archangel Gabriel",
+  "george": "Great Martyr George the Victory-Bearer",
+  "john": "Nativity of Saint John the Forerunner",
+  "peter_paul": "Holy Chief Apostles Peter and Paul",
+  "apostles": "Synaxis of the Twelve Apostles",
+  "procession": "Procession of the Precious Wood of the Life-Giving Cross",
+  "transfiguration": "Transfiguration of the Lord",
+  "dormition": "Dormition of the Most Holy Theotokos",
+  "beheading": "Beheading of Saint John the Forerunner",
+  "indiction": "Beginning of the Indiction, Church New Year",
+  "nativity_mary": "Nativity of the Most Holy Theotokos",
+  "parents-mary": "Righteous Ancestors of God Joachim and Anna",
+  "cross": "Exaltation of the Precious and Life-Giving Cross",
+  "protection": "Protection of the Most Holy Theotokos",
+  "presentation": "Entry of the Most Holy Theotokos into the Temple",
+  "nicholas": "Saint Nicholas, Archbishop of Myra in Lycia",
+  "nativity": "Nativity of Christ",
+  "synaxis-mary": "Synaxis of the Most Holy Theotokos",
+  "nativity-before-5": "Saturday before the Nativity of Christ",
+  "nativity-before-6": "Sunday before the Nativity of Christ, Holy Fathers",
+  "nativity-after-5": "Saturday after the Nativity of Christ",
+  "nativity-after-6": "Sunday after the Nativity of Christ",
+  "baptism-before-5": "Saturday before Theophany",
+  "baptism-before-6": "Sunday before Theophany",
+  "baptism-after-5": "Saturday after Theophany",
+  "baptism-after-6": "Sunday after Theophany",
+  "cross-before-5": "Saturday before the Exaltation of the Cross",
+  "cross-before-6": "Sunday before the Exaltation of the Cross",
+  "cross-after-5": "Saturday after the Exaltation of the Cross",
+  "cross-after-6": "Sunday after the Exaltation of the Cross",
+  "forefathers": "Sunday of the Holy Forefathers",
+  "kinsmen": "Righteous Joseph the Betrothed, King David and James the Brother of the Lord",
+  "pachomius": "Venerable Pachomius of Kena",
+  "lviv-icon": "Lviv Icon of the Mother of God",
+  "michael-kyiv": "Restoration of Saint Michael’s Golden-Domed Cathedral in Kyiv",
+  "six-councils": "Holy Fathers of the Six Ecumenical Councils",
+  "seventh-council": "Holy Fathers of the Seventh Ecumenical Council",
+  "dimitry-memorial": "Demetrius Memorial Saturday",
+  "nativity-eve": "Eve of the Nativity of Christ",
+  "baptism-eve": "Eve of Theophany",
+  "zacchaeus": "Sunday of Zacchaeus"
+ },
+ "labels": {
+  "Посту немає": "No fast",
+  "Богоявлення · посту немає": "Theophany · no fast",
+  "Святки": "Nativity festive period",
+  "Одноденний піст": "One-day fast",
+  "Їжа з олією": "Food with oil",
+  "Суцільна седмиця": "Fast-free week",
+  "Сирна седмиця": "Cheesefare week",
+  "Без м’яса": "No meat",
+  "Страсна седмиця": "Holy Week",
+  "Лазарева субота": "Lazarus Saturday",
+  "Вербна неділя": "Palm Sunday",
+  "Великий піст": "Great Lent",
+  "Дозволяється риба": "Fish permitted",
+  "Успенський піст": "Dormition Fast",
+  "Різдвяний піст": "Nativity Fast",
+  "Петрів піст": "Apostles’ Fast",
+  "Пісна середа": "Wednesday fast",
+  "Пісна п’ятниця": "Friday fast",
+  "Світла седмиця": "Bright Week",
+  "Глас Октоїха": "Tone",
+  "Пасхальний глас": "Paschal tone",
+  "Неділя про митаря і фарисея": "Sunday of the Publican and Pharisee",
+  "Седмиця після неділі про митаря і фарисея": "Week after the Publican and Pharisee",
+  "Неділя про блудного сина": "Sunday of the Prodigal Son",
+  "М’ясопусна седмиця": "Meatfare week",
+  "Неділя м’ясопусна": "Meatfare Sunday",
+  "Неділя сиропусна": "Cheesefare Sunday",
+  "Церковний день": "Church day",
+  "Киріопасха. Благовіщення і Пасха святкуються разом.": "Kyriopascha: the Annunciation and Pascha are celebrated together.",
+  "Благовіщення припадає на Страсну седмицю. Передсвята і післясвята немає (календар УПЦ КП, PDF 27).": "The Annunciation falls in Holy Week. There is no forefeast or afterfeast (UOC-KP calendar, PDF p. 27).",
+  "Поєднуються служби Благовіщення і Тріоді.": "The services of the Annunciation and the Triodion are combined.",
+  "Пам’ять дня збережено. Порядок поминальної служби при цьому збігу потребує звірки з річними богослужбовими вказівками.": "For the order of the memorial service when these commemorations coincide, consult the liturgical directions for the year.",
+  "За звичайним порядком седмиці — Літургія Ранішосвячених Дарів.": "The customary weekday service is the Liturgy of the Presanctified Gifts."
+ },
+ "readings": {
+  "nativity": {
+   "date": "2027-01-07",
+   "page": 5,
+   "ref": "Гал. 4:4–7; Мф. 2:1–12"
   },
-  "labels": {
-    "Посту немає": "No fast",
-    "Богоявлення · посту немає": "Theophany · no fast",
-    "Святки": "Nativity festive period",
-    "Одноденний піст": "One-day fast",
-    "Їжа з олією": "Food with oil",
-    "Суцільна седмиця": "Fast-free week",
-    "Сирна седмиця": "Cheesefare week",
-    "Без м’яса": "No meat",
-    "Страсна седмиця": "Holy Week",
-    "Лазарева субота": "Lazarus Saturday",
-    "Вербна неділя": "Palm Sunday",
-    "Великий піст": "Great Lent",
-    "Дозволяється риба": "Fish permitted",
-    "Успенський піст": "Dormition Fast",
-    "Різдвяний піст": "Nativity Fast",
-    "Петрів піст": "Apostles’ Fast",
-    "Пісна середа": "Wednesday fast",
-    "Пісна п’ятниця": "Friday fast",
-    "Світла седмиця": "Bright Week",
-    "Глас Октоїха": "Tone",
-    "Пасхальний глас": "Paschal tone",
-    "Неділя про митаря і фарисея": "Sunday of the Publican and Pharisee",
-    "Седмиця після неділі про митаря і фарисея": "Week after the Publican and Pharisee",
-    "Неділя про блудного сина": "Sunday of the Prodigal Son",
-    "М’ясопусна седмиця": "Meatfare week",
-    "Неділя м’ясопусна": "Meatfare Sunday",
-    "Неділя сиропусна": "Cheesefare Sunday",
-    "Церковний день": "Church day"
+  "baptism": {
+   "date": "2027-01-19",
+   "page": 7,
+   "ref": "Тит. 2:11–14; 3:4–7; Мф. 3:13–17"
   },
-  "readings": {
-    "nativity": {
-      "date": "2027-01-07",
-      "page": 5,
-      "ref": "Гал. 4:4–7; Мф. 2:1–12"
-    },
-    "baptism": {
-      "date": "2027-01-19",
-      "page": 7,
-      "ref": "Тит. 2:11–14; 3:4–7; Мф. 3:13–17"
-    },
-    "meeting": {
-      "date": "2027-02-15",
-      "page": 11,
-      "ref": "Євр. 7:7–17; Лк. 2:22–40"
-    },
-    "publican": {
-      "date": "2027-02-21",
-      "page": 12,
-      "ref": "2 Тим. 3:10–15; Лк. 18:10–14"
-    },
-    "prodigal": {
-      "date": "2027-02-28",
-      "page": 13,
-      "ref": "1 Кор. 6:12–20; Лк. 15:11–32"
-    },
-    "judgement": {
-      "date": "2027-03-07",
-      "page": 15,
-      "ref": "1 Кор. 8:8–9:2; Мф. 25:31–46"
-    },
-    "forgiveness": {
-      "date": "2027-03-14",
-      "page": 16,
-      "ref": "Рим. 13:11–14:4; Мф. 6:14–21"
-    },
-    "orthodoxy": {
-      "date": "2027-03-21",
-      "page": 17,
-      "ref": "Євр. 11:24–26, 32–12:2; Ін. 1:43–51"
-    },
-    "palamas": {
-      "date": "2027-03-28",
-      "page": 19,
-      "ref": "Євр. 1:10–2:3; Мк. 2:1–12"
-    },
-    "veneration-cross": {
-      "date": "2027-04-04",
-      "page": 21,
-      "ref": "Євр. 4:14–5:6; Мк. 8:34–9:1"
-    },
-    "annunciation": {
-      "date": "2027-04-07",
-      "page": 21,
-      "ref": "Євр. 2:11–18; Лк. 1:24–38"
-    },
-    "climacus": {
-      "date": "2027-04-11",
-      "page": 22,
-      "ref": "Євр. 6:13–20; Мк. 9:17–31"
-    },
-    "mary-egypt": {
-      "date": "2027-04-18",
-      "page": 23,
-      "ref": "Євр. 9:11–14; Мк. 10:32–45"
-    },
-    "lazarus": {
-      "date": "2027-04-24",
-      "page": 24,
-      "ref": "Євр. 12:28–13:8; Ін. 11:1–45"
-    },
-    "palm": {
-      "date": "2027-04-25",
-      "page": 24,
-      "ref": "Флп. 4:4–9; Ін. 12:1–18"
-    },
-    "pascha": {
-      "date": "2027-05-02",
-      "page": 26,
-      "ref": "Діян. 1:1–8; Ін. 1:1–17"
-    },
-    "thomas": {
-      "date": "2027-05-09",
-      "page": 28,
-      "ref": "Діян. 5:12–20; Ін. 20:19–31"
-    },
-    "myrrh": {
-      "date": "2027-05-16",
-      "page": 29,
-      "ref": "Діян. 6:1–7; Мк. 15:43–16:8"
-    },
-    "paralytic": {
-      "date": "2027-05-23",
-      "page": 30,
-      "ref": "Діян. 9:32–42; Ін. 5:1–15"
-    },
-    "midpentecost": {
-      "date": "2027-05-26",
-      "page": 30,
-      "ref": "Діян. 14:6–18; Ін. 7:14–30"
-    },
-    "samaritan": {
-      "date": "2027-05-30",
-      "page": 31,
-      "ref": "Діян. 11:19–26, 29–30; Ін. 4:5–42"
-    },
-    "blind": {
-      "date": "2027-06-06",
-      "page": 33,
-      "ref": "Діян. 16:16–34; Ін. 9:1–38"
-    },
-    "ascension": {
-      "date": "2027-06-10",
-      "page": 33,
-      "ref": "Діян. 1:1–12; Лк. 24:36–53"
-    },
-    "nicaea": {
-      "date": "2027-06-13",
-      "page": 34,
-      "ref": "Діян. 20:16–18, 28–36; Ін. 17:1–13"
-    },
-    "pentecost": {
-      "date": "2027-06-20",
-      "page": 35,
-      "ref": "Діян. 2:1–11; Ін. 7:37–52; 8:12"
-    },
-    "all_saints": {
-      "date": "2027-06-27",
-      "page": 36,
-      "ref": "Євр. 11:33–12:2; Мф. 10:32–33, 37–38; 19:27–30"
-    },
-    "transfiguration": {
-      "date": "2027-08-19",
-      "page": 47,
-      "ref": "2 Пет. 1:10–19; Мф. 17:1–9"
-    },
-    "dormition": {
-      "date": "2027-08-28",
-      "page": 48,
-      "ref": "Флп. 2:5–11; Лк. 10:38–42; 11:27–28"
-    },
-    "nativity_mary": {
-      "date": "2027-09-21",
-      "page": 52,
-      "ref": "Флп. 2:5–11; Лк. 10:38–42; 11:27–28"
-    },
-    "cross": {
-      "date": "2027-09-27",
-      "page": 53,
-      "ref": "1 Кор. 1:18–24; Ін. 19:6–11, 13–20, 25–28, 30–35"
-    },
-    "presentation": {
-      "date": "2027-12-04",
-      "page": 67,
-      "ref": "Євр. 9:1–7; Лк. 10:38–42; 11:27–28"
-    }
+  "meeting": {
+   "date": "2027-02-15",
+   "page": 11,
+   "ref": "Євр. 7:7–17; Лк. 2:22–40"
   },
-  "lives": {
-    "antony": {
-      "title": "Venerable Anthony of the Kyiv Caves",
-      "years": "11th century",
-      "body": "After returning from Mount Athos, Anthony settled in a cave near Kyiv. A brotherhood gathered around him, from which the Kyiv Caves Monastery developed."
-    },
-    "theodosius": {
-      "title": "Venerable Theodosius of the Kyiv Caves",
-      "years": "† 1074",
-      "body": "Coming to Kyiv from Kursk, Theodosius became one of Anthony’s first disciples. As abbot of the Caves Monastery, he introduced a cenobitic rule and cared for those in need."
-    },
-    "mohyla": {
-      "title": "Saint Peter Mohyla, Metropolitan of Kyiv",
-      "years": "1597–1647",
-      "body": "As archimandrite of the Kyiv Caves Lavra, Peter founded a school there. Its merger with the brotherhood school in 1632 established the Kyiv Collegium. As metropolitan, he fostered clerical education, printing and the restoration of Kyiv’s holy sites."
-    },
-    "olha": {
-      "title": "Equal-to-the-Apostles Princess Olha",
-      "years": "† 969",
-      "body": "After the death of Prince Ihor, Olha ruled in Kyiv. Baptised with the name Helen, she professed Christianity before the baptism of Rus’ under her grandson Volodymyr."
-    },
-    "volodymyr": {
-      "title": "Equal-to-the-Apostles Prince Volodymyr",
-      "years": "† 1015",
-      "body": "During Volodymyr’s reign, Christianity became the faith of the state of Rus’. The chronicle tradition associates him with the baptism of the people of Kyiv in 988. He founded the Church of the Tithes in Kyiv."
-    }
+  "publican": {
+   "date": "2027-02-21",
+   "page": 12,
+   "ref": "2 Тим. 3:10–15; Лк. 18:10–14"
   },
-  "hymns": {
-    "pascha": {
-      "troparion": "Christ is risen from the dead, trampling down death by death, and upon those in the tombs bestowing life.",
-      "kontakion": "Though You descended into the tomb, O Immortal One, You destroyed the power of Hades and rose as Victor, O Christ God. You said to the myrrh-bearing women, ‘Rejoice!’ You grant peace to Your apostles and resurrection to the fallen."
-    },
-    "pentecost": {
-      "troparion": "Blessed are You, O Christ our God, who made the fishermen wise by sending down the Holy Spirit upon them, and through them drew the whole world into Your net. O Lover of mankind, glory to You!",
-      "kontakion": "When the Most High came down and confused the tongues, He divided the nations. But when He distributed the tongues of fire, He called all to unity. Therefore with one voice we glorify the All-Holy Spirit."
-    },
-    "ascension": {
-      "troparion": "You ascended in glory, O Christ our God, gladdening Your disciples with the promise of the Holy Spirit. Through the blessing they were confirmed in faith that You are the Son of God, the Deliverer of the world.",
-      "kontakion": "Having fulfilled the plan of salvation for us and united earthly things with heavenly things, You ascended in glory, O Christ our God. Without departing, You remain with us and call to those who love You: ‘I am with you, and no one is against you.’"
-    },
-    "baptism": {
-      "troparion": "When You were baptised in the Jordan, O Lord, the worship of the Trinity was made manifest. The voice of the Father bore witness to You, calling You His beloved Son, and the Spirit in the form of a dove confirmed the truth of His word. O Christ God, who appeared and enlightened the world, glory to You!",
-      "kontakion": "You have appeared today to the universe, O Lord, and Your light has been marked upon us who knowingly sing Your praise: You have come and appeared, O unapproachable Light."
-    }
+  "prodigal": {
+   "date": "2027-02-28",
+   "page": 13,
+   "ref": "1 Кор. 6:12–20; Лк. 15:11–32"
+  },
+  "judgement": {
+   "date": "2027-03-07",
+   "page": 15,
+   "ref": "1 Кор. 8:8–9:2; Мф. 25:31–46"
+  },
+  "forgiveness": {
+   "date": "2027-03-14",
+   "page": 16,
+   "ref": "Рим. 13:11–14:4; Мф. 6:14–21"
+  },
+  "orthodoxy": {
+   "date": "2027-03-21",
+   "page": 17,
+   "ref": "Євр. 11:24–26, 32–12:2; Ін. 1:43–51"
+  },
+  "palamas": {
+   "date": "2027-03-28",
+   "page": 19,
+   "ref": "Євр. 1:10–2:3; Мк. 2:1–12"
+  },
+  "veneration-cross": {
+   "date": "2027-04-04",
+   "page": 21,
+   "ref": "Євр. 4:14–5:6; Мк. 8:34–9:1"
+  },
+  "annunciation": {
+   "date": "2027-04-07",
+   "page": 21,
+   "ref": "Євр. 2:11–18; Лк. 1:24–38"
+  },
+  "climacus": {
+   "date": "2027-04-11",
+   "page": 22,
+   "ref": "Євр. 6:13–20; Мк. 9:17–31"
+  },
+  "mary-egypt": {
+   "date": "2027-04-18",
+   "page": 23,
+   "ref": "Євр. 9:11–14; Мк. 10:32–45"
+  },
+  "lazarus": {
+   "date": "2027-04-24",
+   "page": 24,
+   "ref": "Євр. 12:28–13:8; Ін. 11:1–45"
+  },
+  "palm": {
+   "date": "2027-04-25",
+   "page": 24,
+   "ref": "Флп. 4:4–9; Ін. 12:1–18"
+  },
+  "pascha": {
+   "date": "2027-05-02",
+   "page": 26,
+   "ref": "Діян. 1:1–8; Ін. 1:1–17"
+  },
+  "thomas": {
+   "date": "2027-05-09",
+   "page": 28,
+   "ref": "Діян. 5:12–20; Ін. 20:19–31"
+  },
+  "myrrh": {
+   "date": "2027-05-16",
+   "page": 29,
+   "ref": "Діян. 6:1–7; Мк. 15:43–16:8"
+  },
+  "paralytic": {
+   "date": "2027-05-23",
+   "page": 30,
+   "ref": "Діян. 9:32–42; Ін. 5:1–15"
+  },
+  "midpentecost": {
+   "date": "2027-05-26",
+   "page": 30,
+   "ref": "Діян. 14:6–18; Ін. 7:14–30"
+  },
+  "samaritan": {
+   "date": "2027-05-30",
+   "page": 31,
+   "ref": "Діян. 11:19–26, 29–30; Ін. 4:5–42"
+  },
+  "blind": {
+   "date": "2027-06-06",
+   "page": 33,
+   "ref": "Діян. 16:16–34; Ін. 9:1–38"
+  },
+  "ascension": {
+   "date": "2027-06-10",
+   "page": 33,
+   "ref": "Діян. 1:1–12; Лк. 24:36–53"
+  },
+  "nicaea": {
+   "date": "2027-06-13",
+   "page": 34,
+   "ref": "Діян. 20:16–18, 28–36; Ін. 17:1–13"
+  },
+  "pentecost": {
+   "date": "2027-06-20",
+   "page": 35,
+   "ref": "Діян. 2:1–11; Ін. 7:37–52; 8:12"
+  },
+  "all_saints": {
+   "date": "2027-06-27",
+   "page": 36,
+   "ref": "Євр. 11:33–12:2; Мф. 10:32–33, 37–38; 19:27–30"
+  },
+  "transfiguration": {
+   "date": "2027-08-19",
+   "page": 47,
+   "ref": "2 Пет. 1:10–19; Мф. 17:1–9"
+  },
+  "dormition": {
+   "date": "2027-08-28",
+   "page": 48,
+   "ref": "Флп. 2:5–11; Лк. 10:38–42; 11:27–28"
+  },
+  "nativity_mary": {
+   "date": "2027-09-21",
+   "page": 52,
+   "ref": "Флп. 2:5–11; Лк. 10:38–42; 11:27–28"
+  },
+  "cross": {
+   "date": "2027-09-27",
+   "page": 53,
+   "ref": "1 Кор. 1:18–24; Ін. 19:6–11, 13–20, 25–28, 30–35"
+  },
+  "presentation": {
+   "date": "2027-12-04",
+   "page": 67,
+   "ref": "Євр. 9:1–7; Лк. 10:38–42; 11:27–28"
   }
+ },
+ "lives": {
+  "antony": {
+   "title": "Venerable Anthony of the Kyiv Caves",
+   "years": "11th century",
+   "body": "After returning from Mount Athos, Anthony settled in a cave near Kyiv. A brotherhood gathered around him, from which the Kyiv Caves Monastery developed."
+  },
+  "theodosius": {
+   "title": "Venerable Theodosius of the Kyiv Caves",
+   "years": "† 1074",
+   "body": "Coming to Kyiv from Kursk, Theodosius became one of Anthony’s first disciples. As abbot of the Caves Monastery, he introduced a cenobitic rule and cared for those in need."
+  },
+  "mohyla": {
+   "title": "Saint Peter Mohyla, Metropolitan of Kyiv",
+   "years": "1597–1647",
+   "body": "As archimandrite of the Kyiv Caves Lavra, Peter founded a school there. Its merger with the brotherhood school in 1632 established the Kyiv Collegium. As metropolitan, he fostered clerical education, printing and the restoration of Kyiv’s holy sites."
+  },
+  "olha": {
+   "title": "Equal-to-the-Apostles Princess Olha",
+   "years": "† 969",
+   "body": "After the death of Prince Ihor, Olha ruled in Kyiv. Baptised with the name Helen, she professed Christianity before the baptism of Rus’ under her grandson Volodymyr."
+  },
+  "volodymyr": {
+   "title": "Equal-to-the-Apostles Prince Volodymyr",
+   "years": "† 1015",
+   "body": "During Volodymyr’s reign, Christianity became the faith of the state of Rus’. The chronicle tradition associates him with the baptism of the people of Kyiv in 988. He founded the Church of the Tithes in Kyiv."
+  }
+ },
+ "hymns": {
+  "pascha": {
+   "troparion": "Christ is risen from the dead, trampling down death by death, and upon those in the tombs bestowing life.",
+   "kontakion": "Though You descended into the tomb, O Immortal One, You destroyed the power of Hades and rose as Victor, O Christ God. You said to the myrrh-bearing women, ‘Rejoice!’ You grant peace to Your apostles and resurrection to the fallen."
+  },
+  "pentecost": {
+   "troparion": "Blessed are You, O Christ our God, who made the fishermen wise by sending down the Holy Spirit upon them, and through them drew the whole world into Your net. O Lover of mankind, glory to You!",
+   "kontakion": "When the Most High came down and confused the tongues, He divided the nations. But when He distributed the tongues of fire, He called all to unity. Therefore with one voice we glorify the All-Holy Spirit."
+  },
+  "ascension": {
+   "troparion": "You ascended in glory, O Christ our God, gladdening Your disciples with the promise of the Holy Spirit. Through the blessing they were confirmed in faith that You are the Son of God, the Deliverer of the world.",
+   "kontakion": "Having fulfilled the plan of salvation for us and united earthly things with heavenly things, You ascended in glory, O Christ our God. Without departing, You remain with us and call to those who love You: ‘I am with you, and no one is against you.’"
+  },
+  "baptism": {
+   "troparion": "When You were baptised in the Jordan, O Lord, the worship of the Trinity was made manifest. The voice of the Father bore witness to You, calling You His beloved Son, and the Spirit in the form of a dove confirmed the truth of His word. O Christ God, who appeared and enlightened the world, glory to You!",
+   "kontakion": "You have appeared today to the universe, O Lord, and Your light has been marked upon us who knowingly sing Your praise: You have come and appeared, O unapproachable Light."
+  },
+  "nativity": {
+   "troparion": "Your Nativity, O Christ our God, shone on the world with the light of knowledge. Through it, those who served the stars were taught by a star to worship you, the Sun of Righteousness, and to know you as the Dawn from on high. Lord, glory to you!",
+   "kontakion": "Today the Virgin gives birth to the One beyond all being, and the earth brings a cave to the Unapproachable. Angels sing with shepherds, and the Magi travel with the star. For our sake a little child is born, God before the ages."
+  },
+  "meeting": {
+   "troparion": "Rejoice, Virgin Mother of God, full of grace. From you shone the Sun of Righteousness, Christ our God, bringing light to those in darkness. Rejoice also, righteous elder, for you took in your arms the Redeemer of our souls, who grants us resurrection.",
+   "kontakion": "By your birth you hallowed the Virgin’s womb, and in due time blessed the hands of Simeon. You have come even now and saved us, Christ our God. Grant peace amid wars and strengthen those you have loved, only Lover of mankind."
+  },
+  "annunciation": {
+   "troparion": "Today our salvation begins and the mystery hidden from the ages is revealed. The Son of God becomes the Virgin’s Son, and Gabriel brings the good news of grace. With him let us cry to the Mother of God, “Rejoice, full of grace, the Lord is with you!”",
+   "kontakion": "To you, our defending commander, we your servants offer songs of victory and thanks, O Mother of God, for you have delivered us from danger. Since your power is invincible, deliver us from every peril, that we may cry to you, “Rejoice, Bride unwedded!”"
+  },
+  "palm": {
+   "troparion": "Before your Passion, Christ our God, you raised Lazarus from the dead as a pledge of the resurrection of all. Like the children, we carry signs of victory and cry to you, Conqueror of death, “Hosanna in the highest! Blessed is he who comes in the name of the Lord!”",
+   "kontakion": "Enthroned in heaven and riding a colt on earth, Christ our God, you accepted the praise of angels and the song of children who cried to you, “Blessed are you who come to call Adam back!”"
+  },
+  "transfiguration": {
+   "troparion": "You were transfigured on the mountain, Christ our God, and showed your disciples your glory as far as they could bear it. Through the prayers of the Mother of God let your everlasting light shine also on us sinners. Giver of light, glory to you!",
+   "kontakion": "On the mountain you were transfigured and your disciples beheld your glory as far as they could, Christ our God. Thus when they saw you crucified they would know that you suffered willingly, and proclaim to the world that you are truly the radiance of the Father."
+  },
+  "dormition": {
+   "troparion": "In giving birth you kept your virginity, and in falling asleep you did not forsake the world, O Mother of God. You passed over to life, being the Mother of Life, and by your prayers you deliver our souls from death.",
+   "kontakion": "Neither tomb nor death held the Mother of God, ever watchful in prayer and our unfailing hope of intercession. He who dwelt in her ever-virgin womb carried her to life, for she is the Mother of Life."
+  },
+  "nativity_mary": {
+   "troparion": "Your birth, O Virgin Mother of God, proclaimed joy to all the world. From you shone the Sun of Righteousness, Christ our God. He broke the curse and bestowed a blessing. He destroyed death and gave us eternal life.",
+   "kontakion": "Joachim and Anna were freed from the reproach of childlessness, and Adam and Eve from the corruption of death, through your holy birth, most pure Virgin. Freed from the guilt of sin, your people celebrate and cry, “The barren woman gives birth to the Mother of God who nourishes our Life.”"
+  },
+  "cross": {
+   "troparion": "Save your people, Lord, and bless your inheritance. Grant the faithful victory over their adversaries, and guard your dwelling through your Cross.",
+   "kontakion": "Of your own will you were lifted onto the Cross. Bestow your mercies, Christ our God, on the new community that bears your name. Gladden the faithful with your strength and grant them victory over their foes. May your aid be for them a weapon of peace, a victory none can overcome."
+  },
+  "presentation": {
+   "troparion": "Today comes the first sign of God’s good pleasure, the proclamation of salvation for mankind. The Virgin appears openly in the temple of God and announces Christ beforehand to all. Let us cry aloud to her, “Rejoice, fulfilment of the Creator’s purpose!”",
+   "kontakion": "The all-pure temple of the Saviour, the precious bridal chamber and Virgin, the sacred treasury of God’s glory enters the house of the Lord today, bringing the grace of the divine Spirit. The angels of God sing of her, “She is the heavenly dwelling.”"
+  }
+ },
+ "nameDays": {
+  "Іоан": "John",
+  "Георгій": "George",
+  "Димитрій": "Demetrius",
+  "Миколай": "Nicholas",
+  "Александр": "Alexander",
+  "Татіана": "Tatiana",
+  "Василій": "Basil",
+  "Марія": "Mary",
+  "Ольга": "Olha",
+  "Володимир": "Volodymyr",
+  "Анна": "Anna",
+  "Єлена": "Helena",
+  "Михаїл": "Michael",
+  "Петро": "Peter",
+  "Павло": "Paul",
+  "Андрій": "Andrew",
+  "Алексій": "Alexis",
+  "Александра": "Alexandra",
+  "Ірина": "Irene",
+  "Катерина": "Catherine",
+  "Анастасія": "Anastasia",
+  "Феодор": "Theodore",
+  "Феодосій": "Theodosius",
+  "Антоній": "Anthony",
+  "Іларіон": "Hilarion",
+  "Григорій": "Gregory",
+  "Афанасій": "Athanasius",
+  "Сергій": "Sergius",
+  "Ігнатій": "Ignatius",
+  "Онуфрій": "Onuphrius",
+  "Роман": "Romanus",
+  "Борис": "Boris",
+  "Гліб": "Hlib",
+  "Филип": "Philip",
+  "Лука": "Luke",
+  "Матфей": "Matthew",
+  "Марк": "Mark",
+  "Варфоломій": "Bartholomew",
+  "Яків": "James",
+  "Фома": "Thomas",
+  "Іосиф": "Joseph",
+  "Ілля": "Elijah",
+  "Агапіт": "Agapitus",
+  "Нестор": "Nestor",
+  "Мойсей": "Moses",
+  "Давид": "David",
+  "Даниїл": "Daniel",
+  "Стефан": "Stephen",
+  "Софія": "Sophia",
+  "Віра": "Faith",
+  "Надія": "Hope",
+  "Любов": "Love",
+  "Ксенія": "Xenia",
+  "Варвара": "Barbara",
+  "Євдокія": "Eudocia",
+  "Параскева": "Paraskeva",
+  "Євфросинія": "Euphrosyne",
+  "Костянтин": "Kostiantyn",
+  "Кирил": "Cyril",
+  "Мефодій": "Methodius",
+  "Інокентій": "Innocent",
+  "Тихон": "Tikhon",
+  "Максим": "Maximus",
+  "Спиридон": "Spyridon",
+  "Ісакій": "Isaac",
+  "Никифор": "Nicephorus",
+  "Саватій": "Sabbatius",
+  "Сава": "Sabbas",
+  "Пахомій": "Pachomius",
+  "Іов": "Job",
+  "Єфрем": "Ephrem",
+  "Касіян": "Cassian",
+  "Феофан": "Theophanes",
+  "Йоаким": "Joachim",
+  "Андронік": "Andronicus",
+  "Віктор": "Victor",
+  "Лідія": "Lydia",
+  "Наталія": "Natalia",
+  "Лариса": "Larissa",
+  "Оскольд": "Askold",
+  "Тамара": "Tamar",
+  "Гавриїл": "Gabriel",
+  "Полікарп": "Polycarp",
+  "Захарія": "Zachariah",
+  "Єлисавета": "Elizabeth",
+  "Симеон": "Symeon",
+  "Іоанна": "Joanna",
+  "Тавифа": "Tabitha"
+ }
 }

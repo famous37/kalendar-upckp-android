@@ -21,7 +21,7 @@ final class DayTexts {
         TextView v=small?ui.text(value,14,ui.muted):ui.serif(value,a.fontSize(),ui.ink);
         v.setTextIsSelectable(true);v.setLineSpacing(ui.dp(2),1.04f);ui.above(page,v,6);
     }
-    private void dialog(String title,String body,String source) {
+    void dialog(String title,String body,String source) {
         LinearLayout box=ui.page();text(box,body,false);text(box,source,true);
         new AlertDialog.Builder(a).setTitle(title).setView(ui.scroll(box)).setPositiveButton(R.string.close,null).show();
     }
@@ -51,7 +51,7 @@ final class DayTexts {
             String tag=r.optString("occasion"),num=r.optString("numberLabel");
             page.addView(ui.link(R.drawable.ic_book,r.optString("ref"),r.optString("service")+(tag.isEmpty()?"":" · "+tag)+(num.isEmpty()?"":" · "+num),()->{
                 String verses=a.edition.passage(r);
-                dialog(r.optString("ref"),verses.isEmpty()?(a.english()?"Scripture reference only.":"Для цього зачала подано біблійне посилання."):verses,verses.isEmpty()?"":"П. Куліш та І. Пулюй · історичний правопис");
+                dialog(r.optString("ref"),verses.isEmpty()?(a.english()?"Scripture reference only.":"Для цього зачала подано біблійне посилання."):verses,verses.isEmpty()?"":(a.english()?"World English Bible":"П. Куліш та І. Пулюй · історичний правопис"));
             }));
         }
         JSONArray hymns=d.optJSONArray("hymns");

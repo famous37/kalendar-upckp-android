@@ -61,32 +61,45 @@ def reference(r):
     return {'id':'r'+str(r['id']),'service':service[r['source']],'ref':label,'number':p['pericope'] if p['book'] in ('Apostol','Matthew','Mark','Luke','John') else '',
         'ranges':ranges,'assignment':r['desc'],'basis':'нерухома' if r['month'] else 'рухома','source':'orthocal','status':'слов’янський лекціонарій'}
 library={str(r['id']):display(reference(r)) for arr in readings.values() for r in arr}
-groups={};plans=[]
-start=julian_to_gregorian(1800,1,1)
-for y in range(1800,2332):
-    encoded=[];stop=julian_to_gregorian(y+1,1,1)
-    while start<stop:
-        date,pd,py,jdn=church_date(start,Calendar.Julian)
-        d=object.__new__(SlavicDay);d.gregorian_date=start;d.date=date;d.year=date.year;d.month=date.month;d.day=date.day;d.pdist=pd;d.jdn=jdn;d.weekday=Weekday(pd%7);d.tradition=Tradition.Slavic;d.calendar=Calendar.Julian;d.pyear=SlavicYear(py,Calendar.Julian);d.ordo_readings={}
-        f=('fixed',d.month,d.day);cy=('cycle',pd);fl=('cycle',d.pyear.floats.get(pd))
-        d.feast_level=max(levels[f]+levels[cy]+levels[fl]+[0])
-        rs=[r for r in readings[cy] if r['source'] not in ('Epistle','Gospel')]
-        for typ,dist in [('Gospel',d.gospel_pdist),('Epistle',d.epistle_pdist)]:
-            if dist is not None:rs.extend(r for r in readings['cycle',dist] if r['source']==typ and not(d.has_no_memorial and r['desc']=='Departed'))
-        rs.extend(readings[fl])
-        if d.eothinon_gospel:rs.extend(readings['cycle',700+d.eothinon_gospel])
-        if d.has_moved_paremias:
-            nd=date+dt.timedelta(days=1)
-            rs.extend(r for r in readings['fixed',nd.month,nd.day] if r['source']=='Vespers')
-        for r in readings[f]:
-            if r['source']=='Matins Gospel' and not d.has_matins_gospel:continue
-            if r['source']=='Vespers' and d.has_no_paremias:continue
-            if (d.month,d.day)==(3,26) and int(d.weekday) in (1,2,4) and r['desc']=='Theotokos':continue
-            rs.append(r)
-        ids=tuple(dict.fromkeys(r['id'] for r in sorted(rs,key=lambda r:r['ordering'])))
-        encoded.append(groups.setdefault(ids,len(groups)));start+=dt.timedelta(days=1)
-    plans.append(base64.b64encode(struct.pack('<'+'H'*len(encoded),*encoded)).decode())
+from functools import lru_cache
+calendar_year=lru_cache(maxsize=24)(SlavicYear)
+
+def build_index(first, end, cal):
+    groups={};plans=[]
+    new_style=cal==Calendar.Gregorian
+    first_day=lambda y: dt.date(y,1,1) if new_style else julian_to_gregorian(y,1,1)
+    for y in range(first,end):
+        start=first_day(y);stop=first_day(y+1);encoded=[]
+        while start<stop:
+            date,pd,py,jdn=church_date(start,cal)
+            d=object.__new__(SlavicDay);d.gregorian_date=start;d.date=date;d.year=date.year;d.month=date.month;d.day=date.day;d.pdist=pd;d.jdn=jdn;d.weekday=Weekday(pd%7);d.tradition=Tradition.Slavic;d.calendar=cal;d.pyear=calendar_year(py,cal);d.ordo_readings={}
+            f=('fixed',d.month,d.day);cy=('cycle',pd);fl=('cycle',d.pyear.floats.get(pd))
+            d.feast_level=max(levels[f]+levels[cy]+levels[fl]+[0])
+            rs=[r for r in readings[cy] if r['source'] not in ('Epistle','Gospel')]
+            for typ,dist in [('Gospel',d.gospel_pdist),('Epistle',d.epistle_pdist)]:
+                if dist is not None:rs.extend(r for r in readings['cycle',dist] if r['source']==typ and not(d.has_no_memorial and r['desc']=='Departed'))
+            rs.extend(readings[fl])
+            if d.eothinon_gospel:rs.extend(readings['cycle',700+d.eothinon_gospel])
+            if d.has_moved_paremias:
+                nd=date+dt.timedelta(days=1)
+                rs.extend(r for r in readings['fixed',nd.month,nd.day] if r['source']=='Vespers')
+            for r in readings[f]:
+                if r['source']=='Matins Gospel' and not d.has_matins_gospel:continue
+                if r['source']=='Vespers' and d.has_no_paremias:continue
+                if (d.month,d.day)==(3,26) and int(d.weekday) in (1,2,4) and r['desc']=='Theotokos':continue
+                rs.append(r)
+            ids=tuple(dict.fromkeys(r['id'] for r in sorted(rs,key=lambda r:r['ordering'])))
+            encoded.append(groups.setdefault(ids,len(groups)))
+            start+=dt.timedelta(days=1)
+        plans.append(base64.b64encode(struct.pack('<'+'H'*len(encoded),*encoded)).decode())
+    return dict(first=first,groups=list(groups),plans=plans)
+old=build_index(1800,2332,Calendar.Julian)
+modern=build_index(1900,2200,Calendar.Gregorian)
+# Through 2199 the Revised Julian fixed dates agree with the Gregorian dates used here.
 out.mkdir(exist_ok=True,parents=True)
-(out/'lectionary.json').write_text(json.dumps(dict(revision=revision,first=1800,period=532,readings=library,groups=list(groups),plans=plans),ensure_ascii=False,separators=(',',':'))+'\n')
+def output(name,obj):
+    (out/name).write_text(json.dumps(obj,ensure_ascii=False,separators=(',',':'))+'\n')
+output('lectionary.json',dict(revision=revision,period=532,readings=library,**old))
+output('modern-plans.json',dict(revision=revision,end=2200,period=300,**modern))
 (out/'ORTHOCAL-LICENSE.txt').write_text((upstream/'LICENSE').read_text())
-print(len(groups),'unique appointments;',len(library),'readings;',len(plans),'Julian years',flush=True)
+print('Julian:',len(old['plans']),'years; new style:',len(modern['plans']),'years;',len(library),'readings.')

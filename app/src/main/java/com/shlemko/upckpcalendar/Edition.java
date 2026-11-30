@@ -42,7 +42,7 @@ final class Edition {
             cx.evaluateReader(scope,src,"core.js",1,null);
             book=(Scriptable)ScriptableObject.getProperty(scope,"CalendarBook");
             json=(Scriptable)ScriptableObject.getProperty(scope,"JSON");
-            for(String key:new String[]{"events","saints","names","quotes","hymns","lives","lectionary","source2018","sources","reference2027","localization"})
+            for(String key:new String[]{"events","saints","names","quotes","hymns","lives","lectionary","source2018","sources","reference2027","localization","modern-plans","english-scripture","english-saints"})
                 install(cx,key,key);
         } catch(IOException ex){throw new IllegalStateException("Could not open calendar",ex);}
         finally {org.mozilla.javascript.Context.exit();}
@@ -94,13 +94,16 @@ final class Edition {
     synchronized String passage(JSONObject row) {
         org.mozilla.javascript.Context cx=enter();
         try{
+            syncMode();
+            boolean en="en".equals(language);
             JSONArray ranges=row.optJSONArray("ranges");
             for(int i=0;i<ranges.length();i++){
                 String code=ranges.optJSONArray(i).optString(0);
-                if(!loaded.contains(code)){
-                    try{install(cx,code,"bible/"+code);}
+                String id=en?code+"@en":code;
+                if(!loaded.contains(id)){
+                    try{install(cx,id,(en?"english-books/":"bible/")+code);}
                     catch(java.io.FileNotFoundException missing){return "";}
-                    loaded.add(code);
+                    loaded.add(id);
                 }
             }
             return (String)ask("passage",Integer.parseInt(row.optString("id").substring(1)),"");

@@ -38,5 +38,13 @@
  "menaion": [
   "Мінея · власний український переклад давнього богослужбового тексту",
   "https://www.oca.org/liturgics/music-downloads/theophany"
+ ],
+ "festal": [
+  "Святкові піснеспіви · редакційний переклад. Для зіставлення — Правильник",
+  "https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/pravylnyk/tropari-i-kondaky-12-svyat/"
+ ],
+ "webible": [
+  "World English Bible · public domain",
+  "https://worldenglish.bible/"
  ]
 }

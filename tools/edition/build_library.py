@@ -109,3 +109,18 @@ hymns=[
  ('ascension',4,'Ти вознісся у славі, Христе Боже наш, зрадувавши учнів обітницею Святого Духа. Через благословення вони утвердилися у вірі, що Ти є Син Божий, Визволитель світу.',6,'Звершивши заради нас задум спасіння і з’єднавши земне з небесним, Ти вознісся у славі, Христе Боже наш. Не відлучаючись, Ти перебуваєш з нами і кличеш до тих, що люблять Тебе: «Я з вами, і ніхто проти вас».','pent'),
  ('baptism',1,'Коли Ти, Господи, хрестився в Йордані, відкрилося поклоніння Тройці. Голос Отця свідчив про Тебе, називаючи Тебе улюбленим Сином, а Дух у вигляді голуба ствердив правду цього слова. Христе Боже, що явився і світ просвітив, слава Тобі!',4,'Ти явився сьогодні вселенній, Господи, і світло Твоє знаменувалося на нас, що в пізнанні оспівуємо Тебе: прийшов і явився Ти, Світло неприступне.','menaion')]
 save('hymns',{i:dict(troparion=t,troparionTone=v,kontakion=k,kontakionTone=w,source=s) for i,v,t,w,k,s in hymns})
+
+# Festal texts are kept alongside their editorial English translations.
+import csv
+with Path(__file__).with_name('festal-texts.tsv').open() as f:
+    festal=list(csv.reader(f,delimiter='\t'))[1:]
+catalog=json.loads((out/'hymns.json').read_text())
+translations=json.loads((out/'localization.json').read_text())
+for key,tone,ktone,uk,uk_k,en,en_k in festal:
+    catalog[key]=dict(troparion=uk,troparionTone=int(tone),kontakion=uk_k,kontakionTone=int(ktone),source='festal')
+    translations['hymns'][key]=dict(troparion=en,kontakion=en_k)
+save('hymns',catalog)
+save('localization',translations)
+src['festal']=['Святкові піснеспіви · редакційний переклад. Для зіставлення — Правильник','https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/pravylnyk/tropari-i-kondaky-12-svyat/']
+src['webible']=['World English Bible · public domain','https://worldenglish.bible/']
+save('sources',src)

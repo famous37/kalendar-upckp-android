@@ -57,9 +57,14 @@ final class DayPage {
         JSONArray saints=day.optJSONArray("saints");
         if (saints.length()>0) {
             ui.heading(page,a.getString(R.string.saints));
-            if(a.english())texts.text(page,"Fixed saints: Ukrainian source text (English edition incomplete).",true);
+
             for (int i=0;i<saints.length();i++) {
-                String name=saints.optJSONObject(i).optString("title");
+                JSONObject saint=saints.optJSONObject(i);
+                String name=saint.optString("title");
+                if(saint.has("original")){
+                    page.addView(ui.link(R.drawable.ic_book,name,"",()->texts.dialog(name,saint.optString("original"),"Ukrainian monthbook · p. "+saint.optInt("page"))));
+                    continue;
+                }
                 TextView entry=ui.serif(name,a.fontSize(),ui.ink);
                 entry.setTextIsSelectable(true);
                 entry.setLineSpacing(ui.dp(2),1.05f);
