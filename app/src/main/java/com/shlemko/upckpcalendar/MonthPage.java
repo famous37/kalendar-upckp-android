@@ -26,7 +26,7 @@ final class MonthPage {
         int gutter=Math.min(ui.dp(20),Math.max(ui.dp(4),(ui.dp(width)-ui.dp(336))/2));
         if(width<384) page.setPadding(gutter,ui.dp(8),gutter,ui.dp(22));
         LinearLayout title=ui.row();
-        TextView heading=ui.serif(ChurchDate.MONTH_NAMES[month-1]+" "+year,26,ui.ink);
+        TextView heading=ui.serif(a.monthNames()[month-1]+" "+year,26,ui.ink);
         heading.setGravity(Gravity.CENTER_VERTICAL); heading.setMinimumHeight(ui.dp(48));
         heading.setContentDescription(a.getString(R.string.month_year)+", "+heading.getText());
         heading.setFocusable(true); heading.setOnClickListener(v->picker());
@@ -72,7 +72,7 @@ final class MonthPage {
         ChurchDate selected=new ChurchDate(a.monthAnchor);
         LinearLayout preview=ui.column();ui.pad(preview,14,9,14,5);
         preview.setBackground(ui.shape(ui.surface,12,ui.border));
-        preview.addView(ui.text(selected.weekday()+" · "+ChurchDate.full(selected.civil),14,ui.accent));
+        preview.addView(ui.text(a.weekday(selected)+" · "+a.formatDate(selected.civil),14,ui.accent));
         org.json.JSONObject detail=a.edition.day(selected.jdn,false);
         ui.above(preview,ui.serif(detail.optString("title"),a.fontSize()+1,ui.ink),4);
         ui.above(preview,ui.text(detail.optJSONObject("fast").optString("label"),13,ui.muted),3);
@@ -86,7 +86,7 @@ final class MonthPage {
         if(!feasts.isEmpty())ui.heading(page,a.getString(R.string.month_feasts));
         for(ChurchDate day:feasts) {
             String feast=DayTexts.join(a.edition.day(day.jdn,false).optJSONArray("events"),"title"," · ");
-            page.addView(ui.link(0,DayAppearance.title(feast),ChurchDate.format(day.civil)+" · "+day.weekday(),()->a.selectDay(day.jdn)));
+            page.addView(ui.link(0,DayAppearance.title(feast),a.formatShortDate(day.civil)+" · "+a.weekday(day),()->a.selectDay(day.jdn)));
             ui.rule(page);
         }
         return ui.scroll(page);
@@ -107,7 +107,7 @@ final class MonthPage {
         String status=fasting.optString("label"),type=fasting.optString("type");
         boolean free=type.equals("free"),fast=type.equals("fast")||type.equals("cheese");
         v.addView(new Marks(a,ui,great,fast,free,selected),ui.box(26,6));
-        v.setContentDescription(d.weekday()+", "+ChurchDate.full(d.civil)+", "+a.calendarLabel()+", "+a.formatDate(a.fixedDate(d.jdn))
+        v.setContentDescription(a.weekday(d)+", "+a.formatDate(d.civil)+", "+a.calendarLabel()+", "+a.formatDate(a.fixedDate(d.jdn))
             +(current?", "+a.getString(R.string.today):"")+(great?", "+a.getString(R.string.great_feast):"")+(free||fast?", "+status:""));
         v.setFocusable(true);v.setSelected(selected);v.setOnClickListener(view->a.previewMonthDay(d.jdn));
         return v;
@@ -137,7 +137,7 @@ final class MonthPage {
     private void picker() {
         LinearLayout row=ui.row();row.setGravity(Gravity.CENTER);
         NumberPicker months=new NumberPicker(a),years=new NumberPicker(a);
-        months.setMinValue(1);months.setMaxValue(12);months.setDisplayedValues(ChurchDate.MONTH_NAMES);months.setValue(month);
+        months.setMinValue(1);months.setMaxValue(12);months.setDisplayedValues(a.monthNames());months.setValue(month);
         years.setMinValue(Math.min(1583,year));years.setMaxValue(Math.max(9999,year));years.setValue(year);years.setWrapSelectorWheel(false);
         months.setContentDescription(a.getString(R.string.select_month));years.setContentDescription(a.getString(R.string.select_year));
         row.addView(months);row.addView(years);

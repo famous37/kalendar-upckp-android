@@ -41,10 +41,10 @@ final class BrowsePage {
         page.addView(ui.serif(search ? a.getString(R.string.search_tab) : a.getString(R.string.favorites_title), 32, ui.ink));
         if (search) {
             addSearchBox(page);
-            String[] categories={"Усі","Святі та іменини","Свята","Ікони Богородиці","Поминальні дні"},keys={"","saint","feast","icon","memorial"};
+            String[] categories=a.english()?new String[]{"All","Saints and name days","Feasts","Icons of the Theotokos","Memorial days"}:new String[]{"Усі","Святі та іменини","Свята","Ікони Богородиці","Поминальні дні"},keys={"","saint","feast","icon","memorial"};
             int selected=Math.max(0,java.util.Arrays.asList(keys).indexOf(a.searchCategory));
             TextView filter=ui.button(categories[selected]+" ▾",()->new android.app.AlertDialog.Builder(a)
-                .setTitle("Категорія пошуку").setSingleChoiceItems(categories,selected,(dialog,n)->{
+                .setTitle((a.english()?"Search category":"Категорія пошуку")).setSingleChoiceItems(categories,selected,(dialog,n)->{
                     a.searchCategory=keys[n];a.browseFirst=0;a.browseTop=0;dialog.dismiss();a.render();
                 }).setNegativeButton(R.string.cancel,null).show());
             page.addView(filter);
@@ -171,7 +171,7 @@ final class BrowsePage {
             }
             CalendarIndex.Result value = getItem(index);
             ChurchDate d = value.date;
-            dates.setText(a.getString(R.string.result_dates,ChurchDate.format(d.old),ChurchDate.full(d.civil)));
+            dates.setText(a.formatShortDate(a.fixedDate(d.jdn))+" · "+a.calendarLabel()+" · "+a.formatDate(d.civil));
             label.setText(DayAppearance.title(value.label));
             return row;
         }

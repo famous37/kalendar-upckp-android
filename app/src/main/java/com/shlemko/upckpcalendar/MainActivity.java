@@ -340,7 +340,7 @@ public final class MainActivity extends Activity {
     String calendarLabel(){return getResources().getStringArray(R.array.calendar_styles)[styleIndex()];}
     void chooseLanguage(){
         new AlertDialog.Builder(this).setTitle(R.string.language).setSingleChoiceItems(new String[]{"Українська","English"},english()?1:0,(dialog,which)->{
-            prefs.edit().putString("language",which==1?"en":"uk").apply();dialog.dismiss();recreate();
+            prefs.edit().putString("language",which==1?"en":"uk").apply();dialog.dismiss();CalendarWidget.refreshAll(this);DailyReminder.schedule(this);recreate();
         }).setNegativeButton(R.string.cancel,null).show();
     }
     void chooseStyle(){
@@ -357,6 +357,8 @@ public final class MainActivity extends Activity {
         }).setNegativeButton(R.string.cancel,null).show();
     }
     int[] fixedDate(int jdn){org.json.JSONArray d=edition.day(jdn,false).optJSONArray("old");return new int[]{d.optInt(0),d.optInt(1),d.optInt(2)};}
+    String weekday(ChurchDate d){return english()?new String[]{"Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"}[Math.floorMod(d.jdn,7)]:d.weekday();}
+    String[] monthNames(){return english()?new String[]{"January","February","March","April","May","June","July","August","September","October","November","December"}:ChurchDate.MONTH_NAMES;}
     String formatDate(int[] d){return formatShortDate(d)+" "+d[0];}
     String formatShortDate(int[] d){String[] m=english()?new String[]{"January","February","March","April","May","June","July","August","September","October","November","December"}:CalendarData.MONTHS;return d[2]+" "+m[d[1]-1];}
 
@@ -421,8 +423,8 @@ public final class MainActivity extends Activity {
     }
     void share() {
         org.json.JSONObject day=edition.day(date.jdn,true);
-        StringBuilder msg=new StringBuilder(date.weekday()).append(", ").append(ChurchDate.full(date.civil))
-                .append("\n").append(ChurchDate.full(date.old)).append(" за старим стилем");
+        StringBuilder msg=new StringBuilder(weekday(date)).append(", ").append(formatDate(date.civil))
+                .append("\n").append(formatDate(fixedDate(date.jdn))).append(" · ").append(calendarLabel());
         for(String key:new String[]{"events","saints"}){
             String lines=DayTexts.join(day.optJSONArray(key),"title","\n");
             if(!lines.isEmpty())msg.append("\n\n").append(lines);

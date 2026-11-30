@@ -42,7 +42,7 @@ final class InfoPages {
         switchRow(page,R.string.daily_reminder,R.string.reminder_hint,reminder,()->a.setReminder(!reminder));
         if(reminder) {
             toggle(page,R.string.reminder_tomorrow,0,"reminder_tomorrow",false);
-            page.addView(ui.link(R.drawable.ic_bell,"Зміст нагадування","",this::reminderTypes));
+            page.addView(ui.link(R.drawable.ic_bell,(a.english()?"Reminder content":"Зміст нагадування"),"",this::reminderTypes));
             int minutes=a.prefs.getInt("reminder_minutes",480);
             page.addView(ui.link(R.drawable.ic_bell,a.getString(R.string.reminder_time),String.format(MainActivity.UK,"%02d:%02d",minutes/60,minutes%60),()->
                 new TimePickerDialog(a,(picker,h,m)->{
@@ -62,8 +62,8 @@ final class InfoPages {
         java.util.Set<String> choice=new java.util.HashSet<>(a.prefs.getStringSet("reminder_types",DailyReminder.DEFAULT));
         boolean[] enabled=new boolean[DailyReminder.KEYS.length];
         for(int i=0;i<enabled.length;i++) enabled[i]=choice.contains(DailyReminder.KEYS[i]);
-        AlertDialog dialog=new AlertDialog.Builder(a).setTitle("Зміст нагадування")
-            .setMultiChoiceItems(DailyReminder.LABELS,enabled,(d,i,on)->{
+        AlertDialog dialog=new AlertDialog.Builder(a).setTitle((a.english()?"Reminder content":"Зміст нагадування"))
+            .setMultiChoiceItems((a.english()?new String[]{"Commemoration","Great feasts","Beginning of a fast","Memorial days","Name days","Quote of the day"}:DailyReminder.LABELS),enabled,(d,i,on)->{
                 if(on)choice.add(DailyReminder.KEYS[i]);else choice.remove(DailyReminder.KEYS[i]);
                 ((AlertDialog)d).getButton(AlertDialog.BUTTON_POSITIVE).setEnabled(!choice.isEmpty());
             }).setPositiveButton(R.string.choose,(d,w)->a.prefs.edit().putStringSet("reminder_types",choice).apply())
@@ -138,11 +138,11 @@ final class InfoPages {
         String[] years=new String[last-first+1];
         for(int i=0;i<years.length;i++) years[i]=String.valueOf(first+i);
         LinearLayout body=a.ui.page();
-        Spinner chooser=new Spinner(a);chooser.setContentDescription("Рік пасхалії");
+        Spinner chooser=new Spinner(a);chooser.setContentDescription((a.english()?"Paschalion year":"Рік пасхалії"));
         chooser.setAdapter(new ArrayAdapter<>(a,android.R.layout.simple_spinner_dropdown_item,years));
         chooser.setSelection(year-first);body.addView(chooser);
         LinearLayout dates=a.ui.column();body.addView(dates);
-        AlertDialog dialog=new AlertDialog.Builder(a).setTitle("Пасхалія").setView(a.ui.scroll(body)).setNegativeButton(R.string.close,null).create();
+        AlertDialog dialog=new AlertDialog.Builder(a).setTitle((a.english()?"Paschalion":"Пасхалія")).setView(a.ui.scroll(body)).setNegativeButton(R.string.close,null).create();
         chooser.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener(){
             public void onNothingSelected(AdapterView<?> parent){}
             public void onItemSelected(AdapterView<?> parent,View v,int i,long id){
@@ -152,7 +152,7 @@ final class InfoPages {
                     {"ascension","Вознесіння Господнє"},{"pentecost","П’ятидесятниця"},{"apostles","Початок Петрового посту"}}){
                     if(row[0].equals("apostles") && table.optInt("days")==0) continue;
                     ChurchDate d=new ChurchDate(table.optInt(row[0]));
-                    dates.addView(a.ui.link(0,row[1],ChurchDate.full(d.civil)+" · "+ChurchDate.format(d.old)+" ст. ст.",()->{dialog.dismiss();a.selectDay(d.jdn);}));
+                    dates.addView(a.ui.link(0,row[1],a.formatDate(d.civil)+" · "+a.formatShortDate(a.fixedDate(d.jdn))+" · "+a.calendarLabel(),()->{dialog.dismiss();a.selectDay(d.jdn);}));
                 }
                 dates.addView(a.ui.text("Тривалість Петрового посту (днів) · "+table.optInt("days"),14,a.ui.muted));
             }

@@ -1,6 +1,9 @@
 name: Sign calendar release with existing key
 on:
   workflow_dispatch:
+  push:
+    branches: ['release/calendar-410']
+    paths: ['.github/workflows/sign-calendar-release.yml']
 permissions:
   contents: read
 jobs:

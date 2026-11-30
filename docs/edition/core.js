@@ -253,7 +253,7 @@
     }
     function readings(j) {
         var old=fixedParts(j),db=style==="julian"&&!western?data.lectionary:null,civil=parts(j,false),archive=style==="julian"&&!western?(data.source2018||{})[iso(civil)]:null;
-        var known=(data.localization||{}).readings||{}, eventReadings=(years(civil[0])[j]||[]).filter(function(e){return !!known[e.id];}).map(function(e){var k=known[e.id];return {id:e.id,title:language==="en"?((data.localization||{}).events||{})[e.id]||e.title:e.title,ref:k.ref,page:k.page,date:k.date};});
+        var known=(data.localization||{}).readings||{}, eventReadings=(years(civil[0])[j]||[]).filter(function(e){return !!known[e.id];}).map(function(e){var k=known[e.id];return {id:e.id,title:language==="en"?((data.localization||{}).events||{})[e.id]||e.title:e.title,ref:language==="en"?k.ref.replace(/Гал\./g,"Gal.").replace(/Мф\./g,"Matt.").replace(/Тит\./g,"Titus").replace(/Євр\./g,"Heb.").replace(/Лк\./g,"Luke").replace(/Тим\./g,"Tim.").replace(/Кор\./g,"Cor.").replace(/Рим\./g,"Rom.").replace(/Ін\./g,"John").replace(/Мк\./g,"Mark").replace(/Флп\./g,"Phil.").replace(/Діян\./g,"Acts").replace(/Пет\./g,"Pet."):k.ref,page:k.page,date:k.date};});
         if(!db)return {archive:archive||null,rows:[],selected:eventReadings,unverifiedStyle:style!=="julian"||western};
         var group=planGroup(db,old[0],j-jdn(old[0],1,1,true));
         return {archive:archive||null,selected:eventReadings,rows:(db.groups[group]||[]).map(function(id){return db.readings[id];})};

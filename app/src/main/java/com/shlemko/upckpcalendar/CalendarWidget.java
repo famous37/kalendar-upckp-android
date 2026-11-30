@@ -37,6 +37,9 @@ public class CalendarWidget extends AppWidgetProvider {
         for(int id:manager.getAppWidgetIds(new ComponentName(context,type)))render(context,manager,id,layout);
     }
     private static void render(Context context,AppWidgetManager manager,int id,int layout){
+        String lang=context.getSharedPreferences("calendar_settings",0).getString("language","uk");
+        android.content.res.Configuration config=new android.content.res.Configuration(context.getResources().getConfiguration());
+        config.setLocale(Locale.forLanguageTag(lang));context=context.createConfigurationContext(config);
         Calendar now=new java.util.GregorianCalendar();
         int y=now.get(Calendar.YEAR),m=now.get(Calendar.MONTH)+1,d=now.get(Calendar.DAY_OF_MONTH);
         int[] old=CalendarMath.gregorianToJulian(y,m,d);
@@ -55,17 +58,17 @@ public class CalendarWidget extends AppWidgetProvider {
             views.setTextColor(R.id.widget_civil,Color.parseColor(ThemeTokens.subtle(dark)));
             views.setTextColor(R.id.widget_fast,accent);
         }
-        views.setTextViewText(R.id.widget_date,String.format(Locale.forLanguageTag("uk-UA"),
+        views.setTextViewText(R.id.widget_date,String.format(Locale.forLanguageTag(lang),
             "%d %s",old[2],CalendarData.MONTHS[old[1]-1]));
         try{
             org.json.JSONObject day=Edition.get(context).day(CalendarMath.gregorianToJdn(y,m,d),false);
             org.json.JSONArray fixed=day.optJSONArray("old");
             String mode=context.getSharedPreferences("calendar_settings",0).getString("calendar_style","julian");
             views.setTextViewText(R.id.widget_title,context.getResources().getStringArray(R.array.calendar_styles)[mode.equals("revised")?1:mode.equals("gregorian")?2:mode.equals("both")?3:0]);
-            views.setTextViewText(R.id.widget_date,fixed.optInt(2)+" "+CalendarData.MONTHS[fixed.optInt(1)-1]);
+            views.setTextViewText(R.id.widget_date,fixed.optInt(2)+" "+(lang.equals("en")?new java.text.DateFormatSymbols(Locale.ENGLISH).getMonths()[fixed.optInt(1)-1]:CalendarData.MONTHS[fixed.optInt(1)-1]));
             views.setTextViewText(R.id.widget_saints,day.optString("title"));
             if(layout==R.layout.widget_calendar_large){
-                views.setTextViewText(R.id.widget_civil, context.getString(R.string.civil_widget,new SimpleDateFormat("d MMMM yyyy",Locale.forLanguageTag("uk-UA")).format(now.getTime())));
+                views.setTextViewText(R.id.widget_civil, context.getString(R.string.civil_widget,new SimpleDateFormat("d MMMM yyyy",Locale.forLanguageTag(lang)).format(now.getTime())));
                 org.json.JSONObject fast=day.optJSONObject("fast");
                 views.setTextViewText(R.id.widget_fast,fast.optString("label"));
                 views.setViewVisibility(R.id.widget_fast,fast.optString("type").equals("ordinary")?android.view.View.GONE:android.view.View.VISIBLE);

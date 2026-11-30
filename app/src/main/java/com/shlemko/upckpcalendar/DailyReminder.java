@@ -40,6 +40,9 @@ public final class DailyReminder extends BroadcastReceiver {
         manager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP,next.getTimeInMillis(),intent);
     }
     @Override public void onReceive(Context c,Intent intent) {
+        String lang=c.getSharedPreferences("calendar_settings",0).getString("language","uk");
+        android.content.res.Configuration config=new android.content.res.Configuration(c.getResources().getConfiguration());
+        config.setLocale(java.util.Locale.forLanguageTag(lang));c=c.createConfigurationContext(config);
         if(FIRE.equals(intent.getAction()) && c.getSharedPreferences("calendar_settings",0).getBoolean("daily_reminder",false) && allowed(c)) {
             SharedPreferences prefs=c.getSharedPreferences("calendar_settings",0);
             ChurchDate d=new ChurchDate(ChurchDate.today()+(prefs.getBoolean("reminder_tomorrow",false)?1:0));
@@ -54,7 +57,7 @@ public final class DailyReminder extends BroadcastReceiver {
                 } else notification=new Notification.Builder(c);
                 Intent open=new Intent(c,MainActivity.class).putExtra("reminder_jdn",d.jdn).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP|Intent.FLAG_ACTIVITY_SINGLE_TOP);
                 notification.setSmallIcon(R.drawable.ic_notification).setColor(CalendarUi.WINE)
-                    .setContentTitle(d.weekday()+" · "+ChurchDate.full(d.civil))
+                    .setContentTitle(new java.text.SimpleDateFormat("EEEE · d MMMM yyyy",java.util.Locale.forLanguageTag(lang)).format(d.asCalendar().getTime()))
                     .setContentText(label).setStyle(new Notification.BigTextStyle().bigText(label))
                     .setContentIntent(PendingIntent.getActivity(c,673,open,PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT))
                     .setAutoCancel(true).setCategory(Notification.CATEGORY_REMINDER);

@@ -33,3 +33,13 @@ for(const [date,ref] of Object.entries(book.data.reference2027)){
  if(/Сирна седмиця/.test(first))assert.equal(day.fast.type,'cheese',date);
 }
 console.log('365 PDF rows and explicitly labelled fasting days passed');
+
+book.install('localization',require('../../docs/edition/localization.json'));
+book.configure('revised','orthodox','en');
+const christmas=book.jdn(2027,12,25,false);
+assert.equal(book.day(christmas,true).title,'Nativity of Christ');
+assert.equal(book.readings(christmas).selected[0].ref,'Gal. 4:4–7; Matt. 2:1–12');
+assert.equal(Object.keys(book.data.localization.readings).length,31);
+book.configure('julian','orthodox','uk');
+assert.equal(book.day(book.jdn(2027,1,7,false),true).title,'Різдво Христове');
+console.log('English events and style-aware selected readings passed');

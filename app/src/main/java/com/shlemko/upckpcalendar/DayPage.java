@@ -95,12 +95,12 @@ final class DayPage {
         LinearLayout content=ui.column();
         ui.pad(content,16,4,9,14);
         LinearLayout row=ui.row();
-        TextView civil=ui.text(date.weekday()+" · "+ChurchDate.full(date.civil),14,smallInk);
+        TextView civil=ui.text(a.weekday(date)+" · "+a.formatDate(date.civil),14,smallInk);
         civil.setGravity(Gravity.CENTER_VERTICAL);
         civil.setMinHeight(ui.dp(48));
         civil.setBackground(ui.pressed(0,6,0));
         civil.setFocusable(true);
-        civil.setContentDescription(a.getString(R.string.choose_civil,ChurchDate.full(date.civil)));
+        civil.setContentDescription(a.getString(R.string.choose_civil,a.formatDate(date.civil)));
         civil.setOnClickListener(v -> a.picker(date.jdn)); row.addView(civil,ui.flex());
         boolean saved=a.favorites().contains(date.favoriteKey());
         ImageButton bookmark=ui.icon(R.drawable.ic_bookmark,smallInk,"",() -> {});
@@ -108,7 +108,7 @@ final class DayPage {
         row.addView(bookmark,ui.box(48,48)); content.addView(row);
         boolean primaryOld=a.prefs.getBoolean("church_first",true);
         int[] fixed=a.fixedDate(date.jdn);
-        if (!primaryOld) civil.setText(date.weekday()+" · "+a.formatDate(fixed));
+        if (!primaryOld) civil.setText(a.weekday(date)+" · "+a.formatDate(fixed));
         TextView headline=ui.serif(a.formatShortDate(primaryOld?fixed:date.civil),36,dateInk);
         content.addView(headline);
         TextView caption=ui.text(primaryOld?a.calendarLabel()+" · "+fixed[0]:a.getString(R.string.civil_year,date.civil[0]),14,smallInk);
