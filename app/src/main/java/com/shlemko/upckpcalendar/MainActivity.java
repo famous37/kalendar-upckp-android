@@ -394,7 +394,7 @@ public final class MainActivity extends Activity {
         StringBuilder msg = new StringBuilder(date.weekday()).append(", ").append(ChurchDate.full(date.civil))
                 .append("\n").append(ChurchDate.full(date.old)).append(" · ").append(CalendarPreferences.label(this));
         for (String line : new String[]{date.movable(), item.feast})
-            if (!line.isEmpty()) msg.append("\n\n").append(line);
+            if (!line.isEmpty()) msg.append("\n\n").append(DayAppearance.title(line));
         for (String saint : item.saints) msg.append("\n\n").append(saint);
         Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, msg.toString());
         startActivity(Intent.createChooser(send, getString(R.string.share_day)));

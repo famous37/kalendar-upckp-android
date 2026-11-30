@@ -86,8 +86,8 @@ final class MonthPage {
         if(!feasts.isEmpty())ui.heading(page,a.getString(R.string.month_feasts));
         for(ChurchDate day:feasts) {
             String movable=day.movable(), fixed=day.record(a.data).feast;
-            String feast=movable.isEmpty()?fixed:fixed.isEmpty()?movable:movable+" · "+fixed;
-            page.addView(ui.link(0,DayAppearance.title(feast),ChurchDate.format(day.civil)+" · "+day.weekday(),()->a.selectDay(day.jdn)));
+            String feast=movable.isEmpty()?DayAppearance.title(fixed):fixed.isEmpty()?DayAppearance.title(movable):DayAppearance.title(movable)+" · "+DayAppearance.title(fixed);
+            page.addView(ui.link(0,feast,ChurchDate.format(day.civil)+" · "+day.weekday(),()->a.selectDay(day.jdn)));
             ui.rule(page);
         }
         return ui.scroll(page);

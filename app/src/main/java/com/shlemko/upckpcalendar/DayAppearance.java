@@ -31,6 +31,7 @@ final class DayAppearance {
         return normal;
     }
     static String title(String s) {
+        if(ChurchDate.language.getLanguage().equals("en")) return FeastNames.english(s);
         // Keep canonical proper names and the full wording of the printed calendar.
         return s.replace("СВЯТЕ БОГОЯВЛЕННЯ. ХРЕЩЕННЯ", "Святе Богоявлення. Хрещення")
             .replace("РІЗДВО", "Різдво").replace("СТРІТЕННЯ", "Стрітення").replace("ПРЕОБРАЖЕННЯ", "Преображення")
