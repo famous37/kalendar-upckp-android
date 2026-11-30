@@ -20,12 +20,11 @@ final class CalendarIndex {
             String movable = date.movable();
             if (!movable.isEmpty()) lines.add(movable);
             if (!record.feast.isEmpty()) lines.add(record.feast);
-            if (!record.note.isEmpty()) lines.add(record.note);
             lines.addAll(record.saints);
             boolean feast = !record.feast.isEmpty() || (!movable.isEmpty() && !movable.equals("Світлий тиждень"));
             entries.add(new Entry(date, lines, feast));
         }
-        if (!hasLeapMemorial) {
+        if (!hasLeapMemorial && !ChurchDate.language.getLanguage().equals("en")) {
             ChurchDate leap = new ChurchDate(ChurchDate.favoriteInYear("02-29", year));
             entries.add(new Entry(leap, leap.record(data).saints, false));
         }
@@ -65,7 +64,7 @@ final class CalendarIndex {
         final boolean feast;
         Entry(ChurchDate date, List<String> lines, boolean feast) {
             this.date = date; this.lines = lines; this.feast = feast;
-            for (String line : lines) normalized.add(fold(line));
+            for (String line : lines) normalized.add(fold(line+" "+FeastNames.english(line)));
         }
     }
 }

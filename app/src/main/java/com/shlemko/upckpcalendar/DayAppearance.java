@@ -6,7 +6,7 @@ package com.shlemko.upckpcalendar;
 final class DayAppearance {
     private DayAppearance() {}
     static boolean great(ChurchDate d) {
-        int offset = d.jdn - CalendarMath.orthodoxPaschaJdn(d.civil[0]);
+        int offset = d.jdn - d.calendarStyle.pascha(d.civil[0]);
         if (offset == -7 || offset == 0 || offset == 39 || offset == 49) return true;
         switch (d.old[1]*100 + d.old[2]) {
             case 106: case 202: case 325: case 806: case 815: case 908:
@@ -15,7 +15,7 @@ final class DayAppearance {
         }
     }
     static int accent(ChurchDate d, boolean dark, int normal) {
-        int delta = d.jdn - CalendarMath.orthodoxPaschaJdn(d.civil[0]);
+        int delta = d.jdn - d.calendarStyle.pascha(d.civil[0]);
         if (delta == 0) return dark ? 0xffeee7da : 0xff5d5952;
         if (delta == -7 || delta == 49) return dark ? 0xffb8d3a6 : 0xff3b5c3c;
         int md = d.old[1]*100 + d.old[2];
@@ -31,6 +31,7 @@ final class DayAppearance {
         return normal;
     }
     static String title(String s) {
+        if(ChurchDate.language.getLanguage().equals("en")) return FeastNames.english(s);
         // Keep canonical proper names and the full wording of the printed calendar.
         return s.replace("СВЯТЕ БОГОЯВЛЕННЯ. ХРЕЩЕННЯ", "Святе Богоявлення. Хрещення")
             .replace("РІЗДВО", "Різдво").replace("СТРІТЕННЯ", "Стрітення").replace("ПРЕОБРАЖЕННЯ", "Преображення")

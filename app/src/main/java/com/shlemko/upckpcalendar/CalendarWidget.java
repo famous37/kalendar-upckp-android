@@ -8,7 +8,16 @@ import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
 import android.widget.RemoteViews;
-import java.text.SimpleDateFormat;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.drawable.Drawable;
+import android.os.Bundle;
+import android.util.TypedValue;
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Locale;
 
@@ -27,6 +36,9 @@ public class CalendarWidget extends AppWidgetProvider {
     @Override public void onUpdate(Context context,AppWidgetManager manager,int[] ids){
         for(int id:ids)render(context,manager,id,layoutResource());
     }
+    @Override public void onAppWidgetOptionsChanged(Context context,AppWidgetManager manager,int id,android.os.Bundle options) {
+        render(context,manager,id,layoutResource());
+    }
     public static void refreshAll(Context context){
         AppWidgetManager manager=AppWidgetManager.getInstance(context);
         updateProvider(context,manager,CalendarWidget.class,R.layout.widget_calendar);
@@ -37,43 +49,154 @@ public class CalendarWidget extends AppWidgetProvider {
         for(int id:manager.getAppWidgetIds(new ComponentName(context,type)))render(context,manager,id,layout);
     }
     private static void render(Context context,AppWidgetManager manager,int id,int layout){
-        Calendar now=new java.util.GregorianCalendar();
-        int y=now.get(Calendar.YEAR),m=now.get(Calendar.MONTH)+1,d=now.get(Calendar.DAY_OF_MONTH);
-        int[] old=CalendarMath.gregorianToJulian(y,m,d);
+        context=CalendarPreferences.localized(context);
+        ChurchDate.style=CalendarPreferences.style(context);
+        ChurchDate.language=CalendarPreferences.language(context);
+        Bundle size=manager.getAppWidgetOptions(id);
+        int width=size.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH,0);
+        int height=size.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT,0);
+        if(width>0 && height>0) {
+            layout=height<76 || width<155 ? R.layout.widget_calendar_compact :
+                height>=120 && width>=240 ? R.layout.widget_calendar_large : R.layout.widget_calendar;
+        }
+        boolean compact=layout==R.layout.widget_calendar_compact, large=layout==R.layout.widget_calendar_large;
+        if(width<=0)width=compact?130:large?260:180;
+        if(height<=0)height=compact?62:large?170:95;
+        ChurchDate day=new ChurchDate(ChurchDate.today());
         RemoteViews views=new RemoteViews(context.getPackageName(),layout);
         boolean dark=UiTheme.isDark(context);
-        views.setInt(R.id.widget_root,"setBackgroundResource",
+        views.setInt(R.id.widget_card,"setBackgroundResource",
             context.getSharedPreferences("calendar_settings",0).getInt("theme",0)==3 ? R.drawable.widget_background_black : dark?R.drawable.widget_background:R.drawable.widget_background_light);
-        int accent=Color.parseColor(ThemeTokens.accent(dark));
+        int accent=Color.parseColor(ThemeTokens.accent(dark)),ink=Color.parseColor(ThemeTokens.ink(dark));
         if(context.getSharedPreferences("calendar_settings",0).getBoolean("seasonal",false))
-            accent=DayAppearance.accent(new ChurchDate(ChurchDate.today()),dark,accent);
-        views.setTextColor(R.id.widget_title,accent);
-        views.setTextViewText(R.id.widget_title, layout == R.layout.widget_calendar_compact ? context.getString(R.string.old_style) : context.getString(R.string.widget_title_old));
-        views.setTextColor(R.id.widget_date,Color.parseColor(ThemeTokens.ink(dark)));
-        views.setTextColor(R.id.widget_saints,Color.parseColor(ThemeTokens.ink(dark)));
-        if(layout==R.layout.widget_calendar_large){
-            views.setTextColor(R.id.widget_civil,Color.parseColor(ThemeTokens.subtle(dark)));
-            views.setTextColor(R.id.widget_fast,accent);
+            accent=DayAppearance.accent(day,dark,accent);
+        views.setTextColor(R.id.widget_date,ink); views.setTextColor(R.id.widget_saints,ink);
+        views.setTextColor(R.id.widget_title,accent); views.setTextColor(R.id.widget_civil,accent);
+        boolean churchFirst=CalendarPreferences.prefs(context).getBoolean("church_first",true);
+        int[] primary=churchFirst?day.old:day.civil, secondary=churchFirst?day.civil:day.old;
+        float density=context.getResources().getDisplayMetrics().density;
+        int iconSize=compact?26:large?44:36, padding=compact?6:large?10:8;
+        int textWidth=Math.max(24,Math.round((width-iconSize-padding*2-5-6)*density));
+        int available=Math.max(1,Math.round((height-padding*2-4)*density));
+        String dateText=compact||width<220?shortDate(primary):ChurchDate.full(primary);
+        String titleText=CalendarPreferences.label(context), civilText=shortDate(secondary);
+        boolean showTitle=!compact, showCivil=!Arrays.equals(primary,secondary)&&(!compact||height>=76);
+        int dateFont=large?24:compact?17:20, metaFont=compact?11:12, font=large?16:compact?14:15;
+        android.text.TextPaint datePaint=paint(context,dateFont,true), metaPaint=paint(context,metaFont,false), paint=paint(context,font,false);
+        // Measure with the actual scaled system font, including user accessibility settings.
+        if(lines(dateText,datePaint,textWidth)>2)dateText=shortDate(primary);
+        while(lines(dateText,datePaint,textWidth)>1 && dateFont>12)datePaint=paint(context,--dateFont,true);
+        if(lines(dateText,datePaint,textWidth)>1)dateText=shortDate(primary);
+        int header=headerHeight(dateText,datePaint,metaPaint,textWidth,showTitle,showCivil);
+        while(header+paint.getFontSpacing()+density*2>available && (font>11||dateFont>13||metaFont>10)){
+            if(font>11)paint=paint(context,--font,false);
+            if(dateFont>13)datePaint=paint(context,--dateFont,true);
+            if(metaFont>10)metaPaint=paint(context,--metaFont,false);
+            header=headerHeight(dateText,datePaint,metaPaint,textWidth,showTitle,showCivil);
         }
-        views.setTextViewText(R.id.widget_date,String.format(Locale.forLanguageTag("uk-UA"),
-            "%d %s",old[2],CalendarData.MONTHS[old[1]-1]));
-        try{
-            CalendarData.Day data=CalendarData.load(context).getOld(old[1],old[2]);
-            String movable=LiturgicalCalendar.movableFeast(y,m,d);
-            views.setTextViewText(R.id.widget_saints,DayAppearance.title(movable.isEmpty()?data.headline():movable));
+        if(header+paint.getFontSpacing()+density*2>available && showTitle){
+            showTitle=false;header=headerHeight(dateText,datePaint,metaPaint,textWidth,showTitle,showCivil);
+        }
+        if(header+paint.getFontSpacing()+density*2>available && showCivil){
+            showCivil=false;header=headerHeight(dateText,datePaint,metaPaint,textWidth,showTitle,showCivil);
+        }
+        int room=Math.max(1,Math.min(large?7:compact?2:4,
+            (int)((available-header-density*2)/Math.max(1,paint.getFontSpacing()))));
+        views.setTextViewText(R.id.widget_date,dateText);
+        views.setTextViewTextSize(R.id.widget_date,TypedValue.COMPLEX_UNIT_SP,dateFont);
+        views.setTextViewText(R.id.widget_title,titleText);
+        views.setTextViewTextSize(R.id.widget_title,TypedValue.COMPLEX_UNIT_SP,metaFont);
+        views.setViewVisibility(R.id.widget_title,showTitle?android.view.View.VISIBLE:android.view.View.GONE);
+        views.setTextViewText(R.id.widget_civil,civilText);
+        views.setTextViewTextSize(R.id.widget_civil,TypedValue.COMPLEX_UNIT_SP,metaFont);
+        views.setViewVisibility(R.id.widget_civil,showCivil?android.view.View.VISIBLE:android.view.View.GONE);
+        views.setTextViewTextSize(R.id.widget_saints,TypedValue.COMPLEX_UNIT_SP,font);
+        views.setInt(R.id.widget_saints,"setMaxLines",room);
+        try {
+            CalendarData.Day data=day.record(CalendarData.load(context));
+            LinkedHashSet<String> names=new LinkedHashSet<>();
+            if(!day.movable().isEmpty())names.add(DayAppearance.title(day.movable()));
+            if(!data.feast.isEmpty())names.add(DayAppearance.title(data.feast));
+            names.addAll(data.saints);
+            if(names.isEmpty())names.add(context.getString(R.string.open_calendar));
+            String separator=large?"\n":" · ";
+            List<String> chosen=new ArrayList<>();
+            for(String name:names) {
+                String candidate=shortMemorial(name,compact||width<220);
+                if(candidate.isEmpty()||chosen.contains(candidate))continue;
+                String trial=chosen.isEmpty()?candidate:android.text.TextUtils.join(separator,chosen)+separator+candidate;
+                if(lines(trial,paint,textWidth)<=room) chosen.add(candidate);
+                else if(chosen.isEmpty()) {
+                    chosen.add(fitMemorial(candidate,paint,textWidth,room));break;
+                }else break;
+                if(chosen.size()>=(large?4:compact?1:2))break;
+            }
+            views.setTextViewText(R.id.widget_saints,android.text.TextUtils.join(separator,chosen));
+            views.setInt(R.id.widget_saints,"setMaxLines",room);
+            views.setTextViewTextSize(R.id.widget_saints,TypedValue.COMPLEX_UNIT_SP,font);
         }catch(Exception e){views.setTextViewText(R.id.widget_saints,context.getString(R.string.open_calendar));}
-        if(layout==R.layout.widget_calendar_large){
-            views.setTextViewText(R.id.widget_civil, context.getString(R.string.civil_widget,new SimpleDateFormat("d MMMM yyyy",Locale.forLanguageTag("uk-UA")).format(now.getTime())));
-            String status=LiturgicalCalendar.fastSummary(y,m,d);
-            views.setTextViewText(R.id.widget_fast,status);
-            views.setViewVisibility(R.id.widget_fast,LiturgicalCalendar.NO_FAST_MARK.equals(status)?android.view.View.GONE:android.view.View.VISIBLE);
-        }
+        Bitmap icon=widgetIcon(context,day,accent);
+        views.setImageViewBitmap(R.id.widget_icon,icon);
         Intent open=new Intent(context,MainActivity.class);
         open.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP);
         open.putExtra("open_today",true);
         PendingIntent click=PendingIntent.getActivity(context,id,open,
             PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
-        views.setOnClickPendingIntent(R.id.widget_root,click);
+        views.setOnClickPendingIntent(R.id.widget_card,click);
         manager.updateAppWidget(id,views);
+    }
+    private static android.text.TextPaint paint(Context context,int size,boolean bold) {
+        android.text.TextPaint p=new android.text.TextPaint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        p.setTypeface(android.graphics.Typeface.create("sans-serif",bold?android.graphics.Typeface.BOLD:android.graphics.Typeface.NORMAL));
+        p.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP,size,context.getResources().getDisplayMetrics()));
+        return p;
+    }
+    private static int headerHeight(String date,android.text.TextPaint datePaint,android.text.TextPaint meta,int width,boolean title,boolean civil) {
+        int dateHeight=android.text.StaticLayout.Builder.obtain(date,0,date.length(),datePaint,Math.max(1,width))
+            .setIncludePad(false).setMaxLines(2).build().getHeight();
+        return dateHeight+(int)Math.ceil(meta.getFontSpacing())*((title?1:0)+(civil?1:0));
+    }
+    private static int lines(String s,android.text.TextPaint p,int width) {
+        return android.text.StaticLayout.Builder.obtain(s,0,s.length(),p,Math.max(1,width)).setIncludePad(false).build().getLineCount();
+    }
+    private static String fitMemorial(String value,android.text.TextPaint paint,int width,int maxLines) {
+        String text=value.trim();
+        if(lines(text,paint,width)<=maxLines)return text;
+        int end=text.length();
+        while(end>0) {
+            end=text.lastIndexOf(' ',end-1);
+            if(end<=0)break;
+            String shortened=text.substring(0,end).replaceFirst("[,;:]+$","")+"…";
+            if(lines(shortened,paint,width)<=maxLines)return shortened;
+        }
+        return android.text.TextUtils.ellipsize(text,paint,width,android.text.TextUtils.TruncateAt.END).toString();
+    }
+    static String shortDate(int[] date) {
+        return String.format(Locale.ROOT,"%02d.%02d.%04d",date[2],date[1],date[0]);
+    }
+    static String shortMemorial(String name,boolean compact) {
+        String s=name.replaceAll("\\s*\\([^)]*\\)","").replaceAll("\\s+"," ").trim();
+        if(compact) {
+            int comma=s.indexOf(',');
+            if(comma>12)s=s.substring(0,comma);
+            s=s.replace("Пресвятої Владичиці нашої Богородиці і Приснодіви Марії","Пресвятої Богородиці")
+                .replace("Господа Бога і Спаса нашого Ісуса Христа","Христове")
+                .replace("Most Holy Theotokos","Theotokos").replace("Our Lord Jesus Christ","Christ");
+        }
+        return s.replaceFirst("[.;]+$","");
+    }
+    private static Bitmap widgetIcon(Context context,ChurchDate day,int accent) {
+        Artwork.Work work=CalendarPreferences.prefs(context).getBoolean("show_icons",true)?Artwork.forDate(context,day):null;
+        if(work!=null)try(InputStream in=context.getAssets().open("art/"+work.id+".webp")) {
+            BitmapFactory.Options o=new BitmapFactory.Options();
+            o.inSampleSize=Math.max(1,Integer.highestOneBit(Math.max(work.width,work.height)/128));
+            Bitmap image=BitmapFactory.decodeStream(in,null,o);
+            if(image!=null)return image;
+        }catch(Exception ignored){}
+        Bitmap image=Bitmap.createBitmap(96,96,Bitmap.Config.ARGB_8888);
+        Drawable cross=context.getDrawable(R.drawable.ic_day_cross).mutate();
+        cross.setTint(accent);cross.setBounds(8,8,88,88);
+        cross.draw(new android.graphics.Canvas(image));
+        return image;
     }
 }

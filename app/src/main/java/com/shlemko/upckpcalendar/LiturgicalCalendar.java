@@ -12,14 +12,42 @@ public final class LiturgicalCalendar {
 
     /** A name for major movable days. Empty string for ordinary days. */
     public static String movableFeast(int year, int month, int day) {
+        return movableFeast(year,month,day,CalendarStyle.JULIAN);
+    }
+    static String movableFeast(int year,int month,int day,CalendarStyle style) {
         int jdn = CalendarMath.gregorianToJdn(year, month, day);
-        int p = paschaForJdn(jdn);
+        int p = paschaForJdn(jdn,style);
         int delta = jdn - p;
         switch (delta) {
             case -70: return "Неділя про митаря і фарисея";
             case -63: return "Неділя про блудного сина";
             case -56: return "Неділя м’ясопусна";
             case -49: return "Неділя сиропусна · Прощена неділя";
+            case -57: return "Вселенська м’ясопусна поминальна субота";
+            case -50: return "Собор усіх преподобних отців";
+            case -43: return "Пам’ять великомученика Феодора Тирона";
+            case -42: return "Торжество Православ’я";
+            case -36: return "Поминальна субота другого тижня";
+            case -35: return "Святителя Григорія Палами";
+            case -29: return "Поминальна субота третього тижня";
+            case -28: return "Хрестопоклонна неділя";
+            case -22: return "Поминальна субота четвертого тижня";
+            case -21: return "Преподобного Іоана Ліствичника";
+            case -17: return "Стояння преподобної Марії Єгипетської";
+            case -15: return "Похвала Пресвятої Богородиці";
+            case -14: return "Преподобної Марії Єгипетської";
+            case -6: return "Великий понеділок";
+            case -5: return "Великий вівторок";
+            case -4: return "Велика середа";
+            case 9: return "Радониця";
+            case 14: return "Неділя святих жінок-мироносиць";
+            case 21: return "Неділя про розслабленого";
+            case 28: return "Неділя про самарянку";
+            case 35: return "Неділя про сліпого";
+            case 38: return "Віддання Пасхи";
+            case 42: return "Неділя святих отців Першого Вселенського Собору";
+            case 48: return "Троїцька поминальна субота";
+            case 55: return "Віддання П’ятидесятниці";
             case -48: return "Початок Великого посту";
             case -8: return "Лазарева субота";
             case -7: return "Вхід Господній у Єрусалим · Вербна неділя";
@@ -37,14 +65,14 @@ public final class LiturgicalCalendar {
         }
     }
 
-    private static int paschaForJdn(int jdn) {
+    private static int paschaForJdn(int jdn,CalendarStyle style) {
         int[] civil = CalendarMath.fromJulianDayGregorian(jdn);
         int year = civil[0];
-        int current = CalendarMath.orthodoxPaschaJdn(year);
+        int current = style.pascha(year);
         // Computed day may be in January/February: pick nearest applicable
         // Easter-year context for movable observances near year boundaries.
-        if (jdn < current - 70) return CalendarMath.orthodoxPaschaJdn(year - 1);
-        if (jdn > current + 300) return CalendarMath.orthodoxPaschaJdn(year + 1);
+        if (jdn < current - 70) return style.pascha(year - 1);
+        if (jdn > current + 300) return style.pascha(year + 1);
         return current;
     }
 

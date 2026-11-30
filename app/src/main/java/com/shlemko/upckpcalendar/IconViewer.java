@@ -17,30 +17,27 @@ final class IconViewer {
         root.setBackgroundColor(0xff100e10);
         LinearLayout top = ui.row();
         ui.pad(top, 12, 2, 6, 2);
-        top.addView(ui.serif(work.title,18,PAPER),ui.flex());
+        top.addView(ui.serif(Artwork.title(work),18,PAPER),ui.flex());
         top.addView(ui.icon(R.drawable.ic_close,PAPER,a.getString(R.string.close),dialog::dismiss),ui.box(48,48));
         root.addView(top);
         ZoomArt art = new ZoomArt(a);
-        art.setContentDescription(work.title);
+        art.setContentDescription(Artwork.title(work));
         root.addView(art,new LinearLayout.LayoutParams(MATCH,0,1));
         LinearLayout bottom = ui.row();
-        ui.pad(bottom,12,3,8,7);
-        bottom.addView(ui.text(work.credit,13,PAPER),ui.flex());
+        ui.pad(bottom,12,0,8,0);
+        bottom.addView(ui.text(Artwork.credit(work),13,PAPER),ui.flex());
         bottom.addView(ui.icon(R.drawable.ic_minus,GOLD,a.getString(R.string.zoom_out),() -> art.zoom(.67f)),ui.box(48,48));
         bottom.addView(ui.icon(R.drawable.ic_plus,GOLD,a.getString(R.string.zoom_in),() -> art.zoom(1.5f)),ui.box(48,48));
         root.addView(bottom);
         dialog.setContentView(root);
         Window window = dialog.getWindow();
-        if (Build.VERSION.SDK_INT >= 30) {
-            window.setDecorFitsSystemWindows(false);
-            root.setOnApplyWindowInsetsListener((v,insets) -> {
-                android.graphics.Insets bars = insets.getInsets(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout());
-                v.setPadding(bars.left,bars.top,bars.right,bars.bottom); return insets;
-            });
-        }
-        window.setStatusBarColor(0xff100e10); window.setNavigationBarColor(0xff100e10);
+        SystemBars.configure(window,true);
+        SystemBars.listen(root,(left,topInset,right,bottomInset,keyboard)->
+            root.setPadding(left,topInset,right,Math.max(bottomInset,keyboard)));
         dialog.show();
         window.setLayout(MATCH,MATCH);
+        SystemBars.configure(window,true);
+        root.requestApplyInsets();
         Artwork.load(art,work,true);
     }
     private static final class ZoomArt extends ImageView {

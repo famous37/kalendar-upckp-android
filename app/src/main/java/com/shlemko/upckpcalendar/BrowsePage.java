@@ -38,10 +38,10 @@ final class BrowsePage {
     View build(boolean search) {
         LinearLayout page = ui.page();
         page.setPadding(page.getPaddingLeft(), page.getPaddingTop(), page.getPaddingRight(), 0);
-        page.addView(ui.serif(search ? a.getString(R.string.search_tab) : a.getString(R.string.favorites_title), 32, ui.ink));
+        page.addView(ui.serif(search ? a.getString(R.string.search_tab) : a.getString(R.string.favorites_title), 26, ui.ink));
         if (search) addSearchBox(page);
         section = ui.small("", ui.accent);
-        ui.above(page, section, 16);
+        ui.above(page, section, 10);
         list = new ListView(a);
         list.setDivider(new ColorDrawable(ui.border));
         list.setDividerHeight(Math.max(1, ui.dp(.75f)));
@@ -75,7 +75,7 @@ final class BrowsePage {
                 String movable = date.movable();
                 hits.add(new CalendarIndex.Result(date, movable.isEmpty() ? date.record(a.data).headline() : movable));
             }
-            display(hits, a.getString(R.string.old_style), a.getString(R.string.no_favorites), a.getString(R.string.save_hint));
+            display(hits, CalendarPreferences.label(a), a.getString(R.string.no_favorites), a.getString(R.string.save_hint));
         }
         list.setSelectionFromTop(a.browseFirst, a.browseTop);
         return page;
@@ -93,6 +93,7 @@ final class BrowsePage {
         input.setHint(a.getString(R.string.search_hint));
         input.setContentDescription(a.getString(R.string.search_calendar));
         input.setInputType(InputType.TYPE_CLASS_TEXT);
+        input.setTypeface(ui.controlFont());
         input.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
         input.setBackgroundColor(Color.TRANSPARENT);
         ui.pad(input, 10, 6, 0, 6);
@@ -149,7 +150,7 @@ final class BrowsePage {
             TextView label, dates;
             if (recycled == null) {
                 row = ui.column();
-                ui.pad(row, 0, 13, 4, 13);
+                ui.pad(row, 0, 9, 4, 9);
                 dates = ui.text("", 13, ui.accent);
                 dates.setTypeface(MEDIUM);
                 label = ui.serif("", 18, ui.ink);
@@ -163,7 +164,7 @@ final class BrowsePage {
             }
             CalendarIndex.Result value = getItem(index);
             ChurchDate d = value.date;
-            dates.setText(a.getString(R.string.result_dates,ChurchDate.format(d.old),ChurchDate.full(d.civil)));
+            dates.setText(java.util.Arrays.equals(d.old,d.civil)?ChurchDate.full(d.civil):ChurchDate.format(d.old)+" · "+ChurchDate.full(d.civil));
             label.setText(DayAppearance.title(value.label));
             return row;
         }

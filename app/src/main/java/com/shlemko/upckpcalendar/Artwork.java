@@ -25,6 +25,39 @@ final class Artwork {
             width = row.getInt("width"); height = row.getInt("height");
         }
     }
+    static String title(Work work) {
+        if(!ChurchDate.language.getLanguage().equals("en")) return work.title;
+        switch(work.id) {
+            case "nativity": return "Nativity of Christ";
+            case "baptism": return "Theophany";
+            case "meeting": return "Meeting of the Lord";
+            case "annunciation": return "Annunciation";
+            case "peter_paul": return "Apostles Peter and Paul";
+            case "transfiguration": return "Transfiguration of the Lord";
+            case "dormition": return "Dormition of the Theotokos";
+            case "nativity_mary": return "Nativity of the Theotokos";
+            case "cross": return "Exaltation of the Precious Cross";
+            case "presentation": return "Entry of the Theotokos into the Temple";
+            case "nicholas": return "St Nicholas";
+            case "palm": return "Entry of the Lord into Jerusalem";
+            case "pascha": return "Resurrection of Christ · Descent into Hades";
+            case "ascension": return "Ascension of the Lord";
+            case "pentecost": return "Descent of the Holy Spirit";
+            case "all_saints": return "Synaxis of All Saints";
+            case "john": return "St John the Forerunner";
+            case "george": return "St George";
+            case "basil": return "St Basil the Great";
+            case "apostles": return "Synaxis of the Twelve Apostles";
+            default: return work.title;
+        }
+    }
+    static String credit(Work work) {
+        if(!ChurchDate.language.getLanguage().equals("en")) return work.credit;
+        return work.credit.replace("Автор невідомий","Unknown artist")
+            .replace("Никола Образописов","Nikola Obrazopisov")
+            .replace("Майстерня Даниїла Чорного й Андрія Рубльова","Workshop of Daniil Chorny and Andrei Rublev")
+            .replace("Монастир Хора · фото","Chora Monastery · photo");
+    }
     private static final LinkedHashMap<String, Work> works = new LinkedHashMap<>();
     private static final ExecutorService decoder = Executors.newSingleThreadExecutor();
     private static final LruCache<String,Bitmap> cache = new LruCache<String,Bitmap>(

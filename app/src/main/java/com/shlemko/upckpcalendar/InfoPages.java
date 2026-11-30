@@ -25,7 +25,15 @@ final class InfoPages {
             .setTitle(R.string.theme).setSingleChoiceItems(themes,mode,(dialog,which)->{
                 a.prefs.edit().putInt("theme",which).apply();dialog.dismiss();CalendarWidget.refreshAll(a);a.recreate();
             }).setNegativeButton(R.string.cancel,null).show()));
-        group(page,R.string.dates);toggle(page,R.string.church_first,R.string.church_first_hint,"church_first",true);
+        group(page,R.string.dates);
+        String[] styles=a.getResources().getStringArray(R.array.calendar_styles);
+        int style=CalendarPreferences.style(a).ordinal();
+        page.addView(ui.link(R.drawable.ic_month,a.getString(R.string.calendar_style),styles[style],()->new AlertDialog.Builder(a)
+            .setTitle(R.string.calendar_style).setSingleChoiceItems(styles,style,(dialog,which)->{
+                a.prefs.edit().putInt("calendar_style",which).apply();dialog.dismiss();CalendarWidget.refreshAll(a);a.recreate();
+            }).setNegativeButton(R.string.cancel,null).show()));
+        toggle(page,R.string.church_first,R.string.church_first_hint,"church_first",true);
+        page.addView(ui.link(R.drawable.ic_calculator,a.getString(R.string.feast_calculator),"",()->FeastCalculator.show(a,a.date.civil[0])));
         group(page,R.string.readability);
         page.addView(ui.link(R.drawable.ic_text_size,a.getString(R.string.font_size),sizes[size],()->new AlertDialog.Builder(a)
             .setTitle(R.string.font_size).setSingleChoiceItems(sizes,size,(dialog,which)->{
@@ -45,7 +53,15 @@ final class InfoPages {
                 },minutes/60,minutes%60,true).show()));
         }
         group(page,R.string.language);
-        TextView lang=ui.text(a.getString(R.string.ukrainian),16,ui.ink);ui.pad(lang,0,10,0,12);page.addView(lang);
+        String[] languages={"Українська","English"};
+        int lang=CalendarPreferences.language(a).getLanguage().equals("en")?1:0;
+        page.addView(ui.link(R.drawable.ic_settings,a.getString(R.string.language),languages[lang],()->new AlertDialog.Builder(a)
+            .setTitle(R.string.language).setSingleChoiceItems(languages,lang,(dialog,which)->{
+                a.prefs.edit().putString("language",which==0?"uk":"en").apply();dialog.dismiss();CalendarWidget.refreshAll(a);a.recreate();
+            }).setNegativeButton(R.string.cancel,null).show()));
+
+        group(page,R.string.updates);
+        page.addView(ui.link(R.drawable.ic_update,a.getString(R.string.updates),BuildConfig.VERSION_NAME,()->UpdateSettings.show(a)));
         ui.rule(page);
         page.addView(ui.link(R.drawable.ic_info,a.getString(R.string.about),"",a::about));
         return ui.scroll(page);
@@ -75,23 +91,22 @@ final class InfoPages {
     }
     View about() {
         LinearLayout page=ui.page();
-        LinearLayout header=ui.column();ui.pad(header,16,18,16,18);header.setGravity(Gravity.CENTER);
+        LinearLayout header=ui.column();ui.pad(header,12,12,12,12);header.setGravity(Gravity.CENTER);
         header.setBackground(ui.shape(ui.black?0xff22131a:WINE,14,0));
-        header.addView(ui.image(R.drawable.ic_cross_book,GOLD),ui.box(38,38));
-        TextView name=ui.serif(a.getString(R.string.app_name),25,PAPER);name.setGravity(Gravity.CENTER);ui.above(header,name,9);
-        TextView version=ui.text(BuildConfig.VERSION_NAME.replace("-beta."," · Бета "),14,GOLD);version.setGravity(Gravity.CENTER);ui.above(header,version,6);
+        header.addView(ui.image(R.drawable.launcher_selected,0),ui.box(68,68));
+        TextView name=ui.serif(a.getString(R.string.app_name),23,PAPER);name.setGravity(Gravity.CENTER);ui.above(header,name,7);
+        TextView version=ui.text(BuildConfig.VERSION_NAME,14,GOLD);version.setGravity(Gravity.CENTER);ui.above(header,version,3);
         page.addView(header);
-        TextView dedication=ui.serif(a.getString(R.string.dedication),a.fontSize()+2,ui.ink);
-        dedication.setTextIsSelectable(true);ui.pad(dedication,0,16,0,14);page.addView(dedication);
+        TextView dedication=ui.serif(a.getString(R.string.dedication),a.fontSize(),ui.ink);
+        dedication.setTextIsSelectable(true);ui.pad(dedication,0,16,0,12);page.addView(dedication);
         TextView author=ui.text(a.getString(R.string.developer_credit),16,ui.muted);page.addView(author);
-        ui.above(page,ui.link(R.drawable.ic_book,a.getString(R.string.licenses),"",this::credits),12);
         return ui.scroll(page);
     }
     private void credits() {
         LinearLayout body=ui.page();ui.pad(body,18,8,18,14);
         body.addView(ui.text(a.getString(R.string.adaptations),14,ui.muted));
         for(Artwork.Work work:Artwork.catalogue(a))
-            body.addView(ui.link(0,work.title,work.credit,()->open(work.source)));
+            body.addView(ui.link(0,Artwork.title(work),Artwork.credit(work),()->open(work.source)));
         ui.rule(body);
         body.addView(ui.link(0,a.getString(R.string.font_credit),"SIL Open Font License 1.1",()->new AlertDialog.Builder(a)
             .setTitle(R.string.font_credit).setMessage(Artwork.assetText(a,"fonts/LICENSE.txt")).setPositiveButton(R.string.close,null).show()));
@@ -104,14 +119,5 @@ final class InfoPages {
             new AlertDialog.Builder(a).setMessage(url).setPositiveButton(R.string.close,null).show();
         }
     }
-    static void pascha(MainActivity a,int year) {
-        int pascha=CalendarMath.orthodoxPaschaJdn(year);int[] offsets={-7,0,39,49};
-        String[] options=new String[offsets.length];
-        for(int i=0;i<offsets.length;i++) {
-            ChurchDate d=new ChurchDate(pascha+offsets[i]);
-            options[i]=DayAppearance.title(d.movable())+"\n"+ChurchDate.full(d.civil);
-        }
-        new AlertDialog.Builder(a).setTitle(a.getString(R.string.paschal_table,year)).setItems(options,(dialog,i)->a.selectDay(pascha+offsets[i]))
-            .setNegativeButton(R.string.close,null).show();
-    }
+    static void pascha(MainActivity a,int year) { FeastCalculator.show(a,year); }
 }

@@ -1,0 +1,20 @@
+package com.shlemko.upckpcalendar;
+/** Fixed-date calendar and explicitly selected Paschalion. */
+enum CalendarStyle {
+    JULIAN, REVISED_JULIAN, GREGORIAN;
+    static CalendarStyle of(int value) { return value>=0 && value<values().length ? values()[value] : JULIAN; }
+    int[] date(int jdn) {
+        int[] g=CalendarMath.fromJulianDayGregorian(jdn);
+        if(this==JULIAN) return CalendarMath.gregorianToJulian(g[0],g[1],g[2]);
+        return this==REVISED_JULIAN ? CalendarMath.fromRevisedJdn(jdn) : g;
+    }
+    int jdn(int y,int m,int d) {
+        return this==JULIAN ? CalendarMath.julianToJdn(y,m,d) :
+            this==REVISED_JULIAN ? CalendarMath.revisedToJdn(y,m,d) : CalendarMath.gregorianToJdn(y,m,d);
+    }
+    int pascha(int year) { return this==GREGORIAN ? CalendarMath.gregorianPaschaJdn(year) : CalendarMath.orthodoxPaschaJdn(year); }
+    boolean leap(int year) {
+        return this==JULIAN ? year%4==0 : this==REVISED_JULIAN ? CalendarMath.revisedLeap(year) :
+            year%4==0 && (year%100!=0 || year%400==0);
+    }
+}

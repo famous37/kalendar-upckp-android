@@ -4,7 +4,7 @@ package com.shlemko.upckpcalendar;
 final class FeastIcon {
     private FeastIcon() {}
     static String forDate(ChurchDate date) {
-        int delta = date.jdn - CalendarMath.orthodoxPaschaJdn(date.civil[0]);
+        int delta = date.jdn - date.calendarStyle.pascha(date.civil[0]);
         switch (delta) {
             case -7: return "palm";
             case 0: return "pascha";

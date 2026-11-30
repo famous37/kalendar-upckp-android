@@ -56,7 +56,7 @@ public class ThemeVisualTest {
         awaitImage();
         capture(tag+"-home");
         if(mode==1) {
-            onView(withContentDescription("Відкрити ікону «Різдво Христове»")).perform(click());
+            onView(withContentDescription("Відкрити ікону «Різдво Христове»")).perform(androidx.test.espresso.action.ViewActions.scrollTo(),click());
             onView(withContentDescription("Збільшити")).perform(click());
             onView(withContentDescription("Зменшити")).perform(click());
             onView(withContentDescription("Закрити")).perform(click());

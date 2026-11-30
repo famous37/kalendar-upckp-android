@@ -1,8 +1,8 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="app_name">Церковний календар</string>
     <string name="widget_description">Дата і пам’ять святих</string>
-    <string name="widget_compact_description">Дата за старим стилем</string>
-    <string name="widget_large_description">Свята, святі дня і піст</string>
-    <string name="dedication">Створено на основі церковного календаря Української Православної Церкви Київського Патріярхату та в пам\'ять Святійшого Патріярха Філарета, який до останніх днів свого життя дотримувався цього календаря.</string>
+    <string name="widget_compact_description">Дата та свято</string>
+    <string name="widget_large_description">Свята та святі дня</string>
+    <string name="dedication">Юліанський календар ґрунтується на офіційному церковному календарі Української Православної Церкви Київського Патріархату та присвячений пам’яті Святійшого Патріарха Філарета, який до останніх днів свого життя дотримувався юліанського календаря.\n\nНовоюліанський та григоріянський календарі розраховуються автоматично на основі місяцеслова УПЦ КП відповідно до обраного календарного стилю та пасхалії.</string>
     <string name="developer_credit">Розробник: Василь Шлемко</string>
 </resources>
