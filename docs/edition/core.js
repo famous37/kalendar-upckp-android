@@ -3,6 +3,7 @@
  */
 (function (root) {
     "use strict";
+    var style="julian", western=false;
     var data = {}, cachedYears = {}, nameIndex = {}, nameForms = {}, searchYear, searchRows, floor = Math.floor;
     function mod(n, k) { return ((n % k) + k) % k; }
     function pad(n) { return (n < 10 ? "0" : "") + n; }
@@ -17,18 +18,44 @@
         var d=floor((4*c+3)/1461),e=c-floor(1461*d/4),m=floor((5*e+2)/153);
         return [(old?0:100*b)+d-4800+floor(m/10),m+3-12*floor(m/10),e-floor((153*m+2)/5)+1];
     }
+    function revisedLeap(y){return mod(y,4)===0 && (mod(y,100)!==0 || mod(y,900)===200 || mod(y,900)===600);}
+    function leapsBefore(y){var n=y-1;return floor(n/4)-floor(n/100)+floor((n+700)/900)+floor((n+300)/900);}
+    function revisedStart(y){return jdn(2000,1,1,false)+365*(y-2000)+leapsBefore(y)-leapsBefore(2000);}
+    function fixedJdn(y,m,d){
+        if(style==="julian")return jdn(y,m,d,true);
+        if(style==="gregorian")return jdn(y,m,d,false);
+        var offsets=[0,31,59,90,120,151,181,212,243,273,304,334];
+        return revisedStart(y)+offsets[m-1]+(m>2&&revisedLeap(y)?1:0)+d-1;
+    }
+    function fixedParts(j){
+        if(style==="julian")return parts(j,true);
+        if(style==="gregorian")return parts(j,false);
+        var y=parts(j,false)[0];while(j<revisedStart(y))y--;while(j>=revisedStart(y+1))y++;
+        var m=1;while(m<12&&j>=fixedJdn(y,m+1,1))m++;
+        return [y,m,j-fixedJdn(y,m,1)+1];
+    }
+    function fixedLeap(y){return fixedJdn(y+1,1,1)-fixedJdn(y,1,1)===366;}
+    function configure(s,p){
+        var next=["julian","revised","gregorian"].indexOf(s)>=0?s:"julian", w=p==="western";
+        if(next!==style||w!==western){style=next;western=w;cachedYears={};searchYear=null;}
+        return true;
+    }
     function pascha(y) {
+        if(western){
+            var a=mod(y,19),b=floor(y/100),cc=mod(y,100),d1=floor(b/4),e1=mod(b,4),f=floor((b+8)/25),g=floor((b-f+1)/3),h=mod(19*a+b-d1-g+15,30),i=floor(cc/4),k=mod(cc,4),l=mod(32+2*e1+2*i-h-k,7),m=floor((a+11*h+22*l)/451),n1=h+l-7*m+114;
+            return jdn(y,floor(n1/31),mod(n1,31)+1,false);
+        }
         var d=mod(19*mod(y,19)+15,30), e=mod(2*mod(y,4)+4*mod(y,7)-d+34,7), n=d+e+114;
         return jdn(y,floor(n/31),mod(n,31)+1,true);
     }
     function table(y) {
-        var p=pascha(y),start=p+57,stop=jdn(y,6,29,true);
+        var p=pascha(y),start=p+57,stop=fixedJdn(y,6,29);
         return {year:y,pascha:p,old:parts(p,true),lent:p-48,palm:p-7,ascension:p+39,pentecost:p+49,apostles:start,days:Math.max(0,stop-start)};
     }
     function observed(keyValue,oldYear) {
         var a=keyValue.split("-"),m=+a[0],d=+a[1];
-        if(m===2 && d===29 && mod(oldYear,4)!==0)d=28;
-        var j=jdn(oldYear,m,d,true),back=parts(j,true);
+        if(m===2 && d===29 && !fixedLeap(oldYear))d=28;
+        var j=fixedJdn(oldYear,m,d),back=fixedParts(j);
         return m===back[1] && d===back[2]?j:0;
     }
     function onWeek(j,w,dir) {
@@ -39,15 +66,15 @@
     }
     function ruleDate(rule,y) {
         var t=rule[0],m=rule[1],d=rule[2],j;
-        if(t==="julian" || t==="gregorian")return jdn(y,m,d,t==="julian");
+        if(t==="julian" || t==="gregorian")return t==="julian"?fixedJdn(y,m,d):jdn(y,m,d,false);
         if(t==="pascha")return pascha(y)+m;
-        if(t==="weekday")return onWeek(jdn(y,m,d,true),rule[3],rule[4])+(rule[5]||0);
-        if(t==="relative")return jdn(y,m,d,true)+rule[3];
+        if(t==="weekday")return onWeek(fixedJdn(y,m,d),rule[3],rule[4])+(rule[5]||0);
+        if(t==="relative")return fixedJdn(y,m,d)+rule[3];
         if(t==="monthWeekday") {
             if(rule[3]===-1){j=jdn(y+(m===12?1:0),m===12?1:m+1,1,false)-1;return j-mod(mod(j,7)-d,7);}
             j=jdn(y,m,1,false);return j+mod(d-mod(j,7),7)+7*(rule[3]-1);
         }
-        if(t==="kinsmen"){j=jdn(y,m,d,true);return mod(j,7)===6?j+1:onWeek(j,6,"after");}
+        if(t==="kinsmen"){j=fixedJdn(y,m,d);return mod(j,7)===6?j+1:onWeek(j,6,"after");}
         return null;
     }
     function normalize(s){return (s||"").toLowerCase().replace(/['’ʼ]/g,"").replace(/i/g,"і").replace(/[-‑–]/g," ").replace(/\s+/g," ").trim();}
@@ -72,9 +99,9 @@
             var when={},p=pascha(sy);
             events.forEach(function(ev){
                 var j=ruleDate(ev.rule,sy);
-                (rules.exceptions||[]).forEach(function(ex){if(ex.event===ev.id && ex.year===sy)j=jdn(ex.civil[0],ex.civil[1],ex.civil[2],false);});
+                (rules.exceptions||[]).forEach(function(ex){if(style==="julian" && !western && ex.event===ev.id && ex.year===sy)j=jdn(ex.civil[0],ex.civil[1],ex.civil[2],false);});
                 when[ev.id]={date:j,event:ev};
-                if(j===null || ev.id==="apostles-fast" && j>=jdn(sy,6,29,true))return;
+                if(j===null || ev.id==="apostles-fast" && j>=fixedJdn(sy,6,29))return;
                 add(j,ev);
             });
             (rules.periods||[]).forEach(function(row){
@@ -97,7 +124,7 @@
     }
     function saints(old) {
         var book=data.saints||{},row=book[key(old)],list=row?row.saints:[];
-        if(old[1]===2 && old[2]===28 && mod(old[0],4)!==0 && book["02-29"])list=list.concat(book["02-29"].saints);
+        if(old[1]===2 && old[2]===28 && !fixedLeap(old[0]) && book["02-29"])list=list.concat(book["02-29"].saints);
         return list;
     }
     function has(list,id){return list.some(function(e){return e.id===id;});}
@@ -138,7 +165,7 @@
             if(delta===-7 || md===325&&delta<-6)degree="Дозволяється риба";
         } else if(md>=801&&md<=814){label="Успенський піст";start=md===801;if(md===806)degree="Дозволяється риба";}
         else if(md>=1115 && md<=1224){label="Різдвяний піст";start=md===1115;if(md===1224)degree="Їжа з олією";}
-        else if(delta>=57 && j<jdn(old[0],6,29,true)){label="Петрів піст";start=delta===57;}
+        else if(delta>=57 && j<fixedJdn(old[0],6,29)){label="Петрів піст";start=delta===57;}
         else if(fri){label=w===2?"Пісна середа":"Пісна п’ятниця";
             if(delta>6&&delta<49||[202,806,908,1001,1121,815,624,629,508,926].indexOf(md)!==-1)degree="Дозволяється риба";
         }
@@ -171,8 +198,8 @@
     }
     function quote(j){var q=data.quotes||[];return q.length?q[mod(j-2451545,q.length)]:null;}
     function day(j,full) {
-        var civil=parts(j,false),old=parts(j,true),y=civil[0],p=pascha(y),delta=j-p,w=mod(j,7),ev=(years(y)[j]||[]).slice();
-        var db=data.lectionary;
+        var civil=parts(j,false),old=fixedParts(j),y=civil[0],p=pascha(y),delta=j-p,w=mod(j,7),ev=(years(y)[j]||[]).slice();
+        var db=style==="julian"&&!western?data.lectionary:null;
         if(w===6 && db && delta<=-70 && delta>=-133 &&
            db.groups[planGroup(db,old[0],j-jdn(old[0],1,1,true))].some(function(id){
                var r=db.readings[id]; return r.service==="Літургія · Євангеліє" && !r.assignment && r.ref==="Лк. 19:1–10";
@@ -200,8 +227,8 @@
         return at(byte)+256*at(byte+1);
     }
     function readings(j) {
-        var old=parts(j,true),db=data.lectionary,civil=parts(j,false),archive=(data.source2018||{})[iso(civil)];
-        if(!db)return {archive:archive||null,rows:[]};
+        var old=fixedParts(j),db=style==="julian"&&!western?data.lectionary:null,civil=parts(j,false),archive=style==="julian"&&!western?(data.source2018||{})[iso(civil)]:null;
+        if(!db)return {archive:archive||null,rows:[],unverifiedStyle:style!=="julian"||western};
         var group=planGroup(db,old[0],j-jdn(old[0],1,1,true));
         return {archive:archive||null,rows:(db.groups[group]||[]).map(function(id){return db.readings[id];})};
     }
@@ -256,9 +283,10 @@
         if(types.indexOf("quote")!==-1 && d.quote)out.push(d.quote.text+" — "+d.quote.by);
         return out.join("\n");
     }
-    var api={passage:passage,install:install,data:data,jdn:jdn,parts:parts,iso:iso,key:key,mod:mod,pascha:pascha,table:table,day:day,observed:observed,readings:readings,search:search,notify:notify,normalize:normalize,ruleDate:ruleDate,getNames:getNames,planGroup:planGroup};
+    var api={configure:configure,fixedJdn:fixedJdn,fixedParts:fixedParts,passage:passage,install:install,data:data,jdn:jdn,parts:parts,iso:iso,key:key,mod:mod,pascha:pascha,table:table,day:day,observed:observed,readings:readings,search:search,notify:notify,normalize:normalize,ruleDate:ruleDate,getNames:getNames,planGroup:planGroup};
     root.CalendarBook=api;
     root.calendarDispatch=function(op,j,arg){
+        if(op==="configure"){var cfg=JSON.parse(arg);return JSON.stringify(configure(cfg[0],cfg[1]));}
         if(op==="day")return JSON.stringify(day(j,!!arg));
         if(op==="readings")return JSON.stringify(readings(j));
         if(op==="passage")return JSON.stringify(passage(data.lectionary.readings[j],data));
