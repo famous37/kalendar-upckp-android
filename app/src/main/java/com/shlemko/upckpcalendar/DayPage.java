@@ -68,6 +68,13 @@ final class DayPage {
         }
         texts.text(page,DayTexts.join(day.optJSONArray("notes"),null,"\n"),true);
         texts.add(page,day);
+        if(a.calendarStyle().equals("both")){
+            JSONObject second=a.edition.comparison(date.jdn);
+            ui.heading(page,a.getString(R.string.revised_comparison));
+            texts.text(page,DayTexts.join(second.optJSONArray("events"),"title","\n"),false);
+            texts.text(page,DayTexts.join(second.optJSONArray("saints"),"title","\n"),false);
+            texts.text(page,second.optJSONObject("fast").optString("label"),true);
+        }
         page.addView(ui.link(R.drawable.ic_share,a.getString(R.string.share_day),"",a::share));
         return ui.scroll(page);
     }
@@ -100,10 +107,11 @@ final class DayPage {
         mark(bookmark,saved); bookmark.setOnClickListener(v -> mark(bookmark,a.toggleFavorite()));
         row.addView(bookmark,ui.box(48,48)); content.addView(row);
         boolean primaryOld=a.prefs.getBoolean("church_first",true);
-        if (!primaryOld) civil.setText(a.getString(R.string.civil_secondary,date.weekday(),ChurchDate.full(date.old)));
-        TextView headline=ui.serif(ChurchDate.format(primaryOld?date.old:date.civil),36,dateInk);
+        int[] fixed=a.fixedDate(date.jdn);
+        if (!primaryOld) civil.setText(date.weekday()+" · "+a.formatDate(fixed));
+        TextView headline=ui.serif(a.formatShortDate(primaryOld?fixed:date.civil),36,dateInk);
         content.addView(headline);
-        TextView caption=ui.text(a.getString(primaryOld?R.string.church_year:R.string.civil_year,(primaryOld?date.old:date.civil)[0]),14,smallInk);
+        TextView caption=ui.text(primaryOld?a.calendarLabel()+" · "+fixed[0]:a.getString(R.string.civil_year,date.civil[0]),14,smallInk);
         ui.above(content,caption,3);
         frame.addView(content,new FrameLayout.LayoutParams(MATCH,WRAP)); return frame;
     }

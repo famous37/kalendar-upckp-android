@@ -25,7 +25,10 @@ final class InfoPages {
             .setTitle(R.string.theme).setSingleChoiceItems(themes,mode,(dialog,which)->{
                 a.prefs.edit().putInt("theme",which).apply();dialog.dismiss();CalendarWidget.refreshAll(a);a.recreate();
             }).setNegativeButton(R.string.cancel,null).show()));
-        group(page,R.string.dates);toggle(page,R.string.church_first,R.string.church_first_hint,"church_first",true);
+        group(page,R.string.dates);
+        page.addView(ui.link(R.drawable.ic_month,a.getString(R.string.calendar_style),a.calendarLabel(),a::chooseStyle));
+        page.addView(ui.link(R.drawable.ic_month,a.getString(R.string.paschalion),a.getResources().getStringArray(R.array.paschalions)[a.prefs.getString("paschalion","orthodox").equals("western")?1:0],a::choosePascha));
+        toggle(page,R.string.church_first,R.string.church_first_hint,"church_first",true);
         group(page,R.string.readability);
         page.addView(ui.link(R.drawable.ic_text_size,a.getString(R.string.font_size),sizes[size],()->new AlertDialog.Builder(a)
             .setTitle(R.string.font_size).setSingleChoiceItems(sizes,size,(dialog,which)->{
@@ -47,7 +50,7 @@ final class InfoPages {
                 },minutes/60,minutes%60,true).show()));
         }
         group(page,R.string.language);
-        TextView lang=ui.text(a.getString(R.string.ukrainian),16,ui.ink);ui.pad(lang,0,10,0,12);page.addView(lang);
+        page.addView(ui.link(0,a.getString(R.string.language),a.english()?"English":"Українська",a::chooseLanguage));
         ui.rule(page);
         page.addView(ui.link(R.drawable.ic_info,a.getString(R.string.about),"",a::about));
         return ui.scroll(page);

@@ -16,6 +16,7 @@ import java.util.HashSet;
 /** Interprets the same offline calendar edition that the website loads. */
 final class Edition {
     private static Edition shared;
+    private String mode="", paschalion="";
     private final Context app;
     private final Scriptable scope, book, json;
     private final HashSet<String> loaded = new HashSet<>();
@@ -64,16 +65,31 @@ final class Edition {
         }catch(org.json.JSONException ex){throw new IllegalStateException(action,ex);}
         finally{org.mozilla.javascript.Context.exit();}
     }
+    private void setMode(String s,String p){
+        if(s.equals(mode)&&p.equals(paschalion))return;
+        ask("configure",0,new JSONArray().put(s).put(p).toString());mode=s;paschalion=p;days.evictAll();
+    }
+    private void syncMode(){
+        android.content.SharedPreferences prefs=app.getSharedPreferences("calendar_settings",0);
+        String s=prefs.getString("calendar_style","julian");
+        setMode(s.equals("both")?"julian":s,prefs.getString("paschalion","orthodox"));
+    }
+    synchronized JSONObject comparison(int jdn){
+        syncMode();String previous=mode,p=paschalion;
+        try{setMode("revised",p);return (JSONObject)ask("day",jdn,false);}
+        finally{setMode(previous,p);}
+    }
     synchronized JSONObject day(int jdn,boolean full) {
+        syncMode();
         if(full)return (JSONObject)ask("day",jdn,true);
         JSONObject found=days.get(jdn);
         if(found==null){found=(JSONObject)ask("day",jdn,false);days.put(jdn,found);}
         return found;
     }
-    JSONObject readings(int jdn){return (JSONObject)ask("readings",jdn,"");}
-    JSONObject year(int y){return (JSONObject)ask("year",y,"");}
-    String notify(int jdn,String types){return (String)ask("notify",jdn,types);}
-    JSONArray search(int year,String q,String type){return (JSONArray)ask("search",year,new JSONArray().put(q).put(type).toString());}
+    synchronized JSONObject readings(int jdn){syncMode();return (JSONObject)ask("readings",jdn,"");}
+    synchronized JSONObject year(int y){syncMode();return (JSONObject)ask("year",y,"");}
+    synchronized String notify(int jdn,String types){syncMode();return (String)ask("notify",jdn,types);}
+    synchronized JSONArray search(int year,String q,String type){syncMode();return (JSONArray)ask("search",year,new JSONArray().put(q).put(type).toString());}
     synchronized String passage(JSONObject row) {
         org.mozilla.javascript.Context cx=enter();
         try{

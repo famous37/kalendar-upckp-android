@@ -62,12 +62,9 @@ public final class MainActivity extends Activity {
 
     @Override protected void attachBaseContext(Context base) {
         Configuration config = new Configuration(base.getResources().getConfiguration());
-        Locale chosen = UK;
+        Locale chosen = Locale.forLanguageTag(base.getSharedPreferences("calendar_settings",MODE_PRIVATE).getString("language","uk"));
         java.util.List<String> supported = java.util.Arrays.asList(base.getResources().getStringArray(R.array.supported_locales));
-        android.os.LocaleList requested = config.getLocales();
-        for (int i=0; i<requested.size(); i++) {
-            if (supported.contains(requested.get(i).getLanguage())) { chosen=requested.get(i);break; }
-        }
+        if(!supported.contains(chosen.getLanguage()))chosen=UK;
         config.setLocale(chosen);
         super.attachBaseContext(base.createConfigurationContext(config));
     }
@@ -172,6 +169,10 @@ public final class MainActivity extends Activity {
         TextView name = ui.serif(title, 21, ui.ink);
         ui.pad(name, nested ? 2 : 11, 5, 0, 5);
         bar.addView(name, ui.flex());
+        if(!nested) {
+            TextView language=ui.button(english()?"EN":"UA",this::chooseLanguage);
+            language.setContentDescription(getString(R.string.language));bar.addView(language,ui.box(48,48));
+        }
         if (!nested) bar.addView(ui.icon(R.drawable.ic_settings, ui.ink, getString(R.string.settings), () -> {
             settingsOrigin = screen;
             navigate(Screen.SETTINGS);
@@ -333,6 +334,32 @@ public final class MainActivity extends Activity {
         if(level>=android.content.ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN) Artwork.trim();
     }
     void refreshSettings() { remember(); render(); }
+    boolean english(){return "en".equals(prefs.getString("language","uk"));}
+    String calendarStyle(){return prefs.getString("calendar_style","julian");}
+    int styleIndex(){switch(calendarStyle()){case "revised":return 1;case "gregorian":return 2;case "both":return 3;default:return 0;}}
+    String calendarLabel(){return getResources().getStringArray(R.array.calendar_styles)[styleIndex()];}
+    void chooseLanguage(){
+        new AlertDialog.Builder(this).setTitle(R.string.language).setSingleChoiceItems(new String[]{"Українська","English"},english()?1:0,(dialog,which)->{
+            prefs.edit().putString("language",which==1?"en":"uk").apply();dialog.dismiss();recreate();
+        }).setNegativeButton(R.string.cancel,null).show();
+    }
+    void chooseStyle(){
+        new AlertDialog.Builder(this).setTitle(R.string.calendar_style).setSingleChoiceItems(R.array.calendar_styles,styleIndex(),(dialog,which)->{
+            prefs.edit().putString("calendar_style",new String[]{"julian","revised","gregorian","both"}[which]).apply();
+            dialog.dismiss();CalendarWidget.refreshAll(this);DailyReminder.schedule(this);refreshSettings();
+        }).setNegativeButton(R.string.cancel,null).show();
+    }
+    void choosePascha(){
+        boolean west=prefs.getString("paschalion","orthodox").equals("western");
+        new AlertDialog.Builder(this).setTitle(R.string.paschalion).setSingleChoiceItems(R.array.paschalions,west?1:0,(dialog,which)->{
+            prefs.edit().putString("paschalion",which==1?"western":"orthodox").apply();
+            dialog.dismiss();CalendarWidget.refreshAll(this);DailyReminder.schedule(this);refreshSettings();
+        }).setNegativeButton(R.string.cancel,null).show();
+    }
+    int[] fixedDate(int jdn){org.json.JSONArray d=edition.day(jdn,false).optJSONArray("old");return new int[]{d.optInt(0),d.optInt(1),d.optInt(2)};}
+    String formatDate(int[] d){return formatShortDate(d)+" "+d[0];}
+    String formatShortDate(int[] d){String[] m=english()?new String[]{"January","February","March","April","May","June","July","August","September","October","November","December"}:CalendarData.MONTHS;return d[2]+" "+m[d[1]-1];}
+
     void navigate(Screen target) {
         remember();
         if(target==Screen.SEARCH) {browseFirst=searchFirst;browseTop=searchTop;}

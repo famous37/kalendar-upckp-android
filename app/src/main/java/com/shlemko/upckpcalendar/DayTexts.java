@@ -33,6 +33,7 @@ final class DayTexts {
             text(page,"Календар УПЦ КП 2018 · с. "+p.optInt(0)+(p.optInt(0)==p.optInt(1)?"":"–"+p.optInt(1)),true);
             text(page,archive.optString("text"),false);
         }
+        if(plan.optBoolean("unverifiedStyle"))text(page,a.getString(R.string.unverified_readings),true);
         JSONArray readings=plan.optJSONArray("rows");
         if(readings.length()>0)text(page,"Слов’янський лекціонарій",true);
         for(int i=0;i<readings.length();i++){

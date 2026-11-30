@@ -102,12 +102,12 @@ final class MonthPage {
         int ink=selected?PAPER:great||Math.floorMod(d.jdn,7)==6?ui.accent:ui.ink;
         v.setBackground(ui.pressed(selected?WINE:0,10,current?(selected?GOLD:ui.accent):0));
         v.addView(ui.serif(String.valueOf(d.civil[2]),19,ink),ui.box(WRAP,WRAP));
-        v.addView(ui.text(String.valueOf(d.old[2]),12,selected?PAPER:ui.muted),ui.box(WRAP,WRAP));
+        v.addView(ui.text(String.valueOf(a.fixedDate(d.jdn)[2]),12,selected?PAPER:ui.muted),ui.box(WRAP,WRAP));
         org.json.JSONObject fasting=a.edition.day(d.jdn,false).optJSONObject("fast");
         String status=fasting.optString("label"),type=fasting.optString("type");
         boolean free=type.equals("free"),fast=type.equals("fast")||type.equals("cheese");
         v.addView(new Marks(a,ui,great,fast,free,selected),ui.box(26,6));
-        v.setContentDescription(d.weekday()+", "+ChurchDate.full(d.civil)+", "+a.getString(R.string.church_year,d.old[0])+", "+ChurchDate.format(d.old)
+        v.setContentDescription(d.weekday()+", "+ChurchDate.full(d.civil)+", "+a.calendarLabel()+", "+a.formatDate(a.fixedDate(d.jdn))
             +(current?", "+a.getString(R.string.today):"")+(great?", "+a.getString(R.string.great_feast):"")+(free||fast?", "+status:""));
         v.setFocusable(true);v.setSelected(selected);v.setOnClickListener(view->a.previewMonthDay(d.jdn));
         return v;
