@@ -14,7 +14,7 @@ import static org.junit.Assert.*;
 public class IconViewerTest {
     @Rule public ActivityScenarioRule<MainActivity> rule = new ActivityScenarioRule<>(MainActivity.class);
     private View findArt(View view, String title) {
-        if (view instanceof android.widget.ImageView && title.contentEquals(view.getContentDescription() == null ? "" : view.getContentDescription())) return view;
+        if (title.contentEquals(view.getContentDescription() == null ? "" : view.getContentDescription())) return view;
         if (view instanceof ViewGroup) {
             ViewGroup group=(ViewGroup)view;
             for(int i=0;i<group.getChildCount();i++) {
@@ -39,6 +39,19 @@ public class IconViewerTest {
             try {art.dispatchTouchEvent(down);art.dispatchTouchEvent(up);}
             finally {down.recycle();up.recycle();}
             assertFalse(dialog.isShowing());
+        });
+    }
+    @Test public void feastImageHasNoOverlay() {
+        rule.getScenario().onActivity(a -> {
+            a.prefs.edit().putBoolean("show_icons",true).putInt("calendar_style",0).commit();
+            a.selectDay(CalendarMath.gregorianToJdn(2026,12,4));
+            Artwork.Work work=Artwork.forDate(a,a.date);
+            assertNotNull(work);
+            View preview=findArt(a.getWindow().getDecorView(),a.getString(R.string.open_icon,Artwork.title(work)));
+            assertTrue(preview instanceof android.widget.FrameLayout);
+            assertTrue(preview.isClickable());
+            assertEquals(1,((ViewGroup)preview).getChildCount());
+            assertTrue(((ViewGroup)preview).getChildAt(0) instanceof android.widget.ImageView);
         });
     }
     @Test public void defaultCalendarStyleIsJulian() {

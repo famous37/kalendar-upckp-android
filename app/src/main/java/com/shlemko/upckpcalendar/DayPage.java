@@ -1,6 +1,5 @@
 package com.shlemko.upckpcalendar;
 
-import android.graphics.Color;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.*;
@@ -112,10 +111,6 @@ final class DayPage {
         LinearLayout.LayoutParams artSize=ui.box(imageWidth,height); artSize.gravity=Gravity.CENTER_HORIZONTAL;
         artSize.topMargin=ui.dp(5); artSize.bottomMargin=ui.dp(3);
         page.addView(frame,artSize);
-        ImageView expand=ui.image(R.drawable.ic_expand,Color.WHITE);
-        expand.setBackground(ui.shape(0xa3271c19,18,0)); ui.pad(expand,7,7,7,7);
-        FrameLayout.LayoutParams at=new FrameLayout.LayoutParams(ui.dp(32),ui.dp(32),Gravity.BOTTOM|Gravity.END);
-        at.rightMargin=at.bottomMargin=ui.dp(8);frame.addView(expand,at);
         frame.setFocusable(true);
         frame.setContentDescription(a.getString(R.string.open_icon,Artwork.title(work)));
         frame.setOnClickListener(v -> IconViewer.open(a,work));

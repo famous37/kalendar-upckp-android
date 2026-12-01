@@ -172,7 +172,7 @@ public final class MainActivity extends Activity {
         else {
             ImageView mark = ui.image(R.drawable.ic_cross_book, ui.accent);
             ui.pad(mark, 0, 0, 0, 0);
-            bar.addView(mark, ui.box(26,26));
+            bar.addView(mark, ui.box(28,28));
             if (prefs.getBoolean("decor",true)) {
                 View divider = new View(this); divider.setBackgroundColor(ui.border);
                 LinearLayout.LayoutParams lp=ui.box(1,25);lp.leftMargin=ui.dp(10);bar.addView(divider,lp);
@@ -185,8 +185,10 @@ public final class MainActivity extends Activity {
         name.setEllipsize(android.text.TextUtils.TruncateAt.END);
         bar.addView(name, ui.flex());
         TextView languageButton=ui.button(ChurchDate.language.getLanguage().equals("en")?"UA":"EN",this::toggleLanguage);
-        languageButton.setTextSize(12);
-        languageButton.setBackground(ui.pressed(0,12,0));
+        languageButton.setTextSize(17);
+        languageButton.setTypeface(CalendarUi.MEDIUM);
+        languageButton.setLetterSpacing(0.01f);
+        languageButton.setBackground(ui.pressed(0,24,0));
         ui.pad(languageButton,0,0,0,0);
         languageButton.setGravity(android.view.Gravity.CENTER);
         languageButton.setContentDescription(getString(R.string.switch_language));

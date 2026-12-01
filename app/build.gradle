@@ -6,8 +6,8 @@ android {
         applicationId 'com.shlemko.upckpcalendar.beta'
         minSdk 24
         targetSdk 36
-        versionCode 41009
-        versionName '4.1.0-beta.9'
+        versionCode 41010
+        versionName '4.1.0-beta.10'
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
     }
     bundle { language { enableSplit = false } }
