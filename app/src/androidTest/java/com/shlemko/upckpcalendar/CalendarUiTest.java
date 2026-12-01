@@ -50,6 +50,29 @@ public class CalendarUiTest {
         assertEquals(CalendarIndex.fold("пам’ять"),CalendarIndex.fold("пам'ять"));
     }
 
+    @Test public void dayNavigationAndEvesRegression() throws Exception {
+        rule.getScenario().onActivity(a -> {
+            ChurchDate.style=CalendarStyle.JULIAN;
+            ChurchDate.language=java.util.Locale.forLanguageTag("uk-UA");
+            a.selectDay(CalendarMath.julianToJdn(2028,1,5));
+            CalendarData.Day eve=a.date.record(a.data);
+            assertTrue(eve.feast.contains("Богоявлення"));
+            assertTrue(eve.saints.size()>0);
+            assertFalse(new ChurchDate(CalendarMath.julianToJdn(2028,2,28)).record(a.data).saints.stream()
+                .anyMatch(s -> s.contains("Касіяна Римлянина")));
+            assertTrue(new ChurchDate(CalendarMath.julianToJdn(2028,2,29)).record(a.data).saints.stream()
+                .anyMatch(s -> s.contains("Касіяна Римлянина")));
+        });
+        onView(withContentDescription("Перейти до дати")).check((view,error)->{
+            if(error!=null)throw error;
+            android.view.ViewGroup actions=(android.view.ViewGroup)view.getParent();
+            assertEquals(3,actions.getChildCount());
+            assertSame(view,actions.getChildAt(0));
+            assertEquals("Перейти до дати",view.getContentDescription());
+            assertNotEquals(actions.getChildAt(2).getContentDescription(),"Наступний день");
+        });
+    }
+
     @Test public void monthSelectionAndBackKeepMonth() {
         onView(withText("Церковний календар")).check(matches(isDisplayed()));
         rule.getScenario().onActivity(a -> a.selectDay(CalendarMath.gregorianToJdn(2026,11,25)));

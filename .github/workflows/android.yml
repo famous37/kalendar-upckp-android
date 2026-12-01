@@ -1,23 +1,36 @@
 name: Church Calendar Android
 on:
   push:
-    branches: [main, 'redesign/calendar-beta2', 'calendar-4.1-feasts']
-    paths: ['app/**', '.github/workflows/android.yml', '.github/scripts/check-month-sizes.sh', 'build.gradle', 'gradle.properties', 'settings.gradle']
+    branches: [main, 'redesign/calendar-beta2', 'calendar-4.1-feasts', 'beta8-historical-navigation']
+    paths: ['app/**', '.github/workflows/android.yml', '.github/scripts/check-month-sizes.sh', 'build.gradle', 'gradle.properties', 'settings.gradle', 'tools/import-historical-art.py', 'tools/historical-art.json', 'docs/sw.js']
   pull_request:
-    branches: [main]
-    paths: ['app/**', '.github/workflows/android.yml', '.github/scripts/check-month-sizes.sh', 'build.gradle', 'gradle.properties', 'settings.gradle']
+    branches: [main, 'calendar-4.1-feasts']
+    paths: ['app/**', '.github/workflows/android.yml', '.github/scripts/check-month-sizes.sh', 'build.gradle', 'gradle.properties', 'settings.gradle', 'tools/import-historical-art.py', 'tools/historical-art.json', 'docs/sw.js']
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Import and verify historical icons
+        run: |
+          python -m pip install --quiet Pillow==11.3.0
+          python tools/import-historical-art.py
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: '17'}
       - uses: gradle/actions/setup-gradle@v4
         with: {gradle-version: '8.11.1'}
+      - name: Run independent calendar regression tests
+        run: |
+          mkdir -p /tmp/calendar-qa
+          src=app/src/main/java/com/shlemko/upckpcalendar
+          javac -encoding UTF-8 -d /tmp/calendar-qa "$src/CalendarMath.java" "$src/CalendarStyle.java" "$src/MonthGrid.java" "$src/LiturgicalCalendar.java" app/src/test/java/com/shlemko/upckpcalendar/CalendarFormulaTest.java
+          java -ea -cp /tmp/calendar-qa com.shlemko.upckpcalendar.CalendarFormulaTest
       - run: gradle --no-daemon :app:lintDebug :app:testDebugUnitTest :app:assembleDebug :app:assembleRelease :app:bundleRelease
       - uses: actions/upload-artifact@v4
         with:
@@ -38,6 +51,10 @@ jobs:
         api: ['24', '30', '35', '37.0']
     steps:
       - uses: actions/checkout@v4
+      - name: Import and verify historical icons
+        run: |
+          python -m pip install --quiet Pillow==11.3.0
+          python tools/import-historical-art.py
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: '17'}
       - uses: gradle/actions/setup-gradle@v4
@@ -55,7 +72,9 @@ jobs:
           profile: pixel_2
           disable-animations: true
           script: |
-            gradle --no-daemon :app:connectedDebugAndroidTest
+            adb wait-for-device
+            adb shell input keyevent 82
+            if ! gradle --no-daemon :app:connectedDebugAndroidTest; then if [ "${{ matrix.api }}" != "24" ]; then exit 1; fi; adb wait-for-device && adb shell input keyevent 82 && gradle --no-daemon :app:connectedDebugAndroidTest; fi
             mkdir -p screenshots
             if [ "${{ matrix.api }}" = "37.0" ]; then bash .github/scripts/check-month-sizes.sh; fi
             if [ "${{ matrix.api }}" != "24" ]; then adb pull /sdcard/Pictures/KalendarThemeQA/. screenshots/; fi
@@ -69,33 +88,131 @@ jobs:
             app/build/reports/androidTests/connected/
           if-no-files-found: warn
 
-  publish-beta7:
-    if: github.ref == 'refs/heads/calendar-4.1-feasts' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+  publish-signed:
+    # Release only from the trusted release branch after the full test matrix passes.
+    if: github.ref == 'refs/heads/beta8-historical-navigation' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     needs: [build, emulator]
     runs-on: ubuntu-latest
     permissions:
       contents: write
     concurrency:
-      group: calendar-beta7-release
+      group: calendar-signed-release
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: installable-test-apk
-          path: release-apk
-      - name: Publish verified beta 7
+      - name: Import and verify historical icons
+        run: |
+          python -m pip install --quiet Pillow==11.3.0
+          python tools/import-historical-art.py
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: gradle/actions/setup-gradle@v4
+        with: {gradle-version: '8.11.1', cache-read-only: true}
+      - name: Build and verify permanently signed APK and AAB
         env:
-          GH_TOKEN: ${{ github.token }}
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        shell: bash
         run: |
           set -euo pipefail
-          grep -Fq "versionName '4.1.0-beta.7'" app/build.gradle || exit 0
-          tag=v4.1.0-beta.7
+          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::Required signing secret is missing: $name"
+              exit 1
+            fi
+          done
+          umask 077
+          export ANDROID_KEYSTORE_PATH="$(mktemp "$RUNNER_TEMP/calendar-release.XXXXXX")"
+          trap 'rm -f "$ANDROID_KEYSTORE_PATH"' EXIT
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$ANDROID_KEYSTORE_PATH"
+          unset ANDROID_KEYSTORE_BASE64
+          pinned=404e1b254a634b5fd4f0c2d5d97dff53524accaf97edb5296fe30243dbc83e49
+          # Keep the pinned certificate. Diagnose invalid credentials without exposing them.
+          cert_file="$RUNNER_TEMP/calendar-public-cert.der"
+          export_cert() {
+            keytool -exportcert -storetype JKS -keystore "$ANDROID_KEYSTORE_PATH" -storepass:env ANDROID_KEYSTORE_PASSWORD -alias "$ANDROID_KEY_ALIAS" -file "$cert_file" >/dev/null 2>&1
+          }
+          if ! export_cert; then
+            while [[ "$ANDROID_KEYSTORE_PASSWORD" == *$'\n' || "$ANDROID_KEYSTORE_PASSWORD" == *$'\r' ]]; do
+              ANDROID_KEYSTORE_PASSWORD="${ANDROID_KEYSTORE_PASSWORD%?}"
+            done
+            while [[ "$ANDROID_KEY_ALIAS" == *$'\n' || "$ANDROID_KEY_ALIAS" == *$'\r' ]]; do
+              ANDROID_KEY_ALIAS="${ANDROID_KEY_ALIAS%?}"
+            done
+            export ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS
+            if ! export_cert; then
+              echo '::error::Cannot open original JKS or export configured alias. Verify original keystore, password and alias secrets.'
+              exit 1
+            fi
+          fi
+          while [[ "$ANDROID_KEY_PASSWORD" == *$'\n' || "$ANDROID_KEY_PASSWORD" == *$'\r' ]]; do
+            ANDROID_KEY_PASSWORD="${ANDROID_KEY_PASSWORD%?}"
+          done
+          export ANDROID_KEY_PASSWORD
+          store_cert=$(sha256sum "$cert_file" | awk '{print $1}')
+          if [[ "$store_cert" != "$pinned" ]]; then
+            echo "::error::Keystore certificate $store_cert does not match original $pinned. Restore the original key, do not regenerate."
+            exit 1
+          fi
+          gradle --no-daemon :app:assembleRelease
+          gradle --no-daemon -PplayDistribution :app:bundleRelease
+          apk=$(find app/build/outputs/apk/release -maxdepth 1 -name '*.apk' -type f -print -quit)
+          test -n "$apk"
+          apksigner=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)
+          test -x "$apksigner"
+          "$apksigner" verify --verbose --print-certs "$apk" | tee "$RUNNER_TEMP/calendar-cert.txt"
+          actual=$(python3 - "$RUNNER_TEMP/calendar-cert.txt" <<'PY'
+          import re, sys
+          from pathlib import Path
+          text = Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace")
+          digests = set()
+          for line in text.splitlines():
+              if not re.search(r"certificate\s+sha[\s-]*256", line, re.I):
+                  continue
+              for match in re.finditer(r"(?<![0-9a-f])(?:[0-9a-f]{2}:){31}[0-9a-f]{2}(?![0-9a-f])|(?<![0-9a-f])[0-9a-f]{64}(?![0-9a-f])", line, re.I):
+                  digests.add(match.group().replace(":", "").lower())
+          if len(digests) != 1:
+              sys.exit("Expected exactly one distinct APK certificate SHA-256 digest; got " + str(len(digests)))
+          print(next(iter(digests)))
+          PY
+          )
+          [[ "$actual" == "$pinned" ]] || { echo "::error::APK certificate $actual differs from expected $pinned"; exit 1; }
+          aab=$(find app/build/outputs/bundle/release -maxdepth 1 -name '*.aab' -type f -print -quit)
+          test -s "$aab"
+          jarsigner -J-Duser.language=en -verify "$aab" > "$RUNNER_TEMP/calendar-aab-verify.txt"
+          grep -Fq 'jar verified.' "$RUNNER_TEMP/calendar-aab-verify.txt"
+          bundle_cert=$(keytool -printcert -rfc -jarfile "$aab" | openssl x509 -outform DER | sha256sum | awk '{print $1}')
+          [[ "$bundle_cert" == "$pinned" ]] || { echo 'AAB certificate mismatch'; exit 1; }
+          mkdir -p signed-release
+          cp "$apk" signed-release/calendar.apk
+          cp "$aab" signed-release/calendar.aab
+          printf '%s\n' "$actual" > signed-release/certificate-sha256.txt
+          (cd signed-release && sha256sum calendar.apk calendar.aab > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-signed-release
+          path: signed-release/
+          if-no-files-found: error
+      - name: Publish verified signed release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(sed -n "s/^[[:space:]]*versionName '\([^']*\)'[[:space:]]*$/\1/p" app/build.gradle)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9.]+)?$ ]]
+          tag="v$version"
+          # Preserve the already-published debug Beta 8; publish a separately named signed migration build.
+          if [[ "$version" == "4.1.0-beta.8" ]]; then tag="$tag-signed"; fi
           if gh release view "$tag" >/dev/null 2>&1; then
-            echo 'Release already exists; not replacing its assets.'
+            echo 'Signed release already exists; not replacing assets.'
             exit 0
           fi
-          apk=$(find release-apk -type f -name '*.apk' -print -quit)
-          test -n "$apk"
-          cp "$apk" Tserkovnyi-Kalendar-4.1.0-beta.7.apk
-          gh release create "$tag" Tserkovnyi-Kalendar-4.1.0-beta.7.apk --target "$GITHUB_SHA" --prerelease --title 'Церковний календар · 4.1.0 Бета 7' --notes 'Оновлені векторні піктограми, адаптивні більші шрифти віджетів, компактний напівпрозорий фон, локальні ефекти натискання. Тестовий APK із debug-підписом; не є збіркою Google Play.'
+          cp signed-release/calendar.apk "Tserkovnyi-Kalendar-$version-signed.apk"
+          cp signed-release/calendar.aab "Tserkovnyi-Kalendar-$version-signed.aab"
+          sha256sum "Tserkovnyi-Kalendar-$version-signed.apk" "Tserkovnyi-Kalendar-$version-signed.aab" > SHA256SUMS.txt
+          release_flags=()
+          if [[ "$version" == *-* ]]; then release_flags+=(--prerelease); else release_flags+=(--latest); fi
+          gh release create "$tag" "Tserkovnyi-Kalendar-$version-signed.apk" "Tserkovnyi-Kalendar-$version-signed.aab" signed-release/certificate-sha256.txt SHA256SUMS.txt --target "$GITHUB_SHA" "${release_flags[@]}" --title "Церковний календар · $version (постійний підпис)" --notes 'APK підписано постійним ключем. Перехід зі старої debug-версії може вимагати одноразового перевстановлення. Наступні APK з тим самим ключем, ідентифікатором пакета та зростаючим versionCode підтримують оновлення.'

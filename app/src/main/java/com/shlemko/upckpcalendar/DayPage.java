@@ -1,11 +1,8 @@
 package com.shlemko.upckpcalendar;
 
-import android.graphics.Color;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.*;
-import org.json.JSONArray;
-import org.json.JSONObject;
 import static com.shlemko.upckpcalendar.CalendarUi.*;
 
 final class DayPage {
@@ -50,6 +47,7 @@ final class DayPage {
             }
         }
         LinearLayout actions=ui.row(); actions.setGravity(Gravity.END);
+        actions.addView(ui.icon(R.drawable.ic_date_jump,ui.accent,ChurchDate.language.getLanguage().equals("en")?"Go to date":"Перейти до дати",()->a.picker(date.jdn)),ui.box(48,48));
         actions.addView(ui.icon(R.drawable.ic_calculator,ui.accent,a.getString(R.string.feast_calculator),()->FeastCalculator.show(a,date.civil[0])),ui.box(48,48));
         actions.addView(ui.icon(R.drawable.ic_share,ui.accent,a.getString(R.string.share_day),a::share),ui.box(48,48));
         page.addView(actions);
@@ -87,6 +85,7 @@ final class DayPage {
         if (!primaryOld && !java.util.Arrays.equals(date.old,date.civil)) civil.setText(date.weekday()+" · "+ChurchDate.full(date.old));
         if (java.util.Arrays.equals(date.old,date.civil)) civil.setText(date.weekday());
         TextView headline=ui.serif(ChurchDate.format(primaryOld?date.old:date.civil),32,dateInk);
+        headline.setOnClickListener(v->a.picker(date.jdn));headline.setFocusable(true);
         content.addView(headline);
         TextView caption=ui.text(primaryOld?CalendarPreferences.label(a)+" · "+date.old[0]:a.getString(R.string.civil_year,date.civil[0]),14,smallInk);
         ui.above(content,caption,3);
@@ -112,11 +111,7 @@ final class DayPage {
         LinearLayout.LayoutParams artSize=ui.box(imageWidth,height); artSize.gravity=Gravity.CENTER_HORIZONTAL;
         artSize.topMargin=ui.dp(5); artSize.bottomMargin=ui.dp(3);
         page.addView(frame,artSize);
-        ImageView expand=ui.image(R.drawable.ic_expand,Color.WHITE);
-        expand.setBackground(ui.shape(0xa3271c19,18,0)); ui.pad(expand,6,6,6,6);
-        FrameLayout.LayoutParams at=new FrameLayout.LayoutParams(ui.dp(32),ui.dp(32),Gravity.BOTTOM|Gravity.END);
-        at.rightMargin=at.bottomMargin=ui.dp(8);frame.addView(expand,at);
-        frame.setForeground(ui.pressed(0,12,0)); frame.setFocusable(true);
+        frame.setFocusable(true);
         frame.setContentDescription(a.getString(R.string.open_icon,Artwork.title(work)));
         frame.setOnClickListener(v -> IconViewer.open(a,work));
         Artwork.load(image,work,false);
@@ -124,13 +119,13 @@ final class DayPage {
     private void band(LinearLayout page,String label) {
         LinearLayout row=ui.row(); row.setGravity(Gravity.CENTER);
         if (a.prefs.getBoolean("decor",true)) ornament(row);
-        TextView text=ui.small(label,ui.accent); ui.pad(text,10,0,10,0); row.addView(text);
+        TextView text=ui.small(label,ui.accent); text.setGravity(Gravity.CENTER); ui.pad(text,8,0,8,0); row.addView(text,new LinearLayout.LayoutParams(WRAP,WRAP,1f));
         if (a.prefs.getBoolean("decor",true)) ornament(row);
         ui.above(page,row,12);
     }
     private void ornament(LinearLayout row) {
         View rule=new View(a); rule.setBackgroundColor(GOLD);
-        row.addView(rule,new LinearLayout.LayoutParams(ui.dp(32),Math.max(1,ui.dp(.7f))));
+        row.addView(rule,new LinearLayout.LayoutParams(ui.dp(24),Math.max(1,ui.dp(.7f))));
     }
     private void feast(LinearLayout page,String name) {
         TextView title=ui.serif(DayAppearance.title(name),a.fontSize()+6,ui.ink);

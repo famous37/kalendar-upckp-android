@@ -133,18 +133,5 @@ final class MonthPage {
         }
     }
     private String[] monthNames() { return ChurchDate.language.getLanguage().equals("en") ? java.util.Arrays.copyOf(new java.text.DateFormatSymbols(java.util.Locale.ENGLISH).getMonths(),12) : ChurchDate.MONTH_NAMES; }
-    private void picker() {
-        LinearLayout row=ui.row();row.setGravity(Gravity.CENTER);
-        NumberPicker months=new NumberPicker(a),years=new NumberPicker(a);
-        months.setMinValue(1);months.setMaxValue(12);months.setDisplayedValues(monthNames());months.setValue(month);
-        years.setMinValue(Math.min(1583,year));years.setMaxValue(Math.max(9999,year));years.setValue(year);years.setWrapSelectorWheel(false);
-        months.setContentDescription(a.getString(R.string.select_month));years.setContentDescription(a.getString(R.string.select_year));
-        row.addView(months);row.addView(years);
-        new AlertDialog.Builder(a).setTitle(R.string.month_year).setView(row)
-            .setPositiveButton(R.string.choose,(dialog,which)->{
-                row.clearFocus();
-                int y=years.getValue(),m=months.getValue();
-                a.previewMonthDay(CalendarMath.gregorianToJdn(y,m,Math.min(new ChurchDate(a.monthAnchor).civil[2],MonthGrid.daysInMonth(y,m))));
-            }).setNegativeButton(R.string.cancel,null).show();
-    }
+    private void picker() { DateNavigation.show(a,a.monthAnchor,true); }
 }

@@ -7,7 +7,10 @@ final class ReleaseVersion implements Comparable<ReleaseVersion> {
     private ReleaseVersion(int a,int b,int c,int s,int n){major=a;minor=b;patch=c;stage=s;number=n;}
     static ReleaseVersion parse(String value) {
         if(value==null)return null;
-        Matcher m=P.matcher(value.trim());
+        String normalized=value.trim();
+        // The migration release preserves the original beta version but uses a permanent key.
+        if(normalized.endsWith("-signed"))normalized=normalized.substring(0,normalized.length()-7);
+        Matcher m=P.matcher(normalized);
         if(!m.matches())return null;
         try{
             String s=m.group(4);

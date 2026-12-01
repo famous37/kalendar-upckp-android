@@ -81,8 +81,9 @@ final class CalendarUi {
         v.setText(value);
         v.setTextSize(size);
         v.setTextColor(color);
-        v.setIncludeFontPadding(false);
-        v.setLineSpacing(dp(1), 1.02f);
+        v.setIncludeFontPadding(true);
+        if (Build.VERSION.SDK_INT >= 28) v.setFallbackLineSpacing(true);
+        v.setLineSpacing(dp(1), 1.04f);
         return v;
     }
     TextView serif(String value, float size, int color) {

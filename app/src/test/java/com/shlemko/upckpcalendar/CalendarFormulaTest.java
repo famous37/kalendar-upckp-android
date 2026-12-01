@@ -35,6 +35,15 @@ public final class CalendarFormulaTest {
                 }
             }
         }
+        eq(CalendarMath.julianToGregorian(1582,10,4),1582,10,14);
+        eq(CalendarMath.julianToGregorian(1900,2,29),1900,3,13);
+        eq(CalendarMath.fromJulianDayGregorian(CalendarMath.revisedToJdn(2800,3,1)),2800,2,29);
+        check(MonthGrid.daysInMonth(1500,2)==28,"Proleptic Gregorian century");
+        check(MonthGrid.firstMondayOffset(1582,10)==Math.floorMod(CalendarMath.gregorianToJdn(1582,10,1),7),"Proleptic month alignment");
+        for(CalendarStyle style:CalendarStyle.values())for(int year:new int[]{1,325,1000,1582,1700,1800,1900,2000,2100,2800,9000,9998}){
+            int[] days={31,style.leap(year)?29:28,31,30,31,30,31,31,30,31,30,31};
+            for(int month=1;month<=12;month++)for(int day=1;day<=days[month-1];day++)eq(style.date(style.jdn(year,month,day)),year,month,day);
+        }
         System.out.println("All Julian/Pascha/fast informational tests passed.");
     }
 }

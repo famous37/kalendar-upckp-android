@@ -50,9 +50,10 @@ final class FeastCalculator {
         CalendarUi ui=a.ui;
         LinearLayout body=ui.column(); ui.pad(body,16,4,16,8);
         LinearLayout controls=ui.row(); controls.setGravity(Gravity.CENTER_VERTICAL);
-        NumberPicker year=new NumberPicker(a); year.setMinValue(1583);year.setMaxValue(9999);
-        year.setValue(Math.max(1583,Math.min(9999,initialYear)));year.setWrapSelectorWheel(false);
-        year.setContentDescription(a.getString(R.string.select_year)); controls.addView(year,ui.box(95,108));
+        EditText year=new EditText(a);year.setSingleLine(true);year.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        year.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(4)});
+        year.setText(String.valueOf(Math.max(1,Math.min(9999,initialYear))));year.setSelectAllOnFocus(true);
+        year.setContentDescription(a.getString(R.string.select_year)); controls.addView(year,ui.box(100,56));
         Spinner styles=new Spinner(a);
         ArrayAdapter<String> adapter=new ArrayAdapter<>(a,android.R.layout.simple_spinner_item,a.getResources().getStringArray(R.array.calendar_styles));
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);styles.setAdapter(adapter);styles.setSelection(CalendarPreferences.style(a).ordinal());styles.setContentDescription(a.getString(R.string.calendar_style));
@@ -64,7 +65,10 @@ final class FeastCalculator {
         Runnable update=()->{
             results.removeAllViews();
             CalendarStyle style=CalendarStyle.of(styles.getSelectedItemPosition());
-            for(Event event:events(style,year.getValue())){
+            int selectedYear;
+            try {selectedYear=Integer.parseInt(year.getText().toString());} catch(NumberFormatException ex){return;}
+            if(selectedYear<1||selectedYear>9999)return;
+            for(Event event:events(style,selectedYear)){
                 TextView title=ui.serif(en?event.en:event.uk,18,ui.ink);
                 ui.above(results,title,8);
                 int[] civil=CalendarMath.fromJulianDayGregorian(event.jdn),church=style.date(event.jdn);
@@ -73,7 +77,7 @@ final class FeastCalculator {
                 ui.above(results,ui.text(date,14,ui.accent),2);ui.rule(results);
             }
         };
-        year.setOnValueChangedListener((picker,oldValue,newValue)->update.run());
+        year.addTextChangedListener(new android.text.TextWatcher(){public void beforeTextChanged(CharSequence s,int start,int count,int after){}public void onTextChanged(CharSequence s,int start,int before,int count){update.run();}public void afterTextChanged(android.text.Editable s){}});
         styles.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener(){
             public void onItemSelected(AdapterView<?> parent,android.view.View view,int pos,long id){update.run();}
             public void onNothingSelected(AdapterView<?> parent){}

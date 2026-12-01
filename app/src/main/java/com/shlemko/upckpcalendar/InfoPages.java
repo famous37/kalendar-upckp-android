@@ -32,19 +32,19 @@ final class InfoPages {
             .setTitle(R.string.calendar_style).setSingleChoiceItems(styles,style,(dialog,which)->{
                 a.prefs.edit().putInt("calendar_style",which).apply();dialog.dismiss();CalendarWidget.refreshAll(a);a.recreate();
             }).setNegativeButton(R.string.cancel,null).show()));
-        toggle(page,R.string.church_first,R.string.church_first_hint,"church_first",true);
+        toggle(page,R.string.church_first,0,"church_first",true);
         page.addView(ui.link(R.drawable.ic_calculator,a.getString(R.string.feast_calculator),"",()->FeastCalculator.show(a,a.date.civil[0])));
         group(page,R.string.readability);
         page.addView(ui.link(R.drawable.ic_text_size,a.getString(R.string.font_size),sizes[size],()->new AlertDialog.Builder(a)
             .setTitle(R.string.font_size).setSingleChoiceItems(sizes,size,(dialog,which)->{
                 a.prefs.edit().putInt("fontSize",SP[which]).apply();dialog.dismiss();a.refreshSettings();
             }).setNegativeButton(R.string.cancel,null).show()));
-        group(page,R.string.colors);toggle(page,R.string.seasonal,R.string.seasonal_hint,"seasonal",false);
-        group(page,R.string.artwork);toggle(page,R.string.feast_icons,R.string.feast_icons_hint,"show_icons",true);
+        group(page,R.string.colors);toggle(page,R.string.seasonal,0,"seasonal",false);
+        group(page,R.string.artwork);toggle(page,R.string.feast_icons,0,"show_icons",true);
         toggle(page,R.string.ornaments,0,"decor",true);
         group(page,R.string.notifications);
         boolean reminder=a.prefs.getBoolean("daily_reminder",false)&&DailyReminder.allowed(a);
-        switchRow(page,R.string.daily_reminder,R.string.reminder_hint,reminder,()->a.setReminder(!reminder));
+        switchRow(page,R.string.daily_reminder,0,reminder,()->a.setReminder(!reminder));
         if(reminder) {
             int minutes=a.prefs.getInt("reminder_minutes",480);
             page.addView(ui.link(R.drawable.ic_bell,a.getString(R.string.reminder_time),String.format(MainActivity.UK,"%02d:%02d",minutes/60,minutes%60),()->
@@ -100,6 +100,8 @@ final class InfoPages {
         TextView dedication=ui.serif(a.getString(R.string.dedication),a.fontSize(),ui.ink);
         dedication.setTextIsSelectable(true);ui.pad(dedication,0,16,0,12);page.addView(dedication);
         TextView author=ui.text(a.getString(R.string.developer_credit),16,ui.muted);page.addView(author);
+        page.addView(ui.link(0,a.getString(R.string.licenses),"",this::credits));
+        page.addView(ui.link(0,ChurchDate.language.getLanguage().equals("en")?"Privacy Policy":"Політика конфіденційності","",()->open("https://famous37.github.io/kalendar-upckp-android/privacy-calendar.html")));
         return ui.scroll(page);
     }
     private void credits() {

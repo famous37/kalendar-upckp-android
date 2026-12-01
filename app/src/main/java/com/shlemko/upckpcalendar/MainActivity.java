@@ -172,7 +172,7 @@ public final class MainActivity extends Activity {
         else {
             ImageView mark = ui.image(R.drawable.ic_cross_book, ui.accent);
             ui.pad(mark, 0, 0, 0, 0);
-            bar.addView(mark, ui.box(26,26));
+            bar.addView(mark, ui.box(28,28));
             if (prefs.getBoolean("decor",true)) {
                 View divider = new View(this); divider.setBackgroundColor(ui.border);
                 LinearLayout.LayoutParams lp=ui.box(1,25);lp.leftMargin=ui.dp(10);bar.addView(divider,lp);
@@ -185,8 +185,10 @@ public final class MainActivity extends Activity {
         name.setEllipsize(android.text.TextUtils.TruncateAt.END);
         bar.addView(name, ui.flex());
         TextView languageButton=ui.button(ChurchDate.language.getLanguage().equals("en")?"UA":"EN",this::toggleLanguage);
-        languageButton.setTextSize(12);
-        languageButton.setBackground(ui.pressed(0,12,0));
+        languageButton.setTextSize(17);
+        languageButton.setTypeface(CalendarUi.MEDIUM);
+        languageButton.setLetterSpacing(0.01f);
+        languageButton.setBackground(ui.pressed(0,24,0));
         ui.pad(languageButton,0,0,0,0);
         languageButton.setGravity(android.view.Gravity.CENTER);
         languageButton.setContentDescription(getString(R.string.switch_language));
@@ -301,24 +303,28 @@ public final class MainActivity extends Activity {
             android.provider.Settings.Global.getFloat(getContentResolver(),android.provider.Settings.Global.ANIMATOR_DURATION_SCALE,1)>0;
     }
     private void enter(int direction) {
-        if (!animations()) return;
-        pageView.setTranslationX(ui.dp(direction==0?0:12*direction));
-        pageView.setAlpha(.97f);
-        pageView.animate().translationX(0).alpha(1).setDuration(140).setInterpolator(new android.view.animation.DecelerateInterpolator()).start();
+        if(pageView!=null){pageView.animate().cancel();pageView.setTranslationX(0);pageView.setAlpha(1f);}
     }
     void turnDay(int direction) {
-        selectDay(date.jdn+direction); enter(direction);
+        if (!DateNavigation.supported(date.jdn+direction)) return;
+        selectDay(date.jdn+direction);
         stage.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
     }
     void previewMonthDay(int jdn) {
+        if (!DateNavigation.supported(jdn)) return;
         remember(); monthAnchor=jdn; render();
     }
     void turnMonth(int step) {
         int[] d=CalendarMath.fromJulianDayGregorian(monthAnchor);
         int nextYear=d[0]+Math.floorDiv(d[1]-1+step,12);
         int nextMonth=Math.floorMod(d[1]-1+step,12)+1;
-        monthAnchor=CalendarMath.gregorianToJdn(nextYear,nextMonth,Math.min(d[2],MonthGrid.daysInMonth(nextYear,nextMonth)));
-        monthScroll=0;render();enter(step);stage.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
+        if(nextYear<1||nextYear>9999) return;
+        int candidate=CalendarMath.gregorianToJdn(nextYear,nextMonth,Math.min(d[2],MonthGrid.daysInMonth(nextYear,nextMonth)));
+        int first=CalendarMath.gregorianToJdn(nextYear,nextMonth,1);
+        int last=first+MonthGrid.daysInMonth(nextYear,nextMonth)-1;
+        if(last<DateNavigation.MIN||first>DateNavigation.MAX)return;
+        monthAnchor=Math.max(DateNavigation.MIN,Math.min(DateNavigation.MAX,candidate));
+        monthScroll=0;render();stage.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
     }
     private boolean inNarrowGrid(float screenY) {
         View grid=stage.findViewById(R.id.narrow_month);
@@ -368,6 +374,7 @@ public final class MainActivity extends Activity {
         render(); enter(0);
     }
     void selectDay(int jdn) {
+        if(!DateNavigation.supported(jdn)) return;
         if (screen != Screen.DAY) {
             detailOrigin = screen;
             navigateToDay(jdn);
@@ -382,13 +389,7 @@ public final class MainActivity extends Activity {
         dayScroll = 0;
         navigate(Screen.DAY);
     }
-    void picker(int initial) {
-        int[] c = CalendarMath.fromJulianDayGregorian(initial);
-        DatePickerDialog picker = new DatePickerDialog(this, (v, y, m, d) ->
-                selectDay(CalendarMath.gregorianToJdn(y, m + 1, d)), c[0], c[1]-1, c[2]);
-        picker.setTitle(getString(R.string.civil_date));
-        picker.show();
-    }
+    void picker(int initial) { DateNavigation.show(this,initial,false); }
     void about() { navigate(Screen.ABOUT); }
     private void back() {
         switch (screen) {

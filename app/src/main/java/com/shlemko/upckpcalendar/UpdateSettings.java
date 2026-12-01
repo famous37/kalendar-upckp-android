@@ -8,6 +8,12 @@ import java.text.DateFormat;
 import java.util.Date;
 final class UpdateSettings {
     static void show(MainActivity a){
+        if(BuildConfig.PLAY_DISTRIBUTION){
+            String url="https://play.google.com/store/apps/details?id="+a.getPackageName();
+            try { a.startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(url))); }
+            catch(android.content.ActivityNotFoundException ignored){ Toast.makeText(a,url,Toast.LENGTH_LONG).show(); }
+            return;
+        }
         CalendarUi ui=a.ui;
         LinearLayout body=ui.column();ui.pad(body,18,8,18,12);
         Switch automatic=new Switch(a);automatic.setText(R.string.auto_updates);

@@ -10,7 +10,7 @@ import android.widget.*;
 import static com.shlemko.upckpcalendar.CalendarUi.*;
 
 final class IconViewer {
-    static void open(MainActivity a, Artwork.Work work) {
+    static Dialog open(MainActivity a, Artwork.Work work) {
         CalendarUi ui = a.ui;
         Dialog dialog = new Dialog(a,android.R.style.Theme_Material_NoActionBar);
         LinearLayout root = ui.column();
@@ -20,7 +20,7 @@ final class IconViewer {
         top.addView(ui.serif(Artwork.title(work),18,PAPER),ui.flex());
         top.addView(ui.icon(R.drawable.ic_close,PAPER,a.getString(R.string.close),dialog::dismiss),ui.box(48,48));
         root.addView(top);
-        ZoomArt art = new ZoomArt(a);
+        ZoomArt art = new ZoomArt(a, dialog::dismiss);
         art.setContentDescription(Artwork.title(work));
         root.addView(art,new LinearLayout.LayoutParams(MATCH,0,1));
         LinearLayout bottom = ui.row();
@@ -39,14 +39,20 @@ final class IconViewer {
         SystemBars.configure(window,true);
         root.requestApplyInsets();
         Artwork.load(art,work,true);
+        return dialog;
     }
     private static final class ZoomArt extends ImageView {
         private final Matrix transform = new Matrix();
         private final ScaleGestureDetector pinch;
         private final GestureDetector drag;
         private float factor=1f, dx, dy;
-        ZoomArt(Context context) {
+        private boolean multiTouch;
+        private final Runnable close;
+        ZoomArt(Context context, Runnable close) {
             super(context);
+            this.close=close;
+            setClickable(true);
+            setFocusable(true);
             setScaleType(ScaleType.MATRIX);
             pinch = new ScaleGestureDetector(context,new ScaleGestureDetector.SimpleOnScaleGestureListener() {
                 @Override public boolean onScale(ScaleGestureDetector d) {
@@ -55,8 +61,9 @@ final class IconViewer {
             });
             drag = new GestureDetector(context,new GestureDetector.SimpleOnGestureListener() {
                 @Override public boolean onDown(MotionEvent e) {return true;}
-                @Override public boolean onDoubleTap(MotionEvent e) {
-                    scaleAt(factor>1f ? 1f/factor : 2.5f,e.getX(),e.getY()); return true;
+                @Override public boolean onSingleTapUp(MotionEvent e) {
+                    if (!multiTouch && !pinch.isInProgress()) return performClick();
+                    return true;
                 }
                 @Override public boolean onScroll(MotionEvent e,MotionEvent end,float x,float y) {
                     if (!pinch.isInProgress()) {dx-=x; dy-=y; place();}
@@ -75,6 +82,7 @@ final class IconViewer {
             Drawable image=getDrawable();
             if (image==null || getWidth()==0 || getHeight()==0 || transform==null) return;
             float w=image.getIntrinsicWidth(), h=image.getIntrinsicHeight();
+            if (w<=0 || h<=0) return;
             float scale=Math.min(getWidth()/w,getHeight()/h)*factor;
             float maxX=Math.max(0,(w*scale-getWidth())/2f), maxY=Math.max(0,(h*scale-getHeight())/2f);
             dx=Math.max(-maxX,Math.min(maxX,dx)); dy=Math.max(-maxY,Math.min(maxY,dy));
@@ -85,10 +93,11 @@ final class IconViewer {
         @Override public void setImageDrawable(Drawable d) {super.setImageDrawable(d); place();}
         @Override protected void onSizeChanged(int w,int h,int ow,int oh) {super.onSizeChanged(w,h,ow,oh);place();}
         @Override public boolean onTouchEvent(MotionEvent e) {
+            if(e.getActionMasked()==MotionEvent.ACTION_DOWN) multiTouch=false;
+            if(e.getPointerCount()>1) multiTouch=true;
             pinch.onTouchEvent(e); drag.onTouchEvent(e);
-            if(e.getActionMasked()==MotionEvent.ACTION_UP)performClick();
             return true;
         }
-        @Override public boolean performClick() {super.performClick();return true;}
+        @Override public boolean performClick() {super.performClick();close.run();return true;}
     }
 }
