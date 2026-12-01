@@ -15,3 +15,9 @@ assert.equal(convertDate(1900,2,29,'julian'),gJdn(1900,3,13));
 assert.deepEqual(styleDate(convertDate(1582,10,4,'julian'),'gregorian'),[1582,10,14]);
 assert.deepEqual(styleDate(convertDate(2800,3,1,'revised'),'gregorian'),[2800,2,29]);
 for(const y of [1,325,1000,1582,1700,1800,1900,2000,2100,2800,9000,9998])for(const s of ['julian','revised','gregorian'])for(let m=1;m<=12;m++)for(let d=1;d<=mdays(y,s)[m-1];d++){const j=convertDate(y,m,d,s);if(j!==null)assert.deepEqual(styleDate(j,s),[y,m,d])}
+
+// Verify first and last day of every month across all supported years.
+let boundaryChecks=0;
+for(const s of ['julian','revised','gregorian'])for(let y=1;y<=9999;y++)for(let m=1;m<=12;m++)for(const d of [1,mdays(y,s)[m-1]]){const j=convertDate(y,m,d,s);if(j===null)continue;assert.deepEqual(styleDate(j,s),[y,m,d]);boundaryChecks++}
+assert.equal(boundaryChecks,719921);
+console.log('Verified '+boundaryChecks+' calendar boundary round-trips');
