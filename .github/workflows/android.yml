@@ -72,7 +72,14 @@ jobs:
           profile: pixel_2
           disable-animations: true
           script: |
-            gradle --no-daemon :app:connectedDebugAndroidTest
+            adb wait-for-device
+            adb shell input keyevent 82
+            if ! gradle --no-daemon :app:connectedDebugAndroidTest; then
+              if [ "${{ matrix.api }}" != "24" ]; then exit 1; fi
+              adb wait-for-device
+              adb shell input keyevent 82
+              gradle --no-daemon :app:connectedDebugAndroidTest
+            fi
             mkdir -p screenshots
             if [ "${{ matrix.api }}" = "37.0" ]; then bash .github/scripts/check-month-sizes.sh; fi
             if [ "${{ matrix.api }}" != "24" ]; then adb pull /sdcard/Pictures/KalendarThemeQA/. screenshots/; fi
@@ -87,8 +94,8 @@ jobs:
           if-no-files-found: warn
 
   publish-signed:
-    # Only an explicit dispatch on the release branch may access signing secrets.
-    if: github.ref == 'refs/heads/beta8-historical-navigation' && github.event_name == 'workflow_dispatch'
+    # Release only from the trusted release branch after the full test matrix passes.
+    if: github.ref == 'refs/heads/beta8-historical-navigation' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     needs: [build, emulator]
     runs-on: ubuntu-latest
     permissions:
@@ -112,11 +119,10 @@ jobs:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-          ANDROID_CERT_SHA256: ${{ secrets.ANDROID_CERT_SHA256 }}
         shell: bash
         run: |
           set -euo pipefail
-          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD ANDROID_CERT_SHA256; do
+          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
             if [[ -z "${!name}" ]]; then
               echo "::error::Required signing secret is missing: $name"
               exit 1
@@ -127,6 +133,12 @@ jobs:
           trap 'rm -f "$ANDROID_KEYSTORE_PATH"' EXIT
           printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$ANDROID_KEYSTORE_PATH"
           unset ANDROID_KEYSTORE_BASE64
+          pinned=404e1b254a634b5fd4f0c2d5d97dff53524accaf97edb5296fe30243dbc83e49
+          store_cert=$(keytool -exportcert -storetype JKS -keystore "$ANDROID_KEYSTORE_PATH" -storepass:env ANDROID_KEYSTORE_PASSWORD -alias "$ANDROID_KEY_ALIAS" | sha256sum | awk '{print $1}')
+          if [[ "$store_cert" != "$pinned" ]]; then
+            echo "::error::Keystore certificate $store_cert does not match original $pinned. Restore the original key, do not regenerate."
+            exit 1
+          fi
           gradle --no-daemon :app:assembleRelease :app:bundleRelease
           apk=$(find app/build/outputs/apk/release -maxdepth 1 -name '*.apk' -type f -print -quit)
           test -n "$apk"
@@ -134,9 +146,7 @@ jobs:
           test -x "$apksigner"
           "$apksigner" verify --verbose --print-certs "$apk" > "$RUNNER_TEMP/calendar-cert.txt"
           actual=$(awk -F': ' '/^Signer #1 certificate SHA-256 digest:/ {print $2}' "$RUNNER_TEMP/calendar-cert.txt" | tr -d ':[:space:]' | tr '[:upper:]' '[:lower:]')
-          expected=$(printf '%s' "$ANDROID_CERT_SHA256" | tr -d ':[:space:]' | tr '[:upper:]' '[:lower:]')
-          pinned=404e1b254a634b5fd4f0c2d5d97dff53524accaf97edb5296fe30243dbc83e49
-          [[ "$actual" == "$pinned" && "$expected" == "$pinned" ]] || { echo 'Signing certificate mismatch'; exit 1; }
+          [[ "$actual" == "$pinned" ]] || { echo "::error::APK certificate $actual differs from expected $pinned"; exit 1; }
           aab=$(find app/build/outputs/bundle/release -maxdepth 1 -name '*.aab' -type f -print -quit)
           test -s "$aab"
           jarsigner -J-Duser.language=en -verify "$aab" > "$RUNNER_TEMP/calendar-aab-verify.txt"

@@ -317,7 +317,11 @@ public final class MainActivity extends Activity {
         int nextYear=d[0]+Math.floorDiv(d[1]-1+step,12);
         int nextMonth=Math.floorMod(d[1]-1+step,12)+1;
         if(nextYear<1||nextYear>9999) return;
-        monthAnchor=CalendarMath.gregorianToJdn(nextYear,nextMonth,Math.min(d[2],MonthGrid.daysInMonth(nextYear,nextMonth)));
+        int candidate=CalendarMath.gregorianToJdn(nextYear,nextMonth,Math.min(d[2],MonthGrid.daysInMonth(nextYear,nextMonth)));
+        int first=CalendarMath.gregorianToJdn(nextYear,nextMonth,1);
+        int last=first+MonthGrid.daysInMonth(nextYear,nextMonth)-1;
+        if(last<DateNavigation.MIN||first>DateNavigation.MAX)return;
+        monthAnchor=Math.max(DateNavigation.MIN,Math.min(DateNavigation.MAX,candidate));
         monthScroll=0;render();stage.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
     }
     private boolean inNarrowGrid(float screenY) {

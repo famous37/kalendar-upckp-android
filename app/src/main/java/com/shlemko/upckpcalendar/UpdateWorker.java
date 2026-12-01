@@ -75,7 +75,7 @@ public final class UpdateWorker extends Worker {
                 ReleaseVersion v=ReleaseVersion.parse(t);
                 if(v==null||v.compareTo(best)<=0)continue;
                 JSONArray assets=r.optJSONArray("assets");boolean apk=false;
-                if(assets!=null)for(int k=0;k<assets.length();k++){JSONObject asset=assets.optJSONObject(k);if(asset!=null&&asset.optString("name").toLowerCase(java.util.Locale.ROOT).endsWith(".apk"))apk=true;}
+                if(assets!=null)for(int k=0;k<assets.length();k++){JSONObject asset=assets.optJSONObject(k);if(asset!=null&&asset.optString("name").toLowerCase(java.util.Locale.ROOT).endsWith("-signed.apk"))apk=true;}
                 if(!apk)continue;
                 String candidate=r.optString("html_url");
                 if(!candidate.startsWith(PAGE+"/tag/"))continue;
