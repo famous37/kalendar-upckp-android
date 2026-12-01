@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - 'docs/**'
+      - 'tools/test-calendar-browser.mjs'
+      - 'tools/import-historical-art.py'
+      - 'tools/historical-art.json'
       - '.github/workflows/deploy-calendar-pages.yml'
   workflow_dispatch:
 
