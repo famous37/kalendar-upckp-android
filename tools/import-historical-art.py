@@ -43,7 +43,12 @@ if sw.exists():
     text = sw.read_text(encoding="utf-8")
     match = re.search(r"const PRECACHE = (\[.*?\]);",text,re.S)
     if match:
-        paths = json.loads(match.group(1))
+        # JavaScript string arrays can use either single or double quotes.
+        # Parse literals only (never execute JavaScript), then validate the schema.
+        from ast import literal_eval
+        paths = literal_eval(match.group(1))
+        if not isinstance(paths, list) or not all(isinstance(p, str) for p in paths):
+            raise SystemExit("Invalid service worker PRECACHE list")
         for item in items:
             path = "./data/art/" + item["id"] + ".webp"
             if path not in paths: paths.append(path)
