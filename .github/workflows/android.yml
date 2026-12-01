@@ -74,12 +74,7 @@ jobs:
           script: |
             adb wait-for-device
             adb shell input keyevent 82
-            if ! gradle --no-daemon :app:connectedDebugAndroidTest; then
-              if [ "${{ matrix.api }}" != "24" ]; then exit 1; fi
-              adb wait-for-device
-              adb shell input keyevent 82
-              gradle --no-daemon :app:connectedDebugAndroidTest
-            fi
+            if ! gradle --no-daemon :app:connectedDebugAndroidTest; then if [ "${{ matrix.api }}" != "24" ]; then exit 1; fi; adb wait-for-device && adb shell input keyevent 82 && gradle --no-daemon :app:connectedDebugAndroidTest; fi
             mkdir -p screenshots
             if [ "${{ matrix.api }}" = "37.0" ]; then bash .github/scripts/check-month-sizes.sh; fi
             if [ "${{ matrix.api }}" != "24" ]; then adb pull /sdcard/Pictures/KalendarThemeQA/. screenshots/; fi
