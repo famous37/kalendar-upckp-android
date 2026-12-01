@@ -62,9 +62,17 @@ public final class CalendarData {
         String key=String.format(java.util.Locale.ROOT,"%02d-%02d",date.old[1],date.old[2]);
         if(!ChurchDate.language.getLanguage().equals("en")) {
             Day day=getOld(date.old[1],date.old[2]);
+            if (key.equals("02-28") && date.calendarStyle.leap(date.old[0])) {
+                ArrayList<String> names=new ArrayList<>(day.saints);
+                names.removeAll(getOld(2,29).saints);
+                day=new Day(day.feast,names,day.note);
+            }
             if(!day.feast.isEmpty()) return day;
             String title="";
             switch(key) {
+                case "01-05": title="Навечір’я Богоявлення (Хрещенський святвечір)"; break;
+                case "09-01": title="Початок індикту — церковне новоліття"; break;
+                case "12-24": title="Навечір’я Різдва Христового (Різдвяний святвечір)"; break;
                 case "06-24": title="Різдво святого Іоана Предтечі"; break;
                 case "08-29": title="Усікновення глави Іоана Предтечі"; break;
                 case "10-01": title="Покрова Пресвятої Богородиці"; break;
@@ -79,6 +87,13 @@ public final class CalendarData {
             if(leap!=null) for(int i=0;i<leap.length();i++) names.add(leap.optString(i));
         }
         String feast=englishFeasts.optString(key,FeastNames.english(getOld(date.old[1],date.old[2]).feast));
+        switch(key) {
+            case "01-05": feast="Eve of Theophany"; break;
+            case "09-01": feast="Beginning of the Indiction · Church New Year"; break;
+            case "12-24": feast="Eve of the Nativity of Christ (Christmas Eve)"; break;
+        }
+        if(key.equals("01-05") || key.equals("12-24")) names.removeIf(n -> n.toLowerCase(java.util.Locale.ROOT).startsWith("eve of "));
+        if(key.equals("09-01")) names.removeIf(n -> n.toLowerCase(java.util.Locale.ROOT).startsWith("beginning of the indiction"));
         return new Day(feast,names,"");
     }
     private static String clean(String text) {

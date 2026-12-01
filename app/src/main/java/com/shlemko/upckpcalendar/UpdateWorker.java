@@ -20,7 +20,7 @@ public final class UpdateWorker extends Worker {
     static final long DAY=86400000L;
     public UpdateWorker(Context context,WorkerParameters params){super(context,params);}
     static SharedPreferences state(Context c){return c.getSharedPreferences("release_update_state",Context.MODE_PRIVATE);}
-    static boolean enabled(Context c){return CalendarPreferences.prefs(c).getBoolean("auto_updates",true);}
+    static boolean enabled(Context c){return !BuildConfig.PLAY_DISTRIBUTION && CalendarPreferences.prefs(c).getBoolean("auto_updates",true);}
     static void schedule(Context c){
         WorkManager wm=WorkManager.getInstance(c.getApplicationContext());
         if(!enabled(c)){wm.cancelUniqueWork(DAILY);wm.cancelUniqueWork(FIRST);return;}
@@ -44,6 +44,7 @@ public final class UpdateWorker extends Worker {
         return found!=null&&current!=null&&found.compareTo(current)>0?v:"";
     }
     static synchronized String check(Context c,boolean automatic,boolean force)throws Exception{
+        if(BuildConfig.PLAY_DISTRIBUTION)return "";
         SharedPreferences prefs=state(c);
         long now=System.currentTimeMillis();
         if(automatic&&!enabled(c))return latest(c);
