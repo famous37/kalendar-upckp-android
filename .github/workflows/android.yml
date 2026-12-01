@@ -106,7 +106,7 @@ jobs:
         with: {distribution: temurin, java-version: '17'}
       - uses: gradle/actions/setup-gradle@v4
         with: {gradle-version: '8.11.1', cache-read-only: true}
-      - name: Build and verify permanently signed APK
+      - name: Build and verify permanently signed APK and AAB
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -135,11 +135,24 @@ jobs:
           "$apksigner" verify --verbose --print-certs "$apk" > "$RUNNER_TEMP/calendar-cert.txt"
           actual=$(awk -F': ' '/^Signer #1 certificate SHA-256 digest:/ {print $2}' "$RUNNER_TEMP/calendar-cert.txt" | tr -d ':[:space:]' | tr '[:upper:]' '[:lower:]')
           expected=$(printf '%s' "$ANDROID_CERT_SHA256" | tr -d ':[:space:]' | tr '[:upper:]' '[:lower:]')
-          [[ "$expected" =~ ^[0-9a-f]{64}$ && "$actual" == "$expected" ]] || { echo 'Signing certificate mismatch'; exit 1; }
+          pinned=404e1b254a634b5fd4f0c2d5d97dff53524accaf97edb5296fe30243dbc83e49
+          [[ "$actual" == "$pinned" && "$expected" == "$pinned" ]] || { echo 'Signing certificate mismatch'; exit 1; }
+          aab=$(find app/build/outputs/bundle/release -maxdepth 1 -name '*.aab' -type f -print -quit)
+          test -s "$aab"
+          jarsigner -J-Duser.language=en -verify "$aab" > "$RUNNER_TEMP/calendar-aab-verify.txt"
+          grep -Fq 'jar verified.' "$RUNNER_TEMP/calendar-aab-verify.txt"
+          bundle_cert=$(keytool -printcert -rfc -jarfile "$aab" | openssl x509 -outform DER | sha256sum | awk '{print $1}')
+          [[ "$bundle_cert" == "$pinned" ]] || { echo 'AAB certificate mismatch'; exit 1; }
           mkdir -p signed-release
           cp "$apk" signed-release/calendar.apk
-          cp app/build/outputs/bundle/release/*.aab signed-release/calendar.aab
+          cp "$aab" signed-release/calendar.aab
           printf '%s\n' "$actual" > signed-release/certificate-sha256.txt
+          (cd signed-release && sha256sum calendar.apk calendar.aab > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-signed-release
+          path: signed-release/
+          if-no-files-found: error
       - name: Publish verified signed release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -157,4 +170,5 @@ jobs:
           fi
           cp signed-release/calendar.apk "Tserkovnyi-Kalendar-$version-signed.apk"
           cp signed-release/calendar.aab "Tserkovnyi-Kalendar-$version-signed.aab"
-          gh release create "$tag" "Tserkovnyi-Kalendar-$version-signed.apk" "Tserkovnyi-Kalendar-$version-signed.aab" signed-release/certificate-sha256.txt --target "$GITHUB_SHA" --prerelease --title "Церковний календар · $version (постійний підпис)" --notes 'APK підписано постійним ключем. Перехід зі старої debug-версії може вимагати одноразового перевстановлення. Наступні APK з тим самим ключем, ідентифікатором пакета та зростаючим versionCode підтримують оновлення.'
+          sha256sum "Tserkovnyi-Kalendar-$version-signed.apk" "Tserkovnyi-Kalendar-$version-signed.aab" > SHA256SUMS.txt
+          gh release create "$tag" "Tserkovnyi-Kalendar-$version-signed.apk" "Tserkovnyi-Kalendar-$version-signed.aab" signed-release/certificate-sha256.txt SHA256SUMS.txt --target "$GITHUB_SHA" --prerelease --title "Церковний календар · $version (постійний підпис)" --notes 'APK підписано постійним ключем. Перехід зі старої debug-версії може вимагати одноразового перевстановлення. Наступні APK з тим самим ключем, ідентифікатором пакета та зростаючим versionCode підтримують оновлення.'
