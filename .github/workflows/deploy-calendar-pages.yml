@@ -6,9 +6,6 @@ on:
     paths:
       - 'docs/**'
       - '.github/workflows/deploy-calendar-pages.yml'
-  pull_request:
-    branches: [main]
-    paths: ['docs/**', 'tools/**', '.github/workflows/deploy-calendar-pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -22,6 +19,9 @@ concurrency:
 
 jobs:
   deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out website
@@ -76,17 +76,14 @@ jobs:
           node --check docs/sw.js
 
       - name: Configure GitHub Pages
-        if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
 
       - name: Upload static website
-        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4
         with:
           path: ./docs
 
       - name: Deploy website
-        if: github.event_name != 'pull_request'
         id: deployment
         uses: actions/deploy-pages@v4
 
