@@ -1,0 +1,48 @@
+[
+  {
+    "id": "john_theologian",
+    "title": "Апостол і євангелист Іоан Богослов",
+    "title_en": "St John the Theologian",
+    "file": "Holy Apostle and Evangelist John the Theologian. Mosaic icon. Byzantium, 1300. Great Lavra of Saint Athanasios on Mount Athos.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Holy_Apostle_and_Evangelist_John_the_Theologian._Mosaic_icon._Byzantium,_1300._Great_Lavra_of_Saint_Athanasios_on_Mount_Athos.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Holy_Apostle_and_Evangelist_John_the_Theologian._Mosaic_icon._Byzantium%2C_1300._Great_Lavra_of_Saint_Athanasios_on_Mount_Athos.jpg",
+    "sha1": "4a66c83fb075fab4c20202e3c2b7f24899878944",
+    "artist": "Автор невідомий · Велика Лавра, Афон · 1300",
+    "license": "Public Domain Mark 1.0",
+    "dates": [
+      "05-08",
+      "09-26"
+    ]
+  },
+  {
+    "id": "demetrius",
+    "title": "Великомученик Димитрій Солунський",
+    "title_en": "St Demetrius of Thessalonica",
+    "file": "Meister der Demetrius-Kirche in Saloniki 002.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Meister_der_Demetrius-Kirche_in_Saloniki_002.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Meister_der_Demetrius-Kirche_in_Saloniki_002.jpg",
+    "sha1": "0e797a323029379447fef3c04be489116aefc187",
+    "artist": "Автор невідомий · Солунь · VII–VIII ст. · The Yorck Project",
+    "license": "Public domain",
+    "dates": [
+      "10-26"
+    ]
+  },
+  {
+    "id": "byzantine_saints",
+    "title": "Святі Георгій, Димитрій, Пантелеймон, Феодори та Антоній",
+    "title_en": "Ss George, Demetrius, Panteleimon, the two Theodores and Anthony",
+    "file": "Saints George, Demetrius, Pantaleon, Theodores, Anthony Icon from Saint Athanasius Church in Thessaloniki 14-15 Century.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Saints_George,_Demetrius,_Pantaleon,_Theodores,_Anthony_Icon_from_Saint_Athanasius_Church_in_Thessaloniki_14-15_Century.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Saints_George%2C_Demetrius%2C_Pantaleon%2C_Theodores%2C_Anthony_Icon_from_Saint_Athanasius_Church_in_Thessaloniki_14-15_Century.jpg",
+    "sha1": "a784d40f60853c8ba0a70ca5cdfa1d60e2252c1f",
+    "artist": "Автор невідомий · Музей візантійської культури, Солунь · XIV–XV ст.",
+    "license": "Public Domain Mark 1.0",
+    "dates": [
+      "01-17",
+      "02-08",
+      "02-17",
+      "07-27"
+    ]
+  }
+]

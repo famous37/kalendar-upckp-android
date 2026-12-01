@@ -1,0 +1,30 @@
+name: Beta 8 web verification
+on:
+  pull_request:
+    branches: [main]
+    paths: ['docs/**', 'tools/**', '.github/workflows/beta8-web.yml']
+  push:
+    branches: [beta8-web-navigation]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Import verified offline artwork
+        run: |
+          python -m pip install --quiet Pillow==11.3.0
+          python tools/import-historical-art.py
+      - name: Verify calendar and service worker
+        run: |
+          node --check docs/calendar.mjs
+          node --check docs/sw.js
+          node docs/calendar.test.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: beta8-web-preview
+          path: docs/
