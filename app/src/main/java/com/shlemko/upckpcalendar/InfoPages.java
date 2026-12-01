@@ -101,6 +101,7 @@ final class InfoPages {
         dedication.setTextIsSelectable(true);ui.pad(dedication,0,16,0,12);page.addView(dedication);
         TextView author=ui.text(a.getString(R.string.developer_credit),16,ui.muted);page.addView(author);
         page.addView(ui.link(0,a.getString(R.string.licenses),"",this::credits));
+        page.addView(ui.link(0,ChurchDate.language.getLanguage().equals("en")?"Privacy Policy":"Політика конфіденційності","",()->open("https://famous37.github.io/kalendar-upckp-android/privacy-calendar.html")));
         return ui.scroll(page);
     }
     private void credits() {
