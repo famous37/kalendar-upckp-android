@@ -26,7 +26,7 @@ read -r -s -p 'Choose a strong keystore passphrase (at least 16 characters): ' C
 echo
 read -r -s -p 'Repeat passphrase: ' confirm
 echo
-[[ "$CALENDAR_SIGNING_PASSWORD" == "$confirm" && #{#CALENDAR_SIGNING_PASSWORD} -ge 16 ]] || { echo 'Passphrase mismatch or too short.'; exit 1; }
+[[ "$CALENDAR_SIGNING_PASSWORD" == "$confirm" && ${#CALENDAR_SIGNING_PASSWORD} -ge 16 ]] || { echo 'Passphrase mismatch or too short.'; exit 1; }
 unset confirm
 export CALENDAR_SIGNING_PASSWORD
 trap 'unset CALENDAR_SIGNING_PASSWORD' EXIT
