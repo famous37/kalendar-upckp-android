@@ -16,9 +16,9 @@ try {
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base+'#date=2027-01-07');
   await page.locator('.cover-date').waitFor();
-  assert.equal(await page.locator('.brand-icon').evaluate(e=>e.complete&&e.naturalWidth>0),true);
+  await page.waitForFunction(()=>{const e=document.querySelector('.brand-icon');return e?.complete&&e.naturalWidth>0;});
   assert.ok((await page.locator('.cover-date').textContent()).includes('25'));
-  const nav=()=>page.locator('#mobileNav').isVisible()?'#mobileNav':'#desktopNav';
+  const nav=async()=>await page.locator('#mobileNav').isVisible()?'#mobileNav':'#desktopNav';
   for(const [width,height] of [[320,640],[390,844],[844,390],[768,1024],[1024,768],[1440,900],[1920,1080]]){
     await page.setViewportSize({width,height});
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'Day overflow '+width);
@@ -48,7 +48,6 @@ try {
   await page.locator('[data-setting=theme]').selectOption('dark');
   assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
   await page.locator('#dialog [data-action=close]').first().click();
-  await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
   await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);
   await context.setOffline(true);
   await page.reload();
