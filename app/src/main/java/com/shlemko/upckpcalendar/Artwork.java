@@ -28,6 +28,9 @@ final class Artwork {
     static String title(Work work) {
         if(!ChurchDate.language.getLanguage().equals("en")) return work.title;
         switch(work.id) {
+            case "john_theologian": return "St John the Theologian";
+            case "demetrius": return "St Demetrius of Thessalonica";
+            case "byzantine_saints": return "Ss George, Demetrius, Panteleimon, the two Theodores and Anthony";
             case "nativity": return "Nativity of Christ";
             case "baptism": return "Theophany";
             case "meeting": return "Meeting of the Lord";
