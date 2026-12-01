@@ -86,33 +86,75 @@ jobs:
             app/build/reports/androidTests/connected/
           if-no-files-found: warn
 
-  publish-beta8:
-    if: github.ref == 'refs/heads/beta8-historical-navigation' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+  publish-signed:
+    # Only an explicit dispatch on the release branch may access signing secrets.
+    if: github.ref == 'refs/heads/beta8-historical-navigation' && github.event_name == 'workflow_dispatch'
     needs: [build, emulator]
     runs-on: ubuntu-latest
     permissions:
       contents: write
     concurrency:
-      group: calendar-beta8-release
+      group: calendar-signed-release
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: installable-test-apk
-          path: release-apk
-      - name: Publish verified Beta 8
+      - name: Import and verify historical icons
+        run: |
+          python -m pip install --quiet Pillow==11.3.0
+          python tools/import-historical-art.py
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: gradle/actions/setup-gradle@v4
+        with: {gradle-version: '8.11.1', cache-read-only: true}
+      - name: Build and verify permanently signed APK
         env:
-          GH_TOKEN: ${{ github.token }}
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_CERT_SHA256: ${{ secrets.ANDROID_CERT_SHA256 }}
+        shell: bash
         run: |
           set -euo pipefail
-          grep -Fq "versionName '4.1.0-beta.8'" app/build.gradle
-          tag=v4.1.0-beta.8
+          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD ANDROID_CERT_SHA256; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::Required signing secret is missing: $name"
+              exit 1
+            fi
+          done
+          umask 077
+          export ANDROID_KEYSTORE_PATH="$(mktemp "$RUNNER_TEMP/calendar-release.XXXXXX")"
+          trap 'rm -f "$ANDROID_KEYSTORE_PATH"' EXIT
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$ANDROID_KEYSTORE_PATH"
+          unset ANDROID_KEYSTORE_BASE64
+          gradle --no-daemon :app:assembleRelease :app:bundleRelease
+          apk=$(find app/build/outputs/apk/release -maxdepth 1 -name '*.apk' -type f -print -quit)
+          test -n "$apk"
+          apksigner=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)
+          test -x "$apksigner"
+          "$apksigner" verify --verbose --print-certs "$apk" > "$RUNNER_TEMP/calendar-cert.txt"
+          actual=$(awk -F': ' '/^Signer #1 certificate SHA-256 digest:/ {print $2}' "$RUNNER_TEMP/calendar-cert.txt" | tr -d ':[:space:]' | tr '[:upper:]' '[:lower:]')
+          expected=$(printf '%s' "$ANDROID_CERT_SHA256" | tr -d ':[:space:]' | tr '[:upper:]' '[:lower:]')
+          [[ "$expected" =~ ^[0-9a-f]{64}$ && "$actual" == "$expected" ]] || { echo 'Signing certificate mismatch'; exit 1; }
+          mkdir -p signed-release
+          cp "$apk" signed-release/calendar.apk
+          cp app/build/outputs/bundle/release/*.aab signed-release/calendar.aab
+          printf '%s\n' "$actual" > signed-release/certificate-sha256.txt
+      - name: Publish verified signed release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(sed -n "s/^[[:space:]]*versionName '\([^']*\)'[[:space:]]*$/\1/p" app/build.gradle)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9.]+)?$ ]]
+          tag="v$version"
+          # Preserve the already-published debug Beta 8; publish a separately named signed migration build.
+          if [[ "$version" == "4.1.0-beta.8" ]]; then tag="$tag-signed"; fi
           if gh release view "$tag" >/dev/null 2>&1; then
-            echo 'Release already exists; not replacing assets.'
+            echo 'Signed release already exists; not replacing assets.'
             exit 0
           fi
-          apk=$(find release-apk -type f -name '*.apk' -print -quit)
-          test -n "$apk"
-          cp "$apk" Tserkovnyi-Kalendar-4.1.0-beta.8.apk
-          gh release create "$tag" Tserkovnyi-Kalendar-4.1.0-beta.8.apk --target "$GITHUB_SHA" --prerelease --title 'Церковний календар · 4.1.0 Бета 8' --notes 'Три календарні системи, історичні дати, введення року, швидка навігація, візантійські ікони. Тестовий APK із debug-підписом; не є збіркою Google Play.'
+          cp signed-release/calendar.apk "Tserkovnyi-Kalendar-$version-signed.apk"
+          cp signed-release/calendar.aab "Tserkovnyi-Kalendar-$version-signed.aab"
+          gh release create "$tag" "Tserkovnyi-Kalendar-$version-signed.apk" "Tserkovnyi-Kalendar-$version-signed.aab" signed-release/certificate-sha256.txt --target "$GITHUB_SHA" --prerelease --title "Церковний календар · $version (постійний підпис)" --notes 'APK підписано постійним ключем. Перехід зі старої debug-версії може вимагати одноразового перевстановлення. Наступні APK з тим самим ключем, ідентифікатором пакета та зростаючим versionCode підтримують оновлення.'
