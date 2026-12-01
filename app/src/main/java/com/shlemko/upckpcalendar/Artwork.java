@@ -108,7 +108,7 @@ final class Artwork {
                 } catch (java.io.IOException e) { return; }
             }
             Bitmap decoded = bitmap;
-            view.post(() -> { if (key.equals(view.getTag())) view.setImageBitmap(decoded); });
+            view.post(() -> { if (view.isAttachedToWindow() && key.equals(view.getTag())) view.setImageBitmap(decoded); });
         });
     }
     static void trim() { cache.evictAll(); }
