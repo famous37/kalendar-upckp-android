@@ -22,6 +22,7 @@ final class DayPage {
         TextView today=ui.button(a.getString(R.string.today),() -> a.selectDay(ChurchDate.today()));
         today.setBackground(ui.pressed(0,24,0));
         controls.addView(today,ui.flex());
+        controls.addView(ui.icon(R.drawable.ic_month,ui.accent,ChurchDate.language.getLanguage().equals("en")?"Go to date":"Перейти до дати",()->a.picker(date.jdn)),ui.box(48,48));
         controls.addView(ui.icon(R.drawable.ic_right,ui.ink,a.getString(R.string.next_day),() -> a.turnDay(1)),ui.box(48,48));
         page.addView(controls);
         Artwork.Work work=a.prefs.getBoolean("show_icons",true)?Artwork.forDate(a,date):null;
@@ -87,6 +88,7 @@ final class DayPage {
         if (!primaryOld && !java.util.Arrays.equals(date.old,date.civil)) civil.setText(date.weekday()+" · "+ChurchDate.full(date.old));
         if (java.util.Arrays.equals(date.old,date.civil)) civil.setText(date.weekday());
         TextView headline=ui.serif(ChurchDate.format(primaryOld?date.old:date.civil),32,dateInk);
+        headline.setOnClickListener(v->a.picker(date.jdn));headline.setFocusable(true);
         content.addView(headline);
         TextView caption=ui.text(primaryOld?CalendarPreferences.label(a)+" · "+date.old[0]:a.getString(R.string.civil_year,date.civil[0]),14,smallInk);
         ui.above(content,caption,3);
