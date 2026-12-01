@@ -2,10 +2,10 @@ name: Church Calendar Android
 on:
   push:
     branches: [main, 'redesign/calendar-beta2', 'calendar-4.1-feasts', 'beta8-historical-navigation']
-    paths: ['app/**', '.github/workflows/android.yml', '.github/scripts/check-month-sizes.sh', 'build.gradle', 'gradle.properties', 'settings.gradle']
+    paths: ['app/**', '.github/workflows/android.yml', '.github/scripts/check-month-sizes.sh', 'build.gradle', 'gradle.properties', 'settings.gradle', 'tools/import-historical-art.py', 'tools/historical-art.json', 'docs/sw.js']
   pull_request:
     branches: [main, 'calendar-4.1-feasts']
-    paths: ['app/**', '.github/workflows/android.yml', '.github/scripts/check-month-sizes.sh', 'build.gradle', 'gradle.properties', 'settings.gradle']
+    paths: ['app/**', '.github/workflows/android.yml', '.github/scripts/check-month-sizes.sh', 'build.gradle', 'gradle.properties', 'settings.gradle', 'tools/import-historical-art.py', 'tools/historical-art.json', 'docs/sw.js']
   workflow_dispatch:
 permissions:
   contents: read
