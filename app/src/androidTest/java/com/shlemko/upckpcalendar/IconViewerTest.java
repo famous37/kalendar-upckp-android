@@ -1,29 +1,45 @@
 package com.shlemko.upckpcalendar;
+import android.app.Dialog;
+import android.os.SystemClock;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import static org.junit.Assert.*;
-import static androidx.test.espresso.Espresso.onView;
-import static androidx.test.espresso.action.ViewActions.click;
-import static androidx.test.espresso.assertion.ViewAssertions.matches;
-import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
-import static androidx.test.espresso.matcher.ViewMatchers.*;
 @RunWith(AndroidJUnit4.class)
 public class IconViewerTest {
     @Rule public ActivityScenarioRule<MainActivity> rule = new ActivityScenarioRule<>(MainActivity.class);
+    private View findArt(View view, String title) {
+        if (view instanceof android.widget.ImageView && title.contentEquals(view.getContentDescription() == null ? "" : view.getContentDescription())) return view;
+        if (view instanceof ViewGroup) {
+            ViewGroup group=(ViewGroup)view;
+            for(int i=0;i<group.getChildCount();i++) {
+                View found=findArt(group.getChildAt(i),title);
+                if(found!=null)return found;
+            }
+        }
+        return null;
+    }
     @Test public void tapClosesIconViewer() {
-        final String[] title = new String[1];
         rule.getScenario().onActivity(a -> {
             a.selectDay(CalendarMath.gregorianToJdn(2026,4,12));
             Artwork.Work work=Artwork.forDate(a,a.date);
             assertNotNull(work);
-            title[0]=Artwork.title(work);
-            IconViewer.open(a,work);
+            Dialog dialog=IconViewer.open(a,work);
+            assertTrue(dialog.isShowing());
+            View art=findArt(dialog.getWindow().getDecorView(),Artwork.title(work));
+            assertNotNull(art);
+            long time=SystemClock.uptimeMillis();
+            MotionEvent down=MotionEvent.obtain(time,time,MotionEvent.ACTION_DOWN,10,10,0);
+            MotionEvent up=MotionEvent.obtain(time,time+60,MotionEvent.ACTION_UP,10,10,0);
+            try {art.dispatchTouchEvent(down);art.dispatchTouchEvent(up);}
+            finally {down.recycle();up.recycle();}
+            assertFalse(dialog.isShowing());
         });
-        onView(withContentDescription(title[0])).check(matches(isDisplayed())).perform(click());
-        onView(withContentDescription(title[0])).check(doesNotExist());
     }
     @Test public void defaultCalendarStyleIsJulian() {
         assertEquals(CalendarStyle.JULIAN, CalendarStyle.of(0));

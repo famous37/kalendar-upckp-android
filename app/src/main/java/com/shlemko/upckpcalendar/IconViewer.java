@@ -10,7 +10,7 @@ import android.widget.*;
 import static com.shlemko.upckpcalendar.CalendarUi.*;
 
 final class IconViewer {
-    static void open(MainActivity a, Artwork.Work work) {
+    static Dialog open(MainActivity a, Artwork.Work work) {
         CalendarUi ui = a.ui;
         Dialog dialog = new Dialog(a,android.R.style.Theme_Material_NoActionBar);
         LinearLayout root = ui.column();
@@ -39,6 +39,7 @@ final class IconViewer {
         SystemBars.configure(window,true);
         root.requestApplyInsets();
         Artwork.load(art,work,true);
+        return dialog;
     }
     private static final class ZoomArt extends ImageView {
         private final Matrix transform = new Matrix();
