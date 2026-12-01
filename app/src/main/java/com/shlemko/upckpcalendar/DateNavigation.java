@@ -9,8 +9,8 @@ import java.util.Locale;
 /** Proleptic calendar comparison; independent of the liturgical preference. */
 final class DateNavigation {
     private DateNavigation() {}
-    static final int MIN=CalendarMath.gregorianToJdn(1,1,1);
-    static final int MAX=CalendarMath.gregorianToJdn(9999,12,31);
+    static final int MIN=Math.max(CalendarMath.gregorianToJdn(1,1,1),Math.max(CalendarMath.julianToJdn(1,1,1),CalendarMath.revisedToJdn(1,1,1)));
+    static final int MAX=Math.min(CalendarMath.gregorianToJdn(9999,12,31),Math.min(CalendarMath.julianToJdn(9999,12,31),CalendarMath.revisedToJdn(9999,12,31)));
     static boolean supported(int j){return j>=MIN && j<=MAX;}
     static int convert(CalendarStyle style,int year,int month,int day) {
         if(year<1||year>9999||month<1||month>12) throw new IllegalArgumentException();
@@ -40,7 +40,9 @@ final class DateNavigation {
         TextView label=a.ui.text(tr("Вхідний календар","Input calendar"),14,a.ui.muted);content.addView(label);content.addView(styles);
         String[] fields={tr("Рік","Year"),tr("Місяць (1–12)","Month (1–12)"),tr("День","Day")};
         EditText[] entries={year,month,day};
-        for(int i=0;i<entries.length;i++){content.addView(a.ui.text(fields[i],14,a.ui.muted));content.addView(entries[i]);}
+        LinearLayout row=a.ui.row();
+        for(int i=0;i<entries.length;i++){LinearLayout field=a.ui.column();a.ui.pad(field,4,0,4,0);field.addView(a.ui.text(fields[i],13,a.ui.muted));field.addView(entries[i]);row.addView(field,new LinearLayout.LayoutParams(0,android.view.ViewGroup.LayoutParams.WRAP_CONTENT,i==0?1.3f:1f));}
+        content.addView(row);
         TextView comparison=a.ui.text("",16,a.ui.ink);a.ui.pad(comparison,0,12,0,8);content.addView(comparison);
         TextView note=a.ui.text(tr("Дати до запровадження відповідного календаря — пролептичні. Пам’яті святих не є історичним реєстром.","Dates before a calendar's introduction are proleptic. Commemorations are not historical records."),12,a.ui.muted);content.addView(note);
         final int[] chosen={initial};final boolean[] valid={true};
