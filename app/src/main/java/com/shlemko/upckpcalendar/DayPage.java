@@ -22,7 +22,7 @@ final class DayPage {
         TextView today=ui.button(a.getString(R.string.today),() -> a.selectDay(ChurchDate.today()));
         today.setBackground(ui.pressed(0,24,0));
         controls.addView(today,ui.flex());
-        controls.addView(ui.icon(R.drawable.ic_month,ui.accent,ChurchDate.language.getLanguage().equals("en")?"Go to date":"Перейти до дати",()->a.picker(date.jdn)),ui.box(48,48));
+        controls.addView(ui.icon(R.drawable.ic_date_jump,ui.accent,ChurchDate.language.getLanguage().equals("en")?"Go to date":"Перейти до дати",()->a.picker(date.jdn)),ui.box(48,48));
         controls.addView(ui.icon(R.drawable.ic_right,ui.ink,a.getString(R.string.next_day),() -> a.turnDay(1)),ui.box(48,48));
         page.addView(controls);
         Artwork.Work work=a.prefs.getBoolean("show_icons",true)?Artwork.forDate(a,date):null;
