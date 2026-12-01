@@ -21,3 +21,12 @@ let boundaryChecks=0;
 for(const s of ['julian','revised','gregorian'])for(let y=1;y<=9999;y++)for(let m=1;m<=12;m++)for(const d of [1,mdays(y,s)[m-1]]){const j=convertDate(y,m,d,s);if(j===null)continue;assert.deepEqual(styleDate(j,s),[y,m,d]);boundaryChecks++}
 assert.equal(boundaryChecks,719921);
 console.log('Verified '+boundaryChecks+' calendar boundary round-trips');
+
+// Check the shipped UI contract as well as calendar calculations.
+const ui=fs.readFileSync(new URL('./calendar.mjs',import.meta.url),'utf8');
+assert.ok(!ui.includes('<span class="expand">'));
+assert.ok(ui.includes('class="art-dismiss" data-action="close"'));
+assert.ok(ui.includes("style:read('style','julian')"));
+assert.ok(ui.includes('4.1.0-beta.10'));
+assert.equal(record(gJdn(2026,12,4),'julian','uk',uk,en).art,'presentation');
+console.log('Beta 10 artwork and default calendar UI contract verified');
