@@ -17,4 +17,9 @@ function title(s,lang){if(lang==='en'){let l=s.toLowerCase().trim();return EN[l]
 function clean(s){return String(s||'').replace(/i/g,'і').replace(/^(?:r\+|[+_%&-])+\s*/i,'').trim()}
 function key(m,d){return String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0')}
 function record(j,s,lang,uk,en){let civil=jdnToGreg(j),old=styleDate(j,s),[y,m,d]=old,k=key(m,d),raw=uk.months[m-1]?.[d-1]||{},fixed=clean(raw.feast),saints=String(raw.saints||'');if(m===8&&d===2)saints=saints.replace('архидияк;Стефана','архідиякона Стефана');saints=saints.split(';').map(clean).filter(x=>x&&x!==fixed);fixed=fixed||({'06-24':'Різдво святого Іоана Предтечі','08-29':'Усікновення глави Іоана Предтечі','10-01':'Покрова Пресвятої Богородиці'}[k]||'');if(lang==='en'){saints=[...(en.fixed[k]||[])];if(k==='02-28'&&!leap(y,s))saints.push(...(en.fixed['02-29']||[]));fixed=en.feasts[k]||title(fixed,'en')}let n=delta(j,s),moving=MOV[n]||(n>=1&&n<=6?'Світлий тиждень':'');let art=({'-7':'palm',0:'pascha',39:'ascension',49:'pentecost',56:'all_saints'}[n]||{101:'basil',106:'baptism',202:'meeting',325:'annunciation',423:'george',624:'john',629:'peter_paul',630:'apostles',806:'transfiguration',815:'dormition',908:'nativity_mary',914:'cross',1121:'presentation',1206:'nicholas',1225:'nativity'}[m*100+d]||'');let great=[-7,0,39,49].includes(n)||[106,202,325,806,815,908,914,1121,1225].includes(m*100+d);return {j,civil,old,feast:title(fixed,lang),moving:title(moving,lang),saints,art,great}}
-export {gJdn,jJdn,jdnToGreg,jdnToJul,encodeDate,styleDate,styleJdn,mdays,leap,easter,record,key,mod};
+const MIN_JDN=gJdn(1,1,1),MAX_JDN=gJdn(9999,12,31);
+function convertDate(y,m,d,s){
+ if(!['julian','revised','gregorian'].includes(s)||![y,m,d].every(Number.isInteger)||y<1||y>9999||m<1||m>12||d<1||d>mdays(y,s)[m-1])return null;
+ const j=styleJdn(y,m,d,s);return j>=MIN_JDN&&j<=MAX_JDN?j:null;
+}
+export {convertDate,MIN_JDN,MAX_JDN,gJdn,jJdn,jdnToGreg,jdnToJul,encodeDate,styleDate,styleJdn,mdays,leap,easter,record,key,mod};
