@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - 'docs/**'
+      - 'tools/test-calendar-browser.mjs'
+      - 'tools/historical-art.json'
+      - 'tools/import-historical-art.py'
       - '.github/workflows/deploy-calendar-pages.yml'
   workflow_dispatch:
 
@@ -35,6 +38,10 @@ jobs:
           original = Image.open('docs/icon.png').convert('RGBA')
           for size in (192, 512):
               original.resize((size, size), Image.Resampling.LANCZOS).save(f'docs/icon-{size}.png', optimize=True)
+          maskable = Image.new('RGBA', (512, 512), '#161416')
+          inset = original.resize((288, 288), Image.Resampling.LANCZOS)
+          maskable.alpha_composite(inset, (112, 112))
+          maskable.convert('RGB').save('docs/icon-maskable-512.png', optimize=True)
           PY
 
       - name: Import and verify historical icons
@@ -74,6 +81,12 @@ jobs:
           node --check docs/calendar.mjs
           node docs/calendar.test.mjs
           node --check docs/sw.js
+
+      - name: Test responsive browser and offline navigation
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+          node tools/test-calendar-browser.mjs
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

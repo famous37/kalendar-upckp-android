@@ -16,7 +16,7 @@ try {
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base+'#date=2027-01-07');
   await page.locator('.cover-date').waitFor();
-  await page.waitForFunction(()=>{const e=document.querySelector('.brand-icon');return e?.complete&&e.naturalWidth>0;});
+  await page.locator('#mark svg').waitFor();
   assert.ok((await page.locator('.cover-date').textContent()).includes('25'));
   const nav=async()=>await page.locator('#mobileNav').isVisible()?'#mobileNav':'#desktopNav';
   for(const [width,height] of [[320,640],[390,844],[844,390],[768,1024],[1024,768],[1440,900],[1920,1080]]){
@@ -42,6 +42,13 @@ try {
     await page.locator(selector+' [data-view=day]').click();
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'Navigation overflow '+width);
   }
+  await page.locator('[data-action=calculator]').click();
+  await page.locator('#calcYear').fill('2027');
+  await page.locator('#calcStyle').selectOption('julian');
+  assert.equal(await page.locator('.calc-event').count(),22);
+  await page.locator('#calcStyle').selectOption('gregorian');
+  assert.equal(await page.locator('.calc-event').count(),22);
+  await page.locator('#dialog [data-action=close]').first().click();
   await page.locator('#language').click();
   assert.equal(await page.locator('html').getAttribute('lang'),'en');
   await page.locator('#settings').click();
@@ -54,5 +61,5 @@ try {
   await page.locator('.cover-date').waitFor();
   assert.equal(await page.locator('html').getAttribute('lang'),'en');
   assert.deepEqual(errors,[]);
-  console.log('PASS: Android icon, seven viewport sizes, date input validation, calendar navigation, language, theme, offline reload');
+  console.log('PASS: vector calendar icon, seven viewport sizes, date input validation, calendar navigation, language, theme, offline reload');
 } finally {await browser?.close();server.kill();}

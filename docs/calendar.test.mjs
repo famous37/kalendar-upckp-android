@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {convertDate,gJdn,jdnToGreg,styleDate,styleJdn,mdays,easter,record} from './calendar-core.mjs';
+import {feastEvents,convertDate,gJdn,jdnToGreg,styleDate,styleJdn,mdays,easter,record} from './calendar-core.mjs';
 const uk=JSON.parse(fs.readFileSync(new URL('./data/calendar.json',import.meta.url))),en=JSON.parse(fs.readFileSync(new URL('./data/calendar_en_2027.json',import.meta.url)));
 assert.equal(Object.keys(en.fixed).length,366);
 assert.deepEqual(styleDate(gJdn(2027,1,19),'julian'),[2027,1,6]);
@@ -27,6 +27,20 @@ const ui=fs.readFileSync(new URL('./calendar.mjs',import.meta.url),'utf8');
 assert.ok(!ui.includes('<span class="expand">'));
 assert.ok(ui.includes('class="art-dismiss" data-action="close"'));
 assert.ok(ui.includes("style:read('style','julian')"));
-assert.ok(ui.includes('4.1.0-beta.10'));
+assert.ok(ui.includes('4.1.1'));
 assert.equal(record(gJdn(2026,12,4),'julian','uk',uk,en).art,'presentation');
-console.log('Beta 10 artwork and default calendar UI contract verified');
+console.log('v4.1.1 artwork and default calendar UI contract verified');
+
+const events=feastEvents(2027,'julian');
+assert.equal(events.length,22);
+assert.deepEqual(jdnToGreg(events.find(e=>e.en==='Pascha').j),[2027,5,2]);
+assert.deepEqual(jdnToGreg(events.find(e=>e.en==='Nativity of Christ').j),[2027,1,7]);
+assert.deepEqual(jdnToGreg(events.find(e=>e.en==='Beginning of Great Lent').j),[2027,3,15]);
+assert.deepEqual(jdnToGreg(feastEvents(2027,'revised').find(e=>e.en==='Nativity of Christ').j),[2027,12,25]);
+assert.deepEqual(jdnToGreg(feastEvents(2027,'gregorian').find(e=>e.en==='Pascha').j),[2027,3,28]);
+assert.equal(record(gJdn(2027,3,15),'julian','en',uk,en).moving,'Beginning of Great Lent');
+assert.equal(record(styleJdn(2027,1,5,'julian'),'julian','en',uk,en).feast,'Eve of Theophany');
+assert.equal(record(styleJdn(2027,9,1,'julian'),'julian','en',uk,en).feast,'Beginning of the Indiction · Church New Year');
+assert.equal(record(styleJdn(2027,12,24,'julian'),'julian','en',uk,en).feast,'Eve of the Nativity of Christ (Christmas Eve)');
+for(const y of [1,325,1582,1900,2027,2100,2800,9999])for(const s of ['julian','revised','gregorian']){let a=feastEvents(y,s);assert.ok(a.every(e=>jdnToGreg(e.j)[0]===y));assert.ok(a.every((e,i)=>!i||a[i-1].j<=e.j))}
+console.log('Android v4.1.1 feast catalogue and localized dates verified');
