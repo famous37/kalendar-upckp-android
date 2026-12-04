@@ -4,13 +4,15 @@
 
 **Розробник: Василь Шлемко**
 
-## Android · 4.0.0 Бета 2
+## Android · 4.1.1
 
-[Завантажити APK](https://github.com/famous37/kalendar-upckp-android/releases/download/v4.0.0-beta.2/Tserkovnyi-Kalendar-4.0.0-beta.2.apk) · [AAB для Google Play](https://github.com/famous37/kalendar-upckp-android/releases/download/v4.0.0-beta.2/Tserkovnyi-Kalendar-4.0.0-beta.2.aab) · [Сторінка випуску](https://github.com/famous37/kalendar-upckp-android/releases/tag/v4.0.0-beta.2)
+[Останній реліз / Latest release](https://github.com/famous37/kalendar-upckp-android/releases/latest) · [Вебверсія / Web app](https://famous37.github.io/kalendar-upckp-android/) · [Відгуки / Feedback](https://github.com/famous37/kalendar-upckp-android/issues)
 
-Церковний день відкривається з датами за двома стилями, пам’яттю святих і позначенням посту. У дні відповідних свят можна роздивитися історичну ікону на повному екрані. Походження кожного зображення зазначене у розділі «Про застосунок → Джерела та ліцензії».
+Православний церковний календар на основі видань УПЦ Київського Патріархату. Церковні свята, щоденні пам’яті святих, пости, місячний огляд, пошук, вибране, історичні ікони та віджети. Українська й англійська мови; юліанський (усталено), новоюліанський і григоріанський календарі. Світла й темна теми, автономний доступ до календарних даних. Підписані APK та AAB доступні в останньому релізі.
 
-Місячний огляд показує великі свята, пости та суцільні періоди. Є пошук, вибране, три віджети й необов’язкове щоденне нагадування. Ікони, шрифт і календар доступні офлайн. Місяцеслов охоплює 366 юліянських дат. Біблійні читання подано для дат друкованого видання 2018 року.
+**English:** Orthodox Church Calendar based on publications of the Ukrainian Orthodox Church – Kyiv Patriarchate, dedicated to the memory of Patriarch Filaret. Daily feasts and commemorations, fasting periods, monthly overview, search, favourites, icons and widgets. Ukrainian and English; Julian (default), Revised Julian and Gregorian calendar options. Offline calendar data, light and dark themes, Android and web editions.
+
+[Політика конфіденційності / Privacy policy](https://famous37.github.io/kalendar-upckp-android/privacy-calendar.html)
 
 ## Інтерфейс
 
@@ -41,8 +43,8 @@ gradle :app:connectedDebugAndroidTest
 
 Вебверсія календаря доступна у папці [`docs/`](https://github.com/famous37/kalendar-upckp-android/tree/main/docs). Вона містить самодостатній HTML-календар, вебманіфест, іконку та service worker для роботи офлайн.
 
-**GitHub Pages:** `https://famous37.github.io/kalendar-upckp-android/` — посилання стане активним після одноразового ввімкнення **Settings → Pages → Build and deployment → GitHub Actions**.
+****GitHub Pages:** [Відкрити вебкалендар / Open web calendar](https://famous37.github.io/kalendar-upckp-android/)
 
 [Сценарій розгортання](https://github.com/famous37/kalendar-upckp-android/actions/workflows/deploy-calendar-pages.yml)
 
-> Це окрема вебверсія 3.0; її календарні приписи слід звіряти з офіційним виданням.
+
