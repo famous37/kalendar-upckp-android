@@ -24,7 +24,7 @@ jobs:
   deploy:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: https://famous37.github.io/kalendar-upckp-android/
     # Playwright 1.56.1 supports Ubuntu 24.04, not the current ubuntu-latest (26.04).
     runs-on: ubuntu-24.04
     steps:
@@ -95,10 +95,35 @@ jobs:
       - name: Upload static website
         uses: actions/upload-pages-artifact@v4
         with:
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: ./docs
 
       - name: Deploy website
-        id: deployment
+        id: first-deployment
+        continue-on-error: true
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Backoff before deployment retry
+        if: steps.first-deployment.outcome == 'failure'
+        run: sleep 20
+      - name: Retry website deployment
+        if: steps.first-deployment.outcome == 'failure'
+        id: retry-deployment
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Verify published bilingual Bible privacy policy
+        run: |
+          set -euo pipefail
+          for attempt in {1..15}; do
+            if curl --fail --silent --show-error --location --max-time 20 -H 'Cache-Control: no-cache' "https://famous37.github.io/kalendar-upckp-android/privacy-bibliia.html?check=$GITHUB_SHA-$attempt" -o "$RUNNER_TEMP/live-privacy-bibliia.html" && cmp -s docs/privacy-bibliia.html "$RUNNER_TEMP/live-privacy-bibliia.html"; then
+              echo "Published privacy policy matches the bilingual source."
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Published Bible privacy policy does not yet match the source."
+          exit 1
 
 # Redeploy website after enabling GitHub Pages in repository settings.
