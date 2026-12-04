@@ -9,10 +9,12 @@
 :root{color-scheme:light dark;--bg:#faf8f2;--ink:#18251f;--muted:#53615a;--accent:#17684b;--line:#d9dfd8}
 @media(prefers-color-scheme:dark){:root{--bg:#151b18;--ink:#edf2ec;--muted:#b9c4bb;--accent:#a5d9bd;--line:#38453e}}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{font:17px/1.65 system-ui,sans-serif;background:var(--bg);color:var(--ink);margin:0}main{max-width:760px;margin:auto;padding:32px max(24px,env(safe-area-inset-left)) 56px}header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}small,.date{color:var(--muted)}h1{font-size:clamp(1.8rem,5vw,2.4rem);line-height:1.2;margin:20px 0 12px;overflow-wrap:anywhere}h2{font-size:1.2rem;margin-top:1.8em;line-height:1.35}p{margin:0.8em 0}a{color:var(--accent);text-underline-offset:3px;overflow-wrap:anywhere}nav{display:flex;gap:14px}article+article{border-top:1px solid var(--line);margin-top:44px;padding-top:24px}footer{border-top:1px solid var(--line);margin-top:32px;padding-top:20px}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+[hidden]{display:none!important}nav{gap:4px;border:1px solid var(--line);border-radius:12px;padding:3px}nav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:4px 12px;border-radius:8px;font-size:15px;text-decoration:none}nav a[aria-current="true"]{background:var(--accent);color:var(--bg);font-weight:600}article+article:not([hidden]){border:0;margin-top:0;padding-top:0}article:target{scroll-margin-top:12px}
 </style>
 </head>
 <body><main>
-<header><small>БІБЛІЯ | BIBLE · ANDROID &amp; WEB</small><nav aria-label="Language"><a href="#uk" lang="uk">Українська</a><a href="#en" lang="en">English</a></nav></header>
+<header><small id="brand">БІБЛІЯ · ANDROID &amp; WEB</small><nav aria-label="Language"><a href="#en" lang="en" data-lang="en">English</a><a href="#uk" lang="uk" data-lang="uk">Українська</a></nav></header>
+<noscript><p lang="en"><a href="#en">English privacy policy</a></p></noscript>
 <article id="uk" lang="uk">
 <h1>Політика конфіденційності</h1>
 <p class="date">Чинна з 1 грудня 2026 року. Оновлено 5 грудня 2026 року.</p>
@@ -35,5 +37,37 @@
 <section><h2>Security</h2><p>Application and website network requests use HTTPS. Local data security also depends on the user's device, browser, operating system and backup settings.</p></section>
 <section><h2>Contact and policy changes</h2><p>For privacy questions, contact the developer via <a href="https://github.com/famous37/bibliia-upckp-android/issues">GitHub Issues</a>. This is a public channel; do not post personal or confidential information. Submitted information is used to respond and resolve the issue. Public submissions are retained under GitHub's policies. The current policy is published on this page.</p></section>
 </article>
-<footer><p><a href="https://github.com/famous37/bibliia-upckp-android/issues">Контакти / Contact</a> · <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a> · <a href="https://policies.google.com/privacy">Google Privacy Policy</a></p><small>Василь Шлемко · Vasyl Shlemko</small></footer>
+<footer id="footer-uk" lang="uk"><p><a href="https://github.com/famous37/bibliia-upckp-android/issues">Контакти</a> · <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Політика GitHub</a> · <a href="https://policies.google.com/privacy">Політика Google</a></p><small>Василь Шлемко</small></footer>
+<footer id="footer-en" lang="en"><p><a href="https://github.com/famous37/bibliia-upckp-android/issues">Contact</a> · <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a> · <a href="https://policies.google.com/privacy">Google Privacy Policy</a></p><small>Vasyl Shlemko</small></footer>
+<script>
+(function(){
+  const links=Array.from(document.querySelectorAll('[data-lang]'));
+  const choose=()=>{
+    const hash=location.hash.slice(1);
+    const query=new URLSearchParams(location.search).get('lang');
+    if(hash==='en'||hash==='uk')return hash;
+    if(query==='en'||query==='uk')return query;
+    return /^uk(?:-|$)/i.test(navigator.language||'')?'uk':'en';
+  };
+  function render(lang,scroll){
+    document.documentElement.lang=lang;
+    document.title=lang==='en'?'Privacy Policy — Bible':'Політика конфіденційності — Біблія';
+    document.getElementById('brand').textContent=lang==='en'?'BIBLE · ANDROID & WEB':'БІБЛІЯ · ANDROID І ВЕБ';
+    document.querySelector('nav').setAttribute('aria-label',lang==='en'?'Language':'Мова');
+    for(const code of ['en','uk']){
+      document.getElementById(code).hidden=code!==lang;
+      document.getElementById('footer-'+code).hidden=code!==lang;
+    }
+    for(const link of links)link.setAttribute('aria-current',String(link.dataset.lang===lang));
+    if(scroll)window.scrollTo(0,0);
+  }
+  for(const link of links)link.addEventListener('click',e=>{
+    e.preventDefault();
+    history.replaceState(null,'','#'+link.dataset.lang);
+    render(link.dataset.lang,true);
+  });
+  window.addEventListener('hashchange',()=>render(choose(),true));
+  render(choose(),false);
+})();
+</script>
 </main></body></html>
