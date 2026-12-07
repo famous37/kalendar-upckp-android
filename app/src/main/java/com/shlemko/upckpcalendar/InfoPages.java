@@ -65,9 +65,10 @@ final class InfoPages {
     }
     private void group(LinearLayout page,int title) {
         if(page.getChildCount()>0) ui.rule(page);
-        TextView label=ui.serif(a.getString(title),CalendarUi.SECTION_SP,ui.accent);
+        TextView label=ui.text(a.getString(title),14,ui.accent);
+        label.setTypeface(CalendarUi.MEDIUM);
         if(android.os.Build.VERSION.SDK_INT>=28)label.setAccessibilityHeading(true);
-        ui.above(page,label,page.getChildCount()==0?1:11);
+        ui.above(page,label,page.getChildCount()==0?1:12);
     }
     private void toggle(LinearLayout page,int title,int hint,String key,boolean defaultValue) {
         boolean value=a.prefs.getBoolean(key,defaultValue);
@@ -88,18 +89,32 @@ final class InfoPages {
     }
     View about() {
         LinearLayout page=ui.page();
-        LinearLayout header=ui.column();ui.pad(header,12,12,12,12);header.setGravity(Gravity.CENTER);
-        header.setBackground(ui.shape(ui.black?0xff22131a:WINE,14,0));
-        header.addView(ui.image(R.drawable.launcher_selected,0),ui.box(68,68));
-        TextView name=ui.serif(a.getString(R.string.app_name),23,PAPER);name.setGravity(Gravity.CENTER);ui.above(header,name,7);
-        TextView version=ui.text(BuildConfig.VERSION_NAME,14,GOLD);version.setGravity(Gravity.CENTER);ui.above(header,version,3);
-        page.addView(header);
-        TextView dedication=ui.serif(a.getString(R.string.dedication),a.fontSize(),ui.ink);
-        dedication.setTextIsSelectable(true);ui.pad(dedication,0,16,0,12);page.addView(dedication);
-        TextView author=ui.text(a.getString(R.string.developer_credit),16,ui.muted);page.addView(author);
-        page.addView(ui.link(0,a.getString(R.string.licenses),"",this::credits));
-        page.addView(ui.link(0,ChurchDate.language.getLanguage().equals("en")?"Privacy Policy":"Політика конфіденційності","",()->open("https://famous37.github.io/kalendar-upckp-android/privacy-calendar.html")));
+        LinearLayout header=ui.row();ui.pad(header,14,14,14,14);
+        header.setBackground(ui.shape(ui.surface,16,ui.border));
+        header.addView(ui.image(R.drawable.launcher_selected,0),ui.box(56,56));
+        LinearLayout identity=ui.column();ui.pad(identity,12,0,0,0);
+        TextView name=ui.text(a.getString(R.string.app_name),19,ui.ink);
+        name.setTypeface(CalendarUi.MEDIUM);identity.addView(name);
+        ui.above(identity,ui.text(a.getString(R.string.about_version,BuildConfig.VERSION_NAME),12,ui.muted),2);
+        header.addView(identity,ui.flex());page.addView(header);
+        aboutText(page,R.string.about_summary,12);
+        aboutSection(page,R.string.about_content_heading,R.string.about_features);
+        aboutSection(page,R.string.about_calendar_heading,R.string.about_traditions);
+        aboutSection(page,R.string.about_dedication_heading,R.string.dedication);
+        ui.above(page,ui.text(a.getString(R.string.developer_credit),14,ui.muted),12);
+        ui.above(page,ui.text(a.getString(R.string.about_sources_heading),14,ui.accent),16);
+        ui.rule(page);
+        page.addView(ui.link(R.drawable.ic_book,a.getString(R.string.licenses),"",this::credits));
+        page.addView(ui.link(R.drawable.ic_info,a.getString(R.string.about_privacy),"",()->open("https://famous37.github.io/kalendar-upckp-android/privacy-calendar.html")));
         return ui.scroll(page);
+    }
+    private void aboutSection(LinearLayout page,int title,int value){
+        ui.heading(page,a.getString(title));aboutText(page,value,3);
+    }
+    private void aboutText(LinearLayout page,int resource,int spacing){
+        TextView body=ui.text(a.getString(resource),Math.max(15,Math.min(a.fontSize(),20)-1),ui.ink);
+        body.setLineSpacing(ui.dp(2),1.10f);body.setTextIsSelectable(true);
+        ui.above(page,body,spacing);
     }
     private void credits() {
         LinearLayout body=ui.page();ui.pad(body,18,8,18,14);

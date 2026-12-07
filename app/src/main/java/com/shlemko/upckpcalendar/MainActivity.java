@@ -193,7 +193,8 @@ public final class MainActivity extends Activity {
             }
         }
         String title = screen == Screen.ARTICLE ? CalendarArticle.title(this) : screen == Screen.ABOUT ? getString(R.string.about) : screen == Screen.SETTINGS ? getString(R.string.settings) : getString(R.string.app_name);
-        TextView name = ui.serif(title, getResources().getConfiguration().screenWidthDp<380?18:19, ui.ink);
+        TextView name = ui.text(title, getResources().getConfiguration().screenWidthDp<380?17:18, ui.ink);
+        name.setTypeface(CalendarUi.MEDIUM);
         ui.pad(name, nested ? 2 : 8, 5, 0, 5);
         name.setMaxLines(2);
         name.setEllipsize(android.text.TextUtils.TruncateAt.END);

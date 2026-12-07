@@ -60,6 +60,7 @@ final class FeastCalculator {
         ScrollView scroll=ui.scroll(results);
         body.addView(scroll,new LinearLayout.LayoutParams(MATCH,0,1));
         boolean en=ChurchDate.language.getLanguage().equals("en");
+        CalendarDialog sheet=new CalendarDialog(a,a.getString(R.string.feast_calculator),body);
         Runnable update=()->{
             results.removeAllViews();
             CalendarStyle style=CalendarStyle.of(styles.getSelectedItemPosition());
@@ -67,12 +68,13 @@ final class FeastCalculator {
             try {selectedYear=Integer.parseInt(year.getText().toString());} catch(NumberFormatException ex){return;}
             if(selectedYear<1||selectedYear>9999)return;
             for(Event event:events(style,selectedYear)){
-                TextView title=ui.reading(en?event.en:event.uk,a.fontSize(),ui.ink);
-                ui.above(results,title,8);
                 int[] civil=CalendarMath.fromJulianDayGregorian(event.jdn),church=style.date(event.jdn);
                 String date=ChurchDate.full(civil);
                 if(!Arrays.equals(civil,church))date+=" · "+ChurchDate.full(church)+" ("+a.getResources().getStringArray(R.array.calendar_styles)[style.ordinal()]+")";
-                ui.above(results,ui.text(date,14,ui.accent),2);ui.rule(results);
+                String title=en?event.en:event.uk;
+                if(DateNavigation.supported(event.jdn))results.addView(ui.link(0,title,date,()->{sheet.dismiss();a.selectDay(event.jdn);}));
+                else{ui.above(results,ui.reading(title,a.fontSize(),ui.ink),8);ui.above(results,ui.text(date,14,ui.muted),2);}
+                ui.rule(results);
             }
         };
         year.addTextChangedListener(new android.text.TextWatcher(){public void beforeTextChanged(CharSequence s,int start,int count,int after){}public void onTextChanged(CharSequence s,int start,int before,int count){update.run();}public void afterTextChanged(android.text.Editable s){}});
@@ -81,6 +83,6 @@ final class FeastCalculator {
             public void onNothingSelected(AdapterView<?> parent){}
         });
         update.run();
-        CalendarDialog.read(a,a.getString(R.string.feast_calculator),body);
+        sheet.show();
     }
 }
