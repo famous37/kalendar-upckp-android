@@ -52,6 +52,7 @@ final class DayPage {
         ui.pad(article,6,4,6,4);article.setMinimumHeight(ui.dp(48));
         article.setBackground(ui.pressed(0,24,0));article.setFocusable(true);
         article.setContentDescription(CalendarArticle.title(a));
+        article.setTag("day_article_entry");
         article.setOnClickListener(v->a.openArticle());
         article.addView(ui.image(R.drawable.ic_article,ui.accent),ui.box(24,24));
         if(a.getResources().getConfiguration().screenWidthDp>=360){

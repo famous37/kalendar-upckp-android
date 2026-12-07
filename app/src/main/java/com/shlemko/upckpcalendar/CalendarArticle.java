@@ -63,7 +63,13 @@ final class CalendarArticle {
             row.setContentDescription(section.getString("toc"));
             row.setOnClickListener(v->a.showArticleSection(index));page.addView(row,ui.box(MATCH,WRAP));ui.rule(page);
         }
-        ui.above(page,ui.link(R.drawable.ic_calculator,CalendarComparison.title(a),"",()->CalendarComparison.show(a,a.date.civil[0])),12);
+        if(a.lastArticleSection()>=0 && a.lastArticleSection()<sections.length()){
+            JSONObject last=sections.getJSONObject(a.lastArticleSection());
+            LinearLayout resume=ui.link(R.drawable.ic_book,en?"Continue reading":"Продовжити читання",last.getString("toc"),a::resumeArticle);
+            resume.setTag("article_resume");
+            ui.above(page,resume,8);
+        }
+        ui.above(page,ui.link(R.drawable.ic_calculator,CalendarComparison.title(a),"",()->CalendarComparison.show(a,a.date.civil[0])),8);
     }
     private void chapter(JSONArray sections,int index)throws JSONException{
         JSONObject section=sections.getJSONObject(index);
@@ -79,9 +85,8 @@ final class CalendarArticle {
         for(int i=0;i<blocks.length();i++)block(blocks.getJSONObject(i));
         if(index==3)ui.above(page,ui.link(R.drawable.ic_calculator,CalendarComparison.title(a),"",()->CalendarComparison.show(a,a.date.civil[0])),12);
         page.addView(new View(a),ui.box(MATCH,12));ui.rule(page);
-        if(index>0)ui.above(page,ui.link(R.drawable.ic_left,en?"Previous section":"Попередній розділ",sections.getJSONObject(index-1).getString("toc"),()->a.showArticleSection(index-1)),4);
         if(index+1<sections.length())ui.above(page,ui.link(0,en?"Next section":"Наступний розділ",sections.getJSONObject(index+1).getString("toc"),()->a.showArticleSection(index+1)),4);
-        ui.above(page,ui.button(contentsLabel(a),()->a.showArticleSection(-1)),12);
+        else ui.above(page,ui.button(contentsLabel(a),()->a.showArticleSection(-1)),12);
     }
     private View heading(String value,int size){
         TextView v=ui.serif(value,Math.max(size,a.fontSize()+2),ui.ink);

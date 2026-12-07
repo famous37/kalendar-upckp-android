@@ -51,6 +51,7 @@ public final class MainActivity extends Activity {
     private Screen detailOrigin = Screen.DAY, settingsOrigin = Screen.DAY, articleOrigin = Screen.SETTINGS;
     private int articleScroll;
     int articleSection=-1;
+    private int articleLastSection=-1, articleLastScroll;
     private int observedToday, lastMonthDay;
     private LinearLayout root, bar, tabs;
     private FrameLayout stage;
@@ -73,6 +74,8 @@ public final class MainActivity extends Activity {
         prefs = getSharedPreferences("calendar_settings", MODE_PRIVATE);
         ChurchDate.style=CalendarPreferences.style(this);
         ChurchDate.language=CalendarPreferences.language(this);
+        articleLastSection=Math.max(-1,Math.min(4,prefs.getInt("article_last_section",-1)));
+        articleLastScroll=Math.max(0,prefs.getInt("article_last_scroll",0));
         try { data = CalendarData.load(this); }
         catch (Exception e) {
             new AlertDialog.Builder(this).setMessage(getString(R.string.load_failed))
@@ -198,7 +201,7 @@ public final class MainActivity extends Activity {
         languageButton.setGravity(android.view.Gravity.CENTER);
         languageButton.setContentDescription(getString(R.string.switch_language));
         bar.addView(languageButton,ui.box(48,48));
-        if (screen==Screen.ARTICLE) bar.addView(ui.icon(R.drawable.ic_article_contents,ui.accent,CalendarArticle.contentsLabel(this),()->showArticleSection(-1)),ui.box(48,48));
+        if (screen==Screen.ARTICLE && articleSection>=0) bar.addView(ui.icon(R.drawable.ic_article_contents,ui.accent,CalendarArticle.contentsLabel(this),()->showArticleSection(-1)),ui.box(48,48));
         if (!nested) bar.addView(ui.icon(R.drawable.ic_settings, ui.ink, getString(R.string.settings), () -> {
             settingsOrigin = screen;
             navigate(Screen.SETTINGS);
@@ -212,6 +215,19 @@ public final class MainActivity extends Activity {
     }
     private void navigation() {
         tabs.removeAllViews();
+        if(screen==Screen.ARTICLE){
+            boolean en=ChurchDate.language.getLanguage().equals("en");
+            if(articleSection<0){
+                articleNav(R.drawable.ic_left,en?"Calendar":"Календар",true,()->navigate(articleOrigin),"article_nav_exit");
+                articleNav(R.drawable.ic_article_contents,en?"Contents":"Зміст",false,()->{},"article_nav_contents");
+                articleNav(R.drawable.ic_right,en?"Read":"Читати",true,()->showArticleSection(0),"article_nav_next");
+            }else{
+                articleNav(R.drawable.ic_left,en?"Previous":"Попередній",articleSection>0,()->showArticleSection(articleSection-1),"article_nav_prev");
+                articleNav(R.drawable.ic_article_contents,en?"Contents":"Зміст",true,()->showArticleSection(-1),"article_nav_contents");
+                articleNav(R.drawable.ic_right,en?"Next":"Наступний",articleSection<4,()->showArticleSection(articleSection+1),"article_nav_next");
+            }
+            return;
+        }
         for (int i = 0; i < TABS.length; i++) {
             Screen target = TABS[i];
             boolean active = screen == target;
@@ -236,11 +252,25 @@ public final class MainActivity extends Activity {
             tabs.addView(item, ui.flex());
         }
     }
+    private void articleNav(int icon,String label,boolean enabled,Runnable action,String tag){
+        LinearLayout item=ui.column();item.setGravity(Gravity.CENTER);item.setMinimumHeight(ui.dp(48));
+        item.setTag(tag);item.setContentDescription(label);item.setEnabled(enabled);item.setFocusable(enabled);
+        item.setBackground(ui.pressed(0,12,0));
+        ImageView image=ui.image(icon,enabled?ui.accent:ui.muted);image.setAlpha(enabled?1f:.4f);
+        item.addView(image,ui.box(22,22));
+        TextView caption=ui.text(label,11,enabled?ui.ink:ui.muted);caption.setGravity(Gravity.CENTER);
+        caption.setAlpha(enabled?1f:.55f);caption.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        item.addView(caption,ui.box(MATCH,WRAP));ui.pad(item,2,4,2,4);
+        if(enabled)item.setOnClickListener(v->action.run());tabs.addView(item,ui.flex());
+    }
     private void remember() {
         if (screen == Screen.DAY && pageView instanceof ScrollView) dayScroll = pageView.getScrollY();
         if (screen == Screen.MONTH && pageView != null) monthScroll=pageView.getScrollY();
         if (screen == Screen.SETTINGS && pageView != null) settingsScroll=pageView.getScrollY();
-        if (screen == Screen.ARTICLE && pageView != null) articleScroll=pageView.getScrollY();
+        if (screen == Screen.ARTICLE && pageView != null) {
+            articleScroll=pageView.getScrollY();
+            if(articleSection>=0)saveArticlePosition(articleSection,articleScroll);
+        }
         if (screen == Screen.SEARCH || screen == Screen.FAVORITES) {
             browse.remember();
             if(screen == Screen.SEARCH) {searchFirst=browseFirst;searchTop=browseTop;}
@@ -400,9 +430,22 @@ public final class MainActivity extends Activity {
     void picker(int initial) { DateNavigation.show(this,initial,false); }
     void about() { navigate(Screen.ABOUT); }
     void openArticle() { articleOrigin=screen; articleScroll=0; articleSection=-1; navigate(Screen.ARTICLE); }
+    int lastArticleSection(){return articleLastSection;}
+    private void saveArticlePosition(int section,int offset){
+        articleLastSection=section;articleLastScroll=Math.max(0,offset);
+        prefs.edit().putInt("article_last_section",section).putInt("article_last_scroll",articleLastScroll).apply();
+    }
+    void resumeArticle(){
+        if(screen!=Screen.ARTICLE || articleLastSection<0)return;
+        int section=articleLastSection,offset=articleLastScroll;
+        articleSection=section;articleScroll=offset;render();
+    }
     void showArticleSection(int section) {
         if(screen!=Screen.ARTICLE || section < -1 || section > 4)return;
-        articleSection=section;articleScroll=0;render();
+        if(articleSection>=0 && pageView!=null)saveArticlePosition(articleSection,pageView.getScrollY());
+        articleSection=section;articleScroll=0;
+        if(section>=0)saveArticlePosition(section,0);
+        render();
     }
     private void back() {
         switch (screen) {
