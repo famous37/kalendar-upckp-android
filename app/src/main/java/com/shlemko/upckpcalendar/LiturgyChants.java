@@ -41,24 +41,27 @@ final class LiturgyChants {
     private static final Entry ASCENSION=e(7,"Ps 107:6","Ps 107:2",2,"Ps 46:6,2","Ps 46:6");
     private static final Entry NATIVITY=e(8,"Ps 65:4","Ps 65:1-2",1,"Ps 18:2-3","Ps 110:9");
     private static final Entry THEOPHANY=e(4,"Ps 117:26-27","Ps 117:1",4,"Ps 28:1,3","Tit 2:11");
-    private static final Entry TRANSFIGURATION=e(4,"Ps 103:24","Ps 103:1",8,"Ps 88:12,16","Ps 88:16-17");
+    private static final Entry TRANSFIGURATION=e(4,"Ps 91:6","Ps 91:2",8,"Ps 88:12-13","Ps 88:16");
     private static final Entry CROSS=e(7,"Ps 98:5","Ps 98:1",1,"Ps 73:2,12","Ps 4:7");
     private static final Entry[] BRIGHT={
         PASCHA,
         e(8,"Ps 18:5","Ps 18:2",1,"Ps 88:6,8",""),
         e(3,"Lk 1:46-47","Lk 1:48",8,"Ps 131:8,11",""),
-        e(6,"Ps 44:18","Ps 44:11",2,"Lk 1:46-48",""),
+        e(6,"Ps 44:18","Ps 44:11",3,"Lk 1:46-48",""),
         e(3,"Ps 46:7","Ps 46:2",4,"Ps 44:5,8",""),
         e(8,"Ps 18:5","Ps 18:2",1,"Ps 88:6,8",""),
         e(3,"Ps 26:1","Ps 26:1",5,"Ps 92:1","")
     };
     private static final Entry PENTECOST=e(8,"Ps 18:5","Ps 18:2",1,"Ps 32:6,13","Ps 142:10");
     private static final Entry HOLY_SPIRIT=e(6,"Ps 27:9","Ps 27:1",2,"Ps 50:3,13","Ps 142:10");
+    private static final Entry MIDFEAST=e(3,"Ps 146:5","Ps 146:1",1,"Ps 73:2,12","Jn 6:56");
+    private static final Entry FATHERS=e(4,"Dan 3:26","Dan 3:27",1,"Ps 49:1,5","Ps 148:1; Ps 32:1");
+    private static final Entry ALL_SAINTS=e(8,"Ps 75:12","Ps 75:2",4,"Ps 33:18,20","Ps 148:1; Ps 32:1");
     private static final Entry THOMAS=e(3,"Ps 146:5","Ps 146:1",8,"Ps 94:1,3","Ps 147:1");
     private static final Entry MYRRHBEARERS=e(6,"Ps 27:9","Ps 27:1",8,"Ps 84:2,11","Ps 148:1");
     private static final Entry PARALYTIC=e(1,"Ps 32:22","Ps 32:1",5,"Ps 88:2-3","Ps 148:1");
     private static final Entry SAMARITAN=e(3,"Ps 46:7","Ps 46:2",4,"Ps 44:5,8","Ps 148:1");
-    private static final Entry BLIND=e(8,"Ps 75:12","Ps 75:2",8,"Ps 118:132,133","Ps 148:1");
+    private static final Entry BLIND=e(8,"Ps 75:12","Ps 75:2",8,"Ps 118:132-133","Ps 148:1");
     private static final Entry LENT_CROSS=e(6,"Ps 27:9","Ps 27:1",8,"Ps 73:2,12","Ps 4:7");
     private static final Entry MEMORIAL=e(6,"Ps 24:13","Ps 24:1",4,"Ps 64:5; Ps 44:18","Ps 64:5");
     private static final Entry THEODORE=e(7,"Ps 63:11","Ps 63:2",4,"Ps 91:13-14","Ps 111:6");
@@ -77,6 +80,9 @@ final class LiturgyChants {
         if(elapsed==21)return PARALYTIC;
         if(elapsed==28)return SAMARITAN;
         if(elapsed==35)return BLIND;
+        if(elapsed==24||elapsed==31)return MIDFEAST;
+        if(elapsed==42)return FATHERS;
+        if(elapsed==56)return ALL_SAINTS;
         if(d==-28)return LENT_CROSS;
         // A fixed saint or feast may supersede the memorial Saturday.
         if(FixedLectionary.readings(j,s).isEmpty()){
@@ -124,7 +130,7 @@ final class LiturgyChants {
     private static final Evening HIDE_NOT=v(8,"Ps 68:18-19","Ps 68:30,33",true);
     private static final Evening INHERITANCE=v(8,"Ps 60:6","Ps 60:3,5,9",true);
     private static final Evening[] BRIGHT_EVENINGS={
-        WONDERS,HEAVEN,v(8,"Ps 76:2","Ps 76:3,14",true),
+        WONDERS,HEAVEN,v(8,"Ps 76:2","Ps 76:3,11,14",true),
         v(7,"Ps 54:2","Ps 54:3-4,17-18",true),
         v(7,"Ps 17:2-3","Ps 17:3-4,7",true),INHERITANCE
     };
@@ -172,10 +178,8 @@ final class LiturgyChants {
             out.add((en?"Prokeimenon":"Прокимен")+tone+chants.pTone+": "+ref(chants.p,en));
             out.add((en?"Verse: ":"Стих: ")+ref(chants.verse,en));
             out.add((en?"Alleluia":"Алилуарій")+tone+chants.aTone+": "+ref(chants.a,en));
-            if(chants==BRIGHT[5]){
-                out.add((en?"Theotokos · additional prokeimenon · tone 3: ":"Богородиці · додатковий прокимен · глас 3: ")+ref("Lk 1:46-47",en));
-                out.add((en?"Theotokos · additional Alleluia verse: ":"Богородиці · додатковий стих алилуарія: ")+ref("Ps 44:11",en));
-            }
+
+            if(chants==ALL_SAINTS)out.add((en?"Saints · additional prokeimenon · tone 4: ":"Святим · додатковий прокимен · глас 4: ")+ref("Ps 67:36",en));
             if(chants==LENT_CROSS)out.add((en?"Sunday communion hymn: ":"Воскресний причасний: ")+ref("Ps 148:1",en));
             int d=LectionaryCycle.deltaToUpcoming(j,s);
             if(chants==WEEKDAY[5]&&(d==-36||d==-29||d==-22)){
@@ -183,8 +187,10 @@ final class LiturgyChants {
                 out.add((en?"For the departed · Alleluia verse: ":"Заупокійний стих алилуарія: ")+ref(MEMORIAL.a,en));
                 out.add((en?"For the departed · communion hymn: ":"Заупокійний причасний: ")+ref(MEMORIAL.communion,en));
             }
+            int elapsed=LectionaryCycle.elapsed(j,s);
+            if(festal&&(elapsed>=0&&elapsed<=6||elapsed==14||elapsed==21||elapsed==28||elapsed==35||elapsed==38))
+                out.add(en?"Communion hymn: Receive the Body of Christ; taste the fountain of immortality.":"Причасний: Тіло Христове прийміть, джерела безсмертя скуштуйте.");
             if(!chants.communion.isEmpty())out.add((en?"Communion hymn: ":"Причасний: ")+ref(chants.communion,en));
-            else if(festal)out.add(en?"Communion hymn: Receive the Body of Christ; taste the fountain of immortality.":"Причасний: Тіло Христове прийміть, джерела безсмертя скуштуйте.");
         }else if(LectionaryCycle.seasonalLiturgy(j,s)==LectionaryCycle.SeasonalLiturgy.PRESANCTIFIED&&
             TypikonRules.annunciationLiturgy(j,s)==null&&FixedLectionary.readings(j,s).isEmpty()){
             out.add((en?"Communion hymn: ":"Причасний: ")+ref("Ps 33:9",en));
