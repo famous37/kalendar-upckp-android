@@ -2,10 +2,10 @@
   "source": "https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/bohosluzhbovyj-apostol/dodatky-do-apostola/",
   "summary": {
     "total": 58,
-    "confirmed": 45,
+    "confirmed": 48,
     "previouslyCorrected": 6,
     "correctedContext": 3,
-    "remaining": 4
+    "remaining": 1
   },
   "variants": [
     {
@@ -330,7 +330,11 @@
         }
       ],
       "status": "needs_context",
-      "comment": "Не ототожнювати всі читання одного зачала: перевірити за конкретною службою та покажчиком."
+      "comment": "Звичайні межі 318-го зачала Євр 7:26–8:2 підтверджені українською Мінеєю та Постовою Тріоддю. Для Феодосія Чернігівського обидва історичні календарі друкують 7:25–8:2, тоді як інші богослужбові вказівки призначають Євр 13:17–21. Залишено окремою невирішеною локальною розбіжністю; не додавати автоматичний запис.",
+      "sources": [
+        "https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/mineya-svyatkova-chastyna-2/mefodiya-i-kyryla/",
+        "https://posledovania.ru/bogosluzhebnye-ukazaniya/2024-02-18"
+      ]
     },
     {
       "key": "Мк:2",
@@ -968,12 +972,13 @@
           "printed": "Ін., 65 зач., ХХ, 19 – 23"
         }
       ],
-      "status": "needs_context",
-      "comment": "Ін. 20:19–31 — Антипасха і 9-те воскресне Євангеліє; 20:19–23 — утреня П'ятидесятниці; 20:19–25 — вечірня Пасхи. Запис 5 травня 2019 про вечірню ще потребує незалежної звірки; літургійне читання виправлено окремо.",
+      "status": "confirmed_variant",
+      "comment": "Ін 20:19–31 — літургія Антипасхи та дев'яте воскресне Євангеліє; 20:19–23 — утреня П'ятидесятниці; 20:19–25 — вечірня Пасхи. Богослужбові вказівки для Антипасхи передбачають вечірню зі входом і великим прокимном без окремого Євангелія; рядок 5 травня 2019 збережено в історичному архіві, але не поширено на універсальний цикл.",
       "sources": [
-        "https://azbyka.ru/shemy/spisok-vseh-bogosluzhebnyh-zachal-evangelija.shtml",
-        "https://www.oca.org/readings/monthly/2019/05"
-      ]
+        "https://patriarchia.ru/bu/2025-04-27",
+        "https://azbyka.org/otechnik/Ioann_Maslov/prakticheskoe-rukovodstvo-dlja-svjashhenno-tserkovnosluzhitelej-pri-sovershenii-bogosluzhenij-v-dvunadesjatye-prazdniki-dni-postnoj-i-tsvetnoj-triodi/7_13"
+      ],
+      "verification": "independent_lectionary_and_service_rubrics"
     },
     {
       "key": "Мф:83",
@@ -1603,8 +1608,13 @@
           "printed": "1 Кор., 125 зач., І, 26 – 29"
         }
       ],
-      "status": "needs_context",
-      "comment": "Не ототожнювати всі читання одного зачала: перевірити за конкретною службою та покажчиком."
+      "status": "confirmed_variant",
+      "comment": "Вечірня Великої п'ятниці 1 Кор 1:18–2:2; Воздвиження 1:18–24; субота після Воздвиження 1:26–29 (від половини). Універсальний цикл уже зберігає три окремі уривки.",
+      "sources": [
+        "https://www.oca.org/saints/lives/20120/09/13/25-great-and-holy-friday",
+        "https://azbyka.org/otechnik/Mihail_Skaballanovich/vozdvizhenie-chestnogo-i-zhivotvorjashego-kresta-gospodnja/5_5_1"
+      ],
+      "verification": "independent_lectionary_and_service_rubrics"
     },
     {
       "key": "Діян:1",
@@ -2110,8 +2120,14 @@
           "printed": "1 Кор., 130 зач., ІV, 1 – 5"
         }
       ],
-      "status": "needs_context",
-      "comment": "Не ототожнювати всі читання одного зачала: перевірити за конкретною службою та покажчиком."
+      "status": "confirmed_variant",
+      "comment": "П'ятниця шостої седмиці 1 Кор 4:5–8 (від половини); субота 14-ї седмиці 4:1–5. Обидва уривки вже наявні в ordinary.",
+      "sources": [
+        "https://goarchdiocese.ca/lectionary/",
+        "https://patriarchia.ru/bu/2026-07-10",
+        "https://www.patriarchia.ru/bu/2024-09-28"
+      ],
+      "verification": "independent_lectionary_and_service_rubrics"
     },
     {
       "key": "Лк:48",
