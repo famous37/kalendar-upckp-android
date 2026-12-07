@@ -433,5 +433,73 @@
     "paschaOffsets": [
       -42
     ]
+  },
+  {
+    "id": "thomas_apostle",
+    "title": "Апостол Фома",
+    "title_en": "St Thomas the Apostle",
+    "file": "Saint Thomas K. Tzanes.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Saint_Thomas_K._Tzanes.png",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Saint_Thomas_K._Tzanes.png",
+    "sha1": "e6371530d23fef19fe4ae600a07291cf674b4925",
+    "artist": "Константинос Цанес · XVII ст. · Грецький інститут, Венеція",
+    "artist_en": "Konstantinos Tzanes · 17th century · Hellenic Institute, Venice",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "10-06"
+    ]
+  },
+  {
+    "id": "james_just",
+    "title": "Апостол Яків, брат Господній",
+    "title_en": "St James the Brother of the Lord",
+    "file": "James the Just (Novgorod, 16 c.).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:James_the_Just_%28Novgorod%2C_16_c.%29.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/40/James_the_Just_%28Novgorod%2C_16_c.%29.jpg",
+    "sha1": "b5e7910512856360a39e12339889e216117a5781",
+    "artist": "Новгородська ікона · XVI ст.",
+    "artist_en": "Novgorod icon · 16th century",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "10-23"
+    ]
+  },
+  {
+    "id": "theodore_stratelates",
+    "title": "Великомученик Феодор Стратилат",
+    "title_en": "St Theodore Stratelates",
+    "file": "Theodore Stratelates (17th c. Kremlin).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Theodore_Stratelates_%2817th_c._Kremlin%29.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Theodore_Stratelates_%2817th_c._Kremlin%29.jpg",
+    "sha1": "86cfe186c286dfb02a0764745cc6a17e9dde7cec",
+    "artist": "Близько 1584 р. · поновлення XVIII ст. · Музеї Кремля",
+    "artist_en": "Circa 1584 · 18th-century overpainting · Kremlin Museums",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "02-08",
+      "06-08"
+    ]
+  },
+  {
+    "id": "john_climacus",
+    "title": "Преподобний Іоан Ліствичник",
+    "title_en": "St John Climacus",
+    "file": "Ivan Ivanovich's dimensional icon (1554, Kremlin museum).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ivan_Ivanovich%27s_dimensional_icon_%281554%2C_Kremlin_museum%29.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Ivan_Ivanovich%27s_dimensional_icon_%281554%2C_Kremlin_museum%29.jpg",
+    "sha1": "5054c6c397c038b137f5cea08f5ee00070acc9cc",
+    "artist": "1554 р. · поновлення XIX ст. · Музеї Кремля",
+    "artist_en": "1554 · 19th-century overpainting · Kremlin Museums",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "03-30"
+    ],
+    "paschaOffsets": [
+      -21
+    ]
   }
 ]
