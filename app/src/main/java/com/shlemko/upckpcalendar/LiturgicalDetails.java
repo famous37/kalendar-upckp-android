@@ -113,15 +113,17 @@ final class LiturgicalDetails {
                     JSONArray pair=null;
                     if(tri!=0)pair=cycle.getJSONObject("triodion").optJSONArray(String.valueOf(tri));
                     else if(elapsed>=0&&elapsed<50)pair=cycle.getJSONArray("pascha").optJSONArray(elapsed);
-                    else if(LectionaryCycle.validOrdinary(ai)&&LectionaryCycle.validOrdinary(gi)){
+                    else if(LectionaryCycle.validOrdinary(ai)||LectionaryCycle.validOrdinary(gi)){
                         JSONArray w=cycle.getJSONArray("ordinary");
                         pair=new JSONArray();
-                        pair.put(w.getJSONArray(ai/7).getJSONArray(ai%7).getString(0));
-                        pair.put(w.getJSONArray(gi/7).getJSONArray(gi%7).getString(1));
+                        pair.put(LectionaryCycle.validOrdinary(ai)?w.getJSONArray(ai/7).getJSONArray(ai%7).getString(0):"");
+                        pair.put(LectionaryCycle.validOrdinary(gi)?w.getJSONArray(gi/7).getJSONArray(gi%7).getString(1):"");
                     }
                     if(pair!=null){
-                        add(a,body,(en?"Apostle: ":"Апостол: ")+LectionaryCycle.localize(pair.getString(0),en));
-                        add(a,body,(en?"Gospel: ":"Євангеліє: ")+LectionaryCycle.localize(pair.getString(1),en));
+                        if(!pair.getString(0).isEmpty())add(a,body,(en?"Apostle: ":"Апостол: ")+LectionaryCycle.localize(pair.getString(0),en));
+                        else add(a,body,en?"Apostle: substitution not yet resolved.":"Апостол: заміна ще не визначена.");
+                        if(!pair.getString(1).isEmpty())add(a,body,(en?"Gospel: ":"Євангеліє: ")+LectionaryCycle.localize(pair.getString(1),en));
+                        else add(a,body,en?"Gospel: substitution not yet resolved.":"Євангеліє: заміна ще не визначена.");
                     }else{
                         JSONArray office=tri==0?null:cycle.getJSONObject("lentenOffice").optJSONArray(String.valueOf(tri));
                         if(office!=null){
@@ -152,7 +154,9 @@ final class LiturgicalDetails {
                         add(a,body,LectionaryCycle.localize(weekend[3],en));
                         collision=true;
                     }
-                    if(winter)add(a,body,en?"Winter realignment and feast-day substitutions require further verification; ordinary indices are provisional.":"Зимове вирівнювання циклів та святкові заміни потребують звірки; рядові індекси попередні.");
+                    if(tri==0&&(LectionaryCycle.winterWeekdayRepeat(j,style,false)||LectionaryCycle.winterWeekdayRepeat(j,style,true)))
+                        add(a,body,en?"Weekday readings realigned by the Theophany repetition rule.":"Рядові читання вирівняно за правилом Богоявленської відступки.");
+                    if(winter)add(a,body,en?"Winter weekend and festal substitutions require the daily rubric.":"Зимові суботні, недільні та святкові заміни потребують звірки за уставом дня.");
                     String[] feast=LectionaryCycle.fixedFeast(j,style);
                     if(feast!=null){
                         a.ui.heading(body,en?"Readings of the fixed feast":"Читання нерухомого свята");

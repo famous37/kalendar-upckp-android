@@ -3,7 +3,9 @@
   "source": [
     "https://biblio.cerkva.info/pokazhchyk-ievanhelskykh-i-apostolskykh-chytan-tserkovnykh/",
     "https://azbyka.org/days/p-ukazatel-evangelskih-i-apostolskih-chtenij-na-kazhdyj-den-goda",
-    "https://www.byzcath.org/index.php/resources/worship-prayer-old/lectionary-mainmenu-114"
+    "https://www.byzcath.org/index.php/resources/worship-prayer-old/lectionary-mainmenu-114",
+    "https://azbyka.org/days/p-ukazatel-evangelskih-i-apostolskih-chtenij-na-kazhdyj-den-goda",
+    "https://m.pravenc.ru/text/2463363.html"
   ],
   "pascha": [
     [
@@ -1166,6 +1168,32 @@
       [
         "1Tim 4:9-15",
         "Lk 19:1-10"
+      ]
+    ],
+    [
+      [
+        "1Pet 2:21-3:9",
+        "Mk 12:13-17"
+      ],
+      [
+        "1Pet 3:10-22",
+        "Mk 12:18-27"
+      ],
+      [
+        "1Pet 4:1-11",
+        "Mk 12:28-37"
+      ],
+      [
+        "1Pet 4:12-5:5",
+        "Mk 12:38-44"
+      ],
+      [
+        "2Pet 1:1-10",
+        "Mk 13:1-8"
+      ],
+      [
+        "2Tim 2:11-19",
+        "Lk 18:2-8"
       ]
     ]
   ],

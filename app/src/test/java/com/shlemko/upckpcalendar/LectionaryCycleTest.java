@@ -22,7 +22,9 @@ public class LectionaryCycleTest {
     }
     @Test public void boundsAndTranslation(){
         assertTrue(LectionaryCycle.validOrdinary(223));
-        assertFalse(LectionaryCycle.validOrdinary(224));
+        assertTrue(LectionaryCycle.validOrdinary(224));
+        assertTrue(LectionaryCycle.validOrdinary(229));
+        assertFalse(LectionaryCycle.validOrdinary(230));
         assertFalse(LectionaryCycle.validOrdinary(-1));
         assertEquals("1 Кор. 1:1–9",LectionaryCycle.localize("1Cor 1:1-9",false));
         assertEquals("1 Cor 1:1–9",LectionaryCycle.localize("1Cor 1:1-9",true));
@@ -37,6 +39,35 @@ public class LectionaryCycleTest {
         }
         assertEquals(12,LectionaryCycle.passionGospels().length);
         assertEquals("Rom 13:12-14:4",LectionaryCycle.fixedFeast(s.jdn(2027,6,24),s)[0]);
+    }
+    @Test public void preTriodionAndWeekdayAlignment(){
+        int repeats=0,autumnRepeats=0;
+        for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+            for(int y=1900;y<=2200;y++){
+                int p=s.pascha(y),publican=p-70;
+                assertEquals(-77,LectionaryCycle.triodionDelta(p-77,s));
+                assertEquals(229,LectionaryCycle.apostleIndex(publican-1,s));
+                assertEquals(229,LectionaryCycle.gospelIndex(publican-1,s));
+                for(int j=publican-42;j<publican;j++){
+                    for(boolean gospel:new boolean[]{false,true}){
+                        if(LectionaryCycle.winterWeekdayRepeat(j,s,gospel)){
+                            int index=gospel?LectionaryCycle.gospelIndex(j,s):LectionaryCycle.apostleIndex(j,s);
+                            assertTrue(LectionaryCycle.validOrdinary(index));
+                            assertEquals(Math.floorMod(j,7),Math.floorMod(index,7));
+                            repeats++;
+                        }
+                    }
+                }
+                int start=LectionaryCycle.lukeStart(p,s);
+                for(int j=p+50+119;j<start;j++){
+                    int index=LectionaryCycle.gospelIndex(j,s);
+                    if(Math.floorMod(j,7)<5){assertTrue(index>=0&&index<77);assertEquals(Math.floorMod(j,7),index%7);autumnRepeats++;}
+                    else assertEquals(-1,index);
+                }
+            }
+        }
+        assertTrue(repeats>0);
+        assertTrue(autumnRepeats>0);
     }
     @Test public void previousYearCycleInJanuary(){
         CalendarStyle s=CalendarStyle.JULIAN;

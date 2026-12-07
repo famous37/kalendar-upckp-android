@@ -3,7 +3,7 @@ import java.util.Locale;
 
 /** Year-independent indices for the Slavonic base lectionary.
  * The September Gospel jump is independent of the Apostle.
- * Christmas/Theophany and the pre-Triodion realignment require further rubrics.
+ * Weekday realignment after Theophany; Sunday and local feast substitutions remain separate.
  */
 final class LectionaryCycle {
     private LectionaryCycle(){}
@@ -17,16 +17,50 @@ final class LectionaryCycle {
     static int elapsed(int j,CalendarStyle s){return j-SundayCycle.previousPascha(j,s);}
     static int triodionDelta(int j,CalendarStyle s){
         int delta=deltaToUpcoming(j,s);
-        return delta>=-70&&delta<0?delta:0;
+        return (delta>=-70&&delta<0)||delta==-77?delta:0;
     }
-    /** 0-based ordinary row, Monday to Sunday, starting Monday of Holy Spirit. */
-    static int apostleIndex(int j,CalendarStyle s){return elapsed(j,s)-50;}
-    static int gospelIndex(int j,CalendarStyle s){
+    /** 0-based ordinary row, Monday to Sunday, starting Monday of Holy Spirit.
+     * Week 33 has Monday through Saturday only; Publican Sunday is in the Triodion.
+     */
+    static int rawApostleIndex(int j,CalendarStyle s){return elapsed(j,s)-50;}
+    static int rawGospelIndex(int j,CalendarStyle s){
         int start=lukeStart(SundayCycle.previousPascha(j,s),s);
-        return j>=start?17*7+j-start:apostleIndex(j,s);
+        return j>=start?17*7+j-start:rawApostleIndex(j,s);
     }
-    static boolean validOrdinary(int i){return i>=0&&i<32*7;}
-    /** Later winter readings must not be represented as a resolved daily order. */
+    static int publican(int j,CalendarStyle s){return SundayCycle.nextPascha(j,s)-70;}
+    static int afterTheophanySunday(int j,CalendarStyle s){
+        int year=s.date(publican(j,s))[0];
+        return nextSunday(s.jdn(year,1,6));
+    }
+    static int winterGapWeeks(int j,CalendarStyle s,boolean gospel){
+        int p=SundayCycle.previousPascha(j,s);
+        int nominalPublican=gospel?lukeStart(p,s)+16*7-1:p+50+33*7-1;
+        return Math.max(0,(publican(j,s)-nominalPublican)/7);
+    }
+    static boolean winterWeekdayRepeat(int j,CalendarStyle s,boolean gospel){
+        return j>afterTheophanySunday(j,s)&&j<publican(j,s)
+            &&Math.floorMod(j,7)<5&&winterGapWeeks(j,s,gospel)>0;
+    }
+    static int backwardIndex(int j,CalendarStyle s){return 230+j-publican(j,s);}
+    static int apostleIndex(int j,CalendarStyle s){
+        if(winterWeekdayRepeat(j,s,false))return backwardIndex(j,s);
+        if(j==publican(j,s)-1)return 229;
+        return rawApostleIndex(j,s);
+    }
+    static int gospelIndex(int j,CalendarStyle s){
+        if(winterWeekdayRepeat(j,s,true))return backwardIndex(j,s);
+        if(j==publican(j,s)-1)return 229;
+        int start=lukeStart(SundayCycle.previousPascha(j,s),s),raw=rawGospelIndex(j,s);
+        // Before the start of Luke, repeat the last necessary Matthew weekdays
+        // when the nominal 17-week Matthew/Mark sequence is exhausted.
+        if(j<start&&raw>=119){
+            if(Math.floorMod(j,7)>=5)return -1; // weekend substitution not yet resolved
+            return 77-(start-j);
+        }
+        return raw;
+    }
+    static boolean validOrdinary(int i){return i>=0&&i<230;}
+    /** Weekends and other exceptional winter substitutions still need precedence rules. */
     static boolean winterAdjustment(int j,CalendarStyle s){
         int[] d=s.date(j);return d[1]==12||d[1]==1||d[1]==2;
     }
