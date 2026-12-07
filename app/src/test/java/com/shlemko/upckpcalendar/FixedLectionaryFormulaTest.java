@@ -125,6 +125,20 @@ public final class FixedLectionaryFormulaTest {
         check(LectionaryCycle.replacesOrdinaryLiturgy(theophany,CalendarStyle.JULIAN));
         check(FixedLectionary.readings(theophany,CalendarStyle.JULIAN).stream()
             .anyMatch(e->e.apostle.equals("Tit 2:11-14,3:4-7")&&e.gospel.equals("Mt 3:13-17")));
+        for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+            for(int y=1;y<=9999;y++){
+                int p=s.pascha(y);
+                check(LectionaryCycle.seasonalLiturgy(p-53,s)==LectionaryCycle.SeasonalLiturgy.NO_LITURGY);
+                check(LectionaryCycle.seasonalLiturgy(p-51,s)==LectionaryCycle.SeasonalLiturgy.NO_LITURGY);
+                check(LectionaryCycle.seasonalLiturgy(p-42,s)==LectionaryCycle.SeasonalLiturgy.BASIL);
+                check(LectionaryCycle.seasonalLiturgy(p-43,s)==LectionaryCycle.SeasonalLiturgy.CHRYSOSTOM);
+                for(int d=-6;d<=-4;d++)check(LectionaryCycle.seasonalLiturgy(p+d,s)==LectionaryCycle.SeasonalLiturgy.PRESANCTIFIED);
+                check(LectionaryCycle.seasonalLiturgy(p-3,s)==LectionaryCycle.SeasonalLiturgy.BASIL);
+                check(LectionaryCycle.seasonalLiturgy(p-2,s)==LectionaryCycle.SeasonalLiturgy.NO_LITURGY);
+                check(LectionaryCycle.seasonalLiturgy(p-1,s)==LectionaryCycle.SeasonalLiturgy.BASIL);
+                check(LectionaryCycle.seasonalLiturgy(p,s)==LectionaryCycle.SeasonalLiturgy.CHRYSOSTOM);
+            }
+        }
         System.out.println("Fixed lectionary: "+checks+" checks passed");
     }
 }
