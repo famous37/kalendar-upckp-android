@@ -153,4 +153,39 @@ public class KatavasiaCycleTest {
             }
         }
     }
+
+    @Test public void holyWeekAndCrossVenerationOdes(){
+        int[] offsets={-28,-6,-5,-4,-3,-2};
+        int[][] odes={{1,3,4,5,6,7,8,9},{1,8,9},{8,9},{3,8,9},{1,3,4,5,6,7,8,9},{5,8,9}};
+        KatavasiaCycle.Cycle[] cycles={KatavasiaCycle.Cycle.LENT_CROSS,KatavasiaCycle.Cycle.HOLY_MONDAY,
+            KatavasiaCycle.Cycle.HOLY_TUESDAY,KatavasiaCycle.Cycle.HOLY_WEDNESDAY,
+            KatavasiaCycle.Cycle.HOLY_THURSDAY,KatavasiaCycle.Cycle.HOLY_FRIDAY};
+        for(boolean en:new boolean[]{false,true}){
+            int total=0;
+            for(int i=0;i<cycles.length;i++){
+                Set<Integer> expected=new HashSet<>();
+                for(int ode:odes[i])expected.add(ode);
+                for(int ode=0;ode<=10;ode++){
+                    String t=KatavasiaCycle.text(cycles[i],ode,en);
+                    if(expected.contains(ode)){assertNotNull(t);assertFalse(t.trim().isEmpty());total++;}
+                    else assertNull(t);
+                }
+                for(CalendarStyle style:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+                    for(int y=1900;y<=2200;y++){
+                        int j=style.pascha(y)+offsets[i];
+                        if(LectionaryCycle.fixedKey(j,style)==325)continue;
+                        assertEquals(cycles[i],KatavasiaCycle.cycle(j,style));
+                        java.util.List<String> a=KatavasiaCycle.notes(j,style,en);
+                        assertEquals(2,a.size());
+                        for(int ode=1;ode<=9;ode++){
+                            String marker=(en?"Ode ":"Пісня ")+ode+". ";
+                            assertEquals(expected.contains(ode),a.get(1).contains(marker));
+                        }
+                        assertTrue(HymnCycle.notes(j,style,en).containsAll(a));
+                    }
+                }
+            }
+            assertEquals(27,total);
+        }
+    }
 }
