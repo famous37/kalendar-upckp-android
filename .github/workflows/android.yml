@@ -270,8 +270,8 @@ jobs:
           sha256sum "Tserkovnyi-Kalendar-$version-signed.apk" "Tserkovnyi-Kalendar-$version-signed.aab" > SHA256SUMS.txt
           release_flags=()
           if [[ "$version" == *-* ]]; then release_flags+=(--prerelease); else release_flags+=(--latest); fi
-          if [[ "$version" == "4.2.0" ]]; then
-            cp RELEASE_NOTES_4.2.0.md "$RUNNER_TEMP/calendar-release-notes.md"
+          if [[ -f "RELEASE_NOTES_$version.md" ]]; then
+            cp "RELEASE_NOTES_$version.md" "$RUNNER_TEMP/calendar-release-notes.md"
           else
             printf '%s\n' 'APK підписано постійним ключем. Перехід зі старої debug-версії може вимагати одноразового перевстановлення.' > "$RUNNER_TEMP/calendar-release-notes.md"
           fi

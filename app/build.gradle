@@ -6,8 +6,8 @@ android {
         applicationId 'com.shlemko.upckpcalendar.beta'
         minSdk 24
         targetSdk 36
-        versionCode 42027
-        versionName '4.2.1-beta.1'
+        versionCode 42028
+        versionName '4.2.1'
         buildConfigField 'boolean', 'PLAY_DISTRIBUTION', project.hasProperty('playDistribution') ? 'true' : 'false'
         testInstrumentationRunner 'com.shlemko.upckpcalendar.CalendarTestRunner'
     }
