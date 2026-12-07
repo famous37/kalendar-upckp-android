@@ -11,6 +11,11 @@ for name in names:
     path=src/(name+'.java')
     assert path.is_file(),path
     shutil.copyfile(path,dest/path.name)
+    if name=='LiturgicalDetails':
+        target=dest/path.name
+        text=target.read_text(encoding='utf8')
+        assert 'private static String fastEnglish(' in text
+        target.write_text(text.replace('private static String fastEnglish(', 'static String fastEnglish('),encoding='utf8')
 assets=android/'app/src/main/assets'
 for file in ['calendar.json','calendar_en_2027.json','lectionary_cycle.json','articles/calendar-en.json','articles/calendar-uk.json']:
     out=root/'docs/data'/file

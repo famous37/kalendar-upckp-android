@@ -44,6 +44,7 @@ public final class WebEngine {
         return "{\"j\":"+j+",\"civil\":"+ints(d.civil)+",\"old\":"+ints(d.old)
           +",\"feast\":"+q(DayAppearance.title(r.feast,d.locale))+",\"moving\":"+q(CommemorationUi.movingTitle(d))
           +",\"note\":"+q(r.note)+",\"saints\":"+strings(r.saints)
+          +",\"fasting\":"+q(d.fasting().equals(LiturgicalCalendar.NO_FAST_MARK)?"":("en".equals(lang)?LiturgicalDetails.fastEnglish(d.fasting()):d.fasting()))
           +",\"art\":"+q(FeastIcon.forDate(d))+",\"great\":"+DayAppearance.great(d)
           +",\"movingCategory\":"+q(CommemorationUi.movingCategory(d))+",\"fixedCategory\":"+q(CommemorationUi.fixedCategory(d))
           +",\"fixedSaint\":"+q(CommemorationUi.fixedSaint(d))+",\"related\":"+rel

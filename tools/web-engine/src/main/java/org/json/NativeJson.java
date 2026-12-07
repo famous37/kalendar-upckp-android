@@ -6,6 +6,7 @@ final class NativeJson {
     @JSBody(params={"o","k"},script="var v=o[k];return v!=null&&typeof v==='object'&&!Array.isArray(v)?v:null;") static native JSObject object(JSObject o,String k);
     @JSBody(params={"o","k"},script="var v=o[k];return Array.isArray(v)?v:null;") static native JSObject array(JSObject o,String k);
     @JSBody(params={"o","k"},script="var v=o[k];return typeof v==='string'?v:null;") static native String string(JSObject o,String k);
+    @JSBody(params={"o","k"},script="return Object.prototype.hasOwnProperty.call(o,k);") static native boolean has(JSObject o,String k);
     @JSBody(params={"o"},script="return Object.keys(o).length;") static native int length(JSObject o);
     @JSBody(params={"o"},script="return Object.keys(o).join('\u001f');") static native String keys(JSObject o);
     @JSBody(script="return [];") static native JSObject newArray();

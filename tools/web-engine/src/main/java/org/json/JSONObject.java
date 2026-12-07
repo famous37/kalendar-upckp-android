@@ -13,5 +13,6 @@ public final class JSONObject {
     public String optString(String k){return optString(k,"");}
     public String optString(String k,String fallback){String s=NativeJson.string(raw,k);return s==null?fallback:s;}
     public Iterator<String> keys(){String s=NativeJson.keys(raw);return Arrays.asList(s.isEmpty()?new String[0]:s.split("\u001f")).iterator();}
+    public boolean has(String k){return NativeJson.has(raw,k);}
     public int length(){return NativeJson.length(raw);}
 }
