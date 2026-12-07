@@ -55,7 +55,7 @@ final class FixedLectionary {
         new Entry(125, "Святитель Григорій Богослов", "St Gregory the Theologian", "", "1Cor 12:7-11", "Jn 10:9-16", ""),
         new Entry(127, "Перенесення мощей святителя Іоана Золотоустого", "Translation of the relics of St John Chrysostom", "", "Heb 7:26-8:2", "Jn 10:9-16", ""),
         new Entry(705, "Преподобний Афанасій Афонський", "Venerable Athanasius of Athos", "", "Gal 5:22-6:2", "Lk 6:17-23", ""),
-        new Entry(715, "Рівноапостольний князь Володимир", "Equal-to-the-Apostles Prince Volodymyr", "", "Gal 1:11-19", "Jn 10:1-9", ""),
+        new Entry(715, "Рівноапостольний князь Володимир", "Equal-to-the-Apostles Prince Volodymyr", "Jn 10:9-16", "Gal 1:11-19", "Jn 10:1-9", ""),
         new Entry(719, "Преподобний Серафим Саровський (знайдення мощей)", "Venerable Seraphim of Sarov (uncovering of relics)", "", "Gal 5:22-6:2", "Lk 6:17-23", ""),
         new Entry(724, "Благовірні князі Борис і Гліб", "Right-believing Princes Borys and Hlib", "", "Rom 8:28-39", "Jn 15:17-16:2", ""),
         new Entry(725, "Успіння праведної Анни", "Dormition of Righteous Anna", "", "Gal 4:22-31", "Lk 8:16-21", ""),
@@ -136,6 +136,17 @@ final class FixedLectionary {
         List<Entry> out=new ArrayList<>();
         if(s==CalendarStyle.GREGORIAN)return out;
         int y=s.date(j)[0],p=SundayCycle.previousPascha(j,s);
+        // UOC-KP 2018/2019: distinct readings of movable commemorations.
+        int tri=LectionaryCycle.triodionDelta(j,s);
+        if(tri==-50)out.add(new Entry(0,"Усі преподобні отці, що в подвигу просяяли","All Holy Ascetic Fathers","","Gal 5:22-6:2","Mt 11:27-30",""));
+        if(tri==-35)out.add(new Entry(0,"Святитель Григорій Палама","St Gregory Palamas","","Heb 7:26-8:2","Jn 10:9-16",""));
+        if(j==p+5)out.add(new Entry(0,"Пресвята Богородиця · Живоносне джерело","Most Holy Theotokos · Life-Giving Spring","","Phil 2:5-11","Lk 10:38-42,11:27-28",""));
+        // The 2019 calendar assigns Prince Volodymyr's proper readings at
+        // the July coincidence; the ordinary council pair is attested in 2018.
+        if(j==Menologion2019.sixCouncilsSunday(y,s)&&LectionaryCycle.fixedKey(j,s)!=715)
+            out.add(new Entry(0,"Святі отці шістьох Вселенських соборів","Holy Fathers of the Six Ecumenical Councils","","Heb 13:7-16","Jn 17:1-13",""));
+        if(j==Menologion2019.seventhCouncilSunday(y,s))
+            out.add(new Entry(0,"Святі отці VII Вселенського собору","Holy Fathers of the Seventh Ecumenical Council","","Heb 13:7-16","Jn 17:1-13",""));
         // Local UOC-KP observance: second Sunday after Pentecost.
         if(j==p+63)out.add(new Entry(0,"Усі святі землі Української","All Saints of the Ukrainian Land","","Heb 11:33-12:2","Mt 4:25-5:12",""));
         // The Demetrius memorial Saturday is strictly before 26 October.
