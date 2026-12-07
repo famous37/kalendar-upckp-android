@@ -17,6 +17,7 @@ public final class CalendarData {
     private static final Pattern MARKS = Pattern.compile("^(?:r\\+|[+_%&-])+\\s*");
     private static volatile CalendarData cached;
     private final Day[][] months = new Day[12][];
+    private final Day[][] englishMonths = new Day[12][];
     private final JSONObject englishFixed, englishFeasts;
 
     public static CalendarData load(Context context) throws Exception {
@@ -43,20 +44,29 @@ public final class CalendarData {
             int n;
             while ((n = in.read(buf)) != -1) out.write(buf, 0, n);
             JSONArray records = new JSONObject(out.toString(StandardCharsets.UTF_8.name())).getJSONArray("months");
+            if(records.length()!=12)throw new IllegalStateException("Incomplete Ukrainian menologion");
             for (int m = 0; m < months.length; m++) {
                 JSONArray days = records.getJSONArray(m);
-                months[m] = new Day[days.length()];
+                int expected=CalendarStyle.JULIAN.daysInMonth(2028,m+1);
+                if(days.length()!=expected)throw new IllegalStateException("Invalid month length: "+(m+1));
+                months[m] = new Day[expected];
+                englishMonths[m] = new Day[expected];
                 for (int d = 0; d < days.length(); d++) {
                     JSONObject item = days.getJSONObject(d);
                     months[m][d] = new Day(clean(item.optString("feast")),
                             TextCorrections.saints(m + 1, d + 1, item.optString("saints")),
                             clean(item.optString("note")));
+                    String key=fixedKey(m+1,d+1);
+                    if(months[m][d].headline().isEmpty()||!englishFixed.has(key))throw new IllegalStateException("Missing fixed date: "+key);
+                    englishMonths[m][d]=readEnglishFixed(m+1,d+1);
+                    if(englishMonths[m][d].headline().isEmpty())throw new IllegalStateException("Empty English date: "+key);
                 }
             }
         }
     }
 
     public Day getOld(int month, int day) { return months[month - 1][day - 1]; }
+    static String fixedKey(int month,int day){return String.format(java.util.Locale.ROOT,"%02d-%02d",month,day);}
 
     Day localized(ChurchDate date) {
         Day base=localizedFixed(date);
@@ -67,12 +77,19 @@ public final class CalendarData {
         String note=base.note;
         String ordinaryPeriod=LiturgicalCalendar.ordinaryFestalPeriod(date.old[1],date.old[2],en);
         if(!ordinaryPeriod.isEmpty())note=ordinaryPeriod;
-        if(en&&date.old[1]==7&&date.old[2]==31)
-            note="Forefeast of the Procession of the Precious Cross · Eve of the Dormition Fast";
+        if(date.old[1]==7&&date.old[2]==31)
+            note=en?"Forefeast of the Procession of the Precious Cross · Eve of the Dormition Fast":"Передсвято винесення Чесного Хреста · Заговини на Успенський піст";
+        int md=date.old[1]*100+date.old[2];
+        // Use a common nominal heading before applying tradition-specific service rules.
+        if(md==201)note=en?"Forefeast of the Meeting of the Lord":"Передсвято Стрітення Господнього";
+        if(md==203)note=en?"Afterfeast of the Meeting of the Lord":"Післясвято Стрітення Господнього";
+        if(md==209)note=en?"Leavetaking of the Meeting of the Lord":"Віддання Стрітення Господнього";
+        if(md==324)note=en?"Forefeast of Annunciation":"Передсвято Благовіщення";
+        if(md==326)note=en?"Leavetaking of Annunciation":"Віддання Благовіщення";
         // Meeting and Annunciation services depend on the Paschal cycle.
         // Do not show their nominal fixed forefeast/leave-taking as an actual service.
         if(date.calendarStyle!=CalendarStyle.GREGORIAN){
-            int md=date.old[1]*100+date.old[2],j=date.jdn,p=date.calendarStyle.pascha(date.old[0]);
+            int j=date.jdn,p=date.calendarStyle.pascha(date.old[0]);
             int d=j-p,f=MeetingCycle.feastDelta(j,date.calendarStyle);
             if(md==201||md==203||md==209)note="";
             if(f<=-48){
@@ -91,14 +108,21 @@ public final class CalendarData {
         return new Day(base.feast,names,note);
     }
     private Day localizedFixed(ChurchDate date) {
-        String key=String.format(java.util.Locale.ROOT,"%02d-%02d",date.old[1],date.old[2]);
-        if(!date.locale.getLanguage().equals("en")) {
-            Day day=getOld(date.old[1],date.old[2]);
-            if (key.equals("02-28") && date.calendarStyle.leap(date.old[0])) {
-                ArrayList<String> names=new ArrayList<>(day.saints);
-                names.removeAll(getOld(2,29).saints);
-                day=new Day(day.feast,names,day.note);
-            }
+        int month=date.old[1],day=date.old[2];
+        boolean en=date.locale.getLanguage().equals("en");
+        Day[][] records=en?englishMonths:months;
+        Day base=records[month-1][day-1];
+        if(month==2&&day==28){
+            ArrayList<String> names=new ArrayList<>(base.saints);
+            List<String> leap=records[1][28].saints;
+            names.removeAll(leap);
+            if(!date.calendarStyle.leap(date.old[0]))names.addAll(leap);
+            base=new Day(base.feast,names,base.note);
+        }
+        if(en)return base;
+        return ukrainianHeading(base,fixedKey(month,day));
+    }
+    private static Day ukrainianHeading(Day day,String key) {
             if(!day.feast.isEmpty()) return day;
             String title="";
             switch(key) {
@@ -112,15 +136,16 @@ public final class CalendarData {
             // These calendar notes are promoted to the feast title, not repeated below it.
             String note=key.equals("01-05")||key.equals("09-01")||key.equals("12-24")?"":day.note;
             return title.isEmpty()?day:new Day(title,day.saints,note);
-        }
-        JSONArray values=englishFixed.optJSONArray(key);
+    }
+    private Day readEnglishFixed(int month,int day) throws org.json.JSONException {
+        String key=fixedKey(month,day);
+        JSONArray values=englishFixed.getJSONArray(key);
         ArrayList<String> names=new ArrayList<>();
-        if(values!=null) for(int i=0;i<values.length();i++) names.add(values.optString(i));
-        if(key.equals("02-28") && !date.calendarStyle.leap(date.old[0])) {
-            JSONArray leap=englishFixed.optJSONArray("02-29");
-            if(leap!=null) for(int i=0;i<leap.length();i++) names.add(leap.optString(i));
+        for(int i=0;i<values.length();i++){
+            String value=values.getString(i).trim();
+            if(!value.isEmpty()&&!names.contains(value))names.add(value);
         }
-        String feast=englishFeasts.optString(key,FeastNames.english(getOld(date.old[1],date.old[2]).feast));
+        String feast=englishFeasts.optString(key,FeastNames.english(getOld(month,day).feast));
         switch(key) {
             case "01-05": feast="Eve of Theophany"; break;
             case "09-01": feast="Beginning of the Indiction · Church New Year"; break;

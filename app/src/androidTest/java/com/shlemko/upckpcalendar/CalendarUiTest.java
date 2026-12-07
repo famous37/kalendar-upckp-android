@@ -59,6 +59,30 @@ public class CalendarUiTest {
         assertEquals(CalendarIndex.fold("пам’ять"),CalendarIndex.fold("пам'ять"));
     }
 
+    @Test public void fixedMenologionHasSharedDatesAndLeapRules() throws Exception {
+        CalendarData data=CalendarData.load(InstrumentationRegistry.getInstrumentation().getTargetContext());
+        java.util.Locale uk=java.util.Locale.forLanguageTag("uk-UA"),en=java.util.Locale.ENGLISH;
+        for(CalendarStyle style:CalendarStyle.values())for(int year:new int[]{2026,2028}){
+            for(int m=1;m<=12;m++)for(int d=1;d<=style.daysInMonth(year,m);d++){
+                int j=style.jdn(year,m,d);
+                CalendarData.Day u=new ChurchDate(j,style,uk).record(data);
+                CalendarData.Day e=new ChurchDate(j,style,en).record(data);
+                assertFalse("UK "+style+" "+m+"/"+d,u.headline().isEmpty());
+                assertFalse("EN "+style+" "+m+"/"+d,e.headline().isEmpty());
+                assertEquals("Duplicate UK saints",u.saints.size(),new java.util.HashSet<>(u.saints).size());
+                assertEquals("Duplicate EN saints",e.saints.size(),new java.util.HashSet<>(e.saints).size());
+                if(m==2&&(d==28||d==29)){
+                    boolean cassian=style.leap(year)?d==29:d==28;
+                    assertEquals(cassian,u.saints.stream().anyMatch(n->n.contains("Касіяна Римлянина")));
+                    assertEquals(cassian,e.saints.stream().anyMatch(n->n.contains("John Cassian")));
+                }
+            }
+        }
+        int j=CalendarStyle.GREGORIAN.jdn(2026,3,24);
+        assertEquals("Передсвято Благовіщення",new ChurchDate(j,CalendarStyle.GREGORIAN,uk).record(data).note);
+        assertEquals("Forefeast of Annunciation",new ChurchDate(j,CalendarStyle.GREGORIAN,en).record(data).note);
+    }
+
     @Test public void explicitDateContextDoesNotChangeForegroundDefaults() throws Exception {
         CalendarStyle originalStyle=ChurchDate.style;
         java.util.Locale originalLocale=ChurchDate.language;
