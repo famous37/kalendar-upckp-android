@@ -89,6 +89,9 @@ final class LiturgicalDetails {
         LinearLayout body=a.ui.page();
         TextView dateLabel=a.ui.text(date.weekday()+" · "+ChurchDate.full(date.civil,date.locale),14,a.ui.accent);
         body.addView(dateLabel);
+        CalendarData.Day commemorations=date.record(a.data);
+        if(!date.movable().isEmpty())a.ui.above(body,a.ui.metadata(CommemorationUi.qualifiedMoving(date),a.ui.ink),4);
+        if(!commemorations.feast.isEmpty())a.ui.above(body,a.ui.metadata(DayAppearance.title(commemorations.feast,date.locale),a.ui.ink),4);
         int tone=SundayCycle.tone(date.jdn,date.calendarStyle),matins=SundayCycle.matins(date.jdn,date.calendarStyle),sunday=SundayCycle.sundayAfterPentecost(date.jdn,date.calendarStyle);
         int fixedKey=LectionaryCycle.fixedKey(date.jdn,date.calendarStyle);
         boolean lordFeast=date.calendarStyle!=CalendarStyle.GREGORIAN&&LectionaryCycle.fixedLordFeast(date.jdn,date.calendarStyle);

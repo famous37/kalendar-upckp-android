@@ -68,7 +68,7 @@ final class CalendarIndex {
         final boolean feast;
         Entry(ChurchDate date, List<String> lines, boolean feast) {
             this.date = date; this.lines = lines; this.feast = feast;
-            for (String line : lines) normalized.add(fold(line+" "+FeastNames.english(line)));
+            for (String line : lines) normalized.add(fold(line+" "+FeastNames.english(line)+" "+CommemorationUi.label(date,line)));
         }
     }
 }

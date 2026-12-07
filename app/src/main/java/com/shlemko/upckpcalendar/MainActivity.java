@@ -542,7 +542,7 @@ public final class MainActivity extends Activity {
                 .append("\n").append(ChurchDate.full(date.old)).append(" · ").append(CalendarPreferences.label(this));
         java.util.LinkedHashSet<String> lines=new java.util.LinkedHashSet<>();
         for (String line : new String[]{date.movable(), item.feast, item.note})
-            if (!line.isEmpty()) lines.add(DayAppearance.title(line));
+            if (!line.isEmpty()) lines.add(CommemorationUi.label(date,line));
         lines.addAll(item.saints);
         for(String line:lines)msg.append("\n\n").append(line);
         Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, msg.toString());

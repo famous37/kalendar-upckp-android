@@ -83,9 +83,9 @@ final class MonthPage {
         LinearLayout preview=ui.column();ui.pad(preview,14,9,14,5);
         ui.card(preview);
         preview.addView(ui.metadata(selected.weekday()+" · "+ChurchDate.full(selected.civil),ui.accent));
-        String name=selected.movable();
-        if (name.isEmpty()) name=selected.record(a.data).headline();
-        ui.above(preview,ui.reading(DayAppearance.title(name),CalendarUi.READING_SP,ui.ink),4);
+        CalendarData.Day selectedRecord=selected.record(a.data);
+        for(String name:CommemorationUi.titles(selected,selectedRecord))
+            ui.above(preview,ui.reading(name,CalendarUi.READING_SP,ui.ink),4);
         TextView open=ui.button(a.getString(R.string.open_day),()->a.selectDay(selected.jdn));
         open.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);ui.pad(open,0,2,0,2);
         open.setBackground(ui.pressed(0,6,0));preview.addView(open);
@@ -94,8 +94,7 @@ final class MonthPage {
         page.addView(ui.link(R.drawable.ic_calculator,a.getString(R.string.feast_calculator),"",()->InfoPages.pascha(a,year)));
         if(!feasts.isEmpty())ui.heading(page,a.getString(R.string.month_feasts));
         for(ChurchDate day:feasts) {
-            String movable=day.movable(), fixed=day.record(a.data).feast;
-            String feast=movable.isEmpty()?DayAppearance.title(fixed):fixed.isEmpty()?DayAppearance.title(movable):DayAppearance.title(movable)+" · "+DayAppearance.title(fixed);
+            String feast=String.join("\n",CommemorationUi.titles(day,day.record(a.data)));
             page.addView(ui.link(0,feast,ChurchDate.format(day.civil)+" · "+day.weekday(),()->a.selectDay(day.jdn)));
             ui.rule(page);
         }

@@ -170,7 +170,7 @@ final class BrowsePage {
             CalendarIndex.Result value = getItem(index);
             ChurchDate d = value.date;
             dates.setText(java.util.Arrays.equals(d.old,d.civil)?ChurchDate.full(d.civil,d.locale):ChurchDate.format(d.old,d.locale)+" · "+ChurchDate.full(d.civil,d.locale));
-            label.setText(DayAppearance.title(value.label,d.locale));
+            label.setText(CommemorationUi.label(d,value.label));
             return row;
         }
     }

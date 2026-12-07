@@ -25,17 +25,32 @@ final class DayPage {
         Artwork.Work work=a.prefs.getBoolean("show_icons",true)?Artwork.forDate(a,date):null;
         CalendarData.Day record=date.record(a.data);
         String movable=date.movable();
-        if (!movable.isEmpty() || !record.feast.isEmpty()) {
-            band(page, a.getString(DayAppearance.great(date) ? R.string.great_feast : R.string.commemoration));
-            if (!movable.isEmpty()) feast(page,movable);
-            if (!record.feast.isEmpty() && !record.feast.equals(movable)) feast(page,record.feast);
+        if(!movable.isEmpty()){
+            band(page,CommemorationUi.movingCategory(date));
+            feast(page,CommemorationUi.movingTitle(date));
+        }
+        if(!record.feast.isEmpty()&&!DayAppearance.title(record.feast,date.locale).equals(CommemorationUi.movingTitle(date))){
+            band(page,CommemorationUi.fixedCategory(date));
+            feast(page,record.feast);
+        }else if(record.feast.isEmpty()&&CommemorationUi.pairedFixed(date)){
+            String saint=CommemorationUi.fixedSaint(date);
+            if(!saint.equals(CommemorationUi.movingTitle(date))){
+                band(page,CommemorationUi.fixedCategory(date));
+                feast(page,saint);
+            }
         }
         if(!record.note.isEmpty()&&!record.note.equals(record.feast)&&!record.note.equals(movable)){
             TextView note=ui.serif(record.note,Math.max(14,CalendarUi.READING_SP-1),ui.ink);
             note.setGravity(Gravity.CENTER);note.setTextIsSelectable(true);
             ui.above(page,note,5);
         }
-        if(work!=null) illustration(page,work);
+        if(work!=null){
+            illustration(page,work);
+            if(movable.isEmpty()&&record.feast.isEmpty()&&!CommemorationUi.pairedFixed(date)){
+                TextView caption=ui.metadata(Artwork.title(work),ui.muted);
+                caption.setGravity(Gravity.CENTER);ui.above(page,caption,2);
+            }
+        }
         else if(a.prefs.getBoolean("show_icons",true)) {
             LinearLayout emblem=ui.row(); emblem.setGravity(Gravity.CENTER);
             ImageView mark=ui.image(R.drawable.ic_day_cross,ui.accent);
@@ -51,6 +66,14 @@ final class DayPage {
             ui.pad(label,8,0,0,0);link.addView(label,ui.flex());
             link.setContentDescription(a.getString(R.string.open_icon,Artwork.title(additional)));
             link.setOnClickListener(v->IconViewer.open(a,additional));ui.above(page,link,4);
+        }
+        int counterpart=CommemorationUi.counterpart(date);
+        if(counterpart!=0){
+            ChurchDate other=new ChurchDate(counterpart,date.calendarStyle,date.locale);
+            String detail=ChurchDate.format(other.old,date.locale);
+            if(!java.util.Arrays.equals(other.old,other.civil))detail+=" · "+ChurchDate.full(other.civil,date.locale);
+            else detail=ChurchDate.full(other.civil,date.locale);
+            page.addView(ui.link(R.drawable.ic_date_jump,CommemorationUi.counterpartLabel(date),detail,()->a.selectDay(counterpart)));
         }
         page.addView(ui.link(R.drawable.ic_book, date.locale.getLanguage().equals("en")?"Readings and rubrics":"Читання та устав","",()->LiturgicalDetails.show(a,date)));
         if (!record.saints.isEmpty()) ui.heading(page,a.getString(R.string.saints));
@@ -133,7 +156,7 @@ final class DayPage {
     private void band(LinearLayout page,String label) {
         LinearLayout row=ui.row(); row.setGravity(Gravity.CENTER);
         if (a.prefs.getBoolean("decor",true)) ornament(row);
-        TextView text=ui.small(label,ui.accent); text.setGravity(Gravity.CENTER); ui.pad(text,8,0,8,0); row.addView(text,new LinearLayout.LayoutParams(WRAP,WRAP,1f));
+        TextView text=ui.small(label,ui.accent); text.setGravity(Gravity.CENTER); ui.pad(text,8,0,8,0); row.addView(text,new LinearLayout.LayoutParams(0,WRAP,1f));
         if (a.prefs.getBoolean("decor",true)) ornament(row);
         ui.above(page,row,12);
     }
