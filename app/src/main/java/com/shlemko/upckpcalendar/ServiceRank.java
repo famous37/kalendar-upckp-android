@@ -44,12 +44,18 @@ final class ServiceRank {
     static Rank serviceRank(int j,CalendarStyle s){
         int key=LectionaryCycle.fixedKey(j,s);
         Rank result=fixedRank(key);
+        int y=s.date(j)[0];
+        // First remove displaced or optional fixed-day ranks.
+        for(FixedLectionary.Entry e:FixedLectionary.ENTRIES){
+            if(e.key!=key||e.transfer.isEmpty())continue;
+            int[] days=FixedLectionary.serviceDates(e,y,s);
+            if(days.length!=1||days[0]!=j)result=null;
+        }
+        // Then add definite transfers; order of records cannot change the result.
         for(FixedLectionary.Entry e:FixedLectionary.ENTRIES){
             if(e.transfer.isEmpty())continue;
-            int y=s.date(j)[0];int[] days=FixedLectionary.serviceDates(e,y,s);
-            boolean appointed=SaintCoincidences.contains(days,j);
-            if(e.key==key&&!appointed)result=null;
-            if(appointed&&days.length==1){
+            int[] days=FixedLectionary.serviceDates(e,y,s);
+            if(days.length==1&&days[0]==j){
                 Rank r=fixedRank(e.key);
                 if(r!=null&&(result==null||r.ordinal()<result.ordinal()))result=r;
             }
