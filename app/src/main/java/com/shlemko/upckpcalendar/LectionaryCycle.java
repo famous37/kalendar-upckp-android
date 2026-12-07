@@ -130,6 +130,21 @@ final class LectionaryCycle {
         if(d==-7||j==SundayCycle.previousPascha(j,s))return SeasonalLiturgy.CHRYSOSTOM;
         return null;
     }
+    /** Eucharistic readings of a Menaion commemoration are not automatically
+     * appointed at every service. Annunciation has its own explicit rubrics.
+     * Keep the Menaion records independent of the service that uses them. */
+    enum FixedReadingAppointment { ORDINARY, CONDITIONAL, OMIT_EUCHARISTIC }
+    static FixedReadingAppointment fixedReadingAppointment(int j,CalendarStyle s){
+        if(s==CalendarStyle.GREGORIAN||noLiturgyRoyalHours(j,s))
+            return FixedReadingAppointment.OMIT_EUCHARISTIC;
+        if(TypikonRules.annunciationLiturgy(j,s)!=null||fixedLordFeast(j,s))
+            return FixedReadingAppointment.ORDINARY;
+        SeasonalLiturgy kind=seasonalLiturgy(j,s);
+        if(kind==SeasonalLiturgy.NO_LITURGY)return FixedReadingAppointment.OMIT_EUCHARISTIC;
+        if(kind==SeasonalLiturgy.PRESANCTIFIED||kind==SeasonalLiturgy.NO_FULL_LITURGY)
+            return FixedReadingAppointment.CONDITIONAL;
+        return FixedReadingAppointment.ORDINARY;
+    }
     static boolean fixedLordFeast(int j,CalendarStyle s){
         int key=fixedKey(j,s);
         return key==106||key==806||key==914||key==1225;
