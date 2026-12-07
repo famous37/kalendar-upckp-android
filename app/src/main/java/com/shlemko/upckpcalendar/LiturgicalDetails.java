@@ -127,7 +127,30 @@ final class LiturgicalDetails {
                         if(office!=null){
                             a.ui.heading(body,en?"Hours and Vespers (source in Ukrainian)":"Часи та вечірня");
                             lines(a,body,office);
-                        }else add(a,body,en?"No verified base entry for this cycle day.":"Для цього дня циклу немає звіреного базового запису.");
+                        }else if(cycle.getJSONObject("additionalOffices").optJSONArray(String.valueOf(tri))==null)add(a,body,en?"No verified base entry for this cycle day.":"Для цього дня циклу немає звіреного базового запису.");
+                    }
+                    int officeKey=tri!=0?tri:elapsed;
+                    JSONArray additional=cycle.getJSONObject("additionalOffices").optJSONArray(String.valueOf(officeKey));
+                    if(officeKey==-2){
+                        a.ui.heading(body,en?"Matins · Twelve Passion Gospels":"Утреня · дванадцять Страсних Євангелій");
+                        String[] passion=LectionaryCycle.passionGospels();
+                        for(int i=0;i<passion.length;i++)add(a,body,(i+1)+". "+LectionaryCycle.localize(passion[i],en));
+                    }
+                    if(additional!=null){
+                        a.ui.heading(body,en?"Additional service readings":"Додаткові богослужбові читання");
+                        String[][] labels={{"Matins","Утреня"},{"Vespers","Вечірня"},{"First Hour","Перший час"},{"Third Hour","Третій час"},{"Sixth Hour","Шостий час"},{"Ninth Hour","Дев’ятий час"},{"Memorial","За упокій"}};
+                        for(int i=0;i<additional.length();i++){
+                            JSONArray row=additional.getJSONArray(i);String label=row.getString(0);
+                            if(!en)for(String[] l:labels)if(l[0].equals(label)){label=l[1];break;}
+                            add(a,body,label+": "+LectionaryCycle.localize(row.getString(1),en));
+                        }
+                        if(officeKey==48||officeKey==-57||officeKey==-36||officeKey==-29||officeKey==-22)collision=true;
+                    }
+                    for(String[] weekend:LectionaryCycle.festalWeekends(j,style)){
+                        a.ui.heading(body,weekend[en?1:0]);
+                        add(a,body,LectionaryCycle.localize(weekend[2],en));
+                        add(a,body,LectionaryCycle.localize(weekend[3],en));
+                        collision=true;
                     }
                     if(winter)add(a,body,en?"Winter realignment and feast-day substitutions require further verification; ordinary indices are provisional.":"Зимове вирівнювання циклів та святкові заміни потребують звірки; рядові індекси попередні.");
                     String[] feast=LectionaryCycle.fixedFeast(j,style);

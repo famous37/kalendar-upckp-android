@@ -38,7 +38,7 @@ final class LectionaryCycle {
             case 106:return new String[]{"Tit 2:11-14,3:4-7","Mt 3:13-17"};
             case 202:return new String[]{"Heb 7:7-17","Lk 2:22-40"};
             case 325:return new String[]{"Heb 2:11-18","Lk 1:24-38"};
-            case 624:return new String[]{"Rom 13:11-14:4","Lk 1:5-25,57-68,76,80"};
+            case 624:return new String[]{"Rom 13:12-14:4","Lk 1:5-25,57-68,76,80"};
             case 629:return new String[]{"2Cor 11:21-12:9","Mt 16:13-19"};
             case 806:return new String[]{"2Pet 1:10-19","Mt 17:1-9"};
             case 815:return new String[]{"Phil 2:5-11","Lk 10:38-42,11:27-28"};
@@ -48,6 +48,35 @@ final class LectionaryCycle {
             case 1225:return new String[]{"Gal 4:4-7","Mt 2:1-12"};
             default:return null;
         }
+    }
+    static int before(int j,int weekday){return j-1-Math.floorMod(j-1-weekday,7);}
+    static int after(int j,int weekday){return j+1+Math.floorMod(weekday-j-1,7);}
+    // All applicable commemorative weekend readings; do not infer precedence at collisions.
+    static java.util.List<String[]> festalWeekends(int j,CalendarStyle s){
+        java.util.List<String[]> out=new java.util.ArrayList<>();
+        int y=s.date(j)[0],cross=s.jdn(y,9,14);
+        if(j==before(cross,5))out.add(new String[]{"Субота перед Воздвиженням","Saturday before Exaltation","1Cor 2:6-9","Mt 10:37-11:1"});
+        if(j==before(cross,6))out.add(new String[]{"Неділя перед Воздвиженням","Sunday before Exaltation","Gal 6:11-18","Jn 3:13-17"});
+        if(j==after(cross,5))out.add(new String[]{"Субота після Воздвиження","Saturday after Exaltation","1Cor 1:26-29","Jn 8:21-30"});
+        if(j==after(cross,6))out.add(new String[]{"Неділя після Воздвиження","Sunday after Exaltation","Gal 2:16-20","Mk 8:34-9:1"});
+        for(int n=y-1;n<=y+1;n++){
+            int nat=s.jdn(n,12,25),theo=s.jdn(n,1,6);
+            if(j==before(nat,6)-7)out.add(new String[]{"Неділя святих праотців","Sunday of the Holy Forefathers","Col 3:4-11","Lk 14:16-24"});
+            if(j==before(nat,5))out.add(new String[]{"Субота перед Різдвом","Saturday before Nativity","Gal 3:8-12","Lk 13:18-29"});
+            if(j==before(nat,6))out.add(new String[]{"Неділя святих отців перед Різдвом","Sunday of the Holy Fathers before Nativity","Heb 11:9-10,17-23,32-40","Mt 1:1-25"});
+            if(j==after(nat,5))out.add(new String[]{"Субота після Різдва","Saturday after Nativity","1Tim 6:11-16","Mt 12:15-21"});
+            if(j==after(nat,6)&&j<nat+7)out.add(new String[]{"Неділя після Різдва","Sunday after Nativity","Gal 1:11-19","Mt 2:13-23"});
+            if(j==before(theo,5))out.add(new String[]{"Субота перед Богоявленням","Saturday before Theophany","1Tim 3:14-4:5","Mt 3:1-11"});
+            if(j==before(theo,6))out.add(new String[]{"Неділя перед Богоявленням","Sunday before Theophany","2Tim 4:5-8","Mk 1:1-8"});
+            if(j==after(theo,5))out.add(new String[]{"Субота після Богоявлення","Saturday after Theophany","Eph 6:10-17","Mt 4:1-11"});
+            if(j==after(theo,6))out.add(new String[]{"Неділя після Богоявлення","Sunday after Theophany","Eph 4:7-13","Mt 4:12-17"});
+        }
+        return out;
+    }
+    static String[] passionGospels(){
+        return new String[]{"Jn 13:31-18:1","Jn 18:1-28","Mt 26:57-75","Jn 18:28-19:16",
+            "Mt 27:3-32","Mk 15:16-32","Mt 27:33-54","Lk 23:32-49","Jn 19:25-37",
+            "Mk 15:43-47","Jn 19:38-42","Mt 27:62-66"};
     }
     static String localize(String s,boolean en){
         String[][] names={{"1Cor","1 Кор."},{"2Cor","2 Кор."},{"1Thess","1 Сол."},{"2Thess","2 Сол."},{"1Tim","1 Тим."},{"2Tim","2 Тим."},{"1Pet","1 Пет."},{"2Pet","2 Пет."},{"1Jn","1 Ін."},{"2Jn","2 Ін."},{"3Jn","3 Ін."},{"Acts","Діян."},{"Rom","Рим."},{"Heb","Євр."},{"Gal","Гал."},{"Eph","Еф."},{"Phil","Флп."},{"Col","Кол."},{"Tit","Тит."},{"Jas","Як."},{"Jude","Іуд."},{"Mt","Мф."},{"Mk","Мк."},{"Lk","Лк."},{"Jn","Ін."}};

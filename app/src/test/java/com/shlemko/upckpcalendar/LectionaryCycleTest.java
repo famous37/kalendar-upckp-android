@@ -27,6 +27,17 @@ public class LectionaryCycleTest {
         assertEquals("1 Кор. 1:1–9",LectionaryCycle.localize("1Cor 1:1-9",false));
         assertEquals("1 Cor 1:1–9",LectionaryCycle.localize("1Cor 1:1-9",true));
     }
+    @Test public void weekendRulesAcrossYearBoundaries(){
+        CalendarStyle s=CalendarStyle.JULIAN;
+        for(int y=1900;y<=2200;y++){
+            int nat=s.jdn(y,12,25),cross=s.jdn(y,9,14),theo=s.jdn(y,1,6);
+            assertTrue(LectionaryCycle.festalWeekends(LectionaryCycle.before(nat,6)-7,s).stream().anyMatch(x->x[3].equals("Lk 14:16-24")));
+            assertTrue(LectionaryCycle.festalWeekends(LectionaryCycle.after(cross,5),s).stream().anyMatch(x->x[3].equals("Jn 8:21-30")));
+            assertTrue(LectionaryCycle.festalWeekends(LectionaryCycle.before(theo,6),s).stream().anyMatch(x->x[3].equals("Mk 1:1-8")));
+        }
+        assertEquals(12,LectionaryCycle.passionGospels().length);
+        assertEquals("Rom 13:12-14:4",LectionaryCycle.fixedFeast(s.jdn(2027,6,24),s)[0]);
+    }
     @Test public void previousYearCycleInJanuary(){
         CalendarStyle s=CalendarStyle.JULIAN;
         int j=CalendarMath.gregorianToJdn(2027,1,4);
