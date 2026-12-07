@@ -1,0 +1,91 @@
+package com.shlemko.upckpcalendar;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/** Liturgical Apostol: LXX psalm numbering including superscriptions.
+ * References identify the exact verses; these are not a new biblical translation.
+ * The ordinary cycles are not a substitute for unresolved festal combinations.
+ */
+final class LiturgyChants {
+    private LiturgyChants(){}
+    static final class Entry {
+        final int pTone,aTone;
+        final String p,verse,a,communion;
+        Entry(int pt,String p,String v,int at,String a,String c){
+            this.pTone=pt;this.p=p;this.verse=v;this.aTone=at;this.a=a;this.communion=c;
+        }
+    }
+    private static Entry e(int pt,String p,String v,int at,String a,String c){return new Entry(pt,p,v,at,a,c);}
+    private static final Entry[] SUNDAY={
+        e(1,"Ps 32:22","Ps 32:1",1,"Ps 17:48,51","Ps 148:1"),
+        e(2,"Ps 117:14","Ps 117:18",2,"Ps 19:2,10","Ps 148:1"),
+        e(3,"Ps 46:7","Ps 46:2",3,"Ps 30:2-3","Ps 148:1"),
+        e(4,"Ps 103:24","Ps 103:1",4,"Ps 44:5,8","Ps 148:1"),
+        e(5,"Ps 11:8","Ps 11:2",5,"Ps 88:2-3","Ps 148:1"),
+        e(6,"Ps 27:9","Ps 27:1",6,"Ps 90:1-2","Ps 148:1"),
+        e(7,"Ps 28:11","Ps 28:1",7,"Ps 91:2-3","Ps 148:1"),
+        e(8,"Ps 75:12","Ps 75:2",8,"Ps 94:1-2","Ps 148:1")
+    };
+    private static final Entry[] WEEKDAY={
+        e(4,"Ps 103:4","Ps 103:1",5,"Ps 148:2,5","Ps 103:4"),
+        e(7,"Ps 63:11","Ps 63:2",4,"Ps 91:13-14","Ps 111:6"),
+        e(3,"Lk 1:46-47","Lk 1:48",8,"Ps 44:11,13","Ps 115:4"),
+        e(8,"Ps 18:5","Ps 18:2",1,"Ps 88:6,8","Ps 18:5"),
+        e(7,"Ps 98:5","Ps 98:1",1,"Ps 73:2,12","Ps 73:12"),
+        e(8,"Ps 31:11","Ps 31:1",4,"Ps 33:18,20","Ps 32:1")
+    };
+    private static final Entry PASCHA=e(8,"Ps 117:24","Ps 117:1",4,"Ps 101:14,20","");
+    private static final Entry LAZARUS=e(3,"Ps 26:1","Ps 26:1",5,"Ps 92:1","Ps 8:3");
+    private static final Entry PALMS=e(4,"Ps 117:26-27","Ps 117:1",1,"Ps 97:1,3","Ps 117:26");
+    private static final Entry ASCENSION=e(7,"Ps 107:6","Ps 107:2",2,"Ps 46:6,2","Ps 46:6");
+    private static final Entry NATIVITY=e(8,"Ps 65:4","Ps 65:1-2",1,"Ps 18:2-3","Ps 110:9");
+    private static final Entry THEOPHANY=e(4,"Ps 117:26-27","Ps 117:1",4,"Ps 28:1,3","Tit 2:11");
+    private static final Entry TRANSFIGURATION=e(4,"Ps 103:24","Ps 103:1",8,"Ps 88:12,16","Ps 88:16");
+    private static final Entry CROSS=WEEKDAY[4];
+    static Entry sunday(int tone){return tone>=1&&tone<=8?SUNDAY[tone-1]:null;}
+    static Entry weekday(int w){return w>=0&&w<6?WEEKDAY[w]:null;}
+    static Entry proper(int j,CalendarStyle s){
+        if(s==CalendarStyle.GREGORIAN)return null;
+        int d=LectionaryCycle.deltaToUpcoming(j,s),elapsed=LectionaryCycle.elapsed(j,s);
+        int k=LectionaryCycle.fixedKey(j,s);
+        // Do not choose a single ordinary or festal set for unresolved Annunciation collisions.
+        if(k==325||AnnunciationHolyWeek.of(j,s)!=null||AnnunciationPaschal.of(j,s)!=null||AnnunciationCycle.bright(j,s))return null;
+        if(elapsed==0)return PASCHA;
+        if(d==-8)return LAZARUS;
+        if(d==-7)return PALMS;
+        if(elapsed==39)return ASCENSION;
+        switch(k){case 1225:return NATIVITY;case 106:return THEOPHANY;case 806:return TRANSFIGURATION;case 914:return CROSS;default:return null;}
+    }
+    static Entry ordinary(int j,CalendarStyle s){
+        if(s==CalendarStyle.GREGORIAN||proper(j,s)!=null||LectionaryCycle.noLiturgyRoyalHours(j,s))return null;
+        int d=LectionaryCycle.deltaToUpcoming(j,s),elapsed=LectionaryCycle.elapsed(j,s),w=Math.floorMod(j,7);
+        if(elapsed<57||d>=-70||LectionaryCycle.replacesOrdinaryLiturgy(j,s))return null;
+        if(!LectionaryCycle.festalWeekends(j,s).isEmpty()||!FixedLectionary.readings(j,s).isEmpty()||
+            !FixedLectionary.supplementary(j,s).isEmpty())return null;
+        return w==6?sunday(SundayCycle.tone(j,s)):weekday(w);
+    }
+    private static String ref(String s,boolean en){
+        if(s.startsWith("Ps "))return (en?"Ps ":"Пс. ")+s.substring(3).replace('-', '–');
+        return LectionaryCycle.localize(s,en);
+    }
+    static List<String> notes(int j,CalendarStyle s,boolean en){
+        List<String> out=new ArrayList<>();
+        if(s==CalendarStyle.GREGORIAN||LectionaryCycle.noLiturgyRoyalHours(j,s))return out;
+        Entry chants=proper(j,s);
+        boolean festal=chants!=null;
+        if(chants==null)chants=ordinary(j,s);
+        if(chants!=null){
+            String tone=en?" · tone ":" · глас ";
+            out.add((en?"Prokeimenon":"Прокимен")+tone+chants.pTone+": "+ref(chants.p,en));
+            out.add((en?"Verse: ":"Стих: ")+ref(chants.verse,en));
+            out.add((en?"Alleluia":"Алилуарій")+tone+chants.aTone+": "+ref(chants.a,en));
+            if(!chants.communion.isEmpty())out.add((en?"Communion hymn: ":"Причасний: ")+ref(chants.communion,en));
+            else if(festal)out.add(en?"Communion hymn: Receive the Body of Christ; taste the fountain of immortality.":"Причасний: Тіло Христове прийміть, джерела безсмертя скуштуйте.");
+        }else if(LectionaryCycle.seasonalLiturgy(j,s)==LectionaryCycle.SeasonalLiturgy.PRESANCTIFIED&&
+            TypikonRules.annunciationLiturgy(j,s)==null&&FixedLectionary.readings(j,s).isEmpty()){
+            out.add((en?"Communion hymn: ":"Причасний: ")+ref("Ps 33:9",en));
+        }
+        return out;
+    }
+}
