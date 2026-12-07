@@ -130,10 +130,11 @@ final class CalendarUi {
         v.setTextSize(CONTROL_SP);
         v.setTextColor(ink);
         v.setHintTextColor(muted);
-        v.setMinHeight(dp(TOUCH));
         v.setSingleLine(true);
         v.setBackground(shape(surface,FIELD_RADIUS,border));
         pad(v,10,6,10,6);
+        // setSingleLine/setInputType may change TextView line constraints; retain a View-level touch minimum.
+        v.setMinimumHeight(dp(TOUCH));v.setMinHeight(dp(TOUCH));
     }
     android.widget.Spinner selector(String[] labels,int selected,String description){
         android.widget.Spinner spinner=new android.widget.Spinner(activity,android.widget.Spinner.MODE_DROPDOWN);

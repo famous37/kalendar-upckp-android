@@ -43,6 +43,12 @@ final class LiturgicalDetails {
         if(pair.length()!=2||pair.getString(0).trim().isEmpty()||pair.getString(1).trim().isEmpty())
             throw new JSONException("Incomplete reading or service reference");
     }
+    private static void rubricHeading(MainActivity a,LinearLayout body,String label){
+        CalendarUi ui=a.ui;
+        TextView heading=ui.sectionLabel(label);
+        if(android.os.Build.VERSION.SDK_INT>=28)heading.setAccessibilityHeading(true);
+        ui.above(body,heading,16);
+    }
     private static void add(MainActivity a,LinearLayout box,String s){if(!s.isEmpty()){TextView t=a.ui.reading(s,a.fontSize(),a.ui.ink);t.setTextIsSelectable(true);a.ui.above(box,t,5);}}
     private static void lines(MainActivity a,LinearLayout box,JSONArray arr){if(arr!=null)for(int i=0;i<arr.length();i++)add(a,box,arr.optString(i));}
     private static void showTransferred(MainActivity a,LinearLayout box,JSONObject data,int source,CalendarStyle style,boolean en) throws JSONException {
@@ -57,7 +63,7 @@ final class LiturgicalDetails {
         add(a,box,(en?"Gospel: ":"Євангеліє: ")+LectionaryCycle.localize(gospel,en));
     }
     private static void showHolyFridayHours(MainActivity a,LinearLayout body,boolean en){
-        a.ui.heading(body,en?"Royal Hours":"Великі часи");
+        rubricHeading(a,body,en?"Royal Hours":"Великі часи");
         String[] labels=en?new String[]{"First Hour","Third Hour","Sixth Hour","Ninth Hour"}:new String[]{"Перший час","Третій час","Шостий час","Дев’ятий час"};
         String[][] hours=LectionaryCycle.holyFridayHours();
         for(int i=0;i<hours.length;i++){
@@ -309,7 +315,7 @@ final class LiturgicalDetails {
                             add(a,body,(en?"Gospel: ":"Євангеліє: ")+LectionaryCycle.localize("Mk 1:9-11",en));
                         }
                     }
-                    if(incomplete||unresolvedCollision||(!lordFeast&&(mark!=null||winter)&&!omitOrdinary))add(a,body,en?"For the complete order of readings, follow your parish’s liturgical calendar.":"Повний порядок читань — за богослужбовим календарем парафії.");
+                    if(incomplete||unresolvedCollision||(!lordFeast&&(mark!=null||winter)&&!omitOrdinary))a.ui.above(body,a.ui.metadata(en?"For the complete order of readings, follow your parish’s liturgical calendar.":"Повний порядок читань — за богослужбовим календарем парафії.",a.ui.muted),6);
                 }
             }catch(Exception e){android.util.Log.e("LiturgicalDetails","Unable to load lectionary",e);add(a,body,en?"Readings unavailable.":"Читання недоступні.");}
         }

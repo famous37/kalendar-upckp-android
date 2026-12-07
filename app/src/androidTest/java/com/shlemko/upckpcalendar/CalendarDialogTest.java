@@ -26,7 +26,9 @@ public class CalendarDialogTest {
             assertEquals("Reading typeface must match another rendered Noto Serif view",ui.serif("Reference",a.fontSize(),ui.ink).getTypeface(),text.getTypeface());
             assertEquals("Reading foreground",ui.ink,text.getCurrentTextColor());
             EditText field=ui.field();
-            assertTrue("Field touch target",field.getMinHeight()>=ui.dp(48));
+            field.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+            field.measure(android.view.View.MeasureSpec.makeMeasureSpec(ui.dp(100),android.view.View.MeasureSpec.EXACTLY),android.view.View.MeasureSpec.makeMeasureSpec(0,android.view.View.MeasureSpec.UNSPECIFIED));
+            assertTrue("Field measured touch target: "+field.getMeasuredHeight(),field.getMeasuredHeight()>=ui.dp(48));
             assertEquals("Field foreground",ui.ink,field.getCurrentTextColor());
             body.addView(text);body.addView(field);
             CalendarDialog modal=new CalendarDialog(a,"Modal QA",ui.scroll(body));
@@ -37,6 +39,19 @@ public class CalendarDialogTest {
         onView(withText("Reading sample")).inRoot(isDialog()).check(matches(isDisplayed()));
         onView(org.hamcrest.Matchers.allOf(isAssignableFrom(android.widget.ImageButton.class),
             withParent(hasDescendant(withText("Modal QA"))))).inRoot(isDialog()).perform(click());
+    }
+    @Test public void motionResetRestoresAllViewProperties(){
+        rule.getScenario().onActivity(a->{
+            android.view.View view=new android.view.View(a);
+            view.setAlpha(.4f);view.setTranslationX(20f);view.setTranslationY(10f);
+            view.setScaleX(.95f);view.setScaleY(.95f);
+            CalendarMotion.reset(view);
+            assertEquals(1f,view.getAlpha(),0f);
+            assertEquals(0f,view.getTranslationX(),0f);
+            assertEquals(0f,view.getTranslationY(),0f);
+            assertEquals(1f,view.getScaleX(),0f);
+            assertEquals(1f,view.getScaleY(),0f);
+        });
     }
     @Test public void shortDialogUsesWrapContentAndVisibleActions(){
         rule.getScenario().onActivity(a->{

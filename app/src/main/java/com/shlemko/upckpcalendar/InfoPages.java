@@ -32,7 +32,7 @@ final class InfoPages {
             })));
         toggle(page,R.string.church_first,0,"church_first",true);
         page.addView(ui.link(R.drawable.ic_calculator,a.getString(R.string.feast_calculator),"",()->FeastCalculator.show(a,a.date.civil[0])));
-        page.addView(ui.link(R.drawable.ic_calculator,CalendarComparison.title(a),"",()->CalendarComparison.show(a,a.date.civil[0])));
+        page.addView(ui.link(R.drawable.ic_compare,CalendarComparison.title(a),"",()->CalendarComparison.show(a,a.date.civil[0])));
         group(page,R.string.readability);
         page.addView(ui.link(R.drawable.ic_text_size,a.getString(R.string.font_size),sizes[size],()->CalendarDialog.choose(a,a.getString(R.string.font_size),sizes,size,which->{
                 a.prefs.edit().putInt("fontSize",SP[which]).apply();a.refreshSettings();

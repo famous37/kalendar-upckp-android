@@ -55,7 +55,7 @@ final class MonthPage {
                     row.addView(new Space(a),cellParams(0));
                     continue;
                 }
-                if(!CalendarMath.supported(start+d-1)){row.addView(new Space(a),cellParams(WRAP));continue;}
+                if(!CalendarMath.supported(start+d-1)){row.addView(new Space(a),cellParams(fixedCellWidth?52:ui.dp(52)));continue;}
                 ChurchDate day=new ChurchDate(start+d-1);
                 if(!day.movable().isEmpty()||!day.record(a.data).feast.isEmpty())feasts.add(day);
                 row.addView(cell(day,today),cellParams(WRAP));
