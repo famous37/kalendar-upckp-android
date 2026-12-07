@@ -61,8 +61,15 @@ public class LectionaryCycleTest {
                 int start=LectionaryCycle.lukeStart(p,s);
                 for(int j=p+50+119;j<start;j++){
                     int index=LectionaryCycle.gospelIndex(j,s);
-                    if(Math.floorMod(j,7)<5){assertTrue(index>=0&&index<77);assertEquals(Math.floorMod(j,7),index%7);autumnRepeats++;}
-                    else assertEquals(-1,index);
+                    if(LectionaryCycle.autumnWeekendReplacement(j,s))assertEquals(-1,index);
+                    else {
+                        int expected=119-(start-j);
+                        assertEquals(expected>=105&&expected<119?expected:-1,index);
+                        if(index>=0){
+                            assertEquals(Math.floorMod(j,7),index%7);
+                            autumnRepeats++;
+                        }
+                    }
                 }
             }
         }
@@ -134,6 +141,32 @@ public class LectionaryCycleTest {
             }
         }
         assertTrue(exchanges>0);
+    }
+    @Test public void adjacentFeastTransfersAllYears(){
+        int monday=0,other=0;
+        for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+            for(int y=1;y<=9999;y++){
+                for(int k:new int[]{101,624,629,815,829,908,1001,1121}){
+                    int j=s.jdn(y,k/100,k%100);
+                    if(!CalendarMath.supported(j))continue;
+                    int target=LectionaryCycle.ordinaryTransferTarget(j,s);
+                    if(Math.floorMod(j,7)==6)assertEquals(Integer.MIN_VALUE,target);
+                    if(target==Integer.MIN_VALUE)continue;
+                    assertTrue(LectionaryCycle.replacesOrdinaryLiturgy(j,s));
+                    assertFalse(LectionaryCycle.replacesOrdinaryLiturgy(target,s));
+                    assertEquals(j+(Math.floorMod(j,7)==0?1:-1),target);
+                    assertTrue(java.util.Arrays.stream(LectionaryCycle.ordinaryTransferSources(target,s)).anyMatch(v->v==j));
+                    if(target>j)monday++;else other++;
+                }
+            }
+        }
+        assertTrue(monday>0);
+        assertTrue(other>0);
+        CalendarStyle s=CalendarStyle.JULIAN;
+        int birth=s.jdn(2008,6,24);
+        assertEquals(birth+1,LectionaryCycle.ordinaryTransferTarget(birth,s));
+        int dormition=s.jdn(2025,8,15);
+        assertEquals(dormition-1,LectionaryCycle.ordinaryTransferTarget(dormition,s));
     }
     @Test public void previousYearCycleInJanuary(){
         CalendarStyle s=CalendarStyle.JULIAN;
