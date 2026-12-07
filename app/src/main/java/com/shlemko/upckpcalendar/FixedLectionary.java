@@ -133,6 +133,8 @@ final class FixedLectionary {
         new Entry(205, "Святитель Феодосій Чернігівський", "St Theodosius of Chernihiv", "Jn 10:1-9", "Heb 7:25-8:2", "Jn 10:9-16", ""),
         new Entry(521, "Вишгородська (Володимирська) ікона Божої Матері", "Vyshhorod (Vladimir) Icon of the Mother of God", "Lk 1:39-49,56", "Phil 2:5-11", "Lk 10:38-42,11:27-28", ""),
         new Entry(521, "Рівноапостольні Константин і Єлена", "Equal-to-the-Apostles Constantine and Helen", "", "Acts 26:1-5,12-20", "Jn 10:1-9", ""),
+        // UOC-KP 2018/2019 and independent service directions for 3 August.
+        new Entry(803, "Преподобний Антоній Римлянин, Новгородський чудотворець", "Venerable Anthony the Roman, Wonderworker of Novgorod", "", "Gal 5:22-6:2", "Lk 6:17-23", ""),
     };
     private FixedLectionary(){}
     static int[] serviceDates(Entry e,int year,CalendarStyle s){
