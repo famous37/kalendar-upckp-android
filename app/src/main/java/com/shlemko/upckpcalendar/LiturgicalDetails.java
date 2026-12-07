@@ -15,11 +15,24 @@ final class LiturgicalDetails {
     }
     private static void add(MainActivity a,LinearLayout box,String s){if(!s.isEmpty()){TextView t=a.ui.text(s,15,a.ui.ink);t.setTextIsSelectable(true);a.ui.above(box,t,5);}}
     private static void lines(MainActivity a,LinearLayout box,JSONArray arr){if(arr!=null)for(int i=0;i<arr.length();i++)add(a,box,arr.optString(i));}
+    private static String fastEnglish(String s) {
+        if(s.contains("Великий")) return "Great Lent";
+        if(s.contains("Страсний")) return "Holy Week";
+        if(s.contains("Петрів")) return "Apostles’ Fast";
+        if(s.contains("Успенський")) return "Dormition Fast";
+        if(s.contains("Різдвяний")) return "Nativity Fast";
+        if(s.contains("Одноденний")) return "One-day fast";
+        if(s.contains("Сирний")) return "Cheesefare · no meat";
+        if(s.contains("Суцільний")||s.contains("Святки")) return "Fast-free period";
+        if(s.startsWith("Середа")) return "Wednesday fast";
+        if(s.startsWith("П’ятниця")) return "Friday fast";
+        return "No fast marked";
+    }
     static void show(MainActivity a,ChurchDate date) {
         boolean en=ChurchDate.language.getLanguage().equals("en");
         LinearLayout body=a.ui.column();a.ui.pad(body,18,8,18,16);
         a.ui.heading(body,en?"Fasting and marriage":"Піст і вінчання");
-        add(a,body,en?FeastNames.english(date.fasting()):date.fasting());
+        add(a,body,en?fastEnglish(date.fasting()):date.fasting());
         add(a,body,TypikonRules.food(date.jdn,date.calendarStyle,en));
         java.util.List<String> reasons=TypikonRules.wedding(date.jdn,date.calendarStyle,en);
         add(a,body,reasons.isEmpty()?(en?"No restriction found in the general rules; confirm parish feasts locally.":"За загальними правилами видання обмеження не виявлено; храмові свята уточнюються в парафії."):(en?"Marriage is not celebrated: ":"Вінчання не відправляється: ")+String.join("; ",reasons));

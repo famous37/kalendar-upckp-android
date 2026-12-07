@@ -65,6 +65,15 @@ public final class CalendarFormulaTest {
         check(Menologion2019.memorials(CalendarMath.gregorianToJdn(2019,11,23),CalendarStyle.JULIAN,false).stream().anyMatch(x->x.contains("голодом")),"Holodomor fourth Saturday");
         check(Menologion2019.memorials(CalendarMath.gregorianToJdn(2020,1,12),CalendarStyle.JULIAN,false).stream().anyMatch(x->x.contains("Йосифа Обручника")),"Sunday after Nativity");
         check(Menologion2019.memorials(CalendarMath.gregorianToJdn(2019,12,29),CalendarStyle.JULIAN,false).stream().anyMatch(x->x.contains("праотців")),"Forefathers Sunday");
+        int p2019=CalendarStyle.JULIAN.pascha(2019);
+        check(TypikonRules.multiFast(p2019-48,CalendarStyle.JULIAN),"Lent starts");
+        check(!TypikonRules.multiFast(p2019-49,CalendarStyle.JULIAN),"Cheesefare not Great Lent");
+        check(TypikonRules.multiFast(p2019+57,CalendarStyle.JULIAN),"Apostles fast starts");
+        check(!TypikonRules.wedding(p2019,CalendarStyle.JULIAN,false).isEmpty(),"No wedding on Pascha");
+        check(!TypikonRules.wedding(CalendarStyle.JULIAN.jdn(2019,12,25),CalendarStyle.JULIAN,false).isEmpty(),"Nativity restrictions");
+        check(TypikonRules.food(CalendarStyle.JULIAN.jdn(2019,8,29),CalendarStyle.JULIAN,false).contains("олiєю".replace('i','і')),"Beheading oil");
+        check(LiturgicalCalendar.movableFeast(2019,5,29).contains("Віддання"),"Mid-Pentecost leavetaking");
+        check(LiturgicalCalendar.movableFeast(2019,6,14).contains("Віддання"),"Ascension leavetaking");
         System.out.println("All Julian/Pascha/fast informational tests passed.");
     }
 }

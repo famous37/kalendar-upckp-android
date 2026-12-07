@@ -60,6 +60,8 @@ final class FeastNames {
             case "неділя про розслабленого": return "Sunday of the Paralytic";
             case "неділя про самарянку": return "Sunday of the Samaritan Woman";
             case "неділя про сліпого": return "Sunday of the Blind Man";
+            case "віддання свята вознесіння господнього": return "Leavetaking of Ascension";
+            case "віддання переполовення п’ятидесятниці": return "Leavetaking of Mid-Pentecost";
             case "віддання пасхи": return "Leavetaking of Pascha";
             case "неділя святих отців першого вселенського собору": return "Sunday of the Holy Fathers of the First Ecumenical Council";
             case "троїцька поминальна субота": return "Trinity Memorial Saturday";
