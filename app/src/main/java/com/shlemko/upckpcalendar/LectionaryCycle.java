@@ -32,10 +32,12 @@ final class LectionaryCycle {
         int year=s.date(publican(j,s))[0];
         return nextSunday(s.jdn(year,1,6));
     }
+    /** The winter gap is measured from the common Theophany boundary,
+     * not separately from the exhausted Apostle and Gospel indices.
+     * The boolean argument is retained for callers of the earlier API. */
     static int winterGapWeeks(int j,CalendarStyle s,boolean gospel){
-        int p=SundayCycle.previousPascha(j,s);
-        int nominalPublican=gospel?lukeStart(p,s)+16*7-1:p+50+33*7-1;
-        return Math.max(0,(publican(j,s)-nominalPublican)/7);
+        int interval=publican(j,s)-winterWeekdayStart(j,s);
+        return interval>0?(interval+6)/7:0;
     }
     /** Typikon January 7, sixth rubric: restart immediately after Theophany
      * when the feast is Sunday or Monday; otherwise after its following Sunday. */
@@ -46,7 +48,7 @@ final class LectionaryCycle {
     }
     static boolean winterWeekdayRepeat(int j,CalendarStyle s,boolean gospel){
         return j>=winterWeekdayStart(j,s)&&j<publican(j,s)
-            &&Math.floorMod(j,7)<5&&winterGapWeeks(j,s,gospel)>0;
+            &&Math.floorMod(j,7)<5&&validOrdinary(backwardIndex(j,s));
     }
     static int backwardIndex(int j,CalendarStyle s){return 230+j-publican(j,s);}
     static int apostleIndex(int j,CalendarStyle s){
