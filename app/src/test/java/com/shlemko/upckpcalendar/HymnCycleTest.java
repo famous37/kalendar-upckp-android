@@ -393,4 +393,83 @@ public class HymnCycleTest {
             }
         }
     }
+
+    @Test public void secondKathismaSedalens(){
+        for(boolean en:new boolean[]{false,true}){
+            java.util.Set<String> texts=new java.util.HashSet<>();
+            for(int t=1;t<=8;t++){
+                for(int n=1;n<=3;n++){
+                    String h=HymnCycle.secondKathismaSedalen(t,n,en);
+                    assertNotNull(h);assertFalse(h.trim().isEmpty());assertTrue(texts.add(h));
+                }
+                assertNull(HymnCycle.secondKathismaSedalen(t,0,en));
+                assertNull(HymnCycle.secondKathismaSedalen(t,4,en));
+            }
+            assertEquals(24,texts.size());
+            assertNull(HymnCycle.secondKathismaSedalen(0,1,en));
+            assertNull(HymnCycle.secondKathismaSedalen(9,1,en));
+            for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+                java.util.Set<Integer> seen=new java.util.HashSet<>();
+                for(int y=2000;y<=2030;y++)for(int j=s.pascha(y);j<s.pascha(y+1);j+=7){
+                    java.util.List<String> out=new java.util.ArrayList<>();
+                    HymnCycle.appendSecondKathismaSedalens(out,j,s,en);
+                    boolean ordinary=HymnCycle.ordinaryMatinsProkeimenon(j,s);
+                    assertEquals(ordinary?2:0,out.size());
+                    if(ordinary){
+                        int t=SundayCycle.tone(j,s);seen.add(t);
+                        assertTrue(out.get(1).contains("9:2"));
+                        assertEquals(t==8,out.get(1).contains(en?"(standing)":"(стоячи)"));
+                        for(int n=1;n<=3;n++)assertTrue(out.get(1).contains(HymnCycle.secondKathismaSedalen(t,n,en)));
+                        assertTrue(HymnCycle.notes(j,s,en).containsAll(out));
+                    }
+                }
+                assertEquals(8,seen.size());
+            }
+        }
+    }
+    @Test public void festalZadostoyniki(){
+        String[] ids={"nativity","theophany","meeting","annunciation","transfiguration","dormition","birth_mary","cross","entrance_mary","palms","ascension","pentecost","pascha","midpentecost","lazarus","holy_thursday","holy_saturday"};
+        int[] tones={1,2,3,4,4,1,8,8,4,4,5,4,1,8,8,6,6};
+        for(int i=0;i<ids.length;i++){
+            HymnCycle.Zadostoynik z=HymnCycle.zadostoynik(ids[i]);
+            assertNotNull(z);assertEquals(tones[i],z.tone);
+            assertFalse(z.irmosUk.isEmpty());assertFalse(z.irmosEn.isEmpty());
+            assertEquals(z.refrainUk.isEmpty(),z.refrainEn.isEmpty());
+            for(boolean en:new boolean[]{false,true})assertFalse(z.text(en).trim().isEmpty());
+        }
+        assertNull(HymnCycle.zadostoynik("unknown"));
+        for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+            for(int y=1900;y<=2200;y++){
+                int p=s.pascha(y);
+                for(int d=-8;d<=56;d++){
+                    int j=p+d;
+                    HymnCycle.Zadostoynik z=HymnCycle.festalZadostoynik(j,s);
+                    if(d==-3||d==-1){
+                        assertNotNull(z);assertEquals(d==-3?"holy_thursday":"holy_saturday",z.id);
+                    }else if(LectionaryCycle.fixedKey(j,s)!=325&&HymnCycle.fixed(j,s)==null){
+                        String expected=d==-8?"lazarus":d==-7?"palms":d<0?null:
+                            d==24||d==31?"midpentecost":d<=38?"pascha":d<=47?"ascension":
+                            d>=49&&d<=55?"pentecost":null;
+                        if(expected==null)assertNull(z);
+                        else{assertNotNull(z);assertEquals(expected,z.id);}
+                    }
+                    if(z!=null)for(boolean en:new boolean[]{false,true}){
+                        java.util.List<String> a=new java.util.ArrayList<>();
+                        HymnCycle.appendFestalZadostoynik(a,j,s,en);
+                        assertEquals(2,a.size());assertEquals(z.text(en),a.get(1));
+                    }
+                }
+                for(int k:new int[]{106,806,815,908,914,1121,1225}){
+                    int j=s.jdn(y,k/100,k%100);
+                    if(LectionaryCycle.elapsed(j,s)<=55||LectionaryCycle.deltaToUpcoming(j,s)>=-8)continue;
+                    assertNotNull(HymnCycle.festalZadostoynik(j,s));
+                }
+            }
+        }
+        int p=CalendarStyle.JULIAN.pascha(2026);
+        assertNull(HymnCycle.festalZadostoynik(p,CalendarStyle.GREGORIAN));
+        assertEquals("pascha",HymnCycle.festalZadostoynik(p+25,CalendarStyle.JULIAN).id);
+        assertEquals("midpentecost",HymnCycle.festalZadostoynik(p+31,CalendarStyle.JULIAN).id);
+        assertTrue(HymnCycle.notes(p,CalendarStyle.JULIAN,false).stream().anyMatch(x->x.startsWith("Літургія · задостойник")));
+    }
 }
