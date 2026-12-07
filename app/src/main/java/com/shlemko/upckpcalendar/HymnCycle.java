@@ -144,11 +144,11 @@ final class HymnCycle {
             append(out,fixed,en,true,true);
             return out;
         }
-        Pair movable=movable(j,s);
+        Pair movable=movable(j,s),after=afterfeast(j,s);
         if(resurrectionTroparion(j,s)){
 
             int d=LectionaryCycle.deltaToUpcoming(j,s),e=LectionaryCycle.elapsed(j,s);
-            boolean special=d>=-70||e<=56||!FixedLectionary.readings(j,s).isEmpty()||
+            boolean special=after!=null||d>=-70||e<=56||!FixedLectionary.readings(j,s).isEmpty()||
                 !LectionaryCycle.festalWeekends(j,s).isEmpty();
             append(out,resurrection(SundayCycle.tone(j,s)),en,true,!special);
         }
@@ -159,6 +159,7 @@ final class HymnCycle {
             append(out,MYRRH,en,false,true);
         }else if(movable!=null)append(out,movable,en,true,true);
         if(fixed!=null)append(out,fixed,en,true,true);
+        if(after!=null&&after!=fixed&&after!=movable)append(out,after,en,true,true);
         if((delta==-57||elapsed==48)&&fixed==null&&FixedLectionary.readings(j,s).isEmpty()){
             append(out,MEMORIAL,en,true,false);
             append(out,DEPARTED,en,false,true);
@@ -185,6 +186,25 @@ final class HymnCycle {
             case -42:return ORTHODOXY;case -35:return PALAMAS;case -28:return LENT_CROSS;case -21:return CLIMACUS;case -14:return MARY_EGYPT;}
         switch(e){case 14:return MYRRH;case 21:return PARALYTIC;case 24:case 31:return MIDFEAST;case 28:return SAMARITAN;
             case 35:return BLIND;case 42:return FATHERS;case 56:return ALL_SAINTS;default:return null;}
+    }
+    /** Festal texts for the reading calendar, not a complete order of service. */
+    static Pair afterfeast(int j,CalendarStyle s){
+        if(s==CalendarStyle.GREGORIAN)return null;
+        int k=LectionaryCycle.fixedKey(j,s),e=LectionaryCycle.elapsed(j,s),delta=LectionaryCycle.deltaToUpcoming(j,s);
+        // Great Week and Bright Week have their own service and coincidence rules.
+        if(delta>=-8||e<=7)return null;
+        if(k>=107&&k<=114)return THEOPHANY;
+        if(k>=807&&k<=813)return TRANSFIGURATION;
+        if(k>=816&&k<=823)return DORMITION;
+        if(k>=909&&k<=912)return BIRTH_MARY;
+        if(k>=915&&k<=921)return CROSS;
+        if(k>=1122&&k<=1125)return ENTRANCE_MARY;
+        if(k>=1226&&k<=1231)return NATIVITY;
+        int f=MeetingCycle.feastDelta(j,s),d=j-s.pascha(s.date(j)[0]);
+        if(f<=-48&&d>MeetingCycle.serviceDelta(f)&&d<=MeetingCycle.endDelta(f)&&d!=-57)return MEETING;
+        if(e>=40&&e<=47)return ASCENSION;
+        if(e>=51&&e<=55)return PENTECOST;
+        return null;
     }
     static Pair fixed(int j,CalendarStyle s){
         if(s==CalendarStyle.GREGORIAN)return null;
