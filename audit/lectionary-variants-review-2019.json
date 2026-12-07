@@ -2,9 +2,10 @@
   "source": "https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/bohosluzhbovyj-apostol/dodatky-do-apostola/",
   "summary": {
     "total": 58,
-    "confirmed": 9,
+    "confirmed": 25,
     "previouslyCorrected": 6,
-    "remaining": 43
+    "correctedContext": 3,
+    "remaining": 24
   },
   "variants": [
     {
@@ -359,8 +360,11 @@
           "printed": "Мк., 2 зач., І, 9 – 11"
         }
       ],
-      "status": "needs_context",
-      "comment": "Не ототожнювати всі читання одного зачала: перевірити за конкретною службою та покажчиком."
+      "status": "confirmed_variant",
+      "comment": "Рядове читання понеділка 12-ї седмиці і утреня Богоявлення мають різні межі.",
+      "sources": [
+        "https://azbyka.ru/shemy/spisok-vseh-bogosluzhebnyh-zachal-evangelija.shtml"
+      ]
     },
     {
       "key": "1 Кор:143",
@@ -741,8 +745,11 @@
           "printed": "Ін., 35 зач., ІХ, 39 – Х, 9"
         }
       ],
-      "status": "needs_context",
-      "comment": "Не ототожнювати всі читання одного зачала: перевірити за конкретною службою та покажчиком."
+      "status": "confirmed_variant",
+      "comment": "Читання четверга п'ятої седмиці після Пасхи і загальне утреннє святителю.",
+      "sources": [
+        "https://azbyka.ru/shemy/spisok-vseh-bogosluzhebnyh-zachal-evangelija.shtml"
+      ]
     },
     {
       "key": "1 Тим:285",
@@ -864,8 +871,13 @@
           "printed": "Ін., 16 зач., V, 24 – 30"
         }
       ],
-      "status": "needs_context",
-      "comment": "Не ототожнювати всі читання одного зачала: перевірити за конкретною службою та покажчиком."
+      "status": "corrected_context",
+      "comment": "Заупокійне Євангеліє: підтверджено покажчиком та читаннями другої поминальної суботи.",
+      "sources": [
+        "https://www.oca.org/readings/daily/2019/03/23",
+        "https://azbyka.ru/days/p-ukazatel-evangelskih-i-apostolskih-chtenij-na-kazhdyj-den-goda"
+      ],
+      "correctionDate": "2019-03-23"
     },
     {
       "key": "Рим:112",
@@ -949,7 +961,11 @@
         }
       ],
       "status": "needs_context",
-      "comment": "Не ототожнювати всі читання одного зачала: перевірити за конкретною службою та покажчиком."
+      "comment": "Ін. 20:19–31 — Антипасха і 9-те воскресне Євангеліє; 20:19–23 — утреня П'ятидесятниці; 20:19–25 — вечірня Пасхи. Запис 5 травня 2019 про вечірню ще потребує незалежної звірки; літургійне читання виправлено окремо.",
+      "sources": [
+        "https://azbyka.ru/shemy/spisok-vseh-bogosluzhebnyh-zachal-evangelija.shtml",
+        "https://www.oca.org/readings/monthly/2019/05"
+      ]
     },
     {
       "key": "Мф:83",
@@ -999,8 +1015,11 @@
           "printed": "Мф., 83 зач., ХХІ, 12 – 14, 17 – 20"
         }
       ],
-      "status": "needs_context",
-      "comment": "Не ототожнювати всі читання одного зачала: перевірити за конкретною службою та покажчиком."
+      "status": "confirmed_variant",
+      "comment": "Утреня Вербної неділі та п'ятниця дев'ятої седмиці після П'ятидесятниці: два різні фрагменти.",
+      "sources": [
+        "https://azbyka.ru/shemy/spisok-vseh-bogosluzhebnyh-zachal-evangelija.shtml"
+      ]
     },
     {
       "key": "Ін:41",
@@ -1034,8 +1053,11 @@
           "printed": "Ін., 41 зач., ХІІ, 17 – 50"
         }
       ],
-      "status": "needs_context",
-      "comment": "Не ототожнювати всі читання одного зачала: перевірити за конкретною службою та покажчиком."
+      "status": "confirmed_variant",
+      "comment": "Літургія Вербної неділі та утреня Великої середи.",
+      "sources": [
+        "https://azbyka.ru/shemy/spisok-vseh-bogosluzhebnyh-zachal-evangelija.shtml"
+      ]
     },
     {
       "key": "Мф:84",
@@ -1069,8 +1091,11 @@
           "printed": "Мф., 84 зач., ХХІ, 18 – 22"
         }
       ],
-      "status": "needs_context",
-      "comment": "Не ототожнювати всі читання одного зачала: перевірити за конкретною службою та покажчиком."
+      "status": "confirmed_variant",
+      "comment": "Утреня Великого понеділка і рядове читання понеділка десятої седмиці.",
+      "sources": [
+        "https://azbyka.ru/shemy/spisok-vseh-bogosluzhebnyh-zachal-evangelija.shtml"
+      ]
     },
     {
       "key": "Мф:90",
@@ -1104,8 +1129,11 @@
           "printed": "Мф., 90 зач., ХХІІ, 15 – 22"
         }
       ],
-      "status": "needs_context",
-      "comment": "Не ототожнювати всі читання одного зачала: перевірити за конкретною службою та покажчиком."
+      "status": "confirmed_variant",
+      "comment": "Утреня Великого вівторка і рядове суботнє читання 13-ї седмиці.",
+      "sources": [
+        "https://azbyka.ru/shemy/spisok-vseh-bogosluzhebnyh-zachal-evangelija.shtml"
+      ]
     },
     {
       "key": "Лк:108",
@@ -1139,8 +1167,11 @@
           "printed": "Лк., 108 зач., ХХІ, 37 – ХХІІ, 8"
         }
       ],
-      "status": "needs_context",
-      "comment": "Не ототожнювати всі читання одного зачала: перевірити за конкретною службою та покажчиком."
+      "status": "confirmed_variant",
+      "comment": "Утреня Великого четверга і рядове читання п'ятниці 29-ї седмиці.",
+      "sources": [
+        "https://azbyka.ru/shemy/spisok-vseh-bogosluzhebnyh-zachal-evangelija.shtml"
+      ]
     },
     {
       "key": "Ін:59",
@@ -1174,8 +1205,11 @@
           "printed": "Ін., 59 зач., ХVІІІ, 28 – ХІХ, 37"
         }
       ],
-      "status": "needs_context",
-      "comment": "Не ототожнювати всі читання одного зачала: перевірити за конкретною службою та покажчиком."
+      "status": "confirmed_variant",
+      "comment": "Четверте Страсне Євангеліє і дев'ятий час Великої п'ятниці.",
+      "sources": [
+        "https://azbyka.ru/shemy/spisok-vseh-bogosluzhebnyh-zachal-evangelija.shtml"
+      ]
     },
     {
       "key": "Мк:67",
@@ -1209,8 +1243,11 @@
           "printed": "Мк., 67 зач., ХV, 16 – 41"
         }
       ],
-      "status": "needs_context",
-      "comment": "Не ототожнювати всі читання одного зачала: перевірити за конкретною службою та покажчиком."
+      "status": "confirmed_variant",
+      "comment": "Шосте Страсне Євангеліє / свято Ризи Господньої та третій час Великої п'ятниці.",
+      "sources": [
+        "https://www.byzcath.net/index.php/resources/worship-prayer-old/lectionary-mainmenu-114"
+      ]
     },
     {
       "key": "Мф:113",
@@ -1258,8 +1295,11 @@
           "printed": "Мф., 113 зач. (від половини), ХХVІІ, 55 – 61"
         }
       ],
-      "status": "needs_context",
-      "comment": "Не ототожнювати всі читання одного зачала: перевірити за конкретною службою та покажчиком."
+      "status": "confirmed_variant",
+      "comment": "Сьоме Страсне Євангеліє і два фрагменти складеного Євангелія вечірні Великої п'ятниці.",
+      "sources": [
+        "https://www.byzcath.net/index.php/resources/worship-prayer-old/lectionary-mainmenu-114"
+      ]
     },
     {
       "key": "Лк:111",
@@ -1293,8 +1333,11 @@
           "printed": "Лк., 111 зач. (від половини), ХХІІІ, 39 – 43"
         }
       ],
-      "status": "needs_context",
-      "comment": "Не ототожнювати всі читання одного зачала: перевірити за конкретною службою та покажчиком."
+      "status": "confirmed_variant",
+      "comment": "Восьме Страсне Євангеліє / шостий час та фрагмент складеного Євангелія вечірні.",
+      "sources": [
+        "https://www.byzcath.net/index.php/resources/worship-prayer-old/lectionary-mainmenu-114"
+      ]
     },
     {
       "key": "Ін:61",
@@ -1350,8 +1393,12 @@
           "printed": "Ін., 61 зач., ХІХ, 25 – 27; ХХІ, 24 – 25"
         }
       ],
-      "status": "needs_context",
-      "comment": "Не ототожнювати всі читання одного зачала: перевірити за конкретною службою та покажчиком."
+      "status": "confirmed_variant",
+      "comment": "Дев'яте Страсне Євангеліє, фрагмент складеного Євангелія вечірні, літургія апостола Іоана Богослова.",
+      "sources": [
+        "https://www.byzcath.net/index.php/resources/worship-prayer-old/lectionary-mainmenu-114",
+        "https://azbyka.ru/shemy/spisok-vseh-bogosluzhebnyh-zachal-evangelija.shtml"
+      ]
     },
     {
       "key": "Мк:69",
@@ -1385,8 +1432,12 @@
           "printed": "Мк., 69 зач., ХV, 43 – ХVI, 8"
         }
       ],
-      "status": "needs_context",
-      "comment": "Не ототожнювати всі читання одного зачала: перевірити за конкретною службою та покажчиком."
+      "status": "confirmed_variant",
+      "comment": "Десяте Страсне Євангеліє і літургійне читання неділі мироносиць.",
+      "sources": [
+        "https://www.byzcath.net/index.php/resources/worship-prayer-old/lectionary-mainmenu-114",
+        "https://www.oca.org/readings/monthly/2019/05"
+      ]
     },
     {
       "key": "Гал:215",
@@ -1455,8 +1506,11 @@
           "printed": "Мф., 110 зач., ХХVІІ, 1 – 38"
         }
       ],
-      "status": "needs_context",
-      "comment": "Не ототожнювати всі читання одного зачала: перевірити за конкретною службою та покажчиком."
+      "status": "confirmed_variant",
+      "comment": "Перший час Великої п'ятниці та перший фрагмент складеного Євангелія вечірні; межі 1–38 підтверджує наведений візантійський лекціонарій. У деяких покажчиках поділ складеного читання інший.",
+      "sources": [
+        "https://www.byzcath.net/index.php/resources/worship-prayer-old/lectionary-mainmenu-114"
+      ]
     },
     {
       "key": "Рим:88",
@@ -1574,8 +1628,13 @@
           "printed": "Діян., 1 зач., І, 1 – 12"
         }
       ],
-      "status": "needs_context",
-      "comment": "Не ототожнювати всі читання одного зачала: перевірити за конкретною службою та покажчиком."
+      "status": "corrected_context",
+      "comment": "Антипасха: в архіві повторено читання Пасхи. Відновлено літургійні читання Фоминої неділі.",
+      "sources": [
+        "https://www.oca.org/readings/monthly/2019/05",
+        "https://azbyka.ru/days/p-ukazatel-evangelskih-i-apostolskih-chtenij-na-kazhdyj-den-goda"
+      ],
+      "correctionDate": "2019-05-05"
     },
     {
       "key": "Ін:14",
@@ -1679,8 +1738,11 @@
           "printed": "Ін., 42 зач. (від половини), ХІІ, 28 – 36"
         }
       ],
-      "status": "needs_context",
-      "comment": "Не ототожнювати всі читання одного зачала: перевірити за конкретною службою та покажчиком."
+      "status": "confirmed_variant",
+      "comment": "Рядове читання вівторка шостої седмиці після Пасхи та утреня Воздвиження.",
+      "sources": [
+        "https://azbyka.ru/shemy/spisok-vseh-bogosluzhebnyh-zachal-evangelija.shtml"
+      ]
     },
     {
       "key": "Ін:48",
@@ -2073,8 +2135,11 @@
           "printed": "Лк., 48 зач., ІХ, 49 – 56"
         }
       ],
-      "status": "needs_context",
-      "comment": "Не ототожнювати всі читання одного зачала: перевірити за конкретною службою та покажчиком."
+      "status": "confirmed_variant",
+      "comment": "Два варіанти читання четверга 22-ї седмиці після П'ятидесятниці; обидва в покажчику.",
+      "sources": [
+        "https://azbyka.ru/shemy/spisok-vseh-bogosluzhebnyh-zachal-evangelija.shtml"
+      ]
     },
     {
       "key": "Тит:300",
@@ -2163,8 +2228,13 @@
           "printed": "Мк., 21 зач., V, 24 – 34"
         }
       ],
-      "status": "needs_context",
-      "comment": "Не ототожнювати всі читання одного зачала: перевірити за конкретною службою та покажчиком."
+      "status": "corrected_context",
+      "comment": "Рядове читання понеділка 15-ї седмиці після П'ятидесятниці.",
+      "sources": [
+        "https://azbyka.ru/shemy/spisok-vseh-bogosluzhebnyh-zachal-evangelija.shtml",
+        "https://azbyka.ru/days/p-ukazatel-evangelskih-i-apostolskih-chtenij-na-kazhdyj-den-goda"
+      ],
+      "correctionDate": "2019-09-23"
     },
     {
       "key": "Кол:260",

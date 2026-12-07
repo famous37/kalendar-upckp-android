@@ -1,0 +1,26 @@
+# Контекстна звірка зачал — етап 2
+
+Оригінальний архів 2019 року залишено без змін. Редакційні виправлення застосовуються через reading_corrections_2019.json; не змінюються всі появи зачала глобально.
+
+- 2019-03-23: Ін., 16 зач., V, 24 – 31 → Ін., 16 зач., V, 24 – 30. Заупокійне Євангеліє: підтверджено покажчиком та читаннями другої поминальної суботи. [Джерело](https://www.oca.org/readings/daily/2019/03/23).
+- 2019-05-05: Діян., 1 зач., І, 1 – 8. Ін., 1 зач., І, 1 – 17. → Діян., 14 зач., V, 12 – 20. Ін., 65 зач., ХХ, 19 – 31.. Антипасха: в архіві повторено читання Пасхи. Відновлено літургійні читання Фоминої неділі. [Джерело](https://www.oca.org/readings/monthly/2019/05).
+- 2019-09-23: Мк., 21 зач., V, 23 – 24 → Мк., 21 зач., V, 24 – 34. Рядове читання понеділка 15-ї седмиці після П'ятидесятниці. [Джерело](https://azbyka.ru/shemy/spisok-vseh-bogosluzhebnyh-zachal-evangelija.shtml).
+
+- Мк:2: Рядове читання понеділка 12-ї седмиці і утреня Богоявлення мають різні межі. [Джерело](https://azbyka.ru/shemy/spisok-vseh-bogosluzhebnyh-zachal-evangelija.shtml)
+- Ін:35: Читання четверга п'ятої седмиці після Пасхи і загальне утреннє святителю. [Джерело](https://azbyka.ru/shemy/spisok-vseh-bogosluzhebnyh-zachal-evangelija.shtml)
+- Мф:83: Утреня Вербної неділі та п'ятниця дев'ятої седмиці після П'ятидесятниці: два різні фрагменти. [Джерело](https://azbyka.ru/shemy/spisok-vseh-bogosluzhebnyh-zachal-evangelija.shtml)
+- Ін:41: Літургія Вербної неділі та утреня Великої середи. [Джерело](https://azbyka.ru/shemy/spisok-vseh-bogosluzhebnyh-zachal-evangelija.shtml)
+- Мф:84: Утреня Великого понеділка і рядове читання понеділка десятої седмиці. [Джерело](https://azbyka.ru/shemy/spisok-vseh-bogosluzhebnyh-zachal-evangelija.shtml)
+- Мф:90: Утреня Великого вівторка і рядове суботнє читання 13-ї седмиці. [Джерело](https://azbyka.ru/shemy/spisok-vseh-bogosluzhebnyh-zachal-evangelija.shtml)
+- Лк:108: Утреня Великого четверга і рядове читання п'ятниці 29-ї седмиці. [Джерело](https://azbyka.ru/shemy/spisok-vseh-bogosluzhebnyh-zachal-evangelija.shtml)
+- Ін:59: Четверте Страсне Євангеліє і дев'ятий час Великої п'ятниці. [Джерело](https://azbyka.ru/shemy/spisok-vseh-bogosluzhebnyh-zachal-evangelija.shtml)
+- Мк:67: Шосте Страсне Євангеліє / свято Ризи Господньої та третій час Великої п'ятниці. [Джерело](https://www.byzcath.net/index.php/resources/worship-prayer-old/lectionary-mainmenu-114)
+- Мф:113: Сьоме Страсне Євангеліє і два фрагменти складеного Євангелія вечірні Великої п'ятниці. [Джерело](https://www.byzcath.net/index.php/resources/worship-prayer-old/lectionary-mainmenu-114)
+- Лк:111: Восьме Страсне Євангеліє / шостий час та фрагмент складеного Євангелія вечірні. [Джерело](https://www.byzcath.net/index.php/resources/worship-prayer-old/lectionary-mainmenu-114)
+- Ін:61: Дев'яте Страсне Євангеліє, фрагмент складеного Євангелія вечірні, літургія апостола Іоана Богослова. [Джерело](https://www.byzcath.net/index.php/resources/worship-prayer-old/lectionary-mainmenu-114) [Джерело](https://azbyka.ru/shemy/spisok-vseh-bogosluzhebnyh-zachal-evangelija.shtml)
+- Мк:69: Десяте Страсне Євангеліє і літургійне читання неділі мироносиць. [Джерело](https://www.byzcath.net/index.php/resources/worship-prayer-old/lectionary-mainmenu-114) [Джерело](https://www.oca.org/readings/monthly/2019/05)
+- Мф:110: Перший час Великої п'ятниці та перший фрагмент складеного Євангелія вечірні; межі 1–38 підтверджує наведений візантійський лекціонарій. У деяких покажчиках поділ складеного читання інший. [Джерело](https://www.byzcath.net/index.php/resources/worship-prayer-old/lectionary-mainmenu-114)
+- Ін:42: Рядове читання вівторка шостої седмиці після Пасхи та утреня Воздвиження. [Джерело](https://azbyka.ru/shemy/spisok-vseh-bogosluzhebnyh-zachal-evangelija.shtml)
+- Лк:48: Два варіанти читання четверга 22-ї седмиці після П'ятидесятниці; обидва в покажчику. [Джерело](https://azbyka.ru/shemy/spisok-vseh-bogosluzhebnyh-zachal-evangelija.shtml)
+
+Залишок: 24 груп. Вечірня Антипасхи та суперечливі межі, які не підтверджено незалежно, не виправляються автоматично. Базовий лекціонарій не містить виправлених помилкових рядків: для -36 збережено лише рядові читання, для +7 і +148 записів немає.
