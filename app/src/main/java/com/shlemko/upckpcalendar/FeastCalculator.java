@@ -50,10 +50,10 @@ final class FeastCalculator {
         CalendarUi ui=a.ui;
         LinearLayout body=ui.page();
         LinearLayout controls=ui.row(); controls.setGravity(Gravity.CENTER_VERTICAL);
-        EditText year=ui.field();year.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        EditText year=ui.field();year.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);year.setTypeface(ui.controlFont());
         year.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(4)});
         year.setText(String.valueOf(Math.max(1,Math.min(9999,initialYear))));year.setSelectAllOnFocus(true);
-        year.setContentDescription(a.getString(R.string.select_year)); controls.addView(year,ui.box(100,56));
+        year.setContentDescription(a.getString(R.string.select_year)); controls.addView(year,ui.box(100,WRAP));
         Spinner styles=ui.selector(a.getResources().getStringArray(R.array.calendar_styles),CalendarPreferences.style(a).ordinal(),a.getString(R.string.calendar_style));
         controls.addView(styles,ui.flex());body.addView(controls);
         LinearLayout results=ui.column();
@@ -67,7 +67,7 @@ final class FeastCalculator {
             try {selectedYear=Integer.parseInt(year.getText().toString());} catch(NumberFormatException ex){return;}
             if(selectedYear<1||selectedYear>9999)return;
             for(Event event:events(style,selectedYear)){
-                TextView title=ui.serif(en?event.en:event.uk,18,ui.ink);
+                TextView title=ui.reading(en?event.en:event.uk,a.fontSize(),ui.ink);
                 ui.above(results,title,8);
                 int[] civil=CalendarMath.fromJulianDayGregorian(event.jdn),church=style.date(event.jdn);
                 String date=ChurchDate.full(civil);

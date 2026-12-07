@@ -48,10 +48,10 @@ final class CalendarComparison {
             new String[]{"Юліанський · традиційна пасхалія","Новоюліанський · традиційна пасхалія","Григоріанський · західна пасхалія"};
         LinearLayout body=ui.page();
         LinearLayout control=ui.row();control.addView(ui.text(en?"Civil year":"Цивільний рік",16,ui.ink),ui.flex());
-        EditText year=ui.field();year.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        EditText year=ui.field();year.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);year.setTypeface(ui.controlFont());
         year.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(4)});
         year.setText(String.valueOf(Math.max(1,Math.min(9999,initialYear))));year.setSelectAllOnFocus(true);
-        year.setContentDescription(en?"Civil year":"Цивільний рік");control.addView(year,ui.box(100,48));body.addView(control);
+        year.setContentDescription(en?"Civil year":"Цивільний рік");control.addView(year,ui.box(100,WRAP));body.addView(control);
         ui.above(body,ui.text(en?"Civil dates for Byzantine models. Opening a date does not change your selected calendar.":"Цивільні дати для візантійських моделей. Перехід до дати не змінює обраного календаря.",14,ui.muted),4);
         LinearLayout results=ui.column();ScrollView scroll=ui.scroll(results);body.addView(scroll,new LinearLayout.LayoutParams(MATCH,0,1));
         CalendarDialog dialog=new CalendarDialog(a,title(a),body);
@@ -63,7 +63,7 @@ final class CalendarComparison {
             for(CalendarStyle style:CalendarStyle.values())for(FeastCalculator.Event e:FeastCalculator.events(style,y))names.put(e.en,e.uk);
             names.put("St Nicholas","Святителя Миколая");
             for(Map.Entry<String,java.util.List<java.util.List<Integer>>> entry:allDates(y).entrySet()){
-                ui.above(results,ui.serif(en?entry.getKey():names.getOrDefault(entry.getKey(),entry.getKey()),18,ui.ink),12);
+                ui.above(results,ui.reading(en?entry.getKey():names.getOrDefault(entry.getKey(),entry.getKey()),a.fontSize(),ui.ink),12);
                 for(int k=0;k<labels.length;k++){
                     java.util.List<Integer> occurrences=entry.getValue().get(k);
                     if(occurrences.isEmpty())ui.above(results,ui.text(labels[k]+" · "+(en?"No occurrence in this civil year":"Немає дати в цьому цивільному році"),14,ui.muted),3);

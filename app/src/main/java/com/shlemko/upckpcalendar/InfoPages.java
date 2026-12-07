@@ -46,9 +46,9 @@ final class InfoPages {
         if(reminder) {
             int minutes=a.prefs.getInt("reminder_minutes",480);
             page.addView(ui.link(R.drawable.ic_bell,a.getString(R.string.reminder_time),String.format(MainActivity.UK,"%02d:%02d",minutes/60,minutes%60),()->
-                new TimePickerDialog(a,(picker,h,m)->{
-                    a.prefs.edit().putInt("reminder_minutes",h*60+m).apply();DailyReminder.schedule(a);a.refreshSettings();
-                },minutes/60,minutes%60,true).show()));
+                CalendarDialog.time(a,minutes,value->{
+                    a.prefs.edit().putInt("reminder_minutes",value).apply();DailyReminder.schedule(a);a.refreshSettings();
+                })));
         }
         group(page,R.string.language);
         String[] languages={"Українська","English"};

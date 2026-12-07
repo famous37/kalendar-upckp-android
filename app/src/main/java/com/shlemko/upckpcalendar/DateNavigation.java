@@ -23,7 +23,7 @@ final class DateNavigation {
     private static String[] labels(){return new String[]{tr("Юліанський","Julian"),tr("Новоюліанський","Revised Julian"),tr("Григоріанський","Gregorian")};}
     private static EditText number(MainActivity a,int value,String label,int digits){
         EditText input=a.ui.field();
-        input.setInputType(InputType.TYPE_CLASS_NUMBER);
+        input.setInputType(InputType.TYPE_CLASS_NUMBER);input.setTypeface(a.ui.controlFont());
         input.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(digits)});
         input.setHint(label);input.setContentDescription(label);input.setText(String.valueOf(value));input.setSelectAllOnFocus(true);return input;
     }
@@ -37,25 +37,32 @@ final class DateNavigation {
         TextView label=a.ui.text(tr("Вхідний календар","Input calendar"),14,a.ui.muted);content.addView(label);a.ui.above(content,styles,4);
         String[] fields={tr("Рік","Year"),tr("Місяць (1–12)","Month (1–12)"),tr("День","Day")};
         EditText[] entries={year,month,day};
-        LinearLayout row=a.ui.row();
-        for(int i=0;i<entries.length;i++){LinearLayout field=a.ui.column();a.ui.pad(field,4,0,4,0);field.addView(a.ui.text(fields[i],13,a.ui.muted));field.addView(entries[i]);row.addView(field,new LinearLayout.LayoutParams(0,android.view.ViewGroup.LayoutParams.WRAP_CONTENT,i==0?1.3f:1f));}
+        boolean stacked=a.getResources().getConfiguration().screenWidthDp<360||a.getResources().getConfiguration().fontScale>1.3f;
+        LinearLayout row=stacked?a.ui.column():a.ui.row();
+        for(int i=0;i<entries.length;i++){
+            LinearLayout field=a.ui.column();a.ui.pad(field,4,4,4,4);
+            field.addView(a.ui.text(fields[i],13,a.ui.muted));a.ui.above(field,entries[i],4);
+            row.addView(field,stacked?a.ui.box(CalendarUi.MATCH,CalendarUi.WRAP):new LinearLayout.LayoutParams(0,CalendarUi.WRAP,i==0?1.3f:1f));
+        }
         a.ui.above(content,row,12);
         TextView comparison=a.ui.text("",16,a.ui.ink);a.ui.pad(comparison,0,12,0,8);content.addView(comparison);
         TextView note=a.ui.text(tr("Дати до запровадження відповідного календаря — пролептичні. Пам’яті святих не є історичним реєстром.","Dates before a calendar's introduction are proleptic. Commemorations are not historical records."),12,a.ui.muted);content.addView(note);
         final int[] chosen={initial};final boolean[] valid={true};
+        final TextView[] confirm={null};
         Runnable refresh=()->{
             try{
                 int j=convert(CalendarStyle.of(styles.getSelectedItemPosition()),Integer.parseInt(year.getText().toString()),Integer.parseInt(month.getText().toString()),Integer.parseInt(day.getText().toString()));
                 chosen[0]=j;valid[0]=true;StringBuilder out=new StringBuilder();
                 for(CalendarStyle s:CalendarStyle.values()){int[] d=s.date(j);if(out.length()>0)out.append("\n");out.append(labels()[s.ordinal()]).append(": ").append(String.format(Locale.ROOT,"%02d.%02d.%04d",d[2],d[1],d[0]));}
-                comparison.setText(out);
-            }catch(RuntimeException e){valid[0]=false;comparison.setText(tr("Некоректна дата або дата поза підтримуваним діапазоном.","Invalid date or date outside the supported range."));}
+                comparison.setText(out);comparison.setTextColor(a.ui.ink);
+            }catch(RuntimeException e){valid[0]=false;comparison.setTextColor(a.ui.accent);comparison.setText(tr("Некоректна дата або дата поза підтримуваним діапазоном.","Invalid date or date outside the supported range."));}
+            if(confirm[0]!=null){confirm[0].setEnabled(valid[0]);confirm[0].setAlpha(valid[0]?1f:.45f);}
         };
         android.text.TextWatcher watcher=new android.text.TextWatcher(){public void beforeTextChanged(CharSequence s,int start,int count,int after){}public void onTextChanged(CharSequence s,int start,int before,int count){refresh.run();}public void afterTextChanged(android.text.Editable s){}};
         for(EditText e:entries)e.addTextChangedListener(watcher);
         styles.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener(){public void onItemSelected(AdapterView<?> parent,View v,int pos,long id){refresh.run();}public void onNothingSelected(AdapterView<?> parent){}});
         CalendarDialog sheet=new CalendarDialog(a,tr("Перейти до дати","Go to date"),a.ui.scroll(content));
-        sheet.action(a.getString(R.string.choose),()->{
+        confirm[0]=sheet.action(a.getString(R.string.choose),()->{
             refresh.run();if(valid[0]){sheet.dismiss();if(monthOnly)a.previewMonthDay(chosen[0]);else a.selectDay(chosen[0]);}
         });
         sheet.action(a.getString(R.string.today),()->{

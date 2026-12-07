@@ -38,8 +38,8 @@ final class DayList extends RecyclerView {
                 }
                 LinearLayout row=ui.column();
                 row.setLayoutParams(new RecyclerView.LayoutParams(-1,-2));
-                TextView text=ui.serif("",a.fontSize(),ui.ink);
-                text.setTextIsSelectable(true);text.setLineSpacing(ui.dp(2),1.05f);
+                TextView text=ui.reading("",a.fontSize(),ui.ink);
+                text.setTextIsSelectable(true);
                 ui.pad(text,0,7,0,8);row.addView(text,ui.box(-1,-2));ui.rule(row);
                 return new Holder(row,text);
             }
