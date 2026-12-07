@@ -185,4 +185,45 @@ public class HymnCycleTest {
             assertEquals(8,seen.size());
         }
     }
+
+    @Test public void resurrectionHypakoeAndExaposteilaria(){
+        for(boolean en:new boolean[]{false,true}){
+            java.util.Set<String> texts=new java.util.HashSet<>();
+            for(int tone=1;tone<=8;tone++){
+                String h=HymnCycle.hypakoe(tone,en);
+                assertNotNull(h);assertFalse(h.trim().isEmpty());assertTrue(texts.add(h));
+            }
+            for(int n=1;n<=11;n++){
+                String h=HymnCycle.exaposteilarion(n,en);
+                assertNotNull(h);assertFalse(h.trim().isEmpty());assertTrue(texts.add(h));
+                assertFalse(SundayCycle.reference(n,en).isEmpty());
+            }
+            assertNull(HymnCycle.hypakoe(0,en));assertNull(HymnCycle.hypakoe(9,en));
+            assertNull(HymnCycle.exaposteilarion(0,en));assertNull(HymnCycle.exaposteilarion(12,en));
+            for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+                java.util.Set<Integer> tones=new java.util.HashSet<>(),gospels=new java.util.HashSet<>();
+                boolean distinct=false;
+                for(int y=2000;y<=2030;y++){
+                    int p=s.pascha(y);
+                    for(int j=p;j<s.pascha(y+1);j+=7){
+                        java.util.List<String> a=new java.util.ArrayList<>(),b=new java.util.ArrayList<>();
+                        HymnCycle.appendHypakoe(a,j,s,en);
+                        HymnCycle.appendExaposteilarion(b,j,s,en);
+                        boolean ordinary=HymnCycle.ordinaryMatinsProkeimenon(j,s);
+                        assertEquals(ordinary?2:0,a.size());assertEquals(ordinary?2:0,b.size());
+                        if(ordinary){
+                            int t=SundayCycle.tone(j,s),g=SundayCycle.matins(j,s);
+                            tones.add(t);gospels.add(g);distinct|=t!=g;
+                            assertEquals(HymnCycle.hypakoe(t,en),a.get(1));
+                            assertEquals(HymnCycle.exaposteilarion(g,en),b.get(1));
+                            assertTrue(b.get(0).contains(SundayCycle.reference(g,en)));
+                            java.util.List<String> notes=HymnCycle.notes(j,s,en);
+                            assertTrue(notes.containsAll(a));assertTrue(notes.containsAll(b));
+                        }
+                    }
+                }
+                assertEquals(8,tones.size());assertEquals(11,gospels.size());assertTrue(distinct);
+            }
+        }
+    }
 }
