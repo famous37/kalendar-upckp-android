@@ -246,8 +246,13 @@ final class LiturgicalDetails {
         }
         java.util.List<String> hymns=HymnCycle.notes(date.jdn,date.calendarStyle,en);
         if(!hymns.isEmpty()){
-            a.ui.heading(body,en?"Troparia and kontakia · selected hymns":"Тропарі та кондаки");
+            a.ui.heading(body,en?"Selected hymns of the day":"Вибрані піснеспіви дня");
             for(String line:hymns)add(a,body,line);
+        }
+        java.util.List<String> menaion=MenaionHymns.notes(date.jdn,date.calendarStyle,en);
+        if(!menaion.isEmpty()){
+            a.ui.heading(body,en?"Menaion · hymns of fixed commemorations":"Мінея · піснеспіви нерухомих пам’ятей");
+            for(String line:menaion)add(a,body,line);
         }
         java.util.List<String> chants=LiturgyChants.notes(date.jdn,date.calendarStyle,en);
         if(!chants.isEmpty()){
