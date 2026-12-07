@@ -662,4 +662,76 @@ public class HymnCycleTest {
             }
         }
     }
+
+    @Test public void resurrectionIkoiAndBeatitudes(){
+        for(boolean en:new boolean[]{false,true}){
+            java.util.Set<String> seenIkoi=new java.util.HashSet<>();
+            java.util.Set<String> seenBeatitudes=new java.util.HashSet<>();
+            for(int t=1;t<=8;t++){
+                String ikos=HymnCycle.resurrectionIkos(t,en);
+                assertNotNull(ikos);assertFalse(ikos.trim().isEmpty());
+                assertTrue(seenIkoi.add(ikos));
+                for(int n=1;n<=8;n++){
+                    String hymn=HymnCycle.beatitudeTroparion(t,n,en);
+                    assertNotNull(hymn);assertFalse(hymn.trim().isEmpty());
+                    assertTrue(seenBeatitudes.add(hymn));
+                }
+                assertNull(HymnCycle.beatitudeTroparion(t,0,en));
+                assertNull(HymnCycle.beatitudeTroparion(t,9,en));
+            }
+            assertEquals(8,seenIkoi.size());
+            assertEquals(64,seenBeatitudes.size());
+            assertNull(HymnCycle.resurrectionIkos(0,en));
+            assertNull(HymnCycle.resurrectionIkos(9,en));
+            assertNull(HymnCycle.beatitudeTroparion(0,1,en));
+            assertNull(HymnCycle.beatitudeTroparion(9,1,en));
+            for(CalendarStyle style:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+                java.util.Set<Integer> tones=new java.util.HashSet<>();
+                for(int year=2000;year<=2030;year++){
+                    for(int j=style.pascha(year);j<style.pascha(year+1);j+=7){
+                        java.util.List<String> ikoi=new java.util.ArrayList<>();
+                        java.util.List<String> beatitudes=new java.util.ArrayList<>();
+                        HymnCycle.appendResurrectionIkos(ikoi,j,style,en);
+                        HymnCycle.appendBeatitudeTroparia(beatitudes,j,style,en);
+                        boolean ordinary=HymnCycle.ordinaryMatinsProkeimenon(j,style);
+                        assertEquals(ordinary?2:0,ikoi.size());
+                        assertEquals(ordinary?2:0,beatitudes.size());
+                        if(ordinary){
+                            int t=SundayCycle.tone(j,style);
+                            tones.add(t);
+                            assertTrue(ikoi.get(1).contains(HymnCycle.resurrectionIkos(t,en)));
+                            HymnCycle.Pair pair=HymnCycle.resurrection(t);
+                            assertTrue(ikoi.get(1).startsWith(en?pair.kontakionEn:pair.kontakionUk));
+                            String body=beatitudes.get(1);
+                            int previous=-1;
+                            for(int n=1;n<=8;n++){
+                                int pos=body.indexOf(HymnCycle.beatitudeTroparion(t,n,en));
+                                assertTrue(pos>previous);
+                                previous=pos;
+                            }
+                            assertTrue(body.contains((en?"Glory (Triadikon): ":"Слава (троїчний): ")+HymnCycle.beatitudeTroparion(t,7,en)));
+                            assertTrue(body.contains((en?"Now and ever (Theotokion): ":"І нині (богородичний): ")+HymnCycle.beatitudeTroparion(t,8,en)));
+                            java.util.List<String> notes=HymnCycle.notes(j,style,en);
+                            assertTrue(notes.containsAll(ikoi));
+                            assertTrue(notes.containsAll(beatitudes));
+                            assertEquals(notes.indexOf(HymnCycle.resurrectionIrmos(t,6,en))+1,notes.indexOf(ikoi.get(0)));
+                            assertTrue(notes.indexOf(ikoi.get(1))<notes.indexOf(HymnCycle.resurrectionIrmos(t,7,en)));
+                            java.util.List<String> gospel=new java.util.ArrayList<>();
+                            HymnCycle.appendGospelSticheron(gospel,j,style,en);
+                            assertFalse(gospel.isEmpty());
+                            assertTrue(notes.indexOf(gospel.get(1))<notes.indexOf(beatitudes.get(0)));
+                        }
+                        for(CalendarStyle excluded:new CalendarStyle[]{style,CalendarStyle.GREGORIAN}){
+                            java.util.List<String> omitted=new java.util.ArrayList<>();
+                            int day=excluded==style?j+1:j;
+                            HymnCycle.appendResurrectionIkos(omitted,day,excluded,en);
+                            HymnCycle.appendBeatitudeTroparia(omitted,day,excluded,en);
+                            assertTrue(omitted.isEmpty());
+                        }
+                    }
+                }
+                assertEquals(8,tones.size());
+            }
+        }
+    }
 }
