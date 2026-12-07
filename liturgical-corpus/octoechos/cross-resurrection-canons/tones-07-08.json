@@ -11,7 +11,7 @@
   ],
   "source_edition": "Traditional Church Slavonic Sunday Octoechos at Azbyka; Slavonic column used as source.",
   "source_locator_note": "Line locators refer to retrieved web text on 2026-12-07; incipit and ode identify the hymn.",
-  "scope_note": "All non-irmos stanzas of tones 7–8; 16 irmos incipits recorded, full texts pending verification. Repetitions and Typikon assignment not represented. No Android integration.",
+  "scope_note": "All non-irmos stanzas and sixteen expanded irmoi of tones 7–8. Tone 8 ode 4 is provisionally matched: the abbreviated incipit permits several variants; confirm against an independent full witness. Repetitions and Typikon assignment not represented. No Android integration.",
   "editorial_notes": [
     {
       "id": "octoechos.cross-resurrection.7.4.2",
@@ -32,6 +32,10 @@
     {
       "id": "octoechos.cross-resurrection.8.9.3",
       "note": "Historical military petition using medieval designation Ishmaelites; contextual scholarly review required, not a modern call against Muslims or Arabs. Slavonic witness lacks the royal reference of the Russian column."
+    },
+    {
+      "id": "octoechos.cross-resurrection.8.4.irmos",
+      "note": "The Octoechos has only Услышах Господи. The Irmologion lists several similar incipits, including lines 510–511. Line 510 is provisionally selected; do not count as definitively established until independent witness verification."
     }
   ],
   "tones": [
@@ -42,8 +46,13 @@
         {
           "ode": 1,
           "irmos": {
+            "id": "octoechos.cross-resurrection.7.1.irmos",
+            "kind": "irmos",
             "source_incipit": "Понтом покры фараона с колесницами",
-            "status": "incipit_only_full_text_pending"
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-7",
+            "source_line": 247,
+            "uk": "Тому, Хто морем покрив фараона з колісницями, сокрушаючи війни могутньою рукою, співаймо, бо Він прославився.",
+            "en": "Let us sing to him who covered Pharaoh and his chariots with the sea, breaking the battles with his mighty arm, for he has been glorified."
           },
           "hymns": [
             {
@@ -75,8 +84,13 @@
         {
           "ode": 3,
           "irmos": {
+            "id": "octoechos.cross-resurrection.7.3.irmos",
+            "kind": "irmos",
             "source_incipit": "Небеса утвердивый словом",
-            "status": "incipit_only_full_text_pending"
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-7",
+            "source_line": 284,
+            "uk": "Ти, що словом утвердив небеса й зміцнив основу землі на багатьох водах, утверди мій ум у волі Твоїй, Чоловіколюбче.",
+            "en": "You who established the heavens by your word and strengthened the foundation of the earth upon many waters, establish my mind in your will, Lover of mankind."
           },
           "hymns": [
             {
@@ -108,8 +122,13 @@
         {
           "ode": 4,
           "irmos": {
+            "id": "octoechos.cross-resurrection.7.4.irmos",
+            "kind": "irmos",
             "source_incipit": "Смотряяй пророк",
-            "status": "incipit_only_full_text_pending"
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-7",
+            "source_line": 302,
+            "uk": "Пророк, прозираючи Твоє пришестя в останні часи, Христе, взивав: почув я про Твою силу, Господи, бо Ти прийшов спасти всіх помазаників Твоїх.",
+            "en": "Foreseeing your coming in the latter times, Christ, the prophet cried: I heard of your might, Lord, for you came to save all your anointed ones."
           },
           "hymns": [
             {
@@ -141,8 +160,13 @@
         {
           "ode": 5,
           "irmos": {
+            "id": "octoechos.cross-resurrection.7.5.irmos",
+            "kind": "irmos",
             "source_incipit": "Господи Боже мой от нощи",
-            "status": "incipit_only_full_text_pending"
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-7",
+            "source_line": 330,
+            "uk": "Господи Боже мій, від ночі вставши на утреню, молюся Тобі: подай мені прощення прогрішень моїх і до світла Твоїх заповідей спрямуй мої путі, молюся.",
+            "en": "Lord my God, rising from the night at dawn, I pray to you: grant me forgiveness of my transgressions and direct my paths toward the light of your commandments, I pray."
           },
           "hymns": [
             {
@@ -174,8 +198,13 @@
         {
           "ode": 6,
           "irmos": {
+            "id": "octoechos.cross-resurrection.7.6.irmos",
+            "kind": "irmos",
             "source_incipit": "Иона из чрева",
-            "status": "incipit_only_full_text_pending"
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-7",
+            "source_line": 342,
+            "uk": "Іона з утроби пекла взивав: підніми від тління життя моє. Ми ж до Тебе взиваємо: Всесильний Спасе, помилуй нас.",
+            "en": "Jonah cried from the belly of Hades: raise my life from corruption. And we cry to you: almighty Savior, have mercy on us."
           },
           "hymns": [
             {
@@ -207,8 +236,13 @@
         {
           "ode": 7,
           "irmos": {
+            "id": "octoechos.cross-resurrection.7.7.irmos",
+            "kind": "irmos",
             "source_incipit": "В пещь огненную ввержени",
-            "status": "incipit_only_full_text_pending"
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-7",
+            "source_line": 365,
+            "uk": "У вогненну піч вкинуті преподобні отроки перетворили вогонь на росу, оспівуючи й так взиваючи: благословенний Ти, Господи, Боже отців наших.",
+            "en": "Cast into the fiery furnace, the holy youths changed fire into dew, singing and crying thus: blessed are you, Lord, God of our fathers."
           },
           "hymns": [
             {
@@ -240,8 +274,13 @@
         {
           "ode": 8,
           "irmos": {
+            "id": "octoechos.cross-resurrection.7.8.irmos",
+            "kind": "irmos",
             "source_incipit": "Единаго безначальнаго Царя",
-            "status": "incipit_only_full_text_pending"
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-7",
+            "source_line": 390,
+            "uk": "Єдиного безначального Царя слави, Якого благословляють небесні сили і перед Яким тремтять ангельські чини, оспівуйте, священники, люди, превозносьте Його повіки.",
+            "en": "The one beginningless King of glory, whom the heavenly powers bless and before whom the angelic ranks tremble: priests, sing; peoples, exalt him forever."
           },
           "hymns": [
             {
@@ -273,8 +312,13 @@
         {
           "ode": 9,
           "irmos": {
+            "id": "octoechos.cross-resurrection.7.9.irmos",
+            "kind": "irmos",
             "source_incipit": "Мати Божия и Дева",
-            "status": "incipit_only_full_text_pending"
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-7",
+            "source_line": 414,
+            "uk": "Мати Божа і Діва, що народила й залишилася Дівою, — це діло не природи, а Божого зішестя; тому Тебе, єдину, що сподобилася Божих чудес, повсякчас величаємо.",
+            "en": "Mother of God and Virgin, who bore a child and remained a Virgin: this is the work not of nature but of God's condescension. Therefore we continually magnify you, who alone were granted God's wonders."
           },
           "hymns": [
             {
@@ -320,8 +364,13 @@
         {
           "ode": 1,
           "irmos": {
+            "id": "octoechos.cross-resurrection.8.1.irmos",
+            "kind": "irmos",
             "source_incipit": "Воду прошед яко сушу",
-            "status": "incipit_only_full_text_pending"
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-8",
+            "source_line": 92,
+            "uk": "Пройшовши воду, немов сушу, і уникнувши єгипетського лиха, ізраїльтянин взивав: Визволителеві й Богові нашому співаймо.",
+            "en": "Having passed through water as through dry land and escaped the evil of Egypt, the Israelite cried: let us sing to our Redeemer and God."
           },
           "hymns": [
             {
@@ -353,8 +402,13 @@
         {
           "ode": 3,
           "irmos": {
+            "id": "octoechos.cross-resurrection.8.3.irmos",
+            "kind": "irmos",
             "source_incipit": "Небеснаго круга Верхотворче Господи",
-            "status": "incipit_only_full_text_pending"
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-8",
+            "source_line": 456,
+            "uk": "Творче небесного склепіння, Господи, і Будівничий Церкви, утверди мене в любові Твоїй, мето всіх прагнень, утвердження вірних, єдиний Чоловіколюбче.",
+            "en": "Maker of the vault of heaven, Lord, and Builder of the Church, establish me in your love, goal of all desire, foundation of the faithful, only Lover of mankind."
           },
           "hymns": [
             {
@@ -386,8 +440,14 @@
         {
           "ode": 4,
           "irmos": {
+            "id": "octoechos.cross-resurrection.8.4.irmos",
+            "kind": "irmos",
             "source_incipit": "Услышах Господи",
-            "status": "incipit_only_full_text_pending"
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-8",
+            "source_line": 510,
+            "uk": "Почув я, Господи, звістку про Тебе й злякався, збагнув діла Твої і прославив могутність Твою, Господи.",
+            "en": "I heard the report of you, Lord, and was afraid; I understood your works and glorified your might, Lord.",
+            "status": "provisional_variant_needs_witness_verification"
           },
           "hymns": [
             {
@@ -419,8 +479,13 @@
         {
           "ode": 5,
           "irmos": {
+            "id": "octoechos.cross-resurrection.8.5.irmos",
+            "kind": "irmos",
             "source_incipit": "Просвети нас",
-            "status": "incipit_only_full_text_pending"
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-8",
+            "source_line": 536,
+            "uk": "Просвіти нас Твоїми повеліннями, Господи, і могутньою рукою Твоєю подай нам Твій мир, Чоловіколюбче.",
+            "en": "Enlighten us by your commandments, Lord, and with your mighty arm grant us your peace, Lover of mankind."
           },
           "hymns": [
             {
@@ -452,8 +517,13 @@
         {
           "ode": 6,
           "irmos": {
+            "id": "octoechos.cross-resurrection.8.6.irmos",
+            "kind": "irmos",
             "source_incipit": "Молитву пролию ко Господу",
-            "status": "incipit_only_full_text_pending"
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-8",
+            "source_line": 586,
+            "uk": "Виллю молитву до Господа і Йому сповіщу скорботи мої, бо душа моя сповнилася зла і життя моє наблизилося до пекла; і молюся, немов Іона: від тління, Боже, підніми мене.",
+            "en": "I shall pour out my prayer to the Lord and declare my sorrows to him, for my soul is filled with evils and my life has drawn near to Hades; and I pray like Jonah: raise me from corruption, O God."
           },
           "hymns": [
             {
@@ -485,8 +555,13 @@
         {
           "ode": 7,
           "irmos": {
+            "id": "octoechos.cross-resurrection.8.7.irmos",
+            "kind": "irmos",
             "source_incipit": "От Иудеи дошедше",
-            "status": "incipit_only_full_text_pending"
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-8",
+            "source_line": 619,
+            "uk": "Отроки, що прийшли з Юдеї, колись у Вавилоні вірою в Тройцю потоптали полум’я печі, співаючи: Боже отців, благословенний Ти.",
+            "en": "The youths who came from Judea once in Babylon trampled the flame of the furnace by faith in the Trinity, singing: God of our fathers, blessed are you."
           },
           "hymns": [
             {
@@ -518,8 +593,13 @@
         {
           "ode": 8,
           "irmos": {
+            "id": "octoechos.cross-resurrection.8.8.irmos",
+            "kind": "irmos",
             "source_incipit": "Победители мучителя",
-            "status": "incipit_only_full_text_pending"
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-8",
+            "source_line": 649,
+            "uk": "Ставши переможцями мучителя й полум’я Твоєю благодаттю та ревно тримаючись Твоїх заповідей, отроки взивали: благословіть Господа, усі діла Господні.",
+            "en": "Having become victors over the tyrant and the flame by your grace, and zealously adhering to your commandments, the youths cried: bless the Lord, all works of the Lord."
           },
           "hymns": [
             {
@@ -551,8 +631,13 @@
         {
           "ode": 9,
           "irmos": {
+            "id": "octoechos.cross-resurrection.8.9.irmos",
+            "kind": "irmos",
             "source_incipit": "Устрашися",
-            "status": "incipit_only_full_text_pending"
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-8",
+            "source_line": 689,
+            "uk": "Жахнувся кожен, почувши про невимовне Боже зішестя: бо Всевишній добровільно зійшов аж до плоті, ставши Людиною від дівочного лона. Тому Пречисту Богородицю ми, вірні, величаємо.",
+            "en": "Everyone was awestruck on hearing of God's ineffable condescension: for the Most High willingly descended even to the flesh, becoming man from the virginal womb. Therefore we faithful magnify the All-pure Mother of God."
           },
           "hymns": [
             {
