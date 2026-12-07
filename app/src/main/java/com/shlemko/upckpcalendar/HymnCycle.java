@@ -545,6 +545,80 @@ final class HymnCycle {
             "\n"+secondKathismaSedalen(t,2,en)+"\n\n"+
             (en?"Glory, now and ever":"Слава, і нині")+rub+secondKathismaSedalen(t,3,en));
     }
+
+    // Festal Eucharistic hymn after the consecration. Independent translations of traditional Slavonic texts.
+    // https://azbyka.ru/zadostojnik ; https://azbyka.ru/otechnik/Pravoslavnoe_Bogosluzhenie/troparion-grazhdanskim-shriftom-s-udarenijami-i-razdeliteljami-dlja-penija/
+    static final class Zadostoynik {
+        final String id; final int tone; final String refrainUk,refrainEn,irmosUk,irmosEn;
+        Zadostoynik(String id,int tone,String ru,String re,String iu,String ie){
+            this.id=id;this.tone=tone;refrainUk=ru;refrainEn=re;irmosUk=iu;irmosEn=ie;
+        }
+        String text(boolean en){
+            String r=en?refrainEn:refrainUk,i=en?irmosEn:irmosUk;
+            return r.isEmpty()?i:r+"\n\n"+i;
+        }
+    }
+    private static final Zadostoynik[] ZADOSTOYNIKI={
+        new Zadostoynik("nativity",1,"Величай, душе моя, чеснішу й славнішу за горні воїнства, Діву Пречисту Богородицю.","Magnify, my soul, the Virgin, the all-pure Mother of God, more honorable and glorious than the heavenly hosts.","Любити нам мовчання, як безпечне від страху, легше; любов’ю ж, Діво, ткати струнко складені пісні нелегко. Але й, Мати, подай силу відповідно до нашої ревності.","It is easier for us to love silence, free from danger through awe; but out of love, Virgin, to weave hymns harmoniously composed is not easy. Yet, Mother, grant strength according to our zeal."),
+        new Zadostoynik("theophany",2,"Величай, душе моя, чеснішу за горні воїнства, Діву Пречисту Богородицю.","Magnify, my soul, the Virgin, the all-pure Mother of God, more honorable than the heavenly hosts.","Не спроможний жоден язик гідно прославити Тебе, Богородице, і навіть надсвітній розум недоуміває, як оспівати Тебе. Але Ти, як Блага, прийми віру, бо знаєш нашу божественну любов. Ти бо заступниця християн, Тебе величаємо.","Every tongue is at a loss to praise you worthily, and even the mind above the world marvels how to sing to you, Mother of God. Yet being good, receive our faith, for you know our divine love. You are the intercessor of Christians; we magnify you."),
+        new Zadostoynik("meeting",3,"Богородице Діво, уповання християн, покрий, охорони й спаси тих, хто на Тебе уповає.","Virgin Mother of God, hope of Christians, shelter, guard and save those who hope in you.","У законі, тіні й образі Писань бачимо ми, вірні: кожен чоловічої статі, що розкриває материнське лоно, святий Богові. Тому величаємо первородне Слово безначального Отця, Сина, первородженого Матір’ю без пізнання мужа.","In the law, the shadow and figure of the Scriptures, we faithful see that every male opening the womb is holy to God. Therefore we magnify the firstborn Word of the Father without beginning, the Son firstborn of a Mother who knew no man."),
+        new Zadostoynik("annunciation",4,"Благовісти, земле, радість велику, хваліть, небеса, Божу славу.","Proclaim great joy, earth; praise the glory of God, heavens.","Як до одушевленого Божого кивота, нехай аж ніяк не доторкнеться рука нечистих; уста ж вірних, невмовкно оспівуючи голос ангела до Богородиці, нехай із радістю взивають: радій, Благодатна, Господь з Тобою.","Let no unclean hand touch the living ark of God; but let the lips of the faithful, singing unceasingly the angel's greeting to the Mother of God, cry out with joy: rejoice, full of grace, the Lord is with you."),
+        new Zadostoynik("transfiguration",4,"Величай, душе моя, Господа, що преобразився на Фаворі.","Magnify, my soul, the Lord transfigured on Tabor.","Народження від Тебе явилося нетлінним: Бог вийшов із Твого лона, явився на землі як Той, Хто носить плоть, і жив із людьми. Тому Тебе, Богородице, всі величаємо.","Your birthgiving was revealed incorrupt: God came forth from your womb, appeared on earth bearing flesh, and dwelt among men. Therefore we all magnify you, Mother of God."),
+        new Zadostoynik("dormition",1,"Ангели, побачивши успіння Пречистої, здивувалися, як Діва сходить від землі на небо.","The angels, seeing the dormition of the all-pure one, marveled how the Virgin ascends from earth to heaven.","Перемагаються закони природи в Тобі, Діво Чиста: бо народження зберігає дівство, а смерть заручається з життям. Після народження Діва і після смерті жива, повсякчас спасаєш, Богородице, спадщину Твою.","The laws of nature are overcome in you, pure Virgin: for birthgiving preserves virginity and death is betrothed to life. Virgin after birthgiving and alive after death, you ever save your inheritance, Mother of God."),
+        new Zadostoynik("birth_mary",8,"Величай, душе моя, преславне різдво Божої Матері.","Magnify, my soul, the glorious nativity of the Mother of God.","Чуже матерям дівство і дивне для дів дітонародження; у Тобі ж, Богородице, і те й інше звершилося. Тому Тебе всі племена земні невпинно величаємо.","Virginity is foreign to mothers and childbearing strange to virgins; yet in you, Mother of God, both were accomplished. Therefore all the tribes of the earth unceasingly magnify you."),
+        new Zadostoynik("cross",8,"Величай, душе моя, пречесний Хрест Господній.","Magnify, my soul, the most precious Cross of the Lord.","Ти є таємничий рай, Богородице, що без обробітку виростив Христа, Яким на землі насаджено животворче древо Хреста. Тому, поклоняючись йому, нині воздвиженому, Тебе величаємо.","You are a mystical paradise, Mother of God, who without cultivation brought forth Christ, by whom the life-bearing tree of the Cross was planted on earth. Therefore, venerating it now lifted up, we magnify you."),
+        new Zadostoynik("entrance_mary",4,"Ангели, побачивши входження Пречистої, здивувалися, як Діва увійшла до Святого святих.","The angels, seeing the entrance of the all-pure one, marveled how the Virgin entered the Holy of Holies.","Як до одушевленого Божого кивота, нехай аж ніяк не доторкнеться рука нечистих; уста ж вірних, невмовкно оспівуючи голос ангела до Богородиці, нехай із радістю взивають: істинно вища за всіх Ти, Діво Чиста.","Let no unclean hand touch the living ark of God; but let the lips of the faithful, singing unceasingly the angel's greeting to the Mother of God, cry out with joy: truly you are above all, pure Virgin."),
+        new Zadostoynik("palms",4,"","","Бог Господь і явився нам: влаштуйте свято і, веселячись, прийдіть, величаймо Христа з пальмовим віттям і гілками, у піснях взиваючи: благословенний Той, Хто йде в ім’я Господа, Спаса нашого.","God is the Lord and has appeared to us. Celebrate the feast and come rejoicing; let us magnify Christ with palms and branches, crying in hymns: blessed is he who comes in the name of the Lord, our Savior."),
+        new Zadostoynik("ascension",5,"Величай, душе моя, Христа Життєдавця, що вознісся від землі на небо.","Magnify, my soul, Christ the Giver of life, who ascended from earth to heaven.","Тебе, понад розум і слово Матір Божу, що в часі Безчасного невимовно народила, вірні однодумно величаємо.","You, the Mother of God beyond mind and word, who in time ineffably bore the Timeless One, we faithful magnify with one accord."),
+        new Zadostoynik("pentecost",4,"Апостоли, побачивши зішестя Утішителя, здивувалися, як у вигляді вогненних язиків явився Святий Дух.","The apostles, seeing the descent of the Comforter, marveled how the Holy Spirit appeared in the form of fiery tongues.","Радій, Царице, славо Матері-Діви: бо жодні вправні красномовні уста не можуть промовляти так, щоб достойно оспівати Тебе; і кожен розум дивується, намагаючись збагнути Твоє народження. Тому Тебе одностайно славимо.","Rejoice, Queen, glory of mothers and virgins: for no fluent and eloquent lips can speak so as to sing to you worthily; every mind marvels at the understanding of your birthgiving. Therefore we glorify you with one accord."),
+        new Zadostoynik("pascha",1,"Ангел взивав до Благодатної: Чиста Діво, радій! І знову кажу: радій! Твій Син воскрес на третій день із гробу, і мертвих воскресив; люди, веселіться!","The angel cried to her who is full of grace: pure Virgin, rejoice! And again I say, rejoice! Your Son has risen on the third day from the tomb and raised the dead; peoples, be glad!","Світися, світися, новий Єрусалиме, бо слава Господня над тобою засяяла. Ликуй нині й веселися, Сіоне. Ти ж, Чиста, красуйся, Богородице, воскресінням Народженого від Тебе.","Shine, shine, new Jerusalem, for the glory of the Lord has shone upon you. Dance now and be glad, Zion. And you, pure Mother of God, rejoice in the resurrection of him born of you."),
+        new Zadostoynik("midpentecost",8,"","","Чуже матерям дівство і дивне для дів дітонародження; у Тобі ж, Богородице, і те й інше звершилося. Тому Тебе всі племена земні невпинно величаємо.","Virginity is foreign to mothers and childbearing strange to virgins; yet in you, Mother of God, both were accomplished. Therefore all the tribes of the earth unceasingly magnify you."),
+        new Zadostoynik("lazarus",8,"","","Чисту Богородицю славно вшануймо, люди; Ту, що вогонь Божества прийняла в лоні неопально, піснями величаймо.","Let us honor the pure Mother of God gloriously, O people; with hymns let us magnify her who received the fire of the Godhead in her womb without being consumed."),
+        new Zadostoynik("holy_thursday",6,"","","Гостинністю Владики і безсмертною трапезою на горньому місці, вірні, прийдіть насолодімося з піднесеними умами, навчившись від Слова високого слова, Якого величаємо.","Come, faithful, let us enjoy the Master's hospitality and immortal table in the upper room with minds lifted up, having learned a lofty word from the Word, whom we magnify."),
+        new Zadostoynik("holy_saturday",6,"","","Не ридай наді Мною, Мати, бачачи в гробі Сина, Якого без сімені зачала в лоні: бо воскресну і прославлюся, і вознесу у славі невпинно як Бог тих, хто з вірою й любов’ю величає Тебе.","Weep not for me, Mother, seeing in the tomb the Son whom you conceived in your womb without seed: for I shall rise and be glorified, and as God shall exalt in glory unceasingly those who magnify you with faith and love.")
+    };
+    static Zadostoynik zadostoynik(String id){
+        for(Zadostoynik z:ZADOSTOYNIKI)if(z.id.equals(id))return z;
+        return null;
+    }
+    static Zadostoynik festalZadostoynik(int j,CalendarStyle s){
+        if(s==CalendarStyle.GREGORIAN)return null;
+        int e=LectionaryCycle.elapsed(j,s),d=LectionaryCycle.deltaToUpcoming(j,s),k=LectionaryCycle.fixedKey(j,s);
+        // Unresolved combinations of Annunciation with the Paschal cycle are not assigned here.
+        if(k==325&&(d>=-8||e<=6))return null;
+        if(d==-3)return zadostoynik("holy_thursday");
+        if(d==-1)return zadostoynik("holy_saturday");
+        if(d==-8)return zadostoynik("lazarus");
+        if(d==-7)return zadostoynik("palms");
+        if(d>=-6)return null;
+        if(k==325)return zadostoynik("annunciation");
+        // The Paschal hymn continues through its leave-taking; only the two
+        // Mid-Pentecost dates replace it, not the entire afterfeast.
+        if(e==24||e==31)return zadostoynik("midpentecost");
+        if(e>=0&&e<=38)return zadostoynik("pascha");
+        if(e>=39&&e<=47)return zadostoynik("ascension");
+        if(e>=49&&e<=55)return zadostoynik("pentecost");
+        Pair f=fixed(j,s);
+        if(f!=null){
+            Zadostoynik z=zadostoynik(f.id);
+            if(z!=null)return z;
+        }
+        // Only the explicit afterfeast windows already represented in the
+        // calendar; avoid assigning a Eucharistic hymn on aliturgical days.
+        LectionaryCycle.SeasonalLiturgy lit=LectionaryCycle.seasonalLiturgy(j,s);
+        if(lit==LectionaryCycle.SeasonalLiturgy.NO_LITURGY
+           ||lit==LectionaryCycle.SeasonalLiturgy.NO_FULL_LITURGY
+           ||lit==LectionaryCycle.SeasonalLiturgy.PRESANCTIFIED
+           ||LectionaryCycle.noLiturgyRoyalHours(j,s))return null;
+        Pair a=afterfeast(j,s);
+        return a==null?null:zadostoynik(a.id);
+    }
+    static void appendFestalZadostoynik(List<String> out,int j,CalendarStyle s,boolean en){
+        Zadostoynik z=festalZadostoynik(j,s);
+        if(z==null)return;
+        out.add((en?"Liturgy · festal hymn instead of It is truly meet · tone ":"Літургія · задостойник · глас ")+z.tone);
+        out.add(z.text(en));
+    }
     static Pair resurrection(int tone){return tone>=1&&tone<=8?RESURRECTION[tone-1]:null;}
     static boolean resurrectionTroparion(int j,CalendarStyle s){
         if(s==CalendarStyle.GREGORIAN||Math.floorMod(j,7)!=6||LectionaryCycle.fixedLordFeast(j,s))return false;
@@ -563,6 +637,11 @@ final class HymnCycle {
         }
     }
     static List<String> notes(int j,CalendarStyle s,boolean en){
+        List<String> out=ordinaryHymnNotes(j,s,en);
+        appendFestalZadostoynik(out,j,s,en);
+        return out;
+    }
+    private static List<String> ordinaryHymnNotes(int j,CalendarStyle s,boolean en){
         List<String> out=new ArrayList<>();
         if(s==CalendarStyle.GREGORIAN)return out;
         int elapsed=LectionaryCycle.elapsed(j,s),delta=LectionaryCycle.deltaToUpcoming(j,s);
