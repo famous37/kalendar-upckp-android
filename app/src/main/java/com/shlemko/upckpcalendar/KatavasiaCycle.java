@@ -25,7 +25,8 @@ final class KatavasiaCycle {
         BLIND_ASCENSION(5,"Спасителю Богу","To God the Savior"),
         ASCENSION_PENTECOST(4,"Божественним покровом","With divine protection"),
         TRIODION(0,"Катавасія Тріоді","Katavasia from the Triodion"),
-        NATIVITY_BOTH(1,"Ірмоси обох різдвяних канонів","Irmoses of both Nativity canons");
+        NATIVITY_BOTH(1,"Ірмоси обох різдвяних канонів","Irmoses of both Nativity canons"),
+        THEOPHANY_BOTH(0,"Ірмоси обох канонів Богоявлення","Irmoses of both Theophany canons");
         final int tone; final String uk,en;
         Cycle(int tone,String uk,String en){this.tone=tone;this.uk=uk;this.en=en;}
         String label(boolean english){return english?en:uk;}
@@ -87,7 +88,11 @@ final class KatavasiaCycle {
         if(s==CalendarStyle.GREGORIAN)return false;
         int e=LectionaryCycle.elapsed(j,s),d=LectionaryCycle.deltaToUpcoming(j,s);
         if(e<=6||e==24||e==31||e==38||e==39||e==47||e==48||e==49||e==55||d>=-8)return true;
-        ServiceRank.Rank r=ServiceRank.fixedRank(LectionaryCycle.fixedKey(j,s));
+        int k=LectionaryCycle.fixedKey(j,s);
+        if(k==1205||k==1231||k==114||k==813||k==823||k==921)return true;
+        int y=s.date(j)[0],f=MeetingCycle.feastDelta(j,s);
+        if(f<=-48&&j==s.pascha(y)+MeetingCycle.endDelta(f))return true;
+        ServiceRank.Rank r=ServiceRank.fixedRank(k);
         return Math.floorMod(j,7)==6||(r!=null&&r.doxology);
     }
     static Cycle cycle(int j,CalendarStyle s){
@@ -103,12 +108,17 @@ final class KatavasiaCycle {
         if(e==48)return Cycle.TRIODION;
         if(e==35||e==38||e>=40&&e<=46)return Cycle.BLIND_ASCENSION;
         if(e>=0&&e<=37)return Cycle.PASCHA;
-        if(d==-56||d==-49||d==-42||d==-28)return Cycle.TRIODION;
         int y=s.date(j)[0],p=s.pascha(y),f=MeetingCycle.feastDelta(j,s);
         int end=p+MeetingCycle.endDelta(f);
+        // Meatfare Sunday retains its Triodion canon during the fore-/afterfeast,
+        // but on the Meeting itself the festal canon takes precedence.
+        boolean meetingService=f<=-48&&j==p+MeetingCycle.serviceDelta(f);
+        if(d==-56&&!meetingService)return Cycle.TRIODION;
+        if(d==-42||d==-28)return Cycle.TRIODION;
+        if(k==101||k==106)return Cycle.THEOPHANY_BOTH;
         if(k>=101&&k<=114)return Cycle.THEOPHANY;
         if(k>=115&&k<=209&&f<=-48&&j<=end)return Cycle.MEETING;
-        if(d==-63)return Cycle.TRIODION;
+        if(d==-63||d==-49)return Cycle.TRIODION;
         if(k==1205)return Cycle.NATIVITY_SECOND;
         if(k==1225)return Cycle.NATIVITY_BOTH;
         if(k>=1121)return Cycle.NATIVITY;
