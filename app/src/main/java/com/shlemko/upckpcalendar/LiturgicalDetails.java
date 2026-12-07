@@ -139,7 +139,7 @@ final class LiturgicalDetails {
                     JSONArray pair=null;
                     if(tri!=0)pair=cycle.getJSONObject("triodion").optJSONArray(String.valueOf(tri));
                     else if(elapsed>=0&&elapsed<50)pair=cycle.getJSONArray("pascha").optJSONArray(elapsed);
-                    else if(LectionaryCycle.validOrdinary(ai)||LectionaryCycle.validOrdinary(gi)){
+                    else if(LectionaryCycle.validOrdinary(ai)&&LectionaryCycle.validOrdinary(gi)){
                         JSONArray w=cycle.getJSONArray("ordinary");
                         pair=new JSONArray();
                         pair.put(LectionaryCycle.validOrdinary(ai)?w.getJSONArray(ai/7).getJSONArray(ai%7).getString(0):"");

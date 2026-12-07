@@ -79,15 +79,76 @@ final class LectionaryCycle {
         if(j==special)return proper;
         return raw==proper?displaced:raw;
     }
+    /** Base weekend slots, before the winter recovery of displaced readings. */
+    private static int baseWeekendIndex(int j,CalendarStyle s,boolean gospel){
+        int raw=gospel?rawGospelIndex(j,s):rawApostleIndex(j,s);
+        if(gospel&&j<lukeStart(SundayCycle.previousPascha(j,s),s)&&raw>=119)return -1;
+        return nativitySaturdayExchange(j,s,forefathersExchange(j,s,raw,gospel),gospel);
+    }
+    /** Conservative recovery of omitted Saturday/Sunday readings after Theophany.
+     * Separate Apostle and Gospel inventories: the September jump does not move
+     * the Apostle. Reserve the last Saturday and Zacchaeus Sunday. A displaced
+     * slot is eligible only when its earlier ordinary reading was suppressed.
+     * No invented pair when the documented candidates are exhausted.
+     * See audit/WINTER_WEEKEND_READINGS.md for scope and editorial policy. */
+    static int[] winterWeekendPair(int j,CalendarStyle s){
+        int w=Math.floorMod(j,7),end=publican(j,s),start=afterTheophanySunday(j,s)+1;
+        if(s==CalendarStyle.GREGORIAN||w<5||j<start||j>=end-1||end-start>35||replacesOrdinaryLiturgy(j,s))return null;
+        if(w==6&&j==end-7)return null; // explicit Zacchaeus pair in Triodion
+        int p=SundayCycle.previousPascha(j,s);
+        if(start<p+50)return null;
+        boolean[][] used=new boolean[2][230];
+        java.util.List<java.util.List<Integer>> candidates=new java.util.ArrayList<>();
+        for(int k=0;k<2;k++){candidates.add(new java.util.ArrayList<>());used[k][w==6?223:229]=true;}
+        int first=p+50+w;
+        for(int day=first;day<start;day+=7){
+            int rawA=baseWeekendIndex(day,s,false),rawG=baseWeekendIndex(day,s,true);
+            boolean replaced=replacesOrdinaryLiturgy(day,s);
+            int nat=s.jdn(s.date(day)[0],12,25),fathers=before(nat,6);
+            boolean proper=day==fathers-7||day==nativitySaturday(nat);
+            boolean transferable=w==5&&ordinaryTransferFeast(day,s)&&!autumnWeekendReplacement(day,s);
+            // A proper exchange or a Saturday transferred to Friday consumes its slot.
+            for(int k=0;k<2;k++){
+                int index=k==0?rawA:rawG;
+                if(!validOrdinary(index)||index%7!=w)continue;
+                if(!replaced||proper||transferable)used[k][index]=true;
+                else if(!candidates.get(k).contains(index))candidates.get(k).add(index);
+            }
+        }
+        // Prefer omitted winter rows; then the earlier omitted Cross rows.
+        for(java.util.List<Integer> list:candidates)list.sort((a,b)->{
+            boolean aw=a>=17*7,bw=b>=17*7;
+            return aw==bw?Integer.compare(a,b):aw?-1:1;
+        });
+        int day=start+Math.floorMod(w-Math.floorMod(start,7),7);
+        for(;day<=j;day+=7){
+            if(day==end-7||day==end-1||replacesOrdinaryLiturgy(day,s))continue;
+            int[] pair={baseWeekendIndex(day,s,false),baseWeekendIndex(day,s,true)};
+            for(int k=0;k<2;k++){
+                if(validOrdinary(pair[k])&&pair[k]%7==w&&!used[k][pair[k]])continue;
+                pair[k]=-1;
+                for(int index:candidates.get(k))if(!used[k][index]){pair[k]=index;break;}
+            }
+            if(validOrdinary(pair[0])&&validOrdinary(pair[1])){
+                used[0][pair[0]]=true;used[1][pair[1]]=true;
+            }else pair=new int[]{-1,-1};
+            if(day==j)return pair;
+        }
+        return null;
+    }
     static int apostleIndex(int j,CalendarStyle s){
         if(winterWeekdayRepeat(j,s,false))return backwardIndex(j,s);
         if(j==publican(j,s)-1)return 229;
+        int[] weekend=winterWeekendPair(j,s);
+        if(weekend!=null)return weekend[0];
         int raw=rawApostleIndex(j,s);
         return nativitySaturdayExchange(j,s,forefathersExchange(j,s,raw,false),false);
     }
     static int gospelIndex(int j,CalendarStyle s){
         if(winterWeekdayRepeat(j,s,true))return backwardIndex(j,s);
         if(j==publican(j,s)-1)return 229;
+        int[] weekend=winterWeekendPair(j,s);
+        if(weekend!=null)return weekend[1];
         int start=lukeStart(SundayCycle.previousPascha(j,s),s),raw=rawGospelIndex(j,s);
         // Before the start of Luke, repeat the last necessary Matthew weekdays
         // when the nominal 17-week Matthew/Mark sequence is exhausted.
@@ -298,6 +359,7 @@ final class LectionaryCycle {
             String eng=pair[0].replaceAll("^([123])","$1 ");
             s=s.replace(pair[0]+" ",(en?eng:pair[1])+" ");
         }
+        if(!en)s=s.replace("(LXX), Song of the Three Holy Children","(Септуагінта), Пісня трьох отроків");
         return s.replace('-', '–');
     }
 }

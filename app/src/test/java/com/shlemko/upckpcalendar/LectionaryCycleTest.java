@@ -203,6 +203,38 @@ public class LectionaryCycleTest {
             }
         }
     }
+    @Test public void winterWeekendsHaveCompleteNonRepeatingPairs(){
+        int checked=0,recovered=0;
+        for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+            for(int y=1;y<=9999;y++){
+                int end=s.pascha(y)-70;
+                int start=LectionaryCycle.afterTheophanySunday(end-1,s)+1;
+                java.util.Set<Integer> a=new java.util.HashSet<>(),g=new java.util.HashSet<>();
+                for(int j=start;j<end-1;j++){
+                    if(!CalendarMath.supported(j)||Math.floorMod(j,7)<5)continue;
+                    int[] pair=LectionaryCycle.winterWeekendPair(j,s);
+                    if(pair==null)continue;
+                    assertEquals(LectionaryCycle.validOrdinary(pair[0]),LectionaryCycle.validOrdinary(pair[1]));
+                    assertEquals(pair[0],LectionaryCycle.apostleIndex(j,s));
+                    assertEquals(pair[1],LectionaryCycle.gospelIndex(j,s));
+                    if(pair[0]<0)continue;
+                    assertEquals(Math.floorMod(j,7),pair[0]%7);
+                    assertEquals(Math.floorMod(j,7),pair[1]%7);
+                    assertTrue(a.add(pair[0]));assertTrue(g.add(pair[1]));
+                    assertNotEquals(223,pair[0]);assertNotEquals(223,pair[1]);
+                    assertNotEquals(229,pair[0]);assertNotEquals(229,pair[1]);
+                    checked++;
+                    if(!LectionaryCycle.validOrdinary(LectionaryCycle.rawApostleIndex(j,s))||!LectionaryCycle.validOrdinary(LectionaryCycle.rawGospelIndex(j,s)))recovered++;
+                }
+            }
+        }
+        assertTrue(checked>0);assertTrue(recovered>0);
+    }
+    @Test public void completeUkrainianHolySaturdayReference(){
+        String ref="Dan 3:1-23 (LXX), Song of the Three Holy Children";
+        assertEquals("Дан. 3:1–23 (Септуагінта), Пісня трьох отроків",LectionaryCycle.localize(ref,false));
+        assertEquals("Dan 3:1–23 (LXX), Song of the Three Holy Children",LectionaryCycle.localize(ref,true));
+    }
     @Test public void previousYearCycleInJanuary(){
         CalendarStyle s=CalendarStyle.JULIAN;
         int j=CalendarMath.gregorianToJdn(2027,1,4);
