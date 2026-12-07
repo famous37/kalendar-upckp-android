@@ -63,10 +63,27 @@ final class LectionaryCycle {
         if(j==forefathers)return proper;
         return raw==proper?displaced:raw;
     }
+    /** Typikon Dec 18 assigns the 26th Saturday Apostle and 29th Saturday Gospel.
+     * Exchange their ordinary slots (Andreev section 5.2) independently. */
+    static int nativitySaturday(int nat){
+        int saturday=before(nat,5);
+        return saturday==nat-1?saturday-7:saturday;
+    }
+    static int nativitySaturdayExchange(int j,CalendarStyle s,int raw,boolean gospel){
+        if(s==CalendarStyle.GREGORIAN||Math.floorMod(j,7)!=5||!validOrdinary(raw))return raw;
+        int year=s.date(SundayCycle.previousPascha(j,s))[0];
+        int special=nativitySaturday(s.jdn(year,12,25));
+        int displaced=gospel?rawGospelIndex(special,s):rawApostleIndex(special,s);
+        int proper=(gospel?28:25)*7+5;
+        if(!validOrdinary(displaced)||displaced%7!=5)return raw;
+        if(j==special)return proper;
+        return raw==proper?displaced:raw;
+    }
     static int apostleIndex(int j,CalendarStyle s){
         if(winterWeekdayRepeat(j,s,false))return backwardIndex(j,s);
         if(j==publican(j,s)-1)return 229;
-        return forefathersExchange(j,s,rawApostleIndex(j,s),false);
+        int raw=rawApostleIndex(j,s);
+        return nativitySaturdayExchange(j,s,forefathersExchange(j,s,raw,false),false);
     }
     static int gospelIndex(int j,CalendarStyle s){
         if(winterWeekdayRepeat(j,s,true))return backwardIndex(j,s);
@@ -79,7 +96,7 @@ final class LectionaryCycle {
             int repeated=119-(start-j);
             return repeated>=105&&repeated<119?repeated:-1;
         }
-        return forefathersExchange(j,s,raw,true);
+        return nativitySaturdayExchange(j,s,forefathersExchange(j,s,raw,true),true);
     }
     static boolean validOrdinary(int i){return i>=0&&i<230;}
     /** Weekends and other exceptional winter substitutions still need precedence rules. */
@@ -138,6 +155,7 @@ final class LectionaryCycle {
     static boolean replacesOrdinaryLiturgy(int j,CalendarStyle s){
         if(s==CalendarStyle.GREGORIAN)return false;
         if(fixedLordFeast(j,s)||noLiturgyRoyalHours(j,s)||autumnWeekendReplacement(j,s))return true;
+        if(Math.floorMod(j,7)==5&&j==nativitySaturday(s.jdn(s.date(j)[0],12,25)))return true;
         // The Sundays of the Forefathers and of the Fathers before Nativity
         // always use their proper Apostle and Gospel instead of the ordinary pair.
         if(Math.floorMod(j,7)==6){
@@ -158,7 +176,7 @@ final class LectionaryCycle {
     static boolean ordinaryTransferFeast(int j,CalendarStyle s){
         if(s==CalendarStyle.GREGORIAN||Math.floorMod(j,7)==6)return false;
         int k=fixedKey(j,s);
-        return k==101||k==624||k==629||k==815||k==829||k==908||k==1001||k==1121;
+        return fixedLordFeast(j,s)||k==101||k==624||k==629||k==815||k==829||k==908||k==1001||k==1121;
     }
     static int ordinaryTransferTarget(int j,CalendarStyle s){
         if(!ordinaryTransferFeast(j,s)||elapsed(j,s)<50||triodionDelta(j,s)!=0)return Integer.MIN_VALUE;
@@ -203,8 +221,7 @@ final class LectionaryCycle {
         for(int n=y-1;n<=y+1;n++){
             int nat=s.jdn(n,12,25),theo=s.jdn(n,1,6);
             if(j==before(nat,6)-7)out.add(new String[]{"Неділя святих праотців","Sunday of the Holy Forefathers","Col 3:4-11","Lk 14:16-24"});
-            int beforeNat=before(nat,5);
-            if(beforeNat==nat-1)beforeNat-=7;
+            int beforeNat=nativitySaturday(nat);
             if(j==beforeNat)out.add(new String[]{"Субота перед Різдвом","Saturday before Nativity","Gal 3:8-12","Lk 13:18-29"});
             // If 24 December is Saturday, the ordinary pre-Nativity Saturday
             // pair is read a week earlier. The Eve has its own Liturgy pair.
