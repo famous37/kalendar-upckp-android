@@ -69,6 +69,23 @@ public class LectionaryCycleTest {
         assertTrue(repeats>0);
         assertTrue(autumnRepeats>0);
     }
+    @Test public void winterWeekdayStartAllYears(){
+        for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+            for(int y=1;y<=9999;y++){
+                int feast=s.jdn(y,1,6),w=Math.floorMod(feast,7);
+                int expected=feast+(w==6||w==0?1:7-w);
+                assertEquals(expected,LectionaryCycle.winterWeekdayStart(feast,s));
+                for(boolean gospel:new boolean[]{false,true}){
+                    assertFalse(LectionaryCycle.winterWeekdayRepeat(expected-1,s,gospel));
+                    if(expected<s.pascha(y)-70&&LectionaryCycle.winterGapWeeks(expected,s,gospel)>0)
+                        assertTrue(LectionaryCycle.winterWeekdayRepeat(expected,s,gospel));
+                }
+            }
+        }
+        CalendarStyle s=CalendarStyle.JULIAN;
+        assertEquals(CalendarMath.gregorianToJdn(2009,1,20),LectionaryCycle.winterWeekdayStart(s.jdn(2009,1,6),s));
+        assertEquals(CalendarMath.gregorianToJdn(2031,1,20),LectionaryCycle.winterWeekdayStart(s.jdn(2031,1,6),s));
+    }
     @Test public void previousYearCycleInJanuary(){
         CalendarStyle s=CalendarStyle.JULIAN;
         int j=CalendarMath.gregorianToJdn(2027,1,4);
