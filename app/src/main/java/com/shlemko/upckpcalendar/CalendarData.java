@@ -105,7 +105,9 @@ public final class CalendarData {
                 case "08-29": title="Усікновення глави Іоана Предтечі"; break;
                 case "10-01": title="Покрова Пресвятої Богородиці"; break;
             }
-            return title.isEmpty()?day:new Day(title,day.saints,day.note);
+            // These calendar notes are promoted to the feast title, not repeated below it.
+            String note=key.equals("01-05")||key.equals("09-01")||key.equals("12-24")?"":day.note;
+            return title.isEmpty()?day:new Day(title,day.saints,note);
         }
         JSONArray values=englishFixed.optJSONArray(key);
         ArrayList<String> names=new ArrayList<>();
