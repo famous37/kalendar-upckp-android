@@ -60,6 +60,9 @@ final class LiturgyChants {
     private static final Entry SAMARITAN=e(3,"Ps 46:7","Ps 46:2",4,"Ps 44:5,8","Ps 148:1");
     private static final Entry BLIND=e(8,"Ps 75:12","Ps 75:2",8,"Ps 118:132,133","Ps 148:1");
     private static final Entry LENT_CROSS=e(6,"Ps 27:9","Ps 27:1",8,"Ps 73:2,12","Ps 4:7");
+    private static final Entry MEMORIAL=e(6,"Ps 24:13","Ps 24:1",4,"Ps 64:5; Ps 44:18","Ps 64:5");
+    private static final Entry THEODORE=e(7,"Ps 63:11","Ps 63:2",4,"Ps 91:13-14","Ps 111:6");
+    private static final Entry AKATHIST=e(3,"Lk 1:46-47","Lk 1:48",8,"Ps 131:8,1","Ps 115:4");
     static Entry sunday(int tone){return tone>=1&&tone<=8?SUNDAY[tone-1]:null;}
     static Entry weekday(int w){return w>=0&&w<6?WEEKDAY[w]:null;}
     static Entry proper(int j,CalendarStyle s){
@@ -75,6 +78,13 @@ final class LiturgyChants {
         if(elapsed==28)return SAMARITAN;
         if(elapsed==35)return BLIND;
         if(d==-28)return LENT_CROSS;
+        // A fixed saint or feast may supersede the memorial Saturday.
+        if(FixedLectionary.readings(j,s).isEmpty()){
+            if(d==-57||elapsed==48)return MEMORIAL;
+            if(d==-36||d==-29||d==-22)return WEEKDAY[5];
+            if(d==-43)return THEODORE;
+            if(d==-15)return AKATHIST;
+        }
         if(elapsed==38)return PASCHA;
         if(elapsed==49)return PENTECOST;
         if(elapsed==50)return HOLY_SPIRIT;
@@ -95,7 +105,7 @@ final class LiturgyChants {
         return w==6?sunday(SundayCycle.tone(j,s)):weekday(w);
     }
     private static String ref(String s,boolean en){
-        if(s.startsWith("Ps "))return (en?"Ps ":"Пс. ")+s.substring(3).replace('-', '–');
+        if(s.startsWith("Ps "))return (en?s:s.replace("Ps ","Пс. ")).replace('-', '–');
         return LectionaryCycle.localize(s,en);
     }
     static List<String> notes(int j,CalendarStyle s,boolean en){
@@ -114,6 +124,12 @@ final class LiturgyChants {
                 out.add((en?"Theotokos · additional Alleluia verse: ":"Богородиці · додатковий стих алилуарія: ")+ref("Ps 44:11",en));
             }
             if(chants==LENT_CROSS)out.add((en?"Sunday communion hymn: ":"Воскресний причасний: ")+ref("Ps 148:1",en));
+            int d=LectionaryCycle.deltaToUpcoming(j,s);
+            if(chants==WEEKDAY[5]&&(d==-36||d==-29||d==-22)){
+                out.add((en?"For the departed · prokeimenon · tone 6: ":"Заупокійний прокимен · глас 6: ")+ref(MEMORIAL.p,en));
+                out.add((en?"For the departed · Alleluia verse: ":"Заупокійний стих алилуарія: ")+ref(MEMORIAL.a,en));
+                out.add((en?"For the departed · communion hymn: ":"Заупокійний причасний: ")+ref(MEMORIAL.communion,en));
+            }
             if(!chants.communion.isEmpty())out.add((en?"Communion hymn: ":"Причасний: ")+ref(chants.communion,en));
             else if(festal)out.add(en?"Communion hymn: Receive the Body of Christ; taste the fountain of immortality.":"Причасний: Тіло Христове прийміть, джерела безсмертя скуштуйте.");
         }else if(LectionaryCycle.seasonalLiturgy(j,s)==LectionaryCycle.SeasonalLiturgy.PRESANCTIFIED&&
