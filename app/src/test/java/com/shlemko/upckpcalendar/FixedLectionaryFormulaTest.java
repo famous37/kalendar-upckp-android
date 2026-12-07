@@ -121,7 +121,17 @@ public final class FixedLectionaryFormulaTest {
                 }
                 for(int key:new int[]{101,624,629,815,829,908,1001,1121}){
                     int j=s.jdn(y,key/100,key%100);
-                    check(LectionaryCycle.replacesOrdinaryLiturgy(j,s)==(Math.floorMod(j,7)!=6));
+                    // A Sunday fixed feast normally combines with the ordinary pair,
+                    // but the pre-Luke Cross weekend can independently replace it.
+                    // Derive the expectation from dates rather than calling the method under test.
+                    int cross=s.jdn(y,9,14),beforeCross=LectionaryCycle.before(cross,6);
+                    int afterCross=LectionaryCycle.after(cross,6);
+                    int start=afterCross+1,p=SundayCycle.previousPascha(j,s);
+                    boolean crossWeekend=key==908&&j==beforeCross&&start>p+169;
+                    boolean expected=Math.floorMod(j,7)!=6||crossWeekend;
+                    if(LectionaryCycle.replacesOrdinaryLiturgy(j,s)!=expected)
+                        throw new AssertionError("Fixed feast ordinary readings: "+s+" "+y+" key="+key+" expected="+expected);
+                    check(LectionaryCycle.replacesOrdinaryLiturgy(j,s)==expected);
                 }
             }
         }
