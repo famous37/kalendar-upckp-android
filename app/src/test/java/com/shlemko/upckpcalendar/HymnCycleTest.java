@@ -60,7 +60,7 @@ public class HymnCycleTest {
     @Test public void forefeastPropers(){
         for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
             int y=2026;
-            int[] keys={102,103,104,105,324,805,814,907,913,1220,1224};
+            int[] keys={102,103,104,105,324,805,814,907,913,1120,1220,1224};
             for(int k:keys){
                 int j=s.jdn(y,k/100,k%100);
                 if(LectionaryCycle.deltaToUpcoming(j,s)>=-8||LectionaryCycle.elapsed(j,s)<=7)
