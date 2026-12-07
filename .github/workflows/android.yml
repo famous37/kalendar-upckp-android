@@ -2,10 +2,10 @@ name: Church Calendar Android
 on:
   push:
     branches: [main, 'redesign/calendar-beta2', 'calendar-4.1-feasts', 'beta8-historical-navigation', 'beta/4.2.0-calendar-traditions']
-    paths: ['app/**', '.github/workflows/android.yml', '.github/scripts/check-month-sizes.sh', 'build.gradle', 'gradle.properties', 'settings.gradle', 'tools/import-historical-art.py', 'tools/historical-art.json', 'docs/sw.js']
+    paths: ['app/**', '.github/workflows/android.yml', '.github/scripts/check-month-sizes.sh', '.github/scripts/prepare-test-emulator.sh', '.github/scripts/run-emulator-tests.sh', 'build.gradle', 'gradle.properties', 'settings.gradle', 'tools/import-historical-art.py', 'tools/historical-art.json', 'docs/sw.js']
   pull_request:
     branches: [main, 'calendar-4.1-feasts']
-    paths: ['app/**', '.github/workflows/android.yml', '.github/scripts/check-month-sizes.sh', 'build.gradle', 'gradle.properties', 'settings.gradle', 'tools/import-historical-art.py', 'tools/historical-art.json', 'docs/sw.js']
+    paths: ['app/**', '.github/workflows/android.yml', '.github/scripts/check-month-sizes.sh', '.github/scripts/prepare-test-emulator.sh', '.github/scripts/run-emulator-tests.sh', 'build.gradle', 'gradle.properties', 'settings.gradle', 'tools/import-historical-art.py', 'tools/historical-art.json', 'docs/sw.js']
   workflow_dispatch:
 permissions:
   contents: read
@@ -124,19 +124,7 @@ jobs:
           arch: x86_64
           profile: pixel_2
           disable-animations: true
-          script: |
-            adb wait-for-device
-            bash .github/scripts/prepare-test-emulator.sh
-            if ! gradle --offline --no-daemon :app:connectedDebugAndroidTest; then
-              adb shell dumpsys window > "$RUNNER_TEMP/window-focus-before-retry.txt" || true
-              adb logcat -d -t 2000 > "$RUNNER_TEMP/emulator-logcat.txt" || true
-              if [ "${{ matrix.api }}" != "24" ]; then exit 1; fi
-              bash .github/scripts/prepare-test-emulator.sh
-              gradle --offline --no-daemon :app:connectedDebugAndroidTest
-            fi
-            mkdir -p screenshots
-            if [ "${{ matrix.api }}" = "37.0" ]; then bash .github/scripts/check-month-sizes.sh; fi
-            if [ "${{ matrix.api }}" != "24" ]; then adb pull /sdcard/Pictures/KalendarThemeQA/. screenshots/; fi
+          script: bash .github/scripts/run-emulator-tests.sh "${{ matrix.api }}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -145,7 +133,7 @@ jobs:
             screenshots/*.png
             app/build/outputs/androidTest-results/connected/
             app/build/reports/androidTests/connected/
-            ${{ runner.temp }}/window-focus-before-retry.txt
+            ${{ runner.temp }}/window-focus-*.txt
             ${{ runner.temp }}/emulator-logcat.txt
           if-no-files-found: warn
 

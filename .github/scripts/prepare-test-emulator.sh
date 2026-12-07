@@ -11,11 +11,12 @@ adb shell settings put secure user_setup_complete 1
 adb shell svc power stayon true
 adb shell settings put system screen_off_timeout 2147483647
 adb shell settings put secure lockscreen.disabled 1
-adb shell locksettings set-disabled true || true
+api="$(adb shell getprop ro.build.version.sdk | tr -d '\r')"
+if [ "$api" -ge 26 ]; then adb shell locksettings set-disabled true || true; fi
 adb shell input keyevent 224
-adb shell wm dismiss-keyguard || true
+if [ "$api" -ge 26 ]; then adb shell wm dismiss-keyguard || true; fi
 adb shell input keyevent 82
-adb shell cmd statusbar collapse || true
+if [ "$api" -ge 26 ]; then adb shell cmd statusbar collapse || true; fi
 adb shell input keyevent 3
 # Android 7 can report boot completion while setup/keyguard still owns focus.
 for attempt in $(seq 1 15); do
