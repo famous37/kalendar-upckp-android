@@ -62,6 +62,16 @@ public final class FixedLectionaryFormulaTest {
                 int nat=s.jdn(y,12,25);
                 int weekday=Math.floorMod(nat,7);
                 weekdays.add(weekday);
+                int saturday=nat-1-Math.floorMod(nat-1-5,7);
+                if(saturday==nat-1)saturday-=7;
+                for(int j=nat-8;j<nat;j++){
+                    long pre=LectionaryCycle.festalWeekends(j,s).stream()
+                        .filter(e->e[2].equals("Gal 3:8-12")&&e[3].equals("Lk 13:18-29")).count();
+                    long eve=LectionaryCycle.festalWeekends(j,s).stream()
+                        .filter(e->e[2].equals("Gal 3:15-22")&&e[3].equals("Mt 13:31-36")).count();
+                    check(pre==(j==saturday?1:0));
+                    check(eve==(weekday==6&&j==nat-1?1:0));
+                }
                 int day=LectionaryCycle.nativityKinsmenDay(nat);
                 check(day>nat&&day<=nat+6);
                 check(weekday==6?day==nat+1:Math.floorMod(day,7)==6);
