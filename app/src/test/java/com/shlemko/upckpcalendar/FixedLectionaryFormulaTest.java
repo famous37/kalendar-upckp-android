@@ -12,11 +12,18 @@ public final class FixedLectionaryFormulaTest {
             keys.add(e.key);
         }
         check(keys.size()==110);
+        for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+            int day=s.jdn(2019,7,10);
+            java.util.List<FixedLectionary.Entry> services=FixedLectionary.readings(day,s);
+            check(services.stream().anyMatch(e->e.key==710&&e.matins.equals("Mt 11:27-30")&&FixedLectionary.conditional(e,day,s)));
+            check(services.stream().anyMatch(e->e.key==710&&e.matins.equals("Mt 27:27-32")&&FixedLectionary.conditional(e,day,s)));
+        }
         // Independently transcribed UOC-KP 2018/2019 fixed-calendar anchors.
         for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
             for(int y=1;y<=9999;y++){
                 for(String[] anchor:new String[][]{
                     {"710","Gal 5:22-6:2","Lk 6:17-23"},
+                    {"710","1Cor 1:18-24","Mk 15:16-32"},
                     {"711","2Cor 6:1-10","Lk 7:36-50"},
                     {"802","Acts 6:8-7:5,47-60","Mt 21:33-42"},
                     {"825","Tit 1:1-4,2:15-3:3,12-13,15","Mt 5:14-19"},
