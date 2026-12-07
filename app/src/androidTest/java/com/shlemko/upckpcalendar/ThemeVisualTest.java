@@ -67,8 +67,9 @@ public class ThemeVisualTest {
         onView(withContentDescription("Налаштування")).perform(click());
         if(mode==1) capture("light-settings");
         onView(withText("Про застосунок")).perform(androidx.test.espresso.action.ViewActions.scrollTo(),click());
-        onView(withText(R.string.dedication)).check(matches(isDisplayed()));
+        onView(withText(R.string.about_summary)).check(matches(isDisplayed()));
         capture(tag+"-about");
+        onView(withText(R.string.dedication)).perform(androidx.test.espresso.action.ViewActions.scrollTo()).check(matches(isDisplayed()));
         if(mode==1) {
             onView(withContentDescription("Пошук")).perform(click());capture("light-search");
             onView(withContentDescription("Вибране")).perform(click());capture("light-favorites");

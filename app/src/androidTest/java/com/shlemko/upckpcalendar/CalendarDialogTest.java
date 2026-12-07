@@ -23,20 +23,33 @@ public class CalendarDialogTest {
             CalendarUi ui=a.ui;
             LinearLayout body=ui.page();
             TextView text=ui.reading("Reading sample",a.fontSize(),ui.ink);
-            assertSame(ui.readingFont(),text.getTypeface());
-            assertEquals(ui.ink,text.getCurrentTextColor());
+            assertEquals("Reading typeface must match another rendered Noto Serif view",ui.serif("Reference",a.fontSize(),ui.ink).getTypeface(),text.getTypeface());
+            assertEquals("Reading foreground",ui.ink,text.getCurrentTextColor());
             EditText field=ui.field();
-            assertTrue(field.getMinHeight()>=ui.dp(48));
-            assertEquals(ui.ink,field.getCurrentTextColor());
+            assertTrue("Field touch target",field.getMinHeight()>=ui.dp(48));
+            assertEquals("Field foreground",ui.ink,field.getCurrentTextColor());
             body.addView(text);body.addView(field);
             CalendarDialog modal=new CalendarDialog(a,"Modal QA",ui.scroll(body));
             modal.show();
-            assertTrue(modal.dialog.isShowing());
+            assertTrue("Dialog shown",modal.dialog.isShowing());
         });
         onView(withText("Modal QA")).inRoot(isDialog()).check(matches(isDisplayed()));
         onView(withText("Reading sample")).inRoot(isDialog()).check(matches(isDisplayed()));
         onView(org.hamcrest.Matchers.allOf(isAssignableFrom(android.widget.ImageButton.class),
             withParent(hasDescendant(withText("Modal QA"))))).inRoot(isDialog()).perform(click());
+    }
+    @Test public void shortDialogUsesWrapContentAndVisibleActions(){
+        rule.getScenario().onActivity(a->{
+            CalendarUi ui=a.ui;
+            LinearLayout body=ui.page();body.addView(ui.text("Short form",16,ui.ink));
+            CalendarDialog sheet=new CalendarDialog(a,"Compact QA",ui.scroll(body),true);
+            sheet.action("Confirm",sheet::dismiss);sheet.secondaryAction("Today QA",sheet::dismiss);
+            sheet.show();
+            assertEquals("Short form must wrap its content",CalendarUi.WRAP,sheet.dialog.getWindow().getAttributes().height);
+        });
+        onView(withText("Short form")).inRoot(isDialog()).check(matches(isDisplayed()));
+        onView(withText("Today QA")).inRoot(isDialog()).check(matches(isDisplayed()));
+        onView(withText("Confirm")).inRoot(isDialog()).perform(click());
     }
     @Test public void dateDialogDoesNotChangeCalendarPreferenceUntilSelection(){
         rule.getScenario().onActivity(a->{
