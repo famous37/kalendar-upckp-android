@@ -30,6 +30,11 @@ final class DayPage {
             if (!movable.isEmpty()) feast(page,movable);
             if (!record.feast.isEmpty() && !record.feast.equals(movable)) feast(page,record.feast);
         }
+        if(!record.note.isEmpty()&&!record.note.equals(record.feast)&&!record.note.equals(movable)){
+            TextView note=ui.serif(record.note,Math.max(14,a.fontSize()-1),ui.ink);
+            note.setGravity(Gravity.CENTER);note.setTextIsSelectable(true);
+            ui.above(page,note,5);
+        }
         if(work!=null) illustration(page,work);
         else if(a.prefs.getBoolean("show_icons",true)) {
             LinearLayout emblem=ui.row(); emblem.setGravity(Gravity.CENTER);
