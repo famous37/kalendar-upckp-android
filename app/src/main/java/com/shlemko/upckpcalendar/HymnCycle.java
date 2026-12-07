@@ -739,6 +739,7 @@ final class HymnCycle {
                 appendResurrectionTheotokion(out,tone,en);
             if(!special)append(out,resurrection(tone),en,false,true);
         }
+        SundayStichera.appendLordICall(out,j,s,en);
         appendDogmatikon(out,j,s,en);
         appendApostichaTheotokion(out,j,s,en);
         appendFirstKathismaSedalens(out,j,s,en);
