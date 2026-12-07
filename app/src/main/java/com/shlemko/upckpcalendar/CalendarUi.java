@@ -18,7 +18,9 @@ import android.widget.TextView;
 
 final class CalendarUi {
     static final int MATCH = -1, WRAP = -2;
-    static final int TOUCH=48, ICON=24, CONTROL_SP=16, SECTION_SP=20;
+    static final int TOUCH=48, ICON=24, CONTROL_SP=16, SECTION_SP=18;
+    static final int META_SP=13, TITLE_SP=22, ROW_HEIGHT=52, CARD_RADIUS=14, FIELD_RADIUS=12;
+    static final int XS=4, SM=8, MD=12, LG=16, XL=20;
     static final int WINE = 0xff602b3a, GOLD = 0xffc9ad83, PAPER = 0xfff4ebdb;
     final Activity activity;
     final boolean dark, black;
@@ -42,6 +44,16 @@ final class CalendarUi {
         border = Color.parseColor(ThemeTokens.border(dark));
         blush = Color.parseColor(ThemeTokens.badge(dark));
     }
+    TextView screenTitle(String label){
+        TextView v=text(label,TITLE_SP,ink);
+        v.setTypeface(MEDIUM);
+        if(Build.VERSION.SDK_INT>=28)v.setAccessibilityHeading(true);
+        return v;
+    }
+    TextView metadata(String label,int color){return text(label,META_SP,color);}
+    TextView sectionLabel(String label){TextView v=text(label,14,accent);v.setTypeface(MEDIUM);return v;}
+    void card(View v){v.setBackground(shape(surface,CARD_RADIUS,border));}
+    void rowMetrics(LinearLayout row){pad(row,0,SM,0,SM);row.setMinimumHeight(dp(ROW_HEIGHT));}
     int dp(float n) { return Math.round(activity.getResources().getDisplayMetrics().density * n); }
     private int length(int n) { return n < 0 ? n : dp(n); }
     LinearLayout.LayoutParams box(int width, int height) { return new LinearLayout.LayoutParams(length(width), length(height)); }
@@ -96,7 +108,7 @@ final class CalendarUi {
         LinearLayout header=row();
         int gutter=page().getPaddingLeft();
         header.setPadding(gutter,dp(4),Math.max(dp(8),gutter-dp(12)),dp(4));
-        TextView heading=text(title,18,ink);
+        TextView heading=text(title,SECTION_SP,ink);
         heading.setTypeface(MEDIUM);
         if(Build.VERSION.SDK_INT>=28)heading.setAccessibilityHeading(true);
         header.addView(heading,flex());
@@ -120,7 +132,7 @@ final class CalendarUi {
         v.setHintTextColor(muted);
         v.setMinHeight(dp(TOUCH));
         v.setSingleLine(true);
-        v.setBackground(shape(surface,10,border));
+        v.setBackground(shape(surface,FIELD_RADIUS,border));
         pad(v,10,6,10,6);
     }
     android.widget.Spinner selector(String[] labels,int selected,String description){
@@ -167,11 +179,10 @@ final class CalendarUi {
     Drawable pressed(int fill, int radius, int stroke) {
         StateListDrawable states=new StateListDrawable();
         int resting=fill==Color.TRANSPARENT?Color.TRANSPARENT:fill;
-        int feedback=dark?0xff30282a:0xffeaded5;
-        states.addState(new int[]{android.R.attr.state_pressed},shape(feedback,radius,stroke));
+        int feedback=Color.parseColor(ThemeTokens.pressed(dark));
         states.addState(new int[]{android.R.attr.state_focused},shape(feedback,radius,stroke));
         states.addState(new int[]{},shape(resting,radius,stroke));
-        return states;
+        return new android.graphics.drawable.RippleDrawable(ColorStateList.valueOf(dark?0x26ffffff:0x18602b3a),states,shape(Color.WHITE,radius,0));
     }
     ImageView image(int resource, int color) {
         ImageView v = new ImageView(activity);
@@ -212,15 +223,14 @@ final class CalendarUi {
         parent.addView(line, new LinearLayout.LayoutParams(MATCH, Math.max(1, dp(.75f))));
     }
     void heading(LinearLayout parent, String title) {
-        TextView h = text(title, 18, ink);
+        TextView h = text(title, SECTION_SP, ink);
         h.setTypeface(MEDIUM);
         if (Build.VERSION.SDK_INT >= 28) h.setAccessibilityHeading(true);
         above(parent, h, 14);
     }
     LinearLayout link(int symbol, String title, String detail, Runnable action) {
         LinearLayout row = row();
-        pad(row, 0, 8, 0, 8);
-        row.setMinimumHeight(dp(52));
+        rowMetrics(row);
         if (symbol != 0) {
             row.addView(image(symbol, accent), box(24,24));
         }
@@ -228,7 +238,7 @@ final class CalendarUi {
         pad(words, symbol == 0 ? 0 : 10, 0, 8, 0);
         TextView label = text(title, 16, ink);
         words.addView(label);
-        if (!detail.isEmpty()) above(words, text(detail, 14, muted), 3);
+        if (!detail.isEmpty()) above(words, metadata(detail,muted), 3);
         row.addView(words, flex());
         row.addView(image(R.drawable.ic_right, muted), box(18,18));
         row.setBackground(pressed(0, 8, 0));

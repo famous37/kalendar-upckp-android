@@ -38,7 +38,7 @@ final class BrowsePage {
     View build(boolean search) {
         LinearLayout page = ui.page();
         page.setPadding(page.getPaddingLeft(), page.getPaddingTop(), page.getPaddingRight(), 0);
-        page.addView(ui.serif(search ? a.getString(R.string.search_tab) : a.getString(R.string.favorites_title), 26, ui.ink));
+        page.addView(ui.screenTitle(search ? a.getString(R.string.search_tab) : a.getString(R.string.favorites_title)));
         if (search) addSearchBox(page);
         section = ui.small("", ui.accent);
         ui.above(page, section, 10);
@@ -55,10 +55,11 @@ final class BrowsePage {
         empty.setGravity(Gravity.CENTER);
         ui.pad(empty, 16, 18, 16, 32);
         empty.addView(ui.image(search ? R.drawable.ic_search : R.drawable.ic_bookmark, ui.accent), ui.box(24,24));
-        emptyTitle = ui.serif("", 23, ui.ink);
+        emptyTitle = ui.text("", 18, ui.ink);
+        emptyTitle.setTypeface(MEDIUM);
         emptyTitle.setGravity(Gravity.CENTER);
-        ui.above(empty, emptyTitle, 15);
-        emptyHint = ui.text("", 15, ui.muted);
+        ui.above(empty, emptyTitle, 12);
+        emptyHint = ui.text("", 14, ui.muted);
         emptyHint.setGravity(Gravity.CENTER);
         ui.above(empty, emptyHint, 7);
         page.addView(empty, new LinearLayout.LayoutParams(MATCH, 0, 1));
@@ -88,7 +89,7 @@ final class BrowsePage {
         LinearLayout box = ui.row();
         box.setBackground(ui.shape(ui.surface, 12, ui.border));
         ui.pad(box, 13, 0, 0, 0);
-        box.addView(ui.image(R.drawable.ic_search, ui.muted), ui.box(22,22));
+        box.addView(ui.image(R.drawable.ic_search, ui.muted), ui.box(ICON,ICON));
         EditText input = ui.field();
         input.setSingleLine();
         input.setTextSize(16);
@@ -101,7 +102,7 @@ final class BrowsePage {
         input.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
         input.setBackgroundColor(Color.TRANSPARENT);
         ui.pad(input, 10, 6, 0, 6);
-        input.setMinHeight(ui.dp(50));
+        input.setMinHeight(ui.dp(TOUCH));
         input.setText(a.query);
         input.setSelection(input.length());
         input.setOnEditorActionListener((v, action, event) -> {
@@ -154,10 +155,9 @@ final class BrowsePage {
             TextView label, dates;
             if (recycled == null) {
                 row = ui.column();
-                ui.pad(row, 0, 9, 4, 9);
-                dates = ui.text("", 13, ui.accent);
-                dates.setTypeface(MEDIUM);
-                label = ui.reading("", a.fontSize(), ui.ink);
+                ui.pad(row, 0, 8, 4, 8);
+                dates = ui.metadata("", ui.accent);
+                label = ui.reading("", Math.max(16,a.fontSize()-1), ui.ink);
                 label.setMinHeight(ui.dp(24));
                 row.addView(dates);
                 ui.above(row, label, 4);

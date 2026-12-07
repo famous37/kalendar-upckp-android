@@ -46,9 +46,9 @@ final class DayPage {
         if(additional!=null){
             LinearLayout link=ui.row();link.setGravity(Gravity.CENTER);link.setMinimumHeight(ui.dp(48));
             link.setBackground(ui.pressed(0,8,0));link.setFocusable(true);
-            link.addView(ui.image(R.drawable.ic_article,ui.accent),ui.box(20,20));
-            TextView label=ui.serif(Artwork.title(additional),Math.max(14,a.fontSize()-2),ui.accent);
-            ui.pad(label,8,0,0,0);link.addView(label,ui.box(WRAP,WRAP));
+            link.addView(ui.image(R.drawable.ic_article,ui.accent),ui.box(ICON,ICON));
+            TextView label=ui.text(Artwork.title(additional),Math.max(14,a.fontSize()-2),ui.accent);
+            ui.pad(label,8,0,0,0);link.addView(label,ui.flex());
             link.setContentDescription(a.getString(R.string.open_icon,Artwork.title(additional)));
             link.setOnClickListener(v->IconViewer.open(a,additional));ui.above(page,link,4);
         }
@@ -69,11 +69,11 @@ final class DayPage {
     }
     private FrameLayout cover() {
         FrameLayout frame=new FrameLayout(a);
-        int paper=ui.dark ? (ui.black ? 0xff1c1015 : 0xff3f212c) : 0xfff4ebdb;
-        int stroke=ui.dark ? 0xff725747 : 0xffd3bd99;
+        int paper=android.graphics.Color.parseColor(ThemeTokens.cover(ui.dark,ui.black));
+        int stroke=android.graphics.Color.parseColor(ThemeTokens.coverBorder(ui.dark));
         int dateInk=ui.dark ? PAPER : WINE;
-        int smallInk=ui.dark ? 0xffe1cdb8 : 0xff645447;
-        frame.setBackground(ui.shape(paper,14,stroke));
+        int smallInk=android.graphics.Color.parseColor(ThemeTokens.coverMeta(ui.dark));
+        frame.setBackground(ui.shape(paper,CARD_RADIUS,stroke));
         frame.setClipToOutline(true);
         if (a.prefs.getBoolean("decor",true) && a.getResources().getConfiguration().fontScale<1.6f) {
             ImageView engraving=ui.image(R.drawable.church_engraving,ui.dark ? GOLD : WINE);
@@ -84,7 +84,7 @@ final class DayPage {
         LinearLayout content=ui.column();
         ui.pad(content,14,2,8,10);
         LinearLayout row=ui.row();
-        TextView civil=ui.text(date.weekday()+" · "+ChurchDate.full(date.civil),14,smallInk);
+        TextView civil=ui.metadata(date.weekday()+" · "+ChurchDate.full(date.civil),smallInk);
         civil.setGravity(Gravity.CENTER_VERTICAL);
         civil.setMinHeight(ui.dp(48));
         civil.setBackground(ui.pressed(0,6,0));
@@ -142,7 +142,7 @@ final class DayPage {
         row.addView(rule,new LinearLayout.LayoutParams(ui.dp(24),Math.max(1,ui.dp(.7f))));
     }
     private void feast(LinearLayout page,String name) {
-        TextView title=ui.serif(DayAppearance.title(name),a.fontSize()+6,ui.ink);
+        TextView title=ui.serif(DayAppearance.title(name),a.fontSize()+4,ui.ink);
         title.setGravity(Gravity.CENTER); title.setTextIsSelectable(true);
         ui.above(page,title,3);
     }

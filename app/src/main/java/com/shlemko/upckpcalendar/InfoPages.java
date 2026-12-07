@@ -65,8 +65,7 @@ final class InfoPages {
     }
     private void group(LinearLayout page,int title) {
         if(page.getChildCount()>0) ui.rule(page);
-        TextView label=ui.text(a.getString(title),14,ui.accent);
-        label.setTypeface(CalendarUi.MEDIUM);
+        TextView label=ui.sectionLabel(a.getString(title));
         if(android.os.Build.VERSION.SDK_INT>=28)label.setAccessibilityHeading(true);
         ui.above(page,label,page.getChildCount()==0?1:12);
     }
@@ -77,11 +76,11 @@ final class InfoPages {
         });
     }
     private void switchRow(LinearLayout page,int title,int hint,boolean checked,Runnable change) {
-        LinearLayout row=ui.row();ui.pad(row,0,9,0,9);row.setMinimumHeight(ui.dp(52));
+        LinearLayout row=ui.row();ui.rowMetrics(row);
         LinearLayout words=ui.column();
         words.addView(ui.text(a.getString(title),16,ui.ink));
         if(hint!=0)ui.above(words,ui.text(a.getString(hint),14,ui.muted),2);
-        row.addView(words,ui.flex());
+        ui.pad(words,0,0,8,0);row.addView(words,ui.flex());
         Switch control=new Switch(a);ui.styleSwitch(control);control.setChecked(checked);
         control.setMinHeight(ui.dp(48));control.setMinWidth(ui.dp(48));
         control.setContentDescription(a.getString(title));control.setOnClickListener(v->change.run());
@@ -90,7 +89,7 @@ final class InfoPages {
     View about() {
         LinearLayout page=ui.page();
         LinearLayout header=ui.row();ui.pad(header,14,14,14,14);
-        header.setBackground(ui.shape(ui.surface,16,ui.border));
+        ui.card(header);
         header.addView(ui.image(R.drawable.launcher_selected,0),ui.box(56,56));
         LinearLayout identity=ui.column();ui.pad(identity,12,0,0,0);
         TextView name=ui.text(a.getString(R.string.app_name),19,ui.ink);
@@ -102,7 +101,7 @@ final class InfoPages {
         aboutSection(page,R.string.about_calendar_heading,R.string.about_traditions);
         aboutSection(page,R.string.about_dedication_heading,R.string.dedication);
         ui.above(page,ui.text(a.getString(R.string.developer_credit),14,ui.muted),12);
-        ui.above(page,ui.text(a.getString(R.string.about_sources_heading),14,ui.accent),16);
+        ui.above(page,ui.sectionLabel(a.getString(R.string.about_sources_heading)),16);
         ui.rule(page);
         page.addView(ui.link(R.drawable.ic_book,a.getString(R.string.licenses),"",this::credits));
         page.addView(ui.link(R.drawable.ic_info,a.getString(R.string.about_privacy),"",()->open("https://famous37.github.io/kalendar-upckp-android/privacy-calendar.html")));
@@ -112,7 +111,7 @@ final class InfoPages {
         ui.heading(page,a.getString(title));aboutText(page,value,3);
     }
     private void aboutText(LinearLayout page,int resource,int spacing){
-        TextView body=ui.text(a.getString(resource),Math.max(15,Math.min(a.fontSize(),20)-1),ui.ink);
+        TextView body=ui.text(a.getString(resource),Math.max(15,Math.min(a.fontSize(),18)-1),ui.ink);
         body.setLineSpacing(ui.dp(2),1.10f);body.setTextIsSelectable(true);
         ui.above(page,body,spacing);
     }

@@ -10,6 +10,10 @@ public final class ThemeTokens {
     public static String accent(boolean dark){return dark?"#DDC39D":"#602B3A";}
     public static String border(boolean dark){return dark?"#493D3E":"#DCCFBC";}
     public static String badge(boolean dark){return dark?"#38262C":"#F0E6D7";}
+    public static String pressed(boolean dark){return dark?"#30282A":"#EADED5";}
+    public static String cover(boolean dark,boolean black){return dark?(black?"#1C1015":"#3F212C"):"#F4EBDB";}
+    public static String coverBorder(boolean dark){return dark?"#725747":"#D3BD99";}
+    public static String coverMeta(boolean dark){return dark?"#E1CDB8":"#645447";}
     /** WCAG 2.2 relative contrast. */
     public static double contrastRatio(String a,String b){
         double x=relativeLuminance(a),y=relativeLuminance(b);

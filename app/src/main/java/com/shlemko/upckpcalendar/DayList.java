@@ -40,7 +40,7 @@ final class DayList extends RecyclerView {
                 row.setLayoutParams(new RecyclerView.LayoutParams(-1,-2));
                 TextView text=ui.reading("",a.fontSize(),ui.ink);
                 text.setTextIsSelectable(true);
-                ui.pad(text,0,7,0,8);row.addView(text,ui.box(-1,-2));ui.rule(row);
+                ui.pad(text,0,8,0,8);row.addView(text,ui.box(-1,-2));ui.rule(row);
                 return new Holder(row,text);
             }
             @Override public void onBindViewHolder(Holder holder,int position){
