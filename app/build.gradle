@@ -3,6 +3,7 @@ android {
     namespace 'com.shlemko.upckpcalendar'
     compileSdk 36
     defaultConfig {
+        // Retain the published application ID for in-place upgrades of the signed stable release.
         applicationId 'com.shlemko.upckpcalendar.beta'
         minSdk 24
         targetSdk 36
