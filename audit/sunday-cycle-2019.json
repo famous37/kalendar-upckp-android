@@ -2,17 +2,10 @@
   "source": "2019 UOC-KP calendar; daily source archive",
   "sundays": 54,
   "toneChecked": 52,
-  "toneMatches": 51,
+  "toneMatches": 52,
   "matinsChecked": 49,
   "matinsMatches": 49,
-  "exceptions": [
-    {
-      "date": "2019-06-16",
-      "type": "tone",
-      "tone": 0,
-      "tonePrinted": 7
-    }
-  ],
+  "exceptions": [],
   "days": [
     {
       "civil": "2019-01-06",
@@ -319,12 +312,12 @@
         50,
         50
       ],
-      "computedTone": 0,
+      "computedTone": 7,
       "printedTone": 7,
       "baseMatins": null,
       "printedMatins": null,
       "actualMatins": "Утр. – Ін., 65 зач., ХХ, 19 – 23.",
-      "note": null
+      "note": "The edition prints tone 7 for Pentecost; feast propers take precedence over ordinary Octoechos."
     },
     {
       "civil": "2019-06-23",
@@ -726,7 +719,8 @@
   "notes": [
     "No tone assigned to feast Sundays without ordinary tone in source.",
     "Ordinary Matins cycle is not an assertion of the actually prescribed feast reading.",
-    "The additional sources are used only for cross-checking, not replacing the UOC-KP printed edition."
+    "The additional sources are used only for cross-checking, not replacing the UOC-KP printed edition.",
+    "Pentecost has a nominal cycle tone 7 explicitly printed in the 2019 source; it does not imply the use of ordinary Octoechos hymnody."
   ],
   "sources": [
     "https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/bohosluzhbovyj-apostol/dodatky-do-apostola/",

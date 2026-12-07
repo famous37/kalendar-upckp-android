@@ -17,7 +17,7 @@ final class SundayCycle {
     static int tone(int j,CalendarStyle s) {
         if(Math.floorMod(j,7)!=6)return 0;
         int d=j-previousPascha(j,s);
-        if(d==0||d==49||j==nextPascha(j,s)-7)return 0;
+        if(d==0||j==nextPascha(j,s)-7)return 0;
         return Math.floorMod(d/7-1,8)+1;
     }
     static int matins(int j,CalendarStyle s) {

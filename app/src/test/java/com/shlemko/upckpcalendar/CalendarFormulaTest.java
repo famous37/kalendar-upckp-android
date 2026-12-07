@@ -177,6 +177,7 @@ public final class CalendarFormulaTest {
         check(SundayCycle.matins(CalendarMath.gregorianToJdn(2027,5,16),CalendarStyle.JULIAN)==3,"2027 Myrrhbearers");
         check(SundayCycle.tone(CalendarMath.gregorianToJdn(2027,6,27),CalendarStyle.JULIAN)==8,"2027 All Saints");
         check(SundayCycle.matins(CalendarMath.gregorianToJdn(2027,6,27),CalendarStyle.JULIAN)==1,"2027 All Saints matins");
+        check(SundayCycle.tone(CalendarMath.gregorianToJdn(2019,6,16),CalendarStyle.JULIAN)==7,"Pentecost nominal tone in 2019 source");
         System.out.println("All Julian/Pascha/fast informational tests passed.");
     }
 }

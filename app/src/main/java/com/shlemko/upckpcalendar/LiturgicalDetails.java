@@ -35,7 +35,7 @@ final class LiturgicalDetails {
         if(tone>0||matins>0){
             a.ui.heading(body,en?"Sunday cycle":"Недільний цикл");
             if(sunday>0)add(a,body,(en?"Sunday after Pentecost: ":"Неділя після П’ятидесятниці: ")+sunday);
-            if(tone>0)add(a,body,(en?"Tone: ":"Глас: ")+tone);
+            if(tone>0)add(a,body,(en?"Cycle tone: ":"Глас циклу: ")+tone);
             if(matins>0)add(a,body,(en?"Base resurrection Matins Gospel: ":"Чергове воскресне Євангеліє утрені: ")+matins+" · "+SundayCycle.reference(matins,en));
             add(a,body,en?"The feast or saint may replace the ordinary reading. Consult the daily rubric.":"Свято або пам’ять святого можуть замінити чергове читання. Звіряйте з уставом дня.");
         }
