@@ -689,6 +689,7 @@ final class HymnCycle {
     static List<String> notes(int j,CalendarStyle s,boolean en){
         List<String> out=ordinaryHymnNotes(j,s,en);
         appendFestalMagnification(out,j,s,en);
+        out.addAll(KatavasiaCycle.notes(j,s,en));
         appendFestalZadostoynik(out,j,s,en);
         return out;
     }
