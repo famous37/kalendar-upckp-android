@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "description": "Universal month/day index. Archive candidates and source markers are retained for review only, not assigned as confirmed readings or ranks. No year-specific runtime dispatch.",
+  "description": "Universal month/day index. Archive candidates and source markers are retained for review only, not assigned as confirmed readings or ranks. No year-specific runtime dispatch. Current curated counts synchronized with FixedLectionary.java; presence of a curated date does not establish exact agreement for every archived candidate.",
   "counts": {
     "dates": 366,
-    "curatedServices": 67,
-    "curatedDates": 64,
+    "curatedServices": 113,
+    "curatedDates": 109,
     "archiveCandidateDates": 92,
     "archiveCandidateRows": 93,
     "datesWithOriginalMarkers": 187,
@@ -12,8 +12,10 @@
     "addedDatesWithArchiveCandidates": 14,
     "explicitRankDates": 37,
     "latestAddedServices": 19,
-    "archiveCandidateDatesWithCurated": 49,
-    "archiveCandidateDatesWithoutCurated": 43
+    "archiveCandidateDatesWithCurated": 88,
+    "archiveCandidateDatesWithoutCurated": 4,
+    "archiveCandidateDatesMoved": 3,
+    "archiveCandidateDatesWithoutFixedOrMovable": 1
   },
   "days": {
     "01-01": {
@@ -29,7 +31,8 @@
             10,
             10
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -49,7 +52,8 @@
             10,
             10
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [],
@@ -62,7 +66,9 @@
       "rankStatus": "no_marker_observed"
     },
     "01-04": {
-      "curated": [],
+      "curated": [
+        "Собор сімдесятьох апостолів"
+      ],
       "archiveCandidates": [
         {
           "reading": "Апп.: Рим., 96 зач., VІІІ, 2 – 13. Лк., 50 зач., Х, 1 – 15.",
@@ -71,7 +77,8 @@
             11,
             11
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [],
@@ -103,7 +110,8 @@
             12,
             12
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [],
@@ -139,7 +147,8 @@
             13,
             13
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -148,7 +157,9 @@
       "rankStatus": "unresolved_marker_legend"
     },
     "01-12": {
-      "curated": [],
+      "curated": [
+        "Святитель Сава Сербський"
+      ],
       "archiveCandidates": [
         {
           "reading": "Свт.: Євр., 318 зач., VII, 26 – VIII, 2. Ін., 36 зач., Х, 9 – 16.",
@@ -157,7 +168,8 @@
             13,
             13
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [],
@@ -170,7 +182,9 @@
       "rankStatus": "no_marker_observed"
     },
     "01-14": {
-      "curated": [],
+      "curated": [
+        "Рівноапостольна Ніна, просвітителька Грузії"
+      ],
       "archiveCandidates": [],
       "originalRankMarkers": [
         "r+"
@@ -184,7 +198,9 @@
       "rankStatus": "no_marker_observed"
     },
     "01-16": {
-      "curated": [],
+      "curated": [
+        "Поклоніння оковам апостола Петра"
+      ],
       "archiveCandidates": [
         {
           "reading": "Ап.: Діян., 29 зач. ХІІ, 1 – 11. Ін., 67 зач., ХХІ, 15 – 25.",
@@ -193,7 +209,8 @@
             14,
             14
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [],
@@ -211,7 +228,8 @@
             14,
             14
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -286,7 +304,8 @@
             16,
             16
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -312,7 +331,8 @@
             17,
             17
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -347,7 +367,8 @@
             17,
             18
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -391,7 +412,9 @@
       "rankStatus": "no_marker_observed"
     },
     "02-05": {
-      "curated": [],
+      "curated": [
+        "Святитель Феодосій Чернігівський"
+      ],
       "archiveCandidates": [
         {
           "reading": "Літ. – Свт.: Євр., 318 зач., VII, 25 – VIII, 2. Ін., 36 зач., Х, 9 – 16.",
@@ -400,7 +423,8 @@
             19,
             19
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -553,7 +577,8 @@
             23,
             23
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -618,7 +643,9 @@
             25,
             25
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "movable_commemoration_encoded",
+          "reviewNote": "First Saturday of Lent, Theodore the Recruit"
         }
       ],
       "originalRankMarkers": [],
@@ -680,7 +707,9 @@
             27,
             28
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "movable_commemoration_encoded",
+          "reviewNote": "Second Sunday of Lent, Gregory Palamas"
         }
       ],
       "originalRankMarkers": [
@@ -835,7 +864,9 @@
             33,
             33
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "movable_commemoration_encoded",
+          "reviewNote": "Fifth Sunday of Lent, Mary of Egypt"
         }
       ],
       "originalRankMarkers": [
@@ -985,7 +1016,8 @@
             39,
             40
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -1014,7 +1046,8 @@
             40,
             40
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -1069,7 +1102,8 @@
             41,
             41
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -1079,7 +1113,9 @@
       "reviewNote": "Пара літургії зіставлена з архівом УПЦ КП та місячним покажчиком OCA. Утреня, якщо наведена, з архіву УПЦ КП."
     },
     "05-01": {
-      "curated": [],
+      "curated": [
+        "Священномученик Макарій, митрополит Київський"
+      ],
       "archiveCandidates": [
         {
           "reading": "Свт.: Євр., 334 зач., ХІІІ, 7 – 16. Лк., 24 зач., VІ, 17 – 23.",
@@ -1088,7 +1124,8 @@
             41,
             42
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -1098,7 +1135,9 @@
       "rankStatus": "unresolved_marker_legend"
     },
     "05-02": {
-      "curated": [],
+      "curated": [
+        "Перенесення мощей благовірних князів Бориса і Гліба"
+      ],
       "archiveCandidates": [
         {
           "reading": "Мчч.: Рим., 99 зач., VІІІ, 28 – 39. Ін., 52 зач., ХV, 17 – ХVІ, 2.",
@@ -1107,7 +1146,8 @@
             42,
             42
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -1129,7 +1169,8 @@
             42,
             42
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -1178,7 +1219,8 @@
             43,
             44
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -1199,7 +1241,8 @@
             44,
             44
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -1291,7 +1334,10 @@
       "rankStatus": "no_marker_observed"
     },
     "05-21": {
-      "curated": [],
+      "curated": [
+        "Вишгородська (Володимирська) ікона Божої Матері",
+        "Рівноапостольні Константин і Єлена"
+      ],
       "archiveCandidates": [
         {
           "reading": "Богородиці: Флп., 240 зач., ІІ, 5 – 11. Лк., 54 зач., Х, 38 – 42; ХІ, 27 – 28.",
@@ -1300,7 +1346,8 @@
             47,
             47
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -1339,7 +1386,8 @@
             48,
             48
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -1466,7 +1514,8 @@
             52,
             52
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -1533,7 +1582,8 @@
             54,
             54
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -1583,7 +1633,8 @@
             55,
             55
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -1599,7 +1650,9 @@
       "rankStatus": "no_marker_observed"
     },
     "06-26": {
-      "curated": [],
+      "curated": [
+        "Тихвинська ікона Божої Матері"
+      ],
       "archiveCandidates": [
         {
           "reading": "Богородиці: Флп., 240 зач., ІІ, 5 – 11. Лк., 54 зач., Х, 38 – 42; ХІ, 27 – 28.",
@@ -1608,7 +1661,8 @@
             55,
             56
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -1642,7 +1696,8 @@
             56,
             56
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [],
@@ -1660,7 +1715,8 @@
             56,
             57
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [],
@@ -1673,7 +1729,9 @@
       "rankStatus": "no_marker_observed"
     },
     "07-02": {
-      "curated": [],
+      "curated": [
+        "Покладення ризи Пресвятої Богородиці у Влахерні"
+      ],
       "archiveCandidates": [
         {
           "reading": "Богородиці: Євр., 320 зач., ІХ, 1 – 7. Лк., 54 зач., Х, 38 – 42; ХІ, 27 – 28.",
@@ -1682,7 +1740,8 @@
             57,
             57
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -1717,7 +1776,8 @@
             58,
             58
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -1740,7 +1800,9 @@
       "rankStatus": "no_marker_observed"
     },
     "07-08": {
-      "curated": [],
+      "curated": [
+        "Великомученик Прокопій"
+      ],
       "archiveCandidates": [
         {
           "reading": "Вмч.: 2 Тим., 292 зач., ІІ, 1 – 10. Мф., 39 зач., Х, 37 – ХІ, 1.",
@@ -1749,7 +1811,8 @@
             58,
             59
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -1764,7 +1827,9 @@
       "rankStatus": "no_marker_observed"
     },
     "07-10": {
-      "curated": [],
+      "curated": [
+        "Преподобний Антоній Києво-Печерський"
+      ],
       "archiveCandidates": [
         {
           "reading": "Літ. – Ризі: 1 Кор., 125 зач., І, 18 – 24. Мк., 67 зач., ХV, 16 – 32.",
@@ -1773,7 +1838,8 @@
             59,
             59
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         },
         {
           "reading": "Прп.: Гал., 213 зач., V, 22 – VI, 2. Лк., 24 зач., VI, 17 – 23.",
@@ -1782,7 +1848,8 @@
             59,
             59
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -1792,7 +1859,9 @@
       "rankStatus": "unresolved_marker_legend"
     },
     "07-11": {
-      "curated": [],
+      "curated": [
+        "Рівноапостольна княгиня Ольга"
+      ],
       "archiveCandidates": [],
       "originalRankMarkers": [
         "r+"
@@ -1834,7 +1903,8 @@
             60,
             60
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -1876,7 +1946,8 @@
             61,
             61
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -1897,7 +1968,8 @@
             61,
             62
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -1915,7 +1987,9 @@
       "rankStatus": "unresolved_marker_legend"
     },
     "07-22": {
-      "curated": [],
+      "curated": [
+        "Рівноапостольна Марія Магдалина"
+      ],
       "archiveCandidates": [],
       "originalRankMarkers": [
         "_"
@@ -1923,7 +1997,9 @@
       "rankStatus": "unresolved_marker_legend"
     },
     "07-23": {
-      "curated": [],
+      "curated": [
+        "Почаївська ікона Божої Матері"
+      ],
       "archiveCandidates": [
         {
           "reading": "Літ. – Богородиці: Флп., 240 зач., ІІ, 5 – 11. Лк., 54 зач., Х, 38 – 42; ХІ, 27 – 28.",
@@ -1932,7 +2008,8 @@
             62,
             62
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -1952,7 +2029,8 @@
             62,
             62
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -1972,7 +2050,8 @@
             62,
             63
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -1998,7 +2077,8 @@
             63,
             63
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -2008,7 +2088,9 @@
       "rankStatus": "unresolved_marker_legend"
     },
     "07-28": {
-      "curated": [],
+      "curated": [
+        "Смоленська ікона Божої Матері «Одигітрія»"
+      ],
       "archiveCandidates": [
         {
           "reading": "Богородиці: Флп., 240 зач., ІІ, 5 – 11. Лк., 54 зач., Х, 38 – 42; ХІ, 27 – 28.",
@@ -2017,7 +2099,8 @@
             63,
             63
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -2058,7 +2141,8 @@
             64,
             65
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -2070,7 +2154,9 @@
       "reviewNote": "Пара літургії зіставлена з архівом УПЦ КП та місячним покажчиком OCA. Утреня, якщо наведена, з архіву УПЦ КП."
     },
     "08-02": {
-      "curated": [],
+      "curated": [
+        "Перенесення мощей первомученика Стефана"
+      ],
       "archiveCandidates": [],
       "originalRankMarkers": [],
       "rankStatus": "no_marker_observed"
@@ -2085,7 +2171,8 @@
             65,
             65
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "unresolved_saint_attribution"
         }
       ],
       "originalRankMarkers": [],
@@ -2124,7 +2211,9 @@
       "rankStatus": "no_marker_observed"
     },
     "08-09": {
-      "curated": [],
+      "curated": [
+        "Апостол Матфій"
+      ],
       "archiveCandidates": [
         {
           "reading": "Літ. – Ап.: Діян., 2 зач., І, 12 – 17, 21 – 26. Лк., 40 зач., ІХ, 1 – 6.",
@@ -2133,7 +2222,8 @@
             66,
             66
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -2168,7 +2258,9 @@
       "rankStatus": "no_marker_observed"
     },
     "08-14": {
-      "curated": [],
+      "curated": [
+        "Перенесення мощей преподобного Феодосія Києво-Печерського"
+      ],
       "archiveCandidates": [
         {
           "reading": "Прп.: Гал., 213 зач., V, 22 – VІ, 2. Лк., 24 зач., VI, 17 – 23.",
@@ -2177,7 +2269,8 @@
             67,
             67
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -2197,7 +2290,8 @@
             67,
             68
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [],
@@ -2263,7 +2357,8 @@
             69,
             70
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [],
@@ -2279,7 +2374,9 @@
       "rankStatus": "unresolved_marker_legend"
     },
     "08-25": {
-      "curated": [],
+      "curated": [
+        "Перенесення мощей апостола Варфоломія та апостол Тит"
+      ],
       "archiveCandidates": [
         {
           "reading": "Апп.: Тит., 300 зач., І, 1 – 4; ІІ, 15 – ІІІ, 3, 12 – 13, 15. Мф., 11 зач., V, 14 – 19.",
@@ -2288,14 +2385,17 @@
             70,
             70
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [],
       "rankStatus": "no_marker_observed"
     },
     "08-26": {
-      "curated": [],
+      "curated": [
+        "Стрітення Вишгородської (Володимирської) ікони Божої Матері"
+      ],
       "archiveCandidates": [
         {
           "reading": "Богородиці: Флп., 240 зач., ІІ, 5 – 11. Лк., 54 зач., Х, 38 – 42; ХІ, 27 – 28.",
@@ -2304,7 +2404,8 @@
             70,
             70
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -2319,7 +2420,9 @@
       "rankStatus": "no_marker_observed"
     },
     "08-28": {
-      "curated": [],
+      "curated": [
+        "Знайдення мощей преподобного Іова Почаївського"
+      ],
       "archiveCandidates": [
         {
           "reading": "Прп.: Гал., 213 зач., V, 22 – VІ, 2. Лк., 24 зач., VI, 17 – 23.",
@@ -2328,7 +2431,8 @@
             70,
             71
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -2357,7 +2461,9 @@
       "rankStatus": "unresolved_marker_legend"
     },
     "08-31": {
-      "curated": [],
+      "curated": [
+        "Покладення пояса Пресвятої Богородиці"
+      ],
       "archiveCandidates": [
         {
           "reading": "Богородиці: Євр., 320 зач., ІХ, 1 – 7. Лк., 54 зач., Х, 38 – 42; ХІ, 27 – 28.",
@@ -2366,7 +2472,8 @@
             72,
             72
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [],
@@ -2385,7 +2492,8 @@
             72,
             72
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [],
@@ -2393,7 +2501,9 @@
       "reviewNote": "Пара літургії зіставлена з архівом УПЦ КП та місячним покажчиком OCA. Утреня, якщо наведена, з архіву УПЦ КП."
     },
     "09-02": {
-      "curated": [],
+      "curated": [
+        "Преподобні Антоній і Феодосій Києво-Печерські"
+      ],
       "archiveCandidates": [
         {
           "reading": "Прпп.: Гал., 213 зач., V, 22 – VI, 2. Лк., 24 зач., VI, 17 – 23.",
@@ -2402,7 +2512,8 @@
             72,
             73
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -2417,7 +2528,9 @@
       "rankStatus": "no_marker_observed"
     },
     "09-04": {
-      "curated": [],
+      "curated": [
+        "Знайдення мощей святителя Іоасафа Білгородського"
+      ],
       "archiveCandidates": [
         {
           "reading": "Свт.: Євр., 335 зач., ХІІІ, 17 – 21. Ін., 36 зач., Х, 9 – 16.",
@@ -2426,14 +2539,17 @@
             73,
             73
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [],
       "rankStatus": "no_marker_observed"
     },
     "09-05": {
-      "curated": [],
+      "curated": [
+        "Пророк Захарія і праведна Єлисавета"
+      ],
       "archiveCandidates": [
         {
           "reading": "Прор.: Євр., 314 зач., VІ, 13 – 20. Мф., 96 зач., ХХІІІ, 29 – 39.",
@@ -2442,7 +2558,8 @@
             73,
             73
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -2476,7 +2593,8 @@
             74,
             74
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [],
@@ -2516,7 +2634,8 @@
             75,
             75
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [],
@@ -2594,7 +2713,9 @@
       "rankStatus": "unresolved_marker_legend"
     },
     "09-21": {
-      "curated": [],
+      "curated": [
+        "Знайдення мощей святителя Димитрія Ростовського"
+      ],
       "archiveCandidates": [
         {
           "reading": "Літ. – Свт.: Євр., 318 зач., VІІ, 26 – VІІІ, 2. Ін., 36 зач., Х, 9 – 16.",
@@ -2603,7 +2724,8 @@
             77,
             78
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -2629,7 +2751,8 @@
             78,
             78
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -2638,7 +2761,9 @@
       "rankStatus": "standard_typikon_rank_independently_documented"
     },
     "09-24": {
-      "curated": [],
+      "curated": [
+        "Преподобний Феодосій Манявський"
+      ],
       "archiveCandidates": [
         {
           "reading": "Прп.: Гал., 213 зач., V, 22 – VI, 2. Лк., 24 зач., VI, 17 – 23.",
@@ -2647,7 +2772,8 @@
             78,
             79
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [],
@@ -2665,7 +2791,8 @@
             79,
             79
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -2686,7 +2813,8 @@
             79,
             79
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -2701,7 +2829,9 @@
       "rankStatus": "no_marker_observed"
     },
     "09-28": {
-      "curated": [],
+      "curated": [
+        "Собор преподобних отців Києво-Печерських у Ближніх печерах"
+      ],
       "archiveCandidates": [
         {
           "reading": "Прпп.: 2 Кор., 176 зач., ІV, 6 – 15. Лк., 24 зач., VІ, 17 – 23.",
@@ -2710,7 +2840,8 @@
             79,
             80
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -2753,7 +2884,9 @@
       "rankStatus": "unresolved_marker_legend"
     },
     "10-03": {
-      "curated": [],
+      "curated": [
+        "Священномученик Діонісій Ареопагіт"
+      ],
       "archiveCandidates": [
         {
           "reading": "Сщмч.: Діян., 40 зач., ХVІІ, 16 – 34. Мф., 55 зач., ХІІІ, 44 – 54.",
@@ -2762,7 +2895,8 @@
             81,
             81
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -2782,7 +2916,9 @@
       "rankStatus": "unresolved_marker_legend"
     },
     "10-05": {
-      "curated": [],
+      "curated": [
+        "Собор святителів Київських та Московських"
+      ],
       "archiveCandidates": [
         {
           "reading": "Свтт.: Євр., 335 зач., ХІІІ, 17 – 21. Мф., 11 зач., V, 14 – 19.",
@@ -2791,7 +2927,8 @@
             82,
             82
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -2801,7 +2938,9 @@
       "rankStatus": "unresolved_marker_legend"
     },
     "10-06": {
-      "curated": [],
+      "curated": [
+        "Апостол Фома"
+      ],
       "archiveCandidates": [
         {
           "reading": "Літ. – Ап.: 1 Кор., 131 зач., ІV, 9 – 16. Ін., 65 зач., ХХ, 19 – 31.",
@@ -2810,7 +2949,8 @@
             82,
             82
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -2833,7 +2973,9 @@
       "rankStatus": "no_marker_observed"
     },
     "10-09": {
-      "curated": [],
+      "curated": [
+        "Апостол Яків Алфеїв"
+      ],
       "archiveCandidates": [
         {
           "reading": "Літ. – Ап.: 1 Кор., 131 зач., ІV, 9 – 16. Мф., 56 зач., ХІІІ, 54 – 58.",
@@ -2842,7 +2984,8 @@
             83,
             83
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -2925,7 +3068,8 @@
             85,
             85
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -2954,7 +3098,9 @@
       "rankStatus": "unresolved_marker_legend"
     },
     "10-22": {
-      "curated": [],
+      "curated": [
+        "Казанська ікона Божої Матері"
+      ],
       "archiveCandidates": [
         {
           "reading": "Літ. – Богородиці: Флп., 240 зач., ІІ, 5 – 11. Лк., 54 зач., Х, 38 – 42; ХІ, 27 – 28.",
@@ -2963,7 +3109,8 @@
             86,
             86
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -2983,7 +3130,8 @@
             86,
             86
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -3019,7 +3167,8 @@
             87,
             87
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -3091,7 +3240,9 @@
       "rankStatus": "no_marker_observed"
     },
     "11-04": {
-      "curated": [],
+      "curated": [
+        "Святитель Павло (Конюшкевич), митрополит Тобольський"
+      ],
       "archiveCandidates": [
         {
           "reading": "Свт.: Євр., 318 зач., VII, 26 – VIII, 2. Ін., 36 зач., Х, 9 – 16.",
@@ -3100,7 +3251,8 @@
             89,
             89
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -3181,7 +3333,8 @@
             91,
             91
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -3202,7 +3355,8 @@
             91,
             91
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -3213,7 +3367,9 @@
       "reviewNote": "Пара літургії зіставлена з архівом УПЦ КП та місячним покажчиком OCA. Утреня, якщо наведена, з архіву УПЦ КП."
     },
     "11-15": {
-      "curated": [],
+      "curated": [
+        "Преподобний Паїсій Величковський"
+      ],
       "archiveCandidates": [
         {
           "reading": "Літ. – Прп.: Євр., 334 зач., ХІІІ, 7 – 16. Лк., 24 зач., VІ, 17 – 23.",
@@ -3222,7 +3378,8 @@
             91,
             92
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -3243,7 +3400,8 @@
             92,
             92
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -3293,7 +3451,8 @@
             93,
             93
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [],
@@ -3319,7 +3478,8 @@
             93,
             94
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -3329,7 +3489,9 @@
       "reviewNote": "Пара літургії зіставлена з архівом УПЦ КП та місячним покажчиком OCA. Утреня, якщо наведена, з архіву УПЦ КП."
     },
     "11-24": {
-      "curated": [],
+      "curated": [
+        "Великомучениця Катерина"
+      ],
       "archiveCandidates": [],
       "originalRankMarkers": [
         "_",
@@ -3349,7 +3511,8 @@
             94,
             94
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [],
@@ -3397,7 +3560,8 @@
             95,
             95
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -3407,7 +3571,9 @@
       "reviewNote": "Пара літургії зіставлена з архівом УПЦ КП та місячним покажчиком OCA. Утреня, якщо наведена, з архіву УПЦ КП."
     },
     "12-01": {
-      "curated": [],
+      "curated": [
+        "Праведний Філарет Милостивий"
+      ],
       "archiveCandidates": [
         {
           "reading": "Прав.: Кол., 258 зач., ІІІ, 12 – 16. Лк., 26 зач., VI, 31 – 36.",
@@ -3416,7 +3582,8 @@
             95,
             95
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -3461,7 +3628,8 @@
             96,
             96
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -3503,7 +3671,9 @@
       "rankStatus": "unresolved_marker_legend"
     },
     "12-10": {
-      "curated": [],
+      "curated": [
+        "Святитель Іоасаф Білгородський"
+      ],
       "archiveCandidates": [
         {
           "reading": "Свт.: Євр., 318 зач., VІІ, 26 – VІІІ, 2. Ін., 36 зач., Х, 9 – 16.",
@@ -3512,7 +3682,8 @@
             97,
             97
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -3527,7 +3698,9 @@
       "rankStatus": "no_marker_observed"
     },
     "12-12": {
-      "curated": [],
+      "curated": [
+        "Святитель Спиридон Тримифунтський"
+      ],
       "archiveCandidates": [
         {
           "reading": "Свт.: Євр., 335 зач., ХІІІ, 17 – 21. Лк., 24 зач., VІ, 17 – 23.",
@@ -3536,7 +3709,8 @@
             98,
             98
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -3545,7 +3719,9 @@
       "rankStatus": "unresolved_marker_legend"
     },
     "12-13": {
-      "curated": [],
+      "curated": [
+        "Мученики Євстратій, Авксентій, Євгеній, Мардарій та Орест"
+      ],
       "archiveCandidates": [
         {
           "reading": "Мчч.: Єф., 233 зач., VІ, 10 – 17. Лк., 106 зач., ХХІ, 12 – 19.",
@@ -3554,7 +3730,8 @@
             98,
             98
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -3613,7 +3790,9 @@
       "rankStatus": "unresolved_marker_legend"
     },
     "12-21": {
-      "curated": [],
+      "curated": [
+        "Святитель Петро, митрополит Київський і всієї Руси"
+      ],
       "archiveCandidates": [
         {
           "reading": "Свт.: Євр., 318 зач., VІІ, 26 – VІІІ, 2. Лк., 24 зач., VІ, 17 – 23.",
@@ -3622,7 +3801,8 @@
             100,
             100
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -3631,7 +3811,9 @@
       "rankStatus": "unresolved_marker_legend"
     },
     "12-22": {
-      "curated": [],
+      "curated": [
+        "Великомучениця Анастасія Узорішительниця"
+      ],
       "archiveCandidates": [],
       "originalRankMarkers": [],
       "rankStatus": "no_marker_observed"
@@ -3668,7 +3850,8 @@
             8,
             9
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [],
@@ -3686,7 +3869,9 @@
       "reviewNote": "Пара літургії зіставлена з архівом УПЦ КП та місячним покажчиком OCA. Утреня, якщо наведена, з архіву УПЦ КП."
     },
     "12-28": {
-      "curated": [],
+      "curated": [
+        "Мученики Нікомидійські"
+      ],
       "archiveCandidates": [
         {
           "reading": "Мчч.: Рим., 96 зач., VІІІ, 3 – 9. Лк., 51 зач., Х, 19 – 21.",
@@ -3695,7 +3880,8 @@
             9,
             9
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
@@ -3704,7 +3890,9 @@
       "rankStatus": "unresolved_marker_legend"
     },
     "12-29": {
-      "curated": [],
+      "curated": [
+        "Вифлеємські немовлята-мученики"
+      ],
       "archiveCandidates": [
         {
           "reading": "Мчч.: 2 Кор., 180 зач., V, 15 – 21. Мф., 4 зач., ІІ, 13 – 23.",
@@ -3713,7 +3901,8 @@
             9,
             9
           ],
-          "status": "source_attested_not_independently_resolved"
+          "status": "source_attested_not_independently_resolved",
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
         }
       ],
       "originalRankMarkers": [
