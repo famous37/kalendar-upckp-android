@@ -626,6 +626,49 @@ final class HymnCycle {
         out.add((en?"Liturgy · festal hymn instead of It is truly meet · tone ":"Літургія · задостойник · глас ")+z.tone);
         out.add(z.text(en));
     }
+
+    // Slavonic magnifications for the feasts and Antipascha; not the ninth-ode refrains.
+    // Source: https://azbyka.ru/otechnik/Pravoslavnoe_Bogosluzhenie/troparion-grazhdanskim-shriftom-s-udarenijami-i-razdeliteljami-dlja-penija/
+    private static final String[][] FESTAL_MAGNIFICATIONS={
+        {"nativity","Величаємо Тебе, Життєдавче Христе, що заради нас нині тілом народився від Безневісної і Пречистої Діви Марії.","We magnify you, Christ the Giver of life, who for our sake were born today in the flesh of the unwedded and most pure Virgin Mary."},
+        {"theophany","Величаємо Тебе, Життєдавче Христе, що заради нас нині тілом хрестився від Іоана у водах Йорданських.","We magnify you, Christ the Giver of life, who for our sake were baptized today in the flesh by John in the waters of the Jordan."},
+        {"meeting","Величаємо Тебе, Життєдавче Христе, і шануємо Пречисту Матір Твою, Якою за законом нині принесений Ти до храму Господнього.","We magnify you, Christ the Giver of life, and honor your most pure Mother, by whom according to the law you were brought today into the temple of the Lord."},
+        {"annunciation","Архангельським голосом взиваємо до Тебе, Чиста: радій, Благодатна, Господь з Тобою.","With the voice of the archangel we cry to you, pure one: rejoice, full of grace, the Lord is with you."},
+        {"palms","Величаємо Тебе, Життєдавче Христе: осанна в вишніх! І ми до Тебе взиваємо: благословенний Той, Хто йде в ім’я Господнє.","We magnify you, Christ the Giver of life: hosanna in the highest! And we cry to you: blessed is he who comes in the name of the Lord."},
+        {"antipascha","Величаємо Тебе, Життєдавче Христе, що заради нас до пекла зійшов і з Собою всіх воскресив.","We magnify you, Christ the Giver of life, who for our sake descended into Hades and raised all with yourself."},
+        {"ascension","Величаємо Тебе, Життєдавче Христе, і шануємо божественне вознесіння Твоє на небеса з пречистою Твоєю плоттю.","We magnify you, Christ the Giver of life, and honor your divine ascension into heaven with your most pure flesh."},
+        {"pentecost","Величаємо Тебе, Життєдавче Христе, і шануємо Всесвятого Духа Твого, Якого Ти від Отця послав божественним ученикам Твоїм.","We magnify you, Christ the Giver of life, and honor your all-holy Spirit, whom you sent from the Father to your divine disciples."},
+        {"transfiguration","Величаємо Тебе, Життєдавче Христе, і шануємо преславне преображення пречистої плоті Твоєї.","We magnify you, Christ the Giver of life, and honor the glorious transfiguration of your most pure flesh."},
+        {"dormition","Величаємо Тебе, Пренепорочна Мати Христа Бога нашого, і всеславне славимо успіння Твоє.","We magnify you, all-immaculate Mother of Christ our God, and glorify your all-glorious dormition."},
+        {"birth_mary","Величаємо Тебе, Пресвята Діво, і шануємо святих Твоїх батьків, і всеславне славимо різдво Твоє.","We magnify you, most holy Virgin, and honor your holy parents, and glorify your all-glorious nativity."},
+        {"cross","Величаємо Тебе, Життєдавче Христе, і шануємо Хрест Твій святий, яким Ти спас нас від ворожого рабства.","We magnify you, Christ the Giver of life, and honor your holy Cross, by which you saved us from bondage to the enemy."},
+        {"entrance_mary","Величаємо Тебе, Пресвята Діво, Богообрана Отроковице, і шануємо входження Твоє до храму Господнього.","We magnify you, most holy Virgin, Maiden chosen by God, and honor your entrance into the temple of the Lord."}
+    };
+    static String festalMagnification(String id,boolean en){
+        for(String[] row:FESTAL_MAGNIFICATIONS)if(row[0].equals(id))return row[en?2:1];
+        return null;
+    }
+    static String festalMagnificationId(int j,CalendarStyle s){
+        if(s==CalendarStyle.GREGORIAN)return null;
+        int e=LectionaryCycle.elapsed(j,s),d=LectionaryCycle.deltaToUpcoming(j,s);
+        Pair f=fixed(j,s);
+        if(f!=null){
+            // Leave exceptional Triodion combinations to the explicit rubrics.
+            if(d>=-8||e<=55)return null;
+            return festalMagnification(f.id,false)!=null?f.id:null;
+        }
+        if(d==-7)return "palms";
+        if(e==7)return "antipascha";
+        if(e==39)return "ascension";
+        if(e==49)return "pentecost";
+        return null;
+    }
+    static void appendFestalMagnification(List<String> out,int j,CalendarStyle s,boolean en){
+        String id=festalMagnificationId(j,s);
+        if(id==null)return;
+        out.add(en?"Matins · festal magnification":"Утреня · величання свята");
+        out.add(festalMagnification(id,en));
+    }
     static Pair resurrection(int tone){return tone>=1&&tone<=8?RESURRECTION[tone-1]:null;}
     static boolean resurrectionTroparion(int j,CalendarStyle s){
         if(s==CalendarStyle.GREGORIAN||Math.floorMod(j,7)!=6||LectionaryCycle.fixedLordFeast(j,s))return false;
@@ -645,6 +688,7 @@ final class HymnCycle {
     }
     static List<String> notes(int j,CalendarStyle s,boolean en){
         List<String> out=ordinaryHymnNotes(j,s,en);
+        appendFestalMagnification(out,j,s,en);
         appendFestalZadostoynik(out,j,s,en);
         return out;
     }
