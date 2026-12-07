@@ -41,6 +41,38 @@ final class TypikonRules {
         if(k==508&&delta>=13&&delta<=42)return MarkChapter.JOHN;
         return null;
     }
+
+    /** Eucharistic liturgy of Annunciation in the printed Slavonic Typikon.
+     * This is not the modern Greek parish rule for transferring the feast.
+     * The Gregorian Paschalion option is not a verified UOC-KP calendar.
+     */
+    enum AnnunciationLiturgy {
+        CHRYSOSTOM(false,false), CHRYSOSTOM_VESPERS(false,true),
+        BASIL(true,false), BASIL_VESPERS(true,true);
+        final boolean basil,vespers;
+        AnnunciationLiturgy(boolean basil,boolean vespers){this.basil=basil;this.vespers=vespers;}
+        String label(boolean en) {
+            String name=basil?(en?"Divine Liturgy of St Basil the Great":"Божественна літургія святителя Василія Великого"):
+                (en?"Divine Liturgy of St John Chrysostom":"Божественна літургія святителя Іоана Золотоустого");
+            return name+(vespers?(en?", joined to Vespers":", у поєднанні з вечірнею"):"");
+        }
+    }
+    static AnnunciationLiturgy annunciationLiturgy(int jdn,CalendarStyle style){
+        if(style==CalendarStyle.GREGORIAN)return null;
+        int[] d=style.date(jdn),c=CalendarMath.fromJulianDayGregorian(jdn);
+        if(d[1]!=3||d[2]!=25)return null;
+        return annunciationLiturgy(jdn-style.pascha(c[0]));
+    }
+    static AnnunciationLiturgy annunciationLiturgy(int delta){
+        // Five Lenten Sundays; not Palm Sunday.
+        if(delta==-42||delta==-35||delta==-28||delta==-21||delta==-14)
+            return AnnunciationLiturgy.BASIL;
+        // Holy Thursday and Holy Saturday retain Basil; Holy Friday is an exception.
+        if(delta==-3||delta==-1)return AnnunciationLiturgy.BASIL_VESPERS;
+        if(delta>=-48&&delta<=-2&&Math.floorMod(delta,7)!=0&&Math.floorMod(delta,7)!=6)
+            return AnnunciationLiturgy.CHRYSOSTOM_VESPERS;
+        return AnnunciationLiturgy.CHRYSOSTOM;
+    }
     static boolean multiFast(int jdn, CalendarStyle s) {
         int[] c=CalendarMath.fromJulianDayGregorian(jdn), d=s.date(jdn);
         int p=s.pascha(c[0]), m=d[1], n=d[2];

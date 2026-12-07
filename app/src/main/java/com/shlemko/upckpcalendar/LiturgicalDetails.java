@@ -47,6 +47,12 @@ final class LiturgicalDetails {
             add(a,body,mark.label(en));
             add(a,body,en?"Consult the corresponding Mark chapter for the combination or transfer of services and readings.":"Поєднання або перенесення служб та читань визначається відповідною Марковою главою.");
         }
+        TypikonRules.AnnunciationLiturgy ann=TypikonRules.annunciationLiturgy(date.jdn,date.calendarStyle);
+        if(ann!=null){
+            a.ui.heading(body,en?"Annunciation · Divine Liturgy":"Благовіщення · Божественна літургія");
+            add(a,body,ann.label(en));
+            add(a,body,en?"Printed Slavonic Typikon, chapter 48, March 25–26. This determines the type of liturgy, not the entire order or readings.":"Друкований слов’янський Типікон, глава 48, 25–26 березня. Визначено вид літургії, а не весь порядок служби чи зачала.");
+        }
         a.ui.heading(body,en?"Fasting and marriage":"Піст і вінчання");
         add(a,body,en?fastEnglish(date.fasting()):date.fasting());
         add(a,body,mark==null?TypikonRules.food(date.jdn,date.calendarStyle,en):
