@@ -44,7 +44,7 @@ public class KatavasiaCycleTest {
                     KatavasiaCycle.Cycle.MIDPENTECOST,KatavasiaCycle.Cycle.BLIND_ASCENSION,
                     KatavasiaCycle.Cycle.BLIND_ASCENSION,KatavasiaCycle.Cycle.ASCENSION_PENTECOST,
                     KatavasiaCycle.Cycle.ASCENSION_PENTECOST,KatavasiaCycle.Cycle.ASCENSION_PENTECOST,
-                    KatavasiaCycle.Cycle.TRIODION,KatavasiaCycle.Cycle.ASCENSION_PENTECOST,
+                    KatavasiaCycle.Cycle.MEMORIAL,KatavasiaCycle.Cycle.ASCENSION_PENTECOST,
                     KatavasiaCycle.Cycle.ASCENSION_PENTECOST,KatavasiaCycle.Cycle.COMMON};
                 for(int i=0;i<offsets.length;i++){
                     int j=p+offsets[i];
@@ -186,6 +186,41 @@ public class KatavasiaCycleTest {
                 }
             }
             assertEquals(27,total);
+        }
+    }
+
+    @Test public void orthodoxyLazarusAndUniversalMemorialSaturdays(){
+        for(boolean en:new boolean[]{false,true}){
+            for(int ode=1;ode<=9;ode++){
+                assertNotNull(KatavasiaCycle.text(KatavasiaCycle.Cycle.MEMORIAL,ode,en));
+                assertEquals(HymnCycle.resurrectionIrmos(4,ode,en),
+                    KatavasiaCycle.text(KatavasiaCycle.Cycle.ORTHODOXY,ode,en));
+                if(ode==2)assertNull(KatavasiaCycle.text(KatavasiaCycle.Cycle.LAZARUS,ode,en));
+                else assertNotNull(KatavasiaCycle.text(KatavasiaCycle.Cycle.LAZARUS,ode,en));
+            }
+            for(int ode:new int[]{4,5,6})assertEquals(HymnCycle.resurrectionIrmos(8,ode,en),
+                KatavasiaCycle.text(KatavasiaCycle.Cycle.LAZARUS,ode,en));
+            for(CalendarStyle style:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+                for(int y=1900;y<=2200;y++){
+                    int p=style.pascha(y);
+                    int[] offsets={-57,-42,-8,48};
+                    KatavasiaCycle.Cycle[] expected={KatavasiaCycle.Cycle.MEMORIAL,KatavasiaCycle.Cycle.ORTHODOXY,
+                        KatavasiaCycle.Cycle.LAZARUS,KatavasiaCycle.Cycle.MEMORIAL};
+                    for(int i=0;i<offsets.length;i++){
+                        int j=p+offsets[i];
+                        if(LectionaryCycle.fixedKey(j,style)==325||HymnCycle.fixed(j,style)!=null)continue;
+                        assertEquals("offset "+offsets[i]+" year "+y,expected[i],KatavasiaCycle.cycle(j,style));
+                        java.util.List<String> a=KatavasiaCycle.notes(j,style,en);
+                        assertEquals(2,a.size());
+                        for(int ode=1;ode<=9;ode++){
+                            String t=KatavasiaCycle.text(expected[i],ode,en);
+                            assertEquals(t!=null,a.get(1).contains((en?"Ode ":"Пісня ")+ode+". "));
+                            if(t!=null)assertTrue(a.get(1).contains(t));
+                        }
+                        assertTrue(HymnCycle.notes(j,style,en).containsAll(a));
+                    }
+                }
+            }
         }
     }
 }
