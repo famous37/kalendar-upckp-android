@@ -65,6 +65,10 @@ public final class CalendarData {
         names.removeIf(n -> n.contains("Пахомія Кенського") || n.startsWith("Прав. Йосифа Обручника, Давида, царя, і Якова") || n.startsWith("Righteous Joseph the Betrothed, David") || n.startsWith("Venerable Pachomius of Kens"));
         for(String addition:Menologion2019.memorials(date.jdn,date.calendarStyle,en)) if(!names.contains(addition)) names.add(addition);
         String note=base.note;
+        String ordinaryPeriod=LiturgicalCalendar.ordinaryFestalPeriod(date.old[1],date.old[2],en);
+        if(!ordinaryPeriod.isEmpty())note=ordinaryPeriod;
+        if(en&&date.old[1]==7&&date.old[2]==31)
+            note="Forefeast of the Procession of the Precious Cross · Eve of the Dormition Fast";
         // Meeting and Annunciation services depend on the Paschal cycle.
         // Do not show their nominal fixed forefeast/leave-taking as an actual service.
         if(date.calendarStyle!=CalendarStyle.GREGORIAN){
