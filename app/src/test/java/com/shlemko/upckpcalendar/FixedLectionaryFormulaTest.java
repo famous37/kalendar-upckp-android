@@ -11,7 +11,26 @@ public final class FixedLectionaryFormulaTest {
             check(!e.uk.isEmpty()&&!e.en.isEmpty()&&!e.apostle.isEmpty()&&!e.gospel.isEmpty());
             keys.add(e.key);
         }
-        check(keys.size()==64);
+        check(keys.size()==91);
+        // Independently transcribed UOC-KP 2018/2019 fixed-calendar anchors.
+        for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+            for(int y=1;y<=9999;y++){
+                for(String[] anchor:new String[][]{
+                    {"710","Gal 5:22-6:2","Lk 6:17-23"},
+                    {"711","2Cor 6:1-10","Lk 7:36-50"},
+                    {"802","Acts 6:8-7:5,47-60","Mt 21:33-42"},
+                    {"825","Tit 1:1-4,2:15-3:3,12-13,15","Mt 5:14-19"},
+                    {"1003","Acts 17:16-34","Mt 13:44-54"},
+                    {"1115","Heb 13:7-16","Lk 6:17-23"},
+                    {"1228","Rom 8:3-9","Lk 10:19-21"},
+                    {"1227","Acts 6:8-15,7:1-5,47-60","Mt 21:33-42"}
+                }){
+                    int key=Integer.parseInt(anchor[0]),day=s.jdn(y,key/100,key%100);
+                    if(!CalendarMath.supported(day))continue;
+                    check(FixedLectionary.readings(day,s).stream().anyMatch(e->e.key==key&&e.apostle.equals(anchor[1])&&e.gospel.equals(anchor[2])));
+                }
+            }
+        }
         for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
             for(int y=1900;y<=2200;y++){
                 for(FixedLectionary.Entry e:FixedLectionary.ENTRIES){
