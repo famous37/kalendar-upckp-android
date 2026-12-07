@@ -347,4 +347,50 @@ public class HymnCycleTest {
             }
         }
     }
+
+    @Test public void apostichaTheotokiaAndFirstKathismaSedalens(){
+        for(boolean en:new boolean[]{false,true}){
+            java.util.Set<String> unique=new java.util.HashSet<>();
+            for(int t=1;t<=8;t++){
+                String text=HymnCycle.apostichaTheotokion(t,en);
+                assertNotNull(text);assertFalse(text.trim().isEmpty());assertTrue(unique.add(text));
+                for(int n=1;n<=3;n++){
+                    String sedalen=HymnCycle.firstKathismaSedalen(t,n,en);
+                    assertNotNull(sedalen);assertFalse(sedalen.trim().isEmpty());assertTrue(unique.add(sedalen));
+                }
+                assertNull(HymnCycle.firstKathismaSedalen(t,0,en));
+                assertNull(HymnCycle.firstKathismaSedalen(t,4,en));
+            }
+            assertEquals(32,unique.size());
+            for(int t:new int[]{0,9}){
+                assertNull(HymnCycle.apostichaTheotokion(t,en));
+                assertNull(HymnCycle.firstKathismaSedalen(t,1,en));
+            }
+            for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+                java.util.Set<Integer> matinsTones=new java.util.HashSet<>(),vespersTones=new java.util.HashSet<>();
+                for(int y=2000;y<=2030;y++){
+                    for(int j=s.pascha(y);j<s.pascha(y+1);j+=7){
+                        java.util.List<String> m=new java.util.ArrayList<>(),v=new java.util.ArrayList<>();
+                        HymnCycle.appendFirstKathismaSedalens(m,j,s,en);
+                        HymnCycle.appendApostichaTheotokion(v,j,s,en);
+                        boolean ordinary=HymnCycle.ordinaryMatinsProkeimenon(j,s);
+                        boolean aposticha=ordinary&&MenaionHymns.notes(j,s,en).isEmpty()&&CommonMenaion.notes(j,s,en).isEmpty();
+                        assertEquals(ordinary?2:0,m.size());
+                        assertEquals(aposticha?2:0,v.size());
+                        if(ordinary){
+                            int t=SundayCycle.tone(j,s);matinsTones.add(t);
+                            for(int n=1;n<=3;n++)assertTrue(m.get(1).contains(HymnCycle.firstKathismaSedalen(t,n,en)));
+                            assertTrue(HymnCycle.notes(j,s,en).containsAll(m));
+                            if(aposticha){
+                                vespersTones.add(t);
+                                assertEquals(HymnCycle.apostichaTheotokion(t,en),v.get(1));
+                                assertTrue(HymnCycle.notes(j,s,en).containsAll(v));
+                            }
+                        }
+                    }
+                }
+                assertEquals(8,matinsTones.size());assertEquals(8,vespersTones.size());
+            }
+        }
+    }
 }
