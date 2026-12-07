@@ -96,6 +96,35 @@ public final class FixedLectionaryFormulaTest {
         }
         check(FixedLectionary.theophanyEveApostle(CalendarMath.gregorianToJdn(2025,1,5)).equals("1Cor 10:1-4"));
         check(FixedLectionary.theophanyEveApostle(CalendarMath.gregorianToJdn(2024,1,5)).equals("1Cor 9:19-27"));
+        // Four fixed dominical feasts; every weekday across the supported range.
+        for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+            for(int y=1;y<=9999;y++){
+                for(int key:new int[]{106,806,914,1225}){
+                    int j=s.jdn(y,key/100,key%100);
+                    check(LectionaryCycle.fixedLordFeast(j,s));
+                    check(LectionaryCycle.replacesOrdinaryLiturgy(j,s));
+                    check(FixedLectionary.readings(j,s).stream().anyMatch(e->e.key==key));
+                    int w=Math.floorMod(j,7);
+                    check(LectionaryCycle.basilLiturgyOnFixedLordFeast(j,s)==
+                        ((key==106||key==1225)&&(w==0||w==6)));
+                }
+                for(int eve:new int[]{s.jdn(y,1,5),s.jdn(y,12,24)}){
+                    int h=FixedLectionary.royalHoursDay(eve);
+                    check(LectionaryCycle.noLiturgyRoyalHours(h,s)==(h!=eve));
+                    if(h!=eve)check(LectionaryCycle.replacesOrdinaryLiturgy(h,s));
+                }
+                for(int key:new int[]{101,624,629,815,829,908,1001,1121}){
+                    int j=s.jdn(y,key/100,key%100);
+                    check(LectionaryCycle.replacesOrdinaryLiturgy(j,s)==(Math.floorMod(j,7)!=6));
+                }
+            }
+        }
+        check(ServiceRank.fixedRank(101)==ServiceRank.Rank.GREAT);
+        check(ServiceRank.fixedRank(1001)==ServiceRank.Rank.GREAT);
+        int theophany=CalendarStyle.JULIAN.jdn(2026,1,6);
+        check(LectionaryCycle.replacesOrdinaryLiturgy(theophany,CalendarStyle.JULIAN));
+        check(FixedLectionary.readings(theophany,CalendarStyle.JULIAN).stream()
+            .anyMatch(e->e.apostle.equals("Tit 2:11-14,3:4-7")&&e.gospel.equals("Mt 3:13-17")));
         System.out.println("Fixed lectionary: "+checks+" checks passed");
     }
 }
