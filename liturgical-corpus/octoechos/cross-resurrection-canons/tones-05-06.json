@@ -11,7 +11,7 @@
   ],
   "source_edition": "Traditional Church Slavonic Sunday Octoechos at Azbyka; Slavonic column used as source.",
   "source_locator_note": "Line locators refer to retrieved web text on 2026-12-07; incipit and ode identify the hymn.",
-  "scope_note": "All non-irmos stanzas of tones 5–6; 16 irmos incipits recorded, full texts pending verification. Repetitions and Typikon assignment not represented. No Android integration.",
+  "scope_note": "All non-irmos stanzas of tones 5–6 and all sixteen irmos references to existing bilingual texts. Tone 5 uses the Ascension canon irmoi; tone 6 uses the Holy Saturday canon irmoi. Repetitions and Typikon assignment not represented. No Android integration.",
   "editorial_notes": [
     {
       "id": "octoechos.cross-resurrection.5.5.3",
@@ -28,6 +28,14 @@
     {
       "id": "octoechos.cross-resurrection.6.6.1",
       "note": "Historical anti-Jewish collective accusation. Draft includes explicit attribution to hymn rather than endorsement; compare original in editorial review before any liturgical publication."
+    },
+    {
+      "id": "octoechos.cross-resurrection.5",
+      "note": "Eight irmos incipits match BLIND_ASCENSION_TEXT in KatavasiaCycle. Reference existing texts; avoid duplication."
+    },
+    {
+      "id": "octoechos.cross-resurrection.6",
+      "note": "Eight irmos incipits match HOLY_SATURDAY_TEXT in KatavasiaCycle. Reference existing texts; avoid duplication."
     }
   ],
   "tones": [
@@ -39,7 +47,9 @@
           "ode": 1,
           "irmos": {
             "source_incipit": "Спасителю Богу",
-            "status": "incipit_only_full_text_pending"
+            "status": "existing_text_reference",
+            "ref": "KatavasiaCycle.text(Cycle.BLIND_ASCENSION,1,en)",
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-5"
           },
           "hymns": [
             {
@@ -72,7 +82,9 @@
           "ode": 3,
           "irmos": {
             "source_incipit": "Силою Креста Твоего Христе",
-            "status": "incipit_only_full_text_pending"
+            "status": "existing_text_reference",
+            "ref": "KatavasiaCycle.text(Cycle.BLIND_ASCENSION,3,en)",
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-5"
           },
           "hymns": [
             {
@@ -105,7 +117,9 @@
           "ode": 4,
           "irmos": {
             "source_incipit": "Услышах слух силы Креста",
-            "status": "incipit_only_full_text_pending"
+            "status": "existing_text_reference",
+            "ref": "KatavasiaCycle.text(Cycle.BLIND_ASCENSION,4,en)",
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-5"
           },
           "hymns": [
             {
@@ -138,7 +152,9 @@
           "ode": 5,
           "irmos": {
             "source_incipit": "Утренююще вопием Ти",
-            "status": "incipit_only_full_text_pending"
+            "status": "existing_text_reference",
+            "ref": "KatavasiaCycle.text(Cycle.BLIND_ASCENSION,5,en)",
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-5"
           },
           "hymns": [
             {
@@ -179,7 +195,9 @@
           "ode": 6,
           "irmos": {
             "source_incipit": "Обыде мы бездна",
-            "status": "incipit_only_full_text_pending"
+            "status": "existing_text_reference",
+            "ref": "KatavasiaCycle.text(Cycle.BLIND_ASCENSION,6,en)",
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-5"
           },
           "hymns": [
             {
@@ -212,7 +230,9 @@
           "ode": 7,
           "irmos": {
             "source_incipit": "В пещи огненней песнословцы",
-            "status": "incipit_only_full_text_pending"
+            "status": "existing_text_reference",
+            "ref": "KatavasiaCycle.text(Cycle.BLIND_ASCENSION,7,en)",
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-5"
           },
           "hymns": [
             {
@@ -253,7 +273,9 @@
           "ode": 8,
           "irmos": {
             "source_incipit": "Из Отца прежде век",
-            "status": "incipit_only_full_text_pending"
+            "status": "existing_text_reference",
+            "ref": "KatavasiaCycle.text(Cycle.BLIND_ASCENSION,8,en)",
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-5"
           },
           "hymns": [
             {
@@ -286,7 +308,9 @@
           "ode": 9,
           "irmos": {
             "source_incipit": "Тя паче ума",
-            "status": "incipit_only_full_text_pending"
+            "status": "existing_text_reference",
+            "ref": "KatavasiaCycle.text(Cycle.BLIND_ASCENSION,9,en)",
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-5"
           },
           "hymns": [
             {
@@ -325,7 +349,9 @@
           "ode": 1,
           "irmos": {
             "source_incipit": "Волною морскою",
-            "status": "incipit_only_full_text_pending"
+            "status": "existing_text_reference",
+            "ref": "KatavasiaCycle.text(Cycle.HOLY_SATURDAY,1,en)",
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-6"
           },
           "hymns": [
             {
@@ -358,7 +384,9 @@
           "ode": 3,
           "irmos": {
             "source_incipit": "Тебе на водах",
-            "status": "incipit_only_full_text_pending"
+            "status": "existing_text_reference",
+            "ref": "KatavasiaCycle.text(Cycle.HOLY_SATURDAY,3,en)",
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-6"
           },
           "hymns": [
             {
@@ -391,7 +419,9 @@
           "ode": 4,
           "irmos": {
             "source_incipit": "На кресте Твое Божественное истощание",
-            "status": "incipit_only_full_text_pending"
+            "status": "existing_text_reference",
+            "ref": "KatavasiaCycle.text(Cycle.HOLY_SATURDAY,4,en)",
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-6"
           },
           "hymns": [
             {
@@ -424,7 +454,9 @@
           "ode": 5,
           "irmos": {
             "source_incipit": "Богоявления Твоего Христе",
-            "status": "incipit_only_full_text_pending"
+            "status": "existing_text_reference",
+            "ref": "KatavasiaCycle.text(Cycle.HOLY_SATURDAY,5,en)",
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-6"
           },
           "hymns": [
             {
@@ -457,7 +489,9 @@
           "ode": 6,
           "irmos": {
             "source_incipit": "Ят бысть",
-            "status": "incipit_only_full_text_pending"
+            "status": "existing_text_reference",
+            "ref": "KatavasiaCycle.text(Cycle.HOLY_SATURDAY,6,en)",
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-6"
           },
           "hymns": [
             {
@@ -490,7 +524,9 @@
           "ode": 7,
           "irmos": {
             "source_incipit": "Неизреченное чудо",
-            "status": "incipit_only_full_text_pending"
+            "status": "existing_text_reference",
+            "ref": "KatavasiaCycle.text(Cycle.HOLY_SATURDAY,7,en)",
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-6"
           },
           "hymns": [
             {
@@ -523,7 +559,9 @@
           "ode": 8,
           "irmos": {
             "source_incipit": "Ужаснися бояйся небо",
-            "status": "incipit_only_full_text_pending"
+            "status": "existing_text_reference",
+            "ref": "KatavasiaCycle.text(Cycle.HOLY_SATURDAY,8,en)",
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-6"
           },
           "hymns": [
             {
@@ -556,7 +594,9 @@
           "ode": 9,
           "irmos": {
             "source_incipit": "Не рыдай Мене Мати",
-            "status": "incipit_only_full_text_pending"
+            "status": "existing_text_reference",
+            "ref": "KatavasiaCycle.text(Cycle.HOLY_SATURDAY,9,en)",
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-6"
           },
           "hymns": [
             {
