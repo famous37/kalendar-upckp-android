@@ -100,4 +100,48 @@ public class HymnCycleTest {
             }
         }
     }
+
+    @Test public void resurrectionTheotokia() {
+        java.util.Set<String> texts=new java.util.HashSet<>();
+        for(int t=1;t<=8;t++){
+            for(boolean en:new boolean[]{false,true}){
+                String h=HymnCycle.resurrectionTheotokion(t,en);
+                assertNotNull(h);
+                assertFalse(h.trim().isEmpty());
+                assertTrue(texts.add(h));
+                java.util.List<String> out=new java.util.ArrayList<>();
+                HymnCycle.appendResurrectionTheotokion(out,t,en);
+                assertEquals(2,out.size());
+                assertTrue(out.get(0).endsWith(" "+t));
+                assertEquals(h,out.get(1));
+            }
+        }
+        assertNull(HymnCycle.resurrectionTheotokion(0,false));
+        assertNull(HymnCycle.resurrectionTheotokion(9,true));
+        for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+            java.util.Set<Integer> ordinaryTones=new java.util.HashSet<>();
+            for(int y=2000;y<=2030;y++){
+                int p=s.pascha(y);
+                for(int d=0;d<=250;d+=7){
+                    int j=p+d;
+                    for(boolean en:new boolean[]{false,true}){
+                        java.util.List<String> out=HymnCycle.notes(j,s,en);
+                        String label=en?"Resurrection Theotokion · tone ":"Воскресний богородичний · глас ";
+                        int tone=SundayCycle.tone(j,s);
+                        boolean present=out.contains(label+tone);
+                        if(present){
+                            assertTrue(HymnCycle.resurrectionTroparion(j,s));
+                            assertTrue(out.contains(HymnCycle.resurrectionTheotokion(tone,en)));
+                            assertTrue(MenaionHymns.notes(j,s,en).isEmpty());
+                            assertTrue(CommonMenaion.notes(j,s,en).isEmpty());
+                            assertTrue(d>56);
+                            ordinaryTones.add(tone);
+                        }
+                        if(d<=56)assertFalse(present);
+                    }
+                }
+            }
+            assertEquals(8,ordinaryTones.size());
+        }
+    }
 }
