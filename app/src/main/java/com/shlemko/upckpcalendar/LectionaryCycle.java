@@ -64,6 +64,35 @@ final class LectionaryCycle {
     static boolean winterAdjustment(int j,CalendarStyle s){
         int[] d=s.date(j);return d[1]==12||d[1]==1||d[1]==2;
     }
+    // Fixed dominical feasts replace the Sunday office as well as the daily
+    // Eucharistic readings. Meeting and Annunciation have distinct rubrics.
+    static boolean fixedLordFeast(int j,CalendarStyle s){
+        int key=fixedKey(j,s);
+        return key==106||key==806||key==914||key==1225;
+    }
+    static boolean noLiturgyRoyalHours(int j,CalendarStyle s){
+        int y=s.date(j)[0];
+        for(int eve:new int[]{s.jdn(y,1,5),s.jdn(y,12,24)}){
+            int w=Math.floorMod(eve,7);
+            if((w==5&&j==eve-1)||(w==6&&j==eve-2))return true;
+        }
+        return false;
+    }
+    static boolean replacesOrdinaryLiturgy(int j,CalendarStyle s){
+        if(s==CalendarStyle.GREGORIAN)return false;
+        if(fixedLordFeast(j,s)||noLiturgyRoyalHours(j,s))return true;
+        int k=fixedKey(j,s),w=Math.floorMod(j,7);
+        // Great feasts of the Theotokos and saints combine with Sunday,
+        // but on weekdays their own readings replace the ordinary pair.
+        // Meeting and Annunciation require their own movable-cycle chapters.
+        if(w!=6&&(k==101||k==624||k==629||k==815||k==829||k==908||k==1001||k==1121))return true;
+        // A weekday Eve has the Eucharistic readings at the Vesperal Liturgy.
+        return w<5&&(k==105||k==1224);
+    }
+    static boolean basilLiturgyOnFixedLordFeast(int j,CalendarStyle s){
+        int k=fixedKey(j,s);
+        return (k==106||k==1225)&&Math.floorMod(j,7)<=1;
+    }
     static int fixedKey(int j,CalendarStyle s){
         int[] d=s.date(j);return d[1]*100+d[2];
     }
