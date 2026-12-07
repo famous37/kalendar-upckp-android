@@ -77,7 +77,7 @@ public class LectionaryCycleTest {
                 assertEquals(expected,LectionaryCycle.winterWeekdayStart(feast,s));
                 for(boolean gospel:new boolean[]{false,true}){
                     assertFalse(LectionaryCycle.winterWeekdayRepeat(expected-1,s,gospel));
-                    if(expected<s.pascha(y)-70&&LectionaryCycle.winterGapWeeks(expected,s,gospel)>0)
+                    if(expected<s.pascha(y)-70&&LectionaryCycle.validOrdinary(230+expected-(s.pascha(y)-70)))
                         assertTrue(LectionaryCycle.winterWeekdayRepeat(expected,s,gospel));
                 }
             }
@@ -85,6 +85,36 @@ public class LectionaryCycleTest {
         CalendarStyle s=CalendarStyle.JULIAN;
         assertEquals(CalendarMath.gregorianToJdn(2009,1,20),LectionaryCycle.winterWeekdayStart(s.jdn(2009,1,6),s));
         assertEquals(CalendarMath.gregorianToJdn(2031,1,20),LectionaryCycle.winterWeekdayStart(s.jdn(2031,1,6),s));
+    }
+    @Test public void unifiedWinterWeekdaysAndExtraCrossWeekends(){
+        int winterDays=0,extraWeekends=0;
+        for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+            for(int y=1;y<=9999;y++){
+                int p=s.pascha(y),publican=p-70;
+                int feast=s.jdn(y,1,6),start=LectionaryCycle.winterWeekdayStart(feast,s);
+                for(int j=start;j<publican;j++){
+                    if(Math.floorMod(j,7)>=5)continue;
+                    int expected=230+j-publican;
+                    if(!LectionaryCycle.validOrdinary(expected))continue;
+                    assertTrue(LectionaryCycle.winterWeekdayRepeat(j,s,false));
+                    assertTrue(LectionaryCycle.winterWeekdayRepeat(j,s,true));
+                    assertEquals(expected,LectionaryCycle.apostleIndex(j,s));
+                    assertEquals(expected,LectionaryCycle.gospelIndex(j,s));
+                    assertEquals(Math.floorMod(j,7),expected%7);
+                    winterDays++;
+                }
+                int cross=s.jdn(y,9,14);
+                for(int j=cross-7;j<=cross+7;j++){
+                    if(!LectionaryCycle.autumnWeekendReplacement(j,s))continue;
+                    assertTrue(Math.floorMod(j,7)>=5);
+                    assertTrue(LectionaryCycle.replacesOrdinaryLiturgy(j,s));
+                    assertFalse(LectionaryCycle.festalWeekends(j,s).isEmpty());
+                    extraWeekends++;
+                }
+            }
+        }
+        assertTrue(winterDays>0);
+        assertTrue(extraWeekends>0);
     }
     @Test public void previousYearCycleInJanuary(){
         CalendarStyle s=CalendarStyle.JULIAN;
