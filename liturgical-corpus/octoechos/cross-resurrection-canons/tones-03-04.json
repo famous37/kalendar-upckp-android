@@ -11,7 +11,7 @@
   ],
   "source_edition": "Traditional Church Slavonic Sunday Octoechos at Azbyka; Church Slavonic Irmologion for expanded incipits.",
   "source_locator_note": "Line locators refer to web text on 2026-12-07; incipit and ode identify the hymn. For external expansion use the source URL.",
-  "scope_note": "All non-irmos stanzas of tones 3–4; partial irmos expansion. Repetitions and Typikon assignment not represented. No Android integration.",
+  "scope_note": "All non-irmos stanzas and full irmoi of tones 3–4. Repetitions and Typikon assignment not represented. No Android integration.",
   "editorial_notes": [
     {
       "id": "octoechos.cross-resurrection.3.8.1",
@@ -36,11 +36,10 @@
           "irmos": {
             "id": "octoechos.cross-resurrection.3.1.irmos",
             "kind": "irmos",
-            "source_line": null,
             "source_incipit": "Песнь новую поим",
             "uk": "Нову пісню співаймо, люди, Народженому від Діви задля нашого спасіння, Який з’єднав земне з небесним, бо Він прославився.",
             "en": "Let us sing a new song, people, to him who was born of the Virgin for our salvation and made earthly things one with heavenly things, for he has been glorified.",
-            "source_url": "https://azbyka.org/otechnik/Pravoslavnoe_Bogosluzhenie/mineja-oktjabr/30"
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-3"
           },
           "hymns": [
             {
@@ -66,11 +65,11 @@
           "irmos": {
             "id": "octoechos.cross-resurrection.3.3.irmos",
             "kind": "irmos",
-            "source_line": null,
+            "source_line": 302,
             "source_incipit": "Лук сокрушил еси",
             "uk": "Ти сокрушив лук ворожий і стер щити Своєю могутністю, Владико Христе, утвердження наше. Святий єси, Господи.",
             "en": "You shattered the enemy's bow and crushed the shields by your might, Master Christ, our foundation. Holy are you, Lord.",
-            "source_url": "https://azbyka.org/otechnik/Pravoslavnoe_Bogosluzhenie/mineja-oktjabr/30"
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-3"
           },
           "hymns": [
             {
@@ -94,9 +93,13 @@
         {
           "ode": 4,
           "irmos": {
-            "source_line": 198,
+            "id": "octoechos.cross-resurrection.3.4.irmos",
+            "kind": "irmos",
             "source_incipit": "Странна и неизреченна",
-            "status": "incipit_only_full_text_pending"
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-3",
+            "source_line": 322,
+            "uk": "Дивне й невимовне таїнство Твого народження! Почув я звістку про Тебе й злякався, і, веселячись, взиваю до Тебе: слава силі Твоїй, Чоловіколюбче.",
+            "en": "Strange and ineffable is the mystery of your birth! I heard the report of you and was afraid, and rejoicing I cry to you: glory to your power, Lover of mankind."
           },
           "hymns": [
             {
@@ -295,9 +298,12 @@
         {
           "ode": 1,
           "irmos": {
-            "source_line": 182,
+            "id": "octoechos.cross-resurrection.4.1.irmos",
+            "kind": "irmos",
             "source_incipit": "Отверзу уста моя",
-            "status": "incipit_only_full_text_pending"
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-4",
+            "uk": "Відкрию уста мої, і сповняться Духа, і виголошу слово Цариці-Матері, і явлюся, світло торжествуючи, і оспівуватиму, радіючи, Її чудеса.",
+            "en": "I shall open my mouth, and it will be filled with the Spirit; I shall utter a word to the Queen and Mother, appear in radiant celebration, and joyfully sing of her wonders."
           },
           "hymns": [
             {
@@ -329,9 +335,13 @@
         {
           "ode": 3,
           "irmos": {
-            "source_line": 199,
+            "id": "octoechos.cross-resurrection.4.3.irmos",
+            "kind": "irmos",
             "source_incipit": "Твоя песнословцы Богородице",
-            "status": "incipit_only_full_text_pending"
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-4",
+            "source_line": 430,
+            "uk": "Співців Твоїх, Богородице, живе й невичерпне Джерело, що зібралися в хор, духовно утверди; у божественній славі Твоїй сподоби їх вінців слави.",
+            "en": "Mother of God, living and abundant fountain, spiritually establish your singers who have gathered in a choir; in your divine glory make them worthy of crowns of glory."
           },
           "hymns": [
             {
@@ -363,9 +373,13 @@
         {
           "ode": 4,
           "irmos": {
-            "source_line": 214,
+            "id": "octoechos.cross-resurrection.4.4.irmos",
+            "kind": "irmos",
             "source_incipit": "Неизследный Божий Совет",
-            "status": "incipit_only_full_text_pending"
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-4",
+            "source_line": 482,
+            "uk": "Незбагненну Божу Раду про Твоє воплочення від Діви, Всевишній, прозріваючи, пророк Аввакум взивав: слава силі Твоїй, Господи.",
+            "en": "Foreseeing God's unsearchable counsel concerning your incarnation from the Virgin, Most High, the prophet Habakkuk cried: glory to your power, Lord."
           },
           "hymns": [
             {
@@ -397,9 +411,12 @@
         {
           "ode": 5,
           "irmos": {
-            "source_line": 228,
+            "id": "octoechos.cross-resurrection.4.5.irmos",
+            "kind": "irmos",
             "source_incipit": "Ужасошася всяческая",
-            "status": "incipit_only_full_text_pending"
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-4",
+            "uk": "Усе жахнулося від божественної слави Твоєї, бо Ти, Діво, що не пізнала шлюбу, носила в лоні Бога над усіма й народила Безлітного Сина, що подає мир усім, хто оспівує Тебе.",
+            "en": "All things were awestruck at your divine glory, for you, Virgin who knew no marriage, bore God over all in your womb and gave birth to the timeless Son, who grants peace to all who sing of you."
           },
           "hymns": [
             {
@@ -469,9 +486,13 @@
         {
           "ode": 7,
           "irmos": {
-            "source_line": 264,
+            "id": "octoechos.cross-resurrection.4.7.irmos",
+            "kind": "irmos",
             "source_incipit": "Не послужиша твари",
-            "status": "incipit_only_full_text_pending"
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-4",
+            "source_line": 634,
+            "uk": "Богомудрі не послужили творінню замість Творця, але мужньо потоптавши погрозу вогню, раділи, співаючи: прехвальний Господи й Боже отців, благословенний Ти.",
+            "en": "The wise in God did not serve creation rather than the Creator, but bravely trampling the threat of fire, rejoiced and sang: all-praised Lord and God of our fathers, blessed are you."
           },
           "hymns": [
             {
@@ -503,9 +524,13 @@
         {
           "ode": 8,
           "irmos": {
-            "source_line": 279,
+            "id": "octoechos.cross-resurrection.4.8.irmos",
+            "kind": "irmos",
             "source_incipit": "Отроки благочестивыя",
-            "status": "incipit_only_full_text_pending"
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-4",
+            "source_line": 676,
+            "uk": "Благочестивих отроків у печі спасло народження від Богородиці: тоді прообразоване, нині ж звершене, воно піднімає всю вселенну співати Тобі: оспівуйте Господа, усі діла, і превозносьте Його повіки.",
+            "en": "The childbearing of the Mother of God saved the pious youths in the furnace: prefigured then and fulfilled now, it raises the whole universe to sing to you: all works, sing to the Lord and exalt him forever."
           },
           "hymns": [
             {
@@ -537,9 +562,13 @@
         {
           "ode": 9,
           "irmos": {
-            "source_line": 295,
+            "id": "octoechos.cross-resurrection.4.9.irmos",
+            "kind": "irmos",
             "source_incipit": "Всяк земнородный",
-            "status": "incipit_only_full_text_pending"
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-4",
+            "source_line": 728,
+            "uk": "Нехай веселиться кожен земнородний, просвічений Духом; нехай торжествує єство безплотних умів, вшановуючи священне торжество Божої Матері, і нехай взиває: радій, Всеблаженна Богородице, Чиста Приснодіво.",
+            "en": "Let every earthborn person rejoice, enlightened by the Spirit; let the nature of the bodiless minds celebrate, honoring the sacred feast of the Mother of God, and cry: rejoice, all-blessed Mother of God, pure Ever-virgin."
           },
           "hymns": [
             {
