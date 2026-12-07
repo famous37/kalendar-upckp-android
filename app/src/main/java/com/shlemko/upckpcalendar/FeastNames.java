@@ -19,6 +19,8 @@ final class FeastNames {
         if(s.startsWith("введення в храм пресвятої")) return "Entrance of the Most Holy Theotokos into the Temple";
         if(s.startsWith("різдво господа")) return "Nativity of Our Lord Jesus Christ";
         switch(s) {
+            case "неділя про закхея": return "Sunday of Zacchaeus";
+            case "неділя всіх святих землі української": return "Sunday of All Saints of Ukraine";
             case "неділя про митаря і фарисея": return "Sunday of the Publican and the Pharisee";
             case "неділя про блудного сина": return "Sunday of the Prodigal Son";
             case "неділя м’ясопусна": return "Sunday of the Last Judgement";

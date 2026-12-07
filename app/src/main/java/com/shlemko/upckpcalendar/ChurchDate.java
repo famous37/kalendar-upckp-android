@@ -31,7 +31,7 @@ final class ChurchDate {
     String favoriteKey() { return String.format(Locale.ROOT, "%02d-%02d", old[1], old[2]); }
     Calendar asCalendar() { return new GregorianCalendar(civil[0], civil[1] - 1, civil[2], 12, 0); }
     String movable() { String name=LiturgicalCalendar.movableFeast(civil[0], civil[1], civil[2],calendarStyle); return name.equals("Початок Великого посту") ? "" : name; }
-    String fasting() { return LiturgicalCalendar.fastSummary(civil[0], civil[1], civil[2]); }
+    String fasting() { return LiturgicalCalendar.fastSummary(civil[0], civil[1], civil[2],calendarStyle); }
     CalendarData.Day record(CalendarData data) { return data.localized(this); }
     static int favoriteInYear(String key, int oldYear) {
         String[] parts = key.split("-");

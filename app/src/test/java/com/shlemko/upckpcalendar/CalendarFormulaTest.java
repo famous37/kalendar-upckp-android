@@ -44,6 +44,16 @@ public final class CalendarFormulaTest {
             int[] days={31,style.leap(year)?29:28,31,30,31,30,31,31,30,31,30,31};
             for(int month=1;month<=12;month++)for(int day=1;day<=days[month-1];day++)eq(style.date(style.jdn(year,month,day)),year,month,day);
         }
+        eq(CalendarMath.fromJulianDayGregorian(CalendarMath.orthodoxPaschaJdn(2019)),2019,4,28);
+        check(LiturgicalCalendar.movableFeast(2019,2,10).contains("Закхея"),"Zacchaeus 2019");
+        check(LiturgicalCalendar.movableFeast(2019,6,30).contains("Української"),"All Saints of Ukraine 2019");
+        check(LiturgicalCalendar.fastSummary(2019,3,10).contains("Сирний"),"Forgiveness Sunday, source civil date typo");
+        check(LiturgicalCalendar.fastSummary(2019,3,11).contains("Великий"),"Lent starts Monday");
+        check(LiturgicalCalendar.fastSummary(2019,6,24).contains("Петрів"),"Apostles fast starts");
+        check(LiturgicalCalendar.fastSummary(2019,7,11).contains("Петрів"),"Apostles fast ends");
+        check(LiturgicalCalendar.fastSummary(2026,8,5,CalendarStyle.REVISED_JULIAN).contains("Успенський"),"Revised Julian fasting style");
+        check(!LiturgicalCalendar.fastSummary(2026,8,20,CalendarStyle.REVISED_JULIAN).contains("Успенський"),"Revised Julian fast ended");
+        check(LiturgicalCalendar.fastSummary(2026,3,1,CalendarStyle.GREGORIAN).contains("Великий"),"Western Paschalion lent");
         System.out.println("All Julian/Pascha/fast informational tests passed.");
     }
 }

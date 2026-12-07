@@ -19,6 +19,7 @@ public final class LiturgicalCalendar {
         int p = paschaForJdn(jdn,style);
         int delta = jdn - p;
         switch (delta) {
+            case -77: return "Неділя про Закхея";
             case -70: return "Неділя про митаря і фарисея";
             case -63: return "Неділя про блудного сина";
             case -56: return "Неділя м’ясопусна";
@@ -61,6 +62,7 @@ public final class LiturgicalCalendar {
             case 49: return "ДЕНЬ СВЯТОЇ ТРОЙЦІ · П’ЯТИДЕСЯТНИЦЯ";
             case 50: return "День Святого Духа";
             case 56: return "Неділя всіх святих";
+            case 63: return "Неділя всіх святих землі Української";
             default: return (delta >= 1 && delta <= 6) ? "Світлий тиждень" : "";
         }
     }
@@ -71,7 +73,7 @@ public final class LiturgicalCalendar {
         int current = style.pascha(year);
         // Computed day may be in January/February: pick nearest applicable
         // Easter-year context for movable observances near year boundaries.
-        if (jdn < current - 70) return style.pascha(year - 1);
+        if (jdn < current - 77) return style.pascha(year - 1);
         if (jdn > current + 300) return style.pascha(year + 1);
         return current;
     }
@@ -84,22 +86,25 @@ public final class LiturgicalCalendar {
     }
     private static boolean fastFreePeriod(int delta, int m, int d) {
         return (m == 12 && d >= 25) || (m == 1 && d <= 4)
-                || (delta >= -69 && delta <= -63) || (delta >= 0 && delta <= 6)
-                || (delta >= 50 && delta <= 56);
+                || (delta >= -70 && delta <= -64) || (delta >= 0 && delta <= 6)
+                || (delta >= 49 && delta <= 55);
     }
 
     /** An informational summary, not precise food permissions. */
     public static String fastSummary(int year, int month, int day) {
+        return fastSummary(year,month,day,CalendarStyle.JULIAN);
+    }
+    static String fastSummary(int year,int month,int day,CalendarStyle style) {
         int jdn = CalendarMath.gregorianToJdn(year, month, day);
-        int[] old = CalendarMath.gregorianToJulian(year, month, day);
+        int[] old = style.date(jdn);
         int m = old[1], d = old[2];
-        int p = CalendarMath.orthodoxPaschaJdn(year);
+        int p = style.pascha(year);
         if (jdn >= p - 6 && jdn < p) return "Страсний тиждень";
         if (jdn >= p - 48 && jdn < p - 6) return "Великий піст";
         if (m == 8 && d <= 14) return "Успенський піст";
         if ((m == 11 && d >= 15) || (m == 12 && d <= 24)) return "Різдвяний піст";
         int apostlesStart = p + 57;
-        int apostlesEnd = CalendarMath.julianToJdn(year, 6, 28);
+        int apostlesEnd = style.jdn(old[0], 6, 28);
         if (apostlesStart <= apostlesEnd && jdn >= apostlesStart && jdn <= apostlesEnd) return "Петрів піст";
         if ((m == 1 && d == 5) || (m == 8 && d == 29) || (m == 9 && d == 14))
             return "Одноденний піст";
@@ -109,6 +114,7 @@ public final class LiturgicalCalendar {
         if (jdn >= p - 55 && jdn <= p - 49) return "Сирний тиждень · без м’яса";
         // ISO independent weekday: JDN % 7 = 0 Monday, 2 Wednesday, 4 Friday.
         int weekday = Math.floorMod(jdn, 7);
+        if ((m == 1 && d == 6) || (m == 12 && d == 25)) return NO_FAST_MARK;
         if (weekday == 2) return "Середа · піст за загальним правилом";
         if (weekday == 4) return "П’ятниця · піст за загальним правилом";
         return NO_FAST_MARK;
