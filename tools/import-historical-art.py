@@ -4,7 +4,10 @@ Original checksums are pinned to Commons file records. No runtime network reques
 from pathlib import Path
 from urllib.request import Request, urlopen
 from hashlib import sha1
-import io, json
+from urllib.error import HTTPError, URLError
+from email.utils import parsedate_to_datetime
+from datetime import datetime, timezone
+import io, json, time
 from PIL import Image, ImageOps
 
 root = Path(__file__).resolve().parents[1]
@@ -13,13 +16,54 @@ destinations = [root / "app/src/main/assets/art", root / "docs/data/art"]
 destinations = [d for d in destinations if (d / "credits.json").is_file()]
 if not destinations:
     raise SystemExit("No artwork catalogues found")
+cache = root / ".cache/historical-art"
+cache.mkdir(parents=True, exist_ok=True)
+def download_verified(item):
+    expected = item["sha1"]
+    if len(expected) != 40 or any(c not in "0123456789abcdef" for c in expected):
+        raise SystemExit("Invalid checksum: " + item["id"])
+    cached = cache / expected
+    if cached.is_file():
+        raw = cached.read_bytes()
+        if len(raw) <= 20_000_000 and sha1(raw).hexdigest() == expected:
+            return raw
+        cached.unlink()
+    req = Request(item["url"], headers={"User-Agent": "UOC-KP-Calendar-art-import/1.1 (https://github.com/famous37/kalendar-upckp-android)"})
+    for attempt in range(5):
+        try:
+            print("Fetching", item["id"], flush=True)
+            with urlopen(req, timeout=60) as response:
+                raw = response.read(20_000_001)
+            break
+        except (HTTPError, URLError, TimeoutError) as exc:
+            if isinstance(exc, HTTPError) and exc.code not in (429, 500, 502, 503, 504):
+                raise
+            if attempt == 4:
+                raise
+            delay = 60 * (attempt + 1)
+            if isinstance(exc, HTTPError):
+                retry = exc.headers.get("Retry-After", "")
+                try:
+                    delay = max(delay, int(retry))
+                except ValueError:
+                    if retry:
+                        try:
+                            delay = max(delay, int((parsedate_to_datetime(retry) - datetime.now(timezone.utc)).total_seconds()) + 1)
+                        except (TypeError, ValueError):
+                            pass
+            if delay > 900:
+                raise SystemExit("Server requested a long pause; retry the build later.")
+            print("Temporary download failure:", item["id"], str(exc), "retry in", delay, "seconds", flush=True)
+            time.sleep(delay)
+    if len(raw) > 20_000_000 or sha1(raw).hexdigest() != expected:
+        raise SystemExit("Unexpected original file: " + item["id"])
+    cached.write_bytes(raw)
+    time.sleep(2)
+    return raw
+
 prepared = []
 for item in items:
-    req = Request(item["url"], headers={"User-Agent": "UOC-KP-Calendar-art-import/1.0 (https://github.com/famous37/kalendar-upckp-android)"})
-    with urlopen(req, timeout=45) as response:
-        raw = response.read(20_000_001)
-    if len(raw) > 20_000_000 or sha1(raw).hexdigest() != item["sha1"]:
-        raise SystemExit("Unexpected original file: " + item["id"])
+    raw = download_verified(item)
     with Image.open(io.BytesIO(raw)) as original:
         image = ImageOps.exif_transpose(original).convert("RGB")
         image.thumbnail((1600,1600), Image.Resampling.LANCZOS)

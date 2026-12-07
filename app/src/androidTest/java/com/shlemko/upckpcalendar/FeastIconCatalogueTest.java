@@ -65,6 +65,9 @@ public class FeastIconCatalogueTest {
                 assertEquals("gregory_palamas",FeastIcon.forDate(new ChurchDate(style.pascha(2027)-35))));
                 assertEquals("crucifixion",FeastIcon.forDate(new ChurchDate(style.pascha(2027)-2))));
                 assertEquals("lazarus_raising",FeastIcon.forDate(new ChurchDate(style.pascha(2027)-8))));
+                assertEquals("elijah",FeastIcon.forDate(new ChurchDate(style.jdn(2027,7,20))));
+                assertEquals("pokrov",FeastIcon.forDate(new ChurchDate(style.jdn(2027,10,1))));
+                assertEquals("triumph_orthodoxy",FeastIcon.forDate(new ChurchDate(style.pascha(2027)-42))));
                 assertEquals("anthony_great",FeastIcon.forDate(new ChurchDate(style.jdn(2027,1,17))));
                 assertEquals("mercurius",FeastIcon.forDate(new ChurchDate(style.jdn(2027,11,24))));
                 assertEquals("paraskeva_rome",FeastIcon.forDate(new ChurchDate(style.jdn(2027,7,26))));

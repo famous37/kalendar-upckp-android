@@ -17,10 +17,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: .cache/historical-art
+          key: historical-art-v1-${{ hashFiles('tools/historical-art.json') }}
+          restore-keys: historical-art-v1-
       - name: Import and verify historical icons
         run: |
           python -m pip install --quiet Pillow==11.3.0
           python tools/import-historical-art.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-calendar-art
+          path: app/src/main/assets/art/
+          if-no-files-found: error
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: '17'}
       - uses: gradle/actions/setup-gradle@v4
@@ -31,7 +41,7 @@ jobs:
           src=app/src/main/java/com/shlemko/upckpcalendar
           javac -encoding UTF-8 -d /tmp/calendar-qa "$src/CalendarMath.java" "$src/CalendarStyle.java" "$src/MonthGrid.java" "$src/LiturgicalCalendar.java" app/src/test/java/com/shlemko/upckpcalendar/CalendarFormulaTest.java
           java -ea -cp /tmp/calendar-qa com.shlemko.upckpcalendar.CalendarFormulaTest
-      - run: gradle --no-daemon :app:lintDebug :app:testDebugUnitTest :app:assembleDebug :app:assembleRelease :app:bundleRelease
+      - run: gradle --no-daemon :app:lintDebug :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest :app:assembleRelease :app:bundleRelease
       - uses: actions/upload-artifact@v4
         with:
           name: installable-test-apk
@@ -44,21 +54,38 @@ jobs:
             app/build/outputs/bundle/release/*.aab
             app/build/reports/lint-results-debug.html
   emulator:
+    needs: build
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
+      max-parallel: 1
       matrix:
         api: ['24', '30', '35', '37.0']
     steps:
       - uses: actions/checkout@v4
-      - name: Import and verify historical icons
-        run: |
-          python -m pip install --quiet Pillow==11.3.0
-          python tools/import-historical-art.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-calendar-art
+          path: app/src/main/assets/art/
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: '17'}
       - uses: gradle/actions/setup-gradle@v4
         with: {gradle-version: '8.11.1'}
+      - name: Prepare instrumentation dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gradle --offline --no-daemon :app:assembleDebugAndroidTest; then exit 0; fi
+          for attempt in 1 2 3; do
+            if gradle --no-daemon :app:assembleDebugAndroidTest > "$RUNNER_TEMP/gradle-prepare.log" 2>&1; then
+              cat "$RUNNER_TEMP/gradle-prepare.log"
+              exit 0
+            fi
+            cat "$RUNNER_TEMP/gradle-prepare.log"
+            grep -Eqi '429|Too Many Requests' "$RUNNER_TEMP/gradle-prepare.log" || exit 1
+            [[ "$attempt" != 3 ]] || exit 1
+            sleep $((attempt * 60))
+          done
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -74,7 +101,7 @@ jobs:
           script: |
             adb wait-for-device
             adb shell input keyevent 82
-            if ! gradle --no-daemon :app:connectedDebugAndroidTest; then if [ "${{ matrix.api }}" != "24" ]; then exit 1; fi; adb wait-for-device && adb shell input keyevent 82 && gradle --no-daemon :app:connectedDebugAndroidTest; fi
+            if ! gradle --offline --no-daemon :app:connectedDebugAndroidTest; then if [ "${{ matrix.api }}" != "24" ]; then exit 1; fi; adb wait-for-device && adb shell input keyevent 82 && gradle --offline --no-daemon :app:connectedDebugAndroidTest; fi
             mkdir -p screenshots
             if [ "${{ matrix.api }}" = "37.0" ]; then bash .github/scripts/check-month-sizes.sh; fi
             if [ "${{ matrix.api }}" != "24" ]; then adb pull /sdcard/Pictures/KalendarThemeQA/. screenshots/; fi
@@ -100,10 +127,10 @@ jobs:
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
-      - name: Import and verify historical icons
-        run: |
-          python -m pip install --quiet Pillow==11.3.0
-          python tools/import-historical-art.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-calendar-art
+          path: app/src/main/assets/art/
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: '17'}
       - uses: gradle/actions/setup-gradle@v4

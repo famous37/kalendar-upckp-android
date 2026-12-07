@@ -384,5 +384,54 @@
     "paschaOffsets": [
       -8
     ]
+  },
+  {
+    "id": "elijah",
+    "title": "Пророк Ілля",
+    "title_en": "Prophet Elijah",
+    "file": "Elijah Icon Sinai c1200.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Elijah_Icon_Sinai_c1200.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Elijah_Icon_Sinai_c1200.jpg",
+    "sha1": "5de5cda91070fd11fdc680378291d3a79aa5dc33",
+    "artist": "Синай · близько 1200 р. · Стефанос",
+    "artist_en": "Sinai · circa 1200 · Stephanos",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "07-20"
+    ]
+  },
+  {
+    "id": "pokrov",
+    "title": "Покров Пресвятої Богородиці",
+    "title_en": "Protection of the Theotokos",
+    "file": "Pokrov (icon, 1399).jpeg",
+    "source": "https://commons.wikimedia.org/wiki/File:Pokrov_(icon%2C_1399).jpeg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Pokrov_(icon%2C_1399).jpeg",
+    "sha1": "fd8dd2f179c47e639af007c785c0747b173e8716",
+    "artist": "Звірин монастир, Новгород · 1399",
+    "artist_en": "Zverin Monastery, Novgorod · 1399",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "10-01"
+    ]
+  },
+  {
+    "id": "triumph_orthodoxy",
+    "title": "Торжество Православ’я",
+    "title_en": "Triumph of Orthodoxy",
+    "file": "Triumph orthodoxy.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Triumph_orthodoxy.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Triumph_orthodoxy.jpg",
+    "sha1": "c2d80d6698a6ce19b93e70760e5d2e59f62e4937",
+    "artist": "Візантія · 1375–1425 · Британський музей",
+    "artist_en": "Byzantine · 1375–1425 · British Museum",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [],
+    "paschaOffsets": [
+      -42
+    ]
   }
 ]
