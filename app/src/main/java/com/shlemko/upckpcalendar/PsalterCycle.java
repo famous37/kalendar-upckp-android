@@ -54,7 +54,7 @@ final class PsalterCycle {
         if(d>=-63&&d<=-49)return Period.SUMMER;
         int k=LectionaryCycle.fixedKey(j,s);
         int f=MeetingCycle.feastDelta(j,s),rel=j-s.pascha(s.date(j)[0]);
-        if(f<=-48&&rel>=MeetingCycle.forefeastDelta(f)&&rel>=f-2&&rel<=MeetingCycle.endDelta(f))
+        if(f<=-48&&rel>=Math.min(MeetingCycle.serviceDelta(f),MeetingCycle.forefeastDelta(f))&&rel>=f-2&&rel<=MeetingCycle.endDelta(f))
             return Period.SUMMER;
         if((k>=922&&k<1220&&!(k>=1120&&k<=1125))||(k>=115&&k<322&&d<-63))
             return Period.WINTER;
@@ -78,6 +78,10 @@ final class PsalterCycle {
         if(p==Period.PASCHAL&&LectionaryCycle.elapsed(j,s)==6)out[5]=new int[]{1};
         if(p==Period.LENT||p==Period.FIFTH_WEEK||p==Period.FIFTH_TRANSFER||p==Period.HOLY_WEEK){
             if(LectionaryCycle.fixedKey(j,s)==325||LectionaryCycle.fixedKey(j+1,s)==325)out[5]=new int[0];
+            // When Annunciation is on Wednesday rather than Thursday, the
+            // Thursday evening is not itself a feast or eve. Its normal
+            // Lenten evening kathisma is restored.
+            if(p==Period.FIFTH_TRANSFER&&w==3&&LectionaryCycle.fixedKey(j-1,s)==325)out[5]=new int[]{18};
         }
         return out;
     }
@@ -112,7 +116,7 @@ final class PsalterCycle {
             out.add(en?"Matins: kathisma 17 with the Praises.":"Утреня: 17-та кафизма з похвалами.");
             return out;
         }
-        if(ordinarySeason&&e!=7&&w<=5)
+        if(p!=Period.PASCHAL&&p!=Period.HOLY_WEEK&&w<=5)
             out.add((en?"Midnight Office: ":"Полунощниця: ")+(w==5?9:17));
         for(int i=0;i<6;i++){
             if(i==5&&ordinarySeason&&w!=5&&nextFestal){
@@ -126,11 +130,11 @@ final class PsalterCycle {
         if(w==6&&p!=Period.PASCHAL){
             boolean babylon=d==-63||d==-56||d==-49;
             if(babylon)out.add(en?"Matins: polyeleos and Psalm 136.":"Утреня: полієлей і псалом 136.");
-            else if(p==Period.WINTER||e==7||currentFestal)
+            else if(p==Period.WINTER||e==7||d==-7||currentFestal)
                 out.add(en?"Matins: polyeleos.":"Утреня: полієлей.");
             else if(d!=-7)out.add(en?"Matins: kathisma 17 when no polyeleos is appointed.":"Утреня: 17-та кафизма, якщо не призначено полієлею.");
         }
-        if(ordinarySeason&&currentFestal||transferred)
+        if((ordinarySeason&&currentFestal)||transferred||p==Period.FIFTH_TRANSFER)
             out.add(en?"Festal and local service rubrics may modify the ordinary Psalter order.":"Святковий і місцевий устав можуть змінювати рядовий порядок Псалтиря.");
         return out;
     }
