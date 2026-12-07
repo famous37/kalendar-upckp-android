@@ -46,6 +46,12 @@ final class FeastIcon {
             case 1023: return "james_just";
             case 208: case 608: return "theodore_stratelates";
             case 330: return "john_climacus";
+            case 120: return "euthymius_great";
+            case 309: return "forty_martyrs";
+            case 326: case 713: return "gabriel";
+            case 511: return "cyril_methodius";
+            case 724: return "boris_gleb";
+            case 925: return "sergius_radonezh";
             // No generic group portraits or references to unbundled works.
             // Days without their own verified icon use the existing small cross.
             case 106: return "baptism";

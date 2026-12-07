@@ -43,7 +43,7 @@ public class FeastIconCatalogueTest {
                     if(key!=null){
                         assertTrue("Missing catalogue entry "+key,ids.contains(key));
                         assertNotNull(Artwork.forDate(ctx,day));
-                        if(!used.add(key))assertTrue("Repeated icon must depict the same saint on distinct authentic feasts",key.equals("john_theologian")||key.equals("gregory_palamas")||key.equals("theodore_stratelates")||key.equals("john_climacus"));
+                        if(!used.add(key))assertTrue("Repeated icon must depict the same saint on distinct authentic feasts",key.equals("john_theologian")||key.equals("gregory_palamas")||key.equals("theodore_stratelates")||key.equals("john_climacus")||key.equals("gabriel"));
                     }
                 }
                 assertEquals("chrysostom",FeastIcon.forDate(new ChurchDate(style.jdn(2027,11,13))));
@@ -84,6 +84,10 @@ public class FeastIconCatalogueTest {
                 assertEquals("mercurius",FeastIcon.forDate(new ChurchDate(style.jdn(2027,11,24))));
                 assertEquals("paraskeva_rome",FeastIcon.forDate(new ChurchDate(style.jdn(2027,7,26))));
                 assertEquals("catherine",Artwork.additionalForDate(ctx,new ChurchDate(style.jdn(2027,11,24))).id);
+                for(String id:new String[]{"euthymius_great","forty_martyrs","gabriel","cyril_methodius","boris_gleb","sergius_radonezh"})assertTrue("Missing new work "+id,ids.contains(id));
+                int[][] dates={{1,20},{3,9},{7,13},{5,11},{7,24},{9,25}};
+                String[] expected={"euthymius_great","forty_martyrs","gabriel","cyril_methodius","boris_gleb","sergius_radonezh"};
+                for(int i=0;i<dates.length;i++)assertEquals(expected[i],FeastIcon.forDate(new ChurchDate(style.jdn(2027,dates[i][0],dates[i][1]))));
                 assertFalse(ids.contains("byzantine_saints"));
                 assertEquals("nativity",FeastIcon.forDate(new ChurchDate(style.jdn(2027,12,25))));
                 assertEquals("pascha",FeastIcon.forDate(new ChurchDate(style.pascha(2027))));

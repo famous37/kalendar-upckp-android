@@ -501,5 +501,102 @@
     "paschaOffsets": [
       -21
     ]
+  },
+  {
+    "id": "gabriel",
+    "title": "Архангел Гавриїл · Ангел Золоті Власи",
+    "title_en": "Archangel Gabriel · Angel with Golden Hair",
+    "file": "Unknow - The Angel with Golden Hair - Google Art Project.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Unknow_-_The_Angel_with_Golden_Hair_-_Google_Art_Project.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Unknow_-_The_Angel_with_Golden_Hair_-_Google_Art_Project.jpg",
+    "sha1": "b2e354c9054c6ccbfb118b24a53b7d63ced014e6",
+    "artist": "Давньоруська ікона · XII ст. · Державний Російський музей",
+    "artist_en": "12th-century icon · State Russian Museum",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "03-26",
+      "07-13"
+    ]
+  },
+  {
+    "id": "forty_martyrs",
+    "title": "Сорок Севастійських мучеників",
+    "title_en": "Forty Martyrs of Sebaste",
+    "file": "Forty Martyrs of Sebaste, II Half of XI Century, St Mary Perivleptos Church, Ohrid Icon Gallery.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Forty_Martyrs_of_Sebaste%2C_II_Half_of_XI_Century%2C_St_Mary_Perivleptos_Church%2C_Ohrid_Icon_Gallery.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Forty_Martyrs_of_Sebaste%2C_II_Half_of_XI_Century%2C_St_Mary_Perivleptos_Church%2C_Ohrid_Icon_Gallery.jpg",
+    "sha1": "bb645d04fff89bfab56d4efc5ced2e4e865bce56",
+    "artist": "Друга половина XI ст. · Галерея ікон, Охрид",
+    "artist_en": "Second half of the 11th century · Ohrid Icon Gallery",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "03-09"
+    ]
+  },
+  {
+    "id": "boris_gleb",
+    "title": "Благовірні князі Борис і Гліб",
+    "title_en": "Holy Princes Boris and Gleb",
+    "file": "The Holy Blessed Princes and Passion-Bearers Boris and Gleb. Novgorod School of Icon Painting, 14th century.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Holy_Blessed_Princes_and_Passion-Bearers_Boris_and_Gleb._Novgorod_School_of_Icon_Painting%2C_14th_century.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/The_Holy_Blessed_Princes_and_Passion-Bearers_Boris_and_Gleb._Novgorod_School_of_Icon_Painting%2C_14th_century.jpg",
+    "sha1": "cf743e39da7edc077544c3abf63f235495a17a34",
+    "artist": "Новгородська школа · XIV ст. · Державний історичний музей",
+    "artist_en": "Novgorod school · 14th century · State Historical Museum",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "07-24"
+    ]
+  },
+  {
+    "id": "sergius_radonezh",
+    "title": "Преподобний Сергій Радонезький",
+    "title_en": "St Sergius of Radonezh",
+    "file": "Sergius of Radonezh begin of 16c SPMZ.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sergius_of_Radonezh_begin_of_16c_SPMZ.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Sergius_of_Radonezh_begin_of_16c_SPMZ.jpg",
+    "sha1": "946db8310cf68ef8f00b16df3473b51d10f45cbb",
+    "artist": "Початок XVI ст. · Музей Сергієвого Посаду",
+    "artist_en": "Early 16th century · Sergiev Posad Museum",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "09-25"
+    ]
+  },
+  {
+    "id": "cyril_methodius",
+    "title": "Рівноапостольні Кирило і Мефодій",
+    "title_en": "Ss Cyril and Methodius",
+    "file": "Sts Cyril and Methodius Icon by Adamche Naydov.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sts_Cyril_and_Methodius_Icon_by_Adamche_Naydov.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Sts_Cyril_and_Methodius_Icon_by_Adamche_Naydov.jpg",
+    "sha1": "0f9013361523f917ce8fe565f987d1a1ff48fe49",
+    "artist": "Адамче Найдов · до 1882 р.",
+    "artist_en": "Adamche Naydov · before 1882",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "05-11"
+    ]
+  },
+  {
+    "id": "euthymius_great",
+    "title": "Преподобний Євфимій Великий",
+    "title_en": "St Euthymius the Great",
+    "file": "009 Saint Euthymius Icon from Saint Paraskevi Church in Langadas.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:009_Saint_Euthymius_Icon_from_Saint_Paraskevi_Church_in_Langadas.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/009_Saint_Euthymius_Icon_from_Saint_Paraskevi_Church_in_Langadas.jpg",
+    "sha1": "141408d2b60b483ccaa2af16c161dfe85a9f70e8",
+    "artist": "1892 р. · храм святої Параскеви, Лангада",
+    "artist_en": "1892 · Saint Paraskevi Church, Langadas",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "01-20"
+    ]
   }
 ]
