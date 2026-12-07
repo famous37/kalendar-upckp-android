@@ -1,0 +1,519 @@
+{
+  "schema_version": 1,
+  "corpus": "octoechos",
+  "service": "sunday_matins",
+  "canon": "first_resurrection",
+  "status": "draft_translations_for_editorial_review",
+  "source_language": "cu",
+  "translation_languages": [
+    "uk",
+    "en"
+  ],
+  "source_edition": "Traditional Church Slavonic Sunday Octoechos, parallel edition at Azbyka; only the Slavonic column is the translation base.",
+  "source_locator_note": "Line numbers refer to the retrieved web text on 2026-12-07, not printed page numbers; the incipit and ode identify each hymn independently.",
+  "scope_note": "The first resurrection canon only. Unique troparia, not the repetitions prescribed by the Typikon. Existing irmoi are referenced, not copied. No Android integration, no asserted complete Matins service.",
+  "editorial_notes": [
+    {
+      "id": "octoechos.resurrection.1.9.3",
+      "note": "The Slavonic column omits a petition for the ruler which appears in the parallel modern Russian rendering; the Slavonic reading is retained without interpolation."
+    },
+    {
+      "id": "octoechos.resurrection.2.9.3",
+      "note": "The final hymn of ode 9 is a Triadikon, not a Theotokion; retain the source rubric."
+    }
+  ],
+  "tones": [
+    {
+      "tone": 1,
+      "source_url": "https://azbyka.ru/bogosluzhenie/oktoih-voskresnyj-glas-1/",
+      "odes": [
+        {
+          "ode": 1,
+          "irmos_ref": "HymnCycle.resurrectionIrmos(1,1)",
+          "hymns": [
+            {
+              "id": "octoechos.resurrection.1.1.1",
+              "kind": "troparion",
+              "source_line": 179,
+              "source_incipit": "Иже рукама пречистыма от персти",
+              "uk": "Ти, що пречистими руками спочатку божественно створив мене з пороху, простягнув руки на Хресті, прикликаючи від землі моє тлінне тіло, яке прийняв від Діви.",
+              "en": "You who in the beginning fashioned me from the dust by your divine action with your most pure hands stretched out your hands on the Cross, calling up from the earth my corruptible body, which you assumed from the Virgin."
+            },
+            {
+              "id": "octoechos.resurrection.1.1.2",
+              "kind": "troparion",
+              "source_line": 180,
+              "source_incipit": "Умерщвление подъял еси мене ради",
+              "uk": "Заради мене Ти прийняв смерть і віддав душу Свою на смерть, Ти, що божественним подихом вдихнув у мене душу; звільнивши мене від вічних пут і воскресивши із Собою, Ти прославив мене нетлінням.",
+              "en": "For my sake you submitted to death and gave your soul over to death, you who by your divine breath breathed a soul into me; releasing me from everlasting bonds and raising me with yourself, you glorified me with incorruption."
+            },
+            {
+              "id": "octoechos.resurrection.1.1.3",
+              "kind": "theotokion",
+              "source_line": 181,
+              "source_incipit": "Радуйся благодати источниче",
+              "uk": "Радій, джерело благодаті; радій, драбино і двері небесні; радій, світильнику, золота посудино й нерозсічена горо, що народила світові Христа Життєдавця.",
+              "en": "Rejoice, fountain of grace; rejoice, heavenly ladder and gate; rejoice, lampstand, golden vessel and unhewn mountain, who bore Christ the Giver of life to the world."
+            }
+          ]
+        },
+        {
+          "ode": 3,
+          "irmos_ref": "HymnCycle.resurrectionIrmos(1,3)",
+          "hymns": [
+            {
+              "id": "octoechos.resurrection.1.3.1",
+              "kind": "troparion",
+              "source_line": 200,
+              "source_incipit": "Бог Сый мне Блаже, падшаго ущедрил еси",
+              "uk": "Будучи моїм Богом, Благий, Ти помилував мене, упалого, і, зволивши зійти до мене, підніс мене розп’яттям, щоб я взивав до Тебе: Святий, живий Храме невимовної слави Твоєї, Чоловіколюбче.",
+              "en": "Being my God, Good One, you had compassion on me in my fall and, willing to descend to me, raised me by your crucifixion, that I might cry to you: Holy, living Temple of your ineffable glory, Lover of mankind."
+            },
+            {
+              "id": "octoechos.resurrection.1.3.2",
+              "kind": "troparion",
+              "source_line": 201,
+              "source_incipit": "Живот ипостасный Христе сый",
+              "uk": "Будучи іпостасним Життям, Христе, Ти як милосердний Бог зодягнувся в мене, зотлілого; зійшовши в порох смерті, Владико, зруйнував владу смерті і, воскреснувши на третій день із мертвих, зодягнув мене в нетління.",
+              "en": "Being Life in person, Christ, as the merciful God you clothed yourself in me who had become corrupt; descending into the dust of death, Master, you destroyed death’s dominion and, rising from the dead on the third day, clothed me in incorruption."
+            },
+            {
+              "id": "octoechos.resurrection.1.3.3",
+              "kind": "theotokion",
+              "source_line": 202,
+              "source_incipit": "Бога заченши во чреве Дево",
+              "uk": "Зачавши Бога в лоні Пресвятим Духом, Діво, Ти залишилася неопаленою, бо купина, що горіла й не згорала, ясно провістила законодавцеві Мойсею Тебе, що прийняла нестерпний вогонь.",
+              "en": "Having conceived God in your womb by the All-holy Spirit, Virgin, you remained unconsumed, for the bush burning without being consumed clearly foretold to Moses the lawgiver that you would receive the unendurable fire."
+            }
+          ]
+        },
+        {
+          "ode": 4,
+          "irmos_ref": "HymnCycle.resurrectionIrmos(1,4)",
+          "hymns": [
+            {
+              "id": "octoechos.resurrection.1.4.1",
+              "kind": "troparion",
+              "source_line": 214,
+              "source_incipit": "Кто сей Спас иже из Едома исходя",
+              "uk": "Хто Цей Спаситель, що йде з Едому, носить терновий вінець і багряну одежу, висячи на дереві? Це Святий Ізраїлів, що прийшов задля нашого спасіння й оновлення.",
+              "en": "Who is this Savior coming from Edom, bearing a crown of thorns and wearing a crimson garment, hanging upon the tree? This is the Holy One of Israel, come for our salvation and renewal."
+            },
+            {
+              "id": "octoechos.resurrection.1.4.2",
+              "kind": "troparion",
+              "source_line": 215,
+              "source_incipit": "Видите людие непокоривии, и устыдитеся",
+              "uk": "Погляньте, непокірні люди, й осоромтеся: бо Той, Кого ви безумно просили Пилата піднести на Хрест як злочинця, зруйнувавши силу смерті, боголіпно воскрес із гробу.",
+              "en": "Look, disobedient people, and be ashamed: for he whom you foolishly asked Pilate to raise upon the Cross as a criminal, having destroyed the power of death, rose from the tomb as befits God."
+            },
+            {
+              "id": "octoechos.resurrection.1.4.3",
+              "kind": "theotokion",
+              "source_line": 216,
+              "source_incipit": "Древо Тя Дево жизни вемы",
+              "uk": "Діво, ми знаємо Тебе як Дерево життя, бо від Тебе виріс не смертоносний для людей плід, а насолода вічного життя на спасіння нас, що оспівуємо Тебе.",
+              "en": "Virgin, we know you as the tree of life, for from you grew not a fruit that brings death to those who eat it, but the delight of everlasting life, for the salvation of us who sing to you."
+            }
+          ]
+        },
+        {
+          "ode": 5,
+          "irmos_ref": "HymnCycle.resurrectionIrmos(1,5)",
+          "hymns": [
+            {
+              "id": "octoechos.resurrection.1.5.1",
+              "kind": "troparion",
+              "source_line": 228,
+              "source_incipit": "Пастыря овцам великаго и Господа",
+              "uk": "Великого Пастиря овець і Господа юдеї умертвили на хресному дереві; Він же визволив від влади смерті мертвих, немов овець, похованих у пеклі.",
+              "en": "The Jews put to death upon the tree of the Cross the great Shepherd of the sheep and Lord; but he delivered from death’s dominion the dead buried in Hades as sheep."
+            },
+            {
+              "id": "octoechos.resurrection.1.5.2",
+              "kind": "troparion",
+              "source_line": 229,
+              "source_incipit": "Крестом Твоим мир благовестив",
+              "uk": "Благовістивши мир Хрестом Твоїм і проголосивши, Спасе мій, визволення полоненим, Ти осоромив того, хто мав владу, Христе, явивши його оголеним і збіднілим Твоїм божественним воскресінням.",
+              "en": "By your Cross you proclaimed peace and announced release to the captives, my Savior; you put the ruler to shame, Christ, revealing him stripped and impoverished by your divine resurrection."
+            },
+            {
+              "id": "octoechos.resurrection.1.5.3",
+              "kind": "theotokion",
+              "source_line": 230,
+              "source_incipit": "Прошения верно просящих, Всепетая, не презри",
+              "uk": "Не знехтуй проханнями тих, хто просить із вірою, Всехвальна, але прийми їх і принеси Синові Твоєму, Пречиста, єдиному Богові Благодійнику, бо Тебе ми здобули як Заступницю.",
+              "en": "Do not disregard the petitions of those who ask in faith, All-praised One, but receive them and bring them to your Son, All-pure One, the one God and Benefactor, for we have obtained you as our intercessor."
+            }
+          ]
+        },
+        {
+          "ode": 6,
+          "irmos_ref": "HymnCycle.resurrectionIrmos(1,6)",
+          "hymns": [
+            {
+              "id": "octoechos.resurrection.1.6.1",
+              "kind": "troparion",
+              "source_line": 242,
+              "source_incipit": "Согрешением первозданнаго Господи, люте уязвихомся",
+              "uk": "Через гріх первозданного, Господи, ми були тяжко поранені, але Твоєю раною зцілилися, тією, якою Ти за нас був уражений, Христе, бо Ти є сила немічних та їхнє відновлення.",
+              "en": "Through the sin of the first-formed man, Lord, we were grievously wounded, but by your wound we were healed, the wound you bore for us, Christ, for you are the strength and restoration of the weak."
+            },
+            {
+              "id": "octoechos.resurrection.1.6.2",
+              "kind": "troparion",
+              "source_line": 243,
+              "source_incipit": "Возвел ны еси из ада Господи",
+              "uk": "Ти вивів нас із пекла, Господи, умертвивши всепожираючого кита, Всесильний, і Своєю могутністю поваливши його силу, бо Ти є Життя, Світло і Воскресіння.",
+              "en": "You brought us up from Hades, Lord, slaying the all-devouring sea monster, Almighty One, and overthrowing its strength by your might, for you are Life and Light and Resurrection."
+            },
+            {
+              "id": "octoechos.resurrection.1.6.3",
+              "kind": "theotokion",
+              "source_line": 244,
+              "source_incipit": "Веселятся о Тебе Дево Пречистая",
+              "uk": "Радіють через Тебе, Діво Пречиста, праотці нашого роду, знову одержавши через Тебе Едем, який втратили через переступ; бо Ти чиста і перед народженням, і після народження.",
+              "en": "The forefathers of our race rejoice in you, All-pure Virgin, having through you regained Eden, which they lost through transgression; for you are pure both before and after childbirth."
+            }
+          ]
+        },
+        {
+          "ode": 7,
+          "irmos_ref": "HymnCycle.resurrectionIrmos(1,7)",
+          "hymns": [
+            {
+              "id": "octoechos.resurrection.1.7.1",
+              "kind": "troparion",
+              "source_line": 265,
+              "source_incipit": "Убояся земля, сокрыся солнце, и померче свет",
+              "uk": "Злякалася земля, сховалося сонце й затьмарилося світло, роздерлася божественна завіса храму, а каміння розкололося, бо на Хресті висить Праведний, хвалений і препрославлений Бог отців.",
+              "en": "The earth was afraid, the sun hid itself and the light grew dark, the divine veil of the temple was torn and the rocks split, for upon the Cross hangs the Righteous One, the praised and exceedingly glorified God of our fathers."
+            },
+            {
+              "id": "octoechos.resurrection.1.7.2",
+              "kind": "troparion",
+              "source_line": 266,
+              "source_incipit": "Ты быв аки безпомощен, и уязвен в мертвых",
+              "uk": "Ти, Превознесений, добровільно заради нас ставши немов безпомічним і пораненим серед мертвих, усіх визволив і могутньою рукою воскресив із Собою, хвалений і препрославлений Боже отців.",
+              "en": "Exalted One, willingly becoming for our sake as though helpless and wounded among the dead, you freed all and raised them with yourself by your mighty hand, praised and exceedingly glorified God of our fathers."
+            },
+            {
+              "id": "octoechos.resurrection.1.7.3",
+              "kind": "theotokion",
+              "source_line": 267,
+              "source_incipit": "Радуйся, источниче присноживыя воды",
+              "uk": "Радій, джерело вічноживої води; радій, раю поживний; радій, стіно вірних; радій, Та, що не пізнала шлюбу; радій, всесвітня Радосте, через Яку засяяв нам хвалений і препрославлений Бог отців.",
+              "en": "Rejoice, fountain of ever-living water; rejoice, paradise rich in food; rejoice, wall of the faithful; rejoice, you who knew no marriage; rejoice, joy of all the world, through whom the praised and exceedingly glorified God of our fathers shone upon us."
+            }
+          ]
+        },
+        {
+          "ode": 8,
+          "irmos_ref": "HymnCycle.resurrectionIrmos(1,8)",
+          "hymns": [
+            {
+              "id": "octoechos.resurrection.1.8.1",
+              "kind": "troparion",
+              "source_line": 279,
+              "source_incipit": "Иже волею вся творяй, и претворяяй",
+              "uk": "Ти, що Своєю волею все твориш і перетворюєш, обертаючи смертну тінь на вічне життя Твоїм стражданням, Слове Боже, — Тебе, Господа, ми з усіма ділами Господніми невпинно оспівуємо й превозносимо повіки.",
+              "en": "You who by your will create and transform all things, turning the shadow of death into everlasting life by your Passion, Word of God, we and all the works of the Lord unceasingly sing and exalt as Lord throughout the ages."
+            },
+            {
+              "id": "octoechos.resurrection.1.8.2",
+              "kind": "troparion",
+              "source_line": 280,
+              "source_incipit": "Ты разорил еси сокрушение Христе, и окаянство",
+              "uk": "Ти знищив, Христе, пригнічення і страждання у воротах і твердинях пекла, воскреснувши з гробу на третій день. Тебе, Господа, всі творіння невпинно оспівують і превозносять повіки.",
+              "en": "You destroyed oppression and misery, Christ, in the gates and strongholds of Hades by rising from the tomb on the third day. All creation unceasingly sings and exalts you as Lord throughout the ages."
+            },
+            {
+              "id": "octoechos.resurrection.1.8.3",
+              "kind": "theotokion",
+              "source_line": 281,
+              "source_incipit": "Яже без семене и преестественне",
+              "uk": "Оспіваймо Ту, що безсіменно і понад природу від божественного осяяння народила дорогоцінну перлину — Христа, виголошуючи: благословіть Господа, усі діла Господні, оспівуйте й превозносьте Його повіки.",
+              "en": "Let us sing of her who without seed and beyond nature, through divine illumination, bore the precious pearl, Christ, crying: bless the Lord, all works of the Lord; sing and exalt him throughout the ages."
+            }
+          ]
+        },
+        {
+          "ode": 9,
+          "irmos_ref": "HymnCycle.resurrectionIrmos(1,9)",
+          "hymns": [
+            {
+              "id": "octoechos.resurrection.1.9.1",
+              "kind": "troparion",
+              "source_line": 295,
+              "source_incipit": "О како, людие беззаконнии и непокоривии",
+              "uk": "О, як беззаконні й непокірні люди, замисливши лукаве, виправдали гордого й нечестивого, а Праведного, Господа слави, засудили на дерево! Його достойно величаємо.",
+              "en": "O how the lawless and disobedient people, having devised evil, acquitted the arrogant and impious one, but condemned the Righteous One, the Lord of glory, to the tree! Him we worthily magnify."
+            },
+            {
+              "id": "octoechos.resurrection.1.9.2",
+              "kind": "troparion",
+              "source_line": 296,
+              "source_incipit": "Спасе Агнче Непорочне",
+              "uk": "Спасе, Агнче непорочний, що взяв на Себе гріхи світу, Тебе прославляємо, воскреслого на третій день, разом з Отцем і Твоїм Божественним Духом; Тебе, Господа слави, богословствуючи величаємо.",
+              "en": "Savior, spotless Lamb who took upon yourself the sins of the world, we glorify you risen on the third day, together with the Father and your divine Spirit; confessing you as God, the Lord of glory, we magnify you."
+            },
+            {
+              "id": "octoechos.resurrection.1.9.3",
+              "kind": "theotokion",
+              "source_line": 297,
+              "source_incipit": "Спаси люди Твоя, Господи",
+              "uk": "Спаси народ Твій, Господи, який Ти придбав Своєю дорогоцінною кров’ю, даруючи мир Твоїм церквам, Чоловіколюбче, молитвами Богородиці.",
+              "en": "Save your people, Lord, whom you acquired by your precious blood, granting peace to your churches, Lover of mankind, through the prayers of the Mother of God."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tone": 2,
+      "source_url": "https://azbyka.ru/bogosluzhenie/oktoih-voskresnyj-glas-2/",
+      "odes": [
+        {
+          "ode": 1,
+          "irmos_ref": "HymnCycle.resurrectionIrmos(2,1)",
+          "hymns": [
+            {
+              "id": "octoechos.resurrection.2.1.1",
+              "kind": "troparion",
+              "source_line": 161,
+              "source_incipit": "Мiрский князь Блаже, емуже написахомся",
+              "uk": "Князь світу, якому ми піддалися, не послухавшись Твоєї заповіді, Благий, був засуджений Твоїм Хрестом: бо він напав на Тебе, немов на смертного, але впав від могутності Твоєї влади й виявився безсилим.",
+              "en": "The prince of this world, to whom we had given ourselves by disobeying your commandment, Good One, was condemned by your Cross: for he attacked you as one mortal, but fell before the might of your authority and was exposed as powerless."
+            },
+            {
+              "id": "octoechos.resurrection.2.1.2",
+              "kind": "troparion",
+              "source_line": 162,
+              "source_incipit": "Избавитель рода человеческаго",
+              "uk": "Визволителем людського роду й Початківцем нетлінного життя Ти прийшов у світ, бо Своїм воскресінням розірвав пелени смерті; його всі славословимо: бо славно прославився.",
+              "en": "You came into the world as the deliverer of humanity and the author of incorruptible life, for by your resurrection you tore apart the burial cloths of death; we all glorify your resurrection, for you are gloriously glorified."
+            },
+            {
+              "id": "octoechos.resurrection.2.1.3",
+              "kind": "theotokion",
+              "source_line": 163,
+              "source_incipit": "Превышши явилася еси Чистая Приснодево",
+              "uk": "Ти явилася вищою за все невидиме й видиме творіння, Чиста Приснодіво, бо народила Творця, Який зволив воплотитися у Твоєму лоні. Його з дерзновенням моли, щоб спасти душі наші.",
+              "en": "You have appeared higher than all invisible and visible creation, pure Ever-virgin, for you bore the Creator, who willed to become incarnate in your womb. Entreat him with boldness for the salvation of our souls."
+            }
+          ]
+        },
+        {
+          "ode": 3,
+          "irmos_ref": "HymnCycle.resurrectionIrmos(2,3)",
+          "hymns": [
+            {
+              "id": "octoechos.resurrection.2.3.1",
+              "kind": "troparion",
+              "source_line": 184,
+              "source_incipit": "Тварь в страсти Твоей изменяшеся",
+              "uk": "Творіння змінювалося під час Твого страждання, бачачи Тебе, що все утвердив божественним повелінням, у приниженому вигляді, зневаженим беззаконниками.",
+              "en": "Creation underwent change during your Passion, seeing you who established all things by a divine command, in lowly form, mocked by the lawless."
+            },
+            {
+              "id": "octoechos.resurrection.2.3.2",
+              "kind": "troparion",
+              "source_line": 185,
+              "source_incipit": "От персти по образу мя рукою Твоею создал еси",
+              "uk": "З пороху за образом Твоїм Ти створив мене Своєю рукою; а коли я через гріх знову обернувся на смертний порох, Ти, Христе, зійшов у пекло й воскресив мене із Собою.",
+              "en": "From the dust you fashioned me with your hand according to your image; and when through sin I was again reduced to the dust of death, Christ, you descended into Hades and raised me with yourself."
+            },
+            {
+              "id": "octoechos.resurrection.2.3.3",
+              "kind": "theotokion",
+              "source_line": 186,
+              "source_incipit": "Чини удивишася ангельстии Пречистая",
+              "uk": "Ангельські чини здивувалися, Пречиста, і людські серця затремтіли від Твого народження Христа. Тому з вірою вшановуємо Тебе як Богородицю.",
+              "en": "The ranks of angels marveled, All-pure One, and human hearts trembled at your bearing of Christ. Therefore we honor you in faith as the Mother of God."
+            }
+          ]
+        },
+        {
+          "ode": 4,
+          "irmos_ref": "HymnCycle.resurrectionIrmos(2,4)",
+          "hymns": [
+            {
+              "id": "octoechos.resurrection.2.4.1",
+              "kind": "troparion",
+              "source_line": 197,
+              "source_incipit": "Предстоиши судищу яко судимь, Боже мой",
+              "uk": "Ти стоїш перед судилищем як підсудний, Боже мій, не підносячи голосу, Владико, проголошуючи народам суд, який через Твоє страждання, Христе, Ти вчинив спасінням для вселенної.",
+              "en": "You stand before the tribunal as one being judged, my God, without raising your voice, Master, bringing forth judgment to the nations, which through your Passion, Christ, you made salvation for the whole world."
+            },
+            {
+              "id": "octoechos.resurrection.2.4.2",
+              "kind": "troparion",
+              "source_line": 198,
+              "source_incipit": "Страстию Твоею Христе, врагу оскудеша оружия",
+              "uk": "Твоїм стражданням, Христе, ворог позбувся зброї; Твоїм зішестям у пекло зруйновано міста супротивників і повалено зухвалість мучителя.",
+              "en": "By your Passion, Christ, the enemy was deprived of his weapons; by your descent into Hades the cities of the adversaries were destroyed and the tyrant’s insolence was overthrown."
+            },
+            {
+              "id": "octoechos.resurrection.2.4.3",
+              "kind": "theotokion",
+              "source_line": 199,
+              "source_incipit": "Тя пристанище спасения, и стену недвижиму",
+              "uk": "Тебе, Владичице Богородице, усі вірні знаємо як пристановище спасіння і непорушну стіну, бо Ти Своїми молитвами визволяєш душі наші від бід.",
+              "en": "We all, the faithful, know you, Lady Mother of God, as a haven of salvation and an immovable wall, for by your prayers you deliver our souls from afflictions."
+            }
+          ]
+        },
+        {
+          "ode": 5,
+          "irmos_ref": "HymnCycle.resurrectionIrmos(2,5)",
+          "hymns": [
+            {
+              "id": "octoechos.resurrection.2.5.1",
+              "kind": "troparion",
+              "source_line": 210,
+              "source_incipit": "Яко кедры Христе, языков шатание сокрушил еси",
+              "uk": "Немов кедри, Христе, Ти сокрушив бунт народів Своєю волею, Владико, зволивши тілом бути піднесеним на кипарисі, сосні й кедрі.",
+              "en": "Like cedars you shattered the tumult of the nations, Christ, by your own will, Master, consenting to be lifted up in the flesh upon cypress, pine and cedar."
+            },
+            {
+              "id": "octoechos.resurrection.2.5.2",
+              "kind": "troparion",
+              "source_line": 211,
+              "source_incipit": "В рове Христе преисподнем положиша Тя",
+              "uk": "У найглибшому рові поклали Тебе, Христе, бездиханного й мертвого; але Ти, поранений, Своєю раною воскресив із Собою забутих мертвих, що спали у гробах.",
+              "en": "In the deepest pit they laid you, Christ, breathless and dead; but wounded as you were, by your wound you raised with yourself the forgotten dead who slept in the graves."
+            },
+            {
+              "id": "octoechos.resurrection.2.5.3",
+              "kind": "theotokion",
+              "source_line": 212,
+              "source_incipit": "Моли Сына Твоего и Господа, Дево Чистая",
+              "uk": "Моли Сина Твого й Господа, Діво Чиста, щоб дарував мир тим, хто на Тебе уповає, а полоненим — визволення від ворожого гноблення.",
+              "en": "Pray to your Son and Lord, pure Virgin, that he may grant peace to those who trust in you and deliverance to the captives from the oppression of their enemies."
+            }
+          ]
+        },
+        {
+          "ode": 6,
+          "irmos_ref": "HymnCycle.resurrectionIrmos(2,6)",
+          "hymns": [
+            {
+              "id": "octoechos.resurrection.2.6.1",
+              "kind": "troparion",
+              "source_line": 223,
+              "source_incipit": "Яко злодей Праведник осудися",
+              "uk": "Праведного засуджено як злочинця і разом із беззаконними прибито до дерева; Своєю кров’ю Він дарує прощення винним.",
+              "en": "The Righteous One was condemned as a criminal and nailed to the tree with the lawless, granting forgiveness to the guilty through his blood."
+            },
+            {
+              "id": "octoechos.resurrection.2.6.2",
+              "kind": "troparion",
+              "source_line": 224,
+              "source_incipit": "Единем убо человеком, первым Адамом",
+              "uk": "Через одного чоловіка, першого Адама, колись увійшла у світ смерть, і через Одного, Сина Божого, явилося воскресіння.",
+              "en": "Through one man, the first Adam, death once entered the world, and through one, the Son of God, resurrection appeared."
+            },
+            {
+              "id": "octoechos.resurrection.2.6.3",
+              "kind": "theotokion",
+              "source_line": 225,
+              "source_incipit": "Неискусомужно Дево родила еси",
+              "uk": "Ти, Діво, народила, не пізнавши чоловіка, і повіки перебуваєш Дівою, являючи знамення істинного Божества Твого Сина і Бога.",
+              "en": "Virgin, you bore a child without knowing a man and remain a Virgin forever, revealing the signs of the true divinity of your Son and God."
+            }
+          ]
+        },
+        {
+          "ode": 7,
+          "irmos_ref": "HymnCycle.resurrectionIrmos(2,7)",
+          "hymns": [
+            {
+              "id": "octoechos.resurrection.2.7.1",
+              "kind": "troparion",
+              "source_line": 243,
+              "source_incipit": "Не терпел еси Владыко, за благоутробие",
+              "uk": "З милосердя Ти, Владико, не стерпів бачити людину, мучену смертю, але прийшов і, ставши людиною, спас її Своєю кров’ю, благословенний і препрославлений Боже отців наших.",
+              "en": "In your compassion, Master, you could not bear to see humanity tormented by death, but came and, becoming man, saved it by your blood, blessed and exceedingly glorified God of our fathers."
+            },
+            {
+              "id": "octoechos.resurrection.2.7.2",
+              "kind": "troparion",
+              "source_line": 244,
+              "source_incipit": "Видевше Тя Христе, оболчена во одежду отмщения",
+              "uk": "Побачивши Тебе, Христе, зодягненого в одежу відплати, воротарі пекла жахнулися, бо Ти, Владико, прийшов умертвити безумного раба-мучителя, благословенний і препрославлений Боже отців наших.",
+              "en": "Seeing you, Christ, clothed in the garment of retribution, the gatekeepers of Hades were terrified, for you, Master, came to slay the foolish servant who had become a tyrant, blessed and exceedingly glorified God of our fathers."
+            },
+            {
+              "id": "octoechos.resurrection.2.7.3",
+              "kind": "theotokion",
+              "source_line": 245,
+              "source_incipit": "Святых Святейшую Тя разумеем",
+              "uk": "Ми визнаємо Тебе найсвятішою зі святих, бо Ти єдина народила незмінного Бога, непорочна Діво, Мати, що не пізнала шлюбу; божественним Твоїм народженням Христа Ти виточила всім вірним нетління.",
+              "en": "We acknowledge you as the holiest of the holy, for you alone bore the unchangeable God, undefiled Virgin, Mother who knew no marriage; through your divine bearing of Christ you poured forth incorruption to all the faithful."
+            }
+          ]
+        },
+        {
+          "ode": 8,
+          "irmos_ref": "HymnCycle.resurrectionIrmos(2,8)",
+          "hymns": [
+            {
+              "id": "octoechos.resurrection.2.8.1",
+              "kind": "troparion",
+              "source_line": 258,
+              "source_incipit": "Кровию Твоею Христе, очервлено плоти Твоея",
+              "uk": "Ангельські чини, бачачи одежу Твоєї плоті, Христе, забарвлену Твоєю кров’ю, з трепетом дивувалися Твоєму великому довготерпінню, взиваючи: благословіть Господа, усі діла Господні.",
+              "en": "The ranks of angels, seeing the garment of your flesh, Christ, crimsoned by your blood, marveled with trembling at your great longsuffering, crying: bless the Lord, all works of the Lord."
+            },
+            {
+              "id": "octoechos.resurrection.2.8.2",
+              "kind": "troparion",
+              "source_line": 259,
+              "source_incipit": "Ты мое смертное одеял еси Щедре",
+              "uk": "Мою смертну природу Ти, Щедрий, зодягнув у безсмертя Своїм воскресінням. Тому, веселячись, вибраний народ із подякою оспівує Тебе, Христе, взиваючи: воістину смерть поглинута перемогою.",
+              "en": "You clothed my mortal nature in immortality by your resurrection, Compassionate One. Therefore the chosen people, rejoicing, sing to you with thanksgiving, Christ, crying: truly death has been swallowed up in victory."
+            },
+            {
+              "id": "octoechos.resurrection.2.8.3",
+              "kind": "theotokion",
+              "source_line": 260,
+              "source_incipit": "Ты Иже Отцу неразлучнаго",
+              "uk": "Ти безсіменно зачала Нерозлучного з Отцем, Який як Бог і людина перебував у Твоєму лоні, і невимовно народила Його, Пречиста Богородице; тому знаємо Тебе як спасіння всіх нас.",
+              "en": "Without seed you conceived him who is inseparable from the Father and dwelt in your womb as God and man, and ineffably bore him, All-pure Mother of God; therefore we know you as the salvation of us all."
+            }
+          ]
+        },
+        {
+          "ode": 9,
+          "irmos_ref": "HymnCycle.resurrectionIrmos(2,9)",
+          "hymns": [
+            {
+              "id": "octoechos.resurrection.2.9.1",
+              "kind": "troparion",
+              "source_line": 272,
+              "source_incipit": "Яко в раи насаждено на лобнем Спасе",
+              "uk": "Немов у раю, на Голгофі, Спасе, було насаджене пребагате дерево Твого пречистого Хреста; напоєне божественною кров’ю і водою з Твого боку, Христе, наче з божественного джерела, воно зростило нам життя.",
+              "en": "As though planted in paradise, Savior, the thrice-rich tree of your most pure Cross on Golgotha, watered by the divine blood and water from your side, Christ, as from a divine fountain, brought forth life for us."
+            },
+            {
+              "id": "octoechos.resurrection.2.9.2",
+              "kind": "troparion",
+              "source_line": 273,
+              "source_incipit": "Низложил еси сильныя, распныйся Всесильне",
+              "uk": "Розіп’явшись, Всесильний, Ти повалив сильних, а людську природу, що лежала внизу в твердині пекла, підніс і посадив на Отчому престолі. Тебе, що грядеш із нею, поклоняючись, величаємо.",
+              "en": "By your crucifixion, Almighty One, you overthrew the mighty, and raised human nature, which lay below in the stronghold of Hades, seating it upon the Father’s throne. Worshipping you who come with that nature, we magnify you."
+            },
+            {
+              "id": "octoechos.resurrection.2.9.3",
+              "kind": "triadikon",
+              "source_line": 274,
+              "source_incipit": "Единицу Тричисленную, Троицу Единосущную",
+              "uk": "Православно оспівуючи, вірні, прославмо Єдність, троїчну числом, єдиносущну Тройцю, нероздільне пребожественне Єство, трисвітлу невечірню зорю, єдину нетлінну, що засяяла нам світлом.",
+              "en": "Singing in right faith, let us faithful glorify the Unity threefold in number, the consubstantial Trinity, the indivisible superdivine Nature, the threefold-radiant dawn that knows no evening, the one incorruptible dawn that has shone light upon us."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
