@@ -249,6 +249,11 @@ final class LiturgicalDetails {
             a.ui.heading(body,en?"Liturgy · chant verses":"Літургія · прокимни та причасні");
             for(String line:chants)add(a,body,line);
         }
+        java.util.List<String> evening=LiturgyChants.eveningNotes(date.jdn,date.calendarStyle,en);
+        if(!evening.isEmpty()){
+            a.ui.heading(body,en?"Vespers this evening · prokeimenon":"Вечірня цього дня · прокимен");
+            for(String line:evening)add(a,body,line);
+        }
         java.util.List<String> psalter=PsalterCycle.notes(date.jdn,date.calendarStyle,en);
         if(!psalter.isEmpty()){
             a.ui.heading(body,en?"Psalter · ordinary order":"Псалтир · рядовий устав");
