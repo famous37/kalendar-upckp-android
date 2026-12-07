@@ -144,4 +144,45 @@ public class HymnCycleTest {
             assertEquals(8,ordinaryTones.size());
         }
     }
+
+    @Test public void matinsProkeimena() {
+        String[] psalms={"11","7","95","43","9","79","9","145"};
+        for(int tone=1;tone<=8;tone++){
+            for(boolean en:new boolean[]{false,true}){
+                String[] p=HymnCycle.matinsProkeimenon(tone,en);
+                assertEquals(3,p.length);
+                assertEquals(psalms[tone-1],p[0]);
+                assertFalse(p[1].trim().isEmpty());
+                assertFalse(p[2].trim().isEmpty());
+            }
+        }
+        assertEquals(0,HymnCycle.matinsProkeimenon(0,false).length);
+        assertEquals(0,HymnCycle.matinsProkeimenon(9,true).length);
+        for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+            java.util.Set<Integer> seen=new java.util.HashSet<>();
+            for(int y=2000;y<=2030;y++){
+                int p=s.pascha(y);
+                for(int d=0;d<=350;d+=7){
+                    int j=p+d;
+                    if(j>=s.pascha(y+1))break;
+                    boolean expected=HymnCycle.ordinaryMatinsProkeimenon(j,s);
+                    int tone=SundayCycle.tone(j,s);
+                    for(boolean en:new boolean[]{false,true}){
+                        java.util.List<String> out=HymnCycle.notes(j,s,en);
+                        String prefix=en?"Matins prokeimenon · tone ":"Прокимен утрені · глас ";
+                        assertEquals(expected,out.contains(prefix+tone));
+                    }
+                    if(expected){
+                        assertTrue(d>=63);
+                        assertFalse(SundayCycle.majorCollision(j,s));
+                        seen.add(tone);
+                    }
+                    if(d<=56)assertFalse(expected);
+                    assertFalse(HymnCycle.ordinaryMatinsProkeimenon(j+1,s));
+                    assertFalse(HymnCycle.ordinaryMatinsProkeimenon(j,CalendarStyle.GREGORIAN));
+                }
+            }
+            assertEquals(8,seen.size());
+        }
+    }
 }
