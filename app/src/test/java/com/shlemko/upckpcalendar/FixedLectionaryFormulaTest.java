@@ -54,6 +54,29 @@ public final class FixedLectionaryFormulaTest {
                 check(FixedLectionary.lesserWaterBlessing(s.jdn(y,8,1),s));
             }
         }
+        // December 26, second rubric of the Slavonic Typikon.
+        // Enumerate every year, both Orthodox fixed calendars, all seven weekdays.
+        for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+            Set<Integer> weekdays=new HashSet<>();
+            for(int y=1;y<=9999;y++){
+                int nat=s.jdn(y,12,25);
+                int weekday=Math.floorMod(nat,7);
+                weekdays.add(weekday);
+                int day=LectionaryCycle.nativityKinsmenDay(nat);
+                check(day>nat&&day<=nat+6);
+                check(weekday==6?day==nat+1:Math.floorMod(day,7)==6);
+                for(int j=nat;j<=nat+7;j++){
+                    long found=LectionaryCycle.festalWeekends(j,s).stream()
+                        .filter(e->e[2].equals("Gal 1:11-19")&&e[3].equals("Mt 2:13-23")).count();
+                    check(found==(j==day?1:0));
+                }
+            }
+            check(weekdays.size()==7);
+        }
+        check(LectionaryCycle.nativityKinsmenDay(CalendarStyle.JULIAN.jdn(2023,12,25))
+            ==CalendarMath.gregorianToJdn(2024,1,8));
+        check(LectionaryCycle.nativityKinsmenDay(CalendarStyle.REVISED_JULIAN.jdn(2022,12,25))
+            ==CalendarMath.gregorianToJdn(2022,12,26));
         System.out.println("Fixed lectionary: "+checks+" checks passed");
     }
 }
