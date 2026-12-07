@@ -2,10 +2,10 @@
   "source": "https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/bohosluzhbovyj-apostol/dodatky-do-apostola/",
   "summary": {
     "total": 58,
-    "confirmed": 25,
+    "confirmed": 45,
     "previouslyCorrected": 6,
     "correctedContext": 3,
-    "remaining": 24
+    "remaining": 4
   },
   "variants": [
     {
@@ -142,8 +142,9 @@
           "printed": "Діян., 17 зач., VІ, 8 – VІІ, 5, 47 – 60"
         }
       ],
-      "status": "needs_context",
-      "comment": "Не ототожнювати всі читання одного зачала: перевірити за конкретною службою та покажчиком."
+      "status": "confirmed_variant",
+      "comment": "Обидва видання 2018/2019 розрізняють перенесення мощей Стефана 2 серпня (Діян 6:8–7:5,47–60) та пам’ять 27 грудня (6:8–15;7:1–5,47–60). Обидва варіанти тепер у FixedLectionary.",
+      "verification": "source_context_and_universal_code"
     },
     {
       "key": "Рим:96",
@@ -177,8 +178,9 @@
           "printed": "Рим., 96 зач., VІІІ, 2 – 13"
         }
       ],
-      "status": "needs_context",
-      "comment": "Не ототожнювати всі читання одного зачала: перевірити за конкретною службою та покажчиком."
+      "status": "confirmed_variant",
+      "comment": "2 липневі/січневі контексти: рядова середа третьої седмиці Рим 8:2–13; мученики Нікомидійські 28 грудня Рим 8:3–9, підтверджено обома виданнями.",
+      "verification": "source_context_and_universal_code"
     },
     {
       "key": "Лк:51",
@@ -212,8 +214,9 @@
           "printed": "Лк., 51 зач., Х, 16 – 21"
         }
       ],
-      "status": "needs_context",
-      "comment": "Не ототожнювати всі читання одного зачала: перевірити за конкретною службою та покажчиком."
+      "status": "confirmed_variant",
+      "comment": "Мученики Нікомидійські 28 грудня Лк 10:19–21; собор архістратига Михаїла 8 листопада Лк 10:16–21. Обидва є в FixedLectionary.",
+      "verification": "source_context_and_universal_code"
     },
     {
       "key": "Мф:46",
@@ -255,8 +258,9 @@
           "printed": "Мф., 46 зач., ХІІ, 14 – 16, 22 – 30"
         }
       ],
-      "status": "needs_context",
-      "comment": "Не ототожнювати всі читання одного зачала: перевірити за конкретною службою та покажчиком."
+      "status": "confirmed_variant",
+      "comment": "Субота після Різдва Мф 12:15–21; рядовий вівторок п’ятої седмиці Мф 12:14–16,22–30. festalWeekends та ordinary зберігають різні уривки.",
+      "verification": "source_context_and_universal_code"
     },
     {
       "key": "Ін:36",
@@ -398,8 +402,9 @@
           "printed": "1 Кор., 143 зач. (від половини), Х, 1 – 4"
         }
       ],
-      "status": "needs_context",
-      "comment": "Не ототожнювати всі читання одного зачала: перевірити за конкретною службою та покажчиком."
+      "status": "confirmed_variant",
+      "comment": "Навечір’я Богоявлення: Літургія 1 Кор 9:19–27; освячення води 10:1–4. Видання 2018/2019 та FixedLectionary.theophanyEveApostle.",
+      "verification": "source_context_and_universal_code"
     },
     {
       "key": "Еф:224",
@@ -433,8 +438,9 @@
           "printed": "Еф., 224 зач., ІV, 1 – 6"
         }
       ],
-      "status": "needs_context",
-      "comment": "Еф. 4:1–6 підтверджено для 25-ї неділі; інше читання перевірити за святковим покажчиком."
+      "status": "confirmed_variant",
+      "comment": "Неділя після Богоявлення Еф 4:7–13; рядовий недільний цикл Еф 4:1–6. Не зливати.",
+      "verification": "source_context_and_universal_code"
     },
     {
       "key": "Євр:321",
@@ -836,8 +842,9 @@
           "printed": "1 Ін., 73 зач. (від половини), ІV, 12 – 19"
         }
       ],
-      "status": "needs_context",
-      "comment": "Не ототожнювати всі читання одного зачала: перевірити за конкретною службою та покажчиком."
+      "status": "confirmed_variant",
+      "comment": "Рядова середа перед Сирною седмицею 1 Ін 3:21–4:6; переставлення Іоана Богослова 26 вересня 4:12–19.",
+      "verification": "source_context_and_universal_code"
     },
     {
       "key": "Ін:16",
@@ -911,8 +918,9 @@
           "printed": "Рим., 112 зач., ХІІІ, 12 – ХІV, 4"
         }
       ],
-      "status": "needs_context",
-      "comment": "Не ототожнювати всі читання одного зачала: перевірити за конкретною службою та покажчиком."
+      "status": "confirmed_variant",
+      "comment": "Прощена неділя Рим 13:11–14:4; Різдво Предтечі Рим 13:12–14:4.",
+      "verification": "source_context_and_universal_code"
     },
     {
       "key": "Ін:65",
@@ -1471,8 +1479,9 @@
           "printed": "Гал., 215 зач., VI, 11 – 18"
         }
       ],
-      "status": "needs_context",
-      "comment": "Не ототожнювати всі читання одного зачала: перевірити за конкретною службою та покажчиком."
+      "status": "confirmed_variant",
+      "comment": "Перший час Великої п’ятниці Гал 6:14–18; рядова неділя Гал 6:11–18.",
+      "verification": "source_context_and_universal_code"
     },
     {
       "key": "Мф:110",
@@ -1544,8 +1553,9 @@
           "printed": "Рим., 88 зач., V, 1 – 10"
         }
       ],
-      "status": "needs_context",
-      "comment": "Не ототожнювати всі читання одного зачала: перевірити за конкретною службою та покажчиком."
+      "status": "confirmed_variant",
+      "comment": "Третій час Великої п’ятниці Рим 5:6–11; третя неділя після П’ятидесятниці Рим 5:1–10.",
+      "verification": "source_context_and_universal_code"
     },
     {
       "key": "1 Кор:125",
@@ -1668,8 +1678,9 @@
           "printed": "Ін., 14 зач., V, 1 – 4"
         }
       ],
-      "status": "needs_context",
-      "comment": "Не ототожнювати всі читання одного зачала: перевірити за конкретною службою та покажчиком."
+      "status": "confirmed_variant",
+      "comment": "Неділя розслабленого Ін 5:1–15; мале освячення води Ін 5:1–4.",
+      "verification": "source_context_and_universal_code"
     },
     {
       "key": "Діян:40",
@@ -1776,8 +1787,9 @@
           "printed": "Ін., 48 зач., ХІV, 21 – 24"
         }
       ],
-      "status": "needs_context",
-      "comment": "Не ототожнювати всі читання одного зачала: перевірити за конкретною службою та покажчиком."
+      "status": "confirmed_variant",
+      "comment": "Субота після Вознесіння Ін 14:10–21; апостол Юда 19 червня Ін 14:21–24.",
+      "verification": "source_context_and_universal_code"
     },
     {
       "key": "Рим:79",
@@ -1811,8 +1823,9 @@
           "printed": "Рим., 79 зач., І, 7 – 12"
         }
       ],
-      "status": "needs_context",
-      "comment": "Не ототожнювати всі читання одного зачала: перевірити за конкретною службою та покажчиком."
+      "status": "confirmed_variant",
+      "comment": "Вівторок першої седмиці Рим 1:1–7,13–17 (повний рядок джерела містить обидва фрагменти); субота Рим 1:7–12.",
+      "verification": "source_context_and_universal_code"
     },
     {
       "key": "Мф:10",
@@ -1846,8 +1859,9 @@
           "printed": "Мф., 10 зач., ІV, 25 – V, 12"
         }
       ],
-      "status": "needs_context",
-      "comment": "Не ототожнювати всі читання одного зачала: перевірити за конкретною службою та покажчиком."
+      "status": "confirmed_variant",
+      "comment": "Вівторок першої седмиці Мф 4:25–5:13; Усі святі землі Української Мф 4:25–5:12.",
+      "verification": "source_context_and_universal_code"
     },
     {
       "key": "Рим:81",
@@ -1881,8 +1895,9 @@
           "printed": "Рим., 81 зач. (від половини), ІІ, 10 – 16"
         }
       ],
-      "status": "needs_context",
-      "comment": "Не ототожнювати всі читання одного зачала: перевірити за конкретною службою та покажчиком."
+      "status": "confirmed_variant",
+      "comment": "Четвер першої седмиці Рим 1:28–2:9; друга неділя після П’ятидесятниці Рим 2:10–16.",
+      "verification": "source_context_and_universal_code"
     },
     {
       "key": "Мф:38",
@@ -1936,8 +1951,9 @@
           "printed": "Мф., 38 зач., Х, 32 – 36; ХІ, 1"
         }
       ],
-      "status": "needs_context",
-      "comment": "Не ототожнювати всі читання одного зачала: перевірити за конкретною службою та покажчиком."
+      "status": "confirmed_variant",
+      "comment": "Усі святі Мф 10:32–33,37–38;19:27–30; сім Маккавеїв Мф 10:32–36;11:1.",
+      "verification": "source_context_and_universal_code"
     },
     {
       "key": "Мф:34",
@@ -2022,8 +2038,9 @@
           "printed": "Лк., 2 зач., І, 5 – 25"
         }
       ],
-      "status": "needs_context",
-      "comment": "Не ототожнювати всі читання одного зачала: перевірити за конкретною службою та покажчиком."
+      "status": "confirmed_variant",
+      "comment": "Різдво Предтечі Лк 1:5–25,57–68,76,80; зачаття Предтечі Лк 1:5–25.",
+      "verification": "source_context_and_universal_code"
     },
     {
       "key": "Мф:67",
@@ -2057,8 +2074,9 @@
           "printed": "Мф., 67 зач., ХVІ, 13 – 18"
         }
       ],
-      "status": "needs_context",
-      "comment": "Не ототожнювати всі читання одного зачала: перевірити за конкретною службою та покажчиком."
+      "status": "confirmed_variant",
+      "comment": "Апостоли Петро і Павло Мф 16:13–19; оновлення храму Воскресіння Мф 16:13–18.",
+      "verification": "source_context_and_universal_code"
     },
     {
       "key": "1 Кор:130",
@@ -2193,8 +2211,9 @@
           "printed": "Тит., 300 зач., І, 5 – ІІ, 1"
         }
       ],
-      "status": "needs_context",
-      "comment": "Рядове Тит. 1:5–2:1 підтверджено; складене читання зберегти."
+      "status": "confirmed_variant",
+      "comment": "Апостоли Варфоломій і Тит 25 серпня Тит 1:1–4;2:15–3:3,12–13,15 (обидва видання); рядовий четвер 28-ї седмиці Тит 1:5–2:1.",
+      "verification": "source_context_and_universal_code"
     },
     {
       "key": "Мк:21",
@@ -2276,8 +2295,9 @@
           "printed": "Кол., 260 зач., ІV, 2 – 9"
         }
       ],
-      "status": "needs_context",
-      "comment": "Рядове Кол. 4:2–9 підтверджено; складене читання апостолові потребує додаткової звірки."
+      "status": "confirmed_variant",
+      "comment": "31 жовтня 2019: апостолу Луці Кол 4:5–9,14,18 та рядове Кол 4:2–9 — різні читання того самого дня.",
+      "verification": "source_context_and_universal_code"
     },
     {
       "key": "Еф:220",
