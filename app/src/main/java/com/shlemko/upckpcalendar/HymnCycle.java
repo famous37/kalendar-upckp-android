@@ -116,6 +116,42 @@ final class HymnCycle {
         out.add((en?"Resurrection Theotokion · tone ":"Воскресний богородичний · глас ")+tone);
         out.add(hymn);
     }
+
+    // Sunday Matins prokeimena, Slavonic recension; Psalm numbering follows the liturgical Psalter.
+    // Sources: https://sdamp.ru/news/n13399/ (original Greek and Slavonic)
+    // https://churchmotherofgod.org/scripture-readings/psalms-in-prokeimenon-and-alleluia-verses/
+    private static final String[][] MATINS_PROKEIMENA={
+        {"11","Нині встану, говорить Господь, поставлю себе на спасіння, відкрито звіщу його.","Now I shall arise, says the Lord; I shall establish salvation and speak openly of it.","Слова Господні — слова чисті.","The words of the Lord are pure words."},
+        {"7","Встань, Господи Боже мій, за повелінням, яке Ти заповів, і зібрання народів оточить Тебе.","Arise, Lord my God, according to the command you have given, and the assembly of peoples shall surround you.","Господи Боже мій, на Тебе уповаю, спаси мене.","Lord my God, in you I have hoped; save me."},
+        {"95","Скажіть серед народів, що Господь зацарював, бо утвердив вселенну, яка не похитнеться.","Say among the nations that the Lord reigns, for he has established the world, which shall not be shaken.","Співайте Господу пісню нову, співайте Господу, вся земле.","Sing to the Lord a new song; sing to the Lord, all the earth."},
+        {"43","Встань, Господи, допоможи нам і визволи нас заради імені Твого.","Arise, Lord, help us and deliver us for the sake of your name.","Боже, вухами нашими ми чули, і отці наші сповістили нам.","O God, we have heard with our ears, and our fathers have told us."},
+        {"9","Встань, Господи Боже мій, нехай піднесеться рука Твоя, бо Ти царюєш повіки.","Arise, Lord my God; let your hand be lifted up, for you reign forever.","Прославлю Тебе, Господи, всім серцем моїм, розповім про всі чудеса Твої.","I will praise you, Lord, with my whole heart; I will tell of all your wonders."},
+        {"79","Господи, піднеси силу Твою і прийди спасти нас.","Lord, stir up your might and come to save us.","Пастирю Ізраїля, вислухай, Ти, що ведеш Йосифа, немов отару.","Shepherd of Israel, give ear, you who lead Joseph like a flock."},
+        {"9","Встань, Господи Боже мій, нехай піднесеться рука Твоя, не забувай убогих Твоїх повіки.","Arise, Lord my God; let your hand be lifted up; do not forget your poor forever.","Прославлю Тебе, Господи, всім серцем моїм, розповім про всі чудеса Твої.","I will praise you, Lord, with my whole heart; I will tell of all your wonders."},
+        {"145","Царюватиме Господь повіки, Бог твій, Сіоне, з роду в рід.","The Lord shall reign forever, your God, O Zion, from generation to generation.","Хвали, душе моя, Господа, хвалитиму Господа, доки живу.","Praise the Lord, my soul; I will praise the Lord as long as I live."}
+    };
+    static String[] matinsProkeimenon(int tone,boolean en){
+        if(tone<1||tone>8)return new String[0];
+        String[] p=MATINS_PROKEIMENA[tone-1];
+        return new String[]{p[0],p[en?2:1],p[en?4:3]};
+    }
+    static boolean ordinaryMatinsProkeimenon(int j,CalendarStyle s){
+        if(s==CalendarStyle.GREGORIAN||Math.floorMod(j,7)!=6)return false;
+        int e=LectionaryCycle.elapsed(j,s),d=LectionaryCycle.deltaToUpcoming(j,s);
+        return e>=63&&d<-70&&SundayCycle.matins(j,s)>0
+            &&!SundayCycle.majorCollision(j,s)&&fixed(j,s)==null
+            &&afterfeast(j,s)==null&&forefeast(j,s)==null
+            &&FixedLectionary.readings(j,s).isEmpty()
+            &&LectionaryCycle.festalWeekends(j,s).isEmpty();
+    }
+    static void appendMatinsProkeimenon(List<String> out,int j,CalendarStyle s,boolean en){
+        if(!ordinaryMatinsProkeimenon(j,s))return;
+        int tone=SundayCycle.tone(j,s);
+        String[] p=matinsProkeimenon(tone,en);
+        if(p.length==0)return;
+        out.add((en?"Matins prokeimenon · tone ":"Прокимен утрені · глас ")+tone);
+        out.add(p[1]+"\n"+(en?"Verse: ":"Стих: ")+p[2]+" ("+(en?"Ps ":"Пс. ")+p[0]+")");
+    }
     static Pair resurrection(int tone){return tone>=1&&tone<=8?RESURRECTION[tone-1]:null;}
     static boolean resurrectionTroparion(int j,CalendarStyle s){
         if(s==CalendarStyle.GREGORIAN||Math.floorMod(j,7)!=6||LectionaryCycle.fixedLordFeast(j,s))return false;
@@ -179,6 +215,7 @@ final class HymnCycle {
                 appendResurrectionTheotokion(out,tone,en);
             if(!special)append(out,resurrection(tone),en,false,true);
         }
+        appendMatinsProkeimenon(out,j,s,en);
         if(delta==-28)append(out,CROSS,en,true,false);
         if(elapsed==14){
             append(out,MYRRH,en,true,false);
