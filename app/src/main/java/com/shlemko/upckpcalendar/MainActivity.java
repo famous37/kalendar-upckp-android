@@ -541,9 +541,11 @@ public final class MainActivity extends Activity {
         CalendarData.Day item = date.record(data);
         StringBuilder msg = new StringBuilder(date.weekday()).append(", ").append(ChurchDate.full(date.civil))
                 .append("\n").append(ChurchDate.full(date.old)).append(" · ").append(CalendarPreferences.label(this));
-        for (String line : new String[]{date.movable(), item.feast})
-            if (!line.isEmpty()) msg.append("\n\n").append(DayAppearance.title(line));
-        for (String saint : item.saints) msg.append("\n\n").append(saint);
+        java.util.LinkedHashSet<String> lines=new java.util.LinkedHashSet<>();
+        for (String line : new String[]{date.movable(), item.feast, item.note})
+            if (!line.isEmpty()) lines.add(DayAppearance.title(line));
+        lines.addAll(item.saints);
+        for(String line:lines)msg.append("\n\n").append(line);
         Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, msg.toString());
         startActivity(Intent.createChooser(send, getString(R.string.share_day)));
     }
