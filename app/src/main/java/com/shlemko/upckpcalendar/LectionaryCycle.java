@@ -75,8 +75,9 @@ final class LectionaryCycle {
         // Before the start of Luke, repeat the last necessary Matthew weekdays
         // when the nominal 17-week Matthew/Mark sequence is exhausted.
         if(j<start&&raw>=119){
-            if(Math.floorMod(j,7)>=5)return -1; // weekend substitution not yet resolved
-            return 77-(start-j);
+            if(autumnWeekendReplacement(j,s))return -1; // proper Cross readings
+            int repeated=119-(start-j);
+            return repeated>=105&&repeated<119?repeated:-1;
         }
         return forefathersExchange(j,s,raw,true);
     }
@@ -129,7 +130,8 @@ final class LectionaryCycle {
     static boolean autumnWeekendReplacement(int j,CalendarStyle s){
         if(s==CalendarStyle.GREGORIAN||Math.floorMod(j,7)<5)return false;
         int p=SundayCycle.previousPascha(j,s);
-        if(j>=lukeStart(p,s)||rawApostleIndex(j,s)<119)return false;
+        int start=lukeStart(p,s);
+        if(j>=start||start<=p+50+119)return false;
         int cross=s.jdn(s.date(j)[0],9,14);
         return j==before(cross,5)||j==before(cross,6)||j==after(cross,5)||j==after(cross,6);
     }
@@ -149,6 +151,29 @@ final class LectionaryCycle {
         if(w!=6&&(k==101||k==624||k==629||k==815||k==829||k==908||k==1001||k==1121))return true;
         // A weekday Eve has the Eucharistic readings at the Vesperal Liturgy.
         return w<5&&(k==105||k==1224);
+    }
+    /** Great fixed feasts with the ordinary weekday readings moved to an adjacent day.
+     * Typikon general rule: Tuesday–Saturday to the previous day; Monday to Tuesday.
+     * Special Triodion, Paschal and unresolved feast collisions are excluded here. */
+    static boolean ordinaryTransferFeast(int j,CalendarStyle s){
+        if(s==CalendarStyle.GREGORIAN||Math.floorMod(j,7)==6)return false;
+        int k=fixedKey(j,s);
+        return k==101||k==624||k==629||k==815||k==829||k==908||k==1001||k==1121;
+    }
+    static int ordinaryTransferTarget(int j,CalendarStyle s){
+        if(!ordinaryTransferFeast(j,s)||elapsed(j,s)<50||triodionDelta(j,s)!=0)return Integer.MIN_VALUE;
+        int target=j+(Math.floorMod(j,7)==0?1:-1);
+        if(!CalendarMath.supported(target)||elapsed(target,s)<50||triodionDelta(target,s)!=0
+            ||replacesOrdinaryLiturgy(target,s))return Integer.MIN_VALUE;
+        if(!validOrdinary(apostleIndex(j,s))||!validOrdinary(gospelIndex(j,s)))return Integer.MIN_VALUE;
+        if(!validOrdinary(apostleIndex(target,s))||!validOrdinary(gospelIndex(target,s)))return Integer.MIN_VALUE;
+        return target;
+    }
+    static int[] ordinaryTransferSources(int j,CalendarStyle s){
+        int[] sources=new int[2];int count=0;
+        for(int source:new int[]{j-1,j+1})
+            if(CalendarMath.supported(source)&&ordinaryTransferTarget(source,s)==j)sources[count++]=source;
+        return java.util.Arrays.copyOf(sources,count);
     }
     static boolean basilLiturgyOnFixedLordFeast(int j,CalendarStyle s){
         int k=fixedKey(j,s);
