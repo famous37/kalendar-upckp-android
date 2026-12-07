@@ -106,7 +106,10 @@ final class LectionaryCycle {
             boolean replaced=replacesOrdinaryLiturgy(day,s);
             int nat=s.jdn(s.date(day)[0],12,25),fathers=before(nat,6);
             boolean proper=day==fathers-7||day==nativitySaturday(nat);
-            boolean transferable=w==5&&ordinaryTransferFeast(day,s)&&!autumnWeekendReplacement(day,s);
+            // A suppressed Saturday consumes its row only when the actual transfer
+            // has a valid receiving Friday and both reading indices. Do not recurse
+            // through winterWeekendPair while constructing its own inventory.
+            boolean transferable=w==5&&ordinaryTransferTargetForIndices(day,s,rawA,rawG)!=Integer.MIN_VALUE;
             // A proper exchange or a Saturday transferred to Friday consumes its slot.
             for(int k=0;k<2;k++){
                 int index=k==0?rawA:rawG;
@@ -271,11 +274,15 @@ final class LectionaryCycle {
         return fixedLordFeast(j,s)||k==101||k==624||k==629||k==815||k==829||k==908||k==1001||k==1121;
     }
     static int ordinaryTransferTarget(int j,CalendarStyle s){
-        if(!ordinaryTransferFeast(j,s)||elapsed(j,s)<50||triodionDelta(j,s)!=0)return Integer.MIN_VALUE;
+        if(!ordinaryTransferFeast(j,s))return Integer.MIN_VALUE;
+        return ordinaryTransferTargetForIndices(j,s,apostleIndex(j,s),gospelIndex(j,s));
+    }
+    static int ordinaryTransferTargetForIndices(int j,CalendarStyle s,int ai,int gi){
+        if(!CalendarMath.supported(j)||!ordinaryTransferFeast(j,s)||elapsed(j,s)<50||triodionDelta(j,s)!=0||autumnWeekendReplacement(j,s))return Integer.MIN_VALUE;
         int target=j+(Math.floorMod(j,7)==0?1:-1);
         if(!CalendarMath.supported(target)||elapsed(target,s)<50||triodionDelta(target,s)!=0
             ||replacesOrdinaryLiturgy(target,s))return Integer.MIN_VALUE;
-        if(!validOrdinary(apostleIndex(j,s))||!validOrdinary(gospelIndex(j,s)))return Integer.MIN_VALUE;
+        if(!validOrdinary(ai)||!validOrdinary(gi))return Integer.MIN_VALUE;
         if(!validOrdinary(apostleIndex(target,s))||!validOrdinary(gospelIndex(target,s)))return Integer.MIN_VALUE;
         return target;
     }

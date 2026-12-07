@@ -168,6 +168,29 @@ public class LectionaryCycleTest {
         int dormition=s.jdn(2025,8,15);
         assertEquals(dormition-1,LectionaryCycle.ordinaryTransferTarget(dormition,s));
     }
+    @Test public void suppressedSaturdayIsConsumedOnlyByARealTransfer(){
+        int transferred=0,blocked=0;
+        for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+            for(int y=1900;y<=2200;y++)for(int key:new int[]{101,106,624,629,806,815,829,908,914,1001,1121,1225}){
+                int j=s.jdn(y,key/100,key%100);
+                if(Math.floorMod(j,7)!=5)continue;
+                int ai=LectionaryCycle.apostleIndex(j,s),gi=LectionaryCycle.gospelIndex(j,s);
+                int target=LectionaryCycle.ordinaryTransferTargetForIndices(j,s,ai,gi);
+                assertEquals(LectionaryCycle.ordinaryTransferTarget(j,s),target);
+                assertEquals(Integer.MIN_VALUE,LectionaryCycle.ordinaryTransferTargetForIndices(j,s,-1,gi));
+                assertEquals(Integer.MIN_VALUE,LectionaryCycle.ordinaryTransferTargetForIndices(j,s,ai,-1));
+                if(target==Integer.MIN_VALUE)blocked++;
+                else{
+                    assertEquals(j-1,target);
+                    assertFalse(LectionaryCycle.replacesOrdinaryLiturgy(target,s));
+                    assertTrue(java.util.Arrays.stream(LectionaryCycle.ordinaryTransferSources(target,s)).anyMatch(x->x==j));
+                    transferred++;
+                }
+            }
+        }
+        assertTrue(transferred>0);
+        assertTrue(blocked>0);
+    }
     @Test public void nativitySaturdayReadingExchange(){
         int checked=0;
         for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
