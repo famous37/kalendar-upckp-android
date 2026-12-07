@@ -244,6 +244,11 @@ final class LiturgicalDetails {
                 }
             }catch(Exception e){android.util.Log.e("LiturgicalDetails","Unable to load lectionary",e);add(a,body,en?"Readings unavailable.":"Читання недоступні.");}
         }
+        java.util.List<String> chants=LiturgyChants.notes(date.jdn,date.calendarStyle,en);
+        if(!chants.isEmpty()){
+            a.ui.heading(body,en?"Liturgy · chant verses":"Літургія · прокимни та причасні");
+            for(String line:chants)add(a,body,line);
+        }
         java.util.List<String> psalter=PsalterCycle.notes(date.jdn,date.calendarStyle,en);
         if(!psalter.isEmpty()){
             a.ui.heading(body,en?"Psalter · ordinary order":"Псалтир · рядовий устав");
