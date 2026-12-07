@@ -86,6 +86,11 @@ final class LiturgicalDetails {
             a.ui.heading(body,en?"Meeting of the Lord · festal cycle":"Стрітення Господнє · святковий цикл");
             for(String note:meetingNotes)add(a,body,note);
         }
+        java.util.List<String> saintNotes=SaintCoincidences.notes(date.jdn,date.calendarStyle,en);
+        if(!saintNotes.isEmpty()){
+            a.ui.heading(body,en?"Saints · special service rules":"Пам’яті святих · особливі уставні приписи");
+            for(String note:saintNotes)add(a,body,note);
+        }
         a.ui.heading(body,en?"Fasting and marriage":"Піст і вінчання");
         add(a,body,en?fastEnglish(date.fasting()):date.fasting());
         add(a,body,brightAnn?(en?"Bright Week: no fasting.":"Світла седмиця: посту немає."):paschalAnn!=null?paschalAnn.food(en):holyAnn!=null?holyAnn.food(en):mark==null?TypikonRules.food(date.jdn,date.calendarStyle,en):
@@ -112,7 +117,7 @@ final class LiturgicalDetails {
                 int delta=date.jdn-date.calendarStyle.pascha(date.civil[0]);
                 JSONObject entry=date.calendarStyle==CalendarStyle.GREGORIAN?null:cycle.optJSONObject(String.valueOf(delta));
                 a.ui.heading(body,en?"Base readings":"Базові читання");
-                if(mark!=null)add(a,body,en?"The base cycle does not resolve the readings for this coincidence.":"Базовий цикл не визначає остаточних читань при цьому збігу.");
+                if(mark!=null||!saintNotes.isEmpty()||!meetingNotes.isEmpty()||!cycleNotes.isEmpty())add(a,body,en?"The base cycle does not resolve the readings for this coincidence.":"Базовий цикл не визначає остаточних читань при цьому збігу.");
                 if(entry!=null){lines(a,body,entry.optJSONArray("readings"));add(a,body,en?"Concordant readings in the 2018 and 2019 editions (Ukrainian). Not a complete daily lectionary.":"Збіги видань 2018 і 2019 років. Не повний лекціонарій дня; святкові збіги потребують звірки.");}
                 else add(a,body,en?"No verified base reading for this date.":"Для цієї дати немає звіреного базового читання.");
             }
