@@ -1,0 +1,333 @@
+{
+  "schema_version": 1,
+  "corpus": "octoechos",
+  "service": "sunday_matins",
+  "canon": "theotokos",
+  "status": "draft_translations_for_editorial_review",
+  "source_language": "cu",
+  "translation_languages": [
+    "uk",
+    "en"
+  ],
+  "source_edition": "Traditional Church Slavonic Sunday Octoechos at Azbyka; full irmoi from the Church Slavonic Heirmologion at Blagovist. Independent drafts from the Slavonic texts.",
+  "source_locator_note": "Web line numbers accessed 2026-12-07; incipit and ode identify each hymn.",
+  "scope_note": "Third Sunday Matins canon, tone 4. Seven own irmoi, one verified cross-resurrection irmos reference. No repetitions or Android integration.",
+  "editorial_notes": [
+    {
+      "id": "octoechos.theotokos.4.1.irmos",
+      "note": "Check Greek construction of τριστάται / tripartite soul; retain ascetic metaphor."
+    },
+    {
+      "id": "octoechos.theotokos.4.4.2",
+      "note": "Two natures of one Christ; compare Greek for Пресущественный and the materiality phrase."
+    },
+    {
+      "id": "octoechos.theotokos.4.5.2",
+      "note": "Hypostatic existence of the assumed humanity is not a separate human hypostasis; preserve rational soul, natural activity, will and freedom; final Greek check required."
+    },
+    {
+      "id": "octoechos.theotokos.4.5.3",
+      "note": "Compare Greek for plural мучителей and imagery of Isaiah 11:8."
+    },
+    {
+      "id": "octoechos.theotokos.4.7.3",
+      "note": "Source explicitly marks this a triadikon; feminine grammatical forms refer to the tri-hypostatic nature, not the Virgin. Check Greek syntax."
+    },
+    {
+      "id": "octoechos.theotokos.4.9.3",
+      "note": "Preserve reconciliation of the enemy with the Church, not a different recension of the petition."
+    }
+  ],
+  "tones": [
+    {
+      "tone": 4,
+      "acrostic_source": "Четвертая песнь Всеславней Отроковице",
+      "source_url": "https://azbyka.ru/bogosluzhenie/oktoih-voskresnyj-glas-4/",
+      "odes": [
+        {
+          "ode": 1,
+          "irmos": {
+            "id": "octoechos.theotokos.4.1.irmos",
+            "kind": "irmos",
+            "source_line": 393,
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-4",
+            "source_incipit": "Тристаты крепкия",
+            "uk": "Могутніх володарів тричастинної душі потопи, молю Тебе, Народжений від Діви, у глибині безпристрасності, щоб я оспівав Тобі переможну пісню, немов на тимпані, умертвивши плоть.",
+            "en": "O You born of the Virgin, drown, I pray, the mighty rulers of the tripartite soul in the depth of dispassion, that through the mortification of the body I may sing a song of victory to You as upon a timbrel.",
+            "octoechos_source_line": 188
+          },
+          "hymns": [
+            {
+              "id": "octoechos.theotokos.4.1.1",
+              "kind": "troparion",
+              "source_line": 189,
+              "source_incipit": "Сотрясошася людие",
+              "uk": "Здригнулися народи, збентежилися племена, і могутні царства похитнулися від страху перед Твоїм Народженням, Чиста: бо прийшов Цар мій, скинув мучителя і визволив світ від тління.",
+              "en": "Peoples trembled, nations were troubled, and mighty kingdoms tottered in fear at your childbearing, Pure One: for my King came, overthrew the tyrant and delivered the world from corruption."
+            },
+            {
+              "id": "octoechos.theotokos.4.1.2",
+              "kind": "troparion",
+              "source_line": 190,
+              "source_incipit": "Жилище Свое",
+              "uk": "Христос, що живе на висотах, зійшовши до людей, освятив Свою оселю і явив її непохитною: бо Ти єдина, народивши Творця, залишилася після народження скарбницею дівства.",
+              "en": "Christ, who dwells on high, came down to humanity, sanctified His dwelling and showed it to be unshaken: for you alone, having borne the Creator, remained a treasury of virginity after childbirth."
+            }
+          ]
+        },
+        {
+          "ode": 3,
+          "irmos": {
+            "id": "octoechos.theotokos.4.3.irmos",
+            "kind": "irmos",
+            "source_line": 448,
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-4",
+            "source_incipit": "С высоты снизшел еси",
+            "uk": "Ти, вищий за всяке начало, добровільно зійшов з висоти на землю і підніс із преісподнього аду смиренне людське єство: бо немає святого понад Тебе, Чоловіколюбче.",
+            "en": "You who are above every principality willingly descended from on high to earth and raised lowly human nature from the depths of Hades; for none is holy beyond You, Lover of mankind.",
+            "octoechos_source_line": 203
+          },
+          "hymns": [
+            {
+              "id": "octoechos.theotokos.4.3.1",
+              "kind": "troparion",
+              "source_line": 204,
+              "source_incipit": "Очищается человеков существо",
+              "uk": "Очищається людське єство, через Тебе з'єднане з нестерпним Божественним Вогнем, немов сокровенний хліб, випечений у Тобі, Пречиста Діво, Тим, Хто й Тебе зберіг неушкодженою.",
+              "en": "Human nature, united through you to the unbearable divine Fire, is purified, as hidden bread baked within you, All-pure Virgin, by Him who also preserved you unharmed."
+            },
+            {
+              "id": "octoechos.theotokos.4.3.2",
+              "kind": "troparion",
+              "source_line": 205,
+              "source_incipit": "Кая сия яже воистинну близ Бога",
+              "uk": "Хто ця, що воістину близька до Бога? Перевершивши всі ангельські чини, Вона єдина сяє красою дівства як Мати Вседержителя.",
+              "en": "Who is she who is truly near to God? Surpassing all the ranks of angels, she alone shines with the beauty of virginity as the Mother of the Almighty."
+            }
+          ]
+        },
+        {
+          "ode": 4,
+          "irmos": {
+            "id": "octoechos.theotokos.4.4.irmos",
+            "kind": "irmos",
+            "source_line": 478,
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-4",
+            "source_incipit": "Седяй в славе",
+            "uk": "Той, Хто сидить у славі на престолі Божества, пребожественний Ісус, прийшов на легкій хмарі нетлінною правицею і спас тих, хто взиває: слава, Христе, силі Твоїй.",
+            "en": "He who sits in glory on the throne of divinity, Jesus most divine, came upon a light cloud with His incorruptible hand and saved those who cry: glory to Your power, O Christ.",
+            "octoechos_source_line": 217
+          },
+          "hymns": [
+            {
+              "id": "octoechos.theotokos.4.4.1",
+              "kind": "troparion",
+              "source_line": 217,
+              "source_incipit": "Поживе с человеки",
+              "uk": "Невидимий, ставши видимим, жив серед людей; перебуваючи в образі незбагненного Божества і прийнявши від Тебе, Отроковице, чужий Йому образ, Він спасає тих, хто визнає Тебе, Чиста, Богоматір'ю.",
+              "en": "The Invisible One became visible and dwelt among humanity; remaining in the form of incomprehensible divinity and assuming from you, Maiden, a form not His own, He saves those who acknowledge you, Pure One, as Mother of God."
+            },
+            {
+              "id": "octoechos.theotokos.4.4.2",
+              "kind": "troparion",
+              "source_line": 218,
+              "source_incipit": "Прият в вещественне Дева",
+              "uk": "Діва тілесно прийняла Нематеріального, Який, ставши причасним матеріальності, народився від Неї Немовлям. Тому Єдиний пізнається у двох єствах — Бог, що носить плоть, і надприродна Людина.",
+              "en": "The Virgin received the Immaterial One in material form, and He, partaking of matter, became an infant born of her. Thus one and the same is known in two natures: God bearing flesh and man beyond nature."
+            },
+            {
+              "id": "octoechos.theotokos.4.4.3",
+              "kind": "troparion",
+              "source_line": 219,
+              "source_incipit": "По Рождестве Тя Деву",
+              "uk": "Той, Хто оселився в Тобі, Діві, і безсіменно народився, залишився Словом і Богом; Він зберіг Тебе Дівою після народження і під час народження як Владика і Творець усього творіння.",
+              "en": "He who dwelt in you, the Virgin, and was born without seed remained the Word and God; He preserved you a virgin after childbirth and in childbirth, as Lord and Creator of all creation."
+            }
+          ]
+        },
+        {
+          "ode": 5,
+          "irmos": {
+            "id": "octoechos.theotokos.4.5.irmos",
+            "kind": "irmos",
+            "source_line": 540,
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-4",
+            "source_incipit": "Ныне востану",
+            "uk": "Нині встану, пророчо сказав Бог, нині прославлюся, нині піднесуся, прийнявши від Діви того, хто впав, і підносячи його до духовного світла Мого Божества.",
+            "en": "Now I shall arise, God said prophetically; now I shall be glorified, now I shall be exalted, receiving the fallen one from the Virgin and raising him to the noetic light of My divinity.",
+            "octoechos_source_line": 232
+          },
+          "hymns": [
+            {
+              "id": "octoechos.theotokos.4.5.1",
+              "kind": "troparion",
+              "source_line": 232,
+              "source_incipit": "Дом Тя славы",
+              "uk": "Домом слави, святою горою Божою, Чиста, Невістою, чертогом, храмом освячення і раєм вічної насолоди для нас учинив Тебе Син Божий, що оселився в Тобі.",
+              "en": "The Son of God who dwelt in you made you, Pure One, a house of glory, the holy mountain of God, a bride, a bridal chamber, a temple of sanctification and a paradise of everlasting delight for us."
+            },
+            {
+              "id": "octoechos.theotokos.4.5.2",
+              "kind": "troparion",
+              "source_line": 233,
+              "source_incipit": "Плоть от крове Девственныя",
+              "uk": "Від дівственної крові Ти прийняв, Христе, безсіменно пречисту плоть, що має іпостасне існування, словесну й розумну, одушевлену, діяльну, наділену волею, вільну і самовладну.",
+              "en": "From virginal blood You assumed, O Christ, without seed, all-pure flesh having hypostatic existence, rational and intelligent, ensouled, active, endowed with will, free and self-determining."
+            },
+            {
+              "id": "octoechos.theotokos.4.5.3",
+              "kind": "troparion",
+              "source_line": 234,
+              "source_incipit": "Мучителей разум",
+              "uk": "Дівственне лоно осоромило задуми мучителів: бо Немовля простягло руку до згубної для душ нори аспида і, скинувши гордого відступника, підкорило його під ноги вірних.",
+              "en": "The virginal womb put the designs of tyrants to shame: for the Infant reached with His hand into the soul-destroying asp's den, cast down the arrogant apostate and subjected him beneath the feet of the faithful."
+            }
+          ]
+        },
+        {
+          "ode": 6,
+          "irmos": {
+            "source_line": 247,
+            "status": "existing_text_reference",
+            "ref": "octoechos.cross-resurrection.4.6.irmos"
+          },
+          "hymns": [
+            {
+              "id": "octoechos.theotokos.4.6.1",
+              "kind": "troparion",
+              "source_line": 247,
+              "source_incipit": "Древле убо прельсти мя змий",
+              "uk": "Колись змій спокусив мене й умертвив через мою праматір Єву; нині ж через Тебе, Чиста, Той, Хто створив мене, викликав мене з тління.",
+              "en": "Of old the serpent deceived me and put me to death through my foremother Eve; but now through you, Pure One, my Creator has called me out of corruption."
+            },
+            {
+              "id": "octoechos.theotokos.4.6.2",
+              "kind": "troparion",
+              "source_line": 248,
+              "source_incipit": "Бездна Тя бездну",
+              "uk": "Безодня милосердя невимовно явила Тебе, Отроковице, обраною безоднею чудес: бо від Тебе блискавкою Божества засяяла Перлина — Христос.",
+              "en": "The abyss of compassion ineffably revealed you, Maiden, as a chosen abyss of wonders: for from you Christ, the Pearl, shone forth with the lightning of divinity."
+            }
+          ]
+        },
+        {
+          "ode": 7,
+          "irmos": {
+            "id": "octoechos.theotokos.4.7.irmos",
+            "kind": "irmos",
+            "source_line": 644,
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-4",
+            "source_incipit": "Юноши три в Вавилоне",
+            "uk": "Троє юнаків у Вавилоні, визнавши наказ мучителя безумством, посеред полум'я взивали: благословенний Ти, Господи, Боже отців наших.",
+            "en": "The three youths in Babylon, treating the tyrant's command as folly, cried out amid the flame: blessed are You, Lord, God of our fathers.",
+            "octoechos_source_line": 268
+          },
+          "hymns": [
+            {
+              "id": "octoechos.theotokos.4.7.1",
+              "kind": "troparion",
+              "source_line": 268,
+              "source_incipit": "Привлачит мя к пению",
+              "uk": "Вогонь любові до Діви, що в серці моєму, спонукає мене до співу, щоб взивати до Матері й Діви: Благословенна, Господь сил з Тобою.",
+              "en": "The fire of love for the Virgin within my heart draws me to song, to cry to the Mother and Virgin: Blessed One, the Lord of hosts is with you."
+            },
+            {
+              "id": "octoechos.theotokos.4.7.2",
+              "kind": "troparion",
+              "source_line": 269,
+              "source_incipit": "Превышши твари",
+              "uk": "Ти явилася вищою за творіння, бо народила Творця і Господа. Тому взиваю до Тебе, Богородице: Благословенна, Господь сил з Тобою.",
+              "en": "You appeared higher than creation, having borne its Creator and Lord. Therefore I cry to you, Mother of God: Blessed One, the Lord of hosts is with you."
+            },
+            {
+              "id": "octoechos.theotokos.4.7.3",
+              "kind": "triadikon",
+              "source_line": 270,
+              "source_incipit": "Господьство Тя Едино",
+              "uk": "Вшановуючи Тебе, єдине нероздільне Господство, у трисвятих славослов'ях оспівую триіпостасне Єство, взиваючи до Тебе, що всім управляєш: благословенне Ти.",
+              "en": "Honouring You, the one undivided Lordship, with thrice-holy praises I sing the nature in three hypostases, crying to You who govern all things: blessed are You."
+            }
+          ]
+        },
+        {
+          "ode": 8,
+          "irmos": {
+            "id": "octoechos.theotokos.4.8.irmos",
+            "kind": "irmos",
+            "source_line": 690,
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-4",
+            "source_incipit": "Избавителю всех Всесильне",
+            "uk": "Визволителю всіх, Всесильний, зійшовши до благочестивих посеред полум'я, Ти освіжив їх росою і навчив співати: усі діла, благословляйте й оспівуйте Господа.",
+            "en": "Deliverer of all, Almighty One, descending to the devout amid the flame, You refreshed them with dew and taught them to sing: all works, bless and sing to the Lord.",
+            "octoechos_source_line": 283
+          },
+          "hymns": [
+            {
+              "id": "octoechos.theotokos.4.8.1",
+              "kind": "troparion",
+              "source_line": 283,
+              "source_incipit": "От ребра Адамова",
+              "uk": "Той, Хто створив Тебе з ребра Адамового, Господь усіх, воплотився від Твого дівства. Оспівуючи Його, взиваємо: усі діла, благословляйте, оспівуйте Господа і превозносьте Його повіки.",
+              "en": "He who created you from Adam's rib, the Lord of all, became incarnate from your virginity. Singing to Him, we cry: all works, bless and sing to the Lord and exalt Him forever."
+            },
+            {
+              "id": "octoechos.theotokos.4.8.2",
+              "kind": "troparion",
+              "source_line": 284,
+              "source_incipit": "В сени Авраам узре",
+              "uk": "У наметі Авраам побачив таїнство, що звершилося в Тобі, Богородице: бо прийняв безплотного Сина Твого, співаючи: усі діла, благословляйте, оспівуйте Господа і превозносьте Його повіки.",
+              "en": "In his tent Abraham beheld the mystery accomplished in you, Mother of God, for he received your Son while yet bodiless, singing: all works, bless and sing to the Lord and exalt Him forever."
+            },
+            {
+              "id": "octoechos.theotokos.4.8.3",
+              "kind": "troparion",
+              "source_line": 285,
+              "source_incipit": "Равночисленныя Троицы",
+              "uk": "Прообраз Твого дівства спас трьох, рівночисленних Тройці, бо дівственними тілами вони топтали полум'я, Отроковице, взиваючи: благословляйте, оспівуйте Господа і превозносьте Його повіки.",
+              "en": "The prefiguration of your virginity saved those three, equal in number to the Trinity, for with their virginal bodies they trampled the flame, Maiden, crying: bless and sing to the Lord and exalt Him forever."
+            }
+          ]
+        },
+        {
+          "ode": 9,
+          "irmos": {
+            "id": "octoechos.theotokos.4.9.irmos",
+            "kind": "irmos",
+            "source_line": 747,
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-4",
+            "source_incipit": "Сокровенное Божие неизреченное",
+            "uk": "Сокровенне, невимовне Боже таїнство явно звершується в Тобі, Діво Пречиста: бо Бог із милосердя воплотився від Тебе. Тому Тебе як Богородицю величаємо.",
+            "en": "The hidden and ineffable mystery of God is manifestly accomplished in you, All-pure Virgin, for God became incarnate from you out of compassion. Therefore we magnify you as Mother of God.",
+            "octoechos_source_line": 298
+          },
+          "hymns": [
+            {
+              "id": "octoechos.theotokos.4.9.1",
+              "kind": "troparion",
+              "source_line": 299,
+              "source_incipit": "Зрим яко крин Тя",
+              "uk": "Бачимо Тебе, Пречиста, немов лілею, прикрашену багряною ризою Божественного Духа, що сяє серед терня й сповнює пахощами тих, хто щиро величає Тебе.",
+              "en": "We behold you, All-pure One, as a lily adorned with the purple robe of the divine Spirit, shining amid thorns and filling those who sincerely magnify you with fragrance."
+            },
+            {
+              "id": "octoechos.theotokos.4.9.2",
+              "kind": "troparion",
+              "source_line": 300,
+              "source_incipit": "Тленное приим человеческое естество",
+              "uk": "Нетлінний, прийнявши тлінне людське єство з Твого лона, Всенепорочна, з милосердя явив його в Собі нетлінним. Тому Тебе як Богородицю величаємо.",
+              "en": "The Incorruptible One, having assumed corruptible human nature from your womb, All-immaculate One, showed it incorruptible in Himself through compassion. Therefore we magnify you as Mother of God."
+            },
+            {
+              "id": "octoechos.theotokos.4.9.3",
+              "kind": "troparion",
+              "source_line": 301,
+              "source_incipit": "Яже всеми владычествующи тварьми",
+              "uk": "Ти, що володарюєш над усім творінням, даруй людям Твоїм перемогу, примиряючи ворога з Церквою, щоб Тебе як Богородицю величали.",
+              "en": "You who hold dominion over all creation, grant victory to your people, making the enemy reconciled to the Church, that we may magnify you as Mother of God."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
