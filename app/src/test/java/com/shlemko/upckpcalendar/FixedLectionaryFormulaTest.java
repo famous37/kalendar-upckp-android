@@ -62,6 +62,12 @@ public final class FixedLectionaryFormulaTest {
                 int nat=s.jdn(y,12,25);
                 int weekday=Math.floorMod(nat,7);
                 weekdays.add(weekday);
+                int fathers=nat-1-Math.floorMod(nat-1-6,7);
+                for(int sunday:new int[]{fathers-7,fathers}){
+                    check(LectionaryCycle.replacesOrdinaryLiturgy(sunday,s));
+                    check(LectionaryCycle.festalWeekends(sunday,s).stream().anyMatch(e->
+                        e[3].equals(sunday==fathers?"Mt 1:1-25":"Lk 14:16-24")));
+                }
                 int saturday=nat-1-Math.floorMod(nat-1-5,7);
                 if(saturday==nat-1)saturday-=7;
                 for(int j=nat-8;j<nat;j++){
