@@ -167,7 +167,7 @@ final class LiturgicalDetails {
                         String[] passion=LectionaryCycle.passionGospels();
                         for(int i=0;i<passion.length;i++)add(a,body,(i+1)+". "+LectionaryCycle.localize(passion[i],en));
                     }
-                    if(additional!=null){
+                    if(additional!=null&&!LectionaryCycle.meetingOnlyLiturgy(j,style)){
                         a.ui.heading(body,en?"Additional service readings":"Додаткові богослужбові читання");
                         String[][] labels={{"Matins","Утреня"},{"Vespers","Вечірня"},{"First Hour","Перший час"},{"Third Hour","Третій час"},{"Sixth Hour","Шостий час"},{"Ninth Hour","Дев’ятий час"},{"Memorial","За упокій"}};
                         for(int i=0;i<additional.length();i++){
@@ -178,7 +178,7 @@ final class LiturgicalDetails {
                         if(officeKey==48||officeKey==-57||officeKey==-36||officeKey==-29||officeKey==-22)collision=true;
                     }
                     for(String[] weekend:LectionaryCycle.festalWeekends(j,style)){
-                        if(lordFeast||LectionaryCycle.noLiturgyRoyalHours(j,style))continue;
+                        if(lordFeast||LectionaryCycle.noLiturgyRoyalHours(j,style)||LectionaryCycle.meetingOnlyLiturgy(j,style))continue;
                         a.ui.heading(body,weekend[en?1:0]);
                         add(a,body,LectionaryCycle.localize(weekend[2],en));
                         add(a,body,LectionaryCycle.localize(weekend[3],en));
@@ -188,13 +188,19 @@ final class LiturgicalDetails {
                     fixedReadings.addAll(FixedLectionary.supplementary(j,style));
                     LectionaryCycle.FixedReadingAppointment appointment=LectionaryCycle.fixedReadingAppointment(j,style);
                     for(FixedLectionary.Entry feast:fixedReadings){
-                        if(LectionaryCycle.noLiturgyRoyalHours(j,style))continue;
                         if(lordFeast&&feast.key!=fixedKey)continue;
-                        if(appointment==LectionaryCycle.FixedReadingAppointment.OMIT_EUCHARISTIC)continue;
+                        if(LectionaryCycle.meetingOnlyLiturgy(j,style)&&feast.key!=202)continue;
+                        boolean eucharistic=appointment!=LectionaryCycle.FixedReadingAppointment.OMIT_EUCHARISTIC;
+                        boolean matinsAppointed=!feast.matins.isEmpty()&&!LectionaryCycle.omitSaintMatins(feast,j,style);
+                        if(!eucharistic&&!matinsAppointed)continue;
                         a.ui.heading(body,feast.title(en));
                         if(feast.key!=0&&FixedLectionary.conditional(feast,j,style))
                             add(a,body,en?"According to the local service appointment.":"За призначенням служби в парафії.");
-                        if(!feast.matins.isEmpty())add(a,body,(en?"Matins: ":"Утреня: ")+LectionaryCycle.localize(feast.matins,en));
+                        if(matinsAppointed){
+                            boolean conditionalMatins=!eucharistic||(Math.floorMod(j,7)==6&&feast.key!=325&&feast.key!=715&&!lordFeast);
+                            add(a,body,(conditionalMatins?(en?"Proper Matins Gospel, if appointed: ":"Євангеліє утрені святого або свята, якщо призначено: "):(en?"Matins: ":"Утреня: "))+LectionaryCycle.localize(feast.matins,en));
+                        }
+                        if(!eucharistic)continue;
                         if(appointment==LectionaryCycle.FixedReadingAppointment.CONDITIONAL)
                             add(a,body,en?"Readings for the saint, if appointed at the Presanctified Liturgy:":"Читання святому, якщо вони передбачені уставом літургії Передосвячених Дарів:");
                         if(lordFeast)add(a,body,LectionaryCycle.basilLiturgyOnFixedLordFeast(j,style)?(en?"Liturgy of St Basil the Great":"Літургія святителя Василія Великого"):(en?"Liturgy of St John Chrysostom":"Літургія святителя Іоана Золотоустого"));
