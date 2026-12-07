@@ -235,5 +235,154 @@
     "dates": [
       "01-25"
     ]
+  },
+  {
+    "id": "archangel_michael",
+    "title": "Архистратиг Михаїл",
+    "title_en": "Archangel Michael",
+    "file": "Michael icon Athens.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Michael_icon_Athens.JPG",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Michael_icon_Athens.JPG",
+    "sha1": "918e5fe7832781b1dbd774e498a3793d3ada9620",
+    "artist": "Константинополь · XIV ст. · Візантійський музей, Афіни",
+    "artist_en": "Constantinople · 14th century · Byzantine Museum, Athens",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "11-08"
+    ]
+  },
+  {
+    "id": "stephen",
+    "title": "Апостол першомученик Стефан",
+    "title_en": "St Stephen the Protomartyr",
+    "file": "Double-sided icon with Saint Stephen (front) and a decorative pattern (back). From the Museum of Kastoria. 14th c.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Double-sided_icon_with_Saint_Stephen_(front)_and_a_decorative_pattern_(back)._From_the_Museum_of_Kastoria._14th_c.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Double-sided_icon_with_Saint_Stephen_(front)_and_a_decorative_pattern_(back)._From_the_Museum_of_Kastoria._14th_c.jpg",
+    "sha1": "7e1a6de7cfdf7fc350b5aa8b2b4f720d8bb8910c",
+    "artist": "Близько 1300 р. · Музей Касторії",
+    "artist_en": "Circa 1300 · Museum of Kastoria",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "12-27"
+    ]
+  },
+  {
+    "id": "mark_evangelist",
+    "title": "Апостол і євангелист Марк",
+    "title_en": "St Mark the Evangelist",
+    "file": "Tzanes Emmanuel - St Mark the Evangelist - Google Art Project.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Tzanes_Emmanuel_-_St_Mark_the_Evangelist_-_Google_Art_Project.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Tzanes_Emmanuel_-_St_Mark_the_Evangelist_-_Google_Art_Project.jpg",
+    "sha1": "b5847870a58b2cb5578da267a732b83509bad8a1",
+    "artist": "Еммануїл Цанес · 1657 · Музей Бенакі",
+    "artist_en": "Emmanuel Tzanes · 1657 · Benaki Museum",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "04-25"
+    ]
+  },
+  {
+    "id": "luke_evangelist",
+    "title": "Апостол і євангелист Лука",
+    "title_en": "St Luke the Evangelist",
+    "file": "17th-century unknown painters - St Luke the Apostle and Evangelist - WGA23506.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:17th-century_unknown_painters_-_St_Luke_the_Apostle_and_Evangelist_-_WGA23506.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/17th-century_unknown_painters_-_St_Luke_the_Apostle_and_Evangelist_-_WGA23506.jpg",
+    "sha1": "32c6bc350d2e819cf33aae2dab8cdadab429f795",
+    "artist": "1650–1700 · Музей ікон, Реклінггаузен",
+    "artist_en": "1650–1700 · Icon Museum Recklinghausen",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "10-18"
+    ]
+  },
+  {
+    "id": "gregory_palamas",
+    "title": "Святитель Григорій Палама",
+    "title_en": "St Gregory Palamas",
+    "file": "Gregor Palamas by North Greece anonym (15th c., Pushkin museum).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Gregor_Palamas_by_North_Greece_anonym_(15th_c.%2C_Pushkin_museum).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Gregor_Palamas_by_North_Greece_anonym_(15th_c.%2C_Pushkin_museum).jpg",
+    "sha1": "fba8b4fc1838ee2c4c8d3d172cb133c3d8c2610c",
+    "artist": "Північна Греція · початок XV ст.",
+    "artist_en": "Northern Greece · early 15th century",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "11-14"
+    ],
+    "paschaOffsets": [
+      -35
+    ]
+  },
+  {
+    "id": "matthew_evangelist",
+    "title": "Апостол і євангелист Матфей",
+    "title_en": "St Matthew the Evangelist",
+    "file": "Matthew Evangelist.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Matthew_Evangelist.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Matthew_Evangelist.jpg",
+    "sha1": "2e9b041797bdb7898a1a439d4d085b894c843710",
+    "artist": "Початок XVIII ст. · Кижі",
+    "artist_en": "Early 18th century · Kizhi",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "11-16"
+    ]
+  },
+  {
+    "id": "paraskeva_iconium",
+    "title": "Мучениця Параскева-П’ятниця",
+    "title_en": "St Paraskeva of Iconium",
+    "file": "Paraskeva with saints (Pskov, 16th c, GTG).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Paraskeva_with_saints_(Pskov%2C_16th_c%2C_GTG).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Paraskeva_with_saints_(Pskov%2C_16th_c%2C_GTG).jpg",
+    "sha1": "2e40d7242890034a90cb6d58a45390edfe83f709",
+    "artist": "Псковська ікона · XV–XVI ст.",
+    "artist_en": "Pskov icon · 15th–16th century",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "10-28"
+    ]
+  },
+  {
+    "id": "crucifixion",
+    "title": "Розп’яття Господнє",
+    "title_en": "Crucifixion of Christ",
+    "file": "Icon with the Crucifixion MET DT120.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Icon_with_the_Crucifixion_MET_DT120.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Icon_with_the_Crucifixion_MET_DT120.jpg",
+    "sha1": "a40ba5065a3610174b2ec60fc7f9019c2502d610",
+    "artist": "Візантія · середина X ст. · Метрополітен-музей",
+    "artist_en": "Byzantine · mid-10th century · Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "dates": [],
+    "paschaOffsets": [
+      -2
+    ]
+  },
+  {
+    "id": "lazarus_raising",
+    "title": "Воскресіння Лазаря",
+    "title_en": "Raising of Lazarus",
+    "file": "The Lazarus Raising. Novgorod icon-painting school, 15th cent., Kirillo-Belozersky Monastery. Saint-Petersburg, Russia.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Lazarus_Raising._Novgorod_icon-painting_school%2C_15th_cent.%2C_Kirillo-Belozersky_Monastery._Saint-Petersburg%2C_Russia.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/The_Lazarus_Raising._Novgorod_icon-painting_school%2C_15th_cent.%2C_Kirillo-Belozersky_Monastery._Saint-Petersburg%2C_Russia.jpg",
+    "sha1": "bab0143710e9683a5ddb1f1ef4bbc75d9ba718ae",
+    "artist": "Новгородська школа · XV ст.",
+    "artist_en": "Novgorod school · 15th century",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [],
+    "paschaOffsets": [
+      -8
+    ]
   }
 ]

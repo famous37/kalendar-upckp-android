@@ -6,6 +6,9 @@ final class FeastIcon {
     static String forDate(ChurchDate date) {
         int delta = date.jdn - date.calendarStyle.pascha(date.civil[0]);
         switch (delta) {
+            case -35: return "gregory_palamas";
+            case -2: return "crucifixion";
+            case -8: return "lazarus_raising";
             case -7: return "palm";
             case 0: return "pascha";
             case 39: return "ascension";
@@ -28,6 +31,13 @@ final class FeastIcon {
             case 130: return "three_hierarchs";
             case 1130: return "andrew";
             case 125: return "gregory_theologian";
+            case 1108: return "archangel_michael";
+            case 1227: return "stephen";
+            case 425: return "mark_evangelist";
+            case 1018: return "luke_evangelist";
+            case 1114: return "gregory_palamas";
+            case 1116: return "matthew_evangelist";
+            case 1028: return "paraskeva_iconium";
             // No generic group portraits or references to unbundled works.
             // Days without their own verified icon use the existing small cross.
             case 106: return "baptism";

@@ -43,7 +43,7 @@ public class FeastIconCatalogueTest {
                     if(key!=null){
                         assertTrue("Missing catalogue entry "+key,ids.contains(key));
                         assertNotNull(Artwork.forDate(ctx,day));
-                        if(!used.add(key))assertEquals("Only the two authentic feasts of the same apostle may reuse an icon","john_theologian",key);
+                        if(!used.add(key))assertTrue("Repeated icon must depict the same saint on distinct authentic feasts",key.equals("john_theologian")||key.equals("gregory_palamas"));
                     }
                 }
                 assertEquals("chrysostom",FeastIcon.forDate(new ChurchDate(style.jdn(2027,11,13))));
@@ -55,6 +55,16 @@ public class FeastIconCatalogueTest {
                 assertEquals("three_hierarchs",FeastIcon.forDate(new ChurchDate(style.jdn(2027,1,30))));
                 assertEquals("andrew",FeastIcon.forDate(new ChurchDate(style.jdn(2027,11,30))));
                 assertEquals("gregory_theologian",FeastIcon.forDate(new ChurchDate(style.jdn(2027,1,25))));
+                assertEquals("archangel_michael",FeastIcon.forDate(new ChurchDate(style.jdn(2026,11,8))));
+                assertEquals("stephen",FeastIcon.forDate(new ChurchDate(style.jdn(2026,12,27))));
+                assertEquals("mark_evangelist",FeastIcon.forDate(new ChurchDate(style.jdn(2026,4,25))));
+                assertEquals("luke_evangelist",FeastIcon.forDate(new ChurchDate(style.jdn(2026,10,18))));
+                assertEquals("gregory_palamas",FeastIcon.forDate(new ChurchDate(style.jdn(2026,11,14))));
+                assertEquals("matthew_evangelist",FeastIcon.forDate(new ChurchDate(style.jdn(2026,11,16))));
+                assertEquals("paraskeva_iconium",FeastIcon.forDate(new ChurchDate(style.jdn(2026,10,28))));
+                assertEquals("gregory_palamas",FeastIcon.forDate(new ChurchDate(style.pascha(2027)-35))));
+                assertEquals("crucifixion",FeastIcon.forDate(new ChurchDate(style.pascha(2027)-2))));
+                assertEquals("lazarus_raising",FeastIcon.forDate(new ChurchDate(style.pascha(2027)-8))));
                 assertEquals("anthony_great",FeastIcon.forDate(new ChurchDate(style.jdn(2027,1,17))));
                 assertEquals("mercurius",FeastIcon.forDate(new ChurchDate(style.jdn(2027,11,24))));
                 assertEquals("paraskeva_rome",FeastIcon.forDate(new ChurchDate(style.jdn(2027,7,26))));
