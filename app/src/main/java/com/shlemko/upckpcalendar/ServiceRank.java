@@ -20,8 +20,8 @@ final class ServiceRank {
     private ServiceRank(){}
     static Rank fixedRank(int key){
         switch(key){
-            case 106: case 202: case 325: case 624: case 629: case 806:
-            case 815: case 829: case 908: case 914: case 1121: case 1225:
+            case 101: case 106: case 202: case 325: case 624: case 629: case 806:
+            case 815: case 829: case 908: case 914: case 1001: case 1121: case 1225:
                 return Rank.GREAT;
             case 224: case 309: case 525: case 425: case 508: case 430:
             case 619: case 809: case 926: case 1006: case 1009: case 1018:
@@ -38,9 +38,8 @@ final class ServiceRank {
         if(s==CalendarStyle.GREGORIAN)return out;
         int key=LectionaryCycle.fixedKey(j,s);
         Rank rank=fixedRank(key);
-        if(rank!=null)out.add((en?"Standard fixed-date rank: ":"Основний ранг нерухомої служби: ")+rank.label(en));
+        if(rank!=null)out.add(rank.label(en));
         if(key==720)out.add(en?"Prophet Elijah: six-stichera or polyeleos; vigil at a dedicated church or at the superior’s discretion.":"Пророк Ілля: шестерична або полієлейна служба; бдіння у престольному храмі або за рішенням настоятеля.");
-        if(!out.isEmpty())out.add(en?"The final service order depends on Sunday, Triodion, temple feast and Mark-chapter rules.":"Остаточний чин визначається збігами з неділею, Тріоддю, храмовим святом і Марковими главами.");
         return out;
     }
 }
