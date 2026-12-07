@@ -69,9 +69,21 @@ final class LiturgicalDetails {
             for(String reading:paschalAnn.readings(en))add(a,body,reading);
             add(a,body,en?"Composite Gospel subdivisions and the full Hours and Old Testament readings require further verification.":"Межі складених Євангелій, повні читання часів та паремій ще потребують звірки.");
         }
+        java.util.List<String> cycleNotes=AnnunciationCycle.notes(date.jdn,date.calendarStyle,en);
+        if(!cycleNotes.isEmpty()){
+            a.ui.heading(body,en?"Annunciation cycle":"Святковий цикл Благовіщення");
+            for(String note:cycleNotes)add(a,body,note);
+        }
+        boolean brightAnn=AnnunciationCycle.bright(date.jdn,date.calendarStyle);
+        if(brightAnn){
+            a.ui.heading(body,en?"Bright Week · order of services":"Світла седмиця · порядок богослужінь");
+            for(String rubric:AnnunciationCycle.brightRubrics(en))add(a,body,rubric);
+            a.ui.heading(body,en?"Matins and Liturgy readings":"Читання утрені та літургії");
+            for(String reading:AnnunciationCycle.brightReadings(AnnunciationCycle.feastDelta(date.jdn,date.calendarStyle),en))add(a,body,reading);
+        }
         a.ui.heading(body,en?"Fasting and marriage":"Піст і вінчання");
         add(a,body,en?fastEnglish(date.fasting()):date.fasting());
-        add(a,body,paschalAnn!=null?paschalAnn.food(en):holyAnn!=null?holyAnn.food(en):mark==null?TypikonRules.food(date.jdn,date.calendarStyle,en):
+        add(a,body,brightAnn?(en?"Bright Week: no fasting.":"Світла седмиця: посту немає."):paschalAnn!=null?paschalAnn.food(en):holyAnn!=null?holyAnn.food(en):mark==null?TypikonRules.food(date.jdn,date.calendarStyle,en):
             (en?"Food permissions for this coincidence require the special rubric.":"Ступінь посту при цьому збігу визначається особливим уставним приписом."));
         java.util.List<String> reasons=TypikonRules.wedding(date.jdn,date.calendarStyle,en);
         add(a,body,reasons.isEmpty()?(en?"No restriction found in the general rules; confirm parish feasts locally.":"За загальними правилами видання обмеження не виявлено; храмові свята уточнюються в парафії."):(en?"Marriage is not celebrated: ":"Вінчання не відправляється: ")+String.join("; ",reasons));
@@ -91,7 +103,7 @@ final class LiturgicalDetails {
                 a.ui.heading(body,en?"Daily rubrics and commemorations (Ukrainian source)":"Уставні замітки й пам’яті першоджерела");
                 lines(a,body,day.optJSONArray("rubrics"));lines(a,body,day.optJSONArray("commemorations"));
                 add(a,body,(en?"Source pages: ":"Сторінки першоджерела: ")+day.optJSONArray("source_pages"));
-            } else if(holyAnn==null&&paschalAnn==null) {
+            } else if(holyAnn==null&&paschalAnn==null&&!brightAnn) {
                 int delta=date.jdn-date.calendarStyle.pascha(date.civil[0]);
                 JSONObject entry=date.calendarStyle==CalendarStyle.GREGORIAN?null:cycle.optJSONObject(String.valueOf(delta));
                 a.ui.heading(body,en?"Base readings":"Базові читання");

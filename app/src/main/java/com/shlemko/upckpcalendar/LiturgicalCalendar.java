@@ -18,6 +18,10 @@ public final class LiturgicalCalendar {
         int jdn = CalendarMath.gregorianToJdn(year, month, day);
         int p = paschaForJdn(jdn,style);
         int delta = jdn - p;
+        int ann=style.jdn(year,3,25)-style.pascha(year);
+        boolean canonTransferred=style!=CalendarStyle.GREGORIAN&&(ann==-18||ann==-17);
+        if(canonTransferred&&delta==-19)return "Стояння преподобної Марії Єгипетської · перенесено";
+        if(canonTransferred&&delta==-17)return "";
         switch (delta) {
             case -77: return "Неділя про Закхея";
             case -70: return "Неділя про митаря і фарисея";
