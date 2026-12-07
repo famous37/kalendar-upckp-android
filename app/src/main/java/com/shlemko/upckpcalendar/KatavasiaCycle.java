@@ -29,6 +29,12 @@ final class KatavasiaCycle {
         CHEESEFARE(6,"Як по сухому пройшов Ізраїль","Israel passed as on dry land"),
         PALM_SUNDAY(4,"Явилися джерела безодні","The springs of the deep appeared"),
         HOLY_SATURDAY(6,"Морською хвилею","With a wave of the sea"),
+        LENT_CROSS(1,"Божественний Хрест Твій прообразував","Moses prefigured your divine Cross"),
+        HOLY_MONDAY(2,"Непрохідне бурхливе море","The impassable surging sea"),
+        HOLY_TUESDAY(2,"Не скорившись велінню мучителя","Not obeying the tyrant"),
+        HOLY_WEDNESDAY(2,"На камені віри","Upon the rock of faith"),
+        HOLY_THURSDAY(6,"Розсікається Червоне море","The Red Sea is parted"),
+        HOLY_FRIDAY(6,"До Тебе від ранку прямую","At dawn I seek you"),
         TRIODION(0,"Катавасія Тріоді","Katavasia from the Triodion"),
         NATIVITY_BOTH(1,"Ірмоси обох різдвяних канонів","Irmoses of both Nativity canons"),
         THEOPHANY_SECOND(2,"Проходить Ізраїль морську бурю","Israel passes through the stormy sea"),
@@ -221,7 +227,70 @@ final class KatavasiaCycle {
         {"Того, Хто колись у купині на Синайській горі прообразував Мойсеєві чудо Діви, оспівуйте, благословляйте й превозносьте повіки.","Him who of old in the bush on Mount Sinai prefigured to Moses the wonder of the Virgin, sing, bless and exalt forever."},
         {"Хто із земнородних чув таке? Або хто коли бачив, щоб Діва зачала в лоні й безболісно народила Немовля? Таке Твоє чудо і Тебе, Чиста Богородице, величаємо.","Who among the earthborn has heard such a thing? Or who has ever seen a Virgin conceive in her womb and bear an infant without pain? We magnify this wonder of yours, and you, pure Mother of God."}
     };
+    // Holy Week: Slavonic Triodion, Matins (not Compline); see
+    // https://azbyka.ru/bogosluzhenie/strastnaja-sedmica-velikij-ponedelnik/
+    // https://pravoslavnyi.narod.ru/Triodion/PassionWeek/g_tuesday_2.htm
+    // https://azbyka.ru/bogosluzhenie/strastnaya-sedmicza-velikaya-sreda/
+    // https://prav-molitva.ru/post/text/kanon_vel_chetverg.html
+    // https://azbyka.ru/bogosluzhenie/strastnaya-sedmicza-velikaya-pyatnicza/
+    // https://azbyka.ru/otechnik/Pravoslavnoe_Bogosluzhenie/sluzhby-tretej-sedmitsy-velikogo-posta/7
+    private static final String[][] HOLY_MONDAY_ODES={
+        {"1","Господеві, Який Своїм Божим велінням осушив непрохідне бурхливе море й наставив народ ізраїльський пройти ним пішки, співаємо, бо Він славно прославився.","We sing to the Lord who by his divine command dried up the impassable, surging sea and guided the people of Israel through it on foot, for he is gloriously glorified."},
+        {"8","Вогонь невтомний, живлений безмірною кількістю палива, злякався непорочного тіла благочестивих отроків, відповідного їхній душі, і відступив. Коли ж згасло невгасиме полум’я, лунала вічна пісня: усі діла, співайте Господеві й превозносьте Його повіки.","The untiring fire, fed by immeasurable fuel, feared the undefiled bodies of the pious youths, in harmony with their souls, and withdrew. As the ever-living flame withered, the everlasting song was sung: all works, sing to the Lord and exalt him forever."},
+        {"9","Возвеличив Ти, Христе, Богородицю, що народила Тебе; від Неї, Творче наш, Ти зодягнувся в тіло, подібне до нашого за стражданнями, що визволяє від прогрішень наших. Її ублажаючи, усі роди Тебе величаємо.","You magnified, Christ, the Mother of God who bore you, from whom you, our Creator, clothed yourself in a body subject to suffering like ours, releasing us from our transgressions. Calling her blessed, all generations magnify you."}
+    };
+    private static final String[][] HOLY_TUESDAY_ODES={
+        {"8","Не скорившись велінню мучителя, троє преподобних отроків, у піч укинуті, сповідували Бога, співаючи: благословіть, діла Господні, Господа.","Not obeying the tyrant's command, the three holy youths, cast into the furnace, confessed God in song: bless the Lord, works of the Lord."},
+        {"9","Тебе, що вмістила в лоні Невмістимого Бога й народила світові Радість, оспівуємо, Богородице Діво.","We sing to you, Virgin Mother of God, who contained the Uncontainable God in your womb and bore Joy to the world."}
+    };
+    private static final String[][] HOLY_WEDNESDAY_ODES={
+        {"3","Утвердивши мене на камені віри, Ти широко відкрив уста мої проти ворогів моїх, бо зрадів дух мій, співаючи: немає святого, як Бог наш, і немає праведного понад Тебе, Господи.","Having established me upon the rock of faith, you opened wide my mouth against my enemies, for my spirit rejoiced in singing: none is holy like our God, and none is righteous beyond you, Lord."},
+        {"8","Коли слово мучителя взяло гору, усемеро розпалено було колись піч, у якій отроки не опалилися, знехтувавши царським велінням, але взивали: усі діла Господні, співайте Господеві й превозносьте Його повіки.","When the tyrant's word prevailed, the furnace was once heated sevenfold; in it the youths were not burned, having trampled the king's command, but cried: all works of the Lord, sing to the Lord and exalt him forever."},
+        {"9","З чистими душами й неоскверненими устами прийдіть, возвеличимо Непорочну й Пречисту Матір Еммануїла, через Неї приносячи молитву до Народженого від Неї: пощади душі наші, Христе Боже, і спаси нас.","With pure souls and undefiled lips, come, let us magnify the immaculate and all-pure Mother of Emmanuel, through her offering prayer to him born of her: spare our souls, Christ God, and save us."}
+    };
+    private static final String[][] HOLY_THURSDAY_ODES={
+        {"1","Розсіченим жезлом розсікається Червоне море, й осушується глибина, що живить хвилі, ставши водночас проходом для беззбройних і гробом для озброєних. Лунала ж боголіпна пісня: славно прославився Христос, Бог наш.","By the cleft rod the Red Sea is parted and the wave-feeding deep is dried, becoming a passage for the unarmed and a grave for the armed. A song befitting God was sung: Christ our God is gloriously glorified."},
+        {"3","Будучи Господом усіх і Творцем, Бог, Безстрасний, применшивши Себе, з’єднав із Собою створене; Сам будучи Пасхою за тих, за кого мав померти, наперед приніс Себе в жертву, взиваючи: їжте Тіло Моє й утверджуйтеся вірою.","Being Lord of all and Creator, God, the impassible One, emptied himself and united creation to himself; himself the Passover for those for whom he was to die, he offered himself beforehand, crying: eat my Body and be established in faith."},
+        {"4","Передбачивши невимовне таїнство Твоє, Христе, пророк провістив: явив Ти міцну любов сили Твоєї, Отче Щедрий, бо Єдинородного Сина, Благий, послав у світ як очищення.","Foreseeing your ineffable mystery, Christ, the prophet proclaimed: you have shown the steadfast love of your power, compassionate Father, for you, Good One, sent your only-begotten Son into the world as an atonement."},
+        {"5","Апостоли, зв’язані союзом любові, віддавши себе Христові, що владарює над усіма, очищали прекрасні ноги, щоб благовістити всім мир.","The apostles, bound by the bond of love, having committed themselves to Christ who rules over all, cleansed their beautiful feet to proclaim peace to all."},
+        {"6","Найглибша безодня гріхів оточила мене, і, вже не терплячи хвилювання, як Іона до Владики, взиваю до Тебе: від тління піднеси мене.","The uttermost abyss of sins surrounded me, and no longer enduring the turmoil, like Jonah to the Master I cry to you: raise me from corruption."},
+        {"7","Отроки у Вавилоні не злякалися полум’я печі, але, кинуті посеред полум’я й зрошувані, співали: благословенний Ти, Господи, Боже отців наших.","The youths in Babylon feared not the flame of the furnace, but cast into the midst of the flame and refreshed with dew, sang: blessed are you, Lord, God of our fathers."},
+        {"8","Блаженні юнаки у Вавилоні, наражаючись на небезпеку заради законів отців, знехтували безумним велінням царя і, з’єднавшись із Тим, через Кого не були спалені вогнем, оспівували Владиці достойну пісню: діла, співайте Господеві й превозносьте Його повіки.","The blessed youths in Babylon, facing danger for the laws of their fathers, despised the king's foolish command; united with him through whom they were not consumed by fire, they sang a worthy hymn to the Sovereign: works, sing to the Lord and exalt him forever."},
+        {"9","Гостинністю Владики й безсмертною трапезою на горньому місці, вірні, прийдіть насолодімося з піднесеними умами, від Слова навчившись високого слова, Якого величаємо.","Come, faithful, with minds lifted up let us enjoy the Master's hospitality and immortal table in the upper room, learning the lofty word from the Word, whom we magnify."}
+    };
+    private static final String[][] HOLY_FRIDAY_ODES={
+        {"5","До Тебе від ранку прямую, Слове Боже, що заради милосердя незмінно применшив Себе й безстрасно прихилився до страждань; мир подай мені, падшому, Чоловіколюбче.","At dawn I seek you, Word of God, who for mercy's sake emptied yourself without change and impassibly inclined toward suffering; grant peace to me, fallen as I am, Lover of mankind."},
+        {"8","Стовп богопротивної злоби викрили божественні отроки; зборище ж беззаконних, що лютує проти Христа, замишляє марне, силкується вбити Того, Хто тримає життя у Своїй долоні, Якого все творіння благословляє, прославляючи повіки.","The divine youths exposed the pillar of wickedness opposed to God; the assembly of the lawless raging against Christ devises vain things, seeking to kill him who holds life in his hand, whom all creation blesses and glorifies forever."},
+        {"9","Чеснішу за херувимів і незрівнянно славнішу за серафимів, що без тління Бога Слово народила, істинну Богородицю, Тебе величаємо.","More honorable than the cherubim and incomparably more glorious than the seraphim, who without corruption bore God the Word, truly Mother of God, we magnify you."}
+    };
+    private static final String[][] LENT_CROSS_ODES={
+        {"1","Божественний Хрест Твій прообразував колись Мойсей, провівши Ізраїля через Червоне море, жезлом розсікши воду й оспівуючи Тобі пісню виходу, Христе Боже.","Moses once prefigured your most divine Cross, leading Israel through the Red Sea, cleaving the water with his rod and singing you the hymn of exodus, Christ God."},
+        {"3","Утверди, Владико Христе, Хрестом мене на камені віри, щоб не похитнули мого розуму напади злого ворога, бо Ти єдиний Святий.","Establish me by your Cross, Master Christ, upon the rock of faith, lest my mind be shaken by the assaults of the evil enemy, for you alone are holy."},
+        {"4","Велике світило, побачивши Тебе на Хресті, Сильний, затремтіло й сховало свої промені; усе ж творіння зі страхом оспівало Твоє довготерпіння, бо сповнилася земля хвали Твоєї.","The great luminary, seeing you upon the Cross, Mighty One, trembled and hid its rays; all creation sang with awe of your long-suffering, for the earth was filled with your praise."},
+        {"5","Від ранку оспівуємо Тебе, щедрий Спасе, здобувши мир Хрестом Твоїм, яким Ти оновив людський рід, вводячи нас до незахідного світла.","At dawn we sing to you, compassionate Savior, having found peace through your Cross, by which you renewed the human race, leading us into the light that never sets."},
+        {"6","Образ божественного Хреста Іона в череві кита наперед накреслив простягнутими руками і був спасенний від звіра силою Твоєю, Слове.","Jonah in the belly of the sea creature traced beforehand the image of the divine Cross with outstretched hands, and was seen saved from the creature by your power, O Word."},
+        {"7","Ти, що визволив отроків із полум’я, прийнявши плоть, прийшов на землю і, прибитий до Хреста, дарував нам спасіння, Христе, єдиний благословенний і препрославлений Боже отців.","You who delivered the youths from the flame came to earth taking flesh, and nailed to the Cross granted us salvation, Christ, the only blessed and glorified God of the fathers."},
+        {"8","Кинутий у рів левів, великий серед пророків Даниїл колись хрестоподібно простягнув руки і спасся неушкодженим від їхніх зубів, благословляючи Христа Бога повіки.","Cast into the lions' den, Daniel, great among the prophets, once stretched his hands in the form of a cross and escaped unharmed from their jaws, blessing Christ God forever."},
+        {"9","О Мати Діво й істинна Богородице, що безсіменно народила Христа Бога нашого, Який тілом зійшов на Хрест, Тебе всі вірні достойно з Ним нині величаємо.","O Virgin Mother and true Mother of God, who bore without seed Christ our God, lifted upon the Cross in the flesh, all we faithful now worthily magnify you with him."}
+    };
+    static String[][] specialOdes(Cycle c){
+        switch(c){
+            case HOLY_MONDAY:return HOLY_MONDAY_ODES;
+            case HOLY_TUESDAY:return HOLY_TUESDAY_ODES;
+            case HOLY_WEDNESDAY:return HOLY_WEDNESDAY_ODES;
+            case HOLY_THURSDAY:return HOLY_THURSDAY_ODES;
+            case HOLY_FRIDAY:return HOLY_FRIDAY_ODES;
+            case LENT_CROSS:return LENT_CROSS_ODES;
+            default:return null;
+        }
+    }
     static String text(Cycle c,int ode,boolean en){
+        if(c==null)return null;
+        String[][] special=specialOdes(c);
+        if(special!=null){
+            for(String[] row:special)if(Integer.parseInt(row[0])==ode)return row[en?2:1];
+            return null;
+        }
         if(c==Cycle.CHEESEFARE)return HymnCycle.resurrectionIrmos(6,ode,en);
         if(c==Cycle.NATIVITY_BOTH||c==Cycle.THEOPHANY_BOTH){
             Cycle first=c==Cycle.NATIVITY_BOTH?Cycle.NATIVITY:Cycle.THEOPHANY;
@@ -251,6 +320,11 @@ final class KatavasiaCycle {
         // Combined Annunciation services need Mark chapters rather than a generic cycle.
         if(k==325)return null;
         if(d==-7)return Cycle.PALM_SUNDAY;
+        if(d==-6)return Cycle.HOLY_MONDAY;
+        if(d==-5)return Cycle.HOLY_TUESDAY;
+        if(d==-4)return Cycle.HOLY_WEDNESDAY;
+        if(d==-3)return Cycle.HOLY_THURSDAY;
+        if(d==-2)return Cycle.HOLY_FRIDAY;
         if(d==-1)return Cycle.HOLY_SATURDAY;
         if(d>=-8)return Cycle.TRIODION;
         // The extreme proleptic calendar can overlap otherwise disjoint feasts.
@@ -266,7 +340,8 @@ final class KatavasiaCycle {
         // but on the Meeting itself the festal canon takes precedence.
         boolean meetingService=f<=-48&&j==p+MeetingCycle.serviceDelta(f);
         if(d==-56&&!meetingService)return Cycle.MEATFARE;
-        if(d==-42||d==-28)return Cycle.TRIODION;
+        if(d==-28)return Cycle.LENT_CROSS;
+        if(d==-42)return Cycle.TRIODION;
         if(k==101||k==106)return Cycle.THEOPHANY_BOTH;
         if(k>=101&&k<=114)return Cycle.THEOPHANY;
         if(k>=115&&k<=209&&f<=-48&&j<=end)return Cycle.MEETING;
@@ -288,14 +363,15 @@ final class KatavasiaCycle {
         // whose complete bilingual text is not yet included.
         String label=(en?"Matins · katavasia: ":"Утреня · катавасія: ")+c.label(en);
         if(c.tone!=0)label+=(en?" · tone ":" · глас ")+c.tone;
-        if(text(c,1,en)==null){out.add(label);return out;}
         out.add(label);
         StringBuilder b=new StringBuilder();
-        for(int ode:ODES){
+        for(int ode=1;ode<=9;ode++){
+            String hymn=text(c,ode,en);
+            if(hymn==null)continue;
             if(b.length()>0)b.append("\n\n");
-            b.append(en?"Ode ":"Пісня ").append(ode).append(". ").append(text(c,ode,en));
+            b.append(en?"Ode ":"Пісня ").append(ode).append(". ").append(hymn);
         }
-        out.add(b.toString());
+        if(b.length()>0)out.add(b.toString());
         return out;
     }
 }
