@@ -94,6 +94,19 @@ public final class UniversalCalendarAudit {
                 check(!LiturgicalCalendar.movableFeast(day[0],day[1],day[2],style).isEmpty(),"Movable feast lookup "+style,p+offset);
             }
         }
+        // Exercise every movable label (including the transferred Great Canon)
+        // in both ordinary and extreme civil years and all three styles.
+        for(int year:new int[]{1,4,100,400,1582,1900,2000,2018,2019,2026,2027,2028,2100,2800,9999})
+            for(CalendarStyle style:CalendarStyle.values()){
+                int p=style.pascha(year);
+                for(int offset=-77;offset<=63;offset++){
+                    int[] day=CalendarMath.fromJulianDayGregorian(p+offset);
+                    String uk=LiturgicalCalendar.movableFeast(day[0],day[1],day[2],style);
+                    if(uk.isEmpty())continue;
+                    String en=FeastNames.english(uk);
+                    check(!en.trim().isEmpty()&&!en.matches(".*\\p{IsCyrillic}.*"),"English movable title "+style,p+offset);
+                }
+            }
         check(CalendarMath.fixedDatesInCivilYear(CalendarStyle.JULIAN,2027,12,25)[0]==CalendarMath.gregorianToJdn(2027,1,7),"modern Nativity",0);
         check(CalendarMath.fixedDatesInCivilYear(CalendarStyle.GREGORIAN,2027,2,29).length==0,"common year leap date",0);
         check(CalendarMath.fixedDatesInCivilYear(CalendarStyle.REVISED_JULIAN,2800,2,29).length==0,"revised century",0);
