@@ -43,7 +43,7 @@ public class FeastIconCatalogueTest {
                     if(key!=null){
                         assertTrue("Missing catalogue entry "+key,ids.contains(key));
                         assertNotNull(Artwork.forDate(ctx,day));
-                        if(!used.add(key))assertTrue("Repeated icon must depict the same saint on distinct authentic feasts",key.equals("john_theologian")||key.equals("gregory_palamas")||key.equals("theodore_stratelates")||key.equals("john_climacus")||key.equals("gabriel"));
+                        if(!used.add(key))assertTrue("Repeated icon must depict the same saint on distinct authentic feasts",key.equals("john_theologian")||key.equals("gregory_palamas")||key.equals("theodore_stratelates")||key.equals("john_climacus")||key.equals("gabriel")||key.equals("mary_egypt"));
                     }
                 }
                 assertEquals("chrysostom",FeastIcon.forDate(new ChurchDate(style.jdn(2027,11,13))));
@@ -80,6 +80,7 @@ public class FeastIconCatalogueTest {
                     assertEquals("pascha",FeastIcon.forDate(new ChurchDate(style.jdn(2026,3,30))));
                 }
                 assertEquals("john_climacus",FeastIcon.forDate(new ChurchDate(style.pascha(2027)-21)));
+                assertEquals("mary_egypt",FeastIcon.forDate(new ChurchDate(style.pascha(2027)-14)));
                 assertEquals("anthony_great",FeastIcon.forDate(new ChurchDate(style.jdn(2027,1,17))));
                 assertEquals("mercurius",FeastIcon.forDate(new ChurchDate(style.jdn(2027,11,24))));
                 assertEquals("paraskeva_rome",FeastIcon.forDate(new ChurchDate(style.jdn(2027,7,26))));

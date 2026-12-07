@@ -25,6 +25,8 @@ final class Artwork {
             creditEn=row.has("artist_en")?row.getString("artist_en")+" · "+row.getString("license"):"";
             source = row.getString("source");
             width = row.getInt("width"); height = row.getInt("height");
+            if(!id.matches("[a-z0-9_]+")||title.trim().isEmpty()||!source.startsWith("https://")||width<=0||height<=0)
+                throw new IllegalArgumentException("Invalid icon metadata: "+id);
         }
     }
     static String title(Work work) {
@@ -77,13 +79,18 @@ final class Artwork {
         if (works.isEmpty()) {
             try {
                 JSONArray all = new JSONArray(assetText(ctx, "art/credits.json"));
+                LinkedHashMap<String,Work> loaded=new LinkedHashMap<>();
                 for (int i=0; i<all.length(); i++) {
                     Work w = new Work(all.getJSONObject(i));
-                    works.put(w.id,w);
+                    if(loaded.put(w.id,w)!=null)throw new IllegalArgumentException("Duplicate icon: "+w.id);
+                    try(InputStream in=ctx.getAssets().open("art/"+w.id+".webp")){
+                        if(in.read()==-1)throw new java.io.IOException("Empty icon: "+w.id);
+                    }
                 }
+                works.putAll(loaded);
             } catch (Exception e) { android.util.Log.e("CalendarArt","Catalogue",e); }
         }
-        return works.values();
+        return java.util.Collections.unmodifiableList(new java.util.ArrayList<>(works.values()));
     }
     static Work forDate(Context ctx, ChurchDate date) {
         String key = FeastIcon.forDate(date);

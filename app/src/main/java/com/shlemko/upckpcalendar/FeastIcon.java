@@ -8,6 +8,7 @@ final class FeastIcon {
         switch (delta) {
             case -42: return "triumph_orthodoxy";
             case -21: return "john_climacus";
+            case -14: return "mary_egypt";
             case -35: return "gregory_palamas";
             case -2: return "crucifixion";
             case -8: return "lazarus_raising";

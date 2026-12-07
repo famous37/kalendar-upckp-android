@@ -7,12 +7,18 @@ from hashlib import sha1
 from urllib.error import HTTPError, URLError
 from email.utils import parsedate_to_datetime
 from datetime import datetime, timezone
-import io, json, time
+import io, json, time, argparse
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--android-only", action="store_true", help="Do not modify web assets or service worker")
+args = parser.parse_args()
 from PIL import Image, ImageOps
 
 root = Path(__file__).resolve().parents[1]
 items = json.loads((root / "tools/historical-art.json").read_text(encoding="utf-8"))
-destinations = [root / "app/src/main/assets/art", root / "docs/data/art"]
+destinations = [root / "app/src/main/assets/art"]
+if not args.android_only:
+    destinations.append(root / "docs/data/art")
 destinations = [d for d in destinations if (d / "credits.json").is_file()]
 if not destinations:
     raise SystemExit("No artwork catalogues found")
@@ -85,7 +91,7 @@ for directory in destinations:
         existing.append(credit)
     credits_path.write_text(json.dumps(existing,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 sw = root / "docs/sw.js"
-if sw.exists():
+if not args.android_only and sw.exists() and root / "docs/data/art" in destinations:
     import re
     text = sw.read_text(encoding="utf-8")
     match = re.search(r"const PRECACHE = (\[.*?\]);",text,re.S)
