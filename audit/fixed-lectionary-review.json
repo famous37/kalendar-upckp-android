@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "description": "Universal month/day index. Archive candidates and source markers are retained for review only, not assigned as confirmed readings or ranks. No year-specific runtime dispatch. Current curated counts synchronized with FixedLectionary.java; presence of a curated date does not establish exact agreement for every archived candidate. All 92 archive candidate dates now have a fixed or movable service mapping; exact row agreement remains a distinct audit.",
+  "description": "Universal month/day index. Archive candidates and source markers are retained for review only, not assigned as confirmed readings or ranks. No year-specific runtime dispatch. Current curated counts synchronized with FixedLectionary.java; presence of a curated date does not establish exact agreement for every archived candidate. All 92 archive candidate dates now have a fixed or movable service mapping; exact row agreement remains a distinct audit. Normalized reference endpoints compared for all 93 archive candidate rows; this does not independently establish service priority or every optional appointment.",
   "counts": {
     "dates": 366,
-    "curatedServices": 114,
+    "curatedServices": 115,
     "curatedDates": 110,
     "archiveCandidateDates": 92,
     "archiveCandidateRows": 93,
@@ -15,7 +15,10 @@
     "archiveCandidateDatesWithCurated": 89,
     "archiveCandidateDatesWithoutCurated": 3,
     "archiveCandidateDatesMoved": 3,
-    "archiveCandidateDatesWithoutFixedOrMovable": 0
+    "archiveCandidateDatesWithoutFixedOrMovable": 0,
+    "archiveRowsExactNormalizedEndpoints": 93,
+    "archiveRowsUnparsed": 0,
+    "archiveRowsDifferentEndpoints": 0
   },
   "days": {
     "01-01": {
@@ -32,7 +35,15 @@
             10
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Heb 7:26-8:2",
+            "Lk 6:17-23"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Святитель Василій Великий"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -53,7 +64,15 @@
             10
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Gal 5:22-6:2",
+            "Lk 6:17-23"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Преподобний Серафим Саровський"
+          ]
         }
       ],
       "originalRankMarkers": [],
@@ -78,7 +97,15 @@
             11
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Rom 8:2-13",
+            "Lk 10:1-15"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Собор сімдесятьох апостолів"
+          ]
         }
       ],
       "originalRankMarkers": [],
@@ -111,7 +138,15 @@
             12
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Acts 19:1-8",
+            "Jn 1:29-34"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Собор Іоана Предтечі"
+          ]
         }
       ],
       "originalRankMarkers": [],
@@ -148,7 +183,15 @@
             13
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "2Cor 4:6-15",
+            "Mt 11:27-30"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Преподобний Феодосій Великий"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -169,7 +212,15 @@
             13
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Heb 7:26-8:2",
+            "Jn 10:9-16"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Святитель Сава Сербський"
+          ]
         }
       ],
       "originalRankMarkers": [],
@@ -210,7 +261,15 @@
             14
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Acts 12:1-11",
+            "Jn 21:15-25"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Поклоніння оковам апостола Петра"
+          ]
         }
       ],
       "originalRankMarkers": [],
@@ -229,7 +288,15 @@
             14
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Heb 13:17-21",
+            "Lk 6:17-23"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Преподобний Антоній Великий"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -305,7 +372,15 @@
             16
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "1Cor 12:7-11",
+            "Jn 10:9-16"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Святитель Григорій Богослов"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -332,7 +407,15 @@
             17
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Heb 7:26-8:2",
+            "Jn 10:9-16"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Перенесення мощей святителя Іоана Золотоустого"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -368,7 +451,15 @@
             18
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Heb 13:7-16",
+            "Mt 5:14-19"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Три святителі"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -424,7 +515,15 @@
             19
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Heb 7:25-8:2",
+            "Jn 10:9-16"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Святитель Феодосій Чернігівський"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -578,7 +677,15 @@
             23
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "2Cor 4:6-15",
+            "Mt 11:2-15"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Перше і друге знайдення глави Предтечі"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -645,7 +752,15 @@
           ],
           "status": "source_attested_not_independently_resolved",
           "reviewDisposition": "movable_commemoration_encoded",
-          "reviewNote": "First Saturday of Lent, Theodore the Recruit"
+          "reviewNote": "First Saturday of Lent, Theodore the Recruit",
+          "normalizedReferences": [
+            "2Tim 2:1-10",
+            "Jn 15:17-16:2"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Великомученик Феодор Тирон"
+          ]
         }
       ],
       "originalRankMarkers": [],
@@ -709,7 +824,15 @@
           ],
           "status": "source_attested_not_independently_resolved",
           "reviewDisposition": "movable_commemoration_encoded",
-          "reviewNote": "Second Sunday of Lent, Gregory Palamas"
+          "reviewNote": "Second Sunday of Lent, Gregory Palamas",
+          "normalizedReferences": [
+            "Heb 7:26-8:2",
+            "Jn 10:9-16"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Святитель Григорій Палама"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -866,7 +989,15 @@
           ],
           "status": "source_attested_not_independently_resolved",
           "reviewDisposition": "movable_commemoration_encoded",
-          "reviewNote": "Fifth Sunday of Lent, Mary of Egypt"
+          "reviewNote": "Fifth Sunday of Lent, Mary of Egypt",
+          "normalizedReferences": [
+            "Gal 3:23-29",
+            "Lk 7:36-50"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Преподобна Марія Єгипетська"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -1017,7 +1148,15 @@
             40
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Acts 12:1-11",
+            "Jn 15:17-16:2"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Великомученик Юрій"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -1047,7 +1186,15 @@
             40
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "1Pet 5:6-14",
+            "Mk 6:7-13"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Апостол і євангеліст Марко"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -1103,7 +1250,15 @@
             41
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Acts 12:1-11",
+            "Lk 5:1-11"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Апостол Яків Зеведеїв"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -1125,7 +1280,15 @@
             42
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Heb 13:7-16",
+            "Lk 6:17-23"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Священномученик Макарій, митрополит Київський"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -1147,7 +1310,15 @@
             42
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Rom 8:28-39",
+            "Jn 15:17-16:2"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Перенесення мощей благовірних князів Бориса і Гліба"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -1170,7 +1341,15 @@
             42
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Heb 13:7-16",
+            "Mt 11:27-30"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Преподобний Феодосій Києво-Печерський"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -1220,7 +1399,15 @@
             44
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "1Jn 1:1-7",
+            "Jn 19:25-27,21:24-25"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Апостол Іоан Богослов"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -1242,7 +1429,15 @@
             44
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Heb 13:17-21",
+            "Lk 6:17-23"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Перенесення мощей святителя Миколая"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -1347,7 +1542,15 @@
             47
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Phil 2:5-11",
+            "Lk 10:38-42,11:27-28"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Вишгородська (Володимирська) ікона Божої Матері"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -1387,7 +1590,15 @@
             48
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "2Cor 4:6-15",
+            "Mt 11:2-15"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Третє знайдення глави Предтечі"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -1515,7 +1726,15 @@
             52
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Acts 11:19-26,29-30",
+            "Lk 10:16-21"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Апостоли Варфоломій і Варнава"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -1583,7 +1802,15 @@
             54
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Jude 1:1-10",
+            "Jn 14:21-24"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Апостол Юда, брат Господній"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -1634,7 +1861,15 @@
             55
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Rom 13:12-14:4",
+            "Lk 1:5-25,57-68,76,80"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Різдво Іоана Предтечі"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -1662,7 +1897,15 @@
             56
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Phil 2:5-11",
+            "Lk 10:38-42,11:27-28"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Тихвинська ікона Божої Матері"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -1697,7 +1940,15 @@
             56
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "2Cor 11:21-12:9",
+            "Mt 16:13-19"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Апостоли Петро і Павло"
+          ]
         }
       ],
       "originalRankMarkers": [],
@@ -1716,7 +1967,15 @@
             57
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "1Cor 4:9-16",
+            "Mk 3:13-19"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Собор дванадцятьох апостолів"
+          ]
         }
       ],
       "originalRankMarkers": [],
@@ -1741,7 +2000,15 @@
             57
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Heb 9:1-7",
+            "Lk 10:38-42,11:27-28"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Покладення ризи Пресвятої Богородиці у Влахерні"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -1777,7 +2044,15 @@
             58
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Gal 5:22-6:2",
+            "Lk 6:17-23"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Преподобний Афанасій Афонський"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -1812,7 +2087,15 @@
             59
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "2Tim 2:1-10",
+            "Mt 10:37-11:1"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Великомученик Прокопій"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -1828,7 +2111,8 @@
     },
     "07-10": {
       "curated": [
-        "Преподобний Антоній Києво-Печерський"
+        "Преподобний Антоній Києво-Печерський",
+        "Покладення чесної ризи Господа Ісуса Христа"
       ],
       "archiveCandidates": [
         {
@@ -1839,7 +2123,19 @@
             59
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "alternative_service_appointment",
+          "normalizedReferences": [
+            "1Cor 1:18-24",
+            "Mk 15:16-32"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Покладення чесної ризи Господа Ісуса Христа"
+          ],
+          "sources": [
+            "https://patriarchia.ru/bu/2026-07-23",
+            "https://posledovania.ru/bogosluzhebnye-ukazaniya/2024-07-23"
+          ]
         },
         {
           "reading": "Прп.: Гал., 213 зач., V, 22 – VI, 2. Лк., 24 зач., VI, 17 – 23.",
@@ -1849,7 +2145,19 @@
             59
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "alternative_service_appointment",
+          "normalizedReferences": [
+            "Gal 5:22-6:2",
+            "Lk 6:17-23"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Преподобний Антоній Києво-Печерський"
+          ],
+          "sources": [
+            "https://patriarchia.ru/bu/2026-07-23",
+            "https://posledovania.ru/bogosluzhebnye-ukazaniya/2024-07-23"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -1904,7 +2212,15 @@
             60
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Gal 1:11-19",
+            "Jn 10:1-9"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Рівноапостольний князь Володимир"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -1947,7 +2263,15 @@
             61
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Gal 5:22-6:2",
+            "Lk 6:17-23"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Преподобний Серафим Саровський (знайдення мощей)"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -1969,7 +2293,15 @@
             62
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Jas 5:10-20",
+            "Lk 4:22-30"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Пророк Ілля"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -2009,7 +2341,15 @@
             62
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Phil 2:5-11",
+            "Lk 10:38-42,11:27-28"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Почаївська ікона Божої Матері"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -2030,7 +2370,15 @@
             62
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Rom 8:28-39",
+            "Jn 15:17-16:2"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Благовірні князі Борис і Гліб"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -2051,7 +2399,15 @@
             63
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Gal 4:22-31",
+            "Lk 8:16-21"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Успіння праведної Анни"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -2078,7 +2434,15 @@
             63
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "2Tim 2:1-10",
+            "Jn 15:17-16:2"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Великомученик Пантелеймон"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -2100,7 +2464,15 @@
             63
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Phil 2:5-11",
+            "Lk 10:38-42,11:27-28"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Смоленська ікона Божої Матері «Одигітрія»"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -2142,7 +2514,15 @@
             65
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Heb 11:33-12:2",
+            "Mt 10:32-36,11:1"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Сім мучеників Маккавеїв"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -2180,6 +2560,14 @@
             "https://posledovania.ru/bogosluzhebnye-ukazaniya/2014-08-16",
             "https://posledovania.ru/bogosluzhebnye-ukazaniya/2018-08-16",
             "https://posledovania.ru/bogosluzhebnye-ukazaniya/2024-08-16"
+          ],
+          "normalizedReferences": [
+            "Gal 5:22-6:2",
+            "Lk 6:17-23"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Преподобний Антоній Римлянин, Новгородський чудотворець"
           ]
         }
       ],
@@ -2231,7 +2619,15 @@
             66
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Acts 1:12-17,21-26",
+            "Lk 9:1-6"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Апостол Матфій"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -2278,7 +2674,15 @@
             67
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Gal 5:22-6:2",
+            "Lk 6:17-23"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Перенесення мощей преподобного Феодосія Києво-Печерського"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -2299,7 +2703,15 @@
             68
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Phil 2:5-11",
+            "Lk 10:38-42,11:27-28"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Успіння Пресвятої Богородиці"
+          ]
         }
       ],
       "originalRankMarkers": [],
@@ -2366,7 +2778,15 @@
             70
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Phil 2:5-11",
+            "Lk 10:38-42,11:27-28"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Віддання Успіння Пресвятої Богородиці"
+          ]
         }
       ],
       "originalRankMarkers": [],
@@ -2394,7 +2814,15 @@
             70
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Tit 1:1-4,2:15-3:3,12-13,15",
+            "Mt 5:14-19"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Перенесення мощей апостола Варфоломія та апостол Тит"
+          ]
         }
       ],
       "originalRankMarkers": [],
@@ -2413,7 +2841,15 @@
             70
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Phil 2:5-11",
+            "Lk 10:38-42,11:27-28"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Стрітення Вишгородської (Володимирської) ікони Божої Матері"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -2440,7 +2876,15 @@
             71
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Gal 5:22-6:2",
+            "Lk 6:17-23"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Знайдення мощей преподобного Іова Почаївського"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -2481,7 +2925,15 @@
             72
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Heb 9:1-7",
+            "Lk 10:38-42,11:27-28"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Покладення пояса Пресвятої Богородиці"
+          ]
         }
       ],
       "originalRankMarkers": [],
@@ -2501,7 +2953,15 @@
             72
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Col 3:12-16",
+            "Mt 11:27-30"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Преподобний Симеон Стовпник"
+          ]
         }
       ],
       "originalRankMarkers": [],
@@ -2521,7 +2981,15 @@
             73
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Gal 5:22-6:2",
+            "Lk 6:17-23"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Преподобні Антоній і Феодосій Києво-Печерські"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -2548,7 +3016,15 @@
             73
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Heb 13:17-21",
+            "Jn 10:9-16"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Знайдення мощей святителя Іоасафа Білгородського"
+          ]
         }
       ],
       "originalRankMarkers": [],
@@ -2567,7 +3043,15 @@
             73
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Heb 6:13-20",
+            "Mt 23:29-39"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Пророк Захарія і праведна Єлисавета"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -2602,7 +3086,15 @@
             74
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Phil 2:5-11",
+            "Lk 10:38-42,11:27-28"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Різдво Пресвятої Богородиці"
+          ]
         }
       ],
       "originalRankMarkers": [],
@@ -2643,7 +3135,15 @@
             75
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Phil 2:5-11",
+            "Lk 10:38-42,11:27-28"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Віддання Різдва Пресвятої Богородиці"
+          ]
         }
       ],
       "originalRankMarkers": [],
@@ -2733,7 +3233,15 @@
             78
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Heb 7:26-8:2",
+            "Jn 10:9-16"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Знайдення мощей святителя Димитрія Ростовського"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -2760,7 +3268,15 @@
             78
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Gal 4:22-31",
+            "Lk 1:5-25"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Зачаття Іоана Предтечі"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -2781,7 +3297,15 @@
             79
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Gal 5:22-6:2",
+            "Lk 6:17-23"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Преподобний Феодосій Манявський"
+          ]
         }
       ],
       "originalRankMarkers": [],
@@ -2800,7 +3324,15 @@
             79
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Gal 5:22-6:2",
+            "Lk 6:17-23"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Преподобний Сергій Радонезький"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -2822,7 +3354,15 @@
             79
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "1Jn 4:12-19",
+            "Jn 19:25-27,21:24-25"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Переставлення апостола Іоана Богослова"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -2849,7 +3389,15 @@
             80
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "2Cor 4:6-15",
+            "Lk 6:17-23"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Собор преподобних отців Києво-Печерських у Ближніх печерах"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -2904,7 +3452,15 @@
             81
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Acts 17:16-34",
+            "Mt 13:44-54"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Священномученик Діонісій Ареопагіт"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -2936,7 +3492,15 @@
             82
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Heb 13:17-21",
+            "Mt 5:14-19"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Собор святителів Київських та Московських"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -2958,7 +3522,15 @@
             82
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "1Cor 4:9-16",
+            "Jn 20:19-31"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Апостол Фома"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -2993,7 +3565,15 @@
             83
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "1Cor 4:9-16",
+            "Mt 13:54-58"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Апостол Яків Алфеїв"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -3077,7 +3657,15 @@
             85
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Col 4:5-9,14,18",
+            "Lk 10:16-21"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Апостол і євангеліст Лука"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -3118,7 +3706,15 @@
             86
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Phil 2:5-11",
+            "Lk 10:38-42,11:27-28"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Казанська ікона Божої Матері"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -3139,7 +3735,15 @@
             86
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Gal 1:11-19",
+            "Mt 13:54-58"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Апостол Яків, брат Господній"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -3176,7 +3780,15 @@
             87
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "2Tim 2:1-10",
+            "Jn 15:17-16:2"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Великомученик Димитрій Солунський"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -3260,7 +3872,15 @@
             89
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Heb 7:26-8:2",
+            "Jn 10:9-16"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Святитель Павло (Конюшкевич), митрополит Тобольський"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -3342,7 +3962,15 @@
             91
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Heb 7:26-8:2",
+            "Jn 10:9-16"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Святитель Іоан Золотоустий"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -3364,7 +3992,15 @@
             91
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "1Cor 4:9-16",
+            "Jn 1:43-51"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Апостол Филип"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -3387,7 +4023,15 @@
             92
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Heb 13:7-16",
+            "Lk 6:17-23"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Преподобний Паїсій Величковський"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -3409,7 +4053,15 @@
             92
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "1Cor 4:9-16",
+            "Mt 9:9-13"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Апостол і євангеліст Матфей"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -3460,7 +4112,15 @@
             93
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Heb 9:1-7",
+            "Lk 10:38-42,11:27-28"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Введення в храм Пресвятої Богородиці"
+          ]
         }
       ],
       "originalRankMarkers": [],
@@ -3487,7 +4147,15 @@
             94
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Gal 5:22-6:2",
+            "Mt 11:27-30"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Благовірний князь Олександр Невський"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -3520,7 +4188,15 @@
             94
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Heb 9:1-7",
+            "Lk 10:38-42,11:27-28"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Віддання Введення в храм Пресвятої Богородиці"
+          ]
         }
       ],
       "originalRankMarkers": [],
@@ -3569,7 +4245,15 @@
             95
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "1Cor 4:9-16",
+            "Jn 1:35-51"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Апостол Андрій Первозваний"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -3591,7 +4275,15 @@
             95
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Col 3:12-16",
+            "Lk 6:31-36"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Праведний Філарет Милостивий"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -3637,7 +4329,15 @@
             96
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Gal 5:22-6:2",
+            "Mt 11:27-30"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Преподобний Сава Освячений"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -3691,7 +4391,15 @@
             97
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Heb 7:26-8:2",
+            "Jn 10:9-16"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Святитель Іоасаф Білгородський"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -3718,7 +4426,15 @@
             98
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Heb 13:17-21",
+            "Lk 6:17-23"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Святитель Спиридон Тримифунтський"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -3739,7 +4455,15 @@
             98
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Eph 6:10-17",
+            "Lk 21:12-19"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Мученики Євстратій, Авксентій, Євгеній, Мардарій та Орест"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -3810,7 +4534,15 @@
             100
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Heb 7:26-8:2",
+            "Lk 6:17-23"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Святитель Петро, митрополит Київський і всієї Руси"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -3859,7 +4591,15 @@
             9
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Heb 2:11-18",
+            "Mt 2:13-23"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Собор Пресвятої Богородиці"
+          ]
         }
       ],
       "originalRankMarkers": [],
@@ -3889,7 +4629,15 @@
             9
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "Rom 8:3-9",
+            "Lk 10:19-21"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Мученики Нікомидійські"
+          ]
         }
       ],
       "originalRankMarkers": [
@@ -3910,7 +4658,15 @@
             9
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "date_has_curated_service_compare_exact_pair"
+          "reviewDisposition": "date_has_curated_service_compare_exact_pair",
+          "normalizedReferences": [
+            "2Cor 5:15-21",
+            "Mt 2:13-23"
+          ],
+          "referenceComparison": "exact_endpoints_after_normalization",
+          "matchedServices": [
+            "Вифлеємські немовлята-мученики"
+          ]
         }
       ],
       "originalRankMarkers": [
