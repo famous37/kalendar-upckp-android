@@ -45,14 +45,15 @@ final class IconViewer {
     }
     private static void showDetails(MainActivity a,Artwork.Work work){
         boolean en=ChurchDate.language.getLanguage().equals("en");
-        new android.app.AlertDialog.Builder(a)
-            .setTitle(Artwork.title(work))
-            .setMessage(Artwork.credit(work))
-            .setNeutralButton(en?"Source":"Джерело",(d,w)->{
-                try{a.startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW,android.net.Uri.parse(work.source)));}
-                catch(android.content.ActivityNotFoundException ex){Toast.makeText(a,en?"No browser available":"Немає доступного браузера",Toast.LENGTH_SHORT).show();}
-            })
-            .setPositiveButton(R.string.close,null).show();
+        LinearLayout body=a.ui.page();
+        TextView credit=a.ui.reading(Artwork.credit(work),a.fontSize(),a.ui.ink);
+        credit.setTextIsSelectable(true);body.addView(credit);
+        CalendarDialog details=new CalendarDialog(a,Artwork.title(work),a.ui.scroll(body));
+        details.action(en?"Source":"Джерело",()->{
+            try{a.startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW,android.net.Uri.parse(work.source)));}
+            catch(android.content.ActivityNotFoundException ex){Toast.makeText(a,en?"No browser available":"Немає доступного браузера",Toast.LENGTH_SHORT).show();}
+        });
+        details.show();
     }
     private static final class ZoomArt extends ImageView {
         private final Matrix transform = new Matrix();

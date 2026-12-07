@@ -15,9 +15,9 @@ final class UpdateSettings {
             return;
         }
         CalendarUi ui=a.ui;
-        LinearLayout body=ui.column();ui.pad(body,18,8,18,12);
+        LinearLayout body=ui.page();
         Switch automatic=new Switch(a);automatic.setText(R.string.auto_updates);
-        automatic.setTypeface(ui.controlFont());automatic.setChecked(UpdateWorker.enabled(a));automatic.setMinHeight(ui.dp(48));
+        ui.styleSwitch(automatic);automatic.setChecked(UpdateWorker.enabled(a));automatic.setMinHeight(ui.dp(48));
         automatic.setOnCheckedChangeListener((v,checked)->{
             CalendarPreferences.prefs(a).edit().putBoolean("auto_updates",checked).apply();UpdateWorker.schedule(a);
         });body.addView(automatic);
@@ -50,6 +50,6 @@ final class UpdateSettings {
         ui.above(body,ui.text(a.getString(R.string.update_policy),12,ui.muted),8);
         refresh.run();
         ScrollView scroll=ui.scroll(body);scroll.setFillViewport(false);
-        new AlertDialog.Builder(a).setTitle(R.string.updates).setView(scroll).setPositiveButton(R.string.close,null).show();
+        CalendarDialog.read(a,a.getString(R.string.updates),scroll);
     }
 }

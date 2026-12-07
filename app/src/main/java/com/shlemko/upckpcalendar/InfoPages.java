@@ -21,25 +21,22 @@ final class InfoPages {
         for(int i=0;i<SP.length;i++)if(a.fontSize()==SP[i])index=i;
         final int size=index;
         group(page,R.string.appearance);
-        page.addView(ui.link(R.drawable.ic_sun,a.getString(R.string.theme),themes[mode],()->new AlertDialog.Builder(a)
-            .setTitle(R.string.theme).setSingleChoiceItems(themes,mode,(dialog,which)->{
-                a.prefs.edit().putInt("theme",which).apply();dialog.dismiss();CalendarWidget.refreshAll(a);a.recreate();
-            }).setNegativeButton(R.string.cancel,null).show()));
+        page.addView(ui.link(R.drawable.ic_sun,a.getString(R.string.theme),themes[mode],()->CalendarDialog.choose(a,a.getString(R.string.theme),themes,mode,which->{
+                a.prefs.edit().putInt("theme",which).apply();CalendarWidget.refreshAll(a);a.recreate();
+            })));
         group(page,R.string.dates);
         String[] styles=a.getResources().getStringArray(R.array.calendar_styles);
         int style=CalendarPreferences.style(a).ordinal();
-        page.addView(ui.link(R.drawable.ic_month,a.getString(R.string.calendar_style),styles[style],()->new AlertDialog.Builder(a)
-            .setTitle(R.string.calendar_style).setSingleChoiceItems(styles,style,(dialog,which)->{
-                a.prefs.edit().putInt("calendar_style",which).apply();dialog.dismiss();CalendarWidget.refreshAll(a);a.recreate();
-            }).setNegativeButton(R.string.cancel,null).show()));
+        page.addView(ui.link(R.drawable.ic_month,a.getString(R.string.calendar_style),styles[style],()->CalendarDialog.choose(a,a.getString(R.string.calendar_style),styles,style,which->{
+                a.prefs.edit().putInt("calendar_style",which).apply();CalendarWidget.refreshAll(a);a.recreate();
+            })));
         toggle(page,R.string.church_first,0,"church_first",true);
         page.addView(ui.link(R.drawable.ic_calculator,a.getString(R.string.feast_calculator),"",()->FeastCalculator.show(a,a.date.civil[0])));
         page.addView(ui.link(R.drawable.ic_calculator,CalendarComparison.title(a),"",()->CalendarComparison.show(a,a.date.civil[0])));
         group(page,R.string.readability);
-        page.addView(ui.link(R.drawable.ic_text_size,a.getString(R.string.font_size),sizes[size],()->new AlertDialog.Builder(a)
-            .setTitle(R.string.font_size).setSingleChoiceItems(sizes,size,(dialog,which)->{
-                a.prefs.edit().putInt("fontSize",SP[which]).apply();dialog.dismiss();a.refreshSettings();
-            }).setNegativeButton(R.string.cancel,null).show()));
+        page.addView(ui.link(R.drawable.ic_text_size,a.getString(R.string.font_size),sizes[size],()->CalendarDialog.choose(a,a.getString(R.string.font_size),sizes,size,which->{
+                a.prefs.edit().putInt("fontSize",SP[which]).apply();a.refreshSettings();
+            })));
         group(page,R.string.colors);toggle(page,R.string.seasonal,0,"seasonal",false);
         group(page,R.string.artwork);toggle(page,R.string.feast_icons,0,"show_icons",true);
         toggle(page,R.string.ornaments,0,"decor",true);
@@ -56,10 +53,9 @@ final class InfoPages {
         group(page,R.string.language);
         String[] languages={"Українська","English"};
         int lang=CalendarPreferences.language(a).getLanguage().equals("en")?1:0;
-        page.addView(ui.link(R.drawable.ic_settings,a.getString(R.string.language),languages[lang],()->new AlertDialog.Builder(a)
-            .setTitle(R.string.language).setSingleChoiceItems(languages,lang,(dialog,which)->{
-                a.prefs.edit().putString("language",which==0?"uk":"en").apply();dialog.dismiss();CalendarWidget.refreshAll(a);a.recreate();
-            }).setNegativeButton(R.string.cancel,null).show()));
+        page.addView(ui.link(R.drawable.ic_settings,a.getString(R.string.language),languages[lang],()->CalendarDialog.choose(a,a.getString(R.string.language),languages,lang,which->{
+                a.prefs.edit().putString("language",which==0?"uk":"en").apply();CalendarWidget.refreshAll(a);a.recreate();
+            })));
 
         group(page,R.string.updates);
         page.addView(ui.link(R.drawable.ic_update,a.getString(R.string.updates),BuildConfig.VERSION_NAME,()->UpdateSettings.show(a)));
@@ -69,7 +65,7 @@ final class InfoPages {
     }
     private void group(LinearLayout page,int title) {
         if(page.getChildCount()>0) ui.rule(page);
-        TextView label=ui.serif(a.getString(title),20,ui.accent);
+        TextView label=ui.serif(a.getString(title),CalendarUi.SECTION_SP,ui.accent);
         if(android.os.Build.VERSION.SDK_INT>=28)label.setAccessibilityHeading(true);
         ui.above(page,label,page.getChildCount()==0?1:11);
     }
@@ -85,7 +81,7 @@ final class InfoPages {
         words.addView(ui.text(a.getString(title),16,ui.ink));
         if(hint!=0)ui.above(words,ui.text(a.getString(hint),14,ui.muted),2);
         row.addView(words,ui.flex());
-        Switch control=new Switch(a);control.setChecked(checked);
+        Switch control=new Switch(a);ui.styleSwitch(control);control.setChecked(checked);
         control.setMinHeight(ui.dp(48));control.setMinWidth(ui.dp(48));
         control.setContentDescription(a.getString(title));control.setOnClickListener(v->change.run());
         row.addView(control);row.setOnClickListener(v->change.run());page.addView(row);
@@ -111,15 +107,14 @@ final class InfoPages {
         for(Artwork.Work work:Artwork.catalogue(a))
             body.addView(ui.link(0,Artwork.title(work),Artwork.credit(work),()->open(work.source)));
         ui.rule(body);
-        body.addView(ui.link(0,a.getString(R.string.font_credit),"SIL Open Font License 1.1",()->new AlertDialog.Builder(a)
-            .setTitle(R.string.font_credit).setMessage(Artwork.assetText(a,"fonts/LICENSE.txt")).setPositiveButton(R.string.close,null).show()));
+        body.addView(ui.link(0,a.getString(R.string.font_credit),"SIL Open Font License 1.1",()->CalendarDialog.message(a,a.getString(R.string.font_credit),Artwork.assetText(a,"fonts/LICENSE.txt"))));
         body.addView(ui.link(0,a.getString(R.string.liturgical_source),"parafia.org.ua",()->open("https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/sluzhebnyk/navchalni-vidomosti/")));
-        new AlertDialog.Builder(a).setTitle(R.string.licenses).setView(ui.scroll(body)).setPositiveButton(R.string.close,null).show();
+        CalendarDialog.read(a,a.getString(R.string.licenses),ui.scroll(body));
     }
     private void open(String url) {
         Intent i=new Intent(Intent.ACTION_VIEW,Uri.parse(url));
         try{a.startActivity(i);}catch(android.content.ActivityNotFoundException noBrowser){
-            new AlertDialog.Builder(a).setMessage(url).setPositiveButton(R.string.close,null).show();
+            CalendarDialog.message(a,a.getString(R.string.about),url);
         }
     }
     static void pascha(MainActivity a,int year) { FeastCalculator.show(a,year); }

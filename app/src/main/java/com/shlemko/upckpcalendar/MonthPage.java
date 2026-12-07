@@ -81,8 +81,7 @@ final class MonthPage {
         open.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);ui.pad(open,0,2,0,2);
         open.setBackground(ui.pressed(0,6,0));preview.addView(open);
         ui.above(page,preview,10);
-        page.addView(ui.link(R.drawable.ic_info,a.getString(R.string.legend),"",()->new AlertDialog.Builder(a)
-            .setTitle(R.string.legend).setMessage(R.string.legend_text).setPositiveButton(R.string.close,null).show()));
+        page.addView(ui.link(R.drawable.ic_info,a.getString(R.string.legend),"",()->CalendarDialog.message(a,a.getString(R.string.legend),a.getString(R.string.legend_text))));
         page.addView(ui.link(R.drawable.ic_calculator,a.getString(R.string.feast_calculator),"",()->InfoPages.pascha(a,year)));
         if(!feasts.isEmpty())ui.heading(page,a.getString(R.string.month_feasts));
         for(ChurchDate day:feasts) {

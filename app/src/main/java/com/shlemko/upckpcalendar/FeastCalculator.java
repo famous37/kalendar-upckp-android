@@ -48,15 +48,13 @@ final class FeastCalculator {
     }
     static void show(MainActivity a,int initialYear) {
         CalendarUi ui=a.ui;
-        LinearLayout body=ui.column(); ui.pad(body,16,4,16,8);
+        LinearLayout body=ui.page();
         LinearLayout controls=ui.row(); controls.setGravity(Gravity.CENTER_VERTICAL);
-        EditText year=new EditText(a);year.setSingleLine(true);year.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        EditText year=ui.field();year.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
         year.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(4)});
         year.setText(String.valueOf(Math.max(1,Math.min(9999,initialYear))));year.setSelectAllOnFocus(true);
         year.setContentDescription(a.getString(R.string.select_year)); controls.addView(year,ui.box(100,56));
-        Spinner styles=new Spinner(a);
-        ArrayAdapter<String> adapter=new ArrayAdapter<>(a,android.R.layout.simple_spinner_item,a.getResources().getStringArray(R.array.calendar_styles));
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);styles.setAdapter(adapter);styles.setSelection(CalendarPreferences.style(a).ordinal());styles.setContentDescription(a.getString(R.string.calendar_style));
+        Spinner styles=ui.selector(a.getResources().getStringArray(R.array.calendar_styles),CalendarPreferences.style(a).ordinal(),a.getString(R.string.calendar_style));
         controls.addView(styles,ui.flex());body.addView(controls);
         LinearLayout results=ui.column();
         ScrollView scroll=ui.scroll(results);
@@ -83,8 +81,6 @@ final class FeastCalculator {
             public void onNothingSelected(AdapterView<?> parent){}
         });
         update.run();
-        AlertDialog dialog=new AlertDialog.Builder(a).setTitle(R.string.feast_calculator).setView(body).setPositiveButton(R.string.close,null).create();
-        dialog.show();
-        if(dialog.getWindow()!=null)dialog.getWindow().setLayout(MATCH,Math.min(a.getResources().getDisplayMetrics().heightPixels-ui.dp(48),ui.dp(640)));
+        CalendarDialog.read(a,a.getString(R.string.feast_calculator),body);
     }
 }

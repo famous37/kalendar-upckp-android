@@ -46,15 +46,15 @@ final class CalendarComparison {
         boolean en=CalendarPreferences.language(a).getLanguage().equals("en");
         String[] labels=en ? new String[]{"Julian · traditional Pascha","Revised Julian · traditional Pascha","Gregorian · Western Pascha"} :
             new String[]{"Юліанський · традиційна пасхалія","Новоюліанський · традиційна пасхалія","Григоріанський · західна пасхалія"};
-        LinearLayout body=ui.column();ui.pad(body,16,4,16,8);
+        LinearLayout body=ui.page();
         LinearLayout control=ui.row();control.addView(ui.text(en?"Civil year":"Цивільний рік",16,ui.ink),ui.flex());
-        EditText year=new EditText(a);year.setSingleLine(true);year.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        EditText year=ui.field();year.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
         year.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(4)});
         year.setText(String.valueOf(Math.max(1,Math.min(9999,initialYear))));year.setSelectAllOnFocus(true);
         year.setContentDescription(en?"Civil year":"Цивільний рік");control.addView(year,ui.box(100,48));body.addView(control);
         ui.above(body,ui.text(en?"Civil dates for Byzantine models. Opening a date does not change your selected calendar.":"Цивільні дати для візантійських моделей. Перехід до дати не змінює обраного календаря.",14,ui.muted),4);
         LinearLayout results=ui.column();ScrollView scroll=ui.scroll(results);body.addView(scroll,new LinearLayout.LayoutParams(MATCH,0,1));
-        AlertDialog dialog=new AlertDialog.Builder(a).setTitle(title(a)).setView(body).setPositiveButton(R.string.close,null).create();
+        CalendarDialog dialog=new CalendarDialog(a,title(a),body);
         Runnable update=()->{
             results.removeAllViews();
             int y;try{y=Integer.parseInt(year.getText().toString());}catch(NumberFormatException ex){return;}
@@ -79,6 +79,5 @@ final class CalendarComparison {
         };
         year.addTextChangedListener(new TextWatcher(){public void beforeTextChanged(CharSequence s,int start,int count,int after){}public void onTextChanged(CharSequence s,int start,int before,int count){update.run();}public void afterTextChanged(Editable e){}});
         update.run();dialog.show();
-        if(dialog.getWindow()!=null)dialog.getWindow().setLayout(MATCH,Math.min(a.getResources().getDisplayMetrics().heightPixels-ui.dp(32),ui.dp(760)));
     }
 }
