@@ -15,7 +15,10 @@ public class KatavasiaCycleTest {
                 KatavasiaCycle.Cycle.COMMON,KatavasiaCycle.Cycle.PASCHA,
                 KatavasiaCycle.Cycle.CROSS,KatavasiaCycle.Cycle.NATIVITY,
                 KatavasiaCycle.Cycle.THEOPHANY,KatavasiaCycle.Cycle.MEETING,
-                KatavasiaCycle.Cycle.TRANSFIGURATION,KatavasiaCycle.Cycle.DORMITION}){
+                KatavasiaCycle.Cycle.TRANSFIGURATION,KatavasiaCycle.Cycle.DORMITION,
+                KatavasiaCycle.Cycle.NATIVITY_SECOND,KatavasiaCycle.Cycle.THEOPHANY_SECOND,
+                KatavasiaCycle.Cycle.BLIND_ASCENSION,KatavasiaCycle.Cycle.ASCENSION_PENTECOST,
+                KatavasiaCycle.Cycle.MIDPENTECOST}){
                 for(int ode:odes){
                     String t=KatavasiaCycle.text(c,ode,en);
                     assertNotNull(t);assertFalse(t.trim().isEmpty());
@@ -23,7 +26,7 @@ public class KatavasiaCycleTest {
                 }
                 for(int ode:new int[]{0,2,10})assertNull(KatavasiaCycle.text(c,ode,en));
             }
-            assertEquals(64,seen.size());
+            assertEquals(104,seen.size());
             assertNull(KatavasiaCycle.text(KatavasiaCycle.Cycle.TRIODION,1,en));
         }
     }
@@ -103,6 +106,21 @@ public class KatavasiaCycleTest {
                     }
                 }
             }
+        }
+    }
+
+    @Test public void twoCanonsInOdeOrder(){
+        for(boolean en:new boolean[]{false,true}){
+            for(int ode:KatavasiaCycle.ODES){
+                assertEquals(KatavasiaCycle.text(KatavasiaCycle.Cycle.NATIVITY,ode,en)+"\n\n"+
+                    KatavasiaCycle.text(KatavasiaCycle.Cycle.NATIVITY_SECOND,ode,en),
+                    KatavasiaCycle.text(KatavasiaCycle.Cycle.NATIVITY_BOTH,ode,en));
+                assertEquals(KatavasiaCycle.text(KatavasiaCycle.Cycle.THEOPHANY,ode,en)+"\n\n"+
+                    KatavasiaCycle.text(KatavasiaCycle.Cycle.THEOPHANY_SECOND,ode,en),
+                    KatavasiaCycle.text(KatavasiaCycle.Cycle.THEOPHANY_BOTH,ode,en));
+            }
+            assertNull(KatavasiaCycle.text(KatavasiaCycle.Cycle.NATIVITY_BOTH,2,en));
+            assertNull(KatavasiaCycle.text(KatavasiaCycle.Cycle.THEOPHANY_BOTH,2,en));
         }
     }
 }
