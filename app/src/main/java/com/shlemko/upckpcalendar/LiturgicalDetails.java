@@ -49,8 +49,10 @@ final class LiturgicalDetails {
         if(!lordFeastSunday&&(tone>0||matins>0)){
             a.ui.heading(body,en?"Sunday cycle":"Недільний цикл");
             if(sunday>0)add(a,body,(en?"Sunday after Pentecost: ":"Неділя після П’ятидесятниці: ")+sunday);
-            if(tone>0)add(a,body,(en?"Cycle tone: ":"Глас циклу: ")+tone);
-            if(matins>0)add(a,body,(en?"Base resurrection Matins Gospel: ":"Чергове воскресне Євангеліє утрені: ")+matins+" · "+SundayCycle.reference(matins,en));
+            if(tone>0)add(a,body,(en?"Tone: ":"Глас: ")+tone);
+            // Annunciation on a Lenten Sunday uses the festal Matins Gospel (2019-04-07).
+            boolean annunciationMatins=fixedKey==325&&date.calendarStyle!=CalendarStyle.GREGORIAN;
+            if(matins>0&&!annunciationMatins)add(a,body,(en?"Resurrection Matins Gospel (ordinary cycle): ":"Воскресне Євангеліє утрені (рядовий цикл): ")+matins+" · "+SundayCycle.reference(matins,en));
         }
         TypikonRules.MarkChapter mark=TypikonRules.markChapter(date.jdn,date.calendarStyle);
         TypikonRules.AnnunciationLiturgy ann=TypikonRules.annunciationLiturgy(date.jdn,date.calendarStyle);
@@ -69,7 +71,7 @@ final class LiturgicalDetails {
         if(paschalAnn!=null){
             a.ui.heading(body,en?"Special order of services":"Особливий порядок богослужінь");
             for(String rubric:paschalAnn.rubrics(en))add(a,body,rubric);
-            a.ui.heading(body,en?"Selected Matins and Liturgy readings":"Основні читання утрені та літургії");
+            a.ui.heading(body,en?"Matins and Liturgy readings":"Читання утрені та літургії");
             for(String reading:paschalAnn.readings(en))add(a,body,reading);
         }
         java.util.List<String> cycleNotes=AnnunciationCycle.notes(date.jdn,date.calendarStyle,en);
@@ -247,12 +249,12 @@ final class LiturgicalDetails {
         // Calendar reference only: full hymn texts are kept outside the daily readings and rubrics UI.
         java.util.List<String> psalter=PsalterCycle.notes(date.jdn,date.calendarStyle,en);
         if(!psalter.isEmpty()){
-            a.ui.heading(body,en?"Psalter · ordinary order":"Псалтир · рядовий устав");
+            a.ui.heading(body,en?"Psalter · ordinary rule":"Псалтир · рядовий устав");
             for(String line:psalter)add(a,body,line);
         }
         java.util.List<String> rankNotes=ServiceRank.notes(date.jdn,date.calendarStyle,en);
         if(!rankNotes.isEmpty()){
-            a.ui.heading(body,en?"Liturgical rank":"Богослужбовий ранг");
+            a.ui.heading(body,en?"Service rank":"Ранг богослужіння");
             for(String note:rankNotes)add(a,body,note);
         }
         TypikonRules.FastDegree degree=TypikonRules.fastingDegree(date.jdn,date.calendarStyle);
