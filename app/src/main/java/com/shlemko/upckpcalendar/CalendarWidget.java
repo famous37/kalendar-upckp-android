@@ -50,8 +50,6 @@ public class CalendarWidget extends AppWidgetProvider {
     }
     private static void render(Context context,AppWidgetManager manager,int id,int layout){
         context=CalendarPreferences.localized(context);
-        ChurchDate.style=CalendarPreferences.style(context);
-        ChurchDate.language=CalendarPreferences.language(context);
         Bundle size=manager.getAppWidgetOptions(id);
         int width=size.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH,0);
         int height=size.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT,0);
@@ -62,7 +60,7 @@ public class CalendarWidget extends AppWidgetProvider {
         boolean compact=layout==R.layout.widget_calendar_compact, large=layout==R.layout.widget_calendar_large;
         if(width<=0)width=compact?130:large?260:180;
         if(height<=0)height=compact?62:large?170:95;
-        ChurchDate day=new ChurchDate(ChurchDate.today());
+        ChurchDate day=CalendarPreferences.date(context,ChurchDate.today());
         RemoteViews views=new RemoteViews(context.getPackageName(),layout);
         boolean dark=UiTheme.isDark(context);
         views.setInt(R.id.widget_card,"setBackgroundResource",
@@ -78,7 +76,7 @@ public class CalendarWidget extends AppWidgetProvider {
         int iconSize=compact?26:large?44:36, padding=compact?6:large?10:8;
         int textWidth=Math.max(24,Math.round((width-iconSize-padding*2-5-6)*density));
         int available=Math.max(1,Math.round((height-padding*2-4)*density));
-        String dateText=compact||width<220?shortDate(primary):ChurchDate.full(primary);
+        String dateText=compact||width<220?shortDate(primary):ChurchDate.full(primary,day.locale);
         String titleText=CalendarPreferences.label(context), civilText=shortDate(secondary);
         boolean showTitle=!compact, showCivil=!Arrays.equals(primary,secondary)&&(!compact||height>=76);
         int dateFont=large?24:compact?17:20, metaFont=compact?11:12, font=large?16:compact?14:15;
@@ -115,8 +113,8 @@ public class CalendarWidget extends AppWidgetProvider {
         try {
             CalendarData.Day data=day.record(CalendarData.load(context));
             LinkedHashSet<String> names=new LinkedHashSet<>();
-            if(!day.movable().isEmpty())names.add(DayAppearance.title(day.movable()));
-            if(!data.feast.isEmpty())names.add(DayAppearance.title(data.feast));
+            if(!day.movable().isEmpty())names.add(DayAppearance.title(day.movable(),day.locale));
+            if(!data.feast.isEmpty())names.add(DayAppearance.title(data.feast,day.locale));
             names.addAll(data.saints);
             if(names.isEmpty())names.add(context.getString(R.string.open_calendar));
             String separator=large?"\n":" · ";

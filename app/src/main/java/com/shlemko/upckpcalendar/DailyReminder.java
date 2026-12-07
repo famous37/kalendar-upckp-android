@@ -38,13 +38,11 @@ public final class DailyReminder extends BroadcastReceiver {
     }
     @Override public void onReceive(Context c,Intent intent) {
         c=CalendarPreferences.localized(c);
-        ChurchDate.style=CalendarPreferences.style(c);
-        ChurchDate.language=CalendarPreferences.language(c);
         if(FIRE.equals(intent.getAction()) && c.getSharedPreferences("calendar_settings",0).getBoolean("daily_reminder",false) && allowed(c)) {
-            ChurchDate d=new ChurchDate(ChurchDate.today());
+            ChurchDate d=CalendarPreferences.date(c,ChurchDate.today());
             try {
                 CalendarData.Day record=d.record(CalendarData.load(c));
-                String label=DayAppearance.title(d.movable().isEmpty()?record.headline():d.movable());
+                String label=DayAppearance.title(d.movable().isEmpty()?record.headline():d.movable(),d.locale);
                 NotificationManager manager=c.getSystemService(NotificationManager.class);
                 Notification.Builder notification;
                 if(Build.VERSION.SDK_INT>=26) {
@@ -53,7 +51,7 @@ public final class DailyReminder extends BroadcastReceiver {
                 } else notification=new Notification.Builder(c);
                 Intent open=new Intent(c,MainActivity.class).putExtra("open_today",true).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP|Intent.FLAG_ACTIVITY_SINGLE_TOP);
                 notification.setSmallIcon(R.drawable.ic_notification).setColor(CalendarUi.WINE)
-                    .setContentTitle(d.weekday()+" · "+ChurchDate.format(d.old)+" "+CalendarPreferences.label(c))
+                    .setContentTitle(d.weekday()+" · "+ChurchDate.format(d.old,d.locale)+" "+CalendarPreferences.label(c))
                     .setContentText(label).setStyle(new Notification.BigTextStyle().bigText(label))
                     .setContentIntent(PendingIntent.getActivity(c,673,open,PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT))
                     .setAutoCancel(true).setCategory(Notification.CATEGORY_REMINDER);

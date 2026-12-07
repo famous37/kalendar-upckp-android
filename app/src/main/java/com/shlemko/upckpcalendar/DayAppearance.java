@@ -24,8 +24,9 @@ final class DayAppearance {
         if (weekday == 6) return dark ? 0xffe0c296 : 0xff785522;
         return normal;
     }
-    static String title(String s) {
-        if(ChurchDate.language.getLanguage().equals("en")) return FeastNames.english(s);
+    static String title(String s) { return title(s,ChurchDate.language); }
+    static String title(String s,java.util.Locale locale) {
+        if(locale.getLanguage().equals("en")) return FeastNames.english(s);
         // Keep canonical proper names and the full wording of the printed calendar.
         return s.replace("СВЯТЕ БОГОЯВЛЕННЯ. ХРЕЩЕННЯ", "Святе Богоявлення. Хрещення")
             .replace("РІЗДВО", "Різдво").replace("СТРІТЕННЯ", "Стрітення").replace("ПРЕОБРАЖЕННЯ", "Преображення")

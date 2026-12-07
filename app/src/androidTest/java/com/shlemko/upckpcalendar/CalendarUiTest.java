@@ -59,6 +59,24 @@ public class CalendarUiTest {
         assertEquals(CalendarIndex.fold("пам’ять"),CalendarIndex.fold("пам'ять"));
     }
 
+    @Test public void explicitDateContextDoesNotChangeForegroundDefaults() throws Exception {
+        CalendarStyle originalStyle=ChurchDate.style;
+        java.util.Locale originalLocale=ChurchDate.language;
+        CalendarData data=CalendarData.load(InstrumentationRegistry.getInstrumentation().getTargetContext());
+        int j=CalendarMath.gregorianToJdn(2027,1,7);
+        ChurchDate uk=new ChurchDate(j,CalendarStyle.JULIAN,java.util.Locale.forLanguageTag("uk-UA"));
+        ChurchDate en=new ChurchDate(j,CalendarStyle.REVISED_JULIAN,java.util.Locale.ENGLISH);
+        assertEquals(25,uk.old[2]);
+        assertEquals(7,en.old[2]);
+        assertEquals("Thursday",en.weekday());
+        assertEquals("Четвер",uk.weekday());
+        assertEquals("7 January 2027",ChurchDate.full(en.civil,en.locale));
+        assertEquals("7 січня 2027",ChurchDate.full(uk.civil,uk.locale));
+        assertFalse(uk.record(data).headline().equals(en.record(data).headline()));
+        assertSame(originalStyle,ChurchDate.style);
+        assertEquals(originalLocale,ChurchDate.language);
+    }
+
     @Test public void recurringFavoritesFollowCalendarRules() {
         java.util.Locale uk=java.util.Locale.forLanguageTag("uk-UA");
         ChurchDate pascha=new ChurchDate(CalendarStyle.JULIAN.pascha(2026),CalendarStyle.JULIAN,uk);

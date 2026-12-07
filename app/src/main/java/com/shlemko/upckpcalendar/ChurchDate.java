@@ -29,8 +29,10 @@ final class ChurchDate {
         return CalendarMath.gregorianToJdn(cal.get(Calendar.YEAR), cal.get(Calendar.MONTH) + 1, cal.get(Calendar.DAY_OF_MONTH));
     }
     static int today() { return fromMillis(System.currentTimeMillis()); }
-    static String format(int[] date) { return date[2] + " " + (language.getLanguage().equals("en") ? new java.text.DateFormatSymbols(Locale.ENGLISH).getMonths()[date[1]-1] : CalendarData.MONTHS[date[1] - 1]); }
-    static String full(int[] date) { return format(date) + " " + date[0]; }
+    static String format(int[] date) { return format(date,language); }
+    static String format(int[] date,Locale locale) { return date[2] + " " + (locale.getLanguage().equals("en") ? new java.text.DateFormatSymbols(Locale.ENGLISH).getMonths()[date[1]-1] : CalendarData.MONTHS[date[1] - 1]); }
+    static String full(int[] date) { return full(date,language); }
+    static String full(int[] date,Locale locale) { return format(date,locale) + " " + date[0]; }
     String weekday() { return locale.getLanguage().equals("en") ? new String[]{"Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"}[Math.floorMod(jdn,7)] : WEEK[Math.floorMod(jdn, 7)]; }
     String favoriteKey() {
         String moving=movable();
