@@ -63,7 +63,11 @@ final class PsalterCycle {
         int f=MeetingCycle.feastDelta(j,s),rel=j-s.pascha(s.date(j)[0]);
         if(f<=-48&&rel>=Math.min(MeetingCycle.serviceDelta(f),MeetingCycle.forefeastDelta(f))&&rel>=f-2&&rel<=MeetingCycle.endDelta(f))
             return Period.SUMMER;
-        if((k>=922&&k<1220&&!(k>=1120&&k<=1125))||(k>=115&&k<322&&d<-63))
+        int year=s.date(j)[0];
+        // Do not assume that the Julian Paschalion remains in the same
+        // revised-Julian civil months in distant centuries.
+        boolean winterBeforeTriodion=j>=s.jdn(year,1,15)&&j<s.pascha(year)-63;
+        if((k>=922&&k<1220&&!(k>=1120&&k<=1125))||winterBeforeTriodion)
             return Period.WINTER;
         return Period.SUMMER;
     }
