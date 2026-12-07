@@ -152,6 +152,56 @@ final class HymnCycle {
         out.add((en?"Matins prokeimenon · tone ":"Прокимен утрені · глас ")+tone);
         out.add(p[1]+"\n"+(en?"Verse: ":"Стих: ")+p[2]+" ("+(en?"Ps ":"Пс. ")+p[0]+")");
     }
+
+    // Ancient Sunday Octoechos: independent translations from the Slavonic texts.
+    // Sources: https://azbyka.ru/otechnik/Pravoslavnoe_Bogosluzhenie/oktoih-voskresnyy/
+    // https://text.surf/works/octoechos/58?language=church-slavonic&script=cyrillic&version=cu-md-1981
+    private static final String[][] HYPAKOE={
+        {"Покаяння розбійника здобуло рай, а плач мироносиць сповістив радість, що Ти воскрес, Христе Боже, даруючи світові велику милість.","The thief’s repentance gained paradise, and the weeping of the myrrhbearers announced the joy that you have risen, Christ God, granting the world great mercy."},
+        {"Після страждання Твого жінки прийшли до гробу, щоб помазати Твоє тіло, Христе Боже; побачили ангелів у гробі й жахнулися, бо почули від них голос, що Господь воскрес, даруючи світові велику милість.","After your Passion the women came to the tomb to anoint your body, Christ God; they saw angels in the tomb and were afraid, for they heard from them that the Lord had risen, granting the world great mercy."},
+        {"Вражаючи своїм виглядом і освіжаючи словами, сяйливий ангел промовляв до мироносиць: чому шукаєте Живого у гробі? Воскрес Той, Хто спустошив гроби. Пізнайте Незмінного, Який перемінює тління. Скажіть Богові: які дивовижні діла Твої, бо Ти спас людський рід!","Inspiring wonder by his appearance and refreshing them with his words, the radiant angel said to the myrrhbearers: why do you seek the Living One in a tomb? He who emptied the tombs has risen. Recognize the Unchanging One who transforms corruption. Say to God: how awesome are your works, for you have saved the human race!"},
+        {"Мироносиці, поспішивши звістити про Твоє преславне воскресіння, Христе, проповідували апостолам, що Ти воскрес як Бог, даруючи світові велику милість.","The myrrhbearers hastened to announce your glorious resurrection, Christ, proclaiming to the apostles that you have risen as God, granting the world great mercy."},
+        {"Збентежені розумом від ангельського явлення й просвічені душею божественним воскресінням, мироносиці благовістили апостолам: сповістіть серед народів воскресіння Господа, Який сприяє чудесами й дарує нам велику милість.","Troubled in mind at the angelic appearance and enlightened in soul by the divine resurrection, the myrrhbearers brought good news to the apostles: announce the resurrection among the nations, the Lord confirming it with miracles and granting us great mercy."},
+        {"Добровільною і животворчою Твоєю смертю, Христе, зруйнувавши брами пекла як Бог, Ти відкрив нам давній рай і, воскреснувши з мертвих, визволив наше життя від тління.","By your voluntary and life-giving death, Christ, you shattered the gates of Hades as God, opened ancient paradise to us and, rising from the dead, delivered our life from corruption."},
+        {"Ти, що прийняв наш образ і тілом витерпів хрест, спаси мене Твоїм воскресінням, Христе Боже, як Чоловіколюбець.","You who took our form and endured the Cross in the flesh, save me by your resurrection, Christ God, as the Lover of mankind."},
+        {"Мироносиці, стоячи при гробі Життєдавця, шукали серед мертвих безсмертного Владику і, прийнявши від ангела радість благовістя, сповіщали апостолам, що Христос Бог воскрес, даруючи світові велику милість.","The myrrhbearers, standing at the tomb of the Giver of life, sought the immortal Master among the dead. Receiving the joyful news from the angel, they announced to the apostles that Christ God has risen, granting the world great mercy."}
+    };
+    private static final String[][] EXAPOSTEILARIA={
+        {"З учениками зійдімо на гору Галилейську, щоб вірою побачити Христа, Який говорить, і навчитися, що Він прийняв владу над небесним і земним, як наказує хрестити всі народи в ім’я Отця, і Сина, і Святого Духа та перебувати з учениками, як обіцяв, до кінця віку.","Let us ascend with the disciples to the mountain of Galilee, to see Christ speaking in faith and learn that he has received authority over things above and below, how he commands all nations to be baptized in the name of the Father, Son and Holy Spirit, and how he will remain with his disciples, as promised, until the end of the age."},
+        {"Побачивши відвалений камінь, мироносиці раділи, бо побачили юнака, що сидів у гробі. Він сказав їм: ось Христос воскрес; скажіть ученикам разом із Петром: поспішайте на гору Галилейську, там Він явиться вам, як передрік друзям.","Seeing the stone rolled away, the myrrhbearers rejoiced, for they saw a young man sitting in the tomb. He said to them: behold, Christ has risen; tell the disciples, including Peter: hasten to the mountain of Galilee; there he will appear to you, as he foretold his friends."},
+        {"Нехай ніхто не сумнівається, що Христос воскрес: бо Він явився Марії, потім Його бачили двоє, які йшли в село; знову явився одинадцятьом ученикам, коли вони лежали за трапезою. Пославши їх хрестити, Він вознісся на небеса, звідки й зійшов, утверджуючи проповідь численними знаменнями.","Let no one disbelieve that Christ has risen: he appeared to Mary, then was seen by two going to the countryside, and again appeared to the eleven disciples reclining at table. Sending them to baptize, he ascended to heaven, whence he had descended, confirming the preaching with many signs."},
+        {"Засяявши чеснотами, побачмо мужа в блискучих ризах, що стоїть у живоносному гробі. Разом із мироносицями, які схилили обличчя до землі, навчімося про воскресіння Владики небес, і з Петром поспішімо до гробу Життя; здивувавшись тому, що сталося, залишаймося, щоб побачити Христа.","Radiant with virtues, let us behold the man in shining garments standing in the life-bearing tomb. With the myrrhbearers who bowed their faces to the earth, let us learn of the resurrection of the Ruler of heaven; with Peter let us hasten to the tomb of Life and, marveling at what has happened, remain to see Christ."},
+        {"Життя і Шлях, Христос воскрес із мертвих, ішов разом із Клеопою і Лукою та був упізнаний ними в Еммаусі при ламанні хліба. Їхні душі й серця палали, коли Він говорив із ними дорогою та пояснював Писання про те, що перетерпів. Разом із ними взиваємо: Він воскрес і явився також Петрові.","Life and the Way, Christ rose from the dead, traveled with Cleopas and Luke, and was recognized by them at Emmaus in the breaking of bread. Their souls and hearts burned when he spoke with them on the road and explained the Scriptures concerning what he had suffered. With them we cry: he has risen and appeared also to Peter."},
+        {"Показуючи, що Ти справді людина, Спасе, воскреснувши з гробу й ставши посеред учеників, Ти спожив їжу й навчав хрещення покаяння. Потім вознісся до Небесного Отця й обіцяв послати ученикам Утішителя, пребожественний Богочоловіче. Слава Твоєму воскресінню!","Showing that you are truly human, Savior, rising from the tomb and standing among the disciples, you partook of food and taught the baptism of repentance. Then you ascended to the heavenly Father and promised to send the Comforter to your disciples, most divine God-man. Glory to your resurrection!"},
+        {"Коли Марія сказала, що забрали Господа, Симон Петро та інший ученик Христів, якого Він любив, побігли до гробу. Обидва прибігли й знайшли всередині тільки плащаниці, а головна хустина лежала окремо від них. Тому вони знову мовчали, доки не побачили Христа.","When Mary said that the Lord had been taken away, Simon Peter and the other disciple whom Christ loved ran to the tomb. Both arrived and found only the linen cloths lying inside, with the head cloth apart from them. So they were silent again until they saw Christ."},
+        {"Побачивши двох ангелів усередині гробу, Марія здивувалася і, не впізнавши Христа, питала Його як садівника: господарю, де ти поклав тіло мого Ісуса? Коли ж Він покликав її, вона впізнала самого Спасителя й почула: не торкайся Мене, Я йду до Отця, скажи братам Моїм.","Seeing two angels inside the tomb, Mary marveled, and not recognizing Christ asked him as a gardener: sir, where have you laid the body of my Jesus? When he called her, she recognized the Savior himself and heard: do not touch me; I am going to the Father; tell my brethren."},
+        {"Коли Ти, Владико, увійшов крізь зачинені двері, Ти наповнив апостолів Святим Духом, мирно дихнувши на них; сказав їм зв’язувати й розв’язувати гріхи, а через вісім днів показав Фомі Свої ребра й руки. Разом із ним взиваємо: Ти є Господь і Бог!","When you, Master, entered through closed doors, you filled the apostles with the Holy Spirit, breathing peace upon them; you told them to bind and loose sins, and after eight days showed Thomas your side and hands. With him we cry: you are Lord and God!"},
+        {"На Тиверіадському морі колись ловили рибу сини Зеведеєві, Нафанаїл із Петром, двоє інших і Фома. За Христовим наказом, закинувши сіті праворуч, вони витягли безліч риб. Упізнавши Його, Петро пішов до Нього водою. Явившись їм утретє, Він показав хліб і рибу на вугіллі.","At the Sea of Tiberias the sons of Zebedee, Nathanael with Peter, two others and Thomas were fishing. At Christ’s command they cast the nets on the right and drew up a multitude of fish. Recognizing him, Peter waded toward him. Appearing to them a third time, he showed them bread and fish on the coals."},
+        {"Після божественного воскресіння Господь, тричі запитавши Петра: чи любиш Мене? — поставляє його пастирем Своїх овець. Побачивши, що йде слідом той, кого любив Ісус, Петро запитав Владику: а цей що? Якщо Я хочу, — сказав Він, — щоб той залишався, доки Я знову прийду, що тобі до того, друже Петре?","After the divine resurrection the Lord, asking Peter three times, Do you love me?, appoints him shepherd of his sheep. Seeing the disciple whom Jesus loved following them, Peter asked the Master: what about this man? If I wish him to remain until I come again, he said, what is that to you, my friend Peter?"}
+    };
+
+    static String hypakoe(int tone,boolean en){
+        return tone>=1&&tone<=HYPAKOE.length?HYPAKOE[tone-1][en?1:0]:null;
+    }
+    static String exaposteilarion(int gospel,boolean en){
+        return gospel>=1&&gospel<=EXAPOSTEILARIA.length?EXAPOSTEILARIA[gospel-1][en?1:0]:null;
+    }
+    static void appendHypakoe(List<String> out,int j,CalendarStyle s,boolean en){
+        if(!ordinaryMatinsProkeimenon(j,s))return;
+        int tone=SundayCycle.tone(j,s);
+        String text=hypakoe(tone,en);
+        if(text==null)return;
+        out.add((en?"Hypakoe · tone ":"Іпакої · глас ")+tone);
+        out.add(text);
+    }
+    static void appendExaposteilarion(List<String> out,int j,CalendarStyle s,boolean en){
+        if(!ordinaryMatinsProkeimenon(j,s))return;
+        int gospel=SundayCycle.matins(j,s);
+        String text=exaposteilarion(gospel,en);
+        if(text==null)return;
+        out.add((en?"Resurrection exaposteilarion":"Воскресний ексапостиларій")+" "+gospel+" · "+SundayCycle.reference(gospel,en));
+        out.add(text);
+    }
     static Pair resurrection(int tone){return tone>=1&&tone<=8?RESURRECTION[tone-1]:null;}
     static boolean resurrectionTroparion(int j,CalendarStyle s){
         if(s==CalendarStyle.GREGORIAN||Math.floorMod(j,7)!=6||LectionaryCycle.fixedLordFeast(j,s))return false;
@@ -215,7 +265,9 @@ final class HymnCycle {
                 appendResurrectionTheotokion(out,tone,en);
             if(!special)append(out,resurrection(tone),en,false,true);
         }
+        appendHypakoe(out,j,s,en);
         appendMatinsProkeimenon(out,j,s,en);
+        appendExaposteilarion(out,j,s,en);
         if(delta==-28)append(out,CROSS,en,true,false);
         if(elapsed==14){
             append(out,MYRRH,en,true,false);
