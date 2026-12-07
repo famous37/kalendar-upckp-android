@@ -84,6 +84,19 @@ final class LiturgicalDetails {
             for(String note:saintNotes)add(a,body,note);
         }
         if(holyAnn==null&&paschalAnn==null&&!brightAnn){
+            if(ann==null&&!lordFeast){
+                LectionaryCycle.SeasonalLiturgy kind=LectionaryCycle.seasonalLiturgy(date.jdn,date.calendarStyle);
+                if(kind!=null){
+                    a.ui.heading(body,en?"Order of services":"Богослужіння");
+                    switch(kind){
+                        case BASIL: add(a,body,en?"Liturgy of St Basil the Great":"Літургія святителя Василія Великого");break;
+                        case CHRYSOSTOM: add(a,body,en?"Liturgy of St John Chrysostom":"Літургія святителя Іоана Золотоустого");break;
+                        case PRESANCTIFIED: add(a,body,en?"Liturgy of the Presanctified Gifts":"Літургія Передосвячених Дарів");break;
+                        case NO_LITURGY: add(a,body,en?"No Liturgy under the ordinary seasonal rule.":"За звичайним уставом дня літургія не звершується.");break;
+                        case NO_FULL_LITURGY: add(a,body,en?"Hours and Vespers; the Presanctified Liturgy may be appointed for a feast.":"Часи та вечірня; у разі святкової служби можливе звершення літургії Передосвячених Дарів.");break;
+                    }
+                }
+            }
             try{
                 if(cycle==null)cycle=read(a,"lectionary_cycle.json");
                 int j=date.jdn;CalendarStyle style=date.calendarStyle;
@@ -112,11 +125,22 @@ final class LiturgicalDetails {
                         if(!pair.getString(1).isEmpty())add(a,body,(en?"Gospel: ":"Євангеліє: ")+LectionaryCycle.localize(pair.getString(1),en));
                         else incomplete=true;
                     }else if(!omitOrdinary){
-                        JSONArray office=tri==0?null:cycle.getJSONObject("lentenOffice").optJSONArray(String.valueOf(tri));
-                        if(office!=null){
-                            a.ui.heading(body,en?"Hours and Vespers (source in Ukrainian)":"Часи та вечірня");
-                            lines(a,body,office);
-                        }else if(tri==0||cycle.getJSONObject("additionalOffices").optJSONArray(String.valueOf(tri))==null)incomplete=true;
+                        if(tri==0||(cycle.getJSONObject("seasonalOffice").optJSONArray(String.valueOf(tri))==null
+                                &&cycle.getJSONObject("additionalOffices").optJSONArray(String.valueOf(tri))==null))incomplete=true;
+                    }
+                    JSONArray seasonal=tri==0?null:cycle.getJSONObject("seasonalOffice").optJSONArray(String.valueOf(tri));
+                    if(seasonal!=null&&!lordFeast){
+                        a.ui.heading(body,en?"Old Testament readings":"Старозавітні читання");
+                        String last="";
+                        for(int n=0;n<seasonal.length();n++){
+                            JSONArray row=seasonal.getJSONArray(n);
+                            String label=row.getString(0);
+                            if(!label.equals(last)){
+                                String localized=en?label:label.equals("Sixth Hour")?"Шостий час":label.equals("Matins")?"Утреня":"Вечірня";
+                                add(a,body,localized);last=label;
+                            }
+                            add(a,body,LectionaryCycle.localize(row.getString(1),en));
+                        }
                     }
                     int officeKey=tri!=0?tri:elapsed;
                     JSONArray additional=cycle.getJSONObject("additionalOffices").optJSONArray(String.valueOf(officeKey));
