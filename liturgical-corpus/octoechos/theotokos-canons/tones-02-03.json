@@ -1,0 +1,488 @@
+{
+  "schema_version": 1,
+  "corpus": "octoechos",
+  "service": "sunday_matins",
+  "canon": "theotokos",
+  "status": "draft_translations_for_editorial_review",
+  "source_language": "cu",
+  "translation_languages": [
+    "uk",
+    "en"
+  ],
+  "source_edition": "Traditional Church Slavonic Sunday Octoechos at Azbyka; independent drafts from Slavonic column, not modern Russian translation.",
+  "source_locator_note": "Web text line numbers accessed 2026-12-07; incipit and ode identify each hymn.",
+  "scope_note": "Third Sunday Matins canon, tones 2–3. Fifteen irmos references to the immediately preceding cross-resurrection canon, one own irmos. Unique texts only, no repetitions or Android integration.",
+  "editorial_notes": [
+    {
+      "id": "octoechos.theotokos.2.1.1",
+      "note": "Preserve typology of Jacob's ladder and the passage of the sea."
+    },
+    {
+      "id": "octoechos.theotokos.3.7.2",
+      "note": "Богоипостасная плоть: flesh subsisting in the divine hypostasis of the Word; compare Greek for final formulation."
+    },
+    {
+      "id": "octoechos.theotokos.3.9.2",
+      "note": "Preserve от Отца Тобою происходяща literally; compare Greek for economic manifestation versus eternal procession. Do not interpret as procession from two principles."
+    }
+  ],
+  "tones": [
+    {
+      "tone": 2,
+      "acrostic_source": "Пою хвалу Живоносней Отроковице",
+      "source_url": "https://azbyka.ru/bogosluzhenie/oktoih-voskresnyj-glas-2/",
+      "odes": [
+        {
+          "ode": 1,
+          "irmos": {
+            "source_line": 173,
+            "status": "existing_text_reference",
+            "ref": "octoechos.cross-resurrection.2.1.irmos"
+          },
+          "hymns": [
+            {
+              "id": "octoechos.theotokos.2.1.1",
+              "kind": "troparion",
+              "source_line": 175,
+              "source_incipit": "Невещественная древле лествица",
+              "uk": "Колись нематеріальна драбина і дивним чином застиглий морський шлях прообразували Твоє народження Христа, Чиста, яке всі оспівуємо: бо Він прославився.",
+              "en": "Of old the immaterial ladder and the sea path wondrously made solid prefigured your bearing of Christ, Pure One, which we all sing, for he has been glorified."
+            },
+            {
+              "id": "octoechos.theotokos.2.1.2",
+              "kind": "troparion",
+              "source_line": 176,
+              "source_incipit": "Сила Вышняго, Ипостась Совершенная",
+              "uk": "Сила Всевишнього, досконала Іпостась, Божа Премудрість, воплотившись від Тебе, Пречиста, перебувала серед людей: бо Він прославився.",
+              "en": "The Power of the Most High, the perfect Hypostasis, the Wisdom of God, becoming incarnate from you, All-pure One, conversed with humanity, for he has been glorified."
+            },
+            {
+              "id": "octoechos.theotokos.2.1.3",
+              "kind": "troparion",
+              "source_line": 177,
+              "source_incipit": "Пройде сквозе дверь непроходную",
+              "uk": "Через непрохідні двері замкненого Твого лона, Чиста, пройшло Сонце правди й засяяло світові: бо Він прославився.",
+              "en": "Through the impassable gate of your sealed womb, Pure One, the Sun of righteousness passed and shone upon the world, for he has been glorified."
+            }
+          ]
+        },
+        {
+          "ode": 3,
+          "irmos": {
+            "source_line": 190,
+            "status": "existing_text_reference",
+            "ref": "octoechos.cross-resurrection.2.3.irmos"
+          },
+          "hymns": [
+            {
+              "id": "octoechos.theotokos.2.3.1",
+              "kind": "troparion",
+              "source_line": 190,
+              "source_incipit": "Иже времене превышший всякаго",
+              "uk": "Той, Хто перевищує всякий час, як Творець часів, добровільно від Тебе, Діво, став Немовлям.",
+              "en": "He who transcends all time, as the Creator of the ages, willingly became an infant from you, Virgin."
+            },
+            {
+              "id": "octoechos.theotokos.2.3.2",
+              "kind": "troparion",
+              "source_line": 191,
+              "source_incipit": "Чрево пространнейшее небес",
+              "uk": "Оспіваймо лоно, просторіше за небеса, завдяки якому Адам радісно живе на небесах.",
+              "en": "Let us sing of the womb more spacious than the heavens, through which Adam dwells joyfully in heaven."
+            }
+          ]
+        },
+        {
+          "ode": 4,
+          "irmos": {
+            "source_line": 203,
+            "status": "existing_text_reference",
+            "ref": "octoechos.cross-resurrection.2.4.irmos"
+          },
+          "hymns": [
+            {
+              "id": "octoechos.theotokos.2.4.1",
+              "kind": "troparion",
+              "source_line": 203,
+              "source_incipit": "Се превознесеся Божественная Гора",
+              "uk": "Ось божественна гора дому Господнього, Богомати, явно піднеслася понад небесні сили.",
+              "en": "Behold, the divine mountain of the house of the Lord, the Mother of God, has manifestly been exalted above the heavenly powers."
+            },
+            {
+              "id": "octoechos.theotokos.2.4.2",
+              "kind": "troparion",
+              "source_line": 204,
+              "source_incipit": "Законов естественных кроме",
+              "uk": "Понад закони природи Ти єдина, Діво, народила Владику творіння і сподобилася божественного покликання.",
+              "en": "Beyond the laws of nature you alone, Virgin, bore the Ruler of creation and were granted a divine calling."
+            }
+          ]
+        },
+        {
+          "ode": 5,
+          "irmos": {
+            "source_line": 216,
+            "status": "existing_text_reference",
+            "ref": "octoechos.cross-resurrection.2.5.irmos"
+          },
+          "hymns": [
+            {
+              "id": "octoechos.theotokos.2.5.1",
+              "kind": "troparion",
+              "source_line": 216,
+              "source_incipit": "Облацы веселия сладость",
+              "uk": "Хмари, окропіть сущих на землі солодкістю радості: бо дано нам Немовля — Предвічного, Бога нашого, що воплотився від Діви.",
+              "en": "Clouds, sprinkle those on earth with the sweetness of gladness: for a child has been given to us, the One who existed before the ages, our God incarnate of the Virgin."
+            },
+            {
+              "id": "octoechos.theotokos.2.5.2",
+              "kind": "troparion",
+              "source_line": 217,
+              "source_incipit": "Житию и плоти моей свет возсия",
+              "uk": "Життю й плоті моїй засяяв світлом і зруйнував ветхість гріха Всевишній, що в останні часи безсіменно воплотився від Діви.",
+              "en": "The Most High, who in the latter times became incarnate of the Virgin without seed, shone light upon my life and flesh and destroyed the decay of sin."
+            }
+          ]
+        },
+        {
+          "ode": 6,
+          "irmos": {
+            "source_line": 229,
+            "status": "existing_text_reference",
+            "ref": "octoechos.cross-resurrection.2.6.irmos"
+          },
+          "hymns": [
+            {
+              "id": "octoechos.theotokos.2.6.1",
+              "kind": "troparion",
+              "source_line": 229,
+              "source_incipit": "Естество человеческое работающее греху",
+              "uk": "Людське єство, поневолене гріхом, через Тебе, Владичице Чиста, здобуло свободу: бо Син Твій, немов агнець, приноситься в жертву за всіх.",
+              "en": "Human nature, enslaved to sin, obtained freedom through you, pure Lady, for your Son is sacrificed like a lamb for all."
+            },
+            {
+              "id": "octoechos.theotokos.2.6.2",
+              "kind": "troparion",
+              "source_line": 230,
+              "source_incipit": "Вопием Ти вси истинней Богоматери",
+              "uk": "Усі взиваємо до Тебе, істинної Божої Матері: визволи нас, рабів, що прогнівили Бога, бо Ти єдина маєш дерзновення перед Сином.",
+              "en": "We all cry to you, the true Mother of God: deliver us, your servants who have provoked God's anger, for you alone have boldness before your Son."
+            }
+          ]
+        },
+        {
+          "ode": 7,
+          "irmos": {
+            "source_line": 250,
+            "status": "existing_text_reference",
+            "ref": "octoechos.cross-resurrection.2.7.irmos"
+          },
+          "hymns": [
+            {
+              "id": "octoechos.theotokos.2.7.1",
+              "kind": "troparion",
+              "source_line": 250,
+              "source_incipit": "Зряще в нощи убо Иаков",
+              "uk": "Яків уночі бачив, немов у загадці, Бога воплоченого; від Тебе ж Він у сяйві явився тим, хто оспівує: пребожественний і препрославлений Бог отців.",
+              "en": "Jacob saw at night, as in a riddle, God incarnate; from you he appeared in radiance to those who sing: the supremely divine and exceedingly glorified God of our fathers."
+            },
+            {
+              "id": "octoechos.theotokos.2.7.2",
+              "kind": "troparion",
+              "source_line": 251,
+              "source_incipit": "Знамения яже в Тебе",
+              "uk": "Прообразуючи невимовне єднання, що звершилося в Тобі, Чиста, яким Він добровільно з'єднався з людьми, з Яковом бореться пребожественний і препрославлений Бог отців.",
+              "en": "Foreshadowing the ineffable union accomplished in you, Pure One, by which he willingly united himself to humanity, the supremely divine and exceedingly glorified God of our fathers wrestles with Jacob."
+            },
+            {
+              "id": "octoechos.theotokos.2.7.3",
+              "kind": "troparion",
+              "source_line": 252,
+              "source_incipit": "Мерзок иже не проповедует",
+              "uk": "Нечестивий той, хто не сповідує Тебе, Сина Діви, Єдиним із Препрославленої Тройці з непохитною вірою і не взиває устами: пребожественний і препрославлений Бог отців.",
+              "en": "Impious is the one who does not confess you, Son of the Virgin, as one of the all-praised Trinity with unwavering faith and cry with the lips: the supremely divine and exceedingly glorified God of our fathers."
+            }
+          ]
+        },
+        {
+          "ode": 8,
+          "irmos": {
+            "source_line": 264,
+            "status": "existing_text_reference",
+            "ref": "octoechos.cross-resurrection.2.8.irmos"
+          },
+          "hymns": [
+            {
+              "id": "octoechos.theotokos.2.8.1",
+              "kind": "troparion",
+              "source_line": 264,
+              "source_incipit": "Виден бысть на земли Тобою",
+              "uk": "Через Тебе явився на землі й жив серед людей Незрівнянний благістю та силою; Йому всі вірні оспівуючи взиваємо: нехай усе створене творіння оспівує Господа й превозносить Його повіки.",
+              "en": "Through you he who is incomparable in goodness and power appeared on earth and dwelt among humanity; to him all the faithful sing: let all creation sing to the Lord and exalt him forever."
+            },
+            {
+              "id": "octoechos.theotokos.2.8.2",
+              "kind": "troparion",
+              "source_line": 265,
+              "source_incipit": "Воистинну Тя Чистую проповедающе",
+              "uk": "Воістину сповідуючи Тебе Чистою, славимо Тебе, Богородице: бо Ти єдина народила Єдиного з Тройці воплоченим. Йому з Отцем і Духом усі співаємо: нехай усе творіння оспівує Господа й превозносить Його повіки.",
+              "en": "Truly confessing you as pure, we glorify you, Mother of God, for you alone bore one of the Trinity incarnate. To him with the Father and the Spirit we all sing: let all creation sing to the Lord and exalt him forever."
+            }
+          ]
+        },
+        {
+          "ode": 9,
+          "irmos": {
+            "id": "octoechos.theotokos.2.9.irmos",
+            "kind": "irmos",
+            "source_line": 277,
+            "source_incipit": "Весь еси желание, весь сладость",
+            "uk": "Увесь Ти — жадання, увесь — солодкість, Слове Боже, Сину Діви, Боже богів, Господи, Пресвятий серед святих. Тому всі величаємо Тебе разом із Тією, що народила Тебе.",
+            "en": "You are wholly desire, wholly sweetness, Word of God, Son of the Virgin, God of gods, Lord, All-holy among the holy. Therefore we all magnify you together with her who bore you."
+          },
+          "hymns": [
+            {
+              "id": "octoechos.theotokos.2.9.1",
+              "kind": "troparion",
+              "source_line": 278,
+              "source_incipit": "Жезл крепости дадеся",
+              "uk": "Жезл сили дано тлінному єству в лоні Твоєму, Чиста, — Слово Боже; і Він воскресив його, що впало аж до пекла. Тому Тебе, Всечиста, як Богородицю величаємо.",
+              "en": "A rod of strength was given to corruptible nature in your womb, Pure One: the Word of God; and he raised it, fallen even to Hades. Therefore we magnify you, All-pure One, as Mother of God."
+            },
+            {
+              "id": "octoechos.theotokos.2.9.2",
+              "kind": "troparion",
+              "source_line": 279,
+              "source_incipit": "Юже изволил еси Владыко",
+              "uk": "Ту, яку Ти обрав, Владико, Матір Твою, милостиво прийми як Молитвенницю за нас; і нехай усе сповнюється Твоєю благістю, щоб усі ми величали Тебе як Благодійника.",
+              "en": "Master, mercifully accept her whom you chose, your Mother, as our intercessor; and let all things be filled with your goodness, that we all may magnify you as Benefactor."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tone": 3,
+      "acrostic_source": "Пою третие пение Тебе Богородице",
+      "source_url": "https://azbyka.ru/bogosluzhenie/oktoih-voskresnyj-glas-3/",
+      "odes": [
+        {
+          "ode": 1,
+          "irmos": {
+            "source_line": 173,
+            "status": "existing_text_reference",
+            "ref": "octoechos.cross-resurrection.3.1.irmos"
+          },
+          "hymns": [
+            {
+              "id": "octoechos.theotokos.3.1.1",
+              "kind": "troparion",
+              "source_line": 175,
+              "source_incipit": "Колено приклоняет всяко естество",
+              "uk": "Усяке єство небесних істот, Діво, достойно схиляє коліна перед Тим, Хто воплотився від Тебе, а з земними — й преісподні: бо Він прославився.",
+              "en": "Every nature of the heavenly beings, Virgin, worthily bows the knee before him who became incarnate from you, as do those below together with those on earth, for he has been glorified."
+            },
+            {
+              "id": "octoechos.theotokos.3.1.2",
+              "kind": "troparion",
+              "source_line": 176,
+              "source_incipit": "О примирений Яже в Тебе",
+              "uk": "О яке єднання звершилося в Тобі! Бо щедрий Податель благ, що як Бог дарував нам Божественного Духа, прийняв від Тебе плоть, Отроковице: бо Він прославився.",
+              "en": "O what a reconciliation was accomplished in you! For the generous Giver of blessings, who as God bestowed on us the divine Spirit, assumed flesh from you, Maiden, for he has been glorified."
+            }
+          ]
+        },
+        {
+          "ode": 3,
+          "irmos": {
+            "source_line": 188,
+            "status": "existing_text_reference",
+            "ref": "octoechos.cross-resurrection.3.3.irmos"
+          },
+          "hymns": [
+            {
+              "id": "octoechos.theotokos.3.3.1",
+              "kind": "troparion",
+              "source_line": 188,
+              "source_incipit": "Жезл из корене Иессеова",
+              "uk": "Діва, що пророче зросла, немов жезл від кореня Єссеєвого, засяяла нам квіткою — Тобою, Христе. Святий Ти, Господи.",
+              "en": "The Virgin, who sprang forth according to prophecy as a rod from the root of Jesse, brought forth you as a flower for us, Christ. Holy are you, Lord."
+            },
+            {
+              "id": "octoechos.theotokos.3.3.2",
+              "kind": "troparion",
+              "source_line": 189,
+              "source_incipit": "Да Божественному причастию",
+              "uk": "Щоб учинити земнородних причасниками Божества, Ти зубожів, прийнявши нашу плоть від Діви. Святий Ти, Господи.",
+              "en": "To make those born on earth partakers of divinity, you became poor by assuming our flesh from the Virgin. Holy are you, Lord."
+            }
+          ]
+        },
+        {
+          "ode": 4,
+          "irmos": {
+            "source_line": 201,
+            "status": "existing_text_reference",
+            "ref": "octoechos.cross-resurrection.3.4.irmos"
+          },
+          "hymns": [
+            {
+              "id": "octoechos.theotokos.3.4.1",
+              "kind": "troparion",
+              "source_line": 202,
+              "source_incipit": "Недугующее исцелил еси",
+              "uk": "Ти зцілив немічне наше єство, Владико, з'єднавши його від Діви з найдієвішими ліками — Твоїм пречистим Божеством, Слове.",
+              "en": "You healed our ailing nature, Master, uniting it from the Virgin with the most potent remedy, your most pure divinity, Word."
+            },
+            {
+              "id": "octoechos.theotokos.3.4.2",
+              "kind": "troparion",
+              "source_line": 203,
+              "source_incipit": "Часть моя еси, Господи",
+              "uk": "Частка моя і жаданий спадок — Ти, Господи, що через Діву з'єднав мене з Твоєю Іпостассю, Слове, Іпостассю, яка прийняла плоть.",
+              "en": "You are my portion and desired inheritance, Lord, who through the Virgin united me with your hypostasis, Word, the hypostasis that assumed flesh."
+            }
+          ]
+        },
+        {
+          "ode": 5,
+          "irmos": {
+            "source_line": 215,
+            "status": "existing_text_reference",
+            "ref": "octoechos.cross-resurrection.3.5.irmos"
+          },
+          "hymns": [
+            {
+              "id": "octoechos.theotokos.3.5.1",
+              "kind": "troparion",
+              "source_line": 215,
+              "source_incipit": "Слово Божие Сын Твой",
+              "uk": "Слово Боже, Син Твій, Діво, — Творець первозданного Адама, а не створіння, хоча й створив Собі від Тебе одушевлену плоть.",
+              "en": "The Word of God, your Son, Virgin, is the Creator of first-formed Adam, not a creature, although he fashioned for himself living flesh from you."
+            },
+            {
+              "id": "octoechos.theotokos.3.5.2",
+              "kind": "troparion",
+              "source_line": 216,
+              "source_incipit": "Равен Отцу Сын Твой",
+              "uk": "Рівний Отцеві Син Твій, Діво, Слово Боже, досконала Іпостась у двох єствах, Ісус Господь, досконалий Бог і Людина.",
+              "en": "Your Son, Virgin, the Word of God, is equal to the Father, a perfect hypostasis in two natures, Jesus the Lord, perfect God and man."
+            }
+          ]
+        },
+        {
+          "ode": 6,
+          "irmos": {
+            "source_line": 228,
+            "status": "existing_text_reference",
+            "ref": "octoechos.cross-resurrection.3.6.irmos"
+          },
+          "hymns": [
+            {
+              "id": "octoechos.theotokos.3.6.1",
+              "kind": "troparion",
+              "source_line": 228,
+              "source_incipit": "Воображается еже по нам",
+              "uk": "Від нетлінної Діви приймає подібний до нас образ Той, Хто не має видимого образу; ставши людиною за образом і в дійсності, Він не змінився за Божеством.",
+              "en": "From the incorrupt Virgin he who has no visible form assumes a form like ours; becoming man in appearance and reality, he remained unchanged in divinity."
+            },
+            {
+              "id": "octoechos.theotokos.3.6.2",
+              "kind": "troparion",
+              "source_line": 229,
+              "source_incipit": "Бездны грехов, и бури страстей",
+              "uk": "Від безодні гріхів і бурі пристрастей визволи мене, Пречиста, бо Ти — пристановище й безодня чудес для тих, хто з вірою прибігає до Тебе.",
+              "en": "Deliver me from the abyss of sins and the storm of passions, All-pure One, for you are a haven and abyss of wonders for those who flee to you in faith."
+            }
+          ]
+        },
+        {
+          "ode": 7,
+          "irmos": {
+            "source_line": 249,
+            "status": "existing_text_reference",
+            "ref": "octoechos.cross-resurrection.3.7.irmos"
+          },
+          "hymns": [
+            {
+              "id": "octoechos.theotokos.3.7.1",
+              "kind": "troparion",
+              "source_line": 249,
+              "source_incipit": "Иже славы Господь",
+              "uk": "Господь слави, що владарює над горніми силами, сидить разом з Отцем і носиться дівочими руками. Благословенний Ти, Господи, Боже отців наших.",
+              "en": "The Lord of glory, who rules the powers on high and sits with the Father, is borne in virginal arms. Blessed are you, Lord, God of our fathers."
+            },
+            {
+              "id": "octoechos.theotokos.3.7.2",
+              "kind": "troparion",
+              "source_line": 250,
+              "source_incipit": "Яра смерть",
+              "uk": "Люта смерть, але Ти погубив її, коли вона наблизилася до Тебе, що від Діви прийняв плоть в іпостасі Бога. Благословенний Ти, Господи, Боже отців наших.",
+              "en": "Fierce is death, yet you destroyed it when it approached you, who from the Virgin assumed flesh in the hypostasis of God. Blessed are you, Lord, God of our fathers."
+            },
+            {
+              "id": "octoechos.theotokos.3.7.3",
+              "kind": "troparion",
+              "source_line": 251,
+              "source_incipit": "Богородицу вси Тя",
+              "uk": "Усі пізнали Тебе як Богородицю, що народила Бога, бо Ти народила Єдиного з Тройці, що воплотився від Тебе. Благословенний, Пречиста, Плід Твого лона.",
+              "en": "We all acknowledge you as the Mother of God who bore God, for you bore one of the Trinity who became incarnate from you. Blessed, All-pure One, is the fruit of your womb."
+            }
+          ]
+        },
+        {
+          "ode": 8,
+          "irmos": {
+            "source_line": 264,
+            "status": "existing_text_reference",
+            "ref": "octoechos.cross-resurrection.3.8.irmos"
+          },
+          "hymns": [
+            {
+              "id": "octoechos.theotokos.3.8.1",
+              "kind": "troparion",
+              "source_line": 264,
+              "source_incipit": "Чины умныя, яко Мати",
+              "uk": "Ти як Мати перевершила розумні чини й стала близькою до Бога; благословляємо, благословенна Діво, Твоє народження Христа і превозносимо повіки.",
+              "en": "As Mother you surpassed the noetic ranks and drew near to God; we bless, blessed Virgin, your bearing of Christ and exalt it forever."
+            },
+            {
+              "id": "octoechos.theotokos.3.8.2",
+              "kind": "troparion",
+              "source_line": 265,
+              "source_incipit": "Доброту естественную",
+              "uk": "Природну красу Ти явила ще прекраснішою у сяйливій плоті Божества. Благословляємо, благословенна Діво, Твоє народження Христа і превозносимо повіки.",
+              "en": "You revealed natural beauty as yet more beautiful in the radiant flesh of the Godhead. We bless, blessed Virgin, your bearing of Christ and exalt it forever."
+            }
+          ]
+        },
+        {
+          "ode": 9,
+          "irmos": {
+            "source_line": 279,
+            "status": "existing_text_reference",
+            "ref": "octoechos.cross-resurrection.3.9.irmos"
+          },
+          "hymns": [
+            {
+              "id": "octoechos.theotokos.3.9.1",
+              "kind": "troparion",
+              "source_line": 279,
+              "source_incipit": "Сытость Твоих похвал",
+              "uk": "Насичення хвалами Тобі, Діво, у благочестивих вірних ніколи не настає: бо до прагнення повсякчас додаючи божественне й духовне прагнення, величаємо Тебе як Матір Божу.",
+              "en": "The pious faithful are never satiated with praises of you, Virgin; continually adding divine and spiritual longing to longing, we magnify you as Mother of God."
+            },
+            {
+              "id": "octoechos.theotokos.3.9.2",
+              "kind": "troparion",
+              "source_line": 280,
+              "source_incipit": "Положил еси нам непостыдную Молитвенницу",
+              "uk": "Ти дав нам, Христе, непосоромлену Молитвенницю — Ту, що народила Тебе. Її благаннями подаєш нам милостивого Духа, Подателя благості, що від Отця через Тебе походить.",
+              "en": "You have given us, Christ, an intercessor who does not put us to shame, her who bore you. Through her supplications you grant us the merciful Spirit, the Giver of goodness, who proceeds from the Father through you."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
