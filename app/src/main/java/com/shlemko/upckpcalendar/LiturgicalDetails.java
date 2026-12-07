@@ -61,9 +61,17 @@ final class LiturgicalDetails {
             for(String reading:holyAnn.readings(en))add(a,body,reading);
             add(a,body,en?"The Hours and Old Testament readings are not yet fully indexed.":"Читання часів та паремії ще не повністю опрацьовано.");
         }
+        AnnunciationPaschal paschalAnn=AnnunciationPaschal.of(date.jdn,date.calendarStyle);
+        if(paschalAnn!=null){
+            a.ui.heading(body,en?"Special order of services":"Особливий порядок богослужінь");
+            for(String rubric:paschalAnn.rubrics(en))add(a,body,rubric);
+            a.ui.heading(body,en?"Selected Matins and Liturgy readings":"Основні читання утрені та літургії");
+            for(String reading:paschalAnn.readings(en))add(a,body,reading);
+            add(a,body,en?"Composite Gospel subdivisions and the full Hours and Old Testament readings require further verification.":"Межі складених Євангелій, повні читання часів та паремій ще потребують звірки.");
+        }
         a.ui.heading(body,en?"Fasting and marriage":"Піст і вінчання");
         add(a,body,en?fastEnglish(date.fasting()):date.fasting());
-        add(a,body,holyAnn!=null?holyAnn.food(en):mark==null?TypikonRules.food(date.jdn,date.calendarStyle,en):
+        add(a,body,paschalAnn!=null?paschalAnn.food(en):holyAnn!=null?holyAnn.food(en):mark==null?TypikonRules.food(date.jdn,date.calendarStyle,en):
             (en?"Food permissions for this coincidence require the special rubric.":"Ступінь посту при цьому збігу визначається особливим уставним приписом."));
         java.util.List<String> reasons=TypikonRules.wedding(date.jdn,date.calendarStyle,en);
         add(a,body,reasons.isEmpty()?(en?"No restriction found in the general rules; confirm parish feasts locally.":"За загальними правилами видання обмеження не виявлено; храмові свята уточнюються в парафії."):(en?"Marriage is not celebrated: ":"Вінчання не відправляється: ")+String.join("; ",reasons));
@@ -83,7 +91,7 @@ final class LiturgicalDetails {
                 a.ui.heading(body,en?"Daily rubrics and commemorations (Ukrainian source)":"Уставні замітки й пам’яті першоджерела");
                 lines(a,body,day.optJSONArray("rubrics"));lines(a,body,day.optJSONArray("commemorations"));
                 add(a,body,(en?"Source pages: ":"Сторінки першоджерела: ")+day.optJSONArray("source_pages"));
-            } else if(holyAnn==null) {
+            } else if(holyAnn==null&&paschalAnn==null) {
                 int delta=date.jdn-date.calendarStyle.pascha(date.civil[0]);
                 JSONObject entry=date.calendarStyle==CalendarStyle.GREGORIAN?null:cycle.optJSONObject(String.valueOf(delta));
                 a.ui.heading(body,en?"Base readings":"Базові читання");
