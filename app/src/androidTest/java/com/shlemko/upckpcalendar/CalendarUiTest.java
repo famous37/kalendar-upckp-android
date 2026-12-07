@@ -44,9 +44,18 @@ public class CalendarUiTest {
             day.add(java.util.Calendar.DAY_OF_MONTH,1);
         }
         assertNull(source.get(day));
-        CalendarIndex index = new CalendarIndex(data, 2026);
+        CalendarIndex index = new CalendarIndex(data, 2026, CalendarStyle.JULIAN, java.util.Locale.forLanguageTag("uk-UA"));
         assertTrue(index.find("ПАСХА").stream().anyMatch(r -> r.date.jdn == CalendarMath.gregorianToJdn(2026,4,12)));
-        assertTrue(index.find("Касіяна Римлянина").stream().anyMatch(r -> r.date.old[1] == 2 && r.date.old[2] == 29));
+        assertTrue("Cassian in a common church year", index.find("Касіяна Римлянина").stream().anyMatch(r -> r.date.jdn == CalendarMath.julianToJdn(2026,2,28)));
+        CalendarIndex leapIndex = new CalendarIndex(data, 2028, CalendarStyle.JULIAN, java.util.Locale.forLanguageTag("uk-UA"));
+        assertTrue("Cassian in a leap church year", leapIndex.find("Касіяна Римлянина").stream().anyMatch(r -> r.date.jdn == CalendarMath.julianToJdn(2028,2,29)));
+        assertFalse(leapIndex.find("Касіяна Римлянина").stream().anyMatch(r -> r.date.jdn == CalendarMath.julianToJdn(2028,2,28)));
+        CalendarIndex english = new CalendarIndex(data, 2026, CalendarStyle.REVISED_JULIAN, java.util.Locale.ENGLISH);
+        assertTrue(english.find("John Cassian").stream().anyMatch(r -> r.date.jdn == CalendarMath.revisedToJdn(2026,2,28)));
+        assertTrue(english.matches(2026, CalendarStyle.REVISED_JULIAN, java.util.Locale.ENGLISH));
+        assertFalse(english.matches(2026, CalendarStyle.JULIAN, java.util.Locale.ENGLISH));
+        assertFalse(english.matches(2026, CalendarStyle.REVISED_JULIAN, java.util.Locale.forLanguageTag("uk-UA")));
+        assertEquals("nativity", CalendarIndex.fold("Nativity"));
         assertEquals(CalendarIndex.fold("пам’ять"),CalendarIndex.fold("пам'ять"));
     }
 

@@ -60,7 +60,7 @@ public final class CalendarData {
 
     Day localized(ChurchDate date) {
         Day base=localizedFixed(date);
-        boolean en=ChurchDate.language.getLanguage().equals("en");
+        boolean en=date.locale.getLanguage().equals("en");
         ArrayList<String> names=new ArrayList<>(base.saints);
         names.removeIf(n -> n.contains("Пахомія Кенського") || n.startsWith("Прав. Йосифа Обручника, Давида, царя, і Якова") || n.startsWith("Righteous Joseph the Betrothed, David") || n.startsWith("Venerable Pachomius of Kens"));
         for(String addition:Menologion2019.memorials(date.jdn,date.calendarStyle,en)) if(!names.contains(addition)) names.add(addition);
@@ -92,7 +92,7 @@ public final class CalendarData {
     }
     private Day localizedFixed(ChurchDate date) {
         String key=String.format(java.util.Locale.ROOT,"%02d-%02d",date.old[1],date.old[2]);
-        if(!ChurchDate.language.getLanguage().equals("en")) {
+        if(!date.locale.getLanguage().equals("en")) {
             Day day=getOld(date.old[1],date.old[2]);
             if (key.equals("02-28") && date.calendarStyle.leap(date.old[0])) {
                 ArrayList<String> names=new ArrayList<>(day.saints);

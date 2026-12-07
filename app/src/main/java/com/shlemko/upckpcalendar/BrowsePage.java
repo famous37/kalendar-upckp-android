@@ -64,7 +64,8 @@ final class BrowsePage {
         page.addView(empty, new LinearLayout.LayoutParams(MATCH, 0, 1));
 
         if (search) {
-            if (index == null || index.year != a.date.civil[0]) index = new CalendarIndex(a.data, a.date.civil[0]);
+            if (index == null || !index.matches(a.date.civil[0], a.date.calendarStyle, a.date.locale))
+                index = new CalendarIndex(a.data, a.date.civil[0], a.date.calendarStyle, a.date.locale);
             filter(a.query);
         } else {
             ArrayList<CalendarIndex.Result> hits = new ArrayList<>();
