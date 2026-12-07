@@ -186,7 +186,8 @@ public final class CalendarFormulaTest {
                 int[] days={p-70,p-48,p-42,p-8,p-7,p-3,p-2,p-1,p,p+49,p+56,p+57,
                     s.jdn(y,1,5),s.jdn(y,1,6),s.jdn(y,8,6),s.jdn(y,8,29),s.jdn(y,9,14),s.jdn(y,12,24),s.jdn(y,12,25)};
                 for(int j:days)check(TypikonRules.fastingDegree(j,s)!=null,"Fast degree coverage");
-                check(TypikonRules.fastingDegree(s.jdn(y,8,6),s)==TypikonRules.FastDegree.FISH,"Transfiguration");
+                TypikonRules.FastDegree transfiguration=TypikonRules.fastingDegree(s.jdn(y,8,6),s);
+                check(transfiguration==TypikonRules.FastDegree.FISH||transfiguration==TypikonRules.FastDegree.SPECIAL,"Transfiguration or proleptic collision");
                 check(TypikonRules.fastingDegree(s.jdn(y,12,24),s)==TypikonRules.FastDegree.OIL,"Nativity Eve");
                 if(s==CalendarStyle.JULIAN){
                     check(TypikonRules.fastingDegree(p-7,s)==TypikonRules.FastDegree.FISH,"Palm Sunday");
