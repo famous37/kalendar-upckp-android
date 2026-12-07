@@ -91,7 +91,7 @@ final class LectionaryCycle {
     }
     static boolean basilLiturgyOnFixedLordFeast(int j,CalendarStyle s){
         int k=fixedKey(j,s);
-        return (k==106||k==1225)&&Math.floorMod(j,7)<=1;
+        return (k==106||k==1225)&&(Math.floorMod(j,7)==6||Math.floorMod(j,7)==0);
     }
     static int fixedKey(int j,CalendarStyle s){
         int[] d=s.date(j);return d[1]*100+d[2];
