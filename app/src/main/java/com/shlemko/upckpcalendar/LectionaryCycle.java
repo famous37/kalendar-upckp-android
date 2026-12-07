@@ -51,10 +51,22 @@ final class LectionaryCycle {
             &&Math.floorMod(j,7)<5&&validOrdinary(backwardIndex(j,s));
     }
     static int backwardIndex(int j,CalendarStyle s){return 230+j-publican(j,s);}
+    /** Typikon Dec 11: proper Forefathers readings use Apostle 29, Gospel 28.
+     * Exchange the corresponding ordinary Sunday slots rather than repeat them. */
+    static int forefathersExchange(int j,CalendarStyle s,int raw,boolean gospel){
+        if(s==CalendarStyle.GREGORIAN||Math.floorMod(j,7)!=6||!validOrdinary(raw))return raw;
+        int year=s.date(SundayCycle.previousPascha(j,s))[0];
+        int forefathers=before(s.jdn(year,12,25),6)-7;
+        int displaced=gospel?rawGospelIndex(forefathers,s):rawApostleIndex(forefathers,s);
+        int proper=(gospel?27:28)*7+6;
+        if(!validOrdinary(displaced)||displaced%7!=6)return raw;
+        if(j==forefathers)return proper;
+        return raw==proper?displaced:raw;
+    }
     static int apostleIndex(int j,CalendarStyle s){
         if(winterWeekdayRepeat(j,s,false))return backwardIndex(j,s);
         if(j==publican(j,s)-1)return 229;
-        return rawApostleIndex(j,s);
+        return forefathersExchange(j,s,rawApostleIndex(j,s),false);
     }
     static int gospelIndex(int j,CalendarStyle s){
         if(winterWeekdayRepeat(j,s,true))return backwardIndex(j,s);
@@ -66,7 +78,7 @@ final class LectionaryCycle {
             if(Math.floorMod(j,7)>=5)return -1; // weekend substitution not yet resolved
             return 77-(start-j);
         }
-        return raw;
+        return forefathersExchange(j,s,raw,true);
     }
     static boolean validOrdinary(int i){return i>=0&&i<230;}
     /** Weekends and other exceptional winter substitutions still need precedence rules. */
