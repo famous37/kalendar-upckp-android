@@ -150,6 +150,8 @@ final class LectionaryCycle {
      * takes precedence over the saint's Matins Gospel. */
     static boolean omitSaintMatins(FixedLectionary.Entry e,int j,CalendarStyle s){
         int tri=triodionDelta(j,s),paschal=elapsed(j,s);
+        // Palm Sunday retains its own Matins Gospel even on Annunciation.
+        if(e.key==325&&tri==-7)return true;
         if(e.key==224||e.key==309){
             if(tri==-42||tri==-35||tri==-28||e.key==309&&(tri==-21||tri==-14))return true;
         }
@@ -274,6 +276,16 @@ final class LectionaryCycle {
             if(j==after(theo,6))out.add(new String[]{"Неділя після Богоявлення","Sunday after Theophany","Eph 4:7-13","Mt 4:12-17"});
         }
         return out;
+    }
+    /** Holy Friday Royal Hours: prophecy, Apostle, Gospel for each Hour.
+     * Byzantine-Slavonic lectionary; preserve the existing verse numbering. */
+    static String[][] holyFridayHours(){
+        return new String[][]{
+            {"Zech 11:10-13","Gal 6:14-18","Mt 27:1-56"},
+            {"Isa 50:4-11","Rom 5:6-11","Mk 15:16-41"},
+            {"Isa 52:13-54:1","Heb 2:11-18","Lk 23:32-49"},
+            {"Jer 11:18-23; 12:15,9-11,14-15","Heb 10:19-31","Jn 18:28-19:37"}
+        };
     }
     static String[] passionGospels(){
         return new String[]{"Jn 13:31-18:1","Jn 18:1-28","Mt 26:57-75","Jn 18:28-19:16",

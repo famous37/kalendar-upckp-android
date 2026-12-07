@@ -60,9 +60,30 @@ final class AnnunciationPaschal {
             delta==-1?(en?"Rom 6:3–11":"Рим. 6:3–11"):(en?"Acts 1:1–8":"Діян. 1:1–8");
     }
     String dayGospel(boolean en){
-        if(delta==-3)return en?"Composite Gospel of Holy Thursday (Mt 26–27, Jn 13, Lk 22).":"Складене Євангеліє Великого четверга (Мф. 26–27, Ін. 13, Лк. 22).";
-        if(delta==-2)return en?"Composite Gospel of Holy Friday (Mt 27, Lk 23, Jn 19).":"Складене Євангеліє Великої п’ятниці (Мф. 27, Лк. 23, Ін. 19).";
+        if(delta==-3)return LectionaryCycle.localize("Mt 26:1-20; Jn 13:3-17; Mt 26:21-39; Lk 22:43-45; Mt 26:40-27:2",en);
+        if(delta==-2)return LectionaryCycle.localize("Mt 27:1-38; Lk 23:39-43; Mt 27:39-54; Jn 19:31-37; Mt 27:55-61",en);
         return delta==-1?(en?"Mt 28:1–20":"Мф. 28:1–20"):(en?"Jn 1:1–17":"Ін. 1:1–17");
+    }
+    /** Retain the twelve Passion Gospels and insert the festal Gospel in place,
+     * as specified by the Slavonic Typikon. No extra numbered Passion Gospel. */
+    List<String> matinsReadings(boolean en){
+        List<String> r=new ArrayList<>();
+        String feast=en?"Gospel of the feast: Lk 1:39–49, 56":"Євангеліє свята: Лк. 1:39–49, 56";
+        if(delta==-2){
+            String[] passion=LectionaryCycle.passionGospels();
+            for(int i=0;i<passion.length;i++){
+                if(i==7)r.add(feast);
+                r.add((i+1)+". "+LectionaryCycle.localize(passion[i],en));
+            }
+        }else{
+            r.add(feast);
+            if(delta==-1){
+                r.add((en?"After the Great Doxology: ":"Після великого славослов’я: ")+LectionaryCycle.localize("Ezek 37:1-14",en));
+                r.add(LectionaryCycle.localize("1Cor 5:6-8, Gal 3:13-14",en));
+                r.add(LectionaryCycle.localize("Mt 27:62-66",en));
+            }
+        }
+        return r;
     }
     List<String> readings(boolean en){
         List<String> r=new ArrayList<>();

@@ -26,6 +26,15 @@ final class LiturgicalDetails {
         add(a,box,(en?"Apostle: ":"Апостол: ")+LectionaryCycle.localize(ap,en));
         add(a,box,(en?"Gospel: ":"Євангеліє: ")+LectionaryCycle.localize(gospel,en));
     }
+    private static void showHolyFridayHours(MainActivity a,LinearLayout body,boolean en){
+        a.ui.heading(body,en?"Royal Hours":"Великі часи");
+        String[] labels=en?new String[]{"First Hour","Third Hour","Sixth Hour","Ninth Hour"}:new String[]{"Перший час","Третій час","Шостий час","Дев’ятий час"};
+        String[][] hours=LectionaryCycle.holyFridayHours();
+        for(int i=0;i<hours.length;i++){
+            add(a,body,labels[i]);
+            for(String reading:hours[i])add(a,body,LectionaryCycle.localize(reading,en));
+        }
+    }
     private static String fastEnglish(String s) {
         if(s.contains("Великий")) return "Great Lent";
         if(s.contains("Страсний")) return "Holy Week";
@@ -72,8 +81,12 @@ final class LiturgicalDetails {
         if(paschalAnn!=null){
             a.ui.heading(body,en?"Special order of services":"Особливий порядок богослужінь");
             for(String rubric:paschalAnn.rubrics(en))add(a,body,rubric);
-            a.ui.heading(body,en?"Matins and Liturgy readings":"Читання утрені та літургії");
-            for(String reading:paschalAnn.readings(en))add(a,body,reading);
+            a.ui.heading(body,en?"Matins readings":"Читання утрені");
+            for(String reading:paschalAnn.matinsReadings(en))add(a,body,reading);
+            if(paschalAnn.delta==-2)showHolyFridayHours(a,body,en);
+            a.ui.heading(body,en?"Liturgy readings":"Читання літургії");
+            java.util.List<String> eucharistic=paschalAnn.readings(en);
+            for(int i=1;i<eucharistic.size();i++)add(a,body,eucharistic.get(i));
         }
         java.util.List<String> cycleNotes=AnnunciationCycle.notes(date.jdn,date.calendarStyle,en);
         if(!cycleNotes.isEmpty()){
@@ -166,6 +179,7 @@ final class LiturgicalDetails {
                         a.ui.heading(body,en?"Matins · Twelve Passion Gospels":"Утреня · дванадцять Страсних Євангелій");
                         String[] passion=LectionaryCycle.passionGospels();
                         for(int i=0;i<passion.length;i++)add(a,body,(i+1)+". "+LectionaryCycle.localize(passion[i],en));
+                        showHolyFridayHours(a,body,en);
                     }
                     SaintCoincidences.MemorialAppointment memorial=SaintCoincidences.memorialAppointment(j,style);
                     if(additional!=null){
@@ -173,6 +187,7 @@ final class LiturgicalDetails {
                         String[][] labels={{"Matins","Утреня"},{"Vespers","Вечірня"},{"First Hour","Перший час"},{"Third Hour","Третій час"},{"Sixth Hour","Шостий час"},{"Ninth Hour","Дев’ятий час"},{"Memorial","За упокій"}};
                         for(int i=0;i<additional.length();i++){
                             JSONArray row=additional.getJSONArray(i);String label=row.getString(0);
+                            if(officeKey==-2&&label.endsWith("Hour"))continue; // already shown with the prophecies
                             boolean memorialReading=label.equals("Memorial");
                             if(memorialReading&&memorial==SaintCoincidences.MemorialAppointment.OMITTED)continue;
                             if(!additionalHeading){a.ui.heading(body,en?"Additional service readings":"Додаткові богослужбові читання");additionalHeading=true;}
