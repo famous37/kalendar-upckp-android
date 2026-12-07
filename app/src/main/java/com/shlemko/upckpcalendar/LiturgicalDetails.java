@@ -254,6 +254,11 @@ final class LiturgicalDetails {
             a.ui.heading(body,en?"Menaion · hymns of fixed commemorations":"Мінея · піснеспіви нерухомих пам’ятей");
             for(String line:menaion)add(a,body,line);
         }
+        java.util.List<String> common=CommonMenaion.notes(date.jdn,date.calendarStyle,en);
+        if(!common.isEmpty()){
+            a.ui.heading(body,en?"Common Menaion · hymns by class of saint":"Загальна Мінея · піснеспіви за чином святості");
+            for(String line:common)add(a,body,line);
+        }
         java.util.List<String> chants=LiturgyChants.notes(date.jdn,date.calendarStyle,en);
         if(!chants.isEmpty()){
             a.ui.heading(body,en?"Liturgy · chant verses":"Літургія · прокимни та причасні");
