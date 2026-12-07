@@ -43,7 +43,9 @@ public class SaintCoincidencesTest {
                 assertTrue(SaintCoincidences.notes(style.jdn(y,7,15),style,false).isEmpty());
             }
         }
-        int j=CalendarMath.gregorianToJdn(2024,5,6);
+        // In 1983 Pascha was May 8; the fixed feast fell on Holy Friday, May 6.
+        int j=CalendarMath.gregorianToJdn(1983,5,9);
+        assertEquals(CalendarMath.gregorianToJdn(1983,5,8),CalendarStyle.JULIAN.pascha(1983));
         assertTrue(String.join(" ",SaintCoincidences.notes(j,CalendarStyle.JULIAN,false)).contains("перенесено з"));
         assertTrue(SaintCoincidences.notes(j,CalendarStyle.GREGORIAN,false).isEmpty());
     }
