@@ -178,6 +178,29 @@ public final class CalendarFormulaTest {
         check(SundayCycle.tone(CalendarMath.gregorianToJdn(2027,6,27),CalendarStyle.JULIAN)==8,"2027 All Saints");
         check(SundayCycle.matins(CalendarMath.gregorianToJdn(2027,6,27),CalendarStyle.JULIAN)==1,"2027 All Saints matins");
         check(SundayCycle.tone(CalendarMath.gregorianToJdn(2019,6,16),CalendarStyle.JULIAN)==7,"Pentecost nominal tone in 2019 source");
+        // All supported years and both Orthodox fixed-date calendars; ensure
+        // the movable fasting rules hold wherever no other feast collides.
+        for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+            for(int y=1;y<=9999;y++){
+                int p=s.pascha(y);
+                int[] days={p-70,p-48,p-42,p-8,p-7,p-3,p-2,p-1,p,p+49,p+56,p+57,
+                    s.jdn(y,1,5),s.jdn(y,1,6),s.jdn(y,8,6),s.jdn(y,8,29),s.jdn(y,9,14),s.jdn(y,12,24),s.jdn(y,12,25)};
+                for(int j:days)check(TypikonRules.fastingDegree(j,s)!=null,"Fast degree coverage");
+                check(TypikonRules.fastingDegree(s.jdn(y,8,6),s)==TypikonRules.FastDegree.FISH,"Transfiguration");
+                check(TypikonRules.fastingDegree(s.jdn(y,12,24),s)==TypikonRules.FastDegree.OIL,"Nativity Eve");
+                if(s==CalendarStyle.JULIAN){
+                    check(TypikonRules.fastingDegree(p-7,s)==TypikonRules.FastDegree.FISH,"Palm Sunday");
+                    check(TypikonRules.fastingDegree(p-8,s)==TypikonRules.FastDegree.ROE||s.date(p-8)[1]*100+s.date(p-8)[2]==325,"Lazarus Saturday");
+                    check(TypikonRules.fastingDegree(p-1,s)==TypikonRules.FastDegree.HOLY_SATURDAY||s.date(p-1)[1]*100+s.date(p-1)[2]==325,"Holy Saturday");
+                }
+            }
+        }
+        CalendarStyle fs=CalendarStyle.REVISED_JULIAN;
+        check(TypikonRules.fastingDegree(fs.jdn(2026,12,7),fs)==TypikonRules.FastDegree.STRICT,"Monday of Nativity fast");
+        check(TypikonRules.fastingDegree(fs.jdn(2026,12,8),fs)==TypikonRules.FastDegree.OIL,"Tuesday of Nativity fast");
+        check(TypikonRules.fastingDegree(fs.jdn(2026,12,12),fs)==TypikonRules.FastDegree.FISH,"Saturday of Nativity fast");
+        check(TypikonRules.fastingDegree(fs.jdn(2026,12,20),fs)==TypikonRules.FastDegree.OIL,"No fish December 20–24");
+        check(TypikonRules.fastingDegree(fs.jdn(2026,12,25),fs)==TypikonRules.FastDegree.FREE,"Nativity");
         System.out.println("All Julian/Pascha/fast informational tests passed.");
     }
 }
