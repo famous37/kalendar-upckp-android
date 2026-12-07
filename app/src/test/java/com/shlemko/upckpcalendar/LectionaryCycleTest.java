@@ -168,6 +168,41 @@ public class LectionaryCycleTest {
         int dormition=s.jdn(2025,8,15);
         assertEquals(dormition-1,LectionaryCycle.ordinaryTransferTarget(dormition,s));
     }
+    @Test public void nativitySaturdayReadingExchange(){
+        int checked=0;
+        for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+            for(int y=1;y<=9999;y++){
+                int nat=s.jdn(y,12,25),sat=LectionaryCycle.nativitySaturday(nat);
+                assertEquals(5,Math.floorMod(sat,7));
+                assertTrue(sat<nat-1&&sat>=nat-8);
+                assertTrue(LectionaryCycle.replacesOrdinaryLiturgy(sat,s));
+                assertTrue(LectionaryCycle.festalWeekends(sat,s).stream().anyMatch(x->x[3].equals("Lk 13:18-29")));
+                for(boolean gospel:new boolean[]{false,true}){
+                    int raw=gospel?LectionaryCycle.rawGospelIndex(sat,s):LectionaryCycle.rawApostleIndex(sat,s);
+                    int proper=(gospel?28:25)*7+5;
+                    if(!LectionaryCycle.validOrdinary(raw)||raw%7!=5)continue;
+                    assertEquals(proper,LectionaryCycle.nativitySaturdayExchange(sat,s,raw,gospel));
+                    int other=sat+proper-raw;
+                    if((gospel?LectionaryCycle.rawGospelIndex(other,s):LectionaryCycle.rawApostleIndex(other,s))==proper){
+                        assertEquals(raw,LectionaryCycle.nativitySaturdayExchange(other,s,proper,gospel));
+                        checked++;
+                    }
+                }
+            }
+        }
+        assertTrue(checked>0);
+    }
+    @Test public void lordFeastAdjacentTransfers(){
+        CalendarStyle s=CalendarStyle.JULIAN;
+        int transfiguration=s.jdn(2025,8,6);
+        assertEquals(transfiguration-1,LectionaryCycle.ordinaryTransferTarget(transfiguration,s));
+        for(int y=1900;y<=2200;y++){
+            for(int key:new int[]{106,806,914,1225}){
+                int j=s.jdn(y,key/100,key%100);
+                assertEquals(Math.floorMod(j,7)!=6,LectionaryCycle.ordinaryTransferFeast(j,s));
+            }
+        }
+    }
     @Test public void previousYearCycleInJanuary(){
         CalendarStyle s=CalendarStyle.JULIAN;
         int j=CalendarMath.gregorianToJdn(2027,1,4);
