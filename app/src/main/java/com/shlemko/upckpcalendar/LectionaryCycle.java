@@ -75,7 +75,11 @@ final class LectionaryCycle {
         if(d>=-6&&d<=-4)return SeasonalLiturgy.PRESANCTIFIED;
         if(d>=-48&&d<=-8){
             if(w>=5)return SeasonalLiturgy.CHRYSOSTOM;
-            if(w==2||w==4||d==-17)return SeasonalLiturgy.PRESANCTIFIED;
+            int pascha=SundayCycle.nextPascha(j,s);
+            int churchYear=s.date(pascha)[0];
+            int ann=s.jdn(churchYear,3,25)-pascha;
+            int canonDay=(ann==-18||ann==-17)?-19:-17;
+            if(w==2||w==4||d==canonDay)return SeasonalLiturgy.PRESANCTIFIED;
             return SeasonalLiturgy.NO_FULL_LITURGY;
         }
         if(d==-7||j==SundayCycle.previousPascha(j,s))return SeasonalLiturgy.CHRYSOSTOM;
