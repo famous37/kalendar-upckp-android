@@ -199,8 +199,11 @@ final class LiturgicalDetails {
                             String[][] readings=FixedLectionary.evesVespers(nativity);
                             for(int i=0;i<readings.length;i++)add(a,body,(i+1)+". "+LectionaryCycle.localize(readings[i][0],en));
                             if(nativity){
-                                add(a,body,LectionaryCycle.localize(hours==eve?"Heb 1:1-12":"Gal 3:15-22",en));
-                                add(a,body,LectionaryCycle.localize(hours==eve?"Lk 2:1-20":"Mt 13:31-36",en));
+                                // Slavonic service directions (2019 and 2024):
+                                // these readings belong to Vespers even when it is separate.
+                                add(a,body,en?(hours==eve?"Joined to the Liturgy of St Basil the Great.":"Vespers served separately from the Liturgy of St John Chrysostom."):(hours==eve?"У поєднанні з літургією святителя Василія Великого.":"Вечірня звершується окремо від літургії святителя Іоана Золотоустого."));
+                                add(a,body,LectionaryCycle.localize("Heb 1:1-12",en));
+                                add(a,body,LectionaryCycle.localize("Lk 2:1-20",en));
                             }else{
                                 if(hours==eve){
                                     add(a,body,LectionaryCycle.localize("1Cor 9:19-27",en));
