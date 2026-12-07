@@ -39,17 +39,18 @@ public class GlobalTypographyTest {
         SharedPreferences prefs=CalendarPreferences.prefs(c);
         int previous=prefs.getInt("fontSize",18);
         try {
-            float[] small=measure(16), normal=measure(18), large=measure(28);
+            float[] small=measure(16), normal=measure(18), medium=measure(20), bigger=measure(24), large=measure(28);
             for(int i=0;i<normal.length;i++){
-                assertTrue("Role "+i+" should grow",large[i]>normal[i] && normal[i]>small[i]);
+                assertTrue("Role "+i+" should grow",large[i]>bigger[i] && bigger[i]>medium[i] && medium[i]>normal[i] && normal[i]>small[i]);
             }
             assertArrayEquals(normal,measure(18),.05f);
+            final int[] day=new int[1];
             rule.getScenario().onActivity(a->{
-                int day=a.date.jdn;
+                day[0]=a.date.jdn;
                 a.setFontSize(28);
             });
             InstrumentationRegistry.getInstrumentation().waitForIdleSync();
-            rule.getScenario().onActivity(a->assertEquals(28,a.fontSize()));
+            rule.getScenario().onActivity(a->{assertEquals(28,a.fontSize());assertEquals(day[0],a.date.jdn);});
         } finally {
             prefs.edit().putInt("fontSize",previous).commit();
             rule.getScenario().recreate();

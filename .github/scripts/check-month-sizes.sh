@@ -14,7 +14,7 @@ check() {
   adb shell wm density "$density"
   adb shell settings put system font_scale "$scale"
   adb shell am instrument -w -r -e class com.shlemko.upckpcalendar.MonthGeometryTest \
-    com.shlemko.upckpcalendar.beta.test/androidx.test.runner.AndroidJUnitRunner | tee "$RUNNER_TEMP/month-$label.log"
+    com.shlemko.upckpcalendar.beta.test/com.shlemko.upckpcalendar.CalendarTestRunner | tee "$RUNNER_TEMP/month-$label.log"
   grep -Fq 'OK (1 test)' "$RUNNER_TEMP/month-$label.log"
 }
 check small 640x1136 320 1.4

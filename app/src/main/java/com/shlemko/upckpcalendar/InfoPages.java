@@ -51,10 +51,14 @@ final class InfoPages {
                 })));
         }
         group(page,R.string.language);
-        String[] languages={"Українська","English"};
-        int lang=CalendarPreferences.language(a).getLanguage().equals("en")?1:0;
+        boolean en=CalendarPreferences.language(a).getLanguage().equals("en");
+        String[] languages={en?"System default":"За мовою системи","Українська","English"};
+        String selectedLanguage=a.prefs.getString("language","system");
+        int lang="uk".equals(selectedLanguage)?1:"en".equals(selectedLanguage)?2:0;
         page.addView(ui.link(R.drawable.ic_settings,a.getString(R.string.language),languages[lang],()->CalendarDialog.choose(a,a.getString(R.string.language),languages,lang,which->{
-                a.prefs.edit().putString("language",which==0?"uk":"en").apply();CalendarWidget.refreshAll(a);a.recreate();
+                if(which==0)a.prefs.edit().remove("language").apply();
+                else a.prefs.edit().putString("language",which==1?"uk":"en").apply();
+                CalendarWidget.refreshAll(a);a.recreate();
             })));
 
         group(page,R.string.updates);

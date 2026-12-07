@@ -126,8 +126,14 @@ jobs:
           disable-animations: true
           script: |
             adb wait-for-device
-            adb shell input keyevent 82
-            if ! gradle --offline --no-daemon :app:connectedDebugAndroidTest; then if [ "${{ matrix.api }}" != "24" ]; then exit 1; fi; adb wait-for-device && adb shell input keyevent 82 && gradle --offline --no-daemon :app:connectedDebugAndroidTest; fi
+            bash .github/scripts/prepare-test-emulator.sh
+            if ! gradle --offline --no-daemon :app:connectedDebugAndroidTest; then
+              adb shell dumpsys window > "$RUNNER_TEMP/window-focus-before-retry.txt" || true
+              adb logcat -d -t 2000 > "$RUNNER_TEMP/emulator-logcat.txt" || true
+              if [ "${{ matrix.api }}" != "24" ]; then exit 1; fi
+              bash .github/scripts/prepare-test-emulator.sh
+              gradle --offline --no-daemon :app:connectedDebugAndroidTest
+            fi
             mkdir -p screenshots
             if [ "${{ matrix.api }}" = "37.0" ]; then bash .github/scripts/check-month-sizes.sh; fi
             if [ "${{ matrix.api }}" != "24" ]; then adb pull /sdcard/Pictures/KalendarThemeQA/. screenshots/; fi
@@ -139,6 +145,8 @@ jobs:
             screenshots/*.png
             app/build/outputs/androidTest-results/connected/
             app/build/reports/androidTests/connected/
+            ${{ runner.temp }}/window-focus-before-retry.txt
+            ${{ runner.temp }}/emulator-logcat.txt
           if-no-files-found: warn
 
   publish-signed:
