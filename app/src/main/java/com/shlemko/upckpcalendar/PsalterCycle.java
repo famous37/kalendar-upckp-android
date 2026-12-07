@@ -1,0 +1,137 @@
+package com.shlemko.upckpcalendar;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+/** Typikon chapter 17: ordinary Psalter stichology, civil evening convention.
+ * Each row: Matins; First, Third, Sixth, Ninth Hours; Vespers that evening.
+ * The ordinary schedule is distinguished from local festal combinations.
+ */
+final class PsalterCycle {
+    private PsalterCycle(){}
+    enum Period { SUMMER, WINTER, LENT, FIFTH_WEEK, FIFTH_TRANSFER, HOLY_WEEK, PASCHAL }
+    private static final int[][][] SUMMER={
+        {{4,5},{},{},{},{},{6}},{{7,8},{},{},{},{},{9}},{{10,11},{},{},{},{},{12}},
+        {{13,14},{},{},{},{},{15}},{{19,20},{},{},{},{},{18}},{{16,17},{},{},{},{},{1}},{{2,3},{},{},{},{},{}}
+    };
+    private static final int[][][] WINTER={
+        {{4,5,6},{},{},{},{},{18}},{{7,8,9},{},{},{},{},{18}},{{10,11,12},{},{},{},{},{18}},
+        {{13,14,15},{},{},{},{},{18}},{{19,20},{},{},{},{},{18}},{{16,17},{},{},{},{},{1}},{{2,3},{},{},{},{},{}}
+    };
+    private static final int[][][] LENT={
+        {{4,5,6},{},{7},{8},{9},{18}},{{10,11,12},{13},{14},{15},{16},{18}},
+        {{19,20,1},{2},{3},{4},{5},{18}},{{6,7,8},{9},{10},{11},{12},{18}},
+        {{13,14,15},{},{19},{20},{},{18}},{{16,17},{},{},{},{},{1}},{{2,3},{},{},{},{},{}}
+    };
+    private static final int[][][] FIFTH={
+        {{4,5,6},{},{7},{8},{9},{10}},{{11,12,13},{14},{15},{16},{18},{19}},
+        {{20,1,2},{3},{4},{5},{6},{7}},{{8},{},{9},{10},{11},{12}},
+        {{13,14,15},{},{19},{20},{},{18}},{{16,17},{},{},{},{},{1}},{{2,3},{},{},{},{},{}}
+    };
+    private static final int[][][] TRANSFER={
+        {{4,5,6},{7},{8},{9},{10},{11}},{{12},{},{13},{14},{15},{16}},
+        {{19,20,1},{2},{3},{4},{5},{}},{{6,7,8},{9},{10},{11},{12},{}},
+        {{13,14,15},{},{19},{20},{},{18}},{{16,17},{},{},{},{},{1}},{{2,3},{},{},{},{},{}}
+    };
+    private static final int[][][] HOLY={
+        {{4,5,6},{},{7},{8},{},{18}},{{9,10,11},{},{12},{13},{},{18}},
+        {{14,15,16},{},{19},{20},{},{18}},{{},{},{},{},{},{}},{{},{},{},{},{},{}},
+        {{17},{},{},{},{},{}},{{2,3},{},{},{},{},{}}
+    };
+    private static final int[][] EMPTY={{},{},{},{},{},{}};
+    static Period period(int j,CalendarStyle s){
+        int d=LectionaryCycle.deltaToUpcoming(j,s),e=LectionaryCycle.elapsed(j,s);
+        if(e>=0&&e<=6)return Period.PASCHAL;
+        if(d>=-7&&d<=-1)return Period.HOLY_WEEK;
+        if(d>=-48&&d<=-8){
+            if(d>=-20&&d<=-15){
+                int p=SundayCycle.nextPascha(j,s),y=s.date(p)[0],ann=s.jdn(y,3,25)-p;
+                return ann==-18||ann==-17?Period.FIFTH_TRANSFER:Period.FIFTH_WEEK;
+            }
+            return Period.LENT;
+        }
+        if(d>=-63&&d<=-49)return Period.SUMMER;
+        int k=LectionaryCycle.fixedKey(j,s);
+        int f=MeetingCycle.feastDelta(j,s),rel=j-s.pascha(s.date(j)[0]);
+        if(f<=-48&&rel>=MeetingCycle.forefeastDelta(f)&&rel>=f-2&&rel<=MeetingCycle.endDelta(f))
+            return Period.SUMMER;
+        if((k>=922&&k<1220&&!(k>=1120&&k<=1125))||(k>=115&&k<322&&d<-63))
+            return Period.WINTER;
+        return Period.SUMMER;
+    }
+    static int[][] ordinary(int j,CalendarStyle s){
+        int w=Math.floorMod(j,7);
+        Period p=period(j,s);
+        int[][] src;
+        switch(p){
+            case WINTER:src=WINTER[w];break;
+            case LENT:src=LENT[w];break;
+            case FIFTH_WEEK:src=FIFTH[w];break;
+            case FIFTH_TRANSFER:src=TRANSFER[w];break;
+            case HOLY_WEEK:src=HOLY[w];break;
+            case PASCHAL:src=EMPTY;break;
+            default:src=SUMMER[w];
+        }
+        int[][] out=new int[6][];
+        for(int i=0;i<6;i++)out[i]=src[i].clone();
+        if(p==Period.PASCHAL&&LectionaryCycle.elapsed(j,s)==6)out[5]=new int[]{1};
+        if(p==Period.LENT||p==Period.FIFTH_WEEK||p==Period.FIFTH_TRANSFER||p==Period.HOLY_WEEK){
+            if(LectionaryCycle.fixedKey(j,s)==325||LectionaryCycle.fixedKey(j+1,s)==325)out[5]=new int[0];
+        }
+        return out;
+    }
+    static String numbers(int[] values){
+        StringBuilder b=new StringBuilder();
+        for(int v:values){if(b.length()>0)b.append(", ");b.append(v);}
+        return b.toString();
+    }
+    static List<String> notes(int j,CalendarStyle s,boolean en){
+        List<String> out=new ArrayList<>();
+        if(s==CalendarStyle.GREGORIAN)return out;
+        Period p=period(j,s);
+        int[][] row=ordinary(j,s);
+        int w=Math.floorMod(j,7),d=LectionaryCycle.deltaToUpcoming(j,s),e=LectionaryCycle.elapsed(j,s);
+        boolean ordinarySeason=p==Period.SUMMER||p==Period.WINTER;
+        ServiceRank.Rank rank=ServiceRank.fixedRank(LectionaryCycle.fixedKey(j,s));
+        ServiceRank.Rank nextRank=ServiceRank.fixedRank(LectionaryCycle.fixedKey(j+1,s));
+        boolean currentFestal=rank!=null&&rank.doxology;
+        boolean nextFestal=nextRank!=null&&nextRank.polyeleos;
+        boolean transferred=!SaintCoincidences.notes(j,s,en).isEmpty()||!MeetingCycle.notes(j,s,en).isEmpty();
+        if(ordinarySeason&&p==Period.WINTER&&currentFestal&&row[0].length==3){
+            int third=row[0][2];row[0]=Arrays.copyOf(row[0],2);
+            row[5]=rank.vigil?new int[0]:new int[]{third};
+        }
+        String[] uk={"Утреня","Перший час","Третій час","Шостий час","Дев’ятий час","Вечірня цього дня"};
+        String[] eng={"Matins","First Hour","Third Hour","Sixth Hour","Ninth Hour","Vespers that evening"};
+        if(p==Period.PASCHAL&&e<6||p==Period.HOLY_WEEK&&(d==-3||d==-2)){
+            out.add(en?"Kathisma reading is suspended.":"Читання кафизм припиняється.");
+            return out;
+        }
+        if(p==Period.HOLY_WEEK&&d==-1){
+            out.add(en?"Matins: kathisma 17 with the Praises.":"Утреня: 17-та кафизма з похвалами.");
+            return out;
+        }
+        if(ordinarySeason&&e!=7&&w<=5)
+            out.add((en?"Midnight Office: ":"Полунощниця: ")+(w==5?9:17));
+        for(int i=0;i<6;i++){
+            if(i==5&&ordinarySeason&&w!=5&&nextFestal){
+                if(LectionaryCycle.fixedLordFeast(j+1,s)&&w!=6)
+                    out.add(en?"Vespers that evening: no kathisma (Lord's feast).":"Вечірня цього дня: без кафизми (Господнє свято).");
+                else out.add(en?"Vespers that evening: first antiphon of kathisma 1.":"Вечірня цього дня: перший антифон 1-ї кафизми.");
+            }else if(row[i].length>0){
+                out.add((en?eng[i]:uk[i])+": "+numbers(row[i]));
+            }
+        }
+        if(w==6&&p!=Period.PASCHAL){
+            boolean babylon=d==-63||d==-56||d==-49;
+            if(babylon)out.add(en?"Matins: polyeleos and Psalm 136.":"Утреня: полієлей і псалом 136.");
+            else if(p==Period.WINTER||e==7||currentFestal)
+                out.add(en?"Matins: polyeleos.":"Утреня: полієлей.");
+            else if(d!=-7)out.add(en?"Matins: kathisma 17 when no polyeleos is appointed.":"Утреня: 17-та кафизма, якщо не призначено полієлею.");
+        }
+        if(ordinarySeason&&currentFestal||transferred)
+            out.add(en?"Festal and local service rubrics may modify the ordinary Psalter order.":"Святковий і місцевий устав можуть змінювати рядовий порядок Псалтиря.");
+        return out;
+    }
+}
