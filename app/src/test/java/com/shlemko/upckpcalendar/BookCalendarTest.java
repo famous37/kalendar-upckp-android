@@ -11,7 +11,19 @@ public class BookCalendarTest {
         assertEquals("Четвер",christmas.weekday());
         assertArrayEquals(new int[]{2100,3,14},CalendarMath.julianToGregorian(2100,2,29));
         assertArrayEquals(new int[]{2100,3,15},CalendarMath.julianToGregorian(2100,3,1));
-        assertEquals("02-29",new ChurchDate(ChurchDate.favoriteInYear("02-29",2099)).favoriteKey());
+        java.util.Locale uk=java.util.Locale.forLanguageTag("uk-UA");
+        CalendarStyle style=CalendarStyle.JULIAN;
+        ChurchDate common=new ChurchDate(style.jdn(2099,2,28),style,uk);
+        ChurchDate leap=new ChurchDate(style.jdn(2100,2,29),style,uk);
+        assertEquals(common.jdn,ChurchDate.favoriteInYear("02-29",common));
+        assertEquals(leap.jdn,ChurchDate.favoriteInYear("02-29",leap));
+        assertTrue(common.matchesFavorite("02-29"));
+        assertTrue(leap.matchesFavorite("02-29"));
+        assertEquals(0,ChurchDate.favoriteInYear("02-30",common));
+        for(CalendarStyle other:new CalendarStyle[]{CalendarStyle.REVISED_JULIAN,CalendarStyle.GREGORIAN}){
+            ChurchDate century=new ChurchDate(other.jdn(2100,2,28),other,uk);
+            assertEquals(century.jdn,ChurchDate.favoriteInYear("02-29",century));
+        }
     }
     @Test public void feastClassAndFastingMarkersRemainIndependent() {
         int pascha=CalendarMath.orthodoxPaschaJdn(2027);
