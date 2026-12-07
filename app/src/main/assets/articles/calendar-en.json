@@ -1,0 +1,439 @@
+{
+  "language": "en",
+  "title": "Church calendars of the Orthodox world",
+  "subtitle": "Julian, Revised Julian, Gregorian and Oriental traditions",
+  "author": "Vasyl Shlemko",
+  "edition": "History and liturgy · November 2026",
+  "sections": [
+    {
+      "id": "s1",
+      "title": "Calendar and Paschal computation",
+      "toc": "Calendar and Paschal computation",
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "Why do some Orthodox Christians celebrate Christmas on 25 December and others on 7 January, while often celebrating Pascha together? Two cycles coexist: fixed feasts tied to calendar dates and movable feasts depending on the Resurrection of Christ. [1, 2]"
+        },
+        {
+          "kind": "h3",
+          "text": "Historical foundations"
+        },
+        {
+          "kind": "p",
+          "text": "Julian calendar. Introduced under Julius Caesar in 45 BC. Every fourth year is a leap year; the mean year is 365.25 days. During 1900–2099 the difference from the Gregorian calendar is 13 days."
+        },
+        {
+          "kind": "p",
+          "text": "Gregorian calendar. Introduced in 1582. Century years are leap years only if divisible by 400. The mean year is 365.2425 days. It is the principal civil calendar today."
+        },
+        {
+          "kind": "p",
+          "text": "Revised Julian calendar. The 1923 reform associated with astronomer Milutin Milanković. Century years are leap years if their remainder modulo 900 is 200 or 600. The mean year is 365.242222… days. Dates agree with the Gregorian calendar through 28 February 2800. [2, 3]"
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "Model",
+            "Fixed feasts",
+            "Paschal computation"
+          ],
+          "rows": [
+            [
+              "Julian",
+              "Old style",
+              "Traditional"
+            ],
+            [
+              "Revised Julian",
+              "New style",
+              "Predominantly traditional"
+            ],
+            [
+              "Gregorian",
+              "New style",
+              "Western or traditional"
+            ],
+            [
+              "Coptic / Ethiopian",
+              "Own systems",
+              "Alexandrian"
+            ]
+          ]
+        },
+        {
+          "kind": "aside",
+          "text": "Calendar style alone determines neither Paschal computation, rite nor canonical status. All dates below use the civil Gregorian calendar."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Old- and new-calendar Orthodox churches",
+      "toc": "Byzantine tradition",
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "In most Byzantine-rite churches, the difference concerns fixed feasts, while the traditional Paschal computation is retained. [1–5]"
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "Calendar practice",
+            "Churches and jurisdictions"
+          ],
+          "rows": [
+            [
+              "Julian · Christmas 7 January",
+              "Patriarchate of Jerusalem; Russian, Serbian, Georgian and Macedonian Orthodox Churches (Archbishopric of Ohrid); Polish Autocephalous Orthodox Church (with exceptions)."
+            ],
+            [
+              "Julian · other communities",
+              "Churches of Sinai and Japan; ROCOR; Ukrainian Orthodox Church; tradition of the UOC Kyiv Patriarchate; Belarusian Exarchate."
+            ],
+            [
+              "Julian · local communities",
+              "Mount Athos; many Orthodox communities in Moldova; communities in Latvia, Estonia and Lithuania of the Moscow tradition; some communities in Alaska, Slovakia and the diaspora."
+            ],
+            [
+              "Revised Julian · Christmas 25 December",
+              "Patriarchates of Constantinople, Alexandria and Antioch; Romanian, Bulgarian, Greek, Cypriot and Albanian Orthodox Churches; Orthodox Church of Ukraine."
+            ],
+            [
+              "New style or both",
+              "Orthodox Church of the Czech Lands and Slovakia; Orthodox Church in America; Estonian Apostolic Orthodox Church; Greek Archdioceses of America and Australia; Antiochian Archdiocese of North America; Ukrainian communities in the USA and Canada (local exceptions)."
+            ],
+            [
+              "New style and Western Paschal computation",
+              "Orthodox Church of Finland: new style for fixed feasts and Gregorian Easter."
+            ]
+          ]
+        },
+        {
+          "kind": "h3",
+          "text": "Local exceptions"
+        },
+        {
+          "kind": "p",
+          "text": "Mount Athos, under Constantinople, retains the old style. The Polish Church returned to it in 2014, allowing individual parishes to use the new style. [4]"
+        },
+        {
+          "kind": "p",
+          "text": "The OCU adopted the Revised Julian calendar on 1 September 2023, allowing parishes and monasteries to retain the old style. [5] The old style is also widespread in the Metropolis of Bessarabia of the Romanian Patriarchate. [6]"
+        },
+        {
+          "kind": "p",
+          "text": "Most OCA parishes use the new style, but Alaska and other communities retain the old style. Jurisdictions do not always coincide with national borders; diaspora practice can be determined by the local diocese or parish."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Distinct calendar and liturgical traditions",
+      "toc": "Oriental Orthodox Churches",
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "The Oriental Orthodox Churches are a historic church family that did not accept the decisions of the Council of Chalcedon in 451. Their liturgical calendars are not merely variants of the Byzantine calendar of saints. [7]"
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "Church",
+            "Calendar tradition",
+            "Christmas / Easter 2027"
+          ],
+          "rows": [
+            [
+              "Coptic Orthodox Church of Alexandria",
+              "Coptic calendar, twelve 30-day months and five or six additional days; Era of the Martyrs.",
+              "7 January / 2 May"
+            ],
+            [
+              "Ethiopian Orthodox Tewahedo Church",
+              "Ethiopian (Ge’ez) calendar, thirteen months; its own era and Paschal computation (Bahire Hasab).",
+              "7 January / 2 May"
+            ],
+            [
+              "Eritrean Orthodox Tewahedo Church",
+              "Related Ethiopian-Eritrean calendar, Alexandrian tradition.",
+              "7 January / 2 May"
+            ],
+            [
+              "Armenian Apostolic Church",
+              "Predominantly Gregorian calendar; combined Nativity and Theophany.",
+              "6 January / 28 March"
+            ],
+            [
+              "Armenian Patriarchate of Jerusalem",
+              "Julian tradition; combined Nativity and Theophany.",
+              "19 January / 2 May*"
+            ],
+            [
+              "Syriac Orthodox Church of Antioch",
+              "Mostly new style; Paschal computation varies by region.",
+              "25 December* / 2 May or 28 March"
+            ],
+            [
+              "Malankara Orthodox Syrian Church",
+              "Gregorian practice; West Syriac rite.",
+              "25 December / 28 March"
+            ],
+            [
+              "Jacobite Syrian Christian Church",
+              "Indian community of the Syriac Patriarchate; Gregorian Paschal computation.",
+              "25 December / 28 March"
+            ]
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "* Local exceptions are possible, particularly in the Holy Land. The Coptic Nativity date of 29 Kiahk requires liturgical adjustment in some years. The 2027 dates are calculated where official calendars have not been published. Dates and rules: [8–14, 18]."
+        },
+        {
+          "kind": "p",
+          "text": "The Armenian Apostolic tradition encompasses the Catholicosates of Etchmiadzin and Cilicia and the Patriarchates of Jerusalem and Constantinople. Jerusalem has a distinct calendar practice. [7, 10, 14]"
+        },
+        {
+          "kind": "aside",
+          "text": "The Coptic and Ethiopian systems share an Alexandrian basis but differ in eras and have their own saints, fasting cycles and liturgical services."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Principal feasts in 2027",
+      "toc": "Principal feasts in 2027",
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "Dates are for the Byzantine rite. Oriental Orthodox churches require their own liturgical calendars. [1, 11, 15]"
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "Feast",
+            "Julian",
+            "Revised Julian",
+            "Western model¹"
+          ],
+          "rows": [
+            [
+              "Nativity of Christ",
+              "7 January",
+              "25 December",
+              "25 December"
+            ],
+            [
+              "Theophany",
+              "19 January",
+              "6 January",
+              "6 January"
+            ],
+            [
+              "Meeting of the Lord",
+              "15 February",
+              "2 February",
+              "2 February"
+            ],
+            [
+              "Annunciation",
+              "7 April",
+              "25 March",
+              "25 March"
+            ],
+            [
+              "Beginning of Great Lent",
+              "15 March",
+              "15 March",
+              "8 February"
+            ],
+            [
+              "Palm Sunday",
+              "25 April",
+              "25 April",
+              "21 March"
+            ],
+            [
+              "Pascha",
+              "2 May",
+              "2 May",
+              "28 March"
+            ],
+            [
+              "Ascension",
+              "10 June",
+              "10 June",
+              "6 May"
+            ],
+            [
+              "Pentecost",
+              "20 June",
+              "20 June",
+              "16 May"
+            ],
+            [
+              "Transfiguration",
+              "19 August",
+              "6 August",
+              "6 August"
+            ],
+            [
+              "Dormition",
+              "28 August",
+              "15 August",
+              "15 August"
+            ],
+            [
+              "Nativity of the Theotokos",
+              "21 September",
+              "8 September",
+              "8 September"
+            ],
+            [
+              "Exaltation of the Cross",
+              "27 September",
+              "14 September",
+              "14 September"
+            ],
+            [
+              "Entrance into the Temple",
+              "4 December",
+              "21 November",
+              "21 November"
+            ],
+            [
+              "St Nicholas",
+              "19 December",
+              "6 December",
+              "6 December"
+            ]
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "¹ New style with Western Paschal computation. Great Lent begins according to the Byzantine rite, not the Roman Catholic calendar. Fixed dates are nominal; liturgical transfers are possible."
+        },
+        {
+          "kind": "h3",
+          "text": "Why can Pascha be shared?"
+        },
+        {
+          "kind": "p",
+          "text": "Paschal computations rely on ecclesiastical tables of the equinox and full moon, not simply modern astronomical observations. New-style churches have generally retained traditional Paschal computation. In 2027 the two computations differ by five weeks. [1, 11, 15]"
+        },
+        {
+          "kind": "aside",
+          "text": "In 2027 Pascha in the Orthodox Church of Finland falls on 28 March, compared with 2 May in most other Byzantine-rite churches."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Conclusions and sources",
+      "toc": "Conclusions and sources",
+      "blocks": [
+        {
+          "kind": "h3",
+          "text": "Other church communities"
+        },
+        {
+          "kind": "p",
+          "text": "Old Calendarist and Old Believer communities. Greek Old Calendarist synods, Romanian and Bulgarian Old Calendarist churches, some communities in Cyprus, True Orthodox and catacomb jurisdictions, Old Believers of the Belokrinitsa hierarchy, the Russian Old Orthodox Church and Pomorians retain the Julian tradition. [4, 16]"
+        },
+        {
+          "kind": "p",
+          "text": "Other Eastern Christian churches. The Assyrian Church of the East (including the Chaldean Syrian Church in India) predominantly uses the Gregorian calendar. The Ancient Church of the East historically retained the old style; its practice requires local clarification. The Malabar Independent Syrian Church follows the West Syriac rite. These communities belong to neither of the two principal Orthodox church families. [17]"
+        },
+        {
+          "kind": "p",
+          "text": "Calendar diversity reflects the different historical paths of Christian communities. Correct comparison requires attention to the fixed cycle, Paschal computation, rite and local calendar of saints. This survey does not claim to cover every independent community."
+        },
+        {
+          "kind": "h3",
+          "text": "Sources and recommended reading"
+        },
+        {
+          "kind": "sources",
+          "links": [
+            {
+              "url": "https://www.goarch.org/-/the-calendar-of-the-orthodox-church",
+              "text": "Greek Orthodox Archdiocese of America. The Calendar of the Orthodox Church."
+            },
+            {
+              "url": "https://www.goarch.org/-/changing-times-changing-dates",
+              "text": "Greek Orthodox Archdiocese of America. Changing Times, Changing Dates."
+            },
+            {
+              "url": "https://hgss.copernicus.org/articles/10/235/2019/",
+              "text": "Gajić N. The curious case of the Milankovitch calendar. HGSS, 2019."
+            },
+            {
+              "url": "https://live.church.ua/articles/publications/1717/?lang=en",
+              "text": "Єпископ Сильвестр (Стойчев). Problems of the church calendar."
+            },
+            {
+              "url": "https://www.pomisna.info/uk/document-post/dopovid-predstoyatelya-na-pomisnomu-sobori-27-lypnya-2023-r/",
+              "text": "ПЦУ. Доповідь на Помісному Соборі 27 липня 2023 року."
+            },
+            {
+              "url": "https://next.basilica.ro/en/romanian-historical-communities-begin-nativity-fast-according-to-old-calendar/",
+              "text": "Basilica.ro. Romanian historical communities and the Old Calendar."
+            },
+            {
+              "url": "https://www.oikoumene.org/church-families/orthodox-churches-oriental",
+              "text": "World Council of Churches. Orthodox churches (Oriental)."
+            },
+            {
+              "url": "https://www.ethiopianorthodox.org/english/calendar.html",
+              "text": "Ethiopian Orthodox Tewahedo Church. The Ethiopian Calendar."
+            },
+            {
+              "url": "https://saintmaryofegypt.squarespace.com/calendar",
+              "text": "Saint Mary of Egypt Coptic Orthodox Church. 2027 Coptic Calendar."
+            },
+            {
+              "url": "https://armenianprelacy.org/discover-the-liturgical-calendar/",
+              "text": "Armenian Prelacy. Discover the Liturgical Calendar."
+            },
+            {
+              "url": "https://www.oca.org/fs/paschal-cycle",
+              "text": "Orthodox Church in America. Lenten and Paschal Cycle."
+            },
+            {
+              "url": "https://www.bsmcathedral.org/Liturgical_calendar.html",
+              "text": "St Mary’s Jacobite Syrian Orthodox Cathedral. Liturgical Calendar."
+            },
+            {
+              "url": "https://malankaramap.com/calendar.html",
+              "text": "Malankara Map. Liturgical Calendar 2026–2027."
+            },
+            {
+              "url": "https://www.timeanddate.com/holidays/israel/armenian-orthodox-easter",
+              "text": "Time and Date. Armenian/Orthodox Easter Sunday in Israel."
+            },
+            {
+              "url": "https://ort.fi/kirkkokalenteri/20270328/",
+              "text": "Фінляндська православна церква. Календар на 28.03.2027."
+            },
+            {
+              "url": "https://orthodoxwiki.org/Calendar",
+              "text": "OrthodoxWiki. Church Calendar (reference overview)."
+            },
+            {
+              "url": "https://news.assyrianchurch.org/liturgical-calendar/",
+              "text": "Assyrian Church of the East. Liturgical Calendar."
+            },
+            {
+              "url": "https://www.soc-wus.org/ourchurch/syriac%20calendar.htm",
+              "text": "Syriac Orthodox Archdiocese. Liturgical Calendar of the Syriac Orthodox Church."
+            }
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "Survey compiled 30 November 2026. English translation for this beta."
+        }
+      ]
+    }
+  ]
+}

@@ -30,7 +30,7 @@ import java.util.Set;
 import static com.shlemko.upckpcalendar.CalendarUi.*;
 
 public final class MainActivity extends Activity {
-    enum Screen { DAY, MONTH, SEARCH, FAVORITES, SETTINGS, ABOUT }
+    enum Screen { DAY, MONTH, SEARCH, FAVORITES, SETTINGS, ABOUT, ARTICLE }
     private static final Screen[] TABS = {Screen.DAY, Screen.MONTH, Screen.SEARCH, Screen.FAVORITES};
     private static final int[] TAB_NAMES = {R.string.day_tab,R.string.month_tab,R.string.search_tab,R.string.favorites_tab};
     private static final int[] TAB_ICONS = {R.drawable.ic_book, R.drawable.ic_month, R.drawable.ic_search, R.drawable.ic_bookmark};
@@ -48,7 +48,8 @@ public final class MainActivity extends Activity {
     private android.animation.ValueAnimator accentAnimator;
     String query = "";
     Screen screen = Screen.DAY;
-    private Screen detailOrigin = Screen.DAY, settingsOrigin = Screen.DAY;
+    private Screen detailOrigin = Screen.DAY, settingsOrigin = Screen.DAY, articleOrigin = Screen.SETTINGS;
+    private int articleScroll;
     private int observedToday, lastMonthDay;
     private LinearLayout root, bar, tabs;
     private FrameLayout stage;
@@ -92,6 +93,8 @@ public final class MainActivity extends Activity {
             screen = Screen.valueOf(saved.getString("screen", Screen.DAY.name()));
             detailOrigin = Screen.valueOf(saved.getString("detailOrigin", Screen.DAY.name()));
             settingsOrigin = Screen.valueOf(saved.getString("settingsOrigin", Screen.DAY.name()));
+            articleOrigin = Screen.valueOf(saved.getString("articleOrigin", Screen.SETTINGS.name()));
+            articleScroll = saved.getInt("articleScroll",0);
             dayScroll = saved.getInt("scroll", 0);
             query = saved.getString("query", "");
             browseFirst = saved.getInt("browseFirst");
@@ -167,7 +170,7 @@ public final class MainActivity extends Activity {
     }
     private void toolbar() {
         bar.removeAllViews();
-        boolean nested = screen == Screen.SETTINGS || screen == Screen.ABOUT;
+        boolean nested = screen == Screen.SETTINGS || screen == Screen.ABOUT || screen == Screen.ARTICLE;
         if (nested) bar.addView(ui.icon(R.drawable.ic_left, ui.ink, getString(R.string.back), this::back), ui.box(48,48));
         else {
             ImageView mark = ui.image(R.drawable.ic_cross_book, ui.accent);
@@ -178,7 +181,7 @@ public final class MainActivity extends Activity {
                 LinearLayout.LayoutParams lp=ui.box(1,25);lp.leftMargin=ui.dp(10);bar.addView(divider,lp);
             }
         }
-        String title = screen == Screen.ABOUT ? getString(R.string.about) : screen == Screen.SETTINGS ? getString(R.string.settings) : getString(R.string.app_name);
+        String title = screen == Screen.ARTICLE ? CalendarArticle.title(this) : screen == Screen.ABOUT ? getString(R.string.about) : screen == Screen.SETTINGS ? getString(R.string.settings) : getString(R.string.app_name);
         TextView name = ui.serif(title, getResources().getConfiguration().screenWidthDp<380?18:19, ui.ink);
         ui.pad(name, nested ? 2 : 8, 5, 0, 5);
         name.setMaxLines(2);
@@ -234,6 +237,7 @@ public final class MainActivity extends Activity {
         if (screen == Screen.DAY && pageView instanceof ScrollView) dayScroll = pageView.getScrollY();
         if (screen == Screen.MONTH && pageView != null) monthScroll=pageView.getScrollY();
         if (screen == Screen.SETTINGS && pageView != null) settingsScroll=pageView.getScrollY();
+        if (screen == Screen.ARTICLE && pageView != null) articleScroll=pageView.getScrollY();
         if (screen == Screen.SEARCH || screen == Screen.FAVORITES) {
             browse.remember();
             if(screen == Screen.SEARCH) {searchFirst=browseFirst;searchTop=browseTop;}
@@ -252,11 +256,12 @@ public final class MainActivity extends Activity {
             case SEARCH: case FAVORITES: pageView = browse.build(screen == Screen.SEARCH); break;
             case SETTINGS: pageView = new InfoPages(this).settings(); break;
             case ABOUT: pageView = new InfoPages(this).about(); break;
+            case ARTICLE: pageView = new CalendarArticle(this).build(); break;
             default: pageView = new DayPage(this).build();
         }
         stage.addView(pageView, new FrameLayout.LayoutParams(MATCH, MATCH));
         applyPanelInsets();
-        int offset = screen==Screen.DAY ? dayScroll : screen==Screen.MONTH ? monthScroll : screen==Screen.SETTINGS ? settingsScroll : 0;
+        int offset = screen==Screen.DAY ? dayScroll : screen==Screen.MONTH ? monthScroll : screen==Screen.SETTINGS ? settingsScroll : screen==Screen.ARTICLE ? articleScroll : 0;
         if (offset > 0) {
             View dayPage = pageView;
             int y = offset;
@@ -391,8 +396,10 @@ public final class MainActivity extends Activity {
     }
     void picker(int initial) { DateNavigation.show(this,initial,false); }
     void about() { navigate(Screen.ABOUT); }
+    void openArticle() { articleOrigin=screen; articleScroll=0; navigate(Screen.ARTICLE); }
     private void back() {
         switch (screen) {
+            case ARTICLE: navigate(articleOrigin); break;
             case ABOUT: navigate(Screen.SETTINGS); break;
             case SETTINGS: navigate(settingsOrigin); break;
             case DAY:
@@ -463,6 +470,7 @@ public final class MainActivity extends Activity {
         out.putInt("day", date.jdn); out.putInt("month", monthAnchor);
         out.putString("screen", screen.name()); out.putString("detailOrigin", detailOrigin.name());
         out.putString("settingsOrigin", settingsOrigin.name()); out.putInt("scroll", dayScroll);
+        out.putString("articleOrigin",articleOrigin.name()); out.putInt("articleScroll",articleScroll);
         out.putString("query", query); out.putInt("browseFirst", browseFirst); out.putInt("browseTop", browseTop);
     }
     @Override protected void onPause() {
