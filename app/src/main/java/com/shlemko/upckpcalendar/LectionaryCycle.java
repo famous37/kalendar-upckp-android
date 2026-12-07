@@ -112,9 +112,18 @@ final class LectionaryCycle {
         }
         return false;
     }
+    /** On an extra pre-Luke weekend, the special Cross pair replaces both
+     * ordinary readings; never show an orphaned ordinary Apostle. */
+    static boolean autumnWeekendReplacement(int j,CalendarStyle s){
+        if(s==CalendarStyle.GREGORIAN||Math.floorMod(j,7)<5)return false;
+        int p=SundayCycle.previousPascha(j,s);
+        if(j>=lukeStart(p,s)||rawApostleIndex(j,s)<119)return false;
+        int cross=s.jdn(s.date(j)[0],9,14);
+        return j==before(cross,5)||j==before(cross,6)||j==after(cross,5)||j==after(cross,6);
+    }
     static boolean replacesOrdinaryLiturgy(int j,CalendarStyle s){
         if(s==CalendarStyle.GREGORIAN)return false;
-        if(fixedLordFeast(j,s)||noLiturgyRoyalHours(j,s))return true;
+        if(fixedLordFeast(j,s)||noLiturgyRoyalHours(j,s)||autumnWeekendReplacement(j,s))return true;
         // The Sundays of the Forefathers and of the Fathers before Nativity
         // always use their proper Apostle and Gospel instead of the ordinary pair.
         if(Math.floorMod(j,7)==6){
