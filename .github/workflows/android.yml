@@ -50,7 +50,7 @@ jobs:
       - name: Independent fixed lectionary regressions
         run: |
           src=app/src/main/java/com/shlemko/upckpcalendar
-          javac -encoding UTF-8 -cp /tmp/calendar-qa -d /tmp/calendar-qa "$src/MeetingCycle.java" "$src/SaintCoincidences.java" "$src/FixedLectionary.java" "$src/LectionaryCycle.java" app/src/test/java/com/shlemko/upckpcalendar/FixedLectionaryFormulaTest.java
+          javac -encoding UTF-8 -cp /tmp/calendar-qa -d /tmp/calendar-qa "$src/MeetingCycle.java" "$src/SaintCoincidences.java" "$src/FixedLectionary.java" "$src/LectionaryCycle.java" "$src/ServiceRank.java" app/src/test/java/com/shlemko/upckpcalendar/FixedLectionaryFormulaTest.java
           java -ea -cp /tmp/calendar-qa com.shlemko.upckpcalendar.FixedLectionaryFormulaTest
       - name: Build and test Android
         run: |

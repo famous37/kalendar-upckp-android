@@ -3,11 +3,14 @@
   "description": "Universal month/day index. Archive candidates and source markers are retained for review only, not assigned as confirmed readings or ranks. No year-specific runtime dispatch.",
   "counts": {
     "dates": 366,
-    "curatedServices": 33,
-    "curatedDates": 32,
+    "curatedServices": 48,
+    "curatedDates": 47,
     "archiveCandidateDates": 92,
     "archiveCandidateRows": 93,
-    "datesWithOriginalMarkers": 187
+    "datesWithOriginalMarkers": 187,
+    "addedIndependentPairs": 15,
+    "addedDatesWithArchiveCandidates": 14,
+    "explicitRankDates": 37
   },
   "days": {
     "01-01": {
@@ -32,7 +35,9 @@
       "rankStatus": "unresolved_marker_legend"
     },
     "01-02": {
-      "curated": [],
+      "curated": [
+        "Преподобний Серафим Саровський"
+      ],
       "archiveCandidates": [
         {
           "reading": "Прп.: Гал., 213 зач., V, 22 – VI, 2. Лк., 24 зач., VI, 17 – 23.",
@@ -81,7 +86,7 @@
       ],
       "archiveCandidates": [],
       "originalRankMarkers": [],
-      "rankStatus": "no_marker_observed"
+      "rankStatus": "standard_typikon_rank_independently_documented"
     },
     "01-07": {
       "curated": [
@@ -120,7 +125,9 @@
       "rankStatus": "no_marker_observed"
     },
     "01-11": {
-      "curated": [],
+      "curated": [
+        "Преподобний Феодосій Великий"
+      ],
       "archiveCandidates": [
         {
           "reading": "Літ. – Прп.: 2 Кор., 176 зач., IV, 6 – 15. Мф., 43 зач., ХІ, 27 – 30.",
@@ -190,7 +197,9 @@
       "rankStatus": "no_marker_observed"
     },
     "01-17": {
-      "curated": [],
+      "curated": [
+        "Преподобний Антоній Великий"
+      ],
       "archiveCandidates": [
         {
           "reading": "Літ. – Прп.: Євр., 335 зач., ХІІІ, 17 – 21. Лк., 24 зач., VI, 17 – 23.",
@@ -226,7 +235,9 @@
       "rankStatus": "unresolved_marker_legend"
     },
     "01-20": {
-      "curated": [],
+      "curated": [
+        "Преподобний Євфимій Великий"
+      ],
       "archiveCandidates": [],
       "originalRankMarkers": [
         "r+",
@@ -261,7 +272,9 @@
       "rankStatus": "no_marker_observed"
     },
     "01-25": {
-      "curated": [],
+      "curated": [
+        "Святитель Григорій Богослов"
+      ],
       "archiveCandidates": [
         {
           "reading": "Літ. – Свт.: 1 Кор., 151 зач., ХІІ, 7 – 11. Ін., 36 зач., Х, 9 – 16.",
@@ -285,7 +298,9 @@
       "rankStatus": "no_marker_observed"
     },
     "01-27": {
-      "curated": [],
+      "curated": [
+        "Перенесення мощей святителя Іоана Золотоустого"
+      ],
       "archiveCandidates": [
         {
           "reading": "Літ. – Свт.: Євр., 318 зач., VII, 26 – VIII, 2. Ін., 36 зач., Х, 9 – 16.",
@@ -358,7 +373,7 @@
       ],
       "archiveCandidates": [],
       "originalRankMarkers": [],
-      "rankStatus": "no_marker_observed"
+      "rankStatus": "standard_typikon_rank_independently_documented"
     },
     "02-03": {
       "curated": [],
@@ -388,7 +403,8 @@
       "originalRankMarkers": [
         "_"
       ],
-      "rankStatus": "unresolved_marker_legend"
+      "rankStatus": "unresolved_marker_legend",
+      "reviewNote": "Розбіжність: УПЦ КП Євр. 7:25–8:2; Ін. 10:9–16. OCA 2026: Євр. 13:17–21; Лк. 6:17–23. Не замінено без звірки локальної служби."
     },
     "02-06": {
       "curated": [],
@@ -540,7 +556,7 @@
       "originalRankMarkers": [
         "r+"
       ],
-      "rankStatus": "unresolved_marker_legend"
+      "rankStatus": "standard_typikon_rank_independently_documented"
     },
     "02-25": {
       "curated": [],
@@ -643,7 +659,7 @@
       "originalRankMarkers": [
         "r+"
       ],
-      "rankStatus": "unresolved_marker_legend"
+      "rankStatus": "standard_typikon_rank_independently_documented"
     },
     "03-10": {
       "curated": [],
@@ -760,7 +776,7 @@
       ],
       "archiveCandidates": [],
       "originalRankMarkers": [],
-      "rankStatus": "no_marker_observed"
+      "rankStatus": "standard_typikon_rank_independently_documented"
     },
     "03-26": {
       "curated": [],
@@ -999,7 +1015,7 @@
       "originalRankMarkers": [
         "r+"
       ],
-      "rankStatus": "unresolved_marker_legend"
+      "rankStatus": "standard_typikon_rank_independently_documented"
     },
     "04-26": {
       "curated": [],
@@ -1051,7 +1067,7 @@
       "originalRankMarkers": [
         "r+"
       ],
-      "rankStatus": "unresolved_marker_legend"
+      "rankStatus": "standard_typikon_rank_independently_documented"
     },
     "05-01": {
       "curated": [],
@@ -1157,7 +1173,7 @@
         "r+",
         "_"
       ],
-      "rankStatus": "unresolved_marker_legend"
+      "rankStatus": "standard_typikon_rank_independently_documented"
     },
     "05-09": {
       "curated": [
@@ -1317,7 +1333,7 @@
       "originalRankMarkers": [
         "r+"
       ],
-      "rankStatus": "unresolved_marker_legend"
+      "rankStatus": "standard_typikon_rank_independently_documented"
     },
     "05-26": {
       "curated": [],
@@ -1507,7 +1523,7 @@
         "r+",
         "-"
       ],
-      "rankStatus": "unresolved_marker_legend"
+      "rankStatus": "standard_typikon_rank_independently_documented"
     },
     "06-20": {
       "curated": [],
@@ -1555,7 +1571,7 @@
       "originalRankMarkers": [
         "_"
       ],
-      "rankStatus": "unresolved_marker_legend"
+      "rankStatus": "standard_typikon_rank_independently_documented"
     },
     "06-25": {
       "curated": [],
@@ -1611,7 +1627,7 @@
         }
       ],
       "originalRankMarkers": [],
-      "rankStatus": "no_marker_observed"
+      "rankStatus": "standard_typikon_rank_independently_documented"
     },
     "06-30": {
       "curated": [
@@ -1654,7 +1670,7 @@
         "_",
         "_"
       ],
-      "rankStatus": "unresolved_marker_legend"
+      "rankStatus": "standard_typikon_rank_independently_documented"
     },
     "07-03": {
       "curated": [],
@@ -1671,7 +1687,9 @@
       "rankStatus": "no_marker_observed"
     },
     "07-05": {
-      "curated": [],
+      "curated": [
+        "Преподобний Афанасій Афонський"
+      ],
       "archiveCandidates": [
         {
           "reading": "Прп.: Гал., 213 зач., V, 22 – VI, 2. Лк., 24 зач., VI, 17 – 23.",
@@ -1786,7 +1804,9 @@
       "rankStatus": "no_marker_observed"
     },
     "07-15": {
-      "curated": [],
+      "curated": [
+        "Рівноапостольний князь Володимир"
+      ],
       "archiveCandidates": [
         {
           "reading": "Літ. – Блгв. кн.: Гал., 200 зач., І, 11 – 19. Ін., 35 зач., Х, 1 – 9.",
@@ -1826,7 +1846,9 @@
       "rankStatus": "unresolved_marker_legend"
     },
     "07-19": {
-      "curated": [],
+      "curated": [
+        "Преподобний Серафим Саровський (знайдення мощей)"
+      ],
       "archiveCandidates": [
         {
           "reading": "Прп.: Гал., 213 зач., V, 22 – VI, 2. Лк., 24 зач., VI, 17 – 23 (підзачало).",
@@ -1863,7 +1885,7 @@
         "r+",
         "_"
       ],
-      "rankStatus": "unresolved_marker_legend"
+      "rankStatus": "alternative_six_or_polyeleos_vigil_by_local_rubric"
     },
     "07-21": {
       "curated": [],
@@ -1900,7 +1922,9 @@
       "rankStatus": "unresolved_marker_legend"
     },
     "07-24": {
-      "curated": [],
+      "curated": [
+        "Благовірні князі Борис і Гліб"
+      ],
       "archiveCandidates": [
         {
           "reading": "Літ. – Мчч.: Рим., 99 зач., VІІІ, 28 – 39. Ін., 52 зач., ХV, 17 – ХVІ, 2.",
@@ -1918,7 +1942,9 @@
       "rankStatus": "unresolved_marker_legend"
     },
     "07-25": {
-      "curated": [],
+      "curated": [
+        "Успіння праведної Анни"
+      ],
       "archiveCandidates": [
         {
           "reading": "Прав. Анні: Гал., 210 зач., ІV, 22 – 31. Лк., 36 зач., VІІІ, 16 – 21.",
@@ -1942,7 +1968,9 @@
       "rankStatus": "no_marker_observed"
     },
     "07-27": {
-      "curated": [],
+      "curated": [
+        "Великомученик Пантелеймон"
+      ],
       "archiveCandidates": [
         {
           "reading": "Літ. – Вмч.: 2 Тим., 292 зач., ІІ, 1 – 10. Ін., 52 зач., ХV, 17 – ХVІ, 2.",
@@ -2018,7 +2046,7 @@
         "_",
         "_"
       ],
-      "rankStatus": "unresolved_marker_legend"
+      "rankStatus": "standard_typikon_rank_independently_documented"
     },
     "08-02": {
       "curated": [],
@@ -2060,7 +2088,7 @@
       ],
       "archiveCandidates": [],
       "originalRankMarkers": [],
-      "rankStatus": "no_marker_observed"
+      "rankStatus": "standard_typikon_rank_independently_documented"
     },
     "08-07": {
       "curated": [],
@@ -2090,7 +2118,7 @@
       "originalRankMarkers": [
         "r+"
       ],
-      "rankStatus": "unresolved_marker_legend"
+      "rankStatus": "standard_typikon_rank_independently_documented"
     },
     "08-10": {
       "curated": [],
@@ -2152,7 +2180,7 @@
         }
       ],
       "originalRankMarkers": [],
-      "rankStatus": "no_marker_observed"
+      "rankStatus": "standard_typikon_rank_independently_documented"
     },
     "08-16": {
       "curated": [
@@ -2162,7 +2190,7 @@
       "originalRankMarkers": [
         "_"
       ],
-      "rankStatus": "unresolved_marker_legend"
+      "rankStatus": "standard_typikon_rank_independently_documented"
     },
     "08-17": {
       "curated": [],
@@ -2292,7 +2320,7 @@
       ],
       "archiveCandidates": [],
       "originalRankMarkers": [],
-      "rankStatus": "no_marker_observed"
+      "rankStatus": "standard_typikon_rank_independently_documented"
     },
     "08-30": {
       "curated": [],
@@ -2317,7 +2345,7 @@
         }
       ],
       "originalRankMarkers": [],
-      "rankStatus": "no_marker_observed"
+      "rankStatus": "standard_typikon_rank_independently_documented"
     },
     "09-01": {
       "curated": [
@@ -2393,7 +2421,7 @@
       "originalRankMarkers": [
         "_"
       ],
-      "rankStatus": "unresolved_marker_legend"
+      "rankStatus": "standard_typikon_rank_independently_documented"
     },
     "09-06": {
       "curated": [],
@@ -2425,7 +2453,7 @@
         }
       ],
       "originalRankMarkers": [],
-      "rankStatus": "no_marker_observed"
+      "rankStatus": "standard_typikon_rank_independently_documented"
     },
     "09-09": {
       "curated": [],
@@ -2471,7 +2499,7 @@
       "originalRankMarkers": [
         "-"
       ],
-      "rankStatus": "unresolved_marker_legend"
+      "rankStatus": "standard_typikon_rank_independently_documented"
     },
     "09-14": {
       "curated": [
@@ -2481,7 +2509,7 @@
       "originalRankMarkers": [
         "_"
       ],
-      "rankStatus": "unresolved_marker_legend"
+      "rankStatus": "standard_typikon_rank_independently_documented"
     },
     "09-15": {
       "curated": [],
@@ -2574,7 +2602,7 @@
       "originalRankMarkers": [
         "_"
       ],
-      "rankStatus": "unresolved_marker_legend"
+      "rankStatus": "standard_typikon_rank_independently_documented"
     },
     "09-24": {
       "curated": [],
@@ -2628,7 +2656,7 @@
       "originalRankMarkers": [
         "r+"
       ],
-      "rankStatus": "unresolved_marker_legend"
+      "rankStatus": "standard_typikon_rank_independently_documented"
     },
     "09-27": {
       "curated": [],
@@ -2752,7 +2780,7 @@
       "originalRankMarkers": [
         "r+"
       ],
-      "rankStatus": "unresolved_marker_legend"
+      "rankStatus": "standard_typikon_rank_independently_documented"
     },
     "10-07": {
       "curated": [],
@@ -2784,7 +2812,7 @@
       "originalRankMarkers": [
         "r+"
       ],
-      "rankStatus": "unresolved_marker_legend"
+      "rankStatus": "standard_typikon_rank_independently_documented"
     },
     "10-10": {
       "curated": [],
@@ -2850,7 +2878,9 @@
       "rankStatus": "no_marker_observed"
     },
     "10-18": {
-      "curated": [],
+      "curated": [
+        "Апостол і євангеліст Лука"
+      ],
       "archiveCandidates": [
         {
           "reading": "Літ. – Ап.: Кол., 260 зач., ІV, 5 – 9, 14, 18. Лк., 51 зач., Х, 16 – 21.",
@@ -2865,7 +2895,7 @@
       "originalRankMarkers": [
         "r+"
       ],
-      "rankStatus": "unresolved_marker_legend"
+      "rankStatus": "standard_typikon_rank_independently_documented"
     },
     "10-19": {
       "curated": [],
@@ -2906,7 +2936,9 @@
       "rankStatus": "unresolved_marker_legend"
     },
     "10-23": {
-      "curated": [],
+      "curated": [
+        "Апостол Яків, брат Господній"
+      ],
       "archiveCandidates": [
         {
           "reading": "Ап.: Гал., 200 зач., І, 11 – 19. Мф., 56 зач., ХІІІ, 54 – 58.",
@@ -2940,7 +2972,9 @@
       "rankStatus": "unresolved_marker_legend"
     },
     "10-26": {
-      "curated": [],
+      "curated": [
+        "Великомученик Димитрій Солунський"
+      ],
       "archiveCandidates": [
         {
           "reading": "Літ. – Вмч.: 2 Тим., 292 зач., ІІ, 1 – 10. Ін., 52 зач., ХV, 17 – ХVІ, 2.",
@@ -2957,7 +2991,7 @@
         "_",
         "-"
       ],
-      "rankStatus": "unresolved_marker_legend"
+      "rankStatus": "standard_typikon_rank_independently_documented"
     },
     "10-27": {
       "curated": [],
@@ -3066,7 +3100,8 @@
       "originalRankMarkers": [
         "r+"
       ],
-      "rankStatus": "unresolved_marker_legend"
+      "rankStatus": "standard_typikon_rank_independently_documented",
+      "reviewNote": "Індекс загальних служб допускає Мф. 13:24–30,36–43 як альтернативне Євангеліє літургії; не визначає його як утреннє. Попередню непідтверджену утреню вилучено."
     },
     "11-09": {
       "curated": [],
@@ -3133,7 +3168,7 @@
         "r+",
         "_"
       ],
-      "rankStatus": "unresolved_marker_legend"
+      "rankStatus": "standard_typikon_rank_independently_documented"
     },
     "11-15": {
       "curated": [],
@@ -3170,7 +3205,7 @@
       "originalRankMarkers": [
         "r+"
       ],
-      "rankStatus": "unresolved_marker_legend"
+      "rankStatus": "standard_typikon_rank_independently_documented"
     },
     "11-17": {
       "curated": [],
@@ -3217,7 +3252,7 @@
         }
       ],
       "originalRankMarkers": [],
-      "rankStatus": "no_marker_observed"
+      "rankStatus": "standard_typikon_rank_independently_documented"
     },
     "11-22": {
       "curated": [],
@@ -3315,7 +3350,7 @@
       "originalRankMarkers": [
         "r+"
       ],
-      "rankStatus": "unresolved_marker_legend"
+      "rankStatus": "standard_typikon_rank_independently_documented"
     },
     "12-01": {
       "curated": [],
@@ -3496,7 +3531,7 @@
       "curated": [],
       "archiveCandidates": [],
       "originalRankMarkers": [],
-      "rankStatus": "no_marker_observed"
+      "rankStatus": "standard_typikon_rank_independently_documented"
     },
     "12-18": {
       "curated": [],
@@ -3562,7 +3597,7 @@
       ],
       "archiveCandidates": [],
       "originalRankMarkers": [],
-      "rankStatus": "no_marker_observed"
+      "rankStatus": "standard_typikon_rank_independently_documented"
     },
     "12-26": {
       "curated": [

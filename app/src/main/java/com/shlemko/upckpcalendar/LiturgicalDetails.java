@@ -91,6 +91,11 @@ final class LiturgicalDetails {
             a.ui.heading(body,en?"Saints · special service rules":"Пам’яті святих · особливі уставні приписи");
             for(String note:saintNotes)add(a,body,note);
         }
+        java.util.List<String> rankNotes=ServiceRank.notes(date.jdn,date.calendarStyle,en);
+        if(!rankNotes.isEmpty()){
+            a.ui.heading(body,en?"Liturgical rank":"Богослужбовий ранг");
+            for(String note:rankNotes)add(a,body,note);
+        }
         a.ui.heading(body,en?"Fasting and marriage":"Піст і вінчання");
         add(a,body,en?fastEnglish(date.fasting()):date.fasting());
         add(a,body,brightAnn?(en?"Bright Week: no fasting.":"Світла седмиця: посту немає."):paschalAnn!=null?paschalAnn.food(en):holyAnn!=null?holyAnn.food(en):mark==null?TypikonRules.food(date.jdn,date.calendarStyle,en):

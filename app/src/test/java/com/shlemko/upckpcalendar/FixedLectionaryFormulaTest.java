@@ -11,7 +11,7 @@ public final class FixedLectionaryFormulaTest {
             check(!e.uk.isEmpty()&&!e.en.isEmpty()&&!e.apostle.isEmpty()&&!e.gospel.isEmpty());
             keys.add(e.key);
         }
-        check(keys.size()==32);
+        check(keys.size()==47);
         for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
             for(int y=1900;y<=2200;y++){
                 for(FixedLectionary.Entry e:FixedLectionary.ENTRIES){
@@ -34,6 +34,16 @@ public final class FixedLectionaryFormulaTest {
         check(FixedLectionary.royalHours(true).length==4);
         check(FixedLectionary.royalHours(false).length==4);
         check(LectionaryCycle.localize("2Kgs 2:6-14",false).equals("4 Цар. 2:6–14"));
+        check(ServiceRank.fixedRank(106)==ServiceRank.Rank.GREAT);
+        check(ServiceRank.fixedRank(224)==ServiceRank.Rank.POLYELEOS);
+        check(ServiceRank.fixedRank(923)==ServiceRank.Rank.DOXOLOGY);
+        check(ServiceRank.fixedRank(905)==ServiceRank.Rank.SIX);
+        check(ServiceRank.fixedRank(720)==null);
+        check(ServiceRank.fixedRank(303)==null);
+        check(ServiceRank.Rank.VIGIL.vigil);
+        check(!ServiceRank.Rank.POLYELEOS.vigil);
+        check(!ServiceRank.Rank.DOXOLOGY.polyeleos);
+        check(ServiceRank.Rank.DOXOLOGY.doxology);
         System.out.println("Fixed lectionary: "+checks+" checks passed");
     }
 }
