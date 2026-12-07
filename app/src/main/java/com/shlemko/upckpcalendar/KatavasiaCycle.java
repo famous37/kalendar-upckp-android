@@ -24,6 +24,7 @@ final class KatavasiaCycle {
         MIDPENTECOST(8,"Море згустив Ти","You made the sea solid"),
         BLIND_ASCENSION(5,"Спасителю Богу","To God the Savior"),
         ASCENSION_PENTECOST(4,"Божественним покровом","With divine protection"),
+        PRODIGAL(2,"Прийнявши Мойсеєву пісню","Taking up the song of Moses"),
         MEATFARE(6,"Помічник і Покровитель","Helper and Protector"),
         CHEESEFARE(6,"Як по сухому пройшов Ізраїль","Israel passed as on dry land"),
         PALM_SUNDAY(4,"Явилися джерела безодні","The springs of the deep appeared"),
@@ -209,6 +210,17 @@ final class KatavasiaCycle {
         {"Жахнися, тремтяче небо, і нехай похитнуться основи землі: бо ось до мертвих зараховується Живий у вишніх і в малому гробі приймається як подорожній. Його, отроки, благословляйте, священники, оспівуйте, люди, превозносьте повіки.","Be awestruck, trembling heaven, and let the foundations of the earth be shaken: for behold, he who lives on high is reckoned among the dead and received as a stranger in a small tomb. Bless him, youths; sing to him, priests; exalt him forever, peoples."},
         {"Не ридай наді Мною, Мати, бачачи у гробі Сина, Якого без сімені зачала в лоні: бо воскресну і прославлюся, і вознесу зі славою невпинно як Бог тих, хто з вірою й любов’ю величає Тебе.","Weep not for me, Mother, seeing in the tomb the Son whom you conceived in your womb without seed: for I shall rise and be glorified, and as God I shall exalt in glory unceasingly those who magnify you with faith and love."}
     };
+    // https://pravoslavnyi.narod.ru/Triodion/ProdigalSon/prodigalson_2.htm
+    private static final String[][] PRODIGAL_TEXT={
+        {"Прийнявши Мойсеєву пісню, взивай, душе: Помічник і Покровитель став мені спасінням; Він Бог мій, і прославлю Його.","Taking up the song of Moses, cry, my soul: my Helper and Protector became my salvation; he is my God, and I shall glorify him."},
+        {"Неплідний мій розум зроби плідним, Боже, Творче доброго, Насадителю благ, з Твого милосердя.","Make my barren mind fruitful, God, Worker of good and Planter of blessings, through your compassion."},
+        {"Передбачивши Твоє народження від Діви, пророк провістив, взиваючи: почув я звістку про Тебе й злякався, бо від півдня і зі святої осіненої гори прийшов Ти, Христе.","Foreseeing your birth from the Virgin, the prophet proclaimed, crying: I heard the report of you and was afraid, for you came from the south and from the holy overshadowed mountain, Christ."},
+        {"Коли минула ніч, наблизився день, і світло засяяло світові; тому хвалять Тебе ангельські чини й славословить Тебе все суще.","When night had passed, the day drew near and light shone upon the world; therefore the ranks of angels praise you and all things glorify you."},
+        {"У глибині гріховній утримуваний я, Спасе, і в безодні житейській збурений; але, як Іону від звіра, так і мене від пристрастей піднеси й спаси мене.","I am held in the depths of sin, Savior, and tossed in the abyss of life; but as Jonah from the sea creature, raise me from the passions and save me."},
+        {"Наслідуючи херувимів, отроки в печі ликували, взиваючи: благословенний Ти, Боже, бо істиною й судом навів Ти все це заради гріхів наших, прехвальний і препрославлений повіки.","Imitating the cherubim, the youths rejoiced in the furnace, crying: blessed are you, God, for in truth and judgment you brought all these things upon us for our sins, most praised and glorified forever."},
+        {"Того, Хто колись у купині на Синайській горі прообразував Мойсеєві чудо Діви, оспівуйте, благословляйте й превозносьте повіки.","Him who of old in the bush on Mount Sinai prefigured to Moses the wonder of the Virgin, sing, bless and exalt forever."},
+        {"Хто із земнородних чув таке? Або хто коли бачив, щоб Діва зачала в лоні й безболісно народила Немовля? Таке Твоє чудо і Тебе, Чиста Богородице, величаємо.","Who among the earthborn has heard such a thing? Or who has ever seen a Virgin conceive in her womb and bear an infant without pain? We magnify this wonder of yours, and you, pure Mother of God."}
+    };
     static String text(Cycle c,int ode,boolean en){
         if(c==Cycle.CHEESEFARE)return HymnCycle.resurrectionIrmos(6,ode,en);
         if(c==Cycle.NATIVITY_BOTH||c==Cycle.THEOPHANY_BOTH){
@@ -217,7 +229,7 @@ final class KatavasiaCycle {
             String a=text(first,ode,en),b=text(second,ode,en);
             return a==null||b==null?null:a+"\n\n"+b;
         }
-        String[][] rows=c==Cycle.COMMON?COMMON_TEXT:c==Cycle.PASCHA?PASCHA_TEXT:c==Cycle.CROSS?CROSS_TEXT:c==Cycle.NATIVITY?NATIVITY_TEXT:c==Cycle.THEOPHANY?THEOPHANY_TEXT:c==Cycle.MEETING?MEETING_TEXT:c==Cycle.TRANSFIGURATION?TRANSFIGURATION_TEXT:c==Cycle.DORMITION?DORMITION_TEXT:c==Cycle.NATIVITY_SECOND?NATIVITY_SECOND_TEXT:c==Cycle.THEOPHANY_SECOND?THEOPHANY_SECOND_TEXT:c==Cycle.BLIND_ASCENSION?BLIND_ASCENSION_TEXT:c==Cycle.ASCENSION_PENTECOST?ASCENSION_PENTECOST_TEXT:c==Cycle.MIDPENTECOST?MIDPENTECOST_TEXT:c==Cycle.MEATFARE?MEATFARE_TEXT:c==Cycle.PALM_SUNDAY?PALM_SUNDAY_TEXT:c==Cycle.HOLY_SATURDAY?HOLY_SATURDAY_TEXT:null;
+        String[][] rows=c==Cycle.COMMON?COMMON_TEXT:c==Cycle.PASCHA?PASCHA_TEXT:c==Cycle.CROSS?CROSS_TEXT:c==Cycle.NATIVITY?NATIVITY_TEXT:c==Cycle.THEOPHANY?THEOPHANY_TEXT:c==Cycle.MEETING?MEETING_TEXT:c==Cycle.TRANSFIGURATION?TRANSFIGURATION_TEXT:c==Cycle.DORMITION?DORMITION_TEXT:c==Cycle.NATIVITY_SECOND?NATIVITY_SECOND_TEXT:c==Cycle.THEOPHANY_SECOND?THEOPHANY_SECOND_TEXT:c==Cycle.BLIND_ASCENSION?BLIND_ASCENSION_TEXT:c==Cycle.ASCENSION_PENTECOST?ASCENSION_PENTECOST_TEXT:c==Cycle.MIDPENTECOST?MIDPENTECOST_TEXT:c==Cycle.MEATFARE?MEATFARE_TEXT:c==Cycle.PALM_SUNDAY?PALM_SUNDAY_TEXT:c==Cycle.HOLY_SATURDAY?HOLY_SATURDAY_TEXT:c==Cycle.PRODIGAL?PRODIGAL_TEXT:null;
         if(rows==null)return null;
         for(int i=0;i<ODES.length;i++)if(ODES[i]==ode)return rows[i][en?1:0];
         return null;
@@ -259,7 +271,7 @@ final class KatavasiaCycle {
         if(k>=101&&k<=114)return Cycle.THEOPHANY;
         if(k>=115&&k<=209&&f<=-48&&j<=end)return Cycle.MEETING;
         if(d==-49)return Cycle.CHEESEFARE;
-        if(d==-63)return Cycle.TRIODION;
+        if(d==-63)return Cycle.PRODIGAL;
         if(k==1205)return Cycle.NATIVITY_SECOND;
         if(k==1225)return Cycle.NATIVITY_BOTH;
         if(k>=1121)return Cycle.NATIVITY;
