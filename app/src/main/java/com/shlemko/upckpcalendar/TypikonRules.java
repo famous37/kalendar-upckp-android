@@ -74,10 +74,7 @@ final class TypikonRules {
         return AnnunciationLiturgy.CHRYSOSTOM;
     }
     static boolean multiFast(int jdn, CalendarStyle s) {
-        int[] c=CalendarMath.fromJulianDayGregorian(jdn), d=s.date(jdn);
-        int p=s.pascha(c[0]), m=d[1], n=d[2];
-        return (jdn>=p-48&&jdn<p)||(jdn>=p+57&&jdn<=s.jdn(d[0],6,28))
-            ||(m==8&&n<=14)||(m==11&&n>=15)||(m==12&&n<=24);
+        return new LiturgicalCalendar.FastContext(jdn,s).multi();
     }
     static boolean great(int jdn, CalendarStyle s) {
         int[] c=CalendarMath.fromJulianDayGregorian(jdn),d=s.date(jdn);
@@ -124,18 +121,13 @@ final class TypikonRules {
         String label(boolean english){return english?en:uk;}
     }
     static FastDegree fastingDegree(int j,CalendarStyle s){
-        int[] d=s.date(j),c=CalendarMath.fromJulianDayGregorian(j);
-        int k=d[1]*100+d[2],w=Math.floorMod(j,7),delta=j-s.pascha(c[0]);
+        LiturgicalCalendar.FastContext f=new LiturgicalCalendar.FastContext(j,s);
+        int k=f.key,w=f.weekday,delta=f.delta;
         boolean weekend=w>=5,weekly=w==2||w==4;
-        boolean lent=delta>=-48&&delta<0;
-        boolean dorm=k>=801&&k<=814,nat=k>=1115&&k<=1224;
-        boolean apostles=delta>=57&&j<=s.jdn(d[0],6,28);
-        boolean single=k==105||k==829||k==914;
-        boolean free=(delta>=0&&delta<=6)||(delta>=49&&delta<=55)||(delta>=-70&&delta<=-64)||k>=1225||k<=104;
-        if((lent||apostles||dorm||nat||single)&&free)return FastDegree.SPECIAL;
-        if((lent&&(dorm||nat||apostles||single))||(delta>=-55&&delta<=-49&&(dorm||nat||single)))return FastDegree.SPECIAL;
-        if(free||k==106)return FastDegree.FREE;
-        if(delta>=-55&&delta<=-49)return FastDegree.CHEESE;
+        boolean lent=f.lent,dorm=f.dormition,nat=f.nativity,apostles=f.apostles,single=f.single;
+        if(f.conflict())return FastDegree.SPECIAL;
+        if(f.free||k==106)return FastDegree.FREE;
+        if(f.cheese)return FastDegree.CHEESE;
         if(single||k==1224)return FastDegree.OIL;
         if(lent){
             if(k==325){

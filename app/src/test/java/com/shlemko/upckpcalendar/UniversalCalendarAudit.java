@@ -27,6 +27,18 @@ public final class UniversalCalendarAudit {
                 if(Math.floorMod(j,7)!=6)check(tone==0&&matins==0,"weekday not Sunday "+s,j);
                 int tri=LectionaryCycle.triodionDelta(j,s);
                 check(tri==0||tri==-77||(tri>=-70&&tri<=-1),"Triodion index "+s,j);
+                LiturgicalCalendar.FastContext fast=new LiturgicalCalendar.FastContext(j,s);
+                check(fast.multi()==TypikonRules.multiFast(j,s),"Shared fasting period "+s,j);
+                // Independently verify intervals using civil Pascha and church date.
+                int pascha=s.pascha(g[0]),key=d[1]*100+d[2];
+                check(fast.lent==(j>=pascha-48&&j<pascha),"Lent interval "+s,j);
+                check(fast.apostles==(j>=pascha+57&&j<=s.jdn(d[0],6,28)),"Apostles interval "+s,j);
+                check(fast.dormition==(key>=801&&key<=814),"Dormition interval "+s,j);
+                check(fast.nativity==(key>=1115&&key<=1224),"Nativity interval "+s,j);
+                TypikonRules.FastDegree degree=TypikonRules.fastingDegree(j,s);
+                if(fast.conflict())check(degree==TypikonRules.FastDegree.SPECIAL,"Fasting collision "+s,j);
+                else if(fast.free||key==106)check(degree==TypikonRules.FastDegree.FREE,"Fast-free dispensation "+s,j);
+                else if(fast.cheese)check(degree==TypikonRules.FastDegree.CHEESE,"Cheesefare "+s,j);
                 // Check consistent Paschal distances, not theological correctness of the selected pericope.
                 check(LectionaryCycle.elapsed(j,s)==j-p,"elapsed Pascha "+s,j);
             }

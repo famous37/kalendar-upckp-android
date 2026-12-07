@@ -102,16 +102,35 @@ public final class LiturgicalCalendar {
         }
     }
 
-    /** Fasting dispensation throughout a full week or at Christmastide. */
-    static boolean isFastFree(int year, int month, int day) {
-        int jdn = CalendarMath.gregorianToJdn(year, month, day);
-        int[] old = CalendarMath.gregorianToJulian(year,month,day);
-        return fastFreePeriod(jdn - CalendarMath.orthodoxPaschaJdn(year),old[1],old[2]);
+    /** Shared calendar intervals, independent of translation and food dispensations. */
+    static final class FastContext {
+        final int key,weekday,delta;
+        final boolean lent,holyWeek,apostles,dormition,nativity,single,christmastide,free,cheese;
+        FastContext(int jdn,CalendarStyle style){
+            int[] civil=CalendarMath.fromJulianDayGregorian(jdn),old=style.date(jdn);
+            key=old[1]*100+old[2];weekday=Math.floorMod(jdn,7);
+            int p=style.pascha(civil[0]);
+            delta=jdn-p;
+            lent=delta>=-48&&delta<0;
+            holyWeek=delta>=-6&&delta<0;
+            apostles=delta>=57&&jdn<=style.jdn(old[0],6,28);
+            dormition=key>=801&&key<=814;
+            nativity=key>=1115&&key<=1224;
+            single=key==105||key==829||key==914;
+            christmastide=key>=1225||key<=104;
+            free=christmastide||(delta>=-70&&delta<=-64)||(delta>=0&&delta<=6)||(delta>=49&&delta<=55);
+            cheese=delta>=-55&&delta<=-49;
+        }
+        boolean multi(){return lent||apostles||dormition||nativity;}
+        boolean conflict(){
+            return (multi()||single)&&free
+                ||lent&&(apostles||dormition||nativity||single)
+                ||cheese&&(apostles||dormition||nativity||single)
+                ||key==106&&(multi()||single);
+        }
     }
-    private static boolean fastFreePeriod(int delta, int m, int d) {
-        return (m == 12 && d >= 25) || (m == 1 && d <= 4)
-                || (delta >= -70 && delta <= -64) || (delta >= 0 && delta <= 6)
-                || (delta >= 49 && delta <= 55);
+    static boolean isFastFree(int year,int month,int day){
+        return new FastContext(CalendarMath.gregorianToJdn(year,month,day),CalendarStyle.JULIAN).free;
     }
 
     /** An informational summary, not precise food permissions. */
@@ -119,28 +138,19 @@ public final class LiturgicalCalendar {
         return fastSummary(year,month,day,CalendarStyle.JULIAN);
     }
     static String fastSummary(int year,int month,int day,CalendarStyle style) {
-        int jdn = CalendarMath.gregorianToJdn(year, month, day);
-        int[] old = style.date(jdn);
-        int m = old[1], d = old[2];
-        int p = style.pascha(year);
-        if (jdn >= p - 6 && jdn < p) return "Страсний тиждень";
-        if (jdn >= p - 48 && jdn < p - 6) return "Великий піст";
-        if (m == 8 && d <= 14) return "Успенський піст";
-        if ((m == 11 && d >= 15) || (m == 12 && d <= 24)) return "Різдвяний піст";
-        int apostlesStart = p + 57;
-        int apostlesEnd = style.jdn(old[0], 6, 28);
-        if (apostlesStart <= apostlesEnd && jdn >= apostlesStart && jdn <= apostlesEnd) return "Петрів піст";
-        if ((m == 1 && d == 5) || (m == 8 && d == 29) || (m == 9 && d == 14))
-            return "Одноденний піст";
-        // Fast-free periods; the above fast checks take priority.
-        if ((m == 12 && d >= 25) || (m == 1 && d <= 4)) return "Святки · суцільний період";
-        if (fastFreePeriod(jdn - p,m,d)) return "Суцільний тиждень";
-        if (jdn >= p - 55 && jdn <= p - 49) return "Сирний тиждень · без м’яса";
-        // ISO independent weekday: JDN % 7 = 0 Monday, 2 Wednesday, 4 Friday.
-        int weekday = Math.floorMod(jdn, 7);
-        if ((m == 1 && d == 6) || (m == 12 && d == 25)) return NO_FAST_MARK;
-        if (weekday == 2) return "Середа · піст за загальним правилом";
-        if (weekday == 4) return "П’ятниця · піст за загальним правилом";
+        FastContext f=new FastContext(CalendarMath.gregorianToJdn(year,month,day),style);
+        if(f.holyWeek)return "Страсний тиждень";
+        if(f.lent)return "Великий піст";
+        if(f.dormition)return "Успенський піст";
+        if(f.nativity)return "Різдвяний піст";
+        if(f.apostles)return "Петрів піст";
+        if(f.single)return "Одноденний піст";
+        if(f.christmastide)return "Святки · суцільний період";
+        if(f.free)return "Суцільний тиждень";
+        if(f.cheese)return "Сирний тиждень · без м’яса";
+        if(f.key==106||f.key==1225)return NO_FAST_MARK;
+        if(f.weekday==2)return "Середа · піст за загальним правилом";
+        if(f.weekday==4)return "П’ятниця · піст за загальним правилом";
         return NO_FAST_MARK;
     }
 }

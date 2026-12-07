@@ -49,7 +49,7 @@ final class LiturgicalDetails {
         return "No fast marked";
     }
     static void show(MainActivity a,ChurchDate date) {
-        boolean en=ChurchDate.language.getLanguage().equals("en");
+        boolean en=date.locale.getLanguage().equals("en");
         LinearLayout body=a.ui.column();a.ui.pad(body,18,8,18,16);
         int tone=SundayCycle.tone(date.jdn,date.calendarStyle),matins=SundayCycle.matins(date.jdn,date.calendarStyle),sunday=SundayCycle.sundayAfterPentecost(date.jdn,date.calendarStyle);
         int fixedKey=LectionaryCycle.fixedKey(date.jdn,date.calendarStyle);
