@@ -87,6 +87,15 @@ public final class FixedLectionaryFormulaTest {
             ==CalendarMath.gregorianToJdn(2024,1,8));
         check(LectionaryCycle.nativityKinsmenDay(CalendarStyle.REVISED_JULIAN.jdn(2022,12,25))
             ==CalendarMath.gregorianToJdn(2022,12,26));
+        for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+            for(int y=1;y<=9999;y++){
+                int eve=s.jdn(y,1,5);
+                check(FixedLectionary.theophanyEveApostle(eve).equals(
+                    Math.floorMod(eve,7)>=5?"1Cor 10:1-4":"1Cor 9:19-27"));
+            }
+        }
+        check(FixedLectionary.theophanyEveApostle(CalendarMath.gregorianToJdn(2025,1,5)).equals("1Cor 10:1-4"));
+        check(FixedLectionary.theophanyEveApostle(CalendarMath.gregorianToJdn(2024,1,5)).equals("1Cor 9:19-27"));
         System.out.println("Fixed lectionary: "+checks+" checks passed");
     }
 }
