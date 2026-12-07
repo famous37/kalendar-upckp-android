@@ -95,6 +95,27 @@ final class HymnCycle {
             default:return false;
         }
     }
+
+    // Resurrection dismissal Theotokia, not the Vespers dogmatika. Irmologion, Theotokion appendix.
+    private static final String[][] THEOTOKIA={
+        {"Коли Гавриїл сповіщав Тобі, Діво: «Радій!», разом із його голосом воплочувався в Тобі, святому кивоті, Владика всіх, як сказав праведний Давид. Ти явилася ширшою за небеса, носячи Творця Твого. Слава Тому, Хто вселився в Тебе; слава Тому, Хто вийшов із Тебе; слава Тому, Хто визволив нас Твоїм народженням.","When Gabriel proclaimed to you, O Virgin, “Rejoice!”, at his voice the Master of all became incarnate in you, the holy ark, as righteous David said. You appeared more spacious than the heavens, bearing your Creator. Glory to him who dwelt in you; glory to him who came forth from you; glory to him who freed us through your giving birth."},
+        {"Понад усяке розуміння всі преславні Твої таїнства, Богородице. Зі збереженою чистотою й непорушним дівством Ти явилася істинною Матір’ю, народивши істинного Бога. Його моли за спасіння наших душ.","Beyond all understanding are your glorious mysteries, Mother of God. With purity sealed and virginity preserved, you were revealed as a true Mother, having borne the true God. Entreat him to save our souls."},
+        {"Тебе, що посприяла спасінню роду нашого, оспівуємо, Діво Богородице: бо в тілі, прийнятому від Тебе, Син Твій і Бог наш, прийнявши страждання на хресті, визволив нас від тління як Чоловіколюбець.","We sing to you, Virgin Mother of God, who mediated the salvation of our race: for in the flesh received from you, your Son and our God endured suffering on the Cross and delivered us from corruption, as the Lover of mankind."},
+        {"Таїнство, від віку приховане й ангелам невідоме, через Тебе, Богородице, явилося тим, хто на землі: Бог воплотився в незлитному єднанні й добровільно прийняв заради нас хрест, яким воскресив первозданного і спас від смерті душі наші.","The mystery hidden from eternity and unknown to the angels was revealed through you, Mother of God, to those on earth: God became incarnate in an unconfused union and willingly accepted the Cross for us, by which he raised the first-created and saved our souls from death."},
+        {"Радій, непрохідні двері Господні; радій, стіно й покрове тих, хто до Тебе прибігає; радій, тихе пристановище, що не зазнає бурі, Невісто, яка не пізнала шлюбу, що народила тілом Творця Твого і Бога. Не переставай молитися за тих, хто оспівує Тебе і поклоняється Твоєму народженню.","Rejoice, impassable gate of the Lord; rejoice, wall and shelter of those who flee to you; rejoice, harbor untouched by storms, Bride who knew no marriage, who bore in the flesh your Creator and God. Cease not to pray for those who sing to you and venerate your giving birth."},
+        {"Назвавши Твою Матір благословенною, Ти добровільно прийшов на страждання і засяяв на хресті, бажаючи відшукати Адама, промовляючи до ангелів: порадійте зі Мною, бо знайшлася загублена драхма. Боже наш, що все премудро влаштував, слава Тобі.","Having called your Mother blessed, you came willingly to suffering and shone upon the Cross, seeking Adam, saying to the angels: rejoice with me, for the lost drachma has been found. Our God, who wisely ordered all things, glory to you."},
+        {"Як скарбниця нашого воскресіння, піднеси з рову й глибини гріхів тих, хто на Тебе уповає, Всехвальна. Бо Ти спасла винних у гріху, народивши наше Спасіння, Ти, що до народження була Дівою, у народженні Діва і після народження знову перебуваєш Дівою.","As the treasury of our resurrection, lift those who hope in you, O all-praised one, from the pit and depth of sins. For you saved those guilty of sin by bearing our Salvation, you who were a Virgin before giving birth, a Virgin in giving birth, and remain a Virgin after giving birth."},
+        {"Ти, що заради нас народився від Діви і витерпів розп’яття, Благий, смертю знищив смерть і явив воскресіння як Бог, не зневаж створених Твоєю рукою. Яви Твоє чоловіколюбство, Милостивий; прийми Богородицю, що народила Тебе і молиться за нас, та спаси, Спасе наш, людей, які зневірилися.","You who for our sake were born of the Virgin and endured crucifixion, O Good One, who overthrew death by death and revealed the resurrection as God, do not despise those created by your hand. Show your love for mankind, O Merciful One; receive the Mother of God who bore you and prays for us, and save your despairing people, O our Savior."}
+    };
+    static String resurrectionTheotokion(int tone,boolean en){
+        return tone>=1&&tone<=8?THEOTOKIA[tone-1][en?1:0]:null;
+    }
+    static void appendResurrectionTheotokion(List<String> out,int tone,boolean en){
+        String hymn=resurrectionTheotokion(tone,en);
+        if(hymn==null)return;
+        out.add((en?"Resurrection Theotokion · tone ":"Воскресний богородичний · глас ")+tone);
+        out.add(hymn);
+    }
     static Pair resurrection(int tone){return tone>=1&&tone<=8?RESURRECTION[tone-1]:null;}
     static boolean resurrectionTroparion(int j,CalendarStyle s){
         if(s==CalendarStyle.GREGORIAN||Math.floorMod(j,7)!=6||LectionaryCycle.fixedLordFeast(j,s))return false;
@@ -150,7 +171,13 @@ final class HymnCycle {
             int d=LectionaryCycle.deltaToUpcoming(j,s),e=LectionaryCycle.elapsed(j,s);
             boolean special=d>=-70||e<=56||!FixedLectionary.readings(j,s).isEmpty()||
                 !LectionaryCycle.festalWeekends(j,s).isEmpty();
-            append(out,resurrection(SundayCycle.tone(j,s)),en,true,!special);
+            int tone=SundayCycle.tone(j,s);
+            append(out,resurrection(tone),en,true,false);
+            // Only ordinary Sundays: the tone after a saint's troparion can differ.
+            if(!special&&fixed==null&&movable==null&&after==null&&pre==null
+                &&MenaionHymns.notes(j,s,en).isEmpty()&&CommonMenaion.notes(j,s,en).isEmpty())
+                appendResurrectionTheotokion(out,tone,en);
+            if(!special)append(out,resurrection(tone),en,false,true);
         }
         if(delta==-28)append(out,CROSS,en,true,false);
         if(elapsed==14){
