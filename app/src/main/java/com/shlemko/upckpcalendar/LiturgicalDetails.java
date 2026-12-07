@@ -43,7 +43,7 @@ final class LiturgicalDetails {
         if(pair.length()!=2||pair.getString(0).trim().isEmpty()||pair.getString(1).trim().isEmpty())
             throw new JSONException("Incomplete reading or service reference");
     }
-    private static void add(MainActivity a,LinearLayout box,String s){if(!s.isEmpty()){TextView t=a.ui.text(s,15,a.ui.ink);t.setTextIsSelectable(true);a.ui.above(box,t,5);}}
+    private static void add(MainActivity a,LinearLayout box,String s){if(!s.isEmpty()){TextView t=a.ui.reading(s,a.fontSize(),a.ui.ink);t.setTextIsSelectable(true);a.ui.above(box,t,5);}}
     private static void lines(MainActivity a,LinearLayout box,JSONArray arr){if(arr!=null)for(int i=0;i<arr.length();i++)add(a,box,arr.optString(i));}
     private static void showTransferred(MainActivity a,LinearLayout box,JSONObject data,int source,CalendarStyle style,boolean en) throws JSONException {
         int ai=LectionaryCycle.apostleIndex(source,style),gi=LectionaryCycle.gospelIndex(source,style);
@@ -80,7 +80,9 @@ final class LiturgicalDetails {
     }
     static void show(MainActivity a,ChurchDate date) {
         boolean en=date.locale.getLanguage().equals("en");
-        LinearLayout body=a.ui.column();a.ui.pad(body,18,8,18,16);
+        LinearLayout body=a.ui.page();
+        TextView dateLabel=a.ui.text(date.weekday()+" · "+ChurchDate.full(date.civil,date.locale),14,a.ui.accent);
+        body.addView(dateLabel);
         int tone=SundayCycle.tone(date.jdn,date.calendarStyle),matins=SundayCycle.matins(date.jdn,date.calendarStyle),sunday=SundayCycle.sundayAfterPentecost(date.jdn,date.calendarStyle);
         int fixedKey=LectionaryCycle.fixedKey(date.jdn,date.calendarStyle);
         boolean lordFeast=date.calendarStyle!=CalendarStyle.GREGORIAN&&LectionaryCycle.fixedLordFeast(date.jdn,date.calendarStyle);
@@ -333,13 +335,9 @@ final class LiturgicalDetails {
         java.util.List<String> reasons=TypikonRules.wedding(date.jdn,date.calendarStyle,en);
         a.ui.heading(body,en?"Marriage":"Вінчання");
         add(a,body,reasons.isEmpty()?(en?"Permitted by general rules; arrange with your parish.":"За загальним правилом дозволено; узгодьте з парафією."):(en?"Marriage is not celebrated: ":"Вінчання не відправляється: ")+String.join("; ",reasons));
-        TextView guidance=a.ui.text(en?"Fasting guidance ›":"Настанови щодо посту ›",15,a.ui.ink);
-        a.ui.above(body,guidance,12);
-        guidance.setOnClickListener(v->new AlertDialog.Builder(a)
-            .setTitle(en?"Fasting guidance":"Настанови щодо посту")
-            .setMessage(TypikonRules.fastingGuidance(specialFood==null?degree:TypikonRules.FastDegree.SPECIAL,en))
-            .setPositiveButton(en?"Close":"Закрити",null).show());
-        ScrollView scroll=a.ui.scroll(body);
-        new AlertDialog.Builder(a).setTitle(en?"Readings and rubrics":"Читання та устав").setView(scroll).setPositiveButton(en?"Close":"Закрити",null).show();
+        a.ui.above(body,a.ui.link(R.drawable.ic_leaf,en?"Fasting guidance":"Настанови щодо посту","",()->
+            CalendarDialog.message(a,en?"Fasting guidance":"Настанови щодо посту",
+                TypikonRules.fastingGuidance(specialFood==null?degree:TypikonRules.FastDegree.SPECIAL,en))),12);
+        CalendarDialog.read(a,en?"Readings and rubrics":"Читання та устав",a.ui.scroll(body));
     }
 }

@@ -18,6 +18,7 @@ import android.widget.TextView;
 
 final class CalendarUi {
     static final int MATCH = -1, WRAP = -2;
+    static final int TOUCH=48, ICON=24, CONTROL_SP=16, SECTION_SP=20;
     static final int WINE = 0xff602b3a, GOLD = 0xffc9ad83, PAPER = 0xfff4ebdb;
     final Activity activity;
     final boolean dark, black;
@@ -91,6 +92,54 @@ final class CalendarUi {
         v.setTypeface(book);
         return v;
     }
+    TextView reading(String value,float size,int color){
+        TextView v=serif(value,size,color);
+        v.setLineSpacing(dp(2),1.12f);
+        return v;
+    }
+    android.widget.EditText field(){
+        android.widget.EditText v=new android.widget.EditText(activity);
+        styleField(v);
+        return v;
+    }
+    void styleField(android.widget.EditText v){
+        v.setTypeface(controlFont());
+        v.setTextSize(CONTROL_SP);
+        v.setTextColor(ink);
+        v.setHintTextColor(muted);
+        v.setMinHeight(dp(TOUCH));
+        v.setSingleLine(true);
+        v.setBackground(shape(surface,10,border));
+        pad(v,10,6,10,6);
+    }
+    android.widget.Spinner selector(String[] labels,int selected,String description){
+        android.widget.Spinner spinner=new android.widget.Spinner(activity,android.widget.Spinner.MODE_DROPDOWN);
+        android.widget.ArrayAdapter<String> adapter=new android.widget.ArrayAdapter<String>(activity,android.R.layout.simple_spinner_item,labels){
+            @Override public View getView(int position,View convert,android.view.ViewGroup parent){
+                TextView t=text(getItem(position),CONTROL_SP,ink);
+                t.setGravity(Gravity.CENTER_VERTICAL);pad(t,10,8,28,8);
+                return t;
+            }
+            @Override public View getDropDownView(int position,View convert,android.view.ViewGroup parent){
+                TextView t=text(getItem(position),CONTROL_SP,ink);
+                t.setBackgroundColor(surface);t.setMinHeight(dp(TOUCH));
+                t.setGravity(Gravity.CENTER_VERTICAL);pad(t,12,8,12,8);
+                return t;
+            }
+        };
+        spinner.setAdapter(adapter);spinner.setSelection(selected);
+        spinner.setContentDescription(description);spinner.setMinimumHeight(dp(TOUCH));
+        spinner.setPopupBackgroundDrawable(shape(surface,10,border));
+        // Retain the native drop-down affordance, tint it to the current palette.
+        spinner.setBackgroundTintList(ColorStateList.valueOf(accent));
+        return spinner;
+    }
+    void styleSwitch(android.widget.Switch v){
+        v.setTypeface(controlFont());v.setTextSize(CONTROL_SP);v.setTextColor(ink);
+        v.setThumbTintList(new ColorStateList(new int[][]{new int[]{android.R.attr.state_checked},new int[]{}},new int[]{accent,muted}));
+        v.setTrackTintList(new ColorStateList(new int[][]{new int[]{android.R.attr.state_checked},new int[]{}},new int[]{blush,border}));
+        v.setMinHeight(dp(TOUCH));
+    }
     TextView small(String value, int color) {
         TextView v = text(value, 12, color);
         v.setTypeface(MEDIUM);
@@ -126,8 +175,9 @@ final class CalendarUi {
         b.setImageResource(resource);
         b.setImageTintList(ColorStateList.valueOf(color));
         b.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        pad(b,12,12,12,12);
-        b.setMinimumWidth(dp(48)); b.setMinimumHeight(dp(48));
+        int inset=(TOUCH-ICON)/2;
+        pad(b,inset,inset,inset,inset);
+        b.setMinimumWidth(dp(TOUCH)); b.setMinimumHeight(dp(TOUCH));
         b.setContentDescription(description);
         b.setBackground(pressed(0, 24, 0));
         b.setOnClickListener(v -> click.run());
@@ -151,9 +201,9 @@ final class CalendarUi {
         parent.addView(line, new LinearLayout.LayoutParams(MATCH, Math.max(1, dp(.75f))));
     }
     void heading(LinearLayout parent, String title) {
-        TextView h = serif(title, 23, ink);
+        TextView h = serif(title, SECTION_SP, ink);
         if (Build.VERSION.SDK_INT >= 28) h.setAccessibilityHeading(true);
-        above(parent, h, 12);
+        above(parent, h, 14);
     }
     LinearLayout link(int symbol, String title, String detail, Runnable action) {
         LinearLayout row = row();
