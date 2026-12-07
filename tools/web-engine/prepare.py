@@ -11,6 +11,11 @@ for name in names:
     path=src/(name+'.java')
     assert path.is_file(),path
     shutil.copyfile(path,dest/path.name)
+    if name=='ChurchDate':
+        target=dest/path.name
+        text=target.read_text(encoding='utf8')
+        assert 'Locale.forLanguageTag("uk-UA")' in text
+        target.write_text(text.replace('Locale.forLanguageTag("uk-UA")', 'new Locale("uk","UA")'),encoding='utf8')
     if name=='LiturgicalDetails':
         target=dest/path.name
         text=target.read_text(encoding='utf8')

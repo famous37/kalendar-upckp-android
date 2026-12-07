@@ -18,7 +18,7 @@ public final class WebEngine {
     }
     private static ChurchDate date(int j,int style,String lang){
         if(!CalendarMath.supported(j))throw new IllegalArgumentException("Unsupported date");
-        return new ChurchDate(j,CalendarStyle.of(style),"en".equals(lang)?Locale.ENGLISH:Locale.forLanguageTag("uk-UA"));
+        return new ChurchDate(j,CalendarStyle.of(style),"en".equals(lang)?Locale.ENGLISH:new Locale("uk","UA"));
     }
     @JSExport public static void initialize(String uk,String en,String readings){
         if(activity!=null)return;
