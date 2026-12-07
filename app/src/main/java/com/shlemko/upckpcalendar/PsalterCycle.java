@@ -105,8 +105,8 @@ final class PsalterCycle {
         int[][] row=ordinary(j,s);
         int w=Math.floorMod(j,7),d=LectionaryCycle.deltaToUpcoming(j,s),e=LectionaryCycle.elapsed(j,s);
         boolean ordinarySeason=p==Period.SUMMER||p==Period.WINTER;
-        ServiceRank.Rank rank=ServiceRank.fixedRank(LectionaryCycle.fixedKey(j,s));
-        ServiceRank.Rank nextRank=ServiceRank.fixedRank(LectionaryCycle.fixedKey(j+1,s));
+        ServiceRank.Rank rank=ServiceRank.serviceRank(j,s);
+        ServiceRank.Rank nextRank=ServiceRank.serviceRank(j+1,s);
         boolean currentFestal=rank!=null&&rank.doxology;
         boolean nextFestal=nextRank!=null&&nextRank.polyeleos;
         boolean transferred=!SaintCoincidences.notes(j,s,en).isEmpty()||!MeetingCycle.notes(j,s,en).isEmpty();
@@ -117,7 +117,9 @@ final class PsalterCycle {
         String[] uk={"Утреня","Перший час","Третій час","Шостий час","Дев’ятий час","Вечірня цього дня"};
         String[] eng={"Matins","First Hour","Third Hour","Sixth Hour","Ninth Hour","Vespers that evening"};
         if(p==Period.PASCHAL&&e<6||p==Period.HOLY_WEEK&&(d==-3||d==-2)){
-            out.add(en?"Kathisma reading is suspended.":"Читання кафизм припиняється.");
+            if(p==Period.PASCHAL&&rank!=null&&rank.polyeleos)
+                out.add(en?"No ordinary kathismas; polyeleos if the festal service is appointed.":"Рядових кафизм немає; полієлей за призначеною святковою службою.");
+            else out.add(en?"Kathisma reading is suspended.":"Читання кафизм припиняється.");
             return out;
         }
         if(p==Period.HOLY_WEEK&&d==-1){
