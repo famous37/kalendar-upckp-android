@@ -104,4 +104,38 @@ public class SourceCalendarParityTest {
             }
         }
     }
+    @Test public void movableCommemorationReadingsFromBothPrintedCalendars(){
+        int[][] anchors={
+            {2018,2,17,1},{2019,3,9,1},
+            {2018,3,4,2},{2019,3,24,2},
+            {2018,4,13,3},{2019,5,3,3},
+            {2018,7,29,4},{2018,10,21,4},{2019,10,27,4}
+        };
+        String[] apostles={"","Gal 5:22-6:2","Heb 7:26-8:2","Phil 2:5-11","Heb 13:7-16"};
+        String[] gospels={"","Mt 11:27-30","Jn 10:9-16","Lk 10:38-42,11:27-28","Jn 17:1-13"};
+        for(int[] a:anchors){
+            int n=j(a[0],a[1],a[2]),k=a[3];
+            assertTrue(FixedLectionary.supplementary(n,S).stream().anyMatch(e->e.apostle.equals(apostles[k])&&e.gospel.equals(gospels[k])));
+        }
+        assertFalse(FixedLectionary.supplementary(j(2019,7,28),S).stream().anyMatch(e->e.gospel.equals("Jn 17:1-13")));
+        assertTrue(FixedLectionary.readings(j(2019,7,28),S).stream().anyMatch(e->e.key==715&&e.matins.equals("Jn 10:9-16")));
+        for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+            for(int y=1;y<=9999;y++){
+                int p=s.pascha(y);
+                for(int[] a:new int[][]{{-50,1},{-35,2},{5,3}}){
+                    int n=p+a[0],k=a[1];
+                    if(!CalendarMath.supported(n))continue;
+                    assertTrue(FixedLectionary.supplementary(n,s).stream().anyMatch(e->e.apostle.equals(apostles[k])&&e.gospel.equals(gospels[k])));
+                }
+                int july=s.jdn(y,7,16),oct=s.jdn(y,10,11);
+                for(int n:new int[]{Menologion2019.sixCouncilsSunday(y,s),Menologion2019.seventhCouncilSunday(y,s)}){
+                    if(!CalendarMath.supported(n))continue;
+                    assertEquals(6,Math.floorMod(n,7));
+                    assertTrue(Math.min(Math.abs(n-july),Math.abs(n-oct))<=3);
+                    boolean expected=LectionaryCycle.fixedKey(n,s)!=715;
+                    assertEquals(expected,FixedLectionary.supplementary(n,s).stream().anyMatch(e->e.apostle.equals("Heb 13:7-16")&&e.gospel.equals("Jn 17:1-13")));
+                }
+            }
+        }
+    }
 }
