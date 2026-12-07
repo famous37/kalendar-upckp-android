@@ -15,6 +15,36 @@ public class MeetingCycleTest {
         assertEquals(-56,MeetingCycle.forefeastDelta(-55));
         for(int f=-64;f<=-48;f++)assertEquals(f==-53||f==-51,MeetingCycle.cheeseLiturgyException(f));
     }
+    @Test public void actualServiceDayAndReadingPriorityAcrossAllYears(){
+        for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+            int transfers=0,asceticCollisions=0;
+            for(int year=1;year<=9999;year++){
+                int p=s.pascha(year),fixed=s.jdn(year,2,2),delta=fixed-p;
+                int service=delta==-48?fixed-1:fixed;
+                if(!CalendarMath.supported(service))continue;
+                assertTrue(MeetingCycle.serviceDay(service,s));
+                assertTrue(MeetingCycle.festalMatins(service,s));
+                assertFalse(MeetingCycle.serviceDay(service-1,s));
+                assertFalse(MeetingCycle.serviceDay(service+1,s));
+                assertFalse(MeetingCycle.serviceDay(service,CalendarStyle.GREGORIAN));
+                assertTrue(FixedLectionary.readings(service,s).stream().anyMatch(e->e.key==202&&e.matins.equals("Lk 2:25-32")));
+                if(delta==-48){
+                    transfers++;
+                    assertFalse(MeetingCycle.festalMatins(fixed,s));
+                    assertFalse(FixedLectionary.readings(fixed,s).stream().anyMatch(e->e.key==202));
+                    assertFalse(LectionaryCycle.replacesOrdinaryLiturgy(service,s));
+                }
+                assertEquals(delta==-50,MeetingCycle.feastWithAsceticFathers(service,s));
+                if(delta==-50){
+                    asceticCollisions++;
+                    assertTrue(LectionaryCycle.replacesOrdinaryLiturgy(service,s));
+                    assertTrue(FixedLectionary.supplementary(service,s).stream().anyMatch(e->e.apostle.equals("Gal 5:22-6:2")&&e.gospel.equals("Mt 11:27-30")));
+                }
+            }
+            assertTrue(asceticCollisions>0);
+            if(s==CalendarStyle.REVISED_JULIAN)assertTrue(transfers>0);
+        }
+    }
     @Test public void realCalendarInvariant(){
         for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
             for(int y=1900;y<=2200;y++){

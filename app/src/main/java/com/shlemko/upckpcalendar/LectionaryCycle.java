@@ -183,7 +183,7 @@ final class LectionaryCycle {
     }
     static boolean replacesOrdinaryLiturgy(int j,CalendarStyle s){
         if(s==CalendarStyle.GREGORIAN)return false;
-        if(fixedLordFeast(j,s)||noLiturgyRoyalHours(j,s)||autumnWeekendReplacement(j,s)||meetingOnlyLiturgy(j,s))return true;
+        if(fixedLordFeast(j,s)||noLiturgyRoyalHours(j,s)||autumnWeekendReplacement(j,s)||meetingOnlyLiturgy(j,s)||MeetingCycle.feastWithAsceticFathers(j,s))return true;
         if(Math.floorMod(j,7)==5&&j==nativitySaturday(s.jdn(s.date(j)[0],12,25)))return true;
         // The Sundays of the Forefathers and of the Fathers before Nativity
         // always use their proper Apostle and Gospel instead of the ordinary pair.

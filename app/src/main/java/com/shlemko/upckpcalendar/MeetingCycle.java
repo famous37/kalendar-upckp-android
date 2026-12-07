@@ -13,6 +13,19 @@ final class MeetingCycle {
         return s.jdn(y,2,2)-s.pascha(y);
     }
     static int serviceDelta(int f){return f==-48?-49:f;}
+    /** Actual service day, which may differ from the fixed memorial date. */
+    static boolean serviceDay(int j,CalendarStyle s){
+        if(s==CalendarStyle.GREGORIAN)return false;
+        int y=s.date(j)[0],p=s.pascha(y),f=s.jdn(y,2,2)-p;
+        return j==p+serviceDelta(f);
+    }
+    /** February 2, Mark chapters: the festal Matins Gospel takes precedence
+     * even when the Sunday service is combined with the feast. */
+    static boolean festalMatins(int j,CalendarStyle s){return serviceDay(j,s);}
+    /** Cheesefare Saturday: feast then ascetic fathers, not the ordinary pair. */
+    static boolean feastWithAsceticFathers(int j,CalendarStyle s){
+        return serviceDay(j,s)&&j-s.pascha(s.date(j)[0])==-50;
+    }
     /** Last service day, including the feast itself when there is no afterfeast. */
     static int endDelta(int f){
         if(f<=-65)return f+7;

@@ -52,7 +52,7 @@ final class LiturgicalDetails {
             if(tone>0)add(a,body,(en?"Tone: ":"Глас: ")+tone);
             // UOC-KP 2019: Annunciation and Prince Volodymyr use their proper
             // Matins Gospel at the documented Sunday coincidences.
-            boolean festalMatins=date.calendarStyle!=CalendarStyle.GREGORIAN&&(fixedKey==325||fixedKey==715);
+            boolean festalMatins=date.calendarStyle!=CalendarStyle.GREGORIAN&&(fixedKey==325||fixedKey==715||MeetingCycle.festalMatins(date.jdn,date.calendarStyle));
             if(matins>0&&!festalMatins)add(a,body,(en?"Resurrection Matins Gospel (ordinary cycle): ":"Воскресне Євангеліє утрені (рядовий цикл): ")+matins+" · "+SundayCycle.reference(matins,en));
         }
         TypikonRules.MarkChapter mark=TypikonRules.markChapter(date.jdn,date.calendarStyle);
@@ -203,7 +203,7 @@ final class LiturgicalDetails {
                         if(feast.key!=0&&FixedLectionary.conditional(feast,j,style))
                             add(a,body,en?"According to the local service appointment.":"За призначенням служби в парафії.");
                         if(matinsAppointed){
-                            boolean conditionalMatins=!eucharistic||(Math.floorMod(j,7)==6&&feast.key!=325&&feast.key!=715&&!lordFeast);
+                            boolean conditionalMatins=!eucharistic||(Math.floorMod(j,7)==6&&feast.key!=325&&feast.key!=715&&!(feast.key==202&&MeetingCycle.festalMatins(j,style))&&!lordFeast);
                             add(a,body,(conditionalMatins?(en?"Proper Matins Gospel, if appointed: ":"Євангеліє утрені святого або свята, якщо призначено: "):(en?"Matins: ":"Утреня: "))+LectionaryCycle.localize(feast.matins,en));
                         }
                         if(!eucharistic)continue;
