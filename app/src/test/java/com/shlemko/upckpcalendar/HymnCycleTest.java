@@ -544,4 +544,57 @@ public class HymnCycleTest {
             }
         }
     }
+
+    @Test public void resurrectionAposticha(){
+        for(boolean en:new boolean[]{false,true}){
+            java.util.Set<String> seen=new java.util.HashSet<>();
+            for(int t=1;t<=8;t++){
+                for(int i=1;i<=4;i++){
+                    String h=HymnCycle.apostichaSticheron(t,i,en);
+                    assertNotNull(h);
+                    assertFalse(h.trim().isEmpty());
+                    assertTrue(seen.add(h));
+                }
+                assertNull(HymnCycle.apostichaSticheron(t,0,en));
+                assertNull(HymnCycle.apostichaSticheron(t,5,en));
+            }
+            assertEquals(32,seen.size());
+            assertNull(HymnCycle.apostichaSticheron(0,1,en));
+            assertNull(HymnCycle.apostichaSticheron(9,1,en));
+            for(CalendarStyle style:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+                java.util.Set<Integer> tones=new java.util.HashSet<>();
+                for(int y=2000;y<=2030;y++){
+                    for(int j=style.pascha(y);j<style.pascha(y+1);j+=7){
+                        java.util.List<String> out=new java.util.ArrayList<>();
+                        HymnCycle.appendApostichaStichera(out,j,style,en);
+                        boolean ordinary=HymnCycle.ordinaryMatinsProkeimenon(j,style);
+                        assertEquals(ordinary?2:0,out.size());
+                        if(ordinary){
+                            int t=SundayCycle.tone(j,style);
+                            tones.add(t);
+                            String body=out.get(1);
+                            int previous=-1;
+                            for(int i=1;i<=4;i++){
+                                int at=body.indexOf(HymnCycle.apostichaSticheron(t,i,en));
+                                assertTrue(at>previous);
+                                previous=at;
+                            }
+                            assertEquals(3,body.split(en?"Verse ":"Стих ",-1).length-1);
+                            java.util.List<String> notes=HymnCycle.notes(j,style,en);
+                            assertTrue(notes.containsAll(out));
+                            java.util.List<String> theotokion=new java.util.ArrayList<>();
+                            HymnCycle.appendApostichaTheotokion(theotokion,j,style,en);
+                            if(!theotokion.isEmpty()){
+                                assertTrue(notes.indexOf(out.get(1))<notes.indexOf(theotokion.get(0)));
+                            }
+                        }
+                        java.util.List<String> weekday=new java.util.ArrayList<>();
+                        HymnCycle.appendApostichaStichera(weekday,j+1,style,en);
+                        assertTrue(weekday.isEmpty());
+                    }
+                }
+                assertEquals(8,tones.size());
+            }
+        }
+    }
 }
