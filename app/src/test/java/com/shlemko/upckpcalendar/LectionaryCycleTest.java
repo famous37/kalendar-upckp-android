@@ -209,4 +209,28 @@ public class LectionaryCycleTest {
         assertEquals(j-s.pascha(2026),LectionaryCycle.elapsed(j,s));
         assertTrue(LectionaryCycle.winterAdjustment(j,s));
     }
+    @Test public void fixedReadingsFollowSeasonalAppointment(){
+        for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+            for(int y=1;y<=9999;y++){
+                int p=s.pascha(y);
+                for(int d:new int[]{-53,-51,-2,-6,-5,-4,-42,-35,-28,-21,-14,-7,0,49}){
+                    int j=p+d;
+                    if(!CalendarMath.supported(j))continue;
+                    LectionaryCycle.SeasonalLiturgy kind=LectionaryCycle.seasonalLiturgy(j,s);
+                    LectionaryCycle.FixedReadingAppointment actual=LectionaryCycle.fixedReadingAppointment(j,s);
+                    if(TypikonRules.annunciationLiturgy(j,s)!=null||LectionaryCycle.fixedLordFeast(j,s))continue;
+                    if(LectionaryCycle.noLiturgyRoyalHours(j,s)||kind==LectionaryCycle.SeasonalLiturgy.NO_LITURGY)
+                        assertEquals(LectionaryCycle.FixedReadingAppointment.OMIT_EUCHARISTIC,actual);
+                    else if(kind==LectionaryCycle.SeasonalLiturgy.PRESANCTIFIED||kind==LectionaryCycle.SeasonalLiturgy.NO_FULL_LITURGY)
+                        assertEquals(LectionaryCycle.FixedReadingAppointment.CONDITIONAL,actual);
+                    else assertEquals(LectionaryCycle.FixedReadingAppointment.ORDINARY,actual);
+                }
+            }
+        }
+        CalendarStyle s=CalendarStyle.JULIAN;
+        int p=s.pascha(2019);
+        assertEquals(LectionaryCycle.FixedReadingAppointment.OMIT_EUCHARISTIC,LectionaryCycle.fixedReadingAppointment(p-2,s));
+        assertEquals(LectionaryCycle.FixedReadingAppointment.CONDITIONAL,LectionaryCycle.fixedReadingAppointment(p-6,s));
+        assertEquals(LectionaryCycle.FixedReadingAppointment.ORDINARY,LectionaryCycle.fixedReadingAppointment(p-21,s));
+    }
 }
