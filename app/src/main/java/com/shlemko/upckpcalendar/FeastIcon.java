@@ -19,6 +19,15 @@ final class FeastIcon {
             case 1026: return "demetrius";
             case 1124: return "mercurius";
             case 726: return "paraskeva_rome";
+            case 1113: return "chrysostom";
+            case 901: return "simeon_stylites";
+            case 401: return "mary_egypt";
+            case 727: return "panteleimon";
+            case 1212: return "spyridon";
+            case 118: return "athanasius_cyril";
+            case 130: return "three_hierarchs";
+            case 1130: return "andrew";
+            case 125: return "gregory_theologian";
             // No generic group portraits or references to unbundled works.
             // Days without their own verified icon use the existing small cross.
             case 106: return "baptism";

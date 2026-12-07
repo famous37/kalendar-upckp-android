@@ -14,7 +14,7 @@ public class FeastIconCatalogueTest {
         try{
             for(CalendarStyle style:CalendarStyle.values()){
                 ChurchDate.style=style;
-                for(int[] date:new int[][]{{2,8},{2,17},{7,27}}){
+                for(int[] date:new int[][]{{2,8},{2,17},{7,28}}){
                     ChurchDate day=new ChurchDate(style.jdn(2027,date[0],date[1]));
                     assertNull("No shared group image for "+style+" "+date[0]+"/"+date[1],FeastIcon.forDate(day));
                 }
@@ -46,6 +46,15 @@ public class FeastIconCatalogueTest {
                         if(!used.add(key))assertEquals("Only the two authentic feasts of the same apostle may reuse an icon","john_theologian",key);
                     }
                 }
+                assertEquals("chrysostom",FeastIcon.forDate(new ChurchDate(style.jdn(2027,11,13))));
+                assertEquals("simeon_stylites",FeastIcon.forDate(new ChurchDate(style.jdn(2027,9,1))));
+                assertEquals("mary_egypt",FeastIcon.forDate(new ChurchDate(style.jdn(2027,4,1))));
+                assertEquals("panteleimon",FeastIcon.forDate(new ChurchDate(style.jdn(2027,7,27))));
+                assertEquals("spyridon",FeastIcon.forDate(new ChurchDate(style.jdn(2027,12,12))));
+                assertEquals("athanasius_cyril",FeastIcon.forDate(new ChurchDate(style.jdn(2027,1,18))));
+                assertEquals("three_hierarchs",FeastIcon.forDate(new ChurchDate(style.jdn(2027,1,30))));
+                assertEquals("andrew",FeastIcon.forDate(new ChurchDate(style.jdn(2027,11,30))));
+                assertEquals("gregory_theologian",FeastIcon.forDate(new ChurchDate(style.jdn(2027,1,25))));
                 assertEquals("anthony_great",FeastIcon.forDate(new ChurchDate(style.jdn(2027,1,17))));
                 assertEquals("mercurius",FeastIcon.forDate(new ChurchDate(style.jdn(2027,11,24))));
                 assertEquals("paraskeva_rome",FeastIcon.forDate(new ChurchDate(style.jdn(2027,7,26))));

@@ -91,5 +91,149 @@
     "dates": [
       "07-26"
     ]
+  },
+  {
+    "id": "chrysostom",
+    "title": "Святитель Іоан Золотоустий",
+    "title_en": "St John Chrysostom",
+    "file": "Johnchrysostom.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Johnchrysostom.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Johnchrysostom.jpg",
+    "sha1": "44033cf53c1af7ff534c93dbd161d59e2402b07e",
+    "artist": "Візантійська мозаїка · Софія Константинопольська",
+    "artist_en": "Byzantine mosaic · Hagia Sophia, Constantinople",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "11-13"
+    ]
+  },
+  {
+    "id": "simeon_stylites",
+    "title": "Преподобний Симеон Стовпник",
+    "title_en": "St Simeon Stylites",
+    "file": "Saint Simeon Stylites.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Saint_Simeon_Stylites.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Saint_Simeon_Stylites.jpg",
+    "sha1": "e9d31c03d8f40f4532cd0654a37065a2d9e71269",
+    "artist": "Ікона · XVI ст.",
+    "artist_en": "Icon · 16th century",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "09-01"
+    ]
+  },
+  {
+    "id": "mary_egypt",
+    "title": "Преподобна Марія Єгипетська",
+    "title_en": "St Mary of Egypt",
+    "file": "Mary of Egypt.gif",
+    "source": "https://commons.wikimedia.org/wiki/File:Mary_of_Egypt.gif",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Mary_of_Egypt.gif",
+    "sha1": "477812ef5761831ee8e06d305d61b57840430ac3",
+    "artist": "Житійна ікона · XVIII ст. · Православний музей Фінляндії",
+    "artist_en": "Vita icon · 18th century · Orthodox Church Museum of Finland",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "04-01"
+    ]
+  },
+  {
+    "id": "panteleimon",
+    "title": "Великомученик і цілитель Пантелеймон",
+    "title_en": "St Panteleimon the Healer",
+    "file": "St Panteleimon.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:St_Panteleimon.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/St_Panteleimon.jpg",
+    "sha1": "ed3fab86ea52911a4c0ab45cd04e027366b5f3ad",
+    "artist": "Візантійська житійна ікона · XIII ст. · Синай",
+    "artist_en": "Byzantine vita icon · 13th century · Sinai",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "07-27"
+    ]
+  },
+  {
+    "id": "spyridon",
+    "title": "Святитель Спиридон Тримифунтський",
+    "title_en": "St Spyridon of Trimythous",
+    "file": "Saint Spyridon Icon from Gorno Statitsa 1720.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Saint_Spyridon_Icon_from_Gorno_Statitsa_1720.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Saint_Spyridon_Icon_from_Gorno_Statitsa_1720.jpg",
+    "sha1": "f51285d318e5b72cd9597cb49779ad0083d17a2a",
+    "artist": "Ікона · 1720 · Ано-Мелас, Касторія",
+    "artist_en": "Icon · 1720 · Ano Melas, Kastoria",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "12-12"
+    ]
+  },
+  {
+    "id": "athanasius_cyril",
+    "title": "Святителі Афанасій і Кирил Олександрійські",
+    "title_en": "Sts Athanasius and Cyril of Alexandria",
+    "file": "Cretan Icon of Saint Kyrillos and Saint Athanasios of Alexandria.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cretan_Icon_of_Saint_Kyrillos_and_Saint_Athanasios_of_Alexandria.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Cretan_Icon_of_Saint_Kyrillos_and_Saint_Athanasios_of_Alexandria.jpg",
+    "sha1": "5941acda5f32510ebb1f7faa1fdd4c7ce43feacd",
+    "artist": "Критська ікона · XVI–XVII ст.",
+    "artist_en": "Cretan icon · 16th–17th century",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "01-18"
+    ]
+  },
+  {
+    "id": "three_hierarchs",
+    "title": "Собор трьох святителів",
+    "title_en": "Synaxis of the Three Holy Hierarchs",
+    "file": "Три святителя икона.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%A2%D1%80%D0%B8_%D1%81%D0%B2%D1%8F%D1%82%D0%B8%D1%82%D0%B5%D0%BB%D1%8F_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/%D0%A2%D1%80%D0%B8_%D1%81%D0%B2%D1%8F%D1%82%D0%B8%D1%82%D0%B5%D0%BB%D1%8F_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0.jpg",
+    "sha1": "6bd5c1f544aca22ae91076a604cf490dca53f31d",
+    "artist": "Ікона · XV–XVI ст.",
+    "artist_en": "Icon · 15th–16th century",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "01-30"
+    ]
+  },
+  {
+    "id": "andrew",
+    "title": "Апостол Андрій Первозваний",
+    "title_en": "St Andrew the First-Called",
+    "file": "Saint Andrew Icon.tif",
+    "source": "https://commons.wikimedia.org/wiki/File:Saint_Andrew_Icon.tif",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Saint_Andrew_Icon.tif",
+    "sha1": "a2ec69c22276aa6ee6934b6c63a37cb260c86dec",
+    "artist": "Ікона · XVI ст. · Музей візантійської культури, Солунь",
+    "artist_en": "Icon · 16th century · Museum of Byzantine Culture, Thessaloniki",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "11-30"
+    ]
+  },
+  {
+    "id": "gregory_theologian",
+    "title": "Святитель Григорій Богослов",
+    "title_en": "St Gregory the Theologian",
+    "file": "Gregory of Nazianzus.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Gregory_of_Nazianzus.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Gregory_of_Nazianzus.jpg",
+    "sha1": "8c0e61328a36bea5612e0acc7f2e3488d6176fcd",
+    "artist": "Ікона · XVI ст.",
+    "artist_en": "Icon · 16th century",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "01-25"
+    ]
   }
 ]
