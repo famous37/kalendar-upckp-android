@@ -10,6 +10,35 @@ public final class LiturgicalCalendar {
     static final String NO_FAST_MARK = "Пісний період не позначено";
     private LiturgicalCalendar() { }
 
+    /** Ordinary fixed festal periods, not a decision about precedence of services.
+     * Meeting and Annunciation have separate Paschal-dependent rules. */
+    private static final int[][] FESTAL_PERIODS={
+        {1,2,6,14},{8,5,6,13},{8,14,15,23},{9,7,8,12},
+        {9,13,14,21},{11,20,21,25},{12,20,25,31}
+    };
+    private static final String[][] FESTAL_NAMES={
+        {"Богоявлення","Theophany"},
+        {"Преображення Господнього","the Transfiguration of the Lord"},
+        {"Успіння Пресвятої Богородиці","the Dormition of the Theotokos"},
+        {"Різдва Пресвятої Богородиці","the Nativity of the Theotokos"},
+        {"Воздвиження Хреста Господнього","the Exaltation of the Cross"},
+        {"Введення в храм Пресвятої Богородиці","the Entry of the Theotokos into the Temple"},
+        {"Різдва Христового","the Nativity of Christ"}
+    };
+    static String ordinaryFestalPeriod(int month,int day,boolean en){
+        for(int i=0;i<FESTAL_PERIODS.length;i++){
+            int[] f=FESTAL_PERIODS[i];
+            if(month!=f[0]||day<f[1]||day>f[3]||day==f[2])continue;
+            // The eve has its own heading; do not repeat it as a forefeast.
+            if(month==1&&day==5||month==12&&day==24)return "";
+            String label=day<f[2]?(en?"Forefeast of ":"Передсвято "):
+                day==f[3]?(en?"Leavetaking of ":"Віддання "):(en?"Afterfeast of ":"Післясвято ");
+            return label+FESTAL_NAMES[i][en?1:0];
+        }
+        return "";
+    }
+
+
     /** A name for major movable days. Empty string for ordinary days. */
     public static String movableFeast(int year, int month, int day) {
         return movableFeast(year,month,day,CalendarStyle.JULIAN);
