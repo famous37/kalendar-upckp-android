@@ -4,6 +4,43 @@ import java.util.List;
 /** General provisions from UOC-KP calendar 2019, pp. 4–5; not the full Typikon. */
 final class TypikonRules {
     private TypikonRules() {}
+
+    /** Index of special Menaion–Triodion coincidences (Typikon ch. 48).
+     * This returns a candidate chapter, not a resolved order of services.
+     * Windows follow K. Nikolsky, glossary, "Mark chapters"; endpoints are
+     * inclusive to avoid missing a possible special rubric.
+     */
+    enum MarkChapter {
+        THREE_HIERARCHS("Три святителі","Three Hierarchs","30 січня","30 January"),
+        MEETING("Стрітення Господнє та його святковий цикл","Meeting of the Lord and its festal cycle","1, 2, 9 лютого","1, 2, 9 February"),
+        FORERUNNER("Перше і друге знайдення глави Іоана Предтечі","First and second finding of the head of St John the Baptist","24 лютого","24 February"),
+        FORTY_MARTYRS("Сорок Севастійських мучеників","Forty Martyrs of Sebaste","9 березня","9 March"),
+        ANNUNCIATION("Благовіщення Пресвятої Богородиці та його святковий цикл","Annunciation and its festal cycle","24–26 березня","24–26 March"),
+        GEORGE("Великомученик Юрій","Great Martyr George","23 квітня","23 April"),
+        JOHN("Апостол і євангеліст Іоан Богослов","Apostle and Evangelist John","8 травня","8 May");
+        final String uk,en,sourceUk,sourceEn;
+        MarkChapter(String uk,String en,String sourceUk,String sourceEn) {
+            this.uk=uk;this.en=en;this.sourceUk=sourceUk;this.sourceEn=sourceEn;
+        }
+        String label(boolean english) {
+            return (english?en:uk)+" · "+(english?"Typikon, chapter 48: ":"Типікон, глава 48: ")+(english?sourceEn:sourceUk);
+        }
+    }
+    static MarkChapter markChapter(int jdn,CalendarStyle s) {
+        int[] d=s.date(jdn),civil=CalendarMath.fromJulianDayGregorian(jdn);
+        return markChapter(d[1]*100+d[2],jdn-s.pascha(civil[0]));
+    }
+    static MarkChapter markChapter(int k,int delta) {
+        if(k==130&&delta>=-70&&delta<=-51)return MarkChapter.THREE_HIERARCHS;
+        // Afterfeast duration can shorten: this is a candidate window only.
+        if(k>=201&&k<=209&&delta>=-70&&delta<=-48)return MarkChapter.MEETING;
+        if(k==224&&delta>=-56&&delta<=-28)return MarkChapter.FORERUNNER;
+        if(k==309&&delta>=-43&&delta<=-15)return MarkChapter.FORTY_MARTYRS;
+        if(k>=324&&k<=326&&delta>=-29&&delta<=3)return MarkChapter.ANNUNCIATION;
+        if(k==423&&delta>=-2&&delta<=32)return MarkChapter.GEORGE;
+        if(k==508&&delta>=13&&delta<=42)return MarkChapter.JOHN;
+        return null;
+    }
     static boolean multiFast(int jdn, CalendarStyle s) {
         int[] c=CalendarMath.fromJulianDayGregorian(jdn), d=s.date(jdn);
         int p=s.pascha(c[0]), m=d[1], n=d[2];

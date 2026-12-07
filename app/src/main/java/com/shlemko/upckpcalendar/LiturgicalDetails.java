@@ -41,9 +41,16 @@ final class LiturgicalDetails {
         }
         if(SundayCycle.majorCollision(date.jdn,date.calendarStyle))
             add(a,body,en?"Festal service: ordinary readings alone are insufficient.":"Святкова служба: лише рядових читань недостатньо.");
+        TypikonRules.MarkChapter mark=TypikonRules.markChapter(date.jdn,date.calendarStyle);
+        if(mark!=null){
+            a.ui.heading(body,en?"Special service coincidence":"Особливий уставний збіг");
+            add(a,body,mark.label(en));
+            add(a,body,en?"Consult the corresponding Mark chapter for the combination or transfer of services and readings.":"Поєднання або перенесення служб та читань визначається відповідною Марковою главою.");
+        }
         a.ui.heading(body,en?"Fasting and marriage":"Піст і вінчання");
         add(a,body,en?fastEnglish(date.fasting()):date.fasting());
-        add(a,body,TypikonRules.food(date.jdn,date.calendarStyle,en));
+        add(a,body,mark==null?TypikonRules.food(date.jdn,date.calendarStyle,en):
+            (en?"Food permissions for this coincidence require the special rubric.":"Ступінь посту при цьому збігу визначається особливим уставним приписом."));
         java.util.List<String> reasons=TypikonRules.wedding(date.jdn,date.calendarStyle,en);
         add(a,body,reasons.isEmpty()?(en?"No restriction found in the general rules; confirm parish feasts locally.":"За загальними правилами видання обмеження не виявлено; храмові свята уточнюються в парафії."):(en?"Marriage is not celebrated: ":"Вінчання не відправляється: ")+String.join("; ",reasons));
         add(a,body,en?"General provisions: UOC-KP calendar 2019, pp. 4–5. Not a complete Typikon.":"Загальні приписи: календар УПЦ КП 2019, с. 4–5. Не повний Типікон.");
@@ -66,6 +73,7 @@ final class LiturgicalDetails {
                 int delta=date.jdn-date.calendarStyle.pascha(date.civil[0]);
                 JSONObject entry=date.calendarStyle==CalendarStyle.GREGORIAN?null:cycle.optJSONObject(String.valueOf(delta));
                 a.ui.heading(body,en?"Base readings":"Базові читання");
+                if(mark!=null)add(a,body,en?"The base cycle does not resolve the readings for this coincidence.":"Базовий цикл не визначає остаточних читань при цьому збігу.");
                 if(entry!=null){lines(a,body,entry.optJSONArray("readings"));add(a,body,en?"Concordant readings in the 2018 and 2019 editions (Ukrainian). Not a complete daily lectionary.":"Збіги видань 2018 і 2019 років. Не повний лекціонарій дня; святкові збіги потребують звірки.");}
                 else add(a,body,en?"No verified base reading for this date.":"Для цієї дати немає звіреного базового читання.");
             }
