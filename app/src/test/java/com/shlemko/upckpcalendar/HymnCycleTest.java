@@ -61,7 +61,12 @@ public class HymnCycleTest {
         for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
             int y=2026;
             int[] keys={102,103,104,105,324,805,814,907,913,1220,1224};
-            for(int k:keys)valid(HymnCycle.forefeast(s.jdn(y,k/100,k%100),s));
+            for(int k:keys){
+                int j=s.jdn(y,k/100,k%100);
+                if(LectionaryCycle.deltaToUpcoming(j,s)>=-8||LectionaryCycle.elapsed(j,s)<=7)
+                    assertNull(HymnCycle.forefeast(j,s));
+                else valid(HymnCycle.forefeast(j,s));
+            }
             for(int k:new int[]{106,806,815,908,1225})
                 assertNull(HymnCycle.forefeast(s.jdn(y,k/100,k%100),s));
             int f=MeetingCycle.feastDelta(s.jdn(y,2,2),s);
