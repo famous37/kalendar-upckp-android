@@ -144,11 +144,11 @@ final class HymnCycle {
             append(out,fixed,en,true,true);
             return out;
         }
-        Pair movable=movable(j,s),after=afterfeast(j,s);
+        Pair movable=movable(j,s),after=afterfeast(j,s),pre=forefeast(j,s);
         if(resurrectionTroparion(j,s)){
 
             int d=LectionaryCycle.deltaToUpcoming(j,s),e=LectionaryCycle.elapsed(j,s);
-            boolean special=after!=null||d>=-70||e<=56||!FixedLectionary.readings(j,s).isEmpty()||
+            boolean special=d>=-70||e<=56||!FixedLectionary.readings(j,s).isEmpty()||
                 !LectionaryCycle.festalWeekends(j,s).isEmpty();
             append(out,resurrection(SundayCycle.tone(j,s)),en,true,!special);
         }
@@ -160,6 +160,7 @@ final class HymnCycle {
         }else if(movable!=null)append(out,movable,en,true,true);
         if(fixed!=null)append(out,fixed,en,true,true);
         if(after!=null&&after!=fixed&&after!=movable)append(out,after,en,true,true);
+        if(pre!=null&&pre!=fixed&&pre!=movable)append(out,pre,en,true,true);
         if((delta==-57||elapsed==48)&&fixed==null&&FixedLectionary.readings(j,s).isEmpty()){
             append(out,MEMORIAL,en,true,false);
             append(out,DEPARTED,en,false,true);
@@ -186,6 +187,23 @@ final class HymnCycle {
             case -42:return ORTHODOXY;case -35:return PALAMAS;case -28:return LENT_CROSS;case -21:return CLIMACUS;case -14:return MARY_EGYPT;}
         switch(e){case 14:return MYRRH;case 21:return PARALYTIC;case 24:case 31:return MIDFEAST;case 28:return SAMARITAN;
             case 35:return BLIND;case 42:return FATHERS;case 56:return ALL_SAINTS;default:return null;}
+    }
+    // Selected forefeast propers from the Menaion; multi-day variants are not extrapolated.
+    private static final Pair PRE_BIRTH_MARY=new Pair("pre_birth_mary",4,3,"Від кореня Єссеєвого і від роду Давидового народжується нині нам Богоотроковиця Марія, тому все радіє й оновлюється. Радійте разом, небо і земле, прославте Її, племена народів! Йоаким веселиться й Анна торжествує, взиваючи: неплідна народжує Богородицю й Годувальницю Життя нашого.","From the root of Jesse and the line of David the holy maiden Mary is born to us today; therefore all things rejoice and are renewed. Rejoice together, heaven and earth; praise her, tribes of the nations! Joachim is glad and Anna exults, crying: the barren woman brings forth the Mother of God and the Nourisher of our Life.","Діва і Богородиця Марія, невмирущий чертог Небесного Жениха, нині народжується від неплідної за Божим задумом. Прикрашається колісниця Слова, бо Їй наперед визначено бути божественними дверима і Матір'ю істинного Життя.","Today the Virgin Mary, Mother of God and enduring chamber of the heavenly Bridegroom, is born of the barren woman by God's counsel. The chariot of the Word is adorned, for she was appointed beforehand to be the divine gate and Mother of true Life.");
+    private static final Pair PRE_MEETING=new Pair("pre_meeting",1,6,"Небесний хор ангелів, схилившись із небес до землі, бачить Первородженого всього творіння, Якого Мати, що не пізнала мужа, несе немовлям до храму. Радіючи, ангели співають разом із нами передсвяткову пісню.","The celestial choir of angels bends down from heaven and beholds the Firstborn of all creation, carried as an infant to the temple by his Mother who knew no man. Rejoicing, the angels sing the forefeast hymn with us.","Слово, що невидимо перебуває з Отцем, нині видиме тілом: невимовно народилося від Діви й передається на руки старцеві-священнослужителеві. Поклонімося Йому, істинному Богові нашому.","The Word, invisibly abiding with the Father, is now visible in the flesh: ineffably born of the Virgin, he is placed in the arms of the aged priest. Let us worship him, our true God.");
+    private static final Pair PRE_TRANSFIGURATION=new Pair("pre_transfiguration",4,4,"Зустріньмо, вірні, Преображення Христове, світло святкуючи передсвято, і взиваймо: наблизився день божественної радості; Владика сходить на гору Фавор, щоб осяяти красою Свого Божества.","Let us, O faithful, welcome Christ's Transfiguration, celebrating the forefeast with radiant joy, and cry: the day of divine gladness has drawn near; the Master ascends Mount Tabor to shine forth the beauty of his divinity.","Від божественного Преображення нині вся людська природа сяє божественним світлом і в радості взиває: преобразується Христос, Який спасає все.","Through the divine Transfiguration all human nature today shines with divine radiance and cries in joy: Christ is transfigured, saving all things.");
+    private static final Pair PRE_DORMITION=new Pair("pre_dormition",4,4,"Люди, почніть радіти, з вірою плещучи в долоні; зберіться з любов'ю, нині радіючи і світло взиваючи: Божій Матері належить славно перейти від земного до небесного. Її повсякчас піснями прославляємо як Богородицю.","O people, begin to exult, clapping your hands in faith; gather in love, rejoicing today and crying aloud in gladness: the Mother of God is to pass gloriously from earthly things to heaven. We continually glorify her as the Mother of God in hymns.","У Твою славну пам'ять вселенна, прикрашена нематеріальним Духом, духовно й радісно взиває до Тебе: радій, Діво, похвало християн.","At your glorious commemoration, the universe, adorned by the immaterial Spirit, cries to you with spiritual joy: rejoice, Virgin, glory of Christians.");
+    private static final Pair PRE_NATIVITY_START=new Pair("pre_nativity_start",4,1,"Готуйся, Вифлеєме, відчинися всім, Едеме, красуйся, Єфрафо, бо дерево життя розквітло в печері від Діви. Її лоно стало духовним раєм, у якому божественний пагін; скуштувавши його, житимемо, а не помремо, як Адам. Христос народжується, щоб відновити колись упалий образ.","Prepare, Bethlehem; open to all, Eden; be adorned, Ephrathah, for the tree of life has blossomed from the Virgin in the cave. Her womb has become a spiritual paradise bearing the divine shoot; tasting of it, we shall live rather than die like Adam. Christ is born to restore the image that fell of old.","Веселися, Вифлеєме, Єфрафо, готуйся: ось Агниця, що носить у лоні великого Пастиря, поспішає народити Його. Побачивши Його, богоносні отці радіють, разом із пастирями оспівуючи Діву, що годує молоком.","Rejoice, Bethlehem; prepare, Ephrathah: behold the ewe-lamb bearing the great Shepherd in her womb hastens to give birth. Seeing him, the God-bearing fathers rejoice, singing with the shepherds of the Virgin who nourishes him with milk.");
+    private static final Pair PRE_THEOPHANY=new Pair("pre_theophany",4,4,"Готуйся, Завулоне, красуйся, Нефталиме, ріко Йордане, стань і радісно прийми Владику, Який іде хреститися. Веселися, Адаме, з праматір'ю, не ховайтеся, як колись у раю, бо Він, побачивши вас нагими, явився, щоб одягнути вас у колишню одежу. Христос явився, бажаючи оновити все творіння.","Prepare, Zebulun; be adorned, Naphtali; stand still, river Jordan, and receive with joy the Master who comes to be baptized. Rejoice, Adam, with the first mother; do not hide as once in paradise, for seeing you naked he appeared to clothe you in your former garment. Christ has appeared, desiring to renew all creation.","Перебуваючи нині в струменях Йордану, Господь взиває до Іоана: не бійся хрестити Мене, бо Я прийшов спасти первозданного Адама.","Standing today in the streams of the Jordan, the Lord cries to John: do not fear to baptize me, for I have come to save Adam, the first-created.");
+    static Pair forefeast(int j,CalendarStyle s){
+        if(s==CalendarStyle.GREGORIAN)return null;
+        int k=LectionaryCycle.fixedKey(j,s),e=LectionaryCycle.elapsed(j,s),delta=LectionaryCycle.deltaToUpcoming(j,s);
+        if(delta>=-8||e<=7)return null;
+        int f=MeetingCycle.feastDelta(j,s),d=j-s.pascha(s.date(j)[0]);
+        if(f<=-48&&d==MeetingCycle.forefeastDelta(f))return PRE_MEETING;
+        switch(k){case 907:return PRE_BIRTH_MARY;case 805:return PRE_TRANSFIGURATION;
+            case 814:return PRE_DORMITION;case 1220:return PRE_NATIVITY_START;
+            case 102:case 103:case 104:return PRE_THEOPHANY;default:return null;}
     }
     /** Festal texts for the reading calendar, not a complete order of service. */
     static Pair afterfeast(int j,CalendarStyle s){
