@@ -37,6 +37,16 @@ final class DayPage {
             mark.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
             emblem.addView(mark,ui.box(26,26)); ui.above(page,emblem,4);
         }
+        Artwork.Work additional=a.prefs.getBoolean("show_icons",true)?Artwork.additionalForDate(a,date):null;
+        if(additional!=null){
+            LinearLayout link=ui.row();link.setGravity(Gravity.CENTER);link.setMinimumHeight(ui.dp(48));
+            link.setBackground(ui.pressed(0,8,0));link.setFocusable(true);
+            link.addView(ui.image(R.drawable.ic_article,ui.accent),ui.box(20,20));
+            TextView label=ui.serif(Artwork.title(additional),Math.max(14,a.fontSize()-2),ui.accent);
+            ui.pad(label,8,0,0,0);link.addView(label,ui.box(WRAP,WRAP));
+            link.setContentDescription(a.getString(R.string.open_icon,Artwork.title(additional)));
+            link.setOnClickListener(v->IconViewer.open(a,additional));ui.above(page,link,4);
+        }
         if (!record.saints.isEmpty()) ui.heading(page,a.getString(R.string.saints));
         LinearLayout footer=ui.row();
         ui.pad(footer,0,0,0,12);

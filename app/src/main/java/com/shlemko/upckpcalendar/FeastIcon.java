@@ -14,6 +14,11 @@ final class FeastIcon {
         }
         switch (date.old[1] * 100 + date.old[2]) {
             case 101: return "basil";
+            case 117: return "anthony_great";
+            case 508: case 926: return "john_theologian";
+            case 1026: return "demetrius";
+            case 1124: return "mercurius";
+            case 726: return "paraskeva_rome";
             // No generic group portraits or references to unbundled works.
             // Days without their own verified icon use the existing small cross.
             case 106: return "baptism";

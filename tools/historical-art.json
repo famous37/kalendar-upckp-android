@@ -29,20 +29,67 @@
     ]
   },
   {
-    "id": "byzantine_saints",
-    "title": "Святі Георгій, Димитрій, Пантелеймон, Феодори та Антоній",
-    "title_en": "Ss George, Demetrius, Panteleimon, the two Theodores and Anthony",
-    "file": "Saints George, Demetrius, Pantaleon, Theodores, Anthony Icon from Saint Athanasius Church in Thessaloniki 14-15 Century.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Saints_George,_Demetrius,_Pantaleon,_Theodores,_Anthony_Icon_from_Saint_Athanasius_Church_in_Thessaloniki_14-15_Century.jpg",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Saints_George%2C_Demetrius%2C_Pantaleon%2C_Theodores%2C_Anthony_Icon_from_Saint_Athanasius_Church_in_Thessaloniki_14-15_Century.jpg",
-    "sha1": "a784d40f60853c8ba0a70ca5cdfa1d60e2252c1f",
-    "artist": "Автор невідомий · Музей візантійської культури, Солунь · XIV–XV ст.",
+    "id": "anthony_great",
+    "title": "Преподобний Антоній Великий",
+    "title_en": "St Anthony the Great",
+    "file": "Saint Anthony the Great Scenes Icon.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Saint_Anthony_the_Great_Scenes_Icon.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Saint_Anthony_the_Great_Scenes_Icon.jpg",
+    "sha1": "8f3b6b34933bd17b714010ba07526ed26d46159c",
+    "artist": "Грецька ікона із житійними сценами · XVI ст.",
+    "artist_en": "Greek icon with scenes from his life · 16th century",
     "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
     "dates": [
-      "01-17",
-      "02-08",
-      "02-17",
-      "07-27"
+      "01-17"
+    ]
+  },
+  {
+    "id": "mercurius",
+    "title": "Великомученик Меркурій",
+    "title_en": "St Mercurius",
+    "file": "Saint Mercurius killing Iulian.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Saint_Mercurius_killing_Iulian.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/63/Saint_Mercurius_killing_Iulian.jpg",
+    "sha1": "24a7d26308b2a6fe68ce719be6b93596b1d233f4",
+    "artist": "Церква св. Меркурія, Старий Каїр · коптська ікона",
+    "artist_en": "Church of St Mercurius, Old Cairo · Coptic icon",
+    "license": "Public domain (PD-Art)",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "11-24"
+    ]
+  },
+  {
+    "id": "catherine",
+    "title": "Великомучениця Катерина Олександрійська",
+    "title_en": "St Catherine of Alexandria",
+    "file": "Icon of Saint Catherine.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Icon_of_Saint_Catherine.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Icon_of_Saint_Catherine.jpg",
+    "sha1": "8441989be1856dcaa152bf1e055d2ca4fc5b55dc",
+    "artist": "Монастир св. Катерини, Синай · фото Orthodox33",
+    "artist_en": "St Catherine's Monastery, Sinai · photograph by Orthodox33",
+    "license": "Public domain (dedicated by photographer)",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "11-24"
+    ]
+  },
+  {
+    "id": "paraskeva_rome",
+    "title": "Преподобномучениця Параскева Римська",
+    "title_en": "St Paraskevi of Rome",
+    "file": "Agia Paraskevi by Michael Damaskenos (16th c.).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Agia_Paraskevi_by_Michael_Damaskenos_(16th_c.).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Agia_Paraskevi_by_Michael_Damaskenos_(16th_c.).jpg",
+    "sha1": "7ea1ff145d9a1de49c34e0609d1c7020906c5986",
+    "artist": "Михаїл Дамаскин · XVI ст. · мучеництво святої",
+    "artist_en": "Michael Damaskenos · 16th century · martyrdom of the saint",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "07-26"
     ]
   }
 ]

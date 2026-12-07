@@ -16,17 +16,20 @@ import java.util.concurrent.Executors;
 /** Offline catalogue. Decode off the UI thread, bounded independently of screen density. */
 final class Artwork {
     static final class Work {
-        final String id, title, credit, source;
+        final String id, title, titleEn, credit, creditEn, source;
         final int width, height;
         Work(JSONObject row) throws Exception {
             id = row.getString("id"); title = row.getString("title");
+            titleEn=row.optString("title_en","");
             credit = row.getString("artist") + " · " + row.getString("license");
+            creditEn=row.has("artist_en")?row.getString("artist_en")+" · "+row.getString("license"):"";
             source = row.getString("source");
             width = row.getInt("width"); height = row.getInt("height");
         }
     }
     static String title(Work work) {
         if(!ChurchDate.language.getLanguage().equals("en")) return work.title;
+        if(!work.titleEn.isEmpty())return work.titleEn;
         switch(work.id) {
             case "nativity": return "Nativity of Christ";
             case "baptism": return "Theophany";
@@ -53,6 +56,7 @@ final class Artwork {
     }
     static String credit(Work work) {
         if(!ChurchDate.language.getLanguage().equals("en")) return work.credit;
+        if(!work.creditEn.isEmpty())return work.creditEn;
         return work.credit.replace("Автор невідомий","Unknown artist")
             .replace("Никола Образописов","Nikola Obrazopisov")
             .replace("Майстерня Даниїла Чорного й Андрія Рубльова","Workshop of Daniil Chorny and Andrei Rublev")
@@ -86,6 +90,11 @@ final class Artwork {
         if (key == null) return null;
         catalogue(ctx);
         return works.get(key);
+    }
+    static Work additionalForDate(Context ctx,ChurchDate date){
+        if(date.old[1]!=11||date.old[2]!=24)return null;
+        catalogue(ctx);
+        return works.get("catherine");
     }
     static void load(ImageView view, Work work, boolean full) {
         Context ctx = view.getContext().getApplicationContext();

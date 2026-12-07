@@ -26,13 +26,16 @@ for item in items:
         output = io.BytesIO()
         image.save(output, "WEBP", quality=88, method=6)
     credit = {k: item[k] for k in ("id","title","title_en","file","source","artist","license")}
+    for key in ("artist_en", "licenseUrl"):
+        if key in item: credit[key] = item[key]
     credit.update(width=image.width,height=image.height)
     prepared.append((credit,output.getvalue()))
 for directory in destinations:
     credits_path = directory / "credits.json"
     existing = json.loads(credits_path.read_text(encoding="utf-8"))
     new_ids = {credit["id"] for credit, _ in prepared}
-    existing = [row for row in existing if row["id"] not in new_ids]
+    existing = [row for row in existing if row["id"] not in new_ids and row["id"] != "byzantine_saints"]
+    (directory / "byzantine_saints.webp").unlink(missing_ok=True)
     for credit, data in prepared:
         (directory / (credit["id"]+".webp")).write_bytes(data)
         existing.append(credit)

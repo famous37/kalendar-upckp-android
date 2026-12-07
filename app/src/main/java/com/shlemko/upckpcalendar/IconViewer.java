@@ -25,7 +25,9 @@ final class IconViewer {
         root.addView(art,new LinearLayout.LayoutParams(MATCH,0,1));
         LinearLayout bottom = ui.row();
         ui.pad(bottom,12,0,8,0);
-        bottom.addView(ui.text(Artwork.credit(work),13,PAPER),ui.flex());
+        boolean en=ChurchDate.language.getLanguage().equals("en");
+        bottom.addView(ui.icon(R.drawable.ic_info,GOLD,en?"About the icon":"Відомості про ікону",()->showDetails(a,work)),ui.box(48,48));
+        bottom.addView(new View(a),new LinearLayout.LayoutParams(0,0,1));
         bottom.addView(ui.icon(R.drawable.ic_minus,GOLD,a.getString(R.string.zoom_out),() -> art.zoom(.67f)),ui.box(48,48));
         bottom.addView(ui.icon(R.drawable.ic_plus,GOLD,a.getString(R.string.zoom_in),() -> art.zoom(1.5f)),ui.box(48,48));
         root.addView(bottom);
@@ -40,6 +42,17 @@ final class IconViewer {
         root.requestApplyInsets();
         Artwork.load(art,work,true);
         return dialog;
+    }
+    private static void showDetails(MainActivity a,Artwork.Work work){
+        boolean en=ChurchDate.language.getLanguage().equals("en");
+        new android.app.AlertDialog.Builder(a)
+            .setTitle(Artwork.title(work))
+            .setMessage(Artwork.credit(work))
+            .setNeutralButton(en?"Source":"Джерело",(d,w)->{
+                try{a.startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW,android.net.Uri.parse(work.source)));}
+                catch(android.content.ActivityNotFoundException ex){Toast.makeText(a,en?"No browser available":"Немає доступного браузера",Toast.LENGTH_SHORT).show();}
+            })
+            .setPositiveButton(R.string.close,null).show();
     }
     private static final class ZoomArt extends ImageView {
         private final Matrix transform = new Matrix();
