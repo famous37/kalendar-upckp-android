@@ -138,4 +138,21 @@ public class SourceCalendarParityTest {
             }
         }
     }
+    @Test public void fixedFestalPeriodsAreCompleteAndBilingual(){
+        int[][] cycles={{1,2,6,14},{8,5,6,13},{8,14,15,23},{9,7,8,12},{9,13,14,21},{11,20,21,25},{12,20,25,31}};
+        for(int[] f:cycles){
+            int month=f[0];
+            for(int day=f[1];day<=f[3];day++){
+                String uk=LiturgicalCalendar.ordinaryFestalPeriod(month,day,false);
+                String en=LiturgicalCalendar.ordinaryFestalPeriod(month,day,true);
+                if(day==f[2]||month==1&&day==5||month==12&&day==24){
+                    assertEquals("",uk);assertEquals("",en);
+                }else{
+                    assertTrue(uk.startsWith(day<f[2]?"Передсвято ":day==f[3]?"Віддання ":"Післясвято "));
+                    assertTrue(en.startsWith(day<f[2]?"Forefeast of ":day==f[3]?"Leavetaking of ":"Afterfeast of "));
+                    assertFalse(en.matches(".*[\\p{IsCyrillic}].*"));
+                }
+            }
+        }
+    }
 }
