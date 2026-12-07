@@ -1,7 +1,7 @@
 name: Church Calendar Android
 on:
   push:
-    branches: [main, 'redesign/calendar-beta2', 'calendar-4.1-feasts', 'beta8-historical-navigation']
+    branches: [main, 'redesign/calendar-beta2', 'calendar-4.1-feasts', 'beta8-historical-navigation', 'beta/4.2.0-calendar-traditions']
     paths: ['app/**', '.github/workflows/android.yml', '.github/scripts/check-month-sizes.sh', 'build.gradle', 'gradle.properties', 'settings.gradle', 'tools/import-historical-art.py', 'tools/historical-art.json', 'docs/sw.js']
   pull_request:
     branches: [main, 'calendar-4.1-feasts']
@@ -90,7 +90,7 @@ jobs:
 
   publish-signed:
     # Release only from the trusted release branch after the full test matrix passes.
-    if: github.ref == 'refs/heads/beta8-historical-navigation' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: (github.ref == 'refs/heads/beta8-historical-navigation' || github.ref == 'refs/heads/beta/4.2.0-calendar-traditions') && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     needs: [build, emulator]
     runs-on: ubuntu-latest
     permissions:
@@ -196,6 +196,7 @@ jobs:
           path: signed-release/
           if-no-files-found: error
       - name: Publish verified signed release
+        if: github.ref == 'refs/heads/beta8-historical-navigation'
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash

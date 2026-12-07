@@ -34,6 +34,7 @@ final class InfoPages {
             }).setNegativeButton(R.string.cancel,null).show()));
         toggle(page,R.string.church_first,0,"church_first",true);
         page.addView(ui.link(R.drawable.ic_calculator,a.getString(R.string.feast_calculator),"",()->FeastCalculator.show(a,a.date.civil[0])));
+        page.addView(ui.link(R.drawable.ic_book,CalendarArticle.title(a),"",()->CalendarArticle.show(a)));
         group(page,R.string.readability);
         page.addView(ui.link(R.drawable.ic_text_size,a.getString(R.string.font_size),sizes[size],()->new AlertDialog.Builder(a)
             .setTitle(R.string.font_size).setSingleChoiceItems(sizes,size,(dialog,which)->{
@@ -100,6 +101,7 @@ final class InfoPages {
         TextView dedication=ui.serif(a.getString(R.string.dedication),a.fontSize(),ui.ink);
         dedication.setTextIsSelectable(true);ui.pad(dedication,0,16,0,12);page.addView(dedication);
         TextView author=ui.text(a.getString(R.string.developer_credit),16,ui.muted);page.addView(author);
+        page.addView(ui.link(R.drawable.ic_book,CalendarArticle.title(a),"",()->CalendarArticle.show(a)));
         page.addView(ui.link(0,a.getString(R.string.licenses),"",this::credits));
         page.addView(ui.link(0,ChurchDate.language.getLanguage().equals("en")?"Privacy Policy":"Політика конфіденційності","",()->open("https://famous37.github.io/kalendar-upckp-android/privacy-calendar.html")));
         return ui.scroll(page);
