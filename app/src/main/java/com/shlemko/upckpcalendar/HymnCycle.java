@@ -584,21 +584,28 @@ final class HymnCycle {
     static Zadostoynik festalZadostoynik(int j,CalendarStyle s){
         if(s==CalendarStyle.GREGORIAN)return null;
         int e=LectionaryCycle.elapsed(j,s),d=LectionaryCycle.deltaToUpcoming(j,s),k=LectionaryCycle.fixedKey(j,s);
-        // Unresolved combinations of Annunciation with the Paschal cycle are not assigned here.
-        if(k==325&&(d>=-8||e<=6))return null;
+        // Annunciation on Great Thursday/Saturday: ordinary non-titular
+        // churches retain the day's hymn (Maslov, Annunciation, liturgical rubrics).
         if(d==-3)return zadostoynik("holy_thursday");
         if(d==-1)return zadostoynik("holy_saturday");
+        if(k==325){
+            // Kyriopascha and Bright Week combinations require separate rubrics.
+            if(e<=6)return null;
+            return zadostoynik("annunciation");
+        }
         if(d==-8)return zadostoynik("lazarus");
         if(d==-7)return zadostoynik("palms");
         if(d>=-6)return null;
-        if(k==325)return zadostoynik("annunciation");
+        Pair f=fixed(j,s);
+        // Extreme proleptic revised-calendar dates can cause nonhistorical
+        // coincidences of fixed and moving major feasts. Do not guess priority.
+        if(f!=null&&e<=55)return null;
         // The Paschal hymn continues through its leave-taking; only the two
         // Mid-Pentecost dates replace it, not the entire afterfeast.
         if(e==24||e==31)return zadostoynik("midpentecost");
         if(e>=0&&e<=38)return zadostoynik("pascha");
         if(e>=39&&e<=47)return zadostoynik("ascension");
         if(e>=49&&e<=55)return zadostoynik("pentecost");
-        Pair f=fixed(j,s);
         if(f!=null){
             Zadostoynik z=zadostoynik(f.id);
             if(z!=null)return z;
