@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "description": "Universal month/day index. Archive candidates and source markers are retained for review only, not assigned as confirmed readings or ranks. No year-specific runtime dispatch. Current curated counts synchronized with FixedLectionary.java; presence of a curated date does not establish exact agreement for every archived candidate.",
+  "description": "Universal month/day index. Archive candidates and source markers are retained for review only, not assigned as confirmed readings or ranks. No year-specific runtime dispatch. Current curated counts synchronized with FixedLectionary.java; presence of a curated date does not establish exact agreement for every archived candidate. All 92 archive candidate dates now have a fixed or movable service mapping; exact row agreement remains a distinct audit.",
   "counts": {
     "dates": 366,
-    "curatedServices": 113,
-    "curatedDates": 109,
+    "curatedServices": 114,
+    "curatedDates": 110,
     "archiveCandidateDates": 92,
     "archiveCandidateRows": 93,
     "datesWithOriginalMarkers": 187,
@@ -12,10 +12,10 @@
     "addedDatesWithArchiveCandidates": 14,
     "explicitRankDates": 37,
     "latestAddedServices": 19,
-    "archiveCandidateDatesWithCurated": 88,
-    "archiveCandidateDatesWithoutCurated": 4,
+    "archiveCandidateDatesWithCurated": 89,
+    "archiveCandidateDatesWithoutCurated": 3,
     "archiveCandidateDatesMoved": 3,
-    "archiveCandidateDatesWithoutFixedOrMovable": 1
+    "archiveCandidateDatesWithoutFixedOrMovable": 0
   },
   "days": {
     "01-01": {
@@ -2162,7 +2162,9 @@
       "rankStatus": "no_marker_observed"
     },
     "08-03": {
-      "curated": [],
+      "curated": [
+        "Преподобний Антоній Римлянин, Новгородський чудотворець"
+      ],
       "archiveCandidates": [
         {
           "reading": "Прп.: Гал., 213 зач., V, 22 – VI, 2. Лк., 24 зач., VI, 17 – 23.",
@@ -2172,7 +2174,13 @@
             65
           ],
           "status": "source_attested_not_independently_resolved",
-          "reviewDisposition": "unresolved_saint_attribution"
+          "reviewDisposition": "confirmed_appointment",
+          "reviewNote": "UOC-KP 2018/2019; independent service directions for Anthony the Roman",
+          "sources": [
+            "https://posledovania.ru/bogosluzhebnye-ukazaniya/2014-08-16",
+            "https://posledovania.ru/bogosluzhebnye-ukazaniya/2018-08-16",
+            "https://posledovania.ru/bogosluzhebnye-ukazaniya/2024-08-16"
+          ]
         }
       ],
       "originalRankMarkers": [],
