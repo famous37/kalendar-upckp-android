@@ -27,6 +27,7 @@ final class TypikonRules {
         }
     }
     static MarkChapter markChapter(int jdn,CalendarStyle s) {
+        if(s==CalendarStyle.GREGORIAN)return null; // Slavonic chapters are not verified for Western Pascha.
         int[] d=s.date(jdn),civil=CalendarMath.fromJulianDayGregorian(jdn);
         return markChapter(d[1]*100+d[2],jdn-s.pascha(civil[0]));
     }

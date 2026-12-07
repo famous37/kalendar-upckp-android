@@ -24,6 +24,11 @@ public class MarkChapterTest {
         assertEquals(ANNUNCIATION,TypikonRules.markChapter(CalendarMath.gregorianToJdn(2026,4,8),s));
         assertNull(TypikonRules.markChapter(CalendarMath.gregorianToJdn(2026,4,9),s));
     }
+    @Test public void westernPaschalionDoesNotClaimSlavonicMarkChapters(){
+        for(int year=1900;year<=2200;year++)
+            for(int key:new int[]{130,201,202,209,224,309,324,325,326,423,508})
+                assertNull(TypikonRules.markChapter(CalendarStyle.GREGORIAN.jdn(year,key/100,key%100),CalendarStyle.GREGORIAN));
+    }
     @Test public void ordinaryDateNotSpecial(){
         assertNull(TypikonRules.markChapter(101,-90));
         assertNull(TypikonRules.markChapter(325,-40));

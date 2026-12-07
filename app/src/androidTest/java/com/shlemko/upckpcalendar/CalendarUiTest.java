@@ -59,6 +59,22 @@ public class CalendarUiTest {
         assertEquals(CalendarIndex.fold("пам’ять"),CalendarIndex.fold("пам'ять"));
     }
 
+    @Test public void lectionaryCorpusIsValidatedBeforeUse() throws Exception {
+        Context ctx=InstrumentationRegistry.getInstrumentation().getTargetContext();
+        org.json.JSONObject corpus;
+        try(java.io.InputStream in=ctx.getAssets().open("lectionary_cycle.json");
+            java.io.ByteArrayOutputStream out=new java.io.ByteArrayOutputStream()){
+            byte[] b=new byte[8192];int n;while((n=in.read(b))!=-1)out.write(b,0,n);
+            corpus=new org.json.JSONObject(out.toString("UTF-8"));
+        }
+        LiturgicalDetails.validateCycle(corpus);
+        corpus.getJSONArray("ordinary").getJSONArray(32).getJSONArray(5).put(1,"");
+        try{
+            LiturgicalDetails.validateCycle(corpus);
+            fail("Incomplete reading must not pass validation");
+        }catch(org.json.JSONException expected){}
+    }
+
     @Test public void fixedMenologionHasSharedDatesAndLeapRules() throws Exception {
         CalendarData data=CalendarData.load(InstrumentationRegistry.getInstrumentation().getTargetContext());
         java.util.Locale uk=java.util.Locale.forLanguageTag("uk-UA"),en=java.util.Locale.ENGLISH;

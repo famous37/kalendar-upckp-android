@@ -13,6 +13,36 @@ final class LiturgicalDetails {
             return new JSONObject(out.toString(StandardCharsets.UTF_8.name()));
         }
     }
+    // Validate the entire index before publishing the cached corpus; a malformed
+    // asset must not silently turn a missing entry into a different day's reading.
+    static void validateCycle(JSONObject data) throws JSONException {
+        JSONArray pascha=data.getJSONArray("pascha"),ordinary=data.getJSONArray("ordinary");
+        if(pascha.length()!=50||ordinary.length()!=33)throw new JSONException("Invalid lectionary cycle length");
+        for(int i=0;i<50;i++)validatePair(pascha.getJSONArray(i));
+        for(int w=0;w<33;w++){
+            JSONArray week=ordinary.getJSONArray(w);
+            if(week.length()!=(w==32?6:7))throw new JSONException("Invalid lectionary week "+(w+1));
+            for(int d=0;d<week.length();d++)validatePair(week.getJSONArray(d));
+        }
+        JSONObject tri=data.getJSONObject("triodion");
+        int[] expected={-77,-70,-69,-68,-67,-66,-65,-64,-63,-62,-61,-60,-59,-58,-57,-56,-55,-54,-52,-50,-49,-43,-42,-36,-35,-29,-28,-22,-21,-15,-14,-8,-7,-3,-1};
+        if(tri.length()!=expected.length)throw new JSONException("Invalid Triodion inventory");
+        for(int d:expected)validatePair(tri.getJSONArray(String.valueOf(d)));
+        for(String name:new String[]{"seasonalOffice","additionalOffices"}){
+            JSONObject office=data.getJSONObject(name);
+            java.util.Iterator<String> keys=office.keys();
+            while(keys.hasNext()){
+                String key=keys.next();
+                JSONArray rows=office.getJSONArray(key);
+                if(rows.length()==0)throw new JSONException("Empty service readings "+name+" "+key);
+                for(int i=0;i<rows.length();i++)validatePair(rows.getJSONArray(i));
+            }
+        }
+    }
+    private static void validatePair(JSONArray pair) throws JSONException {
+        if(pair.length()!=2||pair.getString(0).trim().isEmpty()||pair.getString(1).trim().isEmpty())
+            throw new JSONException("Incomplete reading or service reference");
+    }
     private static void add(MainActivity a,LinearLayout box,String s){if(!s.isEmpty()){TextView t=a.ui.text(s,15,a.ui.ink);t.setTextIsSelectable(true);a.ui.above(box,t,5);}}
     private static void lines(MainActivity a,LinearLayout box,JSONArray arr){if(arr!=null)for(int i=0;i<arr.length();i++)add(a,box,arr.optString(i));}
     private static void showTransferred(MainActivity a,LinearLayout box,JSONObject data,int source,CalendarStyle style,boolean en) throws JSONException {
@@ -125,12 +155,16 @@ final class LiturgicalDetails {
                 }
             }
             try{
-                if(cycle==null)cycle=read(a,"lectionary_cycle.json");
+                if(cycle==null){
+                    JSONObject loaded=read(a,"lectionary_cycle.json");
+                    validateCycle(loaded);
+                    cycle=loaded;
+                }
                 int j=date.jdn;CalendarStyle style=date.calendarStyle;
                 int elapsed=LectionaryCycle.elapsed(j,style),tri=LectionaryCycle.triodionDelta(j,style);
                 int ai=LectionaryCycle.apostleIndex(j,style),gi=LectionaryCycle.gospelIndex(j,style);
                 boolean winter=LectionaryCycle.winterAdjustment(j,style)&&tri==0&&elapsed>=50;
-                boolean collision=mark!=null||!saintNotes.isEmpty()||!meetingNotes.isEmpty()||!cycleNotes.isEmpty()||SundayCycle.majorCollision(j,style);
+                boolean unresolvedCollision=false;
                 boolean omitOrdinary=LectionaryCycle.replacesOrdinaryLiturgy(j,style);
                 boolean incomplete=false;
                 if(style==CalendarStyle.GREGORIAN){
@@ -196,14 +230,15 @@ final class LiturgicalDetails {
                             else if(!en)for(String[] l:labels)if(l[0].equals(label)){label=l[1];break;}
                             add(a,body,label+": "+LectionaryCycle.localize(row.getString(1),en));
                         }
-                        if(officeKey==48||officeKey==-57||officeKey==-36||officeKey==-29||officeKey==-22)collision=true;
+                        if(memorial==SaintCoincidences.MemorialAppointment.CONDITIONAL)unresolvedCollision=true;
                     }
-                    for(String[] weekend:LectionaryCycle.festalWeekends(j,style)){
+                    java.util.List<String[]> weekends=LectionaryCycle.festalWeekends(j,style);
+                    if(weekends.size()>1&&!lordFeast&&!LectionaryCycle.noLiturgyRoyalHours(j,style)&&!LectionaryCycle.meetingOnlyLiturgy(j,style))unresolvedCollision=true;
+                    for(String[] weekend:weekends){
                         if(lordFeast||LectionaryCycle.noLiturgyRoyalHours(j,style)||LectionaryCycle.meetingOnlyLiturgy(j,style))continue;
                         a.ui.heading(body,weekend[en?1:0]);
                         add(a,body,LectionaryCycle.localize(weekend[2],en));
                         add(a,body,LectionaryCycle.localize(weekend[3],en));
-                        collision=true;
                     }
                     java.util.List<FixedLectionary.Entry> fixedReadings=FixedLectionary.readings(j,style);
                     fixedReadings.addAll(FixedLectionary.supplementary(j,style));
@@ -215,8 +250,10 @@ final class LiturgicalDetails {
                         boolean matinsAppointed=!feast.matins.isEmpty()&&!LectionaryCycle.omitSaintMatins(feast,j,style);
                         if(!eucharistic&&!matinsAppointed)continue;
                         a.ui.heading(body,feast.title(en));
-                        if(feast.key!=0&&FixedLectionary.conditional(feast,j,style))
+                        if(feast.key!=0&&FixedLectionary.conditional(feast,j,style)){
+                            unresolvedCollision=true;
                             add(a,body,en?"According to the local service appointment.":"За призначенням служби в парафії.");
+                        }
                         if(matinsAppointed){
                             boolean conditionalMatins=!eucharistic||(Math.floorMod(j,7)==6&&feast.key!=325&&feast.key!=715&&!(feast.key==202&&MeetingCycle.festalMatins(j,style))&&!lordFeast);
                             add(a,body,(conditionalMatins?(en?"Proper Matins Gospel, if appointed: ":"Євангеліє утрені святого або свята, якщо призначено: "):(en?"Matins: ":"Утреня: "))+LectionaryCycle.localize(feast.matins,en));
@@ -227,7 +264,6 @@ final class LiturgicalDetails {
                         if(lordFeast)add(a,body,LectionaryCycle.basilLiturgyOnFixedLordFeast(j,style)?(en?"Liturgy of St Basil the Great":"Літургія святителя Василія Великого"):(en?"Liturgy of St John Chrysostom":"Літургія святителя Іоана Золотоустого"));
                         add(a,body,(en?"Apostle: ":"Апостол: ")+LectionaryCycle.localize(feast.apostle,en));
                         add(a,body,(en?"Gospel: ":"Євангеліє: ")+LectionaryCycle.localize(feast.gospel,en));
-                        collision=true;
                     }
                     if(FixedLectionary.lesserWaterBlessing(j,style)){
                         a.ui.heading(body,en?"Lesser Blessing of Water":"Мале освячення води");
@@ -247,8 +283,7 @@ final class LiturgicalDetails {
                                 add(a,body,labels[i]);
                                 for(String reading:hoursReadings[i])add(a,body,LectionaryCycle.localize(reading,en));
                             }
-                            collision=true;
-                        }
+                            }
                         if(j==eve){
                             a.ui.heading(body,nativity?(en?"Nativity Eve · Vespers":"Навечір’я Різдва · вечірня"):(en?"Theophany Eve · Vespers":"Навечір’я Богоявлення · вечірня"));
                             String[][] readings=FixedLectionary.evesVespers(nativity);
@@ -264,8 +299,7 @@ final class LiturgicalDetails {
                                 add(a,body,LectionaryCycle.localize(FixedLectionary.theophanyEveApostle(eve),en));
                                 add(a,body,LectionaryCycle.localize("Lk 3:1-18",en));
                             }
-                            collision=true;
-                        }
+                            }
                         if(!nativity&&(j==eve||j==eve+1)){
                             a.ui.heading(body,en?"Great Blessing of Water":"Велике освячення води");
                             for(String reading:new String[]{"Isa 35:1-10","Isa 55:1-13","Isa 12:3-6"})add(a,body,LectionaryCycle.localize(reading,en));
@@ -273,7 +307,7 @@ final class LiturgicalDetails {
                             add(a,body,(en?"Gospel: ":"Євангеліє: ")+LectionaryCycle.localize("Mk 1:9-11",en));
                         }
                     }
-                    if(incomplete||(!lordFeast&&(mark!=null||winter)&&!omitOrdinary))add(a,body,en?"For the complete order of readings, follow your parish’s liturgical calendar.":"Повний порядок читань — за богослужбовим календарем парафії.");
+                    if(incomplete||unresolvedCollision||(!lordFeast&&(mark!=null||winter)&&!omitOrdinary))add(a,body,en?"For the complete order of readings, follow your parish’s liturgical calendar.":"Повний порядок читань — за богослужбовим календарем парафії.");
                 }
             }catch(Exception e){android.util.Log.e("LiturgicalDetails","Unable to load lectionary",e);add(a,body,en?"Readings unavailable.":"Читання недоступні.");}
         }
