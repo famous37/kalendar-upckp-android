@@ -18,7 +18,9 @@ public class KatavasiaCycleTest {
                 KatavasiaCycle.Cycle.TRANSFIGURATION,KatavasiaCycle.Cycle.DORMITION,
                 KatavasiaCycle.Cycle.NATIVITY_SECOND,KatavasiaCycle.Cycle.THEOPHANY_SECOND,
                 KatavasiaCycle.Cycle.BLIND_ASCENSION,KatavasiaCycle.Cycle.ASCENSION_PENTECOST,
-                KatavasiaCycle.Cycle.MIDPENTECOST}){
+                KatavasiaCycle.Cycle.MIDPENTECOST,KatavasiaCycle.Cycle.MEATFARE,
+                KatavasiaCycle.Cycle.CHEESEFARE,KatavasiaCycle.Cycle.PRODIGAL,
+                KatavasiaCycle.Cycle.PALM_SUNDAY,KatavasiaCycle.Cycle.HOLY_SATURDAY}){
                 for(int ode:odes){
                     String t=KatavasiaCycle.text(c,ode,en);
                     assertNotNull(t);assertFalse(t.trim().isEmpty());
@@ -26,7 +28,7 @@ public class KatavasiaCycleTest {
                 }
                 for(int ode:new int[]{0,2,10})assertNull(KatavasiaCycle.text(c,ode,en));
             }
-            assertEquals(104,seen.size());
+            assertEquals(144,seen.size());
             assertNull(KatavasiaCycle.text(KatavasiaCycle.Cycle.TRIODION,1,en));
         }
     }
@@ -121,6 +123,34 @@ public class KatavasiaCycleTest {
             }
             assertNull(KatavasiaCycle.text(KatavasiaCycle.Cycle.NATIVITY_BOTH,2,en));
             assertNull(KatavasiaCycle.text(KatavasiaCycle.Cycle.THEOPHANY_BOTH,2,en));
+        }
+    }
+
+    @Test public void lentenTriodionKatavasias(){
+        for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+            for(int y=1900;y<=2200;y++){
+                int p=s.pascha(y);
+                int[] offsets={-63,-56,-49,-7,-1};
+                KatavasiaCycle.Cycle[] expected={KatavasiaCycle.Cycle.PRODIGAL,KatavasiaCycle.Cycle.MEATFARE,
+                    KatavasiaCycle.Cycle.CHEESEFARE,KatavasiaCycle.Cycle.PALM_SUNDAY,KatavasiaCycle.Cycle.HOLY_SATURDAY};
+                for(int i=0;i<offsets.length;i++){
+                    int j=p+offsets[i],k=LectionaryCycle.fixedKey(j,s);
+                    if(k==325)continue;
+                    int f=MeetingCycle.feastDelta(j,s);
+                    boolean meetingService=f<=-48&&j==s.pascha(s.date(j)[0])+MeetingCycle.serviceDelta(f);
+                    boolean meetingSeason=k>=115&&k<=209&&f<=-48&&j<=s.pascha(s.date(j)[0])+MeetingCycle.endDelta(f);
+                    KatavasiaCycle.Cycle want=expected[i];
+                    if(i==1&&meetingService)want=KatavasiaCycle.Cycle.MEETING;
+                    if((i==0||i==2)&&meetingSeason)want=KatavasiaCycle.Cycle.MEETING;
+                    assertEquals("offset "+offsets[i]+" year "+y,want,KatavasiaCycle.cycle(j,s));
+                    for(boolean en:new boolean[]{false,true}){
+                        java.util.List<String> notes=KatavasiaCycle.notes(j,s,en);
+                        assertEquals(2,notes.size());
+                        for(int ode:KatavasiaCycle.ODES)
+                            assertTrue(notes.get(1).contains(KatavasiaCycle.text(want,ode,en)));
+                    }
+                }
+            }
         }
     }
 }
