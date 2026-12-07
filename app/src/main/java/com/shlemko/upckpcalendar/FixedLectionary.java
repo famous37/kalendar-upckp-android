@@ -110,6 +110,22 @@ final class FixedLectionary {
         new Entry(1222, "Великомучениця Анастасія Узорішительниця", "Great Martyr Anastasia the Deliverer from Bonds", "", "Gal 3:23-29", "Lk 7:36-50", ""),
         new Entry(1228, "Мученики Нікомидійські", "Martyrs of Nicomedia", "", "Rom 8:3-9", "Lk 10:19-21", ""),
         new Entry(1229, "Вифлеємські немовлята-мученики", "Holy Innocents of Bethlehem", "", "2Cor 5:15-21", "Mt 2:13-23", ""),
+        // Pairs attested in both historical UOC-KP calendars (2018 and 2019).
+        new Entry(501, "Священномученик Макарій, митрополит Київський", "Hieromartyr Macarius, Metropolitan of Kyiv", "Jn 10:1-9", "Heb 13:7-16", "Lk 6:17-23", ""),
+        new Entry(626, "Тихвинська ікона Божої Матері", "Tikhvin Icon of the Mother of God", "", "Phil 2:5-11", "Lk 10:38-42,11:27-28", ""),
+        new Entry(702, "Покладення ризи Пресвятої Богородиці у Влахерні", "Deposition of the Robe of the Theotokos at Blachernae", "", "Heb 9:1-7", "Lk 10:38-42,11:27-28", ""),
+        new Entry(723, "Почаївська ікона Божої Матері", "Pochaiv Icon of the Mother of God", "", "Phil 2:5-11", "Lk 10:38-42,11:27-28", ""),
+        new Entry(728, "Смоленська ікона Божої Матері «Одигітрія»", "Smolensk Icon of the Mother of God, Hodegetria", "", "Phil 2:5-11", "Lk 10:38-42,11:27-28", ""),
+        new Entry(814, "Перенесення мощей преподобного Феодосія Києво-Печерського", "Translation of the relics of Venerable Theodosius of the Kyiv Caves", "", "Gal 5:22-6:2", "Lk 6:17-23", ""),
+        new Entry(826, "Стрітення Вишгородської (Володимирської) ікони Божої Матері", "Meeting of the Vyshhorod (Vladimir) Icon of the Mother of God", "", "Phil 2:5-11", "Lk 10:38-42,11:27-28", ""),
+        new Entry(828, "Знайдення мощей преподобного Іова Почаївського", "Uncovering of the relics of Venerable Job of Pochaiv", "", "Gal 5:22-6:2", "Lk 6:17-23", ""),
+        new Entry(831, "Покладення пояса Пресвятої Богородиці", "Deposition of the Cincture of the Theotokos", "", "Heb 9:1-7", "Lk 10:38-42,11:27-28", ""),
+        new Entry(902, "Преподобні Антоній і Феодосій Києво-Печерські", "Venerable Anthony and Theodosius of the Kyiv Caves", "Mt 11:27-30", "Gal 5:22-6:2", "Lk 6:17-23", ""),
+        new Entry(905, "Пророк Захарія і праведна Єлисавета", "Prophet Zechariah and Righteous Elizabeth", "", "Heb 6:13-20", "Mt 23:29-39", ""),
+        new Entry(924, "Преподобний Феодосій Манявський", "Venerable Theodosius of Maniava", "", "Gal 5:22-6:2", "Lk 6:17-23", ""),
+        new Entry(1005, "Собор святителів Київських та Московських", "Synaxis of the Holy Hierarchs of Kyiv and Moscow", "", "Heb 13:17-21", "Mt 5:14-19", ""),
+        new Entry(1022, "Казанська ікона Божої Матері", "Kazan Icon of the Mother of God", "", "Phil 2:5-11", "Lk 10:38-42,11:27-28", ""),
+        new Entry(1104, "Святитель Павло (Конюшкевич), митрополит Тобольський", "St Paul (Koniushkevych), Metropolitan of Tobolsk", "", "Heb 7:26-8:2", "Jn 10:9-16", ""),
     };
     private FixedLectionary(){}
     static int[] serviceDates(Entry e,int year,CalendarStyle s){
