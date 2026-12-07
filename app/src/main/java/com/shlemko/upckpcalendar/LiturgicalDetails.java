@@ -32,7 +32,13 @@ final class LiturgicalDetails {
         boolean en=ChurchDate.language.getLanguage().equals("en");
         LinearLayout body=a.ui.column();a.ui.pad(body,18,8,18,16);
         int tone=SundayCycle.tone(date.jdn,date.calendarStyle),matins=SundayCycle.matins(date.jdn,date.calendarStyle),sunday=SundayCycle.sundayAfterPentecost(date.jdn,date.calendarStyle);
-        if(tone>0||matins>0){
+        int fixedKey=LectionaryCycle.fixedKey(date.jdn,date.calendarStyle);
+        boolean lordFeastSunday=date.calendarStyle!=CalendarStyle.GREGORIAN&&Math.floorMod(date.jdn,7)==6&&(fixedKey==1225||fixedKey==106);
+        if(lordFeastSunday){
+            a.ui.heading(body,en?"Festal Matins":"Святкова утреня");
+            add(a,body,en?"Nativity or Theophany on Sunday: the festal service replaces the resurrection service (Slavonic Typikon, Dec 24).":"Різдво Христове або Богоявлення в неділю: святкова служба замінює воскресну (слов’янський Типікон, 24 грудня).");
+        }
+        if(!lordFeastSunday&&(tone>0||matins>0)){
             a.ui.heading(body,en?"Sunday cycle":"Недільний цикл");
             if(sunday>0)add(a,body,(en?"Sunday after Pentecost: ":"Неділя після П’ятидесятниці: ")+sunday);
             if(tone>0)add(a,body,(en?"Cycle tone: ":"Глас циклу: ")+tone);
@@ -98,8 +104,14 @@ final class LiturgicalDetails {
         }
         a.ui.heading(body,en?"Fasting and marriage":"Піст і вінчання");
         add(a,body,en?fastEnglish(date.fasting()):date.fasting());
-        add(a,body,brightAnn?(en?"Bright Week: no fasting.":"Світла седмиця: посту немає."):paschalAnn!=null?paschalAnn.food(en):holyAnn!=null?holyAnn.food(en):mark==null?TypikonRules.food(date.jdn,date.calendarStyle,en):
-            (en?"Food permissions for this coincidence require the special rubric.":"Ступінь посту при цьому збігу визначається особливим уставним приписом."));
+        TypikonRules.FastDegree degree=TypikonRules.fastingDegree(date.jdn,date.calendarStyle);
+        String specialFood=brightAnn?(en?"Bright Week: no fasting.":"Світла седмиця: посту немає."):
+            paschalAnn!=null?paschalAnn.food(en):holyAnn!=null?holyAnn.food(en):null;
+        a.ui.heading(body,en?"Fasting degree":"Ступінь посту");
+        add(a,body,specialFood!=null?specialFood:degree.label(en));
+        if(specialFood==null&&mark!=null)add(a,body,en?"The special Mark chapter may modify this general degree.":"Особлива Маркова глава може змінювати загальний ступінь посту.");
+        a.ui.heading(body,en?"Fasting guidance":"Настанови щодо посту");
+        add(a,body,TypikonRules.fastingGuidance(specialFood==null?degree:TypikonRules.FastDegree.SPECIAL,en));
         java.util.List<String> reasons=TypikonRules.wedding(date.jdn,date.calendarStyle,en);
         add(a,body,reasons.isEmpty()?(en?"No restriction found in the general rules; confirm parish feasts locally.":"За загальними правилами видання обмеження не виявлено; храмові свята уточнюються в парафії."):(en?"Marriage is not celebrated: ":"Вінчання не відправляється: ")+String.join("; ",reasons));
         add(a,body,en?"General fasting and marriage provisions. Not a complete Typikon.":"Загальні приписи щодо посту й вінчання. Не повний Типікон.");
@@ -205,10 +217,9 @@ final class LiturgicalDetails {
                                 add(a,body,LectionaryCycle.localize("Heb 1:1-12",en));
                                 add(a,body,LectionaryCycle.localize("Lk 2:1-20",en));
                             }else{
-                                if(hours==eve){
-                                    add(a,body,LectionaryCycle.localize("1Cor 9:19-27",en));
-                                    add(a,body,LectionaryCycle.localize("Lk 3:1-18",en));
-                                }else add(a,body,en?"Weekend Vespers: consult the appointed New Testament readings.":"Вечірня у суботу або неділю: новозавітні читання за особливим приписом.");
+                                add(a,body,en?(hours==eve?"Joined to the Liturgy of St Basil the Great.":"Separate Vespers after the Liturgy of St John Chrysostom (Slavonic rubric)."):(hours==eve?"У поєднанні з літургією святителя Василія Великого.":"Окрема вечірня після літургії святителя Іоана Золотоустого (слов’янський устав)."));
+                                add(a,body,LectionaryCycle.localize(FixedLectionary.theophanyEveApostle(eve),en));
+                                add(a,body,LectionaryCycle.localize("Lk 3:1-18",en));
                             }
                             collision=true;
                         }
