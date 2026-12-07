@@ -301,4 +301,50 @@ public class HymnCycleTest {
             }
         }
     }
+
+    @Test public void resurrectionIrmoiAndEvlogitaria(){
+        int[] odes={1,3,4,5,6,7,8,9};
+        for(boolean en:new boolean[]{false,true}){
+            java.util.Set<String> unique=new java.util.HashSet<>();
+            for(int t=1;t<=8;t++){
+                for(int ode:odes){
+                    String text=HymnCycle.resurrectionIrmos(t,ode,en);
+                    assertNotNull(text);assertFalse(text.trim().isEmpty());
+                    assertTrue(unique.add(text));
+                }
+                for(int ode:new int[]{0,2,10})assertNull(HymnCycle.resurrectionIrmos(t,ode,en));
+            }
+            assertEquals(64,unique.size());
+            for(int n=1;n<=6;n++){
+                String text=HymnCycle.evlogitarion(n,en);
+                assertNotNull(text);assertFalse(text.trim().isEmpty());assertTrue(unique.add(text));
+            }
+            assertEquals(70,unique.size());
+            assertNull(HymnCycle.evlogitarion(0,en));assertNull(HymnCycle.evlogitarion(7,en));
+            assertNull(HymnCycle.resurrectionIrmos(0,1,en));
+            assertNull(HymnCycle.resurrectionIrmos(9,1,en));
+            for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+                java.util.Set<Integer> seen=new java.util.HashSet<>();
+                for(int y=2000;y<=2030;y++){
+                    for(int j=s.pascha(y);j<s.pascha(y+1);j+=7){
+                        java.util.List<String> a=new java.util.ArrayList<>(),b=new java.util.ArrayList<>();
+                        HymnCycle.appendResurrectionIrmoi(a,j,s,en);
+                        HymnCycle.appendEvlogitaria(b,j,s,en);
+                        boolean ordinary=HymnCycle.ordinaryMatinsProkeimenon(j,s);
+                        assertEquals(ordinary?16:0,a.size());
+                        assertEquals(ordinary?2:0,b.size());
+                        if(ordinary){
+                            int t=SundayCycle.tone(j,s);seen.add(t);
+                            for(int i=0;i<odes.length;i++)
+                                assertEquals(HymnCycle.resurrectionIrmos(t,odes[i],en),a.get(2*i+1));
+                            for(int n=1;n<=6;n++)assertTrue(b.get(1).contains(HymnCycle.evlogitarion(n,en)));
+                            java.util.List<String> notes=HymnCycle.notes(j,s,en);
+                            assertTrue(notes.containsAll(a));assertTrue(notes.containsAll(b));
+                        }
+                    }
+                }
+                assertEquals(8,seen.size());
+            }
+        }
+    }
 }
