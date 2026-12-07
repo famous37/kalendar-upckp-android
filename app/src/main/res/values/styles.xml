@@ -22,4 +22,12 @@
     </style>
     <style name="AppThemeBlack" parent="@style/AppThemeDark"><item name="android:windowBackground">#000000</item><item name="android:statusBarColor">@android:color/transparent</item><item name="android:navigationBarColor">@android:color/transparent</item></style>
     <style name="CalendarLaunch" parent="@style/AppTheme"><item name="android:windowBackground">@color/launch_paper</item></style>
+    <style name="CalendarCompactMotion">
+        <item name="android:windowEnterAnimation">@anim/calendar_dialog_enter</item>
+        <item name="android:windowExitAnimation">@anim/calendar_dialog_exit</item>
+    </style>
+    <style name="CalendarFullMotion">
+        <item name="android:windowEnterAnimation">@anim/calendar_full_enter</item>
+        <item name="android:windowExitAnimation">@anim/calendar_full_exit</item>
+    </style>
 </resources>

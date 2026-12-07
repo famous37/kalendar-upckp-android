@@ -60,6 +60,7 @@ final class CalendarDialog {
         dialog.setContentView(root);
         Window w=dialog.getWindow();
         w.setBackgroundDrawable(new ColorDrawable(compact?android.graphics.Color.TRANSPARENT:ui.bg));
+        w.setWindowAnimations(compact?R.style.CalendarCompactMotion:R.style.CalendarFullMotion);
         w.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE|WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN);
         if(compact){
             w.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
@@ -148,7 +149,8 @@ final class CalendarDialog {
     }
     static void message(MainActivity a,String title,String message){
         LinearLayout body=a.ui.page();
-        TextView text=a.ui.reading(message,a.fontSize(),a.ui.ink);
+        TextView text=a.ui.text(message,Math.max(15,Math.min(a.fontSize(),20)),a.ui.ink);
+        text.setLineSpacing(a.ui.dp(2),1.12f);
         text.setTextIsSelectable(true);
         body.addView(text);
         new CalendarDialog(a,title,a.ui.scroll(body),message.length()<900).show();

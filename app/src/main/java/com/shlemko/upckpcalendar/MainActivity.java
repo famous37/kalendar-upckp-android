@@ -200,7 +200,7 @@ public final class MainActivity extends Activity {
         name.setEllipsize(android.text.TextUtils.TruncateAt.END);
         bar.addView(name, ui.flex());
         TextView languageButton=ui.button(ChurchDate.language.getLanguage().equals("en")?"UA":"EN",this::toggleLanguage);
-        languageButton.setTextSize(17);
+        languageButton.setTextSize(15);
         languageButton.setTypeface(CalendarUi.MEDIUM);
         languageButton.setLetterSpacing(0.01f);
         languageButton.setBackground(ui.pressed(0,24,0));
@@ -243,7 +243,7 @@ public final class MainActivity extends Activity {
             item.setMinimumHeight(ui.dp(48));
             item.setBackgroundColor(android.graphics.Color.TRANSPARENT);
             ImageView glyph = ui.image(TAB_ICONS[i], active ? ui.accent : ui.muted);
-            ui.pad(glyph, 10, 5, 10, 5);
+            ui.pad(glyph, 12, 7, 12, 7);
             glyph.setDuplicateParentStateEnabled(true);
             glyph.setBackground(ui.pressed(active?ui.blush:0,12,0));
             item.addView(glyph, ui.box(48,38));
@@ -266,7 +266,7 @@ public final class MainActivity extends Activity {
         item.setBackground(ui.pressed(0,12,0));item.setSelected(selected);
         ImageView image=ui.image(icon,(enabled||selected)?ui.accent:ui.muted);
         image.setAlpha(enabled||selected?1f:.4f);
-        ui.pad(image,10,5,10,5);
+        ui.pad(image,12,7,12,7);
         image.setDuplicateParentStateEnabled(true);
         image.setBackground(ui.pressed(selected?ui.blush:0,12,0));
         item.addView(image,ui.box(48,38));
@@ -294,6 +294,7 @@ public final class MainActivity extends Activity {
         ui.accent=prefs.getBoolean("seasonal",false)?DayAppearance.accent(shown,ui.dark,base):base;
         toolbar();
         navigation();
+        CalendarMotion.reset(pageView);
         stage.removeAllViews();
         switch (screen) {
             case MONTH: pageView = new MonthPage(this).build(); break;
@@ -343,18 +344,13 @@ public final class MainActivity extends Activity {
                 if (animations() && pageView!=null) pageView.setTranslationX((event.getSwipeEdge()==android.window.BackEvent.EDGE_LEFT?1:-1)*ui.dp(32)*event.getProgress());
             }
             public void onBackCancelled() {
-                if(pageView!=null) pageView.animate().translationX(0).setDuration(animations()?120:0);
+                if(pageView!=null) pageView.animate().translationX(0).setDuration(animations()?CalendarMotion.BACK_MS:0).start();
             }
             public void onBackInvoked() {back();}
         };
     }
-    private boolean animations() {
-        return Build.VERSION.SDK_INT>=26 ? android.animation.ValueAnimator.areAnimatorsEnabled() :
-            android.provider.Settings.Global.getFloat(getContentResolver(),android.provider.Settings.Global.ANIMATOR_DURATION_SCALE,1)>0;
-    }
-    private void enter(int direction) {
-        if(pageView!=null){pageView.animate().cancel();pageView.setTranslationX(0);pageView.setAlpha(1f);}
-    }
+    private boolean animations() { return CalendarMotion.enabled(this); }
+    private void enter(int direction) { CalendarMotion.enter(pageView,direction); }
     void turnDay(int direction) {
         if (!DateNavigation.supported(date.jdn+direction)) return;
         selectDay(date.jdn+direction);
@@ -374,7 +370,7 @@ public final class MainActivity extends Activity {
         int last=first+MonthGrid.daysInMonth(nextYear,nextMonth)-1;
         if(last<DateNavigation.MIN||first>DateNavigation.MAX)return;
         monthAnchor=Math.max(DateNavigation.MIN,Math.min(DateNavigation.MAX,candidate));
-        monthScroll=0;render();stage.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
+        monthScroll=0;render();enter(step);stage.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
     }
     private boolean inNarrowGrid(float screenY) {
         View grid=stage.findViewById(R.id.narrow_month);
@@ -466,9 +462,11 @@ public final class MainActivity extends Activity {
             detailOrigin = screen;
             navigateToDay(jdn);
         } else {
+            if(date.jdn==jdn){dayFirst=0;dayScroll=0;render();return;}
+            int direction=Integer.compare(jdn,date.jdn);
             date = new ChurchDate(jdn);
             dayFirst=0;dayScroll = 0;
-            render();
+            render();enter(direction);
         }
     }
     private void navigateToDay(int jdn) {
@@ -485,10 +483,7 @@ public final class MainActivity extends Activity {
         if(target < -1 || target > 4)return;
         showArticleSection(target);
         stage.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
-        if(animations() && pageView!=null){
-            pageView.setTranslationX(direction*ui.dp(24));
-            pageView.animate().translationX(0).setDuration(160).start();
-        }
+        enter(direction);
     }
     int lastArticleSection(){return articleLastSection;}
     private void saveArticlePosition(int section,int offset){

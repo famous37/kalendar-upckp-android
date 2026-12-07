@@ -120,6 +120,7 @@ final class BrowsePage {
                 a.query = s.toString();
                 filter(a.query);
                 list.setSelection(0);
+                CalendarMotion.results(list.getVisibility()==View.VISIBLE?list:empty);
             }
             @Override public void afterTextChanged(Editable e) {}
         });
