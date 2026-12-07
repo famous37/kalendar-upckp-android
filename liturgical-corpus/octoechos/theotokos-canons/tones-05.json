@@ -1,0 +1,358 @@
+{
+  "schema_version": 1,
+  "corpus": "octoechos",
+  "service": "sunday_matins",
+  "canon": "theotokos",
+  "status": "draft_translations_for_editorial_review",
+  "source_language": "cu",
+  "translation_languages": [
+    "uk",
+    "en"
+  ],
+  "source_edition": "Traditional Church Slavonic Sunday Octoechos at Azbyka; independent draft translations from the Slavonic column.",
+  "source_locator_note": "Web text line numbers accessed 2026-12-07; incipit and ode identify each hymn.",
+  "scope_note": "Third Sunday Matins canon, tone 5. All eight irmoi refer to the first resurrection canon using its existing irmos_ref identifiers. Preserve the parenthesized additional troparion at ode 9 (line 309); liturgical repetition and recension selection are not implemented.",
+  "editorial_notes": [
+    {
+      "id": "octoechos.theotokos.5.4.2",
+      "note": "Создатися: refers to the assumed created humanity, not creation of the eternal Word; compare Greek before finalizing interpretive translation."
+    },
+    {
+      "id": "octoechos.theotokos.5.6.1",
+      "note": "Distinguish God as cause of all existence from Mary's maternal role in the incarnation."
+    },
+    {
+      "id": "octoechos.theotokos.5.7.1",
+      "note": "Preserve hypostatic union and divine immutability."
+    },
+    {
+      "id": "octoechos.theotokos.5.7.3",
+      "note": "Preserve explicit purification by the Spirit."
+    },
+    {
+      "id": "octoechos.theotokos.5.8.2",
+      "note": "Check Greek pronoun referent in final clause."
+    },
+    {
+      "id": "octoechos.theotokos.5.9.1",
+      "note": "Rational and ensouled flesh; compare Greek for medical metaphor усырися."
+    },
+    {
+      "id": "octoechos.theotokos.5.9.4",
+      "note": "Source Russian column encloses this hymn in parentheses; retain text and review recension."
+    }
+  ],
+  "tones": [
+    {
+      "tone": 5,
+      "acrostic_source": "Свет рождшая, просвети мя Дево",
+      "source_url": "https://azbyka.ru/bogosluzhenie/oktoih-voskresnyj-glas-5/",
+      "odes": [
+        {
+          "ode": 1,
+          "irmos": {
+            "source_line": 184,
+            "status": "existing_text_reference",
+            "ref": "HymnCycle.resurrectionIrmos(5,1)"
+          },
+          "hymns": [
+            {
+              "id": "octoechos.theotokos.5.1.1",
+              "kind": "troparion",
+              "source_line": 185,
+              "source_incipit": "Света всельшагося в Тя",
+              "uk": "Христа, Світло, що оселилося в Тобі, Пречиста, і просвітило світ променями Божества, моли просвітити всіх, хто оспівує Тебе, Мати-Діво.",
+              "en": "Pray to Christ, the Light who dwelt in you, All-pure One, and illumined the world with the rays of divinity, to enlighten all who sing of you, Virgin Mother."
+            },
+            {
+              "id": "octoechos.theotokos.5.1.2",
+              "kind": "troparion",
+              "source_line": 186,
+              "source_incipit": "Яко украшаема добротою добродетелей",
+              "uk": "Прикрашена красою чеснот, Благодатна, Ти в сяйві Духа прийняла прекрасну Красу, що все прикрасила, Всечиста.",
+              "en": "Adorned with the beauty of virtues, O Full of Grace, in the radiance of the Spirit you received the fair Beauty who adorned all things, All-pure One."
+            },
+            {
+              "id": "octoechos.theotokos.5.1.3",
+              "kind": "troparion",
+              "source_line": 187,
+              "source_incipit": "Тебе древле прообразующи купина",
+              "uk": "Купина на Синаї, що колись прообразувала Тебе, Діво, не згоріла, охоплена вогнем: бо Ти, Діва, народила і Дівою залишилася, понад розум ставши Матір'ю-Дівою.",
+              "en": "The bush on Sinai, which of old prefigured you, Virgin, was not consumed when joined to the fire: for as a virgin you gave birth and remained a virgin, becoming a Virgin Mother beyond understanding."
+            }
+          ]
+        },
+        {
+          "ode": 3,
+          "irmos": {
+            "source_line": 201,
+            "status": "existing_text_reference",
+            "ref": "HymnCycle.resurrectionIrmos(5,3)"
+          },
+          "hymns": [
+            {
+              "id": "octoechos.theotokos.5.3.1",
+              "kind": "troparion",
+              "source_line": 201,
+              "source_incipit": "Лествица, Еюже к нам сниде Вышний",
+              "uk": "Ти нині явно постала перед усіма, Чиста, як драбина, якою зійшов до нас Всевишній, щоб відновити зотліле єство: бо через Тебе Преблагий зволив перебувати у світі.",
+              "en": "You have now appeared manifestly to all, Pure One, as the ladder by which the Most High descended to us to restore our corrupted nature; for through you the All-good One was pleased to dwell in the world."
+            },
+            {
+              "id": "octoechos.theotokos.5.3.2",
+              "kind": "troparion",
+              "source_line": 202,
+              "source_incipit": "Еже древле предуставленное",
+              "uk": "Таїнство, Діво, здавна передвизначене й передвіку передбачене всевідаючим Богом, нині, в останні часи, явилося звершеним у Твоєму лоні, Всенепорочна.",
+              "en": "The mystery ordained of old, Virgin, and foreseen before the ages by the all-knowing God, has now in the latter times been manifested in its fulfillment in your womb, All-immaculate One."
+            },
+            {
+              "id": "octoechos.theotokos.5.3.3",
+              "kind": "troparion",
+              "source_line": 203,
+              "source_incipit": "Разрешися клятвы древния осуждение",
+              "uk": "Осуд давнього прокляття скасовано Твоїм посередництвом, Діво Пречиста: бо Господь, явившись від Тебе, як Преблагий, вилив на всіх благословення, єдина Красо людства.",
+              "en": "The condemnation of the ancient curse was undone through your mediation, All-pure Virgin: for the Lord, appearing from you, poured forth blessing upon all as the All-good One, sole adornment of humankind."
+            }
+          ]
+        },
+        {
+          "ode": 4,
+          "irmos": {
+            "source_line": 215,
+            "status": "existing_text_reference",
+            "ref": "HymnCycle.resurrectionIrmos(5,4)"
+          },
+          "hymns": [
+            {
+              "id": "octoechos.theotokos.5.4.1",
+              "kind": "troparion",
+              "source_line": 216,
+              "source_incipit": "Сердцем и умом, душею же и усты",
+              "uk": "Серцем і розумом, душею й устами побожно сповідую Тебе істинною Богородицею, Чиста, приймаючи плід спасіння, і спасаюся, Діво, Твоїми молитвами.",
+              "en": "With heart and mind, soul and lips, I devoutly confess you as truly Mother of God, Pure One, receiving the fruit of salvation; and I am saved, Virgin, through your prayers."
+            },
+            {
+              "id": "octoechos.theotokos.5.4.2",
+              "kind": "troparion",
+              "source_line": 217,
+              "source_incipit": "Создавый от не сущих всяческая",
+              "uk": "Той, Хто створив усе з небуття, як Благодійник зволив прийняти від Тебе, Чиста, створене єство задля спасіння тих, хто з вірою і любов'ю оспівує Тебе, Всенепорочна.",
+              "en": "He who created all things out of nothing was pleased, as Benefactor, to assume created nature from you, Pure One, for the salvation of those who sing of you with faith and love, All-immaculate One."
+            },
+            {
+              "id": "octoechos.theotokos.5.4.3",
+              "kind": "troparion",
+              "source_line": 218,
+              "source_incipit": "Поют Твое Рождество",
+              "uk": "Надсвітні хори оспівують Твоє народження Христа, Всенепорочна, радіючи спасінню тих, хто визнає Тебе істинною Богородицею, Діво Нескверна.",
+              "en": "The choirs above the world sing of your childbearing, All-immaculate One, rejoicing in the salvation of those who acknowledge you as the true Mother of God, undefiled Virgin."
+            },
+            {
+              "id": "octoechos.theotokos.5.4.4",
+              "kind": "troparion",
+              "source_line": 219,
+              "source_incipit": "Тя Жезл Исаиа именова",
+              "uk": "Ісая назвав Тебе жезлом, від якого проросла нам прекрасна Квітка — Христос Бог, на спасіння тих, хто з вірою й любов'ю прибігає до Твого покрову.",
+              "en": "Isaiah called you the rod from which sprang for us the beautiful Flower, Christ God, for the salvation of those who approach your protection with faith and love."
+            }
+          ]
+        },
+        {
+          "ode": 5,
+          "irmos": {
+            "source_line": 232,
+            "status": "existing_text_reference",
+            "ref": "HymnCycle.resurrectionIrmos(5,5)"
+          },
+          "hymns": [
+            {
+              "id": "octoechos.theotokos.5.5.1",
+              "kind": "troparion",
+              "source_line": 233,
+              "source_incipit": "Вси пророцы Тя яве предвозвестиша",
+              "uk": "Усі пророки явно передвіщали, що Ти станеш Божою Матір'ю, Богородице Чиста: бо Ти єдина явилася цілковито непорочною.",
+              "en": "All the prophets openly foretold that you would become the Mother of God, pure Theotokos; for you alone were found to be wholly immaculate."
+            },
+            {
+              "id": "octoechos.theotokos.5.5.2",
+              "kind": "troparion",
+              "source_line": 234,
+              "source_incipit": "Светел облак Тя животныя воды",
+              "uk": "Визнаємо Тебе, Чиста, світлою хмарою живої води, що пролила на нас, зневірених, дощ нетління — Христа.",
+              "en": "We acknowledge you, Pure One, as the luminous cloud of living water that rained upon us who had despaired the shower of incorruption, Christ."
+            },
+            {
+              "id": "octoechos.theotokos.5.5.3",
+              "kind": "troparion",
+              "source_line": 235,
+              "source_incipit": "Яко близ всю Тя добру и непорочну",
+              "uk": "Бог, що оселився в Тобі, як єдиний Милосердний, возлюбив Тебе, близьку Йому, всю прекрасну й непорочну, чисто запечатану дівством.",
+              "en": "God who dwelt in you, as the only Compassionate One, loved you as one close to Him, wholly beautiful and immaculate, purely sealed with virginity."
+            }
+          ]
+        },
+        {
+          "ode": 6,
+          "irmos": {
+            "source_line": 247,
+            "status": "existing_text_reference",
+            "ref": "HymnCycle.resurrectionIrmos(5,6)"
+          },
+          "hymns": [
+            {
+              "id": "octoechos.theotokos.5.6.1",
+              "kind": "troparion",
+              "source_line": 248,
+              "source_incipit": "Иже всему виновный",
+              "uk": "Причина всього, що дарував усьому буття, воплочуючись у нашому єстві, мав Тебе, Богомати Всенепорочна, за причину Свого воплочення.",
+              "en": "The Cause of all things, who bestowed existence upon all, had you, All-immaculate Mother of God, as the cause of His incarnation in our nature."
+            },
+            {
+              "id": "octoechos.theotokos.5.6.2",
+              "kind": "troparion",
+              "source_line": 249,
+              "source_incipit": "Исцелений, Владычице",
+              "uk": "Знаємо Тебе, Всенепорочна Владичице, як джерело, що виточує зцілення на поживу душам тих, хто з вірою прибігає до Твого благословенного покрову.",
+              "en": "We know you, All-immaculate Lady, as a fountain pouring forth healings that nourish the souls of those who faithfully flee to your blessed protection."
+            },
+            {
+              "id": "octoechos.theotokos.5.6.3",
+              "kind": "troparion",
+              "source_line": 250,
+              "source_incipit": "Спасению виновна Жизнодавца",
+              "uk": "Ти народила нам Життєдавця, Винуватця спасіння, що дарує вічне визволення тим, хто сповідує Тебе істинною Богородицею.",
+              "en": "You bore for us the Giver of life, the Author of salvation, who grants eternal deliverance to those who confess you as the true Mother of God."
+            }
+          ]
+        },
+        {
+          "ode": 7,
+          "irmos": {
+            "source_line": 272,
+            "status": "existing_text_reference",
+            "ref": "HymnCycle.resurrectionIrmos(5,7)"
+          },
+          "hymns": [
+            {
+              "id": "octoechos.theotokos.5.7.1",
+              "kind": "troparion",
+              "source_line": 273,
+              "source_incipit": "Неопределенный пребыв Непреложен",
+              "uk": "Необмежений, залишаючись незмінним, як Милосердний іпостасно з'єднався з плоттю в Тобі, Пресвята, — єдиний благословенний Бог отців наших.",
+              "en": "The Boundless One, remaining immutable, in His compassion united Himself hypostatically with flesh in you, All-holy One, the only blessed God of our fathers."
+            },
+            {
+              "id": "octoechos.theotokos.5.7.2",
+              "kind": "troparion",
+              "source_line": 274,
+              "source_incipit": "Невесту Тя Всенепорочную",
+              "uk": "Одностайно славимо Тебе, Богородице Владичице, як Всенепорочну Невісту і Престол Твого Творця, Якому всі співаємо: Боже, благословенний Ти.",
+              "en": "With one accord we glorify you, Lady Mother of God, as the All-immaculate Bride and the throne of your Creator, to whom we all sing: O God, blessed are You."
+            },
+            {
+              "id": "octoechos.theotokos.5.7.3",
+              "kind": "troparion",
+              "source_line": 275,
+              "source_incipit": "Мати всех Царя",
+              "uk": "Очищена Духом, Діво, Ти стала Матір'ю Царя всіх, Який створив Тебе. Йому всі співаємо: Боже, благословенний Ти.",
+              "en": "Purified by the Spirit, Virgin, you became the Mother of the King of all, who created you. To Him we all sing: O God, blessed are You."
+            },
+            {
+              "id": "octoechos.theotokos.5.7.4",
+              "kind": "troparion",
+              "source_line": 276,
+              "source_incipit": "Спасе мя Господь",
+              "uk": "Спас мене Господь, Богомати Пречиста, зодягнувшись у ризу плоті від Тебе. Йому всі співаємо: Боже, благословенний Ти.",
+              "en": "The Lord saved me, All-pure Mother of God, clothing Himself in the garment of flesh from you. To Him we all sing: O God, blessed are You."
+            }
+          ]
+        },
+        {
+          "ode": 8,
+          "irmos": {
+            "source_line": 288,
+            "status": "existing_text_reference",
+            "ref": "HymnCycle.resurrectionIrmos(5,8)"
+          },
+          "hymns": [
+            {
+              "id": "octoechos.theotokos.5.8.1",
+              "kind": "troparion",
+              "source_line": 289,
+              "source_incipit": "Преста ныне яже праотчая печаль",
+              "uk": "Нині припинилася печаль праотців, коли Ти, Богомати, прийняла радість. Тому безперестанно оспівуємо Тебе, Діво, і превозносимо повіки.",
+              "en": "Now the sorrow of the forefathers has ceased, as you, Mother of God, received joy. Therefore we sing of you unceasingly, Virgin, and exalt you forever."
+            },
+            {
+              "id": "octoechos.theotokos.5.8.2",
+              "kind": "troparion",
+              "source_line": 290,
+              "source_incipit": "Поет с нами безплотных собор",
+              "uk": "Собор безплотних оспівує з нами Твоє незбагненне народження Христа, Діво; з любов'ю утворивши єдиний хор, превозносимо Його повіки.",
+              "en": "The assembly of the bodiless powers sings with us of your incomprehensible childbearing, Virgin; forming one choir in love, we exalt Him forever."
+            },
+            {
+              "id": "octoechos.theotokos.5.8.3",
+              "kind": "troparion",
+              "source_line": 291,
+              "source_incipit": "Струя прозрачная безсмертия",
+              "uk": "Прозорий струмінь безсмертя витік із Тебе, Отроковице, — Господь усіх, що змиває скверну тих, хто з вірою оспівує й превозносить Тебе повіки.",
+              "en": "A limpid stream of immortality flowed from you, Maiden: the Lord of all, who washes away the defilement of those who sing of you in faith and exalt you forever."
+            },
+            {
+              "id": "octoechos.theotokos.5.8.4",
+              "kind": "troparion",
+              "source_line": 292,
+              "source_incipit": "Божественный воистинну",
+              "uk": "Сповідуємо Тебе, Діво, воістину божественним і світлоносним Престолом та скрижалями благодаті, бо Ти прийняла Отче Слово, Яке превозносимо повіки.",
+              "en": "We confess you, Virgin, as the truly divine and light-bearing throne and the tablets of grace, for you received the Father's Word, whom we exalt forever."
+            }
+          ]
+        },
+        {
+          "ode": 9,
+          "irmos": {
+            "source_line": 305,
+            "status": "existing_text_reference",
+            "ref": "HymnCycle.resurrectionIrmos(5,9)"
+          },
+          "hymns": [
+            {
+              "id": "octoechos.theotokos.5.9.1",
+              "kind": "troparion",
+              "source_line": 306,
+              "source_incipit": "От чистых кровей Твоих",
+              "uk": "Із чистої крові Твоєї, Богородице Приснодіво, надприродно утворилася плоть Творця всього, Єдинородного Сина Отця, не від мужа, а безсіменно, розумна й одушевлена.",
+              "en": "From your pure blood, Ever-virgin Mother of God, the flesh of the Creator of all, the only-begotten Son of the Father, was formed beyond nature, not of a man but without seed, rational and ensouled."
+            },
+            {
+              "id": "octoechos.theotokos.5.9.2",
+              "kind": "troparion",
+              "source_line": 307,
+              "source_incipit": "Обходимое уставила еси",
+              "uk": "Ти зупинила безперервний і нестримний наступ смерті, воістину понад розум народивши в плоті вічне Життя; доторкнувшись до Нього гіркими устами, ад утратив силу, Пресвята Мати-Діво.",
+              "en": "You halted the ceaseless and irresistible onrush of death, truly bearing eternal Life in the flesh beyond understanding; touching Him with bitter lips, Hades was rendered powerless, All-holy Virgin Mother."
+            },
+            {
+              "id": "octoechos.theotokos.5.9.3",
+              "kind": "troparion",
+              "source_line": 308,
+              "source_incipit": "На престоле седя Сын Твой",
+              "uk": "Син Твій, сидячи на владичному престолі, поставив Тебе, Чиста, праворуч Себе, осяяну золотими оздобами божественних чеснот, віддаючи Тобі честь як Матері, Всенепорочна.",
+              "en": "Your Son, seated upon His sovereign throne, set you at His right hand, Pure One, shining with the golden ornaments of divine virtues, giving you honor as His Mother, All-immaculate One."
+            },
+            {
+              "id": "octoechos.theotokos.5.9.4",
+              "kind": "troparion",
+              "source_line": 309,
+              "source_incipit": "Паче ума Рождество Твое",
+              "uk": "Понад розум Твоє народження, Богомати: бо без мужа звершилося зачаття в Тобі й дівственним було народження, адже Народжений — Бог. Його величаючи, Тебе, Діво, ублажаємо.",
+              "en": "Your childbearing is beyond understanding, Mother of God: for conception took place in you without a man and the birth was virginal, since He who was born is God. Magnifying Him, we call you blessed, Virgin."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
