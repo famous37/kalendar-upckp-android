@@ -116,6 +116,25 @@ public class LectionaryCycleTest {
         assertTrue(winterDays>0);
         assertTrue(extraWeekends>0);
     }
+    @Test public void forefathersReadingExchange(){
+        int exchanges=0;
+        for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+            for(int y=1;y<=9999;y++){
+                int nat=s.jdn(y,12,25),f=LectionaryCycle.before(nat,6)-7;
+                for(boolean gospel:new boolean[]{false,true}){
+                    int raw=gospel?LectionaryCycle.rawGospelIndex(f,s):LectionaryCycle.rawApostleIndex(f,s);
+                    int proper=(gospel?27:28)*7+6;
+                    if(!LectionaryCycle.validOrdinary(raw)||raw%7!=6)continue;
+                    assertEquals(proper,LectionaryCycle.forefathersExchange(f,s,raw,gospel));
+                    int other=f+proper-raw;
+                    assertEquals(proper,gospel?LectionaryCycle.rawGospelIndex(other,s):LectionaryCycle.rawApostleIndex(other,s));
+                    assertEquals(raw,LectionaryCycle.forefathersExchange(other,s,proper,gospel));
+                    if(raw!=proper)exchanges++;
+                }
+            }
+        }
+        assertTrue(exchanges>0);
+    }
     @Test public void previousYearCycleInJanuary(){
         CalendarStyle s=CalendarStyle.JULIAN;
         int j=CalendarMath.gregorianToJdn(2027,1,4);
