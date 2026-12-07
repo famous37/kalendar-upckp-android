@@ -2,7 +2,7 @@ name: Church Calendar Android
 on:
   push:
     branches: [main, 'redesign/calendar-beta2', 'calendar-4.1-feasts', 'beta8-historical-navigation', 'beta/4.2.0-calendar-traditions']
-    paths: ['app/**', '.github/workflows/android.yml', '.github/scripts/check-month-sizes.sh', '.github/scripts/prepare-test-emulator.sh', '.github/scripts/run-emulator-tests.sh', 'build.gradle', 'gradle.properties', 'settings.gradle', 'tools/import-historical-art.py', 'tools/historical-art.json', 'docs/sw.js']
+    paths: ['app/**', '.github/workflows/android.yml', '.github/scripts/check-month-sizes.sh', '.github/scripts/prepare-test-emulator.sh', '.github/scripts/run-emulator-tests.sh', 'build.gradle', 'gradle.properties', 'settings.gradle', 'tools/import-historical-art.py', 'tools/historical-art.json', 'docs/sw.js', 'RELEASE_NOTES_*.md']
   pull_request:
     branches: [main, 'calendar-4.1-feasts']
     paths: ['app/**', '.github/workflows/android.yml', '.github/scripts/check-month-sizes.sh', '.github/scripts/prepare-test-emulator.sh', '.github/scripts/run-emulator-tests.sh', 'build.gradle', 'gradle.properties', 'settings.gradle', 'tools/import-historical-art.py', 'tools/historical-art.json', 'docs/sw.js']
