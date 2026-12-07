@@ -6,6 +6,7 @@ on:
     paths:
       - 'docs/**'
       - 'tools/test-calendar-browser.mjs'
+      - 'tools/web-engine/**'
       - 'tools/historical-art.json'
       - 'tools/import-historical-art.py'
       - '.github/workflows/deploy-calendar-pages.yml'
@@ -31,6 +32,21 @@ jobs:
       - name: Check out website
         uses: actions/checkout@v4
 
+      - name: Check out exact Android calendar source
+        uses: actions/checkout@v4
+        with:
+          ref: 26f84817144eb6d622da700704203f18234cb34d
+          path: .android-source
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Build shared Android calendar engine for browser
+        run: |
+          python3 tools/web-engine/prepare.py .android-source
+          mvn -B -f tools/web-engine/pom.xml process-classes
+          test -s docs/android-engine.mjs
       - name: Prepare installable PWA icons
         run: |
           python -m pip install --quiet Pillow==11.3.0
@@ -81,6 +97,7 @@ jobs:
         run: |
           node --check docs/calendar.mjs
           node docs/calendar.test.mjs
+          node tools/web-engine/test-engine.mjs
           node --check docs/sw.js
 
       - name: Test responsive browser and offline navigation

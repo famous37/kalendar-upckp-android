@@ -54,6 +54,12 @@ try {
   assert.ok((await page.locator('.band').first().textContent()).includes('5-та'));
   await page.locator('.related').first().click();
   assert.ok((await page.locator('.cover-date').textContent()).includes('1 квітня'));
+  await page.locator('[data-action=rubrics]').click();
+  await page.locator('.rubrics .rubric-heading').first().waitFor();
+  await page.locator('#dialog [data-action=close]').first().click();
+  await page.locator('[data-action=article]').first().click();
+  await page.locator('.rubrics').waitFor();
+  await page.locator('#dialog [data-action=close]').first().click();
   await page.locator('#language').click();
   assert.equal(await page.locator('html').getAttribute('lang'),'en');
   await page.locator('#settings').click();
@@ -65,6 +71,8 @@ try {
   await page.reload();
   await page.locator('.cover-date').waitFor();
   assert.equal(await page.locator('html').getAttribute('lang'),'en');
+  await page.locator('[data-action=rubrics]').click();
+  await page.locator('.rubrics .rubric-heading').first().waitFor();
   assert.deepEqual(errors,[]);
   console.log('PASS: vector calendar icon, seven viewport sizes, date input validation, calendar navigation, language, theme, offline reload');
 } finally {await browser?.close();server.kill();}

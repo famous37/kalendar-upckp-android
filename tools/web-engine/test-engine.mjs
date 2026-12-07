@@ -1,0 +1,24 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {initialize,day,details,favoriteDate} from '../../docs/android-engine.mjs';
+import {gJdn,easter,styleDate,styleJdn} from '../../docs/calendar-core.mjs';
+const read=n=>fs.readFileSync(new URL('../../docs/data/'+n,import.meta.url),'utf8');
+initialize(read('calendar.json'),read('calendar_en_2027.json'),read('lectionary_cycle.json'));
+const styles=['julian','revised','gregorian'];
+for(let style=0;style<3;style++)for(const lang of ['uk','en']){
+  for(const year of [1900,2018,2019,2027,2035,2100,2800]){
+    const p=easter(year,styles[style]);
+    for(const n of [-77,-49,-43,-42,-35,-28,-21,-17,-14,-8,-7,-3,-2,-1,0,1,7,14,24,39,49,56,63]){
+      const d=JSON.parse(day(p+n,style,lang));assert.deepEqual(d.old,styleDate(p+n,styles[style]));assert.ok(Array.isArray(d.saints));
+      const r=JSON.parse(details(p+n,style,lang));assert.ok(r.rows.length>3);assert.ok(r.guidance.length>0);
+      assert.ok(!r.rows.some(x=>/^(Readings unavailable|Читання недоступні)/.test(x.text)));
+    }
+  }
+}
+const mary=JSON.parse(day(gJdn(2027,4,18),0,'uk'));
+assert.equal(mary.movingCategory,'Неділя 5-та Великого посту');
+assert.ok(mary.related.some(x=>x.j===gJdn(2027,4,14)));
+assert.equal(favoriteDate(mary.favorite,mary.j,0,'uk'),mary.j);
+const pascha=JSON.parse(details(gJdn(2027,5,2),0,'en'));
+assert.ok(pascha.rows.some(x=>/John|Jn 1|Pascha/i.test(x.text)));
+console.log('Shared Android liturgical engine: calendar, paired dates, readings, rubrics and fasting guidance verified.');

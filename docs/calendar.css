@@ -16,3 +16,5 @@ html[data-theme=dark],html[data-theme=black]{color-scheme:dark;--bg:#161416;--su
 
 /* Consistent commemoration metadata and responsive links. */
 .band{overflow-wrap:anywhere}.art-caption,.fast-note{text-align:center;color:var(--muted);font-size:.9rem;line-height:1.5;margin:.5rem 0}.related{width:100%;text-align:start}.related .name{min-width:0;overflow-wrap:anywhere}.related small{display:block;white-space:normal}
+
+.rubrics{line-height:1.55;overflow-wrap:anywhere}.rubric-heading{font-size:1.05rem;margin:1rem 0 .35rem;color:var(--accent)}.rubric-text{margin:.35rem 0;font-family:var(--serif,serif)}.rubric-meta{color:var(--muted);font-size:.9rem}.rubric-guidance{padding:.7rem 0}.rubric-guidance p{white-space:pre-line}.rubric-link{width:100%;text-align:start}.article-table{overflow:auto;max-width:100%}.article-table table{border-collapse:collapse;width:100%}.article-table th,.article-table td{padding:.45rem;text-align:start;border:1px solid var(--muted)}.article-quote{padding-inline-start:1rem;border-inline-start:2px solid var(--accent)}

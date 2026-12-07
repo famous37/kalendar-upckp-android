@@ -1,0 +1,69 @@
+package com.shlemko.upckpcalendar;
+import android.widget.TextView;
+import java.util.Locale;
+import java.util.List;
+import org.json.JSONObject;
+import org.teavm.jso.JSBody;
+import org.teavm.jso.JSExport;
+
+/** Adapter to the actual Android calendar source. No duplicate liturgical algorithms. */
+public final class WebEngine {
+    private static MainActivity activity;
+    @JSBody(params={"s"},script="return JSON.stringify(s);") private static native String quote(String s);
+    private static String q(String s){return quote(s==null?"":s);}
+    private static String strings(List<String> a){
+        StringBuilder b=new StringBuilder("[");
+        for(String s:a){if(b.length()>1)b.append(',');b.append(q(s));}
+        return b.append(']').toString();
+    }
+    private static ChurchDate date(int j,int style,String lang){
+        if(!CalendarMath.supported(j))throw new IllegalArgumentException("Unsupported date");
+        return new ChurchDate(j,CalendarStyle.of(style),"en".equals(lang)?Locale.ENGLISH:Locale.forLanguageTag("uk-UA"));
+    }
+    @JSExport public static void initialize(String uk,String en,String readings){
+        if(activity!=null)return;
+        try{
+            MainActivity a=new MainActivity();
+            a.assets.put("calendar.json",uk);
+            a.assets.put("calendar_en_2027.json",en);
+            a.assets.put("lectionary_cycle.json",readings);
+            LiturgicalDetails.validateCycle(new JSONObject(readings));
+            a.data=CalendarData.load(a);
+            activity=a;
+        }catch(Exception e){throw new IllegalStateException("Calendar initialization failed",e);}
+    }
+    @JSExport public static String day(int j,int style,String lang){
+        ChurchDate d=date(j,style,lang);
+        CalendarData.Day r=d.record(activity.data);
+        StringBuilder rel=new StringBuilder("[");
+        for(CommemorationUi.Related x:CommemorationUi.related(d)){
+            if(rel.length()>1)rel.append(',');
+            rel.append("{\"j\":").append(x.jdn).append(",\"label\":").append(q(x.label)).append('}');
+        }
+        rel.append(']');
+        return "{\"j\":"+j+",\"civil\":"+ints(d.civil)+",\"old\":"+ints(d.old)
+          +",\"feast\":"+q(DayAppearance.title(r.feast,d.locale))+",\"moving\":"+q(CommemorationUi.movingTitle(d))
+          +",\"note\":"+q(r.note)+",\"saints\":"+strings(r.saints)
+          +",\"art\":"+q(FeastIcon.forDate(d))+",\"great\":"+DayAppearance.great(d)
+          +",\"movingCategory\":"+q(CommemorationUi.movingCategory(d))+",\"fixedCategory\":"+q(CommemorationUi.fixedCategory(d))
+          +",\"fixedSaint\":"+q(CommemorationUi.fixedSaint(d))+",\"related\":"+rel
+          +",\"titles\":"+strings(CommemorationUi.titles(d,r))+",\"favorite\":"+q(d.favoriteKey())
+          +",\"additionalArt\":"+q(d.old[1]==11&&d.old[2]==24?"catherine":"")+"}";
+    }
+    private static String ints(int[] a){return "["+a[0]+","+a[1]+","+a[2]+"]";}
+    @JSExport public static int favoriteDate(String key,int anchor,int style,String lang){return ChurchDate.favoriteInYear(key,date(anchor,style,lang));}
+    @JSExport public static String details(int j,int style,String lang){
+        MainActivity a=activity;
+        a.result=null;a.guidance="";
+        LiturgicalDetails.show(a,date(j,style,lang));
+        if(a.result==null)throw new IllegalStateException("No liturgical rows");
+        StringBuilder b=new StringBuilder("{\"rows\":[");
+        boolean first=true;
+        for(TextView row:a.result.rows){
+            if(row.action!=null)row.action.run();
+            if(!first)b.append(',');first=false;
+            b.append("{\"kind\":").append(q(row.kind)).append(",\"text\":").append(q(row.text)).append('}');
+        }
+        return b.append("],\"guidance\":").append(q(a.guidance)).append('}').toString();
+    }
+}
