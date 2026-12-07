@@ -41,8 +41,20 @@ final class LiturgyChants {
     private static final Entry ASCENSION=e(7,"Ps 107:6","Ps 107:2",2,"Ps 46:6,2","Ps 46:6");
     private static final Entry NATIVITY=e(8,"Ps 65:4","Ps 65:1-2",1,"Ps 18:2-3","Ps 110:9");
     private static final Entry THEOPHANY=e(4,"Ps 117:26-27","Ps 117:1",4,"Ps 28:1,3","Tit 2:11");
-    private static final Entry TRANSFIGURATION=e(4,"Ps 103:24","Ps 103:1",8,"Ps 88:12,16","Ps 88:16");
-    private static final Entry CROSS=WEEKDAY[4];
+    private static final Entry TRANSFIGURATION=e(4,"Ps 103:24","Ps 103:1",8,"Ps 88:12,16","Ps 88:16-17");
+    private static final Entry CROSS=e(7,"Ps 98:5","Ps 98:1",1,"Ps 73:2,12","Ps 4:7");
+    private static final Entry[] BRIGHT={
+        PASCHA,
+        e(8,"Ps 18:5","Ps 18:2",1,"Ps 88:6,8",""),
+        e(3,"Lk 1:46-47","Lk 1:48",8,"Ps 131:8,11",""),
+        e(6,"Ps 44:18","Ps 44:11",2,"Lk 1:46-48",""),
+        e(3,"Ps 46:7","Ps 46:2",4,"Ps 44:5,8",""),
+        e(8,"Ps 18:5","Ps 18:2",1,"Ps 88:6,8",""),
+        e(3,"Ps 26:1","Ps 26:1",5,"Ps 92:1","")
+    };
+    private static final Entry PENTECOST=e(8,"Ps 18:5","Ps 18:2",1,"Ps 32:6,13","Ps 142:10");
+    private static final Entry HOLY_SPIRIT=e(6,"Ps 27:9","Ps 27:1",2,"Ps 50:3,13","Ps 142:10");
+    private static final Entry THOMAS=e(3,"Ps 146:5","Ps 146:1",8,"Ps 94:1,3","Ps 147:1");
     static Entry sunday(int tone){return tone>=1&&tone<=8?SUNDAY[tone-1]:null;}
     static Entry weekday(int w){return w>=0&&w<6?WEEKDAY[w]:null;}
     static Entry proper(int j,CalendarStyle s){
@@ -51,7 +63,11 @@ final class LiturgyChants {
         int k=LectionaryCycle.fixedKey(j,s);
         // Do not choose a single ordinary or festal set for unresolved Annunciation collisions.
         if(k==325||AnnunciationHolyWeek.of(j,s)!=null||AnnunciationPaschal.of(j,s)!=null||AnnunciationCycle.bright(j,s))return null;
-        if(elapsed==0)return PASCHA;
+        if(elapsed>=0&&elapsed<=6)return BRIGHT[elapsed];
+        if(elapsed==7)return THOMAS;
+        if(elapsed==38)return PASCHA;
+        if(elapsed==49)return PENTECOST;
+        if(elapsed==50)return HOLY_SPIRIT;
         if(d==-8)return LAZARUS;
         if(d==-7)return PALMS;
         if(elapsed==39)return ASCENSION;
@@ -80,6 +96,10 @@ final class LiturgyChants {
             out.add((en?"Prokeimenon":"Прокимен")+tone+chants.pTone+": "+ref(chants.p,en));
             out.add((en?"Verse: ":"Стих: ")+ref(chants.verse,en));
             out.add((en?"Alleluia":"Алилуарій")+tone+chants.aTone+": "+ref(chants.a,en));
+            if(chants==BRIGHT[5]){
+                out.add((en?"Theotokos · additional prokeimenon · tone 3: ":"Богородиці · додатковий прокимен · глас 3: ")+ref("Lk 1:46-47",en));
+                out.add((en?"Theotokos · additional Alleluia verse: ":"Богородиці · додатковий стих алилуарія: ")+ref("Ps 44:11",en));
+            }
             if(!chants.communion.isEmpty())out.add((en?"Communion hymn: ":"Причасний: ")+ref(chants.communion,en));
             else if(festal)out.add(en?"Communion hymn: Receive the Body of Christ; taste the fountain of immortality.":"Причасний: Тіло Христове прийміть, джерела безсмертя скуштуйте.");
         }else if(LectionaryCycle.seasonalLiturgy(j,s)==LectionaryCycle.SeasonalLiturgy.PRESANCTIFIED&&
