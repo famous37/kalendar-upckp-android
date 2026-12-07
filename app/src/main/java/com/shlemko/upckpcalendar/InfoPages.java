@@ -34,6 +34,7 @@ final class InfoPages {
             }).setNegativeButton(R.string.cancel,null).show()));
         toggle(page,R.string.church_first,0,"church_first",true);
         page.addView(ui.link(R.drawable.ic_calculator,a.getString(R.string.feast_calculator),"",()->FeastCalculator.show(a,a.date.civil[0])));
+        page.addView(ui.link(R.drawable.ic_calculator,CalendarComparison.title(a),"",()->CalendarComparison.show(a,a.date.civil[0])));
         page.addView(ui.link(R.drawable.ic_book,CalendarArticle.title(a),"",()->CalendarArticle.show(a)));
         group(page,R.string.readability);
         page.addView(ui.link(R.drawable.ic_text_size,a.getString(R.string.font_size),sizes[size],()->new AlertDialog.Builder(a)

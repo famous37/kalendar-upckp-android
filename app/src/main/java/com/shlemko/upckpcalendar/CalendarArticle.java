@@ -34,7 +34,7 @@ final class CalendarArticle {
             }
         });
         web.loadDataWithBaseURL("https://calendar.local/article",html.replace("</head>",css+"</head>"),"text/html","UTF-8",null);
-        AlertDialog dialog=new AlertDialog.Builder(a).setTitle(title(a)).setView(web).setPositiveButton(R.string.close,null).create();
+        AlertDialog dialog=new AlertDialog.Builder(a).setTitle(title(a)).setView(web).setNeutralButton(CalendarComparison.title(a),(d,w)->CalendarComparison.show(a,a.date.civil[0])).setPositiveButton(R.string.close,null).create();
         dialog.setOnDismissListener(d->{web.stopLoading();web.destroy();});
         dialog.show();
         if(dialog.getWindow()!=null)dialog.getWindow().setLayout(CalendarUi.MATCH,Math.min(a.getResources().getDisplayMetrics().heightPixels-ui.dp(32),ui.dp(760)));
