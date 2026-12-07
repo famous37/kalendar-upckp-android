@@ -108,4 +108,66 @@ final class TypikonRules {
             return en?"Fish is permitted by the general rule in this edition; special coincidences require the daily rubric.":"За загальним правилом видання дозволяється риба; особливі збіги потребують уставної звірки.";
         return en?"Exact food rule depends on the daily rubric and pastoral guidance.":"Точний ступінь посту визначається уставом дня та пастирською настановою.";
     }
+
+    /** Traditional baseline (Typikon 32–33; Lenten Triodion), not a personal prescription. */
+    enum FastDegree {
+        FREE("Без харчових обмежень","No dietary restriction"),
+        CHEESE("Без м’яса; риба, яйця та молочне дозволені","No meat; fish, eggs and dairy permitted"),
+        FISH("Пісна їжа з рибою, олією та вином","Fasting food with fish, oil and wine"),
+        OIL("Пісна їжа з олією та вином, без риби","Fasting food with oil and wine, without fish"),
+        ROE("Пісна їжа з олією; у слов’янській традиції також рибна ікра","Fasting food with oil; fish roe in the Slavonic tradition"),
+        STRICT("Суворий піст: без риби, олії та вина за строгим уставом","Strict fast: no fish, oil or wine under the strict rule"),
+        HOLY_SATURDAY("Страсна субота: суворий піст, за уставом можливе вино без олії","Holy Saturday: strict fast; wine without oil in the traditional rule"),
+        SPECIAL("Особливий уставний збіг — ступінь уточнюється","Special liturgical coincidence — consult the applicable rubric");
+        final String uk,en;
+        FastDegree(String uk,String en){this.uk=uk;this.en=en;}
+        String label(boolean english){return english?en:uk;}
+    }
+    static FastDegree fastingDegree(int j,CalendarStyle s){
+        int[] d=s.date(j),c=CalendarMath.fromJulianDayGregorian(j);
+        int k=d[1]*100+d[2],w=Math.floorMod(j,7),delta=j-s.pascha(c[0]);
+        boolean weekend=w>=5,weekly=w==2||w==4;
+        boolean lent=delta>=-48&&delta<0;
+        boolean dorm=k>=801&&k<=814,nat=k>=1115&&k<=1224;
+        boolean apostles=delta>=57&&j<=s.jdn(d[0],6,28);
+        boolean single=k==105||k==829||k==914;
+        boolean free=(delta>=0&&delta<=6)||(delta>=49&&delta<=55)||(delta>=-70&&delta<=-64)||k>=1225||k<=104;
+        if((lent||apostles||dorm||nat||single)&&free)return FastDegree.SPECIAL;
+        if((lent&&(dorm||nat||apostles||single))||(delta>=-55&&delta<=-49&&(dorm||nat||single)))return FastDegree.SPECIAL;
+        if(free||k==106)return FastDegree.FREE;
+        if(delta>=-55&&delta<=-49)return FastDegree.CHEESE;
+        if(single||k==1224)return FastDegree.OIL;
+        if(lent){
+            if(k==325){
+                if(delta>=-6||s==CalendarStyle.GREGORIAN)return FastDegree.SPECIAL;
+                return FastDegree.FISH;
+            }
+            if(delta==-7)return FastDegree.FISH;
+            if(delta==-8)return FastDegree.ROE;
+            if(delta==-1)return FastDegree.HOLY_SATURDAY;
+            if(delta==-3)return FastDegree.OIL;
+            if(delta>=-6)return FastDegree.STRICT;
+            if(weekend)return FastDegree.OIL;
+            if(delta>=-41&&(k==224||k==309||k==324||k==326||k==423||k==425))return FastDegree.OIL;
+            if(delta==-18||delta==-17)return FastDegree.OIL;
+            if(delta==-16)return FastDegree.SPECIAL;
+            return FastDegree.STRICT;
+        }
+        if(dorm)return k==806?FastDegree.FISH:weekend?FastDegree.OIL:FastDegree.STRICT;
+        if(apostles||nat){
+            if(weekend)return nat&&k>=1220?FastDegree.OIL:FastDegree.FISH;
+            return w==1||w==3?FastDegree.OIL:FastDegree.STRICT;
+        }
+        if(weekly){
+            if((delta>=7&&delta<49)||k==202||k==325||k==624||k==629||k==806||k==815||k==908||k==1001||k==1121||k==508||k==926)return FastDegree.FISH;
+            return FastDegree.STRICT;
+        }
+        return FastDegree.FREE;
+    }
+    static String fastingGuidance(FastDegree degree,boolean en){
+        String common=en?"This is a traditional dietary guide, not an individual prescription. Local feast and parish rules, seafood and oil practices may differ.":"Це орієнтир традиційного посту, а не особистий припис. Місцеві святкові та храмові правила, вживання морепродуктів і різних олій можуть відрізнятися.";
+        String pastoral=en?"Fasting is joined to prayer, repentance, Scripture, charity and reconciliation (Mt 6:1–18; Is 58:6–7). Avoid judging others. Children, pregnant or nursing women, older people, illness, necessary medicines, demanding work and limited food access call for pastoral and, where appropriate, medical guidance. Do not stop necessary medicines or fluids.":"Піст поєднується з молитвою, покаянням, читанням Писання, милостинею та примиренням (Мф. 6:1–18; Іс. 58:6–7). Не осуджуйте інших. Для дітей, вагітних і матерів, які годують, літніх людей, хворих, за необхідності ліків, важкої праці чи обмеженого доступу до їжі потрібна пастирська, а за потреби й медична порада. Не відмовляйтеся від необхідних ліків чи пиття.";
+        String food=degree==FastDegree.FREE||degree==FastDegree.CHEESE||degree==FastDegree.SPECIAL?"":en?"Fasting food excludes meat, eggs and dairy. Wine permission is not an obligation. ":"Пісна їжа виключає м’ясо, яйця та молочні продукти. Дозвіл вина не є обов’язком його вживати. ";
+        return food+common+"\n\n"+pastoral;
+    }
 }
