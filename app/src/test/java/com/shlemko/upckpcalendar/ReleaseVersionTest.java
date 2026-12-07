@@ -8,6 +8,8 @@ public class ReleaseVersionTest{
         assertTrue(ReleaseVersion.parse("4.0.9").compareTo(ReleaseVersion.parse("4.1.0-beta.1"))<0);
         assertEquals(0,ReleaseVersion.parse("v4.1.0-beta.8-signed").compareTo(ReleaseVersion.parse("4.1.0-beta.8")));
         assertTrue(ReleaseVersion.parse("v4.1.0-beta.9-signed").compareTo(ReleaseVersion.parse("4.1.0-beta.8"))>0);
+        assertTrue(ReleaseVersion.parse("4.2.1").compareTo(ReleaseVersion.parse("4.2.1-beta.1"))>0);
+        assertTrue(ReleaseVersion.parse("v4.2.1").compareTo(ReleaseVersion.parse("v4.2.0"))>0);
         assertNull(ReleaseVersion.parse("latest"));assertNull(ReleaseVersion.parse("v4.1"));
     }
 }
