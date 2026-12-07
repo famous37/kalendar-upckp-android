@@ -503,4 +503,45 @@ public class HymnCycleTest {
             }
         }
     }
+
+    @Test public void vespersStichera(){
+        for(boolean en:new boolean[]{false,true}){
+            java.util.Set<String> seen=new java.util.HashSet<>();
+            for(int t=1;t<=8;t++){
+                for(int i=1;i<=7;i++){
+                    String h=HymnCycle.vespersSticheron(t,i,en);
+                    assertNotNull(h);assertFalse(h.trim().isEmpty());assertTrue(seen.add(h));
+                }
+                assertNull(HymnCycle.vespersSticheron(t,0,en));
+                assertNull(HymnCycle.vespersSticheron(t,8,en));
+            }
+            assertEquals(56,seen.size());
+            assertNull(HymnCycle.vespersSticheron(0,1,en));
+            assertNull(HymnCycle.vespersSticheron(9,1,en));
+            for(CalendarStyle style:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+                java.util.Set<Integer> tones=new java.util.HashSet<>();
+                for(int y=2000;y<=2030;y++){
+                    for(int j=style.pascha(y);j<style.pascha(y+1);j+=7){
+                        java.util.List<String> out=new java.util.ArrayList<>();
+                        HymnCycle.appendVespersStichera(out,j,style,en);
+                        boolean ordinary=HymnCycle.ordinaryMatinsProkeimenon(j,style);
+                        assertEquals(ordinary?4:0,out.size());
+                        if(ordinary){
+                            int t=SundayCycle.tone(j,style);tones.add(t);
+                            for(int i=1;i<=7;i++){
+                                String hymn=HymnCycle.vespersSticheron(t,i,en);
+                                assertTrue(out.get(i<=3?1:3).contains(hymn));
+                                assertFalse(out.get(i<=3?3:1).contains(hymn));
+                            }
+                            assertTrue(HymnCycle.notes(j,style,en).containsAll(out));
+                        }
+                        java.util.List<String> weekday=new java.util.ArrayList<>();
+                        HymnCycle.appendVespersStichera(weekday,j+1,style,en);
+                        assertTrue(weekday.isEmpty());
+                    }
+                }
+                assertEquals(8,tones.size());
+            }
+        }
+    }
 }
