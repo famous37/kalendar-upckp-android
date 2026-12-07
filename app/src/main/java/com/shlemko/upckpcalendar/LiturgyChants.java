@@ -55,6 +55,11 @@ final class LiturgyChants {
     private static final Entry PENTECOST=e(8,"Ps 18:5","Ps 18:2",1,"Ps 32:6,13","Ps 142:10");
     private static final Entry HOLY_SPIRIT=e(6,"Ps 27:9","Ps 27:1",2,"Ps 50:3,13","Ps 142:10");
     private static final Entry THOMAS=e(3,"Ps 146:5","Ps 146:1",8,"Ps 94:1,3","Ps 147:1");
+    private static final Entry MYRRHBEARERS=e(6,"Ps 27:9","Ps 27:1",8,"Ps 84:2,11","Ps 148:1");
+    private static final Entry PARALYTIC=e(1,"Ps 32:22","Ps 32:1",5,"Ps 88:2-3","Ps 148:1");
+    private static final Entry SAMARITAN=e(3,"Ps 46:7","Ps 46:2",4,"Ps 44:5,8","Ps 148:1");
+    private static final Entry BLIND=e(8,"Ps 75:12","Ps 75:2",8,"Ps 118:132,133","Ps 148:1");
+    private static final Entry LENT_CROSS=e(6,"Ps 27:9","Ps 27:1",8,"Ps 73:2,12","Ps 4:7");
     static Entry sunday(int tone){return tone>=1&&tone<=8?SUNDAY[tone-1]:null;}
     static Entry weekday(int w){return w>=0&&w<6?WEEKDAY[w]:null;}
     static Entry proper(int j,CalendarStyle s){
@@ -65,6 +70,11 @@ final class LiturgyChants {
         if(k==325||AnnunciationHolyWeek.of(j,s)!=null||AnnunciationPaschal.of(j,s)!=null||AnnunciationCycle.bright(j,s))return null;
         if(elapsed>=0&&elapsed<=6)return BRIGHT[elapsed];
         if(elapsed==7)return THOMAS;
+        if(elapsed==14)return MYRRHBEARERS;
+        if(elapsed==21)return PARALYTIC;
+        if(elapsed==28)return SAMARITAN;
+        if(elapsed==35)return BLIND;
+        if(d==-28)return LENT_CROSS;
         if(elapsed==38)return PASCHA;
         if(elapsed==49)return PENTECOST;
         if(elapsed==50)return HOLY_SPIRIT;
@@ -77,6 +87,9 @@ final class LiturgyChants {
         if(s==CalendarStyle.GREGORIAN||proper(j,s)!=null||LectionaryCycle.noLiturgyRoyalHours(j,s))return null;
         int d=LectionaryCycle.deltaToUpcoming(j,s),elapsed=LectionaryCycle.elapsed(j,s),w=Math.floorMod(j,7);
         if(elapsed<57||d>=-70||LectionaryCycle.replacesOrdinaryLiturgy(j,s))return null;
+        if(LectionaryCycle.fixedKey(j,s)==105||LectionaryCycle.fixedKey(j,s)==1224)return null;
+        if(LectionaryCycle.apostleIndex(j,s)<0||!LectionaryCycle.validOrdinary(LectionaryCycle.apostleIndex(j,s))||
+            !LectionaryCycle.validOrdinary(LectionaryCycle.gospelIndex(j,s)))return null;
         if(!LectionaryCycle.festalWeekends(j,s).isEmpty()||!FixedLectionary.readings(j,s).isEmpty()||
             !FixedLectionary.supplementary(j,s).isEmpty())return null;
         return w==6?sunday(SundayCycle.tone(j,s)):weekday(w);
@@ -100,6 +113,7 @@ final class LiturgyChants {
                 out.add((en?"Theotokos · additional prokeimenon · tone 3: ":"Богородиці · додатковий прокимен · глас 3: ")+ref("Lk 1:46-47",en));
                 out.add((en?"Theotokos · additional Alleluia verse: ":"Богородиці · додатковий стих алилуарія: ")+ref("Ps 44:11",en));
             }
+            if(chants==LENT_CROSS)out.add((en?"Sunday communion hymn: ":"Воскресний причасний: ")+ref("Ps 148:1",en));
             if(!chants.communion.isEmpty())out.add((en?"Communion hymn: ":"Причасний: ")+ref(chants.communion,en));
             else if(festal)out.add(en?"Communion hymn: Receive the Body of Christ; taste the fountain of immortality.":"Причасний: Тіло Христове прийміть, джерела безсмертя скуштуйте.");
         }else if(LectionaryCycle.seasonalLiturgy(j,s)==LectionaryCycle.SeasonalLiturgy.PRESANCTIFIED&&
