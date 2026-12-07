@@ -33,31 +33,19 @@ final class LiturgicalDetails {
         LinearLayout body=a.ui.column();a.ui.pad(body,18,8,18,16);
         int tone=SundayCycle.tone(date.jdn,date.calendarStyle),matins=SundayCycle.matins(date.jdn,date.calendarStyle),sunday=SundayCycle.sundayAfterPentecost(date.jdn,date.calendarStyle);
         int fixedKey=LectionaryCycle.fixedKey(date.jdn,date.calendarStyle);
-        boolean lordFeastSunday=date.calendarStyle!=CalendarStyle.GREGORIAN&&Math.floorMod(date.jdn,7)==6&&(fixedKey==1225||fixedKey==106);
-        if(lordFeastSunday){
-            a.ui.heading(body,en?"Festal Matins":"Святкова утреня");
-            add(a,body,en?"Nativity or Theophany on Sunday: the festal service replaces the resurrection service (Slavonic Typikon, Dec 24).":"Різдво Христове або Богоявлення в неділю: святкова служба замінює воскресну (слов’янський Типікон, 24 грудня).");
-        }
+        boolean lordFeast=date.calendarStyle!=CalendarStyle.GREGORIAN&&LectionaryCycle.fixedLordFeast(date.jdn,date.calendarStyle);
+        boolean lordFeastSunday=lordFeast&&Math.floorMod(date.jdn,7)==6;
         if(!lordFeastSunday&&(tone>0||matins>0)){
             a.ui.heading(body,en?"Sunday cycle":"Недільний цикл");
             if(sunday>0)add(a,body,(en?"Sunday after Pentecost: ":"Неділя після П’ятидесятниці: ")+sunday);
             if(tone>0)add(a,body,(en?"Cycle tone: ":"Глас циклу: ")+tone);
             if(matins>0)add(a,body,(en?"Base resurrection Matins Gospel: ":"Чергове воскресне Євангеліє утрені: ")+matins+" · "+SundayCycle.reference(matins,en));
-            add(a,body,en?"The feast or saint may replace the ordinary reading. Consult the daily rubric.":"Свято або пам’ять святого можуть замінити чергове читання. Звіряйте з уставом дня.");
         }
-        if(SundayCycle.majorCollision(date.jdn,date.calendarStyle))
-            add(a,body,en?"Festal service: ordinary readings alone are insufficient.":"Святкова служба: лише рядових читань недостатньо.");
         TypikonRules.MarkChapter mark=TypikonRules.markChapter(date.jdn,date.calendarStyle);
-        if(mark!=null){
-            a.ui.heading(body,en?"Special service coincidence":"Особливий уставний збіг");
-            add(a,body,mark.label(en));
-            add(a,body,en?"Consult the corresponding Mark chapter for the combination or transfer of services and readings.":"Поєднання або перенесення служб та читань визначається відповідною Марковою главою.");
-        }
         TypikonRules.AnnunciationLiturgy ann=TypikonRules.annunciationLiturgy(date.jdn,date.calendarStyle);
         if(ann!=null){
             a.ui.heading(body,en?"Annunciation · Divine Liturgy":"Благовіщення · Божественна літургія");
             add(a,body,ann.label(en));
-            add(a,body,en?"Printed Slavonic Typikon, chapter 48, March 25–26. This determines the type of liturgy, not the entire order or readings.":"Друкований слов’янський Типікон, глава 48, 25–26 березня. Визначено вид літургії, а не весь порядок служби чи зачала.");
         }
         AnnunciationHolyWeek holyAnn=AnnunciationHolyWeek.of(date.jdn,date.calendarStyle);
         if(holyAnn!=null){
@@ -65,7 +53,6 @@ final class LiturgicalDetails {
             for(String rubric:holyAnn.rubrics(en))add(a,body,rubric);
             a.ui.heading(body,en?"Matins and Liturgy readings":"Читання утрені та літургії");
             for(String reading:holyAnn.readings(en))add(a,body,reading);
-            add(a,body,en?"The Hours and Old Testament readings are not yet fully indexed.":"Читання часів та паремії ще не повністю опрацьовано.");
         }
         AnnunciationPaschal paschalAnn=AnnunciationPaschal.of(date.jdn,date.calendarStyle);
         if(paschalAnn!=null){
@@ -73,7 +60,6 @@ final class LiturgicalDetails {
             for(String rubric:paschalAnn.rubrics(en))add(a,body,rubric);
             a.ui.heading(body,en?"Selected Matins and Liturgy readings":"Основні читання утрені та літургії");
             for(String reading:paschalAnn.readings(en))add(a,body,reading);
-            add(a,body,en?"Composite Gospel subdivisions and the full Hours and Old Testament readings require further verification.":"Межі складених Євангелій, повні читання часів та паремій ще потребують звірки.");
         }
         java.util.List<String> cycleNotes=AnnunciationCycle.notes(date.jdn,date.calendarStyle,en);
         if(!cycleNotes.isEmpty()){
@@ -97,24 +83,6 @@ final class LiturgicalDetails {
             a.ui.heading(body,en?"Saints · special service rules":"Пам’яті святих · особливі уставні приписи");
             for(String note:saintNotes)add(a,body,note);
         }
-        java.util.List<String> rankNotes=ServiceRank.notes(date.jdn,date.calendarStyle,en);
-        if(!rankNotes.isEmpty()){
-            a.ui.heading(body,en?"Liturgical rank":"Богослужбовий ранг");
-            for(String note:rankNotes)add(a,body,note);
-        }
-        a.ui.heading(body,en?"Fasting and marriage":"Піст і вінчання");
-        add(a,body,en?fastEnglish(date.fasting()):date.fasting());
-        TypikonRules.FastDegree degree=TypikonRules.fastingDegree(date.jdn,date.calendarStyle);
-        String specialFood=brightAnn?(en?"Bright Week: no fasting.":"Світла седмиця: посту немає."):
-            paschalAnn!=null?paschalAnn.food(en):holyAnn!=null?holyAnn.food(en):null;
-        a.ui.heading(body,en?"Fasting degree":"Ступінь посту");
-        add(a,body,specialFood!=null?specialFood:degree.label(en));
-        if(specialFood==null&&mark!=null)add(a,body,en?"The special Mark chapter may modify this general degree.":"Особлива Маркова глава може змінювати загальний ступінь посту.");
-        a.ui.heading(body,en?"Fasting guidance":"Настанови щодо посту");
-        add(a,body,TypikonRules.fastingGuidance(specialFood==null?degree:TypikonRules.FastDegree.SPECIAL,en));
-        java.util.List<String> reasons=TypikonRules.wedding(date.jdn,date.calendarStyle,en);
-        add(a,body,reasons.isEmpty()?(en?"No restriction found in the general rules; confirm parish feasts locally.":"За загальними правилами видання обмеження не виявлено; храмові свята уточнюються в парафії."):(en?"Marriage is not celebrated: ":"Вінчання не відправляється: ")+String.join("; ",reasons));
-        add(a,body,en?"General fasting and marriage provisions. Not a complete Typikon.":"Загальні приписи щодо посту й вінчання. Не повний Типікон.");
         if(holyAnn==null&&paschalAnn==null&&!brightAnn){
             try{
                 if(cycle==null)cycle=read(a,"lectionary_cycle.json");
@@ -123,7 +91,8 @@ final class LiturgicalDetails {
                 int ai=LectionaryCycle.apostleIndex(j,style),gi=LectionaryCycle.gospelIndex(j,style);
                 boolean winter=LectionaryCycle.winterAdjustment(j,style)&&tri==0&&elapsed>=50;
                 boolean collision=mark!=null||!saintNotes.isEmpty()||!meetingNotes.isEmpty()||!cycleNotes.isEmpty()||SundayCycle.majorCollision(j,style);
-                a.ui.heading(body,en?"Base lectionary":"Базовий лекціонарій");
+                boolean omitOrdinary=LectionaryCycle.replacesOrdinaryLiturgy(j,style);
+                boolean incomplete=false;
                 if(style==CalendarStyle.GREGORIAN){
                     add(a,body,en?"The Gregorian Paschalion is not verified against the Slavonic rubrics.":"Григоріанська пасхалія не звірена зі слов’янським уставом.");
                 }else{
@@ -136,17 +105,18 @@ final class LiturgicalDetails {
                         pair.put(LectionaryCycle.validOrdinary(ai)?w.getJSONArray(ai/7).getJSONArray(ai%7).getString(0):"");
                         pair.put(LectionaryCycle.validOrdinary(gi)?w.getJSONArray(gi/7).getJSONArray(gi%7).getString(1):"");
                     }
-                    if(pair!=null){
+                    if(!omitOrdinary&&pair!=null){
+                        if(!pair.getString(0).isEmpty()||!pair.getString(1).isEmpty())a.ui.heading(body,en?"Daily readings":"Рядові читання");
                         if(!pair.getString(0).isEmpty())add(a,body,(en?"Apostle: ":"Апостол: ")+LectionaryCycle.localize(pair.getString(0),en));
-                        else add(a,body,en?"Apostle: substitution not yet resolved.":"Апостол: заміна ще не визначена.");
+                        else incomplete=true;
                         if(!pair.getString(1).isEmpty())add(a,body,(en?"Gospel: ":"Євангеліє: ")+LectionaryCycle.localize(pair.getString(1),en));
-                        else add(a,body,en?"Gospel: substitution not yet resolved.":"Євангеліє: заміна ще не визначена.");
-                    }else{
+                        else incomplete=true;
+                    }else if(!omitOrdinary){
                         JSONArray office=tri==0?null:cycle.getJSONObject("lentenOffice").optJSONArray(String.valueOf(tri));
                         if(office!=null){
                             a.ui.heading(body,en?"Hours and Vespers (source in Ukrainian)":"Часи та вечірня");
                             lines(a,body,office);
-                        }else if(tri==0||cycle.getJSONObject("additionalOffices").optJSONArray(String.valueOf(tri))==null)add(a,body,en?"No verified base entry for this cycle day.":"Для цього дня циклу немає звіреного базового запису.");
+                        }else if(tri==0||cycle.getJSONObject("additionalOffices").optJSONArray(String.valueOf(tri))==null)incomplete=true;
                     }
                     int officeKey=tri!=0?tri:elapsed;
                     JSONArray additional=cycle.getJSONObject("additionalOffices").optJSONArray(String.valueOf(officeKey));
@@ -166,21 +136,20 @@ final class LiturgicalDetails {
                         if(officeKey==48||officeKey==-57||officeKey==-36||officeKey==-29||officeKey==-22)collision=true;
                     }
                     for(String[] weekend:LectionaryCycle.festalWeekends(j,style)){
+                        if(lordFeast||LectionaryCycle.noLiturgyRoyalHours(j,style))continue;
                         a.ui.heading(body,weekend[en?1:0]);
                         add(a,body,LectionaryCycle.localize(weekend[2],en));
                         add(a,body,LectionaryCycle.localize(weekend[3],en));
                         collision=true;
                     }
-                    if(tri==0&&(LectionaryCycle.winterWeekdayRepeat(j,style,false)||LectionaryCycle.winterWeekdayRepeat(j,style,true)))
-                        add(a,body,en?"Weekday readings realigned by the Theophany repetition rule.":"Рядові читання вирівняно за правилом Богоявленської відступки.");
-                    if(winter)add(a,body,en?"Winter weekend and festal substitutions require the daily rubric.":"Зимові суботні, недільні та святкові заміни потребують звірки за уставом дня.");
                     java.util.List<FixedLectionary.Entry> fixedReadings=FixedLectionary.readings(j,style);
                     fixedReadings.addAll(FixedLectionary.supplementary(j,style));
                     for(FixedLectionary.Entry feast:fixedReadings){
                         a.ui.heading(body,feast.title(en));
                         if(feast.key!=0&&FixedLectionary.conditional(feast,j,style))
-                            add(a,body,en?"If the service is appointed on this date.":"Якщо службу призначено на цей день.");
+                            add(a,body,en?"According to the local service appointment.":"За призначенням служби в парафії.");
                         if(!feast.matins.isEmpty())add(a,body,(en?"Matins: ":"Утреня: ")+LectionaryCycle.localize(feast.matins,en));
+                        if(lordFeast)add(a,body,LectionaryCycle.basilLiturgyOnFixedLordFeast(j,style)?(en?"Liturgy of St Basil the Great":"Літургія святителя Василія Великого"):(en?"Liturgy of St John Chrysostom":"Літургія святителя Іоана Золотоустого"));
                         add(a,body,(en?"Apostle: ":"Апостол: ")+LectionaryCycle.localize(feast.apostle,en));
                         add(a,body,(en?"Gospel: ":"Євангеліє: ")+LectionaryCycle.localize(feast.gospel,en));
                         collision=true;
@@ -225,14 +194,37 @@ final class LiturgicalDetails {
                         }
                         if(!nativity&&(j==eve||j==eve+1)){
                             a.ui.heading(body,en?"Great Blessing of Water":"Велике освячення води");
-                            for(String reading:new String[]{"Isa 35:1-10","Isa 55:1-13","Isa 12:3-6","1Cor 10:1-4","Mk 1:9-11"})add(a,body,LectionaryCycle.localize(reading,en));
+                            for(String reading:new String[]{"Isa 35:1-10","Isa 55:1-13","Isa 12:3-6"})add(a,body,LectionaryCycle.localize(reading,en));
+                            add(a,body,(en?"Apostle: ":"Апостол: ")+LectionaryCycle.localize("1Cor 10:1-4",en));
+                            add(a,body,(en?"Gospel: ":"Євангеліє: ")+LectionaryCycle.localize("Mk 1:9-11",en));
                         }
                     }
-                    if(collision)add(a,body,en?"These are source readings, not a resolved combined service; apply the special rubric.":"Це читання окремих циклів, а не остаточний порядок їх поєднання; застосовується особливий устав.");
+                    if(incomplete||(!lordFeast&&(mark!=null||winter||collision)&&!omitOrdinary))add(a,body,en?"For the complete order of readings, follow your parish’s liturgical calendar.":"Повний порядок читань — за богослужбовим календарем парафії.");
                 }
-            }catch(Exception e){add(a,body,en?"Lectionary unavailable.":"Лекціонарій недоступний.");}
+            }catch(Exception e){android.util.Log.e("LiturgicalDetails","Unable to load lectionary",e);add(a,body,en?"Readings unavailable.":"Читання недоступні.");}
         }
+        java.util.List<String> rankNotes=ServiceRank.notes(date.jdn,date.calendarStyle,en);
+        if(!rankNotes.isEmpty()){
+            a.ui.heading(body,en?"Liturgical rank":"Богослужбовий ранг");
+            for(String note:rankNotes)add(a,body,note);
+        }
+        TypikonRules.FastDegree degree=TypikonRules.fastingDegree(date.jdn,date.calendarStyle);
+        String specialFood=brightAnn?(en?"Bright Week: no fasting.":"Світла седмиця: посту немає."):
+            paschalAnn!=null?paschalAnn.food(en):holyAnn!=null?holyAnn.food(en):null;
+        a.ui.heading(body,en?"Fasting":"Піст");
+        if(!date.fasting().equals(LiturgicalCalendar.NO_FAST_MARK))add(a,body,en?fastEnglish(date.fasting()):date.fasting());
+        add(a,body,specialFood!=null?specialFood:degree.label(en));
+
+        java.util.List<String> reasons=TypikonRules.wedding(date.jdn,date.calendarStyle,en);
+        a.ui.heading(body,en?"Marriage":"Вінчання");
+        add(a,body,reasons.isEmpty()?(en?"Permitted by general rules; arrange with your parish.":"За загальним правилом дозволено; узгодьте з парафією."):(en?"Marriage is not celebrated: ":"Вінчання не відправляється: ")+String.join("; ",reasons));
+        TextView guidance=a.ui.text(en?"Fasting guidance ›":"Настанови щодо посту ›",15,a.ui.ink);
+        a.ui.above(body,guidance,12);
+        guidance.setOnClickListener(v->new AlertDialog.Builder(a)
+            .setTitle(en?"Fasting guidance":"Настанови щодо посту")
+            .setMessage(TypikonRules.fastingGuidance(specialFood==null?degree:TypikonRules.FastDegree.SPECIAL,en))
+            .setPositiveButton(en?"Close":"Закрити",null).show());
         ScrollView scroll=a.ui.scroll(body);
-        new AlertDialog.Builder(a).setTitle(en?"Readings and rubrics":"Читання та устав").setView(scroll).setPositiveButton(android.R.string.ok,null).show();
+        new AlertDialog.Builder(a).setTitle(en?"Readings and rubrics":"Читання та устав").setView(scroll).setPositiveButton(en?"Close":"Закрити",null).show();
     }
 }
