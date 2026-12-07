@@ -145,6 +145,8 @@ final class LiturgicalDetails {
                     java.util.List<FixedLectionary.Entry> fixedReadings=FixedLectionary.readings(j,style);
                     fixedReadings.addAll(FixedLectionary.supplementary(j,style));
                     for(FixedLectionary.Entry feast:fixedReadings){
+                        if(LectionaryCycle.noLiturgyRoyalHours(j,style))continue;
+                        if(lordFeast&&feast.key!=fixedKey)continue;
                         a.ui.heading(body,feast.title(en));
                         if(feast.key!=0&&FixedLectionary.conditional(feast,j,style))
                             add(a,body,en?"According to the local service appointment.":"За призначенням служби в парафії.");
@@ -199,7 +201,7 @@ final class LiturgicalDetails {
                             add(a,body,(en?"Gospel: ":"Євангеліє: ")+LectionaryCycle.localize("Mk 1:9-11",en));
                         }
                     }
-                    if(incomplete||(!lordFeast&&(mark!=null||winter||collision)&&!omitOrdinary))add(a,body,en?"For the complete order of readings, follow your parish’s liturgical calendar.":"Повний порядок читань — за богослужбовим календарем парафії.");
+                    if(incomplete||(!lordFeast&&(mark!=null||winter)&&!omitOrdinary))add(a,body,en?"For the complete order of readings, follow your parish’s liturgical calendar.":"Повний порядок читань — за богослужбовим календарем парафії.");
                 }
             }catch(Exception e){android.util.Log.e("LiturgicalDetails","Unable to load lectionary",e);add(a,body,en?"Readings unavailable.":"Читання недоступні.");}
         }
@@ -214,6 +216,7 @@ final class LiturgicalDetails {
         a.ui.heading(body,en?"Fasting":"Піст");
         if(!date.fasting().equals(LiturgicalCalendar.NO_FAST_MARK))add(a,body,en?fastEnglish(date.fasting()):date.fasting());
         add(a,body,specialFood!=null?specialFood:degree.label(en));
+        if(specialFood==null&&mark!=null&&degree!=TypikonRules.FastDegree.SPECIAL)add(a,body,en?"Festal dispensations follow the local Typikon.":"Святкові послаблення — за місцевим уставом.");
 
         java.util.List<String> reasons=TypikonRules.wedding(date.jdn,date.calendarStyle,en);
         a.ui.heading(body,en?"Marriage":"Вінчання");
