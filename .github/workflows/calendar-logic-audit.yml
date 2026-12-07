@@ -1,0 +1,23 @@
+name: Calendar logic audit
+on:
+  push:
+    branches: ['beta/4.2.0-calendar-traditions']
+    paths: ['.github/workflows/calendar-logic-audit.yml', 'audit/run-calendar-logic-audit.sh']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: calendar-logic-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  jvm-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Compile and run calendar-only regressions
+        run: bash audit/run-calendar-logic-audit.sh
