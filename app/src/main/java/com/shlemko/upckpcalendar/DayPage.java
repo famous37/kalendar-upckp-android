@@ -91,7 +91,7 @@ final class DayPage {
         civil.setFocusable(true);
         civil.setContentDescription(a.getString(R.string.choose_civil,ChurchDate.full(date.civil)));
         civil.setOnClickListener(v -> a.picker(date.jdn)); row.addView(civil,ui.flex());
-        boolean saved=a.favorites().contains(date.favoriteKey());
+        boolean saved=a.isFavorite(date);
         ImageButton bookmark=ui.icon(R.drawable.ic_bookmark,smallInk,"",() -> {});
         mark(bookmark,saved); bookmark.setOnClickListener(v -> mark(bookmark,a.toggleFavorite()));
         row.addView(bookmark,ui.box(48,48)); content.addView(row);

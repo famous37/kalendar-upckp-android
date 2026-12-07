@@ -59,6 +59,27 @@ public class CalendarUiTest {
         assertEquals(CalendarIndex.fold("пам’ять"),CalendarIndex.fold("пам'ять"));
     }
 
+    @Test public void recurringFavoritesFollowCalendarRules() {
+        java.util.Locale uk=java.util.Locale.forLanguageTag("uk-UA");
+        ChurchDate pascha=new ChurchDate(CalendarStyle.JULIAN.pascha(2026),CalendarStyle.JULIAN,uk);
+        ChurchDate next=new ChurchDate(CalendarStyle.JULIAN.pascha(2027),CalendarStyle.JULIAN,uk);
+        assertEquals("pascha:0",pascha.favoriteKey());
+        assertEquals(next.jdn,ChurchDate.favoriteInYear(pascha.favoriteKey(),next));
+        assertTrue(next.matchesFavorite(pascha.favoriteKey()));
+        ChurchDate pentecost=new ChurchDate(pascha.jdn+49,CalendarStyle.JULIAN,uk);
+        assertEquals(next.jdn+49,ChurchDate.favoriteInYear(pentecost.favoriteKey(),next));
+        ChurchDate common=new ChurchDate(CalendarStyle.JULIAN.jdn(2027,2,28),CalendarStyle.JULIAN,uk);
+        ChurchDate leap=new ChurchDate(CalendarStyle.JULIAN.jdn(2028,2,29),CalendarStyle.JULIAN,uk);
+        assertEquals(common.jdn,ChurchDate.favoriteInYear("02-29",common));
+        assertEquals(leap.jdn,ChurchDate.favoriteInYear("02-29",leap));
+        assertTrue(common.matchesFavorite("02-29"));
+        assertEquals(0,ChurchDate.favoriteInYear("02-30",common));
+        ChurchDate revised=new ChurchDate(CalendarStyle.REVISED_JULIAN.pascha(2027),CalendarStyle.REVISED_JULIAN,java.util.Locale.ENGLISH);
+        assertEquals(revised.jdn,ChurchDate.favoriteInYear(pascha.favoriteKey(),revised));
+        ChurchDate gregorian=new ChurchDate(CalendarStyle.GREGORIAN.pascha(2027),CalendarStyle.GREGORIAN,java.util.Locale.ENGLISH);
+        assertEquals(gregorian.jdn,ChurchDate.favoriteInYear(pascha.favoriteKey(),gregorian));
+    }
+
     @Test public void dayNavigationAndEvesRegression() throws Exception {
         rule.getScenario().onActivity(a -> {
             ChurchDate.style=CalendarStyle.JULIAN;

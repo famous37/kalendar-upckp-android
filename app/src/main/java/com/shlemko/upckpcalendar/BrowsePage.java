@@ -69,10 +69,13 @@ final class BrowsePage {
             filter(a.query);
         } else {
             ArrayList<CalendarIndex.Result> hits = new ArrayList<>();
-            for (String key : new TreeSet<>(a.favorites())) {
-                int jdn = ChurchDate.favoriteInYear(key, a.date.old[0]);
-                if (jdn == 0) continue;
-                ChurchDate date = new ChurchDate(jdn);
+            TreeSet<Integer> dates = new TreeSet<>();
+            for (String key : a.favorites()) {
+                int jdn = ChurchDate.favoriteInYear(key, a.date);
+                if (jdn != 0) dates.add(jdn);
+            }
+            for (int jdn : dates) {
+                ChurchDate date = new ChurchDate(jdn, a.date.calendarStyle, a.date.locale);
                 String movable = date.movable();
                 hits.add(new CalendarIndex.Result(date, movable.isEmpty() ? date.record(a.data).headline() : movable));
             }

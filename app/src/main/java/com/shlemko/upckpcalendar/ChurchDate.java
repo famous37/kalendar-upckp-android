@@ -32,23 +32,49 @@ final class ChurchDate {
     static String format(int[] date) { return date[2] + " " + (language.getLanguage().equals("en") ? new java.text.DateFormatSymbols(Locale.ENGLISH).getMonths()[date[1]-1] : CalendarData.MONTHS[date[1] - 1]); }
     static String full(int[] date) { return format(date) + " " + date[0]; }
     String weekday() { return locale.getLanguage().equals("en") ? new String[]{"Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"}[Math.floorMod(jdn,7)] : WEEK[Math.floorMod(jdn, 7)]; }
-    String favoriteKey() { return String.format(Locale.ROOT, "%02d-%02d", old[1], old[2]); }
+    String favoriteKey() {
+        String moving=movable();
+        if (!moving.isEmpty()) {
+            if (moving.startsWith("Стояння преподобної Марії Єгипетської")) return "pascha:canon";
+            return "pascha:"+(jdn-calendarStyle.pascha(civil[0]));
+        }
+        return String.format(Locale.ROOT, "%02d-%02d", old[1], old[2]);
+    }
+    boolean matchesFavorite(String key) {
+        return favoriteKey().equals(key) || favoriteInYear(key, this)==jdn;
+    }
     Calendar asCalendar() { return CalendarMath.civilCalendar(civil[0],civil[1],civil[2]); }
     String movable() { String name=LiturgicalCalendar.movableFeast(civil[0], civil[1], civil[2],calendarStyle); return name.equals("Початок Великого посту") ? "" : name; }
     String fasting() { return LiturgicalCalendar.fastSummary(civil[0], civil[1], civil[2],calendarStyle); }
     CalendarData.Day record(CalendarData data) { return data.localized(this); }
-    static int favoriteInYear(String key, int oldYear) {
-        String[] parts = key.split("-");
-        if (parts.length != 2) return 0;
+    static int favoriteInYear(String key, ChurchDate anchor) {
+        CalendarStyle style=anchor.calendarStyle;
+        int oldYear=anchor.old[0];
         try {
-            int m = Integer.parseInt(parts[0]), d = Integer.parseInt(parts[1]);
-            if (m < 1 || m > 12 || d < 1 || d > 31) return 0;
-            if (m == 2 && d == 29) while(oldYear<=9999&&!style.leap(oldYear)) oldYear++;
-            if(oldYear<1||oldYear>9999)return 0;
-            int jdn = style.jdn(oldYear, m, d);
-            if(!CalendarMath.supported(jdn))return 0;
-            int[] old = new ChurchDate(jdn).old;
-            return old[1] == m && old[2] == d ? jdn : 0;
-        } catch (IllegalArgumentException e) { return 0; }
+            if (key.startsWith("pascha:")) {
+                String id=key.substring(7);
+                int year=anchor.civil[0], p=style.pascha(year);
+                int j;
+                if (id.equals("canon")) {
+                    int ann=style.jdn(year,3,25)-p;
+                    j=p+(style!=CalendarStyle.GREGORIAN&&(ann==-18||ann==-17)?-19:-17);
+                } else {
+                    int offset=Integer.parseInt(id);
+                    if(offset< -77||offset>63)return 0;
+                    j=p+offset;
+                }
+                if(!CalendarMath.supported(j))return 0;
+                ChurchDate day=new ChurchDate(j,style,anchor.locale);
+                return day.favoriteKey().equals(key)?j:0;
+            }
+            String[] parts=key.split("-");
+            if(parts.length!=2)return 0;
+            int m=Integer.parseInt(parts[0]),d=Integer.parseInt(parts[1]);
+            if(m<1||m>12||d<1||d>31||oldYear<1||oldYear>9999)return 0;
+            // The same commemoration is observed on 28 February in common years.
+            if(m==2&&d==29&&!style.leap(oldYear))d=28;
+            int j=style.jdn(oldYear,m,d);
+            return CalendarMath.supported(j)?j:0;
+        } catch(IllegalArgumentException e){return 0;}
     }
 }

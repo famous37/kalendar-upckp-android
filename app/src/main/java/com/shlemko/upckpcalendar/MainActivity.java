@@ -524,10 +524,11 @@ public final class MainActivity extends Activity {
     }
     @Override public void onBackPressed() { back(); }
     Set<String> favorites() { return prefs.getStringSet("favorite_old_dates", Collections.emptySet()); }
+    boolean isFavorite(ChurchDate day) { return favorites().stream().anyMatch(day::matchesFavorite); }
     boolean toggleFavorite() {
         Set<String> keys = new HashSet<>(favorites());
-        boolean added = keys.add(date.favoriteKey());
-        if (!added) keys.remove(date.favoriteKey());
+        boolean added = !keys.removeIf(date::matchesFavorite);
+        if (added) keys.add(date.favoriteKey());
         prefs.edit().putStringSet("favorite_old_dates", keys).apply();
         Toast.makeText(this, added ? getString(R.string.added) : getString(R.string.removed), Toast.LENGTH_SHORT).show();
         return added;
