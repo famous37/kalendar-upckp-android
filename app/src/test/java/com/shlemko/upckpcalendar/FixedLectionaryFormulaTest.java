@@ -80,6 +80,35 @@ public final class FixedLectionaryFormulaTest {
         check(FixedLectionary.royalHours(true).length==4);
         check(FixedLectionary.royalHours(false).length==4);
         check(LectionaryCycle.localize("2Kgs 2:6-14",false).equals("4 Цар. 2:6–14"));
+        // Standard Menaion vigil rank, independent of the final combined service.
+        for(int k:new int[]{117,120,130,423,508,511,715,926,1113,1205,1206})
+            check(ServiceRank.fixedRank(k)==ServiceRank.Rank.VIGIL);
+        for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+            for(int y=1;y<=9999;y++){
+                int meet=s.jdn(y,2,2);
+                if(!CalendarMath.supported(meet))continue;
+                int delta=MeetingCycle.feastDelta(meet,s);
+                if(delta==-57){
+                    check(LectionaryCycle.meetingOnlyLiturgy(meet,s));
+                    check(LectionaryCycle.replacesOrdinaryLiturgy(meet,s));
+                }
+                if(delta==-48){
+                    check(ServiceRank.serviceRank(meet,s)!=ServiceRank.Rank.GREAT);
+                    check(ServiceRank.serviceRank(meet-1,s)==ServiceRank.Rank.GREAT);
+                }
+                for(FixedLectionary.Entry e:FixedLectionary.ENTRIES){
+                    if(e.key!=224&&e.key!=309&&e.key!=423&&e.key!=508)continue;
+                    for(int day:FixedLectionary.serviceDates(e,y,s)){
+                        if(!CalendarMath.supported(day))continue;
+                        int tri=LectionaryCycle.triodionDelta(day,s),paschal=LectionaryCycle.elapsed(day,s);
+                        boolean expected=(e.key==224||e.key==309)&&(tri==-42||tri==-35||tri==-28||e.key==309&&(tri==-21||tri==-14))
+                            ||e.key==423&&(paschal==7||paschal==14||paschal==21||paschal==28)
+                            ||e.key==508&&(paschal==14||paschal==21||paschal==28||paschal==35||paschal==39||paschal==42);
+                        check(LectionaryCycle.omitSaintMatins(e,day,s)==expected);
+                    }
+                }
+            }
+        }
         check(ServiceRank.fixedRank(106)==ServiceRank.Rank.GREAT);
         check(ServiceRank.fixedRank(224)==ServiceRank.Rank.POLYELEOS);
         check(ServiceRank.fixedRank(923)==ServiceRank.Rank.DOXOLOGY);
