@@ -45,7 +45,7 @@ public final class LiturgicalCalendar {
     }
     static String movableFeast(int year,int month,int day,CalendarStyle style) {
         int jdn = CalendarMath.gregorianToJdn(year, month, day);
-        int p = paschaForJdn(jdn,style);
+        int p = style.pascha(year);
         int delta = jdn - p;
         int ann=style.jdn(year,3,25)-style.pascha(year);
         boolean canonTransferred=style!=CalendarStyle.GREGORIAN&&(ann==-18||ann==-17);
@@ -100,17 +100,6 @@ public final class LiturgicalCalendar {
             case 63: return "Неділя всіх святих землі Української";
             default: return (delta >= 1 && delta <= 6) ? "Світлий тиждень" : "";
         }
-    }
-
-    private static int paschaForJdn(int jdn,CalendarStyle style) {
-        int[] civil = CalendarMath.fromJulianDayGregorian(jdn);
-        int year = civil[0];
-        int current = style.pascha(year);
-        // Computed day may be in January/February: pick nearest applicable
-        // Easter-year context for movable observances near year boundaries.
-        if (jdn < current - 77) return style.pascha(year - 1);
-        if (jdn > current + 300) return style.pascha(year + 1);
-        return current;
     }
 
     /** Fasting dispensation throughout a full week or at Christmastide. */

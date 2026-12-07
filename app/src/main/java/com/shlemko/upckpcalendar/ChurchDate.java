@@ -22,8 +22,9 @@ final class ChurchDate {
         civil = CalendarMath.fromJulianDayGregorian(jdn);
         old = calendarStyle.date(jdn);
     }
-    static int fromMillis(long value) {
-        GregorianCalendar cal = new GregorianCalendar();
+    static int fromMillis(long value) { return fromMillis(value,java.util.TimeZone.getDefault()); }
+    static int fromMillis(long value,java.util.TimeZone zone) {
+        GregorianCalendar cal = new GregorianCalendar(zone,Locale.ROOT);
         cal.setGregorianChange(new java.util.Date(Long.MIN_VALUE));
         cal.setTimeInMillis(value);
         return CalendarMath.gregorianToJdn(cal.get(Calendar.YEAR), cal.get(Calendar.MONTH) + 1, cal.get(Calendar.DAY_OF_MONTH));

@@ -65,6 +65,23 @@ public final class UniversalCalendarAudit {
             Calendar c=CalendarMath.civilCalendar(d[0],d[1],d[2]);
             check(c.get(Calendar.YEAR)==d[0]&&c.get(Calendar.MONTH)==d[1]-1&&c.get(Calendar.DAY_OF_MONTH)==d[2],"proleptic Java bridge",CalendarMath.gregorianToJdn(d[0],d[1],d[2]));
         }
+        java.util.TimeZone originalZone=java.util.TimeZone.getDefault();
+        try {
+            for(String zone:new String[]{"Pacific/Apia","Pacific/Kiritimati","America/New_York","UTC"}){
+                java.util.TimeZone.setDefault(java.util.TimeZone.getTimeZone(zone));
+                Calendar skipped=CalendarMath.civilCalendar(2011,12,30);
+                check(skipped.get(Calendar.YEAR)==2011&&skipped.get(Calendar.MONTH)==11&&skipped.get(Calendar.DAY_OF_MONTH)==30,"Civil date independent of timezone "+zone,0);
+            }
+        } finally {java.util.TimeZone.setDefault(originalZone);}
+        // Every displayed movable observance belongs to its explicitly calculated civil Paschal year.
+        for(int year=1;year<=9999;year++)for(CalendarStyle style:CalendarStyle.values()){
+            int p=style.pascha(year);
+            for(int offset:new int[]{-77,-70,-48,-8,-7,0,7,39,49,56,63}){
+                int[] day=CalendarMath.fromJulianDayGregorian(p+offset);
+                check(day[0]==year,"Movable feast civil-year scope "+style,p+offset);
+                check(!LiturgicalCalendar.movableFeast(day[0],day[1],day[2],style).isEmpty(),"Movable feast lookup "+style,p+offset);
+            }
+        }
         check(CalendarMath.fixedDatesInCivilYear(CalendarStyle.JULIAN,2027,12,25)[0]==CalendarMath.gregorianToJdn(2027,1,7),"modern Nativity",0);
         check(CalendarMath.fixedDatesInCivilYear(CalendarStyle.GREGORIAN,2027,2,29).length==0,"common year leap date",0);
         check(CalendarMath.fixedDatesInCivilYear(CalendarStyle.REVISED_JULIAN,2800,2,29).length==0,"revised century",0);

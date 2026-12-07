@@ -82,7 +82,9 @@ public final class CalendarMath {
     static boolean supported(int j){return j>=MIN_SUPPORTED&&j<=MAX_SUPPORTED;}
     static int clampSupported(int j){return Math.max(MIN_SUPPORTED,Math.min(MAX_SUPPORTED,j));}
     static java.util.GregorianCalendar civilCalendar(int year,int month,int day) {
-        java.util.GregorianCalendar c=new java.util.GregorianCalendar();
+        // A civil date is not an instant in the user's timezone. UTC also preserves
+        // dates skipped by a historical timezone transition (e.g. Apia, 2011-12-30).
+        java.util.GregorianCalendar c=new java.util.GregorianCalendar(java.util.TimeZone.getTimeZone("UTC"),java.util.Locale.ROOT);
         c.setGregorianChange(new java.util.Date(Long.MIN_VALUE));
         c.clear();c.setLenient(false);c.set(year,month-1,day,12,0,0);
         c.getTimeInMillis();return c;
