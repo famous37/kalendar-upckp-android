@@ -145,6 +145,20 @@ final class LectionaryCycle {
             return FixedReadingAppointment.CONDITIONAL;
         return FixedReadingAppointment.ORDINARY;
     }
+    /** Proper Matins Gospel and liturgical readings have independent appointments.
+     * For these explicit Mark-chapter combinations the Sunday or feast Gospel
+     * takes precedence over the saint's Matins Gospel. */
+    static boolean omitSaintMatins(FixedLectionary.Entry e,int j,CalendarStyle s){
+        int tri=triodionDelta(j,s),paschal=elapsed(j,s);
+        if(e.key==224||e.key==309){
+            if(tri==-42||tri==-35||tri==-28||e.key==309&&(tri==-21||tri==-14))return true;
+        }
+        if(e.key==423&&(paschal==7||paschal==14||paschal==21||paschal==28))return true;
+        return e.key==508&&(paschal==14||paschal==21||paschal==28||paschal==35||paschal==39||paschal==42);
+    }
+    static boolean meetingOnlyLiturgy(int j,CalendarStyle s){
+        return s!=CalendarStyle.GREGORIAN&&fixedKey(j,s)==202&&triodionDelta(j,s)==-57;
+    }
     static boolean fixedLordFeast(int j,CalendarStyle s){
         int key=fixedKey(j,s);
         return key==106||key==806||key==914||key==1225;
@@ -169,7 +183,7 @@ final class LectionaryCycle {
     }
     static boolean replacesOrdinaryLiturgy(int j,CalendarStyle s){
         if(s==CalendarStyle.GREGORIAN)return false;
-        if(fixedLordFeast(j,s)||noLiturgyRoyalHours(j,s)||autumnWeekendReplacement(j,s))return true;
+        if(fixedLordFeast(j,s)||noLiturgyRoyalHours(j,s)||autumnWeekendReplacement(j,s)||meetingOnlyLiturgy(j,s))return true;
         if(Math.floorMod(j,7)==5&&j==nativitySaturday(s.jdn(s.date(j)[0],12,25)))return true;
         // The Sundays of the Forefathers and of the Fathers before Nativity
         // always use their proper Apostle and Gospel instead of the ordinary pair.
