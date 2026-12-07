@@ -118,6 +118,10 @@ final class FixedLectionary {
     static boolean lesserWaterBlessing(int j,CalendarStyle s){
         return s!=CalendarStyle.GREGORIAN&&(LectionaryCycle.fixedKey(j,s)==801||LectionaryCycle.elapsed(j,s)==24);
     }
+    /** Slavonic Typikon, January 5: separate Vespers uses the latter part of reading 143. */
+    static String theophanyEveApostle(int eve){
+        return Math.floorMod(eve,7)>=5?"1Cor 10:1-4":"1Cor 9:19-27";
+    }
     static int royalHoursDay(int eve){
         int w=Math.floorMod(eve,7);
         return w==5?eve-1:w==6?eve-2:eve;
