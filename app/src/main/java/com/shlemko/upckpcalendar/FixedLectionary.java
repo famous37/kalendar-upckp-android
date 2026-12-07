@@ -88,7 +88,8 @@ final class FixedLectionary {
         new Entry(116, "Поклоніння оковам апостола Петра", "Veneration of the Chains of Apostle Peter", "", "Acts 12:1-11", "Jn 21:15-25", ""),
         new Entry(502, "Перенесення мощей благовірних князів Бориса і Гліба", "Translation of the relics of Princes Borys and Hlib", "Lk 21:12-19", "Rom 8:28-39", "Jn 15:17-16:2", ""),
         new Entry(708, "Великомученик Прокопій", "Great Martyr Procopius", "", "2Tim 2:1-10", "Mt 10:37-11:1", ""),
-        new Entry(710, "Преподобний Антоній Києво-Печерський", "Venerable Anthony of the Kyiv Caves", "", "Gal 5:22-6:2", "Lk 6:17-23", ""),
+        new Entry(710, "Преподобний Антоній Києво-Печерський", "Venerable Anthony of the Kyiv Caves", "Mt 11:27-30", "Gal 5:22-6:2", "Lk 6:17-23", ""),
+        new Entry(710, "Покладення чесної ризи Господа Ісуса Христа", "Deposition of the Precious Robe of our Lord Jesus Christ", "Mt 27:27-32", "1Cor 1:18-24", "Mk 15:16-32", ""),
         new Entry(711, "Рівноапостольна княгиня Ольга", "Equal-to-the-Apostles Princess Olha", "Mt 25:1-13", "2Cor 6:1-10", "Lk 7:36-50", ""),
         new Entry(722, "Рівноапостольна Марія Магдалина", "Equal-to-the-Apostles Mary Magdalene", "", "1Cor 9:2-12", "Lk 8:1-3", ""),
         new Entry(802, "Перенесення мощей первомученика Стефана", "Translation of the relics of Protomartyr Stephen", "", "Acts 6:8-7:5,47-60", "Mt 21:33-42", ""),
@@ -156,7 +157,7 @@ final class FixedLectionary {
         }
         return out;
     }
-    static boolean conditional(Entry e,int j,CalendarStyle s){return serviceDates(e,s.date(j)[0],s).length>1;}
+    static boolean conditional(Entry e,int j,CalendarStyle s){return e.key==710||serviceDates(e,s.date(j)[0],s).length>1;}
     static List<Entry> supplementary(int j,CalendarStyle s){
         List<Entry> out=new ArrayList<>();
         if(s==CalendarStyle.GREGORIAN)return out;
