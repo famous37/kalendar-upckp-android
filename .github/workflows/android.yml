@@ -54,7 +54,7 @@ jobs:
           java -ea -cp /tmp/calendar-qa com.shlemko.upckpcalendar.FixedLectionaryFormulaTest
       - name: Exhaustive calendar arithmetic audit (years 1–9999)
         run: |
-          javac -encoding UTF-8 -cp /tmp/calendar-qa -d /tmp/calendar-qa app/src/test/java/com/shlemko/upckpcalendar/UniversalCalendarAudit.java
+          javac -encoding UTF-8 -cp /tmp/calendar-qa -d /tmp/calendar-qa app/src/main/java/com/shlemko/upckpcalendar/FeastNames.java app/src/test/java/com/shlemko/upckpcalendar/UniversalCalendarAudit.java
           java -Xmx512m -ea -cp /tmp/calendar-qa com.shlemko.upckpcalendar.UniversalCalendarAudit
       - name: Build and test Android
         run: |
