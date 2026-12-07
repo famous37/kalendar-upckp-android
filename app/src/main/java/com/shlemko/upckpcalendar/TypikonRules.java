@@ -155,6 +155,8 @@ final class TypikonRules {
         }
         if(dorm)return k==806?FastDegree.FISH:weekend?FastDegree.OIL:FastDegree.STRICT;
         if(apostles||nat){
+            // UOC-KP calendars 2018/2019: Entrance permits fish even on Wednesday or Friday.
+            if(nat&&k==1121)return FastDegree.FISH;
             if(weekend)return nat&&k>=1220?FastDegree.OIL:FastDegree.FISH;
             return w==1||w==3?FastDegree.OIL:FastDegree.STRICT;
         }
