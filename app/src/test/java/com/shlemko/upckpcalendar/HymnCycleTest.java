@@ -472,4 +472,35 @@ public class HymnCycleTest {
         assertEquals("midpentecost",HymnCycle.festalZadostoynik(p+31,CalendarStyle.JULIAN).id);
         assertTrue(HymnCycle.notes(p,CalendarStyle.JULIAN,false).stream().anyMatch(x->x.startsWith("Літургія · задостойник")));
     }
+
+    @Test public void festalMagnifications(){
+        String[] ids={"nativity","theophany","meeting","annunciation","palms","antipascha","ascension","pentecost","transfiguration","dormition","birth_mary","cross","entrance_mary"};
+        for(boolean en:new boolean[]{false,true}){
+            java.util.Set<String> seen=new java.util.HashSet<>();
+            for(String id:ids){
+                String h=HymnCycle.festalMagnification(id,en);
+                assertNotNull(h);assertFalse(h.trim().isEmpty());assertTrue(seen.add(h));
+            }
+            assertEquals(13,seen.size());
+            assertNull(HymnCycle.festalMagnification("pascha",en));
+            for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+                for(int y=1900;y<=2200;y++){
+                    int p=s.pascha(y);
+                    int[] dates={p-7,p+7,p+39,p+49};
+                    String[] expected={"palms","antipascha","ascension","pentecost"};
+                    for(int i=0;i<dates.length;i++){
+                        int j=dates[i];
+                        if(HymnCycle.fixed(j,s)!=null)continue;
+                        assertEquals(expected[i],HymnCycle.festalMagnificationId(j,s));
+                        java.util.List<String> out=new java.util.ArrayList<>();
+                        HymnCycle.appendFestalMagnification(out,j,s,en);
+                        assertEquals(2,out.size());assertEquals(HymnCycle.festalMagnification(expected[i],en),out.get(1));
+                    }
+                    if(HymnCycle.fixed(p,s)==null)assertNull(HymnCycle.festalMagnificationId(p,s));
+                    for(int d:new int[]{8,40,50})if(HymnCycle.fixed(p+d,s)==null)
+                        assertNull(HymnCycle.festalMagnificationId(p+d,s));
+                }
+            }
+        }
+    }
 }
