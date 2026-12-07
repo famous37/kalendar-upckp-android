@@ -17,7 +17,11 @@ public class PsalterCycleTest {
                 assertArrayEquals(new int[]{17},PsalterCycle.ordinary(p-1,s)[0]);
                 assertArrayEquals(new int[]{},PsalterCycle.ordinary(p-2,s)[0]);
                 assertArrayEquals(new int[]{4,5,6},PsalterCycle.ordinary(p-6,s)[0]);
-                assertArrayEquals(new int[]{19,20},PsalterCycle.ordinary(p-4,s)[3]);
+                // Great Wednesday: kathisma 19 at the Third Hour, 20 at the Sixth.
+                // https://www.diak.ortox.ru/bogosluzhebnye_ukazanija/view/id/1213373
+                assertArrayEquals(new int[]{19},PsalterCycle.ordinary(p-4,s)[2]);
+                assertArrayEquals(new int[]{20},PsalterCycle.ordinary(p-4,s)[3]);
+                assertArrayEquals(new int[]{},PsalterCycle.ordinary(p-4,s)[4]);
                 assertArrayEquals(new int[]{4,5,6},PsalterCycle.ordinary(p-48,s)[0]);
                 assertArrayEquals(new int[]{},PsalterCycle.ordinary(p-48,s)[1]);
                 int ann=s.jdn(s.date(p)[0],3,25)-p;
