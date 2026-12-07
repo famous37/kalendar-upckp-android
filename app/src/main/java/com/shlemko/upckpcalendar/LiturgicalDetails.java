@@ -31,6 +31,16 @@ final class LiturgicalDetails {
     static void show(MainActivity a,ChurchDate date) {
         boolean en=ChurchDate.language.getLanguage().equals("en");
         LinearLayout body=a.ui.column();a.ui.pad(body,18,8,18,16);
+        int tone=SundayCycle.tone(date.jdn,date.calendarStyle),matins=SundayCycle.matins(date.jdn,date.calendarStyle),sunday=SundayCycle.sundayAfterPentecost(date.jdn,date.calendarStyle);
+        if(tone>0||matins>0){
+            a.ui.heading(body,en?"Sunday cycle":"Недільний цикл");
+            if(sunday>0)add(a,body,(en?"Sunday after Pentecost: ":"Неділя після П’ятидесятниці: ")+sunday);
+            if(tone>0)add(a,body,(en?"Tone: ":"Глас: ")+tone);
+            if(matins>0)add(a,body,(en?"Base resurrection Matins Gospel: ":"Чергове воскресне Євангеліє утрені: ")+matins+" · "+SundayCycle.reference(matins,en));
+            add(a,body,en?"The feast or saint may replace the ordinary reading. Consult the daily rubric.":"Свято або пам’ять святого можуть замінити чергове читання. Звіряйте з уставом дня.");
+        }
+        if(SundayCycle.majorCollision(date.jdn,date.calendarStyle))
+            add(a,body,en?"Festal service: ordinary readings alone are insufficient.":"Святкова служба: лише рядових читань недостатньо.");
         a.ui.heading(body,en?"Fasting and marriage":"Піст і вінчання");
         add(a,body,en?fastEnglish(date.fasting()):date.fasting());
         add(a,body,TypikonRules.food(date.jdn,date.calendarStyle,en));

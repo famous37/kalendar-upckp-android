@@ -45,7 +45,7 @@ jobs:
         run: |
           mkdir -p /tmp/calendar-qa
           src=app/src/main/java/com/shlemko/upckpcalendar
-          javac -encoding UTF-8 -d /tmp/calendar-qa "$src/CalendarMath.java" "$src/CalendarStyle.java" "$src/MonthGrid.java" "$src/LiturgicalCalendar.java" "$src/Menologion2019.java" "$src/TypikonRules.java" app/src/test/java/com/shlemko/upckpcalendar/CalendarFormulaTest.java
+          javac -encoding UTF-8 -d /tmp/calendar-qa "$src/CalendarMath.java" "$src/CalendarStyle.java" "$src/MonthGrid.java" "$src/LiturgicalCalendar.java" "$src/Menologion2019.java" "$src/TypikonRules.java" "$src/SundayCycle.java" app/src/test/java/com/shlemko/upckpcalendar/CalendarFormulaTest.java
           java -ea -cp /tmp/calendar-qa com.shlemko.upckpcalendar.CalendarFormulaTest
       - run: gradle --no-daemon :app:lintDebug :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest :app:assembleRelease :app:bundleRelease
       - uses: actions/upload-artifact@v4

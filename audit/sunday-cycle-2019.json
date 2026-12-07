@@ -1,0 +1,735 @@
+{
+  "source": "2019 UOC-KP calendar; daily source archive",
+  "sundays": 54,
+  "toneChecked": 52,
+  "toneMatches": 51,
+  "matinsChecked": 49,
+  "matinsMatches": 49,
+  "exceptions": [
+    {
+      "date": "2019-06-16",
+      "type": "tone",
+      "tone": 0,
+      "tonePrinted": 7
+    }
+  ],
+  "days": [
+    {
+      "civil": "2019-01-06",
+      "pages": [
+        8,
+        8
+      ],
+      "computedTone": 7,
+      "printedTone": 7,
+      "baseMatins": 10,
+      "printedMatins": 10,
+      "actualMatins": "Утр. – Єв. 10-те: Ін., 66 зач., ХХІ, 1 – 14.",
+      "note": null
+    },
+    {
+      "civil": "2019-01-13",
+      "pages": [
+        10,
+        10
+      ],
+      "computedTone": 8,
+      "printedTone": 8,
+      "baseMatins": 11,
+      "printedMatins": 11,
+      "actualMatins": "Утр. – Єв. 11-те: Ін., 67 зач., ХХІ, 15 – 25.",
+      "note": null
+    },
+    {
+      "civil": "2019-01-20",
+      "pages": [
+        12,
+        12
+      ],
+      "computedTone": 1,
+      "printedTone": 1,
+      "baseMatins": 1,
+      "printedMatins": 1,
+      "actualMatins": "Утр. – Єв. 1-ше: Мф., 116 зач., ХХVІІІ, 16 – 20.",
+      "note": null
+    },
+    {
+      "civil": "2019-01-27",
+      "pages": [
+        13,
+        14
+      ],
+      "computedTone": 2,
+      "printedTone": 2,
+      "baseMatins": 2,
+      "printedMatins": 2,
+      "actualMatins": "Утр. – Єв. 2-ге: Мк., 70 зач., ХVІ, 1 – 8.",
+      "note": null
+    },
+    {
+      "civil": "2019-02-03",
+      "pages": [
+        15,
+        15
+      ],
+      "computedTone": 3,
+      "printedTone": 3,
+      "baseMatins": 3,
+      "printedMatins": 3,
+      "actualMatins": "Утр. – Єв. 3-тє: Мк., 71 зач., ХVІ, 9 – 20.",
+      "note": null
+    },
+    {
+      "civil": "2019-02-10",
+      "pages": [
+        17,
+        17
+      ],
+      "computedTone": 4,
+      "printedTone": 4,
+      "baseMatins": 4,
+      "printedMatins": 4,
+      "actualMatins": "Утр. – Єв. 4-те: Лк., 112 зач., ХХІV, 1 – 12.",
+      "note": null
+    },
+    {
+      "civil": "2019-02-17",
+      "pages": [
+        19,
+        19
+      ],
+      "computedTone": 5,
+      "printedTone": 5,
+      "baseMatins": 5,
+      "printedMatins": 5,
+      "actualMatins": "Утр. – Єв. 5-те: Лк., 113 зач., ХХІV, 12 – 35.",
+      "note": null
+    },
+    {
+      "civil": "2019-02-24",
+      "pages": [
+        20,
+        20
+      ],
+      "computedTone": 6,
+      "printedTone": 6,
+      "baseMatins": 6,
+      "printedMatins": 6,
+      "actualMatins": "Утр. – Єв. 6-те: Лк., 114 зач., ХХІV, 36 – 53.",
+      "note": null
+    },
+    {
+      "civil": "2019-03-03",
+      "pages": [
+        22,
+        22
+      ],
+      "computedTone": 7,
+      "printedTone": 7,
+      "baseMatins": 7,
+      "printedMatins": 7,
+      "actualMatins": "Утр. – Єв. 7-ме: Ін., 63 зач., ХХ, 1 – 10.",
+      "note": null
+    },
+    {
+      "civil": "2019-03-10",
+      "pages": [
+        23,
+        24
+      ],
+      "computedTone": 8,
+      "printedTone": 8,
+      "baseMatins": 8,
+      "printedMatins": 8,
+      "actualMatins": "Утр. – Єв. 8-ме: Ін., 64 зач., ХХ, 11 – 18.",
+      "note": null
+    },
+    {
+      "civil": "2019-03-17",
+      "pages": [
+        25,
+        26
+      ],
+      "computedTone": 1,
+      "printedTone": 1,
+      "baseMatins": 9,
+      "printedMatins": 9,
+      "actualMatins": "Утр. – Єв. 9-те: Ін., 65 зач., ХХ, 19 – 31.",
+      "note": null
+    },
+    {
+      "civil": "2019-03-24",
+      "pages": [
+        27,
+        28
+      ],
+      "computedTone": 2,
+      "printedTone": 2,
+      "baseMatins": 10,
+      "printedMatins": 10,
+      "actualMatins": "Утр. – Єв. 10-те: Ін., 66 зач., ХХІ, 1 – 14.",
+      "note": null
+    },
+    {
+      "civil": "2019-03-31",
+      "pages": [
+        29,
+        30
+      ],
+      "computedTone": 3,
+      "printedTone": 3,
+      "baseMatins": 11,
+      "printedMatins": 11,
+      "actualMatins": "Утр. – Єв. 11-те: Ін., 67 зач., ХХІ, 15 – 25.",
+      "note": null
+    },
+    {
+      "civil": "2019-04-07",
+      "pages": [
+        31,
+        31
+      ],
+      "computedTone": 4,
+      "printedTone": 4,
+      "baseMatins": 1,
+      "printedMatins": null,
+      "actualMatins": "Утр. – Лк., 4 зач., І, 39 – 49, 56.",
+      "note": "Special feast or saint reading supersedes the ordinary cycle."
+    },
+    {
+      "civil": "2019-04-14",
+      "pages": [
+        33,
+        33
+      ],
+      "computedTone": 5,
+      "printedTone": 5,
+      "baseMatins": 2,
+      "printedMatins": 2,
+      "actualMatins": "Утр. – Єв. 2-ге: Мк., 70 зач., ХVІ, 1 – 8.",
+      "note": null
+    },
+    {
+      "civil": "2019-04-21",
+      "pages": [
+        35,
+        35
+      ],
+      "computedTone": 0,
+      "printedTone": null,
+      "baseMatins": null,
+      "printedMatins": null,
+      "actualMatins": "Утр. – Мф., 83 зач., ХХІ, 1 – 11, 15 – 17.",
+      "note": null
+    },
+    {
+      "civil": "2019-04-28",
+      "pages": [
+        37,
+        37
+      ],
+      "computedTone": 0,
+      "printedTone": null,
+      "baseMatins": null,
+      "printedMatins": null,
+      "actualMatins": null,
+      "note": null
+    },
+    {
+      "civil": "2019-05-05",
+      "pages": [
+        39,
+        39
+      ],
+      "computedTone": 1,
+      "printedTone": 1,
+      "baseMatins": 1,
+      "printedMatins": 1,
+      "actualMatins": "Утр. – Єв. 1-ше: Мф., 116 зач., ХХVІІІ, 16 – 20.",
+      "note": null
+    },
+    {
+      "civil": "2019-05-12",
+      "pages": [
+        41,
+        41
+      ],
+      "computedTone": 2,
+      "printedTone": 2,
+      "baseMatins": 3,
+      "printedMatins": 3,
+      "actualMatins": "Утр. – Єв. 3-тє: Мк., 71 зач., ХVI, 9 – 20.",
+      "note": null
+    },
+    {
+      "civil": "2019-05-19",
+      "pages": [
+        43,
+        43
+      ],
+      "computedTone": 3,
+      "printedTone": 3,
+      "baseMatins": 4,
+      "printedMatins": 4,
+      "actualMatins": "Утр. – Єв. 4-те: Лк., 112 зач., ХХІV, 1 – 12.",
+      "note": null
+    },
+    {
+      "civil": "2019-05-26",
+      "pages": [
+        45,
+        45
+      ],
+      "computedTone": 4,
+      "printedTone": 4,
+      "baseMatins": 7,
+      "printedMatins": 7,
+      "actualMatins": "Утр. – Єв. 7-ме: Ін., 63 зач., ХХ, 1 – 10.",
+      "note": null
+    },
+    {
+      "civil": "2019-06-02",
+      "pages": [
+        46,
+        47
+      ],
+      "computedTone": 5,
+      "printedTone": 5,
+      "baseMatins": 8,
+      "printedMatins": 8,
+      "actualMatins": "Утр. – Єв. 8-ме: Ін., 64 зач., ХХ, 11 – 18.",
+      "note": null
+    },
+    {
+      "civil": "2019-06-09",
+      "pages": [
+        48,
+        48
+      ],
+      "computedTone": 6,
+      "printedTone": 6,
+      "baseMatins": 10,
+      "printedMatins": 10,
+      "actualMatins": "Утр. – Єв. 10-те: Ін., 66 зач., ХХІ, 1 – 14.",
+      "note": null
+    },
+    {
+      "civil": "2019-06-16",
+      "pages": [
+        50,
+        50
+      ],
+      "computedTone": 0,
+      "printedTone": 7,
+      "baseMatins": null,
+      "printedMatins": null,
+      "actualMatins": "Утр. – Ін., 65 зач., ХХ, 19 – 23.",
+      "note": null
+    },
+    {
+      "civil": "2019-06-23",
+      "pages": [
+        51,
+        52
+      ],
+      "computedTone": 8,
+      "printedTone": 8,
+      "baseMatins": 1,
+      "printedMatins": 1,
+      "actualMatins": "Утр. – Єв. 1-ше: Мф., 116 зач., ХХVІІІ, 16 – 20.",
+      "note": null
+    },
+    {
+      "civil": "2019-06-30",
+      "pages": [
+        53,
+        54
+      ],
+      "computedTone": 1,
+      "printedTone": 1,
+      "baseMatins": 2,
+      "printedMatins": 2,
+      "actualMatins": "Утр. – Єв. 2-ге: Мк., 70 зач., ХVІ, 1 – 8.",
+      "note": null
+    },
+    {
+      "civil": "2019-07-07",
+      "pages": [
+        55,
+        55
+      ],
+      "computedTone": 2,
+      "printedTone": 2,
+      "baseMatins": 3,
+      "printedMatins": 3,
+      "actualMatins": "Утр. – Єв. 3-тє: Мк., 71 зач., ХVІ, 9 – 20.",
+      "note": null
+    },
+    {
+      "civil": "2019-07-14",
+      "pages": [
+        57,
+        57
+      ],
+      "computedTone": 3,
+      "printedTone": 3,
+      "baseMatins": 4,
+      "printedMatins": 4,
+      "actualMatins": "Утр. – Єв. 4-те: Лк., 112 зач., ХХІV, 1 – 12.",
+      "note": null
+    },
+    {
+      "civil": "2019-07-21",
+      "pages": [
+        58,
+        59
+      ],
+      "computedTone": 4,
+      "printedTone": 4,
+      "baseMatins": 5,
+      "printedMatins": 5,
+      "actualMatins": "Утр. – Єв. 5-те: Лк., 113 зач., ХХІV, 12 – 35.",
+      "note": null
+    },
+    {
+      "civil": "2019-07-28",
+      "pages": [
+        60,
+        60
+      ],
+      "computedTone": 5,
+      "printedTone": 5,
+      "baseMatins": 6,
+      "printedMatins": null,
+      "actualMatins": "Утр. – Ін., 36 зач., Х, 9 – 16.",
+      "note": "Special feast or saint reading supersedes the ordinary cycle."
+    },
+    {
+      "civil": "2019-08-04",
+      "pages": [
+        62,
+        62
+      ],
+      "computedTone": 6,
+      "printedTone": 6,
+      "baseMatins": 7,
+      "printedMatins": 7,
+      "actualMatins": "Утр. – Єв. 7-ме: Ін., 63 зач., ХХ, 1 – 10.",
+      "note": null
+    },
+    {
+      "civil": "2019-08-11",
+      "pages": [
+        63,
+        64
+      ],
+      "computedTone": 7,
+      "printedTone": 7,
+      "baseMatins": 8,
+      "printedMatins": 8,
+      "actualMatins": "Утр. – Єв. 8-ме: Ін., 64 зач., ХХ, 11 – 18.",
+      "note": null
+    },
+    {
+      "civil": "2019-08-18",
+      "pages": [
+        65,
+        65
+      ],
+      "computedTone": 8,
+      "printedTone": 8,
+      "baseMatins": 9,
+      "printedMatins": 9,
+      "actualMatins": "Утр. – Єв. 9-те: Ін., 65 зач., ХХ, 19 – 31.",
+      "note": null
+    },
+    {
+      "civil": "2019-08-25",
+      "pages": [
+        67,
+        67
+      ],
+      "computedTone": 1,
+      "printedTone": 1,
+      "baseMatins": 10,
+      "printedMatins": 10,
+      "actualMatins": "Утр. – Єв. 10-те: Ін., 66 зач., ХХІ, 1 – 14.",
+      "note": null
+    },
+    {
+      "civil": "2019-09-01",
+      "pages": [
+        69,
+        69
+      ],
+      "computedTone": 2,
+      "printedTone": 2,
+      "baseMatins": 11,
+      "printedMatins": 11,
+      "actualMatins": "Утр. – Єв. 11-те: Ін., 67 зач., ХХІ, 15 – 25.",
+      "note": null
+    },
+    {
+      "civil": "2019-09-08",
+      "pages": [
+        70,
+        70
+      ],
+      "computedTone": 3,
+      "printedTone": 3,
+      "baseMatins": 1,
+      "printedMatins": 1,
+      "actualMatins": "Утр. – Єв. 1-ше: Мф., 116 зач., ХХVІІІ, 16 – 20.",
+      "note": null
+    },
+    {
+      "civil": "2019-09-15",
+      "pages": [
+        72,
+        73
+      ],
+      "computedTone": 4,
+      "printedTone": 4,
+      "baseMatins": 2,
+      "printedMatins": 2,
+      "actualMatins": "Утр. – Єв. 2-ге: Мк., 70 зач., ХVІ, 1 – 8.",
+      "note": null
+    },
+    {
+      "civil": "2019-09-22",
+      "pages": [
+        74,
+        75
+      ],
+      "computedTone": 5,
+      "printedTone": 5,
+      "baseMatins": 3,
+      "printedMatins": 3,
+      "actualMatins": "Утр. – Єв. 3-тє: Мк., 71 зач., ХVІ, 9 – 20.",
+      "note": null
+    },
+    {
+      "civil": "2019-09-29",
+      "pages": [
+        76,
+        77
+      ],
+      "computedTone": 6,
+      "printedTone": 6,
+      "baseMatins": 4,
+      "printedMatins": 4,
+      "actualMatins": "Утр. – Єв. 4-те: Лк., 112 зач., ХХІV, 1 – 12.",
+      "note": null
+    },
+    {
+      "civil": "2019-10-06",
+      "pages": [
+        78,
+        78
+      ],
+      "computedTone": 7,
+      "printedTone": 7,
+      "baseMatins": 5,
+      "printedMatins": 5,
+      "actualMatins": "Утр. – Єв. 5-те: Лк., 113 зач., ХХІV, 12 – 35.",
+      "note": null
+    },
+    {
+      "civil": "2019-10-13",
+      "pages": [
+        80,
+        81
+      ],
+      "computedTone": 8,
+      "printedTone": 8,
+      "baseMatins": 6,
+      "printedMatins": 6,
+      "actualMatins": "Утр. – Єв. 6-те: Лк., 114 зач., ХХІV, 36 – 53.",
+      "note": null
+    },
+    {
+      "civil": "2019-10-20",
+      "pages": [
+        82,
+        83
+      ],
+      "computedTone": 1,
+      "printedTone": 1,
+      "baseMatins": 7,
+      "printedMatins": 7,
+      "actualMatins": "Утр. – Єв. 7-ме: Ін., 63 зач., ХХ, 1 – 10.",
+      "note": null
+    },
+    {
+      "civil": "2019-10-27",
+      "pages": [
+        84,
+        84
+      ],
+      "computedTone": 2,
+      "printedTone": 2,
+      "baseMatins": 8,
+      "printedMatins": 8,
+      "actualMatins": "Утр. – Єв. 8-ме: Ін., 64 зач., ХХ, 11 – 18.",
+      "note": null
+    },
+    {
+      "civil": "2019-11-03",
+      "pages": [
+        86,
+        86
+      ],
+      "computedTone": 3,
+      "printedTone": 3,
+      "baseMatins": 9,
+      "printedMatins": 9,
+      "actualMatins": "Утр. – Єв. 9-те: Ін., 65 зач., ХХ, 19 – 31.",
+      "note": null
+    },
+    {
+      "civil": "2019-11-10",
+      "pages": [
+        87,
+        88
+      ],
+      "computedTone": 4,
+      "printedTone": 4,
+      "baseMatins": 10,
+      "printedMatins": 10,
+      "actualMatins": "Утр. – Єв. 10-те: Ін., 66 зач., ХХІ, 1 – 14.",
+      "note": null
+    },
+    {
+      "civil": "2019-11-17",
+      "pages": [
+        89,
+        89
+      ],
+      "computedTone": 5,
+      "printedTone": 5,
+      "baseMatins": 11,
+      "printedMatins": 11,
+      "actualMatins": "Утр. – Єв. 11-те: Ін., 67 зач., ХХІ, 15 – 25.",
+      "note": null
+    },
+    {
+      "civil": "2019-11-24",
+      "pages": [
+        91,
+        91
+      ],
+      "computedTone": 6,
+      "printedTone": 6,
+      "baseMatins": 1,
+      "printedMatins": 1,
+      "actualMatins": "Утр. – Єв. 1-ше: Мф., 116 зач., ХХVІІІ, 16 – 20.",
+      "note": null
+    },
+    {
+      "civil": "2019-12-01",
+      "pages": [
+        92,
+        92
+      ],
+      "computedTone": 7,
+      "printedTone": 7,
+      "baseMatins": 2,
+      "printedMatins": 2,
+      "actualMatins": "Утр. – Єв. 2-ге: Мк., 70 зач., ХVІ, 1 – 8.",
+      "note": null
+    },
+    {
+      "civil": "2019-12-08",
+      "pages": [
+        94,
+        94
+      ],
+      "computedTone": 8,
+      "printedTone": 8,
+      "baseMatins": 3,
+      "printedMatins": 3,
+      "actualMatins": "Утр. – Єв. 3-тє: Мк., 71 зач., ХVІ, 9 – 20.",
+      "note": null
+    },
+    {
+      "civil": "2019-12-15",
+      "pages": [
+        95,
+        96
+      ],
+      "computedTone": 1,
+      "printedTone": 1,
+      "baseMatins": 4,
+      "printedMatins": 4,
+      "actualMatins": "Утр. – Єв. 4-те: Лк., 112 зач., ХХІV, 1 – 12.",
+      "note": null
+    },
+    {
+      "civil": "2019-12-22",
+      "pages": [
+        97,
+        97
+      ],
+      "computedTone": 2,
+      "printedTone": 2,
+      "baseMatins": 5,
+      "printedMatins": 5,
+      "actualMatins": "Утр. – Єв. 5-тє: Лк., 113 зач., ХХІV, 12 – 35.",
+      "note": null
+    },
+    {
+      "civil": "2019-12-29",
+      "pages": [
+        98,
+        99
+      ],
+      "computedTone": 3,
+      "printedTone": 3,
+      "baseMatins": 6,
+      "printedMatins": 6,
+      "actualMatins": "Утр. – Єв. 6-те: Лк., 114 зач., ХХІV, 36 – 53.",
+      "note": null
+    },
+    {
+      "civil": "2020-01-05",
+      "pages": [
+        100,
+        100
+      ],
+      "computedTone": 4,
+      "printedTone": 4,
+      "baseMatins": 7,
+      "printedMatins": 7,
+      "actualMatins": "Утр. – Єв. 7-ме: Ін., 63 зач., ХХ, 1 – 10.",
+      "note": null
+    },
+    {
+      "civil": "2020-01-12",
+      "pages": [
+        102,
+        102
+      ],
+      "computedTone": 5,
+      "printedTone": 5,
+      "baseMatins": 8,
+      "printedMatins": 8,
+      "actualMatins": "Утр. – Єв. 8-ме: Ін., 64 зач., ХХ, 11 – 18.",
+      "note": null
+    }
+  ],
+  "variants": {
+    "total": 58,
+    "confirmed": 9,
+    "previouslyCorrected": 6,
+    "remaining": 43
+  },
+  "notes": [
+    "No tone assigned to feast Sundays without ordinary tone in source.",
+    "Ordinary Matins cycle is not an assertion of the actually prescribed feast reading.",
+    "The additional sources are used only for cross-checking, not replacing the UOC-KP printed edition."
+  ],
+  "sources": [
+    "https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/bohosluzhbovyj-apostol/dodatky-do-apostola/",
+    "https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/dodatky-do-oktojiha/"
+  ]
+}
