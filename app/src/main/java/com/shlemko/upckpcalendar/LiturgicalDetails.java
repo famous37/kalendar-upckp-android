@@ -167,12 +167,18 @@ final class LiturgicalDetails {
                         String[] passion=LectionaryCycle.passionGospels();
                         for(int i=0;i<passion.length;i++)add(a,body,(i+1)+". "+LectionaryCycle.localize(passion[i],en));
                     }
-                    if(additional!=null&&!LectionaryCycle.meetingOnlyLiturgy(j,style)){
-                        a.ui.heading(body,en?"Additional service readings":"Додаткові богослужбові читання");
+                    SaintCoincidences.MemorialAppointment memorial=SaintCoincidences.memorialAppointment(j,style);
+                    if(additional!=null){
+                        boolean additionalHeading=false;
                         String[][] labels={{"Matins","Утреня"},{"Vespers","Вечірня"},{"First Hour","Перший час"},{"Third Hour","Третій час"},{"Sixth Hour","Шостий час"},{"Ninth Hour","Дев’ятий час"},{"Memorial","За упокій"}};
                         for(int i=0;i<additional.length();i++){
                             JSONArray row=additional.getJSONArray(i);String label=row.getString(0);
-                            if(!en)for(String[] l:labels)if(l[0].equals(label)){label=l[1];break;}
+                            boolean memorialReading=label.equals("Memorial");
+                            if(memorialReading&&memorial==SaintCoincidences.MemorialAppointment.OMITTED)continue;
+                            if(!additionalHeading){a.ui.heading(body,en?"Additional service readings":"Додаткові богослужбові читання");additionalHeading=true;}
+                            if(memorialReading&&memorial==SaintCoincidences.MemorialAppointment.CONDITIONAL)
+                                label=en?"Memorial (if the festal service is not appointed today)":"За упокій (якщо сьогодні не призначено святкову службу)";
+                            else if(!en)for(String[] l:labels)if(l[0].equals(label)){label=l[1];break;}
                             add(a,body,label+": "+LectionaryCycle.localize(row.getString(1),en));
                         }
                         if(officeKey==48||officeKey==-57||officeKey==-36||officeKey==-29||officeKey==-22)collision=true;

@@ -28,6 +28,32 @@ public class SaintCoincidencesTest {
         assertTrue(SaintCoincidences.lentenWeekday(-10));
         assertFalse(SaintCoincidences.lentenWeekday(-8));
     }
+    @Test public void memorialReadingPrecedenceForEverySupportedYear(){
+        for(CalendarStyle style:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+            int omitted=0,conditional=0;
+            for(int year=1;year<=9999;year++){
+                int p=style.pascha(year);
+                for(int d:new int[]{-57,-36,-29,-22,48}){
+                    int j=p+d;
+                    if(!CalendarMath.supported(j))continue;
+                    boolean meeting=d==-57&&j==style.jdn(year,2,2);
+                    boolean martyrs=(d==-36||d==-29||d==-22)&&j==style.jdn(year,3,9);
+                    boolean forerunner=(d==-36||d==-29)&&j==style.jdn(year,2,24);
+                    boolean alternative=d==-36&&j+1==style.jdn(year,2,24);
+                    SaintCoincidences.MemorialAppointment expected=meeting||martyrs||forerunner?
+                        SaintCoincidences.MemorialAppointment.OMITTED:alternative?
+                        SaintCoincidences.MemorialAppointment.CONDITIONAL:SaintCoincidences.MemorialAppointment.ORDINARY;
+                    assertEquals(style+" "+year+" "+d,expected,SaintCoincidences.memorialAppointment(j,style));
+                    if(expected==SaintCoincidences.MemorialAppointment.OMITTED)omitted++;
+                    if(expected==SaintCoincidences.MemorialAppointment.CONDITIONAL)conditional++;
+                    assertEquals(SaintCoincidences.MemorialAppointment.ORDINARY,SaintCoincidences.memorialAppointment(j,CalendarStyle.GREGORIAN));
+                }
+            }
+            assertTrue(omitted>0);
+            // Proleptic styles need not encounter every possible coincidence.
+            if(style==CalendarStyle.JULIAN)assertTrue(conditional>0);
+        }
+    }
     @Test public void realCalendarAndNoUnrelatedDates(){
         for(CalendarStyle style:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
             for(int y=1900;y<=2200;y++){

@@ -52,6 +52,30 @@ final class SaintCoincidences {
         return d>=-41&&d<=-9&&Math.floorMod(d,7)>=1&&Math.floorMod(d,7)<=5;
     }
     static boolean memorialSaturday(int d){return d==-36||d==-29||d==-22;}
+    enum MemorialAppointment { ORDINARY, OMITTED, CONDITIONAL }
+    /** The memorial pair is distinct from the ordinary Saturday readings.
+     * Use the same replacement condition as the existing Mark-chapter rubrics.
+     * If the feast can be served on either of two days, keep both alternatives explicit. */
+    static MemorialAppointment memorialAppointment(int j,CalendarStyle style){
+        if(style==CalendarStyle.GREGORIAN)return MemorialAppointment.ORDINARY;
+        if(LectionaryCycle.meetingOnlyLiturgy(j,style))return MemorialAppointment.OMITTED;
+        int p=SundayCycle.nextPascha(j,style),d=j-p;
+        if(!memorialSaturday(d))return MemorialAppointment.ORDINARY;
+        int y=style.date(j)[0];
+        MemorialAppointment result=MemorialAppointment.ORDINARY;
+        for(Saint saint:new Saint[]{Saint.FORERUNNER,Saint.MARTYRS}){
+            if(!replacesMemorial(saint,d))continue;
+            int f=style.jdn(y,saint.month,saint.day)-p;
+            int[] days=serviceDays(saint,f);
+            if(!contains(days,d))continue;
+            if(days.length==1)return MemorialAppointment.OMITTED;
+            result=MemorialAppointment.CONDITIONAL;
+        }
+        return result;
+    }
+    private static boolean replacesMemorial(Saint saint,int d){
+        return memorialSaturday(d)&&(saint==Saint.MARTYRS||saint==Saint.FORERUNNER&&d!=-22);
+    }
     static String date(int j,boolean en){
         int[] g=CalendarMath.fromJulianDayGregorian(j);
         return en?String.format(Locale.ROOT,"%04d-%02d-%02d",g[0],g[1],g[2]):String.format(Locale.ROOT,"%02d.%02d.%04d",g[2],g[1],g[0]);
@@ -91,7 +115,7 @@ final class SaintCoincidences {
             case FORERUNNER:
             case MARTYRS:
                 if(d==-43)r.add(en?"Combine with St Theodore the Tyro; Friday Vespers with Presanctified Liturgy and the blessing of kollyva.":"Поєднання зі службою великомученика Феодора Тирона; у п’ятницю вечірня з літургією Ранішеосвячених Дарів та благословенням колива.");
-                if(memorialSaturday(d)&&(saint==Saint.MARTYRS||d!=-22))r.add(en?"Festal service replaces the Triodion memorial service; ordinary Saturday and saint's liturgical readings.":"Святкова служба замінює заупокійну службу Тріоді; на літургії рядові суботні читання та святого.");
+                if(replacesMemorial(saint,d))r.add(en?"Festal service replaces the Triodion memorial service; ordinary Saturday and saint's liturgical readings.":"Святкова служба замінює заупокійну службу Тріоді; на літургії рядові суботні читання та святого.");
                 if(lentenWeekday(d)){
                     r.add(en?"Presanctified Liturgy with the saint's Apostle and Gospel; the Typikon also provides an order if it is not celebrated.":"Літургія Ранішеосвячених Дарів з Апостолом і Євангелієм святого; Типікон передбачає також порядок без її звершення.");
                     r.add(en?"At Matins, polyeleos; the fixed service is combined with the Lenten Triodion.":"На утрені полієлей; служба Мінеї поєднується з Постовою Тріоддю.");
