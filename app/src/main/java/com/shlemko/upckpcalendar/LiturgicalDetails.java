@@ -53,9 +53,17 @@ final class LiturgicalDetails {
             add(a,body,ann.label(en));
             add(a,body,en?"Printed Slavonic Typikon, chapter 48, March 25–26. This determines the type of liturgy, not the entire order or readings.":"Друкований слов’янський Типікон, глава 48, 25–26 березня. Визначено вид літургії, а не весь порядок служби чи зачала.");
         }
+        AnnunciationHolyWeek holyAnn=AnnunciationHolyWeek.of(date.jdn,date.calendarStyle);
+        if(holyAnn!=null){
+            a.ui.heading(body,en?"Order of services · Holy Week":"Порядок богослужінь · Страсна седмиця");
+            for(String rubric:holyAnn.rubrics(en))add(a,body,rubric);
+            a.ui.heading(body,en?"Matins and Liturgy readings":"Читання утрені та літургії");
+            for(String reading:holyAnn.readings(en))add(a,body,reading);
+            add(a,body,en?"The Hours and Old Testament readings are not yet fully indexed.":"Читання часів та паремії ще не повністю опрацьовано.");
+        }
         a.ui.heading(body,en?"Fasting and marriage":"Піст і вінчання");
         add(a,body,en?fastEnglish(date.fasting()):date.fasting());
-        add(a,body,mark==null?TypikonRules.food(date.jdn,date.calendarStyle,en):
+        add(a,body,holyAnn!=null?holyAnn.food(en):mark==null?TypikonRules.food(date.jdn,date.calendarStyle,en):
             (en?"Food permissions for this coincidence require the special rubric.":"Ступінь посту при цьому збігу визначається особливим уставним приписом."));
         java.util.List<String> reasons=TypikonRules.wedding(date.jdn,date.calendarStyle,en);
         add(a,body,reasons.isEmpty()?(en?"No restriction found in the general rules; confirm parish feasts locally.":"За загальними правилами видання обмеження не виявлено; храмові свята уточнюються в парафії."):(en?"Marriage is not celebrated: ":"Вінчання не відправляється: ")+String.join("; ",reasons));
@@ -75,7 +83,7 @@ final class LiturgicalDetails {
                 a.ui.heading(body,en?"Daily rubrics and commemorations (Ukrainian source)":"Уставні замітки й пам’яті першоджерела");
                 lines(a,body,day.optJSONArray("rubrics"));lines(a,body,day.optJSONArray("commemorations"));
                 add(a,body,(en?"Source pages: ":"Сторінки першоджерела: ")+day.optJSONArray("source_pages"));
-            } else {
+            } else if(holyAnn==null) {
                 int delta=date.jdn-date.calendarStyle.pascha(date.civil[0]);
                 JSONObject entry=date.calendarStyle==CalendarStyle.GREGORIAN?null:cycle.optJSONObject(String.valueOf(delta));
                 a.ui.heading(body,en?"Base readings":"Базові читання");
