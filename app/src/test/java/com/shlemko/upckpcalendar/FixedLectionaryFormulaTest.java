@@ -11,7 +11,7 @@ public final class FixedLectionaryFormulaTest {
             check(!e.uk.isEmpty()&&!e.en.isEmpty()&&!e.apostle.isEmpty()&&!e.gospel.isEmpty());
             keys.add(e.key);
         }
-        check(keys.size()==109);
+        check(keys.size()==110);
         // Independently transcribed UOC-KP 2018/2019 fixed-calendar anchors.
         for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
             for(int y=1;y<=9999;y++){
@@ -42,7 +42,8 @@ public final class FixedLectionaryFormulaTest {
                     {"104","Rom 8:2-13","Lk 10:1-15"},
                     {"205","Heb 7:25-8:2","Jn 10:9-16"},
                     {"521","Phil 2:5-11","Lk 10:38-42,11:27-28"},
-                    {"521","Acts 26:1-5,12-20","Jn 10:1-9"}
+                    {"521","Acts 26:1-5,12-20","Jn 10:1-9"},
+                    {"803","Gal 5:22-6:2","Lk 6:17-23"}
                 }){
                     int key=Integer.parseInt(anchor[0]),day=s.jdn(y,key/100,key%100);
                     if(!CalendarMath.supported(day))continue;
