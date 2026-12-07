@@ -251,4 +251,54 @@ public class HymnCycleTest {
             }
         }
     }
+
+    @Test public void dogmatikaAndGradualAntiphons(){
+        for(boolean en:new boolean[]{false,true}){
+            int total=0;
+            java.util.Set<String> dogmatika=new java.util.HashSet<>();
+            java.util.Set<String> verses=new java.util.HashSet<>();
+            for(int t=1;t<=8;t++){
+                String dog=HymnCycle.dogmatikon(t,en);
+                assertNotNull(dog);assertFalse(dog.trim().isEmpty());
+                assertTrue(dogmatika.add(dog));
+                int count=HymnCycle.anabathmoiCount(t);
+                assertEquals(t==8?4:3,count);total+=count;
+                for(int n=1;n<=count;n++){
+                    String[] parts=HymnCycle.anabathmos(t,n,en);
+                    assertEquals(3,parts.length);
+                    for(String part:parts){assertFalse(part.trim().isEmpty());assertTrue(verses.add(part));}
+                    parts[0]="changed";
+                    assertNotEquals("changed",HymnCycle.anabathmos(t,n,en)[0]);
+                }
+                assertEquals(0,HymnCycle.anabathmos(t,count+1,en).length);
+                assertEquals(0,HymnCycle.anabathmos(t,0,en).length);
+            }
+            assertEquals(25,total);assertEquals(75,verses.size());
+            for(int t:new int[]{0,9}){
+                assertNull(HymnCycle.dogmatikon(t,en));assertEquals(0,HymnCycle.anabathmoiCount(t));
+                assertEquals(0,HymnCycle.anabathmos(t,1,en).length);
+            }
+            for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+                java.util.Set<Integer> seen=new java.util.HashSet<>();
+                for(int y=2000;y<=2030;y++){
+                    for(int j=s.pascha(y);j<s.pascha(y+1);j+=7){
+                        java.util.List<String> v=new java.util.ArrayList<>(),m=new java.util.ArrayList<>();
+                        HymnCycle.appendDogmatikon(v,j,s,en);
+                        HymnCycle.appendAnabathmoi(m,j,s,en);
+                        boolean ordinary=HymnCycle.ordinaryMatinsProkeimenon(j,s);
+                        int t=SundayCycle.tone(j,s);
+                        assertEquals(ordinary?2:0,v.size());
+                        assertEquals(ordinary?2*HymnCycle.anabathmoiCount(t):0,m.size());
+                        if(ordinary){
+                            seen.add(t);
+                            assertEquals(HymnCycle.dogmatikon(t,en),v.get(1));
+                            java.util.List<String> notes=HymnCycle.notes(j,s,en);
+                            assertTrue(notes.containsAll(v));assertTrue(notes.containsAll(m));
+                        }
+                    }
+                }
+                assertEquals(8,seen.size());
+            }
+        }
+    }
 }
