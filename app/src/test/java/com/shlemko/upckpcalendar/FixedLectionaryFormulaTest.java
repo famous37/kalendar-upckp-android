@@ -11,7 +11,7 @@ public final class FixedLectionaryFormulaTest {
             check(!e.uk.isEmpty()&&!e.en.isEmpty()&&!e.apostle.isEmpty()&&!e.gospel.isEmpty());
             keys.add(e.key);
         }
-        check(keys.size()==91);
+        check(keys.size()==106);
         // Independently transcribed UOC-KP 2018/2019 fixed-calendar anchors.
         for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
             for(int y=1;y<=9999;y++){
@@ -23,7 +23,22 @@ public final class FixedLectionaryFormulaTest {
                     {"1003","Acts 17:16-34","Mt 13:44-54"},
                     {"1115","Heb 13:7-16","Lk 6:17-23"},
                     {"1228","Rom 8:3-9","Lk 10:19-21"},
-                    {"1227","Acts 6:8-15,7:1-5,47-60","Mt 21:33-42"}
+                    {"1227","Acts 6:8-15,7:1-5,47-60","Mt 21:33-42"},
+                    {"501","Heb 13:7-16","Lk 6:17-23"},
+                    {"626","Phil 2:5-11","Lk 10:38-42,11:27-28"},
+                    {"702","Heb 9:1-7","Lk 10:38-42,11:27-28"},
+                    {"723","Phil 2:5-11","Lk 10:38-42,11:27-28"},
+                    {"728","Phil 2:5-11","Lk 10:38-42,11:27-28"},
+                    {"814","Gal 5:22-6:2","Lk 6:17-23"},
+                    {"826","Phil 2:5-11","Lk 10:38-42,11:27-28"},
+                    {"828","Gal 5:22-6:2","Lk 6:17-23"},
+                    {"831","Heb 9:1-7","Lk 10:38-42,11:27-28"},
+                    {"902","Gal 5:22-6:2","Lk 6:17-23"},
+                    {"905","Heb 6:13-20","Mt 23:29-39"},
+                    {"924","Gal 5:22-6:2","Lk 6:17-23"},
+                    {"1005","Heb 13:17-21","Mt 5:14-19"},
+                    {"1022","Phil 2:5-11","Lk 10:38-42,11:27-28"},
+                    {"1104","Heb 7:26-8:2","Jn 10:9-16"}
                 }){
                     int key=Integer.parseInt(anchor[0]),day=s.jdn(y,key/100,key%100);
                     if(!CalendarMath.supported(day))continue;
