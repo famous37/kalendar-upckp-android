@@ -6,7 +6,7 @@ import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 final class LiturgicalDetails {
-    private static JSONObject archive,editions,cycle;
+    private static JSONObject cycle;
     private static JSONObject read(MainActivity a,String file) throws Exception {
         try(InputStream in=a.getAssets().open(file); ByteArrayOutputStream out=new ByteArrayOutputStream()) {
             byte[] b=new byte[8192];int n;while((n=in.read(b))!=-1)out.write(b,0,n);
@@ -97,31 +97,50 @@ final class LiturgicalDetails {
             (en?"Food permissions for this coincidence require the special rubric.":"Ступінь посту при цьому збігу визначається особливим уставним приписом."));
         java.util.List<String> reasons=TypikonRules.wedding(date.jdn,date.calendarStyle,en);
         add(a,body,reasons.isEmpty()?(en?"No restriction found in the general rules; confirm parish feasts locally.":"За загальними правилами видання обмеження не виявлено; храмові свята уточнюються в парафії."):(en?"Marriage is not celebrated: ":"Вінчання не відправляється: ")+String.join("; ",reasons));
-        add(a,body,en?"General provisions: UOC-KP calendar 2019, pp. 4–5. Not a complete Typikon.":"Загальні приписи: календар УПЦ КП 2019, с. 4–5. Не повний Типікон.");
-        try {
-            if(archive==null)archive=read(a,"source_calendar_2019.json");
-            if(editions==null)editions=read(a,"reading_corrections_2019.json");
-            if(cycle==null)cycle=read(a,"lectionary_base_2018_2019.json");
-            String key=String.format(Locale.ROOT,"%04d-%02d-%02d",date.civil[0],date.civil[1],date.civil[2]);
-            JSONObject day=null;
-            if(date.calendarStyle==CalendarStyle.JULIAN){JSONArray ds=archive.getJSONArray("days");for(int i=0;i<ds.length();i++){JSONObject d=ds.getJSONObject(i);if(key.equals(d.optString("civil_date"))){day=d;break;}}}
-            if(day!=null){
-                a.ui.heading(body,en?"Readings · 2019 Ukrainian source":"Читання · видання 2019 року");
-                JSONObject edited=editions.optJSONObject(key);
-                lines(a,body,edited==null?day.optJSONArray("readings"):edited.optJSONArray("readings"));
-                if(edited!=null){JSONArray notes=edited.optJSONArray("notes");for(int i=0;i<notes.length();i++)add(a,body,notes.getJSONObject(i).optString("reason"));}
-                a.ui.heading(body,en?"Daily rubrics and commemorations (Ukrainian source)":"Уставні замітки й пам’яті першоджерела");
-                lines(a,body,day.optJSONArray("rubrics"));lines(a,body,day.optJSONArray("commemorations"));
-                add(a,body,(en?"Source pages: ":"Сторінки першоджерела: ")+day.optJSONArray("source_pages"));
-            } else if(holyAnn==null&&paschalAnn==null&&!brightAnn) {
-                int delta=date.jdn-date.calendarStyle.pascha(date.civil[0]);
-                JSONObject entry=date.calendarStyle==CalendarStyle.GREGORIAN?null:cycle.optJSONObject(String.valueOf(delta));
-                a.ui.heading(body,en?"Base readings":"Базові читання");
-                if(mark!=null||!saintNotes.isEmpty()||!meetingNotes.isEmpty()||!cycleNotes.isEmpty())add(a,body,en?"The base cycle does not resolve the readings for this coincidence.":"Базовий цикл не визначає остаточних читань при цьому збігу.");
-                if(entry!=null){lines(a,body,entry.optJSONArray("readings"));add(a,body,en?"Concordant readings in the 2018 and 2019 editions (Ukrainian). Not a complete daily lectionary.":"Збіги видань 2018 і 2019 років. Не повний лекціонарій дня; святкові збіги потребують звірки.");}
-                else add(a,body,en?"No verified base reading for this date.":"Для цієї дати немає звіреного базового читання.");
-            }
-        }catch(Exception e){add(a,body,en?"Source unavailable.":"Джерело недоступне.");}
+        add(a,body,en?"General fasting and marriage provisions. Not a complete Typikon.":"Загальні приписи щодо посту й вінчання. Не повний Типікон.");
+        if(holyAnn==null&&paschalAnn==null&&!brightAnn){
+            try{
+                if(cycle==null)cycle=read(a,"lectionary_cycle.json");
+                int j=date.jdn;CalendarStyle style=date.calendarStyle;
+                int elapsed=LectionaryCycle.elapsed(j,style),tri=LectionaryCycle.triodionDelta(j,style);
+                int ai=LectionaryCycle.apostleIndex(j,style),gi=LectionaryCycle.gospelIndex(j,style);
+                boolean winter=LectionaryCycle.winterAdjustment(j,style)&&tri==0&&elapsed>=50;
+                boolean collision=mark!=null||!saintNotes.isEmpty()||!meetingNotes.isEmpty()||!cycleNotes.isEmpty()||SundayCycle.majorCollision(j,style);
+                a.ui.heading(body,en?"Base lectionary":"Базовий лекціонарій");
+                if(style==CalendarStyle.GREGORIAN){
+                    add(a,body,en?"The Gregorian Paschalion is not verified against the Slavonic rubrics.":"Григоріанська пасхалія не звірена зі слов’янським уставом.");
+                }else{
+                    JSONArray pair=null;
+                    if(tri!=0)pair=cycle.getJSONObject("triodion").optJSONArray(String.valueOf(tri));
+                    else if(elapsed>=0&&elapsed<50)pair=cycle.getJSONArray("pascha").optJSONArray(elapsed);
+                    else if(LectionaryCycle.validOrdinary(ai)&&LectionaryCycle.validOrdinary(gi)){
+                        JSONArray w=cycle.getJSONArray("ordinary");
+                        pair=new JSONArray();
+                        pair.put(w.getJSONArray(ai/7).getJSONArray(ai%7).getString(0));
+                        pair.put(w.getJSONArray(gi/7).getJSONArray(gi%7).getString(1));
+                    }
+                    if(pair!=null){
+                        add(a,body,(en?"Apostle: ":"Апостол: ")+LectionaryCycle.localize(pair.getString(0),en));
+                        add(a,body,(en?"Gospel: ":"Євангеліє: ")+LectionaryCycle.localize(pair.getString(1),en));
+                    }else{
+                        JSONArray office=tri==0?null:cycle.getJSONObject("lentenOffice").optJSONArray(String.valueOf(tri));
+                        if(office!=null){
+                            a.ui.heading(body,en?"Hours and Vespers (source in Ukrainian)":"Часи та вечірня");
+                            lines(a,body,office);
+                        }else add(a,body,en?"No verified base entry for this cycle day.":"Для цього дня циклу немає звіреного базового запису.");
+                    }
+                    if(winter)add(a,body,en?"Winter realignment and feast-day substitutions require further verification; ordinary indices are provisional.":"Зимове вирівнювання циклів та святкові заміни потребують звірки; рядові індекси попередні.");
+                    String[] feast=LectionaryCycle.fixedFeast(j,style);
+                    if(feast!=null){
+                        a.ui.heading(body,en?"Readings of the fixed feast":"Читання нерухомого свята");
+                        add(a,body,LectionaryCycle.localize(feast[0],en));
+                        add(a,body,LectionaryCycle.localize(feast[1],en));
+                        collision=true;
+                    }
+                    if(collision)add(a,body,en?"These are source readings, not a resolved combined service; apply the special rubric.":"Це читання окремих циклів, а не остаточний порядок їх поєднання; застосовується особливий устав.");
+                }
+            }catch(Exception e){add(a,body,en?"Lectionary unavailable.":"Лекціонарій недоступний.");}
+        }
         ScrollView scroll=a.ui.scroll(body);
         new AlertDialog.Builder(a).setTitle(en?"Readings and rubrics":"Читання та устав").setView(scroll).setPositiveButton(android.R.string.ok,null).show();
     }
