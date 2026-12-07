@@ -244,6 +244,11 @@ final class LiturgicalDetails {
                 }
             }catch(Exception e){android.util.Log.e("LiturgicalDetails","Unable to load lectionary",e);add(a,body,en?"Readings unavailable.":"Читання недоступні.");}
         }
+        java.util.List<String> hymns=HymnCycle.notes(date.jdn,date.calendarStyle,en);
+        if(!hymns.isEmpty()){
+            a.ui.heading(body,en?"Troparia and kontakia · selected hymns":"Тропарі та кондаки");
+            for(String line:hymns)add(a,body,line);
+        }
         java.util.List<String> chants=LiturgyChants.notes(date.jdn,date.calendarStyle,en);
         if(!chants.isEmpty()){
             a.ui.heading(body,en?"Liturgy · chant verses":"Літургія · прокимни та причасні");
