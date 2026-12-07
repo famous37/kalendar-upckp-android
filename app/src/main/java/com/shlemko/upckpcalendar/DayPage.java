@@ -60,7 +60,7 @@ final class DayPage {
             article.addView(label,ui.box(WRAP,WRAP));
         }
         footer.addView(article,ui.box(WRAP,WRAP));
-        footer.addView(new View(a),ui.flex());
+        footer.addView(new View(a),new LinearLayout.LayoutParams(0,0,1f));
         LinearLayout actions=ui.row(); actions.setGravity(Gravity.END);
         actions.addView(ui.icon(R.drawable.ic_date_jump,ui.accent,ChurchDate.language.getLanguage().equals("en")?"Go to date":"Перейти до дати",()->a.picker(date.jdn)),ui.box(48,48));
         actions.addView(ui.icon(R.drawable.ic_calculator,ui.accent,a.getString(R.string.feast_calculator),()->FeastCalculator.show(a,date.civil[0])),ui.box(48,48));

@@ -43,11 +43,12 @@ final class CalendarArticle {
     }
     private void overview(JSONObject article,JSONArray sections)throws JSONException{
         ui.above(page,ui.small(article.getString("edition"),ui.muted),4);
-        heading(article.getString("title"),26);
-        paragraph(article.getString("subtitle"),ui.ink);
+        heading(article.getString("title"),24);
+        TextView subtitle=ui.serif(article.getString("subtitle"),Math.max(15,a.fontSize()-1),ui.muted);
+        subtitle.setTextIsSelectable(true);ui.above(page,subtitle,6);
         ui.above(page,ui.text((en?"Author: ":"Автор: ")+article.getString("author"),16,ui.muted),8);
         if(en)ui.above(page,ui.text("English translation of the Ukrainian survey.",14,ui.muted),4);
-        ui.above(page,new View(a),12);ui.rule(page);
+        page.addView(new View(a),ui.box(MATCH,12));ui.rule(page);
         heading(contentsLabel(a),20);
         for(int i=0;i<sections.length();i++){
             final int index=i;JSONObject section=sections.getJSONObject(i);
@@ -58,7 +59,9 @@ final class CalendarArticle {
             ui.pad(name,4,0,8,0);row.addView(name,ui.flex());
             row.addView(ui.image(R.drawable.ic_right,ui.muted),ui.box(18,18));
             row.setBackground(ui.pressed(0,8,0));row.setFocusable(true);
-            row.setOnClickListener(v->a.showArticleSection(index));page.addView(row);ui.rule(page);
+            row.setTag("article_toc_"+index);
+            row.setContentDescription(section.getString("toc"));
+            row.setOnClickListener(v->a.showArticleSection(index));page.addView(row,ui.box(MATCH,WRAP));ui.rule(page);
         }
         ui.above(page,ui.link(R.drawable.ic_calculator,CalendarComparison.title(a),"",()->CalendarComparison.show(a,a.date.civil[0])),12);
     }
@@ -71,11 +74,11 @@ final class CalendarArticle {
             LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,ui.dp(3),1);p.rightMargin=i==sections.length()-1?0:ui.dp(4);progress.addView(bar,p);
         }
         ui.above(page,progress,6);
-        heading(section.getString("title"),25);
+        View chapterHeading=heading(section.getString("title"),25);chapterHeading.setTag("article_chapter_heading");
         JSONArray blocks=section.getJSONArray("blocks");
         for(int i=0;i<blocks.length();i++)block(blocks.getJSONObject(i));
         if(index==3)ui.above(page,ui.link(R.drawable.ic_calculator,CalendarComparison.title(a),"",()->CalendarComparison.show(a,a.date.civil[0])),12);
-        ui.above(page,new View(a),12);ui.rule(page);
+        page.addView(new View(a),ui.box(MATCH,12));ui.rule(page);
         if(index>0)ui.above(page,ui.link(R.drawable.ic_left,en?"Previous section":"Попередній розділ",sections.getJSONObject(index-1).getString("toc"),()->a.showArticleSection(index-1)),4);
         if(index+1<sections.length())ui.above(page,ui.link(0,en?"Next section":"Наступний розділ",sections.getJSONObject(index+1).getString("toc"),()->a.showArticleSection(index+1)),4);
         ui.above(page,ui.button(contentsLabel(a),()->a.showArticleSection(-1)),12);

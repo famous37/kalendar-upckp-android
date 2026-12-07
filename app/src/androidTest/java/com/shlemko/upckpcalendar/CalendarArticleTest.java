@@ -52,4 +52,34 @@ public class CalendarArticleTest {
         pressBack();
         rule.getScenario().onActivity(a->assertEquals(MainActivity.Screen.DAY,a.screen));
     }
+
+    @Test public void contentsVisibleAndEveryChapterOpensInBothLanguages() throws Exception {
+        Context ctx=InstrumentationRegistry.getInstrumentation().getTargetContext();
+        String original=CalendarPreferences.prefs(ctx).getString("language","uk");
+        try {
+            for(String lang:new String[]{"uk","en"}){
+                rule.getScenario().onActivity(a->{
+                    a.prefs.edit().putString("language",lang).commit();
+                    a.navigate(MainActivity.Screen.DAY);
+                });
+                rule.getScenario().recreate();
+                rule.getScenario().onActivity(a->a.openArticle());
+                // Do not scroll first: the first contents row must be visible on launch.
+                onView(withTagValue(org.hamcrest.Matchers.is((Object)"article_toc_0"))).check(matches(isDisplayed()));
+                for(int index=0;index<5;index++){
+                    final int chapter=index;
+                    onView(withTagValue(org.hamcrest.Matchers.is((Object)("article_toc_"+chapter))))
+                        .perform(androidx.test.espresso.action.ViewActions.scrollTo(),androidx.test.espresso.action.ViewActions.click());
+                    onView(withTagValue(org.hamcrest.Matchers.is((Object)"article_chapter_heading"))).check(matches(isDisplayed()));
+                    rule.getScenario().onActivity(a->assertEquals(chapter,a.articleSection));
+                    pressBack();
+                    rule.getScenario().onActivity(a->assertEquals(-1,a.articleSection));
+                    onView(withTagValue(org.hamcrest.Matchers.is((Object)"article_toc_0"))).check(matches(isDisplayed()));
+                }
+            }
+        } finally {
+            rule.getScenario().onActivity(a->a.prefs.edit().putString("language",original).commit());
+            rule.getScenario().recreate();
+        }
+    }
 }
