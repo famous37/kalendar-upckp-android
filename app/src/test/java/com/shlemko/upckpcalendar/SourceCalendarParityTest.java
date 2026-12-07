@@ -75,4 +75,33 @@ public class SourceCalendarParityTest {
             assertFalse(degree.label(true).matches(".*[\\p{IsCyrillic}].*"));
         }
     }
+    @Test public void civilHistoricalAnniversariesAndMovableMemorials(){
+        for(CalendarStyle s:CalendarStyle.values()){
+            for(int y=1;y<=9999;y++){
+                int[] days={j(y,6,11),j(y,7,14),j(y,10,22),j(y,4,26)};
+                String[] uk={"Патріарха Мстислава","Патріарха Володимира","інтронізації Патріарха Філарета","Чорнобильської"};
+                String[] en={"Patriarch Mstyslav","Patriarch Volodymyr","enthronement of Patriarch Filaret","Chornobyl"};
+                for(int k=0;k<days.length;k++){
+                    int n=days[k];
+                    if(!CalendarMath.supported(n))continue;
+                    final String u=uk[k],e=en[k];
+                    assertEquals(1,Menologion2019.memorials(n,s,false).stream().filter(v->v.contains(u)).count());
+                    assertEquals(1,Menologion2019.memorials(n,s,true).stream().filter(v->v.contains(e)).count());
+                    assertFalse(Menologion2019.memorials(n-1,s,false).stream().anyMatch(v->v.contains(u)));
+                    assertFalse(Menologion2019.memorials(n+1,s,true).stream().anyMatch(v->v.contains(e)));
+                }
+                int nat=s.jdn(y,12,25),sat=LectionaryCycle.nativitySaturday(nat);
+                if(CalendarMath.supported(sat)){
+                    assertTrue(Menologion2019.memorials(sat,s,true).contains("Saturday before the Nativity"));
+                    if(Math.floorMod(nat-1,7)==5)
+                        assertFalse(Menologion2019.memorials(nat-1,s,true).contains("Saturday before the Nativity"));
+                }
+                int lviv=LectionaryCycle.after(s.jdn(y,4,23),6);
+                if(CalendarMath.supported(lviv)){
+                    assertTrue(Menologion2019.memorials(lviv,s,true).contains("Lviv Icon of the Mother of God"));
+                    assertFalse(Menologion2019.memorials(lviv-1,s,true).contains("Lviv Icon of the Mother of God"));
+                }
+            }
+        }
+    }
 }
