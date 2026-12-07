@@ -224,8 +224,7 @@ final class LiturgicalDetails {
                             String[][] hoursReadings=FixedLectionary.royalHours(nativity);
                             for(int i=0;i<labels.length;i++){
                                 add(a,body,labels[i]);
-                                // NT readings verified in the Slavonic annual index; OT hour subdivisions under review.
-                                for(int k=1;k<hoursReadings[i].length;k++)add(a,body,LectionaryCycle.localize(hoursReadings[i][k],en));
+                                for(String reading:hoursReadings[i])add(a,body,LectionaryCycle.localize(reading,en));
                             }
                             collision=true;
                         }

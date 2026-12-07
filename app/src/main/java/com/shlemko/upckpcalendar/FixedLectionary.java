@@ -194,6 +194,8 @@ final class FixedLectionary {
         int w=Math.floorMod(eve,7);
         return w==5?eve-1:w==6?eve-2:eve;
     }
+    /** OT references: Ukrainian Bible index of church readings (paremias), Dec 24 / Jan 5.
+     * Keep the local Slavonic verse numbering, rather than mixing Bible editions. */
     static String[][] royalHours(boolean nativity){
         return nativity?new String[][]{
             {"Mic 5:2-4","Heb 1:1-12","Mt 1:18-25"},
@@ -202,7 +204,7 @@ final class FixedLectionary {
             {"Isa 9:6-7","Heb 2:11-18","Mt 2:13-23"}
         }:new String[][]{
             {"Isa 35:1-10","Acts 13:25-32","Mt 3:1-11"},
-            {"Isa 55:1-13","Acts 19:1-8","Mk 1:1-8"},
+            {"Isa 1:16-20","Acts 19:1-8","Mk 1:1-8"},
             {"Isa 12:3-6","Rom 6:3-11","Mk 1:9-15"},
             {"Isa 49:8-15","Tit 2:11-14,3:4-7","Mt 3:13-17"}
         };

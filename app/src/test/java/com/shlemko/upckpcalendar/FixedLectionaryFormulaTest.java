@@ -79,6 +79,26 @@ public final class FixedLectionaryFormulaTest {
         check(FixedLectionary.evesVespers(false).length==13);
         check(FixedLectionary.royalHours(true).length==4);
         check(FixedLectionary.royalHours(false).length==4);
+        // Ukrainian index of paremias: each Royal Hour has a prophecy, Apostle and Gospel.
+        String[][] expectedProphecies={{"Mic 5:2-4","Bar 3:36-4:4","Isa 7:10-16,8:1-4,8-10","Isa 9:6-7"},
+            {"Isa 35:1-10","Isa 1:16-20","Isa 12:3-6","Isa 49:8-15"}};
+        for(int feast=0;feast<2;feast++){
+            String[][] hours=FixedLectionary.royalHours(feast==0);
+            for(int hour=0;hour<4;hour++){
+                check(hours[hour].length==3);
+                check(hours[hour][0].equals(expectedProphecies[feast][hour]));
+                for(String reference:hours[hour]){
+                    check(LectionaryCycle.localize(reference,false).matches(".*[\\p{IsCyrillic}].*"));
+                    check(!LectionaryCycle.localize(reference,true).matches(".*[\\p{IsCyrillic}].*"));
+                }
+            }
+        }
+        for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN})
+            for(int year=1;year<=9999;year++)for(int eve:new int[]{s.jdn(year,1,5),s.jdn(year,12,24)}){
+                int weekday=Math.floorMod(eve,7),hours=FixedLectionary.royalHoursDay(eve);
+                check(hours==eve-(weekday==5?1:weekday==6?2:0));
+                check(Math.floorMod(hours,7)==(weekday>=5?4:weekday));
+            }
         check(LectionaryCycle.localize("2Kgs 2:6-14",false).equals("4 Цар. 2:6–14"));
         // Standard Menaion vigil rank, independent of the final combined service.
         for(int k:new int[]{117,120,130,423,508,511,715,926,1113,1205,1206})
