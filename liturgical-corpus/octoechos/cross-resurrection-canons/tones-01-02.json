@@ -11,7 +11,7 @@
   ],
   "source_edition": "Traditional Church Slavonic Sunday Octoechos at Azbyka; the Slavonic column is the translation base.",
   "source_locator_note": "Line numbers refer to retrieved web text, 2026-12-07; incipit and ode identify the hymn.",
-  "scope_note": "All non-irmos stanzas of tones 1 and 2; seven full irmoi of tone 2, nine incipit-only references pending expansion. Repetitions and Typikon assignment are not represented. No Android integration.",
+  "scope_note": "All non-irmos stanzas of tones 1 and 2; eight full irmoi of tone 2 and eight references to the existing Nativity irmoi for tone 1. Repetitions and Typikon assignment are not represented. No Android integration.",
   "editorial_notes": [
     {
       "id": "octoechos.cross-resurrection.1.7.2",
@@ -36,6 +36,10 @@
     {
       "id": "octoechos.cross-resurrection.1.6.2",
       "note": "Interpret Adam's sonship as participation by grace; compare Greek in final review."
+    },
+    {
+      "id": "octoechos.cross-resurrection.2.9.irmos",
+      "note": "Expanded incipit using the Church Slavonic Irmologion, tone 2. The first tone uses the first Nativity canon's irmoi, already present in KatavasiaCycle; no duplication."
     }
   ],
   "tones": [
@@ -47,7 +51,9 @@
           "ode": 1,
           "irmos": {
             "source_incipit": "Христос раждается",
-            "status": "incipit_only_full_text_pending"
+            "status": "existing_text_reference",
+            "ref": "KatavasiaCycle.text(Cycle.NATIVITY,1,en)",
+            "source_url": "https://azbyka.ru/bogosluzhenie/kanony-na-rozhdestvo-hristovo/"
           },
           "hymns": [
             {
@@ -80,7 +86,9 @@
           "ode": 3,
           "irmos": {
             "source_incipit": "Прежде век от Отца",
-            "status": "incipit_only_full_text_pending"
+            "status": "existing_text_reference",
+            "ref": "KatavasiaCycle.text(Cycle.NATIVITY,3,en)",
+            "source_url": "https://azbyka.ru/bogosluzhenie/kanony-na-rozhdestvo-hristovo/"
           },
           "hymns": [
             {
@@ -113,7 +121,9 @@
           "ode": 4,
           "irmos": {
             "source_incipit": "Жезл из корене Иессеова",
-            "status": "incipit_only_full_text_pending"
+            "status": "existing_text_reference",
+            "ref": "KatavasiaCycle.text(Cycle.NATIVITY,4,en)",
+            "source_url": "https://azbyka.ru/bogosluzhenie/kanony-na-rozhdestvo-hristovo/"
           },
           "hymns": [
             {
@@ -146,7 +156,9 @@
           "ode": 5,
           "irmos": {
             "source_incipit": "Бог сый мира",
-            "status": "incipit_only_full_text_pending"
+            "status": "existing_text_reference",
+            "ref": "KatavasiaCycle.text(Cycle.NATIVITY,5,en)",
+            "source_url": "https://azbyka.ru/bogosluzhenie/kanony-na-rozhdestvo-hristovo/"
           },
           "hymns": [
             {
@@ -179,7 +191,9 @@
           "ode": 6,
           "irmos": {
             "source_incipit": "Из утробы Иону",
-            "status": "incipit_only_full_text_pending"
+            "status": "existing_text_reference",
+            "ref": "KatavasiaCycle.text(Cycle.NATIVITY,6,en)",
+            "source_url": "https://azbyka.ru/bogosluzhenie/kanony-na-rozhdestvo-hristovo/"
           },
           "hymns": [
             {
@@ -212,7 +226,9 @@
           "ode": 7,
           "irmos": {
             "source_incipit": "Отроцы благочестию",
-            "status": "incipit_only_full_text_pending"
+            "status": "existing_text_reference",
+            "ref": "KatavasiaCycle.text(Cycle.NATIVITY,7,en)",
+            "source_url": "https://azbyka.ru/bogosluzhenie/kanony-na-rozhdestvo-hristovo/"
           },
           "hymns": [
             {
@@ -245,7 +261,9 @@
           "ode": 8,
           "irmos": {
             "source_incipit": "Чуда преестественнаго",
-            "status": "incipit_only_full_text_pending"
+            "status": "existing_text_reference",
+            "ref": "KatavasiaCycle.text(Cycle.NATIVITY,8,en)",
+            "source_url": "https://azbyka.ru/bogosluzhenie/kanony-na-rozhdestvo-hristovo/"
           },
           "hymns": [
             {
@@ -278,7 +296,9 @@
           "ode": 9,
           "irmos": {
             "source_incipit": "Таинство странное",
-            "status": "incipit_only_full_text_pending"
+            "status": "existing_text_reference",
+            "ref": "KatavasiaCycle.text(Cycle.NATIVITY,9,en)",
+            "source_url": "https://azbyka.ru/bogosluzhenie/kanony-na-rozhdestvo-hristovo/"
           },
           "hymns": [
             {
@@ -528,8 +548,12 @@
         {
           "ode": 9,
           "irmos": {
+            "id": "octoechos.cross-resurrection.2.9.irmos",
+            "kind": "irmos",
             "source_incipit": "От Бога Бога Слова",
-            "status": "incipit_only_full_text_pending"
+            "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-2",
+            "uk": "Бога Слово від Бога, що невимовною премудрістю прийшов оновити Адама, який через споживання їжі тяжко впав у тління, і невимовно воплотився від Святої Діви заради нас, — Його, вірні, однодушно піснями величаємо.",
+            "en": "God the Word from God, who in ineffable wisdom came to renew Adam, grievously fallen into corruption through eating, and was ineffably incarnate of the holy Virgin for our sake: him we faithful magnify with one mind in hymns."
           },
           "hymns": [
             {
