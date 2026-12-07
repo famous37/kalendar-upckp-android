@@ -17,7 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
+        id: historical-art-cache
         with:
           path: .cache/historical-art
           key: historical-art-v1-${{ hashFiles('tools/historical-art.json') }}
@@ -26,6 +27,11 @@ jobs:
         run: |
           python -m pip install --quiet Pillow==11.3.0
           python tools/import-historical-art.py
+      - uses: actions/cache/save@v4
+        if: steps.historical-art-cache.outputs.cache-hit != 'true'
+        with:
+          path: .cache/historical-art
+          key: historical-art-v1-${{ hashFiles('tools/historical-art.json') }}
       - uses: actions/upload-artifact@v4
         with:
           name: verified-calendar-art
