@@ -11,7 +11,7 @@ public final class FixedLectionaryFormulaTest {
             check(!e.uk.isEmpty()&&!e.en.isEmpty()&&!e.apostle.isEmpty()&&!e.gospel.isEmpty());
             keys.add(e.key);
         }
-        check(keys.size()==47);
+        check(keys.size()==64);
         for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
             for(int y=1900;y<=2200;y++){
                 for(FixedLectionary.Entry e:FixedLectionary.ENTRIES){
@@ -44,6 +44,16 @@ public final class FixedLectionaryFormulaTest {
         check(!ServiceRank.Rank.POLYELEOS.vigil);
         check(!ServiceRank.Rank.DOXOLOGY.polyeleos);
         check(ServiceRank.Rank.DOXOLOGY.doxology);
+        for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+            for(int y=1900;y<=2200;y++){
+                int p=s.pascha(y);
+                check(FixedLectionary.supplementary(p+63,s).stream().anyMatch(e->e.apostle.equals("Heb 11:33-12:2")));
+                int dem=LectionaryCycle.before(s.jdn(y,10,26),5);
+                check(FixedLectionary.supplementary(dem,s).stream().anyMatch(e->e.gospel.equals("Jn 5:24-30")));
+                check(FixedLectionary.lesserWaterBlessing(p+24,s));
+                check(FixedLectionary.lesserWaterBlessing(s.jdn(y,8,1),s));
+            }
+        }
         System.out.println("Fixed lectionary: "+checks+" checks passed");
     }
 }

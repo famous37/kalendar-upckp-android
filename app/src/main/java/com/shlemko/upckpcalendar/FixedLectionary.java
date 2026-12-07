@@ -63,6 +63,25 @@ final class FixedLectionary {
         new Entry(1018, "Апостол і євангеліст Лука", "Apostle and Evangelist Luke", "", "Col 4:5-9,14,18", "Lk 10:16-21", ""),
         new Entry(1023, "Апостол Яків, брат Господній", "Apostle James, the Brother of the Lord", "", "Gal 1:11-19", "Mt 13:54-58", ""),
         new Entry(1026, "Великомученик Димитрій Солунський", "Great Martyr Demetrius of Thessalonica", "", "2Tim 2:1-10", "Jn 15:17-16:2", ""),
+        new Entry(425, "Апостол і євангеліст Марко", "Apostle and Evangelist Mark", "Lk 10:1-15", "1Pet 5:6-14", "Mk 6:7-13", ""),
+        new Entry(430, "Апостол Яків Зеведеїв", "Apostle James son of Zebedee", "Jn 21:15-25", "Acts 12:1-11", "Lk 5:1-11", ""),
+        new Entry(503, "Преподобний Феодосій Києво-Печерський", "Venerable Theodosius of the Kyiv Caves", "Lk 6:17-23", "Heb 13:7-16", "Mt 11:27-30", ""),
+        new Entry(611, "Апостоли Варфоломій і Варнава", "Apostles Bartholomew and Barnabas", "Jn 21:15-25", "Acts 11:19-26,29-30", "Lk 10:16-21", ""),
+        new Entry(619, "Апостол Юда, брат Господній", "Apostle Jude, brother of the Lord", "", "Jude 1:1-10", "Jn 14:21-24", ""),
+        new Entry(801, "Сім мучеників Маккавеїв", "Seven Maccabean Martyrs", "", "Heb 11:33-12:2", "Mt 10:32-36,11:1", ""),
+        new Entry(823, "Віддання Успіння Пресвятої Богородиці", "Leave-taking of the Dormition", "", "Phil 2:5-11", "Lk 10:38-42,11:27-28", ""),
+        new Entry(901, "Преподобний Симеон Стовпник", "Venerable Simeon the Stylite", "", "Col 3:12-16", "Mt 11:27-30", ""),
+        new Entry(912, "Віддання Різдва Пресвятої Богородиці", "Leave-taking of the Nativity of the Theotokos", "", "Phil 2:5-11", "Lk 10:38-42,11:27-28", ""),
+        new Entry(913, "Оновлення храму Воскресіння Христового в Єрусалимі", "Dedication of the Church of the Resurrection in Jerusalem", "", "Heb 3:1-4", "Mt 16:13-18", ""),
+        new Entry(925, "Преподобний Сергій Радонезький", "Venerable Sergius of Radonezh", "", "Gal 5:22-6:2", "Lk 6:17-23", ""),
+        new Entry(1113, "Святитель Іоан Золотоустий", "St John Chrysostom", "", "Heb 7:26-8:2", "Jn 10:9-16", ""),
+        new Entry(1114, "Апостол Филип", "Apostle Philip", "Mt 9:1-8", "1Cor 4:9-16", "Jn 1:43-51", ""),
+        new Entry(1116, "Апостол і євангеліст Матфей", "Apostle and Evangelist Matthew", "Mt 9:1-8", "1Cor 4:9-16", "Mt 9:9-13", ""),
+        new Entry(1123, "Благовірний князь Олександр Невський", "Right-believing Prince Alexander Nevsky", "Mt 11:27-30", "Gal 5:22-6:2", "Mt 11:27-30", ""),
+        new Entry(1125, "Віддання Введення в храм Пресвятої Богородиці", "Leave-taking of the Entrance of the Theotokos", "", "Heb 9:1-7", "Lk 10:38-42,11:27-28", ""),
+        new Entry(1130, "Апостол Андрій Первозваний", "Apostle Andrew the First-called", "Mt 4:18-23", "1Cor 4:9-16", "Jn 1:35-51", ""),
+        new Entry(1205, "Преподобний Сава Освячений", "Venerable Sabbas the Sanctified", "Lk 6:17-23", "Gal 5:22-6:2", "Mt 11:27-30", ""),
+        new Entry(1227, "Апостол, первомученик і архідиякон Стефан", "Apostle, Protomartyr and Archdeacon Stephen", "", "Acts 6:8-15,7:1-5,47-60", "Mt 21:33-42", ""),
     };
     private FixedLectionary(){}
     static int[] serviceDates(Entry e,int year,CalendarStyle s){
@@ -85,6 +104,20 @@ final class FixedLectionary {
         return out;
     }
     static boolean conditional(Entry e,int j,CalendarStyle s){return serviceDates(e,s.date(j)[0],s).length>1;}
+    static List<Entry> supplementary(int j,CalendarStyle s){
+        List<Entry> out=new ArrayList<>();
+        if(s==CalendarStyle.GREGORIAN)return out;
+        int y=s.date(j)[0],p=SundayCycle.previousPascha(j,s);
+        // Local UOC-KP observance: second Sunday after Pentecost.
+        if(j==p+63)out.add(new Entry(0,"Усі святі землі Української","All Saints of the Ukrainian Land","","Heb 11:33-12:2","Mt 4:25-5:12",""));
+        // The Demetrius memorial Saturday is strictly before 26 October.
+        if(j==LectionaryCycle.before(s.jdn(y,10,26),5))
+            out.add(new Entry(0,"Димитрівська поминальна субота · за упокій","Demetrius Memorial Saturday · departed","","1Thess 4:13-17","Jn 5:24-30",""));
+        return out;
+    }
+    static boolean lesserWaterBlessing(int j,CalendarStyle s){
+        return s!=CalendarStyle.GREGORIAN&&(LectionaryCycle.fixedKey(j,s)==801||LectionaryCycle.elapsed(j,s)==24);
+    }
     static int royalHoursDay(int eve){
         int w=Math.floorMod(eve,7);
         return w==5?eve-1:w==6?eve-2:eve;

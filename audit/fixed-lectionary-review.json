@@ -3,14 +3,17 @@
   "description": "Universal month/day index. Archive candidates and source markers are retained for review only, not assigned as confirmed readings or ranks. No year-specific runtime dispatch.",
   "counts": {
     "dates": 366,
-    "curatedServices": 48,
-    "curatedDates": 47,
+    "curatedServices": 67,
+    "curatedDates": 64,
     "archiveCandidateDates": 92,
     "archiveCandidateRows": 93,
     "datesWithOriginalMarkers": 187,
     "addedIndependentPairs": 15,
     "addedDatesWithArchiveCandidates": 14,
-    "explicitRankDates": 37
+    "explicitRankDates": 37,
+    "latestAddedServices": 19,
+    "archiveCandidateDatesWithCurated": 49,
+    "archiveCandidateDatesWithoutCurated": 43
   },
   "days": {
     "01-01": {
@@ -1000,7 +1003,9 @@
       "rankStatus": "unresolved_marker_legend"
     },
     "04-25": {
-      "curated": [],
+      "curated": [
+        "Апостол і євангеліст Марко"
+      ],
       "archiveCandidates": [
         {
           "reading": "Ап.: 1 Пет., 63 зач., V, 6 – 14. Мк., 23 зач., VI, 7 – 13.",
@@ -1015,7 +1020,8 @@
       "originalRankMarkers": [
         "r+"
       ],
-      "rankStatus": "standard_typikon_rank_independently_documented"
+      "rankStatus": "standard_typikon_rank_independently_documented",
+      "reviewNote": "Пара літургії зіставлена з архівом УПЦ КП та місячним покажчиком OCA. Утреня, якщо наведена, з архіву УПЦ КП."
     },
     "04-26": {
       "curated": [],
@@ -1052,7 +1058,9 @@
       "rankStatus": "unresolved_marker_legend"
     },
     "04-30": {
-      "curated": [],
+      "curated": [
+        "Апостол Яків Зеведеїв"
+      ],
       "archiveCandidates": [
         {
           "reading": "Ап.: Діян., 29 зач., ХІІ, 1 – 11. Лк., 17 зач., V, 1 – 11.",
@@ -1067,7 +1075,8 @@
       "originalRankMarkers": [
         "r+"
       ],
-      "rankStatus": "standard_typikon_rank_independently_documented"
+      "rankStatus": "standard_typikon_rank_independently_documented",
+      "reviewNote": "Пара літургії зіставлена з архівом УПЦ КП та місячним покажчиком OCA. Утреня, якщо наведена, з архіву УПЦ КП."
     },
     "05-01": {
       "curated": [],
@@ -1109,7 +1118,9 @@
       "rankStatus": "unresolved_marker_legend"
     },
     "05-03": {
-      "curated": [],
+      "curated": [
+        "Преподобний Феодосій Києво-Печерський"
+      ],
       "archiveCandidates": [
         {
           "reading": "Прп.: Євр., 334 зач., ХІІІ, 7 – 16. Мф., 43 зач., ХІ, 27 – 30.",
@@ -1124,7 +1135,8 @@
       "originalRankMarkers": [
         "_"
       ],
-      "rankStatus": "unresolved_marker_legend"
+      "rankStatus": "unresolved_marker_legend",
+      "reviewNote": "Пара літургії зіставлена з архівом УПЦ КП та місячним покажчиком OCA. Утреня, якщо наведена, з архіву УПЦ КП."
     },
     "05-04": {
       "curated": [],
@@ -1443,7 +1455,9 @@
       "rankStatus": "unresolved_marker_legend"
     },
     "06-11": {
-      "curated": [],
+      "curated": [
+        "Апостоли Варфоломій і Варнава"
+      ],
       "archiveCandidates": [
         {
           "reading": "Літ. – Апп.: Діян., 28 зач., ХІ, 19 – 26, 29 – 30. Лк., 51 зач., Х, 16 – 21.",
@@ -1458,7 +1472,8 @@
       "originalRankMarkers": [
         "r+"
       ],
-      "rankStatus": "unresolved_marker_legend"
+      "rankStatus": "unresolved_marker_legend",
+      "reviewNote": "Пара літургії зіставлена з архівом УПЦ КП та місячним покажчиком OCA. Утреня, якщо наведена, з архіву УПЦ КП."
     },
     "06-12": {
       "curated": [],
@@ -1507,7 +1522,9 @@
       "rankStatus": "unresolved_marker_legend"
     },
     "06-19": {
-      "curated": [],
+      "curated": [
+        "Апостол Юда, брат Господній"
+      ],
       "archiveCandidates": [
         {
           "reading": "Ап.: Іуд., 77 зач., І, 1 – 10. Ін., 48 зач., ХІV, 21 – 24.",
@@ -1523,7 +1540,8 @@
         "r+",
         "-"
       ],
-      "rankStatus": "standard_typikon_rank_independently_documented"
+      "rankStatus": "standard_typikon_rank_independently_documented",
+      "reviewNote": "Пара літургії зіставлена з архівом УПЦ КП та місячним покажчиком OCA. Утреня, якщо наведена, з архіву УПЦ КП."
     },
     "06-20": {
       "curated": [],
@@ -1571,7 +1589,8 @@
       "originalRankMarkers": [
         "_"
       ],
-      "rankStatus": "standard_typikon_rank_independently_documented"
+      "rankStatus": "standard_typikon_rank_independently_documented",
+      "reviewNote": "УПЦ КП і слов'янський покажчик: Рим. 13:12–14:4, Лк. 1:5–25,57–68,76,80. OCA: Рим. 13:11–14:4, Лк. 1:1–25,57–68,76,80. Збережено місцевий варіант."
     },
     "06-25": {
       "curated": [],
@@ -2028,7 +2047,8 @@
     },
     "08-01": {
       "curated": [
-        "Винесення чесних древ Хреста"
+        "Винесення чесних древ Хреста",
+        "Сім мучеників Маккавеїв"
       ],
       "archiveCandidates": [
         {
@@ -2046,7 +2066,8 @@
         "_",
         "_"
       ],
-      "rankStatus": "standard_typikon_rank_independently_documented"
+      "rankStatus": "standard_typikon_rank_independently_documented",
+      "reviewNote": "Пара літургії зіставлена з архівом УПЦ КП та місячним покажчиком OCA. Утреня, якщо наведена, з архіву УПЦ КП."
     },
     "08-02": {
       "curated": [],
@@ -2231,7 +2252,9 @@
       "rankStatus": "unresolved_marker_legend"
     },
     "08-23": {
-      "curated": [],
+      "curated": [
+        "Віддання Успіння Пресвятої Богородиці"
+      ],
       "archiveCandidates": [
         {
           "reading": "Богородиці: Флп. 240 зач., ІІ, 5 – 11. Лк., 54 зач., Х, 38 – 42; ХІ, 27 – 28.",
@@ -2244,7 +2267,8 @@
         }
       ],
       "originalRankMarkers": [],
-      "rankStatus": "no_marker_observed"
+      "rankStatus": "no_marker_observed",
+      "reviewNote": "Пара літургії зіставлена з архівом УПЦ КП та місячним покажчиком OCA. Утреня, якщо наведена, з архіву УПЦ КП."
     },
     "08-24": {
       "curated": [],
@@ -2320,7 +2344,8 @@
       ],
       "archiveCandidates": [],
       "originalRankMarkers": [],
-      "rankStatus": "standard_typikon_rank_independently_documented"
+      "rankStatus": "standard_typikon_rank_independently_documented",
+      "reviewNote": "Слов'янський покажчик: Діян. 13:25–32; OCA: 13:25–33. Збережено слов'янські межі."
     },
     "08-30": {
       "curated": [],
@@ -2349,7 +2374,8 @@
     },
     "09-01": {
       "curated": [
-        "Церковне новоліття"
+        "Церковне новоліття",
+        "Преподобний Симеон Стовпник"
       ],
       "archiveCandidates": [
         {
@@ -2363,7 +2389,8 @@
         }
       ],
       "originalRankMarkers": [],
-      "rankStatus": "no_marker_observed"
+      "rankStatus": "no_marker_observed",
+      "reviewNote": "Пара літургії зіставлена з архівом УПЦ КП та місячним покажчиком OCA. Утреня, якщо наведена, з архіву УПЦ КП."
     },
     "09-02": {
       "curated": [],
@@ -2478,7 +2505,9 @@
       "rankStatus": "no_marker_observed"
     },
     "09-12": {
-      "curated": [],
+      "curated": [
+        "Віддання Різдва Пресвятої Богородиці"
+      ],
       "archiveCandidates": [
         {
           "reading": "Богородиці: Флп. 240 зач., ІІ, 5 – 11. Лк., 54 зач., Х, 38 – 42; ХІ, 27 – 28.",
@@ -2491,15 +2520,19 @@
         }
       ],
       "originalRankMarkers": [],
-      "rankStatus": "no_marker_observed"
+      "rankStatus": "no_marker_observed",
+      "reviewNote": "Пара літургії зіставлена з архівом УПЦ КП та місячним покажчиком OCA. Утреня, якщо наведена, з архіву УПЦ КП."
     },
     "09-13": {
-      "curated": [],
+      "curated": [
+        "Оновлення храму Воскресіння Христового в Єрусалимі"
+      ],
       "archiveCandidates": [],
       "originalRankMarkers": [
         "-"
       ],
-      "rankStatus": "standard_typikon_rank_independently_documented"
+      "rankStatus": "standard_typikon_rank_independently_documented",
+      "reviewNote": "Пара літургії зіставлена з архівом УПЦ КП та місячним покажчиком OCA. Утреня, якщо наведена, з архіву УПЦ КП."
     },
     "09-14": {
       "curated": [
@@ -2621,7 +2654,9 @@
       "rankStatus": "no_marker_observed"
     },
     "09-25": {
-      "curated": [],
+      "curated": [
+        "Преподобний Сергій Радонезький"
+      ],
       "archiveCandidates": [
         {
           "reading": "Прп.: Гал., 213 зач., V, 22 – VI, 2. Лк., 24 зач., VI, 17 – 23 (підзачало).",
@@ -2636,7 +2671,8 @@
       "originalRankMarkers": [
         "_"
       ],
-      "rankStatus": "unresolved_marker_legend"
+      "rankStatus": "unresolved_marker_legend",
+      "reviewNote": "Пара літургії зіставлена з архівом УПЦ КП та місячним покажчиком OCA. Утреня, якщо наведена, з архіву УПЦ КП."
     },
     "09-26": {
       "curated": [
@@ -3134,7 +3170,9 @@
       "rankStatus": "no_marker_observed"
     },
     "11-13": {
-      "curated": [],
+      "curated": [
+        "Святитель Іоан Золотоустий"
+      ],
       "archiveCandidates": [
         {
           "reading": "Свт.: Євр., 318 зач., VІІ, 26 – VІІІ, 2. Ін., 36 зач., Х, 9 – 16.",
@@ -3149,10 +3187,13 @@
       "originalRankMarkers": [
         "r+"
       ],
-      "rankStatus": "unresolved_marker_legend"
+      "rankStatus": "unresolved_marker_legend",
+      "reviewNote": "Пара літургії зіставлена з архівом УПЦ КП та місячним покажчиком OCA. Утреня, якщо наведена, з архіву УПЦ КП."
     },
     "11-14": {
-      "curated": [],
+      "curated": [
+        "Апостол Филип"
+      ],
       "archiveCandidates": [
         {
           "reading": "Літ. – Ап.: 1 Кор., 131 зач., ІV, 9 – 16. Ін., 5 зач., І, 43 – 51.",
@@ -3168,7 +3209,8 @@
         "r+",
         "_"
       ],
-      "rankStatus": "standard_typikon_rank_independently_documented"
+      "rankStatus": "standard_typikon_rank_independently_documented",
+      "reviewNote": "Пара літургії зіставлена з архівом УПЦ КП та місячним покажчиком OCA. Утреня, якщо наведена, з архіву УПЦ КП."
     },
     "11-15": {
       "curated": [],
@@ -3190,7 +3232,9 @@
       "rankStatus": "unresolved_marker_legend"
     },
     "11-16": {
-      "curated": [],
+      "curated": [
+        "Апостол і євангеліст Матфей"
+      ],
       "archiveCandidates": [
         {
           "reading": "Літ. – Ап.: 1 Кор., 131 зач., ІV, 9 – 16. Мф., 30 зач., ІХ, 9 – 13.",
@@ -3205,7 +3249,8 @@
       "originalRankMarkers": [
         "r+"
       ],
-      "rankStatus": "standard_typikon_rank_independently_documented"
+      "rankStatus": "standard_typikon_rank_independently_documented",
+      "reviewNote": "Пара літургії зіставлена з архівом УПЦ КП та місячним покажчиком OCA. Утреня, якщо наведена, з архіву УПЦ КП."
     },
     "11-17": {
       "curated": [],
@@ -3263,7 +3308,9 @@
       "rankStatus": "unresolved_marker_legend"
     },
     "11-23": {
-      "curated": [],
+      "curated": [
+        "Благовірний князь Олександр Невський"
+      ],
       "archiveCandidates": [
         {
           "reading": "Літ. – Блгв. кн.: Гал., 213 зач., V, 22 – VІ, 2. Мф., 43 зач., ХІ, 27 – 30.",
@@ -3278,7 +3325,8 @@
       "originalRankMarkers": [
         "_"
       ],
-      "rankStatus": "unresolved_marker_legend"
+      "rankStatus": "unresolved_marker_legend",
+      "reviewNote": "Пара літургії зіставлена з архівом УПЦ КП та місячним покажчиком OCA. Утреня, якщо наведена, з архіву УПЦ КП."
     },
     "11-24": {
       "curated": [],
@@ -3290,7 +3338,9 @@
       "rankStatus": "unresolved_marker_legend"
     },
     "11-25": {
-      "curated": [],
+      "curated": [
+        "Віддання Введення в храм Пресвятої Богородиці"
+      ],
       "archiveCandidates": [
         {
           "reading": "Богородиці: Євр., 320 зач., ІХ, 1 – 7. Лк., 54 зач., Х, 38 – 42; ХІ, 27 – 28.",
@@ -3303,7 +3353,8 @@
         }
       ],
       "originalRankMarkers": [],
-      "rankStatus": "no_marker_observed"
+      "rankStatus": "no_marker_observed",
+      "reviewNote": "Пара літургії зіставлена з архівом УПЦ КП та місячним покажчиком OCA. Утреня, якщо наведена, з архіву УПЦ КП."
     },
     "11-26": {
       "curated": [],
@@ -3335,7 +3386,9 @@
       "rankStatus": "unresolved_marker_legend"
     },
     "11-30": {
-      "curated": [],
+      "curated": [
+        "Апостол Андрій Первозваний"
+      ],
       "archiveCandidates": [
         {
           "reading": "Літ. – Ап.: 1 Кор., 131 зач., ІV, 9 – 16. Ін., 4 зач., І, 35 – 51.",
@@ -3350,7 +3403,8 @@
       "originalRankMarkers": [
         "r+"
       ],
-      "rankStatus": "standard_typikon_rank_independently_documented"
+      "rankStatus": "standard_typikon_rank_independently_documented",
+      "reviewNote": "Пара літургії зіставлена з архівом УПЦ КП та місячним покажчиком OCA. Утреня, якщо наведена, з архіву УПЦ КП."
     },
     "12-01": {
       "curated": [],
@@ -3396,7 +3450,9 @@
       "rankStatus": "unresolved_marker_legend"
     },
     "12-05": {
-      "curated": [],
+      "curated": [
+        "Преподобний Сава Освячений"
+      ],
       "archiveCandidates": [
         {
           "reading": "Літ. – Прп.: Гал., 213 зач., V, 22 – VІ, 2. Мф., 43 зач., ХІ, 27 – 30.",
@@ -3411,7 +3467,8 @@
       "originalRankMarkers": [
         "_"
       ],
-      "rankStatus": "unresolved_marker_legend"
+      "rankStatus": "unresolved_marker_legend",
+      "reviewNote": "Пара літургії зіставлена з архівом УПЦ КП та місячним покажчиком OCA. Утреня, якщо наведена, з архіву УПЦ КП."
     },
     "12-06": {
       "curated": [
@@ -3618,12 +3675,15 @@
       "rankStatus": "no_marker_observed"
     },
     "12-27": {
-      "curated": [],
+      "curated": [
+        "Апостол, первомученик і архідиякон Стефан"
+      ],
       "archiveCandidates": [],
       "originalRankMarkers": [
         "r+"
       ],
-      "rankStatus": "unresolved_marker_legend"
+      "rankStatus": "unresolved_marker_legend",
+      "reviewNote": "Пара літургії зіставлена з архівом УПЦ КП та місячним покажчиком OCA. Утреня, якщо наведена, з архіву УПЦ КП."
     },
     "12-28": {
       "curated": [],

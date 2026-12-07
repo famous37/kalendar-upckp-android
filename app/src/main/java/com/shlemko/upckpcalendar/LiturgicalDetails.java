@@ -162,14 +162,21 @@ final class LiturgicalDetails {
                     if(tri==0&&(LectionaryCycle.winterWeekdayRepeat(j,style,false)||LectionaryCycle.winterWeekdayRepeat(j,style,true)))
                         add(a,body,en?"Weekday readings realigned by the Theophany repetition rule.":"Рядові читання вирівняно за правилом Богоявленської відступки.");
                     if(winter)add(a,body,en?"Winter weekend and festal substitutions require the daily rubric.":"Зимові суботні, недільні та святкові заміни потребують звірки за уставом дня.");
-                    for(FixedLectionary.Entry feast:FixedLectionary.readings(j,style)){
+                    java.util.List<FixedLectionary.Entry> fixedReadings=FixedLectionary.readings(j,style);
+                    fixedReadings.addAll(FixedLectionary.supplementary(j,style));
+                    for(FixedLectionary.Entry feast:fixedReadings){
                         a.ui.heading(body,feast.title(en));
-                        if(FixedLectionary.conditional(feast,j,style))
+                        if(feast.key!=0&&FixedLectionary.conditional(feast,j,style))
                             add(a,body,en?"If the service is appointed on this date.":"Якщо службу призначено на цей день.");
                         if(!feast.matins.isEmpty())add(a,body,(en?"Matins: ":"Утреня: ")+LectionaryCycle.localize(feast.matins,en));
                         add(a,body,(en?"Apostle: ":"Апостол: ")+LectionaryCycle.localize(feast.apostle,en));
                         add(a,body,(en?"Gospel: ":"Євангеліє: ")+LectionaryCycle.localize(feast.gospel,en));
                         collision=true;
+                    }
+                    if(FixedLectionary.lesserWaterBlessing(j,style)){
+                        a.ui.heading(body,en?"Lesser Blessing of Water":"Мале освячення води");
+                        add(a,body,LectionaryCycle.localize("Heb 2:11-18",en));
+                        add(a,body,LectionaryCycle.localize("Jn 5:1-4",en));
                     }
                     for(boolean nativity:new boolean[]{true,false}){
                         int year=style.date(j)[0];

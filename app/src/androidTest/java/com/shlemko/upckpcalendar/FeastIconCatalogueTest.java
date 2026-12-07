@@ -72,7 +72,13 @@ public class FeastIconCatalogueTest {
                 assertEquals("james_just",FeastIcon.forDate(new ChurchDate(style.jdn(2026,10,23))));
                 assertEquals("theodore_stratelates",FeastIcon.forDate(new ChurchDate(style.jdn(2026,2,8))));
                 assertEquals("theodore_stratelates",FeastIcon.forDate(new ChurchDate(style.jdn(2026,6,8))));
-                assertEquals("john_climacus",FeastIcon.forDate(new ChurchDate(style.jdn(2026,3,30))));
+                // 30 March 2026 Julian = 12 April Gregorian = Orthodox Pascha.
+                // Test the fixed saint on a non-colliding date, and the precedence separately.
+                assertEquals("john_climacus",FeastIcon.forDate(new ChurchDate(style.jdn(2027,3,30))));
+                if(style==CalendarStyle.JULIAN){
+                    assertEquals(style.pascha(2026),style.jdn(2026,3,30));
+                    assertEquals("pascha",FeastIcon.forDate(new ChurchDate(style.jdn(2026,3,30))));
+                }
                 assertEquals("john_climacus",FeastIcon.forDate(new ChurchDate(style.pascha(2027)-21)));
                 assertEquals("anthony_great",FeastIcon.forDate(new ChurchDate(style.jdn(2027,1,17))));
                 assertEquals("mercurius",FeastIcon.forDate(new ChurchDate(style.jdn(2027,11,24))));
