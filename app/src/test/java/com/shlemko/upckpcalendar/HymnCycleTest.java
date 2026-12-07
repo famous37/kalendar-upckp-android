@@ -60,9 +60,9 @@ public class HymnCycleTest {
     @Test public void forefeastPropers(){
         for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
             int y=2026;
-            int[] keys={102,103,104,805,814,907,1220};
+            int[] keys={102,103,104,105,324,805,814,907,913,1220,1224};
             for(int k:keys)valid(HymnCycle.forefeast(s.jdn(y,k/100,k%100),s));
-            for(int k:new int[]{105,106,806,815,908,1225})
+            for(int k:new int[]{106,806,815,908,1225})
                 assertNull(HymnCycle.forefeast(s.jdn(y,k/100,k%100),s));
             int f=MeetingCycle.feastDelta(s.jdn(y,2,2),s);
             int d=MeetingCycle.forefeastDelta(f);
