@@ -20,6 +20,43 @@ public class HymnCycleTest {
         assertEquals(0,HymnCycle.weekday(6).length);
         assertNull(HymnCycle.resurrection(0));assertNull(HymnCycle.resurrection(9));
     }
+
+    @Test public void holyWeekTexts(){
+        int[] counts={4,4,4,4,6,8};
+        for(boolean en:new boolean[]{false,true}){
+            java.util.List<String> outside=new java.util.ArrayList<>();
+            assertFalse(HymnCycle.appendHolyWeek(outside,-7,en));
+            assertFalse(HymnCycle.appendHolyWeek(outside,0,en));
+            assertTrue(outside.isEmpty());
+            for(int d=-6;d<=-1;d++){
+                java.util.List<String> out=new java.util.ArrayList<>();
+                assertTrue(HymnCycle.appendHolyWeek(out,d,en));
+                assertEquals(counts[d+6],out.size());
+                for(String line:out)assertFalse(line.trim().isEmpty());
+            }
+        }
+    }
+    @Test public void festalHymnWindows(){
+        for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+            int y=2026;
+            int[][] windows={{1,6,14},{8,6,13},{8,15,23},{9,8,12},{9,14,21},{11,21,25},{12,25,31}};
+            for(int[] w:windows){
+                int first=s.jdn(y,w[0],w[1]),last=s.jdn(y,w[0],w[2]);
+                HymnCycle.Pair p=HymnCycle.fixed(first,s);valid(p);
+                assertNull(HymnCycle.afterfeast(first,s));
+                for(int j=first+1;j<=last;j++)assertSame(p,HymnCycle.afterfeast(j,s));
+                assertNull(HymnCycle.afterfeast(last+1,s));
+            }
+            int p=s.pascha(y);
+            HymnCycle.Pair a=HymnCycle.afterfeast(p+40,s),t=HymnCycle.afterfeast(p+51,s);
+            valid(a);valid(t);
+            assertEquals("ascension",a.id);assertEquals("pentecost",t.id);
+            for(int d=40;d<=47;d++)assertSame(a,HymnCycle.afterfeast(p+d,s));
+            for(int d=51;d<=55;d++)assertSame(t,HymnCycle.afterfeast(p+d,s));
+            assertNull(HymnCycle.afterfeast(p+48,s));
+            assertNull(HymnCycle.afterfeast(p+56,s));
+        }
+    }
     @Test public void allYearAssignments(){
         for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
             for(int y=1;y<=9999;y++){
@@ -28,6 +65,11 @@ public class HymnCycleTest {
                 for(int d=-70;d<=-14;d+=7)valid(HymnCycle.movable(p+d,s));
                 for(int d:new int[]{14,21,24,28,31,35,42,56})valid(HymnCycle.movable(p+d,s));
                 for(int k:new int[]{106,325,806,815,908,914,1121,1225})valid(HymnCycle.fixed(s.jdn(y,k/100,k%100),s));
+                for(int d=-6;d<=-1;d++){
+                    java.util.List<String> uk=HymnCycle.notes(p+d,s,false),en=HymnCycle.notes(p+d,s,true);
+                    assertFalse(uk.isEmpty());assertEquals(uk.size(),en.size());
+                    assertFalse(HymnCycle.resurrectionTroparion(p+d,s));
+                }
                 assertFalse(HymnCycle.notes(p,s,false).isEmpty());
                 assertFalse(HymnCycle.notes(p,s,true).isEmpty());
                 assertFalse(HymnCycle.resurrectionTroparion(p+7,s));
