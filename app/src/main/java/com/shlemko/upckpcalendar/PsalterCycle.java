@@ -10,7 +10,7 @@ import java.util.List;
  */
 final class PsalterCycle {
     private PsalterCycle(){}
-    enum Period { SUMMER, WINTER, LENT, FIFTH_WEEK, FIFTH_TRANSFER, HOLY_WEEK, PASCHAL }
+    enum Period { SUMMER, WINTER, LENT, FIFTH_WEEK, FIFTH_TRANSFER, FIFTH_WEDNESDAY, HOLY_WEEK, PASCHAL }
     private static final int[][][] SUMMER={
         {{4,5},{},{},{},{},{6}},{{7,8},{},{},{},{},{9}},{{10,11},{},{},{},{},{12}},
         {{13,14},{},{},{},{},{15}},{{19,20},{},{},{},{},{18}},{{16,17},{},{},{},{},{1}},{{2,3},{},{},{},{},{}}
@@ -34,6 +34,13 @@ final class PsalterCycle {
         {{19,20,1},{2},{3},{4},{5},{}},{{6,7,8},{9},{10},{11},{12},{}},
         {{13,14,15},{},{19},{20},{},{18}},{{16,17},{},{},{},{},{1}},{{2,3},{},{},{},{},{}}
     };
+    // Kashkin, Lenten Triodion §6.5: Wednesday Annunciation variant;
+    // this reconstruction is not explicitly tabulated in Typikon ch.17.
+    private static final int[][][] TRANSFER_WED={
+        {{4,5,6},{7},{8},{9},{10},{11}},{{12},{},{13},{14},{15},{}},
+        {{16,19,20},{1},{2},{3},{4},{}},{{5,6,7},{8},{9},{10},{11},{12}},
+        {{13,14,15},{},{19},{20},{},{18}},{{16,17},{},{},{},{},{1}},{{2,3},{},{},{},{},{}}
+    };
     private static final int[][][] HOLY={
         {{4,5,6},{},{7},{8},{},{18}},{{9,10,11},{},{12},{13},{},{18}},
         {{14,15,16},{},{19},{20},{},{18}},{{},{},{},{},{},{}},{{},{},{},{},{},{}},
@@ -47,7 +54,7 @@ final class PsalterCycle {
         if(d>=-48&&d<=-8){
             if(d>=-20&&d<=-15){
                 int p=SundayCycle.nextPascha(j,s),y=s.date(p)[0],ann=s.jdn(y,3,25)-p;
-                return ann==-18||ann==-17?Period.FIFTH_TRANSFER:Period.FIFTH_WEEK;
+                return ann==-18?Period.FIFTH_WEDNESDAY:ann==-17?Period.FIFTH_TRANSFER:Period.FIFTH_WEEK;
             }
             return Period.LENT;
         }
@@ -69,6 +76,7 @@ final class PsalterCycle {
             case LENT:src=LENT[w];break;
             case FIFTH_WEEK:src=FIFTH[w];break;
             case FIFTH_TRANSFER:src=TRANSFER[w];break;
+            case FIFTH_WEDNESDAY:src=TRANSFER_WED[w];break;
             case HOLY_WEEK:src=HOLY[w];break;
             case PASCHAL:src=EMPTY;break;
             default:src=SUMMER[w];
@@ -76,12 +84,8 @@ final class PsalterCycle {
         int[][] out=new int[6][];
         for(int i=0;i<6;i++)out[i]=src[i].clone();
         if(p==Period.PASCHAL&&LectionaryCycle.elapsed(j,s)==6)out[5]=new int[]{1};
-        if(p==Period.LENT||p==Period.FIFTH_WEEK||p==Period.FIFTH_TRANSFER||p==Period.HOLY_WEEK){
+        if(p==Period.LENT||p==Period.FIFTH_WEEK||p==Period.FIFTH_TRANSFER||p==Period.FIFTH_WEDNESDAY||p==Period.HOLY_WEEK){
             if(LectionaryCycle.fixedKey(j,s)==325||LectionaryCycle.fixedKey(j+1,s)==325)out[5]=new int[0];
-            // When Annunciation is on Wednesday rather than Thursday, the
-            // Thursday evening is not itself a feast or eve. Its normal
-            // Lenten evening kathisma is restored.
-            if(p==Period.FIFTH_TRANSFER&&w==3&&LectionaryCycle.fixedKey(j-1,s)==325)out[5]=new int[]{18};
         }
         return out;
     }
@@ -134,7 +138,7 @@ final class PsalterCycle {
                 out.add(en?"Matins: polyeleos.":"Утреня: полієлей.");
             else if(d!=-7)out.add(en?"Matins: kathisma 17 when no polyeleos is appointed.":"Утреня: 17-та кафизма, якщо не призначено полієлею.");
         }
-        if((ordinarySeason&&currentFestal)||transferred||p==Period.FIFTH_TRANSFER)
+        if((ordinarySeason&&currentFestal)||transferred||p==Period.FIFTH_TRANSFER||p==Period.FIFTH_WEDNESDAY)
             out.add(en?"Festal and local service rubrics may modify the ordinary Psalter order.":"Святковий і місцевий устав можуть змінювати рядовий порядок Псалтиря.");
         return out;
     }
