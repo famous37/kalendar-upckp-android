@@ -185,13 +185,17 @@ final class LiturgicalDetails {
                     }
                     java.util.List<FixedLectionary.Entry> fixedReadings=FixedLectionary.readings(j,style);
                     fixedReadings.addAll(FixedLectionary.supplementary(j,style));
+                    LectionaryCycle.FixedReadingAppointment appointment=LectionaryCycle.fixedReadingAppointment(j,style);
                     for(FixedLectionary.Entry feast:fixedReadings){
                         if(LectionaryCycle.noLiturgyRoyalHours(j,style))continue;
                         if(lordFeast&&feast.key!=fixedKey)continue;
+                        if(appointment==LectionaryCycle.FixedReadingAppointment.OMIT_EUCHARISTIC)continue;
                         a.ui.heading(body,feast.title(en));
                         if(feast.key!=0&&FixedLectionary.conditional(feast,j,style))
                             add(a,body,en?"According to the local service appointment.":"За призначенням служби в парафії.");
                         if(!feast.matins.isEmpty())add(a,body,(en?"Matins: ":"Утреня: ")+LectionaryCycle.localize(feast.matins,en));
+                        if(appointment==LectionaryCycle.FixedReadingAppointment.CONDITIONAL)
+                            add(a,body,en?"Readings for the saint, if appointed at the Presanctified Liturgy:":"Читання святому, якщо вони передбачені уставом літургії Передосвячених Дарів:");
                         if(lordFeast)add(a,body,LectionaryCycle.basilLiturgyOnFixedLordFeast(j,style)?(en?"Liturgy of St Basil the Great":"Літургія святителя Василія Великого"):(en?"Liturgy of St John Chrysostom":"Літургія святителя Іоана Золотоустого"));
                         add(a,body,(en?"Apostle: ":"Апостол: ")+LectionaryCycle.localize(feast.apostle,en));
                         add(a,body,(en?"Gospel: ":"Євангеліє: ")+LectionaryCycle.localize(feast.gospel,en));
