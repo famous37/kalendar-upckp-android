@@ -47,7 +47,23 @@ jobs:
           src=app/src/main/java/com/shlemko/upckpcalendar
           javac -encoding UTF-8 -d /tmp/calendar-qa "$src/CalendarMath.java" "$src/CalendarStyle.java" "$src/MonthGrid.java" "$src/LiturgicalCalendar.java" "$src/Menologion2019.java" "$src/TypikonRules.java" "$src/SundayCycle.java" app/src/test/java/com/shlemko/upckpcalendar/CalendarFormulaTest.java
           java -ea -cp /tmp/calendar-qa com.shlemko.upckpcalendar.CalendarFormulaTest
-      - run: gradle --no-daemon :app:lintDebug :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest :app:assembleRelease :app:bundleRelease
+      - name: Independent fixed lectionary regressions
+        run: |
+          src=app/src/main/java/com/shlemko/upckpcalendar
+          javac -encoding UTF-8 -cp /tmp/calendar-qa -d /tmp/calendar-qa "$src/MeetingCycle.java" "$src/SaintCoincidences.java" "$src/FixedLectionary.java" "$src/LectionaryCycle.java" app/src/test/java/com/shlemko/upckpcalendar/FixedLectionaryFormulaTest.java
+          java -ea -cp /tmp/calendar-qa com.shlemko.upckpcalendar.FixedLectionaryFormulaTest
+      - name: Build and test Android
+        run: |
+          for attempt in 1 2 3; do
+            if gradle --no-daemon :app:lintDebug :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest :app:assembleRelease :app:bundleRelease > "$RUNNER_TEMP/gradle-build.log" 2>&1; then
+              cat "$RUNNER_TEMP/gradle-build.log"
+              exit 0
+            fi
+            cat "$RUNNER_TEMP/gradle-build.log"
+            grep -Eqi '429|Too Many Requests' "$RUNNER_TEMP/gradle-build.log" || exit 1
+            if [ "$attempt" -lt 3 ]; then sleep $((attempt * 30)); fi
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: installable-test-apk

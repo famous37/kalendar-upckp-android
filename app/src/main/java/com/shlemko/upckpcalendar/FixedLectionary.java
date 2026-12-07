@@ -1,0 +1,100 @@
+package com.shlemko.upckpcalendar;
+import java.util.ArrayList;
+import java.util.List;
+
+/** Fixed Menaion readings, distinct from the ordinary and Paschal cycles.
+ * Source locators in audit/FIXED_LECTIONARY.md. Service transfers are candidates
+ * when the governing Mark chapter provides alternatives. No automatic rank inference.
+ */
+final class FixedLectionary {
+    static final class Entry {
+        final int key; final String uk,en,matins,apostle,gospel,transfer;
+        Entry(int key,String uk,String en,String matins,String apostle,String gospel,String transfer){
+            this.key=key;this.uk=uk;this.en=en;this.matins=matins;this.apostle=apostle;this.gospel=gospel;this.transfer=transfer;
+        }
+        String title(boolean english){return english?en:uk;}
+    }
+    static final Entry[] ENTRIES={
+        new Entry(101, "Обрізання Господнє", "Circumcision of the Lord", "", "Col 2:8-12", "Lk 2:20-21,40-52", ""),
+        new Entry(101, "Святитель Василій Великий", "St Basil the Great", "Jn 10:1-9", "Heb 7:26-8:2", "Lk 6:17-23", ""),
+        new Entry(106, "Богоявлення", "Theophany", "Mk 1:9-11", "Tit 2:11-14,3:4-7", "Mt 3:13-17", ""),
+        new Entry(107, "Собор Іоана Предтечі", "Synaxis of St John the Baptist", "", "Acts 19:1-8", "Jn 1:29-34", ""),
+        new Entry(130, "Три святителі", "Three Hierarchs", "Jn 10:9-16", "Heb 13:7-16", "Mt 5:14-19", "HIERARCHS"),
+        new Entry(202, "Стрітення Господнє", "Meeting of the Lord", "Lk 2:25-32", "Heb 7:7-17", "Lk 2:22-40", "MEETING"),
+        new Entry(224, "Перше і друге знайдення глави Предтечі", "First and Second Finding of the Baptist’s Head", "Lk 7:17-30", "2Cor 4:6-15", "Mt 11:2-15", "FORERUNNER"),
+        new Entry(309, "Сорок Севастійських мучеників", "Forty Martyrs of Sebaste", "Lk 21:12-19", "Heb 12:1-10", "Mt 20:1-16", "MARTYRS"),
+        new Entry(325, "Благовіщення Пресвятої Богородиці", "Annunciation", "Lk 1:39-49,56", "Heb 2:11-18", "Lk 1:24-38", ""),
+        new Entry(423, "Великомученик Юрій", "Great Martyr George", "Lk 12:2-12", "Acts 12:1-11", "Jn 15:17-16:2", "GEORGE"),
+        new Entry(508, "Апостол Іоан Богослов", "Apostle John the Theologian", "Jn 21:15-25", "1Jn 1:1-7", "Jn 19:25-27,21:24-25", "JOHN"),
+        new Entry(509, "Перенесення мощей святителя Миколая", "Translation of the relics of St Nicholas", "Jn 10:1-9", "Heb 13:17-21", "Lk 6:17-23", ""),
+        new Entry(525, "Третє знайдення глави Предтечі", "Third Finding of the Baptist’s Head", "Lk 7:17-30", "2Cor 4:6-15", "Mt 11:2-15", ""),
+        new Entry(624, "Різдво Іоана Предтечі", "Nativity of St John the Baptist", "Lk 1:24-25,57-68,76,80", "Rom 13:12-14:4", "Lk 1:5-25,57-68,76,80", ""),
+        new Entry(629, "Апостоли Петро і Павло", "Apostles Peter and Paul", "Jn 21:15-25", "2Cor 11:21-12:9", "Mt 16:13-19", ""),
+        new Entry(630, "Собор дванадцятьох апостолів", "Synaxis of the Twelve Apostles", "", "1Cor 4:9-16", "Mk 3:13-19", ""),
+        new Entry(720, "Пророк Ілля", "Prophet Elijah", "", "Jas 5:10-20", "Lk 4:22-30", ""),
+        new Entry(801, "Винесення чесних древ Хреста", "Procession of the Precious Cross", "", "1Cor 1:18-24", "Jn 19:6-11,13-20,25-28,30-35", ""),
+        new Entry(806, "Преображення Господнє", "Transfiguration", "Lk 9:28-36", "2Pet 1:10-19", "Mt 17:1-9", ""),
+        new Entry(815, "Успіння Пресвятої Богородиці", "Dormition", "Lk 1:39-49,56", "Phil 2:5-11", "Lk 10:38-42,11:27-28", ""),
+        new Entry(816, "Перенесення Нерукотворного образу Спасителя", "Translation of the Image Not Made by Hands", "Lk 9:51-56,10:22-24", "Col 1:12-18", "Lk 9:51-56,10:22-24", ""),
+        new Entry(829, "Усікновення глави Іоана Предтечі", "Beheading of St John the Baptist", "Mt 14:1-13", "Acts 13:25-32", "Mk 6:14-30", ""),
+        new Entry(901, "Церковне новоліття", "Beginning of the Indiction", "", "1Tim 2:1-7", "Lk 4:16-22", ""),
+        new Entry(908, "Різдво Пресвятої Богородиці", "Nativity of the Theotokos", "Lk 1:39-49,56", "Phil 2:5-11", "Lk 10:38-42,11:27-28", ""),
+        new Entry(914, "Воздвиження Хреста Господнього", "Exaltation of the Cross", "Jn 12:28-36", "1Cor 1:18-24", "Jn 19:6-11,13-20,25-28,30-35", ""),
+        new Entry(923, "Зачаття Іоана Предтечі", "Conception of St John the Baptist", "", "Gal 4:22-31", "Lk 1:5-25", ""),
+        new Entry(926, "Переставлення апостола Іоана Богослова", "Repose of Apostle John the Theologian", "Jn 21:15-25", "1Jn 4:12-19", "Jn 19:25-27,21:24-25", ""),
+        new Entry(1001, "Покрова Пресвятої Богородиці", "Protection of the Theotokos", "Lk 1:39-49,56", "Heb 9:1-7", "Lk 10:38-42,11:27-28", ""),
+        new Entry(1108, "Собор архістратига Михаїла", "Synaxis of Archangel Michael", "Mt 13:24-30,36-43", "Heb 2:2-10", "Lk 10:16-21", ""),
+        new Entry(1121, "Введення в храм Пресвятої Богородиці", "Entrance of the Theotokos", "Lk 1:39-49,56", "Heb 9:1-7", "Lk 10:38-42,11:27-28", ""),
+        new Entry(1206, "Святитель Миколай Чудотворець", "St Nicholas the Wonderworker", "Jn 10:9-16", "Heb 13:17-21", "Lk 6:17-23", ""),
+        new Entry(1225, "Різдво Христове", "Nativity of Christ", "Mt 1:18-25", "Gal 4:4-7", "Mt 2:1-12", ""),
+        new Entry(1226, "Собор Пресвятої Богородиці", "Synaxis of the Theotokos", "", "Heb 2:11-18", "Mt 2:13-23", ""),
+    };
+    private FixedLectionary(){}
+    static int[] serviceDates(Entry e,int year,CalendarStyle s){
+        int fixed=s.jdn(year,e.key/100,e.key%100);
+        int p=s.pascha(year),f=fixed-p;
+        if(s==CalendarStyle.GREGORIAN||e.transfer.isEmpty())return new int[]{fixed};
+        if(e.transfer.equals("MEETING"))return new int[]{p+MeetingCycle.serviceDelta(f)};
+        int[] offsets=SaintCoincidences.serviceDays(SaintCoincidences.Saint.valueOf(e.transfer),f);
+        int[] out=new int[offsets.length];
+        for(int i=0;i<out.length;i++)out[i]=p+offsets[i];
+        return out;
+    }
+    static List<Entry> readings(int j,CalendarStyle s){
+        List<Entry> out=new ArrayList<>();
+        if(s==CalendarStyle.GREGORIAN)return out;
+        int y=s.date(j)[0];
+        for(Entry e:ENTRIES){
+            for(int day:serviceDates(e,y,s))if(j==day){out.add(e);break;}
+        }
+        return out;
+    }
+    static boolean conditional(Entry e,int j,CalendarStyle s){return serviceDates(e,s.date(j)[0],s).length>1;}
+    static int royalHoursDay(int eve){
+        int w=Math.floorMod(eve,7);
+        return w==5?eve-1:w==6?eve-2:eve;
+    }
+    static String[][] royalHours(boolean nativity){
+        return nativity?new String[][]{
+            {"Mic 5:2-4","Heb 1:1-12","Mt 1:18-25"},
+            {"Bar 3:36-4:4","Gal 3:23-29","Lk 2:1-20"},
+            {"Isa 7:10-16,8:1-4,8-10","Heb 1:10-2:3","Mt 2:1-12"},
+            {"Isa 9:6-7","Heb 2:11-18","Mt 2:13-23"}
+        }:new String[][]{
+            {"Isa 35:1-10","Acts 13:25-32","Mt 3:1-11"},
+            {"Isa 55:1-13","Acts 19:1-8","Mk 1:1-8"},
+            {"Isa 12:3-6","Rom 6:3-11","Mk 1:9-15"},
+            {"Isa 49:8-15","Tit 2:11-14,3:4-7","Mt 3:13-17"}
+        };
+    }
+    static String[][] evesVespers(boolean nativity){
+        return nativity?new String[][]{
+            {"Gen 1:1-13"},{"Num 24:2-3,5-9,17-18"},{"Mic 4:6-7,5:2-4"},{"Isa 11:1-10"},
+            {"Bar 3:36-4:4"},{"Dan 2:31-36,44-45"},{"Isa 9:6-7"},{"Isa 7:10-16,8:1-4,8-10"}
+        }:new String[][]{
+            {"Gen 1:1-13"},{"Ex 14:15-18,21-23,27-29"},{"Ex 15:22-27,16:1"},{"Josh 3:7-8,15-17"},
+            {"2Kgs 2:6-14"},{"2Kgs 5:9-14"},{"Isa 1:16-20"},{"Gen 32:1-10"},{"Ex 2:5-10"},
+            {"Judg 6:36-40"},{"1Kgs 18:30-39"},{"2Kgs 2:19-22"},{"Isa 49:8-15"}
+        };
+    }
+}

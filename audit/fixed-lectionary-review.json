@@ -1,0 +1,3645 @@
+{
+  "schema": 1,
+  "description": "Universal month/day index. Archive candidates and source markers are retained for review only, not assigned as confirmed readings or ranks. No year-specific runtime dispatch.",
+  "counts": {
+    "dates": 366,
+    "curatedServices": 33,
+    "curatedDates": 32,
+    "archiveCandidateDates": 92,
+    "archiveCandidateRows": 93,
+    "datesWithOriginalMarkers": 187
+  },
+  "days": {
+    "01-01": {
+      "curated": [
+        "Обрізання Господнє",
+        "Святитель Василій Великий"
+      ],
+      "archiveCandidates": [
+        {
+          "reading": "Свт.: Євр., 318 зач., VІІ, 26 – VІІІ, 2. Лк., 24 зач., VІ, 17 – 23.",
+          "sourceCivilDate": "2019-01-14",
+          "pages": [
+            10,
+            10
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "01-02": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Прп.: Гал., 213 зач., V, 22 – VI, 2. Лк., 24 зач., VI, 17 – 23.",
+          "sourceCivilDate": "2019-01-15",
+          "pages": [
+            10,
+            10
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "01-03": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "01-04": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Апп.: Рим., 96 зач., VІІІ, 2 – 13. Лк., 50 зач., Х, 1 – 15.",
+          "sourceCivilDate": "2019-01-17",
+          "pages": [
+            11,
+            11
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "01-05": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "01-06": {
+      "curated": [
+        "Богоявлення"
+      ],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "01-07": {
+      "curated": [
+        "Собор Іоана Предтечі"
+      ],
+      "archiveCandidates": [
+        {
+          "reading": "Предтечі: Діян., 42 зач., XIX, 1 – 8. Ін., 3 зач., I, 29 – 34.",
+          "sourceCivilDate": "2019-01-20",
+          "pages": [
+            12,
+            12
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "01-08": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "01-09": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "01-10": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "01-11": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Літ. – Прп.: 2 Кор., 176 зач., IV, 6 – 15. Мф., 43 зач., ХІ, 27 – 30.",
+          "sourceCivilDate": "2019-01-24",
+          "pages": [
+            13,
+            13
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "r+"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "01-12": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Свт.: Євр., 318 зач., VII, 26 – VIII, 2. Ін., 36 зач., Х, 9 – 16.",
+          "sourceCivilDate": "2019-01-25",
+          "pages": [
+            13,
+            13
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "01-13": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "01-14": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "r+"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "01-15": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "01-16": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Ап.: Діян., 29 зач. ХІІ, 1 – 11. Ін., 67 зач., ХХІ, 15 – 25.",
+          "sourceCivilDate": "2019-01-29",
+          "pages": [
+            14,
+            14
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "01-17": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Літ. – Прп.: Євр., 335 зач., ХІІІ, 17 – 21. Лк., 24 зач., VI, 17 – 23.",
+          "sourceCivilDate": "2019-01-30",
+          "pages": [
+            14,
+            14
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "r+"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "01-18": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "01-19": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_",
+        "_",
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "01-20": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "r+",
+        "r+"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "01-21": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "01-22": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "01-23": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "01-24": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "01-25": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Літ. – Свт.: 1 Кор., 151 зач., ХІІ, 7 – 11. Ін., 36 зач., Х, 9 – 16.",
+          "sourceCivilDate": "2019-02-07",
+          "pages": [
+            16,
+            16
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "r+"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "01-26": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "01-27": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Літ. – Свт.: Євр., 318 зач., VII, 26 – VIII, 2. Ін., 36 зач., Х, 9 – 16.",
+          "sourceCivilDate": "2019-02-09",
+          "pages": [
+            17,
+            17
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "r+"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "01-28": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "01-29": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_",
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "01-30": {
+      "curated": [
+        "Три святителі"
+      ],
+      "archiveCandidates": [
+        {
+          "reading": "Літ. – Свтт.: Євр., 334 зач., ХІІІ, 7 – 16. Мф., 11 зач., V, 14 – 19.",
+          "sourceCivilDate": "2019-02-12",
+          "pages": [
+            17,
+            18
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "r+",
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "01-31": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "02-01": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "02-02": {
+      "curated": [
+        "Стрітення Господнє"
+      ],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "02-03": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "02-04": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "02-05": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Літ. – Свт.: Євр., 318 зач., VII, 25 – VIII, 2. Ін., 36 зач., Х, 9 – 16.",
+          "sourceCivilDate": "2019-02-18",
+          "pages": [
+            19,
+            19
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "02-06": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "02-07": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "02-08": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "02-09": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "02-10": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "02-11": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "02-12": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_",
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "02-13": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "02-14": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_",
+        "_",
+        "_",
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "02-15": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "02-16": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "02-17": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_",
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "02-18": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "02-19": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "02-20": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_",
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "02-21": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "02-22": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "02-23": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "02-24": {
+      "curated": [
+        "Перше і друге знайдення глави Предтечі"
+      ],
+      "archiveCandidates": [
+        {
+          "reading": "Літ. – Предтечі: 2 Кор., 176 зач., IV, 6 – 15. Мф., 40 зач., ХІ, 2 – 15.",
+          "sourceCivilDate": "2019-03-09",
+          "pages": [
+            23,
+            23
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "r+"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "02-25": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "02-26": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "02-27": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_",
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "02-28": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "02-29": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "03-01": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "03-02": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "03-03": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Вмч.: 2 Тим., 292 зач., ІІ, 1 – 10. Ін., 52 зач., ХV, 17 – ХVI, 2.",
+          "sourceCivilDate": "2019-03-16",
+          "pages": [
+            25,
+            25
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "03-04": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "03-05": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "03-06": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "03-07": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "03-08": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "03-09": {
+      "curated": [
+        "Сорок Севастійських мучеників"
+      ],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "r+"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "03-10": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "03-11": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Свт. Григорію: Євр., 318 зач., VІІ, 26 – VІІІ, 2. Ін., 36 зач., Х, 9 – 16.",
+          "sourceCivilDate": "2019-03-24",
+          "pages": [
+            27,
+            28
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_",
+        "-"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "03-12": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "03-13": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "03-14": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "03-15": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "03-16": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "03-17": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "03-18": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "03-19": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "03-20": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "03-21": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "03-22": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "03-23": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "03-24": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "03-25": {
+      "curated": [
+        "Благовіщення Пресвятої Богородиці"
+      ],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "03-26": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "%"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "03-27": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "03-28": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "03-29": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "03-30": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "03-31": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "04-01": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Прп.: Гал., 208 зач., ІІІ, 23 – 29. Лк., 33 зач., VІІ, 36 – 50.",
+          "sourceCivilDate": "2019-04-14",
+          "pages": [
+            33,
+            33
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "04-02": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "04-03": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "04-04": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "04-05": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "04-06": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "04-07": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "04-08": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "04-09": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "04-10": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "04-11": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "04-12": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "04-13": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "04-14": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "04-15": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "04-16": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "04-17": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "04-18": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "04-19": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "04-20": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "04-21": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "04-22": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "04-23": {
+      "curated": [
+        "Великомученик Юрій"
+      ],
+      "archiveCandidates": [
+        {
+          "reading": "Вмч.: Діян., 29 зач., ХІІ, 1 – 11. Ін. 52 зач., ХV, 17 – ХVI, 2.",
+          "sourceCivilDate": "2019-05-06",
+          "pages": [
+            39,
+            40
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "r+"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "04-24": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_",
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "04-25": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Ап.: 1 Пет., 63 зач., V, 6 – 14. Мк., 23 зач., VI, 7 – 13.",
+          "sourceCivilDate": "2019-05-08",
+          "pages": [
+            40,
+            40
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "r+"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "04-26": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "-"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "04-27": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "04-28": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "04-29": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_",
+        "-",
+        "-"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "04-30": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Ап.: Діян., 29 зач., ХІІ, 1 – 11. Лк., 17 зач., V, 1 – 11.",
+          "sourceCivilDate": "2019-05-13",
+          "pages": [
+            41,
+            41
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "r+"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "05-01": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Свт.: Євр., 334 зач., ХІІІ, 7 – 16. Лк., 24 зач., VІ, 17 – 23.",
+          "sourceCivilDate": "2019-05-14",
+          "pages": [
+            41,
+            42
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_",
+        "-"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "05-02": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Мчч.: Рим., 99 зач., VІІІ, 28 – 39. Ін., 52 зач., ХV, 17 – ХVІ, 2.",
+          "sourceCivilDate": "2019-05-15",
+          "pages": [
+            42,
+            42
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_",
+        "_",
+        "-"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "05-03": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Прп.: Євр., 334 зач., ХІІІ, 7 – 16. Мф., 43 зач., ХІ, 27 – 30.",
+          "sourceCivilDate": "2019-05-16",
+          "pages": [
+            42,
+            42
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "05-04": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "05-05": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "05-06": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "05-07": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "-"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "05-08": {
+      "curated": [
+        "Апостол Іоан Богослов"
+      ],
+      "archiveCandidates": [
+        {
+          "reading": "Ап.: 1 Ін., 68 зач., І, 1 – 7. Ін., 61 зач., ХІХ, 25 – 27; ХХІ, 24 – 25.",
+          "sourceCivilDate": "2019-05-21",
+          "pages": [
+            43,
+            44
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "r+",
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "05-09": {
+      "curated": [
+        "Перенесення мощей святителя Миколая"
+      ],
+      "archiveCandidates": [
+        {
+          "reading": "Свт.: Євр., 335 зач., ХІІІ, 17 – 21. Лк., 24 зач., VI, 17 – 23.",
+          "sourceCivilDate": "2019-05-22",
+          "pages": [
+            44,
+            44
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "r+",
+        "-"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "05-10": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "r+",
+        "_",
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "05-11": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "r+",
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "05-12": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "05-13": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_",
+        "-"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "05-14": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "05-15": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "05-16": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "05-17": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "05-18": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "-"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "05-19": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "05-20": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "05-21": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Богородиці: Флп., 240 зач., ІІ, 5 – 11. Лк., 54 зач., Х, 38 – 42; ХІ, 27 – 28.",
+          "sourceCivilDate": "2019-06-03",
+          "pages": [
+            47,
+            47
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_",
+        "r+"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "05-22": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "05-23": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "05-24": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "05-25": {
+      "curated": [
+        "Третє знайдення глави Предтечі"
+      ],
+      "archiveCandidates": [
+        {
+          "reading": "Предтечі: 2 Кор., 176 зач., ІV, 6 – 15. Мф., 40 зач., ХІ, 2 – 15.",
+          "sourceCivilDate": "2019-06-07",
+          "pages": [
+            48,
+            48
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "r+"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "05-26": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "05-27": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "05-28": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "05-29": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "05-30": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "05-31": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "06-01": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "06-02": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "06-03": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "06-04": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "06-05": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "06-06": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "06-07": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "06-08": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "06-09": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "06-10": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_",
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "06-11": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Літ. – Апп.: Діян., 28 зач., ХІ, 19 – 26, 29 – 30. Лк., 51 зач., Х, 16 – 21.",
+          "sourceCivilDate": "2019-06-24",
+          "pages": [
+            52,
+            52
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "r+"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "06-12": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "06-13": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "06-14": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "06-15": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "06-16": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "06-17": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "06-18": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "06-19": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Ап.: Іуд., 77 зач., І, 1 – 10. Ін., 48 зач., ХІV, 21 – 24.",
+          "sourceCivilDate": "2019-07-02",
+          "pages": [
+            54,
+            54
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "r+",
+        "-"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "06-20": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "06-21": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "-"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "06-22": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "06-23": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "06-24": {
+      "curated": [
+        "Різдво Іоана Предтечі"
+      ],
+      "archiveCandidates": [
+        {
+          "reading": "Предтечі: Рим., 112 зач., ХІІІ, 12 – ХІV, 4. Лк., 2 зач., І, 5 – 25, 57 – 68, 76, 80.",
+          "sourceCivilDate": "2019-07-07",
+          "pages": [
+            55,
+            55
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "06-25": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "06-26": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Богородиці: Флп., 240 зач., ІІ, 5 – 11. Лк., 54 зач., Х, 38 – 42; ХІ, 27 – 28.",
+          "sourceCivilDate": "2019-07-09",
+          "pages": [
+            55,
+            56
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "06-27": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "-"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "06-28": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "06-29": {
+      "curated": [
+        "Апостоли Петро і Павло"
+      ],
+      "archiveCandidates": [
+        {
+          "reading": "Літ. – Апп.: 2 Кор., 193 зач., ХІ, 21 – ХІІ, 9. Мф., 67 зач., ХVІ, 13 – 19.",
+          "sourceCivilDate": "2019-07-12",
+          "pages": [
+            56,
+            56
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "06-30": {
+      "curated": [
+        "Собор дванадцятьох апостолів"
+      ],
+      "archiveCandidates": [
+        {
+          "reading": "Апп.: 1 Кор., 131 зач., IV, 9 – 16. Мк., 12 зач., ІІІ, 13 – 19.",
+          "sourceCivilDate": "2019-07-13",
+          "pages": [
+            56,
+            57
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "07-01": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "07-02": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Богородиці: Євр., 320 зач., ІХ, 1 – 7. Лк., 54 зач., Х, 38 – 42; ХІ, 27 – 28.",
+          "sourceCivilDate": "2019-07-15",
+          "pages": [
+            57,
+            57
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_",
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "07-03": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "07-04": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "07-05": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Прп.: Гал., 213 зач., V, 22 – VI, 2. Лк., 24 зач., VI, 17 – 23.",
+          "sourceCivilDate": "2019-07-18",
+          "pages": [
+            58,
+            58
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "07-06": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "07-07": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "07-08": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Вмч.: 2 Тим., 292 зач., ІІ, 1 – 10. Мф., 39 зач., Х, 37 – ХІ, 1.",
+          "sourceCivilDate": "2019-07-21",
+          "pages": [
+            58,
+            59
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "07-09": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "07-10": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Літ. – Ризі: 1 Кор., 125 зач., І, 18 – 24. Мк., 67 зач., ХV, 16 – 32.",
+          "sourceCivilDate": "2019-07-23",
+          "pages": [
+            59,
+            59
+          ],
+          "status": "source_attested_not_independently_resolved"
+        },
+        {
+          "reading": "Прп.: Гал., 213 зач., V, 22 – VI, 2. Лк., 24 зач., VI, 17 – 23.",
+          "sourceCivilDate": "2019-07-23",
+          "pages": [
+            59,
+            59
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_",
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "07-11": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "r+"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "07-12": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_",
+        "-"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "07-13": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "r+"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "07-14": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "07-15": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Літ. – Блгв. кн.: Гал., 200 зач., І, 11 – 19. Ін., 35 зач., Х, 1 – 9.",
+          "sourceCivilDate": "2019-07-28",
+          "pages": [
+            60,
+            60
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "r+"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "07-16": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "07-17": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "07-18": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_",
+        "_",
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "07-19": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Прп.: Гал., 213 зач., V, 22 – VI, 2. Лк., 24 зач., VI, 17 – 23 (підзачало).",
+          "sourceCivilDate": "2019-08-01",
+          "pages": [
+            61,
+            61
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_",
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "07-20": {
+      "curated": [
+        "Пророк Ілля"
+      ],
+      "archiveCandidates": [
+        {
+          "reading": "Літ. – Прор.: Як., 57 зач., V, 10 – 20. Лк., 14 зач., ІV, 22 – 30.",
+          "sourceCivilDate": "2019-08-02",
+          "pages": [
+            61,
+            62
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "r+",
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "07-21": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "07-22": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "07-23": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Літ. – Богородиці: Флп., 240 зач., ІІ, 5 – 11. Лк., 54 зач., Х, 38 – 42; ХІ, 27 – 28.",
+          "sourceCivilDate": "2019-08-05",
+          "pages": [
+            62,
+            62
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "07-24": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Літ. – Мчч.: Рим., 99 зач., VІІІ, 28 – 39. Ін., 52 зач., ХV, 17 – ХVІ, 2.",
+          "sourceCivilDate": "2019-08-06",
+          "pages": [
+            62,
+            62
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "07-25": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Прав. Анні: Гал., 210 зач., ІV, 22 – 31. Лк., 36 зач., VІІІ, 16 – 21.",
+          "sourceCivilDate": "2019-08-07",
+          "pages": [
+            62,
+            63
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "07-26": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "07-27": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Літ. – Вмч.: 2 Тим., 292 зач., ІІ, 1 – 10. Ін., 52 зач., ХV, 17 – ХVІ, 2.",
+          "sourceCivilDate": "2019-08-09",
+          "pages": [
+            63,
+            63
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_",
+        "-"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "07-28": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Богородиці: Флп., 240 зач., ІІ, 5 – 11. Лк., 54 зач., Х, 38 – 42; ХІ, 27 – 28.",
+          "sourceCivilDate": "2019-08-10",
+          "pages": [
+            63,
+            63
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "07-29": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "-"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "07-30": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "07-31": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "08-01": {
+      "curated": [
+        "Винесення чесних древ Хреста"
+      ],
+      "archiveCandidates": [
+        {
+          "reading": "Мчч.: Євр., 330 зач., ХІ, 33 – ХІІ, 2. Мф., 38 зач., Х, 32 – 36; ХІ, 1.",
+          "sourceCivilDate": "2019-08-14",
+          "pages": [
+            64,
+            65
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "r+",
+        "_",
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "08-02": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "08-03": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Прп.: Гал., 213 зач., V, 22 – VI, 2. Лк., 24 зач., VI, 17 – 23.",
+          "sourceCivilDate": "2019-08-16",
+          "pages": [
+            65,
+            65
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "08-04": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "08-05": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "08-06": {
+      "curated": [
+        "Преображення Господнє"
+      ],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "08-07": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "08-08": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "08-09": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Літ. – Ап.: Діян., 2 зач., І, 12 – 17, 21 – 26. Лк., 40 зач., ІХ, 1 – 6.",
+          "sourceCivilDate": "2019-08-22",
+          "pages": [
+            66,
+            66
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "r+"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "08-10": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "08-11": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "08-12": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "08-13": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "08-14": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Прп.: Гал., 213 зач., V, 22 – VІ, 2. Лк., 24 зач., VI, 17 – 23.",
+          "sourceCivilDate": "2019-08-27",
+          "pages": [
+            67,
+            67
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "08-15": {
+      "curated": [
+        "Успіння Пресвятої Богородиці"
+      ],
+      "archiveCandidates": [
+        {
+          "reading": "Літ. – Богородиці: Флп., 240 зач., ІІ, 5 – 11. Лк., 54 зач., Х, 38 – 42; ХІ, 27 – 28.",
+          "sourceCivilDate": "2019-08-28",
+          "pages": [
+            67,
+            68
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "08-16": {
+      "curated": [
+        "Перенесення Нерукотворного образу Спасителя"
+      ],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "08-17": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "08-18": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "08-19": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "08-20": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "08-21": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "08-22": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "-"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "08-23": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Богородиці: Флп. 240 зач., ІІ, 5 – 11. Лк., 54 зач., Х, 38 – 42; ХІ, 27 – 28.",
+          "sourceCivilDate": "2019-09-05",
+          "pages": [
+            69,
+            70
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "08-24": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "08-25": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Апп.: Тит., 300 зач., І, 1 – 4; ІІ, 15 – ІІІ, 3, 12 – 13, 15. Мф., 11 зач., V, 14 – 19.",
+          "sourceCivilDate": "2019-09-07",
+          "pages": [
+            70,
+            70
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "08-26": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Богородиці: Флп., 240 зач., ІІ, 5 – 11. Лк., 54 зач., Х, 38 – 42; ХІ, 27 – 28.",
+          "sourceCivilDate": "2019-09-08",
+          "pages": [
+            70,
+            70
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "08-27": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "08-28": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Прп.: Гал., 213 зач., V, 22 – VІ, 2. Лк., 24 зач., VI, 17 – 23.",
+          "sourceCivilDate": "2019-09-10",
+          "pages": [
+            70,
+            71
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_",
+        "_",
+        "-"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "08-29": {
+      "curated": [
+        "Усікновення глави Іоана Предтечі"
+      ],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "08-30": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_",
+        "-"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "08-31": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Богородиці: Євр., 320 зач., ІХ, 1 – 7. Лк., 54 зач., Х, 38 – 42; ХІ, 27 – 28.",
+          "sourceCivilDate": "2019-09-13",
+          "pages": [
+            72,
+            72
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "09-01": {
+      "curated": [
+        "Церковне новоліття"
+      ],
+      "archiveCandidates": [
+        {
+          "reading": "Прп.: Кол., 258 зач., ІІІ, 12 – 16. Мф., 43 зач., ХІ, 27 – 30.",
+          "sourceCivilDate": "2019-09-14",
+          "pages": [
+            72,
+            72
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "09-02": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Прпп.: Гал., 213 зач., V, 22 – VI, 2. Лк., 24 зач., VI, 17 – 23.",
+          "sourceCivilDate": "2019-09-15",
+          "pages": [
+            72,
+            73
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "09-03": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "09-04": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Свт.: Євр., 335 зач., ХІІІ, 17 – 21. Ін., 36 зач., Х, 9 – 16.",
+          "sourceCivilDate": "2019-09-17",
+          "pages": [
+            73,
+            73
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "09-05": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Прор.: Євр., 314 зач., VІ, 13 – 20. Мф., 96 зач., ХХІІІ, 29 – 39.",
+          "sourceCivilDate": "2019-09-18",
+          "pages": [
+            73,
+            73
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "09-06": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "09-07": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "09-08": {
+      "curated": [
+        "Різдво Пресвятої Богородиці"
+      ],
+      "archiveCandidates": [
+        {
+          "reading": "Літ. – Богородиці: Флп., 240 зач., ІІ, 5 – 11. Лк., 54 зач., Х, 38 – 42; ХІ, 27 – 28.",
+          "sourceCivilDate": "2019-09-21",
+          "pages": [
+            74,
+            74
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "09-09": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "09-10": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "09-11": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "09-12": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Богородиці: Флп. 240 зач., ІІ, 5 – 11. Лк., 54 зач., Х, 38 – 42; ХІ, 27 – 28.",
+          "sourceCivilDate": "2019-09-25",
+          "pages": [
+            75,
+            75
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "09-13": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "-"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "09-14": {
+      "curated": [
+        "Воздвиження Хреста Господнього"
+      ],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "09-15": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "-"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "09-16": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "-",
+        "-"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "09-17": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "09-18": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "-"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "09-19": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "09-20": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "09-21": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Літ. – Свт.: Євр., 318 зач., VІІ, 26 – VІІІ, 2. Ін., 36 зач., Х, 9 – 16.",
+          "sourceCivilDate": "2019-10-04",
+          "pages": [
+            77,
+            78
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "09-22": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "09-23": {
+      "curated": [
+        "Зачаття Іоана Предтечі"
+      ],
+      "archiveCandidates": [
+        {
+          "reading": "Предтечі: Гал., 210 зач., ІV, 22 – 31. Лк., 2 зач., І, 5 – 25.",
+          "sourceCivilDate": "2019-10-06",
+          "pages": [
+            78,
+            78
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "09-24": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Прп.: Гал., 213 зач., V, 22 – VI, 2. Лк., 24 зач., VI, 17 – 23.",
+          "sourceCivilDate": "2019-10-07",
+          "pages": [
+            78,
+            79
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "09-25": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Прп.: Гал., 213 зач., V, 22 – VI, 2. Лк., 24 зач., VI, 17 – 23 (підзачало).",
+          "sourceCivilDate": "2019-10-08",
+          "pages": [
+            79,
+            79
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "09-26": {
+      "curated": [
+        "Переставлення апостола Іоана Богослова"
+      ],
+      "archiveCandidates": [
+        {
+          "reading": "Літ. – Ап.: 1 Ін., 73 зач. (від половини), ІV, 12 – 19. Ін., 61 зач., ХІХ, 25 – 27; ХХІ, 24 – 25.",
+          "sourceCivilDate": "2019-10-09",
+          "pages": [
+            79,
+            79
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "r+"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "09-27": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "09-28": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Прпп.: 2 Кор., 176 зач., ІV, 6 – 15. Лк., 24 зач., VІ, 17 – 23.",
+          "sourceCivilDate": "2019-10-11",
+          "pages": [
+            79,
+            80
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "r+",
+        "_",
+        "-"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "09-29": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "09-30": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "10-01": {
+      "curated": [
+        "Покрова Пресвятої Богородиці"
+      ],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "-"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "10-02": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "-"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "10-03": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Сщмч.: Діян., 40 зач., ХVІІ, 16 – 34. Мф., 55 зач., ХІІІ, 44 – 54.",
+          "sourceCivilDate": "2019-10-16",
+          "pages": [
+            81,
+            81
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_",
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "10-04": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_",
+        "_",
+        "-"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "10-05": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Свтт.: Євр., 335 зач., ХІІІ, 17 – 21. Мф., 11 зач., V, 14 – 19.",
+          "sourceCivilDate": "2019-10-18",
+          "pages": [
+            82,
+            82
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_",
+        "-"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "10-06": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Літ. – Ап.: 1 Кор., 131 зач., ІV, 9 – 16. Ін., 65 зач., ХХ, 19 – 31.",
+          "sourceCivilDate": "2019-10-19",
+          "pages": [
+            82,
+            82
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "r+"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "10-07": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "10-08": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "10-09": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Літ. – Ап.: 1 Кор., 131 зач., ІV, 9 – 16. Мф., 56 зач., ХІІІ, 54 – 58.",
+          "sourceCivilDate": "2019-10-22",
+          "pages": [
+            83,
+            83
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "r+"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "10-10": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_",
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "10-11": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "10-12": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "10-13": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_",
+        "_",
+        "-"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "10-14": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "10-15": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "10-16": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "10-17": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "10-18": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Літ. – Ап.: Кол., 260 зач., ІV, 5 – 9, 14, 18. Лк., 51 зач., Х, 16 – 21.",
+          "sourceCivilDate": "2019-10-31",
+          "pages": [
+            85,
+            85
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "r+"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "10-19": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "10-20": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "10-21": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "10-22": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Літ. – Богородиці: Флп., 240 зач., ІІ, 5 – 11. Лк., 54 зач., Х, 38 – 42; ХІ, 27 – 28.",
+          "sourceCivilDate": "2019-11-04",
+          "pages": [
+            86,
+            86
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "10-23": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Ап.: Гал., 200 зач., І, 11 – 19. Мф., 56 зач., ХІІІ, 54 – 58.",
+          "sourceCivilDate": "2019-11-05",
+          "pages": [
+            86,
+            86
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "10-24": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "10-25": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "10-26": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Літ. – Вмч.: 2 Тим., 292 зач., ІІ, 1 – 10. Ін., 52 зач., ХV, 17 – ХVІ, 2.",
+          "sourceCivilDate": "2019-11-08",
+          "pages": [
+            87,
+            87
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "r+",
+        "_",
+        "-"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "10-27": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "10-28": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "r+",
+        "_",
+        "_",
+        "-"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "10-29": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "10-30": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "-"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "10-31": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "11-01": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "11-02": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "11-03": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "11-04": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Свт.: Євр., 318 зач., VII, 26 – VIII, 2. Ін., 36 зач., Х, 9 – 16.",
+          "sourceCivilDate": "2019-11-17",
+          "pages": [
+            89,
+            89
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "11-05": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "11-06": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "11-07": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "11-08": {
+      "curated": [
+        "Собор архістратига Михаїла"
+      ],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "r+"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "11-09": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "11-10": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "-"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "11-11": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "-"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "11-12": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "11-13": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Свт.: Євр., 318 зач., VІІ, 26 – VІІІ, 2. Ін., 36 зач., Х, 9 – 16.",
+          "sourceCivilDate": "2019-11-26",
+          "pages": [
+            91,
+            91
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "r+"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "11-14": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Літ. – Ап.: 1 Кор., 131 зач., ІV, 9 – 16. Ін., 5 зач., І, 43 – 51.",
+          "sourceCivilDate": "2019-11-27",
+          "pages": [
+            91,
+            91
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "r+",
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "11-15": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Літ. – Прп.: Євр., 334 зач., ХІІІ, 7 – 16. Лк., 24 зач., VІ, 17 – 23.",
+          "sourceCivilDate": "2019-11-28",
+          "pages": [
+            91,
+            92
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_",
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "11-16": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Літ. – Ап.: 1 Кор., 131 зач., ІV, 9 – 16. Мф., 30 зач., ІХ, 9 – 13.",
+          "sourceCivilDate": "2019-11-29",
+          "pages": [
+            92,
+            92
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "r+"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "11-17": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "-"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "11-18": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "11-19": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_",
+        "-"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "11-20": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "11-21": {
+      "curated": [
+        "Введення в храм Пресвятої Богородиці"
+      ],
+      "archiveCandidates": [
+        {
+          "reading": "Літ. – Богородиці: Євр., 320 зач., ІХ, 1 – 7. Лк., 54 зач., Х, 38 – 42; ХІ, 27 – 28.",
+          "sourceCivilDate": "2019-12-04",
+          "pages": [
+            93,
+            93
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "11-22": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "11-23": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Літ. – Блгв. кн.: Гал., 213 зач., V, 22 – VІ, 2. Мф., 43 зач., ХІ, 27 – 30.",
+          "sourceCivilDate": "2019-12-06",
+          "pages": [
+            93,
+            94
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "11-24": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_",
+        "-"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "11-25": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Богородиці: Євр., 320 зач., ІХ, 1 – 7. Лк., 54 зач., Х, 38 – 42; ХІ, 27 – 28.",
+          "sourceCivilDate": "2019-12-08",
+          "pages": [
+            94,
+            94
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "11-26": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "11-27": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "11-28": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "11-29": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_",
+        "-"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "11-30": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Літ. – Ап.: 1 Кор., 131 зач., ІV, 9 – 16. Ін., 4 зач., І, 35 – 51.",
+          "sourceCivilDate": "2019-12-13",
+          "pages": [
+            95,
+            95
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "r+"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "12-01": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Прав.: Кол., 258 зач., ІІІ, 12 – 16. Лк., 26 зач., VI, 31 – 36.",
+          "sourceCivilDate": "2019-12-14",
+          "pages": [
+            95,
+            95
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "12-02": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_",
+        "-",
+        "-"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "12-03": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "12-04": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_",
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "12-05": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Літ. – Прп.: Гал., 213 зач., V, 22 – VІ, 2. Мф., 43 зач., ХІ, 27 – 30.",
+          "sourceCivilDate": "2019-12-18",
+          "pages": [
+            96,
+            96
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "12-06": {
+      "curated": [
+        "Святитель Миколай Чудотворець"
+      ],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "r+"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "12-07": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "12-08": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "12-09": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "12-10": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Свт.: Євр., 318 зач., VІІ, 26 – VІІІ, 2. Ін., 36 зач., Х, 9 – 16.",
+          "sourceCivilDate": "2019-12-23",
+          "pages": [
+            97,
+            97
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "-"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "12-11": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "12-12": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Свт.: Євр., 335 зач., ХІІІ, 17 – 21. Лк., 24 зач., VІ, 17 – 23.",
+          "sourceCivilDate": "2019-12-25",
+          "pages": [
+            98,
+            98
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "12-13": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Мчч.: Єф., 233 зач., VІ, 10 – 17. Лк., 106 зач., ХХІ, 12 – 19.",
+          "sourceCivilDate": "2019-12-26",
+          "pages": [
+            98,
+            98
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_",
+        "_",
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "12-14": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "12-15": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "12-16": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "12-17": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "12-18": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "12-19": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "12-20": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "12-21": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Свт.: Євр., 318 зач., VІІ, 26 – VІІІ, 2. Лк., 24 зач., VІ, 17 – 23.",
+          "sourceCivilDate": "2020-01-03",
+          "pages": [
+            100,
+            100
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "12-22": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "12-23": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "12-24": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "12-25": {
+      "curated": [
+        "Різдво Христове"
+      ],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "12-26": {
+      "curated": [
+        "Собор Пресвятої Богородиці"
+      ],
+      "archiveCandidates": [
+        {
+          "reading": "Богородиці: Євр., 306 зач., ІІ, 11 – 18. Мф., 4 зач., ІІ, 13 – 23.",
+          "sourceCivilDate": "2019-01-08",
+          "pages": [
+            8,
+            9
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "12-27": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "r+"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "12-28": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Мчч.: Рим., 96 зач., VІІІ, 3 – 9. Лк., 51 зач., Х, 19 – 21.",
+          "sourceCivilDate": "2019-01-10",
+          "pages": [
+            9,
+            9
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "12-29": {
+      "curated": [],
+      "archiveCandidates": [
+        {
+          "reading": "Мчч.: 2 Кор., 180 зач., V, 15 – 21. Мф., 4 зач., ІІ, 13 – 23.",
+          "sourceCivilDate": "2019-01-11",
+          "pages": [
+            9,
+            9
+          ],
+          "status": "source_attested_not_independently_resolved"
+        }
+      ],
+      "originalRankMarkers": [
+        "_",
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    },
+    "12-30": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [],
+      "rankStatus": "no_marker_observed"
+    },
+    "12-31": {
+      "curated": [],
+      "archiveCandidates": [],
+      "originalRankMarkers": [
+        "_"
+      ],
+      "rankStatus": "unresolved_marker_legend"
+    }
+  }
+}

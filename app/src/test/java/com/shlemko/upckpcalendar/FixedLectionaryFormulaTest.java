@@ -1,0 +1,39 @@
+package com.shlemko.upckpcalendar;
+import java.util.HashSet;
+import java.util.Set;
+public final class FixedLectionaryFormulaTest {
+    private static int checks=0;
+    private static void check(boolean v){checks++;if(!v)throw new AssertionError("Fixed lectionary check "+checks);}
+    public static void main(String[] args){
+        Set<Integer> keys=new HashSet<>();
+        for(FixedLectionary.Entry e:FixedLectionary.ENTRIES){
+            check(e.key>=101&&e.key<=1231);
+            check(!e.uk.isEmpty()&&!e.en.isEmpty()&&!e.apostle.isEmpty()&&!e.gospel.isEmpty());
+            keys.add(e.key);
+        }
+        check(keys.size()==32);
+        for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+            for(int y=1900;y<=2200;y++){
+                for(FixedLectionary.Entry e:FixedLectionary.ENTRIES){
+                    int[] days=FixedLectionary.serviceDates(e,y,s);
+                    check(days.length>0);
+                    for(int j:days){
+                        check(FixedLectionary.readings(j,s).contains(e));
+                        check(Math.abs(j-s.jdn(y,e.key/100,e.key%100))<=7);
+                    }
+                }
+                for(int eve:new int[]{s.jdn(y,12,24),s.jdn(y,1,5)}){
+                    int h=FixedLectionary.royalHoursDay(eve);
+                    check(h<=eve&&h>=eve-2);
+                    check(Math.floorMod(h,7)<5);
+                }
+            }
+        }
+        check(FixedLectionary.evesVespers(true).length==8);
+        check(FixedLectionary.evesVespers(false).length==13);
+        check(FixedLectionary.royalHours(true).length==4);
+        check(FixedLectionary.royalHours(false).length==4);
+        check(LectionaryCycle.localize("2Kgs 2:6-14",false).equals("4 Цар. 2:6–14"));
+        System.out.println("Fixed lectionary: "+checks+" checks passed");
+    }
+}

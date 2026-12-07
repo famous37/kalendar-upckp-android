@@ -157,12 +157,50 @@ final class LiturgicalDetails {
                     if(tri==0&&(LectionaryCycle.winterWeekdayRepeat(j,style,false)||LectionaryCycle.winterWeekdayRepeat(j,style,true)))
                         add(a,body,en?"Weekday readings realigned by the Theophany repetition rule.":"Рядові читання вирівняно за правилом Богоявленської відступки.");
                     if(winter)add(a,body,en?"Winter weekend and festal substitutions require the daily rubric.":"Зимові суботні, недільні та святкові заміни потребують звірки за уставом дня.");
-                    String[] feast=LectionaryCycle.fixedFeast(j,style);
-                    if(feast!=null){
-                        a.ui.heading(body,en?"Readings of the fixed feast":"Читання нерухомого свята");
-                        add(a,body,LectionaryCycle.localize(feast[0],en));
-                        add(a,body,LectionaryCycle.localize(feast[1],en));
+                    for(FixedLectionary.Entry feast:FixedLectionary.readings(j,style)){
+                        a.ui.heading(body,feast.title(en));
+                        if(FixedLectionary.conditional(feast,j,style))
+                            add(a,body,en?"If the service is appointed on this date.":"Якщо службу призначено на цей день.");
+                        if(!feast.matins.isEmpty())add(a,body,(en?"Matins: ":"Утреня: ")+LectionaryCycle.localize(feast.matins,en));
+                        add(a,body,(en?"Apostle: ":"Апостол: ")+LectionaryCycle.localize(feast.apostle,en));
+                        add(a,body,(en?"Gospel: ":"Євангеліє: ")+LectionaryCycle.localize(feast.gospel,en));
                         collision=true;
+                    }
+                    for(boolean nativity:new boolean[]{true,false}){
+                        int year=style.date(j)[0];
+                        int eve=style.jdn(year,nativity?12:1,nativity?24:5);
+                        int hours=FixedLectionary.royalHoursDay(eve);
+                        if(j==hours){
+                            a.ui.heading(body,nativity?(en?"Royal Hours of Nativity":"Великі часи Різдва"):(en?"Royal Hours of Theophany":"Великі часи Богоявлення"));
+                            if(hours!=eve)add(a,body,en?"Transferred to the preceding Friday; no Liturgy on that Friday.":"Перенесено на попередню п’ятницю; літургія цієї п’ятниці не звершується.");
+                            String[] labels=en?new String[]{"First Hour","Third Hour","Sixth Hour","Ninth Hour"}:new String[]{"Перший час","Третій час","Шостий час","Дев’ятий час"};
+                            String[][] hoursReadings=FixedLectionary.royalHours(nativity);
+                            for(int i=0;i<labels.length;i++){
+                                add(a,body,labels[i]);
+                                // NT readings verified in the Slavonic annual index; OT hour subdivisions under review.
+                                for(int k=1;k<hoursReadings[i].length;k++)add(a,body,LectionaryCycle.localize(hoursReadings[i][k],en));
+                            }
+                            collision=true;
+                        }
+                        if(j==eve){
+                            a.ui.heading(body,nativity?(en?"Nativity Eve · Vespers":"Навечір’я Різдва · вечірня"):(en?"Theophany Eve · Vespers":"Навечір’я Богоявлення · вечірня"));
+                            String[][] readings=FixedLectionary.evesVespers(nativity);
+                            for(int i=0;i<readings.length;i++)add(a,body,(i+1)+". "+LectionaryCycle.localize(readings[i][0],en));
+                            if(nativity){
+                                add(a,body,LectionaryCycle.localize(hours==eve?"Heb 1:1-12":"Gal 3:15-22",en));
+                                add(a,body,LectionaryCycle.localize(hours==eve?"Lk 2:1-20":"Mt 13:31-36",en));
+                            }else{
+                                if(hours==eve){
+                                    add(a,body,LectionaryCycle.localize("1Cor 9:19-27",en));
+                                    add(a,body,LectionaryCycle.localize("Lk 3:1-18",en));
+                                }else add(a,body,en?"Weekend Vespers: consult the appointed New Testament readings.":"Вечірня у суботу або неділю: новозавітні читання за особливим приписом.");
+                            }
+                            collision=true;
+                        }
+                        if(!nativity&&(j==eve||j==eve+1)){
+                            a.ui.heading(body,en?"Great Blessing of Water":"Велике освячення води");
+                            for(String reading:new String[]{"Isa 35:1-10","Isa 55:1-13","Isa 12:3-6","1Cor 10:1-4","Mk 1:9-11"})add(a,body,LectionaryCycle.localize(reading,en));
+                        }
                     }
                     if(collision)add(a,body,en?"These are source readings, not a resolved combined service; apply the special rubric.":"Це читання окремих циклів, а не остаточний порядок їх поєднання; застосовується особливий устав.");
                 }
