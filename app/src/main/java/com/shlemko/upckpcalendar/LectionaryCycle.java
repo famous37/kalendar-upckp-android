@@ -74,6 +74,9 @@ final class LectionaryCycle {
     }
     static int before(int j,int weekday){return j-1-Math.floorMod(j-1-weekday,7);}
     static int after(int j,int weekday){return j+1+Math.floorMod(weekday-j-1,7);}
+    static int nativityKinsmenDay(int nativity){
+        return Math.floorMod(nativity,7)==6?nativity+1:after(nativity,6);
+    }
     // All applicable commemorative weekend readings; do not infer precedence at collisions.
     static java.util.List<String[]> festalWeekends(int j,CalendarStyle s){
         java.util.List<String[]> out=new java.util.ArrayList<>();
@@ -88,7 +91,16 @@ final class LectionaryCycle {
             if(j==before(nat,5))out.add(new String[]{"Субота перед Різдвом","Saturday before Nativity","Gal 3:8-12","Lk 13:18-29"});
             if(j==before(nat,6))out.add(new String[]{"Неділя святих отців перед Різдвом","Sunday of the Holy Fathers before Nativity","Heb 11:9-10,17-23,32-40","Mt 1:1-25"});
             if(j==after(nat,5))out.add(new String[]{"Субота після Різдва","Saturday after Nativity","1Tim 6:11-16","Mt 12:15-21"});
-            if(j==after(nat,6)&&j<nat+7)out.add(new String[]{"Неділя після Різдва","Sunday after Nativity","Gal 1:11-19","Mt 2:13-23"});
+            // Typikon, 26 December, second rubric: when Nativity itself is Sunday,
+            // the righteous kinsmen's commemoration is served on Monday 26 December.
+            // Otherwise it is served on the following Sunday (26–31 December).
+            if(j==nativityKinsmenDay(nat)){
+                boolean transferred=Math.floorMod(nat,7)==6;
+                out.add(new String[]{
+                    transferred?"Праведні Йосиф Обручник, Давид цар і Яків, брат Господній (перенесено)":"Неділя після Різдва · праведні Йосиф, Давид і Яків",
+                    transferred?"Righteous Joseph, David and James (transferred)":"Sunday after Nativity · righteous Joseph, David and James",
+                    "Gal 1:11-19","Mt 2:13-23"});
+            }
             if(j==before(theo,5))out.add(new String[]{"Субота перед Богоявленням","Saturday before Theophany","1Tim 3:14-4:5","Mt 3:1-11"});
             if(j==before(theo,6))out.add(new String[]{"Неділя перед Богоявленням","Sunday before Theophany","2Tim 4:5-8","Mk 1:1-8"});
             if(j==after(theo,5))out.add(new String[]{"Субота після Богоявлення","Saturday after Theophany","Eph 6:10-17","Mt 4:1-11"});
