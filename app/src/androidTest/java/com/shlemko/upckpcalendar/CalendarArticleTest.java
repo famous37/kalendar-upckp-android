@@ -45,13 +45,7 @@ public class CalendarArticleTest {
     @Test public void nativeScreenAndBack(){
         rule.getScenario().onActivity(a->{a.navigate(MainActivity.Screen.DAY);});
         rule.getScenario().onActivity(a->{
-            android.view.View footer=a.findViewById(android.R.id.content).findViewWithTag("day_article_entry");
-            assertNotNull(footer);
-            android.view.ViewParent p=footer.getParent();
-            while(p!=null && !(p instanceof android.widget.ScrollView))p=p.getParent();
-            assertTrue(p instanceof android.widget.ScrollView);
-            android.widget.ScrollView scroll=(android.widget.ScrollView)p;
-            scroll.scrollTo(0,Math.max(0,scroll.getChildAt(0).getHeight()-scroll.getHeight()+scroll.getPaddingTop()+scroll.getPaddingBottom()));
+            DayList list=a.getWindow().getDecorView().findViewWithTag("day_list");assertNotNull(list);list.showFooter();
         });
         onView(withTagValue(org.hamcrest.Matchers.is((Object)"day_article_entry"))).check(matches(isDisplayed())).perform(androidx.test.espresso.action.ViewActions.click());
         rule.getScenario().onActivity(a->{assertEquals(MainActivity.Screen.ARTICLE,a.screen);assertEquals(-1,a.articleSection);a.showArticleSection(3);assertEquals(3,a.articleSection);});
@@ -78,7 +72,7 @@ public class CalendarArticleTest {
                 for(int index=0;index<5;index++){
                     final int chapter=index;
                     onView(withTagValue(org.hamcrest.Matchers.is((Object)("article_toc_"+chapter))))
-                        .perform(androidx.test.espresso.action.ViewActions.scrollTo(),androidx.test.espresso.action.ViewActions.click());
+                        .perform(ReaderTestActions.safeScrollTo(),androidx.test.espresso.action.ViewActions.click());
                     onView(withTagValue(org.hamcrest.Matchers.is((Object)"article_chapter_heading"))).check(matches(isDisplayed()));
                     rule.getScenario().onActivity(a->assertEquals(chapter,a.articleSection));
                     pressBack();
@@ -100,7 +94,7 @@ public class CalendarArticleTest {
         rule.getScenario().onActivity(a->assertEquals(1,a.articleSection));
         onView(withTagValue(org.hamcrest.Matchers.is((Object)"article_nav_contents"))).perform(androidx.test.espresso.action.ViewActions.click());
         rule.getScenario().onActivity(a->assertEquals(-1,a.articleSection));
-        onView(withTagValue(org.hamcrest.Matchers.is((Object)"article_resume"))).perform(androidx.test.espresso.action.ViewActions.scrollTo(),androidx.test.espresso.action.ViewActions.click());
+        onView(withTagValue(org.hamcrest.Matchers.is((Object)"article_resume"))).perform(ReaderTestActions.safeScrollTo(),androidx.test.espresso.action.ViewActions.click());
         rule.getScenario().onActivity(a->assertEquals(1,a.articleSection));
         rule.getScenario().recreate();
         rule.getScenario().onActivity(a->assertEquals(1,a.articleSection));

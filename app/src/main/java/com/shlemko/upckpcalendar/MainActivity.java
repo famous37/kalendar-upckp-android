@@ -40,10 +40,12 @@ public final class MainActivity extends Activity {
     SharedPreferences prefs;
     ChurchDate date;
     int monthAnchor, dayScroll, browseFirst, browseTop;
+    private int dayFirst;
     private int monthScroll, settingsScroll, searchFirst, searchTop, savedFirst, savedTop;
     private float downX, downY;
     private boolean swipeEligible;
     private Screen swipeScreen;
+    private boolean horizontalGesture;
     private android.window.OnBackInvokedCallback backHandler;
     private int previousAccent;
     private android.animation.ValueAnimator accentAnimator;
@@ -88,7 +90,9 @@ public final class MainActivity extends Activity {
                 : ChurchDate.fromMillis(prefs.getLong("last_selected_day", System.currentTimeMillis()));
         if (last == prefs.getInt("seen_today", observedToday) || getIntent().getBooleanExtra("open_today", false)) last = observedToday;
         date = new ChurchDate(last);
-        dayScroll = last == prefs.getInt("civil_jdn", last) ? prefs.getInt("last_scroll", 0) : 0;
+        boolean sameDay=last==prefs.getInt("civil_jdn",last);
+        dayFirst=sameDay?Math.max(0,prefs.getInt("day_first",0)):0;
+        dayScroll=sameDay && prefs.contains("day_first")?prefs.getInt("last_scroll",0):0;
         monthAnchor = date.jdn;
         lastMonthDay=date.jdn;
         if (saved != null) {
@@ -101,7 +105,8 @@ public final class MainActivity extends Activity {
             articleOrigin = Screen.valueOf(saved.getString("articleOrigin", Screen.SETTINGS.name()));
             articleScroll = saved.getInt("articleScroll",0);
             articleSection = Math.max(-1,Math.min(4,saved.getInt("articleSection",-1)));
-            dayScroll = saved.getInt("scroll", 0);
+            dayFirst = saved.getInt("dayFirst",0);
+            dayScroll = saved.containsKey("dayFirst")?saved.getInt("scroll",0):0;
             query = saved.getString("query", "");
             browseFirst = saved.getInt("browseFirst");
             browseTop = saved.getInt("browseTop");
@@ -164,11 +169,11 @@ public final class MainActivity extends Activity {
         if(pageView==null||stage==null||bar==null||tabs==null)return;
         int top=Math.max(safeTop+ui.dp(48),bar.getHeight());
         int bottom=keyboardVisible?0:Math.max(safeBottom+ui.dp(48),tabs.getHeight());
-        if(screen==Screen.DAY && pageView instanceof ScrollView){
+        if((screen==Screen.DAY && pageView instanceof DayList)||(screen==Screen.ARTICLE && pageView instanceof ScrollView)){
             if(stage.getPaddingTop()!=0||stage.getPaddingBottom()!=0)stage.setPadding(0,0,0,0);
-            ScrollView scroll=(ScrollView)pageView;
-            if(scroll.getPaddingTop()!=top||scroll.getPaddingBottom()!=bottom)scroll.setPadding(0,top,0,bottom);
-            scroll.setClipToPadding(false);
+            if(pageView.getPaddingTop()!=top||pageView.getPaddingBottom()!=bottom)pageView.setPadding(pageView.getPaddingLeft(),top,pageView.getPaddingRight(),bottom);
+            if(pageView instanceof DayList)((DayList)pageView).setClipToPadding(false);
+            else ((ScrollView)pageView).setClipToPadding(false);
         }else{
             // Settings, month and lists retain an unobscured interactive viewport.
             if(stage.getPaddingTop()!=top||stage.getPaddingBottom()!=bottom)stage.setPadding(0,top,0,bottom);
@@ -258,16 +263,18 @@ public final class MainActivity extends Activity {
         item.setTag(tag);item.setContentDescription(label);item.setEnabled(enabled);item.setFocusable(enabled);
         boolean selected=articleSection<0 && "article_nav_contents".equals(tag);
         item.setBackground(ui.pressed(0,12,0));item.setSelected(selected);
-        ImageView image=ui.image(icon,(enabled||selected)?ui.accent:ui.muted);image.setAlpha(enabled||selected?1f:.4f);
-        if(selected)image.setBackground(ui.shape(ui.blush,8,0));
-        item.addView(image,ui.box(22,22));
-        TextView caption=ui.text(label,12,enabled?ui.ink:ui.muted);caption.setTypeface(CalendarUi.MEDIUM);caption.setGravity(Gravity.CENTER);
-        caption.setAlpha(enabled||selected?1f:.55f);caption.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        item.addView(caption,ui.box(MATCH,WRAP));ui.pad(item,2,4,2,4);
+        ImageView image=ui.image(icon,(enabled||selected)?ui.accent:ui.muted);
+        image.setAlpha(enabled||selected?1f:.4f);
+        ui.pad(image,10,5,10,5);
+        image.setDuplicateParentStateEnabled(true);
+        image.setBackground(ui.pressed(selected?ui.blush:0,12,0));
+        item.addView(image,ui.box(48,38));
         if(enabled)item.setOnClickListener(v->action.run());tabs.addView(item,ui.flex());
     }
     private void remember() {
-        if (screen == Screen.DAY && pageView instanceof ScrollView) dayScroll = pageView.getScrollY();
+        if (screen == Screen.DAY && pageView instanceof DayList) {
+            DayList day=(DayList)pageView;dayFirst=day.firstRow();dayScroll=day.rowOffset();
+        }
         if (screen == Screen.MONTH && pageView != null) monthScroll=pageView.getScrollY();
         if (screen == Screen.SETTINGS && pageView != null) settingsScroll=pageView.getScrollY();
         if (screen == Screen.ARTICLE && pageView != null) {
@@ -297,7 +304,8 @@ public final class MainActivity extends Activity {
         }
         stage.addView(pageView, new FrameLayout.LayoutParams(MATCH, MATCH));
         applyPanelInsets();
-        int offset = screen==Screen.DAY ? dayScroll : screen==Screen.MONTH ? monthScroll : screen==Screen.SETTINGS ? settingsScroll : screen==Screen.ARTICLE ? articleScroll : 0;
+        if(screen==Screen.DAY && pageView instanceof DayList)((DayList)pageView).restore(dayFirst,dayScroll);
+        int offset = screen==Screen.MONTH ? monthScroll : screen==Screen.SETTINGS ? settingsScroll : screen==Screen.ARTICLE ? articleScroll : 0;
         if (offset > 0) {
             View dayPage = pageView;
             int y = offset;
@@ -374,37 +382,64 @@ public final class MainActivity extends Activity {
         return grid.getGlobalVisibleRect(visible) && screenY>=visible.top && screenY<visible.bottom;
     }
     @Override public boolean dispatchTouchEvent(MotionEvent e) {
-        if(stage==null) return super.dispatchTouchEvent(e);
-        switch(e.getActionMasked()) {
-            case MotionEvent.ACTION_DOWN:
+        if(stage==null || ui==null)return super.dispatchTouchEvent(e);
+        float dx=e.getRawX()-downX,dy=e.getRawY()-downY;
+        switch(e.getActionMasked()){
+            case MotionEvent.ACTION_DOWN:{
                 int[] loc=new int[2];stage.getLocationOnScreen(loc);
-                downX=e.getRawX();downY=e.getRawY();
-                swipeScreen=screen;
-                boolean article=screen==Screen.ARTICLE;
-                int top=loc[1]+(article?stage.getPaddingTop():0);
-                int bottom=loc[1]+stage.getHeight()-(article?stage.getPaddingBottom():0);
-                swipeEligible=(screen==Screen.DAY || screen==Screen.MONTH || article) && downY>=top && downY<bottom
-                    && downX>loc[0]+ui.dp(24) && downX<loc[0]+stage.getWidth()-ui.dp(24)
-                    && (article || !inNarrowGrid(downY));
+                downX=e.getRawX();downY=e.getRawY();swipeScreen=screen;horizontalGesture=false;
+                int top=loc[1]+Math.max(safeTop+ui.dp(48),bar.getHeight());
+                int bottom=loc[1]+stage.getHeight()-(keyboardVisible?0:Math.max(safeBottom+ui.dp(48),tabs.getHeight()));
+                swipeEligible=(screen==Screen.DAY||screen==Screen.MONTH||screen==Screen.ARTICLE)
+                    && downY>=top && downY<bottom && downX>loc[0]+ui.dp(24)
+                    && downX<loc[0]+stage.getWidth()-ui.dp(24)
+                    && (screen!=Screen.MONTH||!inNarrowGrid(downY));
                 break;
+            }
             case MotionEvent.ACTION_POINTER_DOWN:
-            case MotionEvent.ACTION_CANCEL: swipeEligible=false;break;
-            case MotionEvent.ACTION_MOVE:
-                if(Math.abs(e.getRawY()-downY)>ui.dp(32) && Math.abs(e.getRawY()-downY)>Math.abs(e.getRawX()-downX))swipeEligible=false;
+                swipeEligible=false;
+                if(horizontalGesture)return true;
                 break;
-            case MotionEvent.ACTION_UP:
-                float dx=e.getRawX()-downX,dy=e.getRawY()-downY;
-                boolean reader=screen==Screen.ARTICLE;
-                if(swipeEligible && swipeScreen==screen && Math.abs(dx)>ui.dp(reader?72:60) && Math.abs(dx)>1.8f*Math.abs(dy)
-                    && (!reader || e.getEventTime()-e.getDownTime()<android.view.ViewConfiguration.getLongPressTimeout())) {
+            case MotionEvent.ACTION_MOVE:{
+                if(horizontalGesture)return true;
+                if(!swipeEligible||swipeScreen!=screen)break;
+                float x=Math.abs(dx),y=Math.abs(dy);
+                int slop=android.view.ViewConfiguration.get(this).getScaledTouchSlop();
+                // Vertical/diagonal scrolling locks out page turns for the entire gesture.
+                if(y>=slop && y>=x*.75f){swipeEligible=false;break;}
+                if(e.getEventTime()-e.getDownTime()>=android.view.ViewConfiguration.getLongPressTimeout()){
+                    swipeEligible=false;break;
+                }
+                if(x>=Math.max(slop*2,ui.dp(16)) && x>1.8f*y){
+                    horizontalGesture=true;
                     MotionEvent cancel=MotionEvent.obtain(e);cancel.setAction(MotionEvent.ACTION_CANCEL);
                     super.dispatchTouchEvent(cancel);cancel.recycle();
-                    swipeEligible=false;
-                    int direction=dx<0?1:-1;
-                    if(screen==Screen.ARTICLE)turnArticle(direction);
-                    else if(screen==Screen.DAY)turnDay(direction);else turnMonth(direction);
+                    if(pageView instanceof DayList)((DayList)pageView).stopScroll();
                     return true;
                 }
+                break;
+            }
+            case MotionEvent.ACTION_CANCEL:{
+                boolean handled=horizontalGesture;horizontalGesture=false;swipeEligible=false;
+                if(handled)return true;
+                break;
+            }
+            case MotionEvent.ACTION_UP:{
+                if(horizontalGesture){
+                    horizontalGesture=false;
+                    boolean turn=swipeEligible && swipeScreen==screen
+                        && Math.abs(dx)>=ui.dp(screen==Screen.ARTICLE?72:60)
+                        && Math.abs(dx)>1.8f*Math.abs(dy);
+                    swipeEligible=false;
+                    if(turn){
+                        int direction=dx<0?1:-1;
+                        if(screen==Screen.ARTICLE)turnArticle(direction);
+                        else if(screen==Screen.DAY)turnDay(direction);else if(screen==Screen.MONTH)turnMonth(direction);
+                    }
+                    return true;
+                }
+                swipeEligible=false;break;
+            }
         }
         return super.dispatchTouchEvent(e);
     }
@@ -431,13 +466,13 @@ public final class MainActivity extends Activity {
             navigateToDay(jdn);
         } else {
             date = new ChurchDate(jdn);
-            dayScroll = 0;
+            dayFirst=0;dayScroll = 0;
             render();
         }
     }
     private void navigateToDay(int jdn) {
         date = new ChurchDate(jdn);
-        dayScroll = 0;
+        dayFirst=0;dayScroll = 0;
         navigate(Screen.DAY);
     }
     void picker(int initial) { DateNavigation.show(this,initial,false); }
@@ -543,7 +578,7 @@ public final class MainActivity extends Activity {
         out.putInt("searchFirst",searchFirst);out.putInt("searchTop",searchTop);out.putInt("savedFirst",savedFirst);out.putInt("savedTop",savedTop);
         out.putInt("day", date.jdn); out.putInt("month", monthAnchor);
         out.putString("screen", screen.name()); out.putString("detailOrigin", detailOrigin.name());
-        out.putString("settingsOrigin", settingsOrigin.name()); out.putInt("scroll", dayScroll);
+        out.putString("settingsOrigin", settingsOrigin.name()); out.putInt("scroll", dayScroll); out.putInt("dayFirst",dayFirst);
         out.putString("articleOrigin",articleOrigin.name()); out.putInt("articleScroll",articleScroll); out.putInt("articleSection",articleSection);
         out.putString("query", query); out.putInt("browseFirst", browseFirst); out.putInt("browseTop", browseTop);
     }
@@ -551,7 +586,7 @@ public final class MainActivity extends Activity {
         if (date != null) {
             remember();
             prefs.edit().putInt("civil_jdn", date.jdn).putInt("seen_today", observedToday)
-                    .putInt("last_scroll", dayScroll).apply();
+                    .putInt("last_scroll", dayScroll).putInt("day_first",dayFirst).apply();
         }
         super.onPause();
     }
@@ -580,7 +615,7 @@ public final class MainActivity extends Activity {
         if (date.jdn == observedToday) {
             date = new ChurchDate(now);
             if (monthAnchor == observedToday) monthAnchor = now;
-            dayScroll = 0;
+            dayFirst=0;dayScroll = 0;
         }
         observedToday = now;
         render();

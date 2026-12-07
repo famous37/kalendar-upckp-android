@@ -12,7 +12,8 @@ final class DayPage {
     DayPage(MainActivity a) {this.a=a; ui=a.ui; date=a.date;}
 
     View build() {
-        LinearLayout page=ui.page();
+        LinearLayout page=ui.column();
+        ui.pad(page,0,8,0,0);
         page.addView(cover(),ui.box(MATCH,WRAP));
         LinearLayout controls=ui.row();
         controls.addView(ui.icon(R.drawable.ic_left,ui.ink,a.getString(R.string.previous_day),() -> a.turnDay(-1)),ui.box(48,48));
@@ -36,39 +37,19 @@ final class DayPage {
             mark.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
             emblem.addView(mark,ui.box(26,26)); ui.above(page,emblem,4);
         }
-        if (!record.saints.isEmpty()) {
-            ui.heading(page,a.getString(R.string.saints));
-            for (String name: record.saints) {
-                TextView entry=ui.serif(name,a.fontSize(),ui.ink);
-                entry.setTextIsSelectable(true);
-                entry.setLineSpacing(ui.dp(2),1.05f);
-                ui.pad(entry,0,7,0,8);
-                page.addView(entry); ui.rule(page);
-            }
-        }
+        if (!record.saints.isEmpty()) ui.heading(page,a.getString(R.string.saints));
         LinearLayout footer=ui.row();
-        boolean en=ChurchDate.language.getLanguage().equals("en");
-        LinearLayout article=ui.row();
-        ui.pad(article,6,4,6,4);article.setMinimumHeight(ui.dp(48));
-        article.setBackground(ui.pressed(0,24,0));article.setFocusable(true);
-        article.setContentDescription(CalendarArticle.title(a));
+        ui.pad(footer,0,0,0,12);
+        ImageButton article=ui.icon(R.drawable.ic_article,ui.accent,CalendarArticle.title(a),a::openArticle);
         article.setTag("day_article_entry");
-        article.setOnClickListener(v->a.openArticle());
-        article.addView(ui.image(R.drawable.ic_article,ui.accent),ui.box(24,24));
-        if(a.getResources().getConfiguration().screenWidthDp>=360){
-            TextView label=ui.text(en?"Article":"Стаття",14,ui.accent);
-            label.setTypeface(CalendarUi.MEDIUM);ui.pad(label,6,0,0,0);
-            article.addView(label,ui.box(WRAP,WRAP));
-        }
-        footer.addView(article,ui.box(WRAP,WRAP));
+        footer.addView(article,ui.box(48,48));
         footer.addView(new View(a),new LinearLayout.LayoutParams(0,0,1f));
         LinearLayout actions=ui.row(); actions.setGravity(Gravity.END);
         actions.addView(ui.icon(R.drawable.ic_date_jump,ui.accent,ChurchDate.language.getLanguage().equals("en")?"Go to date":"Перейти до дати",()->a.picker(date.jdn)),ui.box(48,48));
         actions.addView(ui.icon(R.drawable.ic_calculator,ui.accent,a.getString(R.string.feast_calculator),()->FeastCalculator.show(a,date.civil[0])),ui.box(48,48));
         actions.addView(ui.icon(R.drawable.ic_share,ui.accent,a.getString(R.string.share_day),a::share),ui.box(48,48));
         footer.addView(actions,ui.box(WRAP,WRAP));
-        page.addView(footer);
-        return ui.scroll(page);
+        return new DayList(a,page,record.saints,footer);
     }
     private FrameLayout cover() {
         FrameLayout frame=new FrameLayout(a);

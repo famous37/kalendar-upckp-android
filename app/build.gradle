@@ -6,8 +6,8 @@ android {
         applicationId 'com.shlemko.upckpcalendar.beta'
         minSdk 24
         targetSdk 36
-        versionCode 42006
-        versionName '4.2.0-beta.6'
+        versionCode 42007
+        versionName '4.2.0-beta.7'
         buildConfigField 'boolean', 'PLAY_DISTRIBUTION', project.hasProperty('playDistribution') ? 'true' : 'false'
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
     }
@@ -43,6 +43,7 @@ android {
 }
 dependencies {
     implementation 'androidx.work:work-runtime:2.10.1'
+    implementation 'androidx.recyclerview:recyclerview:1.4.0'
     testImplementation 'junit:junit:4.13.2'
     androidTestImplementation 'androidx.test:runner:1.7.0'
     androidTestImplementation 'androidx.test.ext:junit:1.3.0'

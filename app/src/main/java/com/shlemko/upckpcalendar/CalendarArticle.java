@@ -42,7 +42,7 @@ final class CalendarArticle {
         return scroll;
     }
     private void overview(JSONObject article,JSONArray sections)throws JSONException{
-        ui.above(page,ui.small(article.getString("edition"),ui.muted),4);
+        ui.above(page,meta(article.getString("edition"),ui.muted),4);
         heading(article.getString("title"),23);
         TextView subtitle=ui.serif(article.getString("subtitle"),a.fontSize(),ui.muted);
         subtitle.setTextIsSelectable(true);ui.above(page,subtitle,6);
@@ -52,8 +52,8 @@ final class CalendarArticle {
         heading(contentsLabel(a),20);
         for(int i=0;i<sections.length();i++){
             final int index=i;JSONObject section=sections.getJSONObject(i);
-            LinearLayout row=ui.row();ui.pad(row,0,7,0,7);row.setMinimumHeight(ui.dp(56));
-            TextView number=ui.small(String.format(java.util.Locale.ROOT,"%02d",i+1),ui.accent);
+            LinearLayout row=ui.row();ui.pad(row,0,7,0,7);row.setMinimumHeight(ui.dp(48));
+            TextView number=meta(String.format(java.util.Locale.ROOT,"%02d",i+1),ui.accent);
             number.setGravity(Gravity.CENTER);row.addView(number,ui.box(36,WRAP));
             TextView name=ui.serif(section.getString("toc"),a.fontSize(),ui.ink);
             ui.pad(name,4,0,8,0);row.addView(name,ui.flex());
@@ -73,7 +73,7 @@ final class CalendarArticle {
     }
     private void chapter(JSONArray sections,int index)throws JSONException{
         JSONObject section=sections.getJSONObject(index);
-        ui.above(page,ui.small(String.format(java.util.Locale.ROOT,en?"SECTION %d / %d":"РОЗДІЛ %d / %d",index+1,sections.length()),ui.muted),4);
+        ui.above(page,meta(String.format(java.util.Locale.ROOT,en?"Section %d / %d":"Розділ %d / %d",index+1,sections.length()),ui.muted),4);
         LinearLayout progress=ui.row();
         for(int i=0;i<sections.length();i++){
             View bar=new View(a);bar.setBackground(ui.shape(i==index?ui.accent:ui.border,2,0));
@@ -86,8 +86,9 @@ final class CalendarArticle {
         if(index==3)ui.above(page,articleLink(R.drawable.ic_calculator,CalendarComparison.title(a),"",()->CalendarComparison.show(a,a.date.civil[0])),12);
         page.addView(new View(a),ui.box(MATCH,12));ui.rule(page);
         if(index+1<sections.length())ui.above(page,articleLink(0,en?"Next section":"Наступний розділ",sections.getJSONObject(index+1).getString("toc"),()->a.showArticleSection(index+1)),4);
-        else ui.above(page,ui.button(contentsLabel(a),()->a.showArticleSection(-1)),12);
+        else ui.above(page,articleLink(R.drawable.ic_article_contents,contentsLabel(a),"",()->a.showArticleSection(-1)),8);
     }
+    private TextView meta(String value,int color){return ui.serif(value,Math.max(12,a.fontSize()-3),color);}
     private LinearLayout articleLink(int icon,String label,String detail,Runnable action){
         LinearLayout row=ui.link(icon,label,detail,action);
         int wordsIndex=icon==0?0:1;
@@ -150,10 +151,10 @@ final class CalendarArticle {
                 String label=headers.getString(c),value=row.getString(c);
                 if(headers.length()==4 && a.getResources().getConfiguration().screenWidthDp>=360 && a.fontSize()<=20 && a.getResources().getConfiguration().fontScale<=1.15f){
                     LinearLayout pair=ui.row();pair.setGravity(Gravity.TOP);
-                    TextView key=ui.text(label,13,ui.muted);ui.pad(key,0,0,8,0);pair.addView(key,new LinearLayout.LayoutParams(0,WRAP,1.1f));
+                    TextView key=meta(label,ui.muted);ui.pad(key,0,0,8,0);pair.addView(key,new LinearLayout.LayoutParams(0,WRAP,1.1f));
                     TextView val=ui.serif(value,a.fontSize()-1,ui.ink);val.setTextIsSelectable(true);pair.addView(val,new LinearLayout.LayoutParams(0,WRAP,1f));ui.above(group,pair,4);
                 }else{
-                    ui.above(group,ui.small(label,ui.muted),6);
+                    ui.above(group,meta(label,ui.muted),6);
                     TextView val=ui.serif(value,a.fontSize(),ui.ink);val.setTextIsSelectable(true);ui.above(group,val,1);
                 }
             }

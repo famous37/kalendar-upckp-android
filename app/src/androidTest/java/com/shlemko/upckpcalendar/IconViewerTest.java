@@ -47,6 +47,10 @@ public class IconViewerTest {
             a.selectDay(CalendarMath.gregorianToJdn(2026,12,4));
             Artwork.Work work=Artwork.forDate(a,a.date);
             assertNotNull(work);
+        });
+        androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+        rule.getScenario().onActivity(a->{
+            Artwork.Work work=Artwork.forDate(a,a.date);
             View preview=findArt(a.getWindow().getDecorView(),a.getString(R.string.open_icon,Artwork.title(work)));
             assertTrue(preview instanceof android.widget.FrameLayout);
             assertTrue(preview.isClickable());

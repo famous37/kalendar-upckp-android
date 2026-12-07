@@ -63,6 +63,7 @@ public class CalendarUiTest {
             assertTrue(new ChurchDate(CalendarMath.julianToJdn(2028,2,29)).record(a.data).saints.stream()
                 .anyMatch(s -> s.contains("Касіяна Римлянина")));
         });
+        rule.getScenario().onActivity(a->{DayList list=a.getWindow().getDecorView().findViewWithTag("day_list");list.showFooter();});
         onView(withContentDescription("Перейти до дати")).check((view,error)->{
             if(error!=null)throw error;
             android.view.ViewGroup actions=(android.view.ViewGroup)view.getParent();
