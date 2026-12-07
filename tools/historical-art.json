@@ -29,20 +29,574 @@
     ]
   },
   {
-    "id": "byzantine_saints",
-    "title": "Святі Георгій, Димитрій, Пантелеймон, Феодори та Антоній",
-    "title_en": "Ss George, Demetrius, Panteleimon, the two Theodores and Anthony",
-    "file": "Saints George, Demetrius, Pantaleon, Theodores, Anthony Icon from Saint Athanasius Church in Thessaloniki 14-15 Century.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Saints_George,_Demetrius,_Pantaleon,_Theodores,_Anthony_Icon_from_Saint_Athanasius_Church_in_Thessaloniki_14-15_Century.jpg",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Saints_George%2C_Demetrius%2C_Pantaleon%2C_Theodores%2C_Anthony_Icon_from_Saint_Athanasius_Church_in_Thessaloniki_14-15_Century.jpg",
-    "sha1": "a784d40f60853c8ba0a70ca5cdfa1d60e2252c1f",
-    "artist": "Автор невідомий · Музей візантійської культури, Солунь · XIV–XV ст.",
+    "id": "anthony_great",
+    "title": "Преподобний Антоній Великий",
+    "title_en": "St Anthony the Great",
+    "file": "Saint Anthony the Great Scenes Icon.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Saint_Anthony_the_Great_Scenes_Icon.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Saint_Anthony_the_Great_Scenes_Icon.jpg",
+    "sha1": "8f3b6b34933bd17b714010ba07526ed26d46159c",
+    "artist": "Грецька ікона із житійними сценами · XVI ст.",
+    "artist_en": "Greek icon with scenes from his life · 16th century",
     "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
     "dates": [
-      "01-17",
-      "02-08",
-      "02-17",
+      "01-17"
+    ]
+  },
+  {
+    "id": "mercurius",
+    "title": "Великомученик Меркурій",
+    "title_en": "St Mercurius",
+    "file": "Saint Mercurius killing Iulian.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Saint_Mercurius_killing_Iulian.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/63/Saint_Mercurius_killing_Iulian.jpg",
+    "sha1": "24a7d26308b2a6fe68ce719be6b93596b1d233f4",
+    "artist": "Церква св. Меркурія, Старий Каїр · коптська ікона",
+    "artist_en": "Church of St Mercurius, Old Cairo · Coptic icon",
+    "license": "Public domain (PD-Art)",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "11-24"
+    ]
+  },
+  {
+    "id": "catherine",
+    "title": "Великомучениця Катерина Олександрійська",
+    "title_en": "St Catherine of Alexandria",
+    "file": "Icon of Saint Catherine.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Icon_of_Saint_Catherine.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Icon_of_Saint_Catherine.jpg",
+    "sha1": "8441989be1856dcaa152bf1e055d2ca4fc5b55dc",
+    "artist": "Монастир св. Катерини, Синай · фото Orthodox33",
+    "artist_en": "St Catherine's Monastery, Sinai · photograph by Orthodox33",
+    "license": "Public domain (dedicated by photographer)",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "11-24"
+    ]
+  },
+  {
+    "id": "paraskeva_rome",
+    "title": "Преподобномучениця Параскева Римська",
+    "title_en": "St Paraskevi of Rome",
+    "file": "Agia Paraskevi by Michael Damaskenos (16th c.).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Agia_Paraskevi_by_Michael_Damaskenos_(16th_c.).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Agia_Paraskevi_by_Michael_Damaskenos_(16th_c.).jpg",
+    "sha1": "7ea1ff145d9a1de49c34e0609d1c7020906c5986",
+    "artist": "Михаїл Дамаскин · XVI ст. · мучеництво святої",
+    "artist_en": "Michael Damaskenos · 16th century · martyrdom of the saint",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "07-26"
+    ]
+  },
+  {
+    "id": "chrysostom",
+    "title": "Святитель Іоан Золотоустий",
+    "title_en": "St John Chrysostom",
+    "file": "Johnchrysostom.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Johnchrysostom.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Johnchrysostom.jpg",
+    "sha1": "44033cf53c1af7ff534c93dbd161d59e2402b07e",
+    "artist": "Візантійська мозаїка · Софія Константинопольська",
+    "artist_en": "Byzantine mosaic · Hagia Sophia, Constantinople",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "11-13"
+    ]
+  },
+  {
+    "id": "simeon_stylites",
+    "title": "Преподобний Симеон Стовпник",
+    "title_en": "St Simeon Stylites",
+    "file": "Saint Simeon Stylites.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Saint_Simeon_Stylites.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Saint_Simeon_Stylites.jpg",
+    "sha1": "e9d31c03d8f40f4532cd0654a37065a2d9e71269",
+    "artist": "Ікона · XVI ст.",
+    "artist_en": "Icon · 16th century",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "09-01"
+    ]
+  },
+  {
+    "id": "mary_egypt",
+    "title": "Преподобна Марія Єгипетська",
+    "title_en": "St Mary of Egypt",
+    "file": "Mary of Egypt.gif",
+    "source": "https://commons.wikimedia.org/wiki/File:Mary_of_Egypt.gif",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Mary_of_Egypt.gif",
+    "sha1": "477812ef5761831ee8e06d305d61b57840430ac3",
+    "artist": "Житійна ікона · XVIII ст. · Православний музей Фінляндії",
+    "artist_en": "Vita icon · 18th century · Orthodox Church Museum of Finland",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "04-01"
+    ]
+  },
+  {
+    "id": "panteleimon",
+    "title": "Великомученик і цілитель Пантелеймон",
+    "title_en": "St Panteleimon the Healer",
+    "file": "St Panteleimon.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:St_Panteleimon.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/St_Panteleimon.jpg",
+    "sha1": "ed3fab86ea52911a4c0ab45cd04e027366b5f3ad",
+    "artist": "Візантійська житійна ікона · XIII ст. · Синай",
+    "artist_en": "Byzantine vita icon · 13th century · Sinai",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
       "07-27"
+    ]
+  },
+  {
+    "id": "spyridon",
+    "title": "Святитель Спиридон Тримифунтський",
+    "title_en": "St Spyridon of Trimythous",
+    "file": "Saint Spyridon Icon from Gorno Statitsa 1720.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Saint_Spyridon_Icon_from_Gorno_Statitsa_1720.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Saint_Spyridon_Icon_from_Gorno_Statitsa_1720.jpg",
+    "sha1": "f51285d318e5b72cd9597cb49779ad0083d17a2a",
+    "artist": "Ікона · 1720 · Ано-Мелас, Касторія",
+    "artist_en": "Icon · 1720 · Ano Melas, Kastoria",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "12-12"
+    ]
+  },
+  {
+    "id": "athanasius_cyril",
+    "title": "Святителі Афанасій і Кирил Олександрійські",
+    "title_en": "Sts Athanasius and Cyril of Alexandria",
+    "file": "Cretan Icon of Saint Kyrillos and Saint Athanasios of Alexandria.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cretan_Icon_of_Saint_Kyrillos_and_Saint_Athanasios_of_Alexandria.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Cretan_Icon_of_Saint_Kyrillos_and_Saint_Athanasios_of_Alexandria.jpg",
+    "sha1": "5941acda5f32510ebb1f7faa1fdd4c7ce43feacd",
+    "artist": "Критська ікона · XVI–XVII ст.",
+    "artist_en": "Cretan icon · 16th–17th century",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "01-18"
+    ]
+  },
+  {
+    "id": "three_hierarchs",
+    "title": "Собор трьох святителів",
+    "title_en": "Synaxis of the Three Holy Hierarchs",
+    "file": "Три святителя икона.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%A2%D1%80%D0%B8_%D1%81%D0%B2%D1%8F%D1%82%D0%B8%D1%82%D0%B5%D0%BB%D1%8F_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/%D0%A2%D1%80%D0%B8_%D1%81%D0%B2%D1%8F%D1%82%D0%B8%D1%82%D0%B5%D0%BB%D1%8F_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0.jpg",
+    "sha1": "6bd5c1f544aca22ae91076a604cf490dca53f31d",
+    "artist": "Ікона · XV–XVI ст.",
+    "artist_en": "Icon · 15th–16th century",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "01-30"
+    ]
+  },
+  {
+    "id": "andrew",
+    "title": "Апостол Андрій Первозваний",
+    "title_en": "St Andrew the First-Called",
+    "file": "Saint Andrew Icon.tif",
+    "source": "https://commons.wikimedia.org/wiki/File:Saint_Andrew_Icon.tif",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Saint_Andrew_Icon.tif",
+    "sha1": "a2ec69c22276aa6ee6934b6c63a37cb260c86dec",
+    "artist": "Ікона · XVI ст. · Музей візантійської культури, Солунь",
+    "artist_en": "Icon · 16th century · Museum of Byzantine Culture, Thessaloniki",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "11-30"
+    ]
+  },
+  {
+    "id": "gregory_theologian",
+    "title": "Святитель Григорій Богослов",
+    "title_en": "St Gregory the Theologian",
+    "file": "Gregory of Nazianzus.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Gregory_of_Nazianzus.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Gregory_of_Nazianzus.jpg",
+    "sha1": "8c0e61328a36bea5612e0acc7f2e3488d6176fcd",
+    "artist": "Ікона · XVI ст.",
+    "artist_en": "Icon · 16th century",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "01-25"
+    ]
+  },
+  {
+    "id": "archangel_michael",
+    "title": "Архистратиг Михаїл",
+    "title_en": "Archangel Michael",
+    "file": "Michael icon Athens.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Michael_icon_Athens.JPG",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Michael_icon_Athens.JPG",
+    "sha1": "918e5fe7832781b1dbd774e498a3793d3ada9620",
+    "artist": "Константинополь · XIV ст. · Візантійський музей, Афіни",
+    "artist_en": "Constantinople · 14th century · Byzantine Museum, Athens",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "11-08"
+    ]
+  },
+  {
+    "id": "stephen",
+    "title": "Апостол першомученик Стефан",
+    "title_en": "St Stephen the Protomartyr",
+    "file": "Double-sided icon with Saint Stephen (front) and a decorative pattern (back). From the Museum of Kastoria. 14th c.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Double-sided_icon_with_Saint_Stephen_(front)_and_a_decorative_pattern_(back)._From_the_Museum_of_Kastoria._14th_c.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Double-sided_icon_with_Saint_Stephen_(front)_and_a_decorative_pattern_(back)._From_the_Museum_of_Kastoria._14th_c.jpg",
+    "sha1": "7e1a6de7cfdf7fc350b5aa8b2b4f720d8bb8910c",
+    "artist": "Близько 1300 р. · Музей Касторії",
+    "artist_en": "Circa 1300 · Museum of Kastoria",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "12-27"
+    ]
+  },
+  {
+    "id": "mark_evangelist",
+    "title": "Апостол і євангелист Марк",
+    "title_en": "St Mark the Evangelist",
+    "file": "Tzanes Emmanuel - St Mark the Evangelist - Google Art Project.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Tzanes_Emmanuel_-_St_Mark_the_Evangelist_-_Google_Art_Project.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Tzanes_Emmanuel_-_St_Mark_the_Evangelist_-_Google_Art_Project.jpg",
+    "sha1": "b5847870a58b2cb5578da267a732b83509bad8a1",
+    "artist": "Еммануїл Цанес · 1657 · Музей Бенакі",
+    "artist_en": "Emmanuel Tzanes · 1657 · Benaki Museum",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "04-25"
+    ]
+  },
+  {
+    "id": "luke_evangelist",
+    "title": "Апостол і євангелист Лука",
+    "title_en": "St Luke the Evangelist",
+    "file": "17th-century unknown painters - St Luke the Apostle and Evangelist - WGA23506.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:17th-century_unknown_painters_-_St_Luke_the_Apostle_and_Evangelist_-_WGA23506.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/17th-century_unknown_painters_-_St_Luke_the_Apostle_and_Evangelist_-_WGA23506.jpg",
+    "sha1": "32c6bc350d2e819cf33aae2dab8cdadab429f795",
+    "artist": "1650–1700 · Музей ікон, Реклінггаузен",
+    "artist_en": "1650–1700 · Icon Museum Recklinghausen",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "10-18"
+    ]
+  },
+  {
+    "id": "gregory_palamas",
+    "title": "Святитель Григорій Палама",
+    "title_en": "St Gregory Palamas",
+    "file": "Gregor Palamas by North Greece anonym (15th c., Pushkin museum).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Gregor_Palamas_by_North_Greece_anonym_(15th_c.%2C_Pushkin_museum).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Gregor_Palamas_by_North_Greece_anonym_(15th_c.%2C_Pushkin_museum).jpg",
+    "sha1": "fba8b4fc1838ee2c4c8d3d172cb133c3d8c2610c",
+    "artist": "Північна Греція · початок XV ст.",
+    "artist_en": "Northern Greece · early 15th century",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "11-14"
+    ],
+    "paschaOffsets": [
+      -35
+    ]
+  },
+  {
+    "id": "matthew_evangelist",
+    "title": "Апостол і євангелист Матфей",
+    "title_en": "St Matthew the Evangelist",
+    "file": "Matthew Evangelist.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Matthew_Evangelist.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Matthew_Evangelist.jpg",
+    "sha1": "2e9b041797bdb7898a1a439d4d085b894c843710",
+    "artist": "Початок XVIII ст. · Кижі",
+    "artist_en": "Early 18th century · Kizhi",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "11-16"
+    ]
+  },
+  {
+    "id": "paraskeva_iconium",
+    "title": "Мучениця Параскева-П’ятниця",
+    "title_en": "St Paraskeva of Iconium",
+    "file": "Paraskeva with saints (Pskov, 16th c, GTG).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Paraskeva_with_saints_(Pskov%2C_16th_c%2C_GTG).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Paraskeva_with_saints_(Pskov%2C_16th_c%2C_GTG).jpg",
+    "sha1": "2e40d7242890034a90cb6d58a45390edfe83f709",
+    "artist": "Псковська ікона · XV–XVI ст.",
+    "artist_en": "Pskov icon · 15th–16th century",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "10-28"
+    ]
+  },
+  {
+    "id": "crucifixion",
+    "title": "Розп’яття Господнє",
+    "title_en": "Crucifixion of Christ",
+    "file": "Icon with the Crucifixion MET DT120.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Icon_with_the_Crucifixion_MET_DT120.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Icon_with_the_Crucifixion_MET_DT120.jpg",
+    "sha1": "a40ba5065a3610174b2ec60fc7f9019c2502d610",
+    "artist": "Візантія · середина X ст. · Метрополітен-музей",
+    "artist_en": "Byzantine · mid-10th century · Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "dates": [],
+    "paschaOffsets": [
+      -2
+    ]
+  },
+  {
+    "id": "lazarus_raising",
+    "title": "Воскресіння Лазаря",
+    "title_en": "Raising of Lazarus",
+    "file": "The Lazarus Raising. Novgorod icon-painting school, 15th cent., Kirillo-Belozersky Monastery. Saint-Petersburg, Russia.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Lazarus_Raising._Novgorod_icon-painting_school%2C_15th_cent.%2C_Kirillo-Belozersky_Monastery._Saint-Petersburg%2C_Russia.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/The_Lazarus_Raising._Novgorod_icon-painting_school%2C_15th_cent.%2C_Kirillo-Belozersky_Monastery._Saint-Petersburg%2C_Russia.jpg",
+    "sha1": "bab0143710e9683a5ddb1f1ef4bbc75d9ba718ae",
+    "artist": "Новгородська школа · XV ст.",
+    "artist_en": "Novgorod school · 15th century",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [],
+    "paschaOffsets": [
+      -8
+    ]
+  },
+  {
+    "id": "elijah",
+    "title": "Пророк Ілля",
+    "title_en": "Prophet Elijah",
+    "file": "Elijah Icon Sinai c1200.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Elijah_Icon_Sinai_c1200.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Elijah_Icon_Sinai_c1200.jpg",
+    "sha1": "5de5cda91070fd11fdc680378291d3a79aa5dc33",
+    "artist": "Синай · близько 1200 р. · Стефанос",
+    "artist_en": "Sinai · circa 1200 · Stephanos",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "07-20"
+    ]
+  },
+  {
+    "id": "pokrov",
+    "title": "Покров Пресвятої Богородиці",
+    "title_en": "Protection of the Theotokos",
+    "file": "Pokrov (icon, 1399).jpeg",
+    "source": "https://commons.wikimedia.org/wiki/File:Pokrov_(icon%2C_1399).jpeg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Pokrov_(icon%2C_1399).jpeg",
+    "sha1": "fd8dd2f179c47e639af007c785c0747b173e8716",
+    "artist": "Звірин монастир, Новгород · 1399",
+    "artist_en": "Zverin Monastery, Novgorod · 1399",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "10-01"
+    ]
+  },
+  {
+    "id": "triumph_orthodoxy",
+    "title": "Торжество Православ’я",
+    "title_en": "Triumph of Orthodoxy",
+    "file": "Triumph orthodoxy.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Triumph_orthodoxy.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Triumph_orthodoxy.jpg",
+    "sha1": "c2d80d6698a6ce19b93e70760e5d2e59f62e4937",
+    "artist": "Візантія · 1375–1425 · Британський музей",
+    "artist_en": "Byzantine · 1375–1425 · British Museum",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [],
+    "paschaOffsets": [
+      -42
+    ]
+  },
+  {
+    "id": "thomas_apostle",
+    "title": "Апостол Фома",
+    "title_en": "St Thomas the Apostle",
+    "file": "Saint Thomas K. Tzanes.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Saint_Thomas_K._Tzanes.png",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Saint_Thomas_K._Tzanes.png",
+    "sha1": "e6371530d23fef19fe4ae600a07291cf674b4925",
+    "artist": "Константинос Цанес · XVII ст. · Грецький інститут, Венеція",
+    "artist_en": "Konstantinos Tzanes · 17th century · Hellenic Institute, Venice",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "10-06"
+    ]
+  },
+  {
+    "id": "james_just",
+    "title": "Апостол Яків, брат Господній",
+    "title_en": "St James the Brother of the Lord",
+    "file": "James the Just (Novgorod, 16 c.).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:James_the_Just_%28Novgorod%2C_16_c.%29.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/40/James_the_Just_%28Novgorod%2C_16_c.%29.jpg",
+    "sha1": "b5e7910512856360a39e12339889e216117a5781",
+    "artist": "Новгородська ікона · XVI ст.",
+    "artist_en": "Novgorod icon · 16th century",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "10-23"
+    ]
+  },
+  {
+    "id": "theodore_stratelates",
+    "title": "Великомученик Феодор Стратилат",
+    "title_en": "St Theodore Stratelates",
+    "file": "Theodore Stratelates (17th c. Kremlin).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Theodore_Stratelates_%2817th_c._Kremlin%29.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Theodore_Stratelates_%2817th_c._Kremlin%29.jpg",
+    "sha1": "86cfe186c286dfb02a0764745cc6a17e9dde7cec",
+    "artist": "Близько 1584 р. · поновлення XVIII ст. · Музеї Кремля",
+    "artist_en": "Circa 1584 · 18th-century overpainting · Kremlin Museums",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "02-08",
+      "06-08"
+    ]
+  },
+  {
+    "id": "john_climacus",
+    "title": "Преподобний Іоан Ліствичник",
+    "title_en": "St John Climacus",
+    "file": "Ivan Ivanovich's dimensional icon (1554, Kremlin museum).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ivan_Ivanovich%27s_dimensional_icon_%281554%2C_Kremlin_museum%29.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Ivan_Ivanovich%27s_dimensional_icon_%281554%2C_Kremlin_museum%29.jpg",
+    "sha1": "5054c6c397c038b137f5cea08f5ee00070acc9cc",
+    "artist": "1554 р. · поновлення XIX ст. · Музеї Кремля",
+    "artist_en": "1554 · 19th-century overpainting · Kremlin Museums",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "03-30"
+    ],
+    "paschaOffsets": [
+      -21
+    ]
+  },
+  {
+    "id": "gabriel",
+    "title": "Архангел Гавриїл · Ангел Золоті Власи",
+    "title_en": "Archangel Gabriel · Angel with Golden Hair",
+    "file": "Unknow - The Angel with Golden Hair - Google Art Project.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Unknow_-_The_Angel_with_Golden_Hair_-_Google_Art_Project.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Unknow_-_The_Angel_with_Golden_Hair_-_Google_Art_Project.jpg",
+    "sha1": "b2e354c9054c6ccbfb118b24a53b7d63ced014e6",
+    "artist": "Давньоруська ікона · XII ст. · Державний Російський музей",
+    "artist_en": "12th-century icon · State Russian Museum",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "03-26",
+      "07-13"
+    ]
+  },
+  {
+    "id": "forty_martyrs",
+    "title": "Сорок Севастійських мучеників",
+    "title_en": "Forty Martyrs of Sebaste",
+    "file": "Forty Martyrs of Sebaste, II Half of XI Century, St Mary Perivleptos Church, Ohrid Icon Gallery.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Forty_Martyrs_of_Sebaste%2C_II_Half_of_XI_Century%2C_St_Mary_Perivleptos_Church%2C_Ohrid_Icon_Gallery.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Forty_Martyrs_of_Sebaste%2C_II_Half_of_XI_Century%2C_St_Mary_Perivleptos_Church%2C_Ohrid_Icon_Gallery.jpg",
+    "sha1": "bb645d04fff89bfab56d4efc5ced2e4e865bce56",
+    "artist": "Друга половина XI ст. · Галерея ікон, Охрид",
+    "artist_en": "Second half of the 11th century · Ohrid Icon Gallery",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "03-09"
+    ]
+  },
+  {
+    "id": "boris_gleb",
+    "title": "Благовірні князі Борис і Гліб",
+    "title_en": "Holy Princes Boris and Gleb",
+    "file": "The Holy Blessed Princes and Passion-Bearers Boris and Gleb. Novgorod School of Icon Painting, 14th century.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Holy_Blessed_Princes_and_Passion-Bearers_Boris_and_Gleb._Novgorod_School_of_Icon_Painting%2C_14th_century.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/The_Holy_Blessed_Princes_and_Passion-Bearers_Boris_and_Gleb._Novgorod_School_of_Icon_Painting%2C_14th_century.jpg",
+    "sha1": "cf743e39da7edc077544c3abf63f235495a17a34",
+    "artist": "Новгородська школа · XIV ст. · Державний історичний музей",
+    "artist_en": "Novgorod school · 14th century · State Historical Museum",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "07-24"
+    ]
+  },
+  {
+    "id": "sergius_radonezh",
+    "title": "Преподобний Сергій Радонезький",
+    "title_en": "St Sergius of Radonezh",
+    "file": "Sergius of Radonezh begin of 16c SPMZ.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sergius_of_Radonezh_begin_of_16c_SPMZ.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Sergius_of_Radonezh_begin_of_16c_SPMZ.jpg",
+    "sha1": "946db8310cf68ef8f00b16df3473b51d10f45cbb",
+    "artist": "Початок XVI ст. · Музей Сергієвого Посаду",
+    "artist_en": "Early 16th century · Sergiev Posad Museum",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "09-25"
+    ]
+  },
+  {
+    "id": "cyril_methodius",
+    "title": "Рівноапостольні Кирило і Мефодій",
+    "title_en": "Ss Cyril and Methodius",
+    "file": "Sts Cyril and Methodius Icon by Adamche Naydov.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sts_Cyril_and_Methodius_Icon_by_Adamche_Naydov.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Sts_Cyril_and_Methodius_Icon_by_Adamche_Naydov.jpg",
+    "sha1": "0f9013361523f917ce8fe565f987d1a1ff48fe49",
+    "artist": "Адамче Найдов · до 1882 р.",
+    "artist_en": "Adamche Naydov · before 1882",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "05-11"
+    ]
+  },
+  {
+    "id": "euthymius_great",
+    "title": "Преподобний Євфимій Великий",
+    "title_en": "St Euthymius the Great",
+    "file": "009 Saint Euthymius Icon from Saint Paraskevi Church in Langadas.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:009_Saint_Euthymius_Icon_from_Saint_Paraskevi_Church_in_Langadas.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/009_Saint_Euthymius_Icon_from_Saint_Paraskevi_Church_in_Langadas.jpg",
+    "sha1": "141408d2b60b483ccaa2af16c161dfe85a9f70e8",
+    "artist": "1892 р. · храм святої Параскеви, Лангада",
+    "artist_en": "1892 · Saint Paraskevi Church, Langadas",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "01-20"
     ]
   }
 ]

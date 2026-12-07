@@ -10,7 +10,7 @@ try {
     await new Promise(r=>setTimeout(r,150));
   }
   browser=await chromium.launch({headless:true});
-  const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
+  const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',locale:'uk-UA'});
   const page=await context.newPage();
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
@@ -49,6 +49,11 @@ try {
   await page.locator('#calcStyle').selectOption('gregorian');
   assert.equal(await page.locator('.calc-event').count(),22);
   await page.locator('#dialog [data-action=close]').first().click();
+  await page.goto(base+'#date=2027-04-18');
+  await page.locator('.related').first().waitFor();
+  assert.ok((await page.locator('.band').first().textContent()).includes('5-та'));
+  await page.locator('.related').first().click();
+  assert.ok((await page.locator('.cover-date').textContent()).includes('1 квітня'));
   await page.locator('#language').click();
   assert.equal(await page.locator('html').getAttribute('lang'),'en');
   await page.locator('#settings').click();

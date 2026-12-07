@@ -27,9 +27,9 @@ const ui=fs.readFileSync(new URL('./calendar.mjs',import.meta.url),'utf8');
 assert.ok(!ui.includes('<span class="expand">'));
 assert.ok(ui.includes('class="art-dismiss" data-action="close"'));
 assert.ok(ui.includes("style:read('style','julian')"));
-assert.ok(ui.includes('4.1.1'));
+assert.ok(ui.includes('4.2.2'));
 assert.equal(record(gJdn(2026,12,4),'julian','uk',uk,en).art,'presentation');
-console.log('v4.1.1 artwork and default calendar UI contract verified');
+console.log('v4.2.2 artwork and default calendar UI contract verified');
 
 const events=feastEvents(2027,'julian');
 assert.equal(events.length,22);
@@ -43,4 +43,8 @@ assert.equal(record(styleJdn(2027,1,5,'julian'),'julian','en',uk,en).feast,'Eve 
 assert.equal(record(styleJdn(2027,9,1,'julian'),'julian','en',uk,en).feast,'Beginning of the Indiction · Church New Year');
 assert.equal(record(styleJdn(2027,12,24,'julian'),'julian','en',uk,en).feast,'Eve of the Nativity of Christ (Christmas Eve)');
 for(const y of [1,325,1582,1900,2027,2100,2800,9999])for(const s of ['julian','revised','gregorian']){let a=feastEvents(y,s);assert.ok(a.every(e=>jdnToGreg(e.j)[0]===y));assert.ok(a.every((e,i)=>!i||a[i-1].j<=e.j))}
-console.log('Android v4.1.1 feast catalogue and localized dates verified');
+console.log('Android v4.2.2 feast catalogue and localized dates verified');
+
+for(const s of ['julian','revised','gregorian'])for(const l of ['uk','en'])for(let y=2024;y<=2035;y++){for(const [k,n] of [[217,-43],[1114,-35],[330,-21],[401,-14]]){const a=record(easter(y,s)+n,s,l,uk,en),b=record(styleJdn(y,Math.floor(k/100),k%100,s),s,l,uk,en);assert.ok(a.movingCategory);assert.ok(b.fixedSaint);if(a.j!==b.j){assert.ok(a.related.some(r=>r.j===b.j));assert.ok(b.related.some(r=>r.j===a.j))}}}
+const mary=record(gJdn(2027,4,18),'julian','uk',uk,en);assert.equal(mary.movingCategory,'Неділя 5-та Великого посту');assert.equal(mary.art,'mary_egypt');assert.equal(mary.related[0].j,gJdn(2027,4,14));assert.equal(mary.fasting,'Великий піст');
+console.log('Verified four pairs of fixed/movable commemorations across 3 styles and 2 languages');

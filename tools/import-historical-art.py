@@ -4,46 +4,104 @@ Original checksums are pinned to Commons file records. No runtime network reques
 from pathlib import Path
 from urllib.request import Request, urlopen
 from hashlib import sha1
-import io, json
+from urllib.error import HTTPError, URLError
+from email.utils import parsedate_to_datetime
+from datetime import datetime, timezone
+import io, json, time, argparse
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--android-only", action="store_true", help="Do not modify web assets or service worker")
+args = parser.parse_args()
 from PIL import Image, ImageOps
 
 root = Path(__file__).resolve().parents[1]
 items = json.loads((root / "tools/historical-art.json").read_text(encoding="utf-8"))
-destinations = [root / "app/src/main/assets/art", root / "docs/data/art"]
+destinations = [root / "app/src/main/assets/art"]
+if not args.android_only:
+    destinations.append(root / "docs/data/art")
 destinations = [d for d in destinations if (d / "credits.json").is_file()]
 if not destinations:
     raise SystemExit("No artwork catalogues found")
+cache = root / ".cache/historical-art"
+cache.mkdir(parents=True, exist_ok=True)
+def download_verified(item):
+    expected = item["sha1"]
+    if len(expected) != 40 or any(c not in "0123456789abcdef" for c in expected):
+        raise SystemExit("Invalid checksum: " + item["id"])
+    cached = cache / expected
+    if cached.is_file():
+        raw = cached.read_bytes()
+        if len(raw) <= 20_000_000 and sha1(raw).hexdigest() == expected:
+            return raw
+        cached.unlink()
+    req = Request(item["url"], headers={"User-Agent": "UOC-KP-Calendar-art-import/1.1 (https://github.com/famous37/kalendar-upckp-android)"})
+    for attempt in range(5):
+        try:
+            print("Fetching", item["id"], flush=True)
+            with urlopen(req, timeout=60) as response:
+                raw = response.read(20_000_001)
+            break
+        except (HTTPError, URLError, TimeoutError) as exc:
+            if isinstance(exc, HTTPError) and exc.code not in (429, 500, 502, 503, 504):
+                raise
+            if attempt == 4:
+                raise
+            delay = 60 * (attempt + 1)
+            if isinstance(exc, HTTPError):
+                retry = exc.headers.get("Retry-After", "")
+                try:
+                    delay = max(delay, int(retry))
+                except ValueError:
+                    if retry:
+                        try:
+                            delay = max(delay, int((parsedate_to_datetime(retry) - datetime.now(timezone.utc)).total_seconds()) + 1)
+                        except (TypeError, ValueError):
+                            pass
+            if delay > 900:
+                raise SystemExit("Server requested a long pause; retry the build later.")
+            print("Temporary download failure:", item["id"], str(exc), "retry in", delay, "seconds", flush=True)
+            time.sleep(delay)
+    if len(raw) > 20_000_000 or sha1(raw).hexdigest() != expected:
+        raise SystemExit("Unexpected original file: " + item["id"])
+    cached.write_bytes(raw)
+    time.sleep(2)
+    return raw
+
 prepared = []
 for item in items:
-    req = Request(item["url"], headers={"User-Agent": "UOC-KP-Calendar-art-import/1.0 (https://github.com/famous37/kalendar-upckp-android)"})
-    with urlopen(req, timeout=45) as response:
-        raw = response.read(20_000_001)
-    if len(raw) > 20_000_000 or sha1(raw).hexdigest() != item["sha1"]:
-        raise SystemExit("Unexpected original file: " + item["id"])
+    raw = download_verified(item)
     with Image.open(io.BytesIO(raw)) as original:
         image = ImageOps.exif_transpose(original).convert("RGB")
         image.thumbnail((1600,1600), Image.Resampling.LANCZOS)
         output = io.BytesIO()
         image.save(output, "WEBP", quality=88, method=6)
     credit = {k: item[k] for k in ("id","title","title_en","file","source","artist","license")}
+    for key in ("artist_en", "licenseUrl"):
+        if key in item: credit[key] = item[key]
     credit.update(width=image.width,height=image.height)
     prepared.append((credit,output.getvalue()))
 for directory in destinations:
     credits_path = directory / "credits.json"
     existing = json.loads(credits_path.read_text(encoding="utf-8"))
     new_ids = {credit["id"] for credit, _ in prepared}
-    existing = [row for row in existing if row["id"] not in new_ids]
+    existing = [row for row in existing if row["id"] not in new_ids and row["id"] != "byzantine_saints"]
+    (directory / "byzantine_saints.webp").unlink(missing_ok=True)
     for credit, data in prepared:
         (directory / (credit["id"]+".webp")).write_bytes(data)
         existing.append(credit)
     credits_path.write_text(json.dumps(existing,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 sw = root / "docs/sw.js"
-if sw.exists():
+if not args.android_only and sw.exists() and root / "docs/data/art" in destinations:
     import re
     text = sw.read_text(encoding="utf-8")
     match = re.search(r"const PRECACHE = (\[.*?\]);",text,re.S)
     if match:
-        paths = json.loads(match.group(1))
+        # JavaScript string arrays can use either single or double quotes.
+        # Parse literals only (never execute JavaScript), then validate the schema.
+        from ast import literal_eval
+        paths = literal_eval(match.group(1))
+        if not isinstance(paths, list) or not all(isinstance(p, str) for p in paths):
+            raise SystemExit("Invalid service worker PRECACHE list")
         for item in items:
             path = "./data/art/" + item["id"] + ".webp"
             if path not in paths: paths.append(path)
