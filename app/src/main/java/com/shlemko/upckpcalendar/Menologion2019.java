@@ -18,11 +18,10 @@ final class Menologion2019 {
         int y=old[0], md=old[1]*100+old[2], delta=j-style.pascha(civil[0]);
         int nativity=style.jdn(y,12,25);
         if(old[1]==1) nativity=style.jdn(y-1,12,25);
-        int joseph=next(nativity,6);
-        if(joseph>=nativity+7) joseph=nativity+1;
+        int joseph=LectionaryCycle.nativityKinsmenDay(nativity);
         if(j==previous(nativity,6)-7) add(out,en,"Неділя святих праотців","Sunday of the Holy Forefathers");
         if(j==previous(nativity,6)) add(out,en,"Неділя святих отців перед Різдвом Христовим","Sunday of the Holy Fathers before the Nativity");
-        if(j==previous(nativity,5)) add(out,en,"Субота перед Різдвом Христовим","Saturday before the Nativity");
+        if(j==LectionaryCycle.nativitySaturday(nativity)) add(out,en,"Субота перед Різдвом Христовим","Saturday before the Nativity");
         if(j==next(nativity,5)) add(out,en,"Субота після Різдва Христового","Saturday after the Nativity");
         if(j==joseph) add(out,en,"Прав. Йосифа Обручника, Давида, царя, і Якова, брата Господнього","Righteous Joseph the Betrothed, King David, and James the Brother of the Lord");
         int theophany=style.jdn(y,1,6);
@@ -39,13 +38,12 @@ final class Menologion2019 {
         if(civil[1]==4 && civil[2]==26) add(out,en,"Поминання жертв Чорнобильської аварії","Commemoration of the victims of the Chornobyl disaster");
         if(civil[1]==5 && civil[2]==9) add(out,en,"Поминання спочилих воїнів","Commemoration of departed soldiers");
         if(civil[1]==11 && civil[2]>=22 && civil[2]<=28 && Math.floorMod(j,7)==5) add(out,en,"Поминання всіх, в Україні голодом заморених","Commemoration of the victims of the Holodomor in Ukraine");
-        // These local patriarchal anniversaries have corresponding civil dates in the source.
-        if(!en) {
-            if(md==529) add(out,false,"День упокоєння Патріарха Мстислава","");
-            if(md==701) add(out,false,"День упокоєння Патріарха Володимира","");
-            if(md==1009) add(out,false,"День інтронізації Патріарха Філарета","");
-            if(md==1201) add(out,false,"День тезоіменитства Патріарха Філарета","");
-        }
+        // Historical anniversaries use the Gregorian civil date; a name day
+        // follows the fixed ecclesiastical commemoration of righteous Philaret.
+        if(civil[1]==6&&civil[2]==11) add(out,en,"День упокоєння Патріарха Мстислава (1993)","Anniversary of the repose of Patriarch Mstyslav (1993)");
+        if(civil[1]==7&&civil[2]==14) add(out,en,"День упокоєння Патріарха Володимира (1995)","Anniversary of the repose of Patriarch Volodymyr (1995)");
+        if(civil[1]==10&&civil[2]==22) add(out,en,"День інтронізації Патріарха Філарета (1995)","Anniversary of the enthronement of Patriarch Filaret (1995)");
+        if(md==1201) add(out,en,"День тезоіменитства Патріарха Філарета","Name day of Patriarch Filaret (historical commemorative date)");
         switch(delta) {
             case -52: add(out,en,"Прп. Шіо Мгвимського (VI, Груз.)","Venerable Shio of Mgvime (6th c., Georgia)"); break;
             case -42: add(out,en,"Кіпрської ікони Божої Матері в с. Стромині","Cyprus Icon of the Mother of God in Stromyn"); break;
