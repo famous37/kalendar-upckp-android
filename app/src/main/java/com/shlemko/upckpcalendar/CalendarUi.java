@@ -96,7 +96,8 @@ final class CalendarUi {
         LinearLayout header=row();
         int gutter=page().getPaddingLeft();
         header.setPadding(gutter,dp(4),Math.max(dp(8),gutter-dp(12)),dp(4));
-        TextView heading=serif(title,SECTION_SP,ink);
+        TextView heading=text(title,18,ink);
+        heading.setTypeface(MEDIUM);
         if(Build.VERSION.SDK_INT>=28)heading.setAccessibilityHeading(true);
         header.addView(heading,flex());
         header.addView(icon(R.drawable.ic_close,ink,closeLabel,close),box(TOUCH,TOUCH));
@@ -200,7 +201,7 @@ final class CalendarUi {
         b.setGravity(Gravity.CENTER);
         b.setMinHeight(dp(48));
         pad(b, 10, 4, 10, 4);
-        b.setBackground(pressed(blush, 14, 0));
+        b.setBackground(pressed(blush, 12, 0));
         b.setFocusable(true);
         b.setOnClickListener(v -> click.run());
         return b;
@@ -211,7 +212,8 @@ final class CalendarUi {
         parent.addView(line, new LinearLayout.LayoutParams(MATCH, Math.max(1, dp(.75f))));
     }
     void heading(LinearLayout parent, String title) {
-        TextView h = serif(title, SECTION_SP, ink);
+        TextView h = text(title, 18, ink);
+        h.setTypeface(MEDIUM);
         if (Build.VERSION.SDK_INT >= 28) h.setAccessibilityHeading(true);
         above(parent, h, 14);
     }
@@ -225,7 +227,6 @@ final class CalendarUi {
         LinearLayout words = column();
         pad(words, symbol == 0 ? 0 : 10, 0, 8, 0);
         TextView label = text(title, 16, ink);
-        label.setTypeface(MEDIUM);
         words.addView(label);
         if (!detail.isEmpty()) above(words, text(detail, 14, muted), 3);
         row.addView(words, flex());

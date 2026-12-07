@@ -35,7 +35,7 @@ final class DateNavigation {
         EditText month=number(a,civil[1],tr("Місяць","Month"),2);
         EditText day=number(a,monthOnly?1:civil[2],tr("День","Day"),2);
         TextView label=a.ui.text(tr("Вхідний календар","Input calendar"),14,a.ui.muted);content.addView(label);a.ui.above(content,styles,4);
-        String[] fields={tr("Рік","Year"),tr("Місяць (1–12)","Month (1–12)"),tr("День","Day")};
+        String[] fields={tr("Рік","Year"),tr("Місяць","Month"),tr("День","Day")};
         EditText[] entries={year,month,day};
         boolean stacked=a.getResources().getConfiguration().screenWidthDp<360||a.getResources().getConfiguration().fontScale>1.3f;
         LinearLayout row=stacked?a.ui.column():a.ui.row();
@@ -45,11 +45,18 @@ final class DateNavigation {
             row.addView(field,stacked?a.ui.box(CalendarUi.MATCH,CalendarUi.WRAP):new LinearLayout.LayoutParams(0,CalendarUi.WRAP,i==0?1.3f:1f));
         }
         a.ui.above(content,row,12);
-        TextView comparison=a.ui.text("",16,a.ui.ink);a.ui.pad(comparison,0,12,0,8);content.addView(comparison);
-        TextView note=a.ui.text(tr("Дати до запровадження відповідного календаря — пролептичні. Пам’яті святих не є історичним реєстром.","Dates before a calendar's introduction are proleptic. Commemorations are not historical records."),12,a.ui.muted);content.addView(note);
+        TextView comparison=a.ui.text("",14,a.ui.ink);
+        comparison.setLineSpacing(a.ui.dp(4),1.08f);
+        comparison.setBackground(a.ui.shape(a.ui.bg,12,a.ui.border));
+        a.ui.pad(comparison,12,10,12,10);a.ui.above(content,comparison,8);
+        content.addView(a.ui.link(R.drawable.ic_info,tr("Про календарні дати","About calendar dates"),"",()->
+            CalendarDialog.message(a,tr("Про календарні дати","About calendar dates"),
+                tr("Дати до запровадження відповідного календаря — пролептичні. Пам’яті святих не є історичним реєстром.","Dates before a calendar's introduction are proleptic. Commemorations are not historical records."))));
         final int[] chosen={initial};final boolean[] valid={true};
         final TextView[] confirm={null};
+        final int[] inputStyle={2};final boolean[] converting={false};
         Runnable refresh=()->{
+            if(converting[0])return;
             try{
                 int j=convert(CalendarStyle.of(styles.getSelectedItemPosition()),Integer.parseInt(year.getText().toString()),Integer.parseInt(month.getText().toString()),Integer.parseInt(day.getText().toString()));
                 chosen[0]=j;valid[0]=true;StringBuilder out=new StringBuilder();
@@ -60,12 +67,25 @@ final class DateNavigation {
         };
         android.text.TextWatcher watcher=new android.text.TextWatcher(){public void beforeTextChanged(CharSequence s,int start,int count,int after){}public void onTextChanged(CharSequence s,int start,int before,int count){refresh.run();}public void afterTextChanged(android.text.Editable s){}};
         for(EditText e:entries)e.addTextChangedListener(watcher);
-        styles.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener(){public void onItemSelected(AdapterView<?> parent,View v,int pos,long id){refresh.run();}public void onNothingSelected(AdapterView<?> parent){}});
-        CalendarDialog sheet=new CalendarDialog(a,tr("Перейти до дати","Go to date"),a.ui.scroll(content));
+        styles.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener(){
+            public void onItemSelected(AdapterView<?> parent,View v,int pos,long id){
+                if(pos!=inputStyle[0]){
+                    inputStyle[0]=pos;
+                    if(valid[0]){
+                        int[] d=CalendarStyle.of(pos).date(chosen[0]);converting[0]=true;
+                        year.setText(String.valueOf(d[0]));month.setText(String.valueOf(d[1]));day.setText(String.valueOf(d[2]));
+                        converting[0]=false;
+                    }
+                }
+                refresh.run();
+            }
+            public void onNothingSelected(AdapterView<?> parent){}
+        });
+        CalendarDialog sheet=new CalendarDialog(a,tr("Перейти до дати","Go to date"),a.ui.scroll(content),true);
         confirm[0]=sheet.action(a.getString(R.string.choose),()->{
             refresh.run();if(valid[0]){sheet.dismiss();if(monthOnly)a.previewMonthDay(chosen[0]);else a.selectDay(chosen[0]);}
         });
-        sheet.action(a.getString(R.string.today),()->{
+        sheet.secondaryAction(a.getString(R.string.today),()->{
             sheet.dismiss();if(monthOnly)a.previewMonthDay(ChurchDate.today());else a.selectDay(ChurchDate.today());
         });
         refresh.run();sheet.show();

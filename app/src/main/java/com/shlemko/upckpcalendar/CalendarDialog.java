@@ -17,33 +17,77 @@ final class CalendarDialog {
     final CalendarUi ui;
     final LinearLayout actions;
     private final LinearLayout root;
+    private final boolean compact;
     CalendarDialog(MainActivity a,String title,View content) {
-        ui=a.ui;
-        dialog=new Dialog(a,ui.dark?android.R.style.Theme_Material_NoActionBar:android.R.style.Theme_Material_Light_NoActionBar);
+        this(a,title,content,false);
+    }
+    CalendarDialog(MainActivity a,String title,View content,boolean compact) {
+        ui=a.ui;this.compact=compact;
+        int theme=compact?(ui.dark?android.R.style.Theme_Material_Dialog_NoActionBar:android.R.style.Theme_Material_Light_Dialog_NoActionBar):
+            (ui.dark?android.R.style.Theme_Material_NoActionBar:android.R.style.Theme_Material_Light_NoActionBar);
+        dialog=new Dialog(a,theme);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
-        root=ui.column();
-        root.setBackgroundColor(ui.bg);
+        root=new LinearLayout(a){
+            @Override protected void onMeasure(int widthSpec,int heightSpec){
+                if(compact){
+                    int cap=ui.dp((int)(getResources().getConfiguration().screenHeightDp*.85f));
+                    if(View.MeasureSpec.getMode(heightSpec)!=View.MeasureSpec.UNSPECIFIED)
+                        cap=Math.min(cap,View.MeasureSpec.getSize(heightSpec));
+                    heightSpec=View.MeasureSpec.makeMeasureSpec(Math.max(1,cap),View.MeasureSpec.AT_MOST);
+                }
+                super.onMeasure(widthSpec,heightSpec);
+            }
+        };
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setBackground(compact?ui.shape(ui.surface,20,ui.border):new ColorDrawable(ui.bg));
+        if(compact)root.setClipToOutline(true);
         root.setFocusableInTouchMode(true);
-        int gutter=ui.page().getPaddingLeft();
-        root.addView(ui.dialogHeader(title,a.getString(R.string.close),dialog::dismiss),ui.box(MATCH,WRAP));
+        int gutter=compact?ui.dp(16):ui.page().getPaddingLeft();
+        LinearLayout header=ui.dialogHeader(title,a.getString(R.string.close),dialog::dismiss);
+        if(compact)ui.pad(header,16,4,4,4);
+        root.addView(header,ui.box(MATCH,WRAP));
         ui.rule(root);
-        root.addView(content,new LinearLayout.LayoutParams(MATCH,0,1));
+        if(compact&&content instanceof android.widget.ScrollView){
+            android.widget.ScrollView scroll=(android.widget.ScrollView)content;
+            scroll.setFillViewport(false);
+            if(scroll.getChildCount()>0)ui.pad(scroll.getChildAt(0),16,12,16,12);
+        }
+        root.addView(content,new LinearLayout.LayoutParams(MATCH,compact?WRAP:0,1));
         actions=ui.column();
         actions.setPadding(gutter,ui.dp(8),gutter,ui.dp(8));
         actions.setVisibility(View.GONE);
         root.addView(actions,ui.box(MATCH,WRAP));
         dialog.setContentView(root);
         Window w=dialog.getWindow();
-        w.setBackgroundDrawable(new ColorDrawable(ui.bg));
+        w.setBackgroundDrawable(new ColorDrawable(compact?android.graphics.Color.TRANSPARENT:ui.bg));
         w.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE|WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN);
-        SystemBars.configure(w,ui.dark);
-        SystemBars.listen(root,(l,t,r,b,ime)->root.setPadding(l,t,r,Math.max(b,ime)));
+        if(compact){
+            w.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
+            w.setDimAmount(.48f);
+            w.setGravity(Gravity.CENTER);
+            dialog.setCanceledOnTouchOutside(true);
+        }else{
+            SystemBars.configure(w,ui.dark);
+            SystemBars.listen(root,(l,t,r,b,ime)->root.setPadding(l,t,r,Math.max(b,ime)));
+        }
     }
     TextView action(String label,Runnable run){
         actions.setVisibility(View.VISIBLE);
         TextView button=ui.button(label,run);
         ui.above(actions,button,actions.getChildCount()==0?0:6);
         return button;
+    }
+    void secondaryAction(String label,Runnable run){
+        TextView secondary=ui.button(label,run);
+        secondary.setBackground(ui.pressed(0,12,ui.border));
+        if(actions.getChildCount()==1&&ui.activity.getResources().getConfiguration().fontScale<=1.3f
+                &&ui.activity.getResources().getConfiguration().screenWidthDp>=340){
+            View primary=actions.getChildAt(0);
+            actions.removeView(primary);actions.setOrientation(LinearLayout.HORIZONTAL);
+            actions.addView(secondary,new LinearLayout.LayoutParams(0,WRAP,1));
+            LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,WRAP,1);p.leftMargin=ui.dp(8);
+            actions.addView(primary,p);
+        }else ui.above(actions,secondary,6);
     }
     void dismiss(){dialog.dismiss();}
     static void time(MainActivity a,int minutes,IntConsumer callback){
@@ -63,7 +107,7 @@ final class CalendarDialog {
             f.setContentDescription(labels[i]);f.setSelectAllOnFocus(true);
             ui.above(body,ui.text(labels[i],14,ui.muted),10);ui.above(body,f,4);
         }
-        CalendarDialog sheet=new CalendarDialog(a,a.getString(R.string.reminder_time),ui.scroll(body));
+        CalendarDialog sheet=new CalendarDialog(a,a.getString(R.string.reminder_time),ui.scroll(body),true);
         TextView error=ui.text("",14,ui.accent);ui.above(body,error,8);
         TextView save=sheet.action(a.getString(R.string.choose),()->{
             int h=Integer.parseInt(hour.getText().toString()),m=Integer.parseInt(minute.getText().toString());
@@ -89,8 +133,13 @@ final class CalendarDialog {
     void show(){
         dialog.show();
         Window w=dialog.getWindow();
-        w.setLayout(MATCH,MATCH);
-        SystemBars.configure(w,ui.dark);
+        if(compact){
+            int width=Math.min(ui.dp(480),Math.max(ui.dp(1),ui.activity.getResources().getDisplayMetrics().widthPixels-ui.dp(24)));
+            w.setLayout(width,WRAP);
+        }else{
+            w.setLayout(MATCH,MATCH);
+            SystemBars.configure(w,ui.dark);
+        }
         root.requestFocus();
         root.requestApplyInsets();
     }
@@ -102,12 +151,12 @@ final class CalendarDialog {
         TextView text=a.ui.reading(message,a.fontSize(),a.ui.ink);
         text.setTextIsSelectable(true);
         body.addView(text);
-        read(a,title,a.ui.scroll(body));
+        new CalendarDialog(a,title,a.ui.scroll(body),message.length()<900).show();
     }
     static void choose(MainActivity a,String title,String[] options,int selected,IntConsumer callback){
         CalendarUi ui=a.ui;
         LinearLayout body=ui.page();
-        CalendarDialog sheet=new CalendarDialog(a,title,ui.scroll(body));
+        CalendarDialog sheet=new CalendarDialog(a,title,ui.scroll(body),true);
         for(int i=0;i<options.length;i++){
             final int index=i;
             LinearLayout row=ui.row();
