@@ -104,6 +104,59 @@ final class LiturgyChants {
             !FixedLectionary.supplementary(j,s).isEmpty())return null;
         return w==6?sunday(SundayCycle.tone(j,s)):weekday(w);
     }
+    static final class Evening {
+        final int tone;final String p,verses;final boolean great;
+        Evening(int t,String p,String v,boolean g){tone=t;this.p=p;verses=v;great=g;}
+    }
+    private static Evening v(int t,String p,String verses,boolean great){return new Evening(t,p,verses,great);}
+    // Indexed by CIVIL evening (Monday=0). Saturday is Sunday vigil.
+    private static final Evening[] VESPERS={
+        v(4,"Ps 4:4","Ps 4:2",false),
+        v(1,"Ps 22:6","Ps 22:1-2",false),
+        v(5,"Ps 53:3","Ps 53:4",false),
+        v(6,"Ps 120:2","Ps 120:1",false),
+        v(7,"Ps 58:10-11","Ps 58:2",false),
+        v(6,"Ps 92:1","Ps 92:1,5",true),
+        v(8,"Ps 133:1","Ps 133:1",false)
+    };
+    private static final Evening WONDERS=v(7,"Ps 76:14-15","Ps 76:15,11-12",true);
+    private static final Evening HEAVEN=v(7,"Ps 113:11","Ps 113:1,3,5",true);
+    private static final Evening HIDE_NOT=v(8,"Ps 68:18-19","Ps 68:30,33",true);
+    private static final Evening INHERITANCE=v(8,"Ps 60:6","Ps 60:3,5,9",true);
+    private static final Evening[] BRIGHT_EVENINGS={
+        WONDERS,HEAVEN,v(8,"Ps 76:2","Ps 76:3,14",true),
+        v(7,"Ps 54:2","Ps 54:3-4,17-18",true),
+        v(7,"Ps 17:2-3","Ps 17:3-4,7",true),INHERITANCE
+    };
+    static Evening evening(int j,CalendarStyle s){
+        if(s==CalendarStyle.GREGORIAN)return null;
+        int w=Math.floorMod(j,7),d=LectionaryCycle.deltaToUpcoming(j,s),elapsed=LectionaryCycle.elapsed(j,s);
+        int k=LectionaryCycle.fixedKey(j,s),next=LectionaryCycle.fixedKey(j+1,s);
+        if(k==325||next==325)return null; // Annunciation has its own special chapters
+        if(elapsed>=0&&elapsed<6)return BRIGHT_EVENINGS[elapsed];
+        if(elapsed==7||elapsed==49)return WONDERS;
+        if(w==4&&LectionaryCycle.fixedLordFeast(j+1,s))
+            return next==1225?WONDERS:HEAVEN;
+        if(w==5&&LectionaryCycle.fixedLordFeast(j,s))return VESPERS[w];
+        if(k==1225)return WONDERS;
+        if(k==106||k==806||k==914||elapsed==39)return HEAVEN;
+        if(w==6&&d>=-49&&d<=-14)
+            return ((d+49)/7)%2==0?HIDE_NOT:INHERITANCE;
+        // No ordinary prokeimenon is substituted for the variable paroeimia
+        // prokeimena on weekdays of Lent or the special Holy Week offices.
+        if(d>=-7&&d<=-1||d>=-48&&d<=-8&&w<5)return null;
+        if(d==-53||d==-51)return null;
+        return VESPERS[w];
+    }
+    static List<String> eveningNotes(int j,CalendarStyle s,boolean en){
+        List<String> out=new ArrayList<>();
+        Evening item=evening(j,s);
+        if(item==null)return out;
+        out.add((item.great?(en?"Great prokeimenon":"Великий прокимен"):(en?"Prokeimenon":"Прокимен"))+
+            (en?" · tone ":" · глас ")+item.tone+": "+ref(item.p,en));
+        out.add((en?"Verses: ":"Стихи: ")+ref(item.verses,en));
+        return out;
+    }
     private static String ref(String s,boolean en){
         if(s.startsWith("Ps "))return (en?s:s.replace("Ps ","Пс. ")).replace('-', '–');
         return LectionaryCycle.localize(s,en);
