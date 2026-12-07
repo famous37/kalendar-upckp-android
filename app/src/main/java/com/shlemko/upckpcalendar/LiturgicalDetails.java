@@ -81,6 +81,11 @@ final class LiturgicalDetails {
             a.ui.heading(body,en?"Matins and Liturgy readings":"Читання утрені та літургії");
             for(String reading:AnnunciationCycle.brightReadings(AnnunciationCycle.feastDelta(date.jdn,date.calendarStyle),en))add(a,body,reading);
         }
+        java.util.List<String> meetingNotes=MeetingCycle.notes(date.jdn,date.calendarStyle,en);
+        if(!meetingNotes.isEmpty()){
+            a.ui.heading(body,en?"Meeting of the Lord · festal cycle":"Стрітення Господнє · святковий цикл");
+            for(String note:meetingNotes)add(a,body,note);
+        }
         a.ui.heading(body,en?"Fasting and marriage":"Піст і вінчання");
         add(a,body,en?fastEnglish(date.fasting()):date.fasting());
         add(a,body,brightAnn?(en?"Bright Week: no fasting.":"Світла седмиця: посту немає."):paschalAnn!=null?paschalAnn.food(en):holyAnn!=null?holyAnn.food(en):mark==null?TypikonRules.food(date.jdn,date.calendarStyle,en):
