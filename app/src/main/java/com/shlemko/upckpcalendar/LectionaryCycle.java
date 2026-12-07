@@ -66,6 +66,21 @@ final class LectionaryCycle {
     }
     // Fixed dominical feasts replace the Sunday office as well as the daily
     // Eucharistic readings. Meeting and Annunciation have distinct rubrics.
+    enum SeasonalLiturgy { BASIL, CHRYSOSTOM, PRESANCTIFIED, NO_FULL_LITURGY, NO_LITURGY }
+    static SeasonalLiturgy seasonalLiturgy(int j,CalendarStyle s){
+        if(s==CalendarStyle.GREGORIAN)return null;
+        int d=j-SundayCycle.nextPascha(j,s),w=Math.floorMod(j,7);
+        if(d==-53||d==-51||d==-2)return SeasonalLiturgy.NO_LITURGY;
+        if(d==-3||d==-1||d==-42||d==-35||d==-28||d==-21||d==-14)return SeasonalLiturgy.BASIL;
+        if(d>=-6&&d<=-4)return SeasonalLiturgy.PRESANCTIFIED;
+        if(d>=-48&&d<=-8){
+            if(w>=5)return SeasonalLiturgy.CHRYSOSTOM;
+            if(w==2||w==4||d==-17)return SeasonalLiturgy.PRESANCTIFIED;
+            return SeasonalLiturgy.NO_FULL_LITURGY;
+        }
+        if(d==-7||j==SundayCycle.previousPascha(j,s))return SeasonalLiturgy.CHRYSOSTOM;
+        return null;
+    }
     static boolean fixedLordFeast(int j,CalendarStyle s){
         int key=fixedKey(j,s);
         return key==106||key==806||key==914||key==1225;
@@ -149,7 +164,7 @@ final class LectionaryCycle {
             "Mk 15:43-47","Jn 19:38-42","Mt 27:62-66"};
     }
     static String localize(String s,boolean en){
-        String[][] names={{"1Cor","1 Кор."},{"2Cor","2 Кор."},{"1Thess","1 Сол."},{"2Thess","2 Сол."},{"1Tim","1 Тим."},{"2Tim","2 Тим."},{"1Pet","1 Пет."},{"2Pet","2 Пет."},{"1Jn","1 Ін."},{"2Jn","2 Ін."},{"3Jn","3 Ін."},{"Gen","Бут."},{"Ex","Вих."},{"Num","Чис."},{"Josh","Нав."},{"Judg","Суд."},{"1Kgs","3 Цар."},{"2Kgs","4 Цар."},{"Isa","Іс."},{"Mic","Мих."},{"Bar","Вар."},{"Dan","Дан."},{"Acts","Діян."},{"Rom","Рим."},{"Heb","Євр."},{"Gal","Гал."},{"Eph","Еф."},{"Phil","Флп."},{"Col","Кол."},{"Tit","Тит."},{"Jas","Як."},{"Jude","Іуд."},{"Mt","Мф."},{"Mk","Мк."},{"Lk","Лк."},{"Jn","Ін."}};
+        String[][] names={{"1Cor","1 Кор."},{"2Cor","2 Кор."},{"1Thess","1 Сол."},{"2Thess","2 Сол."},{"1Tim","1 Тим."},{"2Tim","2 Тим."},{"1Pet","1 Пет."},{"2Pet","2 Пет."},{"1Jn","1 Ін."},{"2Jn","2 Ін."},{"3Jn","3 Ін."},{"Prov","Притч."},{"Joel","Іоїл."},{"Zech","Зах."},{"Ezek","Єз."},{"Job","Іов."},{"Jonah","Іона."},{"Zeph","Соф."},{"Jer","Єр."},{"Gen","Бут."},{"Ex","Вих."},{"Num","Чис."},{"Josh","Нав."},{"Judg","Суд."},{"1Kgs","3 Цар."},{"2Kgs","4 Цар."},{"Isa","Іс."},{"Mic","Мих."},{"Bar","Вар."},{"Dan","Дан."},{"Acts","Діян."},{"Rom","Рим."},{"Heb","Євр."},{"Gal","Гал."},{"Eph","Еф."},{"Phil","Флп."},{"Col","Кол."},{"Tit","Тит."},{"Jas","Як."},{"Jude","Іуд."},{"Mt","Мф."},{"Mk","Мк."},{"Lk","Лк."},{"Jn","Ін."}};
         for(String[] pair:names){
             String eng=pair[0].replaceAll("^([123])","$1 ");
             s=s.replace(pair[0]+" ",(en?eng:pair[1])+" ");
