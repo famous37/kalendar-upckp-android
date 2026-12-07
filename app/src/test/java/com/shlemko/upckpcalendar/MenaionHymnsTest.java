@@ -36,6 +36,10 @@ public class MenaionHymnsTest {
             assertEquals(10,MenaionHymns.notes(j,s,false).size());
             assertEquals(5,MenaionHymns.notes(s.jdn(2026,9,26),s,false).size());
             assertEquals(5,MenaionHymns.notes(s.jdn(2026,1,27),s,true).size());
+            assertEquals(5,MenaionHymns.notes(s.jdn(2026,7,19),s,false).size());
+            assertTrue(MenaionHymns.notes(s.jdn(2026,7,19),s,false).get(0).startsWith("Знайдення мощей"));
+            assertEquals(5,MenaionHymns.notes(s.jdn(2026,8,29),s,true).size());
+            assertEquals(5,MenaionHymns.notes(s.jdn(2026,1,7),s,true).size());
             assertTrue(MenaionHymns.notes(s.jdn(2026,1,3),s,false).isEmpty());
             assertTrue(MenaionHymns.notes(j,CalendarStyle.GREGORIAN,false).isEmpty());
         }
