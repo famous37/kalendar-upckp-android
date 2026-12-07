@@ -37,8 +37,15 @@ final class LectionaryCycle {
         int nominalPublican=gospel?lukeStart(p,s)+16*7-1:p+50+33*7-1;
         return Math.max(0,(publican(j,s)-nominalPublican)/7);
     }
+    /** Typikon January 7, sixth rubric: restart immediately after Theophany
+     * when the feast is Sunday or Monday; otherwise after its following Sunday. */
+    static int winterWeekdayStart(int j,CalendarStyle s){
+        int year=s.date(publican(j,s))[0],theophany=s.jdn(year,1,6);
+        int weekday=Math.floorMod(theophany,7);
+        return weekday==6||weekday==0?theophany+1:nextSunday(theophany)+1;
+    }
     static boolean winterWeekdayRepeat(int j,CalendarStyle s,boolean gospel){
-        return j>afterTheophanySunday(j,s)&&j<publican(j,s)
+        return j>=winterWeekdayStart(j,s)&&j<publican(j,s)
             &&Math.floorMod(j,7)<5&&winterGapWeeks(j,s,gospel)>0;
     }
     static int backwardIndex(int j,CalendarStyle s){return 230+j-publican(j,s);}
