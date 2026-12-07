@@ -92,7 +92,7 @@ final class BrowsePage {
         box.addView(ui.image(R.drawable.ic_search, ui.muted), ui.box(ICON,ICON));
         EditText input = ui.field();
         input.setSingleLine();
-        input.setTextSize(16);
+        input.setTextSize(CONTROL_SP);
         input.setTextColor(ui.ink);
         input.setHintTextColor(ui.muted);
         input.setHint(a.getString(R.string.search_hint));
@@ -158,7 +158,7 @@ final class BrowsePage {
                 row = ui.column();
                 ui.pad(row, 0, 8, 4, 8);
                 dates = ui.metadata("", ui.accent);
-                label = ui.reading("", Math.max(16,a.fontSize()-1), ui.ink);
+                label = ui.reading("", Math.max(16,CalendarUi.READING_SP-1), ui.ink);
                 label.setMinHeight(ui.dp(24));
                 row.addView(dates);
                 ui.above(row, label, 4);

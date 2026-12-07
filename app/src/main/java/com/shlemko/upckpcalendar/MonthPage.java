@@ -14,9 +14,18 @@ final class MonthPage {
     private final CalendarUi ui;
     private final int year,month,start;
     private final boolean fixedCellWidth;
+    private final int cellWidth;
     MonthPage(MainActivity a) {
         this.a=a; ui=a.ui;
-        fixedCellWidth = a.getResources().getConfiguration().screenWidthDp < 344;
+        int width=a.getResources().getConfiguration().screenWidthDp;
+        int gutter=width<384?Math.min(20,Math.max(4,(width-336)/2)):Math.max(20,(width-640)/2);
+        float density=a.getResources().getDisplayMetrics().density;
+        float dateWidth=ui.text("30",18,ui.ink).getPaint().measureText("30");
+        float weekdayWidth=0;
+        for(String label:new String[]{"Mon","Tue","Wed","Thu","Fri","Sat","Sun","Пн","Вт","Ср","Чт","Пт","Сб","Нд"})
+            weekdayWidth=Math.max(weekdayWidth,ui.text(label,13,ui.ink).getPaint().measureText(label));
+        cellWidth=Math.max(48,(int)Math.ceil(Math.max(dateWidth,weekdayWidth)/density)+8);
+        fixedCellWidth=width-2*gutter<7*cellWidth;
         int[] civil=CalendarMath.fromJulianDayGregorian(a.monthAnchor);
         year=civil[0];month=civil[1];start=CalendarMath.gregorianToJdn(year,month,1);
     }
@@ -66,8 +75,8 @@ final class MonthPage {
             HorizontalScrollView narrow=new HorizontalScrollView(a);
             narrow.setId(R.id.narrow_month);
             narrow.setFillViewport(true);
-            grid.setMinimumWidth(ui.dp(336));
-            narrow.addView(grid,new HorizontalScrollView.LayoutParams(ui.dp(336),WRAP));
+            grid.setMinimumWidth(ui.dp(7*cellWidth));
+            narrow.addView(grid,new HorizontalScrollView.LayoutParams(ui.dp(7*cellWidth),WRAP));
             narrow.setHorizontalScrollBarEnabled(true);page.addView(narrow);
         } else page.addView(grid);
         ChurchDate selected=new ChurchDate(a.monthAnchor);
@@ -76,7 +85,7 @@ final class MonthPage {
         preview.addView(ui.metadata(selected.weekday()+" · "+ChurchDate.full(selected.civil),ui.accent));
         String name=selected.movable();
         if (name.isEmpty()) name=selected.record(a.data).headline();
-        ui.above(preview,ui.reading(DayAppearance.title(name),a.fontSize(),ui.ink),4);
+        ui.above(preview,ui.reading(DayAppearance.title(name),CalendarUi.READING_SP,ui.ink),4);
         TextView open=ui.button(a.getString(R.string.open_day),()->a.selectDay(selected.jdn));
         open.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);ui.pad(open,0,2,0,2);
         open.setBackground(ui.pressed(0,6,0));preview.addView(open);
@@ -95,7 +104,7 @@ final class MonthPage {
     private LinearLayout.LayoutParams cellParams(int height) {
         // A horizontal scroller measures its child with an unspecified width.
         // Give each of the seven columns a real touch target in that mode.
-        return fixedCellWidth ? ui.box(48,height) : new LinearLayout.LayoutParams(0,height,1);
+        return fixedCellWidth ? ui.box(cellWidth,height) : new LinearLayout.LayoutParams(0,height,1);
     }
     private View cell(ChurchDate d,int today) {
         LinearLayout v=ui.column();v.setGravity(Gravity.CENTER);ui.pad(v,0,4,0,3);v.setMinimumHeight(ui.dp(52));

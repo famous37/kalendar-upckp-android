@@ -149,7 +149,7 @@ final class CalendarDialog {
     }
     static void message(MainActivity a,String title,String message){
         LinearLayout body=a.ui.page();
-        TextView text=a.ui.text(message,Math.max(15,Math.min(a.fontSize(),20)),a.ui.ink);
+        TextView text=a.ui.text(message,Math.max(15,Math.min(CalendarUi.READING_SP,20)),a.ui.ink);
         text.setLineSpacing(a.ui.dp(2),1.12f);
         text.setTextIsSelectable(true);
         body.addView(text);

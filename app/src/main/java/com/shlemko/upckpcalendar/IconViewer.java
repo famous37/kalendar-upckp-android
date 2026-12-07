@@ -44,7 +44,7 @@ final class IconViewer {
     private static void showDetails(MainActivity a,Artwork.Work work){
         boolean en=ChurchDate.language.getLanguage().equals("en");
         LinearLayout body=a.ui.page();
-        TextView credit=a.ui.reading(Artwork.credit(work),a.fontSize(),a.ui.ink);
+        TextView credit=a.ui.reading(Artwork.credit(work),CalendarUi.READING_SP,a.ui.ink);
         credit.setTextIsSelectable(true);body.addView(credit);
         CalendarDialog details=new CalendarDialog(a,Artwork.title(work),a.ui.scroll(body));
         details.action(en?"Source":"Джерело",()->{

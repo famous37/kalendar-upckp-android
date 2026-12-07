@@ -49,7 +49,7 @@ final class LiturgicalDetails {
         if(android.os.Build.VERSION.SDK_INT>=28)heading.setAccessibilityHeading(true);
         ui.above(body,heading,16);
     }
-    private static void add(MainActivity a,LinearLayout box,String s){if(!s.isEmpty()){TextView t=a.ui.reading(s,a.fontSize(),a.ui.ink);t.setTextIsSelectable(true);a.ui.above(box,t,5);}}
+    private static void add(MainActivity a,LinearLayout box,String s){if(!s.isEmpty()){TextView t=a.ui.reading(s,CalendarUi.READING_SP,a.ui.ink);t.setTextIsSelectable(true);a.ui.above(box,t,5);}}
     private static void lines(MainActivity a,LinearLayout box,JSONArray arr){if(arr!=null)for(int i=0;i<arr.length();i++)add(a,box,arr.optString(i));}
     private static void showTransferred(MainActivity a,LinearLayout box,JSONObject data,int source,CalendarStyle style,boolean en) throws JSONException {
         int ai=LectionaryCycle.apostleIndex(source,style),gi=LectionaryCycle.gospelIndex(source,style);

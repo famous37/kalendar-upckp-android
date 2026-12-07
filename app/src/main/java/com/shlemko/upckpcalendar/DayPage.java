@@ -31,7 +31,7 @@ final class DayPage {
             if (!record.feast.isEmpty() && !record.feast.equals(movable)) feast(page,record.feast);
         }
         if(!record.note.isEmpty()&&!record.note.equals(record.feast)&&!record.note.equals(movable)){
-            TextView note=ui.serif(record.note,Math.max(14,a.fontSize()-1),ui.ink);
+            TextView note=ui.serif(record.note,Math.max(14,CalendarUi.READING_SP-1),ui.ink);
             note.setGravity(Gravity.CENTER);note.setTextIsSelectable(true);
             ui.above(page,note,5);
         }
@@ -47,7 +47,7 @@ final class DayPage {
             LinearLayout link=ui.row();link.setGravity(Gravity.CENTER);link.setMinimumHeight(ui.dp(48));
             link.setBackground(ui.pressed(0,8,0));link.setFocusable(true);
             link.addView(ui.image(R.drawable.ic_article,ui.accent),ui.box(ICON,ICON));
-            TextView label=ui.text(Artwork.title(additional),Math.max(14,a.fontSize()-2),ui.accent);
+            TextView label=ui.text(Artwork.title(additional),Math.max(14,CalendarUi.READING_SP-2),ui.accent);
             ui.pad(label,8,0,0,0);link.addView(label,ui.flex());
             link.setContentDescription(a.getString(R.string.open_icon,Artwork.title(additional)));
             link.setOnClickListener(v->IconViewer.open(a,additional));ui.above(page,link,4);
@@ -142,7 +142,7 @@ final class DayPage {
         row.addView(rule,new LinearLayout.LayoutParams(ui.dp(24),Math.max(1,ui.dp(.7f))));
     }
     private void feast(LinearLayout page,String name) {
-        TextView title=ui.serif(DayAppearance.title(name),a.fontSize()+4,ui.ink);
+        TextView title=ui.serif(DayAppearance.title(name),CalendarUi.READING_SP+4,ui.ink);
         title.setGravity(Gravity.CENTER); title.setTextIsSelectable(true);
         ui.above(page,title,3);
     }

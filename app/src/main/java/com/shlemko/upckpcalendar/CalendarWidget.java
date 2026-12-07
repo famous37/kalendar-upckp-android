@@ -40,6 +40,7 @@ public class CalendarWidget extends AppWidgetProvider {
         render(context,manager,id,layoutResource());
     }
     public static void refreshAll(Context context){
+        context=context.getApplicationContext();
         AppWidgetManager manager=AppWidgetManager.getInstance(context);
         updateProvider(context,manager,CalendarWidget.class,R.layout.widget_calendar);
         updateProvider(context,manager,CompactCalendarWidget.class,R.layout.widget_calendar_compact);
@@ -79,7 +80,10 @@ public class CalendarWidget extends AppWidgetProvider {
         String dateText=compact||width<220?shortDate(primary):ChurchDate.full(primary,day.locale);
         String titleText=CalendarPreferences.label(context), civilText=shortDate(secondary);
         boolean showTitle=!compact, showCivil=!Arrays.equals(primary,secondary)&&(!compact||height>=76);
-        int dateFont=large?24:compact?17:20, metaFont=compact?11:12, font=large?16:compact?14:15;
+        float scale=CalendarPreferences.fontMultiplier(context);
+        int dateFont=Math.max(12,Math.round((large?24:compact?17:20)*scale)),
+            metaFont=Math.max(10,Math.round((compact?11:12)*scale)),
+            font=Math.max(11,Math.round((large?16:compact?14:15)*scale));
         android.text.TextPaint datePaint=paint(context,dateFont,true), metaPaint=paint(context,metaFont,false), paint=paint(context,font,false);
         // Measure with the actual scaled system font, including user accessibility settings.
         if(lines(dateText,datePaint,textWidth)>2)dateText=shortDate(primary);

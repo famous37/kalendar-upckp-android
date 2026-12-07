@@ -44,18 +44,18 @@ final class CalendarArticle {
     private void overview(JSONObject article,JSONArray sections)throws JSONException{
         ui.above(page,meta(article.getString("edition"),ui.muted),4);
         heading(article.getString("title"),23);
-        TextView subtitle=ui.serif(article.getString("subtitle"),a.fontSize(),ui.muted);
+        TextView subtitle=ui.serif(article.getString("subtitle"),CalendarUi.READING_SP,ui.muted);
         subtitle.setTextIsSelectable(true);ui.above(page,subtitle,6);
-        ui.above(page,ui.serif((en?"Author: ":"Автор: ")+article.getString("author"),Math.max(14,a.fontSize()-2),ui.muted),6);
-        if(en)ui.above(page,ui.serif("English translation of the Ukrainian survey.",Math.max(13,a.fontSize()-3),ui.muted),4);
+        ui.above(page,ui.serif((en?"Author: ":"Автор: ")+article.getString("author"),Math.max(14,CalendarUi.READING_SP-2),ui.muted),6);
+        if(en)ui.above(page,ui.serif("English translation of the Ukrainian survey.",Math.max(13,CalendarUi.READING_SP-3),ui.muted),4);
         page.addView(new View(a),ui.box(MATCH,12));ui.rule(page);
         heading(contentsLabel(a),20);
         for(int i=0;i<sections.length();i++){
             final int index=i;JSONObject section=sections.getJSONObject(i);
             LinearLayout row=ui.row();ui.pad(row,0,7,0,7);row.setMinimumHeight(ui.dp(48));
             TextView number=meta(String.format(java.util.Locale.ROOT,"%02d",i+1),ui.accent);
-            number.setGravity(Gravity.CENTER);row.addView(number,ui.box(36,WRAP));
-            TextView name=ui.serif(section.getString("toc"),a.fontSize(),ui.ink);
+            number.setGravity(Gravity.CENTER);number.setMinWidth(ui.dp(36));row.addView(number,ui.box(WRAP,WRAP));
+            TextView name=ui.serif(section.getString("toc"),CalendarUi.READING_SP,ui.ink);
             ui.pad(name,4,0,8,0);row.addView(name,ui.flex());
             row.addView(ui.image(R.drawable.ic_right,ui.muted),ui.box(18,18));
             row.setBackground(ui.pressed(0,8,0));row.setFocusable(true);
@@ -88,7 +88,7 @@ final class CalendarArticle {
         if(index+1<sections.length())ui.above(page,articleLink(0,en?"Next section":"Наступний розділ",sections.getJSONObject(index+1).getString("toc"),()->a.showArticleSection(index+1)),4);
         else ui.above(page,articleLink(R.drawable.ic_article_contents,contentsLabel(a),"",()->a.showArticleSection(-1)),8);
     }
-    private TextView meta(String value,int color){return ui.serif(value,Math.max(12,a.fontSize()-3),color);}
+    private TextView meta(String value,int color){return ui.serif(value,Math.max(12,CalendarUi.READING_SP-3),color);}
     private LinearLayout articleLink(int icon,String label,String detail,Runnable action){
         LinearLayout row=ui.link(icon,label,detail,action);
         int wordsIndex=icon==0?0:1;
@@ -98,18 +98,18 @@ final class CalendarArticle {
             if(v instanceof TextView){
                 TextView text=(TextView)v;
                 text.setTypeface(ui.readingFont());
-                text.setTextSize(i==0?a.fontSize():Math.max(13,a.fontSize()-2));
+                text.setTextSize(i==0?CalendarUi.READING_SP:Math.max(13,CalendarUi.READING_SP-2));
             }
         }
         return row;
     }
     private View heading(String value,int size){
-        TextView v=ui.serif(value,Math.max(size,a.fontSize()+2),ui.ink);
+        TextView v=ui.serif(value,Math.max(size,CalendarUi.READING_SP+2),ui.ink);
         if(Build.VERSION.SDK_INT>=28)v.setAccessibilityHeading(true);
         ui.above(page,v,12);return v;
     }
     private void paragraph(String value,int color){
-        TextView v=ui.serif(value,a.fontSize(),color);v.setTextIsSelectable(true);
+        TextView v=ui.serif(value,CalendarUi.READING_SP,color);v.setTextIsSelectable(true);
         v.setLineSpacing(ui.dp(3),1.12f);ui.above(page,v,9);
     }
     private void block(JSONObject b)throws JSONException{
@@ -117,7 +117,7 @@ final class CalendarArticle {
             case "h3":heading(b.getString("text"),20);break;
             case "p":paragraph(b.getString("text"),ui.ink);break;
             case "aside":{
-                TextView v=ui.serif(b.getString("text"),a.fontSize(),ui.ink);
+                TextView v=ui.serif(b.getString("text"),CalendarUi.READING_SP,ui.ink);
                 v.setTextIsSelectable(true);v.setLineSpacing(ui.dp(3),1.12f);
                 ui.pad(v,12,10,12,10);v.setBackground(ui.shape(ui.surface,10,ui.border));
                 ui.above(page,v,12);break;
@@ -128,7 +128,7 @@ final class CalendarArticle {
                 for(int i=0;i<links.length();i++){
                     JSONObject item=links.getJSONObject(i);String url=item.getString("url");
                     String label=String.format(java.util.Locale.ROOT,"[%02d] %s",i+1,item.getString("text"));
-                    TextView link=ui.serif(label,Math.max(15,a.fontSize()-1),ui.accent);
+                    TextView link=ui.serif(label,Math.max(15,CalendarUi.READING_SP-1),ui.accent);
                     ui.pad(link,0,8,0,8);link.setMinHeight(ui.dp(48));link.setFocusable(true);
                     link.setBackground(ui.pressed(0,8,0));link.setOnClickListener(v->open(url));page.addView(link);ui.rule(page);
                 }break;
@@ -144,18 +144,18 @@ final class CalendarArticle {
             JSONArray row=rows.getJSONArray(i);
             if(row.length()!=headers.length())throw new JSONException("Table width");
             if(i>0)ui.rule(group);
-            TextView name=ui.serif(row.getString(0),a.fontSize(),ui.accent);
+            TextView name=ui.serif(row.getString(0),CalendarUi.READING_SP,ui.accent);
             name.setTextIsSelectable(true);if(Build.VERSION.SDK_INT>=28)name.setAccessibilityHeading(true);
             ui.above(group,name,10);
             for(int c=1;c<row.length();c++){
                 String label=headers.getString(c),value=row.getString(c);
-                if(headers.length()==4 && a.getResources().getConfiguration().screenWidthDp>=360 && a.fontSize()<=20 && a.getResources().getConfiguration().fontScale<=1.15f){
+                if(headers.length()==4 && a.getResources().getConfiguration().screenWidthDp>=360 && a.getResources().getConfiguration().fontScale<=1.15f){
                     LinearLayout pair=ui.row();pair.setGravity(Gravity.TOP);
                     TextView key=meta(label,ui.muted);ui.pad(key,0,0,8,0);pair.addView(key,new LinearLayout.LayoutParams(0,WRAP,1.1f));
-                    TextView val=ui.serif(value,a.fontSize()-1,ui.ink);val.setTextIsSelectable(true);pair.addView(val,new LinearLayout.LayoutParams(0,WRAP,1f));ui.above(group,pair,4);
+                    TextView val=ui.serif(value,CalendarUi.READING_SP-1,ui.ink);val.setTextIsSelectable(true);pair.addView(val,new LinearLayout.LayoutParams(0,WRAP,1f));ui.above(group,pair,4);
                 }else{
                     ui.above(group,meta(label,ui.muted),6);
-                    TextView val=ui.serif(value,a.fontSize(),ui.ink);val.setTextIsSelectable(true);ui.above(group,val,1);
+                    TextView val=ui.serif(value,CalendarUi.READING_SP,ui.ink);val.setTextIsSelectable(true);ui.above(group,val,1);
                 }
             }
             View gap=new View(a);group.addView(gap,ui.box(MATCH,10));

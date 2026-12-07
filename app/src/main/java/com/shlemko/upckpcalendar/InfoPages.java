@@ -35,7 +35,7 @@ final class InfoPages {
         page.addView(ui.link(R.drawable.ic_compare,CalendarComparison.title(a),"",()->CalendarComparison.show(a,a.date.civil[0])));
         group(page,R.string.readability);
         page.addView(ui.link(R.drawable.ic_text_size,a.getString(R.string.font_size),sizes[size],()->CalendarDialog.choose(a,a.getString(R.string.font_size),sizes,size,which->{
-                a.prefs.edit().putInt("fontSize",SP[which]).apply();a.refreshSettings();
+                a.setFontSize(SP[which]);
             })));
         group(page,R.string.colors);toggle(page,R.string.seasonal,0,"seasonal",false);
         group(page,R.string.artwork);toggle(page,R.string.feast_icons,0,"show_icons",true);
@@ -111,7 +111,7 @@ final class InfoPages {
         ui.heading(page,a.getString(title));aboutText(page,value,3);
     }
     private void aboutText(LinearLayout page,int resource,int spacing){
-        TextView body=ui.text(a.getString(resource),Math.max(15,Math.min(a.fontSize(),18)-1),ui.ink);
+        TextView body=ui.text(a.getString(resource),17,ui.ink);
         body.setLineSpacing(ui.dp(2),1.10f);body.setTextIsSelectable(true);
         ui.above(page,body,spacing);
     }

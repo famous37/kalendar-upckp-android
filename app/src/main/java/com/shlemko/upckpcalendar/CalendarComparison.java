@@ -63,7 +63,7 @@ final class CalendarComparison {
             for(CalendarStyle style:CalendarStyle.values())for(FeastCalculator.Event e:FeastCalculator.events(style,y))names.put(e.en,e.uk);
             names.put("St Nicholas","Святителя Миколая");
             for(Map.Entry<String,java.util.List<java.util.List<Integer>>> entry:allDates(y).entrySet()){
-                ui.above(results,ui.reading(en?entry.getKey():names.getOrDefault(entry.getKey(),entry.getKey()),a.fontSize(),ui.ink),12);
+                ui.above(results,ui.reading(en?entry.getKey():names.getOrDefault(entry.getKey(),entry.getKey()),CalendarUi.READING_SP,ui.ink),12);
                 for(int k=0;k<labels.length;k++){
                     java.util.List<Integer> occurrences=entry.getValue().get(k);
                     if(occurrences.isEmpty())ui.above(results,ui.text(labels[k]+" · "+(en?"No occurrence in this civil year":"Немає дати в цьому цивільному році"),14,ui.muted),3);

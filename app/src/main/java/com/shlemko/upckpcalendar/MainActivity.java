@@ -69,7 +69,7 @@ public final class MainActivity extends Activity {
     };
 
     @Override protected void attachBaseContext(Context base) {
-        super.attachBaseContext(CalendarPreferences.localized(base));
+        super.attachBaseContext(CalendarPreferences.activityContext(base));
     }
     @Override public void onCreate(Bundle saved) {
         UiTheme.apply(this);
@@ -196,18 +196,20 @@ public final class MainActivity extends Activity {
         TextView name = ui.text(title, getResources().getConfiguration().screenWidthDp<380?17:18, ui.ink);
         name.setTypeface(CalendarUi.MEDIUM);
         ui.pad(name, nested ? 2 : 8, 5, 0, 5);
-        name.setMaxLines(2);
+        name.setMaxLines(getResources().getConfiguration().fontScale>1.3f?3:2);
         name.setEllipsize(android.text.TextUtils.TruncateAt.END);
         bar.addView(name, ui.flex());
         TextView languageButton=ui.button(ChurchDate.language.getLanguage().equals("en")?"UA":"EN",this::toggleLanguage);
-        languageButton.setTextSize(15);
+        languageButton.setTextSize(CONTROL_SP);
         languageButton.setTypeface(CalendarUi.MEDIUM);
         languageButton.setLetterSpacing(0.01f);
         languageButton.setBackground(ui.pressed(0,24,0));
         ui.pad(languageButton,0,0,0,0);
         languageButton.setGravity(android.view.Gravity.CENTER);
         languageButton.setContentDescription(getString(R.string.switch_language));
-        bar.addView(languageButton,ui.box(48,48));
+        languageButton.setMinimumWidth(ui.dp(TOUCH));
+        ui.pad(languageButton,6,4,6,4);
+        bar.addView(languageButton,ui.box(WRAP,WRAP));
         if (screen==Screen.ARTICLE && articleSection>=0) bar.addView(ui.icon(R.drawable.ic_article_contents,ui.accent,CalendarArticle.contentsLabel(this),()->showArticleSection(-1)),ui.box(48,48));
         if (!nested) bar.addView(ui.icon(R.drawable.ic_settings, ui.ink, getString(R.string.settings), () -> {
             settingsOrigin = screen;
@@ -568,7 +570,15 @@ public final class MainActivity extends Activity {
             refreshSettings();
         }
     }
-    int fontSize() { return prefs.getInt("fontSize", 18); }
+    int fontSize() { return CalendarPreferences.fontSize(this); }
+    void setFontSize(int size) {
+        if(size==fontSize())return;
+        if(size!=16&&size!=18&&size!=20&&size!=24&&size!=28)return;
+        remember();
+        prefs.edit().putInt("fontSize",size).apply();
+        CalendarWidget.refreshAll(getApplicationContext());
+        recreate();
+    }
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         if (date == null) return;

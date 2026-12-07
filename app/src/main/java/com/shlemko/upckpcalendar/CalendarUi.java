@@ -19,7 +19,7 @@ import android.widget.TextView;
 final class CalendarUi {
     static final int MATCH = -1, WRAP = -2;
     static final int TOUCH=48, ICON=24, CONTROL_SP=16, SECTION_SP=18;
-    static final int META_SP=13, TITLE_SP=22, ROW_HEIGHT=52, CARD_RADIUS=14, FIELD_RADIUS=12;
+    static final int READING_SP=18, META_SP=13, TITLE_SP=22, ROW_HEIGHT=52, CARD_RADIUS=14, FIELD_RADIUS=12;
     static final int XS=4, SM=8, MD=12, LG=16, XL=20;
     static final int WINE = 0xff602b3a, GOLD = 0xffc9ad83, PAPER = 0xfff4ebdb;
     final Activity activity;
@@ -90,7 +90,7 @@ final class CalendarUi {
     }
     TextView text(CharSequence value, float size, int color) {
         TextView v = new TextView(activity);
-        v.setTypeface(Typeface.create("sans-serif",Typeface.NORMAL));
+        v.setTypeface(controlFont());
         v.setText(value);
         v.setTextSize(size);
         v.setTextColor(color);
@@ -208,7 +208,7 @@ final class CalendarUi {
         return b;
     }
     TextView button(String label, Runnable click) {
-        TextView b = text(label, 15, accent);
+        TextView b = text(label, CONTROL_SP, accent);
         b.setTypeface(MEDIUM);
         b.setGravity(Gravity.CENTER);
         b.setMinHeight(dp(48));
@@ -233,11 +233,11 @@ final class CalendarUi {
         LinearLayout row = row();
         rowMetrics(row);
         if (symbol != 0) {
-            row.addView(image(symbol, accent), box(24,24));
+            row.addView(image(symbol, accent), box(ICON,ICON));
         }
         LinearLayout words = column();
         pad(words, symbol == 0 ? 0 : 10, 0, 8, 0);
-        TextView label = text(title, 16, ink);
+        TextView label = text(title, CONTROL_SP, ink);
         words.addView(label);
         if (!detail.isEmpty()) above(words, metadata(detail,muted), 3);
         row.addView(words, flex());

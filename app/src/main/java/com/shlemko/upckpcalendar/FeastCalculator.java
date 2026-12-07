@@ -73,7 +73,7 @@ final class FeastCalculator {
                 if(!Arrays.equals(civil,church))date+=" · "+ChurchDate.full(church)+" ("+a.getResources().getStringArray(R.array.calendar_styles)[style.ordinal()]+")";
                 String title=en?event.en:event.uk;
                 if(DateNavigation.supported(event.jdn))results.addView(ui.link(0,title,date,()->{sheet.dismiss();a.selectDay(event.jdn);}));
-                else{ui.above(results,ui.reading(title,a.fontSize(),ui.ink),8);ui.above(results,ui.text(date,14,ui.muted),2);}
+                else{ui.above(results,ui.reading(title,CalendarUi.READING_SP,ui.ink),8);ui.above(results,ui.text(date,14,ui.muted),2);}
                 ui.rule(results);
             }
         };
