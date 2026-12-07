@@ -24,6 +24,10 @@ final class KatavasiaCycle {
         MIDPENTECOST(8,"Море згустив Ти","You made the sea solid"),
         BLIND_ASCENSION(5,"Спасителю Богу","To God the Savior"),
         ASCENSION_PENTECOST(4,"Божественним покровом","With divine protection"),
+        MEATFARE(6,"Помічник і Покровитель","Helper and Protector"),
+        CHEESEFARE(6,"Як по сухому пройшов Ізраїль","Israel passed as on dry land"),
+        PALM_SUNDAY(4,"Явилися джерела безодні","The springs of the deep appeared"),
+        HOLY_SATURDAY(6,"Морською хвилею","With a wave of the sea"),
         TRIODION(0,"Катавасія Тріоді","Katavasia from the Triodion"),
         NATIVITY_BOTH(1,"Ірмоси обох різдвяних канонів","Irmoses of both Nativity canons"),
         THEOPHANY_SECOND(2,"Проходить Ізраїль морську бурю","Israel passes through the stormy sea"),
@@ -174,14 +178,46 @@ final class KatavasiaCycle {
         {"Ангели й небеса, Того, Хто сидить на престолі слави і як Бог невпинно прославляється, благословляйте, оспівуйте й превозносьте повіки.","Angels and heavens, bless, sing to and exalt forever him who sits on the throne of glory and is unceasingly glorified as God."},
         {"Чуже матерям дівство і дивне для дів дітонародження; у Тобі ж, Богородице, і те й інше звершилося. Тому Тебе всі племена земні невпинно величаємо.","Virginity is foreign to mothers and childbearing strange to virgins; yet in you, Mother of God, both were accomplished. Therefore all the tribes of the earth unceasingly magnify you."}
     };
+    // Lenten Triodion: https://azbyka.ru/bogosluzhenie/nedelya-myasopustnaya/ ; https://hramnevskogo.ru/pravoslavnoe-bogosluzhenie/1270-verbnoe-voskresene-vsenoschnoe-bdenie.html ; https://foma.ru/utrenja-velikoj-subboty.html
+    private static final String[][] MEATFARE_TEXT={
+        {"Помічник і Покровитель став мені спасінням; Він Бог мій, і прославлю Його, Бог отця мого, і вознесу Його, бо Він славно прославився.","He became my helper and protector for salvation; he is my God, and I shall glorify him, my father's God, and I shall exalt him, for he is gloriously glorified."},
+        {"На непохитному камені заповідей Твоїх, Христе, утверди помисел мій.","On the immovable rock of your commandments, Christ, establish my mind."},
+        {"Почув пророк про пришестя Твоє, Господи, і злякався, що Ти хочеш від Діви народитися й людям явитися, і промовляв: почув я звістку про Тебе й злякався; слава силі Твоїй, Господи.","The prophet heard of your coming, Lord, and was afraid that you willed to be born of a Virgin and appear to mankind, and said: I heard the report of you and was afraid; glory to your power, Lord."},
+        {"Від ночі пильно шукаючи Тебе, Чоловіколюбче, молюся: просвіти мене, молюся, і настав мене на заповіді Твої, і навчи мене, Спасе, чинити волю Твою.","Seeking you diligently from the night, Lover of mankind, I pray: enlighten me, I pray, and guide me to your commandments, and teach me, Savior, to do your will."},
+        {"Взивав я всім серцем моїм до Щедрого Бога, і Він почув мене з пекла найглибшого й підніс від тління життя моє.","With all my heart I cried to the compassionate God, and he heard me from the depths of Hades and raised my life from corruption."},
+        {"Згрішили ми, вчинили беззаконня, неправедно жили перед Тобою, не зберегли й не вчинили так, як Ти заповідав нам; але не віддай нас до кінця, Боже отців.","We have sinned, acted lawlessly and done wrong before you; we have neither kept nor fulfilled what you commanded us; but do not give us up utterly, God of our fathers."},
+        {"Того, Кого небесні воїнства славлять і перед Ким тремтять херувими й серафими, всяке дихання і творіння, оспівуйте, благословляйте й превозносьте повіки.","Him whom the heavenly hosts glorify and before whom the cherubim and seraphim tremble, let every breath and creature sing, bless and exalt forever."},
+        {"Безсіменного зачаття народження невимовне, Матері, що не пізнала мужа, плід нетлінний, бо Боже народження оновлює природу. Тому Тебе всі роди як Богоневісну Матір православно величаємо.","Ineffable is the birth from seedless conception, incorrupt the fruit of a Mother who knew no man; for God's birthgiving renews nature. Therefore all generations rightly magnify you as the Mother and Bride of God."}
+    };
+    private static final String[][] PALM_SUNDAY_TEXT={
+        {"Явилися джерела безодні, вологи непричетні, і відкрилися основи моря, збуреного бурею, бо помахом звелів Ти йому, а вибраний народ спас, що співає Тобі переможну пісню, Господи.","The springs of the deep appeared free from moisture, and the foundations of the storm-tossed sea were revealed; for you rebuked it by a sign and saved the chosen people who sing you a song of victory, Lord."},
+        {"Твердий камінь, що виточував воду, за велінням Твоїм розсічений, напоїв народ ізраїльський. Ти ж, Христе, є Камінь і Життя, на Якому утвердилася Церква, взиваючи: осанна, благословенний Ти, що йдеш.","The people of Israel drank from the hard rock that poured forth water, cleft at your command. But you, Christ, are the Rock and Life upon whom the Church is established, crying: hosanna, blessed are you who come."},
+        {"Христос, що йде, — воістину Бог наш, прийде й не забариться, з гори, осіненої гущавиною, від Отроковиці, що народжує, не пізнавши мужа, — пророк колись говорить. Тому всі взиваємо: слава силі Твоїй, Господи.","Christ who comes is manifestly our God; he shall come and not delay, from the mountain overshadowed by the thicket, from the Maiden who bears without knowing man, says the prophet of old. Therefore we all cry: glory to your power, Lord."},
+        {"На гору Сіон зійди, благовіснику, і, проповідуючи Єрусалиму, з силою піднеси голос: преславне сказано про Тебе, місто Боже. Мир Ізраїлеві й спасіння народам.","Go up to Mount Zion, O herald of good tidings, and preaching to Jerusalem lift up your voice with strength: glorious things are spoken of you, city of God. Peace upon Israel and salvation to the nations."},
+        {"З веселістю взивали духи праведних: нині світові заповідається Новий Завіт, і нехай оновляться люди окропленням Божою Кров’ю.","With gladness the spirits of the righteous cried: today a New Covenant is established for the world, and let the people be renewed by the sprinkling of God's Blood."},
+        {"Ти, що спас у вогні Авраамових отроків і погубив халдеїв, яких праведно спіткало правосуддя, прехвальний Господи, Боже отців наших, благословенний Ти.","You who saved Abraham's youths in the fire and slew the Chaldeans whom justice rightly overtook, most praised Lord, God of our fathers, blessed are you."},
+        {"Веселися, Єрусалиме, торжествуйте, ті, що люблять Сіон: бо прийшов Господь сил, що царює повіки. Нехай уся земля благоговіє перед лицем Його і взиває: благословіть, усі діла Господні, Господа.","Rejoice, Jerusalem; celebrate, you who love Zion, for the Lord of hosts who reigns forever has come. Let all the earth stand in awe before him and cry: bless the Lord, all works of the Lord."},
+        {"Бог Господь і явився нам. Влаштуйте свято і, веселячись, прийдіть; величаймо Христа з пальмовим віттям і гілками, у піснях взиваючи: благословенний Той, Хто йде в ім’я Господа, Спаса нашого.","God is the Lord and has appeared to us. Celebrate the feast and come rejoicing; let us magnify Christ with palms and branches, crying in hymns: blessed is he who comes in the name of the Lord, our Savior."}
+    };
+    private static final String[][] HOLY_SATURDAY_TEXT={
+        {"Того, Хто колись морською хвилею покрив переслідувача-мучителя, під землею сховали діти спасенних; ми ж, немов отроковиці, співаємо Господеві, бо Він славно прославився.","Him who once covered the persecuting tyrant with a wave of the sea, the children of those saved hid beneath the earth; but we, like maidens, sing to the Lord, for he is gloriously glorified."},
+        {"Тебе, що на водах підвісив усю землю без опори, творіння, побачивши повішеним на Голгофі, здригалося від великого жаху, взиваючи: немає святого, крім Тебе, Господи.","Creation, seeing you who suspended the whole earth unsupported upon the waters hanging on Golgotha, shuddered with great terror, crying: none is holy but you, Lord."},
+        {"Передбачивши божественне самоприниження Твоє на хресті, Аввакум із жахом взивав: Ти знищив владу сильних, Благий, долучаючись до тих, хто в пеклі, як Всесильний.","Foreseeing your divine self-emptying on the Cross, Habakkuk cried in awe: you have cut down the dominion of the mighty, O Good One, joining those in Hades as almighty."},
+        {"Побачивши незахідне світло Твого милостивого богоявлення нам, Христе, Ісая, вставши вночі на утреню, взивав: воскреснуть мертві, встануть ті, хто в гробах, і всі земнородні зрадіють.","Seeing the light that never sets of your merciful manifestation to us, Christ, Isaiah rose from the night at dawn and cried: the dead shall rise, those in the tombs shall arise, and all the earthborn shall rejoice."},
+        {"Був схоплений, але не втриманий у нутрощах кита Іона: бо, носячи образ Тебе, що страждав і був відданий погребінню, він вийшов зі звіра, немов із чертога, і взивав до вартових: ті, хто стереже марне й оманливе, залишили ви цю милість.","Jonah was seized but not held in the belly of the sea creature; bearing your image, you who suffered and were given over to burial, he came forth from the creature as from a chamber and cried to the guards: you who guard vain and false things have forsaken this mercy."},
+        {"Невимовне чудо: Той, Хто визволив преподобних отроків у печі з полум’я, покладається у гріб мертвим, бездиханним, на спасіння нас, що оспівуємо: Визволителю Боже, благословенний Ти.","Ineffable wonder: he who delivered the holy youths from the flame in the furnace is laid dead and breathless in a tomb, for the salvation of us who sing: God our Deliverer, blessed are you."},
+        {"Жахнися, тремтяче небо, і нехай похитнуться основи землі: бо ось до мертвих зараховується Живий у вишніх і в малому гробі приймається як подорожній. Його, отроки, благословляйте, священники, оспівуйте, люди, превозносьте повіки.","Be awestruck, trembling heaven, and let the foundations of the earth be shaken: for behold, he who lives on high is reckoned among the dead and received as a stranger in a small tomb. Bless him, youths; sing to him, priests; exalt him forever, peoples."},
+        {"Не ридай наді Мною, Мати, бачачи у гробі Сина, Якого без сімені зачала в лоні: бо воскресну і прославлюся, і вознесу зі славою невпинно як Бог тих, хто з вірою й любов’ю величає Тебе.","Weep not for me, Mother, seeing in the tomb the Son whom you conceived in your womb without seed: for I shall rise and be glorified, and as God I shall exalt in glory unceasingly those who magnify you with faith and love."}
+    };
     static String text(Cycle c,int ode,boolean en){
+        if(c==Cycle.CHEESEFARE)return HymnCycle.resurrectionIrmos(6,ode,en);
         if(c==Cycle.NATIVITY_BOTH||c==Cycle.THEOPHANY_BOTH){
             Cycle first=c==Cycle.NATIVITY_BOTH?Cycle.NATIVITY:Cycle.THEOPHANY;
             Cycle second=c==Cycle.NATIVITY_BOTH?Cycle.NATIVITY_SECOND:Cycle.THEOPHANY_SECOND;
             String a=text(first,ode,en),b=text(second,ode,en);
             return a==null||b==null?null:a+"\n\n"+b;
         }
-        String[][] rows=c==Cycle.COMMON?COMMON_TEXT:c==Cycle.PASCHA?PASCHA_TEXT:c==Cycle.CROSS?CROSS_TEXT:c==Cycle.NATIVITY?NATIVITY_TEXT:c==Cycle.THEOPHANY?THEOPHANY_TEXT:c==Cycle.MEETING?MEETING_TEXT:c==Cycle.TRANSFIGURATION?TRANSFIGURATION_TEXT:c==Cycle.DORMITION?DORMITION_TEXT:c==Cycle.NATIVITY_SECOND?NATIVITY_SECOND_TEXT:c==Cycle.THEOPHANY_SECOND?THEOPHANY_SECOND_TEXT:c==Cycle.BLIND_ASCENSION?BLIND_ASCENSION_TEXT:c==Cycle.ASCENSION_PENTECOST?ASCENSION_PENTECOST_TEXT:c==Cycle.MIDPENTECOST?MIDPENTECOST_TEXT:null;
+        String[][] rows=c==Cycle.COMMON?COMMON_TEXT:c==Cycle.PASCHA?PASCHA_TEXT:c==Cycle.CROSS?CROSS_TEXT:c==Cycle.NATIVITY?NATIVITY_TEXT:c==Cycle.THEOPHANY?THEOPHANY_TEXT:c==Cycle.MEETING?MEETING_TEXT:c==Cycle.TRANSFIGURATION?TRANSFIGURATION_TEXT:c==Cycle.DORMITION?DORMITION_TEXT:c==Cycle.NATIVITY_SECOND?NATIVITY_SECOND_TEXT:c==Cycle.THEOPHANY_SECOND?THEOPHANY_SECOND_TEXT:c==Cycle.BLIND_ASCENSION?BLIND_ASCENSION_TEXT:c==Cycle.ASCENSION_PENTECOST?ASCENSION_PENTECOST_TEXT:c==Cycle.MIDPENTECOST?MIDPENTECOST_TEXT:c==Cycle.MEATFARE?MEATFARE_TEXT:c==Cycle.PALM_SUNDAY?PALM_SUNDAY_TEXT:c==Cycle.HOLY_SATURDAY?HOLY_SATURDAY_TEXT:null;
         if(rows==null)return null;
         for(int i=0;i<ODES.length;i++)if(ODES[i]==ode)return rows[i][en?1:0];
         return null;
@@ -202,6 +238,8 @@ final class KatavasiaCycle {
         int k=LectionaryCycle.fixedKey(j,s),e=LectionaryCycle.elapsed(j,s),d=LectionaryCycle.deltaToUpcoming(j,s);
         // Combined Annunciation services need Mark chapters rather than a generic cycle.
         if(k==325)return null;
+        if(d==-7)return Cycle.PALM_SUNDAY;
+        if(d==-1)return Cycle.HOLY_SATURDAY;
         if(d>=-8)return Cycle.TRIODION;
         // The extreme proleptic calendar can overlap otherwise disjoint feasts.
         if(e<=55&&HymnCycle.fixed(j,s)!=null)return null;
@@ -215,12 +253,13 @@ final class KatavasiaCycle {
         // Meatfare Sunday retains its Triodion canon during the fore-/afterfeast,
         // but on the Meeting itself the festal canon takes precedence.
         boolean meetingService=f<=-48&&j==p+MeetingCycle.serviceDelta(f);
-        if(d==-56&&!meetingService)return Cycle.TRIODION;
+        if(d==-56&&!meetingService)return Cycle.MEATFARE;
         if(d==-42||d==-28)return Cycle.TRIODION;
         if(k==101||k==106)return Cycle.THEOPHANY_BOTH;
         if(k>=101&&k<=114)return Cycle.THEOPHANY;
         if(k>=115&&k<=209&&f<=-48&&j<=end)return Cycle.MEETING;
-        if(d==-63||d==-49)return Cycle.TRIODION;
+        if(d==-49)return Cycle.CHEESEFARE;
+        if(d==-63)return Cycle.TRIODION;
         if(k==1205)return Cycle.NATIVITY_SECOND;
         if(k==1225)return Cycle.NATIVITY_BOTH;
         if(k>=1121)return Cycle.NATIVITY;
