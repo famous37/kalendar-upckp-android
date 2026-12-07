@@ -54,6 +54,17 @@ public final class CalendarFormulaTest {
         check(LiturgicalCalendar.fastSummary(2026,8,5,CalendarStyle.REVISED_JULIAN).contains("Успенський"),"Revised Julian fasting style");
         check(!LiturgicalCalendar.fastSummary(2026,8,20,CalendarStyle.REVISED_JULIAN).contains("Успенський"),"Revised Julian fast ended");
         check(LiturgicalCalendar.fastSummary(2026,3,1,CalendarStyle.GREGORIAN).contains("Великий"),"Western Paschalion lent");
+        check(Menologion2019.memorials(CalendarMath.gregorianToJdn(2019,1,26),CalendarStyle.JULIAN,false).stream().anyMatch(x->x.contains("Пахомія Кенського")),"Pachomius moves to Saturday after Theophany");
+        check(!Menologion2019.memorials(CalendarMath.gregorianToJdn(2019,1,25),CalendarStyle.JULIAN,false).stream().anyMatch(x->x.contains("Пахомія Кенського")),"No fixed Pachomius on 12 January old style");
+        check(Menologion2019.memorials(CalendarMath.gregorianToJdn(2019,3,24),CalendarStyle.JULIAN,false).stream().anyMatch(x->x.contains("Києво-Печерських")),"Kyiv Caves synaxis");
+        check(Menologion2019.memorials(CalendarMath.gregorianToJdn(2019,5,12),CalendarStyle.JULIAN,false).stream().anyMatch(x->x.contains("Львівської")),"Lviv icon");
+        check(Menologion2019.memorials(CalendarMath.gregorianToJdn(2019,6,30),CalendarStyle.JULIAN,false).stream().anyMatch(x->x.contains("Оскольда")),"Askold movable memory");
+        check(Menologion2019.memorials(CalendarMath.gregorianToJdn(2019,7,28),CalendarStyle.JULIAN,false).stream().anyMatch(x->x.contains("шістьох")),"Six Councils");
+        check(Menologion2019.memorials(CalendarMath.gregorianToJdn(2019,10,27),CalendarStyle.JULIAN,false).stream().anyMatch(x->x.contains("VII Вселенського")),"Seventh Council");
+        check(Menologion2019.memorials(CalendarMath.gregorianToJdn(2019,11,2),CalendarStyle.JULIAN,false).stream().anyMatch(x->x.contains("Димитрівська")),"Demetrius Saturday");
+        check(Menologion2019.memorials(CalendarMath.gregorianToJdn(2019,11,23),CalendarStyle.JULIAN,false).stream().anyMatch(x->x.contains("голодом")),"Holodomor fourth Saturday");
+        check(Menologion2019.memorials(CalendarMath.gregorianToJdn(2020,1,12),CalendarStyle.JULIAN,false).stream().anyMatch(x->x.contains("Йосифа Обручника")),"Sunday after Nativity");
+        check(Menologion2019.memorials(CalendarMath.gregorianToJdn(2019,12,29),CalendarStyle.JULIAN,false).stream().anyMatch(x->x.contains("праотців")),"Forefathers Sunday");
         System.out.println("All Julian/Pascha/fast informational tests passed.");
     }
 }

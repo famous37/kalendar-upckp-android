@@ -20,15 +20,24 @@ final class Menologion2019 {
         if(old[1]==1) nativity=style.jdn(y-1,12,25);
         int joseph=next(nativity,6);
         if(joseph>=nativity+7) joseph=nativity+1;
+        if(j==previous(nativity,6)-7) add(out,en,"Неділя святих праотців","Sunday of the Holy Forefathers");
+        if(j==previous(nativity,6)) add(out,en,"Неділя святих отців перед Різдвом Христовим","Sunday of the Holy Fathers before the Nativity");
+        if(j==previous(nativity,5)) add(out,en,"Субота перед Різдвом Христовим","Saturday before the Nativity");
+        if(j==next(nativity,5)) add(out,en,"Субота після Різдва Христового","Saturday after the Nativity");
         if(j==joseph) add(out,en,"Прав. Йосифа Обручника, Давида, царя, і Якова, брата Господнього","Righteous Joseph the Betrothed, King David, and James the Brother of the Lord");
-        if(j==next(style.jdn(y,1,6),5)) add(out,en,"Прп. Пахомія Кенського (ХVI)","Venerable Pachomius of Kens (16th c.)");
+        int theophany=style.jdn(y,1,6);
+        if(old[1]==12) theophany=style.jdn(y+1,1,6);
+        if(j==previous(theophany,5)) add(out,en,"Субота перед Богоявленням","Saturday before Theophany");
+        if(j==previous(theophany,6)) add(out,en,"Неділя перед Богоявленням","Sunday before Theophany");
+        if(j==next(theophany,5)) {add(out,en,"Субота після Богоявлення","Saturday after Theophany"); add(out,en,"Прп. Пахомія Кенського (ХVI)","Venerable Pachomius of Kens (16th c.)");}
+        if(j==next(theophany,6)) add(out,en,"Неділя після Богоявлення","Sunday after Theophany");
         if(j==next(style.jdn(y,4,23),6)) add(out,en,"Львівської ікони Божої Матері","Lviv Icon of the Mother of God");
         if(j==nearestSunday(style.jdn(y,7,16))) add(out,en,"Пам’ять свв. отців шістьох Вселенських соборів","Holy Fathers of the Six Ecumenical Councils");
         if(j==nearestSunday(style.jdn(y,10,11))) add(out,en,"Пам’ять святих отців VII Вселенського собору (787)","Holy Fathers of the Seventh Ecumenical Council (787)");
         if(j==previous(style.jdn(y,10,26),5)) add(out,en,"Димитрівська поминальна субота","Demetrius Memorial Saturday");
         if(civil[1]==5 && civil[2]>=25 && Math.floorMod(j,7)==6) add(out,en,"Відновлення Михайлівського Золотоверхого собору в м. Києві (2000)","Restoration of St Michael’s Golden-Domed Cathedral in Kyiv (2000)");
         if(civil[1]==4 && civil[2]==26) add(out,en,"Поминання жертв Чорнобильської аварії","Commemoration of the victims of the Chornobyl disaster");
-        if(civil[1]==5 && civil[2]==9) add(out,en,"Поминання спочилих воїнів (за календарем 2019 р.)","Commemoration of departed soldiers (2019 calendar tradition)");
+        if(civil[1]==5 && civil[2]==9) add(out,en,"Поминання спочилих воїнів","Commemoration of departed soldiers");
         if(civil[1]==11 && civil[2]>=22 && civil[2]<=28 && Math.floorMod(j,7)==5) add(out,en,"Поминання всіх, в Україні голодом заморених","Commemoration of the victims of the Holodomor in Ukraine");
         // These local patriarchal anniversaries have corresponding civil dates in the source.
         if(!en) {
