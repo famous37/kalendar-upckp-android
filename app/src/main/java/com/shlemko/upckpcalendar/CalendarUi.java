@@ -92,6 +92,16 @@ final class CalendarUi {
         v.setTypeface(book);
         return v;
     }
+    LinearLayout dialogHeader(String title,String closeLabel,Runnable close){
+        LinearLayout header=row();
+        int gutter=page().getPaddingLeft();
+        header.setPadding(gutter,dp(4),Math.max(dp(8),gutter-dp(12)),dp(4));
+        TextView heading=serif(title,SECTION_SP,ink);
+        if(Build.VERSION.SDK_INT>=28)heading.setAccessibilityHeading(true);
+        header.addView(heading,flex());
+        header.addView(icon(R.drawable.ic_close,ink,closeLabel,close),box(TOUCH,TOUCH));
+        return header;
+    }
     TextView reading(String value,float size,int color){
         TextView v=serif(value,size,color);
         v.setLineSpacing(dp(2),1.12f);

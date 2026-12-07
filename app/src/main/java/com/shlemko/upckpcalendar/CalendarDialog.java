@@ -24,14 +24,8 @@ final class CalendarDialog {
         root=ui.column();
         root.setBackgroundColor(ui.bg);
         root.setFocusableInTouchMode(true);
-        LinearLayout header=ui.row();
         int gutter=ui.page().getPaddingLeft();
-        header.setPadding(gutter,ui.dp(4),Math.max(ui.dp(8),gutter-ui.dp(12)),ui.dp(4));
-        TextView heading=ui.serif(title,20,ui.ink);
-        if(android.os.Build.VERSION.SDK_INT>=28)heading.setAccessibilityHeading(true);
-        header.addView(heading,ui.flex());
-        header.addView(ui.icon(R.drawable.ic_close,ui.ink,a.getString(R.string.close),dialog::dismiss),ui.box(48,48));
-        root.addView(header,ui.box(MATCH,WRAP));
+        root.addView(ui.dialogHeader(title,a.getString(R.string.close),dialog::dismiss),ui.box(MATCH,WRAP));
         ui.rule(root);
         root.addView(content,new LinearLayout.LayoutParams(MATCH,0,1));
         actions=ui.column();
