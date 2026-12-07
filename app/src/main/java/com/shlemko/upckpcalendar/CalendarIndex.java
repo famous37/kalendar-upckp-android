@@ -11,10 +11,8 @@ final class CalendarIndex {
     CalendarIndex(CalendarData data, int year) {
         this.year = year;
         int end = CalendarMath.gregorianToJdn(year + 1, 1, 1);
-        boolean hasLeapMemorial = false;
-        for (int jdn = CalendarMath.gregorianToJdn(year, 1, 1); jdn < end; jdn++) {
+        for (int jdn = Math.max(CalendarMath.MIN_SUPPORTED,CalendarMath.gregorianToJdn(year, 1, 1)); jdn < end && jdn<=CalendarMath.MAX_SUPPORTED; jdn++) {
             ChurchDate date = new ChurchDate(jdn);
-            if (date.old[1] == 2 && date.old[2] == 29) hasLeapMemorial = true;
             CalendarData.Day record = date.record(data);
             ArrayList<String> lines = new ArrayList<>();
             String movable = date.movable();
@@ -24,10 +22,7 @@ final class CalendarIndex {
             boolean feast = !record.feast.isEmpty() || (!movable.isEmpty() && !movable.equals("Світлий тиждень"));
             entries.add(new Entry(date, lines, feast));
         }
-        if (!hasLeapMemorial && !ChurchDate.language.getLanguage().equals("en")) {
-            ChurchDate leap = new ChurchDate(ChurchDate.favoriteInYear("02-29", year));
-            entries.add(new Entry(leap, leap.record(data).saints, false));
-        }
+        // February 29 commemorations are already merged into February 28 in common years.
     }
     static String fold(String text) {
         return text.trim().toLowerCase(Locale.ROOT).replace('i','і')

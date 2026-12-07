@@ -9,13 +9,12 @@ import java.util.Locale;
 /** Proleptic calendar comparison; independent of the liturgical preference. */
 final class DateNavigation {
     private DateNavigation() {}
-    static final int MIN=Math.max(CalendarMath.gregorianToJdn(1,1,1),Math.max(CalendarMath.julianToJdn(1,1,1),CalendarMath.revisedToJdn(1,1,1)));
-    static final int MAX=Math.min(CalendarMath.gregorianToJdn(9999,12,31),Math.min(CalendarMath.julianToJdn(9999,12,31),CalendarMath.revisedToJdn(9999,12,31)));
-    static boolean supported(int j){return j>=MIN && j<=MAX;}
+    static final int MIN=CalendarMath.MIN_SUPPORTED;
+    static final int MAX=CalendarMath.MAX_SUPPORTED;
+    static boolean supported(int j){return CalendarMath.supported(j);}
     static int convert(CalendarStyle style,int year,int month,int day) {
         if(year<1||year>9999||month<1||month>12) throw new IllegalArgumentException();
-        int[] days={31,style.leap(year)?29:28,31,30,31,30,31,31,30,31,30,31};
-        if(day<1||day>days[month-1]) throw new IllegalArgumentException();
+        if(day<1||day>style.daysInMonth(year,month)) throw new IllegalArgumentException();
         int j=style.jdn(year,month,day);
         if(!supported(j)) throw new IllegalArgumentException();
         return j;

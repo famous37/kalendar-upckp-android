@@ -52,6 +52,10 @@ jobs:
           src=app/src/main/java/com/shlemko/upckpcalendar
           javac -encoding UTF-8 -cp /tmp/calendar-qa -d /tmp/calendar-qa "$src/MeetingCycle.java" "$src/SaintCoincidences.java" "$src/FixedLectionary.java" "$src/LectionaryCycle.java" "$src/ServiceRank.java" app/src/test/java/com/shlemko/upckpcalendar/FixedLectionaryFormulaTest.java
           java -ea -cp /tmp/calendar-qa com.shlemko.upckpcalendar.FixedLectionaryFormulaTest
+      - name: Exhaustive calendar arithmetic audit (years 1–9999)
+        run: |
+          javac -encoding UTF-8 -cp /tmp/calendar-qa -d /tmp/calendar-qa app/src/test/java/com/shlemko/upckpcalendar/UniversalCalendarAudit.java
+          java -Xmx512m -ea -cp /tmp/calendar-qa com.shlemko.upckpcalendar.UniversalCalendarAudit
       - name: Build and test Android
         run: |
           for attempt in 1 2 3; do

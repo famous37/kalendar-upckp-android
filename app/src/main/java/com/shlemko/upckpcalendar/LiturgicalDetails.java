@@ -134,7 +134,7 @@ final class LiturgicalDetails {
                         if(office!=null){
                             a.ui.heading(body,en?"Hours and Vespers (source in Ukrainian)":"Часи та вечірня");
                             lines(a,body,office);
-                        }else if(cycle.getJSONObject("additionalOffices").optJSONArray(String.valueOf(tri))==null)add(a,body,en?"No verified base entry for this cycle day.":"Для цього дня циклу немає звіреного базового запису.");
+                        }else if(tri==0||cycle.getJSONObject("additionalOffices").optJSONArray(String.valueOf(tri))==null)add(a,body,en?"No verified base entry for this cycle day.":"Для цього дня циклу немає звіреного базового запису.");
                     }
                     int officeKey=tri!=0?tri:elapsed;
                     JSONArray additional=cycle.getJSONObject("additionalOffices").optJSONArray(String.valueOf(officeKey));

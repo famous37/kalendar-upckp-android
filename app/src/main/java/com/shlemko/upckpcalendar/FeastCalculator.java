@@ -11,11 +11,8 @@ final class FeastCalculator {
         Event(int j,String u,String e){jdn=j;uk=u;en=e;}
     }
     static int fixed(CalendarStyle style,int civilYear,int month,int day) {
-        for(int y=civilYear-1;y<=civilYear+1;y++) {
-            int j=style.jdn(y,month,day);
-            if(CalendarMath.fromJulianDayGregorian(j)[0]==civilYear)return j;
-        }
-        throw new IllegalArgumentException("Invalid civil year");
+        int[] dates=CalendarMath.fixedDatesInCivilYear(style,civilYear,month,day);
+        return dates.length==0?0:dates[0];
     }
     static List<Event> events(CalendarStyle style,int y) {
         List<Event> out=new ArrayList<>();
@@ -42,10 +39,13 @@ final class FeastCalculator {
         add(out,style,y,9,14,"Воздвиження Хреста Господнього","Exaltation of the Cross");
         add(out,style,y,10,1,"Покрова Пресвятої Богородиці","Protection of the Theotokos");
         add(out,style,y,11,21,"Введення в храм Пресвятої Богородиці","Entry of the Theotokos into the Temple");
+        out.removeIf(e->CalendarMath.fromJulianDayGregorian(e.jdn)[0]!=y);
         Collections.sort(out,Comparator.comparingInt(e->e.jdn));
         return out;
     }
-    private static void add(List<Event> out,CalendarStyle style,int y,int m,int d,String uk,String en) {out.add(new Event(fixed(style,y,m,d),uk,en));}
+    private static void add(List<Event> out,CalendarStyle style,int y,int m,int d,String uk,String en) {
+        for(int j:CalendarMath.fixedDatesInCivilYear(style,y,m,d))out.add(new Event(j,uk,en));
+    }
     static void show(MainActivity a,int initialYear) {
         CalendarUi ui=a.ui;
         LinearLayout body=ui.column(); ui.pad(body,16,4,16,8);

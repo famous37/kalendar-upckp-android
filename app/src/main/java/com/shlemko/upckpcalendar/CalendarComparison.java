@@ -16,12 +16,28 @@ final class CalendarComparison {
     static String title(MainActivity a) {
         return CalendarPreferences.language(a).getLanguage().equals("en") ? "Compare calendars" : "Порівняння календарів";
     }
-    static Map<String, int[]> dates(int year) {
-        Map<String, int[]> out=new LinkedHashMap<>();
-        for(CalendarStyle style:CalendarStyle.values()) {
-            for(FeastCalculator.Event event:FeastCalculator.events(style,year))
-                out.computeIfAbsent(event.en,k->new int[CalendarStyle.values().length])[style.ordinal()]=event.jdn;
-            out.computeIfAbsent("St Nicholas",k->new int[CalendarStyle.values().length])[style.ordinal()]=FeastCalculator.fixed(style,year,12,6);
+    static Map<String, java.util.List<java.util.List<Integer>>> allDates(int year){
+        Map<String,java.util.List<java.util.List<Integer>>> out=new LinkedHashMap<>();
+        for(CalendarStyle style:CalendarStyle.values()){
+            for(FeastCalculator.Event e:FeastCalculator.events(style,year))
+                out.computeIfAbsent(e.en,k->emptyDates()).get(style.ordinal()).add(e.jdn);
+            java.util.List<Integer> nicholas=out.computeIfAbsent("St Nicholas",k->emptyDates()).get(style.ordinal());
+            for(int j:CalendarMath.fixedDatesInCivilYear(style,year,12,6))nicholas.add(j);
+        }
+        return out;
+    }
+    private static java.util.List<java.util.List<Integer>> emptyDates(){
+        java.util.List<java.util.List<Integer>> rows=new java.util.ArrayList<>();
+        for(CalendarStyle s:CalendarStyle.values())rows.add(new java.util.ArrayList<>());
+        return rows;
+    }
+    // Compatibility accessor for ordinary years; the UI shows all occurrences.
+    static Map<String,int[]> dates(int year){
+        Map<String,int[]> out=new LinkedHashMap<>();
+        for(Map.Entry<String,java.util.List<java.util.List<Integer>>> e:allDates(year).entrySet()){
+            int[] values=new int[CalendarStyle.values().length];
+            for(int i=0;i<values.length;i++)if(!e.getValue().get(i).isEmpty())values[i]=e.getValue().get(i).get(0);
+            out.put(e.getKey(),values);
         }
         return out;
     }
@@ -44,15 +60,18 @@ final class CalendarComparison {
             int y;try{y=Integer.parseInt(year.getText().toString());}catch(NumberFormatException ex){return;}
             if(y<1||y>9999)return;
             Map<String,String> names=new LinkedHashMap<>();
-            for(FeastCalculator.Event e:FeastCalculator.events(CalendarStyle.JULIAN,y))names.put(e.en,e.uk);
+            for(CalendarStyle style:CalendarStyle.values())for(FeastCalculator.Event e:FeastCalculator.events(style,y))names.put(e.en,e.uk);
             names.put("St Nicholas","Святителя Миколая");
-            for(Map.Entry<String,int[]> entry:dates(y).entrySet()){
-                ui.above(results,ui.serif(en?entry.getKey():names.get(entry.getKey()),18,ui.ink),12);
+            for(Map.Entry<String,java.util.List<java.util.List<Integer>>> entry:allDates(y).entrySet()){
+                ui.above(results,ui.serif(en?entry.getKey():names.getOrDefault(entry.getKey(),entry.getKey()),18,ui.ink),12);
                 for(int k=0;k<labels.length;k++){
-                    int jdn=entry.getValue()[k];if(jdn==0)continue;
-                    String value=ChurchDate.full(CalendarMath.fromJulianDayGregorian(jdn));
-                    if(DateNavigation.supported(jdn))results.addView(ui.link(0,labels[k],value,()->{dialog.dismiss();a.selectDay(jdn);}));
-                    else {ui.above(results,ui.text(labels[k]+" · "+value,14,ui.muted),3);}
+                    java.util.List<Integer> occurrences=entry.getValue().get(k);
+                    if(occurrences.isEmpty())ui.above(results,ui.text(labels[k]+" · "+(en?"No occurrence in this civil year":"Немає дати в цьому цивільному році"),14,ui.muted),3);
+                    for(int jdn:occurrences){
+                        String value=ChurchDate.full(CalendarMath.fromJulianDayGregorian(jdn));
+                        if(DateNavigation.supported(jdn))results.addView(ui.link(0,labels[k],value,()->{dialog.dismiss();a.selectDay(jdn);}));
+                        else ui.above(results,ui.text(labels[k]+" · "+value,14,ui.muted),3);
+                    }
                 }
                 ui.rule(results);
             }

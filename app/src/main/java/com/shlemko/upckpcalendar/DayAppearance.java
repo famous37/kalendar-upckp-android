@@ -6,13 +6,7 @@ package com.shlemko.upckpcalendar;
 final class DayAppearance {
     private DayAppearance() {}
     static boolean great(ChurchDate d) {
-        int offset = d.jdn - d.calendarStyle.pascha(d.civil[0]);
-        if (offset == -7 || offset == 0 || offset == 39 || offset == 49) return true;
-        switch (d.old[1]*100 + d.old[2]) {
-            case 106: case 202: case 325: case 806: case 815: case 908:
-            case 914: case 1121: case 1225: return true;
-            default: return false;
-        }
+        return TypikonRules.great(d.jdn,d.calendarStyle);
     }
     static int accent(ChurchDate d, boolean dark, int normal) {
         int delta = d.jdn - d.calendarStyle.pascha(d.civil[0]);

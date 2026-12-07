@@ -50,6 +50,7 @@ final class FeastNames {
             case "поминальна субота четвертого тижня": return "Memorial Saturday of the Fourth Week";
             case "преподобного іоана ліствичника": return "Venerable John Climacus";
             case "стояння преподобної марії єгипетської": return "Standing of St Mary of Egypt";
+            case "стояння преподобної марії єгипетської · перенесено": return "Standing of St Mary of Egypt · transferred";
             case "похвала пресвятої богородиці": return "Praise of the Most Holy Theotokos";
             case "преподобної марії єгипетської": return "Venerable Mary of Egypt";
             case "великий понеділок": return "Great and Holy Monday";

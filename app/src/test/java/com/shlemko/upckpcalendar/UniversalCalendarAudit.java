@@ -1,0 +1,75 @@
+package com.shlemko.upckpcalendar;
+import java.time.LocalDate;
+import java.util.Calendar;
+import java.util.Arrays;
+
+public final class UniversalCalendarAudit {
+    private static long checks,days,emptyFixed,doubleFixed;
+    private static void check(boolean ok,String what,int j){
+        checks++;if(!ok)throw new AssertionError(what+" @ JDN "+j);
+    }
+    public static void main(String[] args){
+        int min=CalendarMath.gregorianToJdn(1,1,1),end=CalendarMath.gregorianToJdn(10000,1,1);
+        for(int j=min;j<end;j++){
+            days++;
+            LocalDate civil=LocalDate.ofEpochDay((long)j-2440588);
+            int[] g=CalendarMath.fromJulianDayGregorian(j);
+            check(g[0]==civil.getYear()&&g[1]==civil.getMonthValue()&&g[2]==civil.getDayOfMonth(),"Gregorian independent reference",j);
+            check(Math.floorMod(j,7)==civil.getDayOfWeek().getValue()-1,"weekday",j);
+            for(CalendarStyle s:CalendarStyle.values()){
+                int[] d=s.date(j);
+                check(s.jdn(d[0],d[1],d[2])==j,"round trip "+s,j);
+                check(d[2]>=1&&d[2]<=s.daysInMonth(d[0],d[1]),"valid day "+s,j);
+                int p=SundayCycle.previousPascha(j,s),n=SundayCycle.nextPascha(j,s);
+                check(p<=j&&n>j&&n-p>=350&&n-p<=385,"Paschal cycle "+s,j);
+                int tone=SundayCycle.tone(j,s),matins=SundayCycle.matins(j,s);
+                check(tone>=0&&tone<=8&&matins>=0&&matins<=11,"Sunday indices "+s,j);
+                if(Math.floorMod(j,7)!=6)check(tone==0&&matins==0,"weekday not Sunday "+s,j);
+                int tri=LectionaryCycle.triodionDelta(j,s);
+                check(tri==0||tri==-77||(tri>=-70&&tri<=-1),"Triodion index "+s,j);
+                // Check consistent Paschal distances, not theological correctness of the selected pericope.
+                check(LectionaryCycle.elapsed(j,s)==j-p,"elapsed Pascha "+s,j);
+            }
+        }
+        for(int y=1;y<=9999;y++){
+            int first=CalendarMath.gregorianToJdn(y,1,1),last=CalendarMath.gregorianToJdn(y+1,1,1)-1;
+            for(CalendarStyle s:CalendarStyle.values()){
+                int pascha=s.pascha(y);
+                check(Math.floorMod(pascha,7)==6,"Pascha Sunday "+s,pascha);
+                if(s!=CalendarStyle.GREGORIAN){
+                    int[] old=CalendarMath.gregorianToJulian(CalendarMath.fromJulianDayGregorian(pascha)[0],CalendarMath.fromJulianDayGregorian(pascha)[1],CalendarMath.fromJulianDayGregorian(pascha)[2]);
+                    check(old[0]==y&&((old[1]==3&&old[2]>=22)||(old[1]==4&&old[2]<=25)),"Julian Pascha range",pascha);
+                }
+                for(int[] md:new int[][]{{12,25},{1,6},{2,2},{2,29},{9,14},{12,6}}){
+                    int[] actual=CalendarMath.fixedDatesInCivilYear(s,y,md[0],md[1]);
+                    int count=0;
+                    // Independent search near the two ends' church years; check set membership.
+                    for(int k=y-2;k<=y+2;k++){
+                        if(k<1||k>9999||md[1]>s.daysInMonth(k,md[0]))continue;
+                        int j=s.jdn(k,md[0],md[1]);
+                        if(j<first||j>last)continue;
+                        count++;check(Arrays.binarySearch(actual,j)>=0,"fixed occurrence "+s,j);
+                    }
+                    check(count==actual.length,"fixed count "+s,first);
+                    if(actual.length==0)emptyFixed++;
+                    if(actual.length>1)doubleFixed++;
+                }
+                for(int m=1;m<=12;m++){
+                    int[] cells=MonthGrid.days(y,m);int d=0;
+                    for(int cell:cells)if(cell>0){d++;check(cell==d,"month cell",first);}
+                    check(d==MonthGrid.daysInMonth(y,m),"month length",first);
+                }
+            }
+        }
+        for(int[] d:new int[][]{{1,1,1},{1500,2,28},{1582,10,10},{1600,2,29},{2100,3,1},{9999,12,31}}){
+            Calendar c=CalendarMath.civilCalendar(d[0],d[1],d[2]);
+            check(c.get(Calendar.YEAR)==d[0]&&c.get(Calendar.MONTH)==d[1]-1&&c.get(Calendar.DAY_OF_MONTH)==d[2],"proleptic Java bridge",CalendarMath.gregorianToJdn(d[0],d[1],d[2]));
+        }
+        check(CalendarMath.fixedDatesInCivilYear(CalendarStyle.JULIAN,2027,12,25)[0]==CalendarMath.gregorianToJdn(2027,1,7),"modern Nativity",0);
+        check(CalendarMath.fixedDatesInCivilYear(CalendarStyle.GREGORIAN,2027,2,29).length==0,"common year leap date",0);
+        check(CalendarMath.fixedDatesInCivilYear(CalendarStyle.REVISED_JULIAN,2800,2,29).length==0,"revised century",0);
+        check(CalendarMath.clampSupported(Integer.MIN_VALUE)==CalendarMath.MIN_SUPPORTED,"minimum navigation",0);
+        check(CalendarMath.clampSupported(Integer.MAX_VALUE)==CalendarMath.MAX_SUPPORTED,"maximum navigation",0);
+        System.out.println("Universal calendar: "+checks+" checks; "+days+" civil days; "+emptyFixed+" empty fixed-date sets; "+doubleFixed+" multiple fixed-date sets");
+    }
+}

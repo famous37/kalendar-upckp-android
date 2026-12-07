@@ -20,7 +20,8 @@ final class ChurchDate {
         old = calendarStyle.date(jdn);
     }
     static int fromMillis(long value) {
-        Calendar cal = new GregorianCalendar();
+        GregorianCalendar cal = new GregorianCalendar();
+        cal.setGregorianChange(new java.util.Date(Long.MIN_VALUE));
         cal.setTimeInMillis(value);
         return CalendarMath.gregorianToJdn(cal.get(Calendar.YEAR), cal.get(Calendar.MONTH) + 1, cal.get(Calendar.DAY_OF_MONTH));
     }
@@ -29,7 +30,7 @@ final class ChurchDate {
     static String full(int[] date) { return format(date) + " " + date[0]; }
     String weekday() { return language.getLanguage().equals("en") ? new String[]{"Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"}[Math.floorMod(jdn,7)] : WEEK[Math.floorMod(jdn, 7)]; }
     String favoriteKey() { return String.format(Locale.ROOT, "%02d-%02d", old[1], old[2]); }
-    Calendar asCalendar() { return new GregorianCalendar(civil[0], civil[1] - 1, civil[2], 12, 0); }
+    Calendar asCalendar() { return CalendarMath.civilCalendar(civil[0],civil[1],civil[2]); }
     String movable() { String name=LiturgicalCalendar.movableFeast(civil[0], civil[1], civil[2],calendarStyle); return name.equals("Початок Великого посту") ? "" : name; }
     String fasting() { return LiturgicalCalendar.fastSummary(civil[0], civil[1], civil[2],calendarStyle); }
     CalendarData.Day record(CalendarData data) { return data.localized(this); }
@@ -39,8 +40,10 @@ final class ChurchDate {
         try {
             int m = Integer.parseInt(parts[0]), d = Integer.parseInt(parts[1]);
             if (m < 1 || m > 12 || d < 1 || d > 31) return 0;
-            if (m == 2 && d == 29) while(!style.leap(oldYear)) oldYear++;
+            if (m == 2 && d == 29) while(oldYear<=9999&&!style.leap(oldYear)) oldYear++;
+            if(oldYear<1||oldYear>9999)return 0;
             int jdn = style.jdn(oldYear, m, d);
+            if(!CalendarMath.supported(jdn))return 0;
             int[] old = new ChurchDate(jdn).old;
             return old[1] == m && old[2] == d ? jdn : 0;
         } catch (IllegalArgumentException e) { return 0; }

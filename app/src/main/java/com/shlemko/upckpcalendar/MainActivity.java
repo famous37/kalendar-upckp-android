@@ -96,8 +96,8 @@ public final class MainActivity extends Activity {
         monthAnchor = date.jdn;
         lastMonthDay=date.jdn;
         if (saved != null) {
-            date = new ChurchDate(saved.getInt("day", date.jdn));
-            monthAnchor = saved.getInt("month", date.jdn);
+            date = new ChurchDate(CalendarMath.clampSupported(saved.getInt("day", date.jdn)));
+            monthAnchor = CalendarMath.clampSupported(saved.getInt("month", date.jdn));
             lastMonthDay=saved.getInt("lastMonthDay",date.jdn);
             screen = Screen.valueOf(saved.getString("screen", Screen.DAY.name()));
             detailOrigin = Screen.valueOf(saved.getString("detailOrigin", Screen.DAY.name()));

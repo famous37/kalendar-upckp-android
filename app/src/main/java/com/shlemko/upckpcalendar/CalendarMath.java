@@ -59,6 +59,34 @@ public final class CalendarMath {
         while(d>=days[m]) d-=days[m++];
         return new int[]{y,m+1,d+1};
     }
+    /** All occurrences of a fixed church date inside a civil year.
+     * The offset is not constant across centuries; the result can be empty or contain two dates.
+     */
+    static int[] fixedDatesInCivilYear(CalendarStyle s,int civilYear,int month,int day){
+        if(civilYear<1||civilYear>9999||month<1||month>12||day<1||day>31)
+            throw new IllegalArgumentException("Invalid date");
+        int first=gregorianToJdn(civilYear,1,1),end=gregorianToJdn(civilYear+1,1,1);
+        int from=s.date(first)[0],to=s.date(end-1)[0];
+        java.util.ArrayList<Integer> matches=new java.util.ArrayList<>();
+        for(int year=from;year<=to;year++){
+            if(year<1||year>9999||day>s.daysInMonth(year,month))continue;
+            int j=s.jdn(year,month,day);
+            if(j>=first&&j<end)matches.add(j);
+        }
+        int[] out=new int[matches.size()];
+        for(int i=0;i<out.length;i++)out[i]=matches.get(i);
+        return out;
+    }
+    static final int MIN_SUPPORTED=Math.max(gregorianToJdn(1,1,1),Math.max(julianToJdn(1,1,1),revisedToJdn(1,1,1)));
+    static final int MAX_SUPPORTED=Math.min(gregorianToJdn(9999,12,31),Math.min(julianToJdn(9999,12,31),revisedToJdn(9999,12,31)));
+    static boolean supported(int j){return j>=MIN_SUPPORTED&&j<=MAX_SUPPORTED;}
+    static int clampSupported(int j){return Math.max(MIN_SUPPORTED,Math.min(MAX_SUPPORTED,j));}
+    static java.util.GregorianCalendar civilCalendar(int year,int month,int day) {
+        java.util.GregorianCalendar c=new java.util.GregorianCalendar();
+        c.setGregorianChange(new java.util.Date(Long.MIN_VALUE));
+        c.clear();c.setLenient(false);c.set(year,month-1,day,12,0,0);
+        c.getTimeInMillis();return c;
+    }
     public static int gregorianPaschaJdn(int y) {
         int a=y%19,b=y/100,c=y%100,d=b/4,e=b%4,f=(b+8)/25,g=(b-f+1)/3;
         int h=(19*a+b-d-g+15)%30,i=c/4,k=c%4,l=(32+2*e+2*i-h-k)%7;
