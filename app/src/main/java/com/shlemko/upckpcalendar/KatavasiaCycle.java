@@ -35,6 +35,9 @@ final class KatavasiaCycle {
         HOLY_WEDNESDAY(2,"На камені віри","Upon the rock of faith"),
         HOLY_THURSDAY(6,"Розсікається Червоне море","The Red Sea is parted"),
         HOLY_FRIDAY(6,"До Тебе від ранку прямую","At dawn I seek you"),
+        ORTHODOXY(4,"Глибину Червоного моря","The depths of the Red Sea"),
+        LAZARUS(8,"Пройшовши воду, немов сушу","Having passed through the water as dry land"),
+        MEMORIAL(8,"Пісню вознесімо, люди","Let us raise a song, O people"),
         TRIODION(0,"Катавасія Тріоді","Katavasia from the Triodion"),
         NATIVITY_BOTH(1,"Ірмоси обох різдвяних канонів","Irmoses of both Nativity canons"),
         THEOPHANY_SECOND(2,"Проходить Ізраїль морську бурю","Israel passes through the stormy sea"),
@@ -273,6 +276,26 @@ final class KatavasiaCycle {
         {"8","Кинутий у рів левів, великий серед пророків Даниїл колись хрестоподібно простягнув руки і спасся неушкодженим від їхніх зубів, благословляючи Христа Бога повіки.","Cast into the lions' den, Daniel, great among the prophets, once stretched his hands in the form of a cross and escaped unharmed from their jaws, blessing Christ God forever."},
         {"9","О Мати Діво й істинна Богородице, що безсіменно народила Христа Бога нашого, Який тілом зійшов на Хрест, Тебе всі вірні достойно з Ним нині величаємо.","O Virgin Mother and true Mother of God, who bore without seed Christ our God, lifted upon the Cross in the flesh, all we faithful now worthily magnify you with him."}
     };
+    // Last canon of Lazarus Saturday: https://azbyka.org/otechnik/Pravoslavnoe_Bogosluzhenie/sluzhby-shestoj-sedmitsy-velikogo-posta/6
+    // Universal memorial Saturdays: https://azbyka.org/bogosluzhenie/troiczkaya-roditelskaya-subbota/
+    private static final String[][] LAZARUS_ODES={
+        {"1","Пройшовши воду, немов сушу, і єгипетського лиха уникнувши, ізраїльтянин взивав: Визволителеві й Богові нашому співаймо.","Having passed through the water as dry land and escaped the evil of Egypt, the Israelite cried: let us sing to our Deliverer and God."},
+        {"3","Творче небесного зводу, Господи, і Будівничий Церкви, утверди мене у Твоїй любові, Вершино прагнень, Утвердження вірних, єдиний Чоловіколюбче.","Maker of the heavenly vault, Lord, and Builder of the Church, establish me in your love, summit of desires, foundation of the faithful, only Lover of mankind."},
+        {"7","Прийшовши з Юдеї, отроки у Вавилоні колись вірою в Тройцю подолали полум’я печі, співаючи: Боже отців, благословенний Ти.","The youths who came from Judea to Babylon once overcame the furnace flame by faith in the Trinity, singing: God of our fathers, blessed are you."},
+        {"8","Царя Небесного, Якого оспівують ангельські воїнства, хваліть і превозносьте повіки.","Praise and exalt forever the heavenly King whom the angelic hosts hymn."},
+        {"9","Воістину Богородицею Тебе сповідуємо ми, Тобою спасенні, Діво Чиста, з безплотними хорами Тебе величаючи.","We who have been saved through you confess you truly as Mother of God, pure Virgin, magnifying you with the bodiless choirs."}
+    };
+    private static final String[][] MEMORIAL_ODES={
+        {"1","Пісню вознесімо, люди, дивному Богові нашому, Який визволив Ізраїля від рабства, співаючи переможну пісню й взиваючи: Тобі Єдиному, Владико, співаємо.","Let us raise a song, O people, to our wondrous God who freed Israel from bondage, singing the song of victory and crying: to you alone, Master, we sing."},
+        {"2","Дивіться, дивіться, що Я — Бог ваш, перед віками народжений від Отця і в останні часи без мужа зачатий від Діви, Який зруйнував гріх праотця Адама як Чоловіколюбець.","See, see that I am your God, begotten of the Father before the ages and in the latter days conceived of the Virgin without a man, who destroyed the sin of our forefather Adam as the Lover of mankind."},
+        {"3","Ти, що рукою Твоєю утвердив небеса, Слове Божий, просвіченням істинного пізнання Тебе утверди й серця нас, що на Тебе уповаємо.","You who established the heavens by your hand, Word of God, establish also the hearts of us who hope in you by the illumination of true knowledge of you."},
+        {"4","Тебе, Слове, що з осіненої гори, єдиної Богородиці, зволив воплотитися, пророк боговидно споглядав і зі страхом славословив силу Твою.","The prophet beheld in a divine vision you, O Word, who willed to become incarnate from the overshadowed mountain, the sole Mother of God, and with awe glorified your power."},
+        {"5","Від ранку прямує дух мій до Тебе, Боже, бо світло — веління Твого пришестя; ними осяй розум наш, Владико, і настав на стежку життя.","At dawn my spirit seeks you, O God, for the commands of your coming are light; illumine our mind by them, Master, and guide us on the path of life."},
+        {"6","Прийми мене, Чоловіколюбче, охопленого багатьма гріхами, що припадаю до Твоїх щедрот, як пророка, Господи, і спаси мене.","Receive me, Lover of mankind, held fast by many sins and falling before your compassions, as you received the prophet, Lord, and save me."},
+        {"7","Ти, що на початку заснував землю і Словом утвердив небеса, благословенний Ти повіки, Господи Боже отців наших.","You who founded the earth in the beginning and established the heavens by the Word, blessed are you forever, Lord God of our fathers."},
+        {"8","Того, Хто прославився на святій горі й у вогненній купині явив Мойсеєві таїнство Приснодіви, Господа, оспівуйте й превозносьте повіки.","Sing to the Lord who was glorified on the holy mountain and revealed to Moses in the burning bush the mystery of the Ever-Virgin, and exalt him forever."},
+        {"9","Різдво від Приснодіви, наперед явлене законодавцеві на горі у вогні й купині на спасіння нас, вірних, невмовкними піснями величаємо.","With unceasing hymns we magnify the birth from the Ever-Virgin, revealed beforehand to the lawgiver on the mountain in fire and the bush for the salvation of us, the faithful."}
+    };
     static String[][] specialOdes(Cycle c){
         switch(c){
             case HOLY_MONDAY:return HOLY_MONDAY_ODES;
@@ -281,11 +304,16 @@ final class KatavasiaCycle {
             case HOLY_THURSDAY:return HOLY_THURSDAY_ODES;
             case HOLY_FRIDAY:return HOLY_FRIDAY_ODES;
             case LENT_CROSS:return LENT_CROSS_ODES;
+            case LAZARUS:return LAZARUS_ODES;
+            case MEMORIAL:return MEMORIAL_ODES;
             default:return null;
         }
     }
     static String text(Cycle c,int ode,boolean en){
         if(c==null)return null;
+        if(c==Cycle.ORTHODOXY)return HymnCycle.resurrectionIrmos(4,ode,en);
+        // Lazarus: odes 4, 5 and 6 are shared with the eighth-tone irmologion.
+        if(c==Cycle.LAZARUS&&(ode==4||ode==5||ode==6))return HymnCycle.resurrectionIrmos(8,ode,en);
         String[][] special=specialOdes(c);
         if(special!=null){
             for(String[] row:special)if(Integer.parseInt(row[0])==ode)return row[en?2:1];
@@ -306,7 +334,7 @@ final class KatavasiaCycle {
     static boolean fullFestalMatins(int j,CalendarStyle s){
         if(s==CalendarStyle.GREGORIAN)return false;
         int e=LectionaryCycle.elapsed(j,s),d=LectionaryCycle.deltaToUpcoming(j,s);
-        if(e<=6||e==24||e==31||e==38||e==39||e==47||e==48||e==49||e==55||d>=-8)return true;
+        if(e<=6||e==24||e==31||e==38||e==39||e==47||e==48||e==49||e==55||d>=-8||d==-57)return true;
         int k=LectionaryCycle.fixedKey(j,s);
         if(k==1205||k==1231||k==114||k==813||k==823||k==921)return true;
         int y=s.date(j)[0],f=MeetingCycle.feastDelta(j,s);
@@ -319,6 +347,7 @@ final class KatavasiaCycle {
         int k=LectionaryCycle.fixedKey(j,s),e=LectionaryCycle.elapsed(j,s),d=LectionaryCycle.deltaToUpcoming(j,s);
         // Combined Annunciation services need Mark chapters rather than a generic cycle.
         if(k==325)return null;
+        if(d==-8)return Cycle.LAZARUS;
         if(d==-7)return Cycle.PALM_SUNDAY;
         if(d==-6)return Cycle.HOLY_MONDAY;
         if(d==-5)return Cycle.HOLY_TUESDAY;
@@ -331,7 +360,7 @@ final class KatavasiaCycle {
         if(e<=55&&HymnCycle.fixed(j,s)!=null)return null;
         if(e==24||e==31)return Cycle.MIDPENTECOST;
         if(e==42||e==39||e==47||e>=49&&e<=55)return Cycle.ASCENSION_PENTECOST;
-        if(e==48)return Cycle.TRIODION;
+        if(e==48)return Cycle.MEMORIAL;
         if(e==35||e==38||e>=40&&e<=46)return Cycle.BLIND_ASCENSION;
         if(e>=0&&e<=37)return Cycle.PASCHA;
         int y=s.date(j)[0],p=s.pascha(y),f=MeetingCycle.feastDelta(j,s);
@@ -341,7 +370,9 @@ final class KatavasiaCycle {
         boolean meetingService=f<=-48&&j==p+MeetingCycle.serviceDelta(f);
         if(d==-56&&!meetingService)return Cycle.MEATFARE;
         if(d==-28)return Cycle.LENT_CROSS;
-        if(d==-42)return Cycle.TRIODION;
+        if(d==-42)return Cycle.ORTHODOXY;
+        // The universal memorial service on Meatfare Saturday is displaced by the Meeting itself.
+        if(d==-57&&!meetingService)return Cycle.MEMORIAL;
         if(k==101||k==106)return Cycle.THEOPHANY_BOTH;
         if(k>=101&&k<=114)return Cycle.THEOPHANY;
         if(k>=115&&k<=209&&f<=-48&&j<=end)return Cycle.MEETING;
