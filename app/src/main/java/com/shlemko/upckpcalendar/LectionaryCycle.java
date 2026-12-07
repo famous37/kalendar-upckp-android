@@ -70,7 +70,13 @@ final class LectionaryCycle {
     static SeasonalLiturgy seasonalLiturgy(int j,CalendarStyle s){
         if(s==CalendarStyle.GREGORIAN)return null;
         int d=j-SundayCycle.nextPascha(j,s),w=Math.floorMod(j,7);
-        if(d==-53||d==-51||d==-2)return SeasonalLiturgy.NO_LITURGY;
+        // Typikon ch. 48, February 2: the Meeting on Cheese Wednesday or Friday
+        // has the full Liturgy of St John Chrysostom, not an aliturgical day.
+        if(d==-53||d==-51){
+            if(fixedKey(j,s)==202&&MeetingCycle.cheeseLiturgyException(d))return SeasonalLiturgy.CHRYSOSTOM;
+            return SeasonalLiturgy.NO_LITURGY;
+        }
+        if(d==-2)return SeasonalLiturgy.NO_LITURGY;
         if(d==-3||d==-1||d==-42||d==-35||d==-28||d==-21||d==-14)return SeasonalLiturgy.BASIL;
         if(d>=-6&&d<=-4)return SeasonalLiturgy.PRESANCTIFIED;
         if(d>=-48&&d<=-8){
