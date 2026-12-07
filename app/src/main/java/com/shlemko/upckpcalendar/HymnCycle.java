@@ -88,7 +88,6 @@ final class HymnCycle {
         List<String> out=new ArrayList<>();
         if(s==CalendarStyle.GREGORIAN)return out;
         int elapsed=LectionaryCycle.elapsed(j,s),delta=LectionaryCycle.deltaToUpcoming(j,s);
-        int key=LectionaryCycle.fixedKey(j,s);
         Pair fixed=fixed(j,s);
         // Combined Annunciation and Pascha: both texts are identified, not a prescribed order.
         if(elapsed<=6||elapsed==38){
@@ -108,6 +107,10 @@ final class HymnCycle {
             return out;
         }
         if(elapsed==7){append(out,THOMAS,en,true,true);if(fixed!=null)append(out,fixed,en,true,true);return out;}
+        if(fixed!=null&&LectionaryCycle.fixedLordFeast(j,s)){
+            append(out,fixed,en,true,true);
+            return out;
+        }
         Pair movable=movable(j,s);
         if(resurrectionTroparion(j,s)){
 
@@ -116,11 +119,14 @@ final class HymnCycle {
                 !LectionaryCycle.festalWeekends(j,s).isEmpty();
             append(out,resurrection(SundayCycle.tone(j,s)),en,true,!special);
         }
-        if(elapsed==14)append(out,MYRRH_ANGEL,en,true,false);
         if(delta==-28)append(out,CROSS,en,true,false);
-        if(movable!=null)append(out,movable,en,true,true);
+        if(elapsed==14){
+            append(out,MYRRH,en,true,false);
+            append(out,MYRRH_ANGEL,en,true,false);
+            append(out,MYRRH,en,false,true);
+        }else if(movable!=null)append(out,movable,en,true,true);
         if(fixed!=null)append(out,fixed,en,true,true);
-        if((delta==-57||elapsed==48)&&fixed==null){
+        if((delta==-57||elapsed==48)&&fixed==null&&FixedLectionary.readings(j,s).isEmpty()){
             append(out,MEMORIAL,en,true,false);
             append(out,DEPARTED,en,false,true);
         }else if(fixed==null&&movable==null&&out.isEmpty()&&elapsed>=57&&delta<-70
