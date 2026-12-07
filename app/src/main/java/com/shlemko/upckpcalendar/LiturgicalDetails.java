@@ -15,6 +15,17 @@ final class LiturgicalDetails {
     }
     private static void add(MainActivity a,LinearLayout box,String s){if(!s.isEmpty()){TextView t=a.ui.text(s,15,a.ui.ink);t.setTextIsSelectable(true);a.ui.above(box,t,5);}}
     private static void lines(MainActivity a,LinearLayout box,JSONArray arr){if(arr!=null)for(int i=0;i<arr.length();i++)add(a,box,arr.optString(i));}
+    private static void showTransferred(MainActivity a,LinearLayout box,JSONObject data,int source,CalendarStyle style,boolean en) throws JSONException {
+        int ai=LectionaryCycle.apostleIndex(source,style),gi=LectionaryCycle.gospelIndex(source,style);
+        JSONArray ordinary=data.getJSONArray("ordinary");
+        String ap=ordinary.getJSONArray(ai/7).getJSONArray(ai%7).getString(0);
+        String gospel=ordinary.getJSONArray(gi/7).getJSONArray(gi%7).getString(1);
+        if(ap.isEmpty()||gospel.isEmpty())return;
+        String day=SaintCoincidences.date(source,en);
+        add(a,box,(en?"Readings transferred from ":"Читання, перенесені з ")+day);
+        add(a,box,(en?"Apostle: ":"Апостол: ")+LectionaryCycle.localize(ap,en));
+        add(a,box,(en?"Gospel: ":"Євангеліє: ")+LectionaryCycle.localize(gospel,en));
+    }
     private static String fastEnglish(String s) {
         if(s.contains("Великий")) return "Great Lent";
         if(s.contains("Страсний")) return "Holy Week";
@@ -119,11 +130,15 @@ final class LiturgicalDetails {
                         pair.put(LectionaryCycle.validOrdinary(gi)?w.getJSONArray(gi/7).getJSONArray(gi%7).getString(1):"");
                     }
                     if(!omitOrdinary&&pair!=null){
+                        int[] transferred=LectionaryCycle.ordinaryTransferSources(j,style);
                         if(!pair.getString(0).isEmpty()||!pair.getString(1).isEmpty())a.ui.heading(body,en?"Daily readings":"Рядові читання");
+                        for(int source:transferred)if(source<j)showTransferred(a,body,cycle,source,style,en);
+                        if(transferred.length>0)add(a,body,en?"Readings of the day":"Читання дня");
                         if(!pair.getString(0).isEmpty())add(a,body,(en?"Apostle: ":"Апостол: ")+LectionaryCycle.localize(pair.getString(0),en));
                         else incomplete=true;
                         if(!pair.getString(1).isEmpty())add(a,body,(en?"Gospel: ":"Євангеліє: ")+LectionaryCycle.localize(pair.getString(1),en));
                         else incomplete=true;
+                        for(int source:transferred)if(source>j)showTransferred(a,body,cycle,source,style,en);
                     }else if(!omitOrdinary){
                         if(tri==0||(cycle.getJSONObject("seasonalOffice").optJSONArray(String.valueOf(tri))==null
                                 &&cycle.getJSONObject("additionalOffices").optJSONArray(String.valueOf(tri))==null))incomplete=true;
