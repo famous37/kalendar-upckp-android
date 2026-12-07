@@ -1,0 +1,74 @@
+package com.shlemko.upckpcalendar;
+import java.util.ArrayList;
+import java.util.List;
+
+/** Common Menaion (traditional Slavonic originals, independent reading translations).
+ * Generic templates are not the individual propers of a saint. Explicit mappings only.
+ * The female martyr template presupposes a virgin martyr.
+ */
+final class CommonMenaion {
+    private CommonMenaion(){}
+    enum Kind {
+        PROPHET(new HymnCycle.Pair("common_prophet",2,4,"Святкуючи пам’ять Твого пророка {g}, Господи, через нього молимо Тебе: спаси душі наші.","Celebrating the memory of your prophet {g}, Lord, through him we entreat you: save our souls.","Просвічене Духом чисте твоє серце стало вмістилищем найяснішого пророцтва, бо далеке ти бачиш як теперішнє. Тому шануємо тебе, блаженний і славний пророче {v}.","Your pure heart, illumined by the Spirit, became the receptacle of brightest prophecy, for you behold distant things as present. Therefore we honor you, blessed and glorious prophet {v}.")),
+        APOSTLE(new HymnCycle.Pair("common_apostle",3,4,"Святий апостоле {v}, моли милостивого Бога, щоб подав душам нашим прощення гріхів.","Holy apostle {v}, entreat the merciful God to grant forgiveness of sins to our souls.","Немов пресвітлу зорю, Церква повсякчас має тебе, апостоле {v}, просвічуючись багатством твоїх чудес. Тому взиваємо до Христа: спаси тих, хто з вірою шанує пам’ять Твого апостола, Многомилостивий.","The Church ever possesses you as a radiant star, apostle {v}, illumined by the abundance of your wonders. Therefore we cry to Christ: save those who honor the memory of your apostle in faith, O Most Merciful.")),
+        APOSTLES(new HymnCycle.Pair("common_apostles",3,4,"Святі апостоли, моліть милостивого Бога, щоб подав душам нашим прощення гріхів.","Holy apostles, entreat the merciful God to grant forgiveness of sins to our souls.","Ви явилися лозами Христового виноградника, мудрі, приносячи грона чеснот і виточуючи нам вино спасіння, яке приймаємо, сповнюючись веселості. Святкуємо чесну пам’ять вашу: моліть, щоб даровано нам велику милість і прощення гріхів, апостоли Господні.","You appeared as branches of Christ’s vineyard, O wise ones, bearing clusters of virtue and yielding the wine of salvation, which we receive filled with gladness. We celebrate your honorable memory: entreat that great mercy and forgiveness of sins may be granted us, apostles of the Lord.")),
+        HIERARCH(new HymnCycle.Pair("common_hierarch",4,2,"Правилом віри, образом лагідності й учителем стримання явила тебе твоїй пастві сама істина діл. Тому смиренням здобув ти високе, убогістю — багатство. Отче, святителю {v}, моли Христа Бога за спасіння наших душ.","The truth of deeds revealed you to your flock as a rule of faith, an image of gentleness and a teacher of self-restraint. Thus by humility you gained what is exalted and by poverty riches. Father and hierarch {v}, entreat Christ God to save our souls.","Божественний громе, духовна сурмо, насадителю віри й викорінителю єресей, служителю Тройці, великий святителю {v}, завжди предстоючи з ангелами, невпинно молися за всіх нас.","Divine thunder, spiritual trumpet, planter of faith and uprooter of heresies, servant of the Trinity, great hierarch {v}, ever standing with the angels, pray unceasingly for us all.")),
+        HIERARCHS(new HymnCycle.Pair("common_hierarchs",4,8,"Боже отців наших, що завжди чиниш із нами за Твоєю лагідністю, не віддаляй від нас Твоєї милості, але їхніми молитвами в мирі скеровуй наше життя.","God of our fathers, who always deal with us according to your gentleness, do not withdraw your mercy from us, but through their prayers guide our life in peace.","Як учителів чеснот і окрасу святителів Церква піснями славить вас. Вашими молитвами подайте тим, хто з любов’ю вас шанує, виправлення в чеснотах і визволення від спокус, як непереможні.","The Church glorifies you in hymns as teachers of virtue and adornment of hierarchs. Through your prayers grant those who honor you with love amendment in virtue and deliverance from temptations, as invincible ones.")),
+        MONK(new HymnCycle.Pair("common_monk",8,2,"У тобі, отче, воістину збережено те, що за образом Божим: бо, взявши хрест, ти пішов за Христом і ділом навчав нехтувати тілом, бо воно минуще, та дбати про душу, річ безсмертну. Тому й радіє з ангелами, преподобний {v}, дух твій.","In you, father, that which is according to God’s image was truly preserved: taking up the cross, you followed Christ, and by your deeds taught disregard for the body, since it passes away, and care for the soul, an immortal thing. Therefore your spirit rejoices with the angels, venerable {v}.","Душевною чистотою божественно озброївшись і міцно взявши невпинні молитви, немов спис, ти подолав демонські полчища, отче наш {v}. Молися невпинно за всіх нас.","Divinely armed with purity of soul and firmly grasping unceasing prayers as a spear, you overcame the hosts of demons, our father {v}. Pray unceasingly for us all.")),
+        MONKS(new HymnCycle.Pair("common_monks",4,2,"Боже отців наших, що завжди чиниш із нами за Твоєю лагідністю, не віддаляй від нас Твоєї милості, але їхніми молитвами в мирі скеровуй наше життя.","God of our fathers, who always deal with us according to your gentleness, do not withdraw your mercy from us, but through their prayers guide our life in peace.","Пройшовши без намокання крізь безліч хвиль, ви потопили безплотних ворогів потоками ваших сліз, богомудрі й преподобні. Прийнявши дар чудес, невпинно моліться за всіх нас.","Passing dryshod through a multitude of waves, you drowned the bodiless enemies in streams of your tears, divinely wise and venerable ones. Having received the gift of wonders, pray unceasingly for us all.")),
+        MARTYR(new HymnCycle.Pair("common_martyr",4,2,"Мученик Твій, Господи, {n}, у стражданні своєму прийняв від Тебе, Бога нашого, нетлінний вінець. Бо, маючи Твою силу, переміг мучителів і сокрушив немічну зухвалість демонів. Його молитвами спаси душі наші.","Your martyr, Lord, {n}, received an imperishable crown from you, our God, in his suffering. For having your strength he overcame his tormentors and crushed the feeble insolence of demons. Through his prayers save our souls.","Світлою зорею, що не вводить в оману, явився ти світові, сповіщаючи своїм сяйвом Сонце — Христа, страстотерпче {v}. Ти погасив усю оману, а нам подаєш світло, невпинно молячись за всіх нас.","You appeared to the world as a bright and unerring star, proclaiming the Sun, Christ, by your radiance, passion-bearer {v}. You extinguished all deception and give us light, praying unceasingly for us all.")),
+        MARTYRS(new HymnCycle.Pair("common_martyrs",4,2,"Мученики Твої, Господи, у стражданнях своїх прийняли від Тебе, Бога нашого, нетлінні вінці. Бо, маючи Твою силу, перемогли мучителів і сокрушили немічну зухвалість демонів. Їхніми молитвами спаси душі наші.","Your martyrs, Lord, received imperishable crowns from you, our God, in their sufferings. For having your strength they overcame their tormentors and crushed the feeble insolence of demons. Through their prayers save our souls.","Явившись світлими світильниками, божественні мученики, ви осяваєте все творіння сяйвом чудес, зцілюючи недуги й повсякчас проганяючи глибоку темряву, невпинно молячись Христу Богу за всіх нас.","Appearing as bright lamps, divine martyrs, you illumine all creation with the radiance of wonders, healing infirmities and ever dispelling deep darkness, praying unceasingly to Christ God for us all.")),
+        HIEROMARTYR(new HymnCycle.Pair("common_hieromartyr",4,4,"Ставши спільником апостолів у звичаях і наступником їхнього престолу, ти, богонатхненний, ділами досяг сходження до споглядання. Тому, право звіщаючи слово істини, за віру постраждав ти аж до крові, священномученику {v}. Моли Христа Бога за спасіння наших душ.","Sharing the apostles’ manner of life and succeeding to their throne, O divinely inspired one, through deeds you attained ascent to contemplation. Therefore, rightly proclaiming the word of truth, you suffered for the faith even unto blood, hieromartyr {v}. Entreat Christ God to save our souls.","Побожно проживши серед святителів і пройшовши шлях мучеництва, ти погасив ідольські жертви й став захисником своєї пастви, богомудрий. Тому, шануючи тебе, таємно взиваємо: повсякчас визволяй нас від бід твоїми молитвами, отче наш {v}.","Living piously among hierarchs and traversing the path of martyrdom, you extinguished sacrifices to idols and became the defender of your flock, O divinely wise one. Therefore, honoring you, we cry mystically: ever deliver us from troubles through your prayers, our father {v}.")),
+        FEMALE_MARTYR(new HymnCycle.Pair("common_female_martyr",4,2,"Агниця Твоя, Ісусе, {n}, взиває гучним голосом: Тебе, Женише мій, люблю і, Тебе шукаючи, страждаю, і розпинаюся, і погребаюся разом із Тобою у Твоєму хрещенні; і страждаю заради Тебе, щоб царювати в Тобі, і вмираю за Тебе, щоб жити з Тобою. Але як непорочну жертву прийми мене, що з любов’ю принесла себе Тобі. Її молитвами, як Милостивий, спаси душі наші.","Your ewe-lamb, Jesus, {n}, cries with a loud voice: I love you, my Bridegroom, and seeking you I suffer, am crucified and buried with you in your baptism; I suffer for your sake that I may reign in you, and die for you that I may live with you. Receive me as a spotless sacrifice offered to you in love. Through her prayers, as the Merciful One, save our souls.","Знайшовши твій всечесний храм як зцілення душ, усі вірні голосно взиваємо до тебе, славна діво-мученице {v}: Христа Бога моли невпинно за всіх нас.","Finding your all-honorable temple as healing for our souls, all we faithful cry aloud to you, renowned virgin martyr {v}: entreat Christ God unceasingly for us all.")),
+        NUN(new HymnCycle.Pair("common_nun",8,2,"У тобі, мати, воістину збережено те, що за образом Божим: бо, взявши хрест, ти пішла за Христом і ділом навчала нехтувати тілом, бо воно минуще, та дбати про душу, річ безсмертну. Тому й радіє з ангелами, преподобна {v}, дух твій.","In you, mother, that which is according to God’s image was truly preserved: taking up the cross, you followed Christ and by your deeds taught disregard for the body, since it passes away, and care for the soul, an immortal thing. Therefore your spirit rejoices with the angels, venerable {v}.","Заради любові Господньої, преподобна, ти зненавиділа прагнення спокою, постом просвітивши дух свій, бо мужньо перемогла звірів. Але молитвами твоїми зруйнуй повстання супротивників.","For the love of the Lord, venerable one, you rejected the desire for ease, illumining your spirit by fasting, for you courageously overcame the beasts. By your prayers overthrow the rising of adversaries."));
+        final HymnCycle.Pair template;
+        Kind(HymnCycle.Pair template){this.template=template;}
+    }
+    static final class Entry {
+        final int key; final Kind kind; final String uk,en,n,g,v,english;
+        Entry(int key,Kind kind,String uk,String en,String n,String g,String v,String english){
+            this.key=key;this.kind=kind;this.uk=uk;this.en=en;this.n=n;this.g=g;this.v=v;this.english=english;
+        }
+        private String fill(String text,boolean en){
+            return text.replace("{n}",en?english:n).replace("{g}",en?english:g).replace("{v}",en?english:v);
+        }
+        HymnCycle.Pair hymn(){
+            HymnCycle.Pair p=kind.template;
+            return new HymnCycle.Pair(p.id+"-"+key,p.troparionTone,p.kontakionTone,
+                fill(p.troparionUk,false),fill(p.troparionEn,true),fill(p.kontakionUk,false),fill(p.kontakionEn,true));
+        }
+    }
+    static final Entry[] ENTRIES={
+        new Entry(102,Kind.MONK,"Преподобний Серафим Саровський","Venerable Seraphim of Sarov","Серафим","Серафима","Серафиме","Seraphim"),
+        new Entry(111,Kind.MONK,"Преподобний Феодосій Великий","Venerable Theodosius the Great","Феодосій","Феодосія","Феодосію","Theodosius"),
+        new Entry(117,Kind.MONK,"Преподобний Антоній Великий","Venerable Anthony the Great","Антоній","Антонія","Антонію","Anthony"),
+        new Entry(120,Kind.MONK,"Преподобний Євфимій Великий","Venerable Euthymius the Great","Євфимій","Євфимія","Євфимію","Euthymius"),
+        new Entry(125,Kind.HIERARCH,"Святитель Григорій Богослов","St Gregory the Theologian","Григорій","Григорія","Григорію","Gregory"),
+        new Entry(425,Kind.APOSTLE,"Апостол і євангеліст Марко","Apostle and Evangelist Mark","Марко","Марка","Марку","Mark"),
+        new Entry(430,Kind.APOSTLE,"Апостол Яків Зеведеїв","Apostle James son of Zebedee","Яків","Якова","Якове","James"),
+        new Entry(611,Kind.APOSTLES,"Апостоли Варфоломій і Варнава","Apostles Bartholomew and Barnabas","","","",""),
+        new Entry(619,Kind.APOSTLE,"Апостол Юда, брат Господній","Apostle Jude, brother of the Lord","Юда","Юди","Юдо","Jude"),
+        new Entry(630,Kind.APOSTLES,"Собор дванадцятьох апостолів","Synaxis of the Twelve Apostles","","","",""),
+        new Entry(705,Kind.MONK,"Преподобний Афанасій Афонський","Venerable Athanasius of Athos","Афанасій","Афанасія","Афанасію","Athanasius"),
+        new Entry(719,Kind.MONK,"Знайдення мощей преподобного Серафима Саровського","Uncovering of relics of Venerable Seraphim","Серафим","Серафима","Серафиме","Seraphim"),
+        new Entry(801,Kind.MARTYRS,"Сім мучеників Маккавеїв","Seven Maccabean Martyrs","","","",""),
+        new Entry(901,Kind.MONK,"Преподобний Симеон Стовпник","Venerable Simeon the Stylite","Симеон","Симеона","Симеоне","Simeon"),
+        new Entry(925,Kind.MONK,"Преподобний Сергій Радонезький","Venerable Sergius of Radonezh","Сергій","Сергія","Сергію","Sergius"),
+        new Entry(1018,Kind.APOSTLE,"Апостол і євангеліст Лука","Apostle and Evangelist Luke","Лука","Луки","Луко","Luke"),
+        new Entry(1023,Kind.APOSTLE,"Апостол Яків, брат Господній","Apostle James, brother of the Lord","Яків","Якова","Якове","James"),
+        new Entry(1026,Kind.MARTYR,"Великомученик Димитрій Солунський","Great Martyr Demetrius","Димитрій","Димитрія","Димитрію","Demetrius"),
+        new Entry(1114,Kind.APOSTLE,"Апостол Филип","Apostle Philip","Филип","Филипа","Филипе","Philip"),
+        new Entry(1116,Kind.APOSTLE,"Апостол і євангеліст Матфей","Apostle and Evangelist Matthew","Матфей","Матфея","Матфею","Matthew"),
+        new Entry(1205,Kind.MONK,"Преподобний Сава Освячений","Venerable Sabbas the Sanctified","Сава","Сави","Саво","Sabbas")
+    };
+    static List<String> notes(int j,CalendarStyle s,boolean en){
+        List<String> out=new ArrayList<>();
+        if(s==CalendarStyle.GREGORIAN)return out;
+        int key=LectionaryCycle.fixedKey(j,s);
+        for(Entry e:ENTRIES)if(e.key==key){
+            out.add(en?e.en:e.uk);
+            HymnCycle.append(out,e.hymn(),en,true,true);
+        }
+        return out;
+    }
+}
