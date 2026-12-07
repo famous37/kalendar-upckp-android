@@ -1,0 +1,34 @@
+name: Remove older calendar releases
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/cleanup-older-calendar-releases.yml'
+permissions:
+  contents: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Keep latest stable release and remove older published releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          latest="$(gh api "repos/$REPO/releases/latest")"
+          id="$(jq -er '.id' <<< "$latest")"
+          date="$(jq -er '.published_at' <<< "$latest")"
+          tag="$(jq -er '.tag_name' <<< "$latest")"
+          jq -e '(.draft == false) and (.prerelease == false) and (any(.assets[]; .name | endswith(".apk")))' <<< "$latest" >/dev/null
+          echo "Preserving $tag (release $id)"
+          releases="$(gh api --paginate --slurp "repos/$REPO/releases?per_page=100")"
+          jq -r --argjson keep "$id" --arg cutoff "$date" '.[][] | select(.id != $keep and .draft == false and .published_at != null and .published_at < $cutoff) | [.id, .tag_name] | @tsv' <<< "$releases" > /tmp/old-releases.tsv
+          while IFS=$'\t' read -r old_id old_tag; do
+            echo "Removing release $old_tag ($old_id); preserving Git tag"
+            test "$(gh api "repos/$REPO/releases/latest" --jq .id)" = "$id"
+            gh api --method DELETE "repos/$REPO/releases/$old_id"
+          done < /tmp/old-releases.tsv
+          gh api --paginate "repos/$REPO/releases?per_page=100" --jq '.[] | [.tag_name, .prerelease, .draft] | @tsv'
