@@ -244,31 +244,7 @@ final class LiturgicalDetails {
                 }
             }catch(Exception e){android.util.Log.e("LiturgicalDetails","Unable to load lectionary",e);add(a,body,en?"Readings unavailable.":"Читання недоступні.");}
         }
-        java.util.List<String> hymns=HymnCycle.notes(date.jdn,date.calendarStyle,en);
-        if(!hymns.isEmpty()){
-            a.ui.heading(body,en?"Selected hymns of the day":"Вибрані піснеспіви дня");
-            for(String line:hymns)add(a,body,line);
-        }
-        java.util.List<String> menaion=MenaionHymns.notes(date.jdn,date.calendarStyle,en);
-        if(!menaion.isEmpty()){
-            a.ui.heading(body,en?"Menaion · hymns of fixed commemorations":"Мінея · піснеспіви нерухомих пам’ятей");
-            for(String line:menaion)add(a,body,line);
-        }
-        java.util.List<String> common=CommonMenaion.notes(date.jdn,date.calendarStyle,en);
-        if(!common.isEmpty()){
-            a.ui.heading(body,en?"Common Menaion · hymns by class of saint":"Загальна Мінея · піснеспіви за чином святості");
-            for(String line:common)add(a,body,line);
-        }
-        java.util.List<String> chants=LiturgyChants.notes(date.jdn,date.calendarStyle,en);
-        if(!chants.isEmpty()){
-            a.ui.heading(body,en?"Liturgy · chant verses":"Літургія · прокимни та причасні");
-            for(String line:chants)add(a,body,line);
-        }
-        java.util.List<String> evening=LiturgyChants.eveningNotes(date.jdn,date.calendarStyle,en);
-        if(!evening.isEmpty()){
-            a.ui.heading(body,en?"Vespers this evening · prokeimenon":"Вечірня цього дня · прокимен");
-            for(String line:evening)add(a,body,line);
-        }
+        // Calendar reference only: full hymn texts are kept outside the daily readings and rubrics UI.
         java.util.List<String> psalter=PsalterCycle.notes(date.jdn,date.calendarStyle,en);
         if(!psalter.isEmpty()){
             a.ui.heading(body,en?"Psalter · ordinary order":"Псалтир · рядовий устав");
