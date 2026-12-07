@@ -6,10 +6,11 @@
 
 **Розробник / Developer: Василь Шлемко · Vasyl Shlemko**
 
+[![Google Play](https://img.shields.io/badge/Google_Play-Download-414141?logo=google-play&logoColor=white)](https://play.google.com/store/apps/details?id=com.shlemko.upckpcalendar.beta)
 [![Android](https://img.shields.io/badge/Android-7.0%2B-3DDC84?logo=android&logoColor=white)](https://github.com/famous37/kalendar-upckp-android/releases/latest)
 [![Web](https://img.shields.io/badge/Web-PWA-476582)](https://famous37.github.io/kalendar-upckp-android/)
 
-**[Завантажити Android / Download Android](https://github.com/famous37/kalendar-upckp-android/releases/latest) · [Відкрити вебкалендар / Open web calendar](https://famous37.github.io/kalendar-upckp-android/)**
+**[Google Play](https://play.google.com/store/apps/details?id=com.shlemko.upckpcalendar.beta) · [Завантажити APK / Download APK](https://github.com/famous37/kalendar-upckp-android/releases/latest) · [Відкрити вебкалендар / Open web calendar](https://famous37.github.io/kalendar-upckp-android/)**
 
 ## Українська
 
@@ -61,6 +62,7 @@ Movable feasts are calculated for the selected year. Local commemorations, litur
 
 ## Завантаження та посилання / Downloads and links
 
+- [Google Play — Церковний календар / Orthodox Church Calendar](https://play.google.com/store/apps/details?id=com.shlemko.upckpcalendar.beta)
 - [Android — GitHub Releases (APK / AAB)](https://github.com/famous37/kalendar-upckp-android/releases/latest)
 - [Вебкалендар / Web calendar](https://famous37.github.io/kalendar-upckp-android/)
 - [Політика конфіденційності / Privacy policy](https://famous37.github.io/kalendar-upckp-android/privacy-calendar.html)
