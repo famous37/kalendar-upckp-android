@@ -105,4 +105,34 @@ public class CalendarArticleTest {
         rule.getScenario().recreate();
         rule.getScenario().onActivity(a->assertEquals(1,a.articleSection));
     }
+
+    @Test public void articleHorizontalGesturesRespectBoundaries(){
+        rule.getScenario().onActivity(a->{a.navigate(MainActivity.Screen.DAY);a.openArticle();a.showArticleSection(1);});
+        org.hamcrest.Matcher<Object> tag=org.hamcrest.Matchers.is((Object)"calendar_article");
+        // Fast horizontal gestures on the reader, not the system gesture edges.
+        onView(withTagValue(tag)).perform(articleSwipe(true));
+        rule.getScenario().onActivity(a->assertEquals(2,a.articleSection));
+        onView(withTagValue(tag)).perform(articleSwipe(false));
+        rule.getScenario().onActivity(a->assertEquals(1,a.articleSection));
+        rule.getScenario().onActivity(a->a.showArticleSection(4));
+        onView(withTagValue(tag)).perform(articleSwipe(true));
+        rule.getScenario().onActivity(a->assertEquals(4,a.articleSection));
+        rule.getScenario().onActivity(a->a.showArticleSection(0));
+        onView(withTagValue(tag)).perform(articleSwipe(false));
+        rule.getScenario().onActivity(a->assertEquals(-1,a.articleSection));
+        onView(withTagValue(tag)).perform(articleSwipe(true));
+        rule.getScenario().onActivity(a->assertEquals(0,a.articleSection));
+    }
+    private static androidx.test.espresso.ViewAction articleSwipe(boolean left){
+        androidx.test.espresso.action.CoordinatesProvider start=v->{
+            int[] p=new int[2];v.getLocationOnScreen(p);
+            return new float[]{p[0]+v.getWidth()*(left?.80f:.20f),p[1]+v.getHeight()*.40f};
+        };
+        androidx.test.espresso.action.CoordinatesProvider end=v->{
+            int[] p=new int[2];v.getLocationOnScreen(p);
+            return new float[]{p[0]+v.getWidth()*(left?.20f:.80f),p[1]+v.getHeight()*.40f};
+        };
+        return new androidx.test.espresso.action.GeneralSwipeAction(
+            androidx.test.espresso.action.Swipe.FAST,start,end,androidx.test.espresso.action.Press.FINGER);
+    }
 }

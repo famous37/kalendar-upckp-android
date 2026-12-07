@@ -43,6 +43,7 @@ public final class MainActivity extends Activity {
     private int monthScroll, settingsScroll, searchFirst, searchTop, savedFirst, savedTop;
     private float downX, downY;
     private boolean swipeEligible;
+    private Screen swipeScreen;
     private android.window.OnBackInvokedCallback backHandler;
     private int previousAccent;
     private android.animation.ValueAnimator accentAnimator;
@@ -255,11 +256,13 @@ public final class MainActivity extends Activity {
     private void articleNav(int icon,String label,boolean enabled,Runnable action,String tag){
         LinearLayout item=ui.column();item.setGravity(Gravity.CENTER);item.setMinimumHeight(ui.dp(48));
         item.setTag(tag);item.setContentDescription(label);item.setEnabled(enabled);item.setFocusable(enabled);
-        item.setBackground(ui.pressed(0,12,0));
-        ImageView image=ui.image(icon,enabled?ui.accent:ui.muted);image.setAlpha(enabled?1f:.4f);
+        boolean selected=articleSection<0 && "article_nav_contents".equals(tag);
+        item.setBackground(ui.pressed(0,12,0));item.setSelected(selected);
+        ImageView image=ui.image(icon,(enabled||selected)?ui.accent:ui.muted);image.setAlpha(enabled||selected?1f:.4f);
+        if(selected)image.setBackground(ui.shape(ui.blush,8,0));
         item.addView(image,ui.box(22,22));
-        TextView caption=ui.text(label,11,enabled?ui.ink:ui.muted);caption.setGravity(Gravity.CENTER);
-        caption.setAlpha(enabled?1f:.55f);caption.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        TextView caption=ui.text(label,12,enabled?ui.ink:ui.muted);caption.setTypeface(CalendarUi.MEDIUM);caption.setGravity(Gravity.CENTER);
+        caption.setAlpha(enabled||selected?1f:.55f);caption.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         item.addView(caption,ui.box(MATCH,WRAP));ui.pad(item,2,4,2,4);
         if(enabled)item.setOnClickListener(v->action.run());tabs.addView(item,ui.flex());
     }
@@ -376,20 +379,30 @@ public final class MainActivity extends Activity {
             case MotionEvent.ACTION_DOWN:
                 int[] loc=new int[2];stage.getLocationOnScreen(loc);
                 downX=e.getRawX();downY=e.getRawY();
-                swipeEligible=(screen==Screen.DAY || screen==Screen.MONTH) && downY>=loc[1] && downY<loc[1]+stage.getHeight()
-                    && downX>ui.dp(24) && downX<root.getWidth()-ui.dp(24)
-                    && !inNarrowGrid(downY);
+                swipeScreen=screen;
+                boolean article=screen==Screen.ARTICLE;
+                int top=loc[1]+(article?stage.getPaddingTop():0);
+                int bottom=loc[1]+stage.getHeight()-(article?stage.getPaddingBottom():0);
+                swipeEligible=(screen==Screen.DAY || screen==Screen.MONTH || article) && downY>=top && downY<bottom
+                    && downX>loc[0]+ui.dp(24) && downX<loc[0]+stage.getWidth()-ui.dp(24)
+                    && (article || !inNarrowGrid(downY));
                 break;
-            case MotionEvent.ACTION_POINTER_DOWN: swipeEligible=false;break;
+            case MotionEvent.ACTION_POINTER_DOWN:
+            case MotionEvent.ACTION_CANCEL: swipeEligible=false;break;
             case MotionEvent.ACTION_MOVE:
                 if(Math.abs(e.getRawY()-downY)>ui.dp(32) && Math.abs(e.getRawY()-downY)>Math.abs(e.getRawX()-downX))swipeEligible=false;
                 break;
             case MotionEvent.ACTION_UP:
                 float dx=e.getRawX()-downX,dy=e.getRawY()-downY;
-                if(swipeEligible && Math.abs(dx)>ui.dp(60) && Math.abs(dx)>1.8f*Math.abs(dy)) {
+                boolean reader=screen==Screen.ARTICLE;
+                if(swipeEligible && swipeScreen==screen && Math.abs(dx)>ui.dp(reader?72:60) && Math.abs(dx)>1.8f*Math.abs(dy)
+                    && (!reader || e.getEventTime()-e.getDownTime()<android.view.ViewConfiguration.getLongPressTimeout())) {
                     MotionEvent cancel=MotionEvent.obtain(e);cancel.setAction(MotionEvent.ACTION_CANCEL);
                     super.dispatchTouchEvent(cancel);cancel.recycle();
-                    if(screen==Screen.DAY)turnDay(dx<0?1:-1);else turnMonth(dx<0?1:-1);
+                    swipeEligible=false;
+                    int direction=dx<0?1:-1;
+                    if(screen==Screen.ARTICLE)turnArticle(direction);
+                    else if(screen==Screen.DAY)turnDay(direction);else turnMonth(direction);
                     return true;
                 }
         }
@@ -430,6 +443,17 @@ public final class MainActivity extends Activity {
     void picker(int initial) { DateNavigation.show(this,initial,false); }
     void about() { navigate(Screen.ABOUT); }
     void openArticle() { articleOrigin=screen; articleScroll=0; articleSection=-1; navigate(Screen.ARTICLE); }
+    void turnArticle(int direction){
+        if(screen!=Screen.ARTICLE || (direction!=1 && direction!=-1))return;
+        int target=articleSection+direction;
+        if(target < -1 || target > 4)return;
+        showArticleSection(target);
+        stage.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
+        if(animations() && pageView!=null){
+            pageView.setTranslationX(direction*ui.dp(24));
+            pageView.animate().translationX(0).setDuration(160).start();
+        }
+    }
     int lastArticleSection(){return articleLastSection;}
     private void saveArticlePosition(int section,int offset){
         articleLastSection=section;articleLastScroll=Math.max(0,offset);
