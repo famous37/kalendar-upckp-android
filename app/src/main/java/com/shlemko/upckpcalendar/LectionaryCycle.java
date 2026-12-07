@@ -88,7 +88,13 @@ final class LectionaryCycle {
         for(int n=y-1;n<=y+1;n++){
             int nat=s.jdn(n,12,25),theo=s.jdn(n,1,6);
             if(j==before(nat,6)-7)out.add(new String[]{"Неділя святих праотців","Sunday of the Holy Forefathers","Col 3:4-11","Lk 14:16-24"});
-            if(j==before(nat,5))out.add(new String[]{"Субота перед Різдвом","Saturday before Nativity","Gal 3:8-12","Lk 13:18-29"});
+            int beforeNat=before(nat,5);
+            if(beforeNat==nat-1)beforeNat-=7;
+            if(j==beforeNat)out.add(new String[]{"Субота перед Різдвом","Saturday before Nativity","Gal 3:8-12","Lk 13:18-29"});
+            // If 24 December is Saturday, the ordinary pre-Nativity Saturday
+            // pair is read a week earlier. The Eve has its own Liturgy pair.
+            if(j==nat-1&&Math.floorMod(j,7)==5)
+                out.add(new String[]{"Навечір’я Різдва · літургія","Nativity Eve · Liturgy","Gal 3:15-22","Mt 13:31-36"});
             if(j==before(nat,6))out.add(new String[]{"Неділя святих отців перед Різдвом","Sunday of the Holy Fathers before Nativity","Heb 11:9-10,17-23,32-40","Mt 1:1-25"});
             if(j==after(nat,5))out.add(new String[]{"Субота після Різдва","Saturday after Nativity","1Tim 6:11-16","Mt 12:15-21"});
             // Typikon, 26 December, second rubric: when Nativity itself is Sunday,
