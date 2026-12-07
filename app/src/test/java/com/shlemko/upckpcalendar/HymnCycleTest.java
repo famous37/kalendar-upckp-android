@@ -210,12 +210,17 @@ public class HymnCycleTest {
                         HymnCycle.appendHypakoe(a,j,s,en);
                         HymnCycle.appendExaposteilarion(b,j,s,en);
                         boolean ordinary=HymnCycle.ordinaryMatinsProkeimenon(j,s);
-                        assertEquals(ordinary?2:0,a.size());assertEquals(ordinary?2:0,b.size());
+                        assertEquals(ordinary?2:0,a.size());assertEquals(ordinary?4:0,b.size());
                         if(ordinary){
                             int t=SundayCycle.tone(j,s),g=SundayCycle.matins(j,s);
                             tones.add(t);gospels.add(g);distinct|=t!=g;
                             assertEquals(HymnCycle.hypakoe(t,en),a.get(1));
                             assertEquals(HymnCycle.exaposteilarion(g,en),b.get(1));
+                            assertEquals(HymnCycle.exaposteilarionTheotokion(g,en),b.get(3));
+                            java.util.List<String> st=new java.util.ArrayList<>();
+                            HymnCycle.appendGospelSticheron(st,j,s,en);
+                            assertEquals(2,st.size());
+                            assertEquals(HymnCycle.gospelSticheron(g,en),st.get(1));
                             assertTrue(b.get(0).contains(SundayCycle.reference(g,en)));
                             java.util.List<String> notes=HymnCycle.notes(j,s,en);
                             assertTrue(notes.containsAll(a));assertTrue(notes.containsAll(b));
@@ -223,6 +228,26 @@ public class HymnCycleTest {
                     }
                 }
                 assertEquals(8,tones.size());assertEquals(11,gospels.size());assertTrue(distinct);
+            }
+        }
+    }
+
+    @Test public void completeGospelHymnCycle(){
+        int[] tones={1,2,3,4,5,6,7,8,5,6,8};
+        for(boolean en:new boolean[]{false,true}){
+            java.util.Set<String> unique=new java.util.HashSet<>();
+            for(int n=1;n<=11;n++){
+                assertEquals(tones[n-1],HymnCycle.gospelSticheronTone(n));
+                String t=HymnCycle.exaposteilarionTheotokion(n,en);
+                String st=HymnCycle.gospelSticheron(n,en);
+                assertNotNull(t);assertNotNull(st);
+                assertFalse(t.trim().isEmpty());assertFalse(st.trim().isEmpty());
+                assertTrue(unique.add(t));assertTrue(unique.add(st));
+            }
+            for(int n:new int[]{0,12}){
+                assertNull(HymnCycle.exaposteilarionTheotokion(n,en));
+                assertNull(HymnCycle.gospelSticheron(n,en));
+                assertEquals(0,HymnCycle.gospelSticheronTone(n));
             }
         }
     }
