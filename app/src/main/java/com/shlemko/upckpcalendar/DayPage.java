@@ -46,11 +46,27 @@ final class DayPage {
                 page.addView(entry); ui.rule(page);
             }
         }
+        LinearLayout footer=ui.row();
+        boolean en=ChurchDate.language.getLanguage().equals("en");
+        LinearLayout article=ui.row();
+        ui.pad(article,6,4,6,4);article.setMinimumHeight(ui.dp(48));
+        article.setBackground(ui.pressed(0,24,0));article.setFocusable(true);
+        article.setContentDescription(CalendarArticle.title(a));
+        article.setOnClickListener(v->a.openArticle());
+        article.addView(ui.image(R.drawable.ic_article,ui.accent),ui.box(24,24));
+        if(a.getResources().getConfiguration().screenWidthDp>=360){
+            TextView label=ui.text(en?"Article":"Стаття",14,ui.accent);
+            label.setTypeface(CalendarUi.MEDIUM);ui.pad(label,6,0,0,0);
+            article.addView(label,ui.box(WRAP,WRAP));
+        }
+        footer.addView(article,ui.box(WRAP,WRAP));
+        footer.addView(new View(a),ui.flex());
         LinearLayout actions=ui.row(); actions.setGravity(Gravity.END);
         actions.addView(ui.icon(R.drawable.ic_date_jump,ui.accent,ChurchDate.language.getLanguage().equals("en")?"Go to date":"Перейти до дати",()->a.picker(date.jdn)),ui.box(48,48));
         actions.addView(ui.icon(R.drawable.ic_calculator,ui.accent,a.getString(R.string.feast_calculator),()->FeastCalculator.show(a,date.civil[0])),ui.box(48,48));
         actions.addView(ui.icon(R.drawable.ic_share,ui.accent,a.getString(R.string.share_day),a::share),ui.box(48,48));
-        page.addView(actions);
+        footer.addView(actions,ui.box(WRAP,WRAP));
+        page.addView(footer);
         return ui.scroll(page);
     }
     private FrameLayout cover() {

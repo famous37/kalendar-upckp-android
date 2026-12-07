@@ -43,9 +43,13 @@ public class CalendarArticleTest {
         }
     }
     @Test public void nativeScreenAndBack(){
-        rule.getScenario().onActivity(a->{a.navigate(MainActivity.Screen.SETTINGS);a.openArticle();assertEquals(MainActivity.Screen.ARTICLE,a.screen);});
+        rule.getScenario().onActivity(a->{a.navigate(MainActivity.Screen.DAY);});
+        onView(withContentDescription("Церковні календарі")).perform(androidx.test.espresso.action.ViewActions.scrollTo(),androidx.test.espresso.action.ViewActions.click());
+        rule.getScenario().onActivity(a->{assertEquals(MainActivity.Screen.ARTICLE,a.screen);assertEquals(-1,a.articleSection);a.showArticleSection(3);assertEquals(3,a.articleSection);});
         onView(withTagValue(org.hamcrest.Matchers.is((Object)"calendar_article"))).check(matches(isDisplayed()));
         pressBack();
-        rule.getScenario().onActivity(a->assertEquals(MainActivity.Screen.SETTINGS,a.screen));
+        rule.getScenario().onActivity(a->{assertEquals(MainActivity.Screen.ARTICLE,a.screen);assertEquals(-1,a.articleSection);});
+        pressBack();
+        rule.getScenario().onActivity(a->assertEquals(MainActivity.Screen.DAY,a.screen));
     }
 }

@@ -50,6 +50,7 @@ public final class MainActivity extends Activity {
     Screen screen = Screen.DAY;
     private Screen detailOrigin = Screen.DAY, settingsOrigin = Screen.DAY, articleOrigin = Screen.SETTINGS;
     private int articleScroll;
+    int articleSection=-1;
     private int observedToday, lastMonthDay;
     private LinearLayout root, bar, tabs;
     private FrameLayout stage;
@@ -95,6 +96,7 @@ public final class MainActivity extends Activity {
             settingsOrigin = Screen.valueOf(saved.getString("settingsOrigin", Screen.DAY.name()));
             articleOrigin = Screen.valueOf(saved.getString("articleOrigin", Screen.SETTINGS.name()));
             articleScroll = saved.getInt("articleScroll",0);
+            articleSection = Math.max(-1,Math.min(4,saved.getInt("articleSection",-1)));
             dayScroll = saved.getInt("scroll", 0);
             query = saved.getString("query", "");
             browseFirst = saved.getInt("browseFirst");
@@ -196,6 +198,7 @@ public final class MainActivity extends Activity {
         languageButton.setGravity(android.view.Gravity.CENTER);
         languageButton.setContentDescription(getString(R.string.switch_language));
         bar.addView(languageButton,ui.box(48,48));
+        if (screen==Screen.ARTICLE) bar.addView(ui.icon(R.drawable.ic_article_contents,ui.accent,CalendarArticle.contentsLabel(this),()->showArticleSection(-1)),ui.box(48,48));
         if (!nested) bar.addView(ui.icon(R.drawable.ic_settings, ui.ink, getString(R.string.settings), () -> {
             settingsOrigin = screen;
             navigate(Screen.SETTINGS);
@@ -396,10 +399,14 @@ public final class MainActivity extends Activity {
     }
     void picker(int initial) { DateNavigation.show(this,initial,false); }
     void about() { navigate(Screen.ABOUT); }
-    void openArticle() { articleOrigin=screen; articleScroll=0; navigate(Screen.ARTICLE); }
+    void openArticle() { articleOrigin=screen; articleScroll=0; articleSection=-1; navigate(Screen.ARTICLE); }
+    void showArticleSection(int section) {
+        if(screen!=Screen.ARTICLE || section < -1 || section > 4)return;
+        articleSection=section;articleScroll=0;render();
+    }
     private void back() {
         switch (screen) {
-            case ARTICLE: navigate(articleOrigin); break;
+            case ARTICLE: if(articleSection>=0)showArticleSection(-1);else navigate(articleOrigin); break;
             case ABOUT: navigate(Screen.SETTINGS); break;
             case SETTINGS: navigate(settingsOrigin); break;
             case DAY:
@@ -470,7 +477,7 @@ public final class MainActivity extends Activity {
         out.putInt("day", date.jdn); out.putInt("month", monthAnchor);
         out.putString("screen", screen.name()); out.putString("detailOrigin", detailOrigin.name());
         out.putString("settingsOrigin", settingsOrigin.name()); out.putInt("scroll", dayScroll);
-        out.putString("articleOrigin",articleOrigin.name()); out.putInt("articleScroll",articleScroll);
+        out.putString("articleOrigin",articleOrigin.name()); out.putInt("articleScroll",articleScroll); out.putInt("articleSection",articleSection);
         out.putString("query", query); out.putInt("browseFirst", browseFirst); out.putInt("browseTop", browseTop);
     }
     @Override protected void onPause() {
