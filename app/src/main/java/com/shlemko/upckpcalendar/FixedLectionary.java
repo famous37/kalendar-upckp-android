@@ -126,6 +126,13 @@ final class FixedLectionary {
         new Entry(1005, "Собор святителів Київських та Московських", "Synaxis of the Holy Hierarchs of Kyiv and Moscow", "", "Heb 13:17-21", "Mt 5:14-19", ""),
         new Entry(1022, "Казанська ікона Божої Матері", "Kazan Icon of the Mother of God", "", "Phil 2:5-11", "Lk 10:38-42,11:27-28", ""),
         new Entry(1104, "Святитель Павло (Конюшкевич), митрополит Тобольський", "St Paul (Koniushkevych), Metropolitan of Tobolsk", "", "Heb 7:26-8:2", "Jn 10:9-16", ""),
+        // Jan 4 and May 21: historical UOC-KP appointments; Feb 5 retains the
+        // distinctive beginning of Hebrews in both UOC-KP 2018/2019 editions.
+        // Constantine and Helen: complete Acts 26 passage in the independent OCA index.
+        new Entry(104, "Собор сімдесятьох апостолів", "Synaxis of the Seventy Apostles", "", "Rom 8:2-13", "Lk 10:1-15", ""),
+        new Entry(205, "Святитель Феодосій Чернігівський", "St Theodosius of Chernihiv", "Jn 10:1-9", "Heb 7:25-8:2", "Jn 10:9-16", ""),
+        new Entry(521, "Вишгородська (Володимирська) ікона Божої Матері", "Vyshhorod (Vladimir) Icon of the Mother of God", "Lk 1:39-49,56", "Phil 2:5-11", "Lk 10:38-42,11:27-28", ""),
+        new Entry(521, "Рівноапостольні Константин і Єлена", "Equal-to-the-Apostles Constantine and Helen", "", "Acts 26:1-5,12-20", "Jn 10:1-9", ""),
     };
     private FixedLectionary(){}
     static int[] serviceDates(Entry e,int year,CalendarStyle s){
@@ -155,6 +162,9 @@ final class FixedLectionary {
         // UOC-KP 2018/2019: distinct readings of movable commemorations.
         int tri=LectionaryCycle.triodionDelta(j,s);
         if(tri==-50)out.add(new Entry(0,"Усі преподобні отці, що в подвигу просяяли","All Holy Ascetic Fathers","","Gal 5:22-6:2","Mt 11:27-30",""));
+        if(tri==-43)out.add(new Entry(0,"Великомученик Феодор Тирон","Great Martyr Theodore the Recruit","","2Tim 2:1-10","Jn 15:17-16:2",""));
+        if(tri==-21)out.add(new Entry(0,"Преподобний Іоан Ліствичник","Venerable John Climacus","","Eph 5:9-19","Mt 4:25-5:12",""));
+        if(tri==-14)out.add(new Entry(0,"Преподобна Марія Єгипетська","Venerable Mary of Egypt","","Gal 3:23-29","Lk 7:36-50",""));
         if(tri==-35)out.add(new Entry(0,"Святитель Григорій Палама","St Gregory Palamas","","Heb 7:26-8:2","Jn 10:9-16",""));
         if(j==p+5)out.add(new Entry(0,"Пресвята Богородиця · Живоносне джерело","Most Holy Theotokos · Life-Giving Spring","","Phil 2:5-11","Lk 10:38-42,11:27-28",""));
         // The 2019 calendar assigns Prince Volodymyr's proper readings at
