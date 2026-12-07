@@ -1,0 +1,53 @@
+package com.shlemko.upckpcalendar;
+import android.app.AlertDialog;
+import android.widget.*;
+import org.json.*;
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.util.Locale;
+final class LiturgicalDetails {
+    private static JSONObject archive,editions,cycle;
+    private static JSONObject read(MainActivity a,String file) throws Exception {
+        try(InputStream in=a.getAssets().open(file); ByteArrayOutputStream out=new ByteArrayOutputStream()) {
+            byte[] b=new byte[8192];int n;while((n=in.read(b))!=-1)out.write(b,0,n);
+            return new JSONObject(out.toString(StandardCharsets.UTF_8.name()));
+        }
+    }
+    private static void add(MainActivity a,LinearLayout box,String s){if(!s.isEmpty()){TextView t=a.ui.text(s,15,a.ui.ink);t.setTextIsSelectable(true);a.ui.above(box,t,5);}}
+    private static void lines(MainActivity a,LinearLayout box,JSONArray arr){if(arr!=null)for(int i=0;i<arr.length();i++)add(a,box,arr.optString(i));}
+    static void show(MainActivity a,ChurchDate date) {
+        boolean en=ChurchDate.language.getLanguage().equals("en");
+        LinearLayout body=a.ui.column();a.ui.pad(body,18,8,18,16);
+        a.ui.heading(body,en?"Fasting and marriage":"Піст і вінчання");
+        add(a,body,en?FeastNames.english(date.fasting()):date.fasting());
+        add(a,body,TypikonRules.food(date.jdn,date.calendarStyle,en));
+        java.util.List<String> reasons=TypikonRules.wedding(date.jdn,date.calendarStyle,en);
+        add(a,body,reasons.isEmpty()?(en?"No restriction found in the general rules; confirm parish feasts locally.":"За загальними правилами видання обмеження не виявлено; храмові свята уточнюються в парафії."):(en?"Marriage is not celebrated: ":"Вінчання не відправляється: ")+String.join("; ",reasons));
+        add(a,body,en?"General provisions: UOC-KP calendar 2019, pp. 4–5. Not a complete Typikon.":"Загальні приписи: календар УПЦ КП 2019, с. 4–5. Не повний Типікон.");
+        try {
+            if(archive==null)archive=read(a,"source_calendar_2019.json");
+            if(editions==null)editions=read(a,"reading_corrections_2019.json");
+            if(cycle==null)cycle=read(a,"lectionary_base_2018_2019.json");
+            String key=String.format(Locale.ROOT,"%04d-%02d-%02d",date.civil[0],date.civil[1],date.civil[2]);
+            JSONObject day=null;
+            if(date.calendarStyle==CalendarStyle.JULIAN){JSONArray ds=archive.getJSONArray("days");for(int i=0;i<ds.length();i++){JSONObject d=ds.getJSONObject(i);if(key.equals(d.optString("civil_date"))){day=d;break;}}}
+            if(day!=null){
+                a.ui.heading(body,en?"Readings · 2019 Ukrainian source":"Читання · видання 2019 року");
+                JSONObject edited=editions.optJSONObject(key);
+                lines(a,body,edited==null?day.optJSONArray("readings"):edited.optJSONArray("readings"));
+                if(edited!=null){JSONArray notes=edited.optJSONArray("notes");for(int i=0;i<notes.length();i++)add(a,body,notes.getJSONObject(i).optString("reason"));}
+                a.ui.heading(body,en?"Daily rubrics and commemorations (Ukrainian source)":"Уставні замітки й пам’яті першоджерела");
+                lines(a,body,day.optJSONArray("rubrics"));lines(a,body,day.optJSONArray("commemorations"));
+                add(a,body,(en?"Source pages: ":"Сторінки першоджерела: ")+day.optJSONArray("source_pages"));
+            } else {
+                int delta=date.jdn-date.calendarStyle.pascha(date.civil[0]);
+                JSONObject entry=date.calendarStyle==CalendarStyle.GREGORIAN?null:cycle.optJSONObject(String.valueOf(delta));
+                a.ui.heading(body,en?"Base readings":"Базові читання");
+                if(entry!=null){lines(a,body,entry.optJSONArray("readings"));add(a,body,en?"Concordant readings in the 2018 and 2019 editions (Ukrainian). Not a complete daily lectionary.":"Збіги видань 2018 і 2019 років. Не повний лекціонарій дня; святкові збіги потребують звірки.");}
+                else add(a,body,en?"No verified base reading for this date.":"Для цієї дати немає звіреного базового читання.");
+            }
+        }catch(Exception e){add(a,body,en?"Source unavailable.":"Джерело недоступне.");}
+        ScrollView scroll=a.ui.scroll(body);
+        new AlertDialog.Builder(a).setTitle(en?"Readings and rubrics":"Читання та устав").setView(scroll).setPositiveButton(android.R.string.ok,null).show();
+    }
+}

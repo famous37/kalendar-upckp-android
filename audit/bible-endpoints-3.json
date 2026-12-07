@@ -1,0 +1,33 @@
+{
+  "source": "famous37/bibliia-upckp-android",
+  "commit": "64215694affa015ae54d19d28ad100ee259ccf31",
+  "books": [
+    "1 Тим",
+    "2 Тим",
+    "Тит",
+    "Флм",
+    "Євр",
+    "Бут",
+    "Притч",
+    "Іс",
+    "Іоїл",
+    "Зах"
+  ],
+  "counts": {
+    "references": 211,
+    "endpoints": 466,
+    "valid": 465,
+    "missing": 0,
+    "invalid": 1
+  },
+  "exceptions": [
+    {
+      "date": "2019-04-19",
+      "book": "Притч",
+      "ch": 31,
+      "v": 32,
+      "printed": "Притч., ХХХІ, 8 – 32",
+      "reason": "verse_missing"
+    }
+  ]
+}

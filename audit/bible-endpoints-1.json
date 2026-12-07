@@ -1,0 +1,41 @@
+{
+  "source": "famous37/bibliia-upckp-android",
+  "commit": "64215694affa015ae54d19d28ad100ee259ccf31",
+  "books": [
+    "Мф",
+    "Мк",
+    "Лк",
+    "Ін",
+    "Діян",
+    "Як",
+    "1 Пет",
+    "2 Пет",
+    "1 Ін",
+    "3 Ін"
+  ],
+  "counts": {
+    "references": 748,
+    "endpoints": 1643,
+    "valid": 1641,
+    "missing": 0,
+    "invalid": 2
+  },
+  "exceptions": [
+    {
+      "date": "2019-03-01",
+      "book": "1 Ін",
+      "ch": 1,
+      "v": 13,
+      "printed": "1 Ін., 75 зач., І, 1 – 13",
+      "reason": "verse_missing"
+    },
+    {
+      "date": "2019-10-16",
+      "book": "Діян",
+      "ch": 12,
+      "v": 34,
+      "printed": "Діян., 40 зач., ХІІ, 16 – 34",
+      "reason": "verse_missing"
+    }
+  ]
+}

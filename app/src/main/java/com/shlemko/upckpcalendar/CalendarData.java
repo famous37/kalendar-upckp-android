@@ -115,7 +115,7 @@ public final class CalendarData {
             this.feast = feast;
             this.note = note;
             ArrayList<String> list = new ArrayList<>();
-            for (String raw : memorials.split(";")) {
+            for (String raw : memorials.split(";(?!(?:[^()]*\\)))")) {
                 String saint = clean(raw);
                 if (!saint.isEmpty() && !saint.equals(feast)) list.add(saint);
             }

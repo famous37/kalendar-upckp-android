@@ -1,0 +1,57 @@
+{
+  "source": "famous37/bibliia-upckp-android",
+  "commit": "64215694affa015ae54d19d28ad100ee259ccf31",
+  "books": [
+    "Іуд",
+    "Рим",
+    "1 Кор",
+    "2 Кор",
+    "Гал",
+    "Еф",
+    "Флп",
+    "Кол",
+    "1 Сол",
+    "2 Сол"
+  ],
+  "counts": {
+    "references": 277,
+    "endpoints": 564,
+    "valid": 560,
+    "missing": 4,
+    "invalid": 0
+  },
+  "exceptions": [
+    {
+      "date": "2019-12-14",
+      "book": "Кол",
+      "ch": 6,
+      "v": 12,
+      "printed": "Кол., 258 зач., VI, 12 – 16",
+      "reason": "chapter_or_data_missing"
+    },
+    {
+      "date": "2019-12-14",
+      "book": "Кол",
+      "ch": 6,
+      "v": 16,
+      "printed": "Кол., 258 зач., VI, 12 – 16",
+      "reason": "chapter_or_data_missing"
+    },
+    {
+      "date": "2019-12-28",
+      "book": "Еф",
+      "ch": 10,
+      "v": 1,
+      "printed": "Еф., 228 зач., Х, 1 – 8",
+      "reason": "chapter_or_data_missing"
+    },
+    {
+      "date": "2019-12-28",
+      "book": "Еф",
+      "ch": 10,
+      "v": 8,
+      "printed": "Еф., 228 зач., Х, 1 – 8",
+      "reason": "chapter_or_data_missing"
+    }
+  ]
+}

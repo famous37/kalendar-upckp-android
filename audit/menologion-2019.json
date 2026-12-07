@@ -1,0 +1,5419 @@
+{
+  "method": "Automated lexical audit on all 365 Julian dates; no claim of complete manual philological review. Original source preserved. Differences may be legitimate variants or movable observances.",
+  "applied": [
+    {
+      "month": 3,
+      "day": 1,
+      "from": "Євдокії (бл. 160)",
+      "to": "Євдокії (бл. 160 – 170)",
+      "pages": [
+        25,
+        25
+      ]
+    },
+    {
+      "month": 3,
+      "day": 1,
+      "from": "Домніни Сирійської (бл. 450)",
+      "to": "Домніни Сирійської (бл. 450 – 460)",
+      "pages": [
+        25,
+        25
+      ]
+    },
+    {
+      "month": 3,
+      "day": 1,
+      "from": "Антоніни (ІІІ)",
+      "to": "Антоніни (ІІІ – ІV)",
+      "pages": [
+        25,
+        25
+      ]
+    },
+    {
+      "month": 3,
+      "day": 6,
+      "from": "Конона (270)",
+      "to": "Конона (270 – 275)",
+      "pages": [
+        26,
+        26
+      ]
+    },
+    {
+      "month": 3,
+      "day": 8,
+      "from": "(842)",
+      "to": "(842 – 845)",
+      "pages": [
+        26,
+        27
+      ]
+    },
+    {
+      "month": 3,
+      "day": 8,
+      "from": "(361)",
+      "to": "(361 – 363)",
+      "pages": [
+        26,
+        27
+      ]
+    },
+    {
+      "month": 3,
+      "day": 10,
+      "from": "(567)",
+      "to": "(567 – 568)",
+      "pages": [
+        27,
+        27
+      ]
+    },
+    {
+      "month": 3,
+      "day": 11,
+      "from": "(638)",
+      "to": "(638 – 644)",
+      "pages": [
+        27,
+        28
+      ]
+    },
+    {
+      "month": 3,
+      "day": 15,
+      "from": "(270)",
+      "to": "(270 – 275)",
+      "pages": [
+        29,
+        29
+      ]
+    },
+    {
+      "month": 3,
+      "day": 16,
+      "from": "(305)",
+      "to": "(305 – 311)",
+      "pages": [
+        29,
+        29
+      ]
+    },
+    {
+      "month": 5,
+      "day": 6,
+      "from": "_Прп. Іова Почаївського;",
+      "to": "_Прп. Іова Почаївського (1651);",
+      "pages": [
+        43,
+        43
+      ]
+    },
+    {
+      "month": 5,
+      "day": 16,
+      "from": "(213)",
+      "to": "(213 – 250)",
+      "pages": [
+        45,
+        46
+      ]
+    },
+    {
+      "month": 5,
+      "day": 17,
+      "from": "(284)",
+      "to": "(284 – 305)",
+      "pages": [
+        46,
+        46
+      ]
+    },
+    {
+      "month": 9,
+      "day": 11,
+      "from": "Силуана Афонського",
+      "to": "Силуана Афонського (1938)"
+    }
+  ],
+  "days": [
+    {
+      "date": "2019-01-01",
+      "pages": [
+        10,
+        10
+      ],
+      "sourceTokens": 23,
+      "unmatched": [
+        "седмиця",
+        "після",
+        "ятидесятниці",
+        "рядове",
+        "читання",
+        "седмиці"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-01-02",
+      "pages": [
+        10,
+        10
+      ],
+      "sourceTokens": 19,
+      "unmatched": [
+        "папи",
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-01-03",
+      "pages": [
+        10,
+        11
+      ],
+      "sourceTokens": 3,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-01-04",
+      "pages": [
+        11,
+        11
+      ],
+      "sourceTokens": 98,
+      "unmatched": [
+        "ананія",
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-01-05",
+      "pages": [
+        11,
+        11
+      ],
+      "sourceTokens": 19,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-01-06",
+      "pages": [
+        11,
+        12
+      ],
+      "sourceTokens": 9,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-01-07",
+      "pages": [
+        12,
+        12
+      ],
+      "sourceTokens": 11,
+      "unmatched": [
+        "неділя",
+        "після",
+        "ятидесятниці",
+        "богоявлення",
+        "глас",
+        "післясвято"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-01-08",
+      "pages": [
+        12,
+        12
+      ],
+      "sourceTokens": 47,
+      "unmatched": [
+        "седмиця",
+        "після",
+        "ятидесятниці",
+        "рядове",
+        "читання",
+        "седмиці",
+        "києво",
+        "маріонили",
+        "сімох"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-01-09",
+      "pages": [
+        12,
+        12
+      ],
+      "sourceTokens": 13,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-01-10",
+      "pages": [
+        12,
+        13
+      ],
+      "sourceTokens": 15,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-01-11",
+      "pages": [
+        13,
+        13
+      ],
+      "sourceTokens": 13,
+      "unmatched": [
+        "антіохійського"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-01-12",
+      "pages": [
+        13,
+        13
+      ],
+      "sourceTokens": 21,
+      "unmatched": [
+        "білоозерського"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-01-13",
+      "pages": [
+        13,
+        13
+      ],
+      "sourceTokens": 18,
+      "unmatched": [
+        "пахомія",
+        "кенського",
+        "перехідне",
+        "святкування",
+        "суботу",
+        "після",
+        "богоявлення"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-01-14",
+      "pages": [
+        13,
+        14
+      ],
+      "sourceTokens": 42,
+      "unmatched": [
+        "неділя",
+        "після",
+        "ятидесятниці",
+        "глас",
+        "були",
+        "вбиті"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-01-15",
+      "pages": [
+        14,
+        14
+      ],
+      "sourceTokens": 16,
+      "unmatched": [
+        "седмиця",
+        "після",
+        "ятидесятниці",
+        "рядове",
+        "читання",
+        "седмиці"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-01-16",
+      "pages": [
+        14,
+        14
+      ],
+      "sourceTokens": 19,
+      "unmatched": [
+        "бабці"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-01-17",
+      "pages": [
+        14,
+        14
+      ],
+      "sourceTokens": 4,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-01-18",
+      "pages": [
+        14,
+        15
+      ],
+      "sourceTokens": 9,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-01-19",
+      "pages": [
+        15,
+        15
+      ],
+      "sourceTokens": 33,
+      "unmatched": [
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-01-20",
+      "pages": [
+        15,
+        15
+      ],
+      "sourceTokens": 20,
+      "unmatched": [
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-01-21",
+      "pages": [
+        15,
+        15
+      ],
+      "sourceTokens": 23,
+      "unmatched": [
+        "неділя",
+        "після",
+        "ятидесятниці",
+        "глас"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-01-22",
+      "pages": [
+        15,
+        16
+      ],
+      "sourceTokens": 31,
+      "unmatched": [
+        "седмиця",
+        "після",
+        "ятидесятниці",
+        "рядове",
+        "читання",
+        "седмиці",
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-01-23",
+      "pages": [
+        16,
+        16
+      ],
+      "sourceTokens": 22,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-01-24",
+      "pages": [
+        16,
+        16
+      ],
+      "sourceTokens": 21,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-01-25",
+      "pages": [
+        16,
+        16
+      ],
+      "sourceTokens": 26,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-01-26",
+      "pages": [
+        16,
+        17
+      ],
+      "sourceTokens": 35,
+      "unmatched": [
+        "сімох"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-01-27",
+      "pages": [
+        17,
+        17
+      ],
+      "sourceTokens": 5,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-01-28",
+      "pages": [
+        17,
+        17
+      ],
+      "sourceTokens": 22,
+      "unmatched": [
+        "неділя",
+        "після",
+        "ятидесятниці",
+        "закхея",
+        "глас",
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-01-29",
+      "pages": [
+        17,
+        17
+      ],
+      "sourceTokens": 36,
+      "unmatched": [
+        "седмиця",
+        "після",
+        "ятидесятниці",
+        "рядове",
+        "читання",
+        "седмиці",
+        "києво",
+        "авіва"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-01-30",
+      "pages": [
+        17,
+        18
+      ],
+      "sourceTokens": 30,
+      "unmatched": [
+        "києво",
+        "феофіла"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-01-31",
+      "pages": [
+        18,
+        18
+      ],
+      "sourceTokens": 23,
+      "unmatched": [
+        "києво",
+        "діодора"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-02-01",
+      "pages": [
+        18,
+        18
+      ],
+      "sourceTokens": 15,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-02-02",
+      "pages": [
+        18,
+        18
+      ],
+      "sourceTokens": 5,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-02-03",
+      "pages": [
+        18,
+        19
+      ],
+      "sourceTokens": 26,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-02-04",
+      "pages": [
+        19,
+        19
+      ],
+      "sourceTokens": 25,
+      "unmatched": [
+        "неділя",
+        "митаря",
+        "фарисея",
+        "глас",
+        "новоозерського",
+        "аврамія",
+        "арвильського"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-02-05",
+      "pages": [
+        19,
+        19
+      ],
+      "sourceTokens": 24,
+      "unmatched": [
+        "седмиця",
+        "загальна",
+        "дивногорської",
+        "віднайдення",
+        "посту",
+        "середу",
+        "ятницю",
+        "немає"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-02-06",
+      "pages": [
+        19,
+        19
+      ],
+      "sourceTokens": 23,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-02-07",
+      "pages": [
+        19,
+        19
+      ],
+      "sourceTokens": 5,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-02-08",
+      "pages": [
+        19,
+        20
+      ],
+      "sourceTokens": 8,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-02-09",
+      "pages": [
+        20,
+        20
+      ],
+      "sourceTokens": 28,
+      "unmatched": [
+        "антіохії",
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-02-10",
+      "pages": [
+        20,
+        20
+      ],
+      "sourceTokens": 24,
+      "unmatched": [
+        "вантоса",
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-02-11",
+      "pages": [
+        20,
+        20
+      ],
+      "sourceTokens": 23,
+      "unmatched": [
+        "неділя",
+        "блудного",
+        "сина",
+        "глас"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-02-12",
+      "pages": [
+        20,
+        21
+      ],
+      "sourceTokens": 24,
+      "unmatched": [
+        "седмиця",
+        "ясопусна",
+        "антіохійського"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-02-13",
+      "pages": [
+        21,
+        21
+      ],
+      "sourceTokens": 16,
+      "unmatched": [
+        "костянтина"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-02-14",
+      "pages": [
+        21,
+        21
+      ],
+      "sourceTokens": 32,
+      "unmatched": [
+        "аврамія"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-02-15",
+      "pages": [
+        21,
+        21
+      ],
+      "sourceTokens": 21,
+      "unmatched": [
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-02-16",
+      "pages": [
+        21,
+        22
+      ],
+      "sourceTokens": 19,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-02-17",
+      "pages": [
+        22,
+        22
+      ],
+      "sourceTokens": 25,
+      "unmatched": [
+        "субота",
+        "ясопусна",
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-02-18",
+      "pages": [
+        22,
+        22
+      ],
+      "sourceTokens": 15,
+      "unmatched": [
+        "неділя",
+        "ясопусна",
+        "страшний",
+        "глас",
+        "агапита"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-02-19",
+      "pages": [
+        22,
+        22
+      ],
+      "sourceTokens": 23,
+      "unmatched": [
+        "седмиця",
+        "сирна",
+        "масляна",
+        "загальниця"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-02-20",
+      "pages": [
+        22,
+        23
+      ],
+      "sourceTokens": 20,
+      "unmatched": [
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-02-21",
+      "pages": [
+        23,
+        23
+      ],
+      "sourceTokens": 11,
+      "unmatched": [
+        "антіохійського"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-02-22",
+      "pages": [
+        23,
+        23
+      ],
+      "sourceTokens": 25,
+      "unmatched": [
+        "мгвимського",
+        "груз",
+        "перехідне",
+        "святкування",
+        "четвер",
+        "сиропусної",
+        "седмиці"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-02-23",
+      "pages": [
+        23,
+        23
+      ],
+      "sourceTokens": 20,
+      "unmatched": [
+        "антіоха"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-02-24",
+      "pages": [
+        23,
+        23
+      ],
+      "sourceTokens": 21,
+      "unmatched": [
+        "києво",
+        "всіх",
+        "преподобних",
+        "отців",
+        "подвигу",
+        "просяяли",
+        "перехідне",
+        "святкування",
+        "суботу",
+        "сиропусної",
+        "седмиці"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-02-25",
+      "pages": [
+        23,
+        24
+      ],
+      "sourceTokens": 9,
+      "unmatched": [
+        "неділя",
+        "сиропусна",
+        "прощена",
+        "спомин",
+        "адамового",
+        "вигнання",
+        "глас"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-02-26",
+      "pages": [
+        24,
+        24
+      ],
+      "sourceTokens": 8,
+      "unmatched": [
+        "седмиця",
+        "великого",
+        "посту"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-02-27",
+      "pages": [
+        24,
+        24
+      ],
+      "sourceTokens": 14,
+      "unmatched": [
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-02-28",
+      "pages": [
+        24,
+        25
+      ],
+      "sourceTokens": 34,
+      "unmatched": [
+        "переноситься",
+        "лютого",
+        "іоана"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-03-01",
+      "pages": [
+        25,
+        25
+      ],
+      "sourceTokens": 11,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-03-02",
+      "pages": [
+        25,
+        25
+      ],
+      "sourceTokens": 21,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-03-03",
+      "pages": [
+        25,
+        25
+      ],
+      "sourceTokens": 19,
+      "unmatched": [
+        "феодора",
+        "тирона",
+        "перехідне",
+        "святкування",
+        "суботу",
+        "седмиці",
+        "великого",
+        "посту"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-03-04",
+      "pages": [
+        25,
+        26
+      ],
+      "sourceTokens": 40,
+      "unmatched": [
+        "неділя",
+        "великого",
+        "посту",
+        "торжество",
+        "православ",
+        "глас",
+        "даниїла",
+        "ікони",
+        "божої",
+        "матері",
+        "званої",
+        "державна",
+        "стромини",
+        "московської",
+        "області",
+        "перехідне",
+        "святкування",
+        "неділю"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-03-05",
+      "pages": [
+        26,
+        26
+      ],
+      "sourceTokens": 28,
+      "unmatched": [
+        "седмиця",
+        "великого",
+        "посту",
+        "дітей"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-03-06",
+      "pages": [
+        26,
+        26
+      ],
+      "sourceTokens": 30,
+      "unmatched": [
+        "аетія",
+        "благодатне",
+        "небо"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-03-07",
+      "pages": [
+        26,
+        26
+      ],
+      "sourceTokens": 21,
+      "unmatched": [
+        "капітона",
+        "елпідія",
+        "ікони",
+        "божої",
+        "матері",
+        "споручниця",
+        "грішних"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-03-08",
+      "pages": [
+        26,
+        27
+      ],
+      "sourceTokens": 19,
+      "unmatched": [
+        "феофілакта",
+        "антіохійського"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-03-09",
+      "pages": [
+        27,
+        27
+      ],
+      "sourceTokens": 60,
+      "unmatched": [
+        "кіріона",
+        "пріска",
+        "аетія",
+        "лісимаха",
+        "худіона",
+        "мелітона"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-03-10",
+      "pages": [
+        27,
+        27
+      ],
+      "sourceTokens": 30,
+      "unmatched": [
+        "субота",
+        "поминальна",
+        "діонісія",
+        "діодора"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-03-11",
+      "pages": [
+        27,
+        28
+      ],
+      "sourceTokens": 38,
+      "unmatched": [
+        "неділя",
+        "великого",
+        "посту",
+        "глас",
+        "григорія",
+        "палами",
+        "архієп",
+        "фесалонікійського",
+        "перехідне",
+        "святкування",
+        "неділю",
+        "києво",
+        "собор",
+        "усіх",
+        "преподобних",
+        "отців",
+        "печерських"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-03-12",
+      "pages": [
+        28,
+        28
+      ],
+      "sourceTokens": 22,
+      "unmatched": [
+        "седмиця",
+        "великого",
+        "посту",
+        "фінеєса"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-03-13",
+      "pages": [
+        28,
+        28
+      ],
+      "sourceTokens": 14,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-03-14",
+      "pages": [
+        28,
+        29
+      ],
+      "sourceTokens": 16,
+      "unmatched": [
+        "михаїла"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-03-15",
+      "pages": [
+        29,
+        29
+      ],
+      "sourceTokens": 13,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-03-16",
+      "pages": [
+        29,
+        29
+      ],
+      "sourceTokens": 18,
+      "unmatched": [
+        "архієп"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-03-17",
+      "pages": [
+        29,
+        29
+      ],
+      "sourceTokens": 8,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-03-18",
+      "pages": [
+        29,
+        30
+      ],
+      "sourceTokens": 12,
+      "unmatched": [
+        "неділя",
+        "великого",
+        "посту",
+        "хрестопоклонна",
+        "глас",
+        "архієп"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-03-19",
+      "pages": [
+        30,
+        30
+      ],
+      "sourceTokens": 34,
+      "unmatched": [
+        "седмиця",
+        "великого",
+        "посту"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-03-20",
+      "pages": [
+        30,
+        30
+      ],
+      "sourceTokens": 38,
+      "unmatched": [
+        "були",
+        "вбиті",
+        "архієп"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-03-21",
+      "pages": [
+        30,
+        30
+      ],
+      "sourceTokens": 7,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-03-22",
+      "pages": [
+        30,
+        31
+      ],
+      "sourceTokens": 10,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-03-23",
+      "pages": [
+        31,
+        31
+      ],
+      "sourceTokens": 17,
+      "unmatched": [
+        "амфілохія"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-03-24",
+      "pages": [
+        31,
+        31
+      ],
+      "sourceTokens": 16,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-03-25",
+      "pages": [
+        31,
+        31
+      ],
+      "sourceTokens": 19,
+      "unmatched": [
+        "неділя",
+        "великого",
+        "посту",
+        "глас",
+        "іоана",
+        "ліствичника",
+        "перехідне",
+        "святкування",
+        "неділю"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-03-26",
+      "pages": [
+        31,
+        32
+      ],
+      "sourceTokens": 41,
+      "unmatched": [
+        "седмиця",
+        "великого",
+        "посту",
+        "авіва"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-03-27",
+      "pages": [
+        32,
+        32
+      ],
+      "sourceTokens": 7,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-03-28",
+      "pages": [
+        32,
+        32
+      ],
+      "sourceTokens": 20,
+      "unmatched": [
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-03-29",
+      "pages": [
+        32,
+        32
+      ],
+      "sourceTokens": 18,
+      "unmatched": [
+        "четвер",
+        "великого",
+        "канону"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-03-30",
+      "pages": [
+        32,
+        33
+      ],
+      "sourceTokens": 17,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-03-31",
+      "pages": [
+        33,
+        33
+      ],
+      "sourceTokens": 30,
+      "unmatched": [
+        "похвала",
+        "пресвятої",
+        "богородиці",
+        "субота",
+        "акафістна",
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-04-01",
+      "pages": [
+        33,
+        33
+      ],
+      "sourceTokens": 29,
+      "unmatched": [
+        "неділя",
+        "великого",
+        "посту",
+        "глас",
+        "перехідне",
+        "святкування",
+        "неділю",
+        "архім",
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-04-02",
+      "pages": [
+        33,
+        34
+      ],
+      "sourceTokens": 9,
+      "unmatched": [
+        "седмиця",
+        "великого",
+        "посту",
+        "вербна",
+        "амфіана",
+        "едесія"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-04-03",
+      "pages": [
+        34,
+        34
+      ],
+      "sourceTokens": 16,
+      "unmatched": [
+        "елпідіфора",
+        "віфонія",
+        "ікони",
+        "божої",
+        "матері",
+        "янучий",
+        "цвіт"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-04-04",
+      "pages": [
+        34,
+        34
+      ],
+      "sourceTokens": 15,
+      "unmatched": [
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-04-05",
+      "pages": [
+        34,
+        34
+      ],
+      "sourceTokens": 26,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-04-06",
+      "pages": [
+        34,
+        34
+      ],
+      "sourceTokens": 11,
+      "unmatched": [
+        "архієп",
+        "єремія"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-04-07",
+      "pages": [
+        34,
+        35
+      ],
+      "sourceTokens": 20,
+      "unmatched": [
+        "лазарева",
+        "субота",
+        "воскрешення",
+        "прав",
+        "лазаря"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-04-08",
+      "pages": [
+        35,
+        35
+      ],
+      "sourceTokens": 28,
+      "unmatched": [
+        "неділя",
+        "великого",
+        "посту",
+        "ваїй",
+        "цвітоносна",
+        "вербна",
+        "вхід",
+        "господній",
+        "єрусалим",
+        "іродіона",
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-04-09",
+      "pages": [
+        35,
+        35
+      ],
+      "sourceTokens": 16,
+      "unmatched": [
+        "страсний",
+        "тиждень",
+        "великий",
+        "понеділок",
+        "дісана",
+        "архім"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-04-10",
+      "pages": [
+        35,
+        35
+      ],
+      "sourceTokens": 16,
+      "unmatched": [
+        "великий",
+        "вівторок"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-04-11",
+      "pages": [
+        35,
+        36
+      ],
+      "sourceTokens": 20,
+      "unmatched": [
+        "велика",
+        "середа",
+        "тверського"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-04-12",
+      "pages": [
+        36,
+        36
+      ],
+      "sourceTokens": 30,
+      "unmatched": [
+        "великий",
+        "четвер",
+        "спомин",
+        "таємної",
+        "вечері",
+        "веронійського"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-04-13",
+      "pages": [
+        36,
+        37
+      ],
+      "sourceTokens": 18,
+      "unmatched": [
+        "велика",
+        "ятниця",
+        "спомин",
+        "святих",
+        "спасительних",
+        "страстей",
+        "господа",
+        "нашого",
+        "ісуса",
+        "христа"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-04-14",
+      "pages": [
+        37,
+        37
+      ],
+      "sourceTokens": 18,
+      "unmatched": [
+        "велика",
+        "субота"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-04-15",
+      "pages": [
+        37,
+        37
+      ],
+      "sourceTokens": 33,
+      "unmatched": [
+        "світле",
+        "христове",
+        "воскресіння",
+        "пасха",
+        "великдень"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-04-16",
+      "pages": [
+        37,
+        38
+      ],
+      "sourceTokens": 23,
+      "unmatched": [
+        "світлий",
+        "понеділок",
+        "пасхальний",
+        "тиждень",
+        "загальниця",
+        "хіонії"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-04-17",
+      "pages": [
+        38,
+        38
+      ],
+      "sourceTokens": 43,
+      "unmatched": [
+        "світлий",
+        "вівторок",
+        "іверської",
+        "ікони",
+        "божої",
+        "матері",
+        "перехідне",
+        "святкування",
+        "світлої",
+        "седмиці",
+        "багатьох",
+        "агапіта",
+        "прмчч",
+        "отців",
+        "давидо",
+        "гареджийських",
+        "груз",
+        "шуйської"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-04-18",
+      "pages": [
+        38,
+        38
+      ],
+      "sourceTokens": 33,
+      "unmatched": [
+        "світла",
+        "середа",
+        "собор",
+        "преподобних",
+        "отців",
+        "горі",
+        "синай",
+        "подвизалися",
+        "перехідне",
+        "святкування",
+        "середу",
+        "світлої",
+        "седмиці",
+        "касперівської"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-04-19",
+      "pages": [
+        38,
+        39
+      ],
+      "sourceTokens": 19,
+      "unmatched": [
+        "світлий",
+        "четвер",
+        "антіохії",
+        "пісідійської"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-04-20",
+      "pages": [
+        39,
+        39
+      ],
+      "sourceTokens": 28,
+      "unmatched": [
+        "світла",
+        "ятниця",
+        "ікони",
+        "божої",
+        "матері",
+        "живоносне",
+        "джерело",
+        "перехідне",
+        "святкування",
+        "ятницю",
+        "світлої",
+        "седмиці",
+        "антіохійських"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-04-21",
+      "pages": [
+        39,
+        39
+      ],
+      "sourceTokens": 26,
+      "unmatched": [
+        "світла",
+        "субота",
+        "діоскора",
+        "діонісія"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-04-22",
+      "pages": [
+        39,
+        39
+      ],
+      "sourceTokens": 21,
+      "unmatched": [
+        "антипасха",
+        "неділя",
+        "після",
+        "пасхи",
+        "фоми",
+        "глас"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-04-23",
+      "pages": [
+        39,
+        40
+      ],
+      "sourceTokens": 11,
+      "unmatched": [
+        "седмиця",
+        "після",
+        "пасхи"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-04-24",
+      "pages": [
+        40,
+        40
+      ],
+      "sourceTokens": 27,
+      "unmatched": [
+        "радониця",
+        "проводи",
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-04-25",
+      "pages": [
+        40,
+        40
+      ],
+      "sourceTokens": 9,
+      "unmatched": [
+        "євангелиста"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-04-26",
+      "pages": [
+        40,
+        40
+      ],
+      "sourceTokens": 15,
+      "unmatched": [
+        "поминання",
+        "спочилих",
+        "воїнів"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-04-27",
+      "pages": [
+        40,
+        40
+      ],
+      "sourceTokens": 13,
+      "unmatched": [
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-04-28",
+      "pages": [
+        40,
+        41
+      ],
+      "sourceTokens": 24,
+      "unmatched": [
+        "фавстіана"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-04-29",
+      "pages": [
+        41,
+        41
+      ],
+      "sourceTokens": 53,
+      "unmatched": [
+        "неділя",
+        "після",
+        "пасхи",
+        "мироносиць",
+        "глас",
+        "марії",
+        "магдалини",
+        "клеопової",
+        "соломії",
+        "іоанни",
+        "марфи",
+        "сусанни",
+        "інших",
+        "праведних",
+        "йосифа",
+        "аримафейського",
+        "никодима",
+        "перехідне",
+        "святкування",
+        "неділю",
+        "ятьох",
+        "діодора",
+        "блгв",
+        "тамари",
+        "цариці",
+        "грузинської",
+        "львівської",
+        "ікони",
+        "божої",
+        "матері",
+        "квітня"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-04-30",
+      "pages": [
+        41,
+        41
+      ],
+      "sourceTokens": 18,
+      "unmatched": [
+        "седмиця",
+        "після",
+        "пасхи"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-05-01",
+      "pages": [
+        41,
+        42
+      ],
+      "sourceTokens": 29,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-05-02",
+      "pages": [
+        42,
+        42
+      ],
+      "sourceTokens": 36,
+      "unmatched": [
+        "архієп",
+        "дітей",
+        "киріака"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-05-03",
+      "pages": [
+        42,
+        42
+      ],
+      "sourceTokens": 20,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-05-04",
+      "pages": [
+        42,
+        43
+      ],
+      "sourceTokens": 27,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-05-05",
+      "pages": [
+        43,
+        43
+      ],
+      "sourceTokens": 10,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-05-06",
+      "pages": [
+        43,
+        43
+      ],
+      "sourceTokens": 27,
+      "unmatched": [
+        "неділя",
+        "після",
+        "пасхи",
+        "розслабленого",
+        "глас",
+        "діонісія",
+        "перенесення",
+        "мощей",
+        "авраамія",
+        "болгарського",
+        "перехідне",
+        "святкування",
+        "неділю",
+        "тавифи"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-05-07",
+      "pages": [
+        43,
+        43
+      ],
+      "sourceTokens": 47,
+      "unmatched": [
+        "седмиця",
+        "після",
+        "пасхи",
+        "ніла",
+        "авіва",
+        "пірра",
+        "мгвімського"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-05-08",
+      "pages": [
+        43,
+        44
+      ],
+      "sourceTokens": 14,
+      "unmatched": [
+        "євангелиста",
+        "пімена",
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-05-09",
+      "pages": [
+        44,
+        44
+      ],
+      "sourceTokens": 21,
+      "unmatched": [
+        "переполовення",
+        "ятидесятниці",
+        "ісаї",
+        "моздокської",
+        "дубенсько",
+        "красногорської",
+        "ікон",
+        "божої",
+        "матері",
+        "перехідне",
+        "святкування"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-05-10",
+      "pages": [
+        44,
+        44
+      ],
+      "sourceTokens": 25,
+      "unmatched": [
+        "філадельфа",
+        "антіохійського"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-05-11",
+      "pages": [
+        44,
+        44
+      ],
+      "sourceTokens": 21,
+      "unmatched": [
+        "києво",
+        "архієп"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-05-12",
+      "pages": [
+        44,
+        45
+      ],
+      "sourceTokens": 19,
+      "unmatched": [
+        "діонісія",
+        "архієп"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-05-13",
+      "pages": [
+        45,
+        45
+      ],
+      "sourceTokens": 44,
+      "unmatched": [
+        "неділя",
+        "після",
+        "пасхи",
+        "самарянку",
+        "глас",
+        "архім",
+        "дітьми",
+        "відновлення",
+        "михайлівського",
+        "золотоверхого",
+        "собору",
+        "києві",
+        "перехідне",
+        "святкування",
+        "останню",
+        "неділю",
+        "травня"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-05-14",
+      "pages": [
+        45,
+        45
+      ],
+      "sourceTokens": 25,
+      "unmatched": [
+        "седмиця",
+        "після",
+        "пасхи",
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-05-15",
+      "pages": [
+        45,
+        45
+      ],
+      "sourceTokens": 21,
+      "unmatched": [
+        "києво",
+        "серапіона"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-05-16",
+      "pages": [
+        45,
+        46
+      ],
+      "sourceTokens": 29,
+      "unmatched": [
+        "віддання",
+        "свята",
+        "переполовення",
+        "були",
+        "побиті"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-05-17",
+      "pages": [
+        46,
+        46
+      ],
+      "sourceTokens": 13,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-05-18",
+      "pages": [
+        46,
+        46
+      ],
+      "sourceTokens": 27,
+      "unmatched": [
+        "сімох",
+        "діонісія"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-05-19",
+      "pages": [
+        46,
+        46
+      ],
+      "sourceTokens": 27,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-05-20",
+      "pages": [
+        46,
+        47
+      ],
+      "sourceTokens": 23,
+      "unmatched": [
+        "неділя",
+        "після",
+        "пасхи",
+        "сліпого",
+        "глас"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-05-21",
+      "pages": [
+        47,
+        47
+      ],
+      "sourceTokens": 33,
+      "unmatched": [
+        "седмиця",
+        "після",
+        "пасхи",
+        "дітей"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-05-22",
+      "pages": [
+        47,
+        47
+      ],
+      "sourceTokens": 6,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-05-23",
+      "pages": [
+        47,
+        47
+      ],
+      "sourceTokens": 18,
+      "unmatched": [
+        "віддання",
+        "свята",
+        "пасхи"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-05-24",
+      "pages": [
+        47,
+        48
+      ],
+      "sourceTokens": 22,
+      "unmatched": [
+        "вознесіння",
+        "господнє",
+        "переяславського"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-05-25",
+      "pages": [
+        48,
+        48
+      ],
+      "sourceTokens": 10,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-05-26",
+      "pages": [
+        48,
+        48
+      ],
+      "sourceTokens": 13,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-05-27",
+      "pages": [
+        48,
+        48
+      ],
+      "sourceTokens": 38,
+      "unmatched": [
+        "неділя",
+        "після",
+        "пасхи",
+        "отців",
+        "вселенського",
+        "собору",
+        "глас",
+        "ніла",
+        "челнської",
+        "ікони",
+        "божої",
+        "матері",
+        "перехідне",
+        "святкування",
+        "неділю"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-05-28",
+      "pages": [
+        48,
+        48
+      ],
+      "sourceTokens": 20,
+      "unmatched": [
+        "седмиця",
+        "після",
+        "пасхи"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-05-29",
+      "pages": [
+        48,
+        49
+      ],
+      "sourceTokens": 15,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-05-30",
+      "pages": [
+        49,
+        49
+      ],
+      "sourceTokens": 14,
+      "unmatched": [
+        "додо",
+        "давидо",
+        "гареджийського",
+        "груз",
+        "перехідне",
+        "святкування",
+        "середу",
+        "після",
+        "вознесіння"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-05-31",
+      "pages": [
+        49,
+        49
+      ],
+      "sourceTokens": 11,
+      "unmatched": [
+        "філософа",
+        "давида",
+        "гареджийського",
+        "груз",
+        "перехідне",
+        "святкування",
+        "четвер",
+        "після",
+        "вознесіння"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-06-01",
+      "pages": [
+        49,
+        49
+      ],
+      "sourceTokens": 27,
+      "unmatched": [
+        "віддання",
+        "свята",
+        "вознесіння",
+        "господнього",
+        "філософа",
+        "євелпіста",
+        "діонісія",
+        "агапіта",
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-06-02",
+      "pages": [
+        49,
+        50
+      ],
+      "sourceTokens": 21,
+      "unmatched": [
+        "троїцька",
+        "поминальна",
+        "субота",
+        "сучавського"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-06-03",
+      "pages": [
+        50,
+        50
+      ],
+      "sourceTokens": 31,
+      "unmatched": [
+        "неділя",
+        "після",
+        "пасхи",
+        "день",
+        "святої",
+        "тройці",
+        "ятидесятниця",
+        "глас",
+        "діонісія"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-06-04",
+      "pages": [
+        50,
+        50
+      ],
+      "sourceTokens": 31,
+      "unmatched": [
+        "седмиця",
+        "після",
+        "ятидесятниці",
+        "загальниця",
+        "день",
+        "святого",
+        "духа",
+        "северіана",
+        "ікон",
+        "божої",
+        "матері",
+        "тупічевської",
+        "кіпрської",
+        "перехідне",
+        "святкування"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-06-05",
+      "pages": [
+        50,
+        50
+      ],
+      "sourceTokens": 46,
+      "unmatched": [
+        "вассіана"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-06-06",
+      "pages": [
+        50,
+        51
+      ],
+      "sourceTokens": 20,
+      "unmatched": [
+        "піменовської"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-06-07",
+      "pages": [
+        51,
+        51
+      ],
+      "sourceTokens": 31,
+      "unmatched": [
+        "киріака",
+        "киріакії"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-06-08",
+      "pages": [
+        51,
+        51
+      ],
+      "sourceTokens": 20,
+      "unmatched": [
+        "антіохійського"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-06-09",
+      "pages": [
+        51,
+        51
+      ],
+      "sourceTokens": 15,
+      "unmatched": [
+        "віддання",
+        "свята",
+        "ятидесятниці",
+        "архієп",
+        "білоозерського"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-06-10",
+      "pages": [
+        51,
+        52
+      ],
+      "sourceTokens": 42,
+      "unmatched": [
+        "неділя",
+        "після",
+        "ятидесятниці",
+        "всіх",
+        "святих",
+        "глас",
+        "києво",
+        "антіохійського",
+        "вассіана",
+        "ікон",
+        "божої",
+        "матері",
+        "якшення",
+        "злих",
+        "сердець",
+        "семистрільна",
+        "нерушима",
+        "стіна",
+        "перехідні",
+        "святкування",
+        "неділю"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-06-11",
+      "pages": [
+        52,
+        52
+      ],
+      "sourceTokens": 15,
+      "unmatched": [
+        "седмиця",
+        "після",
+        "ятидесятниці"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-06-12",
+      "pages": [
+        52,
+        52
+      ],
+      "sourceTokens": 29,
+      "unmatched": [
+        "вассіана",
+        "вологодських",
+        "феофіла"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-06-13",
+      "pages": [
+        52,
+        52
+      ],
+      "sourceTokens": 11,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-06-14",
+      "pages": [
+        52,
+        53
+      ],
+      "sourceTokens": 14,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-06-15",
+      "pages": [
+        53,
+        53
+      ],
+      "sourceTokens": 46,
+      "unmatched": [
+        "килікійського",
+        "табинської",
+        "курсько",
+        "корінної",
+        "ікон",
+        "божої",
+        "матері",
+        "перехідне",
+        "святкування",
+        "ятницю",
+        "після",
+        "пасхи"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-06-16",
+      "pages": [
+        53,
+        53
+      ],
+      "sourceTokens": 12,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-06-17",
+      "pages": [
+        53,
+        54
+      ],
+      "sourceTokens": 36,
+      "unmatched": [
+        "неділя",
+        "після",
+        "ятидесятниці",
+        "всіх",
+        "святих",
+        "землі",
+        "української",
+        "глас",
+        "новомучеників",
+        "сповідників",
+        "україні",
+        "інших",
+        "землях",
+        "христа",
+        "православну",
+        "віру",
+        "постраждали",
+        "перехідне",
+        "святкування",
+        "неділю",
+        "блгв",
+        "оскольда",
+        "першомч",
+        "київського",
+        "хрещенні",
+        "миколая",
+        "преподобних",
+        "богоносних",
+        "отців",
+        "святій",
+        "горі",
+        "афонській",
+        "просяяли"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-06-18",
+      "pages": [
+        54,
+        54
+      ],
+      "sourceTokens": 22,
+      "unmatched": [
+        "седмиця",
+        "після",
+        "ятидесятниці",
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-06-19",
+      "pages": [
+        54,
+        54
+      ],
+      "sourceTokens": 19,
+      "unmatched": [
+        "хіландарського"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-06-20",
+      "pages": [
+        54,
+        54
+      ],
+      "sourceTokens": 33,
+      "unmatched": [
+        "архієп",
+        "врунтисіопольського"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-06-21",
+      "pages": [
+        54,
+        55
+      ],
+      "sourceTokens": 14,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-06-22",
+      "pages": [
+        55,
+        55
+      ],
+      "sourceTokens": 7,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-06-23",
+      "pages": [
+        55,
+        55
+      ],
+      "sourceTokens": 26,
+      "unmatched": [
+        "архієп",
+        "вратарниця",
+        "невгасима",
+        "свіча"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-06-24",
+      "pages": [
+        55,
+        55
+      ],
+      "sourceTokens": 31,
+      "unmatched": [
+        "неділя",
+        "після",
+        "ятидесятниці",
+        "глас",
+        "сімох",
+        "фірмоса",
+        "фірмина"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-06-25",
+      "pages": [
+        55,
+        55
+      ],
+      "sourceTokens": 13,
+      "unmatched": [
+        "седмиця",
+        "після",
+        "ятидесятниці"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-06-26",
+      "pages": [
+        55,
+        56
+      ],
+      "sourceTokens": 21,
+      "unmatched": [
+        "діонісія",
+        "архієп"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-06-27",
+      "pages": [
+        56,
+        56
+      ],
+      "sourceTokens": 15,
+      "unmatched": [
+        "іоани",
+        "севіра"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-06-28",
+      "pages": [
+        56,
+        56
+      ],
+      "sourceTokens": 17,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-06-29",
+      "pages": [
+        56,
+        56
+      ],
+      "sourceTokens": 10,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-06-30",
+      "pages": [
+        56,
+        57
+      ],
+      "sourceTokens": 33,
+      "unmatched": [
+        "волинської"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-07-01",
+      "pages": [
+        57,
+        57
+      ],
+      "sourceTokens": 20,
+      "unmatched": [
+        "неділя",
+        "після",
+        "ятидесятниці",
+        "глас"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-07-02",
+      "pages": [
+        57,
+        57
+      ],
+      "sourceTokens": 23,
+      "unmatched": [
+        "седмиця",
+        "після",
+        "ятидесятниці"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-07-03",
+      "pages": [
+        57,
+        57
+      ],
+      "sourceTokens": 43,
+      "unmatched": [
+        "діомида"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-07-04",
+      "pages": [
+        57,
+        58
+      ],
+      "sourceTokens": 24,
+      "unmatched": [
+        "архієп"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-07-05",
+      "pages": [
+        58,
+        58
+      ],
+      "sourceTokens": 12,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-07-06",
+      "pages": [
+        58,
+        58
+      ],
+      "sourceTokens": 52,
+      "unmatched": [
+        "києво",
+        "фелікса",
+        "діона",
+        "діодора"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-07-07",
+      "pages": [
+        58,
+        58
+      ],
+      "sourceTokens": 28,
+      "unmatched": [
+        "астіона",
+        "киріакії"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-07-08",
+      "pages": [
+        58,
+        59
+      ],
+      "sourceTokens": 33,
+      "unmatched": [
+        "неділя",
+        "після",
+        "ятидесятниці",
+        "глас",
+        "місті"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-07-09",
+      "pages": [
+        59,
+        59
+      ],
+      "sourceTokens": 21,
+      "unmatched": [
+        "седмиця",
+        "після",
+        "ятидесятниці",
+        "едеського"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-07-10",
+      "pages": [
+        59,
+        59
+      ],
+      "sourceTokens": 44,
+      "unmatched": [
+        "іаникита",
+        "києво",
+        "віанора"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-07-11",
+      "pages": [
+        59,
+        60
+      ],
+      "sourceTokens": 22,
+      "unmatched": [
+        "кіндея"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-07-12",
+      "pages": [
+        60,
+        60
+      ],
+      "sourceTokens": 25,
+      "unmatched": [
+        "голіндухи"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-07-13",
+      "pages": [
+        60,
+        60
+      ],
+      "sourceTokens": 9,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-07-14",
+      "pages": [
+        60,
+        60
+      ],
+      "sourceTokens": 9,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-07-15",
+      "pages": [
+        60,
+        60
+      ],
+      "sourceTokens": 20,
+      "unmatched": [
+        "неділя",
+        "після",
+        "ятидесятниці",
+        "глас",
+        "отців",
+        "шістьох",
+        "вселенських",
+        "соборів",
+        "перехідне",
+        "святкування",
+        "неділю",
+        "найближчу",
+        "липня"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-07-16",
+      "pages": [
+        60,
+        61
+      ],
+      "sourceTokens": 21,
+      "unmatched": [
+        "седмиця",
+        "після",
+        "ятидесятниці",
+        "афіногена",
+        "десятьох",
+        "хіонії",
+        "антіоха"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-07-17",
+      "pages": [
+        61,
+        61
+      ],
+      "sourceTokens": 14,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-07-18",
+      "pages": [
+        61,
+        61
+      ],
+      "sourceTokens": 13,
+      "unmatched": [
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-07-19",
+      "pages": [
+        61,
+        61
+      ],
+      "sourceTokens": 23,
+      "unmatched": [
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-07-20",
+      "pages": [
+        61,
+        62
+      ],
+      "sourceTokens": 17,
+      "unmatched": [
+        "іллі"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-07-21",
+      "pages": [
+        62,
+        62
+      ],
+      "sourceTokens": 19,
+      "unmatched": [
+        "єзекиїля",
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-07-22",
+      "pages": [
+        62,
+        62
+      ],
+      "sourceTokens": 17,
+      "unmatched": [
+        "неділя",
+        "після",
+        "ятидесятниці",
+        "глас"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-07-23",
+      "pages": [
+        62,
+        62
+      ],
+      "sourceTokens": 16,
+      "unmatched": [
+        "седмиця",
+        "після",
+        "ятидесятниці",
+        "феофіла"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-07-24",
+      "pages": [
+        62,
+        62
+      ],
+      "sourceTokens": 11,
+      "unmatched": [
+        "архім",
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-07-25",
+      "pages": [
+        62,
+        63
+      ],
+      "sourceTokens": 16,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-07-26",
+      "pages": [
+        63,
+        63
+      ],
+      "sourceTokens": 14,
+      "unmatched": [
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-07-27",
+      "pages": [
+        63,
+        63
+      ],
+      "sourceTokens": 21,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-07-28",
+      "pages": [
+        63,
+        63
+      ],
+      "sourceTokens": 40,
+      "unmatched": [
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-07-29",
+      "pages": [
+        63,
+        64
+      ],
+      "sourceTokens": 21,
+      "unmatched": [
+        "неділя",
+        "після",
+        "ятидесятниці",
+        "глас",
+        "дітей"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-07-30",
+      "pages": [
+        64,
+        64
+      ],
+      "sourceTokens": 41,
+      "unmatched": [
+        "седмиця",
+        "після",
+        "ятидесятниці"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-07-31",
+      "pages": [
+        64,
+        64
+      ],
+      "sourceTokens": 11,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-08-01",
+      "pages": [
+        64,
+        65
+      ],
+      "sourceTokens": 36,
+      "unmatched": [
+        "сімох",
+        "киріака"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-08-02",
+      "pages": [
+        65,
+        65
+      ],
+      "sourceTokens": 26,
+      "unmatched": [
+        "архідияк",
+        "авіва"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-08-03",
+      "pages": [
+        65,
+        65
+      ],
+      "sourceTokens": 13,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-08-04",
+      "pages": [
+        65,
+        65
+      ],
+      "sourceTokens": 14,
+      "unmatched": [
+        "сімох",
+        "діонісія"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-08-05",
+      "pages": [
+        65,
+        65
+      ],
+      "sourceTokens": 25,
+      "unmatched": [
+        "неділя",
+        "після",
+        "ятидесятниці",
+        "глас"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-08-06",
+      "pages": [
+        65,
+        66
+      ],
+      "sourceTokens": 9,
+      "unmatched": [
+        "седмиця",
+        "після",
+        "ятидесятниці"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-08-07",
+      "pages": [
+        66,
+        66
+      ],
+      "sourceTokens": 29,
+      "unmatched": [
+        "післясвято",
+        "преображення",
+        "господнього",
+        "пімена",
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-08-08",
+      "pages": [
+        66,
+        66
+      ],
+      "sourceTokens": 21,
+      "unmatched": [
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-08-09",
+      "pages": [
+        66,
+        66
+      ],
+      "sourceTokens": 17,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-08-10",
+      "pages": [
+        66,
+        66
+      ],
+      "sourceTokens": 13,
+      "unmatched": [
+        "архідиякона",
+        "агапіта",
+        "романа"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-08-11",
+      "pages": [
+        66,
+        67
+      ],
+      "sourceTokens": 24,
+      "unmatched": [
+        "архідиякона",
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-08-12",
+      "pages": [
+        67,
+        67
+      ],
+      "sourceTokens": 13,
+      "unmatched": [
+        "неділя",
+        "після",
+        "ятидесятниці",
+        "глас",
+        "памфіла"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-08-13",
+      "pages": [
+        67,
+        67
+      ],
+      "sourceTokens": 35,
+      "unmatched": [
+        "седмиця",
+        "після",
+        "ятидесятниці",
+        "перенесення",
+        "іполита"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-08-14",
+      "pages": [
+        67,
+        67
+      ],
+      "sourceTokens": 23,
+      "unmatched": [
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-08-15",
+      "pages": [
+        67,
+        68
+      ],
+      "sourceTokens": 34,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-08-16",
+      "pages": [
+        68,
+        68
+      ],
+      "sourceTokens": 20,
+      "unmatched": [
+        "післясвято",
+        "успіння",
+        "едеси",
+        "діомида"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-08-17",
+      "pages": [
+        68,
+        68
+      ],
+      "sourceTokens": 24,
+      "unmatched": [
+        "києво",
+        "фірса"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-08-18",
+      "pages": [
+        68,
+        69
+      ],
+      "sourceTokens": 25,
+      "unmatched": [
+        "серапіона",
+        "діонісія",
+        "патріархів"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-08-19",
+      "pages": [
+        69,
+        69
+      ],
+      "sourceTokens": 16,
+      "unmatched": [
+        "неділя",
+        "після",
+        "ятидесятниці",
+        "глас"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-08-20",
+      "pages": [
+        69,
+        69
+      ],
+      "sourceTokens": 9,
+      "unmatched": [
+        "седмиця",
+        "після",
+        "ятидесятниці"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-08-21",
+      "pages": [
+        69,
+        69
+      ],
+      "sourceTokens": 13,
+      "unmatched": [
+        "дітей",
+        "піста"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-08-22",
+      "pages": [
+        69,
+        69
+      ],
+      "sourceTokens": 24,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-08-23",
+      "pages": [
+        69,
+        70
+      ],
+      "sourceTokens": 15,
+      "unmatched": [
+        "ліонського"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-08-24",
+      "pages": [
+        70,
+        70
+      ],
+      "sourceTokens": 25,
+      "unmatched": [
+        "татіона"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-08-25",
+      "pages": [
+        70,
+        70
+      ],
+      "sourceTokens": 16,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-08-26",
+      "pages": [
+        70,
+        70
+      ],
+      "sourceTokens": 18,
+      "unmatched": [
+        "неділя",
+        "після",
+        "ятидесятниці",
+        "глас"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-08-27",
+      "pages": [
+        70,
+        70
+      ],
+      "sourceTokens": 25,
+      "unmatched": [
+        "седмиця",
+        "ятидесятниці",
+        "пімена",
+        "учня",
+        "його",
+        "никона",
+        "києво",
+        "ліверія"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-08-28",
+      "pages": [
+        70,
+        71
+      ],
+      "sourceTokens": 107,
+      "unmatched": [
+        "діонісія",
+        "ієром",
+        "феофіла",
+        "піора",
+        "пімена",
+        "архім"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-08-29",
+      "pages": [
+        71,
+        71
+      ],
+      "sourceTokens": 9,
+      "unmatched": [
+        "день",
+        "пісний"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-08-30",
+      "pages": [
+        71,
+        72
+      ],
+      "sourceTokens": 34,
+      "unmatched": [
+        "новгородського",
+        "архієпископів"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-08-31",
+      "pages": [
+        72,
+        72
+      ],
+      "sourceTokens": 11,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-09-01",
+      "pages": [
+        72,
+        72
+      ],
+      "sourceTokens": 37,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-09-02",
+      "pages": [
+        72,
+        73
+      ],
+      "sourceTokens": 23,
+      "unmatched": [
+        "неділя",
+        "після",
+        "ятидесятниці",
+        "глас",
+        "батька",
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-09-03",
+      "pages": [
+        73,
+        73
+      ],
+      "sourceTokens": 40,
+      "unmatched": [
+        "седмиця",
+        "після",
+        "ятидесятниці",
+        "анфіма",
+        "феофіла",
+        "фіви",
+        "пісидійської"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-09-04",
+      "pages": [
+        73,
+        73
+      ],
+      "sourceTokens": 33,
+      "unmatched": [
+        "антіохії"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-09-05",
+      "pages": [
+        73,
+        73
+      ],
+      "sourceTokens": 38,
+      "unmatched": [
+        "фівеї",
+        "постраждали"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-09-06",
+      "pages": [
+        73,
+        74
+      ],
+      "sourceTokens": 30,
+      "unmatched": [
+        "архістратига",
+        "колосах"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-09-07",
+      "pages": [
+        74,
+        74
+      ],
+      "sourceTokens": 21,
+      "unmatched": [
+        "архієп",
+        "архім"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-09-08",
+      "pages": [
+        74,
+        74
+      ],
+      "sourceTokens": 28,
+      "unmatched": [
+        "премудрості",
+        "ліснинської",
+        "янка",
+        "струмилової"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-09-09",
+      "pages": [
+        74,
+        75
+      ],
+      "sourceTokens": 35,
+      "unmatched": [
+        "неділя",
+        "після",
+        "ятидесятниці",
+        "перед",
+        "воздвиженням",
+        "глас",
+        "післясвято",
+        "різдва",
+        "пресвятої",
+        "богородиці",
+        "архієп"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-09-10",
+      "pages": [
+        75,
+        75
+      ],
+      "sourceTokens": 28,
+      "unmatched": [
+        "седмиця",
+        "після",
+        "ятидесятниці",
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-09-11",
+      "pages": [
+        75,
+        75
+      ],
+      "sourceTokens": 26,
+      "unmatched": [
+        "діодора"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-09-12",
+      "pages": [
+        75,
+        75
+      ],
+      "sourceTokens": 21,
+      "unmatched": [
+        "вассіана"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-09-13",
+      "pages": [
+        75,
+        76
+      ],
+      "sourceTokens": 35,
+      "unmatched": [
+        "іллі"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-09-14",
+      "pages": [
+        76,
+        76
+      ],
+      "sourceTokens": 14,
+      "unmatched": [
+        "упокоєння",
+        "ліснинської",
+        "день",
+        "пісний"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-09-15",
+      "pages": [
+        76,
+        76
+      ],
+      "sourceTokens": 27,
+      "unmatched": [
+        "післясвято",
+        "воздвиження",
+        "архідияк",
+        "філофея"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-09-16",
+      "pages": [
+        76,
+        77
+      ],
+      "sourceTokens": 31,
+      "unmatched": [
+        "неділя",
+        "після",
+        "ятидесятниці",
+        "воздвиження",
+        "глас",
+        "зглянься"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-09-17",
+      "pages": [
+        77,
+        77
+      ],
+      "sourceTokens": 25,
+      "unmatched": [
+        "седмиця",
+        "після",
+        "ятидесятниці",
+        "рядове",
+        "читання",
+        "седмиці",
+        "любові",
+        "ніла",
+        "іллі"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-09-18",
+      "pages": [
+        77,
+        77
+      ],
+      "sourceTokens": 22,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-09-19",
+      "pages": [
+        77,
+        77
+      ],
+      "sourceTokens": 18,
+      "unmatched": [
+        "дітей"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-09-20",
+      "pages": [
+        77,
+        77
+      ],
+      "sourceTokens": 18,
+      "unmatched": [
+        "феопіста"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-09-21",
+      "pages": [
+        77,
+        78
+      ],
+      "sourceTokens": 27,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-09-22",
+      "pages": [
+        78,
+        78
+      ],
+      "sourceTokens": 22,
+      "unmatched": [
+        "батька",
+        "білівського"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-09-23",
+      "pages": [
+        78,
+        78
+      ],
+      "sourceTokens": 29,
+      "unmatched": [
+        "неділя",
+        "після",
+        "ятидесятниці",
+        "глас"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-09-24",
+      "pages": [
+        78,
+        79
+      ],
+      "sourceTokens": 29,
+      "unmatched": [
+        "седмиця",
+        "після",
+        "ятидесятниці",
+        "рядове",
+        "читання",
+        "седмиці"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-09-25",
+      "pages": [
+        79,
+        79
+      ],
+      "sourceTokens": 19,
+      "unmatched": [
+        "архієп"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-09-26",
+      "pages": [
+        79,
+        79
+      ],
+      "sourceTokens": 14,
+      "unmatched": [
+        "євангелиста"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-09-27",
+      "pages": [
+        79,
+        79
+      ],
+      "sourceTokens": 12,
+      "unmatched": [
+        "гімнасія"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-09-28",
+      "pages": [
+        79,
+        80
+      ],
+      "sourceTokens": 142,
+      "unmatched": [
+        "спочивають",
+        "архім",
+        "агапіта",
+        "феофіла",
+        "дванадцятьох"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-09-29",
+      "pages": [
+        80,
+        80
+      ],
+      "sourceTokens": 7,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-09-30",
+      "pages": [
+        80,
+        81
+      ],
+      "sourceTokens": 22,
+      "unmatched": [
+        "неділя",
+        "після",
+        "ятидесятниці",
+        "глас"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-10-01",
+      "pages": [
+        81,
+        81
+      ],
+      "sourceTokens": 47,
+      "unmatched": [
+        "седмиця",
+        "після",
+        "ятидесятниці",
+        "рядове",
+        "читання",
+        "седмиці"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-10-02",
+      "pages": [
+        81,
+        81
+      ],
+      "sourceTokens": 18,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-10-03",
+      "pages": [
+        81,
+        81
+      ],
+      "sourceTokens": 18,
+      "unmatched": [
+        "діонісія",
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-10-04",
+      "pages": [
+        81,
+        82
+      ],
+      "sourceTokens": 51,
+      "unmatched": [
+        "архієп",
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-10-05",
+      "pages": [
+        82,
+        82
+      ],
+      "sourceTokens": 35,
+      "unmatched": [
+        "києво",
+        "діонісія"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-10-06",
+      "pages": [
+        82,
+        82
+      ],
+      "sourceTokens": 2,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-10-07",
+      "pages": [
+        82,
+        83
+      ],
+      "sourceTokens": 32,
+      "unmatched": [
+        "неділя",
+        "після",
+        "ятидесятниці",
+        "глас",
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-10-08",
+      "pages": [
+        83,
+        83
+      ],
+      "sourceTokens": 16,
+      "unmatched": [
+        "седмиця",
+        "після",
+        "ятидесятниці",
+        "рядове",
+        "читання",
+        "седмиці",
+        "архім",
+        "пелагії"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-10-09",
+      "pages": [
+        83,
+        83
+      ],
+      "sourceTokens": 31,
+      "unmatched": [
+        "антіохійської",
+        "день",
+        "інтронізації",
+        "святійшого",
+        "патріарха",
+        "філарета"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-10-10",
+      "pages": [
+        83,
+        83
+      ],
+      "sourceTokens": 19,
+      "unmatched": [
+        "амфілохія",
+        "вассіана",
+        "феофіла"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-10-11",
+      "pages": [
+        83,
+        83
+      ],
+      "sourceTokens": 19,
+      "unmatched": [
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-10-12",
+      "pages": [
+        83,
+        84
+      ],
+      "sourceTokens": 34,
+      "unmatched": [
+        "амфілохія",
+        "правої"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-10-13",
+      "pages": [
+        84,
+        84
+      ],
+      "sourceTokens": 23,
+      "unmatched": [
+        "фіатирського",
+        "києво",
+        "семиозерної"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-10-14",
+      "pages": [
+        84,
+        84
+      ],
+      "sourceTokens": 34,
+      "unmatched": [
+        "неділя",
+        "після",
+        "ятидесятниці",
+        "глас",
+        "святих",
+        "отців",
+        "вселенського",
+        "собору",
+        "перехідне",
+        "святкування",
+        "неділю",
+        "найближчу",
+        "жовтня",
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-10-15",
+      "pages": [
+        84,
+        85
+      ],
+      "sourceTokens": 29,
+      "unmatched": [
+        "седмиця",
+        "після",
+        "ятдесятиці",
+        "рядове",
+        "читання",
+        "седмиці",
+        "антіохійського",
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-10-16",
+      "pages": [
+        85,
+        85
+      ],
+      "sourceTokens": 11,
+      "unmatched": [
+        "господньому",
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-10-17",
+      "pages": [
+        85,
+        85
+      ],
+      "sourceTokens": 31,
+      "unmatched": [
+        "анфіма"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-10-18",
+      "pages": [
+        85,
+        85
+      ],
+      "sourceTokens": 9,
+      "unmatched": [
+        "євангелиста"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-10-19",
+      "pages": [
+        85,
+        85
+      ],
+      "sourceTokens": 14,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-10-20",
+      "pages": [
+        85,
+        86
+      ],
+      "sourceTokens": 7,
+      "unmatched": [
+        "димитрівська",
+        "поминальна",
+        "субота"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-10-21",
+      "pages": [
+        86,
+        86
+      ],
+      "sourceTokens": 23,
+      "unmatched": [
+        "неділя",
+        "після",
+        "ятидесятниці",
+        "глас",
+        "києво",
+        "псковоозерського",
+        "феофіла"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-10-22",
+      "pages": [
+        86,
+        86
+      ],
+      "sourceTokens": 33,
+      "unmatched": [
+        "седмиця",
+        "після",
+        "ятидесятниці",
+        "рядове",
+        "читання",
+        "седмиці",
+        "сімох",
+        "діонісія"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-10-23",
+      "pages": [
+        86,
+        86
+      ],
+      "sourceTokens": 13,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-10-24",
+      "pages": [
+        86,
+        87
+      ],
+      "sourceTokens": 25,
+      "unmatched": [
+        "феофіла",
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-10-25",
+      "pages": [
+        87,
+        87
+      ],
+      "sourceTokens": 13,
+      "unmatched": [
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-10-26",
+      "pages": [
+        87,
+        87
+      ],
+      "sourceTokens": 13,
+      "unmatched": [
+        "феофіла",
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-10-27",
+      "pages": [
+        87,
+        87
+      ],
+      "sourceTokens": 18,
+      "unmatched": [
+        "києво",
+        "ближніх",
+        "переславі"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-10-28",
+      "pages": [
+        87,
+        88
+      ],
+      "sourceTokens": 50,
+      "unmatched": [
+        "неділя",
+        "після",
+        "ятидесятниці",
+        "глас",
+        "дітей",
+        "архієп",
+        "києво",
+        "киріака"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-10-29",
+      "pages": [
+        88,
+        88
+      ],
+      "sourceTokens": 21,
+      "unmatched": [
+        "седмиця",
+        "після",
+        "ятидесятниці",
+        "рядове",
+        "читання",
+        "седмиці",
+        "архім"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-10-30",
+      "pages": [
+        88,
+        88
+      ],
+      "sourceTokens": 28,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-10-31",
+      "pages": [
+        88,
+        88
+      ],
+      "sourceTokens": 16,
+      "unmatched": [
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-11-01",
+      "pages": [
+        88,
+        89
+      ],
+      "sourceTokens": 23,
+      "unmatched": [
+        "кирієни",
+        "ятьох"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-11-02",
+      "pages": [
+        89,
+        89
+      ],
+      "sourceTokens": 14,
+      "unmatched": [
+        "елпідіфора"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-11-03",
+      "pages": [
+        89,
+        89
+      ],
+      "sourceTokens": 18,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-11-04",
+      "pages": [
+        89,
+        89
+      ],
+      "sourceTokens": 22,
+      "unmatched": [
+        "неділя",
+        "після",
+        "ятидесятниці",
+        "глас",
+        "києво",
+        "городноозерського"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-11-05",
+      "pages": [
+        89,
+        89
+      ],
+      "sourceTokens": 18,
+      "unmatched": [
+        "седмиця",
+        "після",
+        "ятидесятниці",
+        "рядове",
+        "читання",
+        "седмиці",
+        "єпістимії",
+        "архієп",
+        "ліна"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-11-06",
+      "pages": [
+        89,
+        90
+      ],
+      "sourceTokens": 25,
+      "unmatched": [
+        "києво",
+        "архієп"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-11-07",
+      "pages": [
+        90,
+        90
+      ],
+      "sourceTokens": 56,
+      "unmatched": [
+        "феофіла",
+        "діодота",
+        "новоозерського",
+        "тавріона",
+        "ікони",
+        "божої",
+        "матері",
+        "взиграніє"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-11-08",
+      "pages": [
+        90,
+        90
+      ],
+      "sourceTokens": 14,
+      "unmatched": [
+        "архістратига"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-11-09",
+      "pages": [
+        90,
+        90
+      ],
+      "sourceTokens": 21,
+      "unmatched": [
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-11-10",
+      "pages": [
+        90,
+        91
+      ],
+      "sourceTokens": 27,
+      "unmatched": [
+        "поминання",
+        "всіх",
+        "україні",
+        "голодом",
+        "заморених"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-11-11",
+      "pages": [
+        91,
+        91
+      ],
+      "sourceTokens": 22,
+      "unmatched": [
+        "неділя",
+        "після",
+        "ятидесятниці",
+        "глас"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-11-12",
+      "pages": [
+        91,
+        91
+      ],
+      "sourceTokens": 20,
+      "unmatched": [
+        "седмиця",
+        "після",
+        "ятидесятниці",
+        "рядове",
+        "читання",
+        "седмиці",
+        "ніла"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-11-13",
+      "pages": [
+        91,
+        91
+      ],
+      "sourceTokens": 8,
+      "unmatched": [
+        "архієп"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-11-14",
+      "pages": [
+        91,
+        91
+      ],
+      "sourceTokens": 12,
+      "unmatched": [
+        "архієп"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-11-15",
+      "pages": [
+        91,
+        92
+      ],
+      "sourceTokens": 14,
+      "unmatched": [
+        "авіва",
+        "елпідія"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-11-16",
+      "pages": [
+        92,
+        92
+      ],
+      "sourceTokens": 7,
+      "unmatched": [
+        "євангелиста"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-11-17",
+      "pages": [
+        92,
+        92
+      ],
+      "sourceTokens": 15,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-11-18",
+      "pages": [
+        92,
+        92
+      ],
+      "sourceTokens": 14,
+      "unmatched": [
+        "неділя",
+        "після",
+        "ятидесятниці",
+        "глас"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-11-19",
+      "pages": [
+        92,
+        93
+      ],
+      "sourceTokens": 38,
+      "unmatched": [
+        "седмиця",
+        "після",
+        "ятидесятниці",
+        "рядове",
+        "читаня",
+        "седмиці",
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-11-20",
+      "pages": [
+        93,
+        93
+      ],
+      "sourceTokens": 37,
+      "unmatched": [
+        "архієп",
+        "діодора"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-11-21",
+      "pages": [
+        93,
+        93
+      ],
+      "sourceTokens": 8,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-11-22",
+      "pages": [
+        93,
+        93
+      ],
+      "sourceTokens": 28,
+      "unmatched": [
+        "післясвято",
+        "введення"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-11-23",
+      "pages": [
+        93,
+        94
+      ],
+      "sourceTokens": 18,
+      "unmatched": [
+        "амфілохія",
+        "новгородського",
+        "антіохійського"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-11-24",
+      "pages": [
+        94,
+        94
+      ],
+      "sourceTokens": 20,
+      "unmatched": [
+        "катерини",
+        "києво",
+        "філофеї",
+        "чернігівського"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-11-25",
+      "pages": [
+        94,
+        94
+      ],
+      "sourceTokens": 18,
+      "unmatched": [
+        "неділя",
+        "після",
+        "ятидесятниці",
+        "глас",
+        "архієп"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-11-26",
+      "pages": [
+        94,
+        94
+      ],
+      "sourceTokens": 16,
+      "unmatched": [
+        "седмиця",
+        "після",
+        "ятидесятниці",
+        "рядове",
+        "читання",
+        "седмиці"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-11-27",
+      "pages": [
+        94,
+        95
+      ],
+      "sourceTokens": 33,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-11-28",
+      "pages": [
+        95,
+        95
+      ],
+      "sourceTokens": 15,
+      "unmatched": [
+        "сімох",
+        "архієп"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-11-29",
+      "pages": [
+        95,
+        95
+      ],
+      "sourceTokens": 13,
+      "unmatched": [
+        "філумена",
+        "києво",
+        "авіва"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-11-30",
+      "pages": [
+        95,
+        95
+      ],
+      "sourceTokens": 7,
+      "unmatched": [
+        "архієп"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-12-01",
+      "pages": [
+        95,
+        95
+      ],
+      "sourceTokens": 11,
+      "unmatched": [
+        "день",
+        "тезоіменитства",
+        "святішого",
+        "патріарха"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-12-02",
+      "pages": [
+        95,
+        96
+      ],
+      "sourceTokens": 28,
+      "unmatched": [
+        "неділя",
+        "після",
+        "ятидесятниці",
+        "глас",
+        "києво",
+        "феофіла"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-12-03",
+      "pages": [
+        96,
+        96
+      ],
+      "sourceTokens": 21,
+      "unmatched": [
+        "седмиця",
+        "після",
+        "ятидесятниці",
+        "рядове",
+        "читання",
+        "седмиці",
+        "архієп"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-12-04",
+      "pages": [
+        96,
+        96
+      ],
+      "sourceTokens": 8,
+      "unmatched": [
+        "архієп"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-12-05",
+      "pages": [
+        96,
+        96
+      ],
+      "sourceTokens": 13,
+      "unmatched": [
+        "архієп"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-12-06",
+      "pages": [
+        96,
+        97
+      ],
+      "sourceTokens": 5,
+      "unmatched": [
+        "архієпископа"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-12-07",
+      "pages": [
+        97,
+        97
+      ],
+      "sourceTokens": 20,
+      "unmatched": [
+        "ніла",
+        "києво",
+        "афінодора"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-12-08",
+      "pages": [
+        97,
+        97
+      ],
+      "sourceTokens": 17,
+      "unmatched": [
+        "постраждали"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-12-09",
+      "pages": [
+        97,
+        97
+      ],
+      "sourceTokens": 23,
+      "unmatched": [
+        "неділя",
+        "після",
+        "ятидесятниці",
+        "глас",
+        "архієп"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-12-10",
+      "pages": [
+        97,
+        97
+      ],
+      "sourceTokens": 21,
+      "unmatched": [
+        "седмиця",
+        "після",
+        "ятидесятниці",
+        "рядове",
+        "читання",
+        "седмиці",
+        "пафлагонянина"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-12-11",
+      "pages": [
+        97,
+        98
+      ],
+      "sourceTokens": 12,
+      "unmatched": [
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-12-12",
+      "pages": [
+        98,
+        98
+      ],
+      "sourceTokens": 10,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-12-13",
+      "pages": [
+        98,
+        98
+      ],
+      "sourceTokens": 19,
+      "unmatched": [
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-12-14",
+      "pages": [
+        98,
+        98
+      ],
+      "sourceTokens": 7,
+      "unmatched": [
+        "фірса"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-12-15",
+      "pages": [
+        98,
+        98
+      ],
+      "sourceTokens": 21,
+      "unmatched": [
+        "архієп"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-12-16",
+      "pages": [
+        98,
+        99
+      ],
+      "sourceTokens": 11,
+      "unmatched": [
+        "неділя",
+        "після",
+        "ятидесятниці",
+        "святих",
+        "праотців",
+        "глас"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-12-17",
+      "pages": [
+        99,
+        99
+      ],
+      "sourceTokens": 16,
+      "unmatched": [
+        "седмиця",
+        "після",
+        "ятидесятниці",
+        "рядове",
+        "читання",
+        "седмиці"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-12-18",
+      "pages": [
+        99,
+        99
+      ],
+      "sourceTokens": 35,
+      "unmatched": [
+        "дружини",
+        "архієп"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-12-19",
+      "pages": [
+        99,
+        99
+      ],
+      "sourceTokens": 17,
+      "unmatched": [
+        "воніфатія",
+        "муромця",
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-12-20",
+      "pages": [
+        99,
+        100
+      ],
+      "sourceTokens": 29,
+      "unmatched": [
+        "архім",
+        "києво",
+        "філогонія",
+        "архієп",
+        "спасителька"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-12-21",
+      "pages": [
+        100,
+        100
+      ],
+      "sourceTokens": 21,
+      "unmatched": [
+        "постраждали",
+        "упокоєння",
+        "фемістоклея"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-12-22",
+      "pages": [
+        100,
+        100
+      ],
+      "sourceTokens": 7,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-12-23",
+      "pages": [
+        100,
+        100
+      ],
+      "sourceTokens": 27,
+      "unmatched": [
+        "неділя",
+        "після",
+        "ятидесятниці",
+        "перед",
+        "різдвом",
+        "христовим",
+        "святих",
+        "отців",
+        "глас",
+        "архієп",
+        "новгородського"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-12-24",
+      "pages": [
+        100,
+        101
+      ],
+      "sourceTokens": 18,
+      "unmatched": [
+        "седмиця",
+        "після",
+        "ятидесятниці",
+        "рядове",
+        "читання",
+        "седмиці",
+        "святвечір"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-12-25",
+      "pages": [
+        101,
+        101
+      ],
+      "sourceTokens": 7,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-12-26",
+      "pages": [
+        101,
+        101
+      ],
+      "sourceTokens": 21,
+      "unmatched": [],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-12-27",
+      "pages": [
+        101,
+        101
+      ],
+      "sourceTokens": 8,
+      "unmatched": [
+        "першомч",
+        "архідиякона"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-12-28",
+      "pages": [
+        101,
+        101
+      ],
+      "sourceTokens": 23,
+      "unmatched": [
+        "були",
+        "спалені",
+        "феофіла",
+        "феофіли"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-12-29",
+      "pages": [
+        101,
+        102
+      ],
+      "sourceTokens": 23,
+      "unmatched": [
+        "яких",
+        "ірод",
+        "убив",
+        "феофіла",
+        "києво"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-12-30",
+      "pages": [
+        102,
+        102
+      ],
+      "sourceTokens": 29,
+      "unmatched": [
+        "неділя",
+        "після",
+        "ятидесятниці",
+        "різдва",
+        "христового",
+        "глас",
+        "прав",
+        "йосифа",
+        "обручника",
+        "давида",
+        "царя",
+        "якова",
+        "брата",
+        "господнього",
+        "перехідне",
+        "святкування",
+        "неділю",
+        "анісії",
+        "філітера"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    },
+    {
+      "date": "2019-12-31",
+      "pages": [
+        102,
+        102
+      ],
+      "sourceTokens": 12,
+      "unmatched": [
+        "седмиця",
+        "після",
+        "ятидесятниці",
+        "рядове",
+        "читання",
+        "седмиці"
+      ],
+      "status": "automatic lexical comparison; movable entries and variants require individual review"
+    }
+  ],
+  "reading_corrections": [
+    [
+      "2019-02-01",
+      "Мк., 46 зач., 23 – 32",
+      "Мк., 46 зач., Х, 23 – 32",
+      "Пропущено номер глави; Мк. 10:23–32."
+    ],
+    [
+      "2019-03-01",
+      "1 Ін., 75 зач., І, 1 – 13",
+      "2 Ін., 75 зач., І, 1 – 13",
+      "75-те зачало — Друге послання Іоана."
+    ],
+    [
+      "2019-10-16",
+      "Діян., 40 зач., ХІІ, 16 – 34",
+      "Діян., 40 зач., ХVІІ, 16 – 34",
+      "Діян. 17:16–34, читання 40-го зачала."
+    ],
+    [
+      "2019-12-14",
+      "Кол., 258 зач., VI, 12 – 16",
+      "Кол., 258 зач., ІІІ, 12 – 16",
+      "У посланні лише чотири глави; звірено з іншими записами 258-го зачала."
+    ],
+    [
+      "2019-12-28",
+      "Еф., 228 зач., Х, 1 – 8",
+      "Еф., 228 зач., V, 1 – 8",
+      "У посланні шість глав; 228-ме зачало."
+    ],
+    [
+      "2019-09-28",
+      "Ін., 36 зач., VIII, 21 – 30",
+      "Ін., 30 зач., VIII, 21 – 30",
+      "Виправлено номер зачала, збережено читання."
+    ],
+    [
+      "2019-12-18",
+      "Мф., 43 зач., ХІ, 17 – 23",
+      "Мф., 43 зач., ХІ, 27 – 30",
+      "43-тє зачало: Мф. 11:27–30."
+    ],
+    [
+      "2019-11-29",
+      "Мф., 34 зач., ІХ, 1 – 8",
+      "Мф., 29 зач., ІХ, 1 – 8",
+      "Виправлено номер зачала, збережено читання."
+    ]
+  ],
+  "base_day_count": 166,
+  "limitations": [
+    "58 lection number variants from the source require individual review, including legitimate partial readings",
+    "Full Typikon, Mark chapters, parish/temple feasts, all lectionary collisions not yet encoded",
+    "2019 historical records restricted to Julian style"
+  ]
+}
