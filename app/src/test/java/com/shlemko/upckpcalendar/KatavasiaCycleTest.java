@@ -13,7 +13,9 @@ public class KatavasiaCycleTest {
             Set<String> seen=new HashSet<>();
             for(KatavasiaCycle.Cycle c:new KatavasiaCycle.Cycle[]{
                 KatavasiaCycle.Cycle.COMMON,KatavasiaCycle.Cycle.PASCHA,
-                KatavasiaCycle.Cycle.CROSS,KatavasiaCycle.Cycle.NATIVITY}){
+                KatavasiaCycle.Cycle.CROSS,KatavasiaCycle.Cycle.NATIVITY,
+                KatavasiaCycle.Cycle.THEOPHANY,KatavasiaCycle.Cycle.MEETING,
+                KatavasiaCycle.Cycle.TRANSFIGURATION,KatavasiaCycle.Cycle.DORMITION}){
                 for(int ode:odes){
                     String t=KatavasiaCycle.text(c,ode,en);
                     assertNotNull(t);assertFalse(t.trim().isEmpty());
@@ -21,7 +23,7 @@ public class KatavasiaCycleTest {
                 }
                 for(int ode:new int[]{0,2,10})assertNull(KatavasiaCycle.text(c,ode,en));
             }
-            assertEquals(32,seen.size());
+            assertEquals(64,seen.size());
             assertNull(KatavasiaCycle.text(KatavasiaCycle.Cycle.TRIODION,1,en));
         }
     }
@@ -80,5 +82,27 @@ public class KatavasiaCycleTest {
         }
         int p=CalendarStyle.JULIAN.pascha(2026);
         assertNull(KatavasiaCycle.cycle(p,CalendarStyle.GREGORIAN));
+    }
+
+    @Test public void summerFeastBoundaries(){
+        for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+            for(int y=1900;y<=2200;y++){
+                for(int day=1;day<=31;day++){
+                    int j=s.jdn(y,8,day);
+                    if(!KatavasiaCycle.fullFestalMatins(j,s)||LectionaryCycle.elapsed(j,s)<=55
+                       ||LectionaryCycle.deltaToUpcoming(j,s)>=-70)continue;
+                    KatavasiaCycle.Cycle expected=day<=6||day==13||day>=24?
+                        KatavasiaCycle.Cycle.CROSS:day<=12?
+                        KatavasiaCycle.Cycle.TRANSFIGURATION:KatavasiaCycle.Cycle.DORMITION;
+                    assertEquals("August "+day+" year "+y,expected,KatavasiaCycle.cycle(j,s));
+                    for(boolean en:new boolean[]{false,true}){
+                        java.util.List<String> notes=KatavasiaCycle.notes(j,s,en);
+                        assertEquals(2,notes.size());
+                        for(int ode:KatavasiaCycle.ODES)
+                            assertTrue(notes.get(1).contains(KatavasiaCycle.text(expected,ode,en)));
+                    }
+                }
+            }
+        }
     }
 }
