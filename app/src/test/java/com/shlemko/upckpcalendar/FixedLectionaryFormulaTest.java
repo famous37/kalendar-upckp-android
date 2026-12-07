@@ -128,8 +128,13 @@ public final class FixedLectionaryFormulaTest {
         for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
             for(int y=1;y<=9999;y++){
                 int p=s.pascha(y);
-                check(LectionaryCycle.seasonalLiturgy(p-53,s)==LectionaryCycle.SeasonalLiturgy.NO_LITURGY);
-                check(LectionaryCycle.seasonalLiturgy(p-51,s)==LectionaryCycle.SeasonalLiturgy.NO_LITURGY);
+                for(int d:new int[]{-53,-51}){
+                    int j=p+d;
+                    boolean meeting=j==s.jdn(y,2,2);
+                    check(LectionaryCycle.seasonalLiturgy(j,s)==(meeting
+                        ?LectionaryCycle.SeasonalLiturgy.CHRYSOSTOM:LectionaryCycle.SeasonalLiturgy.NO_LITURGY));
+                    if(meeting)check(FixedLectionary.readings(j,s).stream().anyMatch(e->e.key==202));
+                }
                 check(LectionaryCycle.seasonalLiturgy(p-42,s)==LectionaryCycle.SeasonalLiturgy.BASIL);
                 check(LectionaryCycle.seasonalLiturgy(p-43,s)==LectionaryCycle.SeasonalLiturgy.CHRYSOSTOM);
                 for(int d=-6;d<=-4;d++)check(LectionaryCycle.seasonalLiturgy(p+d,s)==LectionaryCycle.SeasonalLiturgy.PRESANCTIFIED);
