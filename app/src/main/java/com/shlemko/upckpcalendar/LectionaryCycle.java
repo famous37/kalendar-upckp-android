@@ -106,6 +106,12 @@ final class LectionaryCycle {
     static boolean replacesOrdinaryLiturgy(int j,CalendarStyle s){
         if(s==CalendarStyle.GREGORIAN)return false;
         if(fixedLordFeast(j,s)||noLiturgyRoyalHours(j,s))return true;
+        // The Sundays of the Forefathers and of the Fathers before Nativity
+        // always use their proper Apostle and Gospel instead of the ordinary pair.
+        if(Math.floorMod(j,7)==6){
+            int nat=s.jdn(s.date(j)[0],12,25),fathers=before(nat,6);
+            if(j==fathers||j==fathers-7)return true;
+        }
         int k=fixedKey(j,s),w=Math.floorMod(j,7);
         // Great feasts of the Theotokos and saints combine with Sunday,
         // but on weekdays their own readings replace the ordinary pair.
