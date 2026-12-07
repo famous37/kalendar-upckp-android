@@ -50,9 +50,10 @@ final class LiturgicalDetails {
             a.ui.heading(body,en?"Sunday cycle":"Недільний цикл");
             if(sunday>0)add(a,body,(en?"Sunday after Pentecost: ":"Неділя після П’ятидесятниці: ")+sunday);
             if(tone>0)add(a,body,(en?"Tone: ":"Глас: ")+tone);
-            // Annunciation on a Lenten Sunday uses the festal Matins Gospel (2019-04-07).
-            boolean annunciationMatins=fixedKey==325&&date.calendarStyle!=CalendarStyle.GREGORIAN;
-            if(matins>0&&!annunciationMatins)add(a,body,(en?"Resurrection Matins Gospel (ordinary cycle): ":"Воскресне Євангеліє утрені (рядовий цикл): ")+matins+" · "+SundayCycle.reference(matins,en));
+            // UOC-KP 2019: Annunciation and Prince Volodymyr use their proper
+            // Matins Gospel at the documented Sunday coincidences.
+            boolean festalMatins=date.calendarStyle!=CalendarStyle.GREGORIAN&&(fixedKey==325||fixedKey==715);
+            if(matins>0&&!festalMatins)add(a,body,(en?"Resurrection Matins Gospel (ordinary cycle): ":"Воскресне Євангеліє утрені (рядовий цикл): ")+matins+" · "+SundayCycle.reference(matins,en));
         }
         TypikonRules.MarkChapter mark=TypikonRules.markChapter(date.jdn,date.calendarStyle);
         TypikonRules.AnnunciationLiturgy ann=TypikonRules.annunciationLiturgy(date.jdn,date.calendarStyle);
