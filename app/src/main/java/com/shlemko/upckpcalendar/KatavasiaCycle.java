@@ -163,6 +163,17 @@ final class KatavasiaCycle {
         {"Розрішає пута й зрошує полум’я трисвітлий образ Божества; отроки співають, а все створене творіння благословляє єдиного Спаса й Вседержителя як Благодійника.","The threefold radiant image of the Godhead loosens bonds and refreshes the flame with dew; the youths sing, and all created things bless the one Savior and Maker of all as Benefactor."},
         {"Радій, Царице, славо Матері-Діви: жодні вправні красномовні уста не можуть промовляти так, щоб достойно оспівати Тебе, і кожен розум дивується, намагаючись збагнути Твоє народження. Тому Тебе одностайно славимо.","Rejoice, Queen, glory of the Virgin Mother: no fluent and eloquent lips can speak so as to sing to you worthily, and every mind is amazed in seeking to comprehend your birthgiving. Therefore we glorify you with one accord."}
     };
+    // Mid-Pentecost, second canon: https://azbyka.ru/bogosluzhenie/prepolovenie-pyatidesyatniczy/
+    private static final String[][] MIDPENTECOST_TEXT={
+        {"Море згустив Ти, потопивши з усією зброєю гордого фараона, і народ спас, не намочивши йому ніг, Господи, і ввів його на гору святині, де він взивав: співаємо Тобі, Богові нашому, переможну пісню, бо Ти прославився.","You made the sea solid, drowning proud Pharaoh with his armaments; you saved the people dryshod, Lord, and brought them to the mountain of holiness, where they cried: we sing a victory hymn to you, our God, for you are glorified."},
+        {"Утвердилося серце моє в Господі, піднісся ріг мій у Бозі моєму, широко розкрилися уста мої проти ворогів моїх, зрадів я спасінню Твоєму.","My heart is established in the Lord, my horn is exalted in my God, my mouth is opened wide against my enemies; I rejoice in your salvation."},
+        {"Пророк Аввакум очима розуму передбачив, Господи, пришестя Твоє, тому й взивав: від півдня прийде Бог. Слава силі Твоїй, слава сходженню Твоєму до нас.","The prophet Habakkuk foresaw your coming with the eyes of his mind, Lord, and therefore cried: God shall come from the south. Glory to your power, glory to your condescension."},
+        {"Господи Боже наш, мир подай нам; Господи Боже наш, прийми нас до Себе; Господи, крім Тебе іншого не знаємо, ім’я Твоє призиваємо.","Lord our God, grant us peace; Lord our God, make us your own; Lord, apart from you we know no other; we call upon your name."},
+        {"Немов морські води, Чоловіколюбче, хвилі житейські збурюють мене; тому, як Іона, так взиваю до Тебе: піднеси від тління життя моє, Милосердний Господи.","As by the waters of the sea, Lover of mankind, I am tossed by the waves of life; therefore like Jonah I cry to you: raise my life from corruption, compassionate Lord."},
+        {"Халдейська піч, вогнем розпалена, зрошувалася Духом за Божою присутністю; отроки співали: благословенний Ти, Боже отців наших.","The Chaldean furnace, kindled with fire, was refreshed by the Spirit at the presence of God; the youths sang: blessed are you, God of our fathers."},
+        {"Ангели й небеса, Того, Хто сидить на престолі слави і як Бог невпинно прославляється, благословляйте, оспівуйте й превозносьте повіки.","Angels and heavens, bless, sing to and exalt forever him who sits on the throne of glory and is unceasingly glorified as God."},
+        {"Чуже матерям дівство і дивне для дів дітонародження; у Тобі ж, Богородице, і те й інше звершилося. Тому Тебе всі племена земні невпинно величаємо.","Virginity is foreign to mothers and childbearing strange to virgins; yet in you, Mother of God, both were accomplished. Therefore all the tribes of the earth unceasingly magnify you."}
+    };
     static String text(Cycle c,int ode,boolean en){
         if(c==Cycle.NATIVITY_BOTH||c==Cycle.THEOPHANY_BOTH){
             Cycle first=c==Cycle.NATIVITY_BOTH?Cycle.NATIVITY:Cycle.THEOPHANY;
@@ -170,7 +181,7 @@ final class KatavasiaCycle {
             String a=text(first,ode,en),b=text(second,ode,en);
             return a==null||b==null?null:a+"\n\n"+b;
         }
-        String[][] rows=c==Cycle.COMMON?COMMON_TEXT:c==Cycle.PASCHA?PASCHA_TEXT:c==Cycle.CROSS?CROSS_TEXT:c==Cycle.NATIVITY?NATIVITY_TEXT:c==Cycle.THEOPHANY?THEOPHANY_TEXT:c==Cycle.MEETING?MEETING_TEXT:c==Cycle.TRANSFIGURATION?TRANSFIGURATION_TEXT:c==Cycle.DORMITION?DORMITION_TEXT:c==Cycle.NATIVITY_SECOND?NATIVITY_SECOND_TEXT:c==Cycle.THEOPHANY_SECOND?THEOPHANY_SECOND_TEXT:c==Cycle.BLIND_ASCENSION?BLIND_ASCENSION_TEXT:c==Cycle.ASCENSION_PENTECOST?ASCENSION_PENTECOST_TEXT:null;
+        String[][] rows=c==Cycle.COMMON?COMMON_TEXT:c==Cycle.PASCHA?PASCHA_TEXT:c==Cycle.CROSS?CROSS_TEXT:c==Cycle.NATIVITY?NATIVITY_TEXT:c==Cycle.THEOPHANY?THEOPHANY_TEXT:c==Cycle.MEETING?MEETING_TEXT:c==Cycle.TRANSFIGURATION?TRANSFIGURATION_TEXT:c==Cycle.DORMITION?DORMITION_TEXT:c==Cycle.NATIVITY_SECOND?NATIVITY_SECOND_TEXT:c==Cycle.THEOPHANY_SECOND?THEOPHANY_SECOND_TEXT:c==Cycle.BLIND_ASCENSION?BLIND_ASCENSION_TEXT:c==Cycle.ASCENSION_PENTECOST?ASCENSION_PENTECOST_TEXT:c==Cycle.MIDPENTECOST?MIDPENTECOST_TEXT:null;
         if(rows==null)return null;
         for(int i=0;i<ODES.length;i++)if(ODES[i]==ode)return rows[i][en?1:0];
         return null;
