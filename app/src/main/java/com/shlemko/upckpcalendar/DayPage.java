@@ -67,13 +67,12 @@ final class DayPage {
             link.setContentDescription(a.getString(R.string.open_icon,Artwork.title(additional)));
             link.setOnClickListener(v->IconViewer.open(a,additional));ui.above(page,link,4);
         }
-        int counterpart=CommemorationUi.counterpart(date);
-        if(counterpart!=0){
-            ChurchDate other=new ChurchDate(counterpart,date.calendarStyle,date.locale);
+        for(CommemorationUi.Related related:CommemorationUi.related(date)){
+            ChurchDate other=new ChurchDate(related.jdn,date.calendarStyle,date.locale);
             String detail=ChurchDate.format(other.old,date.locale);
             if(!java.util.Arrays.equals(other.old,other.civil))detail+=" · "+ChurchDate.full(other.civil,date.locale);
             else detail=ChurchDate.full(other.civil,date.locale);
-            page.addView(ui.link(R.drawable.ic_date_jump,CommemorationUi.counterpartLabel(date),detail,()->a.selectDay(counterpart)));
+            page.addView(ui.link(R.drawable.ic_date_jump,related.label,detail,()->a.selectDay(related.jdn)));
         }
         page.addView(ui.link(R.drawable.ic_book, date.locale.getLanguage().equals("en")?"Readings and rubrics":"Читання та устав","",()->LiturgicalDetails.show(a,date)));
         if (!record.saints.isEmpty()) ui.heading(page,a.getString(R.string.saints));

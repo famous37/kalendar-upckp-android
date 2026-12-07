@@ -61,6 +61,10 @@ final class CommemorationUi {
             String fixed=DayAppearance.title(record.feast,d.locale);
             if(!fixed.equals(movingTitle(d)))list.add(fixed);
         }
+        if(record.feast.isEmpty()&&pairedFixed(d)){
+            String saint=fixedSaint(d);
+            if(!saint.equals(movingTitle(d)))list.add(saint);
+        }
         if(list.isEmpty()&&!record.headline().isEmpty())list.add(DayAppearance.title(record.headline(),d.locale));
         return list;
     }
@@ -79,19 +83,27 @@ final class CommemorationUi {
         }
         return "";
     }
-    static int counterpart(ChurchDate d){
-        for(int[] pair:PAIRS){
-            int other;
-            if(delta(d)==pair[1])other=d.calendarStyle.jdn(d.old[0],pair[0]/100,pair[0]%100);
-            else if(key(d)==pair[0])other=d.calendarStyle.pascha(d.civil[0])+pair[1];
-            else continue;
-            if(other!=d.jdn&&CalendarMath.supported(other))return other;
-        }
-        return 0;
+    static final class Related {
+        final int jdn;
+        final String label;
+        Related(int jdn,String label){this.jdn=jdn;this.label=label;}
     }
-    static String counterpartLabel(ChurchDate d){
-        for(int[] pair:PAIRS)if(delta(d)==pair[1])
-            return en(d)?"Fixed commemoration":"Нерухома пам’ять";
-        return en(d)?"Lenten commemoration":"Великопісне вшанування";
+    static List<Related> related(ChurchDate d){
+        List<Related> result=new ArrayList<>();
+        for(int[] pair:PAIRS)if(delta(d)==pair[1]){
+            int other=d.calendarStyle.jdn(d.old[0],pair[0]/100,pair[0]%100);
+            if(other!=d.jdn&&CalendarMath.supported(other))
+                result.add(new Related(other,en(d)?"Fixed commemoration":"Нерухома пам’ять"));
+        }
+        for(int[] pair:PAIRS)if(key(d)==pair[0]){
+            int other=d.calendarStyle.pascha(d.civil[0])+pair[1];
+            if(other!=d.jdn&&CalendarMath.supported(other))
+                result.add(new Related(other,en(d)?"Lenten commemoration":"Великопісне вшанування"));
+        }
+        return result;
+    }
+    static int counterpart(ChurchDate d){
+        List<Related> result=related(d);
+        return result.isEmpty()?0:result.get(0).jdn;
     }
 }
