@@ -66,6 +66,50 @@ try {
   await page.locator('[data-setting=theme]').selectOption('dark');
   assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
   await page.locator('#dialog [data-action=close]').first().click();
+  // Check all dialog families, reading zoom and the layout at narrow and wide sizes.
+  const checkDialog=async(label)=>{
+    const d=page.locator('#dialog');
+    await d.locator('.dialog-body').waitFor();
+    assert.equal(await d.getAttribute('aria-labelledby'),'dialogTitle');
+    const metrics=await d.evaluate(el=>{
+      const r=el.getBoundingClientRect(),h=el.querySelector('.dialog-head').getBoundingClientRect(),b=el.querySelector('.dialog-body');
+      b.scrollTop=b.scrollHeight;
+      const h2=el.querySelector('.dialog-head').getBoundingClientRect();
+      return {fits:r.left>=-1&&r.top>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1,head:Math.abs(h.top-h2.top)<1,overflow:b.scrollWidth>b.clientWidth+2};
+    });
+    assert.ok(metrics.fits,label+' outside viewport');
+    assert.ok(metrics.head,label+' header scrolls away');
+    assert.equal(metrics.overflow,false,label+' horizontal overflow');
+    await d.locator('[data-action=close]').first().click();
+  };
+  for(const [width,height] of [[320,568],[390,844],[667,375],[768,1024],[1024,768],[1440,900],[2560,1440]]){
+    await page.setViewportSize({width,height});
+    await page.locator('#settings').click();
+    await page.locator('[data-setting=scale]').fill('150');
+    await checkDialog('Settings '+width);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'Large-text day '+width);
+    await page.locator('[data-action=pick]').first().click();
+    await checkDialog('Date '+width);
+    await page.locator('[data-action=calculator]').click();
+    await checkDialog('Calculator '+width);
+    await page.locator('[data-action=rubrics]').click();
+    await checkDialog('Rubrics '+width);
+    await page.locator('[data-action=article]').first().click();
+    await checkDialog('Article '+width);
+    if(await page.locator('[data-action=art]').count()){
+      await page.locator('[data-action=art]').click();
+      await checkDialog('Icon '+width);
+    }
+    const selector=await nav();
+    await page.locator(selector+' [data-view=month]').click();
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'Large-text month '+width);
+    await page.locator(selector+' [data-view=day]').click();
+  }
+  await page.locator('#settings').click();
+  await page.locator('[data-setting=scale]').fill('100');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#dialog').isVisible(),false);
+  await page.setViewportSize({width:390,height:844});
   await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);
   await context.setOffline(true);
   await page.reload();
