@@ -99,6 +99,22 @@ final class CalendarPrintPdf {
     private int days(int m){return CalendarStyle.GREGORIAN.daysInMonth(o.year,m);}
     private void fill(float l,float t,float r,float b,int color){paint.setStyle(Paint.Style.FILL);paint.setColor(color);c.drawRect(l,t,r,b,paint);}
     private void line(float x,float y,float x2,float y2,int color){paint.setColor(color);paint.setStrokeWidth(.5f);c.drawLine(x,y,x2,y2,paint);}
+    /** Eight-ended Orthodox cross, in vector geometry independent of fonts and artwork. */
+    private void orthodoxCross(float cx,float top,float height,int color){
+        Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);
+        p.setColor(color);p.setStyle(Paint.Style.STROKE);
+        p.setStrokeWidth(height*.075f);p.setStrokeCap(Paint.Cap.SQUARE);
+        c.drawLine(cx,top+height*.045f,cx,top+height*.955f,p);
+        c.drawLine(cx-height*.16f,top+height*.22f,cx+height*.16f,top+height*.22f,p);
+        c.drawLine(cx-height*.32f,top+height*.43f,cx+height*.32f,top+height*.43f,p);
+        // The footrest rises to the viewer's left (Christ's right).
+        c.drawLine(cx-height*.19f,top+height*.65f,cx+height*.19f,top+height*.79f,p);
+    }
+    private void printFrame(float width,float height,float inset,int color){
+        Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);
+        p.setStyle(Paint.Style.STROKE);p.setColor(color);p.setStrokeWidth(.65f);
+        c.drawRect(inset,inset,width-inset,height-inset,p);
+    }
     private void text(String s,float x,float y,float size,int color,Typeface f){paint.setTypeface(f);paint.setTextSize(size);paint.setColor(color);paint.setTextAlign(Paint.Align.LEFT);c.drawText(s,x,y,paint);}
     private void center(String s,float x,float y,float size,int color,Typeface f){paint.setTypeface(f);paint.setTextSize(size);text(s,x-paint.measureText(s)/2,y,size,color,f);}
     private void fitCenter(String s,float x,float y,float size,float width,int color,Typeface f){
@@ -113,7 +129,13 @@ final class CalendarPrintPdf {
     private void draw(StaticLayout l,float x,float top){c.save();c.translate(x,top);l.draw(c);c.restore();}
     private void begin(){if(Thread.currentThread().isInterrupted())throw new java.util.concurrent.CancellationException("Print preview cancelled");finish();page=doc.startPage(new PdfDocument.PageInfo.Builder(w,h,++n).create());c=page.getCanvas();fill(0,0,w,h,Color.WHITE);}
     private void finish(){if(page!=null){doc.finishPage(page);page=null;c=null;}}
-    private void flowPage(){begin();line(28,25,w-28,25,gold);line(28,h-26,w-28,h-26,rule);center(String.valueOf(n),w/2f,h-12,9,ink,serif);y=36;}
+    private void flowPage(){
+        begin();float mid=w/2f;
+        line(28,25,mid-12,25,gold);line(mid+12,25,w-28,25,gold);
+        orthodoxCross(mid,15,19,red);
+        line(28,h-26,w-28,h-26,rule);
+        center(String.valueOf(n),mid,h-12,9,ink,serif);y=39;
+    }
     private void flow(String s,float size,int color,Typeface font){
         if(s==null||s.trim().isEmpty())return;
         StaticLayout l=layout(s,w-56,size,color,font);
@@ -153,7 +175,9 @@ final class CalendarPrintPdf {
     private void bookCover(){
         begin();
         float margin=Math.max(30,w*.10f);
-        line(margin,h*.16f,w-margin,h*.16f,gold);
+        printFrame(w,h,17,gold);printFrame(w,h,21,rule);
+        orthodoxCross(w/2f,h*.105f,h*.13f,red);
+        line(margin,h*.255f,w-margin,h*.255f,gold);
         float titleSize=Math.min(34,w*.071f);
         String name=title().toUpperCase(o.locale);
         TextPaint tp=new TextPaint(Paint.ANTI_ALIAS_FLAG);tp.setTypeface(serif);tp.setTextSize(titleSize);tp.setColor(ink);
@@ -229,7 +253,14 @@ final class CalendarPrintPdf {
     private String legend(){return tr("Малі числа — церковний стиль · затінено пісні дні · * особливий устав","Small dates: church calendar · shaded: fast · * special rule");}
     private void panel(int m,float ox,float oy,float pw,float ph,boolean illustration){
         c.save();c.translate(ox,oy);c.scale(pw/595f,ph/420f);fill(0,0,595,420,Color.WHITE);
-        line(20,59,575,59,gold);text(month(m).toUpperCase(o.locale),20,48,26,ink,serif);center(String.valueOf(o.year),545,47,21,red,serif);
+        // Reserve the upper 20 pt for binding and keep the heading below it.
+        orthodoxCross(30,24,28,red);
+        paint.setTypeface(serif);paint.setTextSize(26);
+        String monthName=month(m).toUpperCase(o.locale);
+        float monthSize=Math.min(26,26*440/Math.max(1,paint.measureText(monthName)));
+        text(monthName,49,48,monthSize,ink,serif);
+        center(String.valueOf(o.year),540,47,21,red,serif);
+        line(20,59,575,59,gold);
         String a=illustration?monthArt(m):null;
         float gx=a==null?20:222;
         if(a!=null){
@@ -259,15 +290,17 @@ final class CalendarPrintPdf {
             fs-=.5f;
         }
         for(int i=0;i<feasts.size();i++)draw(layout(feasts.get(i),176,fs,ink,serif),20+columns[i]*187,positions[i]);
-        text(legend(),20,402,7,ink,sans);
+        fitCenter(legend(),297.5f,402,8,555,ink,sans);
         c.restore();
     }
     private void cover(float ox,float oy,float pw,float ph){
         c.save();c.translate(ox,oy);c.scale(pw/595f,ph/420f);fill(0,0,595,420,Color.WHITE);
         String a=artworkAvailable("pascha")?"pascha":null;
-        line(24,36,571,36,gold);line(24,396,571,396,gold);
+        printFrame(595,420,20,gold);
+        line(28,36,567,36,rule);line(28,388,567,388,rule);
         if(a!=null)image(a,28,49,234,321);
         float x=a==null?50:284;int width=a==null?495:275;
+        orthodoxCross(x+width/2f,47,30,red);
         draw(layout(title().toUpperCase(o.locale),width,a==null?34:27,ink,serif),x,84);
         text(period(),x,226,a==null?60:42,red,serif);
         draw(layout(style(),width,14,ink,serif),x,253);
@@ -288,8 +321,9 @@ final class CalendarPrintPdf {
     private void wall(){
         begin();
         float margin=w*.028f,header=h*.09f,footer=h*.10f;
-        center(title(),w/2f,header*.43f,w*.027f,ink,serif);
-        center(period()+" · "+style(),w/2f,header*.79f,w*.018f,red,bold);
+        orthodoxCross(w/2f,header*.04f,header*.30f,red);
+        fitCenter(title().toUpperCase(o.locale),w/2f,header*.60f,Math.min(w*.025f,header*.24f),w-2*margin,ink,serif);
+        fitCenter(period()+" · "+style(),w/2f,header*.88f,Math.min(w*.018f,header*.19f),w-2*margin,red,bold);
         line(margin,header,w-margin,header,gold);
         float top=header+margin*.25f,bottom=h-footer;
         String a=o.month==0?"pascha":monthArt(o.month);
@@ -320,7 +354,7 @@ final class CalendarPrintPdf {
             grid(o.month,margin+(illustrated?artW+2*gap:0),top,usableW,bottom-top-gap,false);
         }
         line(margin,bottom,w-margin,bottom,gold);
-        center(legend(),w/2f,bottom+footer*.19f,w*.009f,ink,sans);
+        fitCenter(legend(),w/2f,bottom+footer*.19f,w*.009f,w-2*margin,ink,sans);
         footerAuthor(bottom+footer*.35f,footer*.60f);
         finish();
     }
@@ -335,8 +369,7 @@ final class CalendarPrintPdf {
         float s=Math.min(pw/595f,ph/420f);
         c.translate((pw-595*s)/2,(ph-420*s)/2);c.scale(s,s);
         float x=297.5f;
-        line(x,115,x,150,gold);line(x-8,124,x+8,124,gold);
-        line(x-13,133,x+13,133,gold);line(x-7,142,x+7,147,gold);
+        orthodoxCross(x,104,50,red);
         line(145,170,450,170,gold);
         center(author(),x,205,16,ink,bold);
         center("drvasylshlemko@gmail.com",x,229,11,ink,sans);
@@ -346,19 +379,13 @@ final class CalendarPrintPdf {
     private void classic(){
         begin();
         float margin=Math.max(16,w*.014f),header=h*.082f,footer=h*.092f;
-        int frame=o.color?0xff823a35:ink,blue=o.color?0xff375569:ink;
-        // Quiet double rule and repeating geometric crosses, not simulated gilding.
-        paint.setColor(frame);paint.setStyle(Paint.Style.STROKE);paint.setStrokeWidth(1.2f);
-        c.drawRect(margin/2,margin/2,w-margin/2,h-margin/2,paint);
-        c.drawRect(margin*.78f,margin*.78f,w-margin*.78f,h-margin*.78f,paint);
-        paint.setStyle(Paint.Style.FILL);
-        float step=Math.max(16,w/75f);
-        for(float x=margin*1.3f;x<w-margin;x+=step){
-            line(x,margin*.32f,x,margin*.66f,frame);line(x-2,margin*.49f,x+2,margin*.49f,frame);
-            line(x,h-margin*.32f,x,h-margin*.66f,frame);line(x-2,h-margin*.49f,x+2,h-margin*.49f,frame);
-        }
-        center(title().toUpperCase(o.locale),w/2f,header*.47f,Math.min(w/28f,43),blue,serif);
-        fitCenter(period()+" · "+style()+" · "+pascha(),w/2f,header*.77f,Math.min(w/50f,26),w-4*margin,red,serif);
+        int frame=o.color?0xff792c32:ink,blue=red;
+        // Fine double border and a single traditional cross; no crowded repeating motifs.
+        printFrame(w,h,margin*.5f,frame);
+        printFrame(w,h,margin*.78f,gold);
+        orthodoxCross(w/2f,header*.14f,header*.27f,red);
+        fitCenter(title().toUpperCase(o.locale),w/2f,header*.68f,Math.min(w/28f,header*.22f),w-4*margin,ink,serif);
+        fitCenter(period()+" · "+style()+" · "+pascha(),w/2f,header*.91f,Math.min(w/50f,header*.16f),w-4*margin,red,serif);
         line(margin,header,w-margin,header,frame);
         float top=header+margin*.4f, bottom=h-footer, usableW=w-2*margin,usableH=bottom-top;
         if(o.month==0){
