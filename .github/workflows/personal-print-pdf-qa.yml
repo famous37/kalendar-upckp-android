@@ -8,6 +8,7 @@ on:
       - 'app/src/main/java/com/shlemko/upckpcalendar/CalendarPrintPdf.java'
       - 'app/src/androidTest/java/com/shlemko/upckpcalendar/CalendarPrintExportTest.java'
       - 'tools/check_print*.py'
+      - 'settings.gradle'
   workflow_dispatch:
 permissions:
   contents: read
@@ -38,7 +39,19 @@ jobs:
           python tools/check_print_art_identity.py --output "$RUNNER_TEMP/print-qa/assets.json"
           python -m unittest discover -s tools -p 'test_check_print*.py' -v
       - name: Build isolated personal debug and instrumentation packages only
-        run: gradle --no-daemon -PpersonalTest :app:assembleDebug :app:assembleDebugAndroidTest
+        shell: bash
+        run: |
+          set -euo pipefail
+          log="$RUNNER_TEMP/print-qa/gradle-build.log"
+          build=(gradle --no-daemon -PpersonalTest :app:assembleDebug :app:assembleDebugAndroidTest)
+          if PRINT_QA_CENTRAL_MIRROR=google "${build[@]}" 2>&1 | tee "$log"; then
+            exit 0
+          fi
+          if ! grep -Eiq 'status code (429|50[0234])|Too Many Requests|Could not GET|Read timed out|Connection timed out' "$log"; then
+            exit 1
+          fi
+          echo 'Repository transport failure; retrying with canonical Maven Central.'
+          PRINT_QA_CENTRAL_MIRROR=canonical "${build[@]}" 2>&1 | tee -a "$log"
       - name: Enable emulator acceleration
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
