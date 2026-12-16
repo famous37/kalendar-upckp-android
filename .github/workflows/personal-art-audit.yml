@@ -5,6 +5,9 @@ on:
       - test/personal-4.2.2
     paths:
       - '.github/workflows/personal-art-audit.yml'
+      - 'tools/art_budget.py'
+      - 'tools/test_art_budget.py'
+      - 'tools/import-historical-art.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,7 +25,7 @@ jobs:
           python tools/audit-iconography.py
           python tools/test_art_budget.py
       - name: Resolve and import artwork into temporary runner only
-        run: python -u tools/import-historical-art.py --android-only
+        run: python -u tools/import-historical-art.py --android-only --collect-errors
       - name: Verify physical resources and report
         run: |
           python tools/verify-personal-art.py
