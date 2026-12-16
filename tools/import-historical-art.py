@@ -4,7 +4,7 @@ Original checksums are pinned to Commons file records. No runtime network reques
 from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.parse import urlencode, unquote, urlparse
-from hashlib import sha1
+from hashlib import sha1, sha256
 from urllib.error import HTTPError, URLError
 from email.utils import parsedate_to_datetime
 from datetime import datetime, timezone
@@ -12,6 +12,7 @@ import io, json, time, argparse
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--android-only", action="store_true", help="Do not modify web assets or service worker")
+parser.add_argument("--audit-only", action="store_true", help="Verify source and derived bytes without writing app or web assets")
 args = parser.parse_args()
 from PIL import Image, ImageOps
 
@@ -38,7 +39,7 @@ def revision_sha1(item):
     if (not info["timestamp"].startswith(minute+":") or
         info["width"] != item["original_width"] or info["height"] != item["original_height"] or
         urlparse(info["url"]).scheme != "https" or urlparse(info["url"]).hostname != "upload.wikimedia.org" or
-        unquote(urlparse(info["url"]).path).rsplit("/",1)[-1].replace("_"," ") != item["file"]):
+        unquote(urlparse(info["url"]).path).rsplit("/",1)[-1].replace("_"," ") != item["file"].replace("_"," ")):
         raise SystemExit("Unexpected Commons revision: "+item["id"]+" actual="+json.dumps(info,ensure_ascii=False))
     print("Verified revision", item["id"], info["timestamp"], info["sha1"], flush=True)
     item["url"]=info["url"]
@@ -53,6 +54,8 @@ def download_verified(item):
         if expected and expected != actual:
             raise SystemExit("Commons SHA-1 does not match reviewed source: "+item["id"])
         expected = actual
+    if urlparse(item["url"]).scheme != "https" or urlparse(item["url"]).hostname != "upload.wikimedia.org":
+        raise SystemExit("Unexpected source host: "+item["id"])
     if len(expected) != 40 or any(c not in "0123456789abcdef" for c in expected):
         raise SystemExit("Invalid checksum: " + item["id"])
     cached = cache / expected
@@ -96,8 +99,12 @@ def download_verified(item):
 
 prepared = []
 for item in items:
+    if item["license"].startswith("CC BY") and (not item.get("licenseUrl","").startswith("https://creativecommons.org/licenses/") or not item.get("artist_en") or not item.get("artist")):
+        raise SystemExit("Incomplete CC attribution: "+item["id"])
     raw = download_verified(item)
     with Image.open(io.BytesIO(raw)) as original:
+        if "original_width" in item and original.size != (item["original_width"],item["original_height"]):
+            raise SystemExit("Unexpected source dimensions: "+item["id"])
         image = ImageOps.exif_transpose(original).convert("RGB")
         if "crop" in item:
             x,y,w,h = item["crop"]
@@ -110,8 +117,19 @@ for item in items:
     credit = {k: item[k] for k in ("id","title","title_en","file","source","artist","license")}
     for key in ("artist_en", "licenseUrl"):
         if key in item: credit[key] = item[key]
-    credit.update(width=image.width,height=image.height)
-    prepared.append((credit,output.getvalue()))
+    data=output.getvalue()
+    credit.update(width=image.width,height=image.height,
+        changes=("Кадрування; " if "crop" in item else "")+"перетворення на WebP, за потреби зменшення розміру",
+        changes_en=("Cropping; " if "crop" in item else "")+"WebP conversion, downscaling if needed",
+        sourceSha1=sha1(raw).hexdigest(),derivedSha256=sha256(data).hexdigest())
+    with Image.open(io.BytesIO(data)) as check:
+        if check.format!="WEBP" or check.size!=(credit["width"],credit["height"]):
+            raise SystemExit("Invalid derived image: "+item["id"])
+        check.verify()
+    prepared.append((credit,data))
+if args.audit_only:
+    print(json.dumps({"verified":len(prepared),"records":[credit for credit,_ in prepared]},ensure_ascii=False,indent=2))
+    raise SystemExit(0)
 for directory in destinations:
     credits_path = directory / "credits.json"
     existing = json.loads(credits_path.read_text(encoding="utf-8"))

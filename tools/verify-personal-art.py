@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import io,json,sys,zipfile
+from hashlib import sha256
 from pathlib import Path
 from PIL import Image
 root=Path(__file__).resolve().parents[1]
@@ -14,9 +15,23 @@ ids={r["id"] for r in rows}
 expected=json.loads((root/"tools/iconography-inventory.json").read_text(encoding="utf-8"))["counts"]["allImages"]
 assert len(rows)==len(ids)==expected,(len(rows),len(ids),expected)
 assert names=={i+".webp" for i in ids},(names^{i+".webp" for i in ids})
+imported={row["id"]:row for row in json.loads((root/"tools/historical-art.json").read_text(encoding="utf-8"))}
+assert set(imported)<=ids
 for row in rows:
     assert row["source"].startswith("https://") and row["license"]
-    with Image.open(io.BytesIO(read(row["id"]+".webp"))) as im:
+    data=read(row["id"]+".webp")
+    if row["id"] in imported:
+        item=imported[row["id"]]
+        assert row["source"]==item["source"] and row["license"]==item["license"],row["id"]
+        assert len(row["sourceSha1"])==40 and all(c in "0123456789abcdef" for c in row["sourceSha1"]),row["id"]
+        if item.get("sha1"):
+            assert row["sourceSha1"]==item["sha1"],row["id"]
+        assert row["derivedSha256"]==sha256(data).hexdigest(),row["id"]
+        assert row["changes"] and row["changes_en"],row["id"]
+    if row["license"].startswith("CC BY"):
+        assert row["licenseUrl"].startswith("https://creativecommons.org/licenses/"),row["id"]
+        assert row["artist"] and row["artist_en"] and row["changes"] and row["changes_en"],row["id"]
+    with Image.open(io.BytesIO(data)) as im:
         assert im.format=="WEBP" and im.size==(row["width"],row["height"]),row["id"]
         im.verify()
 assert {"theodore_tiron","sabbas_sanctified","onuphrius_great"}<=ids

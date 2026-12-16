@@ -7,11 +7,11 @@
     "ukEntries": 1829,
     "enEntries": 1869,
     "covered": 366,
-    "sourcePinned": 314,
+    "sourcePinned": 311,
     "uncovered": 0,
     "baseImages": 20,
-    "importRecords": 414,
-    "allImages": 434
+    "importRecords": 416,
+    "allImages": 436
   },
   "dates": [
     {
@@ -911,9 +911,10 @@
         "Yelets–Chernihiv (1060), Sicilian or Divnogorsk (1092) Icons of the Mother of God, and the Icon called “Seeking of the Lost”."
       ],
       "icon_ids": [
-        "agatha"
+        "agatha",
+        "theodosius_chernihiv"
       ],
-      "coverage": "source_pinned",
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -6176,9 +6177,10 @@
       ],
       "icon_ids": [
         "joachim_anna",
-        "severian_sebaste"
+        "severian_sebaste",
+        "theodosius_chernihiv"
       ],
-      "coverage": "source_pinned",
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -6682,7 +6684,8 @@
         "nikon_kyiv_caves",
         "eustratius_kyiv_caves",
         "agapitus_kyiv_caves",
-        "anthony_theodosius_chernihiv"
+        "anthony_theodosius_chernihiv",
+        "nestor_chronicler"
       ],
       "coverage": "source_pending",
       "priority": "saints"
@@ -7414,9 +7417,10 @@
         "Martyr Mark and others with him."
       ],
       "icon_ids": [
-        "nestor_thessalonica"
+        "nestor_thessalonica",
+        "nestor_chronicler"
       ],
-      "coverage": "source_pinned",
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {

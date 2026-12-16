@@ -51,8 +51,18 @@ final class IconViewer {
         LinearLayout body=a.ui.page();
         TextView credit=a.ui.reading(Artwork.credit(work),CalendarUi.READING_SP,a.ui.ink);
         credit.setTextIsSelectable(true);body.addView(credit);
+        String changes=en?work.changesEn:work.changes;
+        if(!changes.isEmpty()){
+            TextView changeText=a.ui.reading((en?"Changes: ":"Зміни: ")+changes,CalendarUi.READING_SP,a.ui.ink);
+            changeText.setTextIsSelectable(true);body.addView(changeText);
+        }
+        if(ExternalLinks.allowed(work.licenseUrl,true)){
+            TextView license=a.ui.reading(work.licenseUrl,CalendarUi.READING_SP,a.ui.ink);
+            license.setTextIsSelectable(true);body.addView(license);
+        }
         CalendarDialog details=new CalendarDialog(a,Artwork.title(work),a.ui.scroll(body));
         details.action(en?"Source":"Джерело",()->ExternalLinks.open(a,work.source));
+        if(ExternalLinks.allowed(work.licenseUrl,true))details.action(en?"License":"Ліцензія",()->ExternalLinks.open(a,work.licenseUrl));
         details.show();
     }
     private static final class ZoomArt extends ImageView {

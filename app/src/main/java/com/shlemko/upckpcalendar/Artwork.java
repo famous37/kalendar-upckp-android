@@ -16,7 +16,7 @@ import java.util.concurrent.Executors;
 /** Offline catalogue. Decode off the UI thread, bounded independently of screen density. */
 final class Artwork {
     static final class Work {
-        final String id, title, titleEn, credit, creditEn, source;
+        final String id, title, titleEn, credit, creditEn, source, licenseUrl, changes, changesEn;
         final int width, height;
         Work(JSONObject row) throws Exception {
             id = row.getString("id"); title = row.getString("title");
@@ -24,6 +24,11 @@ final class Artwork {
             credit = row.getString("artist") + " · " + row.getString("license");
             creditEn=row.has("artist_en")?row.getString("artist_en")+" · "+row.getString("license"):"";
             source = row.getString("source");
+            licenseUrl=row.optString("licenseUrl","");
+            changes=row.optString("changes","");
+            changesEn=row.optString("changes_en","");
+            if(row.getString("license").startsWith("CC BY") && (!ExternalLinks.allowed(licenseUrl,true) || changes.isEmpty() || changesEn.isEmpty() || creditEn.isEmpty()))
+                throw new IllegalArgumentException("Incomplete artwork attribution: "+id);
             width = row.getInt("width"); height = row.getInt("height");
             if(!id.matches("[a-z0-9_]+")||title.trim().isEmpty()||!ExternalLinks.allowed(source,true)||width<=0||height<=0)
                 throw new IllegalArgumentException("Invalid icon metadata: "+id);
@@ -246,6 +251,10 @@ final class Artwork {
         if(md==710)ids.add("anthony_theodosius_chernihiv");
         if(md==503)ids.add("anthony_theodosius_chernihiv");
         if(md==928)ids.add("anthony_theodosius_chernihiv");
+        if(md==928)ids.add("nestor_chronicler");
+        if(md==1027)ids.add("nestor_chronicler");
+        if(md==205)ids.add("theodosius_chernihiv");
+        if(md==909)ids.add("theodosius_chernihiv");
         ids.remove(FeastIcon.forDate(date));
         java.util.List<Work> result=new java.util.ArrayList<>();
         for(String id:ids){Work work=works.get(id);if(work!=null)result.add(work);}

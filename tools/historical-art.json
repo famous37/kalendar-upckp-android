@@ -9487,5 +9487,43 @@
       "09-02",
       "09-28"
     ]
+  },
+  {
+    "id": "nestor_chronicler",
+    "title": "Преподобний Нестор Літописець",
+    "title_en": "St Nestor the Chronicler",
+    "file": "Nestor 1842.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Nestor_1842.png",
+    "revision_minute": "2018-11-17T21:37",
+    "original_width": 646,
+    "original_height": 825,
+    "artist": "Невідомий іконописець, 1842 · фото Martin Liebetruth, Niedersächsische Staats- und Universitätsbibliothek Göttingen, 2016",
+    "artist_en": "Unknown icon painter, 1842 · image Martin Liebetruth, Niedersächsische Staats- und Universitätsbibliothek Göttingen, 2016",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "dates": [
+      "09-28",
+      "10-27"
+    ],
+    "editorial_note": "Метадані Commons повторно перевірено. Похідний WebP під тією ж ліцензією. SHA-1, оригінальні байти та візуальний вміст ще не перевірено."
+  },
+  {
+    "id": "theodosius_chernihiv",
+    "title": "Святитель Феодосій Чернігівський",
+    "title_en": "St Theodosius of Chernihiv",
+    "file": "Feodosiy chernigovskiy.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Feodosiy_chernigovskiy.jpg",
+    "revision_minute": "2012-04-12T13:23",
+    "original_width": 406,
+    "original_height": 546,
+    "artist": "Ікона початку XX ст. · фото Shakko, 2009; редакція різкості Чръный человек, 2012",
+    "artist_en": "Early 20th-century icon · photo Shakko, 2009; sharpening edit Чръный человек, 2012",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "dates": [
+      "02-05",
+      "09-09"
+    ],
+    "editorial_note": "Метадані Commons повторно перевірено. Похідний WebP під тією ж ліцензією. SHA-1, оригінальні байти та візуальний вміст ще не перевірено."
   }
 ]
