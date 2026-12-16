@@ -2,7 +2,12 @@ name: Personal print PDF QA (debug only)
 on:
   push:
     branches: ['test/personal-4.2.2']
-    paths: ['.github/workflows/personal-print-pdf-qa.yml']
+    paths:
+      - '.github/workflows/personal-print-pdf-qa.yml'
+      - '.github/scripts/run-personal-print-pdf-qa.sh'
+      - 'app/src/main/java/com/shlemko/upckpcalendar/CalendarPrintPdf.java'
+      - 'app/src/androidTest/java/com/shlemko/upckpcalendar/CalendarPrintExportTest.java'
+      - 'tools/check_print*.py'
   workflow_dispatch:
 permissions:
   contents: read
