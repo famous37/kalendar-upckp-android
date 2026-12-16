@@ -7,8 +7,8 @@
       "subject_uk": "Мученик Полієвкт Мелітинський",
       "source": "https://commons.wikimedia.org/wiki/Menologion_of_Basil_II",
       "folio": 302,
-      "status": "identity_and_visual_review_required",
-      "note": "Полієвкт Кесарійський (груднева пам’ять) не є безпечною заміною; ідентифікувати окремий файл арк. 302."
+      "status": "alternative_selected_pending_asset_review",
+      "note": "Полієвкт Кесарійський (груднева пам’ять) не є безпечною заміною; ідентифікувати окремий файл арк. 302. Відібрано окремий анотований фрагмент Polyeuctus із мінейної ікони XVII ст."
     },
     {
       "date": "01-13",
@@ -221,6 +221,13 @@
       "status": "pre_release_review_required",
       "note": "Активний джерельний запис, але невелике зображення 184×400; знайти кращу репродукцію.",
       "sha1": "82c195aac34d296c46f9e52c10e9597ed96b66d9"
+    },
+    {
+      "date": "04-20",
+      "subject_uk": "Преподобна Феодора Трихина",
+      "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.,_TsAK)_-_April.jpg",
+      "status": "identity_and_visual_review_required",
+      "note": "Анотація Commons має форму Theodore Trichinas; звірити іконописний напис і стать, координати [1794,2123,167,714]. Не активовано."
     }
   ]
 }

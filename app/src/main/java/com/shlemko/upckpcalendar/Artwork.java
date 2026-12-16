@@ -110,6 +110,7 @@ final class Artwork {
         if(md==101)ids.add("basil");
         if(md==1124)ids.add("catherine");
         if(md==1204)ids.add("john_damascus");
+        if(md==104)ids.add("seventy_apostles");
         if(md==908)ids.add("kursk_root");
         ids.remove(FeastIcon.forDate(date));
         java.util.List<Work> result=new java.util.ArrayList<>();

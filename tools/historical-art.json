@@ -1636,5 +1636,680 @@
     "dates": [
       "03-20"
     ]
+  },
+  {
+    "id": "polyeuctus_melitene",
+    "title": "Мученик Полієвкт Мелітинський",
+    "title_en": "St Polyeuctus of Melitene",
+    "file": "Menaion icon (17 c., TsAK) - January.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.%2C_TsAK)_-_January.jpg",
+    "revision_minute": "2025-12-19T15:04",
+    "original_width": 3086,
+    "original_height": 4000,
+    "sha1": "a534e3d0d798645401f6b79e34980cb59a960dd0",
+    "artist": "Невідомий іконописець · перша чверть XVII ст. · музей «Церковно-археологічний кабінет» · фрагмент мінейної ікони",
+    "artist_en": "Unknown icon painter · first quarter of the 17th century · Church-Archaeological Cabinet Museum · detail of menaion icon",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "crop": [
+      553,
+      1199,
+      177,
+      772
+    ],
+    "dates": [
+      "01-09"
+    ],
+    "editorial_note": "Фрагмент за поіменною анотацією Commons. SHA-1 належить повному оригіналу; візуальний огляд кадрування обов'язковий до випуску."
+  },
+  {
+    "id": "seventy_apostles",
+    "title": "Собор сімдесяти апостолів",
+    "title_en": "Synaxis of the Seventy Apostles",
+    "file": "Menaion icon (17 c., TsAK) - January.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.%2C_TsAK)_-_January.jpg",
+    "revision_minute": "2025-12-19T15:04",
+    "original_width": 3086,
+    "original_height": 4000,
+    "sha1": "a534e3d0d798645401f6b79e34980cb59a960dd0",
+    "artist": "Невідомий іконописець · перша чверть XVII ст. · музей «Церковно-археологічний кабінет» · фрагмент мінейної ікони",
+    "artist_en": "Unknown icon painter · first quarter of the 17th century · Church-Archaeological Cabinet Museum · detail of menaion icon",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "crop": [
+      1043,
+      449,
+      417,
+      772
+    ],
+    "dates": [
+      "01-04"
+    ],
+    "editorial_note": "Фрагмент за поіменною анотацією Commons. SHA-1 належить повному оригіналу; візуальний огляд кадрування обов'язковий до випуску."
+  },
+  {
+    "id": "titus_wonderworker",
+    "title": "Преподобний Тит чудотворець",
+    "title_en": "St Titus the Wonderworker",
+    "file": "Menaion icon (17 c., TsAK) - April.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.%2C_TsAK)_-_April.jpg",
+    "revision_minute": "2025-12-19T15:04",
+    "original_width": 3009,
+    "original_height": 4000,
+    "sha1": "9abb8a74958edcac52c15eb73459f83312e4bac9",
+    "artist": "Невідомий іконописець · перша чверть XVII ст. · музей «Церковно-археологічний кабінет» · фрагмент мінейної ікони",
+    "artist_en": "Unknown icon painter · first quarter of the 17th century · Church-Archaeological Cabinet Museum · detail of menaion icon",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "crop": [
+      527,
+      537,
+      245,
+      657
+    ],
+    "dates": [
+      "04-02"
+    ],
+    "editorial_note": "Фрагмент за поіменною анотацією Commons. SHA-1 належить повному оригіналу; візуальний огляд кадрування обов'язковий до випуску."
+  },
+  {
+    "id": "nicetas_medikion",
+    "title": "Преподобний Микита Мидикійський",
+    "title_en": "St Nicetas of Medikion",
+    "file": "Menaion icon (17 c., TsAK) - April.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.%2C_TsAK)_-_April.jpg",
+    "revision_minute": "2025-12-19T15:04",
+    "original_width": 3009,
+    "original_height": 4000,
+    "sha1": "9abb8a74958edcac52c15eb73459f83312e4bac9",
+    "artist": "Невідомий іконописець · перша чверть XVII ст. · музей «Церковно-археологічний кабінет» · фрагмент мінейної ікони",
+    "artist_en": "Unknown icon painter · first quarter of the 17th century · Church-Archaeological Cabinet Museum · detail of menaion icon",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "crop": [
+      855,
+      537,
+      271,
+      657
+    ],
+    "dates": [
+      "04-03"
+    ],
+    "editorial_note": "Фрагмент за поіменною анотацією Commons. SHA-1 належить повному оригіналу; візуальний огляд кадрування обов'язковий до випуску."
+  },
+  {
+    "id": "joseph_hymnographer",
+    "title": "Преподобний Йосиф Піснеписець",
+    "title_en": "St Joseph the Hymnographer",
+    "file": "Menaion icon (17 c., TsAK) - April.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.%2C_TsAK)_-_April.jpg",
+    "revision_minute": "2025-12-19T15:04",
+    "original_width": 3009,
+    "original_height": 4000,
+    "sha1": "9abb8a74958edcac52c15eb73459f83312e4bac9",
+    "artist": "Невідомий іконописець · перша чверть XVII ст. · музей «Церковно-археологічний кабінет» · фрагмент мінейної ікони",
+    "artist_en": "Unknown icon painter · first quarter of the 17th century · Church-Archaeological Cabinet Museum · detail of menaion icon",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "crop": [
+      1184,
+      527,
+      214,
+      694
+    ],
+    "dates": [
+      "04-04"
+    ],
+    "editorial_note": "Фрагмент за поіменною анотацією Commons. SHA-1 належить повному оригіналу; візуальний огляд кадрування обов'язковий до випуску."
+  },
+  {
+    "id": "agathopodes_theodulus",
+    "title": "Мученики Агафопод і Феодул",
+    "title_en": "Ss Agathopodes and Theodulus",
+    "file": "Menaion icon (17 c., TsAK) - April.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.%2C_TsAK)_-_April.jpg",
+    "revision_minute": "2025-12-19T15:04",
+    "original_width": 3009,
+    "original_height": 4000,
+    "sha1": "9abb8a74958edcac52c15eb73459f83312e4bac9",
+    "artist": "Невідомий іконописець · перша чверть XVII ст. · музей «Церковно-археологічний кабінет» · фрагмент мінейної ікони",
+    "artist_en": "Unknown icon painter · first quarter of the 17th century · Church-Archaeological Cabinet Museum · detail of menaion icon",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "crop": [
+      1653,
+      506,
+      475,
+      678
+    ],
+    "dates": [
+      "04-05"
+    ],
+    "editorial_note": "Фрагмент за поіменною анотацією Commons. SHA-1 належить повному оригіналу; візуальний огляд кадрування обов'язковий до випуску."
+  },
+  {
+    "id": "eutychios_constantinople",
+    "title": "Святитель Євтихій Константинопольський",
+    "title_en": "St Eutychios of Constantinople",
+    "file": "Menaion icon (17 c., TsAK) - April.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.%2C_TsAK)_-_April.jpg",
+    "revision_minute": "2025-12-19T15:04",
+    "original_width": 3009,
+    "original_height": 4000,
+    "sha1": "9abb8a74958edcac52c15eb73459f83312e4bac9",
+    "artist": "Невідомий іконописець · перша чверть XVII ст. · музей «Церковно-археологічний кабінет» · фрагмент мінейної ікони",
+    "artist_en": "Unknown icon painter · first quarter of the 17th century · Church-Archaeological Cabinet Museum · detail of menaion icon",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "crop": [
+      2149,
+      495,
+      282,
+      725
+    ],
+    "dates": [
+      "04-06"
+    ],
+    "editorial_note": "Фрагмент за поіменною анотацією Commons. SHA-1 належить повному оригіналу; візуальний огляд кадрування обов'язковий до випуску."
+  },
+  {
+    "id": "george_mytilene",
+    "title": "Святитель Георгій Мітіленський",
+    "title_en": "St George of Mytilene",
+    "file": "Menaion icon (17 c., TsAK) - April.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.%2C_TsAK)_-_April.jpg",
+    "revision_minute": "2025-12-19T15:04",
+    "original_width": 3009,
+    "original_height": 4000,
+    "sha1": "9abb8a74958edcac52c15eb73459f83312e4bac9",
+    "artist": "Невідомий іконописець · перша чверть XVII ст. · музей «Церковно-археологічний кабінет» · фрагмент мінейної ікони",
+    "artist_en": "Unknown icon painter · first quarter of the 17th century · Church-Archaeological Cabinet Museum · detail of menaion icon",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "crop": [
+      2435,
+      511,
+      313,
+      709
+    ],
+    "dates": [
+      "04-07"
+    ],
+    "editorial_note": "Фрагмент за поіменною анотацією Commons. SHA-1 належить повному оригіналу; візуальний огляд кадрування обов'язковий до випуску."
+  },
+  {
+    "id": "herodion_apostle",
+    "title": "Апостол Іродіон",
+    "title_en": "St Herodion of Patras",
+    "file": "Menaion icon (17 c., TsAK) - April.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.%2C_TsAK)_-_April.jpg",
+    "revision_minute": "2025-12-19T15:04",
+    "original_width": 3009,
+    "original_height": 4000,
+    "sha1": "9abb8a74958edcac52c15eb73459f83312e4bac9",
+    "artist": "Невідомий іконописець · перша чверть XVII ст. · музей «Церковно-археологічний кабінет» · фрагмент мінейної ікони",
+    "artist_en": "Unknown icon painter · first quarter of the 17th century · Church-Archaeological Cabinet Museum · detail of menaion icon",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "crop": [
+      219,
+      1372,
+      198,
+      662
+    ],
+    "dates": [
+      "04-08"
+    ],
+    "editorial_note": "Фрагмент за поіменною анотацією Commons. SHA-1 належить повному оригіналу; візуальний огляд кадрування обов'язковий до випуску."
+  },
+  {
+    "id": "eupsychius",
+    "title": "Мученик Євпсихій Кесарійський",
+    "title_en": "St Eupsychius of Caesarea",
+    "file": "Menaion icon (17 c., TsAK) - April.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.%2C_TsAK)_-_April.jpg",
+    "revision_minute": "2025-12-19T15:04",
+    "original_width": 3009,
+    "original_height": 4000,
+    "sha1": "9abb8a74958edcac52c15eb73459f83312e4bac9",
+    "artist": "Невідомий іконописець · перша чверть XVII ст. · музей «Церковно-археологічний кабінет» · фрагмент мінейної ікони",
+    "artist_en": "Unknown icon painter · first quarter of the 17th century · Church-Archaeological Cabinet Museum · detail of menaion icon",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "crop": [
+      704,
+      1361,
+      266,
+      662
+    ],
+    "dates": [
+      "04-09"
+    ],
+    "editorial_note": "Фрагмент за поіменною анотацією Commons. SHA-1 належить повному оригіналу; візуальний огляд кадрування обов'язковий до випуску."
+  },
+  {
+    "id": "terence_pompeius",
+    "title": "Мученики Терентій і Помпій",
+    "title_en": "Ss Terence and Pompeius",
+    "file": "Menaion icon (17 c., TsAK) - April.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.%2C_TsAK)_-_April.jpg",
+    "revision_minute": "2025-12-19T15:04",
+    "original_width": 3009,
+    "original_height": 4000,
+    "sha1": "9abb8a74958edcac52c15eb73459f83312e4bac9",
+    "artist": "Невідомий іконописець · перша чверть XVII ст. · музей «Церковно-археологічний кабінет» · фрагмент мінейної ікони",
+    "artist_en": "Unknown icon painter · first quarter of the 17th century · Church-Archaeological Cabinet Museum · detail of menaion icon",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "crop": [
+      991,
+      1351,
+      396,
+      678
+    ],
+    "dates": [
+      "04-10"
+    ],
+    "editorial_note": "Фрагмент за поіменною анотацією Commons. SHA-1 належить повному оригіналу; візуальний огляд кадрування обов'язковий до випуску."
+  },
+  {
+    "id": "antipas_pergamum",
+    "title": "Священномученик Антипа Пергамський",
+    "title_en": "St Antipas of Pergamum",
+    "file": "Menaion icon (17 c., TsAK) - April.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.%2C_TsAK)_-_April.jpg",
+    "revision_minute": "2025-12-19T15:04",
+    "original_width": 3009,
+    "original_height": 4000,
+    "sha1": "9abb8a74958edcac52c15eb73459f83312e4bac9",
+    "artist": "Невідомий іконописець · перша чверть XVII ст. · музей «Церковно-археологічний кабінет» · фрагмент мінейної ікони",
+    "artist_en": "Unknown icon painter · first quarter of the 17th century · Church-Archaeological Cabinet Museum · detail of menaion icon",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "crop": [
+      1398,
+      1330,
+      229,
+      688
+    ],
+    "dates": [
+      "04-11"
+    ],
+    "editorial_note": "Фрагмент за поіменною анотацією Commons. SHA-1 належить повному оригіналу; візуальний огляд кадрування обов'язковий до випуску."
+  },
+  {
+    "id": "basil_parion",
+    "title": "Святитель Василій Парійський",
+    "title_en": "St Basil the Confessor of Parium",
+    "file": "Menaion icon (17 c., TsAK) - April.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.%2C_TsAK)_-_April.jpg",
+    "revision_minute": "2025-12-19T15:04",
+    "original_width": 3009,
+    "original_height": 4000,
+    "sha1": "9abb8a74958edcac52c15eb73459f83312e4bac9",
+    "artist": "Невідомий іконописець · перша чверть XVII ст. · музей «Церковно-археологічний кабінет» · фрагмент мінейної ікони",
+    "artist_en": "Unknown icon painter · first quarter of the 17th century · Church-Archaeological Cabinet Museum · detail of menaion icon",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "crop": [
+      1637,
+      1335,
+      172,
+      688
+    ],
+    "dates": [
+      "04-12"
+    ],
+    "editorial_note": "Фрагмент за поіменною анотацією Commons. SHA-1 належить повному оригіналу; візуальний огляд кадрування обов'язковий до випуску."
+  },
+  {
+    "id": "artemon_laodicea",
+    "title": "Священномученик Артемон Лаодикійський",
+    "title_en": "St Artemon of Laodicea",
+    "file": "Menaion icon (17 c., TsAK) - April.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.%2C_TsAK)_-_April.jpg",
+    "revision_minute": "2025-12-19T15:04",
+    "original_width": 3009,
+    "original_height": 4000,
+    "sha1": "9abb8a74958edcac52c15eb73459f83312e4bac9",
+    "artist": "Невідомий іконописець · перша чверть XVII ст. · музей «Церковно-археологічний кабінет» · фрагмент мінейної ікони",
+    "artist_en": "Unknown icon painter · first quarter of the 17th century · Church-Archaeological Cabinet Museum · detail of menaion icon",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "crop": [
+      1783,
+      1340,
+      115,
+      662
+    ],
+    "dates": [
+      "04-13"
+    ],
+    "editorial_note": "Фрагмент за поіменною анотацією Commons. SHA-1 належить повному оригіналу; візуальний огляд кадрування обов'язковий до випуску."
+  },
+  {
+    "id": "martin_confessor",
+    "title": "Святитель Мартин Сповідник",
+    "title_en": "St Martin the Confessor",
+    "file": "Menaion icon (17 c., TsAK) - April.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.%2C_TsAK)_-_April.jpg",
+    "revision_minute": "2025-12-19T15:04",
+    "original_width": 3009,
+    "original_height": 4000,
+    "sha1": "9abb8a74958edcac52c15eb73459f83312e4bac9",
+    "artist": "Невідомий іконописець · перша чверть XVII ст. · музей «Церковно-археологічний кабінет» · фрагмент мінейної ікони",
+    "artist_en": "Unknown icon painter · first quarter of the 17th century · Church-Archaeological Cabinet Museum · detail of menaion icon",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "crop": [
+      1909,
+      1340,
+      162,
+      657
+    ],
+    "dates": [
+      "04-14"
+    ],
+    "editorial_note": "Фрагмент за поіменною анотацією Commons. SHA-1 належить повному оригіналу; візуальний огляд кадрування обов'язковий до випуску."
+  },
+  {
+    "id": "aristarchus_pudens_trophimus",
+    "title": "Апостоли Аристарх, Пуд і Трофим",
+    "title_en": "Ss Aristarchus, Pudens and Trophimus",
+    "file": "Menaion icon (17 c., TsAK) - April.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.%2C_TsAK)_-_April.jpg",
+    "revision_minute": "2025-12-19T15:04",
+    "original_width": 3009,
+    "original_height": 4000,
+    "sha1": "9abb8a74958edcac52c15eb73459f83312e4bac9",
+    "artist": "Невідомий іконописець · перша чверть XVII ст. · музей «Церковно-археологічний кабінет» · фрагмент мінейної ікони",
+    "artist_en": "Unknown icon painter · first quarter of the 17th century · Church-Archaeological Cabinet Museum · detail of menaion icon",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "crop": [
+      2472,
+      1236,
+      381,
+      808
+    ],
+    "dates": [
+      "04-15"
+    ],
+    "editorial_note": "Фрагмент за поіменною анотацією Commons. SHA-1 належить повному оригіналу; візуальний огляд кадрування обов'язковий до випуску."
+  },
+  {
+    "id": "agape_irene_chionia",
+    "title": "Мучениці Агапія, Ірина і Хіонія",
+    "title_en": "Ss Agape, Irene and Chionia",
+    "file": "Menaion icon (17 c., TsAK) - April.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.%2C_TsAK)_-_April.jpg",
+    "revision_minute": "2025-12-19T15:04",
+    "original_width": 3009,
+    "original_height": 4000,
+    "sha1": "9abb8a74958edcac52c15eb73459f83312e4bac9",
+    "artist": "Невідомий іконописець · перша чверть XVII ст. · музей «Церковно-археологічний кабінет» · фрагмент мінейної ікони",
+    "artist_en": "Unknown icon painter · first quarter of the 17th century · Church-Archaeological Cabinet Museum · detail of menaion icon",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "crop": [
+      209,
+      2086,
+      381,
+      725
+    ],
+    "dates": [
+      "04-16"
+    ],
+    "editorial_note": "Фрагмент за поіменною анотацією Commons. SHA-1 належить повному оригіналу; візуальний огляд кадрування обов'язковий до випуску."
+  },
+  {
+    "id": "acacius_melitene",
+    "title": "Святитель Акакій Мелітинський",
+    "title_en": "St Acathius of Melitene",
+    "file": "Menaion icon (17 c., TsAK) - April.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.%2C_TsAK)_-_April.jpg",
+    "revision_minute": "2025-12-19T15:04",
+    "original_width": 3009,
+    "original_height": 4000,
+    "sha1": "9abb8a74958edcac52c15eb73459f83312e4bac9",
+    "artist": "Невідомий іконописець · перша чверть XVII ст. · музей «Церковно-археологічний кабінет» · фрагмент мінейної ікони",
+    "artist_en": "Unknown icon painter · first quarter of the 17th century · Church-Archaeological Cabinet Museum · detail of menaion icon",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "crop": [
+      521,
+      2091,
+      183,
+      714
+    ],
+    "dates": [
+      "04-17"
+    ],
+    "editorial_note": "Фрагмент за поіменною анотацією Commons. SHA-1 належить повному оригіналу; візуальний огляд кадрування обов'язковий до випуску."
+  },
+  {
+    "id": "john_paleolavrite",
+    "title": "Преподобний Іоан Ветхопечерник",
+    "title_en": "St John Paleolavrite",
+    "file": "Menaion icon (17 c., TsAK) - April.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.%2C_TsAK)_-_April.jpg",
+    "revision_minute": "2025-12-19T15:04",
+    "original_width": 3009,
+    "original_height": 4000,
+    "sha1": "9abb8a74958edcac52c15eb73459f83312e4bac9",
+    "artist": "Невідомий іконописець · перша чверть XVII ст. · музей «Церковно-археологічний кабінет» · фрагмент мінейної ікони",
+    "artist_en": "Unknown icon painter · first quarter of the 17th century · Church-Archaeological Cabinet Museum · detail of menaion icon",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "crop": [
+      1345,
+      2107,
+      235,
+      694
+    ],
+    "dates": [
+      "04-19"
+    ],
+    "editorial_note": "Фрагмент за поіменною анотацією Commons. SHA-1 належить повному оригіналу; візуальний огляд кадрування обов'язковий до випуску."
+  },
+  {
+    "id": "maximian_constantinople",
+    "title": "Святитель Максиміан Константинопольський",
+    "title_en": "St Maximianus of Constantinople",
+    "file": "Menaion icon (17 c., TsAK) - April.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.%2C_TsAK)_-_April.jpg",
+    "revision_minute": "2025-12-19T15:04",
+    "original_width": 3009,
+    "original_height": 4000,
+    "sha1": "9abb8a74958edcac52c15eb73459f83312e4bac9",
+    "artist": "Невідомий іконописець · перша чверть XVII ст. · музей «Церковно-археологічний кабінет» · фрагмент мінейної ікони",
+    "artist_en": "Unknown icon painter · first quarter of the 17th century · Church-Archaeological Cabinet Museum · detail of menaion icon",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "crop": [
+      2107,
+      2117,
+      172,
+      688
+    ],
+    "dates": [
+      "04-21"
+    ],
+    "editorial_note": "Фрагмент за поіменною анотацією Commons. SHA-1 належить повному оригіналу; візуальний огляд кадрування обов'язковий до випуску."
+  },
+  {
+    "id": "theodore_sykeon",
+    "title": "Преподобний Феодор Сикеот",
+    "title_en": "St Theodore of Sykeon",
+    "file": "Menaion icon (17 c., TsAK) - April.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.%2C_TsAK)_-_April.jpg",
+    "revision_minute": "2025-12-19T15:04",
+    "original_width": 3009,
+    "original_height": 4000,
+    "sha1": "9abb8a74958edcac52c15eb73459f83312e4bac9",
+    "artist": "Невідомий іконописець · перша чверть XVII ст. · музей «Церковно-археологічний кабінет» · фрагмент мінейної ікони",
+    "artist_en": "Unknown icon painter · first quarter of the 17th century · Church-Archaeological Cabinet Museum · detail of menaion icon",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "crop": [
+      2300,
+      2117,
+      172,
+      673
+    ],
+    "dates": [
+      "04-22"
+    ],
+    "editorial_note": "Фрагмент за поіменною анотацією Commons. SHA-1 належить повному оригіналу; візуальний огляд кадрування обов'язковий до випуску."
+  },
+  {
+    "id": "sabbas_stratelates",
+    "title": "Мученик Сава Стратилат",
+    "title_en": "St Sabbas Stratelates",
+    "file": "Menaion icon (17 c., TsAK) - April.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.%2C_TsAK)_-_April.jpg",
+    "revision_minute": "2025-12-19T15:04",
+    "original_width": 3009,
+    "original_height": 4000,
+    "sha1": "9abb8a74958edcac52c15eb73459f83312e4bac9",
+    "artist": "Невідомий іконописець · перша чверть XVII ст. · музей «Церковно-археологічний кабінет» · фрагмент мінейної ікони",
+    "artist_en": "Unknown icon painter · first quarter of the 17th century · Church-Archaeological Cabinet Museum · detail of menaion icon",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "crop": [
+      209,
+      2842,
+      313,
+      767
+    ],
+    "dates": [
+      "04-24"
+    ],
+    "editorial_note": "Фрагмент за поіменною анотацією Commons. SHA-1 належить повному оригіналу; візуальний огляд кадрування обов'язковий до випуску."
+  },
+  {
+    "id": "basil_amasea",
+    "title": "Священномученик Василій Амасійський",
+    "title_en": "St Basil of Amasea",
+    "file": "Menaion icon (17 c., TsAK) - April.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.%2C_TsAK)_-_April.jpg",
+    "revision_minute": "2025-12-19T15:04",
+    "original_width": 3009,
+    "original_height": 4000,
+    "sha1": "9abb8a74958edcac52c15eb73459f83312e4bac9",
+    "artist": "Невідомий іконописець · перша чверть XVII ст. · музей «Церковно-археологічний кабінет» · фрагмент мінейної ікони",
+    "artist_en": "Unknown icon painter · first quarter of the 17th century · Church-Archaeological Cabinet Museum · detail of menaion icon",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "crop": [
+      782,
+      2868,
+      219,
+      741
+    ],
+    "dates": [
+      "04-26"
+    ],
+    "editorial_note": "Фрагмент за поіменною анотацією Commons. SHA-1 належить повному оригіналу; візуальний огляд кадрування обов'язковий до випуску."
+  },
+  {
+    "id": "simeon_jerusalem",
+    "title": "Апостол і священномученик Симеон Єрусалимський",
+    "title_en": "St Simeon of Jerusalem",
+    "file": "Menaion icon (17 c., TsAK) - April.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.%2C_TsAK)_-_April.jpg",
+    "revision_minute": "2025-12-19T15:04",
+    "original_width": 3009,
+    "original_height": 4000,
+    "sha1": "9abb8a74958edcac52c15eb73459f83312e4bac9",
+    "artist": "Невідомий іконописець · перша чверть XVII ст. · музей «Церковно-археологічний кабінет» · фрагмент мінейної ікони",
+    "artist_en": "Unknown icon painter · first quarter of the 17th century · Church-Archaeological Cabinet Museum · detail of menaion icon",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "crop": [
+      1272,
+      2900,
+      193,
+      678
+    ],
+    "dates": [
+      "04-27"
+    ],
+    "editorial_note": "Фрагмент за поіменною анотацією Commons. SHA-1 належить повному оригіналу; візуальний огляд кадрування обов'язковий до випуску."
+  },
+  {
+    "id": "jason_sosipater",
+    "title": "Апостоли Ясон і Сосипатр",
+    "title_en": "Ss Jason and Sosipater",
+    "file": "Menaion icon (17 c., TsAK) - April.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.%2C_TsAK)_-_April.jpg",
+    "revision_minute": "2025-12-19T15:04",
+    "original_width": 3009,
+    "original_height": 4000,
+    "sha1": "9abb8a74958edcac52c15eb73459f83312e4bac9",
+    "artist": "Невідомий іконописець · перша чверть XVII ст. · музей «Церковно-археологічний кабінет» · фрагмент мінейної ікони",
+    "artist_en": "Unknown icon painter · first quarter of the 17th century · Church-Archaeological Cabinet Museum · detail of menaion icon",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "crop": [
+      1481,
+      2915,
+      464,
+      652
+    ],
+    "dates": [
+      "04-28"
+    ],
+    "editorial_note": "Фрагмент за поіменною анотацією Commons. SHA-1 належить повному оригіналу; візуальний огляд кадрування обов'язковий до випуску."
+  },
+  {
+    "id": "nine_cyzicus",
+    "title": "Дев'ять мучеників Кизицьких",
+    "title_en": "Nine Martyrs of Cyzicus",
+    "file": "Menaion icon (17 c., TsAK) - April.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.%2C_TsAK)_-_April.jpg",
+    "revision_minute": "2025-12-19T15:04",
+    "original_width": 3009,
+    "original_height": 4000,
+    "sha1": "9abb8a74958edcac52c15eb73459f83312e4bac9",
+    "artist": "Невідомий іконописець · перша чверть XVII ст. · музей «Церковно-археологічний кабінет» · фрагмент мінейної ікони",
+    "artist_en": "Unknown icon painter · first quarter of the 17th century · Church-Archaeological Cabinet Museum · detail of menaion icon",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "crop": [
+      1971,
+      2889,
+      558,
+      673
+    ],
+    "dates": [
+      "04-29"
+    ],
+    "editorial_note": "Фрагмент за поіменною анотацією Commons. SHA-1 належить повному оригіналу; візуальний огляд кадрування обов'язковий до випуску."
+  },
+  {
+    "id": "james_zebedee",
+    "title": "Апостол Яків Зеведеїв",
+    "title_en": "St James son of Zebedee",
+    "file": "Menaion icon (17 c., TsAK) - April.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.%2C_TsAK)_-_April.jpg",
+    "revision_minute": "2025-12-19T15:04",
+    "original_width": 3009,
+    "original_height": 4000,
+    "sha1": "9abb8a74958edcac52c15eb73459f83312e4bac9",
+    "artist": "Невідомий іконописець · перша чверть XVII ст. · музей «Церковно-археологічний кабінет» · фрагмент мінейної ікони",
+    "artist_en": "Unknown icon painter · first quarter of the 17th century · Church-Archaeological Cabinet Museum · detail of menaion icon",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "crop": [
+      2529,
+      2874,
+      297,
+      683
+    ],
+    "dates": [
+      "04-30"
+    ],
+    "editorial_note": "Фрагмент за поіменною анотацією Commons. SHA-1 належить повному оригіналу; візуальний огляд кадрування обов'язковий до випуску."
   }
 ]

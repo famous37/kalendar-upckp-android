@@ -99,6 +99,11 @@ for item in items:
     raw = download_verified(item)
     with Image.open(io.BytesIO(raw)) as original:
         image = ImageOps.exif_transpose(original).convert("RGB")
+        if "crop" in item:
+            x,y,w,h = item["crop"]
+            if image.size != (item["original_width"],item["original_height"]) or min(x,y)<0 or min(w,h)<=0 or x+w>image.width or y+h>image.height:
+                raise SystemExit("Invalid annotated crop: "+item["id"])
+            image = image.crop((x,y,x+w,y+h))
         image.thumbnail((1600,1600), Image.Resampling.LANCZOS)
         output = io.BytesIO()
         image.save(output, "WEBP", quality=88, method=6)
