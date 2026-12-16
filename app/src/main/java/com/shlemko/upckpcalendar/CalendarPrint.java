@@ -4,6 +4,9 @@ import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.ParcelFileDescriptor;
+import android.graphics.Bitmap;
+import android.graphics.pdf.PdfRenderer;
 import android.text.InputType;
 import android.view.View;
 import android.widget.*;
@@ -41,32 +44,102 @@ final class CalendarPrint {
         field(ui,body,a.getString(R.string.calendar_style),style);
         Spinner language=ui.selector(new String[]{"Українська","English"},en?1:0,tr(en,"Мова видання","Edition language"));
         field(ui,body,tr(en,"Мова видання","Edition language"),language);
+        TextView artNote=ui.body("",ui.muted);ui.above(body,artNote,6);
         TextView error=ui.body("",ui.accent);ui.above(body,error,8);
         CalendarDialog dialog=new CalendarDialog(a,tr(en,"Календар для друку","Printable calendar"),ui.scroll(body),true);
         dialog.action(tr(en,"Створити PDF","Create PDF"),()->{
             try{
-                int y=Integer.parseInt(year.getText().toString());
-                CalendarPrintPdf.Options o=new CalendarPrintPdf.Options(y,month.getSelectedItemPosition(),mode.getSelectedItemPosition(),paper.getSelectedItemPosition(),CalendarStyle.of(style.getSelectedItemPosition()),language.getSelectedItemPosition()==1?Locale.ENGLISH:Locale.forLanguageTag("uk-UA"),art.isChecked(),color.isChecked());
+                CalendarPrintPdf.Options o=options(year,month,mode,paper,style,language,art,color);
                 Bundle b=new Bundle();b.putInt("year",o.year);b.putInt("month",o.month);b.putInt("mode",o.mode);b.putInt("paper",o.paper);
                 b.putInt("style",o.style.ordinal());b.putString("locale",o.locale.toLanguageTag());b.putBoolean("art",o.art);b.putBoolean("color",o.color);
                 Intent create=new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/pdf");
-                String period=o.month==0?String.valueOf(y):String.format(Locale.ROOT,"%04d-%02d",y,o.month);
+                String period=o.month==0?String.valueOf(o.year):String.format(Locale.ROOT,"%04d-%02d",o.year,o.month);
                 String[] types={"liturgical","flip","wall","classic"};
                 create.putExtra(Intent.EXTRA_TITLE,"Calendar-"+period+"-"+types[o.mode]+".pdf");
                 a.pendingCalendarPrint=b;a.startActivityForResult(create,REQUEST);dialog.dismiss();
             }catch(IllegalArgumentException e){error.setText(tr(en,"Перевірте рік (2–9998) і формат. Річний місяцеслов: A3, A2 або A1; рекомендовано A2/A1.","Check year (2–9998) and paper size. Annual traditional calendar: A3, A2 or A1; A2/A1 recommended."));}
             catch(android.content.ActivityNotFoundException e){a.pendingCalendarPrint=null;error.setText(tr(en,"Немає системного засобу збереження PDF.","No system PDF save provider."));}
         });
+        dialog.secondaryAction(tr(en,"Попередній перегляд","Preview"),()->{
+            try{error.setText("");preview(a,options(year,month,mode,paper,style,language,art,color),en);}
+            catch(IllegalArgumentException e){error.setText(tr(en,"Перевірте рік і формат паперу.","Check the year and paper size."));}
+        });
+        Runnable artStatus=()->{
+            boolean visible=mode.getSelectedItemPosition()!=CalendarPrintPdf.FULL;
+            art.setVisibility(visible?View.VISIBLE:View.GONE);
+            artNote.setVisibility(visible&&art.isChecked()?View.VISIBLE:View.GONE);
+            artNote.setText(tr(en,"Використовуються лише окремі друковані ілюстрації. За їх відсутності видання буде без відповідного зображення.","Only dedicated print artwork is used. Missing illustrations are omitted."));
+        };
+        art.setOnCheckedChangeListener((button,checked)->artStatus.run());
         mode.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener(){
             public void onItemSelected(android.widget.AdapterView<?> parent,View v,int position,long id){
-                art.setVisibility(position==CalendarPrintPdf.FLIP||position==CalendarPrintPdf.CLASSIC?View.VISIBLE:View.GONE);
-                if(position!=CalendarPrintPdf.FLIP&&paper.getSelectedItemPosition()==CalendarPrintPdf.TWO_UP)paper.setSelection(CalendarPrintPdf.A4);
-                if(position==CalendarPrintPdf.WALL&&paper.getSelectedItemPosition()==CalendarPrintPdf.A5)paper.setSelection(CalendarPrintPdf.A3);
-                if(position==CalendarPrintPdf.CLASSIC&&paper.getSelectedItemPosition()<CalendarPrintPdf.A3)paper.setSelection(CalendarPrintPdf.A2);
+                paper.setSelection(position==CalendarPrintPdf.WALL?CalendarPrintPdf.A3:position==CalendarPrintPdf.CLASSIC?CalendarPrintPdf.A2:CalendarPrintPdf.A5);
+                artStatus.run();
             }
             public void onNothingSelected(android.widget.AdapterView<?> parent){}
         });
-        dialog.show();
+        artStatus.run();dialog.show();
+    }
+    private static CalendarPrintPdf.Options options(EditText year,Spinner month,Spinner mode,Spinner paper,Spinner style,Spinner language,Switch art,Switch color){
+        return new CalendarPrintPdf.Options(Integer.parseInt(year.getText().toString()),month.getSelectedItemPosition(),mode.getSelectedItemPosition(),paper.getSelectedItemPosition(),CalendarStyle.of(style.getSelectedItemPosition()),language.getSelectedItemPosition()==1?Locale.ENGLISH:Locale.forLanguageTag("uk-UA"),art.isChecked(),color.isChecked());
+    }
+    /** Render the actual exported PDF, not an approximation of the layout. */
+    private static void preview(MainActivity a,CalendarPrintPdf.Options o,boolean en){
+        CalendarUi ui=a.ui;
+        android.content.Context ctx=a.getApplicationContext();CalendarData data=a.data;
+        LinearLayout body=ui.page();
+        TextView status=ui.body(tr(en,"Створення попереднього перегляду…","Preparing preview…"),ui.muted);
+        body.addView(status);
+        ImageView picture=new ImageView(a);picture.setAdjustViewBounds(true);picture.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        picture.setContentDescription(tr(en,"Сторінка PDF","PDF page"));
+        body.addView(picture,new LinearLayout.LayoutParams(-1,-2));
+        CalendarDialog dlg=new CalendarDialog(a,tr(en,"Попередній перегляд PDF","PDF preview"),ui.scroll(body));
+        android.os.Handler main=new android.os.Handler(android.os.Looper.getMainLooper());
+        final File[] pdf={null};final int[] current={0},count={0};final boolean[] busy={true},closed={false};
+        final TextView[] previous={null},next={null};
+        Runnable buttons=()->{if(previous[0]!=null){previous[0].setEnabled(!busy[0]&&current[0]>0);previous[0].setAlpha(previous[0].isEnabled()?1f:.4f);}
+            if(next[0]!=null){next[0].setEnabled(!busy[0]&&current[0]+1<count[0]);next[0].setAlpha(next[0].isEnabled()?1f:.4f);}};
+        java.util.function.IntConsumer render=index->{
+            if(closed[0]||busy[0]||pdf[0]==null||index<0||index>=count[0])return;
+            busy[0]=true;buttons.run();File f=pdf[0];
+            worker.execute(()->{
+                Bitmap b=null;try{b=renderPreview(f,index);}catch(Exception e){android.util.Log.e("CalendarPrint","Preview page failed",e);}
+                final Bitmap rendered=b;
+                main.post(()->{if(closed[0]){if(rendered!=null)rendered.recycle();return;}
+                    busy[0]=false;if(rendered==null)status.setText(tr(en,"Не вдалося відобразити сторінку.","Page preview failed."));
+                    else{current[0]=index;picture.setImageBitmap(rendered);status.setText((index+1)+" / "+count[0]);}buttons.run();});
+            });
+        };
+        previous[0]=dlg.action(tr(en,"Попередня сторінка","Previous page"),()->render.accept(current[0]-1));
+        next[0]=dlg.action(tr(en,"Наступна сторінка","Next page"),()->render.accept(current[0]+1));
+        buttons.run();
+        dlg.dialog.setOnDismissListener(d->{closed[0]=true;picture.setImageDrawable(null);File f=pdf[0];pdf[0]=null;if(f!=null)worker.execute(()->f.delete());});
+        dlg.show();
+        worker.execute(()->{
+            File f=null;Bitmap b=null;int pages=0;
+            try{
+                f=File.createTempFile("calendar-preview-",".pdf",ctx.getCacheDir());
+                try(OutputStream out=new BufferedOutputStream(new FileOutputStream(f))){CalendarPrintPdf.write(ctx,data,o,out);}
+                try(ParcelFileDescriptor fd=ParcelFileDescriptor.open(f,ParcelFileDescriptor.MODE_READ_ONLY);PdfRenderer renderer=new PdfRenderer(fd)){pages=renderer.getPageCount();}
+                b=renderPreview(f,0);
+            }catch(Exception e){android.util.Log.e("CalendarPrint","Preview failed",e);}
+            final File result=f;final Bitmap first=b;final int total=pages;
+            main.post(()->{
+                if(closed[0]||a.isFinishing()||a.isDestroyed()){if(first!=null)first.recycle();if(result!=null)result.delete();return;}
+                busy[0]=false;
+                if(first==null||total==0){if(result!=null)result.delete();status.setText(tr(en,"Не вдалося створити перегляд. Перевірте формат або виберіть більший аркуш.","Preview failed. Check the format or choose a larger sheet."));}
+                else{pdf[0]=result;count[0]=total;picture.setImageBitmap(first);status.setText("1 / "+total);}
+                buttons.run();
+            });
+        });
+    }
+    private static Bitmap renderPreview(File f,int index)throws IOException{
+        try(ParcelFileDescriptor fd=ParcelFileDescriptor.open(f,ParcelFileDescriptor.MODE_READ_ONLY);PdfRenderer renderer=new PdfRenderer(fd);PdfRenderer.Page page=renderer.openPage(index)){
+            float scale=1800f/Math.max(page.getWidth(),page.getHeight());
+            Bitmap b=Bitmap.createBitmap(Math.max(1,Math.round(page.getWidth()*scale)),Math.max(1,Math.round(page.getHeight()*scale)),Bitmap.Config.ARGB_8888);
+            b.eraseColor(android.graphics.Color.WHITE);
+            try{page.render(b,null,null,PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY);return b;}catch(RuntimeException e){b.recycle();throw e;}
+        }
     }
     private static void field(CalendarUi ui,LinearLayout body,String name,View view){ui.above(body,ui.metadata(name,ui.muted),10);ui.above(body,view,4);}
     static void result(MainActivity a,int resultCode,Intent intent){
