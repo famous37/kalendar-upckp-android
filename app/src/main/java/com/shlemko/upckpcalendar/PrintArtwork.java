@@ -8,9 +8,9 @@ import java.util.*;
 
 /** Strictly separate, print-only collection. No fallback to historical screen thumbnails. */
 final class PrintArtwork {
-    private static final String[] IDS={"nativity","baptism","meeting","annunciation","palm","pascha","ascension","pentecost","transfiguration","dormition","nativity_mary","cross","presentation","pokrov","circumcision","nativity_john_baptist","peter_paul","beheading_john","triumph_orthodoxy","gregory_palamas","john_climacus","mary_egypt","all_saints","nicholas","archangel_michael","demetrius","protection_cross","lazarus_raising"};
-    private static final String[] UK={"Різдво Христове","Богоявлення","Стрітення Господнє","Благовіщення","Вхід Господній у Єрусалим","Воскресіння Христове","Вознесіння Господнє","П’ятидесятниця","Преображення Господнє","Успіння Богородиці","Різдво Богородиці","Воздвиження Хреста","Введення в храм Богородиці","Покрова Богородиці","Обрізання Господнє","Різдво Іоана Предтечі","Апостоли Петро і Павло","Усікновення глави Іоана Предтечі","Торжество Православ’я","Святитель Григорій Палама","Преподобний Іоан Ліствичник","Преподобна Марія Єгипетська","Собор усіх святих","Святитель Миколай Чудотворець","Собор Архістратига Михаїла","Великомученик Димитрій Солунський","Винесення Чесного Хреста","Воскресіння Лазаря"};
-    private static final String[] EN={"Nativity of Christ","Theophany","Meeting of the Lord","Annunciation","Entry into Jerusalem","Resurrection of Christ","Ascension","Pentecost","Transfiguration","Dormition of the Theotokos","Nativity of the Theotokos","Exaltation of the Cross","Entry of the Theotokos","Protection of the Theotokos","Circumcision of the Lord","Nativity of John the Forerunner","Apostles Peter and Paul","Beheading of John the Forerunner","Triumph of Orthodoxy","St Gregory Palamas","St John Climacus","St Mary of Egypt","All Saints","St Nicholas the Wonderworker","Synaxis of the Archangel Michael","Great Martyr Demetrius of Thessalonica","Procession of the Precious Cross","Raising of Lazarus"};
+    private static final String[] IDS={"nativity","baptism","meeting","annunciation","palm","pascha","ascension","pentecost","transfiguration","dormition","nativity_mary","cross","presentation","pokrov","circumcision","nativity_john_baptist","peter_paul","beheading_john","triumph_orthodoxy","gregory_palamas","john_climacus","mary_egypt","all_saints","nicholas","archangel_michael","demetrius","protection_cross","lazarus_raising","george","agapitus_kyiv_caves","bartholomew_barnabas","volodymyr","olha","elijah","panteleimon"};
+    private static final String[] UK={"Різдво Христове","Богоявлення","Стрітення Господнє","Благовіщення","Вхід Господній у Єрусалим","Воскресіння Христове","Вознесіння Господнє","П’ятидесятниця","Преображення Господнє","Успіння Богородиці","Різдво Богородиці","Воздвиження Хреста","Введення в храм Богородиці","Покрова Богородиці","Обрізання Господнє","Різдво Іоана Предтечі","Апостоли Петро і Павло","Усікновення глави Іоана Предтечі","Торжество Православ’я","Святитель Григорій Палама","Преподобний Іоан Ліствичник","Преподобна Марія Єгипетська","Собор усіх святих","Святитель Миколай Чудотворець","Собор Архістратига Михаїла","Великомученик Димитрій Солунський","Винесення Чесного Хреста","Воскресіння Лазаря","Великомученик Юрій Переможець","Преподобний Агапіт Печерський","Апостоли Варфоломій і Варнава","Рівноапостольний князь Володимир","Рівноапостольна княгиня Ольга","Пророк Ілля","Великомученик і цілитель Пантелеймон"};
+    private static final String[] EN={"Nativity of Christ","Theophany","Meeting of the Lord","Annunciation","Entry into Jerusalem","Resurrection of Christ","Ascension","Pentecost","Transfiguration","Dormition of the Theotokos","Nativity of the Theotokos","Exaltation of the Cross","Entry of the Theotokos","Protection of the Theotokos","Circumcision of the Lord","Nativity of John the Forerunner","Apostles Peter and Paul","Beheading of John the Forerunner","Triumph of Orthodoxy","St Gregory Palamas","St John Climacus","St Mary of Egypt","All Saints","St Nicholas the Wonderworker","Synaxis of the Archangel Michael","Great Martyr Demetrius of Thessalonica","Procession of the Precious Cross","Raising of Lazarus","Great Martyr George the Victory-Bearer","Venerable Agapitus of the Kyiv Caves","Apostles Bartholomew and Barnabas","Equal-to-the-Apostles Prince Volodymyr","Equal-to-the-Apostles Princess Olha","Prophet Elijah","Great Martyr and Healer Panteleimon"};
     private static final List<String> allowed=Arrays.asList(IDS);
     static String title(String id,boolean en){int i=allowed.indexOf(id);return i<0?"":(en?EN:UK)[i];}
     /** Print subjects deliberately do not depend on the screen-art filename map. */
@@ -20,9 +20,16 @@ final class PrintArtwork {
             case 106:return "baptism";
             case 202:return "meeting";
             case 325:return "annunciation";
+            case 423:return "george";
             case 509:case 1206:return "nicholas";
+            case 601:return "agapitus_kyiv_caves";
+            case 611:return "bartholomew_barnabas";
             case 624:return "nativity_john_baptist";
             case 629:return "peter_paul";
+            case 711:return "olha";
+            case 715:return "volodymyr";
+            case 720:return "elijah";
+            case 727:return "panteleimon";
             case 801:return "protection_cross";
             case 806:return "transfiguration";
             case 815:return "dormition";
@@ -60,7 +67,7 @@ final class PrintArtwork {
             case "palm":case "ascension":case "pentecost":case "transfiguration":
             case "dormition":case "nativity_mary":case "cross":case "presentation":return 80;
             case "pokrov":case "peter_paul":case "nativity_john_baptist":
-            case "beheading_john":case "circumcision":return 60;
+            case "beheading_john":case "circumcision":case "volodymyr":return 60;
             default:return 40;
         }
     }
