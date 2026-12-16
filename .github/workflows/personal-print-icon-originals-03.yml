@@ -1,0 +1,118 @@
+name: Personal print icon originals batch 03 (no Android build)
+on:
+  push:
+    branches: ['test/personal-4.2.2']
+    paths: ['.github/workflows/personal-print-icon-originals-03.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  collect:
+    if: github.repository == 'famous37/kalendar-upckp-android' && github.ref == 'refs/heads/test/personal-4.2.2'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Collect selected public historical reproductions
+        run: |
+          python -m pip install --quiet Pillow==11.3.0
+          python -u - <<'PY'
+          import hashlib, json, time, urllib.request, urllib.parse, pathlib
+          from PIL import Image, ImageOps, ImageDraw
+          names = {
+            "cross": "Exaltation of the Cross - Palekh icon (19 c, priv.coll).jpg",
+            "presentation": "Presentation of the Virgin Mary (Poulakis).png",
+            "circumcision": "Абразанне Гасподняе. Жабінка.jpg",
+            "mary_egypt": "Scènes de la vie de saint Zosime et de sainte Marie l’Égyptienne - Musée du Louvre DABCO RF 1972 52 ; AC 861.jpg",
+            "all_saints": "All saints (Greece, c. 1700).jpg",
+            "protection_cross": "Proishozhdenie chestnih drev (1510).jpeg",
+            "agapitus_kyiv_caves": "Агапіт Жидичинський.jpg",
+            "bartholomew_barnabas": "Menaion icon (17 c., TsAK) - June.jpg",
+            "olha": "Františkovy Lázně chrám sv. Olgy ikona 1.jpg",
+            "panteleimon": "St. Panteleimon - Google Art Project.jpg"
+          }
+          root = pathlib.Path("print-icon-candidates")
+          originals = root / "originals"
+          originals.mkdir(parents=True, exist_ok=True)
+          headers = {"User-Agent": "ChurchCalendarPrintResearch/1.0 (https://github.com/famous37/kalendar-upckp-android)"}
+          def fetch(url, limit):
+              allowed = {"commons.wikimedia.org", "upload.wikimedia.org"}
+              if urllib.parse.urlparse(url).hostname not in allowed or not url.startswith("https://"):
+                  raise ValueError("Unexpected download host")
+              for attempt in range(3):
+                  try:
+                      with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=45) as response:
+                          if urllib.parse.urlparse(response.geturl()).hostname not in allowed:
+                              raise ValueError("Unexpected redirect host")
+                          data = response.read(limit+1)
+                          if len(data) > limit:
+                              raise ValueError("Response too large")
+                          return data
+                  except (OSError, TimeoutError):
+                      if attempt == 2:
+                          raise
+                      time.sleep(5*(attempt+1))
+          rows = []
+          thumbs = []
+          for key, name in names.items():
+              row = {"id": key, "requested_file": name, "approved": False, "imported": False}
+              try:
+                  query = urllib.parse.urlencode(dict(action="query", titles="File:"+name, prop="imageinfo", iiprop="url|size|sha1|mime|extmetadata", format="json", formatversion=2, redirects=1))
+                  p, = json.loads(fetch("https://commons.wikimedia.org/w/api.php?"+query, 4000000))["query"]["pages"]
+                  info, = p["imageinfo"]
+                  ext = {k:v.get("value") for k,v in info.get("extmetadata",{}).items()}
+                  license = str(ext.get("LicenseShortName",""))
+                  row.update(title=p["title"], source_page=info["descriptionurl"], source_url=info["url"], license=license, rights=ext, width=info["width"], height=info["height"])
+                  permitted = {"public domain", "public domain mark", "public domain mark 1.0", "cc0", "cc0 1.0", "cc by-sa 4.0", "cc by-sa 3.0", "cc by 4.0", "cc by 3.0"}
+                  if license.strip().lower() not in permitted:
+                      raise ValueError("License needs manual review")
+                  if min(info["width"],info["height"]) < 1000:
+                      raise ValueError("Insufficient source resolution")
+                  if info["size"] > 100000000:
+                      raise ValueError("Source exceeds maximum download size")
+                  raw = fetch(info["url"],100000000)
+                  if len(raw) != info["size"]:
+                      raise ValueError("Original byte count mismatch")
+                  sha1 = hashlib.sha1(raw).hexdigest()
+                  if int(info["sha1"], 36 if len(info["sha1"]) < 40 else 16) != int(sha1,16):
+                      raise ValueError("Original SHA-1 mismatch")
+                  import io
+                  with Image.open(io.BytesIO(raw)) as im:
+                      if im.size != (info["width"],info["height"]):
+                          raise ValueError("Original pixel dimensions mismatch")
+                      im.verify()
+                  with Image.open(io.BytesIO(raw)) as im:
+                      fmt=im.format
+                      if fmt not in {"JPEG","PNG","WEBP","TIFF"}:
+                          raise ValueError("Unsupported raster format")
+                      thumbnail = ImageOps.contain(ImageOps.exif_transpose(im).convert("RGB"), (260,310))
+                  extn={"JPEG":"jpg","PNG":"png","WEBP":"webp","TIFF":"tif"}[fmt]
+                  path=originals/(key+"."+extn)
+                  path.write_bytes(raw)
+                  row.update(file=path.name, sha256=hashlib.sha256(raw).hexdigest(), source_sha1=sha1, bytes=len(raw), status="downloaded_unreviewed")
+                  thumbs.append((key,thumbnail))
+              except Exception as exc:
+                  row.update(status="not_downloaded", error=str(exc))
+              rows.append(row)
+              print(key,row["status"],row.get("error",""),flush=True)
+              time.sleep(1)
+          (root/"manifest.json").write_text(json.dumps(rows,ensure_ascii=False,indent=2),encoding="utf-8")
+          if thumbs:
+              cols=4
+              sheet=Image.new("RGB",(cols*290,((len(thumbs)+cols-1)//cols)*350),"#e8e5de")
+              draw=ImageDraw.Draw(sheet)
+              for i,(key,im) in enumerate(thumbs):
+                  x=(i%cols)*290; y=(i//cols)*350
+                  sheet.paste(im,(x+(290-im.width)//2,y+5))
+                  draw.text((x+8,y+322),key,fill="black")
+              sheet.save(root/"contact-sheet.jpg",quality=93)
+          print("Downloaded:",len(thumbs),"/",len(names))
+          PY
+      - name: Save originals and review sheet
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: historical-print-icon-originals-03
+          path: print-icon-candidates/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
