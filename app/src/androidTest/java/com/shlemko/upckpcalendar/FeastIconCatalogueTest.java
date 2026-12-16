@@ -16,8 +16,11 @@ public class FeastIconCatalogueTest {
                 ChurchDate.style=style;
                 for(int[] date:new int[][]{{2,9},{2,16},{7,28}}){
                     ChurchDate day=new ChurchDate(style.jdn(2027,date[0],date[1]));
-                    assertNull("No shared group image for "+style+" "+date[0]+"/"+date[1],FeastIcon.forDate(day));
+                    String key=FeastIcon.fixedForDate(day);
+                    assertNotEquals("Generic group image must not substitute a specific saint","byzantine_saints",key);
                 }
+                assertEquals("innocent_irkutsk",FeastIcon.fixedForDate(new ChurchDate(style.jdn(2027,2,9))));
+                assertEquals("prochorus_apostle",FeastIcon.fixedForDate(new ChurchDate(style.jdn(2027,7,28))));
             }
         }finally{ChurchDate.style=original;}
     }
@@ -55,7 +58,7 @@ public class FeastIconCatalogueTest {
                 assertTrue(in.read()!=-1);
             }
         }
-        assertEquals("Complete artwork catalogue",274,ids.size());
+        assertEquals("Complete artwork catalogue",402,ids.size());
         CalendarStyle original=ChurchDate.style;
         try{
             for(CalendarStyle style:CalendarStyle.values()){

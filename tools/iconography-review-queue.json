@@ -242,6 +242,55 @@
       "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.,_TsAK)_-_August.jpg",
       "status": "identity_review_required",
       "note": "Анотація Stephen of Rome суперечить музейному опису архідиякона Стефана; не використано. Натомість є Василій юродивий."
+    },
+    {
+      "date": "09-13",
+      "subject_uk": "Корнилій Сотник",
+      "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.,_TsAK)_-_September.jpg",
+      "status": "identity_and_visual_review_required",
+      "note": "Анотація Coronatus of Nicomedia не відповідає Корнилію Сотнику, не використовувати."
+    },
+    {
+      "date": "11-03",
+      "subject_uk": "Акепсим",
+      "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.,_TsAK)_-_November.jpg",
+      "status": "identity_and_visual_review_required",
+      "note": "Музейний опис називає Акепсима, але поіменного прямокутника в опублікованій анотації немає."
+    },
+    {
+      "date": "11-15",
+      "subject_uk": "Паїсій Величковський",
+      "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.,_TsAK)_-_November.jpg",
+      "status": "identity_and_visual_review_required",
+      "note": "Підпис суперечить датуванню ікони XVII ст. (святий жив у XVIII ст.). Не активовано."
+    },
+    {
+      "date": "12-28",
+      "subject_uk": "Мученики Нікомидійські",
+      "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.,_TsAK)_-_December.jpg",
+      "status": "identity_and_visual_review_required",
+      "note": "Анотована сцена 1100,2785,573,772. Перед включенням потрібен візуальний огляд сцени мучеництва."
+    },
+    {
+      "date": "12-29",
+      "subject_uk": "Вифлеємські немовлята",
+      "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.,_TsAK)_-_December.jpg",
+      "status": "identity_and_visual_review_required",
+      "note": "Анотована сцена 1668,2785,584,777. Не активована; на дату є Маркел."
+    },
+    {
+      "date": "12-10",
+      "subject_uk": "Мученик Мина",
+      "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.,_TsAK)_-_December.jpg",
+      "status": "identity_and_visual_review_required",
+      "note": "Уточнити особу за написом: Мина грудневої пам'яті, не Мина листопадовий."
+    },
+    {
+      "date": "12-15",
+      "subject_uk": "Священномученик Єлевферій",
+      "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.,_TsAK)_-_December.jpg",
+      "status": "identity_and_visual_review_required",
+      "note": "Анотація Eleuterus, музейне уточнення кафедри потребує звірки."
     }
   ]
 }
