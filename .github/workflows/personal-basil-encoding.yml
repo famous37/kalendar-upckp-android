@@ -8,6 +8,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: personal-basil-encoding
+  cancel-in-progress: true
 jobs:
   trial:
     if: github.ref == 'refs/heads/test/personal-4.2.2'
@@ -28,10 +31,11 @@ jobs:
       - name: Trial pinned Basil original without writing app resources
         run: |
           python -u - <<'PY'
-          import io, json, runpy, subprocess, tempfile, math
+          import io, json, runpy, subprocess, tempfile, math, sys
           from hashlib import sha1, sha256
           from pathlib import Path
           from PIL import Image, ImageOps, ImageChops, ImageStat
+          sys.path.insert(0, str(Path("tools").resolve()))
           audit = runpy.run_path("tools/audit-base-art-originals.py")
           report = json.loads(Path("tools/base-art-originals-audit-result.json").read_text())
           record = next(x for x in report["records"] if x["id"] == "basil")
