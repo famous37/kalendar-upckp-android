@@ -19,7 +19,7 @@ args = parser.parse_args()
 if (args.id or args.offline) and not args.audit_only:
     parser.error("--id and --offline require --audit-only")
 from PIL import Image, ImageOps
-from art_budget import encode_webp, require_budget
+from art_budget import encode_webp, require_budget, require_quality_dimensions
 
 root = Path(__file__).resolve().parents[1]
 items = json.loads((root / "tools/historical-art.json").read_text(encoding="utf-8"))
@@ -147,7 +147,9 @@ for item in items:
             if image.size != (item["original_width"],item["original_height"]) or min(x,y)<0 or min(w,h)<=0 or x+w>image.width or y+h>image.height:
                 raise SystemExit("Invalid annotated crop: "+item["id"])
             image = image.crop((x,y,x+w,y+h))
+        require_quality_dimensions(image.size, item["id"])
         image, data, quality = encode_webp(image, item)
+        require_quality_dimensions(image.size, item["id"])
     credit = {k: item[k] for k in ("id","title","title_en","file","source","artist","license")}
     for key in ("artist_en", "licenseUrl"):
         if key in item: credit[key] = item[key]

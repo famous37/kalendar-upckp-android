@@ -2,7 +2,7 @@
 import io
 from PIL import Image
 
-MAX_IMAGES = 457
+MAX_IMAGES = 249
 TOTAL_BYTES = 32 * 1024 * 1024
 
 
@@ -31,3 +31,8 @@ def encode_webp(image, item):
 def require_budget(image_count, byte_count):
     if image_count > MAX_IMAGES or byte_count > TOTAL_BYTES:
         raise ValueError(f"Artwork budget exceeded: {image_count} images, {byte_count} bytes")
+
+
+def require_quality_dimensions(size, artwork_id):
+    if min(size) < 240 or max(size) < 400:
+        raise ValueError(f"Insufficient actual artwork resolution: {artwork_id} {size}")

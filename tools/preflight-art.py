@@ -12,7 +12,6 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def load_sources(root):
     records = json.loads((root / 'tools/historical-art.json').read_text(encoding='utf-8'))
-    queue = json.loads((root / 'tools/iconography-review-queue.json').read_text(encoding='utf-8'))['entries']
     groups = {}
     for item in records:
         key = item['file'].replace('_', ' ')
@@ -24,16 +23,6 @@ def load_sources(root):
                 if field in row and row[field] != value:
                     raise ValueError(f'Conflicting {field}: {key}')
                 row[field] = value
-    candidates = [row for row in queue if len(row.get('affected_ids', [])) == 32]
-    if len(candidates) != 1:
-        raise ValueError('Expected one replacement candidate for 32 July fragments')
-    july = candidates[0]
-    if not set(july['affected_ids']) <= {item['id'] for item in records}:
-        raise ValueError('Unknown July replacement ID')
-    groups['__july_replacement__'] = {'file': july['original_url'].rsplit('/', 1)[-1],
-        'source': july['source'], 'url': july['original_url'], 'sha1': july['sha1'],
-        'original_width': july['original_width'], 'original_height': july['original_height'],
-        'original_bytes': july['original_bytes'], 'ids': july['affected_ids'], 'candidate': True}
     return list(groups.values())
 
 

@@ -3,7 +3,7 @@ import io,json,sys,zipfile
 from hashlib import sha256
 from pathlib import Path
 from PIL import Image
-from art_budget import profile, require_budget
+from art_budget import profile, require_budget, require_quality_dimensions
 root=Path(__file__).resolve().parents[1]
 if len(sys.argv)>2: raise SystemExit("Expected a single APK")
 archive=zipfile.ZipFile(sys.argv[1]) if len(sys.argv)==2 else None
@@ -33,6 +33,7 @@ for row in rows:
         maximum, minimum, byte_cap = profile(item)
         assert len(data)<=byte_cap and max(row["width"],row["height"])<=maximum,row["id"]
         assert row["webpBytes"]==len(data) and 68<=row["webpQuality"]<=84,row["id"]
+        require_quality_dimensions((row["width"],row["height"]),row["id"])
         assert row["changes"] and row["changes_en"],row["id"]
     if row["license"].startswith("CC BY"):
         assert row["licenseUrl"].startswith("https://creativecommons.org/licenses/"),row["id"]

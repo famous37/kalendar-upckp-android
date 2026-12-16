@@ -6,12 +6,12 @@
     "days": 366,
     "ukEntries": 1829,
     "enEntries": 1869,
-    "covered": 366,
-    "sourcePinned": 311,
-    "uncovered": 0,
+    "covered": 232,
+    "sourcePinned": 178,
+    "uncovered": 134,
     "baseImages": 20,
-    "importRecords": 437,
-    "allImages": 457
+    "importRecords": 229,
+    "allImages": 249
   },
   "dates": [
     {
@@ -104,27 +104,14 @@
         "seventy_apostles",
         "mark_evangelist",
         "luke_evangelist",
-        "simeon_jerusalem",
-        "thaddeus_edessa",
         "stephen",
-        "philip_deacon",
-        "prochorus_apostle",
         "nicanor_deacon",
         "timothy_apostle",
-        "titus_crete",
-        "philemon_apostle",
         "onesimus_apostle",
-        "silas_silvanus",
         "andronicus_apostle",
-        "stachys_apostle",
-        "herodion_apostle",
         "jason_sosipater",
-        "erastus_apostle",
         "carpus_apostle",
-        "quadratus_apostle",
-        "aristarchus_pudens_trophimus",
-        "aquila_apostle",
-        "dionysius_areopagite"
+        "aristarchus_pudens_trophimus"
       ],
       "coverage": "source_pending",
       "priority": "saints"
@@ -243,10 +230,8 @@
         "Venerable Eustratius the Wonderworker (9th c.).",
         "St Philip, Metropolitan of Moscow and all Rus’, wonderworker (1569)."
       ],
-      "icon_ids": [
-        "polyeuctus_melitene"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -454,9 +439,7 @@
         "Venerable Marcian of Cyrrhus (c. 388)."
       ],
       "icon_ids": [
-        "athanasius_cyril",
-        "athanasius_alexandria",
-        "cyril_alexandria"
+        "athanasius_cyril"
       ],
       "coverage": "source_pinned",
       "priority": "saints"
@@ -912,7 +895,6 @@
         "Yelets–Chernihiv (1060), Sicilian or Divnogorsk (1092) Icons of the Mother of God, and the Icon called “Seeking of the Lost”."
       ],
       "icon_ids": [
-        "agatha",
         "theodosius_chernihiv"
       ],
       "coverage": "source_pinned",
@@ -1080,8 +1062,7 @@
         "St Anthony, Patriarch of Constantinople (895)."
       ],
       "icon_ids": [
-        "iveron",
-        "alexius_metropolitan"
+        "iveron"
       ],
       "coverage": "source_pending",
       "priority": "saints"
@@ -1249,10 +1230,8 @@
         "Venerable Dositheus (7th c.), disciple of Venerable Abba Dorotheus.",
         "Venerable Rabulas (c. 530)."
       ],
-      "icon_ids": [
-        "philemon_apostle"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -1297,10 +1276,8 @@
         "St George, Bishop of Amastris (802–811).",
         "Kozelshchyna Icon of the Mother of God (1881)."
       ],
-      "icon_ids": [
-        "eustathius_antioch"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -1376,10 +1353,8 @@
       "entries_en": [
         "St Tarasius of Constantinople (806)."
       ],
-      "icon_ids": [
-        "tarasios"
-      ],
-      "coverage": "source_pending",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -1497,10 +1472,8 @@
         "Venerable Domnina of Syria (c. 450–460).",
         "Venerable Martyrius of Zelenets (1603)."
       ],
-      "icon_ids": [
-        "eudokia_heliopolis"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -1549,10 +1522,8 @@
         "Sts Zeno and Zoilus.",
         "Volokolamsk Icon of the Mother of God (1572)."
       ],
-      "icon_ids": [
-        "basiliscus_comana"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -1615,10 +1586,8 @@
         "Venerable Mark (5th c.).",
         "Venerable Hesychius (c. 790)."
       ],
-      "icon_ids": [
-        "yaroslavl_princes"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -2007,10 +1976,8 @@
         "Martyr Drosis, daughter of Emperor Trajan (104–117).",
         "Venerable Isaac of Dalmatia (4th c.)."
       ],
-      "icon_ids": [
-        "isaac_dalmatia"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -2311,10 +2278,8 @@
         "Martyrs Pherbutha the virgin, her sister and her servant (341–343).",
         "Venerable Zosimas of Vorbozom (c. 1550)."
       ],
-      "icon_ids": [
-        "joseph_hymnographer"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -2411,10 +2376,8 @@
         "Martyr Pausilippus (117–138).",
         "St Celestine, Pope of Rome (432)."
       ],
-      "icon_ids": [
-        "herodion_apostle"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -2477,10 +2440,8 @@
         "Venerable Pharmuthius (4th c.).",
         "Venerable John, disciple of Venerable Gregory of Decapolis (820–850)."
       ],
-      "icon_ids": [
-        "antipas_pergamum"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -2505,10 +2466,8 @@
         "Venerable Athanasia the abbess (860).",
         "Murom (12th c.) and Belynich (13th c.) Icons of the Mother of God."
       ],
-      "icon_ids": [
-        "basil_parion"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -2525,10 +2484,8 @@
         "Martyr Crescens of Myra in Lycia.",
         "Martyr Thomais of Egypt (476)."
       ],
-      "icon_ids": [
-        "artemon_laodicea"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -2549,10 +2506,8 @@
         "The 1,000 Persian martyrs and Azat the eunuch (c. 341).",
         "Vilnius Icon of the Mother of God."
       ],
-      "icon_ids": [
-        "martin_confessor"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -2617,10 +2572,8 @@
         "Martyr Adrian (251).",
         "St Agapetus, Pope of Rome (536)."
       ],
-      "icon_ids": [
-        "acacius_melitene"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -2666,10 +2619,8 @@
         "St Tryphon, Patriarch of Constantinople (933).",
         "Venerable Nicephorus the abbot."
       ],
-      "icon_ids": [
-        "john_paleolavrite"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -2711,10 +2662,8 @@
         "Martyrs Isaac, Apollos and Quadratus (303).",
         "St Maximian, Patriarch of Constantinople (434)."
       ],
-      "icon_ids": [
-        "maximian_constantinople"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -2733,10 +2682,8 @@
         "Apostles Nathanael, Luke and Clement (1st c.).",
         "Venerable Vitalius (609–620)."
       ],
-      "icon_ids": [
-        "theodore_sykeon"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -2824,10 +2771,8 @@
         "Venerable Joannicius of Devič (13th c., Serbia).",
         "St Stephen, Bishop of Great Perm (1396)."
       ],
-      "icon_ids": [
-        "basil_amasea"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -2844,10 +2789,8 @@
         "Venerable Stephen, abbot of the Kyiv Caves, Bishop of Volodymyr in Volhynia (1094).",
         "Righteous Eulogius the Hospitable (4th c.)."
       ],
-      "icon_ids": [
-        "simeon_jerusalem"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -2972,8 +2915,7 @@
         "Putyvl Icon of the Mother of God (1635)."
       ],
       "icon_ids": [
-        "boris_gleb",
-        "athanasius_alexandria"
+        "boris_gleb"
       ],
       "coverage": "source_pinned",
       "priority": "saints"
@@ -3022,10 +2964,8 @@
         "Hieromartyr Silvanus, Bishop of Gaza, and forty martyrs with him (311).",
         "Staraya Russa Icon of the Mother of God (1570)."
       ],
-      "icon_ids": [
-        "pelagia_tarsus"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -3042,10 +2982,8 @@
         "Finding of the relics of Venerable James of Zhelezny Bor.",
         "Icon of the Mother of God “Inexhaustible Chalice” (1878)."
       ],
-      "icon_ids": [
-        "irene_macedonia"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -3068,7 +3006,6 @@
         "Martyr Barbarus, formerly a robber."
       ],
       "icon_ids": [
-        "job_righteous",
         "job_pochaiv"
       ],
       "coverage": "source_pinned",
@@ -3135,9 +3072,7 @@
         "Venerable Shio of Mgvime (6th c., Georgia)."
       ],
       "icon_ids": [
-        "nicholas",
-        "isaiah_prophet",
-        "christopher_lycia"
+        "nicholas"
       ],
       "coverage": "source_pinned",
       "priority": "saints"
@@ -3164,10 +3099,8 @@
         "Blessed Thais (5th c.).",
         "Kyiv Brotherhood Icon of the Mother of God (1654)."
       ],
-      "icon_ids": [
-        "simon_zealot"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -3189,8 +3122,7 @@
         "St Nicodemus, Archbishop of Serbia (1325)."
       ],
       "icon_ids": [
-        "cyril_methodius",
-        "mocius"
+        "cyril_methodius"
       ],
       "coverage": "source_pinned",
       "priority": "saints"
@@ -3211,11 +3143,8 @@
         "Venerable Dionysius of Radonezh (1633).",
         "Sts Sabinus, Archbishop of Cyprus (5th c.), and Polybius, Bishop of Rhinocorura (5th c.)."
       ],
-      "icon_ids": [
-        "epiphanius_cyprus",
-        "germanus_constantinople"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -3268,11 +3197,8 @@
         "St Leontius, Patriarch of Jerusalem (1175).",
         "Yaroslavl (Caves) Icon of the Mother of God (1823)."
       ],
-      "icon_ids": [
-        "isidore_chios",
-        "isidore_rostov"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -3297,11 +3223,8 @@
         "Venerable Euphrosynus and his disciple Serapion of Pskov (1481).",
         "Venerable Achillius, Bishop of Larissa (2nd c.)."
       ],
-      "icon_ids": [
-        "pachomius_great",
-        "isaiah_rostov"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -3422,8 +3345,7 @@
         "Martyr Ascalon (c. 287)."
       ],
       "icon_ids": [
-        "thalelaeus",
-        "alexius_metropolitan"
+        "thalelaeus"
       ],
       "coverage": "source_pinned",
       "priority": "saints"
@@ -3466,10 +3388,8 @@
         "Commemoration of the Second Ecumenical Council (381).",
         "Martyr John-Vladimir, Prince of Serbia (1015)."
       ],
-      "icon_ids": [
-        "basiliscus_comana"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -3490,10 +3410,8 @@
         "Venerable Paisius of Halych (1460).",
         "Venerable Martyr Michael the monk (9th c.)."
       ],
-      "icon_ids": [
-        "michael_synnada"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -3511,7 +3429,6 @@
         "Martyrs Meletius Stratelates, Stephen, John, Serapion the Egyptian, Callinicus the magician, Theodore and Faustus, and with them 1,218 soldiers with their wives and children (218)."
       ],
       "icon_ids": [
-        "simeon_stylites_younger",
         "nicetas_stolpnik"
       ],
       "coverage": "source_pinned",
@@ -3582,10 +3499,8 @@
         "Righteous John the Russian, confessor (1730).",
         "Martyrs Theodora the virgin and Didymus the soldier (304)."
       ],
-      "icon_ids": [
-        "therapont_sardis"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -3606,10 +3521,8 @@
         "Hieromartyr Helladius the bishop (6th–7th c.).",
         "Nicaea (304) and Chukhloma (Galich) (1350) Icons of the Mother of God."
       ],
-      "icon_ids": [
-        "nicetas_chalcedon"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -3646,10 +3559,8 @@
       "entries_en": [
         "Venerable Isaac the Confessor, abbot of the Dalmatian Monastery (383)."
       ],
-      "icon_ids": [
-        "isaac_dalmatia"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -3691,7 +3602,6 @@
         "Venerable Justin (Popović) of Ćelije (1978, Serbia)."
       ],
       "icon_ids": [
-        "justin_philosopher",
         "agapitus_kyiv_caves"
       ],
       "coverage": "source_pending",
@@ -3714,8 +3624,7 @@
         "Kyiv Brotherhood Icon of the Mother of God (1654)."
       ],
       "icon_ids": [
-        "nikephoros_constantinople",
-        "john_suceava"
+        "nikephoros_constantinople"
       ],
       "coverage": "source_pinned",
       "priority": "saints"
@@ -3734,10 +3643,8 @@
         "Translation of the relics of Right-believing Tsarevich Demetrius from Uglich to Moscow (1606).",
         "Hieromartyr Lucian the bishop, Maxian the presbyter, Julian the deacon, Marcellian and Saturninus in Belgium (81–96)."
       ],
-      "icon_ids": [
-        "lucillian"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -3822,11 +3729,8 @@
         "Venerable Virgin Martyrs Archelais, Thecla and Susanna (293).",
         "Pimen Icon of the Mother of God (translated to Moscow in 1387)."
       ],
-      "icon_ids": [
-        "bessarion_egypt",
-        "hilarion_dalmatia"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -3893,11 +3797,8 @@
         "Venerable Alexander, abbot of Kushta (1439).",
         "Martyrs Thecla, Martha and Mary in Persia (346)."
       ],
-      "icon_ids": [
-        "cyril_alexandria",
-        "cyril_white_lake"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -3922,10 +3823,8 @@
         "St Bassian, Bishop of Lodi (409).",
         "Finding of the relics of St Basil, Bishop of Ryazan (1609)."
       ],
-      "icon_ids": [
-        "timothy_prusa"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -3977,8 +3876,7 @@
         "Venerable John, Andrew, Heraclemon and Theophilus (4th c.)."
       ],
       "icon_ids": [
-        "onuphrius_great",
-        "peter_athonite"
+        "onuphrius_great"
       ],
       "coverage": "source_pinned",
       "priority": "saints"
@@ -4001,11 +3899,8 @@
         "Martyr Antonina (284–305).",
         "Venerable Anna (826) and her son John."
       ],
-      "icon_ids": [
-        "aquilina",
-        "triphyllius"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -4026,11 +3921,8 @@
         "Venerable Methodius, abbot of Peshnosha (1392).",
         "Venerable Elisha of Suma (15th–16th c.)."
       ],
-      "icon_ids": [
-        "elisha_prophet",
-        "methodius_constantinople"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -4125,10 +4017,8 @@
         "Bogolyubovo Icon of the Mother of God, at Bogolyubovo in Vladimir Region (1157).",
         "Venerated copies of the Bogolyubovo Icon: Zimarovo (13th c.) and Moscow (1157)."
       ],
-      "icon_ids": [
-        "leontius_tripoli"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -4183,10 +4073,8 @@
         "St Menas, Bishop of Polotsk (1116).",
         "Modena (Kosino) Icon of the Mother of God."
       ],
-      "icon_ids": [
-        "methodius_patara"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -4205,10 +4093,8 @@
         "Venerable Julius the presbyter and Julian the deacon (5th c.).",
         "Martyrs Archil II, King of Iberia (744), and Luarsab II, King of Kartli (1622, Georgia)."
       ],
-      "icon_ids": [
-        "julian_tarsus"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -4225,10 +4111,8 @@
         "Martyrs Zeno and Zenas (304).",
         "Martyrs Galaction and Juliana."
       ],
-      "icon_ids": [
-        "eusebius_samosata"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -4251,10 +4135,8 @@
         "Martyrs Eustochius, Gaius, Probus, Lollius, Urban and others (4th c.).",
         "Pskov Caves “Tenderness” (1524), Zaonikiev (1588) and “Gatekeeper” or “Unquenchable Candle” (1894) Icons of the Mother of God."
       ],
-      "icon_ids": [
-        "agrippina_rome"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -4345,10 +4227,8 @@
         "Venerable George of Iberia, the Athonite (1065, Georgia).",
         "Venerable Martin of Turiv (1150)."
       ],
-      "icon_ids": [
-        "sampson_hospitable"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -4412,14 +4292,9 @@
         "andrew",
         "james_zebedee",
         "john_theologian",
-        "philip_apostle",
-        "bartholomew_translation",
         "thomas_apostle",
         "matthew_evangelist",
-        "james_alphaeus",
-        "jude_apostle",
-        "simon_zealot",
-        "matthias_apostle"
+        "jude_apostle"
       ],
       "coverage": "source_pinned",
       "priority": "fixed_feast"
@@ -4444,10 +4319,8 @@
         "Venerable Nicodemus the Athonite (1809).",
         "St Arsenius, Bishop of Tver."
       ],
-      "icon_ids": [
-        "cosmas_damian_rome"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -4466,10 +4339,8 @@
         "St Juvenal, Patriarch of Jerusalem (c. 458).",
         "Okhtyrka (1739), Mozhaisk (17th c.) and Feodotievo (1487) Icons of the Mother of God."
       ],
-      "icon_ids": [
-        "robe_theotokos"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -4504,10 +4375,8 @@
         "Venerable Alexander, founder of the Monastery of the Unsleeping Ones (c. 430).",
         "St Anatolius, Patriarch of Constantinople (458)."
       ],
-      "icon_ids": [
-        "hyacinth_cubicularius"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -4534,10 +4403,8 @@
         "Hieromartyr Theodore, Bishop of Cyrenia (310).",
         "Galata Icon of the Mother of God."
       ],
-      "icon_ids": [
-        "andrew_crete"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -4556,10 +4423,8 @@
         "Martyrs Anna and Cyprilla (304).",
         "Venerable Lampadus of Irenopolis (10th c.)."
       ],
-      "icon_ids": [
-        "athanasius_athonite"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -4586,10 +4451,8 @@
         "Martyr Lucy the virgin and with her Martyrs Rixus, Anthony, Lucian, Isidore, Dion, Diodorus, Cutonius, Aronos, Capicus and Saturus (301).",
         "Bogorodsk–Ufa Icon of the Mother of God (1621)."
       ],
-      "icon_ids": [
-        "sisoes_great"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -4616,10 +4479,8 @@
         "Venerable Eudocia, Euphrosyne in monasticism, Princess of Moscow (1407).",
         "Blachernae Icon of the Mother of God."
       ],
-      "icon_ids": [
-        "thomas_malea"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -4643,10 +4504,8 @@
         "Sign from the Annunciation Icon of the Mother of God in Ustyug (1290).",
         "Venerated copies of the Kazan Icon: Moscow (1612), Kazan (1579), St Petersburg (1721), Yaroslavl (1588), Vyazniki (1624), Nizhny Lomov (1643), Tobolsk (1661), Kaplunivka (1689), Tambov (1695), Vysochynivka (18th c.) and Vysha (1812)."
       ],
-      "icon_ids": [
-        "procopius_caesarea"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -4667,10 +4526,8 @@
         "St Theodore, Bishop of Edessa (9th c.).",
         "Cyprus Icon at Stromyn (Moscow Region) and Koloch Icon (1413) of the Mother of God."
       ],
-      "icon_ids": [
-        "pancras_taormina"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -4698,7 +4555,6 @@
         "Konevets Icon of the Mother of God."
       ],
       "icon_ids": [
-        "martyrs_nicopolis",
         "anthony_theodosius_chernihiv",
         "anthony_kyiv_caves_svensk"
       ],
@@ -4722,8 +4578,7 @@
         "Rzhev or Okovtsy (1539) and Barkalabava Icons of the Mother of God."
       ],
       "icon_ids": [
-        "olga",
-        "euphemia"
+        "olga"
       ],
       "coverage": "source_pinned",
       "priority": "saints"
@@ -4752,10 +4607,8 @@
         "Venerable John (998) and Gabriel (10th c.) of Mount Athos (Georgia).",
         "Icon of the Mother of God “Of the Three Hands” (13th c.)."
       ],
-      "icon_ids": [
-        "proclus_hilary"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -4777,8 +4630,7 @@
         "Martyr Marcian (258)."
       ],
       "icon_ids": [
-        "gabriel",
-        "stephen_sabaite"
+        "gabriel"
       ],
       "coverage": "source_pinned",
       "priority": "saints"
@@ -4801,10 +4653,8 @@
         "Venerable Hellius the monk (4th c.).",
         "Venerable Onesimus the Wonderworker (4th c.)."
       ],
-      "icon_ids": [
-        "aquila_apostle"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -4821,11 +4671,8 @@
         "Martyrs Cyricus and Julitta (c. 305).",
         "Martyr Abudimus (4th c.)."
       ],
-      "icon_ids": [
-        "volodymyr_kyiv",
-        "cyricus_julitta"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -4846,10 +4693,8 @@
         "Martyr Julia the virgin (c. 440 or 613).",
         "Chir (Pskov) Icon of the Mother of God (1420)."
       ],
-      "icon_ids": [
-        "athenogenes"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -4870,10 +4715,8 @@
         "Venerable Leonidas of Ust-Neduma (1654).",
         "Sviatohirsk Icon of the Mother of God (1569)."
       ],
-      "icon_ids": [
-        "marina_martyr"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -4894,10 +4737,8 @@
         "Venerable Pambo the Recluse of the Kyiv Caves, in the Far Caves (1241).",
         "Venerable Pambo the Hermit (4th c.)."
       ],
-      "icon_ids": [
-        "emilian_silistra"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -4921,9 +4762,7 @@
         "Blessed Stephen (1427) and his mother Milica (1405) of Serbia."
       ],
       "icon_ids": [
-        "seraphim_sarov",
-        "macrina_younger",
-        "dius_antioch"
+        "seraphim_sarov"
       ],
       "coverage": "source_pinned",
       "priority": "saints"
@@ -4964,10 +4803,8 @@
         "Venerable Symeon, Fool for Christ, and John, his fellow ascetic (c. 590).",
         "Venerable Onuphrius the Silent and Onesimus the Recluse of the Kyiv Caves, in the Near Caves (12th–13th c.)."
       ],
-      "icon_ids": [
-        "ezekiel_prophet"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -4986,10 +4823,8 @@
         "Venerable Cornelius of Pereiaslavl (1693).",
         "Synaxis of the Saints of Smolensk."
       ],
-      "icon_ids": [
-        "mary_magdalene"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -5009,7 +4844,6 @@
         "Icon of the Mother of God “Joy of All Who Sorrow” (1888)."
       ],
       "icon_ids": [
-        "trophimus_martyr",
         "pochaiv_theotokos_vetka"
       ],
       "coverage": "source_pending",
@@ -5030,8 +4864,7 @@
         "Venerable Polycarp, archimandrite of the Kyiv Caves (1182)."
       ],
       "icon_ids": [
-        "boris_gleb",
-        "christina_tyre"
+        "boris_gleb"
       ],
       "coverage": "source_pinned",
       "priority": "saints"
@@ -5052,11 +4885,8 @@
         "Venerable Macarius of Yellow Waters and Unzha (1444).",
         "Commemoration of the Fifth Ecumenical Council (553)."
       ],
-      "icon_ids": [
-        "anna_dormition_saint",
-        "olympias_eupraxia"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -5074,8 +4904,7 @@
         "Venerable Martyr Parasceva (138–161)."
       ],
       "icon_ids": [
-        "paraskeva_rome",
-        "hermolaus_nicomedia"
+        "paraskeva_rome"
       ],
       "coverage": "source_pinned",
       "priority": "saints"
@@ -5127,7 +4956,6 @@
         "Venerated copies of the Smolensk Icon: Ustyuzhna (1290), Vydropusk (15th c.), Voronovo (1524), Christophorovo (16th c.), Supraśl (16th c.) and Yuga (1615)."
       ],
       "icon_ids": [
-        "prochorus_apostle",
         "nicanor_deacon"
       ],
       "coverage": "source_pinned",
@@ -5153,10 +4981,8 @@
         "Venerable Martyr Michael (9th c.).",
         "Martyr Eustathius of Mtskheta (589, Georgia)."
       ],
-      "icon_ids": [
-        "callinicus_cilicia"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -5178,7 +5004,6 @@
         "Hieromartyr Valentine, bishop, and his three disciples, Martyrs Proculus, Ephebus and Apollonius, and Righteous Abundius (c. 273)."
       ],
       "icon_ids": [
-        "silas_silvanus",
         "andronicus_apostle"
       ],
       "coverage": "source_pinned",
@@ -5197,10 +5022,8 @@
         "Righteous Eudocimus of Cappadocia (9th c.).",
         "Martyr Julitta (304–305)."
       ],
-      "icon_ids": [
-        "eudocimus"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -5243,10 +5066,8 @@
         "Blessed Basil of Spaso-Kubensk (15th c.).",
         "Hieromartyr Stephen, Pope of Rome, and others with him (257)."
       ],
-      "icon_ids": [
-        "basil_fool"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -5266,8 +5087,7 @@
         "Venerable Cosmas the Hermit (6th c.)."
       ],
       "icon_ids": [
-        "isaac_dalmatius_faustus",
-        "isaac_dalmatia"
+        "isaac_dalmatius_faustus"
       ],
       "coverage": "source_pinned",
       "priority": "saints"
@@ -5287,8 +5107,7 @@
         "Martyr Eleutherius (4th c.)."
       ],
       "icon_ids": [
-        "seven_sleepers",
-        "eudokia_persian"
+        "seven_sleepers"
       ],
       "coverage": "source_pinned",
       "priority": "saints"
@@ -5314,10 +5133,8 @@
         "Martyrs Cantidius, Cantidian and Sibelius in Egypt.",
         "Righteous Nonna, mother of St Gregory the Theologian (374)."
       ],
-      "icon_ids": [
-        "eusignius_antioch"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -5357,10 +5174,8 @@
         "Venerable Hor (c. 390).",
         "Venerable Martyr Potamia the Wonderworker."
       ],
-      "icon_ids": [
-        "dometius_persia"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -5383,10 +5198,8 @@
         "Martyrs Eleutherius and Leonides.",
         "Venerable Gregory of Sinai (14th c.)."
       ],
-      "icon_ids": [
-        "emilian_cyzicus"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -5404,10 +5217,8 @@
         "Venerable Psoes of Egypt (4th c.).",
         "Martyrs Julian, Marcian, John, James, Alexis, Demetrius, Photius, Peter, Leontius, Mary the patrician and others (730)."
       ],
-      "icon_ids": [
-        "matthias_apostle"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -5422,10 +5233,8 @@
         "Roman Martyrs Laurence the archdeacon, Sixtus the pope, Felicissimus and Agapitus the deacons, and Romanus (258).",
         "Blessed Laurence of Kaluga, Fool for Christ (1515)."
       ],
-      "icon_ids": [
-        "lawrence_rome"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -5444,10 +5253,8 @@
         "Venerable Theodore, Prince of Ostroh, of the Kyiv Caves, in the Far Caves (c. 1438).",
         "Martyr Susanna the virgin and with her Gaius, Pope of Rome, Gabinus the presbyter, Claudius, Maximus, Praepedigna, Alexander and Cuthias (295–296)."
       ],
-      "icon_ids": [
-        "euplus_catania"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -5464,11 +5271,8 @@
         "Hieromartyr Alexander, Bishop of Comana (3rd c.).",
         "Martyrs Pamphilus and Capito."
       ],
-      "icon_ids": [
-        "photius_nicomedia",
-        "anicetus_nicomedia"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -5491,8 +5295,7 @@
         "Minsk (1500), “Softener of Evil Hearts” (“Seven Arrows”, 1830) and “Of the Passion” (1641) Icons of the Mother of God."
       ],
       "icon_ids": [
-        "maximus_confessor",
-        "maximus_moscow"
+        "maximus_confessor"
       ],
       "coverage": "source_pending",
       "priority": "saints"
@@ -5563,8 +5366,7 @@
       ],
       "icon_ids": [
         "feodorovskaya",
-        "mandylion_translation",
-        "diomedes_physician"
+        "mandylion_translation"
       ],
       "coverage": "source_pinned",
       "priority": "saints"
@@ -5591,10 +5393,8 @@
         "Martyrs Straton, Philip, Eutychian and Cyprian (c. 303).",
         "Svensk Icon of the Mother of God (1288)."
       ],
-      "icon_ids": [
-        "myron_cyzicus"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -5641,10 +5441,8 @@
         "Martyrs Timothy, Agapius and Thecla (c. 304).",
         "Don Icon of the Mother of God."
       ],
-      "icon_ids": [
-        "andrew_stratelates"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -5659,10 +5457,8 @@
         "Prophet Samuel (11th c. BC).",
         "Martyrs Severus and Memnon and thirty-seven martyrs with them (304)."
       ],
-      "icon_ids": [
-        "samuel_prophet"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -5681,11 +5477,8 @@
         "Venerable Abraham the Industrious of the Kyiv Caves, in the Near Caves (12th–13th c.).",
         "Venerable Abraham of Smolensk (13th c.)."
       ],
-      "icon_ids": [
-        "thaddeus_edessa",
-        "bassa_edessa"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -5706,10 +5499,8 @@
         "Martyr Eulalia the virgin (c. 303).",
         "Georgian Icon of the Mother of God (1650)."
       ],
-      "icon_ids": [
-        "agathonikos"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -5729,10 +5520,8 @@
         "Venerable Eutychius (c. 540) and Florentius (547).",
         "St Callinicus, Patriarch of Constantinople (705)."
       ],
-      "icon_ids": [
-        "lupus_martyr"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -5757,11 +5546,8 @@
         "Venerable George Limniotes (c. 716).",
         "Peter Icon of the Mother of God (c. 1306)."
       ],
-      "icon_ids": [
-        "eutychius_apostolic",
-        "peter_metropolitan_kyiv"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -5780,11 +5566,8 @@
         "Sts Barses and Eulogius, Bishops of Edessa, and Protogenes, Bishop of Carrhae, confessor (4th c.).",
         "St Menas, Patriarch of Constantinople (536–552)."
       ],
-      "icon_ids": [
-        "bartholomew_translation",
-        "titus_crete"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -5831,10 +5614,8 @@
         "Martyr Anthusa.",
         "Venerable Sabbas."
       ],
-      "icon_ids": [
-        "poemen_great"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -5859,7 +5640,6 @@
         "Martyr Shushanik, Queen of Rani (5th c., Georgia)."
       ],
       "icon_ids": [
-        "moses_black",
         "job_pochaiv",
         "theodosius_caves",
         "ignatius_kyiv_caves"
@@ -5975,8 +5755,6 @@
         "Kaluga Icon of the Mother of God (1771)."
       ],
       "icon_ids": [
-        "mamas_caesarea",
-        "john_faster",
         "theodosius_caves",
         "anthony_theodosius_chernihiv",
         "anthony_kyiv_caves_svensk"
@@ -6008,11 +5786,8 @@
         "St Joannicius, Patriarch of Serbia (1354).",
         "Pisidian Icon of the Mother of God."
       ],
-      "icon_ids": [
-        "anthimus_nicomedia",
-        "theoctistus_palestine"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -6037,11 +5812,8 @@
         "Martyrs Theodore, Mianus, Julian and Cion (305–311).",
         "Icon of the Mother of God “Unburnt Bush” (1680)."
       ],
-      "icon_ids": [
-        "babylas_antioch",
-        "moses_prophet"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -6129,11 +5901,8 @@
         "Martyr Eupsychius (2nd c.).",
         "Venerable Luke (after 975)."
       ],
-      "icon_ids": [
-        "sozon",
-        "john_novgorod"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -6185,7 +5954,6 @@
       ],
       "icon_ids": [
         "joachim_anna",
-        "severian_sebaste",
         "theodosius_chernihiv"
       ],
       "coverage": "source_pinned",
@@ -6243,10 +6011,8 @@
         "Venerable Euphrosynus (9th c.).",
         "Kaplunivka Icon of the Mother of God (1689)."
       ],
-      "icon_ids": [
-        "theodora_alexandria"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -6270,10 +6036,8 @@
         "Martyr Theodore of Alexandria.",
         "Hieromartyr Cornutus, Bishop of Nicomedia (249–259)."
       ],
-      "icon_ids": [
-        "autonomus_italy"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -6353,8 +6117,7 @@
         "New Nicetas Icon of the Mother of God (372)."
       ],
       "icon_ids": [
-        "stephen",
-        "nicetas_goth"
+        "stephen"
       ],
       "coverage": "source_pinned",
       "priority": "saints"
@@ -6385,10 +6148,8 @@
         "St Cyprian of Moscow, wonderworker of all Rus’ (1406).",
         "Icon of the Mother of God “Look Upon Humility” (1420)."
       ],
-      "icon_ids": [
-        "euphemia_september"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -6433,10 +6194,8 @@
         "Martyrs Bidzina, Shalva and Elizbar, Princes of Ksani (1660, Georgia).",
         "Molcha (1405), “Healer” (18th c.) and Staraya Russa (returned to Staraya Russa in 1888) Icons of the Mother of God."
       ],
-      "icon_ids": [
-        "eumenius_gortyna"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -6456,8 +6215,7 @@
         "Right-believing Grand Prince Ihor of Chernihiv and Kyiv (1147)."
       ],
       "icon_ids": [
-        "trophimus_sabbatius_dorymedon",
-        "yaroslavl_princes"
+        "trophimus_sabbatius_dorymedon"
       ],
       "coverage": "source_pinned",
       "priority": "saints"
@@ -6506,10 +6264,8 @@
         "Sts Isaac and Meletius, Bishops of Cyprus.",
         "Martyrs Eusebius and Priscus."
       ],
-      "icon_ids": [
-        "quadratus_apostle"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -6534,11 +6290,8 @@
         "Righteous Peter, formerly a tax collector (6th c.).",
         "Venerable Macarius of Zhabyn, wonderworker of Belev."
       ],
-      "icon_ids": [
-        "jonah_prophet",
-        "phocas_sinope"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -6589,10 +6342,8 @@
         "Holy King Stephen of Serbia (1224) and his son Holy King Vladislav of Serbia (1230–1239).",
         "Mirozh Icon of the Mother of God (1198)."
       ],
-      "icon_ids": [
-        "thecla_equal_apostles"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -6614,8 +6365,7 @@
         "Venerable Martyr Paphnutius of Egypt and 546 martyrs with him (3rd c.)."
       ],
       "icon_ids": [
-        "sergius_radonezh",
-        "euphrosyne_alexandria"
+        "sergius_radonezh"
       ],
       "coverage": "source_pinned",
       "priority": "saints"
@@ -6658,11 +6408,8 @@
         "Martyr Epicharis (3rd c.).",
         "Venerable Ignatius (963–975)."
       ],
-      "icon_ids": [
-        "callistratus_carthage",
-        "sabbatius_solovki"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -6820,10 +6567,8 @@
         "Venerable John of Chozeba, Bishop of Caesarea (6th c.).",
         "Blessed Hesychius of Horeb (6th c.)."
       ],
-      "icon_ids": [
-        "dionysius_areopagite"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -6858,10 +6603,8 @@
         "Martyr Adauctus and his daughter Callisthene (4th c.).",
         "St Stephen Štiljanović (1515, Serbia)."
       ],
-      "icon_ids": [
-        "hierotheos_athens"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -6887,9 +6630,6 @@
         "Venerable Gregory of Khandzta (861, Georgia)."
       ],
       "icon_ids": [
-        "charitina_amisus",
-        "alexius_metropolitan",
-        "peter_metropolitan_kyiv",
         "damian_kyiv_caves",
         "jeremiah_kyiv_caves",
         "matthew_kyiv_caves"
@@ -6961,10 +6701,8 @@
         "Venerable Thais (4th c.).",
         "St Pelagia the virgin (303)."
       ],
-      "icon_ids": [
-        "pelagia_antioch"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -6989,10 +6727,8 @@
         "Venerable Peter of Galatia (9th c.).",
         "Korsun Icon of the Mother of God."
       ],
-      "icon_ids": [
-        "james_alphaeus"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -7043,11 +6779,8 @@
         "Martyrs Zenaida and Philonilla (1st c.).",
         "Synaxis of the Venerable Elders of Optina."
       ],
-      "icon_ids": [
-        "philip_deacon",
-        "theophanes_graptus"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -7125,7 +6858,6 @@
         "Yakhroma Icon of the Mother of God (15th c.)."
       ],
       "icon_ids": [
-        "paraskeva_balkans",
         "nazarius_companions"
       ],
       "coverage": "source_pinned",
@@ -7153,11 +6885,8 @@
         "St Sabinus, Bishop of Catania (760).",
         "Icon of the Mother of God “Multiplier of Wheat” (19th c.)."
       ],
-      "icon_ids": [
-        "lucian_antioch",
-        "euthymius_younger"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -7174,10 +6903,8 @@
         "Venerable Longinus the Gatekeeper of the Kyiv Caves, in the Far Caves (13th–14th c.).",
         "Venerable Longinus of Yarenga (1544–1545)."
       ],
-      "icon_ids": [
-        "longinus_centurion"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -7200,11 +6927,8 @@
         "Translation of the relics of Righteous Lazarus the Four-days-dead, Bishop of Kition (898).",
         "Icons of the Mother of God called “Virgin Before and After Giving Birth” (1827) and “Deliverer”."
       ],
-      "icon_ids": [
-        "hosea_prophet",
-        "andrew_crete_martyr"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -7247,11 +6971,8 @@
         "Blessed Cleopatra (327) and her son John (320).",
         "Hieromartyr Sadoc, Bishop of Persia, and 128 martyrs with him (342)."
       ],
-      "icon_ids": [
-        "joel_prophet",
-        "varus_martyr"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -7266,10 +6987,8 @@
         "Great Martyr Artemius (362).",
         "Righteous youth Artemius of Verkola (1545)."
       ],
-      "icon_ids": [
-        "artemius_antioch"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -7292,11 +7011,8 @@
         "Venerable Theophilus and James of Omuch (c. 1412).",
         "Martyrs Dasius, Gaius and Zoticus (303)."
       ],
-      "icon_ids": [
-        "hilarion_great",
-        "hilarion_meglin"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -7317,10 +7033,8 @@
         "Martyrs Alexander the bishop, Heraclius the soldier, and the women Anna, Elizabeth, Theodora and Glyceria (2nd–3rd c.).",
         "Andronikos Icon of the Mother of God."
       ],
-      "icon_ids": [
-        "abercius_hierapolis"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -7365,11 +7079,8 @@
         "Martyr Syncletica and her two daughters (6th c.).",
         "St Athanasius, Patriarch of Constantinople (1311)."
       ],
-      "icon_ids": [
-        "arethas_najran",
-        "athanasius_constantinople"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -7437,7 +7148,6 @@
         "Martyr Mark and others with him."
       ],
       "icon_ids": [
-        "nestor_thessalonica",
         "nestor_chronicler"
       ],
       "coverage": "source_pending",
@@ -7499,11 +7209,8 @@
         "Martyrs Claudius, Asterius, Neon and Theonilla (285).",
         "Venerable Anna (826)."
       ],
-      "icon_ids": [
-        "anastasia_rome",
-        "abramius_recluse"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -7551,7 +7258,6 @@
         "Venerable Maura (5th c.)."
       ],
       "icon_ids": [
-        "stachys_apostle",
         "spyridon_nicodemus_caves"
       ],
       "coverage": "source_pending",
@@ -7693,11 +7399,8 @@
         "Martyrs Tecusa, Alexandra, Polactia, Claudia, Euphrosyne, Athanasia and Matrona (3rd c.).",
         "Venerable Luke of Taormina (800–820)."
       ],
-      "icon_ids": [
-        "paul_constantinople",
-        "barlaam_khutyn"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -7724,11 +7427,8 @@
         "Martyrs Auctus, Taurion and Thessalonica.",
         "Icon of the Mother of God “Leaping of the Infant” (1795)."
       ],
-      "icon_ids": [
-        "hieron_melitene",
-        "lazarus_galesios"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -7776,8 +7476,7 @@
         "Icon of the Mother of God “Quick to Hear” (10th c.)."
       ],
       "icon_ids": [
-        "onesiphorus_porphyrius",
-        "matrona_perge"
+        "onesiphorus_porphyrius"
       ],
       "coverage": "source_pinned",
       "priority": "saints"
@@ -7802,11 +7501,8 @@
         "Martyr Constantine, Prince of Georgia (842).",
         "Torture on the wheel of Great Martyr George (303, Georgia)."
       ],
-      "icon_ids": [
-        "erastus_apostle",
-        "herodion_apostle"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -7831,11 +7527,8 @@
         "Venerable Martyrius of Zelenets (1603).",
         "Martyr Stephen of Dečani (c. 1336, Serbia)."
       ],
-      "icon_ids": [
-        "menas_martyr",
-        "theodore_studite"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -7856,11 +7549,8 @@
         "Prophet Ahijah (960 BC).",
         "Icon of the Mother of God “The Merciful”."
       ],
-      "icon_ids": [
-        "john_almoner",
-        "nilus_sinai"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -7900,8 +7590,7 @@
         "St Gregory Palamas, Archbishop of Thessalonica (c. 1360)."
       ],
       "icon_ids": [
-        "gregory_palamas",
-        "philip_apostle"
+        "gregory_palamas"
       ],
       "coverage": "source_pinned",
       "priority": "saints"
@@ -7964,11 +7653,8 @@
         "Venerable Lazarus the Iconographer (c. 857).",
         "Martyr Gobron, Michael in holy baptism, and 133 soldiers with him (914, Georgia)."
       ],
-      "icon_ids": [
-        "gregory_wonderworker",
-        "nikon_radonezh"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -7985,11 +7671,8 @@
         "Martyrs Romanus the deacon and the youth Barulas (303).",
         "Martyrs Zacchaeus, deacon of Gadara, and Alphaeus, reader of Caesarea (303)."
       ],
-      "icon_ids": [
-        "platon_ancyra",
-        "romanus_deacon"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -8018,11 +7701,8 @@
         "Venerable Hilarion the Wonderworker (875, Georgia).",
         "Icon of the Mother of God “Consolation in Sorrows and Afflictions” (1863)."
       ],
-      "icon_ids": [
-        "obadiah_prophet",
-        "barlaam_caesarea"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -8046,11 +7726,8 @@
         "Martyrs Eustathius, Thespesius and Anatolius (312).",
         "Hieromartyrs Nerses the bishop and Joseph his disciple, John, Saverius, Isaac and Hypatius, Persian bishops; Martyrs Azat the eunuch, Sasonius, Thecla, Anna and many other men and women who suffered in Persia (343)."
       ],
-      "icon_ids": [
-        "gregory_decapolites",
-        "proclus_constantinople"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -8090,10 +7767,8 @@
         "Venerable Agava the Ishmaelite (5th c.).",
         "Righteous Michael the Soldier of Bulgaria (866)."
       ],
-      "icon_ids": [
-        "philemon_apostle"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -8114,11 +7789,8 @@
         "St Metrophanes, Macarius in the schema, Bishop of Voronezh (1703).",
         "Martyrs Sisinius, Bishop of Cyzicus (3rd c.), and Theodore of Antioch (4th c.)."
       ],
-      "icon_ids": [
-        "amphilochius_iconium",
-        "gregory_agrigentum"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -8167,11 +7839,8 @@
         "Hieromartyrs Clement, Pope of Rome (101), and Peter, Archbishop of Alexandria (311).",
         "Venerable Peter the Silent (c. 429)."
       ],
-      "icon_ids": [
-        "clement_rome",
-        "peter_alexandria"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -8246,10 +7915,8 @@
         "St Theodore, Archbishop of Rostov (1394).",
         "Martyrs Stephen, Basil, Gregory, another Gregory, John and many others (8th c.)."
       ],
-      "icon_ids": [
-        "irenarchus_sebaste"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -8270,11 +7937,8 @@
         "Venerable Nectarius of the Kyiv Caves, in the Near Caves (12th c.).",
         "Hieromartyr Habib, Bishop of Nekresi (6th c., Georgia)."
       ],
-      "icon_ids": [
-        "paramon_bithynia",
-        "acacius_sinai"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -8309,10 +7973,8 @@
         "Righteous Philaret the Merciful (792).",
         "Martyr Ananias the Persian."
       ],
-      "icon_ids": [
-        "nahum_prophet"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -8335,10 +7997,8 @@
         "Venerable Ise (Jesse), Bishop of Tsilkani (6th c., Georgia).",
         "St Stephen Uroš, Tsar of Serbia (1367)."
       ],
-      "icon_ids": [
-        "habakkuk_prophet"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -8359,10 +8019,8 @@
         "Venerable John the Silent, formerly Bishop of Colonia (558).",
         "Hieromartyr Theodore, Archbishop of Alexandria (606)."
       ],
-      "icon_ids": [
-        "zephaniah_prophet"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -8447,10 +8105,8 @@
         "Venerable Paul the Obedient.",
         "Seliger (Vladimir) Icon of the Mother of God."
       ],
-      "icon_ids": [
-        "ambrose_milan"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -8471,10 +8127,8 @@
         "Sixty-two priest-martyrs and 300 lay martyrs who suffered at the hands of Arians in Africa (477).",
         "Martyr Anthusa in Rome (5th c.)."
       ],
-      "icon_ids": [
-        "patapios"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -8519,10 +8173,8 @@
         "Venerable Thomas (10th c.).",
         "Blessed John (1503) and his parents, Blessed Stephen (1446) and Blessed Angelina, rulers of Serbia."
       ],
-      "icon_ids": [
-        "menas_eugraphus_cycle"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -8543,7 +8195,6 @@
         "Venerable Luke the Stylite (c. 970–980)."
       ],
       "icon_ids": [
-        "daniel_stylite",
         "nikon_dry_kyiv_caves"
       ],
       "coverage": "source_pinned",
@@ -8637,10 +8288,8 @@
         "Martyr Eleutherius (305–311).",
         "Venerable Pardus the Hermit (6th c.)."
       ],
-      "icon_ids": [
-        "eleutherius_martyr"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -8657,10 +8306,8 @@
         "Martyr Marinus (3rd c.).",
         "Blessed Empress Theophania (893–894)."
       ],
-      "icon_ids": [
-        "haggai_prophet"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -8676,8 +8323,7 @@
         "Venerable Daniel the Confessor, Stephen in the schema (10th c.)."
       ],
       "icon_ids": [
-        "three_holy_youths",
-        "daniel_prophet"
+        "three_holy_youths"
       ],
       "coverage": "source_pinned",
       "priority": "saints"
@@ -8702,10 +8348,8 @@
         "Venerable Florus, Bishop of Amisus (7th c.).",
         "Venerable Michael the Confessor (c. 845)."
       ],
-      "icon_ids": [
-        "sebastian_martyr"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -8728,10 +8372,8 @@
         "St Boniface the Merciful, Bishop of Ferentino (6th c.).",
         "St Gregory, Bishop of Omir (c. 552)."
       ],
-      "icon_ids": [
-        "boniface_martyr"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -8780,11 +8422,8 @@
         "Blessed Procopius of Vyatka, Fool for Christ (1627).",
         "Martyr Themistocles (251)."
       ],
-      "icon_ids": [
-        "juliana_nicomedia",
-        "peter_metropolitan_kyiv"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -8799,10 +8438,8 @@
         "Great Martyr Anastasia the Deliverer from Bonds (c. 304).",
         "Martyrs Chrysogonus, Theodota, Evodus, Eutychian and others (c. 304)."
       ],
-      "icon_ids": [
-        "anastasia_deliverer"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -8840,10 +8477,8 @@
         "Venerable Martyr Eugenia and with her Martyrs Protus, Hyacinth and Claudia (c. 262).",
         "Venerable Nicholas the monk (9th c.)."
       ],
-      "icon_ids": [
-        "eugenia_rome"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -8897,8 +8532,7 @@
         "St Theodore, Archbishop of Constantinople (c. 686)."
       ],
       "icon_ids": [
-        "stephen",
-        "theodorus_graptus"
+        "stephen"
       ],
       "coverage": "source_pinned",
       "priority": "saints"
@@ -8944,7 +8578,6 @@
         "Venerable Thaddeus the Confessor (818)."
       ],
       "icon_ids": [
-        "marcellus_akoimetoi",
         "mark_theophilus_john_caves"
       ],
       "coverage": "source_pending",
@@ -8972,11 +8605,8 @@
         "Venerable Theodora of Constantinople (940).",
         "St Macarius, Metropolitan of Moscow (1563)."
       ],
-      "icon_ids": [
-        "anysia_thessalonica",
-        "zoticus_constantinople"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     },
     {
@@ -8990,10 +8620,8 @@
         "Leavetaking of the Nativity of Christ.",
         "Venerable Melania the Roman (439)."
       ],
-      "icon_ids": [
-        "melania_rome"
-      ],
-      "coverage": "source_pinned",
+      "icon_ids": [],
+      "coverage": "no_quality_source",
       "priority": "saints"
     }
   ]

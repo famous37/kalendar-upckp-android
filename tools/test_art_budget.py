@@ -2,7 +2,7 @@ import io
 import random
 import unittest
 from PIL import Image
-from art_budget import encode_webp, profile, require_budget, MAX_IMAGES, TOTAL_BYTES
+from art_budget import encode_webp, profile, require_budget, require_quality_dimensions, MAX_IMAGES, TOTAL_BYTES
 
 
 class ArtBudgetTests(unittest.TestCase):
@@ -31,6 +31,13 @@ class ArtBudgetTests(unittest.TestCase):
             require_budget(MAX_IMAGES + 1, TOTAL_BYTES)
         with self.assertRaises(ValueError):
             require_budget(MAX_IMAGES, TOTAL_BYTES + 1)
+
+    def test_minimum_dimensions(self):
+        require_quality_dimensions((240, 400), 'portrait')
+        require_quality_dimensions((400, 240), 'landscape')
+        for size in ((239, 400), (240, 399), (90, 120)):
+            with self.assertRaises(ValueError):
+                require_quality_dimensions(size, 'small')
 
     def test_quality_floor_failure(self):
         rng = random.Random(42)
