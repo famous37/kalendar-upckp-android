@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "sourceCommit": "5562182ec05bd346d55ebb6c2ed424725b5d3c02",
+  "runId": 49775207903,
+  "jobId": 153343921937,
+  "summary": {
+    "technicalPassIds": [
+      "cross"
+    ],
+    "assetsWritten": 0,
+    "approval": false
+  },
+  "records": [
+    {
+      "id": "cross",
+      "rank": 1,
+      "file": "Unknown painter - Exaltation of the Cross - WGA23497.jpg",
+      "sourceSha1": "e4094258d57f165c0ae851f2b468c6574a36fe11",
+      "sourceBytes": 199387,
+      "timestamp": "2011-06-10T09:08:31Z",
+      "originalSize": [
+        810,
+        1077
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Unknown_painter_-_Exaltation_of_the_Cross_-_WGA23497.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 43136,
+      "webpQuality": 72,
+      "size": [
+        376,
+        500
+      ],
+      "derivedSha256": "31458e1f4a3bd01af76a955bf71db587f52f0682f80634cae1d533eb9d88748b",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review"
+    },
+    {
+      "id": "cross",
+      "rank": 2,
+      "file": "Menologion of Basil 045.jpg",
+      "sourceSha1": "00caa02f451fa7fb02bd82d06f96e3e790a36c81",
+      "sourceBytes": 144511,
+      "timestamp": "2016-02-14T21:06:16Z",
+      "originalSize": [
+        545,
+        383
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Menologion_of_Basil_045.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 46412,
+      "webpQuality": 72,
+      "size": [
+        480,
+        337
+      ],
+      "derivedSha256": "8128df83fec42d17accd3f4fc836caedbe96c13d26cc85da0248ed926e8a5055",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review"
+    }
+  ],
+  "scope": "Observed technical trial only; no asset replacement or final approval."
+}
