@@ -9,3 +9,6 @@ The release workflow is not enabled on this branch. CI runs lint, unit tests, de
 All 18 article references are retained; 15 target pages opened in the external review of 2026-12-16. GOARCH (two URLs) and Armenian Prelacy could not be opened by the review tool; this is not proof of a policy violation. The Coptic calendar landing page has changing year-specific content; its bibliographic description no longer asserts a fixed year. Recheck all live destinations before production submission.
 
 Google Play metadata must separately use a compliant app support page and privacy policy. Do not link to direct APK downloads in the store listing. This branch does not modify Play Console or certify review approval.
+
+## 4.2.3-personal
+Three additional historical works pinned to reviewed Commons file revisions. Build requires all 60 images. Image viewer shows progress and handles invalid individual icon records. No publication.

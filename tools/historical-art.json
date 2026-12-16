@@ -12,7 +12,8 @@
     "dates": [
       "05-08",
       "09-26"
-    ]
+    ],
+    "artist_en": "Unknown artist · Great Lavra, Mount Athos · 1300"
   },
   {
     "id": "demetrius",
@@ -26,7 +27,8 @@
     "license": "Public domain",
     "dates": [
       "10-26"
-    ]
+    ],
+    "artist_en": "Unknown artist · Thessalonica · 7th–8th century · The Yorck Project"
   },
   {
     "id": "anthony_great",
@@ -597,6 +599,60 @@
     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
     "dates": [
       "01-20"
+    ]
+  },
+  {
+    "id": "theodore_tiron",
+    "title": "Великомученик Феодор Тирон",
+    "title_en": "St Theodore the Recruit",
+    "file": "Saint Theodore Tyron Icon in ArchangelMichael Church in Vinica, 1890.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Saint_Theodore_Tyron_Icon_in_ArchangelMichael_Church_in_Vinica%2C_1890.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Saint_Theodore_Tyron_Icon_in_ArchangelMichael_Church_in_Vinica%2C_1890.jpg",
+    "revision_minute": "2016-09-30T06:10",
+    "original_width": 384,
+    "original_height": 512,
+    "artist": "Невідомий автор · 1890 · храм Архангела Михаїла, Виниця",
+    "artist_en": "Unknown artist · 1890 · Church of the Archangel Michael, Vinica",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "02-17"
+    ]
+  },
+  {
+    "id": "sabbas_sanctified",
+    "title": "Преподобний Сава Освячений",
+    "title_en": "St Sabbas the Sanctified",
+    "file": "SabbastheSanctified.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:SabbastheSanctified.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/SabbastheSanctified.jpg",
+    "revision_minute": "2007-10-24T14:06",
+    "original_width": 600,
+    "original_height": 881,
+    "artist": "Середньовічна ікона · невідомий автор",
+    "artist_en": "Medieval icon · unknown artist",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "12-05"
+    ]
+  },
+  {
+    "id": "onuphrius_great",
+    "title": "Преподобний Онуфрій Великий",
+    "title_en": "St Onuphrius the Great",
+    "file": "Saint Onuphrius Emmanuel Tzanes.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Saint_Onuphrius_Emmanuel_Tzanes.png",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Saint_Onuphrius_Emmanuel_Tzanes.png",
+    "revision_minute": "2022-07-07T11:30",
+    "original_width": 2234,
+    "original_height": 2857,
+    "artist": "Еммануїл Цанес · 1662 · колекція Рени Андреадіс",
+    "artist_en": "Emmanuel Tzanes · 1662 · Rena Andreadis Icon Collection",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "06-12"
     ]
   }
 ]

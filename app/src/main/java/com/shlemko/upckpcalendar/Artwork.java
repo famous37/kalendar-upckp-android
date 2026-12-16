@@ -25,7 +25,7 @@ final class Artwork {
             creditEn=row.has("artist_en")?row.getString("artist_en")+" · "+row.getString("license"):"";
             source = row.getString("source");
             width = row.getInt("width"); height = row.getInt("height");
-            if(!id.matches("[a-z0-9_]+")||title.trim().isEmpty()||!source.startsWith("https://")||width<=0||height<=0)
+            if(!id.matches("[a-z0-9_]+")||title.trim().isEmpty()||!ExternalLinks.allowed(source,true)||width<=0||height<=0)
                 throw new IllegalArgumentException("Invalid icon metadata: "+id);
         }
     }
@@ -81,11 +81,14 @@ final class Artwork {
                 JSONArray all = new JSONArray(assetText(ctx, "art/credits.json"));
                 LinkedHashMap<String,Work> loaded=new LinkedHashMap<>();
                 for (int i=0; i<all.length(); i++) {
+                    try {
                     Work w = new Work(all.getJSONObject(i));
-                    if(loaded.put(w.id,w)!=null)throw new IllegalArgumentException("Duplicate icon: "+w.id);
+                    if(loaded.containsKey(w.id))throw new IllegalArgumentException("Duplicate icon: "+w.id);
                     try(InputStream in=ctx.getAssets().open("art/"+w.id+".webp")){
                         if(in.read()==-1)throw new java.io.IOException("Empty icon: "+w.id);
                     }
+                    loaded.put(w.id,w);
+                    } catch (Exception e) { android.util.Log.e("CalendarArt","Invalid entry "+i,e); }
                 }
                 works.putAll(loaded);
             } catch (Exception e) { android.util.Log.e("CalendarArt","Catalogue",e); }
@@ -103,12 +106,13 @@ final class Artwork {
         catalogue(ctx);
         return works.get("catherine");
     }
-    static void load(ImageView view, Work work, boolean full) {
+    static void load(ImageView view, Work work, boolean full) { load(view,work,full,()->{}); }
+    static void load(ImageView view, Work work, boolean full, Runnable complete) {
         Context ctx = view.getContext().getApplicationContext();
         final String key = work.id + (full ? "-full" : "-page");
         view.setTag(key);
         Bitmap ready = cache.get(key);
-        if (ready != null) { view.setImageBitmap(ready); return; }
+        if (ready != null) { view.setImageBitmap(ready); complete.run(); return; }
         decoder.execute(() -> {
             Bitmap bitmap = cache.get(key);
             if (bitmap == null) {
@@ -116,15 +120,15 @@ final class Artwork {
                     BitmapFactory.Options options = new BitmapFactory.Options();
                     int limit = Math.min(960,ctx.getResources().getDisplayMetrics().widthPixels);
                     int sample = 1;
-                    if (!full) while (work.width / (sample*2) >= limit) sample *= 2;
+                    if (!full) while (Math.max(work.width,work.height) / (sample*2) >= limit) sample *= 2;
                     options.inSampleSize = sample;
                     bitmap = BitmapFactory.decodeStream(in,null,options);
-                    if (bitmap == null) return;
+                    if (bitmap == null) { view.post(()->{if(key.equals(view.getTag()))complete.run();}); return; }
                     cache.put(key, bitmap);
-                } catch (java.io.IOException e) { return; }
+                } catch (java.io.IOException e) { view.post(()->{if(key.equals(view.getTag()))complete.run();}); return; }
             }
             Bitmap decoded = bitmap;
-            view.post(() -> { if (view.isAttachedToWindow() && key.equals(view.getTag())) view.setImageBitmap(decoded); });
+            view.post(() -> { if (view.isAttachedToWindow() && key.equals(view.getTag())) { view.setImageBitmap(decoded); complete.run(); } });
         });
     }
     static void trim() { cache.evictAll(); }

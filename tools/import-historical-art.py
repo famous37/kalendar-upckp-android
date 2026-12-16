@@ -3,6 +3,7 @@
 Original checksums are pinned to Commons file records. No runtime network requests."""
 from pathlib import Path
 from urllib.request import Request, urlopen
+from urllib.parse import urlencode, unquote
 from hashlib import sha1
 from urllib.error import HTTPError, URLError
 from email.utils import parsedate_to_datetime
@@ -24,8 +25,25 @@ if not destinations:
     raise SystemExit("No artwork catalogues found")
 cache = root / ".cache/historical-art"
 cache.mkdir(parents=True, exist_ok=True)
+def revision_sha1(item):
+    minute = item["revision_minute"]
+    params = urlencode({"action":"query", "titles":"File:"+item["file"],
+        "prop":"imageinfo", "iiprop":"url|sha1|size|timestamp",
+        "iistart":minute+":59Z", "iilimit":"1", "format":"json", "formatversion":"2"})
+    request = Request("https://commons.wikimedia.org/w/api.php?"+params,
+        headers={"User-Agent":"UOC-KP-Calendar-art-import/1.2 (https://github.com/famous37/kalendar-upckp-android)"})
+    with urlopen(request, timeout=60) as response:
+        metadata = json.load(response)
+    info = metadata["query"]["pages"][0]["imageinfo"][0]
+    if (not info["timestamp"].startswith(minute+":") or
+        info["width"] != item["original_width"] or info["height"] != item["original_height"] or
+        unquote(info["url"]) != unquote(item["url"])):
+        raise SystemExit("Unexpected Commons revision: "+item["id"])
+    print("Verified revision", item["id"], info["timestamp"], info["sha1"], flush=True)
+    return info["sha1"]
+
 def download_verified(item):
-    expected = item["sha1"]
+    expected = item.get("sha1") or revision_sha1(item)
     if len(expected) != 40 or any(c not in "0123456789abcdef" for c in expected):
         raise SystemExit("Invalid checksum: " + item["id"])
     cached = cache / expected

@@ -14,7 +14,7 @@ public class FeastIconCatalogueTest {
         try{
             for(CalendarStyle style:CalendarStyle.values()){
                 ChurchDate.style=style;
-                for(int[] date:new int[][]{{2,9},{2,17},{7,28}}){
+                for(int[] date:new int[][]{{2,9},{2,16},{7,28}}){
                     ChurchDate day=new ChurchDate(style.jdn(2027,date[0],date[1]));
                     assertNull("No shared group image for "+style+" "+date[0]+"/"+date[1],FeastIcon.forDate(day));
                 }
@@ -31,6 +31,7 @@ public class FeastIconCatalogueTest {
                 assertTrue(in.read()!=-1);
             }
         }
+        assertEquals("Complete artwork catalogue",60,ids.size());
         CalendarStyle original=ChurchDate.style;
         try{
             for(CalendarStyle style:CalendarStyle.values()){
@@ -43,7 +44,7 @@ public class FeastIconCatalogueTest {
                     if(key!=null){
                         assertTrue("Missing catalogue entry "+key,ids.contains(key));
                         assertNotNull(Artwork.forDate(ctx,day));
-                        if(!used.add(key))assertTrue("Repeated icon must depict the same saint on distinct authentic feasts",key.equals("john_theologian")||key.equals("gregory_palamas")||key.equals("theodore_stratelates")||key.equals("john_climacus")||key.equals("gabriel")||key.equals("mary_egypt"));
+                        if(!used.add(key))assertTrue("Repeated icon must depict the same saint on distinct authentic feasts",key.equals("john_theologian")||key.equals("gregory_palamas")||key.equals("theodore_stratelates")||key.equals("john_climacus")||key.equals("gabriel")||key.equals("mary_egypt")||key.equals("theodore_tiron"));
                     }
                 }
                 assertEquals("chrysostom",FeastIcon.forDate(new ChurchDate(style.jdn(2027,11,13))));
@@ -90,6 +91,9 @@ public class FeastIconCatalogueTest {
                 String[] expected={"euthymius_great","forty_martyrs","gabriel","cyril_methodius","boris_gleb","sergius_radonezh"};
                 for(int i=0;i<dates.length;i++)assertEquals(expected[i],FeastIcon.forDate(new ChurchDate(style.jdn(2027,dates[i][0],dates[i][1]))));
                 assertFalse(ids.contains("byzantine_saints"));
+                assertEquals("theodore_tiron",FeastIcon.forDate(new ChurchDate(style.pascha(2027)-43)));
+                assertEquals("sabbas_sanctified",FeastIcon.forDate(new ChurchDate(style.jdn(2027,12,5))));
+                assertEquals("onuphrius_great",FeastIcon.forDate(new ChurchDate(style.jdn(2027,6,12))));
                 assertEquals("nativity",FeastIcon.forDate(new ChurchDate(style.jdn(2027,12,25))));
                 assertEquals("pascha",FeastIcon.forDate(new ChurchDate(style.pascha(2027))));
             }

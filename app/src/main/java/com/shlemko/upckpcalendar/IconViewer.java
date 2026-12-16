@@ -20,7 +20,12 @@ final class IconViewer {
         ZoomArt art = new ZoomArt(a, dialog::dismiss);
         art.setContentDescription(Artwork.title(work));
         art.setBackgroundColor(0xff100e10);
-        root.addView(art,new LinearLayout.LayoutParams(MATCH,0,1));
+        FrameLayout artworkFrame=new FrameLayout(a);
+        artworkFrame.addView(art,new FrameLayout.LayoutParams(MATCH,MATCH));
+        ProgressBar loading=new ProgressBar(a);
+        loading.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(ui.accent));
+        artworkFrame.addView(loading,new FrameLayout.LayoutParams(ui.dp(40),ui.dp(40),Gravity.CENTER));
+        root.addView(artworkFrame,new LinearLayout.LayoutParams(MATCH,0,1));
         LinearLayout bottom = ui.row();
         ui.pad(bottom,12,0,8,0);
         boolean en=ChurchDate.language.getLanguage().equals("en");
@@ -38,7 +43,7 @@ final class IconViewer {
         window.setLayout(MATCH,MATCH);
         SystemBars.configure(window,ui.dark);
         root.requestApplyInsets();
-        Artwork.load(art,work,true);
+        Artwork.load(art,work,true,()->loading.setVisibility(View.GONE));
         return dialog;
     }
     private static void showDetails(MainActivity a,Artwork.Work work){

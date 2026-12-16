@@ -6,6 +6,7 @@ final class FeastIcon {
     static String forDate(ChurchDate date) {
         int delta = date.jdn - date.calendarStyle.pascha(date.civil[0]);
         switch (delta) {
+            case -43: return "theodore_tiron";
             case -42: return "triumph_orthodoxy";
             case -21: return "john_climacus";
             case -14: return "mary_egypt";
@@ -21,6 +22,9 @@ final class FeastIcon {
         switch (date.old[1] * 100 + date.old[2]) {
             case 101: return "basil";
             case 117: return "anthony_great";
+            case 217: return "theodore_tiron";
+            case 612: return "onuphrius_great";
+            case 1205: return "sabbas_sanctified";
             case 508: case 926: return "john_theologian";
             case 1026: return "demetrius";
             case 1124: return "mercurius";
