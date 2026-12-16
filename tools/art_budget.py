@@ -1,5 +1,6 @@
 """Compact offline artwork policy; source originals remain in the editorial cache."""
 import io
+from math import ceil
 from PIL import Image
 
 MAX_IMAGES = 249
@@ -11,20 +12,26 @@ def profile(item):
 
 
 def encode_webp(image, item):
-    maximum, minimum, limit = profile(item)
+    maximum, preferred, limit = profile(item)
     size = min(maximum, max(image.size))
-    floor = min(minimum, size)
+    long_side, short_side = max(image.size), min(image.size)
+    meets_minimum = short_side >= 240 and long_side >= 400
+    hard_floor = min(size, max(400, ceil(240 * long_side / short_side)))
+    preferred_floor = max(hard_floor, min(preferred, size))
     while True:
         candidate = image.copy()
         candidate.thumbnail((size, size), Image.Resampling.LANCZOS)
+        if meets_minimum:
+            require_quality_dimensions(candidate.size, item['id'])
         for quality in (84, 78, 72, 68):
             output = io.BytesIO()
             candidate.save(output, "WEBP", quality=quality, method=6)
             data = output.getvalue()
             if len(data) <= limit:
                 return candidate, data, quality
-        if size <= floor:
-            raise ValueError(f"Artwork cannot fit quality/size floor: {item['id']}")
+        if size <= hard_floor:
+            raise ValueError(f"Artwork cannot fit quality/size floor: {item['id']} ({candidate.size}, {len(data)} bytes; cap {limit})")
+        floor = preferred_floor if size > preferred_floor else hard_floor
         size = max(floor, int(size * 0.85))
 
 
