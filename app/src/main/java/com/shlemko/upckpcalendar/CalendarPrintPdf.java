@@ -212,11 +212,17 @@ final class CalendarPrintPdf {
             }
             if(priority==100)break;
         }
-        return best;
+        // In distant calendar years no approved feast may fall in a civil month.
+        // Use the central Resurrection icon as a thematic illustration, not a date claim.
+        return best!=null?best:requireArtwork("pascha");
+    }
+    private String requireArtwork(String id){
+        if(!artworkAvailable(id))throw new IllegalStateException("Missing approved print artwork: "+id);
+        return id;
     }
     private void image(String id,float x,float top,float width,float height){
         Bitmap b=PrintArtwork.decode(ctx,id);
-        if(b==null)return;
+        if(b==null)throw new IllegalStateException("Cannot decode approved print artwork: "+id);
         try{
             // Constrain physical reproduction to the original pixels at 300 dpi.
             // Account for the caller canvas scale (A5 panel and two-up layout).
@@ -295,7 +301,7 @@ final class CalendarPrintPdf {
     }
     private void cover(float ox,float oy,float pw,float ph){
         c.save();c.translate(ox,oy);c.scale(pw/595f,ph/420f);fill(0,0,595,420,Color.WHITE);
-        String a=artworkAvailable("pascha")?"pascha":null;
+        String a=o.art?requireArtwork("pascha"):null;
         printFrame(595,420,20,gold);
         line(28,36,567,36,rule);line(28,388,567,388,rule);
         if(a!=null)image(a,28,49,234,321);
@@ -320,14 +326,14 @@ final class CalendarPrintPdf {
     }
     private void wall(){
         begin();
-        float margin=w*.028f,header=h*.09f,footer=h*.10f;
+        float margin=w*.028f,header=h*.09f,footer=Math.max(h*.10f,o.art?106f:0f);
         orthodoxCross(w/2f,header*.17f,header*.20f,red);
         fitCenter(title().toUpperCase(o.locale),w/2f,header*.60f,Math.min(w*.025f,header*.24f),w-2*margin,ink,serif);
         fitCenter(period()+" · "+style(),w/2f,header*.88f,Math.min(w*.018f,header*.19f),w-2*margin,red,bold);
         line(margin,header,w-margin,header,gold);
         float top=header+margin*.25f,bottom=h-footer;
-        String a=o.month==0?"pascha":monthArt(o.month);
-        boolean illustrated=artworkAvailable(a);
+        String a=o.month==0?(o.art?requireArtwork("pascha"):null):monthArt(o.month);
+        boolean illustrated=a!=null;
         float gap=w*.012f;
         float artW=illustrated?(o.month==0?w*.24f:w*.32f):0;
         float usableW=w-2*margin-artW-(illustrated?2*gap:0);
@@ -355,8 +361,82 @@ final class CalendarPrintPdf {
         }
         line(margin,bottom,w-margin,bottom,gold);
         fitCenter(legend(),w/2f,bottom+footer*.19f,w*.009f,w-2*margin,ink,sans);
-        footerAuthor(bottom+footer*.35f,footer*.60f);
+        posterFooter(bottom,footer,margin,bottom+footer*.35f,footer*.60f);
         finish();
+    }
+    /** Credits are derived exclusively from the approved print-art register. */
+    private ArrayList<String> creditBlocks(){
+        ArrayList<String> blocks=new ArrayList<>();
+        for(String id:used){
+            ArrayList<String> parts=new ArrayList<>();
+            for(String source:PrintCredits.forSubject(id)){
+                String[] fields=source.split("\\n",-1);
+                parts.add(fields[0]+" · "+fields[1].substring("https://commons.wikimedia.org/wiki/".length()));
+            }
+            blocks.add(PrintArtwork.title(id,o.en())+" — "+String.join("; ",parts));
+        }
+        return blocks;
+    }
+    private String creditNotice(){
+        LinkedHashSet<String> licenses=new LinkedHashSet<>();
+        for(String id:used)for(String source:PrintCredits.forSubject(id)){
+            String[] fields=source.split("\\n",-1);
+            if(fields.length>2)licenses.add(fields[2]);
+        }
+        String notice=tr("Джерела: https://commons.wikimedia.org/wiki/ + назва File: вище. Обробка: обрізання полів і зменшення розміру за потреби, WebP, sRGB; ч/б — знебарвлення.",
+                         "Sources: https://commons.wikimedia.org/wiki/ + File: name above. Processing: margin crop and downsampling as needed, WebP, sRGB; monochrome — grayscale.");
+        if(!licenses.isEmpty())notice+="\n"+tr("Ліцензії (за записом); похідні CC BY-SA — за зазначеною ліцензією: ","Licenses (per entry); CC BY-SA adaptations under the stated license: ")+String.join(" · ",licenses);
+        return notice;
+    }
+    /** Measure actual Android line layouts before drawing; never truncate a source or license. */
+    private void creditColumns(float x,float top,float width,float height,int columns){
+        ArrayList<String> blocks=creditBlocks();
+        if(blocks.isEmpty())return;
+        float gap=12,colW=(width-(columns-1)*gap)/columns;
+        StaticLayout[] layouts=new StaticLayout[blocks.size()];
+        int[] slots=new int[blocks.size()];float[] offsets=new float[blocks.size()];
+        for(float fs=10;fs>=8;fs-=.25f){
+            float[] heights=new float[columns];boolean fits=true;
+            for(int i=0;i<blocks.size();i++){
+                int col=0;for(int j=1;j<columns;j++)if(heights[j]<heights[col])col=j;
+                StaticLayout l=layout(blocks.get(i),(int)colW,fs,ink,sans);
+                layouts[i]=l;slots[i]=col;offsets[i]=heights[col];heights[col]+=l.getHeight()+3;
+                if(heights[col]>height)fits=false;
+            }
+            if(fits){
+                for(int i=0;i<blocks.size();i++)draw(layouts[i],x+slots[i]*(colW+gap),top+offsets[i]);
+                return;
+            }
+        }
+        throw new IllegalArgumentException("Artwork attribution cannot fit legibly in the selected paper format");
+    }
+    private void flipCredits(){
+        center(tr("ДЖЕРЕЛА ІКОНОГРАФІЇ","ARTWORK SOURCES"),297.5f,24,13,red,bold);
+        line(20,29,575,29,gold);
+        creditColumns(20,36,555,280,2);
+        StaticLayout note=layout(creditNotice(),555,8,ink,sans);
+        if(note.getHeight()>46)throw new IllegalArgumentException("Artwork notice exceeds publication layout");
+        draw(note,20,318);
+        line(20,365,575,365,gold);
+        fitCenter(author(),297.5f,378,11,555,ink,bold);
+        center("drvasylshlemko@gmail.com",297.5f,391,9,ink,sans);
+        center("drshlemko.com",297.5f,403,9,ink,sans);
+    }
+    private void posterFooter(float bottom,float footer,float margin,float authorTop,float authorHeight){
+        if(used.isEmpty()){footerAuthor(authorTop,authorHeight);return;}
+        float top=bottom+footer*.27f,limit=h-margin*.25f;
+        float available=w-2*margin,authorW=available*.28f,gap=12;
+        float creditX=margin+authorW+gap,creditW=available-authorW-gap;
+        float mid=margin+authorW/2;
+        fitCenter(author(),mid,top+10,10,authorW,ink,bold);
+        fitCenter("drvasylshlemko@gmail.com",mid,top+22,9,authorW,ink,sans);
+        fitCenter("drshlemko.com",mid,top+34,9,authorW,ink,sans);
+        StaticLayout note=layout(creditNotice(),(int)creditW,8,ink,sans);
+        float creditTop=top+13,noticeTop=limit-note.getHeight();
+        if(noticeTop<=creditTop)throw new IllegalArgumentException("Artwork footer exceeds available space");
+        text(tr("Джерела іконографії","Artwork sources"),creditX,top+9,10,red,bold);
+        creditColumns(creditX,creditTop,creditW,noticeTop-creditTop-2,1);
+        draw(note,creditX,noticeTop);
     }
     private void footerAuthor(float top,float height){
         float fs=Math.min(w*.009f,height/4f),mid=w/2f;
@@ -368,6 +448,7 @@ final class CalendarPrintPdf {
         c.save();c.translate(ox,oy);
         float s=Math.min(pw/595f,ph/420f);
         c.translate((pw-595*s)/2,(ph-420*s)/2);c.scale(s,s);
+        if(o.mode==FLIP&&!used.isEmpty()){flipCredits();c.restore();return;}
         float x=297.5f;
         orthodoxCross(x,104,50,red);
         line(145,170,450,170,gold);
@@ -378,7 +459,7 @@ final class CalendarPrintPdf {
     }
     private void classic(){
         begin();
-        float margin=Math.max(16,w*.014f),header=h*.082f,footer=h*.092f;
+        float margin=Math.max(16,w*.014f),header=h*.082f,footer=Math.max(h*.092f,o.art?106f:0f);
         int frame=o.color?0xff792c32:ink,blue=red;
         // Fine double border and a single traditional cross; no crowded repeating motifs.
         printFrame(w,h,margin*.5f,frame);
@@ -389,7 +470,8 @@ final class CalendarPrintPdf {
         line(margin,header,w-margin,header,frame);
         float top=header+margin*.4f, bottom=h-footer, usableW=w-2*margin,usableH=bottom-top;
         if(o.month==0){
-            boolean illustrated=artworkAvailable("pascha");
+            boolean illustrated=o.art;
+            if(illustrated)requireArtwork("pascha");
             float centerW=illustrated?usableW*.17f:0,gap=margin*.36f,col=(usableW-centerW-(illustrated?6:5)*gap)/6f,row=(usableH-gap)/2f;
             for(int m=1;m<=12;m++){
                 int slot=(m-1)%6;
@@ -405,7 +487,7 @@ final class CalendarPrintPdf {
         }else{
             float gap=margin*.5f;
             String a=monthArt(o.month);
-            boolean illustrated=artworkAvailable(a);
+            boolean illustrated=a!=null;
             float artW=illustrated?usableW*.22f:0,col=(usableW-artW-(illustrated?3:2)*gap)/3f;
             for(int i=0;i<3;i++){
                 int first=i*11+1,last=Math.min(days(o.month),(i+1)*11);
@@ -420,7 +502,7 @@ final class CalendarPrintPdf {
         line(margin,bottom,w-margin,bottom,frame);
         String key=legend()+tr(" · червоним — неділі та великі свята"," · red: Sundays and great feasts");
         fitCenter(key,w/2f,bottom+footer*.17f,w*.008f,w-4*margin,ink,sans);
-        footerAuthor(bottom+footer*.25f,footer*.55f);
+        posterFooter(bottom,footer,margin,bottom+footer*.25f,footer*.55f);
         finish();
     }
     /** Measured variable-height entries: never ellipsize or clip a selected commemoration. */
