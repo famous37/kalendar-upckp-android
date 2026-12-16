@@ -44,7 +44,8 @@ final class CalendarPrint {
         field(ui,body,tr(en,"Формат паперу","Paper size"),paperHost);
         Runnable updatePaper=()->{
             int edition=mode.getSelectedItemPosition();
-            int previous=paper[0]==null?CalendarPrintPdf.A5:paperIds[0][paper[0].getSelectedItemPosition()];
+            int oldIndex=paper[0]==null?-1:paper[0].getSelectedItemPosition();
+            int previous=oldIndex<0?CalendarPrintPdf.A5:paperIds[0][oldIndex];
             int[] ids=edition==CalendarPrintPdf.CLASSIC?new int[]{CalendarPrintPdf.A2,CalendarPrintPdf.A1}:
                 edition==CalendarPrintPdf.WALL?new int[]{CalendarPrintPdf.A3,CalendarPrintPdf.A2,CalendarPrintPdf.A1}:
                 edition==CalendarPrintPdf.FLIP?new int[]{CalendarPrintPdf.A5,CalendarPrintPdf.A4,CalendarPrintPdf.A3,CalendarPrintPdf.TWO_UP}:
@@ -72,7 +73,8 @@ final class CalendarPrint {
                 Intent create=new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/pdf");
                 String period=o.month==0?String.valueOf(o.year):String.format(Locale.ROOT,"%04d-%02d",o.year,o.month);
                 String[] types={"liturgical","flip","wall","classic"};
-                create.putExtra(Intent.EXTRA_TITLE,"Calendar-"+period+"-"+types[o.mode]+".pdf");
+                String[] sizes={"A5","A4","A3","A4-2up","A2","A1"};
+                create.putExtra(Intent.EXTRA_TITLE,"Calendar-"+period+"-"+types[o.mode]+"-"+sizes[o.paper]+"-"+o.style.name().toLowerCase(Locale.ROOT)+"-"+o.locale.getLanguage()+".pdf");
                 a.pendingCalendarPrint=b;a.startActivityForResult(create,REQUEST);dialog.dismiss();
             }catch(IllegalArgumentException e){error.setText(tr(en,"Перевірте рік (2–9998) і формат. Місяцеслов: A2 або A1. Настінний: A3 або більший.","Check year (2–9998) and paper size. Traditional calendar: A2 or A1. Wall calendar: A3 or larger."));}
             catch(android.content.ActivityNotFoundException e){a.pendingCalendarPrint=null;error.setText(tr(en,"Немає системного засобу збереження PDF.","No system PDF save provider."));}
@@ -113,7 +115,12 @@ final class CalendarPrint {
         CalendarDialog dlg=new CalendarDialog(a,tr(en,"Попередній перегляд PDF","PDF preview"),ui.scroll(body));
         android.os.Handler main=new android.os.Handler(android.os.Looper.getMainLooper());
         final File[] pdf={null};final int[] current={0},count={0};final boolean[] busy={true},closed={false};
-        final Future<?>[] task={null};
+        final Future<?>[] task={null};final Bitmap[] visibleBitmap={null};
+        java.util.function.Consumer<Bitmap> setPicture=b->{
+            Bitmap old=visibleBitmap[0];visibleBitmap[0]=b;
+            picture.setImageBitmap(b);
+            if(old!=null&&old!=b&&!old.isRecycled())old.recycle();
+        };
         final TextView[] previous={null},next={null};
         Runnable buttons=()->{if(previous[0]!=null){previous[0].setEnabled(!busy[0]&&current[0]>0);previous[0].setAlpha(previous[0].isEnabled()?1f:.4f);}
             if(next[0]!=null){next[0].setEnabled(!busy[0]&&current[0]+1<count[0]);next[0].setAlpha(next[0].isEnabled()?1f:.4f);}};
@@ -125,13 +132,13 @@ final class CalendarPrint {
                 final Bitmap rendered=b;
                 main.post(()->{if(closed[0]){if(rendered!=null)rendered.recycle();return;}
                     busy[0]=false;if(rendered==null)status.setText(tr(en,"Не вдалося відобразити сторінку.","Page preview failed."));
-                    else{current[0]=index;picture.setImageBitmap(rendered);status.setText((index+1)+" / "+count[0]);}buttons.run();});
+                    else{current[0]=index;setPicture.accept(rendered);status.setText((index+1)+" / "+count[0]);}buttons.run();});
             });
         };
         previous[0]=dlg.action(tr(en,"Попередня сторінка","Previous page"),()->render.accept(current[0]-1));
         next[0]=dlg.action(tr(en,"Наступна сторінка","Next page"),()->render.accept(current[0]+1));
         buttons.run();
-        dlg.dialog.setOnDismissListener(d->{closed[0]=true;picture.setImageDrawable(null);if(task[0]!=null)task[0].cancel(true);File f=pdf[0];pdf[0]=null;if(f!=null)previewWorker.execute(()->f.delete());});
+        dlg.dialog.setOnDismissListener(d->{closed[0]=true;setPicture.accept(null);if(task[0]!=null)task[0].cancel(true);File f=pdf[0];pdf[0]=null;if(f!=null)previewWorker.execute(()->f.delete());});
         dlg.show();
         task[0]=previewWorker.submit(()->{
             File f=null;Bitmap b=null;int pages=0;
@@ -146,7 +153,7 @@ final class CalendarPrint {
                 if(closed[0]||a.isFinishing()||a.isDestroyed()){if(first!=null)first.recycle();if(result!=null)result.delete();return;}
                 busy[0]=false;
                 if(first==null||total==0){if(result!=null)result.delete();status.setText(tr(en,"Не вдалося створити перегляд. Перевірте формат або виберіть більший аркуш.","Preview failed. Check the format or choose a larger sheet."));}
-                else{pdf[0]=result;count[0]=total;picture.setImageBitmap(first);status.setText("1 / "+total);}
+                else{pdf[0]=result;count[0]=total;setPicture.accept(first);status.setText("1 / "+total);}
                 buttons.run();
             });
         });
@@ -164,7 +171,9 @@ final class CalendarPrint {
         Bundle b=a.pendingCalendarPrint;a.pendingCalendarPrint=null;
         if(resultCode!=Activity.RESULT_OK||intent==null||intent.getData()==null||b==null)return;
         Uri uri=intent.getData();
-        CalendarPrintPdf.Options o=new CalendarPrintPdf.Options(b.getInt("year"),b.getInt("month"),b.getInt("mode"),b.getInt("paper"),CalendarStyle.of(b.getInt("style")),Locale.forLanguageTag(b.getString("locale","uk")),b.getBoolean("art"),b.getBoolean("color"));
+        CalendarPrintPdf.Options o;
+        try{o=new CalendarPrintPdf.Options(b.getInt("year"),b.getInt("month"),b.getInt("mode"),b.getInt("paper"),CalendarStyle.of(b.getInt("style")),Locale.forLanguageTag(b.getString("locale","uk")),b.getBoolean("art"),b.getBoolean("color"));}
+        catch(IllegalArgumentException e){Toast.makeText(a,tr(CalendarPreferences.language(a).getLanguage().equals("en"),"Недійсні параметри PDF. Повторіть вибір.","Invalid PDF options. Please select again."),Toast.LENGTH_LONG).show();return;}
         boolean en=o.en();
         android.content.Context ctx=a.getApplicationContext();CalendarData data=a.data;
         Toast.makeText(ctx,tr(en,"Створення PDF…","Creating PDF…"),Toast.LENGTH_SHORT).show();
