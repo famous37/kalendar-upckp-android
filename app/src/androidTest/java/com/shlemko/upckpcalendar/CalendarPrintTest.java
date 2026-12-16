@@ -44,8 +44,47 @@ public class CalendarPrintTest {
         render(new CalendarPrintPdf.Options(2027,1,CalendarPrintPdf.FLIP,CalendarPrintPdf.A5,CalendarStyle.JULIAN,UK,true,true),2,2);
         render(new CalendarPrintPdf.Options(2027,0,CalendarPrintPdf.FLIP,CalendarPrintPdf.TWO_UP,CalendarStyle.JULIAN,Locale.ENGLISH,false,false),7,7);
         render(new CalendarPrintPdf.Options(2027,0,CalendarPrintPdf.CLASSIC,CalendarPrintPdf.A2,CalendarStyle.JULIAN,UK,false,true),1,1);
-        render(new CalendarPrintPdf.Options(2028,2,CalendarPrintPdf.CLASSIC,CalendarPrintPdf.A4,CalendarStyle.JULIAN,Locale.ENGLISH,false,false),1,1);
+        render(new CalendarPrintPdf.Options(2028,2,CalendarPrintPdf.CLASSIC,CalendarPrintPdf.A2,CalendarStyle.JULIAN,Locale.ENGLISH,false,false),1,1);
         render(new CalendarPrintPdf.Options(2028,2,CalendarPrintPdf.FULL,CalendarPrintPdf.A5,CalendarStyle.JULIAN,UK,false,false),2,100);
+    }
+    @Test public void selectedYearAndStyleResolveFromInternalDatabase()throws Exception{
+        CalendarData data=CalendarData.load(context());
+        for(int year:new int[]{2026,2027,2028,2100}){
+            for(CalendarStyle style:CalendarStyle.values()){
+                for(Locale language:new Locale[]{UK,Locale.ENGLISH}){
+                    CalendarPrintPdf.Options o=new CalendarPrintPdf.Options(year,0,CalendarPrintPdf.FULL,CalendarPrintPdf.A5,style,language,false,true);
+                    int total=0;
+                    for(int m=1;m<=12;m++){
+                        for(int d=1;d<=CalendarStyle.GREGORIAN.daysInMonth(year,m);d++){
+                            CalendarPrintPdf.PrintDay p=CalendarPrintPdf.resolve(data,o,m,d);
+                            int j=CalendarMath.gregorianToJdn(year,m,d);
+                            assertEquals(j,p.date.jdn);
+                            assertArrayEquals(new int[]{year,m,d},p.date.civil);
+                            assertArrayEquals(style.date(j),p.date.old);
+                            assertEquals(language,p.date.locale);
+                            assertEquals(TypikonRules.fastingDegree(j,style),p.fast);
+                            assertFalse(p.commemorations.isEmpty());
+                            assertTrue(p.commemorations.containsAll(p.record.saints));
+                            assertEquals(CommemorationUi.titles(p.date,p.date.record(data)),p.titles);
+                            total++;
+                        }
+                    }
+                    assertEquals(CalendarStyle.GREGORIAN.leap(year)?366:365,total);
+                    int[] easter=CalendarMath.fromJulianDayGregorian(style.pascha(year));
+                    CalendarPrintPdf.PrintDay p=CalendarPrintPdf.resolve(data,o,easter[1],easter[2]);
+                    assertTrue(p.great);
+                }
+            }
+        }
+    }
+    @Test(expected=IllegalArgumentException.class) public void rejectsDayOutsideSelectedMonth()throws Exception{
+        CalendarPrintPdf.Options o=new CalendarPrintPdf.Options(2028,2,CalendarPrintPdf.FULL,CalendarPrintPdf.A5,CalendarStyle.JULIAN,UK,false,true);
+        CalendarPrintPdf.resolve(CalendarData.load(context()),o,3,1);
+    }
+    @Test public void renderOtherYearsAndStyles()throws Exception{
+        render(new CalendarPrintPdf.Options(2026,0,CalendarPrintPdf.WALL,CalendarPrintPdf.A3,CalendarStyle.REVISED_JULIAN,UK,false,true),1,1);
+        render(new CalendarPrintPdf.Options(2028,0,CalendarPrintPdf.FLIP,CalendarPrintPdf.A5,CalendarStyle.GREGORIAN,Locale.ENGLISH,false,false),14,14);
+        render(new CalendarPrintPdf.Options(2100,2,CalendarPrintPdf.FULL,CalendarPrintPdf.A5,CalendarStyle.JULIAN,UK,false,true),3,100);
     }
     @Test public void sharedLiturgicalSourceHasBothLanguages(){
         for(Locale locale:new Locale[]{UK,Locale.ENGLISH}){
