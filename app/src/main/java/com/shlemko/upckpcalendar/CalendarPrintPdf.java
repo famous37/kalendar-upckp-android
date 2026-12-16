@@ -262,11 +262,11 @@ final class CalendarPrintPdf {
         line(margin,h*.245f,w-margin,h*.245f,gold);
         String[] lines=o.en()?new String[]{"ORTHODOX","LITURGICAL","CALENDAR"}:
             new String[]{"ПРАВОСЛАВНИЙ","БОГОСЛУЖБОВИЙ","КАЛЕНДАР"};
-        for(int i=0;i<3;i++)fitCenter(lines[i],mid,h*(.31f+i*.065f),Math.min(34,w*.065f),w-2*margin,red,serifBold);
-        fitCenter(period(),mid,h*.61f,Math.min(w*.16f,72),w-2*margin,red,serifBold);
-        fitCenter(style(),mid,h*.69f,Math.min(w*.04f,21),w-2*margin,ink,serif);
-        line(margin,h*.76f,w-margin,h*.76f,gold);
-        fitCenter(tr("Місяцеслов · читання · богослужбовий устав","Menologion · readings · liturgical rubrics"),mid,h*.83f,Math.min(12,w*.027f),w-2*margin,ink,serif);
+        for(int i=0;i<3;i++)fitCenter(lines[i],mid,h*(181+i*39)/595f,27*w/420f,w-2*margin,wine,serifBold);
+        fitCenter(period(),mid,h*365/595f,66*w/420f,w-2*margin,wine,serifBold);
+        fitCenter(style(),mid,h*408/595f,16*w/420f,w-2*margin,ink,serif);
+        line(margin,h*456/595f,w-margin,h*456/595f,gold);
+        fitCenter(tr("Місяцеслов · читання · богослужбовий устав","Menologion · readings · liturgical rubrics"),mid,h*492/595f,11*w/420f,w-2*margin,ink,serif);
     }
     /** Only separately reviewed print artwork is eligible. Never substitute app thumbnails. */
     private final Map<String,Boolean> artworkAvailability=new HashMap<>();
@@ -429,15 +429,15 @@ final class CalendarPrintPdf {
         manuscriptFrame(595,420,10);
         frieze(27,29,541,4);frieze(27,391,541,4);
         if(a!=null){
-            image(a,28,49,242,280);
+            image(a,28,45,242,289);
             fitCenter(PrintArtwork.title(a,o.en()),149,347,12,242,red,serifBold);
-            fitCenter(paschaCaption(),149,365,10.6f,242,red,serif);
+            fitCenter(paschaCaption(),149,363,10.6f,242,wine,serif);
         }
         float x=a==null?50:284,width=a==null?495:275,mid=x+width/2;
         sacred(mid,48,55,red,gold);
         String[] lines=o.en()?new String[]{"ORTHODOX","CALENDAR"}:new String[]{"ПРАВОСЛАВНИЙ","КАЛЕНДАР"};
-        for(int i=0;i<lines.length;i++)fitCenter(lines[i],mid,158+i*35,26,width,red,serifBold);
-        fitCenter(period(),mid,287,a==null?64:59,width,red,serifBold);
+        for(int i=0;i<lines.length;i++)fitCenter(lines[i],mid,158+i*35,24,width,wine,serifBold);
+        fitCenter(period(),mid,290,a==null?64:59,width,wine,serifBold);
         fitCenter(style(),mid,326,14,width,ink,serif);
         if(a==null)fitCenter(paschaCaption(),mid,354,13,width,red,serif);
         c.restore();
@@ -456,37 +456,39 @@ final class CalendarPrintPdf {
     }
     /** Single title above the calendar, one central emblem inside the content. */
     private void posterHeading(float margin,float header){
-        float mid=w/2f;
-        frieze(margin,header*.16f,w-2*margin,Math.max(3,w/420f));
-        fitCenter(title().toUpperCase(o.locale)+" · "+period(),mid,header*.66f,
-            Math.min(w*.027f,header*.43f),w-2*margin,red,serifBold);
-        fitCenter(style(),mid,header*.91f,Math.min(w*.011f,header*.18f),w-2*margin,ink,serif);
-        line(margin,header,w-margin,header,gold);
+        float s=o.mode==CLASSIC?w/1684f:w/1191f,mid=w/2f;
+        frieze(30*s,24*s,w-60*s,6*s);
+        fitCenter(title().toUpperCase(o.locale)+" · "+period(),mid,68*s,
+            (o.mode==CLASSIC?36:31)*s,w-90*s,wine,serifBold);
+        fitCenter(style(),mid,86*s,14*s,w-56*s,ink,serif);
+        line(28*s,94*s,w-28*s,94*s,gold);
     }
-    /** Central icon and its Paschal date, exactly once per illustrated annual poster. */
-    private void paschalCenter(float x,float top,float width,float height,boolean art){
-        float mid=x+width/2,gap=Math.max(3,width*.025f);
-        float crossH=Math.min(width*.30f,height*.22f);
-        sacred(mid,top+gap,crossH,red,gold);
-        float captionSize=Math.min(width*.082f,height*.056f),dateSize=Math.min(width*.059f,height*.040f);
-        float imageTop=top+crossH+2*gap,captionBaseline=top+height-dateSize*1.7f-gap;
-        float imageH=captionBaseline-captionSize*1.22f-imageTop-gap;
+    /** Original Refined reference coordinates; only text/date content is dynamic. */
+    private void referencePaschalCenter(float x,float width,float top,float split,boolean classic,boolean art){
+        float s=classic?w/1684f:w/1191f,mid=x+width/2;
+        float crossH=(classic?85:48)*s,crossY=top+(classic?9:5)*s;
+        sacred(mid,crossY,crossH,wine,gold);
+        sign(x+(classic?22:33)*s,crossY+crossH*(classic?.59f:.55f),7*s,3,gold);
+        sign(x+width-(classic?22:33)*s,crossY+crossH*(classic?.59f:.55f),7*s,3,gold);
+        float imageTop=crossY+crossH+(classic?12:9)*s,imageBottom=split-(classic?69:46)*s;
         if(art){
-            image("pascha",x,imageTop,width,Math.max(12,imageH));
-            fitCenter(PrintArtwork.title("pascha",o.en()),mid,captionBaseline,captionSize,width-2*gap,red,serifBold);
-        }
-        fitCenter(paschaCaption(),mid,top+height-gap,dateSize,width-2*gap,red,serif);
+            // The original sample has a 7 pt inset on either side and centered aspect-preserving art.
+            RectF bounds=image("pascha",x+7*s-4,imageTop-4,width-14*s+8,imageBottom-imageTop+8);
+            float capY=bounds.bottom+23*s;
+            fitCenter(PrintArtwork.title("pascha",o.en()),mid,capY,(classic?20:16)*s,width-6*s,wine,serifBold);
+            fitCenter(paschaCaption(),mid,capY+(classic?21:16)*s,(classic?14:12)*s,width-6*s,wine,serif);
+        }else fitCenter(paschaCaption(),mid,split-26*s,(classic?14:12)*s,width-6*s,wine,serif);
     }
     private void wall(){
         begin();
-        float margin=w*.033f,header=h*.115f,footer=Math.max(h*.075f,60f);
-        manuscriptFrame(w,h,margin*.26f);
+        float margin=w*(40f/1191),header=w*(94f/1191),footer=Math.max(h*.075f,60f);
+        printFrame(w,h,8*w/1191f,wine);printFrame(w,h,12*w/1191f,gold);
         posterHeading(margin,header);
-        float top=header+margin*.25f,bottom=h-footer;
+        float top=o.month==0?106*w/1191f:header+margin*.25f,bottom=o.month==0?775*h/842f:h-footer;
         String a=o.month==0?(o.art?requireArtwork("pascha"):null):monthArt(o.month);
         boolean illustrated=a!=null;
-        float gap=w*.012f;
-        float artW=illustrated?(o.month==0?w*.24f:w*.32f):0;
+        float gap=o.month==0?13*w/1191f:w*.012f;
+        float artW=illustrated?(o.month==0?293*w/1191f:w*.32f):0;
         float usableW=w-2*margin-artW-(illustrated?2*gap:0);
         if(o.month==0){
             int cols=illustrated?3:4,rows=12/cols;
@@ -501,9 +503,9 @@ final class CalendarPrintPdf {
             }
             if(illustrated){
                 float cx=margin+usableW/2+gap,span=bottom-top;
-                float upper=span*.62f;
-                paschalCenter(cx,top,artW,upper,true);
-                fastingPanel(cx,top+upper+gap,artW,span-upper-gap);
+                float split=510*h/842f;
+                referencePaschalCenter(cx,artW,top,split,false,true);
+                referenceFastingPanel(cx,split+4*w/1191f,artW,bottom-split-4*w/1191f,false,w/1191f);
             }
         }else{
             if(illustrated){
@@ -516,7 +518,7 @@ final class CalendarPrintPdf {
             grid(o.month,gx,top+ribbonH+gap*.3f,usableW,bottom-top-gap-ribbonH-gap*.3f,false);
         }
         line(margin,bottom,w-margin,bottom,gold);
-        fitCenter(legend(),w/2f,bottom+footer*.19f,w*.009f,w-2*margin,ink,sans);
+        fitCenter(legend(),w/2f,o.month==0?798*h/842f:bottom+footer*.19f,8*w/1191f,w-2*margin,ink,serif);
         posterFooter(bottom,footer,margin,bottom+footer*.35f,footer*.60f);
         finish();
     }
@@ -524,11 +526,13 @@ final class CalendarPrintPdf {
     private String contacts(){return "drvasylshlemko@gmail.com · drshlemko.com";}
     private void authorBlock(float x,float top,float width,float size,int color){
         fitCenter(author(),x,top+size,size,width,color,serif);
-        fitCenter(contacts(),x,top+size*2.35f,size*.85f,width,color,sans);
+        fitCenter(contacts(),x,top+size*2.35f,size*.81f,width,color,sans);
     }
     private void posterFooter(float bottom,float footer,float margin,float authorTop,float authorHeight){
-        float size=Math.min(w*.008f,footer*.17f);
-        authorBlock(w/2f,bottom+footer*.32f,w-4*margin,size,ink);
+        float s=o.mode==CLASSIC?w/1684f:w/1191f;
+        float baseline=o.month==0?(o.mode==CLASSIC?(o.paper==A1?1612.5f:1150f):812*h/842f):bottom+footer*.48f;
+        fitCenter(author(),w/2f,baseline,(o.mode==CLASSIC?11:8)*s,w-4*margin,ink,serif);
+        fitCenter(contacts(),w/2f,baseline+(o.mode==CLASSIC?14:12)*s,(o.mode==CLASSIC?9:7)*s,w-4*margin,ink,serif);
     }
     private void publicationPanel(float ox,float oy,float pw,float ph){
         c.save();c.translate(ox,oy);
@@ -536,7 +540,7 @@ final class CalendarPrintPdf {
         manuscriptFrame(pw,ph,margin*.55f);
         frieze(margin,margin,pw-2*margin,4);frieze(margin,ph-margin,pw-2*margin,4);
         sign(mid,ph*.145f,Math.min(13,pw*.028f),2,gold);
-        fitCenter(pascha(),mid,ph*.29f,Math.min(22,pw*.045f),pw-2*margin,red,serifBold);
+        fitCenter(paschaCaption(),mid,ph*(pw>ph?.26f:.26f),18*Math.min(pw/420f,ph/420f),pw-2*margin,wine,serifBold);
         float boxW=Math.min(pw*.75f,ph*1.05f);
         fastingPanel(mid-boxW/2,ph*.34f,boxW,ph*.36f);
         ornament(mid,ph*.75f,pw*.60f);
@@ -545,12 +549,13 @@ final class CalendarPrintPdf {
     }
     private void classic(){
         begin();
-        float margin=Math.max(18,w*.017f),header=h*.083f,footer=Math.max(h*.065f,62f);
+        float s=w/1684f,margin=28*s,header=94*s,footer=Math.max(h*.065f,62f);
         int frame=o.color?0xff792c32:ink,blue=red;
         // Fine double border and a single traditional cross; no crowded repeating motifs.
-        manuscriptFrame(w,h,margin*.25f);
+        printFrame(w,h,8*s,wine);printFrame(w,h,12*s,gold);
         posterHeading(margin,header);
-        float top=header+margin*.4f, bottom=h-footer, usableW=w-2*margin,usableH=bottom-top;
+        float top=o.month==0?(o.paper==A1?140:100):header+margin*.4f;
+        float bottom=o.month==0?(o.paper==A1?1555:1111):h-footer,usableW=w-2*margin,usableH=bottom-top;
         if(o.month==0){
             annualClassic(margin,top,usableW,usableH,blue);
         }else{
@@ -573,7 +578,7 @@ final class CalendarPrintPdf {
         line(margin,bottom,w-margin,bottom,frame);
         String key=legend()+(o.color?tr(" · червоним — неділі та великі свята"," · red: Sundays and great feasts"):
             tr(" · чорним — неділі та великі свята"," · black: Sundays and great feasts"));
-        fitCenter(key,w/2f,bottom+footer*.17f,w*.008f,w-4*margin,ink,sans);
+        fitCenter(key,w/2f,o.month==0?(o.paper==A1?1588.4f:1133f):bottom+footer*.17f,10*w/1684f,w-4*margin,ink,serif);
         posterFooter(bottom,footer,margin,bottom+footer*.25f,footer*.55f);
         finish();
     }
@@ -582,42 +587,38 @@ final class CalendarPrintPdf {
      * All calendar text is measured before rendering. */
     private void annualClassic(float margin,float top,float usableW,float usableH,int blue){
         if(o.art)requireArtwork("pascha");
-        float gap=Math.max(3,margin*.22f),minimum=o.paper==A1?8f:6f,preferred=o.paper==A1?16f:12f;
+        float s=w/1684f,gap=6.3f*s,artW=264*s;
+        float colW=(usableW-artW-6*gap)/6f;
+        float artX=w/2f-artW/2,split=o.paper==A1?911:632,bottom=top+usableH;
+        float minimum=o.paper==A1?8f:6f,preferred=o.paper==A1?8.8f:6f;
         int[][] order={{1,2,3,7,8,9},{4,5,6,10,11,12}};
-        for(float fs=preferred;fs>=minimum;fs-=.25f){
-            for(float fraction:o.art?new float[]{.16f,.14f,.12f,.10f,.08f}:new float[]{.12f,.09f}){
-                float artW=usableW*fraction,colW=(usableW-artW-6*gap)/6f;
-                if(colW<=fs*5)continue;
-                MonthBlock[][] blocks=new MonthBlock[2][6];
-                float[] heights=new float[2];
-                for(int row=0;row<2;row++)for(int j=0;j<6;j++){
-                    int m=order[row][j];
-                    blocks[row][j]=measureMonth(m,1,days(m),colW,fs,true);
-                    heights[row]=Math.max(heights[row],blocks[row][j].height());
-                }
-                for(float bandFraction:new float[]{.016f,.012f,.008f}){
-                    float bandH=usableH*bandFraction;
-                    float total=heights[0]+heights[1]+bandH+2*gap;
-                    if(total>usableH)continue;
-                    float extra=(usableH-total)/2,upper=heights[0]+extra,lower=heights[1]+extra;
-                    float bandTop=top+upper+gap,bottomTop=bandTop+bandH+gap;
-                    float artX=margin+3*(colW+gap),mid=artX+artW/2;
-                    for(int row=0;row<2;row++){
-                        float yy=row==0?top:bottomTop,rowH=row==0?upper:lower;
-                        for(int j=0;j<6;j++){
-                            float x=margin+j*(colW+gap)+(j>=3?artW+gap:0);
-                            drawMonth(blocks[row][j],order[row][j],x,yy,colW,rowH,blue);
-                        }
-                    }
-                    // A restrained ornamental divider, never a second title band.
-                    frieze(margin,bandTop+bandH/2,w-2*margin,Math.min(4,bandH*.25f));
-                    paschalCenter(artX,top,artW,upper,o.art);
-                    fastingPanel(artX,bottomTop,artW,lower);
-                    return;
-                }
+        // Preserve the approved column coordinates. For unusually dense years,
+        // adjust the middle divider only as much as required, never truncate text.
+        for(float fs=preferred;fs>=minimum-.001f;fs=Math.max(minimum,fs-.2f)){
+            MonthBlock[][] blocks=new MonthBlock[2][6];float[] heights=new float[2];
+            for(int row=0;row<2;row++)for(int j=0;j<6;j++){
+                int m=order[row][j];
+                blocks[row][j]=measureMonth(m,1,days(m),colW,fs,true);
+                heights[row]=Math.max(heights[row],blocks[row][j].height());
             }
+            float low=top+heights[0]+8*s,high=bottom-heights[1]-6*s;
+            if(low<=high){
+                float divider=Math.max(low,Math.min(high,split));
+                for(int row=0;row<2;row++){
+                    float yy=row==0?top:divider+6*s,rowH=row==0?divider-top-8*s:bottom-yy;
+                    for(int j=0;j<6;j++){
+                        float x=margin+j*(colW+gap)+(j>=3?artW+gap:0);
+                        drawMonth(blocks[row][j],order[row][j],x,yy,colW,rowH,blue);
+                    }
+                }
+                friezePattern(30*s,divider,w-60*s,4.4f*s,new int[]{3,0,3,1,3,2,3,0,3,1,3});
+                referencePaschalCenter(artX,artW,top,divider,true,o.art);
+                referenceFastingPanel(artX,divider+9*s,artW,bottom-divider-9*s,true,s);
+                return;
+            }
+            if(fs<=minimum)break;
         }
-        throw new IllegalArgumentException("Traditional calendar exceeds readable layout; use larger paper or shorter period");
+        throw new IllegalArgumentException("Traditional calendar exceeds the approved readable layout; use larger paper or shorter period");
     }
     private String fastingRanges(int category){
         ArrayList<String> ranges=new ArrayList<>();
@@ -636,23 +637,25 @@ final class CalendarPrintPdf {
         }
         return ranges.isEmpty()?tr("немає","none"):String.join("; ",ranges);
     }
-    private void fastingPanel(float x,float top,float width,float height){
-        float pad=Math.max(4,width*.055f),mid=x+width/2;
-        float header=height*.145f;
-        fill(x,top,x+width,top+height,o.color?0xfffaf6ec:0xfff8f8f8);
-        Paint frame=new Paint(Paint.ANTI_ALIAS_FLAG);frame.setColor(gold);frame.setStyle(Paint.Style.STROKE);frame.setStrokeWidth(.8f);
-        c.drawRect(x,top,x+width,top+height,frame);
-        fill(x+2,top+2,x+width-2,top+header,red);
+    private void referenceFastingPanel(float x,float top,float width,float height,boolean classic,float s){
+        float mid=x+width/2,bh=height*.135f;
+        fill(x+s,top,x+width-s,top+height,pale);
+        Paint frame=new Paint(Paint.ANTI_ALIAS_FLAG);frame.setColor(gold);frame.setStyle(Paint.Style.STROKE);frame.setStrokeWidth(.9f*s);
+        c.drawRect(x+s,top,x+width-s,top+height,frame);frame.setStrokeWidth(.6f*s);
+        c.drawRect(x+4*s,top+3*s,x+width-4*s,top+height-3*s,frame);
+        fill(x+5*s,top+5*s,x+width-5*s,top+5*s+bh,wine);
         String[] names=o.en()?new String[]{"Great Lent and Holy Week","Apostles’ Fast","Dormition Fast","Nativity Fast"}:new String[]{"Великий піст і Страсний тиждень","Петрів піст","Успенський піст","Різдвяний піст"};
-        float fs=Math.min(width*.067f,height*.062f);
-        fitCenter(tr("БАГАТОДЕННІ ПОСТИ","MULTI-DAY FASTS"),mid,top+header*.72f,fs*1.12f,width-2*pad,Color.WHITE,serifBold);
-        float row=(height-header)/4;
+        fitCenter(tr("БАГАТОДЕННІ ПОСТИ","MULTI-DAY FASTS"),mid,top+5*s+bh*.67f,(classic?17:15)*s,width-22*s,Color.WHITE,serifBold);
+        float start=top+bh+10*s,row=(top+height-start-6*s)/4;
         for(int i=0;i<names.length;i++){
-            float yy=top+header+i*row;
-            if(i>0)line(x+pad,yy,x+width-pad,yy,rule);
-            fitCenter(names[i],mid,yy+row*.37f,fs,width-2*pad,ink,serif);
-            fitCenter(fastingRanges(i),mid,yy+row*.76f,fs*1.05f,width-2*pad,red,serifBold);
+            float yy=start+i*row;
+            fitCenter(names[i],mid,yy+row*.36f,(classic?13:10)*s,width-20*s,ink,serif);
+            fitCenter(fastingRanges(i),mid,yy+row*.71f,(classic?19:13)*s,width-20*s,wine,serifBold);
+            if(i<3)line(x+14*s,yy+row,x+width-14*s,yy+row,gold);
         }
+    }
+    private void fastingPanel(float x,float top,float width,float height){
+        referenceFastingPanel(x,top,width,height,false,Math.min(width/293f,height/261f));
     }
     private static final class MonthBlock {
         final StaticLayout[] dates,labels;

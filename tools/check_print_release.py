@@ -125,8 +125,8 @@ def inspect_suite(folder, root, render_dir=None, geometry_inspector=None):
                     errors += check_poster_hierarchy(doc[0])
                 content = norm('\n'.join(pages))
                 for required in ('Уклав і розробив Василь Шлемко',
-                                 'Електронна пошта: drvasylshlemko@gmail.com',
-                                 'Вебсайт: drshlemko.com'):
+                                 'drvasylshlemko@gmail.com',
+                                 'drshlemko.com'):
                     if norm(required) not in content:
                         errors.append('Missing publication detail: '+required)
                 for unwanted in ('Джерела іконографії', 'commons.wikimedia.org',
