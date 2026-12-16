@@ -28,13 +28,26 @@ public final class DailyReminder extends BroadcastReceiver {
         PendingIntent intent=alarm(c);
         manager.cancel(intent);
         if(!p.getBoolean("daily_reminder",false) || !allowed(c)) return;
-        Calendar next=Calendar.getInstance();
-        int minutes=p.getInt("reminder_minutes",480);
-        next.set(Calendar.HOUR_OF_DAY,minutes/60);next.set(Calendar.MINUTE,minutes%60);
-        next.set(Calendar.SECOND,0);next.set(Calendar.MILLISECOND,0);
-        if(next.getTimeInMillis()<=System.currentTimeMillis())next.add(Calendar.DAY_OF_MONTH,1);
+        long next=nextAlarmMillis(System.currentTimeMillis(),java.util.TimeZone.getDefault(),p.getInt("reminder_minutes",480));
         // An inexact local alarm follows Doze and requires no exact-alarm permission.
-        manager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP,next.getTimeInMillis(),intent);
+        manager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP,next,intent);
+    }
+    // Reapply the requested wall time on each civil date, even after a DST gap.
+    static long nextAlarmMillis(long now,java.util.TimeZone zone,int minutes) {
+        if(minutes<0 || minutes>=1440)minutes=480;
+        Calendar date=Calendar.getInstance(zone);
+        date.setTimeInMillis(now);
+        for(int offset=0;offset<3;offset++) {
+            Calendar candidate=(Calendar)date.clone();
+            candidate.set(Calendar.HOUR_OF_DAY,minutes/60);
+            candidate.set(Calendar.MINUTE,minutes%60);
+            candidate.set(Calendar.SECOND,0);
+            candidate.set(Calendar.MILLISECOND,0);
+            long instant=candidate.getTimeInMillis();
+            if(instant>now)return instant;
+            date.add(Calendar.DAY_OF_MONTH,1);
+        }
+        throw new IllegalStateException("Unable to schedule daily reminder");
     }
     @Override public void onReceive(Context c,Intent intent) {
         c=CalendarPreferences.localized(c);
