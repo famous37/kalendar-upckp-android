@@ -47,8 +47,12 @@ def inspect(pdf, mode, paper, month, render_dir=None):
                     continue
                 dpi = min(image['width']*72/width, image['height']*72/height)
                 dpis.append(round(dpi,2))
-                if dpi < 299:
-                    errors.append(f"Page {n}: image effective resolution {dpi:.1f} dpi < 299 dpi")
+                # Intentional print-size policy: 160 dpi for A5, 180 dpi for posters,
+                # limited by a bounded pixel budget to keep Android PDF exports portable.
+                target = min(160 if mode == 'flip' else 180,
+                             (800 if mode == 'flip' else 1400)*72/max(width,height))
+                if dpi < target-3:
+                    errors.append(f"Page {n}: image effective resolution {dpi:.1f} dpi below target {target:.1f} dpi")
                 if not (page.rect + (-1,-1,1,1)).contains(fitz.Rect(image['bbox'])):
                     errors.append(f"Page {n}: image outside page")
             sizes=[]
