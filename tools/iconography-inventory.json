@@ -7,11 +7,11 @@
     "ukEntries": 1829,
     "enEntries": 1869,
     "covered": 366,
-    "sourcePinned": 323,
+    "sourcePinned": 318,
     "uncovered": 0,
     "baseImages": 20,
-    "importRecords": 411,
-    "allImages": 431
+    "importRecords": 412,
+    "allImages": 432
   },
   "dates": [
     {
@@ -101,9 +101,32 @@
       ],
       "icon_ids": [
         "james_just",
-        "seventy_apostles"
+        "seventy_apostles",
+        "mark_evangelist",
+        "luke_evangelist",
+        "simeon_jerusalem",
+        "thaddeus_edessa",
+        "stephen",
+        "philip_deacon",
+        "prochorus_apostle",
+        "nicanor_deacon",
+        "timothy_apostle",
+        "titus_crete",
+        "philemon_apostle",
+        "onesimus_apostle",
+        "silas_silvanus",
+        "andronicus_apostle",
+        "stachys_apostle",
+        "herodion_apostle",
+        "jason_sosipater",
+        "erastus_apostle",
+        "carpus_apostle",
+        "quadratus_apostle",
+        "aristarchus_pudens_trophimus",
+        "aquila_apostle",
+        "dionysius_areopagite"
       ],
-      "coverage": "source_pinned",
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -430,7 +453,9 @@
         "Venerable Marcian of Cyrrhus (c. 388)."
       ],
       "icon_ids": [
-        "athanasius_cyril"
+        "athanasius_cyril",
+        "athanasius_alexandria",
+        "cyril_alexandria"
       ],
       "coverage": "source_pinned",
       "priority": "saints"
@@ -745,7 +770,9 @@
         "Right-believing Peter, Tsar of Bulgaria (967)."
       ],
       "icon_ids": [
-        "three_hierarchs"
+        "three_hierarchs",
+        "gregory_theologian",
+        "chrysostom"
       ],
       "coverage": "source_pinned",
       "priority": "saints"
@@ -1104,7 +1131,8 @@
         "St Abraham, Bishop of Carrhae (5th c.)."
       ],
       "icon_ids": [
-        "cyril_methodius"
+        "cyril_methodius",
+        "michael_chernihiv_theodore"
       ],
       "coverage": "source_pinned",
       "priority": "saints"
@@ -1776,9 +1804,10 @@
         "Venerable Aninas the presbyter."
       ],
       "icon_ids": [
-        "nikephoros_constantinople"
+        "nikephoros_constantinople",
+        "sabinus_martyr"
       ],
-      "coverage": "source_pinned",
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -3656,9 +3685,10 @@
         "Venerable Justin (Popović) of Ćelije (1978, Serbia)."
       ],
       "icon_ids": [
-        "justin_philosopher"
+        "justin_philosopher",
+        "agapitus_kyiv_caves"
       ],
-      "coverage": "source_pinned",
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -4372,7 +4402,18 @@
         "Volyn (20th c.), Balyky (1711) and Horbanivka (1786) Icons of the Mother of God."
       ],
       "icon_ids": [
-        "apostles"
+        "apostles",
+        "andrew",
+        "james_zebedee",
+        "john_theologian",
+        "philip_apostle",
+        "bartholomew_translation",
+        "thomas_apostle",
+        "matthew_evangelist",
+        "james_alphaeus",
+        "jude_apostle",
+        "simon_zealot",
+        "matthias_apostle"
       ],
       "coverage": "source_pinned",
       "priority": "fixed_feast"
@@ -5077,7 +5118,8 @@
         "Venerated copies of the Smolensk Icon: Ustyuzhna (1290), Vydropusk (15th c.), Voronovo (1524), Christophorovo (16th c.), Supraśl (16th c.) and Yuga (1615)."
       ],
       "icon_ids": [
-        "prochorus_apostle"
+        "prochorus_apostle",
+        "nicanor_deacon"
       ],
       "coverage": "source_pinned",
       "priority": "saints"
@@ -5127,7 +5169,8 @@
         "Hieromartyr Valentine, bishop, and his three disciples, Martyrs Proculus, Ephebus and Apollonius, and Righteous Abundius (c. 273)."
       ],
       "icon_ids": [
-        "silas_silvanus"
+        "silas_silvanus",
+        "andronicus_apostle"
       ],
       "coverage": "source_pinned",
       "priority": "saints"
@@ -5214,7 +5257,8 @@
         "Venerable Cosmas the Hermit (6th c.)."
       ],
       "icon_ids": [
-        "isaac_dalmatius_faustus"
+        "isaac_dalmatius_faustus",
+        "isaac_dalmatia"
       ],
       "coverage": "source_pinned",
       "priority": "saints"
@@ -6626,9 +6670,12 @@
         "Right-believing Prince Wenceslaus of Bohemia (935)."
       ],
       "icon_ids": [
-        "chariton_confessor"
+        "chariton_confessor",
+        "nikon_kyiv_caves",
+        "eustratius_kyiv_caves",
+        "agapitus_kyiv_caves"
       ],
-      "coverage": "source_pinned",
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -7719,7 +7766,8 @@
         "Torture on the wheel of Great Martyr George (303, Georgia)."
       ],
       "icon_ids": [
-        "erastus_apostle"
+        "erastus_apostle",
+        "herodion_apostle"
       ],
       "coverage": "source_pinned",
       "priority": "saints"
@@ -8139,9 +8187,10 @@
         "Icons of the Mother of God “The Sign”: Kursk (1295), Abalak (1637), Tsarskoye Selo and Seraphim–Ponetaevka (1879)."
       ],
       "icon_ids": [
-        "theotokos_sign_novgorod"
+        "theotokos_sign_novgorod",
+        "kursk_root"
       ],
-      "coverage": "source_pinned",
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
