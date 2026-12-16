@@ -307,10 +307,16 @@ final class CalendarPrintPdf {
         if(a!=null)image(a,28,49,234,321);
         float x=a==null?50:284;int width=a==null?495:275;
         orthodoxCross(x+width/2f,47,30,red);
-        draw(layout(title().toUpperCase(o.locale),width,a==null?34:27,ink,serif),x,84);
-        text(period(),x,226,a==null?60:42,red,serif);
-        draw(layout(style(),width,14,ink,serif),x,253);
-        draw(layout(pascha(),width,13,red,serif),x,285);c.restore();
+        float titleSize=a==null?34:27;
+        StaticLayout coverTitle=layout(title().toUpperCase(o.locale),width,titleSize,ink,serif);
+        while(coverTitle.getHeight()>108&&titleSize>18){
+            titleSize-=.5f;coverTitle=layout(title().toUpperCase(o.locale),width,titleSize,ink,serif);
+        }
+        draw(coverTitle,x,84);
+        float yearBaseline=Math.max(226,84+coverTitle.getHeight()+44);
+        fitCenter(period(),x+width/2f,yearBaseline,a==null?60:42,width,red,serif);
+        draw(layout(style(),width,14,ink,serif),x,yearBaseline+13);
+        draw(layout(pascha(),width,13,red,serif),x,yearBaseline+43);c.restore();
     }
     private void flip(){
         int slot=0;boolean two=o.paper==TWO_UP;int count=o.last()-o.first()+1+(o.month==0?2:1);
@@ -470,20 +476,7 @@ final class CalendarPrintPdf {
         line(margin,header,w-margin,header,frame);
         float top=header+margin*.4f, bottom=h-footer, usableW=w-2*margin,usableH=bottom-top;
         if(o.month==0){
-            boolean illustrated=o.art;
-            if(illustrated)requireArtwork("pascha");
-            float centerW=illustrated?usableW*.17f:0,gap=margin*.36f,col=(usableW-centerW-(illustrated?6:5)*gap)/6f,row=(usableH-gap)/2f;
-            for(int m=1;m<=12;m++){
-                int slot=(m-1)%6;
-                float x=margin+slot*(col+gap)+(illustrated&&slot>=3?centerW+gap:0);
-                monthList(m,1,days(m),x,top+((m-1)/6)*(row+gap),col,row,blue);
-            }
-            float cx=margin+3*(col+gap);
-            if(illustrated){image("pascha",cx+gap,top+gap,centerW-2*gap,usableH*.40f);
-            float infoTop=top+(used.contains("pascha")?usableH*.43f:usableH*.12f);
-            draw(layout(pascha(),(int)(centerW-2*gap),Math.min(centerW/11f,20),red,bold),cx+gap,infoTop);
-            draw(layout(tr("Дати подано за цивільним календарем. У дужках — дати обраного церковного календаря. Червоним — неділі та великі свята.","Civil dates are shown first. Parentheses give dates in the selected church calendar. Red: Sundays and great feasts."),(int)(centerW-2*gap),Math.min(centerW/14f,13),ink,sans),cx+gap,infoTop+usableH*.13f);
-            draw(layout(tr("Затінено пісні дні; * особливий устав. Подано основні щоденні пам’яті.","Shading: fast days; * special rule. Principal daily commemorations are shown."),(int)(centerW-2*gap),Math.min(centerW/14f,13),ink,sans),cx+gap,infoTop+usableH*.32f);}
+            annualClassic(margin,top,usableW,usableH,blue);
         }else{
             float gap=margin*.5f;
             String a=monthArt(o.month);
@@ -504,6 +497,116 @@ final class CalendarPrintPdf {
         fitCenter(key,w/2f,bottom+footer*.17f,w*.008f,w-4*margin,ink,sans);
         posterFooter(bottom,footer,margin,bottom+footer*.25f,footer*.55f);
         finish();
+    }
+    /** Preflight all twelve months with Android's actual font metrics before drawing.
+     * Search multiple grids and reserve artwork space; use unequal row heights
+     * rather than shrinking dense months independently. */
+    private void annualClassic(float margin,float top,float usableW,float usableH,int blue){
+        if(o.art)requireArtwork("pascha");
+        float gap=Math.max(3,margin*.28f);
+        float minimum=o.paper==A1?8f:6f;
+        float preferred=o.paper==A1?16f:12f;
+        for(float fs=preferred;fs>=minimum;fs-=.25f){
+            for(int cols:new int[]{6,4,3,12}){
+                int rows=12/cols;
+                for(float fraction:o.art?new float[]{.17f,.12f,.08f}:new float[]{0f}){
+                    float artW=usableW*fraction;
+                    float colW=(usableW-artW-(cols-1+(o.art?1:0))*gap)/cols;
+                    if(colW<=fs*5)continue;
+                    MonthBlock[] blocks=new MonthBlock[12];
+                    float[] heights=new float[rows];
+                    for(int i=0;i<12;i++){
+                        blocks[i]=measureMonth(i+1,1,days(i+1),colW,fs,true);
+                        heights[i/cols]=Math.max(heights[i/cols],blocks[i].height());
+                    }
+                    float total=(rows-1)*gap;
+                    for(float height:heights)total+=height;
+                    if(total>usableH)continue;
+                    float extra=(usableH-total)/rows,yy=top;
+                    // Reserve one dedicated artwork column on the right. This also
+                    // permits odd column counts without disturbing month order.
+                    float artX=margin+cols*(colW+gap);
+                    for(int row=0;row<rows;row++){
+                        float rowH=heights[row]+extra;
+                        for(int j=0;j<cols;j++){
+                            int i=row*cols+j;
+                            drawMonth(blocks[i],i+1,margin+j*(colW+gap),yy,colW,rowH,blue);
+                        }
+                        yy+=rowH+gap;
+                    }
+                    if(o.art){
+                        image("pascha",artX,top,artW,usableH*.55f);
+                        draw(layout(PrintArtwork.title("pascha",o.en()),(int)artW,Math.min(artW/10f,16),red,serif),artX,top+usableH*.57f);
+                    }
+                    return;
+                }
+            }
+        }
+        throw new IllegalArgumentException("Traditional calendar exceeds readable layout; use larger paper or shorter period");
+    }
+    private static final class MonthBlock {
+        final StaticLayout[] dates,labels;
+        final float[] heights;
+        final boolean[] fast;
+        final float dateWidth,head,padding;
+        MonthBlock(int count,float dateWidth,float head,float padding){
+            dates=new StaticLayout[count];labels=new StaticLayout[count];
+            heights=new float[count];fast=new boolean[count];
+            this.dateWidth=dateWidth;this.head=head;this.padding=padding;
+        }
+        float height(){float total=head;for(float v:heights)total+=v;return total;}
+    }
+    private StaticLayout compactLayout(String s,int width,float size,int color,Typeface face,boolean compact){
+        if(!compact)return layout(s,width,size,color,face);
+        TextPaint p=new TextPaint(Paint.ANTI_ALIAS_FLAG);p.setTypeface(face);p.setColor(color);p.setTextSize(size);
+        return StaticLayout.Builder.obtain(s,0,s.length(),p,Math.max(1,width))
+            .setAlignment(Layout.Alignment.ALIGN_NORMAL).setIncludePad(false).setLineSpacing(0,1f).build();
+    }
+    private MonthBlock measureMonth(int m,int first,int last,float width,float fs,boolean compact){
+        int count=last-first+1;
+        String[] dates=new String[count],labels=new String[count];
+        boolean[] major=new boolean[count],fast=new boolean[count];
+        float dateWidth=0;
+        paint.setTypeface(bold);paint.setTextSize(fs);
+        for(int i=0;i<count;i++){
+            PrintDay p=item(m,first+i);ChurchDate day=p.date;CalendarData.Day rec=p.record;
+            major[i]=p.great||p.sunday;
+            TypikonRules.FastDegree degree=p.fast;
+            fast[i]=degree!=TypikonRules.FastDegree.FREE&&degree!=TypikonRules.FastDegree.SPECIAL;
+            dates[i]=String.valueOf(first+i);
+            if(!Arrays.equals(day.civil,day.old))dates[i]+=" ("+day.old[2]+"."+day.old[1]+")";
+            if(degree==TypikonRules.FastDegree.SPECIAL)dates[i]+=" *";
+            dateWidth=Math.max(dateWidth,paint.measureText(dates[i])+4);
+            LinkedHashSet<String> names=new LinkedHashSet<>(p.titles);
+            if(o.month!=0)names.addAll(rec.saints);
+            else if(!rec.saints.isEmpty())names.add(rec.saints.get(0));
+            if(names.isEmpty()&&!rec.note.isEmpty())names.add(rec.note);
+            labels[i]=String.join(" · ",names);
+        }
+        dateWidth=compact?Math.min(width*.38f,dateWidth):Math.max(width*.19f,fs*3.8f);
+        float padding=compact?.5f:1f;
+        MonthBlock b=new MonthBlock(count,dateWidth,Math.max(fs+4,Math.min(24,fs*1.5f)),padding);
+        for(int i=0;i<count;i++){
+            int color=major[i]?red:ink;
+            b.fast[i]=fast[i];
+            b.dates[i]=compactLayout(dates[i],(int)(dateWidth-2),fs,color,bold,compact);
+            b.labels[i]=compactLayout(labels[i],(int)(width-dateWidth-4),fs,color,serif,compact);
+            b.heights[i]=Math.max(b.dates[i].getHeight(),b.labels[i].getHeight())+2*padding;
+        }
+        return b;
+    }
+    private void drawMonth(MonthBlock b,int m,float x,float top,float width,float height,int blue){
+        fitCenter(month(m).toUpperCase(o.locale),x+width/2,top+b.head*.75f,Math.min(width/10f,b.head*.75f),width-2,blue,bold);
+        line(x,top+b.head,x+width,top+b.head,rule);
+        float extra=Math.max(0,height-b.height())/b.dates.length,yy=top+b.head;
+        for(int i=0;i<b.dates.length;i++){
+            float row=b.heights[i]+extra;
+            if(b.fast[i])fill(x,yy,x+b.dateWidth-1,yy+row,shade);
+            draw(b.dates[i],x+1,yy+b.padding);
+            draw(b.labels[i],x+b.dateWidth+1,yy+b.padding);
+            line(x,yy+row,x+width,yy+row,rule);
+            yy+=row;
+        }
     }
     /** Measured variable-height entries: never ellipsize or clip a selected commemoration. */
     private void monthList(int m,int first,int last,float x,float top,float width,float height,int blue){
