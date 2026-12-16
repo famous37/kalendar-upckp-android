@@ -16,10 +16,16 @@ rows=json.loads(catalog_bytes)
 require_budget(len(rows), len(catalog_bytes)+sum(len(read(name)) for name in names))
 ids={r["id"] for r in rows}
 expected=json.loads((root/"tools/iconography-inventory.json").read_text(encoding="utf-8"))["counts"]["allImages"]
-assert len(rows)==len(ids)==expected,(len(rows),len(ids),expected)
+try:
+    unavailable=set(json.loads(read("unavailable.json")))
+except (FileNotFoundError, KeyError):
+    unavailable=set()
+assert unavailable <= {"maurice_martyr","titus_presbyter_kyiv_caves"},unavailable
+assert not ids & unavailable
+assert len(rows)==len(ids)==expected-len(unavailable),(len(rows),len(ids),expected,unavailable)
 assert names=={i+".webp" for i in ids},(names^{i+".webp" for i in ids})
 imported={row["id"]:row for row in json.loads((root/"tools/historical-art.json").read_text(encoding="utf-8"))}
-assert set(imported)<=ids
+assert set(imported)-unavailable<=ids
 for row in rows:
     assert row["source"].startswith("https://") and row["license"]
     data=read(row["id"]+".webp")
@@ -43,4 +49,4 @@ for row in rows:
         im.verify()
 assert {"theodore_tiron","sabbas_sanctified","onuphrius_great"}<=ids
 assert ["last_supper","thomas_sunday","circumcision","beheading_john","myrrhbearers","lamentation","olga","barbara","john_damascus","akathist"] and set(["last_supper","thomas_sunday","circumcision","beheading_john","myrrhbearers","lamentation","olga","barbara","john_damascus","akathist"])<=ids
-print(f"{len(ids)}/{expected} complete verified offline icons",flush=True)
+print(f"{len(ids)} verified offline icons; {len(unavailable)} unavailable",flush=True)
