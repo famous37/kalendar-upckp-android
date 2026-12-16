@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "runId": 49773627396,
+  "jobId": 153338433614,
+  "sourceCommit": "e512d73687ac37bb79765c2e6a96d5116bf27a49",
+  "summary": {
+    "technicalPassIds": [
+      "matthew_evangelist",
+      "tatiana"
+    ],
+    "assetsWritten": 0,
+    "approval": false
+  },
+  "records": [
+    {
+      "id": "matthew_evangelist",
+      "rank": 1,
+      "file": "The Evangelists Matthew and Mark from a Gospel Book, St. Matthew, Walters Manuscript W.530.D-E, fol. W.530.Er.jpg",
+      "sourceSha1": "a2fc4d7b124e05adc7f08fe62967fc2c68564436",
+      "sourceBytes": 784693,
+      "timestamp": "2023-10-20T20:59:11Z",
+      "originalSize": [
+        1199,
+        1800
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/The_Evangelists_Matthew_and_Mark_from_a_Gospel_Book%2C_St._Matthew%2C_Walters_Manuscript_W.530.D-E%2C_fol._W.530.Er.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 42130,
+      "webpQuality": 72,
+      "size": [
+        544,
+        816
+      ],
+      "derivedSha256": "98d09834e5ccc711bb2c712e3e3bb6d4535fbab876a4293d2fbec9fa0ab71f2a",
+      "commonsLicense": "CC0",
+      "status": "technical_pass_pending_visual_and_license_review"
+    },
+    {
+      "id": "matthew_evangelist",
+      "rank": 2,
+      "file": "Minuscule 45 f.6v.jpg",
+      "sourceSha1": "2d31627a85559688870df3f6f4af322143421b64",
+      "sourceBytes": 77350,
+      "timestamp": "2011-01-31T19:13:08Z",
+      "originalSize": [
+        599,
+        900
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/d/df/Minuscule_45_f.6v.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 47202,
+      "webpQuality": 72,
+      "size": [
+        509,
+        765
+      ],
+      "derivedSha256": "3852ce5c406b15b672d4aea4771b53b9e9d072711ec5c585079aae1ac2f96ee9",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review"
+    },
+    {
+      "id": "tatiana",
+      "rank": 1,
+      "file": "Икона Святая Татьяна.jpg",
+      "sourceSha1": "655184743c33a342d73c723fc536e067ce802dcf",
+      "sourceBytes": 648127,
+      "timestamp": "2013-08-23T12:12:46Z",
+      "originalSize": [
+        1200,
+        1454
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/%D0%98%D0%BA%D0%BE%D0%BD%D0%B0_%D0%A1%D0%B2%D1%8F%D1%82%D0%B0%D1%8F_%D0%A2%D0%B0%D1%82%D1%8C%D1%8F%D0%BD%D0%B0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 48696,
+      "webpQuality": 78,
+      "size": [
+        486,
+        589
+      ],
+      "derivedSha256": "1eb4762091d8e697afc5ae7d62562772ed5005acf12512ca464a0233b4ffda17",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review"
+    },
+    {
+      "id": "tatiana",
+      "rank": 2,
+      "file": "Икона Святая Татьяна ХIX.jpg",
+      "sourceSha1": "ad83695ddcef38fb9ccf5a92ef5ff3b2366294a2",
+      "sourceBytes": 105288,
+      "timestamp": "2013-08-23T12:06:53Z",
+      "originalSize": [
+        552,
+        650
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/%D0%98%D0%BA%D0%BE%D0%BD%D0%B0_%D0%A1%D0%B2%D1%8F%D1%82%D0%B0%D1%8F_%D0%A2%D0%B0%D1%82%D1%8C%D1%8F%D0%BD%D0%B0_%D0%A5IX.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 46408,
+      "webpQuality": 72,
+      "size": [
+        408,
+        480
+      ],
+      "derivedSha256": "d331d490d98284b835f93b0c61e2e04c71baced02988db31514eb4e3b884a70d",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review"
+    },
+    {
+      "id": "tatiana",
+      "rank": 3,
+      "file": "Жития Святых (1903-1911) - икона 05121 Татиана.png",
+      "sourceSha1": "89f7827ad150350b204cd9b263000c743e4fc8de",
+      "sourceBytes": 23776,
+      "timestamp": "2019-01-25T20:15:11Z",
+      "originalSize": [
+        477,
+        1327
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8d/%D0%96%D0%B8%D1%82%D0%B8%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D1%8B%D1%85_%281903-1911%29_-_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0_05121_%D0%A2%D0%B0%D1%82%D0%B8%D0%B0%D0%BD%D0%B0.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 47474,
+      "webpQuality": 78,
+      "size": [
+        345,
+        960
+      ],
+      "derivedSha256": "bdbd00ab8c4bcac14077121f2a50cbf68a0df445e51d8963c5053d019604b6ec",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review"
+    }
+  ]
+}
