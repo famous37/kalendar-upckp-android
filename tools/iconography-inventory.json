@@ -6,12 +6,12 @@
     "days": 366,
     "ukEntries": 1829,
     "enEntries": 1869,
-    "covered": 107,
-    "sourcePinned": 88,
-    "uncovered": 259,
+    "covered": 114,
+    "sourcePinned": 91,
+    "uncovered": 252,
     "baseImages": 20,
-    "importRecords": 86,
-    "allImages": 106
+    "importRecords": 91,
+    "allImages": 111
   },
   "dates": [
     {
@@ -969,8 +969,10 @@
         "Venerable Nicephorus (1557) and Gennadius (c. 1516) of Vazhe Lake.",
         "Hieromartyrs Marcellus, Bishop of Sicily, Philagrius, Bishop of Cyprus, and Pancratius, Bishop of Taormina (1st c.)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "innocent_irkutsk"
+      ],
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -1249,8 +1251,10 @@
         "St George, Bishop of Amastris (802–811).",
         "Kozelshchyna Icon of the Mother of God (1881)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "eustathius_antioch"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -1620,8 +1624,10 @@
         "Venerable Dometius (363).",
         "Kursk Icon of the Mother of God “The Sign” (1898)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "kursk_root"
+      ],
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -1686,8 +1692,10 @@
         "Translation of the relics of Martyr Epimachus.",
         "St Sophronius, Bishop of Vratsa (1813, Bulgaria)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "sophronius_jerusalem"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -1756,8 +1764,10 @@
         "St Euschemon the Confessor, Bishop of Lampsacus (9th c.).",
         "Feodorovskaya Icon of the Mother of God (1613)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "feodorovskaya"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -5180,8 +5190,10 @@
         "Venerable Chaeremon of Egypt (4th c.).",
         "Feodorovskaya Icon of the Mother of God (1239)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "feodorovskaya"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -5713,9 +5725,10 @@
         "Kursk “The Sign” (1295), Pochaiv (1559), Domnytsia (1696), Kholm, Leśna and Kamianka-Strumylova (17th c.) Icons of the Mother of God."
       ],
       "icon_ids": [
-        "nativity_mary"
+        "nativity_mary",
+        "kursk_root"
       ],
-      "coverage": "source_pinned",
+      "coverage": "source_pending",
       "priority": "great_feast"
     },
     {
@@ -7573,8 +7586,10 @@
         "St Innocent, Bishop of Irkutsk (1731).",
         "Venerable James the Hermit (457)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "innocent_irkutsk"
+      ],
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {

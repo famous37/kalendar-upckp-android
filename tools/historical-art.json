@@ -1469,5 +1469,100 @@
       "02-26"
     ],
     "sha1": "9a1a8e13e25b36b58c067bb11fda33b7e8bbe916"
+  },
+  {
+    "id": "innocent_irkutsk",
+    "title": "Святитель Інокентій (Кульчицький), єпископ Іркутський",
+    "title_en": "St Innocent (Kulchytsky), Bishop of Irkutsk",
+    "file": "Innocent of Irkutsk.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Innocent_of_Irkutsk.jpg",
+    "revision_minute": "2017-10-02T14:26",
+    "original_width": 1216,
+    "original_height": 1491,
+    "artist": "Ікона XIX ст. · невідомий автор · монастир у Деденеві",
+    "artist_en": "19th-century icon · unknown artist · monastery in Dedenevo",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "02-09",
+      "11-26"
+    ]
+  },
+  {
+    "id": "eustathius_antioch",
+    "title": "Святитель Євстафій Антіохійський",
+    "title_en": "St Eustathius of Antioch",
+    "file": "Eustathius of Antioch.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Eustathius_of_Antioch.jpg",
+    "revision_minute": "2012-03-24T08:51",
+    "original_width": 400,
+    "original_height": 200,
+    "artist": "Мініатюра початку XI ст. · Мінологій, ДІМ, Син. гр. 183, арк. 103r",
+    "artist_en": "Early 11th-century miniature · Menologion, State Historical Museum, Syn. gr. 183, fol. 103r",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "02-21"
+    ],
+    "sha1": "35ccc00eb99643856af76bc2f77cc01ad748bd65",
+    "editorial_note": "Невеликий розмір, візуальний огляд мініатюри перед випуском."
+  },
+  {
+    "id": "sophronius_jerusalem",
+    "title": "Святитель Софроній Єрусалимський",
+    "title_en": "St Sophronius of Jerusalem",
+    "file": "Athonite Fresco Icon of Saint Sophronios of Jerusalem.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Athonite_Fresco_Icon_of_Saint_Sophronios_of_Jerusalem.jpg",
+    "revision_minute": "2025-07-16T05:26",
+    "original_width": 350,
+    "original_height": 569,
+    "artist": "Афонська фреска XIV–XV ст. · невідомий автор",
+    "artist_en": "Athonite fresco, 14th–15th century · unknown artist",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "03-11"
+    ],
+    "sha1": "34ede5b97295f6b6d534454ff47d9ca22f63d666",
+    "editorial_note": "Невеликий розмір; перевірити зображення та музейну атрибуцію."
+  },
+  {
+    "id": "feodorovskaya",
+    "title": "Феодорівська ікона Божої Матері",
+    "title_en": "Feodorovskaya Icon of the Mother of God",
+    "file": "Fedorovskaya.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Fedorovskaya.jpg",
+    "revision_minute": "2005-02-06T10:30",
+    "original_width": 342,
+    "original_height": 450,
+    "artist": "Історична копія XVIII ст., за описом Commons · атрибуція Георгію Авраамову, 1703 р., потребує звірки",
+    "artist_en": "18th-century copy per Commons description · attribution to Georgy Avraamov, 1703, requires confirmation",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "03-14",
+      "08-16"
+    ],
+    "sha1": "f1330a15883cf5f1efc39285712782a371d77bd5",
+    "editorial_note": "Суперечливі дати у метаданих; уточнити авторство, дату та правову підставу у США."
+  },
+  {
+    "id": "kursk_root",
+    "title": "Курська-Корінна ікона Божої Матері «Знамення»",
+    "title_en": "Kursk Root Icon of the Mother of God of the Sign",
+    "file": "Kursko-Korennaya ikona.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kursko-Korennaya_ikona.jpg",
+    "revision_minute": "2010-01-22T09:38",
+    "original_width": 672,
+    "original_height": 800,
+    "artist": "Історичний образ · невідомий автор · датування репродукованого твору потребує уточнення",
+    "artist_en": "Historical icon · unknown artist · date of reproduced artwork requires confirmation",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "03-08",
+      "09-08"
+    ],
+    "editorial_note": "Commons дає різні дати й просить підтвердження правового статусу в США."
   }
 ]

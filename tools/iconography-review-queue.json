@@ -103,6 +103,57 @@
       "source": "https://commons.wikimedia.org/wiki/File:Saint_Gerasimus_of_Jordan_with_a_Lion._Icon._Russia,_16th_century.jpg",
       "note": "Ікона XVI ст., Commons просить окремий тег public domain США. Перевірити перед випуском.",
       "status": "pre_release_review_required"
+    },
+    {
+      "date": "02-21",
+      "subject_uk": "Святитель Євстафій Антіохійський",
+      "source": "https://commons.wikimedia.org/wiki/File:Eustathius_of_Antioch.jpg",
+      "status": "pre_release_review_required",
+      "note": "Невеликий розмір, візуальний огляд мініатюри перед випуском."
+    },
+    {
+      "date": "03-11",
+      "subject_uk": "Святитель Софроній Єрусалимський",
+      "source": "https://commons.wikimedia.org/wiki/File:Athonite_Fresco_Icon_of_Saint_Sophronios_of_Jerusalem.jpg",
+      "status": "pre_release_review_required",
+      "note": "Невеликий розмір; перевірити зображення та музейну атрибуцію."
+    },
+    {
+      "date": "03-14",
+      "subject_uk": "Феодорівська ікона Божої Матері",
+      "source": "https://commons.wikimedia.org/wiki/File:Fedorovskaya.jpg",
+      "status": "pre_release_review_required",
+      "note": "Суперечливі дати у метаданих; уточнити авторство, дату та правову підставу у США."
+    },
+    {
+      "date": "03-08",
+      "subject_uk": "Курська-Корінна ікона Божої Матері «Знамення»",
+      "source": "https://commons.wikimedia.org/wiki/File:Kursko-Korennaya_ikona.jpg",
+      "status": "pre_release_review_required",
+      "note": "Commons дає різні дати й просить підтвердження правового статусу в США."
+    },
+    {
+      "date": "02-20",
+      "subject_uk": "Ярослав Мудрий",
+      "source": "https://commons.wikimedia.org/wiki/File:Yaroslav_the_Wise.jpg",
+      "sha1": "6aef90ac361523fc66ca0fcd4616ea071870cbf2",
+      "status": "historical_portrait_not_icon",
+      "note": "Портрет із титулярника 1672 р. Не підміняти ним ікону; знайти окремий іконографічний образ і перевірити права."
+    },
+    {
+      "date": "02-15",
+      "subject_uk": "Апостол Онисим",
+      "source": "https://commons.wikimedia.org/wiki/File:St.Onesimus.jpg",
+      "status": "source_details_required",
+      "note": "205×275, дата і автор невідомі; потрібне надійніше джерело."
+    },
+    {
+      "date": "03-14",
+      "subject_uk": "Венедикт Нурсійський",
+      "source": "https://commons.wikimedia.org/wiki/File:Lorenzo_Monaco_(c.1370-1425)_(studio_of)_-_Saint_Benedict_in_the_Sacro_Speco_at_Subiaco_-_NG5224_-_National_Gallery.jpg",
+      "sha1": "542386472e839afedc79367a5e96e8aa71178501",
+      "status": "historical_religious_painting_review",
+      "note": "Майстерня Лоренцо Монако, 1413–1422, National Gallery NG5224, PD. Окремо вирішити придатність західного релігійного живопису для православного іконографічного каталогу."
     }
   ]
 }
