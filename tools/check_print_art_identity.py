@@ -17,7 +17,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 CREDIT_SHA = '73cf5f8b076553f46d87007924a10e582294e48b47c382b59da3da458c6a0be4'
 MONTH_ART = ('nativity', 'meeting', 'triumph_orthodoxy', 'annunciation', 'pascha',
-             'ascension', 'nativity_john_baptist', 'transfiguration', 'nativity_mary',
+             'ascension', 'volodymyr', 'transfiguration', 'nativity_mary',
              'pokrov', 'demetrius', 'presentation')
 EXPECTED = {
     'liturgical-A5.pdf': None,  # every page must have no artwork
