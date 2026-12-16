@@ -24,14 +24,14 @@
       "source": "https://commons.wikimedia.org/wiki/File:Menologion_of_Basil_II_-_Clement_of_Ankyra.jpg",
       "sha1": "4e1c5cb37cf27cb0b2f787768166cbd06a133aed",
       "status": "visual_review_required",
-      "note": "Категорія сцен страти; не активувати до огляду."
+      "note": "Категорія сцен страти; не активувати до огляду. Для дати додано альтернативний редакційний запис clement_ancyra; цей кандидат не активовано."
     },
     {
       "date": "01-23",
       "subject_uk": "Преподобний Геннадій Костромський",
       "source": "https://commons.wikimedia.org/wiki/File:Gennady_Kostromskoy_and_Lyubimogradsky_(XVII_-XVIII_c.).jpeg",
       "status": "source_details_required",
-      "note": "Альтернативний портрет святого цієї дати; сторінку повністю не вдалося відкрити."
+      "note": "Альтернативний портрет святого цієї дати; сторінку повністю не вдалося відкрити. Для дати додано альтернативний редакційний запис clement_ancyra; цей кандидат не активовано."
     },
     {
       "date": "02-23",
@@ -138,7 +138,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:Yaroslav_the_Wise.jpg",
       "sha1": "6aef90ac361523fc66ca0fcd4616ea071870cbf2",
       "status": "historical_portrait_not_icon",
-      "note": "Портрет із титулярника 1672 р. Не підміняти ним ікону; знайти окремий іконографічний образ і перевірити права."
+      "note": "Портрет із титулярника 1672 р. Не підміняти ним ікону; знайти окремий іконографічний образ і перевірити права. Для дати додано альтернативний редакційний запис leo_catania; цей кандидат не активовано."
     },
     {
       "date": "02-15",
@@ -269,7 +269,7 @@
       "subject_uk": "Мученики Нікомидійські",
       "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.,_TsAK)_-_December.jpg",
       "status": "identity_and_visual_review_required",
-      "note": "Анотована сцена 1100,2785,573,772. Перед включенням потрібен візуальний огляд сцени мучеництва."
+      "note": "Анотована сцена 1100,2785,573,772. Перед включенням потрібен візуальний огляд сцени мучеництва. Для дати додано альтернативний редакційний запис nicanor_deacon; цей кандидат не активовано."
     },
     {
       "date": "12-29",
@@ -313,14 +313,14 @@
       "source": "https://commons.wikimedia.org/wiki/File:Gennady_Kostromskoy_and_Lyubimogradsky_(XVII_-XVIII_c.).jpeg",
       "sha1": "f1ae437f3bad0443c4afd4fe386f1efc4128cd74",
       "status": "pre_release_review_required",
-      "note": "Ікона кінця XVII – початку XVIII ст., ДІМ; 296×346, ревізія 2010-02-04T13:37. Commons не містить конкретної підстави PD у США. Не активовано."
+      "note": "Ікона кінця XVII – початку XVIII ст., ДІМ; 296×346, ревізія 2010-02-04T13:37. Commons не містить конкретної підстави PD у США. Не активовано. Для дати додано альтернативний редакційний запис clement_ancyra; цей кандидат не активовано."
     },
     {
       "date": "12-28",
       "subject_uk": "Апостол Никанор",
       "source": "https://commons.wikimedia.org/wiki/File:Nicanor_the_Deacon_by_Fedor_Zubov_(1685,_Smolensky_cathedral_of_Novodevichiy_convent).jpg",
       "status": "pre_release_review_required",
-      "note": "Федір Зубов, 1685, 711×1296, ревізія 2019-12-28T19:05. Історія файлу згадує логотип; потрібен огляд, чистіше джерело та підстава PD у США. Не активовано."
+      "note": "Федір Зубов, 1685, 711×1296, ревізія 2019-12-28T19:05. Історія файлу згадує логотип; потрібен огляд, чистіше джерело та підстава PD у США. Не активовано. Для дати додано альтернативний редакційний запис nicanor_deacon; цей кандидат не активовано."
     },
     {
       "date": "03-07",
@@ -343,6 +343,64 @@
       "sha1": "25f272cf5a34a7cc40adbf6d0eb0eaacd60b6b52",
       "status": "visual_review_required",
       "note": "Мінологій Василія II, 1949×1289, PD у країні походження та США, категорія сцен катувань. Не активовано до огляду."
+    },
+    {
+      "date": "07",
+      "subject_uk": "Заміна 32 липневих фрагментів КП-215",
+      "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.,_TsAK)_-_July_by_shakko.JPG",
+      "sha1": "45a2d84f11e70f579ddbaaffe2c041e5c78c316d",
+      "status": "crop_and_license_review_required",
+      "note": "Фото того самого музейного твору (КП-215, перша чверть XVII ст.), 2892×3641, ревізія 2026-05-17T15:09. CC BY-SA 4.0; Photo: Wikipedia / Shakko (Sofia Bagdasarova). Потрібна незалежна розмітка 32 фрагментів за підписами; старі координати не переносити. Похідні кадри мають зберігати атрибуцію, посилання на ліцензію та опис змін. Не активовано.",
+      "affected_ids": [
+        "cosmas_damian_rome",
+        "robe_theotokos",
+        "hyacinth_cubicularius",
+        "andrew_crete",
+        "athanasius_athonite",
+        "sisoes_great",
+        "thomas_malea",
+        "procopius_caesarea",
+        "pancras_taormina",
+        "martyrs_nicopolis",
+        "euphemia",
+        "proclus_hilary",
+        "stephen_sabaite",
+        "aquila_apostle",
+        "volodymyr_kyiv",
+        "cyricus_julitta",
+        "athenogenes",
+        "marina_martyr",
+        "emilian_silistra",
+        "macrina_younger",
+        "dius_antioch",
+        "ezekiel_prophet",
+        "mary_magdalene",
+        "trophimus_martyr",
+        "christina_tyre",
+        "anna_dormition_saint",
+        "olympias_eupraxia",
+        "hermolaus_nicomedia",
+        "prochorus_apostle",
+        "callinicus_cilicia",
+        "silas_silvanus",
+        "eudocimus"
+      ]
+    },
+    {
+      "date": "03-07",
+      "subject_uk": "Ікона Божої Матері «Споручниця грішних»",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BF%D0%BE%D1%80%D1%83%D1%87%D0%BD%D0%B8%D1%86%D0%B0_%D0%B3%D1%80%D0%B5%D1%88%D0%BD%D1%8B%D1%85.jpg",
+      "sha1": "d36908a8e0247e927dff23a63f7159f8499a7c6c",
+      "status": "pre_release_review_required",
+      "note": "Старовинний образ після реставрації, храм Різдва Богородиці, Дергачі, фото Larissol', 3569×5152, ревізія 2019-06-18T12:44. CC BY-SA 4.0 на фотографію; уточнити датування і права на саму ікону після реставрації, відображення атрибуції та ліцензії. Не активовано."
+    },
+    {
+      "date": "12-28",
+      "subject_uk": "Апостол Никанор, ікона Федора Зубова",
+      "source": "https://commons.wikimedia.org/wiki/File:Nicanor_the_Deacon_by_Fedor_Zubov_(1685,_GIM)_by_shakko.jpg",
+      "sha1": "a0c8dca5afba29ba85e126199af72308f0298328",
+      "status": "pre_release_review_required",
+      "note": "Ікона 1685 р., ДІМ, фото 1790×3097, ревізія 2026-04-01T09:08, CC BY-SA 4.0; Photo: Wikipedia / Shakko (Sofia Bagdasarova). Потенційний другий образ після перевірки кадру та атрибуції."
     }
   ]
 }

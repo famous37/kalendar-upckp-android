@@ -6,12 +6,12 @@
     "days": 366,
     "ukEntries": 1829,
     "enEntries": 1869,
-    "covered": 346,
-    "sourcePinned": 318,
-    "uncovered": 20,
+    "covered": 350,
+    "sourcePinned": 319,
+    "uncovered": 16,
     "baseImages": 20,
-    "importRecords": 391,
-    "allImages": 411
+    "importRecords": 395,
+    "allImages": 415
   },
   "dates": [
     {
@@ -569,8 +569,10 @@
         "St Paulinus the Merciful, Bishop of Nola (431).",
         "Commemoration of the Sixth Ecumenical Council (680–681)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "clement_ancyra"
+      ],
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -1146,8 +1148,10 @@
         "Persian martyrs at Martyropolis (4th c.).",
         "Venerable Maruthas, Bishop of Mesopotamia (422)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "pamphilus_caesarea"
+      ],
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -1240,8 +1244,10 @@
         "Hieromartyr Sadoc, Bishop of Persia, and 128 martyrs with him (342–344).",
         "Venerable Agatho, Pope of Rome (682)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "leo_catania"
+      ],
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -8790,8 +8796,10 @@
         "Venerable Ignatius of Loma, Yaroslavl (1591).",
         "Apostle Nicanor of the Seventy (34)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "nicanor_deacon"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {

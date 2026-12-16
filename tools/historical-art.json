@@ -8986,5 +8986,78 @@
       "05-07"
     ],
     "editorial_note": "Commons: PD у країні походження та США; музейний каталог 0002500483. SHA-1 отримати під час перевірки ревізії; оригінал не завантажено."
+  },
+  {
+    "id": "clement_ancyra",
+    "title": "Священномученик Климент Анкирський",
+    "title_en": "Hieromartyr Clement of Ancyra",
+    "file": "Жития Святых (1903-1911) - икона 05231 Климент.png",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%B8%D1%82%D0%B8%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D1%8B%D1%85_(1903-1911)_-_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0_05231_%D0%9A%D0%BB%D0%B8%D0%BC%D0%B5%D0%BD%D1%82.png",
+    "revision_minute": "2019-02-02T19:24",
+    "original_width": 478,
+    "original_height": 1341,
+    "artist": "Невідомий автор · друковані Четьї-Мінеї, до 1911 р. · цифровий фрагмент Lozman",
+    "artist_en": "Unknown artist · printed Menaion Reader, before 1911 · digital crop by Lozman",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "01-23"
+    ],
+    "editorial_note": "Перевірено сторінку Commons, історію файлу, походження, назву і PD у США. SHA-1 не опубліковано на переглянутій сторінці; отримати з API при імпорті. Байти й візуальний вміст не перевірено."
+  },
+  {
+    "id": "pamphilus_caesarea",
+    "title": "Священномученик Памфіл Кесарійський",
+    "title_en": "Hieromartyr Pamphilus of Caesarea",
+    "file": "Жития Святых (1903-1911) - икона 06161 Памфил.png",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%B8%D1%82%D0%B8%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D1%8B%D1%85_(1903-1911)_-_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0_06161_%D0%9F%D0%B0%D0%BC%D1%84%D0%B8%D0%BB.png",
+    "revision_minute": "2019-02-24T20:55",
+    "original_width": 602,
+    "original_height": 1669,
+    "artist": "Невідомий автор · друковані Четьї-Мінеї, до 1911 р. · цифровий фрагмент Lozman",
+    "artist_en": "Unknown artist · printed Menaion Reader, before 1911 · digital crop by Lozman",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "02-16"
+    ],
+    "editorial_note": "Перевірено сторінку Commons, історію файлу, походження, назву і PD у США. SHA-1 не опубліковано на переглянутій сторінці; отримати з API при імпорті. Байти й візуальний вміст не перевірено."
+  },
+  {
+    "id": "leo_catania",
+    "title": "Святитель Лев Катанський",
+    "title_en": "St Leo of Catania",
+    "file": "Saint Leo of Catania.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Saint_Leo_of_Catania.jpg",
+    "revision_minute": "2010-08-22T10:53",
+    "original_width": 1000,
+    "original_height": 1629,
+    "artist": "Невідомий іконописець · 1818 · житійна ікона з 12 клеймами",
+    "artist_en": "Unknown icon painter · 1818 · vita icon with 12 scenes",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "02-20"
+    ],
+    "editorial_note": "Commons: PD-Art, підстава PD у США наведена. SHA-1 не опубліковано на переглянутій сторінці. Перевірити житійні клейма й фактичний файл."
+  },
+  {
+    "id": "nicanor_deacon",
+    "title": "Апостол Никанор, диякон",
+    "title_en": "Apostle Nicanor the Deacon",
+    "file": "Church of Panagia tou Arakos, triumphal arch, wall paintings, Lagoudera, Cyprus - South side, St. Nicanor of Cyprus - MSBZ004 BF T Lag B 8 1 - Dumbarton Oaks.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Church_of_Panagia_tou_Arakos%2C_triumphal_arch%2C_wall_paintings%2C_Lagoudera%2C_Cyprus_-_South_side%2C_St._Nicanor_of_Cyprus_-_MSBZ004_BF_T_Lag_B_8_1_-_Dumbarton_Oaks.jpg",
+    "revision_minute": "2020-04-14T15:10",
+    "original_width": 1800,
+    "original_height": 2284,
+    "sha1": "c202c1ab9d4f6a402f22a21a78cf91ebb9fdff17",
+    "artist": "Фреска храму Панагії ту Аракос, Лагудера, Кіпр · фото Byzantine Institute, 1968–1973 · Dumbarton Oaks, Trustees for Harvard University, MSBZ004_BF_T_Lag_B_8_1",
+    "artist_en": "Wall painting, Panagia tou Arakos, Lagoudera, Cyprus · photo Byzantine Institute, 1968–1973 · Dumbarton Oaks, Trustees for Harvard University, MSBZ004_BF_T_Lag_B_8_1",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "dates": [
+      "12-28"
+    ],
+    "editorial_note": "Сторінка Commons та архівний номер, ліцензія CC0, розміри й SHA-1 перевірені за метаданими; фактичний файл не завантажено."
   }
 ]
