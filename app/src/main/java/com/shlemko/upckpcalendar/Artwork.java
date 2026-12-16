@@ -255,6 +255,16 @@ final class Artwork {
         if(md==1027)ids.add("nestor_chronicler");
         if(md==205)ids.add("theodosius_chernihiv");
         if(md==909)ids.add("theodosius_chernihiv");
+        if(md==506)ids.add("job_pochaiv");
+        if(md==828)ids.add("job_pochaiv");
+        if(md==1028)ids.add("job_pochaiv");
+        if(md==928)ids.add("damian_kyiv_caves");
+        if(md==1005)ids.add("damian_kyiv_caves");
+        if(md==928)ids.add("jeremiah_kyiv_caves");
+        if(md==1005)ids.add("jeremiah_kyiv_caves");
+        if(md==928)ids.add("matthew_kyiv_caves");
+        if(md==1005)ids.add("matthew_kyiv_caves");
+        if(md==828)ids.add("theodosius_caves");
         ids.remove(FeastIcon.forDate(date));
         java.util.List<Work> result=new java.util.ArrayList<>();
         for(String id:ids){Work work=works.get(id);if(work!=null)result.add(work);}

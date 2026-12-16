@@ -2401,6 +2401,7 @@
     "dates": [
       "05-03",
       "08-14",
+      "08-28",
       "09-02"
     ],
     "editorial_note": "Координати з поіменної анотації Commons. SHA-1 повного оригіналу; кадрування потребує візуального огляду."
@@ -9527,5 +9528,142 @@
     "editorial_note": "Commons: ревізія 2012-04-12T13:23, 406×546, 151439 байтів, SHA-1 зі структурованих даних; оригінал візуально переглянуто на вебсторінці. Локальні байти не отримано; декодування і WebP не перевірено.",
     "sha1": "9767138b5899320cce10ee6f2a0d7060dbfb7c80",
     "url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Feodosiy_chernigovskiy.jpg"
+  },
+  {
+    "id": "job_pochaiv",
+    "title": "Преподобний Іов Почаївський",
+    "title_en": "St Job of Pochaiv",
+    "file": "Hiob Poczajowski.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Hiob_Poczajowski.JPG",
+    "revision_minute": "2013-10-23T10:38",
+    "original_width": 1365,
+    "original_height": 1848,
+    "artist": "Невідомий автор · кінець XIX ст., Музей української домашньої ікони, замок Радомисль · фото Юрий Рудницкий",
+    "artist_en": "Unknown artist · late 19th century, Museum of Ukrainian Home Icons, Radomysl Castle · photo Юрий Рудницкий",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "dates": [
+      "05-06",
+      "08-28",
+      "10-28"
+    ],
+    "editorial_note": "Музейний образ, олія на полотні, кінець XIX ст. Commons: CC BY-SA 3.0, SHA-1 зі структурованих даних. Не плутати з праведним Іовом Багатостраждальним та Іовом Манявським. Локальні байти не перевірено.",
+    "sha1": "13dce4a036506fd55533ec47fba4b90de664ac65"
+  },
+  {
+    "id": "damian_kyiv_caves",
+    "title": "Преподобний Даміан Києво-Печерський, пресвітер і цілитель",
+    "title_en": "St Damian the Healer of the Kyiv Caves",
+    "file": "Дамиан целебник Печерский патерик.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%B0%D0%BC%D0%B8%D0%B0%D0%BD_%D1%86%D0%B5%D0%BB%D0%B5%D0%B1%D0%BD%D0%B8%D0%BA_%D0%9F%D0%B5%D1%87%D0%B5%D1%80%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BA.jpg",
+    "revision_minute": "2013-02-21T15:05",
+    "original_width": 2464,
+    "original_height": 3309,
+    "artist": "Невідомий гравер · Києво-Печерський патерик, Київ, 1661",
+    "artist_en": "Unknown engraver · Kyiv Caves Patericon, Kyiv, 1661",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "09-28",
+      "10-05"
+    ],
+    "editorial_note": "Commons: PD-Art із зазначеною підставою PD у США; джерельні метадані звірено. Байти й візуальний вміст локально не перевірено."
+  },
+  {
+    "id": "jeremiah_kyiv_caves",
+    "title": "Преподобний Єремія Києво-Печерський, прозорливий",
+    "title_en": "St Jeremiah the Clairvoyant of the Kyiv Caves",
+    "file": "Saint Ieremiya of Kyiv Caves.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Saint_Ieremiya_of_Kyiv_Caves.jpg",
+    "revision_minute": "2010-02-02T07:11",
+    "original_width": 350,
+    "original_height": 454,
+    "artist": "Невідомий гравер · Києво-Печерський патерик, 1661",
+    "artist_en": "Unknown engraver · Kyiv Caves Patericon, 1661",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "09-28",
+      "10-05"
+    ],
+    "editorial_note": "Commons: PD-Art із зазначеною підставою PD у США; джерельні метадані звірено. Байти й візуальний вміст локально не перевірено."
+  },
+  {
+    "id": "matthew_kyiv_caves",
+    "title": "Преподобний Матфей Києво-Печерський, прозорливий",
+    "title_en": "St Matthew the Clairvoyant of the Kyiv Caves",
+    "file": "Saint Matfey of Kyiv Caves.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Saint_Matfey_of_Kyiv_Caves.jpg",
+    "revision_minute": "2010-02-02T07:23",
+    "original_width": 350,
+    "original_height": 455,
+    "artist": "Невідомий гравер · Києво-Печерський патерик, 1661",
+    "artist_en": "Unknown engraver · Kyiv Caves Patericon, 1661",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "09-28",
+      "10-05"
+    ],
+    "editorial_note": "Commons: PD-Art із зазначеною підставою PD у США; джерельні метадані звірено. Байти й візуальний вміст локально не перевірено.",
+    "sha1": "daeb45d2dca4c0a3892830739fa58e241ea456de"
+  },
+  {
+    "id": "healing_bethesda",
+    "title": "Зцілення розслабленого біля купальні Вифезда",
+    "title_en": "Healing of the paralytic at Bethesda",
+    "file": "Jesus healing a paralytic in Bethesda - Sant'Apollinare Nuovo - Ravenna 2016.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Jesus_healing_a_paralytic_in_Bethesda_-_Sant'Apollinare_Nuovo_-_Ravenna_2016.jpg",
+    "revision_minute": "2016-10-31T00:15",
+    "original_width": 2074,
+    "original_height": 1259,
+    "artist": "Мозаїка Сант-Аполлінаре-Нуово, Равенна · © José Luiz Bernardes Ribeiro, 2016",
+    "artist_en": "Mosaic of Sant’Apollinare Nuovo, Ravenna · © José Luiz Bernardes Ribeiro, 2016",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "dates": [],
+    "editorial_note": "Commons: сюжет Ін. 5:1–18 (Вифезда), не зцілення в Капернаумі. CC BY-SA 4.0; атрибуція фотографа збережена. SHA-1 не наведено; байти не отримано.",
+    "paschaOffsets": [
+      21
+    ]
+  },
+  {
+    "id": "mid_pentecost",
+    "title": "Переполовення П’ятидесятниці",
+    "title_en": "Mid-Pentecost",
+    "file": "Prepoloveniye (meso-pentecost).png",
+    "source": "https://commons.wikimedia.org/wiki/File:Prepoloveniye_(meso-pentecost).png",
+    "revision_minute": "2010-08-07T02:53",
+    "original_width": 494,
+    "original_height": 750,
+    "artist": "Невідомий іконописець · XV ст.",
+    "artist_en": "Unknown icon painter · 15th century",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [],
+    "editorial_note": "Commons: PD-Art із зазначеною підставою PD у США; джерельні метадані звірено. Байти й візуальний вміст локально не перевірено.",
+    "paschaOffsets": [
+      24
+    ]
+  },
+  {
+    "id": "healing_man_born_blind",
+    "title": "Зцілення сліпонародженого",
+    "title_en": "Healing of the man born blind",
+    "file": "Christ Healing the Blind (Tzanes).png",
+    "source": "https://commons.wikimedia.org/wiki/File:Christ_Healing_the_Blind_(Tzanes).png",
+    "revision_minute": "2022-07-05T23:27",
+    "original_width": 1052,
+    "original_height": 1423,
+    "artist": "Еммануїл Цанес · 1686 · Грецький інститут візантійських і поствізантійських студій, Венеція, AMI 76",
+    "artist_en": "Emmanuel Tzanes · 1686 · Hellenic Institute of Byzantine and Post-Byzantine Studies, Venice, AMI 76",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [],
+    "editorial_note": "Commons: ікона 1686, музейний інв. AMI 76, Ін. 9; не зцілення сліпого в Єрихоні чи Вифсаїді. PD-Art, підстава PD у США; опублікований SHA-1. Байти не перевірено.",
+    "sha1": "fefe6d937863af9fe48a04b0c7ab39a928320333",
+    "paschaOffsets": [
+      35
+    ]
   }
 ]

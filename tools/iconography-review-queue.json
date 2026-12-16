@@ -350,7 +350,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.,_TsAK)_-_July_by_shakko.JPG",
       "sha1": "45a2d84f11e70f579ddbaaffe2c041e5c78c316d",
       "status": "crop_and_license_review_required",
-      "note": "Фото того самого музейного твору (КП-215, перша чверть XVII ст.), 2892×3641, ревізія 2026-05-17T15:09. CC BY-SA 4.0; Photo: Wikipedia / Shakko (Sofia Bagdasarova). Потрібна незалежна розмітка 32 фрагментів за підписами; старі координати не переносити. Похідні кадри мають зберігати атрибуцію, посилання на ліцензію та опис змін. Не активовано. Партія 19: повний оригінал переглянуто через вебінтерфейс, чотири ряди фігур, музейний опис підтверджує послідовність; SHA-1 повторно підтверджено в структурованих даних Commons. Локальне завантаження не вдалося (DNS), координати ще не встановлено.",
+      "note": "Фото того самого музейного твору (КП-215, перша чверть XVII ст.), 2892×3641, ревізія 2026-05-17T15:09. CC BY-SA 4.0; Photo: Wikipedia / Shakko (Sofia Bagdasarova). Потрібна незалежна розмітка 32 фрагментів за підписами; старі координати не переносити. Похідні кадри мають зберігати атрибуцію, посилання на ліцензію та опис змін. Не активовано. Партія 19: повний оригінал переглянуто через вебінтерфейс, чотири ряди фігур, музейний опис підтверджує послідовність; SHA-1 повторно підтверджено в структурованих даних Commons. Локальне завантаження не вдалося (DNS), координати ще не встановлено. Партія 20: повторна локальна перевірка DNS upload.wikimedia.org неуспішна; кадри не змінено.",
       "affected_ids": [
         "cosmas_damian_rome",
         "robe_theotokos",
@@ -482,6 +482,86 @@
       "status": "license_review_required",
       "note": "Заявлене датування 1920, 550×665, ревізія 2024-10-10T13:27, джерело Online, лише PD US. Не активовано.",
       "replacement_id": "mary_magdalene"
+    },
+    {
+      "date": "08-27",
+      "subject_uk": "Преподобномученик Кукша і преподобний Пімен Києво-Печерські",
+      "source": "https://commons.wikimedia.org/wiki/File:Illustration_of_Saints_Kuksha_and_Pimen_of_the_Kyiv_Caves.jpg",
+      "status": "pre_release_review_required",
+      "note": "Партія 20: XVIII–XIX ст., 432×580, ревізія 2025-08-30T03:25. Бракує окремої підстави PD у США; також 09-28, не ототожнювати Пімена з Піменом Великим. Не активовано.",
+      "sha1": "8810946de200e14ec534a2a7e3bddc7dacf1e89e"
+    },
+    {
+      "date": "07-24",
+      "subject_uk": "Преподобний Полікарп, архімандрит Києво-Печерський",
+      "source": "https://commons.wikimedia.org/wiki/File:Prp._Polikarp,_arhimandrit_Pecherski.png",
+      "status": "pre_release_review_required",
+      "note": "Партія 20: Патерик 1661, 569×763, ревізія 2021-03-20T20:12, цифровий фонд НІБУ. Commons просить окрему підставу PD у США; також 09-28. Не активовано."
+    },
+    {
+      "date": "08-17",
+      "subject_uk": "Преподобний Аліпій, іконописець Києво-Печерський",
+      "source": "https://commons.wikimedia.org/wiki/File:Saint_Alipy._Engraving_of_the_Caves_Patericon._Kiev.jpg",
+      "status": "pre_release_review_required",
+      "note": "Партія 20: Патерик 1661, 889×1169, ревізія 2025-08-18T04:19. Джерело Pravicon, потрібна звірка з виданням і підстава PD у США; також 09-28. Не активовано.",
+      "sha1": "672335012eac1f1abf4fc6b952091a26bccc874c"
+    },
+    {
+      "date": "01-29",
+      "subject_uk": "Святитель Лаврентій Києво-Печерський, єпископ Туровський",
+      "source": "https://commons.wikimedia.org/wiki/File:Saint_Lawrence_of_Kyiv.jpg",
+      "status": "pre_release_review_required",
+      "note": "Партія 20: Гравер Ілля, Патерик 1661, 350×464, ревізія 2009-05-29T23:48. Потрібна підстава PD у США; також 09-28. Не активовано."
+    },
+    {
+      "date": "12-29",
+      "subject_uk": "Преподобний Марко Гробокопатель Києво-Печерський",
+      "source": "https://commons.wikimedia.org/wiki/File:Saint_Mark_of_Kyiv_Caves.jpg",
+      "status": "pre_release_review_required",
+      "note": "Партія 20: 350×479, ревізія 2009-02-20T15:18. У Commons нечітке датування Late medieval ages; потрібна підстава PD у США, також 09-28. Не активовано."
+    },
+    {
+      "date": "10-31",
+      "subject_uk": "Преподобні Спиридон і Никодим, просфорники Києво-Печерські",
+      "source": "https://commons.wikimedia.org/wiki/File:Saint_Spyridon_and_Saint_Nicodemus_of_Kyiv_Caves.jpg",
+      "status": "pre_release_review_required",
+      "note": "Партія 20: Гравер Ілля, Патерик 1661, 350×459; бракує окремої підстави PD у США; також 09-28. Не активовано."
+    },
+    {
+      "date": "01-28",
+      "subject_uk": "Преподобний Єфрем Києво-Печерський, єпископ Переяславський",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%95%D1%84%D1%80%D0%B5%D0%BC,_%D0%B5%D0%BF%D0%B8%D1%81%D0%BA%D0%BE%D0%BF_%D0%9F%D0%B5%D1%80%D0%B5%D1%8F%D1%81%D0%BB%D0%B0%D0%B2%D1%81%D0%BA%D0%B8%D0%B9.png",
+      "status": "pre_release_review_required",
+      "note": "Партія 20: XVII ст., цифровий фонд НІБУ, 544×723, ревізія 2022-02-09T17:29. CC BY-SA 4.0 у Commons, але автор невідомий; уточнити атрибуцію цифрового файла (Arpieyn I — завантажувач), також 09-28. Не плутати з Єфремом Сиріном. Не активовано.",
+      "sha1": "7b6d48418dd388d79a7e4d0f6847dc249e523658"
+    },
+    {
+      "date": "05-06",
+      "subject_uk": "Преподобний Іов Почаївський",
+      "source": "https://commons.wikimedia.org/wiki/File:Hiob_Poczajowski.JPG",
+      "status": "editorial_record_added_pending_asset_review",
+      "note": "Партія 20: додано редакційний запис job_pochaiv; Музейний образ, олія на полотні, кінець XIX ст. Commons: CC BY-SA 3.0, SHA-1 зі структурованих даних. Не плутати з праведним Іовом Багатостраждальним та Іовом Манявським. Локальні байти не перевірено."
+    },
+    {
+      "date": "09-28",
+      "subject_uk": "Преподобний Даміан Києво-Печерський, пресвітер і цілитель",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%B0%D0%BC%D0%B8%D0%B0%D0%BD_%D1%86%D0%B5%D0%BB%D0%B5%D0%B1%D0%BD%D0%B8%D0%BA_%D0%9F%D0%B5%D1%87%D0%B5%D1%80%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BA.jpg",
+      "status": "editorial_record_added_pending_asset_review",
+      "note": "Партія 20: додано редакційний запис damian_kyiv_caves; Commons: PD-Art із зазначеною підставою PD у США; джерельні метадані звірено. Байти й візуальний вміст локально не перевірено."
+    },
+    {
+      "date": "09-28",
+      "subject_uk": "Преподобний Єремія Києво-Печерський, прозорливий",
+      "source": "https://commons.wikimedia.org/wiki/File:Saint_Ieremiya_of_Kyiv_Caves.jpg",
+      "status": "editorial_record_added_pending_asset_review",
+      "note": "Партія 20: додано редакційний запис jeremiah_kyiv_caves; Commons: PD-Art із зазначеною підставою PD у США; джерельні метадані звірено. Байти й візуальний вміст локально не перевірено."
+    },
+    {
+      "date": "09-28",
+      "subject_uk": "Преподобний Матфей Києво-Печерський, прозорливий",
+      "source": "https://commons.wikimedia.org/wiki/File:Saint_Matfey_of_Kyiv_Caves.jpg",
+      "status": "editorial_record_added_pending_asset_review",
+      "note": "Партія 20: додано редакційний запис matthew_kyiv_caves; Commons: PD-Art із зазначеною підставою PD у США; джерельні метадані звірено. Байти й візуальний вміст локально не перевірено."
     }
   ]
 }

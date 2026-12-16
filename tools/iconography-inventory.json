@@ -7,11 +7,11 @@
     "ukEntries": 1829,
     "enEntries": 1869,
     "covered": 366,
-    "sourcePinned": 313,
+    "sourcePinned": 312,
     "uncovered": 0,
     "baseImages": 20,
-    "importRecords": 416,
-    "allImages": 436
+    "importRecords": 423,
+    "allImages": 443
   },
   "dates": [
     {
@@ -3066,7 +3066,8 @@
         "Martyr Barbarus, formerly a robber."
       ],
       "icon_ids": [
-        "job_righteous"
+        "job_righteous",
+        "job_pochaiv"
       ],
       "coverage": "source_pinned",
       "priority": "saints"
@@ -5855,7 +5856,9 @@
         "Martyr Shushanik, Queen of Rani (5th c., Georgia)."
       ],
       "icon_ids": [
-        "moses_black"
+        "moses_black",
+        "job_pochaiv",
+        "theodosius_caves"
       ],
       "coverage": "source_pinned",
       "priority": "saints"
@@ -6685,7 +6688,10 @@
         "eustratius_kyiv_caves",
         "agapitus_kyiv_caves",
         "anthony_theodosius_chernihiv",
-        "nestor_chronicler"
+        "nestor_chronicler",
+        "damian_kyiv_caves",
+        "jeremiah_kyiv_caves",
+        "matthew_kyiv_caves"
       ],
       "coverage": "source_pending",
       "priority": "saints"
@@ -6872,9 +6878,12 @@
       "icon_ids": [
         "charitina_amisus",
         "alexius_metropolitan",
-        "peter_metropolitan_kyiv"
+        "peter_metropolitan_kyiv",
+        "damian_kyiv_caves",
+        "jeremiah_kyiv_caves",
+        "matthew_kyiv_caves"
       ],
-      "coverage": "source_pinned",
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -7455,7 +7464,8 @@
       ],
       "icon_ids": [
         "paraskeva_iconium",
-        "terence_neonilla"
+        "terence_neonilla",
+        "job_pochaiv"
       ],
       "coverage": "source_pinned",
       "priority": "saints"

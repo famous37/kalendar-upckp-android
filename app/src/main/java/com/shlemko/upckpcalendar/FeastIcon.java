@@ -21,6 +21,9 @@ final class FeastIcon {
             case -1: return "lamentation";
             case 7: return "thomas_sunday";
             case 14: return "myrrhbearers";
+            case 21: return "healing_bethesda";
+            case 24: return "mid_pentecost";
+            case 35: return "healing_man_born_blind";
             case 28: return "photina_samaritan";
             case -8: return "lazarus_raising";
             case -7: return "palm";
