@@ -119,9 +119,13 @@ final class InfoPages {
     }
     private void credits() {
         LinearLayout body=ui.page();ui.pad(body,18,8,18,14);
-        body.addView(ui.text(a.getString(R.string.adaptations),BODY_SP,ui.muted));
-        for(Artwork.Work work:Artwork.catalogue(a))
-            body.addView(ui.link(0,Artwork.title(work),Artwork.credit(work),()->ExternalLinks.open(a,work.source)));
+        TextView introduction=ui.text(a.getString(R.string.adaptations),CONTROL_SP,ui.ink);
+        introduction.setLineSpacing(ui.dp(2),1.10f);body.addView(introduction);ui.rule(body);
+        java.util.ArrayList<Artwork.Work> works=new java.util.ArrayList<>(Artwork.catalogue(a));
+        java.text.Collator order=java.text.Collator.getInstance(CalendarPreferences.language(a));
+        works.sort((left,right)->order.compare(Artwork.title(left),Artwork.title(right)));
+        for(Artwork.Work work:works)
+            body.addView(ui.link(R.drawable.ic_info,Artwork.title(work),Artwork.credit(work),()->IconViewer.showDetails(a,work)));
         ui.rule(body);
         body.addView(ui.link(0,a.getString(R.string.font_credit),"SIL Open Font License 1.1",()->CalendarDialog.message(a,a.getString(R.string.font_credit),Artwork.assetText(a,"fonts/LICENSE.txt"))));
         body.addView(ui.link(0,a.getString(R.string.liturgical_source),"parafia.org.ua",()->ExternalLinks.open(a,"https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/sluzhebnyk/navchalni-vidomosti/")));
