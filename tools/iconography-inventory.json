@@ -6,12 +6,12 @@
     "days": 366,
     "ukEntries": 1829,
     "enEntries": 1869,
-    "covered": 114,
-    "sourcePinned": 91,
-    "uncovered": 252,
+    "covered": 119,
+    "sourcePinned": 95,
+    "uncovered": 247,
     "baseImages": 20,
-    "importRecords": 91,
-    "allImages": 111
+    "importRecords": 95,
+    "allImages": 115
   },
   "dates": [
     {
@@ -1446,8 +1446,10 @@
         "Venerable Domnina of Syria (c. 450–460).",
         "Venerable Martyrius of Zelenets (1603)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "eudokia_heliopolis"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -1742,8 +1744,10 @@
         "Martyr Christina of Persia (4th c.).",
         "Venerable Aninas the presbyter."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "nikephoros_constantinople"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -1826,8 +1830,10 @@
         "Venerable Macarius, abbot of Kalyazin, wonderworker (1483).",
         "Martyr Marinus."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "alexius_rome"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -1891,8 +1897,10 @@
         "Martyrs Alexandra, Claudia, Euphrasia, Matrona, Juliana, Euthymia and Theodosia (310).",
         "St Nicetas the Confessor, Archbishop of Apollonias (c. 813–820)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "photina_samaritan"
+      ],
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -3497,8 +3505,10 @@
         "Finding of the relics of Righteous Princess Juliana of Vyazma and Torzhok (1819).",
         "Kyiv Brotherhood Icon of the Mother of God (1654)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "nikephoros_constantinople"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {

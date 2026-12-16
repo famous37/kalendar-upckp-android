@@ -1564,5 +1564,77 @@
       "09-08"
     ],
     "editorial_note": "Commons дає різні дати й просить підтвердження правового статусу в США."
+  },
+  {
+    "id": "eudokia_heliopolis",
+    "title": "Преподобномучениця Євдокія Іліопольська",
+    "title_en": "St Eudokia of Heliopolis",
+    "file": "Eudokia of Heliopolis 01.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Eudokia_of_Heliopolis_01.jpg",
+    "revision_minute": "2010-07-06T15:00",
+    "original_width": 184,
+    "original_height": 400,
+    "artist": "Фрагмент мініатюри XV ст. · греко-грузинський рукопис, РНБ Q.I.58, арк. 102 · невідомий автор",
+    "artist_en": "15th-century miniature detail · Greek-Georgian manuscript, NLR Q.I.58, fol. 102 · unknown artist",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "03-01"
+    ],
+    "sha1": "82c195aac34d296c46f9e52c10e9597ed96b66d9"
+  },
+  {
+    "id": "nikephoros_constantinople",
+    "title": "Святитель Никифор Константинопольський · мініатюра Хлудовського Псалтиря",
+    "title_en": "St Nikephoros of Constantinople · Chludov Psalter miniature",
+    "file": "Chludov Nikephoros I of Constantinople.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Chludov_Nikephoros_I_of_Constantinople.jpg",
+    "revision_minute": "2008-07-27T12:16",
+    "original_width": 834,
+    "original_height": 1012,
+    "artist": "Мініатюра середини IX ст. · Хлудовський Псалтир · невідомий автор",
+    "artist_en": "Mid-9th-century miniature · Chludov Psalter · unknown artist",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "03-13",
+      "06-02"
+    ],
+    "sha1": "050160f5e42df2633b2b62b8958dd087eec5723f"
+  },
+  {
+    "id": "alexius_rome",
+    "title": "Преподобний Олексій, чоловік Божий",
+    "title_en": "St Alexius, Man of God",
+    "file": "Alexii.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Alexii.jpg",
+    "revision_minute": "2008-01-24T10:45",
+    "original_width": 294,
+    "original_height": 450,
+    "artist": "Ікона XVII ст. · невідомий автор",
+    "artist_en": "17th-century icon · unknown artist",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "03-17"
+    ],
+    "sha1": "49487d51601e0cc8268c11e957ca06277daf1c96"
+  },
+  {
+    "id": "photina_samaritan",
+    "title": "Свята Фотина Самарянка · зустріч із Христом",
+    "title_en": "St Photina the Samaritan Woman · encounter with Christ",
+    "file": "Photina of Protat.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Photina_of_Protat.JPG",
+    "revision_minute": "2025-08-06T22:39",
+    "original_width": 2432,
+    "original_height": 1922,
+    "artist": "Мануїл Панселін (атрибуція Commons) · 1290–1310 · Протат, Афон",
+    "artist_en": "Manuel Panselinos (Commons attribution) · 1290–1310 · Protaton, Mount Athos",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "03-20"
+    ]
   }
 ]

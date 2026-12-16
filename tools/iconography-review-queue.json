@@ -80,8 +80,8 @@
       "date": "03-17",
       "subject_uk": "Олексій, чоловік Божий",
       "source": "https://commons.wikimedia.org/wiki/File:Hosios_Alexios_man_of_God.jpg",
-      "note": "CC BY-SA 4.0, фото Peloponnisios; треба підтвердити права на саму ікону й забезпечити атрибуцію та ліцензію похідного WebP.",
-      "status": "pre_release_review_required"
+      "note": "CC BY-SA 4.0, фото Peloponnisios; треба підтвердити права на саму ікону й забезпечити атрибуцію та ліцензію похідного WebP. Партія 7: альтернативне джерело Alexii.jpg (PD-Art, XVII ст.).",
+      "status": "alternative_selected_pending_asset_review"
     },
     {
       "date": "03-11",
@@ -154,6 +154,73 @@
       "sha1": "542386472e839afedc79367a5e96e8aa71178501",
       "status": "historical_religious_painting_review",
       "note": "Майстерня Лоренцо Монако, 1413–1422, National Gallery NG5224, PD. Окремо вирішити придатність західного релігійного живопису для православного іконографічного каталогу."
+    },
+    {
+      "date": "02-15",
+      "subject_uk": "Апостол Онисим",
+      "source": "https://commons.wikimedia.org/wiki/File:Onesimus_of_Byzantium_(Menologion_of_Basil_II).jpg",
+      "status": "pre_release_review_required",
+      "note": "Мінологій, близько 985 р., 2126×1414; категорія сцен мучеництва. Не активувати до візуального огляду.",
+      "sha1": "4e403248c29db5c2003ae45073a67a6544734ba2"
+    },
+    {
+      "date": "02-19",
+      "subject_uk": "Апостол Филимон",
+      "source": "https://commons.wikimedia.org/wiki/File:Onesimus_and_Philemon.jpg",
+      "status": "pre_release_review_required",
+      "note": "Середньовічна мініатюра 385×292. Уточнити походження (EXIF British Library), права і придатність."
+    },
+    {
+      "date": "03-05",
+      "subject_uk": "Феодор, Давид і Константин Ярославські",
+      "source": "https://commons.wikimedia.org/wiki/File:Yaroslavl_saints_(15th_c.%2C_Museum_of_Russian_icon).jpg",
+      "status": "pre_release_review_required",
+      "note": "Кінець XV ст., CC BY-SA 3.0, Museum of the Russian icon. Перед активацією забезпечити атрибуцію, посилання на ліцензію та позначення змін WebP.",
+      "sha1": "e2be1dcc17cd47cde890c7e5b9099831a3d98583"
+    },
+    {
+      "date": "03-06",
+      "subject_uk": "Знайдення Чесного Хреста",
+      "source": "https://commons.wikimedia.org/wiki/File:St_Helena_finding_the_true_cross.jpg",
+      "status": "pre_release_review_required",
+      "note": "Мініатюра близько 825, рукопис MS CLXV, Верчеллі. Уточнити права на репродукцію і відповідність редакційній політиці."
+    },
+    {
+      "date": "03-22",
+      "subject_uk": "Ісаакій Далматський",
+      "source": "https://commons.wikimedia.org/wiki/File:Isaac_of_Dalmatia.jpg",
+      "status": "pre_release_review_required",
+      "note": "Ікона 338×450; автор і дата невідомі. Недостатньо відомостей для правової перевірки."
+    },
+    {
+      "date": "03-23",
+      "subject_uk": "Никон Великий Києво-Печерський",
+      "source": "https://commons.wikimedia.org/wiki/File:Saint_Nikon_of_Caves.jpg",
+      "status": "pre_release_review_required",
+      "note": "Джерело зазначає XI ст., але не обґрунтовує датування саме зображення. Перевірити походження й права."
+    },
+    {
+      "date": "03-27",
+      "subject_uk": "Іоан Єгипетський",
+      "source": "https://commons.wikimedia.org/wiki/File:Saint_John_of_Egypt.png",
+      "status": "pre_release_review_required",
+      "note": "Гравюра Саделерів за Мартеном де Восом, 1550–1600. Західна книжкова ілюстрація: не підміняти нею православну ікону.",
+      "sha1": "40843536e015456a3a722a6a953a8a95dea28b1b"
+    },
+    {
+      "date": "03-31",
+      "subject_uk": "Іпатій Гангрський",
+      "source": "https://commons.wikimedia.org/wiki/File:Saint_Hypatius_of_Gangra.jpg",
+      "status": "pre_release_review_required",
+      "note": "Ікона першої половини XV ст., інв. 6135, житійні клейма з мученицькими сценами. Не активувати до візуального огляду."
+    },
+    {
+      "date": "03-01",
+      "subject_uk": "Євдокія Іліопольська",
+      "source": "https://commons.wikimedia.org/wiki/File:Eudokia_of_Heliopolis_01.jpg",
+      "status": "pre_release_review_required",
+      "note": "Активний джерельний запис, але невелике зображення 184×400; знайти кращу репродукцію.",
+      "sha1": "82c195aac34d296c46f9e52c10e9597ed96b66d9"
     }
   ]
 }
