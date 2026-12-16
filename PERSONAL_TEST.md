@@ -15,3 +15,6 @@ Three additional historical works pinned to reviewed Commons file revisions. Bui
 
 ## Expanded iconography
 70 artwork entries targeted, including additional images for Circumcision, Beheading, Great Thursday and Saturday, Thomas Sunday, Myrrhbearers, Akathist, Olga, Barbara and John of Damascus. Great feast coverage is tested across all three calendar styles for 2026–2035, including date collisions. More saints remain to be sourced; not every saint in the menologion has an image. New source records include explicit licenses and original-file checks. No publication.
+
+## Editorial pause
+Automatic personal builds are disabled; only a manually confirmed build is permitted. See ICONOGRAPHY_ROADMAP.md.

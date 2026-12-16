@@ -1,13 +1,17 @@
 name: Personal calendar test (no publication)
 on:
-  push:
-    branches: ['test/personal-4.2.2']
   workflow_dispatch:
+    inputs:
+      build_confirmed:
+        description: 'Explicit approval to compile the completed iconography'
+        required: true
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
   test:
-    if: github.ref == 'refs/heads/test/personal-4.2.2'
+    if: github.ref == 'refs/heads/test/personal-4.2.2' && inputs.build_confirmed == true
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
