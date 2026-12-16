@@ -1,0 +1,753 @@
+{
+  "schema": 1,
+  "runId": 49772163441,
+  "jobId": 153333418703,
+  "sourceCommit": "297d86bf30c20d5b3132bbab3078758cc2419b9f",
+  "scope": "Observed runner results; no images saved, no visual or legal approval",
+  "summary": {
+    "baseRecords": 20,
+    "candidateCount": 19,
+    "visualAndLicenseApproval": false,
+    "assetsWritten": 0,
+    "candidateBytes": 1092978,
+    "verifiedOriginals": 20,
+    "originalSuccessfulBytes": 7193130,
+    "savingsPercent": 84.80525167764242
+  },
+  "records": [
+    {
+      "id": "nativity",
+      "source": "https://commons.wikimedia.org/wiki/File:Nativity_of_christ.jpg",
+      "registeredLicense": "Public domain",
+      "reviewStatus": "conflicting_license_metadata",
+      "sourceRevision": "2020-11-13T20:57:19Z",
+      "publishedSha1": "82f9000f1c7a7839d592b3ef1b1da70ef269ae30",
+      "sourceSize": [
+        3936,
+        5190
+      ],
+      "sourceBytes": 3585284,
+      "bundledBytes": 247138,
+      "bundledSha256": "aef3f9b3d7c0fd39b21ace3758abc45c93b2cb156f03f3e7d476445ec185a607",
+      "sourceSha1": "82f9000f1c7a7839d592b3ef1b1da70ef269ae30",
+      "comparison": {
+        "aspectRatioRelativeError": 0.00012,
+        "thumbnailMeanAbsoluteError": 0.805,
+        "visualReviewRequired": true
+      },
+      "byteCap": 49152,
+      "candidateSize": [
+        526,
+        693
+      ],
+      "candidateBytes": 48728,
+      "candidateSha256": "22e71f74b88cdeeedc6948fcecd02fcc1ba946162f0b4e672552aed724d3d2b4",
+      "candidateQuality": 68,
+      "status": "candidate_pending_visual_and_license_review",
+      "commonsMetadata": {
+        "LicenseShortName": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "UsageTerms": "Public domain",
+        "Restrictions": ""
+      }
+    },
+    {
+      "id": "baptism",
+      "source": "https://commons.wikimedia.org/wiki/File:Baptism_of_Christ_from_Vasilyevskiy_chin_(1408,_Russian_museum).jpg",
+      "registeredLicense": "Public domain",
+      "reviewStatus": "public_domain_claim",
+      "sourceRevision": "2014-09-16T11:03:23Z",
+      "publishedSha1": "992667ab73ca91cc3a63641e9360b71d9bebf34b",
+      "sourceSize": [
+        1000,
+        1340
+      ],
+      "sourceBytes": 276796,
+      "bundledBytes": 370528,
+      "bundledSha256": "667f6af8a80abe7c32865fb2176d8991862e7972e2af5ea161e170261fcf69ad",
+      "sourceSha1": "992667ab73ca91cc3a63641e9360b71d9bebf34b",
+      "comparison": {
+        "aspectRatioRelativeError": 0.00031,
+        "thumbnailMeanAbsoluteError": 0.656,
+        "visualReviewRequired": true
+      },
+      "byteCap": 49152,
+      "candidateSize": [
+        373,
+        500
+      ],
+      "candidateBytes": 47322,
+      "candidateSha256": "526edc94b94aa89fcf5ae050769de389dd67bc293ceb70edc91077333ee2f807",
+      "candidateQuality": 78,
+      "status": "candidate_pending_visual_and_license_review",
+      "commonsMetadata": {
+        "LicenseShortName": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "UsageTerms": "Public domain",
+        "Restrictions": ""
+      }
+    },
+    {
+      "id": "meeting",
+      "source": "https://commons.wikimedia.org/wiki/File:Sretenie_(Annunciation_Cathedral_in_Moscow).jpg",
+      "registeredLicense": "Public domain",
+      "reviewStatus": "public_domain_claim",
+      "sourceRevision": "2015-09-27T15:08:33Z",
+      "publishedSha1": "90ef598c748b10b9668944513189899c7ecabe9a",
+      "sourceSize": [
+        1000,
+        1321
+      ],
+      "sourceBytes": 333182,
+      "bundledBytes": 444526,
+      "bundledSha256": "ec9650bfd5e0359599c83aef7a799da4187dbc1fa25c86ab043ba5aadb192bac",
+      "sourceSha1": "90ef598c748b10b9668944513189899c7ecabe9a",
+      "comparison": {
+        "aspectRatioRelativeError": 0.00013,
+        "thumbnailMeanAbsoluteError": 1.018,
+        "visualReviewRequired": true
+      },
+      "byteCap": 49152,
+      "candidateSize": [
+        363,
+        480
+      ],
+      "candidateBytes": 47834,
+      "candidateSha256": "050a20a291e16ff339bae4f2a09e8801dceef783a3ca39fb52c22cf57a954daf",
+      "candidateQuality": 72,
+      "status": "candidate_pending_visual_and_license_review",
+      "commonsMetadata": {
+        "LicenseShortName": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "UsageTerms": "Public domain",
+        "Restrictions": ""
+      }
+    },
+    {
+      "id": "annunciation",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%BB%D0%B0%D0%B3%D0%BE%D0%B2%D0%B5%D1%89%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A3%D1%81%D1%82%D1%8E%D0%B6%D1%81%D0%BA%D0%BE%D0%B5_-_Google_Art_Project.jpg",
+      "registeredLicense": "Public domain",
+      "reviewStatus": "public_domain_claim",
+      "sourceRevision": "2011-02-20T16:24:42Z",
+      "publishedSha1": "550ac77bf637a064fd9561cb103cefcc03a41dd6",
+      "sourceSize": [
+        3536,
+        4985
+      ],
+      "sourceBytes": 13677358,
+      "bundledBytes": 502062,
+      "bundledSha256": "500e80a724f34bb8dd1dc4185425a8b8b0f47e535ab34709765937080c8de81b",
+      "sourceSha1": "550ac77bf637a064fd9561cb103cefcc03a41dd6",
+      "comparison": {
+        "aspectRatioRelativeError": 0.00029,
+        "thumbnailMeanAbsoluteError": 0.959,
+        "visualReviewRequired": true
+      },
+      "byteCap": 49152,
+      "candidateSize": [
+        355,
+        500
+      ],
+      "candidateBytes": 45592,
+      "candidateSha256": "5e52ead2f85d2b7bc9bd05e4217fa3a0f7b7ff7c6adb5b6514c32d989fd6b309",
+      "candidateQuality": 78,
+      "status": "candidate_pending_visual_and_license_review",
+      "commonsMetadata": {
+        "LicenseShortName": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "UsageTerms": "Public domain",
+        "Restrictions": ""
+      }
+    },
+    {
+      "id": "peter_paul",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Holy_Apostles_Peter_and_Paul._Novgorod_School_of_Icon_Painting,_12th-13th_centuries._Belozersk.jpg",
+      "registeredLicense": "Public domain",
+      "reviewStatus": "public_domain_claim",
+      "sourceRevision": "2016-01-31T13:08:45Z",
+      "publishedSha1": "9753b47f9f4a6b90baf7535eb535ba6f8e8eecb7",
+      "sourceSize": [
+        1200,
+        1845
+      ],
+      "sourceBytes": 590693,
+      "bundledBytes": 680880,
+      "bundledSha256": "f0843b906e4a1a3d161dc9003997a2b693b3484b690b7b303a55eae4c02e36b9",
+      "sourceSha1": "9753b47f9f4a6b90baf7535eb535ba6f8e8eecb7",
+      "comparison": {
+        "aspectRatioRelativeError": 0.00044,
+        "thumbnailMeanAbsoluteError": 2.319,
+        "visualReviewRequired": true
+      },
+      "byteCap": 49152,
+      "candidateSize": [
+        325,
+        500
+      ],
+      "candidateBytes": 45314,
+      "candidateSha256": "ee8c05a88d0e38d0bed2a31e43d8ed194a6ded4f79d4bce7eb62067404d8e641",
+      "candidateQuality": 72,
+      "status": "candidate_pending_visual_and_license_review",
+      "commonsMetadata": {
+        "LicenseShortName": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "UsageTerms": "Public domain",
+        "Restrictions": ""
+      }
+    },
+    {
+      "id": "transfiguration",
+      "source": "https://commons.wikimedia.org/wiki/File:Transfiguration_by_Feofan_Grek_from_Spaso-Preobrazhensky_Cathedral_in_Pereslavl-Zalessky_(15th_c,_Tretyakov_gallery).jpeg",
+      "registeredLicense": "Public domain",
+      "reviewStatus": "public_domain_claim",
+      "sourceRevision": "2010-02-25T09:06:10Z",
+      "publishedSha1": "2e0fe3d016417c7f336a20d6b755961c04961f65",
+      "sourceSize": [
+        1400,
+        1944
+      ],
+      "sourceBytes": 1346421,
+      "bundledBytes": 696546,
+      "bundledSha256": "33a52af1562dc8f191090ee04470675da8ec423e2607b904f4cb115b74855bda",
+      "sourceSha1": "2e0fe3d016417c7f336a20d6b755961c04961f65",
+      "comparison": {
+        "aspectRatioRelativeError": 0.00002,
+        "thumbnailMeanAbsoluteError": 1.447,
+        "visualReviewRequired": true
+      },
+      "byteCap": 49152,
+      "candidateSize": [
+        360,
+        500
+      ],
+      "candidateBytes": 48460,
+      "candidateSha256": "cbb430dac572078230fa223854e99eab28a6f4f566dd32eb2f0065fddb27dc60",
+      "candidateQuality": 72,
+      "status": "candidate_pending_visual_and_license_review",
+      "commonsMetadata": {
+        "LicenseShortName": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "UsageTerms": "Public domain",
+        "Restrictions": ""
+      }
+    },
+    {
+      "id": "dormition",
+      "source": "https://commons.wikimedia.org/wiki/File:Dormition_Oblatchnoe,_an_icon_from_Desyatinny_Monastery_in_Novgorod,_Russia.jpg",
+      "registeredLicense": "Public domain",
+      "reviewStatus": "public_domain_claim",
+      "sourceRevision": "2010-08-30T22:24:52Z",
+      "publishedSha1": "207fc0fc46c38cbf3f255c097a45299a8054e1f0",
+      "sourceSize": [
+        1400,
+        1681
+      ],
+      "sourceBytes": 1403333,
+      "bundledBytes": 615768,
+      "bundledSha256": "3d5a9358b48bf75c943e0f8b831aff504e1dc562bfd0ca55d104d65c8c20d645",
+      "sourceSha1": "207fc0fc46c38cbf3f255c097a45299a8054e1f0",
+      "comparison": {
+        "aspectRatioRelativeError": 0.00027,
+        "thumbnailMeanAbsoluteError": 1.697,
+        "visualReviewRequired": true
+      },
+      "byteCap": 49152,
+      "candidateSize": [
+        340,
+        408
+      ],
+      "candidateBytes": 41392,
+      "candidateSha256": "72d05f8275dbc4647917a5db98605d6d346160a38ea989bf1e333b0099bbd5b6",
+      "candidateQuality": 78,
+      "status": "candidate_pending_visual_and_license_review",
+      "commonsMetadata": {
+        "LicenseShortName": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "UsageTerms": "Public domain",
+        "Restrictions": ""
+      }
+    },
+    {
+      "id": "nativity_mary",
+      "source": "https://commons.wikimedia.org/wiki/File:Nikola-Obrazopisov-Belyova-church-Nativity-of-the-Theotokos-icon-1863.jpg",
+      "registeredLicense": "Public domain",
+      "reviewStatus": "public_domain_claim",
+      "sourceRevision": "2009-08-09T19:45:27Z",
+      "publishedSha1": "2bc56a517c67ce8c47f6457d4b4aaf9e1e15ae14",
+      "sourceSize": [
+        1704,
+        2418
+      ],
+      "sourceBytes": 2559309,
+      "bundledBytes": 409876,
+      "bundledSha256": "b97a975bd301838c1556c80485c793611bfa68ee571cf6e9ddf8b5b48a1797f9",
+      "sourceSha1": "2bc56a517c67ce8c47f6457d4b4aaf9e1e15ae14",
+      "comparison": {
+        "aspectRatioRelativeError": 0.00019,
+        "thumbnailMeanAbsoluteError": 0.712,
+        "visualReviewRequired": true
+      },
+      "byteCap": 49152,
+      "candidateSize": [
+        415,
+        589
+      ],
+      "candidateBytes": 44988,
+      "candidateSha256": "63b5e2eb65907cf3e61a434c6f98311fb6d6d1e7e6ac23cf6b8c0c5ebe91350d",
+      "candidateQuality": 72,
+      "status": "candidate_pending_visual_and_license_review",
+      "commonsMetadata": {
+        "LicenseShortName": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "UsageTerms": "Public domain",
+        "Restrictions": ""
+      }
+    },
+    {
+      "id": "cross",
+      "source": "https://commons.wikimedia.org/wiki/File:Exaltation_of_the_Cross_-_Palekh_icon_(19_c,_priv.coll).jpg",
+      "registeredLicense": "Public domain",
+      "reviewStatus": "public_domain_claim",
+      "sourceRevision": "2014-09-22T22:11:03Z",
+      "publishedSha1": "b793d8112193afe83d83ca58c12b82aab38a88f5",
+      "sourceSize": [
+        2117,
+        2500
+      ],
+      "sourceBytes": 2741190,
+      "bundledBytes": 375596,
+      "bundledSha256": "869896baa6b4fe57c88afa2a01b11186cef626714223e8f26bcf06f5f190b34f",
+      "sourceSha1": "b793d8112193afe83d83ca58c12b82aab38a88f5",
+      "comparison": {
+        "aspectRatioRelativeError": 0.00028,
+        "thumbnailMeanAbsoluteError": 1.319,
+        "visualReviewRequired": true
+      },
+      "byteCap": 49152,
+      "candidateSize": [
+        499,
+        589
+      ],
+      "candidateBytes": 49022,
+      "candidateSha256": "690902965b022fb3167f759bf120b951b06af6aba352f009c3f3246f85487baf",
+      "candidateQuality": 78,
+      "status": "candidate_pending_visual_and_license_review",
+      "commonsMetadata": {
+        "LicenseShortName": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "UsageTerms": "Public domain",
+        "Restrictions": ""
+      }
+    },
+    {
+      "id": "presentation",
+      "source": "https://commons.wikimedia.org/wiki/File:Presentation_of_Virgin_Mary_(icon).jpg",
+      "registeredLicense": "Public domain",
+      "reviewStatus": "public_domain_claim",
+      "sourceRevision": "2008-12-05T14:46:04Z",
+      "publishedSha1": "6350a319373d526e157dac2fa40dc41835c185c5",
+      "sourceSize": [
+        411,
+        527
+      ],
+      "sourceBytes": 110392,
+      "bundledBytes": 84642,
+      "bundledSha256": "16651b81462f6325f85d7cdc080744aa664309d23cf7305d2b8139e252fbb00f",
+      "sourceSha1": "6350a319373d526e157dac2fa40dc41835c185c5",
+      "comparison": {
+        "aspectRatioRelativeError": 0,
+        "thumbnailMeanAbsoluteError": 1.355,
+        "visualReviewRequired": true
+      },
+      "byteCap": 49152,
+      "candidateSize": [
+        374,
+        480
+      ],
+      "candidateBytes": 48690,
+      "candidateSha256": "7ebab132befdd7601bc41f84c4c9c589a5ffbc637bda8b45dcc3b8cc9a71b005",
+      "candidateQuality": 68,
+      "status": "candidate_pending_visual_and_license_review",
+      "commonsMetadata": {
+        "LicenseShortName": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "UsageTerms": "Public domain",
+        "Restrictions": ""
+      }
+    },
+    {
+      "id": "nicholas",
+      "source": "https://commons.wikimedia.org/wiki/File:St._Nicholas_icon_Gregoriou_monastery.jpg",
+      "registeredLicense": "Public domain",
+      "reviewStatus": "public_domain_claim",
+      "sourceRevision": "2024-02-15T20:35:45Z",
+      "publishedSha1": "4a049cb48e64636d7a13f276ef5cb3ca072f348b",
+      "sourceSize": [
+        2732,
+        3531
+      ],
+      "sourceBytes": 5652445,
+      "bundledBytes": 348116,
+      "bundledSha256": "b2fdfe69ce7b8513e5a773fac4fb9b1336284c54e4d1267d8733baf28a1f40bb",
+      "sourceSha1": "4a049cb48e64636d7a13f276ef5cb3ca072f348b",
+      "comparison": {
+        "aspectRatioRelativeError": 0.00019,
+        "thumbnailMeanAbsoluteError": 0.809,
+        "visualReviewRequired": true
+      },
+      "byteCap": 49152,
+      "candidateSize": [
+        387,
+        500
+      ],
+      "candidateBytes": 43026,
+      "candidateSha256": "a9aa0e99f240f0caadb7c1b121ac6c6079bb7fcc85aa847ab12a6853f07a76a5",
+      "candidateQuality": 72,
+      "status": "candidate_pending_visual_and_license_review",
+      "commonsMetadata": {
+        "LicenseShortName": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "UsageTerms": "Public domain",
+        "Restrictions": ""
+      }
+    },
+    {
+      "id": "palm",
+      "source": "https://commons.wikimedia.org/wiki/File:Entry_into_Jerusalem_(1420s,_Sergiev_Posad).jpg",
+      "registeredLicense": "Public domain",
+      "reviewStatus": "public_domain_claim",
+      "sourceRevision": "2015-09-28T09:32:00Z",
+      "publishedSha1": "d7df6c04036f3d9559bde709881e5a941cc63d6b",
+      "sourceSize": [
+        450,
+        601
+      ],
+      "sourceBytes": 60212,
+      "bundledBytes": 83940,
+      "bundledSha256": "fe8a76b5c6c107c079d8e0cbfb0fb903d7e2d3e4a90ca96f39e8d5e9e120cde2",
+      "sourceSha1": "d7df6c04036f3d9559bde709881e5a941cc63d6b",
+      "comparison": {
+        "aspectRatioRelativeError": 0,
+        "thumbnailMeanAbsoluteError": 1.287,
+        "visualReviewRequired": true
+      },
+      "byteCap": 98304,
+      "candidateSize": [
+        450,
+        601
+      ],
+      "candidateBytes": 83182,
+      "candidateSha256": "dbb4192f6753ebb07077fce53dac9c0f08d1f97c9cbc587553b594ec82a27f22",
+      "candidateQuality": 84,
+      "status": "candidate_pending_visual_and_license_review",
+      "commonsMetadata": {
+        "LicenseShortName": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "UsageTerms": "Public domain",
+        "Restrictions": ""
+      }
+    },
+    {
+      "id": "pascha",
+      "source": "https://commons.wikimedia.org/wiki/File:Chora_Anastasis.jpg",
+      "registeredLicense": "CC BY 2.5",
+      "reviewStatus": "cc_attribution_confirmed",
+      "sourceRevision": "2006-01-19T20:41:35Z",
+      "publishedSha1": "de34c61218008fe063f044128924bffc28a7bb91",
+      "sourceSize": [
+        2592,
+        1944
+      ],
+      "sourceBytes": 1991285,
+      "bundledBytes": 104234,
+      "bundledSha256": "02d78da1d6c9c68dee070f00383db42aeb99720386097d580c079d83712370a5",
+      "sourceSha1": "de34c61218008fe063f044128924bffc28a7bb91",
+      "comparison": {
+        "aspectRatioRelativeError": 0,
+        "thumbnailMeanAbsoluteError": 0.78,
+        "visualReviewRequired": true
+      },
+      "byteCap": 98304,
+      "candidateSize": [
+        1280,
+        960
+      ],
+      "candidateBytes": 78724,
+      "candidateSha256": "9fbde216f24962fcf282df007ee172b34ba7ccf5ef448570b9a20f637671f2ab",
+      "candidateQuality": 78,
+      "status": "candidate_pending_visual_and_license_review",
+      "commonsMetadata": {
+        "LicenseShortName": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "UsageTerms": "Public domain",
+        "Restrictions": ""
+      }
+    },
+    {
+      "id": "ascension",
+      "source": "https://commons.wikimedia.org/wiki/File:Ascension_(1410-20s,_GTG).jpg",
+      "registeredLicense": "Public domain",
+      "reviewStatus": "public_domain_claim",
+      "sourceRevision": "2015-09-28T10:19:47Z",
+      "publishedSha1": "2d666600b9dab651e0dd07d3b05c8639252629d9",
+      "sourceSize": [
+        1200,
+        1456
+      ],
+      "sourceBytes": 409543,
+      "bundledBytes": 503478,
+      "bundledSha256": "3bd414be67d158170f34f2392ff355995c0f871e97fd09adc00765b8cc64a6b2",
+      "sourceSha1": "2d666600b9dab651e0dd07d3b05c8639252629d9",
+      "comparison": {
+        "aspectRatioRelativeError": 0.00017,
+        "thumbnailMeanAbsoluteError": 2.936,
+        "visualReviewRequired": true
+      },
+      "byteCap": 98304,
+      "candidateSize": [
+        527,
+        640
+      ],
+      "candidateBytes": 96262,
+      "candidateSha256": "bcf4cd5188edd4f39eaca7adae0b90ac34089e6363de77ce068ab170a4bf8e61",
+      "candidateQuality": 72,
+      "status": "candidate_pending_visual_and_license_review",
+      "commonsMetadata": {
+        "LicenseShortName": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "UsageTerms": "Public domain",
+        "Restrictions": ""
+      }
+    },
+    {
+      "id": "pentecost",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Descent_of_the_Holy_Spirit_Novgorod.jpeg",
+      "registeredLicense": "Public domain",
+      "reviewStatus": "public_domain_claim",
+      "sourceRevision": "2008-06-15T23:13:34Z",
+      "publishedSha1": "8a6f01baa30178f426a7921e6e6c0c038a12fbfc",
+      "sourceSize": [
+        545,
+        727
+      ],
+      "sourceBytes": 115412,
+      "bundledBytes": 130560,
+      "bundledSha256": "e4cb95a6da1316ab331327fa45780cb1c488a6962c3c8f83c2fa735a69a4d95e",
+      "sourceSha1": "8a6f01baa30178f426a7921e6e6c0c038a12fbfc",
+      "comparison": {
+        "aspectRatioRelativeError": 0,
+        "thumbnailMeanAbsoluteError": 1.019,
+        "visualReviewRequired": true
+      },
+      "byteCap": 98304,
+      "candidateSize": [
+        545,
+        727
+      ],
+      "candidateBytes": 93250,
+      "candidateSha256": "ece33ed2729ccc7bfa73f1172a5cb1769975e68c77e3e01367f7feb4a7a56472",
+      "candidateQuality": 72,
+      "status": "candidate_pending_visual_and_license_review",
+      "commonsMetadata": {
+        "LicenseShortName": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "UsageTerms": "Public domain",
+        "Restrictions": ""
+      }
+    },
+    {
+      "id": "all_saints",
+      "source": "https://commons.wikimedia.org/wiki/File:17th-century_unknown_painters_-_Synaxis_of_All_Saints_-_WGA23504.jpg",
+      "registeredLicense": "Public domain",
+      "reviewStatus": "public_domain_claim",
+      "sourceRevision": "2011-06-13T17:50:42Z",
+      "publishedSha1": "b22a84c51d5ba07e27db955d242d9b6994469d34",
+      "sourceSize": [
+        800,
+        912
+      ],
+      "sourceBytes": 200541,
+      "bundledBytes": 303038,
+      "bundledSha256": "695e6ae489af4adf78f687f0dbf895e6aa444747d08ed546ef45532f304e9e27",
+      "sourceSha1": "b22a84c51d5ba07e27db955d242d9b6994469d34",
+      "comparison": {
+        "aspectRatioRelativeError": 0,
+        "thumbnailMeanAbsoluteError": 0.744,
+        "visualReviewRequired": true
+      },
+      "byteCap": 98304,
+      "candidateSize": [
+        477,
+        544
+      ],
+      "candidateBytes": 93984,
+      "candidateSha256": "045cdc545a669c617a8c3e3dc6298fa18872e7352ce0bb9a8f95676e0887ca80",
+      "candidateQuality": 78,
+      "status": "candidate_pending_visual_and_license_review",
+      "commonsMetadata": {
+        "LicenseShortName": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "UsageTerms": "Public domain",
+        "Restrictions": ""
+      }
+    },
+    {
+      "id": "john",
+      "source": "https://commons.wikimedia.org/wiki/File:Icon_of_John_the_Baptist_(Yaroslavl,_1551).jpg",
+      "registeredLicense": "Public domain",
+      "reviewStatus": "public_domain_claim",
+      "sourceRevision": "2009-04-07T08:24:17Z",
+      "publishedSha1": "4fd351c470d51121ce18bf939c3298992735d58c",
+      "sourceSize": [
+        800,
+        982
+      ],
+      "sourceBytes": 213057,
+      "bundledBytes": 297808,
+      "bundledSha256": "34cea6800284a6d80ec671705bca0d96cdc76ef120c156be809edf3c2ed9386f",
+      "sourceSha1": "4fd351c470d51121ce18bf939c3298992735d58c",
+      "comparison": {
+        "aspectRatioRelativeError": 0,
+        "thumbnailMeanAbsoluteError": 0.744,
+        "visualReviewRequired": true
+      },
+      "byteCap": 49152,
+      "candidateSize": [
+        332,
+        408
+      ],
+      "candidateBytes": 48766,
+      "candidateSha256": "2eebc4f2350985204a471ddf94d33ae5f0ae7af3145071e9ebd98468a9bdf7c5",
+      "candidateQuality": 78,
+      "status": "candidate_pending_visual_and_license_review",
+      "commonsMetadata": {
+        "LicenseShortName": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "UsageTerms": "Public domain",
+        "Restrictions": ""
+      }
+    },
+    {
+      "id": "george",
+      "source": "https://commons.wikimedia.org/wiki/File:Novgorod_George.jpg",
+      "registeredLicense": "Public domain",
+      "reviewStatus": "public_domain_claim",
+      "sourceRevision": "2010-08-30T21:08:58Z",
+      "publishedSha1": "4c4f69792bde925eb0692e574b57cff402a23453",
+      "sourceSize": [
+        1300,
+        2064
+      ],
+      "sourceBytes": 1187024,
+      "bundledBytes": 618634,
+      "bundledSha256": "b64f322214d22fbc5a0ba7b5e39e7c41e35b3a12081a215c5a72fd16247c3028",
+      "sourceSha1": "4c4f69792bde925eb0692e574b57cff402a23453",
+      "comparison": {
+        "aspectRatioRelativeError": 0.00003,
+        "thumbnailMeanAbsoluteError": 0.877,
+        "visualReviewRequired": true
+      },
+      "byteCap": 49152,
+      "candidateSize": [
+        315,
+        500
+      ],
+      "candidateBytes": 42608,
+      "candidateSha256": "95ce63a5c1613d7236625c91fb01673ae907ca53a32d537bb0a911e5a7aadea0",
+      "candidateQuality": 78,
+      "status": "candidate_pending_visual_and_license_review",
+      "commonsMetadata": {
+        "LicenseShortName": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "UsageTerms": "Public domain",
+        "Restrictions": ""
+      }
+    },
+    {
+      "id": "basil",
+      "source": "https://commons.wikimedia.org/wiki/File:Basil_of_Caesarea.jpg",
+      "registeredLicense": "Public domain",
+      "reviewStatus": "public_domain_claim",
+      "sourceRevision": "2008-06-15T01:42:20Z",
+      "publishedSha1": "721851624bf66d70cbd0ee440fa69a4a10db99d8",
+      "sourceSize": [
+        350,
+        478
+      ],
+      "sourceBytes": 252290,
+      "bundledBytes": 100226,
+      "bundledSha256": "ca7c5c3dbe1568d87a5ecc8b57baa75538da09fcc2c9a5496aeb1ab1a8d286f2",
+      "sourceSha1": "721851624bf66d70cbd0ee440fa69a4a10db99d8",
+      "comparison": {
+        "aspectRatioRelativeError": 0,
+        "thumbnailMeanAbsoluteError": 2.118,
+        "visualReviewRequired": true
+      },
+      "byteCap": 49152,
+      "status": "compression_rejected",
+      "error": "Artwork cannot fit quality/size floor: basil ((293, 400), 51638 bytes; cap 49152)",
+      "commonsMetadata": {
+        "LicenseShortName": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "UsageTerms": "Public domain",
+        "Restrictions": ""
+      }
+    },
+    {
+      "id": "apostles",
+      "source": "https://commons.wikimedia.org/wiki/File:Synaxis_of_the_Twelve_Apostles_by_Constantinople_master_(early_14th_c.,_Pushkin_museum).jpg",
+      "registeredLicense": "Public domain",
+      "reviewStatus": "public_domain_claim",
+      "sourceRevision": "2009-04-18T22:58:57Z",
+      "publishedSha1": "fd09dfc19488443f2b39ab606b064fe3f5944363",
+      "sourceSize": [
+        1159,
+        1345
+      ],
+      "sourceBytes": 1098740,
+      "bundledBytes": 375760,
+      "bundledSha256": "0f2b7df5fcce9b5e0bc8898cfe65970bc9be83f69ff4d9a544b68c88d5ee3221",
+      "sourceSha1": "fd09dfc19488443f2b39ab606b064fe3f5944363",
+      "comparison": {
+        "aspectRatioRelativeError": 0.00006,
+        "thumbnailMeanAbsoluteError": 1.142,
+        "visualReviewRequired": true
+      },
+      "byteCap": 49152,
+      "candidateSize": [
+        431,
+        500
+      ],
+      "candidateBytes": 45834,
+      "candidateSha256": "355896efc28583f5831d7b165ea4d1e22e27c7d90abb88adbc89956d68f89359",
+      "candidateQuality": 72,
+      "status": "candidate_pending_visual_and_license_review",
+      "commonsMetadata": {
+        "LicenseShortName": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "UsageTerms": "Public domain",
+        "Restrictions": ""
+      }
+    }
+  ]
+}
