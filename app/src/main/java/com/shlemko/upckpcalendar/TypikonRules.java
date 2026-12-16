@@ -114,6 +114,8 @@ final class TypikonRules {
         FISH("Пісна їжа з рибою, олією та вином","Fasting food with fish, oil and wine"),
         OIL("Пісна їжа з олією та вином, без риби","Fasting food with oil and wine, without fish"),
         ROE("Пісна їжа з олією; у слов’янській традиції також рибна ікра","Fasting food with oil; fish roe in the Slavonic tradition"),
+        DRY("Сухоїдіння за строгим уставом","Dry eating under the strict rule"),
+        COOKED_NO_OIL("Варена пісна їжа без олії та вина","Cooked fasting food without oil or wine"),
         STRICT("Суворий піст: без риби, олії та вина за строгим уставом","Strict fast: no fish, oil or wine under the strict rule"),
         HOLY_SATURDAY("Страсна субота: суворий піст, за уставом можливе вино без олії","Holy Saturday: strict fast; wine without oil in the traditional rule"),
         SPECIAL("Особливий уставний збіг — ступінь уточнюється","Special liturgical coincidence — consult the applicable rubric");
@@ -146,7 +148,7 @@ final class TypikonRules {
             if(delta==-16)return FastDegree.SPECIAL;
             return FastDegree.STRICT;
         }
-        if(dorm)return k==806?FastDegree.FISH:weekend?FastDegree.OIL:FastDegree.STRICT;
+        if(dorm)return dormitionBaseline(k,w);
         if(apostles||nat){
             // UOC-KP calendars 2018/2019: Entrance permits fish even on Wednesday or Friday.
             if(nat&&k==1121)return FastDegree.FISH;
@@ -161,6 +163,12 @@ final class TypikonRules {
             return FastDegree.STRICT;
         }
         return FastDegree.FREE;
+    }
+    /** Ordinary Dormition fast baseline; local and temple exceptions are not inferred. */
+    static FastDegree dormitionBaseline(int key,int weekday){
+        if(key==806)return FastDegree.FISH;
+        if(weekday>=5)return FastDegree.OIL;
+        return weekday==1||weekday==3?FastDegree.COOKED_NO_OIL:FastDegree.DRY;
     }
     /** Typikon 33, 48 (Nov 14), 51; conservative Monday interpretation
      * following Kashkin: oil rather than fish for middle-rank feasts. */

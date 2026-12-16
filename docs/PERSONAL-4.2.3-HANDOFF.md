@@ -48,3 +48,6 @@ Reviewed existing liturgy selection against Shimansky, Liturgics section 4 (http
 
 ## Moderate fast rank integration
 Integrated existing service-day rank in Apostles and Nativity fasts, preserving final Nativity restriction and excluding unverified Gregorian rank inference. Source: Typikon ch. 33 https://azbyka.org/otechnik/Pravoslavnoe_Bogosluzhenie/tipikon/33 and Kashkin https://azbyka.ru/otechnik/Aleksej_Kashkin/ustav-pravoslavnogo-bogosluzhenija/1_54. Monday middle-rank discrepancy between chapters 33 and 48 resolved conservatively to oil, following Kashkin. Added 56 weekday/rank regression assertions; CI pending. Local temple feasts, incomplete rank catalogue and other fasting seasons remain outside this change.
+
+## Dormition baseline refinement
+Moderate fasting rank audit run 49914808560 completed successfully. Added distinct bilingual DRY and COOKED_NO_OIL degrees for ordinary Dormition weekdays, preserving Transfiguration and weekends. Based on prior documented chapter 33 review; fresh source URL was inaccessible in this pass. No claim of full local/temple exception coverage. Added 317 regression assertions; fresh CI pending. No PDF layout or release changes.
