@@ -1,0 +1,137 @@
+name: Personal targeted artwork encoding audit
+on:
+  push:
+    branches:
+      - test/personal-4.2.2
+    paths:
+      - '.github/workflows/personal-targeted-art-encoding.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: personal-targeted-art-encoding
+  cancel-in-progress: true
+jobs:
+  trial:
+    if: github.ref == 'refs/heads/test/personal-4.2.2'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Install encoding tools
+        run: |
+          python -m pip install --quiet Pillow==11.3.0
+          if ! command -v cwebp >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y webp
+          fi
+          cwebp -version
+      - name: Test only twelve previously rejected import records
+        run: |
+          python -u - <<'PY'
+          import io, json, math, runpy, subprocess, sys, tempfile, time
+          from hashlib import sha1, sha256
+          from pathlib import Path
+          from PIL import Image, ImageOps, ImageChops, ImageStat
+          sys.path.insert(0, str(Path("tools").resolve()))
+          audit = runpy.run_path("tools/audit-base-art-originals.py")
+          catalogue = {x["id"]: x for x in json.loads(Path("tools/historical-art.json").read_text())}
+          failures = json.loads(Path("tools/import-audit-result.json").read_text())["failures"]
+          ids = [x["id"] for x in failures if x["kind"] == "byte_cap"]
+          if len(ids) != 12 or len(set(ids)) != 12:
+              raise SystemExit("Unexpected target set")
+          reports = []
+          for artwork_id in ids:
+              row = catalogue[artwork_id]
+              out = {"id": artwork_id, "attempted": 0, "encoderErrors": 0}
+              try:
+                  if row.get("crop") or "Menaion icon (17 c., TsAK) - July" in row["file"]:
+                      raise ValueError("Unexpected crop or excluded July source")
+                  info = audit["commons_info"](row["file"])
+                  if info["sha1"] != row["sha1"]:
+                      raise ValueError("Pinned revision differs from current Commons original")
+                  if row.get("revision_minute") and info["timestamp"][:16] != row["revision_minute"]:
+                      raise ValueError("Revision timestamp mismatch")
+                  if row.get("original_width") and [info["width"], info["height"]] != [row["original_width"], row["original_height"]]:
+                      raise ValueError("Registered dimensions mismatch")
+                  raw = audit["read_https"](info["url"], "upload.wikimedia.org", 20_000_000)
+                  if len(raw) != info["size"] or sha1(raw).hexdigest() != row["sha1"]:
+                      raise ValueError("Original bytes mismatch")
+                  with Image.open(io.BytesIO(raw)) as image:
+                      if image.size != (info["width"], info["height"]):
+                          raise ValueError("Decoded dimensions mismatch")
+                      original = ImageOps.exif_transpose(image).convert("RGB")
+                  audit["require_quality_dimensions"](original.size, artwork_id)
+                  maximum, _, cap = audit["profile"](row)
+                  if cap != 49152:
+                      raise ValueError("Unexpected byte cap")
+                  long_side, short_side = max(original.size), min(original.size)
+                  minimum = max(400, math.ceil(240 * long_side / short_side))
+                  largest = min(maximum, long_side)
+                  if minimum > largest:
+                      raise ValueError("Cannot satisfy size profile")
+                  sizes = sorted({min(largest, math.ceil(minimum * factor)) for factor in (1, 1.1, 1.25)})
+                  best = []
+                  smallest = None
+                  with tempfile.TemporaryDirectory() as tmp:
+                      src, dst = Path(tmp) / "in.png", Path(tmp) / "out.webp"
+                      for size in sizes:
+                          im = original.copy()
+                          im.thumbnail((size, size), Image.Resampling.LANCZOS)
+                          audit["require_quality_dimensions"](im.size, artwork_id)
+                          im.save(src)
+                          variants = [(q, preset, sns, sharp) for q in (68, 72, 78, 84)
+                                      for preset, sns, sharp in (("photo", 50, False), ("picture", 75, False),
+                                                                 ("default", 25, False), ("drawing", 75, True))]
+                          variants.append((None, "lossless", None, False))
+                          for q, preset, sns, sharp in variants:
+                              if q is None:
+                                  flags = ["-lossless", "-z", "9"]
+                              else:
+                                  flags = ["-preset", preset, "-q", str(q), "-m", "6", "-sns", str(sns)]
+                                  if sharp:
+                                      flags += ["-sharp_yuv"]
+                              out["attempted"] += 1
+                              p = subprocess.run(["cwebp", "-quiet", *flags, str(src), "-o", str(dst)],
+                                                 capture_output=True, timeout=30)
+                              if p.returncode:
+                                  out["encoderErrors"] += 1
+                                  continue
+                              data = dst.read_bytes()
+                              smallest = len(data) if smallest is None else min(smallest, len(data))
+                              if len(data) > cap:
+                                  continue
+                              with Image.open(io.BytesIO(data)) as check:
+                                  if check.format != "WEBP" or check.size != im.size:
+                                      raise ValueError("Unexpected encoded image")
+                                  decoded = check.convert("RGB")
+                              audit["require_quality_dimensions"](decoded.size, artwork_id)
+                              expanded = decoded.resize(original.size, Image.Resampling.LANCZOS)
+                              rms = ImageStat.Stat(ImageChops.difference(original, expanded)).rms
+                              mse = sum(v*v for v in rms) / 3
+                              psnr = 10 * math.log10(65025 / max(mse, 1e-12))
+                              best.append(dict(size=list(decoded.size), bytes=len(data), quality=q,
+                                               preset=preset, sns=sns, sharpYuv=sharp,
+                                               psnrDb=round(psnr, 4), sha256=sha256(data).hexdigest()))
+                  best.sort(key=lambda x: (x["psnrDb"], x["quality"] or 100), reverse=True)
+                  out.update(sourceSha1=sha1(raw).hexdigest(), sourceSize=list(original.size),
+                             byteCap=cap, smallestBytes=smallest, qualifyingCandidates=len(best),
+                             bestCandidates=best[:3],
+                             status="technical_pass_pending_visual_review" if best else "no_qualifying_candidate")
+              except (OSError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired) as exc:
+                  out.update(status="audit_failed", error=str(exc))
+              reports.append(out)
+              print(json.dumps(out, ensure_ascii=False), flush=True)
+              time.sleep(2)
+          passed = sum(x["status"] == "technical_pass_pending_visual_review" for x in reports)
+          print(json.dumps(dict(targets=len(ids), technicalPass=passed,
+                                attempted=sum(x["attempted"] for x in reports),
+                                assetsWritten=0, visualApproval=False)))
+          if passed != len(ids):
+              raise SystemExit("Some targeted artwork still exceeds the existing requirements")
+          PY
+      - name: Verify no assets or source registry changed
+        if: always()
+        run: git diff --exit-code -- app/src/main/assets/art tools/historical-art.json
