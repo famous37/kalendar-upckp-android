@@ -430,7 +430,7 @@ final class CalendarPrintPdf {
     }
     private void posterFooter(float bottom,float footer,float margin,float authorTop,float authorHeight){
         if(used.isEmpty()){footerAuthor(authorTop,authorHeight);return;}
-        float top=bottom+footer*.27f,limit=h-margin*.25f;
+        float top=bottom+footer*.27f,limit=h-(o.mode==CLASSIC?margin*1.15f:margin*.65f);
         float available=w-2*margin,authorW=available*.28f,gap=12;
         float creditX=margin+authorW+gap,creditW=available-authorW-gap;
         float mid=margin+authorW/2;
@@ -535,8 +535,10 @@ final class CalendarPrintPdf {
                         yy+=rowH+gap;
                     }
                     if(o.art){
-                        image("pascha",artX,top,artW,usableH*.55f);
-                        draw(layout(PrintArtwork.title("pascha",o.en()),(int)artW,Math.min(artW/10f,16),red,serif),artX,top+usableH*.57f);
+                        float artH=Math.min(usableH*.55f,artW*1.36f);
+                        float artTop=top+gap;
+                        image("pascha",artX,artTop,artW,artH);
+                        draw(layout(PrintArtwork.title("pascha",o.en()),(int)artW,Math.min(artW/10f,16),red,serif),artX,artTop+artH+gap);
                     }
                     return;
                 }
