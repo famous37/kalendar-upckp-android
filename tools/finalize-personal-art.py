@@ -142,7 +142,7 @@ def main():
         trial = next(x for x in read("targeted-art-encoding-result.json")["records"] if x["id"] == row["id"])
         best = trial["bestCandidates"][0]
         im = original(row["file"], row["sha1"], url=row.get("url"))
-        im.thumbnail(tuple(best["size"]), Image.Resampling.LANCZOS)
+        im.thumbnail((max(best["size"]), max(best["size"])), Image.Resampling.LANCZOS)
         require(list(im.size) == best["size"], "Anthony dimensions differ")
         src, dst = stage / "anthony.png", stage / "anthony.webp"
         im.save(src)
