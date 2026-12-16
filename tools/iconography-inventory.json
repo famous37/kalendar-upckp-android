@@ -10,8 +10,8 @@
     "sourcePinned": 312,
     "uncovered": 0,
     "baseImages": 20,
-    "importRecords": 423,
-    "allImages": 443
+    "importRecords": 427,
+    "allImages": 447
   },
   "dates": [
     {
@@ -4697,7 +4697,8 @@
       ],
       "icon_ids": [
         "martyrs_nicopolis",
-        "anthony_theodosius_chernihiv"
+        "anthony_theodosius_chernihiv",
+        "anthony_kyiv_caves_svensk"
       ],
       "coverage": "source_pending",
       "priority": "saints"
@@ -5858,7 +5859,8 @@
       "icon_ids": [
         "moses_black",
         "job_pochaiv",
-        "theodosius_caves"
+        "theodosius_caves",
+        "ignatius_kyiv_caves"
       ],
       "coverage": "source_pinned",
       "priority": "saints"
@@ -5974,7 +5976,8 @@
         "mamas_caesarea",
         "john_faster",
         "theodosius_caves",
-        "anthony_theodosius_chernihiv"
+        "anthony_theodosius_chernihiv",
+        "anthony_kyiv_caves_svensk"
       ],
       "coverage": "source_pending",
       "priority": "saints"
@@ -6691,7 +6694,8 @@
         "nestor_chronicler",
         "damian_kyiv_caves",
         "jeremiah_kyiv_caves",
-        "matthew_kyiv_caves"
+        "matthew_kyiv_caves",
+        "anthony_kyiv_caves_svensk"
       ],
       "coverage": "source_pending",
       "priority": "saints"
@@ -8743,7 +8747,8 @@
         "Novodvor and Lenkiv (Novhorod-Siverskyi) Icons of the Mother of God, the latter called “Deliverer of the Drowning”."
       ],
       "icon_ids": [
-        "ignatius_antioch"
+        "ignatius_antioch",
+        "ignatius_kyiv_caves"
       ],
       "coverage": "source_pinned",
       "priority": "saints"

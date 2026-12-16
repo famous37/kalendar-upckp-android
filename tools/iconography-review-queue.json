@@ -350,7 +350,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.,_TsAK)_-_July_by_shakko.JPG",
       "sha1": "45a2d84f11e70f579ddbaaffe2c041e5c78c316d",
       "status": "crop_and_license_review_required",
-      "note": "Фото того самого музейного твору (КП-215, перша чверть XVII ст.), 2892×3641, ревізія 2026-05-17T15:09. CC BY-SA 4.0; Photo: Wikipedia / Shakko (Sofia Bagdasarova). Потрібна незалежна розмітка 32 фрагментів за підписами; старі координати не переносити. Похідні кадри мають зберігати атрибуцію, посилання на ліцензію та опис змін. Не активовано. Партія 19: повний оригінал переглянуто через вебінтерфейс, чотири ряди фігур, музейний опис підтверджує послідовність; SHA-1 повторно підтверджено в структурованих даних Commons. Локальне завантаження не вдалося (DNS), координати ще не встановлено. Партія 20: повторна локальна перевірка DNS upload.wikimedia.org неуспішна; кадри не змінено.",
+      "note": "Фото того самого музейного твору (КП-215, перша чверть XVII ст.), 2892×3641, ревізія 2026-05-17T15:09. CC BY-SA 4.0; Photo: Wikipedia / Shakko (Sofia Bagdasarova). Потрібна незалежна розмітка 32 фрагментів за підписами; старі координати не переносити. Похідні кадри мають зберігати атрибуцію, посилання на ліцензію та опис змін. Не активовано. Партія 19: повний оригінал переглянуто через вебінтерфейс, чотири ряди фігур, музейний опис підтверджує послідовність; SHA-1 повторно підтверджено в структурованих даних Commons. Локальне завантаження не вдалося (DNS), координати ще не встановлено. Партія 20: повторна локальна перевірка DNS upload.wikimedia.org неуспішна; кадри не змінено. Партія 21: повторна спроба curl до upload.wikimedia.org повернула код 6 (Could not resolve host).",
       "affected_ids": [
         "cosmas_damian_rome",
         "robe_theotokos",
@@ -562,6 +562,37 @@
       "source": "https://commons.wikimedia.org/wiki/File:Saint_Matfey_of_Kyiv_Caves.jpg",
       "status": "editorial_record_added_pending_asset_review",
       "note": "Партія 20: додано редакційний запис matthew_kyiv_caves; Commons: PD-Art із зазначеною підставою PD у США; джерельні метадані звірено. Байти й візуальний вміст локально не перевірено."
+    },
+    {
+      "date": "08-28",
+      "subject_uk": "Преподобний Ігнатій, архімандрит Києво-Печерський",
+      "source": "https://commons.wikimedia.org/wiki/File:Saint_Ignaty_Pechersky.jpg",
+      "status": "editorial_record_added_pending_asset_review",
+      "note": "Партія 21: Commons: PD-Art, PD у США; SHA-1 зі структурованих даних. Не плутати зі священномучеником Ігнатієм Богоносцем. Невеликий розмір; байти не перевірено.",
+      "sha1": "5c3a2034a720685bd3f9892d40c3e91f4d1f35c3"
+    },
+    {
+      "date": "07-10",
+      "subject_uk": "Преподобний Антоній Києво-Печерський",
+      "source": "https://commons.wikimedia.org/wiki/File:Antony_Pechersky_(fragment).jpg",
+      "status": "editorial_record_added_pending_asset_review",
+      "note": "Партія 21: Commons: PD-Art, PD у США; опублікований SHA-1. Джерельний файл уже є фрагментом; нове кадрування не заплановано. Байти не перевірено.",
+      "sha1": "39202e5002822d7d66ceb7b735721879b93b1f7b"
+    },
+    {
+      "date": "Pascha-63",
+      "subject_uk": "Притча про блудного сина",
+      "source": "https://commons.wikimedia.org/wiki/File:Venediktos_Emporios_Prodigal_Son.png",
+      "status": "editorial_record_added_pending_asset_review",
+      "note": "Партія 21: Commons: PD-Art для твору, окрема ліцензія CC BY-SA 4.0 на цифровий файл; зберігати атрибуцію Tzim78 і ліцензію похідного WebP. SHA-1 опублікований. Байти не перевірено.",
+      "sha1": "7af4cbdaa2c19a8144c47f7dc62bb40e5d2f8e91"
+    },
+    {
+      "date": "Pascha-56",
+      "subject_uk": "Страшний суд",
+      "source": "https://commons.wikimedia.org/wiki/File:Last_Judgement_Sinai_12th_century.jpg",
+      "status": "editorial_record_added_pending_asset_review",
+      "note": "Партія 21: Commons: PD-Art, PD у США; права стулка тетраптиха. SHA-1 не наведено, потрібна звірка API. Байти не перевірено."
     }
   ]
 }
