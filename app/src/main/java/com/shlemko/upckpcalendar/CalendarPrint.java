@@ -37,14 +37,17 @@ final class CalendarPrint {
         field(ui,body,tr(en,"Формат паперу","Paper size"),paper);
         Switch art=new Switch(a);ui.styleSwitch(art);art.setText(tr(en,"Ілюстрації в перекидному календарі","Illustrations in flip calendar"));art.setChecked(true);ui.above(body,art,10);
         Switch color=new Switch(a);ui.styleSwitch(color);color.setText(tr(en,"Кольоровий друк","Colour printing"));color.setChecked(true);ui.above(body,color,8);
-        ui.above(body,ui.metadata(CalendarPreferences.label(a)+" · "+tr(en,"мова застосунку","app language"),ui.muted),10);
+        Spinner style=ui.selector(a.getResources().getStringArray(R.array.calendar_styles),CalendarPreferences.style(a).ordinal(),a.getString(R.string.calendar_style));
+        field(ui,body,a.getString(R.string.calendar_style),style);
+        Spinner language=ui.selector(new String[]{"Українська","English"},en?1:0,tr(en,"Мова видання","Edition language"));
+        field(ui,body,tr(en,"Мова видання","Edition language"),language);
         ui.above(body,ui.body(tr(en,"PDF для друку. Повне видання містить пам’яті, читання та уставні примітки. Два A5 на A4 — лише для перекидного видання; односторонній друк, масштаб 100%.","PDF for printing. Full edition includes commemorations, readings and rubrics. Two A5 on A4 is for the flip edition only; single-sided, actual size."),ui.ink),10);
         TextView error=ui.body("",ui.accent);ui.above(body,error,8);
         CalendarDialog dialog=new CalendarDialog(a,tr(en,"Календар для друку","Printable calendar"),ui.scroll(body),true);
         dialog.action(tr(en,"Створити PDF","Create PDF"),()->{
             try{
                 int y=Integer.parseInt(year.getText().toString());
-                CalendarPrintPdf.Options o=new CalendarPrintPdf.Options(y,month.getSelectedItemPosition(),mode.getSelectedItemPosition(),paper.getSelectedItemPosition(),CalendarPreferences.style(a),CalendarPreferences.language(a),art.isChecked(),color.isChecked());
+                CalendarPrintPdf.Options o=new CalendarPrintPdf.Options(y,month.getSelectedItemPosition(),mode.getSelectedItemPosition(),paper.getSelectedItemPosition(),CalendarStyle.of(style.getSelectedItemPosition()),language.getSelectedItemPosition()==1?Locale.ENGLISH:Locale.forLanguageTag("uk-UA"),art.isChecked(),color.isChecked());
                 Bundle b=new Bundle();b.putInt("year",o.year);b.putInt("month",o.month);b.putInt("mode",o.mode);b.putInt("paper",o.paper);
                 b.putInt("style",o.style.ordinal());b.putString("locale",o.locale.toLanguageTag());b.putBoolean("art",o.art);b.putBoolean("color",o.color);
                 Intent create=new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/pdf");
@@ -54,6 +57,14 @@ final class CalendarPrint {
                 a.pendingCalendarPrint=b;a.startActivityForResult(create,REQUEST);dialog.dismiss();
             }catch(IllegalArgumentException e){error.setText(tr(en,"Перевірте рік (2–9998) та сумісність формату.","Check year (2–9998) and paper compatibility."));}
             catch(android.content.ActivityNotFoundException e){a.pendingCalendarPrint=null;error.setText(tr(en,"Немає системного засобу збереження PDF.","No system PDF save provider."));}
+        });
+        mode.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener(){
+            public void onItemSelected(android.widget.AdapterView<?> parent,View v,int position,long id){
+                art.setVisibility(position==CalendarPrintPdf.FLIP?View.VISIBLE:View.GONE);
+                if(position!=CalendarPrintPdf.FLIP&&paper.getSelectedItemPosition()==CalendarPrintPdf.TWO_UP)paper.setSelection(CalendarPrintPdf.A4);
+                if(position==CalendarPrintPdf.WALL&&paper.getSelectedItemPosition()==CalendarPrintPdf.A5)paper.setSelection(CalendarPrintPdf.A3);
+            }
+            public void onNothingSelected(android.widget.AdapterView<?> parent){}
         });
         dialog.show();
     }
