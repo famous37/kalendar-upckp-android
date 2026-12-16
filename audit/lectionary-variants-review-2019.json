@@ -330,12 +330,14 @@
         }
       ],
       "status": "needs_context",
-      "comment": "Для святителя Феодосія Чернігівського 5 лютого обидва календарі УПЦ КП 2018/2019 друкують Євр 7:25–8:2 та Ін 10:9–16; саме цей локальний варіант додано до універсального місяцеслова. Інші служби з 318-м зачалом зберігають Євр 7:26–8:2. Остаточна незалежна звірка меж читання з українською Мінеєю ще не завершена.",
+      "comment": "Для святителя Феодосія Чернігівського 5 лютого обидва календарі УПЦ КП 2018/2019 друкують Євр 7:25–8:2 та Ін 10:9–16; саме цей локальний варіант додано до універсального місяцеслова. Інші служби з 318-м зачалом зберігають Євр 7:26–8:2. Остаточна незалежна звірка меж читання з українською Мінеєю ще не завершена. Календар ПЦУ 2021, с.12 PDF, незалежно підтверджує Євр 7:25–8:2 та Ін 10:9–16 на 5/18 лютого. УПЦ США 2011 має іншу пару читань. Українську Мінею безпосередньо не звірено.",
       "sources": [
         "https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/mineya-svyatkova-chastyna-2/mefodiya-i-kyryla/",
-        "https://posledovania.ru/bogosluzhebnye-ukazaniya/2024-02-18"
+        "https://posledovania.ru/bogosluzhebnye-ukazaniya/2024-02-18",
+        "https://www.pomisna.info/wp-content/uploads/2021/02/calendar_2021.pdf#page=12",
+        "https://uocofusa.net/files/spiritual_resources%20/2011-Calendar.pdf#page=16"
       ],
-      "verification": "local_source_variant_implemented_independent_confirmation_pending"
+      "verification": "local_variant_corroborated_by_OCU_2021_primary_menaion_pending"
     },
     {
       "key": "Мк:2",

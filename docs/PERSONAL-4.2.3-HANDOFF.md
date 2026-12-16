@@ -76,3 +76,5 @@ Expanded JVM audit explicit suite with DormitionFastTest, LentenCollisionTest, L
 
 ### Holy Week resource audit
 CI 49916651976 completed successfully: 61 JUnit tests, 17 classes, 2328990 fixed lectionary checks. Compared lectionary_cycle.json offsets -3/-2/-1 against https://goarchdiocese.ca/lectionary/ and https://www.byzcath.org/index.php/resources/worship-prayer-old/lectionary-mainmenu-114 : Thursday composite Gospel 5/5 and prophecies 3/3, Friday composite Gospel 5/5 and prophecies 3/3, Saturday prophecies 15/15 and liturgy readings 2/2. Retain Job 42:12-16 as Greek Orthodox source uses it; https://allsaintsorthodox.org/wp-content/uploads/2025/04/Guide-to-Holy-Week.pdf gives 42:12-17; versification/text boundary not independently resolved. No production changes. This is reference-level comparison, not full archive or primary Triodion audit.
+
+Archive Heb 318: OCU 2021 calendar PDF p12 corroborates local Feb 5 reading Heb 7:25–8:2 / Jn 10:9–16. UOC USA 2011 p16 differs. Sources recorded in structured audit; primary Menaion pending, no production change or status closure.
