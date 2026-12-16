@@ -1,0 +1,42 @@
+"""Synthetic checks, not actual Android PDF export evidence."""
+import unittest
+from pathlib import Path
+from check_print_release import MONTHS, ROOT, credit_catalog, check_credits, check_text
+from check_print_art_identity import EXPECTED
+import json
+
+class ReleaseTextTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        ids=json.loads((ROOT/'tools/print_art_approved_35.json').read_text())
+        cls.entries=credit_catalog((ROOT/'app/src/main/assets/print-art-attribution.md').read_text(),ids)
+    def credits(self, subjects):
+        return 'Джерела іконографії https://commons.wikimedia.org/wiki/ Обробка: '+ '\n'.join(' '.join((url.split('/wiki/',1)[1],author,license,license_url)) for subject in subjects for url,author,license,license_url in self.entries[subject])
+    def flip(self):
+        ids={x for page in EXPECTED['flip-A5.pdf'] for x in page}
+        return ['2027']+[m+' 2027' for m in MONTHS]+[self.credits(ids)]
+    def test_catalog(self):
+        self.assertEqual(len(self.entries),35)
+        self.assertEqual(sum(map(len,self.entries.values())),36)
+    def test_flip(self):
+        self.assertEqual(check_text(self.flip(),'flip-A5.pdf',self.entries),[])
+    def test_swapped_months(self):
+        p=self.flip();p[1],p[2]=p[2],p[1]
+        self.assertEqual(len(check_text(p,'flip-A5.pdf',self.entries)),2)
+    def test_missing_credits(self):
+        p=self.flip();p[-1]=''
+        self.assertTrue(check_text(p,'flip-A5.pdf',self.entries))
+    def test_license_missing(self):
+        t=self.credits({'palm'}).replace('https://creativecommons.org/licenses/by-sa/4.0','')
+        self.assertTrue(check_credits(t,{'palm'},self.entries))
+    def test_no_art(self):
+        p=['2027 '+ ' '.join(MONTHS)]
+        self.assertEqual(check_text(p,'liturgical-A5.pdf',self.entries),[])
+    def test_unexpected_credit(self):
+        self.assertTrue(check_credits(self.credits({'palm'}),set(),self.entries))
+    def test_invalid_text(self):
+        self.assertTrue(check_text(['fixture \ufffd'],'liturgical-A5.pdf',self.entries))
+    def test_wrapped_credits(self):
+        self.assertEqual(check_credits(self.credits({'palm'}).replace('commons','com\nmons'),{'palm'},self.entries),[])
+
+if __name__=='__main__':unittest.main()
