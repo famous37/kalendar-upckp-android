@@ -102,6 +102,36 @@ public final class CalendarPrintExportTest {
         export(ctx, data, dir, uk, "wall-A3.pdf", CalendarPrintPdf.WALL, CalendarPrintPdf.A3, true, 1);
         export(ctx, data, dir, uk, "menologion-A2.pdf", CalendarPrintPdf.CLASSIC, CalendarPrintPdf.A2, true, 1);
         export(ctx, data, dir, uk, "menologion-A1.pdf", CalendarPrintPdf.CLASSIC, CalendarPrintPdf.A1, true, 1);
+        // Exercise real PDF rendering for leap years, a non-leap century and
+        // all calendar styles/locales, independently of the golden 2027 suite.
+        for(int year:new int[]{2024,2027,2100}){
+            for(CalendarStyle style:CalendarStyle.values()){
+                for(Locale locale:new Locale[]{uk,Locale.ENGLISH}){
+                    for(int paper:new int[]{CalendarPrintPdf.A2,CalendarPrintPdf.A1}){
+                        String label=year+"-"+style+"-"+locale.getLanguage()+"-"+paper;
+                        CalendarPrintPdf.Options options=new CalendarPrintPdf.Options(
+                            year,0,CalendarPrintPdf.CLASSIC,paper,style,locale,true,true);
+                        File scratch=File.createTempFile("matrix-", ".pdf",ctx.getCacheDir());
+                        try{
+                            try(FileOutputStream out=new FileOutputStream(scratch)){
+                                CalendarPrintPdf.write(ctx,data,options,out);
+                            }
+                            assertTrue(label,scratch.length()>1000);
+                            try(ParcelFileDescriptor fd=ParcelFileDescriptor.open(scratch,ParcelFileDescriptor.MODE_READ_ONLY);
+                                PdfRenderer pdf=new PdfRenderer(fd)){
+                                assertEquals(label,1,pdf.getPageCount());
+                                try(PdfRenderer.Page page=pdf.openPage(0)){
+                                    int[] size=options.size();
+                                    assertEquals(label,size[0],page.getWidth());
+                                    assertEquals(label,size[1],page.getHeight());
+                                }
+                            }
+                            android.util.Log.i("CalendarPrintQA","PASS "+label);
+                        }finally{scratch.delete();}
+                    }
+                }
+            }
+        }
     }
     private void export(Context ctx, CalendarData data, File dir, Locale locale,
                         String name, int mode, int paper, boolean art, int count) throws Exception {
