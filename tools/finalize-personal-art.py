@@ -163,6 +163,13 @@ def main():
             if p.is_file():
                 shutil.copy2(p, ART / p.name)
         dump(TOOLS / "historical-art.json", [historical_by_id[x["id"]] for x in historical])
+        # Keep editorial date mappings intact; only refresh the source-status bookkeeping.
+        for day in inventory["dates"]:
+            planned = day["icon_ids"]
+            pinned = bool(planned) and all(i not in historical_by_id or historical_by_id[i].get("sha1") for i in planned)
+            day["coverage"] = "no_quality_source" if not planned else "source_pinned" if pinned else "source_pending"
+        inventory["counts"]["sourcePinned"] = sum(day["coverage"] == "source_pinned" for day in inventory["dates"])
+        dump(TOOLS / "iconography-inventory.json", inventory)
         print("Imported 247 offline artworks; two unavailable images intentionally omitted.", flush=True)
 
 if __name__ == "__main__":
