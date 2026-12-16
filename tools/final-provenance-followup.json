@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "scope": "Provenance improvement for existing ephrem_syrian ID; no catalogue expansion",
+  "records": [
+    {
+      "id": "ephrem_syrian",
+      "rank": 1,
+      "file": "Menologion of Basil II - Ephrem the Syrian.jpg",
+      "width": 734,
+      "height": 520,
+      "revision_minute": "2026-02-06T19:02",
+      "license": "Public Domain Mark 1.0",
+      "artist": "Менологій Василія II, бл. 985 р., Ватиканська бібліотека",
+      "artist_en": "Menologion of Basil II, c. 985, Vatican Library",
+      "source": "https://commons.wikimedia.org/wiki/File:Menologion_of_Basil_II_-_Ephrem_the_Syrian.jpg",
+      "note": "PD-Art and US public-domain assertion; secondary scan source, review scene and territorial restrictions."
+    },
+    {
+      "id": "ephrem_syrian",
+      "rank": 2,
+      "file": "Жития Святых (1903-1911) - икона 05281 Ефрем Сирин.png",
+      "width": 440,
+      "height": 1295,
+      "revision_minute": "2019-02-02T19:44",
+      "license": "Public Domain Mark 1.0",
+      "artist": "Невідомий автор, Четьї-Мінеї до 1911 р., кадрування Lozman",
+      "artist_en": "Unknown artist, Menaion Reader before 1911, crop by Lozman",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%B8%D1%82%D0%B8%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D1%8B%D1%85_(1903-1911)_-_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0_05281_%D0%95%D1%84%D1%80%D0%B5%D0%BC_%D0%A1%D0%B8%D1%80%D0%B8%D0%BD.png",
+      "note": "January volume, DjVu page 889, Jan 28; PD-old-100-expired and US tag."
+    }
+  ],
+  "researchLeads": [
+    {
+      "id": "maurice_martyr",
+      "source": "https://commons.wikimedia.org/wiki/File:Icon_of_the_Minea_for_February._Hermitage._XV_century.jpg",
+      "originalSize": [
+        2901,
+        3756
+      ],
+      "revision_minute": "2025-04-28T07:35",
+      "license": "CC0 1.0",
+      "note": "Hermitage accession ЭРИ-490. Exact saint and crop not identified; do not activate."
+    },
+    {
+      "id": "titus_presbyter_kyiv_caves",
+      "source": "https://visnyk.nmiu.org/index.php/nv/article/view/632",
+      "note": "Documented historical icon КПЛ-Ж-1870, National Kyiv-Pechersk Lavra Preserve; museum photo permission and pixels unconfirmed."
+    },
+    {
+      "id": "titus_presbyter_kyiv_caves",
+      "source": "https://omeka.nibu.kyiv.ua/s/nibu/item/1257",
+      "note": "1661 Patericon, NIBU 172 MB PDF; site CC BY-NC-SA and access terms limited to scientific/educational noncommercial use. Do not import under current rights criteria."
+    },
+    {
+      "id": "titus_presbyter_kyiv_caves",
+      "source": "https://arhan20654.nichost.ru/the_museum/collections/books_and_scripts/staropechatnye-knigi/008/?special_version=Y",
+      "note": "Museum catalogue identifies engraver Ilia, folio 243 verso. Page access failed; not a verified digital copy."
+    }
+  ],
+  "excluded": [
+    {
+      "id": "titus_presbyter_kyiv_caves",
+      "file": "St.Tit.jpg",
+      "reason": "Secondary usage identifies Titus the soldier, not the presbyter; no identity approval."
+    }
+  ],
+  "approval": false
+}
