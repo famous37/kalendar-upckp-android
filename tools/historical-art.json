@@ -832,5 +832,87 @@
     "license": "Public Domain Mark 1.0",
     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
     "dates": []
+  },
+  {
+    "id": "seraphim_sarov",
+    "title": "Преподобний Серафим Саровський",
+    "title_en": "St Seraphim of Sarov",
+    "file": "02. Изображение Серафима Саровского.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:02._%D0%98%D0%B7%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B5%D1%80%D0%B0%D1%84%D0%B8%D0%BC%D0%B0_%D0%A1%D0%B0%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/23/02._%D0%98%D0%B7%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B5%D1%80%D0%B0%D1%84%D0%B8%D0%BC%D0%B0_%D0%A1%D0%B0%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE.jpg",
+    "sha1": "2b9c3a6294a6753bf557f6742f1d56820ad26f94",
+    "artist": "Репродукція ікони, 1904 р. · автор невідомий",
+    "artist_en": "Icon reproduction, 1904 · unknown artist",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "01-02",
+      "07-19"
+    ]
+  },
+  {
+    "id": "gregory_nyssa",
+    "title": "Святитель Григорій Ниський",
+    "title_en": "St Gregory of Nyssa",
+    "file": "Gregory of Nyssa.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Gregory_of_Nyssa.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/29/Gregory_of_Nyssa.jpg",
+    "sha1": "59435e2c357dc4b2cc1535bfaf8f05505c65e33e",
+    "artist": "Історична фреска · авторство потребує уточнення",
+    "artist_en": "Historical fresco · attribution uncertain",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "01-10"
+    ]
+  },
+  {
+    "id": "tatiana",
+    "title": "Мучениця Тетяна Римська",
+    "title_en": "St Tatiana of Rome",
+    "file": "Tatiana.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Tatiana.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/11/Tatiana.jpg",
+    "sha1": "56f89514b1eab9589decacab7865612720182400",
+    "artist": "Ікона XIX ст. · автор невідомий",
+    "artist_en": "19th-century icon · unknown artist",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "01-12"
+    ]
+  },
+  {
+    "id": "ephrem_syrian",
+    "title": "Преподобний Єфрем Сирін",
+    "title_en": "St Ephrem the Syrian",
+    "file": "Ephrem the Syrian (mosaic in Nea Moni).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ephrem_the_Syrian_(mosaic_in_Nea_Moni).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Ephrem_the_Syrian_(mosaic_in_Nea_Moni).jpg",
+    "sha1": "84f0b686445bc1774c884b82f748dfa810479a3e",
+    "artist": "Мозаїка XI ст. · Неа-Моні, Хіос",
+    "artist_en": "11th-century mosaic · Nea Moni, Chios",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "01-28"
+    ]
+  },
+  {
+    "id": "ignatius_antioch",
+    "title": "Священномученик Ігнатій Богоносець",
+    "title_en": "St Ignatius of Antioch",
+    "file": "Ignatius of Antioch, Ignatius Theophoros.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ignatius_of_Antioch%2C_Ignatius_Theophoros.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Ignatius_of_Antioch%2C_Ignatius_Theophoros.jpg",
+    "sha1": "766f96e48d010da926dce3fce951294e5b090392",
+    "artist": "Ікона · Wikivorker, 2015 (CC0)",
+    "artist_en": "Icon · Wikivorker, 2015 (CC0)",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "dates": [
+      "01-29",
+      "12-20"
+    ]
   }
 ]

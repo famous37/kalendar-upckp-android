@@ -6,12 +6,12 @@
     "days": 366,
     "ukEntries": 1829,
     "enEntries": 1869,
-    "covered": 57,
-    "sourcePinned": 56,
-    "uncovered": 309,
+    "covered": 69,
+    "sourcePinned": 68,
+    "uncovered": 297,
     "baseImages": 20,
-    "importRecords": 50,
-    "allImages": 70
+    "importRecords": 55,
+    "allImages": 75
   },
   "dates": [
     {
@@ -56,8 +56,10 @@
         "Righteous Juliana of Lazarevo, Murom (1604).",
         "Hieromartyr Theogenes, Bishop of Parium (c. 320)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "seraphim_sarov"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -150,8 +152,10 @@
       "entries_en": [
         "Afterfeast of Theophany."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "john"
+      ],
+      "coverage": "source_pinned",
       "priority": "fixed_feast"
     },
     {
@@ -232,8 +236,10 @@
         "Venerable Macarius.",
         "Blessed Theosebia the deaconess."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "gregory_nyssa"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -278,8 +284,10 @@
         "Venerable Eupraxia, virgin of Tabenna (393).",
         "Icons of the Mother of God called “Akathist” and “Milk-Giver”."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "tatiana"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -626,8 +634,10 @@
       "entries_en": [
         "Translation of the relics of St John Chrysostom (438)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "chrysostom"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -652,8 +662,10 @@
         "Venerable Isaac the Syrian, Bishop of Nineveh (6th c.).",
         "Sumorin–Totma Icon of the Mother of God."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "ephrem_syrian"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -673,8 +685,10 @@
         "Martyrs Romanus, James, Philotheus, Hyperechius, Habib, Julian and Paregorius (297).",
         "Martyrs Silvanus the bishop, Luke the deacon and Mocius the reader (312)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "ignatius_antioch"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -2727,8 +2741,10 @@
         "Right-believing and Equal-to-the-Apostles Tsar Boris, Michael in holy baptism (907), who received baptism with his people in the 9th century (Bulgaria).",
         "Putyvl Icon of the Mother of God (1635)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "boris_gleb"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -2874,8 +2890,10 @@
         "Martyr Christopher (c. 250).",
         "Venerable Shio of Mgvime (6th c., Georgia)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "nicholas"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -4501,8 +4519,10 @@
         "Venerable Paisius of the Kyiv Caves, in the Far Caves (14th c.).",
         "Blessed Stephen (1427) and his mother Milica (1405) of Serbia."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "seraphim_sarov"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -5803,8 +5823,10 @@
         "St Joseph, Bishop of Alaverdi (570, Georgia).",
         "New Nicetas Icon of the Mother of God (372)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "stephen"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -7997,8 +8019,10 @@
         "St Daniel, Archbishop of Serbia (1338).",
         "Novodvor and Lenkiv (Novhorod-Siverskyi) Icons of the Mother of God, the latter called “Deliverer of the Drowning”."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "ignatius_antioch"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
