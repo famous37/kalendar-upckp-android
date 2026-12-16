@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "scope": "CC0 import records; page-level metadata only",
+  "confirmed": 7,
+  "pending": 1,
+  "records": [
+    {
+      "id": "crucifixion",
+      "source": "https://commons.wikimedia.org/wiki/File:Icon_with_the_Crucifixion_MET_DT120.jpg",
+      "registeredLicense": "CC0 1.0",
+      "reviewedOn": "2026-12-16",
+      "sourcePageLicense": "CC0 1.0",
+      "status": "source_page_license_matches",
+      "binaryVerification": "pending",
+      "visualReview": "pending"
+    },
+    {
+      "id": "lamentation",
+      "source": "https://commons.wikimedia.org/wiki/File:Icon_of_the_Lamentation_MET_sf17-190-65s1.jpg",
+      "registeredLicense": "CC0 1.0",
+      "reviewedOn": "2026-12-16",
+      "sourcePageLicense": "CC0 1.0",
+      "status": "source_page_license_matches",
+      "binaryVerification": "pending",
+      "visualReview": "pending"
+    },
+    {
+      "id": "ignatius_antioch",
+      "source": "https://commons.wikimedia.org/wiki/File:Ignatius_of_Antioch%2C_Ignatius_Theophoros.jpg",
+      "registeredLicense": "CC0 1.0",
+      "reviewedOn": "2026-12-16",
+      "sourcePageLicense": "CC0 1.0",
+      "status": "source_page_license_matches",
+      "binaryVerification": "pending",
+      "visualReview": "pending"
+    },
+    {
+      "id": "gregory_dialogist",
+      "source": "https://commons.wikimedia.org/wiki/File:%CE%86%CE%B3%CE%B9%CE%BF%CF%82_%CE%93%CF%81%CE%B7%CE%B3%CF%8C%CF%81%CE%B9%CE%BF%CF%82_%CE%BF_%CE%94%CE%B9%CE%AC%CE%BB%CE%BF%CE%B3%CE%BF%CF%82_0633.jpg",
+      "registeredLicense": "CC0 1.0",
+      "reviewedOn": "2026-12-16",
+      "sourcePageLicense": "CC0 1.0",
+      "status": "source_page_license_matches",
+      "binaryVerification": "pending",
+      "visualReview": "pending"
+    },
+    {
+      "id": "czestochowa_historical_copy",
+      "source": "https://commons.wikimedia.org/wiki/File:Poland_Black_Madonna_of_Cz%C4%99stochowa.jpg",
+      "registeredLicense": "CC0 1.0",
+      "reviewedOn": "2026-12-16",
+      "sourcePageLicense": "CC0 1.0",
+      "status": "source_page_license_matches",
+      "binaryVerification": "pending",
+      "visualReview": "pending"
+    },
+    {
+      "id": "nicanor_deacon",
+      "source": "https://commons.wikimedia.org/wiki/File:Church_of_Panagia_tou_Arakos%2C_triumphal_arch%2C_wall_paintings%2C_Lagoudera%2C_Cyprus_-_South_side%2C_St._Nicanor_of_Cyprus_-_MSBZ004_BF_T_Lag_B_8_1_-_Dumbarton_Oaks.jpg",
+      "registeredLicense": "CC0 1.0",
+      "reviewedOn": "2026-12-16",
+      "sourcePageLicense": null,
+      "status": "exact_source_unavailable",
+      "note": "Exact file page inaccessible; related Dumbarton Oaks files use CC0 but do not establish this file's license. Verify exact API metadata.",
+      "binaryVerification": "pending",
+      "visualReview": "pending"
+    },
+    {
+      "id": "cursing_fig_tree_roslin",
+      "source": "https://commons.wikimedia.org/wiki/File:T'oros_Roslin_Gospels%2C_Christ_curses_the_fig_tree%2C_Walters_Manuscript_W.539%2C_fol._90v.jpg",
+      "registeredLicense": "CC0 1.0",
+      "reviewedOn": "2026-12-16",
+      "sourcePageLicense": "CC0 1.0",
+      "status": "source_page_license_matches",
+      "binaryVerification": "pending",
+      "visualReview": "pending"
+    },
+    {
+      "id": "ten_virgins_millais",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Parable_of_the_-Ten-_Virgins_(he_Parables_of_Our_Lord_and_Saviour_Jesus_Christ)_MET_DP835787.jpg",
+      "registeredLicense": "CC0 1.0",
+      "reviewedOn": "2026-12-16",
+      "sourcePageLicense": "CC0 1.0",
+      "status": "source_page_license_matches",
+      "binaryVerification": "pending",
+      "visualReview": "pending"
+    }
+  ]
+}
