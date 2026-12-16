@@ -13,8 +13,7 @@ class ReleaseTextTest(unittest.TestCase):
     def credits(self, subjects):
         return 'Джерела іконографії https://commons.wikimedia.org/wiki/ Обробка: '+ '\n'.join(' '.join((url.split('/wiki/',1)[1],author,license,license_url)) for subject in subjects for url,author,license,license_url in self.entries[subject])
     def flip(self):
-        ids={x for page in EXPECTED['flip-A5.pdf'] for x in page}
-        return ['2027']+[m+' 2027' for m in MONTHS]+[self.credits(ids)]
+        return ['2027']+[m+' 2027' for m in MONTHS]+['Уклав і розробив Василь Шлемко\nEmail: drvasylshlemko@gmail.com\nWebsite: drshlemko.com']
     def test_catalog(self):
         self.assertEqual(len(self.entries),35)
         self.assertEqual(sum(map(len,self.entries.values())),36)
@@ -23,9 +22,11 @@ class ReleaseTextTest(unittest.TestCase):
     def test_swapped_months(self):
         p=self.flip();p[1],p[2]=p[2],p[1]
         self.assertEqual(len(check_text(p,'flip-A5.pdf',self.entries)),2)
-    def test_missing_credits(self):
-        p=self.flip();p[-1]=''
+    def test_no_printed_credits_for_public_domain(self):
+        p=self.flip();p[-1]=self.credits({'pascha'})
         self.assertTrue(check_text(p,'flip-A5.pdf',self.entries))
+    def test_missing_required_credits(self):
+        self.assertTrue(check_credits('',{'palm'},self.entries))
     def test_license_missing(self):
         t=self.credits({'palm'}).replace('https://creativecommons.org/licenses/by-sa/4.0','')
         self.assertTrue(check_credits(t,{'palm'},self.entries))
