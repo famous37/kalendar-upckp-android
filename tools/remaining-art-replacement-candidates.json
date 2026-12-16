@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "scope": "Five candidates for four existing rejected import IDs; no active source changes",
+  "records": [
+    {
+      "id": "john_theologian",
+      "rank": 1,
+      "file": "Holy Apostle and Evangelist John the Theologian. Icon. Greece, 16th century.jpg",
+      "width": 788,
+      "height": 1080,
+      "revision_minute": "2025-08-24T21:09",
+      "sha1": "222add34568302822d78f10372bf392cf29534b7",
+      "note": "Greek icon, 16th century; anonymous; source attribution via secondary website; US PD tag missing.",
+      "source": "https://commons.wikimedia.org/wiki/File:Holy_Apostle_and_Evangelist_John_the_Theologian._Icon._Greece%2C_16th_century.jpg",
+      "license": "Public Domain Mark 1.0",
+      "status": "source_page_reviewed_binary_visual_and_rights_pending"
+    },
+    {
+      "id": "john_theologian",
+      "rank": 2,
+      "file": "Saint Apostle and Evangelist John the Theologian. Icon of the Cretan school. 1449 - 1450. Andreas Ritsos.jpg",
+      "width": 645,
+      "height": 1080,
+      "revision_minute": "2025-08-24T21:09",
+      "note": "Cretan school, 1449–1450, attributed in description to Andreas Ritsos; author field unknown; US PD tag missing.",
+      "source": "https://commons.wikimedia.org/wiki/File:Saint_Apostle_and_Evangelist_John_the_Theologian._Icon_of_the_Cretan_school._1449_-_1450._Andreas_Ritsos.jpg",
+      "license": "Public Domain Mark 1.0",
+      "status": "source_page_reviewed_binary_visual_and_rights_pending"
+    },
+    {
+      "id": "ephrem_syrian",
+      "rank": 1,
+      "file": "Mor Ephrem icon.jpg",
+      "width": 335,
+      "height": 400,
+      "revision_minute": "2008-11-12T13:55",
+      "note": "Unidentified miniature; dating and provenance uncertain; PD-Art template incomplete, US PD tag missing. Reserve only until resolved.",
+      "source": "https://commons.wikimedia.org/wiki/File:Mor_Ephrem_icon.jpg",
+      "license": "Public Domain Mark 1.0",
+      "status": "source_page_reviewed_binary_visual_and_rights_pending"
+    },
+    {
+      "id": "theodosius_cenobiarch",
+      "rank": 1,
+      "file": "Theodosius the Cenobiarch.jpg",
+      "width": 415,
+      "height": 450,
+      "revision_minute": "2008-08-12T00:56",
+      "note": "Anonymous 18th-century icon; Commons PD-Art and US PD-expired assertion.",
+      "source": "https://commons.wikimedia.org/wiki/File:Theodosius_the_Cenobiarch.jpg",
+      "license": "Public Domain Mark 1.0",
+      "status": "source_page_reviewed_binary_visual_and_rights_pending"
+    },
+    {
+      "id": "maximus_confessor",
+      "rank": 1,
+      "file": "Maksim ispovednik.jpg",
+      "width": 1400,
+      "height": 1764,
+      "revision_minute": "2007-12-08T09:10",
+      "sha1": "9ce8e9ccf247eb968883c67146754f2d730935c6",
+      "note": "Early 17th-century Stroganov school vita icon, Solvychegodsk; US PD tag missing.",
+      "source": "https://commons.wikimedia.org/wiki/File:Maksim_ispovednik.jpg",
+      "license": "Public Domain Mark 1.0",
+      "status": "source_page_reviewed_binary_visual_and_rights_pending"
+    }
+  ]
+}
