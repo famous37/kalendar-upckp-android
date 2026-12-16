@@ -38,8 +38,29 @@
       "subject_uk": "Священномученик Полікарп Смирнський",
       "source": "https://commons.wikimedia.org/wiki/File:Polycarp_of_Smyrna,_Menologion_of_Basil_II.png",
       "sha1": "b78accad31d3f8b2f894680f19c0332869aef18a",
-      "status": "visual_review_required",
-      "note": "Мінологій Василія II, арк. 419; сцена мучеництва."
+      "status": "alternative_selected_pending_asset_review",
+      "note": "Мінологій Василія II, арк. 419; сцена мучеництва. Портретна альтернатива: polycarp (партія 4)."
+    },
+    {
+      "date": "02-05",
+      "subject_uk": "Мучениця Агафія Сицилійська",
+      "source": "https://commons.wikimedia.org/wiki/File:Agatha_orthodox_icon.jpg",
+      "status": "pre_release_review_required",
+      "note": "200×262; знайти якіснішу репродукцію"
+    },
+    {
+      "date": "02-25",
+      "subject_uk": "Святитель Тарасій Константинопольський",
+      "source": "https://commons.wikimedia.org/wiki/File:Patriarch_Tarasios.jpg",
+      "status": "pre_release_review_required",
+      "note": "150×248; знайти якіснішу репродукцію"
+    },
+    {
+      "date": "02-18",
+      "subject_uk": "Святитель Лев Великий, папа Римський",
+      "source": "https://commons.wikimedia.org/wiki/File:Leo_the_Great_the_Pope_of_Rome.jpg",
+      "status": "pre_release_review_required",
+      "note": "Тег PD-Art і структуровані дані CC BY-SA 4.0 не збігаються; уточнити та виконати умови ліцензії перед випуском"
     }
   ]
 }

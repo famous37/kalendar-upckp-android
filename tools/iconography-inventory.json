@@ -6,12 +6,12 @@
     "days": 366,
     "ukEntries": 1829,
     "enEntries": 1869,
-    "covered": 93,
-    "sourcePinned": 84,
-    "uncovered": 273,
+    "covered": 102,
+    "sourcePinned": 86,
+    "uncovered": 264,
     "baseImages": 20,
-    "importRecords": 72,
-    "allImages": 92
+    "importRecords": 81,
+    "allImages": 101
   },
   "dates": [
     {
@@ -826,8 +826,10 @@
         "Martyrs Adrian and Eubulus (308–309).",
         "Martyr Blaise of Caesarea (3rd c.)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "simeon_anna"
+      ],
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -874,8 +876,10 @@
         "Martyr Theodula and Martyrs Helladius, Macarius and Evagrius (c. 304).",
         "Yelets–Chernihiv (1060), Sicilian or Divnogorsk (1092) Icons of the Mother of God, and the Icon called “Seeking of the Lost”."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "agatha"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -900,8 +904,10 @@
         "Martyr Julian (312).",
         "Martyrs Martha, Mary and their brother, the Venerable Martyr Lycarion, a youth."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "photios"
+      ],
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -918,8 +924,10 @@
         "Venerable Luke of Greece (c. 946).",
         "The 1,003 martyrs of Nicomedia (303)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "luke_steiris"
+      ],
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -1007,8 +1015,10 @@
         "Venerable Demetrius of Priluki, Vologda (1392).",
         "Righteous Theodora, Empress of the Greeks, who restored the veneration of holy icons (c. 867)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "blaise"
+      ],
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -1031,8 +1041,10 @@
         "Venerable Mary, called Marinus, and her father Eugene (6th c.).",
         "St Anthony, Patriarch of Constantinople (895)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "iveron"
+      ],
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -1167,8 +1179,10 @@
         "St Agapitus the Confessor, Bishop of Synnada (4th c.).",
         "St Flavian the Confessor, Patriarch of Constantinople (449–450)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "leo_great"
+      ],
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -1273,8 +1287,10 @@
         "Venerable John, Antiochus, Antoninus, Moses, Zebinas, Polychronius, another Moses and Damian, Syrian hermits (5th c.).",
         "Venerable Alexander the monk, abbot of the Monastery of the Unsleeping Ones (c. 430)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "polycarp"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -1306,8 +1322,10 @@
       "entries_en": [
         "St Tarasius of Constantinople (806)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "tarasios"
+      ],
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
