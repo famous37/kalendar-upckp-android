@@ -401,6 +401,57 @@
       "sha1": "a0c8dca5afba29ba85e126199af72308f0298328",
       "status": "pre_release_review_required",
       "note": "Ікона 1685 р., ДІМ, фото 1790×3097, ревізія 2026-04-01T09:08, CC BY-SA 4.0; Photo: Wikipedia / Shakko (Sofia Bagdasarova). Потенційний другий образ після перевірки кадру та атрибуції."
+    },
+    {
+      "date": "01-01",
+      "subject_uk": "Святитель Петро Могила",
+      "source": "https://commons.wikimedia.org/wiki/File:Petro_Mohyla.jpg",
+      "status": "historical_portrait_not_icon",
+      "note": "Портрет XVIII–XIX ст.; не підміняти канонічну ікону портретом."
+    },
+    {
+      "date": "10-27",
+      "subject_uk": "Преподобний Нестор Літописець",
+      "source": "https://commons.wikimedia.org/wiki/File:Nestor_1842.png",
+      "status": "license_attribution_review_required",
+      "note": "Ікона 1842 р., 646×825; ревізія 2018-11-17T21:37; фото Martin Liebetruth, Niedersächsische Staats- und Universitätsbibliothek Göttingen, 2016, CC BY-SA 4.0. Не активовано до реалізації повної атрибуції."
+    },
+    {
+      "date": "02-05",
+      "subject_uk": "Святитель Феодосій Чернігівський",
+      "source": "https://commons.wikimedia.org/wiki/File:Feodosiy_chernigovskiy.jpg",
+      "sha1": "9767138b5899320cce10ee6f2a0d7060dbfb7c80",
+      "status": "license_attribution_review_required",
+      "note": "Ікона початку XX ст., фото Shakko, CC BY-SA 3.0, 406×546, ревізія 2012-04-12T13:23. Також 09-09. Не активовано."
+    },
+    {
+      "date": "05-06",
+      "subject_uk": "Преподобний Іов Почаївський",
+      "source": "https://commons.wikimedia.org/wiki/File:Hegumen_Job_(in_the_world_Ivan_Ivanovich_Zhelezo).jpg",
+      "sha1": "d492b9318ea4738536546ecbf9c37797d5049875",
+      "status": "license_conflict_review_required",
+      "note": "XIX ст., 587×1024, ревізія 2023-01-22T12:25. У тексті PD-Art, у структурованих даних CC BY 4.0 та суперечливий copyright status. Також 08-28, 10-28. Не активовано."
+    },
+    {
+      "date": "07-10",
+      "subject_uk": "Преподобний Антоній Києво-Печерський",
+      "source": "https://commons.wikimedia.org/wiki/File:Antony_Pechersky_by_M._Dikarev_(Hermitage).jpg",
+      "status": "pre_release_review_required",
+      "note": "Михайло Дикарев, кінець XIX – початок XX ст., Ермітаж, 600×741. PD-Art без окремої підстави PD у США. Не активовано."
+    },
+    {
+      "date": "05-03",
+      "subject_uk": "Свенська-Печерська ікона Божої Матері",
+      "source": "https://commons.wikimedia.org/wiki/File:Pecherskaya_(Svenskaya)_with_SS.Antonius_and_Feodosius_(13_c,_Tretyakov_gallery).jpg",
+      "status": "pre_release_review_required",
+      "note": "Київська школа, близько 1288 р., 1300×2032, ревізія 2014-09-15T12:30. Commons просить окрему підставу PD у США; не активовано."
+    },
+    {
+      "date": "02-14",
+      "subject_uk": "Дванадцять будівничих Успенського собору",
+      "source": "https://commons.wikimedia.org/wiki/File:Гравюра_Іллі_1661.jpg",
+      "status": "pre_release_review_required",
+      "note": "Майстер Ілля, Києво-Печерський патерик 1661, Богородиця відправляє влахернських мулярів до Києва; 2835×2269, ревізія 2020-08-25T13:51. Бракує окремого американського PD-тега. Не плутати автора Іллю з Іллею Муромцем."
     }
   ]
 }

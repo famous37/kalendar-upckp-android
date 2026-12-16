@@ -7,11 +7,11 @@
     "ukEntries": 1829,
     "enEntries": 1869,
     "covered": 366,
-    "sourcePinned": 318,
+    "sourcePinned": 314,
     "uncovered": 0,
     "baseImages": 20,
-    "importRecords": 412,
-    "allImages": 432
+    "importRecords": 414,
+    "allImages": 434
   },
   "dates": [
     {
@@ -1078,7 +1078,8 @@
         "St Anthony, Patriarch of Constantinople (895)."
       ],
       "icon_ids": [
-        "iveron"
+        "iveron",
+        "alexius_metropolitan"
       ],
       "coverage": "source_pending",
       "priority": "saints"
@@ -2992,9 +2993,10 @@
       ],
       "icon_ids": [
         "theodosius_caves",
-        "timothy_mavra"
+        "timothy_mavra",
+        "anthony_theodosius_chernihiv"
       ],
-      "coverage": "source_pinned",
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -4692,9 +4694,10 @@
         "Konevets Icon of the Mother of God."
       ],
       "icon_ids": [
-        "martyrs_nicopolis"
+        "martyrs_nicopolis",
+        "anthony_theodosius_chernihiv"
       ],
-      "coverage": "source_pinned",
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -5001,9 +5004,10 @@
         "Icon of the Mother of God “Joy of All Who Sorrow” (1888)."
       ],
       "icon_ids": [
-        "trophimus_martyr"
+        "trophimus_martyr",
+        "pochaiv_theotokos_vetka"
       ],
-      "coverage": "source_pinned",
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -5508,7 +5512,8 @@
         "“Converser” (1383) and Narva (1558) Icons of the Mother of God."
       ],
       "icon_ids": [
-        "micah_prophet"
+        "micah_prophet",
+        "theodosius_caves"
       ],
       "coverage": "source_pinned",
       "priority": "saints"
@@ -5963,9 +5968,11 @@
       ],
       "icon_ids": [
         "mamas_caesarea",
-        "john_faster"
+        "john_faster",
+        "theodosius_caves",
+        "anthony_theodosius_chernihiv"
       ],
-      "coverage": "source_pinned",
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -6137,7 +6144,8 @@
       ],
       "icon_ids": [
         "nativity_mary",
-        "kursk_root"
+        "kursk_root",
+        "pochaiv_theotokos_vetka"
       ],
       "coverage": "source_pending",
       "priority": "great_feast"
@@ -6673,7 +6681,8 @@
         "chariton_confessor",
         "nikon_kyiv_caves",
         "eustratius_kyiv_caves",
-        "agapitus_kyiv_caves"
+        "agapitus_kyiv_caves",
+        "anthony_theodosius_chernihiv"
       ],
       "coverage": "source_pending",
       "priority": "saints"
@@ -6858,7 +6867,9 @@
         "Venerable Gregory of Khandzta (861, Georgia)."
       ],
       "icon_ids": [
-        "charitina_amisus"
+        "charitina_amisus",
+        "alexius_metropolitan",
+        "peter_metropolitan_kyiv"
       ],
       "coverage": "source_pinned",
       "priority": "saints"
@@ -8742,7 +8753,8 @@
         "Martyr Themistocles (251)."
       ],
       "icon_ids": [
-        "juliana_nicomedia"
+        "juliana_nicomedia",
+        "peter_metropolitan_kyiv"
       ],
       "coverage": "source_pinned",
       "priority": "saints"
