@@ -1,8 +1,12 @@
 name: Calendar logic audit
 on:
   push:
-    branches: ['beta/4.2.0-calendar-traditions']
-    paths: ['.github/workflows/calendar-logic-audit.yml', 'audit/run-calendar-logic-audit.sh']
+    branches: ['beta/4.2.0-calendar-traditions', 'test/personal-4.2.2']
+    paths:
+      - '.github/workflows/calendar-logic-audit.yml'
+      - 'audit/run-calendar-logic-audit.sh'
+      - 'app/src/main/java/com/shlemko/upckpcalendar/**'
+      - 'app/src/test/java/com/shlemko/upckpcalendar/**'
   workflow_dispatch:
 permissions:
   contents: read
