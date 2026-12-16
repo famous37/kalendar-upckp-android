@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "scope": "Replacement candidates for existing base ID cross, not additions or approval",
+  "records": [
+    {
+      "id": "cross",
+      "rank": 1,
+      "file": "Unknown painter - Exaltation of the Cross - WGA23497.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Unknown_painter_-_Exaltation_of_the_Cross_-_WGA23497.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Unknown_painter_-_Exaltation_of_the_Cross_-_WGA23497.jpg",
+      "width": 810,
+      "height": 1077,
+      "revision_minute": "2011-06-10T09:08",
+      "sha1": "e4094258d57f165c0ae851f2b468c6574a36fe11",
+      "license": "Public Domain Mark 1.0",
+      "artist": "Невідомий іконописець, 1490-ті · Музей ікон, Реклінггаузен",
+      "artist_en": "Unknown icon painter, 1490s · Icon Museum Recklinghausen",
+      "note": "Direct visual inspection of source: inscription identifies Exaltation; bishop raises Cross, attendants and imperial figures. Commons PD-Art, with US-tag and other jurisdiction caveats. Binary and optimized derivative still pending."
+    },
+    {
+      "id": "cross",
+      "rank": 2,
+      "file": "Menologion of Basil 045.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Menologion_of_Basil_045.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Menologion_of_Basil_045.jpg",
+      "width": 545,
+      "height": 383,
+      "revision_minute": "2016-02-14T21:06",
+      "sha1": "00caa02f451fa7fb02bd82d06f96e3e790a36c81",
+      "license": "Public Domain Mark 1.0",
+      "artist": "Візантійські мініатюристи · Менологій Василія II, XI ст. · Ватиканська бібліотека",
+      "artist_en": "Byzantine illuminators · Menologion of Basil II, 11th century · Vatican Library",
+      "note": "Direct visual inspection: bishop raises Cross on ambo. Commons PD-Art and US PD-old-100-expired. Landscape reserve. Binary and optimized derivative pending."
+    }
+  ]
+}
