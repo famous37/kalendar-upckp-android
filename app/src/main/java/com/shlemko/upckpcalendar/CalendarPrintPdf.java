@@ -120,16 +120,18 @@ final class CalendarPrintPdf {
     /** Only separately reviewed print artwork is eligible. Never substitute app thumbnails. */
     private String monthArt(int m){
         if(!o.art)return null;
-        String first=null;
+        String major=null,other=null;
         for(int d=1;d<=days(m);d++){
             ChurchDate day=date(m,d);
             if(day.jdn==o.style.pascha(o.year)&&PrintArtwork.available(ctx,"pascha"))return "pascha";
-            if(!DayAppearance.great(day))continue;
-            String id=FeastIcon.movableForDate(day);
-            if(!PrintArtwork.available(ctx,id))id=FeastIcon.fixedForDate(day);
-            if(first==null&&PrintArtwork.available(ctx,id))first=id;
+            String fixed=day.old[1]==6&&day.old[2]==24?"nativity_john_baptist":FeastIcon.fixedForDate(day);
+            String movable=FeastIcon.movableForDate(day);
+            String id=PrintArtwork.available(ctx,movable)?movable:fixed;
+            if(!PrintArtwork.available(ctx,id))continue;
+            if(DayAppearance.great(day)&&major==null)major=id;
+            if(other==null)other=id;
         }
-        return first;
+        return major==null?other:major;
     }
     private void image(String id,float x,float top,float width,float height){
         Bitmap b=PrintArtwork.decode(ctx,id);
@@ -171,15 +173,23 @@ final class CalendarPrintPdf {
         ArrayList<String> feasts=new ArrayList<>();
         for(int d=1;d<=days(m);d++){
             ChurchDate day=date(m,d);CalendarData.Day rec=day.record(data);
-            if(!day.movable().isEmpty()||!rec.feast.isEmpty())feasts.add(String.format(Locale.ROOT,"%02d  ",d)+String.join(" · ",CommemorationUi.titles(day,rec)));
+            if(DayAppearance.great(day))feasts.add(String.format(Locale.ROOT,"%02d  ",d)+String.join(" · ",CommemorationUi.titles(day,rec)));
         }
-        int shown=0;float[] top={321,321,321};
-        for(String name:feasts){
-            int col=0;for(int i=1;i<3;i++)if(top[i]<top[col])col=i;
-            StaticLayout l=layout(name,176,9,ink,sans);if(top[col]+l.getHeight()>387)continue;
-            draw(l,20+col*187,top[col]);top[col]+=l.getHeight()+3;shown++;
+        // Only great feasts are listed below the date grid, without cutting names.
+        float fs=10;int[] columns=new int[feasts.size()];float[] positions=new float[feasts.size()];
+        for(;;){
+            float[] tops={321,321,321};boolean fits=true;
+            for(int i=0;i<feasts.size();i++){
+                int col=0;for(int j=1;j<3;j++)if(tops[j]<tops[col])col=j;
+                StaticLayout l=layout(feasts.get(i),176,fs,ink,serif);
+                columns[i]=col;positions[i]=tops[col];tops[col]+=l.getHeight()+3;
+                if(tops[col]>393)fits=false;
+            }
+            if(fits)break;
+            if(fs<=7)throw new IllegalArgumentException("Great feast list exceeds flip calendar layout");
+            fs-=.5f;
         }
-        
+        for(int i=0;i<feasts.size();i++)draw(layout(feasts.get(i),176,fs,ink,serif),20+columns[i]*187,positions[i]);
         text(legend(),20,402,7,ink,sans);
         c.restore();
     }
@@ -295,10 +305,18 @@ final class CalendarPrintPdf {
             draw(layout(tr("Дати подано за цивільним календарем. У дужках — дати обраного церковного календаря. Червоним — неділі та великі свята.","Civil dates are shown first. Parentheses give dates in the selected church calendar. Red: Sundays and great feasts."),(int)(centerW-2*gap),Math.min(centerW/14f,13),ink,sans),cx+gap,infoTop+usableH*.13f);
             draw(layout(tr("Затінено пісні дні; * особливий устав. Подано основні щоденні пам’яті.","Shading: fast days; * special rule. Principal daily commemorations are shown."),(int)(centerW-2*gap),Math.min(centerW/14f,13),ink,sans),cx+gap,infoTop+usableH*.32f);
         }else{
-            float gap=margin*.5f,col=(usableW-2*gap)/3f;
+            float gap=margin*.5f;
+            String a=monthArt(o.month);
+            boolean illustrated=PrintArtwork.available(ctx,a);
+            float artW=illustrated?usableW*.22f:0,col=(usableW-artW-(illustrated?3:2)*gap)/3f;
             for(int i=0;i<3;i++){
                 int first=i*11+1,last=Math.min(days(o.month),(i+1)*11);
-                if(first<=last)monthList(o.month,first,last,margin+i*(col+gap),top,col,usableH,blue);
+                if(first<=last)monthList(o.month,first,last,margin+i*(col+gap)+(illustrated&&i>=1?artW+gap:0),top,col,usableH,blue);
+            }
+            if(illustrated){
+                float cx=margin+col+gap;
+                image(a,cx,top,artW,usableH*.80f);
+                draw(layout(PrintArtwork.title(a,o.en()),(int)artW,Math.min(artW/12,20),ink,serif),cx,top+usableH*.81f);
             }
         }
         line(margin,bottom,w-margin,bottom,frame);
