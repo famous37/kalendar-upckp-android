@@ -54,3 +54,6 @@ Moderate fasting rank audit run 49914808560 completed successfully. Added distin
 
 ## Lenten regression baseline
 Dormition audit 49915020288 passed. Added 2000–2100 three-style regression coverage for Lazarus Saturday through Holy Saturday, excluding explicit conflict and Annunciation cases. This locks existing behavior, not independent liturgical validation. Production fasting rules unchanged; fresh CI pending. Main and release untouched.
+
+## Lenten collision regression
+Run 49915217334 passed. Added explicit Annunciation fasting collision regression across 1900–2200 and three styles. Tests preserve current unresolved SPECIAL handling; not a source validation. CI pending. No production changes.
