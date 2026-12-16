@@ -132,6 +132,79 @@ public final class CalendarPrintExportTest {
                 }
             }
         }
+        // Monthly editions: cover every approved format plus two-up in both
+        // palettes and languages. Rotate years/styles to exercise leap and
+        // century boundaries without repeating the annual classic matrix.
+        int[][] variants={
+            {CalendarPrintPdf.FULL,CalendarPrintPdf.A5},
+            {CalendarPrintPdf.FLIP,CalendarPrintPdf.A5},
+            {CalendarPrintPdf.WALL,CalendarPrintPdf.A3},
+            {CalendarPrintPdf.CLASSIC,CalendarPrintPdf.A2},
+            {CalendarPrintPdf.CLASSIC,CalendarPrintPdf.A1},
+            {CalendarPrintPdf.FLIP,CalendarPrintPdf.TWO_UP}
+        };
+        int[] years={2024,2027,2100};
+        CalendarStyle[] styles=CalendarStyle.values();
+        assertEquals("Three supported calendar styles",3,styles.length);
+        for(int i=0;i<variants.length;i++){
+            for(int v=0;v<2;v++){
+                int k=(i+v)%years.length;
+                CalendarPrintPdf.Options options=new CalendarPrintPdf.Options(
+                    years[k],2,variants[i][0],variants[i][1],styles[k],
+                    v==0?uk:Locale.ENGLISH,v==0,v!=0);
+                int count=options.mode==CalendarPrintPdf.FULL?-1:
+                    options.mode==CalendarPrintPdf.FLIP&&options.paper!=CalendarPrintPdf.TWO_UP?2:1;
+                assertVariant(ctx,data,options,count);
+            }
+        }
+        // Also validate grayscale for actual annual icon-bearing editions.
+        for(int i=1;i<=4;i++){
+            CalendarPrintPdf.Options options=new CalendarPrintPdf.Options(
+                2027,0,variants[i][0],variants[i][1],CalendarStyle.JULIAN,uk,true,false);
+            assertVariant(ctx,data,options,i==1?14:1);
+        }
+    }
+    private void assertVariant(Context ctx,CalendarData data,CalendarPrintPdf.Options options,int count) throws Exception {
+        String label=options.year+"-"+options.month+"-"+options.style+"-"+options.locale.getLanguage()+
+            "-"+options.mode+"-"+options.paper+"-art="+options.art+"-color="+options.color;
+        File scratch=File.createTempFile("print-variant-", ".pdf",ctx.getCacheDir());
+        try{
+            try(FileOutputStream out=new FileOutputStream(scratch)){
+                CalendarPrintPdf.write(ctx,data,options,out);
+            }
+            assertTrue(label,scratch.length()>1000);
+            try(ParcelFileDescriptor fd=ParcelFileDescriptor.open(scratch,ParcelFileDescriptor.MODE_READ_ONLY);
+                PdfRenderer pdf=new PdfRenderer(fd)){
+                if(count>0)assertEquals(label,count,pdf.getPageCount());
+                else assertTrue(label,pdf.getPageCount()>=3);
+                int[] size=options.size();
+                for(int i=0;i<pdf.getPageCount();i++){
+                    try(PdfRenderer.Page page=pdf.openPage(i)){
+                        assertEquals(label,size[0],page.getWidth());
+                        assertEquals(label,size[1],page.getHeight());
+                        Bitmap bitmap=Bitmap.createBitmap(Math.max(1,size[0]/2),Math.max(1,size[1]/2),Bitmap.Config.ARGB_8888);
+                        try{
+                            bitmap.eraseColor(android.graphics.Color.WHITE);
+                            page.render(bitmap,null,null,PdfRenderer.Page.RENDER_MODE_FOR_PRINT);
+                            boolean hasInk=false;
+                            int maxChroma=0;
+                            int[] row=new int[bitmap.getWidth()];
+                            for(int y=0;y<bitmap.getHeight();y++){
+                                bitmap.getPixels(row,0,row.length,0,y,row.length,1);
+                                for(int pixel:row){
+                                    int r=(pixel>>>16)&255,g=(pixel>>>8)&255,b=pixel&255;
+                                    if(Math.min(r,Math.min(g,b))<245)hasInk=true;
+                                    maxChroma=Math.max(maxChroma,Math.max(r,Math.max(g,b))-Math.min(r,Math.min(g,b)));
+                                }
+                            }
+                            assertTrue(label+" blank page "+(i+1),hasInk);
+                            if(!options.color)assertTrue(label+" colored pixels on page "+(i+1)+": "+maxChroma,maxChroma<=2);
+                        }finally{bitmap.recycle();}
+                    }
+                }
+            }
+            android.util.Log.i("CalendarPrintQA","PASS "+label);
+        }finally{scratch.delete();}
     }
     private void export(Context ctx, CalendarData data, File dir, Locale locale,
                         String name, int mode, int paper, boolean art, int count) throws Exception {

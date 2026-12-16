@@ -40,7 +40,7 @@ final class CalendarPrintPdf {
     private final PdfDocument doc=new PdfDocument();
     private final Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG|Paint.FILTER_BITMAP_FLAG);
     private final Typeface serif,serifBold,sans=Typeface.create("sans-serif",Typeface.NORMAL),bold=Typeface.create("sans-serif",Typeface.BOLD);
-    private final int ink=0xff27221e,red,gold,shade,rule=0xffd3c8b6,w,h;
+    private final int ink,red,gold,shade,rule,w,h;
     private final LinkedHashSet<String> used=new LinkedHashSet<>();
     private final PrintDay[][] calendar=new PrintDay[12][];
     private PdfDocument.Page page;
@@ -51,7 +51,11 @@ final class CalendarPrintPdf {
         this.ctx=ctx;this.data=data;this.o=o;int[] size=o.size();w=size[0];h=size[1];
         serif=Typeface.createFromAsset(ctx.getAssets(),"fonts/NotoSerif-Regular.ttf");
         serifBold=Typeface.create(serif,Typeface.BOLD);
-        red=o.color?0xff60242d:ink;gold=o.color?0xff94703b:ink;shade=o.color?0xfff2eadb:0xffeaeaea;
+        ink=o.color?0xff27221e:0xff333333;
+        red=o.color?0xff60242d:Color.BLACK;
+        gold=o.color?0xff94703b:0xff777777;
+        shade=o.color?0xfff2eadb:0xffeaeaea;
+        rule=o.color?0xffd3c8b6:0xffc8c8c8;
     }
     static void write(Context ctx,CalendarData data,Options o,OutputStream out)throws IOException{
         CalendarPrintPdf p=new CalendarPrintPdf(ctx,data,o);
@@ -227,7 +231,9 @@ final class CalendarPrintPdf {
             if(d[0]==o.year&&(o.month==0||d[1]==o.month))flow(ChurchDate.format(d,o.locale)+" — "+(o.en()?e.en:e.uk),11,ink,sans);
         }
         for(int m=o.first();m<=o.last();m++){
-            flowPage();heading(month(m)+" "+o.year,22);
+            flowPage();
+            monthRibbon(month(m)+" "+o.year,28,y,w-56,28,20);
+            y+=34;
             for(int d=1;d<=days(m);d++){
                 PrintDay p=item(m,d);ChurchDate day=p.date;
                 if(y+52>h-32)flowPage();line(28,y,w-28,y,rule);y+=6;
@@ -310,7 +316,7 @@ final class CalendarPrintPdf {
     private void image(String id,float x,float top,float width,float height){
         Bitmap source=PrintArtwork.decode(ctx,id);
         if(source==null)throw new IllegalStateException("Cannot decode approved print artwork: "+id);
-        Bitmap reduced=null;
+        Bitmap reduced=null,monochrome=null;
         try{
             Matrix transform=new Matrix();c.getMatrix(transform);
             float[] basis={1,0,0,1};transform.mapVectors(basis);
@@ -327,11 +333,21 @@ final class CalendarPrintPdf {
             float l=x+(width-bw)/2,t=top+(height-bh)/2;
             fill(l-3,t-3,l+bw+3,t+bh+3,gold);
             fill(l-1,t-1,l+bw+1,t+bh+1,o.color?0xfffaf6ec:Color.WHITE);
-            if(!o.color){ColorMatrix matrix=new ColorMatrix();matrix.setSaturation(0);paint.setColorFilter(new ColorMatrixColorFilter(matrix));}
-            c.drawBitmap(reduced,null,new RectF(l,t,l+bw,t+bh),paint);
+            Bitmap printable=reduced;
+            if(!o.color){
+                // Materialize grayscale before PDF encoding; do not depend on PDF backend filters.
+                monochrome=Bitmap.createBitmap(rw,rh,Bitmap.Config.ARGB_8888);
+                ColorMatrix matrix=new ColorMatrix();matrix.setSaturation(0);
+                Paint grayPaint=new Paint(Paint.ANTI_ALIAS_FLAG|Paint.FILTER_BITMAP_FLAG);
+                grayPaint.setColorFilter(new ColorMatrixColorFilter(matrix));
+                new Canvas(monochrome).drawBitmap(reduced,0,0,grayPaint);
+                printable=monochrome;
+            }
+            c.drawBitmap(printable,null,new RectF(l,t,l+bw,t+bh),paint);
             used.add(id);
         }finally{
             paint.setColorFilter(null);
+            if(monochrome!=null)monochrome.recycle();
             if(reduced!=null&&reduced!=source)reduced.recycle();
             source.recycle();
         }
@@ -474,7 +490,10 @@ final class CalendarPrintPdf {
             }
         }else{
             if(illustrated)image(a,margin,top,artW,bottom-top-gap);
-            grid(o.month,margin+(illustrated?artW+2*gap:0),top,usableW,bottom-top-gap,false);
+            float gx=margin+(illustrated?artW+2*gap:0);
+            float ribbonH=Math.min(38,(bottom-top-gap)*.10f);
+            monthRibbon(month(o.month).toUpperCase(o.locale),gx,top,usableW,ribbonH,Math.min(24,ribbonH*.60f));
+            grid(o.month,gx,top+ribbonH+gap*.3f,usableW,bottom-top-gap-ribbonH-gap*.3f,false);
         }
         line(margin,bottom,w-margin,bottom,gold);
         fitCenter(legend(),w/2f,bottom+footer*.19f,w*.009f,w-2*margin,ink,sans);
@@ -537,7 +556,8 @@ final class CalendarPrintPdf {
             }
         }
         line(margin,bottom,w-margin,bottom,frame);
-        String key=legend()+tr(" · червоним — неділі та великі свята"," · red: Sundays and great feasts");
+        String key=legend()+(o.color?tr(" · червоним — неділі та великі свята"," · red: Sundays and great feasts"):
+            tr(" · чорним — неділі та великі свята"," · black: Sundays and great feasts"));
         fitCenter(key,w/2f,bottom+footer*.17f,w*.008f,w-4*margin,ink,sans);
         posterFooter(bottom,footer,margin,bottom+footer*.25f,footer*.55f);
         finish();
