@@ -1,0 +1,207 @@
+{
+  "schema": 1,
+  "scope": "Existing 20 base resources only; not a legal clearance or visual audit",
+  "reviewed": 20,
+  "releaseGate": "Resolve Nativity license conflict, territorial notices and verify original bytes before distribution",
+  "records": [
+    {
+      "id": "nativity",
+      "source": "https://commons.wikimedia.org/wiki/File:Nativity_of_christ.jpg",
+      "registeredLicense": "Public domain",
+      "reviewedOn": "2026-12-16",
+      "reviewScope": "Commons source-page metadata only; no binary or visual identity verification",
+      "status": "conflicting_license_metadata",
+      "commonsLicense": "PD-Russia in description; CC BY-SA 4.0 in structured data",
+      "note": "Unknown original icon painter; photographer/creator Michel Bakni. Do not treat the photograph as cleared until conflict resolved. Confirm original bytes and license or choose a cleared source subject to owner policy.",
+      "originalWidth": 3936,
+      "originalHeight": 5190,
+      "publishedSha1": "82f9000f1c7a7839d592b3ef1b1da70ef269ae30"
+    },
+    {
+      "id": "baptism",
+      "source": "https://commons.wikimedia.org/wiki/File:Baptism_of_Christ_from_Vasilyevskiy_chin_(1408,_Russian_museum).jpg",
+      "registeredLicense": "Public domain",
+      "reviewedOn": "2026-12-16",
+      "reviewScope": "Commons source-page metadata only; no binary or visual identity verification",
+      "status": "public_domain_claim",
+      "commonsLicense": "Public domain / Public Domain Mark 1.0",
+      "note": "Commons page includes a request for a US public-domain tag; verify territorial basis before release.",
+      "originalWidth": 1000,
+      "originalHeight": 1340,
+      "publishedSha1": "992667ab73ca91cc3a63641e9360b71d9bebf34b"
+    },
+    {
+      "id": "meeting",
+      "source": "https://commons.wikimedia.org/wiki/File:Sretenie_(Annunciation_Cathedral_in_Moscow).jpg",
+      "registeredLicense": "Public domain",
+      "reviewedOn": "2026-12-16",
+      "reviewScope": "Commons source-page metadata only; no binary or visual identity verification",
+      "status": "public_domain_claim",
+      "commonsLicense": "PD-Art / Public Domain Mark 1.0",
+      "note": "Commons page includes a request for a US public-domain tag; verify territorial basis before release."
+    },
+    {
+      "id": "annunciation",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%BB%D0%B0%D0%B3%D0%BE%D0%B2%D0%B5%D1%89%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A3%D1%81%D1%82%D1%8E%D0%B6%D1%81%D0%BA%D0%BE%D0%B5_-_Google_Art_Project.jpg",
+      "registeredLicense": "Public domain",
+      "reviewedOn": "2026-12-16",
+      "reviewScope": "Commons source-page metadata only; no binary or visual identity verification",
+      "status": "public_domain_claim",
+      "commonsLicense": "PD-Art / Public Domain Mark 1.0"
+    },
+    {
+      "id": "peter_paul",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Holy_Apostles_Peter_and_Paul._Novgorod_School_of_Icon_Painting,_12th-13th_centuries._Belozersk.jpg",
+      "registeredLicense": "Public domain",
+      "reviewedOn": "2026-12-16",
+      "reviewScope": "Commons source-page metadata only; no binary or visual identity verification",
+      "status": "public_domain_claim",
+      "commonsLicense": "PD-Art / Public Domain Mark 1.0"
+    },
+    {
+      "id": "transfiguration",
+      "source": "https://commons.wikimedia.org/wiki/File:Transfiguration_by_Feofan_Grek_from_Spaso-Preobrazhensky_Cathedral_in_Pereslavl-Zalessky_(15th_c,_Tretyakov_gallery).jpeg",
+      "registeredLicense": "Public domain",
+      "reviewedOn": "2026-12-16",
+      "reviewScope": "Commons source-page metadata only; no binary or visual identity verification",
+      "status": "public_domain_claim",
+      "commonsLicense": "PD-Art / Public Domain Mark 1.0"
+    },
+    {
+      "id": "dormition",
+      "source": "https://commons.wikimedia.org/wiki/File:Dormition_Oblatchnoe,_an_icon_from_Desyatinny_Monastery_in_Novgorod,_Russia.jpg",
+      "registeredLicense": "Public domain",
+      "reviewedOn": "2026-12-16",
+      "reviewScope": "Commons source-page metadata only; no binary or visual identity verification",
+      "status": "public_domain_claim",
+      "commonsLicense": "PD-Art / Public Domain Mark 1.0",
+      "note": "Commons page includes a request for a US public-domain tag; verify territorial basis before release."
+    },
+    {
+      "id": "nativity_mary",
+      "source": "https://commons.wikimedia.org/wiki/File:Nikola-Obrazopisov-Belyova-church-Nativity-of-the-Theotokos-icon-1863.jpg",
+      "registeredLicense": "Public domain",
+      "reviewedOn": "2026-12-16",
+      "reviewScope": "Commons source-page metadata only; no binary or visual identity verification",
+      "status": "public_domain_claim",
+      "commonsLicense": "PD-Art / Public Domain Mark 1.0"
+    },
+    {
+      "id": "cross",
+      "source": "https://commons.wikimedia.org/wiki/File:Exaltation_of_the_Cross_-_Palekh_icon_(19_c,_priv.coll).jpg",
+      "registeredLicense": "Public domain",
+      "reviewedOn": "2026-12-16",
+      "reviewScope": "Commons source-page metadata only; no binary or visual identity verification",
+      "status": "public_domain_claim",
+      "commonsLicense": "Public domain / Public Domain Mark 1.0",
+      "note": "Commons page includes a request for a US public-domain tag; verify territorial basis before release."
+    },
+    {
+      "id": "presentation",
+      "source": "https://commons.wikimedia.org/wiki/File:Presentation_of_Virgin_Mary_(icon).jpg",
+      "registeredLicense": "Public domain",
+      "reviewedOn": "2026-12-16",
+      "reviewScope": "Commons source-page metadata only; no binary or visual identity verification",
+      "status": "public_domain_claim",
+      "commonsLicense": "PD-Art / Public Domain Mark 1.0"
+    },
+    {
+      "id": "nicholas",
+      "source": "https://commons.wikimedia.org/wiki/File:St._Nicholas_icon_Gregoriou_monastery.jpg",
+      "registeredLicense": "Public domain",
+      "reviewedOn": "2026-12-16",
+      "reviewScope": "Commons source-page metadata only; no binary or visual identity verification",
+      "status": "public_domain_claim",
+      "commonsLicense": "Public domain / Public Domain Mark 1.0",
+      "note": "Commons page includes a request for a US public-domain tag; verify territorial basis before release."
+    },
+    {
+      "id": "palm",
+      "source": "https://commons.wikimedia.org/wiki/File:Entry_into_Jerusalem_(1420s,_Sergiev_Posad).jpg",
+      "registeredLicense": "Public domain",
+      "reviewedOn": "2026-12-16",
+      "reviewScope": "Commons source-page metadata only; no binary or visual identity verification",
+      "status": "public_domain_claim",
+      "commonsLicense": "Public domain / Public Domain Mark 1.0"
+    },
+    {
+      "id": "pascha",
+      "source": "https://commons.wikimedia.org/wiki/File:Chora_Anastasis.jpg",
+      "registeredLicense": "CC BY 2.5",
+      "reviewedOn": "2026-12-16",
+      "reviewScope": "Commons source-page metadata only; no binary or visual identity verification",
+      "status": "cc_attribution_confirmed",
+      "commonsLicense": "CC BY 2.5 (one of multiple offered licenses)",
+      "note": "Photographer Neuceu; Android credits already corrected.",
+      "originalWidth": 2592,
+      "originalHeight": 1944
+    },
+    {
+      "id": "ascension",
+      "source": "https://commons.wikimedia.org/wiki/File:Ascension_(1410-20s,_GTG).jpg",
+      "registeredLicense": "Public domain",
+      "reviewedOn": "2026-12-16",
+      "reviewScope": "Commons source-page metadata only; no binary or visual identity verification",
+      "status": "public_domain_claim",
+      "commonsLicense": "Public domain / Public Domain Mark 1.0"
+    },
+    {
+      "id": "pentecost",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Descent_of_the_Holy_Spirit_Novgorod.jpeg",
+      "registeredLicense": "Public domain",
+      "reviewedOn": "2026-12-16",
+      "reviewScope": "Commons source-page metadata only; no binary or visual identity verification",
+      "status": "public_domain_claim",
+      "commonsLicense": "PD-Art / Public Domain Mark 1.0",
+      "note": "Commons page includes a request for a US public-domain tag; verify territorial basis before release."
+    },
+    {
+      "id": "all_saints",
+      "source": "https://commons.wikimedia.org/wiki/File:17th-century_unknown_painters_-_Synaxis_of_All_Saints_-_WGA23504.jpg",
+      "registeredLicense": "Public domain",
+      "reviewedOn": "2026-12-16",
+      "reviewScope": "Commons source-page metadata only; no binary or visual identity verification",
+      "status": "public_domain_claim",
+      "commonsLicense": "PD-Art / Public Domain Mark 1.0",
+      "note": "Commons page includes a request for a US public-domain tag; verify territorial basis before release."
+    },
+    {
+      "id": "john",
+      "source": "https://commons.wikimedia.org/wiki/File:Icon_of_John_the_Baptist_(Yaroslavl,_1551).jpg",
+      "registeredLicense": "Public domain",
+      "reviewedOn": "2026-12-16",
+      "reviewScope": "Commons source-page metadata only; no binary or visual identity verification",
+      "status": "public_domain_claim",
+      "commonsLicense": "PD-Art / Public Domain Mark 1.0"
+    },
+    {
+      "id": "george",
+      "source": "https://commons.wikimedia.org/wiki/File:Novgorod_George.jpg",
+      "registeredLicense": "Public domain",
+      "reviewedOn": "2026-12-16",
+      "reviewScope": "Commons source-page metadata only; no binary or visual identity verification",
+      "status": "public_domain_claim",
+      "commonsLicense": "PD-Art / Public Domain Mark 1.0",
+      "note": "Commons page includes a request for a US public-domain tag; verify territorial basis before release."
+    },
+    {
+      "id": "basil",
+      "source": "https://commons.wikimedia.org/wiki/File:Basil_of_Caesarea.jpg",
+      "registeredLicense": "Public domain",
+      "reviewedOn": "2026-12-16",
+      "reviewScope": "Commons source-page metadata only; no binary or visual identity verification",
+      "status": "public_domain_claim",
+      "commonsLicense": "PD-Art / Public Domain Mark 1.0"
+    },
+    {
+      "id": "apostles",
+      "source": "https://commons.wikimedia.org/wiki/File:Synaxis_of_the_Twelve_Apostles_by_Constantinople_master_(early_14th_c.,_Pushkin_museum).jpg",
+      "registeredLicense": "Public domain",
+      "reviewedOn": "2026-12-16",
+      "reviewScope": "Commons source-page metadata only; no binary or visual identity verification",
+      "status": "public_domain_claim",
+      "commonsLicense": "PD-Art / Public Domain Mark 1.0",
+      "note": "Commons indexed page confirms PD-Art; direct page fetch unavailable."
+    }
+  ]
+}
