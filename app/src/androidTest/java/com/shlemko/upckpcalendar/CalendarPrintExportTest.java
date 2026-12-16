@@ -91,8 +91,9 @@ public final class CalendarPrintExportTest {
         try(InputStream in=ctx.getAssets().open("print-art-attribution.md")){
             assertEquals("Attribution changed","73cf5f8b076553f46d87007924a10e582294e48b47c382b59da3da458c6a0be4",sha256(in));
         }
-        File parent = ctx.getExternalFilesDir(null);
-        assertNotNull("External app-specific files unavailable", parent);
+        // Internal debug-only storage: run-as can read it without relying on emulated shared storage.
+        File parent = ctx.getFilesDir();
+        assertNotNull("Internal app files unavailable", parent);
         File dir = new File(parent, "calendar-print-qa-2027");
         assertTrue(dir.isDirectory() || dir.mkdirs());
         Locale uk = Locale.forLanguageTag("uk-UA");

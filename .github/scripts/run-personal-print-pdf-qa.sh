@@ -15,10 +15,25 @@ set +e
 adb shell am instrument -w -r -e class com.shlemko.upckpcalendar.CalendarPrintExportTest -e exportPrintSuite true "$runner" | tee "$out/android-test.txt"
 instrument_rc=${PIPESTATUS[0]}
 set -e
-# Keep partial exports even if an edition fails to render.
-adb pull "/sdcard/Android/data/$pkg/files/calendar-print-qa-2027/." "$out/pdfs/" || true
+# Transfer each actual Android export directly from the debuggable app sandbox.
+# Avoid silent adb pull directory failures on emulated external storage.
+transfer_rc=0
+adb shell run-as "$pkg" ls -l files/calendar-print-qa-2027 | tee "$out/device-files.txt" || transfer_rc=1
+for name in liturgical-A5.pdf flip-A5.pdf wall-A3.pdf menologion-A2.pdf menologion-A1.pdf; do
+  tmp="$out/pdfs/$name.part"
+  if adb exec-out run-as "$pkg" cat "files/calendar-print-qa-2027/$name" > "$tmp" && test "$(wc -c < "$tmp")" -gt 1000 && test "$(head -c 5 "$tmp")" = "%PDF-"; then
+    mv "$tmp" "$out/pdfs/$name"
+    sha256sum "$out/pdfs/$name"
+  else
+    echo "::error::Android PDF transfer failed: $name"
+    rm -f "$tmp"
+    transfer_rc=1
+  fi
+done
 qa_rc=0
 python tools/check_print_release.py "$out/pdfs" --output "$out/report.json" --render-dir "$out/rendered" || qa_rc=$?
+python -c 'import json,sys; r=json.load(open(sys.argv[1])); print(json.dumps({k:{"status":v.get("status"),"error":v.get("error"),"text_errors":v.get("text_errors"),"geometry_errors":v.get("geometry",{}).get("errors"),"identity_errors":v.get("identity",{}).get("errors")} for k,v in r["files"].items()},ensure_ascii=False,indent=2))' "$out/report.json"
 test "$instrument_rc" -eq 0
 grep -F 'OK (1 test)' "$out/android-test.txt"
+test "$transfer_rc" -eq 0
 test "$qa_rc" -eq 0
