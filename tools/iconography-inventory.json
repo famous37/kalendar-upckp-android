@@ -6,12 +6,12 @@
     "days": 366,
     "ukEntries": 1829,
     "enEntries": 1869,
-    "covered": 350,
-    "sourcePinned": 319,
-    "uncovered": 16,
+    "covered": 366,
+    "sourcePinned": 323,
+    "uncovered": 0,
     "baseImages": 20,
-    "importRecords": 395,
-    "allImages": 415
+    "importRecords": 411,
+    "allImages": 431
   },
   "dates": [
     {
@@ -1288,8 +1288,10 @@
         "Venerable Thalassius, Limnaeus and Baradates, Syrian hermits (5th c.).",
         "Venerable Athanasius the Confessor (821)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "maurice_martyr"
+      ],
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -1628,8 +1630,10 @@
         "Venerable Emilian of Italy.",
         "Icon of the Mother of God “Surety of Sinners”."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "basil_ephrem_cherson"
+      ],
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -1695,8 +1699,10 @@
         "Martyrs Quadratus of Nicomedia, Saturninus, Rufinus and others (3rd c.).",
         "Venerable Anastasia (567–568)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "quadratus_nicomedia"
+      ],
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -1813,8 +1819,10 @@
         "Hieromartyr Alexander, priest at Side (270–275).",
         "Martyr Nicander (c. 302)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "nicander_martyr"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -1837,8 +1845,10 @@
         "Martyr Julian of Anazarbus (305–311).",
         "Hieromartyrs Trophimus and Thallus, presbyters of Laodicea (c. 300)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "sabinus_martyr"
+      ],
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -1900,8 +1910,10 @@
         "Martyr Pancharius (c. 302).",
         "Smolensk Icon of the Mother of God “Tenderness” (1103)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "chrysanthus_daria"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -1942,8 +1954,10 @@
         "St Cyril, Bishop of Catania (1st–2nd c.).",
         "St Thomas, Patriarch of Constantinople (610)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "thomas_constantinople"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -1982,8 +1996,10 @@
         "Martyrs Philetus, his wife Lydia, Macedon, Theoprepius, Cronides and Amphilochius (117–138).",
         "Righteous Basil of Mangazeya (1600)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "nikon_kyiv_caves"
+      ],
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -2003,8 +2019,10 @@
         "Martyrs Stephen and Peter of Kazan (1552).",
         "Venerable James the Confessor (8th–9th c.)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "james_confessor_march24"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -2061,8 +2079,10 @@
         "Martyrs Manuel and Theodosius (304).",
         "Venerable John the Clairvoyant of Egypt (c. 395)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "john_egypt_clairvoyant"
+      ],
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -2085,8 +2105,10 @@
         "Martyrs Jonah, Barachisius and others with them (c. 330).",
         "Martyr Boyan, Prince of Bulgaria (830)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "eustratius_kyiv_caves"
+      ],
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -2105,8 +2127,10 @@
         "St Eustathius the Confessor, Bishop of Bithynia (9th c.).",
         "Venerable Mark (15th c.) and Jonah (1480) of the Pskov Caves."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "mark_arethusa"
+      ],
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -2158,8 +2182,10 @@
         "St Jonah, Metropolitan of Kyiv and all Rus’, wonderworker (1461).",
         "St Innocent, Metropolitan of Moscow (1879)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "hypatius_gangra"
+      ],
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -2582,8 +2608,10 @@
         "Martyr John the New of Ioannina (1526).",
         "Maximov Icon of the Mother of God (1299)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "cosmas_auxentius"
+      ],
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -2628,8 +2656,10 @@
         "Sts Gregory (593) and Anastasius of Sinai (599), Patriarchs of Antioch.",
         "Venerable Anastasius, abbot of Mount Sinai (695)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "anastasius_antioch"
+      ],
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -7505,8 +7535,10 @@
         "Venerable Acepsimas (4th c.).",
         "Venerable Snandulia (4th c.)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "acepsimas_joseph_aithalas"
+      ],
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {

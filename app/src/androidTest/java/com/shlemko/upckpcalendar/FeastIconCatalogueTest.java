@@ -21,6 +21,22 @@ public class FeastIconCatalogueTest {
                 }
                 assertEquals("innocent_irkutsk",FeastIcon.fixedForDate(new ChurchDate(style.jdn(2027,2,9))));
                 assertEquals("prochorus_apostle",FeastIcon.fixedForDate(new ChurchDate(style.jdn(2027,7,28))));
+                assertEquals("maurice_martyr",FeastIcon.fixedForDate(new ChurchDate(style.jdn(2027,2,22))));
+                assertEquals("basil_ephrem_cherson",FeastIcon.fixedForDate(new ChurchDate(style.jdn(2027,3,7))));
+                assertEquals("quadratus_nicomedia",FeastIcon.fixedForDate(new ChurchDate(style.jdn(2027,3,10))));
+                assertEquals("nicander_martyr",FeastIcon.fixedForDate(new ChurchDate(style.jdn(2027,3,15))));
+                assertEquals("sabinus_martyr",FeastIcon.fixedForDate(new ChurchDate(style.jdn(2027,3,16))));
+                assertEquals("chrysanthus_daria",FeastIcon.fixedForDate(new ChurchDate(style.jdn(2027,3,19))));
+                assertEquals("thomas_constantinople",FeastIcon.fixedForDate(new ChurchDate(style.jdn(2027,3,21))));
+                assertEquals("nikon_kyiv_caves",FeastIcon.fixedForDate(new ChurchDate(style.jdn(2027,3,23))));
+                assertEquals("james_confessor_march24",FeastIcon.fixedForDate(new ChurchDate(style.jdn(2027,3,24))));
+                assertEquals("john_egypt_clairvoyant",FeastIcon.fixedForDate(new ChurchDate(style.jdn(2027,3,27))));
+                assertEquals("eustratius_kyiv_caves",FeastIcon.fixedForDate(new ChurchDate(style.jdn(2027,3,28))));
+                assertEquals("mark_arethusa",FeastIcon.fixedForDate(new ChurchDate(style.jdn(2027,3,29))));
+                assertEquals("hypatius_gangra",FeastIcon.fixedForDate(new ChurchDate(style.jdn(2027,3,31))));
+                assertEquals("cosmas_auxentius",FeastIcon.fixedForDate(new ChurchDate(style.jdn(2027,4,18))));
+                assertEquals("anastasius_antioch",FeastIcon.fixedForDate(new ChurchDate(style.jdn(2027,4,20))));
+                assertEquals("acepsimas_joseph_aithalas",FeastIcon.fixedForDate(new ChurchDate(style.jdn(2027,11,3))));
                 assertEquals("clement_ancyra",FeastIcon.fixedForDate(new ChurchDate(style.jdn(2027,1,23))));
                 assertEquals("pamphilus_caesarea",FeastIcon.fixedForDate(new ChurchDate(style.jdn(2027,2,16))));
                 assertEquals("leo_catania",FeastIcon.fixedForDate(new ChurchDate(style.jdn(2027,2,20))));
@@ -76,7 +92,7 @@ public class FeastIconCatalogueTest {
                 assertTrue(in.read()!=-1);
             }
         }
-        assertEquals("Complete artwork catalogue",415,ids.size());
+        assertEquals("Complete artwork catalogue",431,ids.size());
         CalendarStyle original=ChurchDate.style;
         try{
             for(CalendarStyle style:CalendarStyle.values()){

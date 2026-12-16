@@ -34,6 +34,22 @@ final class FeastIcon {
     }
     static String fixedForDate(ChurchDate date) {
         switch (date.old[1] * 100 + date.old[2]) {
+            case 1103: return "acepsimas_joseph_aithalas";
+            case 420: return "anastasius_antioch";
+            case 418: return "cosmas_auxentius";
+            case 331: return "hypatius_gangra";
+            case 329: return "mark_arethusa";
+            case 328: return "eustratius_kyiv_caves";
+            case 327: return "john_egypt_clairvoyant";
+            case 324: return "james_confessor_march24";
+            case 323: return "nikon_kyiv_caves";
+            case 321: return "thomas_constantinople";
+            case 319: return "chrysanthus_daria";
+            case 316: return "sabinus_martyr";
+            case 315: return "nicander_martyr";
+            case 310: return "quadratus_nicomedia";
+            case 307: return "basil_ephrem_cherson";
+            case 222: return "maurice_martyr";
             case 1228: return "nicanor_deacon";
             case 220: return "leo_catania";
             case 216: return "pamphilus_caesarea";

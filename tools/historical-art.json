@@ -9059,5 +9059,297 @@
       "12-28"
     ],
     "editorial_note": "Сторінка Commons та архівний номер, ліцензія CC0, розміри й SHA-1 перевірені за метаданими; фактичний файл не завантажено."
+  },
+  {
+    "id": "maurice_martyr",
+    "title": "Мученик Маврикій",
+    "title_en": "Martyr Maurice",
+    "file": "Жития Святых (1903-1911) - икона 06221 Маврикий.png",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%B8%D1%82%D0%B8%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D1%8B%D1%85_(1903-1911)_-_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0_06221_%D0%9C%D0%B0%D0%B2%D1%80%D0%B8%D0%BA%D0%B8%D0%B9.png",
+    "revision_minute": "2019-02-26T23:03",
+    "original_width": 589,
+    "original_height": 1674,
+    "artist": "Невідомий автор · історична друкована ілюстрація Четьїх-Міней, до 1911 р. · цифрове кадрування Lozman",
+    "artist_en": "Unknown artist · historical printed Menaion Reader illustration, before 1911 · digital crop by Lozman",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "02-22"
+    ],
+    "editorial_note": "Перевірено сторінку Commons, назву, датовану ревізію, розміри та PD у країні походження і США. SHA-1 отримати з API при перевірці ревізії. Фактичний файл не завантажено, не декодовано і візуально не перевірено."
+  },
+  {
+    "id": "basil_ephrem_cherson",
+    "title": "Священномученики Василій і Єфрем Херсонеські",
+    "title_en": "Hieromartyrs Basil and Ephrem of Chersonesus",
+    "file": "Жития Святых (1903-1911) - икона 07071 Василий и Ефрем.png",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%B8%D1%82%D0%B8%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D1%8B%D1%85_(1903-1911)_-_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0_07071_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D0%B8%D0%B9_%D0%B8_%D0%95%D1%84%D1%80%D0%B5%D0%BC.png",
+    "revision_minute": "2019-03-10T20:25",
+    "original_width": 884,
+    "original_height": 1708,
+    "artist": "Невідомий автор · історична друкована ілюстрація Четьїх-Міней, до 1911 р. · цифрове кадрування Lozman",
+    "artist_en": "Unknown artist · historical printed Menaion Reader illustration, before 1911 · digital crop by Lozman",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "03-07"
+    ],
+    "editorial_note": "Перевірено сторінку Commons, назву, датовану ревізію, розміри та PD у країні походження і США. SHA-1 отримати з API при перевірці ревізії. Фактичний файл не завантажено, не декодовано і візуально не перевірено."
+  },
+  {
+    "id": "quadratus_nicomedia",
+    "title": "Мученик Кодрат Нікомидійський",
+    "title_en": "Martyr Quadratus of Nicomedia",
+    "file": "Жития Святых (1903-1911) - икона 07101 Кодрат.png",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%B8%D1%82%D0%B8%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D1%8B%D1%85_(1903-1911)_-_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0_07101_%D0%9A%D0%BE%D0%B4%D1%80%D0%B0%D1%82.png",
+    "revision_minute": "2019-03-10T20:25",
+    "original_width": 626,
+    "original_height": 1667,
+    "artist": "Невідомий автор · історична друкована ілюстрація Четьїх-Міней, до 1911 р. · цифрове кадрування Lozman",
+    "artist_en": "Unknown artist · historical printed Menaion Reader illustration, before 1911 · digital crop by Lozman",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "03-10"
+    ],
+    "editorial_note": "Перевірено сторінку Commons, назву, датовану ревізію, розміри та PD у країні походження і США. SHA-1 отримати з API при перевірці ревізії. Фактичний файл не завантажено, не декодовано і візуально не перевірено."
+  },
+  {
+    "id": "nicander_martyr",
+    "title": "Мученик Никандр Єгипетський",
+    "title_en": "Martyr Nicander of Egypt",
+    "file": "Жития Святых (1903-1911) - икона 07151 Никандр.png",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%B8%D1%82%D0%B8%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D1%8B%D1%85_(1903-1911)_-_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0_07151_%D0%9D%D0%B8%D0%BA%D0%B0%D0%BD%D0%B4%D1%80.png",
+    "revision_minute": "2019-03-10T20:25",
+    "original_width": 605,
+    "original_height": 1691,
+    "sha1": "f54c8baf128e469f186e64cdddfcadde2a207d77",
+    "artist": "Невідомий автор · історична друкована ілюстрація Четьїх-Міней, до 1911 р. · цифрове кадрування Lozman",
+    "artist_en": "Unknown artist · historical printed Menaion Reader illustration, before 1911 · digital crop by Lozman",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "03-15"
+    ],
+    "editorial_note": "Перевірено сторінку Commons, назву, датовану ревізію, розміри та PD у країні походження і США. SHA-1 наведено у структурованих даних Commons. Фактичний файл не завантажено, не декодовано і візуально не перевірено."
+  },
+  {
+    "id": "sabinus_martyr",
+    "title": "Мученик Савин Єгипетський",
+    "title_en": "Martyr Sabinus of Egypt",
+    "file": "Жития Святых (1903-1911) - икона 07161 Савин.png",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%B8%D1%82%D0%B8%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D1%8B%D1%85_(1903-1911)_-_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0_07161_%D0%A1%D0%B0%D0%B2%D0%B8%D0%BD.png",
+    "revision_minute": "2019-03-10T20:26",
+    "original_width": 595,
+    "original_height": 1749,
+    "artist": "Невідомий автор · історична друкована ілюстрація Четьїх-Міней, до 1911 р. · цифрове кадрування Lozman",
+    "artist_en": "Unknown artist · historical printed Menaion Reader illustration, before 1911 · digital crop by Lozman",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "03-16"
+    ],
+    "editorial_note": "Перевірено сторінку Commons, назву, датовану ревізію, розміри та PD у країні походження і США. SHA-1 отримати з API при перевірці ревізії. Фактичний файл не завантажено, не декодовано і візуально не перевірено."
+  },
+  {
+    "id": "chrysanthus_daria",
+    "title": "Мученики Хрисанф і Дарія",
+    "title_en": "Martyrs Chrysanthus and Daria",
+    "file": "Жития Святых (1903-1911) - икона 07191 Хрисанф и Дария.png",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%B8%D1%82%D0%B8%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D1%8B%D1%85_(1903-1911)_-_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0_07191_%D0%A5%D1%80%D0%B8%D1%81%D0%B0%D0%BD%D1%84_%D0%B8_%D0%94%D0%B0%D1%80%D0%B8%D1%8F.png",
+    "revision_minute": "2019-03-10T20:26",
+    "original_width": 873,
+    "original_height": 1738,
+    "sha1": "36dd5443e6aca84707b80648fb5e9af74ea64a84",
+    "artist": "Невідомий автор · історична друкована ілюстрація Четьїх-Міней, до 1911 р. · цифрове кадрування Lozman",
+    "artist_en": "Unknown artist · historical printed Menaion Reader illustration, before 1911 · digital crop by Lozman",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "03-19"
+    ],
+    "editorial_note": "Перевірено сторінку Commons, назву, датовану ревізію, розміри та PD у країні походження і США. SHA-1 наведено у структурованих даних Commons. Фактичний файл не завантажено, не декодовано і візуально не перевірено."
+  },
+  {
+    "id": "thomas_constantinople",
+    "title": "Святитель Фома Константинопольський",
+    "title_en": "St Thomas of Constantinople",
+    "file": "Жития Святых (1903-1911) - икона 07211 Фома.png",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%B8%D1%82%D0%B8%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D1%8B%D1%85_(1903-1911)_-_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0_07211_%D0%A4%D0%BE%D0%BC%D0%B0.png",
+    "revision_minute": "2019-03-10T20:26",
+    "original_width": 637,
+    "original_height": 1717,
+    "sha1": "588884a9f09417c5a09054e05d846c9972a559c4",
+    "artist": "Невідомий автор · історична друкована ілюстрація Четьїх-Міней, до 1911 р. · цифрове кадрування Lozman",
+    "artist_en": "Unknown artist · historical printed Menaion Reader illustration, before 1911 · digital crop by Lozman",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "03-21"
+    ],
+    "editorial_note": "Перевірено сторінку Commons, назву, датовану ревізію, розміри та PD у країні походження і США. SHA-1 наведено у структурованих даних Commons. Фактичний файл не завантажено, не декодовано і візуально не перевірено."
+  },
+  {
+    "id": "nikon_kyiv_caves",
+    "title": "Преподобний Никон Великий Києво-Печерський",
+    "title_en": "St Nikon the Great of the Kyiv Caves",
+    "file": "Жития Святых (1903-1911) - икона 07232 Никон Печерский.png",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%B8%D1%82%D0%B8%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D1%8B%D1%85_(1903-1911)_-_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0_07232_%D0%9D%D0%B8%D0%BA%D0%BE%D0%BD_%D0%9F%D0%B5%D1%87%D0%B5%D1%80%D1%81%D0%BA%D0%B8%D0%B9.png",
+    "revision_minute": "2019-03-10T20:26",
+    "original_width": 625,
+    "original_height": 1705,
+    "artist": "Невідомий автор · історична друкована ілюстрація Четьїх-Міней, до 1911 р. · цифрове кадрування Lozman",
+    "artist_en": "Unknown artist · historical printed Menaion Reader illustration, before 1911 · digital crop by Lozman",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "03-23"
+    ],
+    "editorial_note": "Перевірено сторінку Commons, назву, датовану ревізію, розміри та PD у країні походження і США. SHA-1 отримати з API при перевірці ревізії. Фактичний файл не завантажено, не декодовано і візуально не перевірено."
+  },
+  {
+    "id": "james_confessor_march24",
+    "title": "Преподобний Яків Сповідник",
+    "title_en": "St James the Confessor",
+    "file": "Жития Святых (1903-1911) - икона 07241 Иаков.png",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%B8%D1%82%D0%B8%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D1%8B%D1%85_(1903-1911)_-_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0_07241_%D0%98%D0%B0%D0%BA%D0%BE%D0%B2.png",
+    "revision_minute": "2019-03-10T20:27",
+    "original_width": 667,
+    "original_height": 1712,
+    "sha1": "28343f03ec39009e7ebef56047ac3b94a72824bf",
+    "artist": "Невідомий автор · історична друкована ілюстрація Четьїх-Міней, до 1911 р. · цифрове кадрування Lozman",
+    "artist_en": "Unknown artist · historical printed Menaion Reader illustration, before 1911 · digital crop by Lozman",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "03-24"
+    ],
+    "editorial_note": "Перевірено сторінку Commons, назву, датовану ревізію, розміри та PD у країні походження і США. SHA-1 наведено у структурованих даних Commons. Фактичний файл не завантажено, не декодовано і візуально не перевірено."
+  },
+  {
+    "id": "john_egypt_clairvoyant",
+    "title": "Преподобний Іоан Прозорливий Єгипетський",
+    "title_en": "St John the Clairvoyant of Egypt",
+    "file": "Жития Святых (1903-1911) - икона 07271 Иоанн Прозорливый Египетский.png",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%B8%D1%82%D0%B8%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D1%8B%D1%85_(1903-1911)_-_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0_07271_%D0%98%D0%BE%D0%B0%D0%BD%D0%BD_%D0%9F%D1%80%D0%BE%D0%B7%D0%BE%D1%80%D0%BB%D0%B8%D0%B2%D1%8B%D0%B9_%D0%95%D0%B3%D0%B8%D0%BF%D0%B5%D1%82%D1%81%D0%BA%D0%B8%D0%B9.png",
+    "revision_minute": "2019-03-10T20:27",
+    "original_width": 677,
+    "original_height": 1748,
+    "artist": "Невідомий автор · історична друкована ілюстрація Четьїх-Міней, до 1911 р. · цифрове кадрування Lozman",
+    "artist_en": "Unknown artist · historical printed Menaion Reader illustration, before 1911 · digital crop by Lozman",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "03-27"
+    ],
+    "editorial_note": "Перевірено сторінку Commons, назву, датовану ревізію, розміри та PD у країні походження і США. SHA-1 отримати з API при перевірці ревізії. Фактичний файл не завантажено, не декодовано і візуально не перевірено."
+  },
+  {
+    "id": "eustratius_kyiv_caves",
+    "title": "Преподобномученик Євстратій Києво-Печерський",
+    "title_en": "Venerable Martyr Eustratius of the Kyiv Caves",
+    "file": "Жития Святых (1903-1911) - икона 07281 Евстратий.png",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%B8%D1%82%D0%B8%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D1%8B%D1%85_(1903-1911)_-_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0_07281_%D0%95%D0%B2%D1%81%D1%82%D1%80%D0%B0%D1%82%D0%B8%D0%B9.png",
+    "revision_minute": "2019-03-10T20:27",
+    "original_width": 674,
+    "original_height": 1763,
+    "artist": "Невідомий автор · історична друкована ілюстрація Четьїх-Міней, до 1911 р. · цифрове кадрування Lozman",
+    "artist_en": "Unknown artist · historical printed Menaion Reader illustration, before 1911 · digital crop by Lozman",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "03-28"
+    ],
+    "editorial_note": "Перевірено сторінку Commons, назву, датовану ревізію, розміри та PD у країні походження і США. SHA-1 отримати з API при перевірці ревізії. Фактичний файл не завантажено, не декодовано і візуально не перевірено."
+  },
+  {
+    "id": "mark_arethusa",
+    "title": "Священномученик Марк Арефусійський",
+    "title_en": "Hieromartyr Mark of Arethusa",
+    "file": "Жития Святых (1903-1911) - икона 07291 Марк.png",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%B8%D1%82%D0%B8%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D1%8B%D1%85_(1903-1911)_-_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0_07291_%D0%9C%D0%B0%D1%80%D0%BA.png",
+    "revision_minute": "2019-03-10T20:27",
+    "original_width": 676,
+    "original_height": 1747,
+    "artist": "Невідомий автор · історична друкована ілюстрація Четьїх-Міней, до 1911 р. · цифрове кадрування Lozman",
+    "artist_en": "Unknown artist · historical printed Menaion Reader illustration, before 1911 · digital crop by Lozman",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "03-29"
+    ],
+    "editorial_note": "Перевірено сторінку Commons, назву, датовану ревізію, розміри та PD у країні походження і США. SHA-1 отримати з API при перевірці ревізії. Фактичний файл не завантажено, не декодовано і візуально не перевірено."
+  },
+  {
+    "id": "hypatius_gangra",
+    "title": "Священномученик Іпатій Гангрський",
+    "title_en": "Hieromartyr Hypatius of Gangra",
+    "file": "Жития Святых (1903-1911) - икона 07311 Ипатий.png",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%B8%D1%82%D0%B8%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D1%8B%D1%85_(1903-1911)_-_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0_07311_%D0%98%D0%BF%D0%B0%D1%82%D0%B8%D0%B9.png",
+    "revision_minute": "2019-03-10T20:27",
+    "original_width": 682,
+    "original_height": 1762,
+    "artist": "Невідомий автор · історична друкована ілюстрація Четьїх-Міней, до 1911 р. · цифрове кадрування Lozman",
+    "artist_en": "Unknown artist · historical printed Menaion Reader illustration, before 1911 · digital crop by Lozman",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "03-31"
+    ],
+    "editorial_note": "Перевірено сторінку Commons, назву, датовану ревізію, розміри та PD у країні походження і США. SHA-1 отримати з API при перевірці ревізії. Фактичний файл не завантажено, не декодовано і візуально не перевірено."
+  },
+  {
+    "id": "cosmas_auxentius",
+    "title": "Святитель Косма Халкидонський і преподобний Авксентій",
+    "title_en": "St Cosmas of Chalcedon and St Auxentius",
+    "file": "Жития Святых (1903-1911) - икона 08183 Косма и Авксентий.png",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%B8%D1%82%D0%B8%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D1%8B%D1%85_(1903-1911)_-_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0_08183_%D0%9A%D0%BE%D1%81%D0%BC%D0%B0_%D0%B8_%D0%90%D0%B2%D0%BA%D1%81%D0%B5%D0%BD%D1%82%D0%B8%D0%B9.png",
+    "revision_minute": "2019-04-14T02:42",
+    "original_width": 852,
+    "original_height": 1694,
+    "artist": "Невідомий автор · історична друкована ілюстрація Четьїх-Міней, до 1911 р. · цифрове кадрування Lozman",
+    "artist_en": "Unknown artist · historical printed Menaion Reader illustration, before 1911 · digital crop by Lozman",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "04-18"
+    ],
+    "editorial_note": "Перевірено сторінку Commons, назву, датовану ревізію, розміри та PD у країні походження і США. SHA-1 отримати з API при перевірці ревізії. Фактичний файл не завантажено, не декодовано і візуально не перевірено."
+  },
+  {
+    "id": "anastasius_antioch",
+    "title": "Святитель Анастасій I Антіохійський",
+    "title_en": "St Anastasius I of Antioch",
+    "file": "Жития Святых (1903-1911) - икона 08201 Анастасий.png",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%B8%D1%82%D0%B8%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D1%8B%D1%85_(1903-1911)_-_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0_08201_%D0%90%D0%BD%D0%B0%D1%81%D1%82%D0%B0%D1%81%D0%B8%D0%B9.png",
+    "revision_minute": "2019-04-14T02:42",
+    "original_width": 637,
+    "original_height": 1758,
+    "artist": "Невідомий автор · історична друкована ілюстрація Четьїх-Міней, до 1911 р. · цифрове кадрування Lozman",
+    "artist_en": "Unknown artist · historical printed Menaion Reader illustration, before 1911 · digital crop by Lozman",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "04-20"
+    ],
+    "editorial_note": "Перевірено сторінку Commons, назву, датовану ревізію, розміри та PD у країні походження і США. SHA-1 отримати з API при перевірці ревізії. Фактичний файл не завантажено, не декодовано і візуально не перевірено."
+  },
+  {
+    "id": "acepsimas_joseph_aithalas",
+    "title": "Мученики Акепсим, Йосиф і Аїфал",
+    "title_en": "Martyrs Acepsimas, Joseph and Aithalas",
+    "file": "Жития Святых (1903-1911) - икона 03031 Акепсим, Иосиф и Аифал.png",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%B8%D1%82%D0%B8%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D1%8B%D1%85_(1903-1911)_-_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0_03031_%D0%90%D0%BA%D0%B5%D0%BF%D1%81%D0%B8%D0%BC%2C_%D0%98%D0%BE%D1%81%D0%B8%D1%84_%D0%B8_%D0%90%D0%B8%D1%84%D0%B0%D0%BB.png",
+    "revision_minute": "2019-11-12T23:43",
+    "original_width": 1216,
+    "original_height": 1780,
+    "artist": "Невідомий автор · історична друкована ілюстрація Четьїх-Міней, до 1911 р. · цифрове кадрування Lozman",
+    "artist_en": "Unknown artist · historical printed Menaion Reader illustration, before 1911 · digital crop by Lozman",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "11-03"
+    ],
+    "editorial_note": "Перевірено сторінку Commons, назву, датовану ревізію, розміри та PD у країні походження і США. SHA-1 отримати з API при перевірці ревізії. Фактичний файл не завантажено, не декодовано і візуально не перевірено."
   }
 ]
