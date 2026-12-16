@@ -228,6 +228,20 @@
       "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.,_TsAK)_-_April.jpg",
       "status": "identity_and_visual_review_required",
       "note": "Анотація Commons має форму Theodore Trichinas; звірити іконописний напис і стать, координати [1794,2123,167,714]. Не активовано."
+    },
+    {
+      "date": "07",
+      "subject_uk": "Липнева мінейна ікона КП-215",
+      "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.,_TsAK)_-_July.jpg",
+      "status": "higher_resolution_required",
+      "note": "Оригінал Commons 941×1200; окремі фрагменти 25–134 px завширшки. Не збільшувати штучно; потрібна високоякісна заміна або інші історичні ікони. Усі липневі фрагменти цієї партії лише редакційні."
+    },
+    {
+      "date": "08-02",
+      "subject_uk": "Першомученик Стефан",
+      "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.,_TsAK)_-_August.jpg",
+      "status": "identity_review_required",
+      "note": "Анотація Stephen of Rome суперечить музейному опису архідиякона Стефана; не використано. Натомість є Василій юродивий."
     }
   ]
 }

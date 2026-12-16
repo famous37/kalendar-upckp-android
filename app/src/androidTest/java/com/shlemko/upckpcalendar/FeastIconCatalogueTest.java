@@ -55,7 +55,7 @@ public class FeastIconCatalogueTest {
                 assertTrue(in.read()!=-1);
             }
         }
-        assertEquals("Complete artwork catalogue",206,ids.size());
+        assertEquals("Complete artwork catalogue",274,ids.size());
         CalendarStyle original=ChurchDate.style;
         try{
             for(CalendarStyle style:CalendarStyle.values()){
