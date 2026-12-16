@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "sourceCommit": "1bf81522c5416ea4e9b0aa0b6672aa21b36fdcff",
+  "runId": 49775450647,
+  "jobId": 153344791527,
+  "summary": {
+    "technicalPassIds": [
+      "basil"
+    ],
+    "assetsWritten": 0,
+    "approval": false
+  },
+  "records": [
+    {
+      "id": "basil",
+      "rank": 1,
+      "file": "Basil of Caesarea icon.jpg",
+      "sourceSha1": "5418c6d4cc064f58ab5492a491cc66204b6960a9",
+      "sourceBytes": 520671,
+      "timestamp": "2009-07-06T10:35:38Z",
+      "originalSize": [
+        1059,
+        1511
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Basil_of_Caesarea_icon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 47998,
+      "webpQuality": 72,
+      "size": [
+        413,
+        589
+      ],
+      "derivedSha256": "3cc572888f9e718b87c8adceedcd78c7127077d07679ed42afceb9d7af4061b9",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review"
+    },
+    {
+      "id": "basil",
+      "rank": 2,
+      "file": "Basil-the-Great.jpg",
+      "sourceSha1": "78a98df9ef0bb0dbf04a5e25c45b88bc1733386a",
+      "sourceBytes": 95411,
+      "timestamp": "2008-11-14T16:23:55Z",
+      "originalSize": [
+        305,
+        450
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/9/92/Basil-the-Great.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 43596,
+      "webpQuality": 78,
+      "size": [
+        305,
+        450
+      ],
+      "derivedSha256": "759fc315c3386f6da5d17dd0387f9717403e326c65703fcc006d1ebab27111ae",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review"
+    },
+    {
+      "id": "basil",
+      "rank": 3,
+      "file": "Icon of Saint Basil the Great (19th century) - Chachersk Museum.jpg",
+      "sourceSha1": "e15f0a8c699b5896159689d07a8bbf9a337468cd",
+      "sourceBytes": 92962,
+      "timestamp": "2026-12-12T00:06:23Z",
+      "originalSize": [
+        480,
+        576
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/9/97/Icon_of_Saint_Basil_the_Great_%2819th_century%29_-_Chachersk_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 39422,
+      "webpQuality": 78,
+      "size": [
+        480,
+        576
+      ],
+      "derivedSha256": "8481743fe03b90329cddce4968781ad197996dd0ff774df9f2ba755f72b693bf",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review"
+    }
+  ],
+  "scope": "Observed encoding results; no resource replacement or approval."
+}
