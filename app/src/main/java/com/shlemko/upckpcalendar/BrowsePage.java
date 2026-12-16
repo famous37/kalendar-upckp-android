@@ -127,7 +127,7 @@ final class BrowsePage {
     }
     private void filter(String value) {
         List<CalendarIndex.Result> hits = index.find(value);
-        clear.setVisibility(value.isEmpty() ? View.GONE : View.VISIBLE);
+        clear.setVisibility(value.isEmpty() ? View.INVISIBLE : View.VISIBLE);
         String title = value.trim().isEmpty() ? a.getString(R.string.feasts_of_year,index.year) : a.getString(R.string.found_count,hits.size());
         display(hits, title, a.getString(R.string.no_results), a.getString(R.string.search_examples));
     }

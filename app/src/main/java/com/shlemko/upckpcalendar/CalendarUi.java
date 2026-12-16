@@ -188,7 +188,10 @@ final class CalendarUi {
         StateListDrawable states=new StateListDrawable();
         int resting=fill==Color.TRANSPARENT?Color.TRANSPARENT:fill;
         int feedback=Color.parseColor(ThemeTokens.pressed(dark));
-        states.addState(new int[]{android.R.attr.state_focused},shape(feedback,radius,stroke));
+        // Keep the selected date's high-contrast paper-on-wine palette on keyboard focus.
+        int focusedFill=fill==WINE?WINE:feedback;
+        int focusedStroke=fill==WINE?GOLD:(stroke==Color.TRANSPARENT?accent:stroke);
+        states.addState(new int[]{android.R.attr.state_focused},shape(focusedFill,radius,focusedStroke));
         states.addState(new int[]{},shape(resting,radius,stroke));
         return new android.graphics.drawable.RippleDrawable(ColorStateList.valueOf(dark?0x26ffffff:0x18602b3a),states,shape(Color.WHITE,radius,0));
     }
@@ -220,6 +223,7 @@ final class CalendarUi {
         b.setTypeface(MEDIUM);
         b.setGravity(Gravity.CENTER);
         b.setMinHeight(dp(TOUCH));
+        b.setMinimumHeight(dp(TOUCH));
         pad(b, 10, 4, 10, 4);
         b.setBackground(pressed(blush, RADIUS_MD, 0));
         b.setFocusable(true);

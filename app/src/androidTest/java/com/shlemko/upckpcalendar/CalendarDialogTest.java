@@ -66,6 +66,19 @@ public class CalendarDialogTest {
         onView(withText("Today QA")).inRoot(isDialog()).check(matches(isDisplayed()));
         onView(withText("Confirm")).inRoot(isDialog()).perform(click());
     }
+    @Test public void thirdActionRestoresVerticalLayout(){
+        rule.getScenario().onActivity(a->{
+            CalendarUi ui=a.ui;
+            CalendarDialog sheet=new CalendarDialog(a,"Actions QA",ui.scroll(ui.page()),true);
+            sheet.action("Confirm",sheet::dismiss);
+            sheet.secondaryAction("Today",sheet::dismiss);
+            sheet.action("Other",sheet::dismiss);
+            assertEquals(LinearLayout.VERTICAL,sheet.actions.getOrientation());
+            assertEquals(3,sheet.actions.getChildCount());
+            for(int i=0;i<3;i++)assertEquals(CalendarUi.MATCH,sheet.actions.getChildAt(i).getLayoutParams().width);
+            sheet.show();sheet.dismiss();
+        });
+    }
     @Test public void dateDialogDoesNotChangeCalendarPreferenceUntilSelection(){
         rule.getScenario().onActivity(a->{
             CalendarStyle original=CalendarPreferences.style(a);

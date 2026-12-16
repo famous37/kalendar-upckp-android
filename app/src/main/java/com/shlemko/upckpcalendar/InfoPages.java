@@ -85,7 +85,9 @@ final class InfoPages {
         ui.pad(words,0,0,8,0);row.addView(words,ui.flex());
         Switch control=new Switch(a);ui.styleSwitch(control);control.setChecked(checked);
         control.setMinHeight(ui.dp(48));control.setMinWidth(ui.dp(48));
-        control.setContentDescription(a.getString(title));control.setOnClickListener(v->change.run());
+        control.setContentDescription(a.getString(title)+(hint==0?"":". "+a.getString(hint)));
+        control.setOnClickListener(v->change.run());
+        words.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
         row.addView(control);
         row.setBackground(ui.pressed(0,RADIUS_SM,0));
         row.setOnClickListener(v->control.performClick());

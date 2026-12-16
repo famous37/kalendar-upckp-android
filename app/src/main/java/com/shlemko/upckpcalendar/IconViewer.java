@@ -4,7 +4,6 @@ import android.app.Dialog;
 import android.content.Context;
 import android.graphics.Matrix;
 import android.graphics.drawable.Drawable;
-import android.os.Build;
 import android.view.*;
 import android.widget.*;
 import static com.shlemko.upckpcalendar.CalendarUi.*;
@@ -12,7 +11,7 @@ import static com.shlemko.upckpcalendar.CalendarUi.*;
 final class IconViewer {
     static Dialog open(MainActivity a, Artwork.Work work) {
         CalendarUi ui = a.ui;
-        Dialog dialog = new Dialog(a,android.R.style.Theme_Material_NoActionBar);
+        Dialog dialog = new Dialog(a,ui.dark?android.R.style.Theme_Material_NoActionBar:android.R.style.Theme_Material_Light_NoActionBar);
         LinearLayout root = ui.column();
         root.setBackgroundColor(ui.bg);
         root.addView(ui.dialogHeader(Artwork.title(work),a.getString(R.string.close),dialog::dismiss));
@@ -126,7 +125,13 @@ final class IconViewer {
         @Override public boolean onTouchEvent(MotionEvent e) {
             if(e.getActionMasked()==MotionEvent.ACTION_DOWN) multiTouch=false;
             if(e.getPointerCount()>1) multiTouch=true;
-            pinch.onTouchEvent(e); drag.onTouchEvent(e);
+            pinch.onTouchEvent(e);
+            if(multiTouch){
+                if(e.getActionMasked()==MotionEvent.ACTION_POINTER_DOWN){
+                    MotionEvent cancel=MotionEvent.obtain(e);cancel.setAction(MotionEvent.ACTION_CANCEL);
+                    drag.onTouchEvent(cancel);cancel.recycle();
+                }
+            }else drag.onTouchEvent(e);
             return true;
         }
         @Override public boolean performClick() {super.performClick();return true;}

@@ -195,6 +195,7 @@ public final class MainActivity extends Activity {
         String title = screen == Screen.ARTICLE ? CalendarArticle.title(this) : screen == Screen.ABOUT ? getString(R.string.about) : screen == Screen.SETTINGS ? getString(R.string.settings) : getString(R.string.app_name);
         TextView name = ui.text(title, getResources().getConfiguration().screenWidthDp<380?17:18, ui.ink);
         name.setTypeface(CalendarUi.MEDIUM);
+        if(Build.VERSION.SDK_INT>=28)name.setAccessibilityHeading(true);
         ui.pad(name, nested ? 2 : 8, 5, 0, 5);
         name.setMaxLines(getResources().getConfiguration().fontScale>1.3f?3:2);
         name.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -210,7 +211,6 @@ public final class MainActivity extends Activity {
         languageButton.setMinimumWidth(ui.dp(TOUCH));
         ui.pad(languageButton,6,4,6,4);
         bar.addView(languageButton,ui.box(WRAP,WRAP));
-        if (screen==Screen.ARTICLE && articleSection>=0) bar.addView(ui.icon(R.drawable.ic_article_contents,ui.accent,CalendarArticle.contentsLabel(this),()->showArticleSection(-1)),ui.box(48,48));
         if (!nested) bar.addView(ui.icon(R.drawable.ic_settings, ui.ink, getString(R.string.settings), () -> {
             settingsOrigin = screen;
             navigate(Screen.SETTINGS);
@@ -251,6 +251,7 @@ public final class MainActivity extends Activity {
             item.addView(glyph, ui.box(48,38));
             TextView label=ui.text(getString(TAB_NAMES[i]),SMALL_SP,active?ui.accent:ui.muted);
             label.setGravity(Gravity.CENTER);label.setMaxLines(2);
+            label.setEllipsize(android.text.TextUtils.TruncateAt.END);
             label.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
             if(active)label.setTypeface(CalendarUi.MEDIUM);
             ui.pad(label,2,0,2,3);item.addView(label,ui.box(MATCH,WRAP));
@@ -279,6 +280,7 @@ public final class MainActivity extends Activity {
         item.addView(image,ui.box(48,38));
         TextView caption=ui.text(label,SMALL_SP,(enabled||selected)?ui.accent:ui.muted);
         caption.setGravity(Gravity.CENTER);caption.setMaxLines(2);
+        caption.setEllipsize(android.text.TextUtils.TruncateAt.END);
         caption.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         ui.pad(caption,2,0,2,3);item.addView(caption,ui.box(MATCH,WRAP));
         if(enabled)item.setOnClickListener(v->action.run());tabs.addView(item,ui.flex());

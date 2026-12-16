@@ -75,6 +75,7 @@ final class CalendarDialog {
     TextView action(String label,Runnable run){
         actions.setVisibility(View.VISIBLE);
         TextView button=ui.button(label,run);
+        stackActions();
         ui.above(actions,button,actions.getChildCount()==0?0:6);
         return button;
     }
@@ -88,7 +89,16 @@ final class CalendarDialog {
             actions.addView(secondary,new LinearLayout.LayoutParams(0,WRAP,1));
             LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,WRAP,1);p.leftMargin=ui.dp(8);
             actions.addView(primary,p);
-        }else ui.above(actions,secondary,6);
+        }else {stackActions();ui.above(actions,secondary,6);}
+    }
+    private void stackActions(){
+        if(actions.getOrientation()==LinearLayout.VERTICAL)return;
+        actions.setOrientation(LinearLayout.VERTICAL);
+        for(int i=0;i<actions.getChildCount();i++){
+            LinearLayout.LayoutParams p=ui.box(MATCH,WRAP);
+            p.topMargin=i==0?0:ui.dp(6);
+            actions.getChildAt(i).setLayoutParams(p);
+        }
     }
     void dismiss(){dialog.dismiss();}
     static void time(MainActivity a,int minutes,IntConsumer callback){
@@ -168,6 +178,8 @@ final class CalendarDialog {
             row.addView(label,ui.flex());
             if(i==selected)row.addView(ui.image(R.drawable.ic_check,ui.accent),ui.box(24,24));
             row.setSelected(i==selected);
+            row.setContentDescription(options[i]);
+            label.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
             row.setBackground(ui.pressed(i==selected?ui.blush:0,RADIUS_MD,0));
             row.setFocusable(true);
             row.setOnClickListener(v->{sheet.dismiss();callback.accept(index);});
