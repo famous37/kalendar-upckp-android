@@ -1,0 +1,88 @@
+name: Personal source-license inventory audit
+on:
+  push:
+    branches:
+      - test/personal-4.2.2
+    paths:
+      - '.github/workflows/personal-source-license-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  metadata:
+    if: github.ref == 'refs/heads/test/personal-4.2.2'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: python -m pip install --quiet Pillow==11.3.0
+      - name: Audit source metadata without downloading artwork
+        run: |
+          python -u - <<'PY'
+          import json, runpy, sys, time
+          from pathlib import Path
+          from urllib.parse import urlencode
+          sys.path.insert(0, str(Path("tools").resolve()))
+          audit = runpy.run_path("tools/audit-base-art-originals.py")
+          rows = json.loads(Path("tools/historical-art.json").read_text())
+          groups = {}
+          for row in rows:
+              groups.setdefault(audit["normalized"](row["file"]), []).append(row)
+          if len(rows) != 229 or len(groups) != 155:
+              raise SystemExit("Unexpected active source inventory")
+          def api(params):
+              params.update(format="json", formatversion=2)
+              return json.loads(audit["read_https"](
+                  "https://commons.wikimedia.org/w/api.php?" + urlencode(params),
+                  "commons.wikimedia.org", 8_000_000))
+          reports = []
+          names = list(groups)
+          for start in range(0, len(names), 5):
+              chunk = names[start:start+5]
+              try:
+                  response = api(dict(action="query", titles="|".join("File:" + name for name in chunk),
+                                      prop="imageinfo|categories", iiprop="sha1|size|timestamp|extmetadata",
+                                      iilimit=1, cllimit="max",
+                                      iiextmetadatafilter="LicenseShortName|LicenseUrl|AttributionRequired|Copyrighted|UsageTerms|Restrictions"))
+                  pages = {audit["normalized"](p["title"][5:]): p for p in response["query"]["pages"]}
+              except (OSError, ValueError, KeyError, TypeError) as exc:
+                  pages = {}
+                  print(json.dumps({"batchError": str(exc), "start": start}), flush=True)
+              for name in chunk:
+                  items = groups[name]
+                  out = dict(file=name, ids=[x["id"] for x in items],
+                             registeredLicenses=sorted({x["license"] for x in items}))
+                  try:
+                      page = pages[name]
+                      info, = page["imageinfo"]
+                      ext = {k: v.get("value") for k, v in info.get("extmetadata", {}).items()}
+                      actual = ext.get("LicenseShortName", "")
+                      expected = out["registeredLicenses"][0]
+                      match = (actual == expected or
+                               expected == "Public Domain Mark 1.0" and actual.lower() in ("public domain", "public domain mark", "public domain mark 1.0") or
+                               expected == "CC0 1.0" and actual in ("CC0", "CC0 1.0"))
+                      revision_ok = all(x["sha1"] == info["sha1"] for x in items)
+                      notices = [x["title"] for x in page.get("categories", [])
+                                 if any(k in x["title"].lower() for k in
+                                        ("us public domain", "u.s. public domain", "copyright violation",
+                                         "disputed", "no permission", "no license", "deletion request"))]
+                      out.update(pageId=page["pageid"], sha1=info["sha1"],
+                                 currentRevisionMatches=revision_ok, timestamp=info["timestamp"],
+                                 metadata=ext, licenseLabelMatches=match,
+                                 reviewNotices=notices,
+                                 status="metadata_match" if revision_ok and match and not notices else "manual_review")
+                  except (KeyError, ValueError, TypeError) as exc:
+                      out.update(status="metadata_unavailable", error=str(exc))
+                  reports.append(out)
+                  print(json.dumps(out, ensure_ascii=False), flush=True)
+              time.sleep(2)
+          print(json.dumps({"sources": len(reports), "records": len(rows),
+                            "metadataMatch": sum(x["status"] == "metadata_match" for x in reports),
+                            "manualReview": sum(x["status"] == "manual_review" for x in reports),
+                            "unavailable": sum(x["status"] == "metadata_unavailable" for x in reports),
+                            "originalDownloads": 0, "assetsWritten": 0, "legalApproval": False}))
+          PY
+      - if: always()
+        run: git diff --exit-code -- app/src/main/assets/art tools/historical-art.json
