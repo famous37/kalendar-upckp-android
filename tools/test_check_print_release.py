@@ -1,7 +1,8 @@
 """Synthetic checks, not actual Android PDF export evidence."""
 import unittest
 from pathlib import Path
-from check_print_release import MONTHS, ROOT, credit_catalog, check_credits, check_text
+from check_print_release import MONTHS, ROOT, credit_catalog, check_credits, check_text, check_poster_hierarchy
+import fitz
 from check_print_art_identity import EXPECTED
 import json
 
@@ -14,6 +15,22 @@ class ReleaseTextTest(unittest.TestCase):
         return 'Джерела іконографії https://commons.wikimedia.org/wiki/ Обробка: '+ '\n'.join(' '.join((url.split('/wiki/',1)[1],author,license,license_url)) for subject in subjects for url,author,license,license_url in self.entries[subject])
     def flip(self):
         return ['2027']+[m+' 2027' for m in MONTHS]+['Уклав і розробив Василь Шлемко\nEmail: drvasylshlemko@gmail.com\nWebsite: drshlemko.com']
+    def test_poster_hierarchy(self):
+        # Synthetic page adapter: checks only layout constraints, not Android rendering.
+        class Page:
+            rect=fitz.Rect(0,0,1000,700)
+            def __init__(self, duplicate=False, early=False):
+                self.duplicate, self.early=duplicate, early
+            def search_for(self, text):
+                if text.startswith('ПРАВОСЛАВНИЙ'):
+                    return [fitz.Rect(250,20,750,45)]
+                labels=[fitz.Rect(440,30 if self.early else 405,555,48 if self.early else 422)]
+                return labels+labels if self.duplicate else labels
+            def get_text(self, **kwargs):return 'ПРАВОСЛАВНИЙ КАЛЕНДАР · 2027'
+            def get_image_info(self):return [{'bbox':(410,100,590,390)}]
+        self.assertEqual(check_poster_hierarchy(Page()),[])
+        self.assertTrue(check_poster_hierarchy(Page(duplicate=True)))
+        self.assertTrue(check_poster_hierarchy(Page(early=True)))
     def test_catalog(self):
         self.assertEqual(len(self.entries),35)
         self.assertEqual(sum(map(len,self.entries.values())),36)

@@ -82,6 +82,28 @@ def check_text(pages, name, entries):
     return errors
 
 
+def check_poster_hierarchy(page):
+    """Check geometry of the actual title, year and Pascha label on annual posters."""
+    errors = []
+    title = page.search_for('ПРАВОСЛАВНИЙ КАЛЕНДАР')
+    if len(title) != 1 or title[0].y1 > page.rect.height * .12:
+        errors.append('Expected one Orthodox Calendar title in the top header')
+    elif '2027' not in page.get_text(clip=fitz.Rect(0, 0, page.rect.width, page.rect.height*.12)):
+        errors.append('Expected year 2027 in the top header')
+    pascha = page.search_for('Пасха Христова')
+    images = page.get_image_info()
+    if len(pascha) != 1:
+        errors.append('Expected exactly one Pascha label on annual poster')
+    elif len(images) == 1:
+        icon = fitz.Rect(images[0]['bbox'])
+        label = pascha[0]
+        if label.y0 < icon.y1 or label.y0 - icon.y1 > page.rect.height*.12:
+            errors.append('Pascha label must be directly below the central icon')
+        if abs((label.x0+label.x1-icon.x0-icon.x1)/2) > icon.width*.55:
+            errors.append('Pascha label is outside the icon column')
+    return errors
+
+
 def inspect_suite(folder, root, render_dir=None, geometry_inspector=None):
     if geometry_inspector is None:
         from check_print_pdf import inspect as geometry_inspector
@@ -99,6 +121,8 @@ def inspect_suite(folder, root, render_dir=None, geometry_inspector=None):
             with fitz.open(path) as doc:
                 pages = [p.get_text() for p in doc]
                 errors = check_text(pages, name, entries)
+                if mode in ('wall', 'classic') and len(doc) == 1:
+                    errors += check_poster_hierarchy(doc[0])
                 content = norm('\n'.join(pages))
                 for required in ('Уклав і розробив Василь Шлемко',
                                  'Електронна пошта: drvasylshlemko@gmail.com',
