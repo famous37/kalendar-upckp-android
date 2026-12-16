@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "run": 49776125021,
+  "job": 153347069695,
+  "head": "55ba66e1f8f1f21adec0439f973e115cde8f6627",
+  "records": [
+    {
+      "id": "polycarp",
+      "rank": 1,
+      "file": "Polycarp of Smyrna fresco.jpg",
+      "sourceSha1": "fe72d48fb4c3b31bfc764aa59c05bf6272ed112f",
+      "sourceBytes": 153206,
+      "timestamp": "2024-03-06T08:21:51Z",
+      "originalSize": [
+        753,
+        1184
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Polycarp_of_Smyrna_fresco.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 44600,
+      "webpQuality": 72,
+      "size": [
+        519,
+        816
+      ],
+      "derivedSha256": "df04a2144a32bff5f50409278d1e3474b7e5c355fe59543051b69e7b2dd6da99",
+      "commonsLicense": "CC0",
+      "status": "technical_pass_pending_visual_and_license_review"
+    },
+    {
+      "id": "polycarp",
+      "rank": 2,
+      "file": "Polycarp of Smyrna, Menologion of Basil II.png",
+      "sourceSha1": "b78accad31d3f8b2f894680f19c0332869aef18a",
+      "sourceBytes": 2064727,
+      "timestamp": "2025-08-17T10:35:04Z",
+      "originalSize": [
+        979,
+        668
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Polycarp_of_Smyrna%2C_Menologion_of_Basil_II.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 47416,
+      "webpQuality": 72,
+      "size": [
+        500,
+        341
+      ],
+      "derivedSha256": "d0082ea238355f131c09851fed52657780d90bb9e4277f248ba3000240cb4ee7",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review"
+    },
+    {
+      "id": "onesimus_apostle",
+      "rank": 1,
+      "file": "Onesimus of Byzantium (Menologion of Basil II).jpg",
+      "sourceSha1": "4e403248c29db5c2003ae45073a67a6544734ba2",
+      "sourceBytes": 1519517,
+      "timestamp": "2012-08-13T14:07:41Z",
+      "originalSize": [
+        2126,
+        1414
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/7/72/Onesimus_of_Byzantium_%28Menologion_of_Basil_II%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 45440,
+      "webpQuality": 72,
+      "size": [
+        589,
+        392
+      ],
+      "derivedSha256": "f802b258d10bdbaa490fbcedfc370ffbe536c82867f830881c29d9e9bbc3fc4e",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review"
+    },
+    {
+      "id": "john_cassian",
+      "rank": 1,
+      "file": "John Cassian.jpeg",
+      "sourceSha1": "ce0ebcd73286aff8ed6e08922ad82854b6c57207",
+      "sourceBytes": 373600,
+      "timestamp": "2015-01-31T13:27:09Z",
+      "originalSize": [
+        1118,
+        1600
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a0/John_Cassian.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 47640,
+      "webpQuality": 68,
+      "size": [
+        570,
+        816
+      ],
+      "derivedSha256": "6841581138f9b606b3dbc8dee4bb5af9e6780a8ce94dea83aad7917fdc679c5f",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review"
+    },
+    {
+      "id": "cornelius_centurion",
+      "rank": 1,
+      "file": "Cornelius the centurion (Menologion of Basil II).jpg",
+      "sourceSha1": "eb113a475493c7145d3629ed292102f014a99f98",
+      "sourceBytes": 546584,
+      "timestamp": "2016-02-26T12:01:16Z",
+      "originalSize": [
+        1076,
+        746
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Cornelius_the_centurion_%28Menologion_of_Basil_II%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 45786,
+      "webpQuality": 78,
+      "size": [
+        500,
+        347
+      ],
+      "derivedSha256": "648486a2058bd23ffcd61b181d1f25f6c7d371d0634091f61a10a65c493f79a8",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review"
+    }
+  ],
+  "technicalPassIds": [
+    "cornelius_centurion",
+    "john_cassian",
+    "onesimus_apostle",
+    "polycarp"
+  ],
+  "technicalCoverage": 246,
+  "catalogCount": 249,
+  "assetsWritten": 0,
+  "approval": false
+}
