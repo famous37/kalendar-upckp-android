@@ -136,11 +136,14 @@
     "title": "Воскресіння Христове · Зішестя в ад",
     "file": "Chora Anastasis.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:Chora_Anastasis.jpg",
-    "artist": "Монастир Хора · фото Neuceu",
-    "license": "Public domain",
-    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "artist": "Монастир Хора · фотограф Neuceu",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
     "width": 960,
-    "height": 720
+    "height": 720,
+    "artist_en": "Chora Church · photograph by Neuceu",
+    "changes": "Зменшення роздільної здатності та перетворення на WebP",
+    "changes_en": "Downscaling and WebP conversion"
   },
   {
     "id": "ascension",
