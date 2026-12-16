@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "sourceCommit": "a8a9868b7b5e896c46ca245dae8eb0454c68bc83",
+  "runId": 49773997608,
+  "jobId": 153339705082,
+  "summary": {
+    "targets": 12,
+    "technicalPass": 1,
+    "attempted": 612,
+    "assetsWritten": 0,
+    "visualApproval": false
+  },
+  "records": [
+    {
+      "id": "john_theologian",
+      "attempted": 51,
+      "encoderErrors": 0,
+      "sourceSha1": "4a66c83fb075fab4c20202e3c2b7f24899878944",
+      "sourceSize": [
+        861,
+        1080
+      ],
+      "byteCap": 49152,
+      "smallestBytes": 49604,
+      "qualifyingCandidates": 0,
+      "bestCandidates": [],
+      "status": "no_qualifying_candidate"
+    },
+    {
+      "id": "anthony_great",
+      "attempted": 51,
+      "encoderErrors": 0,
+      "sourceSha1": "8f3b6b34933bd17b714010ba07526ed26d46159c",
+      "sourceSize": [
+        847,
+        960
+      ],
+      "byteCap": 49152,
+      "smallestBytes": 49140,
+      "qualifyingCandidates": 1,
+      "bestCandidates": [
+        {
+          "size": [
+            353,
+            400
+          ],
+          "bytes": 49140,
+          "quality": 68,
+          "preset": "picture",
+          "sns": 75,
+          "sharpYuv": false,
+          "psnrDb": 21.2184,
+          "sha256": "911cd82239c690fa1cf587a65a830c1041071af40c0d9864e8f4dc84ba064675"
+        }
+      ],
+      "status": "technical_pass_pending_visual_review"
+    },
+    {
+      "id": "ephrem_syrian",
+      "attempted": 51,
+      "encoderErrors": 0,
+      "sourceSha1": "84f0b686445bc1774c884b82f748dfa810479a3e",
+      "sourceSize": [
+        963,
+        940
+      ],
+      "byteCap": 49152,
+      "smallestBytes": 50290,
+      "qualifyingCandidates": 0,
+      "bestCandidates": [],
+      "status": "no_qualifying_candidate"
+    },
+    {
+      "id": "theodosius_cenobiarch",
+      "attempted": 51,
+      "encoderErrors": 0,
+      "sourceSha1": "0c46fd94fa5d8b246b33ba74c78d8bf30ddd2284",
+      "sourceSize": [
+        953,
+        964
+      ],
+      "byteCap": 49152,
+      "smallestBytes": 56100,
+      "qualifyingCandidates": 0,
+      "bestCandidates": [],
+      "status": "no_qualifying_candidate"
+    },
+    {
+      "id": "maximus_confessor",
+      "attempted": 51,
+      "encoderErrors": 0,
+      "sourceSha1": "102eb7a96147a40f8e71099b44857a1e377fe8b1",
+      "sourceSize": [
+        641,
+        646
+      ],
+      "byteCap": 49152,
+      "smallestBytes": 60850,
+      "qualifyingCandidates": 0,
+      "bestCandidates": [],
+      "status": "no_qualifying_candidate"
+    },
+    {
+      "id": "polycarp",
+      "attempted": 51,
+      "encoderErrors": 0,
+      "sourceSha1": "b767f227b1d58c34eba90e54085db99c52780afd",
+      "sourceSize": [
+        581,
+        1654
+      ],
+      "byteCap": 49152,
+      "smallestBytes": 59070,
+      "qualifyingCandidates": 0,
+      "bestCandidates": [],
+      "status": "no_qualifying_candidate"
+    },
+    {
+      "id": "onesimus_apostle",
+      "attempted": 51,
+      "encoderErrors": 0,
+      "sourceSha1": "98a5b295eeb72dd2e7c07c89b0b19b9149fc3416",
+      "sourceSize": [
+        586,
+        1671
+      ],
+      "byteCap": 49152,
+      "smallestBytes": 58678,
+      "qualifyingCandidates": 0,
+      "bestCandidates": [],
+      "status": "no_qualifying_candidate"
+    },
+    {
+      "id": "john_cassian",
+      "attempted": 51,
+      "encoderErrors": 0,
+      "sourceSha1": "c35a431206d3cde68f324adfba8168384279f06d",
+      "sourceSize": [
+        582,
+        1661
+      ],
+      "byteCap": 49152,
+      "smallestBytes": 55096,
+      "qualifyingCandidates": 0,
+      "bestCandidates": [],
+      "status": "no_qualifying_candidate"
+    },
+    {
+      "id": "cornelius_centurion",
+      "attempted": 51,
+      "encoderErrors": 0,
+      "sourceSha1": "f3e9453cf7c8a2cf4f44604c59fe444d29be7951",
+      "sourceSize": [
+        542,
+        1662
+      ],
+      "byteCap": 49152,
+      "smallestBytes": 57990,
+      "qualifyingCandidates": 0,
+      "bestCandidates": [],
+      "status": "no_qualifying_candidate"
+    },
+    {
+      "id": "pamphilus_caesarea",
+      "attempted": 51,
+      "encoderErrors": 0,
+      "sourceSha1": "0795a6d3ef5cb28fd153a5999831482c73ddc24c",
+      "sourceSize": [
+        602,
+        1669
+      ],
+      "byteCap": 49152,
+      "smallestBytes": 61214,
+      "qualifyingCandidates": 0,
+      "bestCandidates": [],
+      "status": "no_qualifying_candidate"
+    },
+    {
+      "id": "maurice_martyr",
+      "attempted": 51,
+      "encoderErrors": 0,
+      "sourceSha1": "2daf6a76a704ca454376235f745264167fdf9f45",
+      "sourceSize": [
+        589,
+        1674
+      ],
+      "byteCap": 49152,
+      "smallestBytes": 58546,
+      "qualifyingCandidates": 0,
+      "bestCandidates": [],
+      "status": "no_qualifying_candidate"
+    },
+    {
+      "id": "titus_presbyter_kyiv_caves",
+      "attempted": 51,
+      "encoderErrors": 0,
+      "sourceSha1": "3a765e7703cc44824bbf91364c93998c85917af1",
+      "sourceSize": [
+        578,
+        1628
+      ],
+      "byteCap": 49152,
+      "smallestBytes": 57330,
+      "qualifyingCandidates": 0,
+      "bestCandidates": [],
+      "status": "no_qualifying_candidate"
+    }
+  ],
+  "scope": "Observed encoding trials only; no asset replacement or visual approval."
+}
