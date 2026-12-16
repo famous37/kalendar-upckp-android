@@ -57,7 +57,15 @@ public class FeastIconCatalogueTest {
                 assertTrue(in.read()!=-1);
             }
         }
-        assertEquals(spec.getInt("count"),ids.size());
+        Set<String> unavailable=new HashSet<>();
+        String availability=Artwork.assetText(ctx,"art/unavailable.json");
+        if(!availability.isEmpty()){
+            JSONArray absent=new JSONArray(availability);
+            for(int i=0;i<absent.length();i++)unavailable.add(absent.getString(i));
+        }
+        assertTrue(java.util.Arrays.asList("maurice_martyr","titus_presbyter_kyiv_caves").containsAll(unavailable));
+        assertTrue(java.util.Collections.disjoint(ids,unavailable));
+        assertEquals(spec.getInt("count")-unavailable.size(),ids.size());
         assertFalse(ids.contains("byzantine_saints"));
         assertFalse(ids.contains("prochorus_apostle"));
         assertFalse(ids.contains("volodymyr_kyiv"));
@@ -81,6 +89,7 @@ public class FeastIconCatalogueTest {
                     String move=movable.optString(Integer.toString(offset),null);
                     assertEquals(style+" "+date,move,FeastIcon.movableForDate(day));
                     if(move!=null)wanted.add(move);
+                    wanted.removeAll(unavailable);
                     Set<String> actual=new HashSet<>();
                     Artwork.Work primary=Artwork.forDate(ctx,day);
                     if(primary!=null)actual.add(primary.id);
