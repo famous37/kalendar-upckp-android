@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "scope": "CC0 import records; page-level metadata only",
-  "confirmed": 7,
-  "pending": 1,
+  "confirmed": 8,
+  "pending": 0,
   "records": [
     {
       "id": "crucifixion",
@@ -59,11 +59,13 @@
       "source": "https://commons.wikimedia.org/wiki/File:Church_of_Panagia_tou_Arakos%2C_triumphal_arch%2C_wall_paintings%2C_Lagoudera%2C_Cyprus_-_South_side%2C_St._Nicanor_of_Cyprus_-_MSBZ004_BF_T_Lag_B_8_1_-_Dumbarton_Oaks.jpg",
       "registeredLicense": "CC0 1.0",
       "reviewedOn": "2026-12-16",
-      "sourcePageLicense": null,
-      "status": "exact_source_unavailable",
-      "note": "Exact file page inaccessible; related Dumbarton Oaks files use CC0 but do not establish this file's license. Verify exact API metadata.",
-      "binaryVerification": "pending",
-      "visualReview": "pending"
+      "sourcePageLicense": "CC0 1.0",
+      "status": "exact_source_api_license_matches",
+      "note": "Exact Commons API source metadata verified in run 49774227239; CC0, published SHA-1 and revision match the active catalogue.",
+      "binaryVerification": "source verified in earlier import run 49771294175; no retained derivative",
+      "visualReview": "pending",
+      "publishedSha1": "c202c1ab9d4f6a402f22a21a78cf91ebb9fdff17",
+      "sourceRevision": "2020-04-14T15:10:31Z"
     },
     {
       "id": "cursing_fig_tree_roslin",
