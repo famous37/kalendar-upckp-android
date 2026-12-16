@@ -33,3 +33,6 @@
 
 ## Royal Hours source comparison
 Compared all 12 references in holyFridayHours() against Ukrainian Orthodox eTypikon 2021 p.80 (https://pastyr.ca/wp-content/uploads/2021/03/eTypikon_2021_pastyr.ca_.pdf) and Byzantine lectionary (https://www.byzcath.org/index.php/resources/worship-prayer-old/lectionary-mainmenu-114). 11/12 agree with both. Jeremiah ninth hour: eTypikon 12:1–5,9–11,14–15 versus Byzantine list 12:15,9–11,14–15 as currently coded. Possible transcription error; verify primary Triodion before changing. GOARCH overview also differs in third-hour Romans and Mark boundaries; eTypikon supports current code there. No production change. Added regression test for 11 corroborated references; unresolved Jeremiah excluded. Archive 24 groups unchanged.
+
+## Royal Hours correction
+Corrected Jeremiah 12:15 to 12:1-5 in ninth hour, supported by UOC USA Rubrics 2022 p.34 https://uocofusa.org/files/clergy_page/Rubrics-2022.pdf and UOCC eTypikon 2021 p.80 https://pastyr.ca/wp-content/uploads/2021/03/eTypikon_2021_pastyr.ca_.pdf . All 12 Royal Hours references now covered by regression assertions. Primary Triodion not directly inspected; two Ukrainian Orthodox jurisdictional rubrics corroborate correction. Archive 24 groups unchanged. CI pending.
