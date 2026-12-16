@@ -1,0 +1,3672 @@
+{
+  "schema": 1,
+  "sourceCommit": "3c5e905f98220bff44b4429c2c38596e58859297",
+  "runId": 49774227239,
+  "jobId": 153340481128,
+  "summary": {
+    "sources": 155,
+    "records": 229,
+    "metadataMatch": 152,
+    "manualReview": 3,
+    "unavailable": 0,
+    "originalDownloads": 0,
+    "assetsWritten": 0,
+    "legalApproval": false
+  },
+  "scope": "Observed Commons API labels and revision matches; not legal clearance; multiple-license and structured-data conflicts require separate review.",
+  "records": [
+    {
+      "file": "Holy Apostle and Evangelist John the Theologian. Mosaic icon. Byzantium, 1300. Great Lavra of Saint Athanasios on Mount Athos.jpg",
+      "ids": [
+        "john_theologian"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 173477516,
+      "sha1": "4a66c83fb075fab4c20202e3c2b7f24899878944",
+      "currentRevisionMatches": true,
+      "timestamp": "2025-08-24T21:09:45Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Meister der Demetrius-Kirche in Saloniki 002.jpg",
+      "ids": [
+        "demetrius"
+      ],
+      "registeredLicenses": [
+        "Public domain"
+      ],
+      "pageId": 155108,
+      "sha1": "0e797a323029379447fef3c04be489116aefc187",
+      "currentRevisionMatches": true,
+      "timestamp": "2005-05-20T04:50:07Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Saint Anthony the Great Scenes Icon.jpg",
+      "ids": [
+        "anthony_great"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 169849348,
+      "sha1": "8f3b6b34933bd17b714010ba07526ed26d46159c",
+      "currentRevisionMatches": true,
+      "timestamp": "2025-07-17T15:47:41Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Saint Mercurius killing Iulian.jpg",
+      "ids": [
+        "mercurius"
+      ],
+      "registeredLicenses": [
+        "Public domain (PD-Art)"
+      ],
+      "pageId": 1207741,
+      "sha1": "24a7d26308b2a6fe68ce719be6b93596b1d233f4",
+      "currentRevisionMatches": true,
+      "timestamp": "2006-09-23T23:22:02Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": false,
+      "reviewNotices": [],
+      "status": "manual_review"
+    },
+    {
+      "file": "Icon of Saint Catherine.jpg",
+      "ids": [
+        "catherine"
+      ],
+      "registeredLicenses": [
+        "Public domain (dedicated by photographer)"
+      ],
+      "pageId": 9767545,
+      "sha1": "8441989be1856dcaa152bf1e055d2ca4fc5b55dc",
+      "currentRevisionMatches": true,
+      "timestamp": "2010-03-18T03:02:39Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": false,
+      "reviewNotices": [],
+      "status": "manual_review"
+    },
+    {
+      "file": "Agia Paraskevi by Michael Damaskenos (16th c.).jpg",
+      "ids": [
+        "paraskeva_rome"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 3021570,
+      "sha1": "7ea1ff145d9a1de49c34e0609d1c7020906c5986",
+      "currentRevisionMatches": true,
+      "timestamp": "2007-11-05T06:15:58Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Johnchrysostom.jpg",
+      "ids": [
+        "chrysostom"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 332744,
+      "sha1": "44033cf53c1af7ff534c93dbd161d59e2402b07e",
+      "currentRevisionMatches": true,
+      "timestamp": "2011-02-05T10:14:11Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Saint Simeon Stylites.jpg",
+      "ids": [
+        "simeon_stylites"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 9767660,
+      "sha1": "e9d31c03d8f40f4532cd0654a37065a2d9e71269",
+      "currentRevisionMatches": true,
+      "timestamp": "2010-03-18T03:46:13Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Mary of Egypt.gif",
+      "ids": [
+        "mary_egypt"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 1866168,
+      "sha1": "477812ef5761831ee8e06d305d61b57840430ac3",
+      "currentRevisionMatches": true,
+      "timestamp": "2007-03-30T23:05:54Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "St Panteleimon.jpg",
+      "ids": [
+        "panteleimon"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 3773004,
+      "sha1": "ed3fab86ea52911a4c0ab45cd04e027366b5f3ad",
+      "currentRevisionMatches": true,
+      "timestamp": "2008-03-25T16:26:39Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Saint Spyridon Icon from Gorno Statitsa 1720.jpg",
+      "ids": [
+        "spyridon"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 85104197,
+      "sha1": "f51285d318e5b72cd9597cb49779ad0083d17a2a",
+      "currentRevisionMatches": true,
+      "timestamp": "2019-12-21T14:15:00Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Cretan Icon of Saint Kyrillos and Saint Athanasios of Alexandria.jpg",
+      "ids": [
+        "athanasius_cyril"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 170036882,
+      "sha1": "5941acda5f32510ebb1f7faa1fdd4c7ce43feacd",
+      "currentRevisionMatches": true,
+      "timestamp": "2025-07-15T09:50:52Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Три святителя икона.jpg",
+      "ids": [
+        "three_hierarchs"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 21069572,
+      "sha1": "6bd5c1f544aca22ae91076a604cf490dca53f31d",
+      "currentRevisionMatches": true,
+      "timestamp": "2013-02-28T16:48:29Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Saint Andrew Icon.tif",
+      "ids": [
+        "andrew"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 50732406,
+      "sha1": "a2ec69c22276aa6ee6934b6c63a37cb260c86dec",
+      "currentRevisionMatches": true,
+      "timestamp": "2016-08-17T18:00:19Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Gregory of Nazianzus.jpg",
+      "ids": [
+        "gregory_theologian"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 3832053,
+      "sha1": "8c0e61328a36bea5612e0acc7f2e3488d6176fcd",
+      "currentRevisionMatches": true,
+      "timestamp": "2008-04-05T13:20:11Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Michael icon Athens.JPG",
+      "ids": [
+        "archangel_michael"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 7678408,
+      "sha1": "918e5fe7832781b1dbd774e498a3793d3ada9620",
+      "currentRevisionMatches": true,
+      "timestamp": "2009-08-28T18:57:03Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Double-sided icon with Saint Stephen (front) and a decorative pattern (back). From the Museum of Kastoria. 14th c.jpg",
+      "ids": [
+        "stephen"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 175421736,
+      "sha1": "7e1a6de7cfdf7fc350b5aa8b2b4f720d8bb8910c",
+      "currentRevisionMatches": true,
+      "timestamp": "2025-09-22T12:12:40Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Tzanes Emmanuel - St Mark the Evangelist - Google Art Project.jpg",
+      "ids": [
+        "mark_evangelist"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 23718141,
+      "sha1": "b5847870a58b2cb5578da267a732b83509bad8a1",
+      "currentRevisionMatches": true,
+      "timestamp": "2013-01-09T12:53:11Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "17th-century unknown painters - St Luke the Apostle and Evangelist - WGA23506.jpg",
+      "ids": [
+        "luke_evangelist"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 15501998,
+      "sha1": "32c6bc350d2e819cf33aae2dab8cdadab429f795",
+      "currentRevisionMatches": true,
+      "timestamp": "2011-06-13T17:50:58Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Gregor Palamas by North Greece anonym (15th c., Pushkin museum).jpg",
+      "ids": [
+        "gregory_palamas"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 4499562,
+      "sha1": "fba8b4fc1838ee2c4c8d3d172cb133c3d8c2610c",
+      "currentRevisionMatches": true,
+      "timestamp": "2014-04-23T08:47:33Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Matthew Evangelist.jpg",
+      "ids": [
+        "matthew_evangelist"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 3236040,
+      "sha1": "2e9b041797bdb7898a1a439d4d085b894c843710",
+      "currentRevisionMatches": true,
+      "timestamp": "2007-12-16T12:53:51Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Paraskeva with saints (Pskov, 16th c, GTG).jpg",
+      "ids": [
+        "paraskeva_iconium"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 3072618,
+      "sha1": "2e40d7242890034a90cb6d58a45390edfe83f709",
+      "currentRevisionMatches": true,
+      "timestamp": "2018-10-31T22:26:26Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Icon with the Crucifixion MET DT120.jpg",
+      "ids": [
+        "crucifixion"
+      ],
+      "registeredLicenses": [
+        "CC0 1.0"
+      ],
+      "pageId": 57857032,
+      "sha1": "a40ba5065a3610174b2ec60fc7f9019c2502d610",
+      "currentRevisionMatches": true,
+      "timestamp": "2017-04-09T18:07:59Z",
+      "metadata": {
+        "LicenseShortName": "CC0",
+        "UsageTerms": "Creative Commons Zero, Public Domain Dedication",
+        "AttributionRequired": "false",
+        "LicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "Copyrighted": "True",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "The Lazarus Raising. Novgorod icon-painting school, 15th cent., Kirillo-Belozersky Monastery. Saint-Petersburg, Russia.jpg",
+      "ids": [
+        "lazarus_raising"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 1770650,
+      "sha1": "bab0143710e9683a5ddb1f1ef4bbc75d9ba718ae",
+      "currentRevisionMatches": true,
+      "timestamp": "2018-05-06T13:52:00Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Elijah Icon Sinai c1200.jpg",
+      "ids": [
+        "elijah"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 3859799,
+      "sha1": "5de5cda91070fd11fdc680378291d3a79aa5dc33",
+      "currentRevisionMatches": true,
+      "timestamp": "2008-04-10T18:07:30Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Pokrov (icon, 1399).jpeg",
+      "ids": [
+        "pokrov"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 8052203,
+      "sha1": "fd8dd2f179c47e639af007c785c0747b173e8716",
+      "currentRevisionMatches": true,
+      "timestamp": "2009-10-13T13:54:25Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Triumph orthodoxy.jpg",
+      "ids": [
+        "triumph_orthodoxy"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 7306236,
+      "sha1": "c2d80d6698a6ce19b93e70760e5d2e59f62e4937",
+      "currentRevisionMatches": true,
+      "timestamp": "2020-03-10T20:38:25Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Saint Thomas K. Tzanes.png",
+      "ids": [
+        "thomas_apostle"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 120977808,
+      "sha1": "e6371530d23fef19fe4ae600a07291cf674b4925",
+      "currentRevisionMatches": true,
+      "timestamp": "2022-07-23T23:06:43Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "James the Just (Novgorod, 16 c.).jpg",
+      "ids": [
+        "james_just"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 11031763,
+      "sha1": "b5e7910512856360a39e12339889e216117a5781",
+      "currentRevisionMatches": true,
+      "timestamp": "2021-06-30T17:22:53Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Theodore Stratelates (17th c. Kremlin).jpg",
+      "ids": [
+        "theodore_stratelates"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 29069486,
+      "sha1": "86cfe186c286dfb02a0764745cc6a17e9dde7cec",
+      "currentRevisionMatches": true,
+      "timestamp": "2016-01-05T14:15:44Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Ivan Ivanovich's dimensional icon (1554, Kremlin museum).jpg",
+      "ids": [
+        "john_climacus"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 18407749,
+      "sha1": "5054c6c397c038b137f5cea08f5ee00070acc9cc",
+      "currentRevisionMatches": true,
+      "timestamp": "2016-01-04T08:16:08Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Unknow - The Angel with Golden Hair - Google Art Project.jpg",
+      "ids": [
+        "gabriel"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 21854167,
+      "sha1": "b2e354c9054c6ccbfb118b24a53b7d63ced014e6",
+      "currentRevisionMatches": true,
+      "timestamp": "2012-10-01T12:20:40Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Forty Martyrs of Sebaste, II Half of XI Century, St Mary Perivleptos Church, Ohrid Icon Gallery.jpg",
+      "ids": [
+        "forty_martyrs"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 39578467,
+      "sha1": "bb645d04fff89bfab56d4efc5ced2e4e865bce56",
+      "currentRevisionMatches": true,
+      "timestamp": "2015-04-14T16:02:40Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "The Holy Blessed Princes and Passion-Bearers Boris and Gleb. Novgorod School of Icon Painting, 14th century.jpg",
+      "ids": [
+        "boris_gleb"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 9673342,
+      "sha1": "cf743e39da7edc077544c3abf63f235495a17a34",
+      "currentRevisionMatches": true,
+      "timestamp": "2010-03-07T12:30:35Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Sergius of Radonezh begin of 16c SPMZ.jpg",
+      "ids": [
+        "sergius_radonezh"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 74563817,
+      "sha1": "946db8310cf68ef8f00b16df3473b51d10f45cbb",
+      "currentRevisionMatches": true,
+      "timestamp": "2018-11-21T20:45:24Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Sts Cyril and Methodius Icon by Adamche Naydov.jpg",
+      "ids": [
+        "cyril_methodius"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 67055168,
+      "sha1": "0f9013361523f917ce8fe565f987d1a1ff48fe49",
+      "currentRevisionMatches": true,
+      "timestamp": "2018-03-04T17:00:51Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "009 Saint Euthymius Icon from Saint Paraskevi Church in Langadas.jpg",
+      "ids": [
+        "euthymius_great"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 69965061,
+      "sha1": "141408d2b60b483ccaa2af16c161dfe85a9f70e8",
+      "currentRevisionMatches": true,
+      "timestamp": "2018-06-15T20:54:41Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "053 Saints Theodore Tyron and Theodore Stratelates Icon from Saint Paraskevi Church in Langadas.jpg",
+      "ids": [
+        "theodore_tiron"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 70148312,
+      "sha1": "b8a1133d48bcdae99805488a85f53742d83f9b10",
+      "currentRevisionMatches": true,
+      "timestamp": "2018-06-22T18:45:23Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Савва Освященный.jpg",
+      "ids": [
+        "sabbas_sanctified"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 22600556,
+      "sha1": "ea9ee508057c36926774d631a7919490545b67e2",
+      "currentRevisionMatches": true,
+      "timestamp": "2012-11-09T03:14:39Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Saint Onuphrius Emmanuel Tzanes.png",
+      "ids": [
+        "onuphrius_great"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 120179852,
+      "sha1": "d3092f1b7c007271fcdbd24dd220d5b909ed06cf",
+      "currentRevisionMatches": true,
+      "timestamp": "2022-07-07T11:30:30Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Icon last supper.jpg",
+      "ids": [
+        "last_supper"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 3071693,
+      "sha1": "7aaa6e1a55928948fe6e379bc61e9dfc54ac3040",
+      "currentRevisionMatches": true,
+      "timestamp": "2007-11-11T11:46:17Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "061 Incredulity of Thomas Icon from Saint Paraskevi Church in Langadas.jpg",
+      "ids": [
+        "thomas_sunday"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 70152045,
+      "sha1": "32df8d07352f23a87ae59deadb130832ad66dfd9",
+      "currentRevisionMatches": true,
+      "timestamp": "2018-06-22T20:48:09Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "039 Circumcision of Jesus Icon from Saint Paraskevi Church in Langadas.jpg",
+      "ids": [
+        "circumcision"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 70092857,
+      "sha1": "2e3d778826046847168f4c905cf4030a96d7ce1c",
+      "currentRevisionMatches": true,
+      "timestamp": "2018-06-20T15:29:37Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "103 Beheading of Saint John the Baptist Icon from Saint Paraskevi Church in Langadas.jpg",
+      "ids": [
+        "beheading_john"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 70194344,
+      "sha1": "395d5c4f92bab7bc355c2ae19557ca990ba4ba5a",
+      "currentRevisionMatches": true,
+      "timestamp": "2018-06-24T13:21:56Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Zheny mironosicy u Groba Gospodnja.jpg",
+      "ids": [
+        "myrrhbearers"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 1991080,
+      "sha1": "f97e7c52bfdd6984b211b2b2e22b3db06cd2c995",
+      "currentRevisionMatches": true,
+      "timestamp": "2010-04-14T13:31:47Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Icon of the Lamentation MET sf17-190-65s1.jpg",
+      "ids": [
+        "lamentation"
+      ],
+      "registeredLicenses": [
+        "CC0 1.0"
+      ],
+      "pageId": 60924097,
+      "sha1": "518feaf5794f531b380ed46c8fa411c394b3ae5d",
+      "currentRevisionMatches": true,
+      "timestamp": "2017-07-12T02:47:56Z",
+      "metadata": {
+        "LicenseShortName": "CC0",
+        "UsageTerms": "Creative Commons Zero, Public Domain Dedication",
+        "AttributionRequired": "false",
+        "LicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "Copyrighted": "True",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Icon of Saint Olga (Vasnetsov type).jpg",
+      "ids": [
+        "olga"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 50466593,
+      "sha1": "d3af2f2e3e848f6e7977f1c2e2193ec19c938220",
+      "currentRevisionMatches": true,
+      "timestamp": "2016-08-03T11:08:10Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Icon 01005 Sv. vmch. Varvara.jpg",
+      "ids": [
+        "barbara"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 65606,
+      "sha1": "5cd99c30f96bf06420e2980c9edaa44f00e762aa",
+      "currentRevisionMatches": true,
+      "timestamp": "2005-02-24T21:56:00Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Icon of Saint John of Damascus - Emmanouel Tzanes.jpg",
+      "ids": [
+        "john_damascus"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 170038096,
+      "sha1": "d1e2162aef13d4ee6e9f0fe44374a839d261abdf",
+      "currentRevisionMatches": true,
+      "timestamp": "2025-07-15T10:11:11Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Poxvala s akafistom.jpg",
+      "ids": [
+        "akathist"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 4858019,
+      "sha1": "5f2221e802ed66f77daf786c5a8fa29ecf1bb201",
+      "currentRevisionMatches": true,
+      "timestamp": "2008-09-25T12:34:28Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "02. Изображение Серафима Саровского.jpg",
+      "ids": [
+        "seraphim_sarov"
+      ],
+      "registeredLicenses": [
+        "Public domain"
+      ],
+      "pageId": 35609816,
+      "sha1": "2b9c3a6294a6753bf557f6742f1d56820ad26f94",
+      "currentRevisionMatches": true,
+      "timestamp": "2014-09-24T11:07:29Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Gregory of Nyssa.jpg",
+      "ids": [
+        "gregory_nyssa"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 3859043,
+      "sha1": "59435e2c357dc4b2cc1535bfaf8f05505c65e33e",
+      "currentRevisionMatches": true,
+      "timestamp": "2008-04-10T15:12:52Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Tatiana.jpg",
+      "ids": [
+        "tatiana"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 3271032,
+      "sha1": "56f89514b1eab9589decacab7865612720182400",
+      "currentRevisionMatches": true,
+      "timestamp": "2007-12-24T11:36:43Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Ephrem the Syrian (mosaic in Nea Moni).jpg",
+      "ids": [
+        "ephrem_syrian"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 9710528,
+      "sha1": "84f0b686445bc1774c884b82f748dfa810479a3e",
+      "currentRevisionMatches": true,
+      "timestamp": "2010-03-11T14:41:34Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Ignatius of Antioch, Ignatius Theophoros.jpg",
+      "ids": [
+        "ignatius_antioch"
+      ],
+      "registeredLicenses": [
+        "CC0 1.0"
+      ],
+      "pageId": 150225601,
+      "sha1": "766f96e48d010da926dce3fce951294e5b090392",
+      "currentRevisionMatches": true,
+      "timestamp": "2024-07-11T06:55:09Z",
+      "metadata": {
+        "LicenseShortName": "CC0",
+        "UsageTerms": "Creative Commons Zero, Public Domain Dedication",
+        "AttributionRequired": "false",
+        "LicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "Copyrighted": "True",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Menologion of Basil II - Malachi.jpg",
+      "ids": [
+        "malachi"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 183028032,
+      "sha1": "1046f64046a284fb317fe6fb9979d8d537280878",
+      "currentRevisionMatches": true,
+      "timestamp": "2026-02-03T15:12:00Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Righteous Syncletica of Alexandria (Menologion of Basil II).jpg",
+      "ids": [
+        "syncletica"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 20586692,
+      "sha1": "e03da8a7550e0c129001fd206d31b56fd1395939",
+      "currentRevisionMatches": true,
+      "timestamp": "2012-08-09T10:06:55Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Domnica of Constantinople (Menologion of Basil II).jpg",
+      "ids": [
+        "domnica"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 20596680,
+      "sha1": "fb500c59a4da07be97bd84352b2a1606c8d8dd94",
+      "currentRevisionMatches": true,
+      "timestamp": "2012-08-10T07:10:22Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Theodosius the Cenobiarch (mosaic in Nea Moni).jpg",
+      "ids": [
+        "theodosius_cenobiarch"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 9710146,
+      "sha1": "0c46fd94fa5d8b246b33ba74c78d8bf30ddd2284",
+      "currentRevisionMatches": true,
+      "timestamp": "2010-03-11T14:30:10Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "St. Nino.jpeg",
+      "ids": [
+        "nino"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 10618007,
+      "sha1": "946046a6e471f97ca560d65955b311040713ad0c",
+      "currentRevisionMatches": true,
+      "timestamp": "2010-06-12T16:25:56Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Menologion of Basil II - Anthony the Great at Paul of Thebes' body.jpg",
+      "ids": [
+        "paul_thebes"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 169832522,
+      "sha1": "79fabeb5e3e0982895a040207d405987b5719dc6",
+      "currentRevisionMatches": true,
+      "timestamp": "2026-02-04T12:49:13Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Menologion of Basil II - Veneration of S.Peter's chains.jpg",
+      "ids": [
+        "peter_chains"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 183109512,
+      "sha1": "05bb95554ab6cdc04760e41ae0ddfe45fefe2ec7",
+      "currentRevisionMatches": true,
+      "timestamp": "2026-02-04T13:42:57Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Macarius the Great.jpg",
+      "ids": [
+        "macarius_great"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 4011565,
+      "sha1": "e6947730ce07dfee34c7be6236fb0a1351f01f5b",
+      "currentRevisionMatches": true,
+      "timestamp": "2008-05-08T07:17:11Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Maximus the Confessor (mosaic).jpg",
+      "ids": [
+        "maximus_confessor"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 9692985,
+      "sha1": "102eb7a96147a40f8e71099b44857a1e377fe8b1",
+      "currentRevisionMatches": true,
+      "timestamp": "2010-03-11T14:52:37Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Xenia of Rome.jpg",
+      "ids": [
+        "xenia_rome"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 13310654,
+      "sha1": "aa3bd5d527de50a4681bccb9e0e0325d51687cdf",
+      "currentRevisionMatches": true,
+      "timestamp": "2011-02-16T18:01:36Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Xenophon and his wife, Saint Mary, and their two sons, Arcadius and John, of Constantinople (Menologion of Basil II).jpg",
+      "ids": [
+        "xenophon_family"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 20586951,
+      "sha1": "8c99b65f8e3407d82aa20b16edcd56c90e5015de",
+      "currentRevisionMatches": true,
+      "timestamp": "2012-08-09T10:38:13Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Жития Святых (1903-1911) - икона 05311 Кир и Иоанн.png",
+      "ids": [
+        "cyrus_john"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 76296683,
+      "sha1": "2bdaf53a12f97407889d0c7713202d49cf3a2a74",
+      "currentRevisionMatches": true,
+      "timestamp": "2019-02-02T19:56:47Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Saint Timothy.jpg",
+      "ids": [
+        "timothy_apostle"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 3752678,
+      "sha1": "8c0ea2a8b8c340059c0ccedca2d3f639130ddd9d",
+      "currentRevisionMatches": true,
+      "timestamp": "2008-03-22T04:47:29Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Saint-Triphon-icon-Sozopol-Bulgaria-1857.jpg",
+      "ids": [
+        "tryphon"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 5989492,
+      "sha1": "8e85cfad4940c911826ce0b2517abe3fe704bb33",
+      "currentRevisionMatches": true,
+      "timestamp": "2009-02-18T23:42:38Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Isidore of Pelusium (Menologion of Basil II).jpg",
+      "ids": [
+        "isidore_pelusium"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 20576646,
+      "sha1": "d73a617ec847ae1d0993557eadb92ab4886f7352",
+      "currentRevisionMatches": true,
+      "timestamp": "2012-08-09T09:16:34Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Haralambos.jpg",
+      "ids": [
+        "charalambos"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 1782546,
+      "sha1": "bb6b7694b7a2581f064ecaf0fe2e3f1875da5c7c",
+      "currentRevisionMatches": true,
+      "timestamp": "2007-03-13T19:49:17Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Basil and Procopius, Menologion of Basil II.png",
+      "ids": [
+        "basil_procopius"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 172846570,
+      "sha1": "a374f011259746c209895be052f5281643883920",
+      "currentRevisionMatches": true,
+      "timestamp": "2025-08-17T11:11:00Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Icon of the Presentation of Jesus at the Temple (1880-1899) - Vetka Museum.jpg",
+      "ids": [
+        "simeon_anna"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 204670940,
+      "sha1": "602001877141206ae60adf3487b4afe2d1a50405",
+      "currentRevisionMatches": true,
+      "timestamp": "2026-12-11T21:12:24Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Патриарх фотий.png",
+      "ids": [
+        "photios"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 36741907,
+      "sha1": "9e705851273ef57410d20bbe1bb143f3c9d56631",
+      "currentRevisionMatches": true,
+      "timestamp": "2014-11-12T17:22:41Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Hosios Loukas (nave, lunette on west wall of north cross-arm) - Luke of Steiris 01.jpg",
+      "ids": [
+        "luke_steiris"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 6526589,
+      "sha1": "51872d352301cf18f3419a4000a6e262886bbea5",
+      "currentRevisionMatches": true,
+      "timestamp": "2015-01-25T13:17:30Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Saint Blaise and animals.jpg",
+      "ids": [
+        "blaise"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 4695100,
+      "sha1": "88384374a57fb68972f72c0170139bbf6f63b362",
+      "currentRevisionMatches": true,
+      "timestamp": "2008-09-03T14:32:31Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Iverskaya ikona.jpg",
+      "ids": [
+        "iveron"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 83310167,
+      "sha1": "795be949d3bdb35927c64dff821567850bba76ea",
+      "currentRevisionMatches": true,
+      "timestamp": "2019-10-23T14:25:51Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Leo the Great the Pope of Rome.jpg",
+      "ids": [
+        "leo_great"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 51539714,
+      "sha1": "03c0de57c1c49458b5c2fa1434a87b7654e38c2b",
+      "currentRevisionMatches": true,
+      "timestamp": "2016-09-19T15:04:45Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Жития Святых (1903-1911) - икона 06231 Поликарп.png",
+      "ids": [
+        "polycarp"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 76906944,
+      "sha1": "b767f227b1d58c34eba90e54085db99c52780afd",
+      "currentRevisionMatches": true,
+      "timestamp": "2019-02-26T23:04:14Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Nemanja Simeon Sopocani.jpg",
+      "ids": [
+        "simeon_myrrhstreaming"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 5611607,
+      "sha1": "260d990838243b6ed5e0653cb3a9cd5ff59c54b5",
+      "currentRevisionMatches": true,
+      "timestamp": "2009-01-01T03:07:16Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Saint Gerasimus of Jordan with a Lion. Icon. Russia, 16th century.jpg",
+      "ids": [
+        "gerasimus_jordan"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 73126343,
+      "sha1": "923fd09431dcd8718704f7335df9a752bdf4c9cd",
+      "currentRevisionMatches": true,
+      "timestamp": "2018-09-27T12:50:10Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Άγιος Γρηγόριος ο Διάλογος 0633.jpg",
+      "ids": [
+        "gregory_dialogist"
+      ],
+      "registeredLicenses": [
+        "CC0 1.0"
+      ],
+      "pageId": 50823143,
+      "sha1": "651eabc7b287413a2ace1abc68af09e345f44d10",
+      "currentRevisionMatches": true,
+      "timestamp": "2016-08-22T16:03:03Z",
+      "metadata": {
+        "LicenseShortName": "CC0",
+        "UsageTerms": "Creative Commons Zero, Public Domain Dedication",
+        "AttributionRequired": "false",
+        "LicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "Copyrighted": "True",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Saint Cyril of Jerusalem.jpg",
+      "ids": [
+        "cyril_jerusalem"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 9710676,
+      "sha1": "b9bd1a9b3bf3b327e329ab14881da5eaf683523a",
+      "currentRevisionMatches": true,
+      "timestamp": "2010-03-11T15:01:25Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Porphyry of Gaza Icon by Osip Chirikov.jpg",
+      "ids": [
+        "porphyry_gaza"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 40872176,
+      "sha1": "9a1a8e13e25b36b58c067bb11fda33b7e8bbe916",
+      "currentRevisionMatches": true,
+      "timestamp": "2015-06-10T06:14:53Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Innocent of Irkutsk.jpg",
+      "ids": [
+        "innocent_irkutsk"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 8294834,
+      "sha1": "d54da3cd78a05cc0ce1f7756fc1ecac604aa146d",
+      "currentRevisionMatches": true,
+      "timestamp": "2017-10-02T14:26:45Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Athonite Fresco Icon of Saint Sophronios of Jerusalem.jpg",
+      "ids": [
+        "sophronius_jerusalem"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 170108105,
+      "sha1": "34ede5b97295f6b6d534454ff47d9ca22f63d666",
+      "currentRevisionMatches": true,
+      "timestamp": "2025-07-16T05:26:53Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Fedorovskaya.jpg",
+      "ids": [
+        "feodorovskaya"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 54442,
+      "sha1": "f1330a15883cf5f1efc39285712782a371d77bd5",
+      "currentRevisionMatches": true,
+      "timestamp": "2005-02-06T10:30:56Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Kursko-Korennaya ikona.jpg",
+      "ids": [
+        "kursk_root"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 7461607,
+      "sha1": "9330eb7ec448134ea84d22d69c1b9425c288296e",
+      "currentRevisionMatches": true,
+      "timestamp": "2010-01-22T09:38:13Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Chludov Nikephoros I of Constantinople.jpg",
+      "ids": [
+        "nikephoros_constantinople"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 4452086,
+      "sha1": "050160f5e42df2633b2b62b8958dd087eec5723f",
+      "currentRevisionMatches": true,
+      "timestamp": "2008-07-27T12:16:58Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Alexii.jpg",
+      "ids": [
+        "alexius_rome"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 3446578,
+      "sha1": "49487d51601e0cc8268c11e957ca06277daf1c96",
+      "currentRevisionMatches": true,
+      "timestamp": "2008-01-24T10:45:10Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Photina of Protat.JPG",
+      "ids": [
+        "photina_samaritan"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 9854009,
+      "sha1": "2abc3dce3e90a133c92e636eb2fdfde708481db8",
+      "currentRevisionMatches": true,
+      "timestamp": "2025-08-06T22:39:35Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Menaion icon (17 c., TsAK) - January.jpg",
+      "ids": [
+        "seventy_apostles"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 180303108,
+      "sha1": "a534e3d0d798645401f6b79e34980cb59a960dd0",
+      "currentRevisionMatches": true,
+      "timestamp": "2025-12-19T15:04:43Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Menaion icon (17 c., TsAK) - April.jpg",
+      "ids": [
+        "titus_wonderworker",
+        "nicetas_medikion",
+        "agathopodes_theodulus",
+        "eutychios_constantinople",
+        "george_mytilene",
+        "eupsychius",
+        "terence_pompeius",
+        "aristarchus_pudens_trophimus",
+        "agape_irene_chionia",
+        "sabbas_stratelates",
+        "jason_sosipater",
+        "nine_cyzicus",
+        "james_zebedee"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 180303102,
+      "sha1": "9abb8a74958edcac52c15eb73459f83312e4bac9",
+      "currentRevisionMatches": true,
+      "timestamp": "2025-12-19T15:04:40Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Menaion icon (17 c., TsAK) - May.jpg",
+      "ids": [
+        "jeremiah",
+        "theodosius_caves",
+        "timothy_mavra",
+        "glyceria",
+        "theodore_sanctified",
+        "andronicus_apostle",
+        "theodotus_ancyra",
+        "patricius_prusa",
+        "thalelaeus",
+        "constantine_helena",
+        "nicetas_stolpnik",
+        "third_finding_john",
+        "carpus_apostle",
+        "hermias_comana"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 180303114,
+      "sha1": "705b6ceb88fddb5825cec2f8775aca4433acc115",
+      "currentRevisionMatches": true,
+      "timestamp": "2025-12-19T15:04:46Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Menaion icon (17 c., TsAK) - June.jpg",
+      "ids": [
+        "metrophanes_constantinople",
+        "dorotheus_tyre",
+        "bartholomew_barnabas",
+        "amos_prophet",
+        "tikhon_amathus",
+        "manuel_sabel_ismael",
+        "jude_apostle",
+        "nativity_john_baptist",
+        "febronia_nisibis",
+        "david_thessalonica"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 180303110,
+      "sha1": "02b3c4395af72f8a07d010e502ff72466b6a1592",
+      "currentRevisionMatches": true,
+      "timestamp": "2025-12-19T15:04:45Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Menaion icon (17 c., TsAK) - August.jpg",
+      "ids": [
+        "procession_cross",
+        "maccabees_seven",
+        "isaac_dalmatius_faustus",
+        "seven_sleepers",
+        "micah_prophet",
+        "mandylion_translation",
+        "florus_laurus",
+        "adrian_natalia",
+        "vyshhorod_icon_meeting",
+        "three_constantinople_patriarchs",
+        "cincture_theotokos"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 180303099,
+      "sha1": "b8a0c65ba45074754f3021f49cdb55a3f4b1b900",
+      "currentRevisionMatches": true,
+      "timestamp": "2025-12-19T15:04:39Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Menaion icon (17 c., TsAK) - September.jpg",
+      "ids": [
+        "zechariah_baptist_father",
+        "michael_chonae",
+        "joachim_anna",
+        "menodora_metrodora_nymphodora",
+        "sophia_faith_hope_love",
+        "trophimus_sabbatius_dorymedon",
+        "eustathius_placidas_family",
+        "michael_chernihiv_theodore",
+        "conception_john_baptist",
+        "chariton_confessor",
+        "cyriacus_anchorite",
+        "gregory_illuminator"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 180303119,
+      "sha1": "c9ed5031b459b02bbee2aa15978a3074c0d9088c",
+      "currentRevisionMatches": true,
+      "timestamp": "2025-12-19T15:04:49Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Menaion icon (17 c., TsAK) - October.jpg",
+      "ids": [
+        "cyprian_justina",
+        "sergius_bacchus",
+        "eulampius_eulampia",
+        "probus_tarachus_andronicus",
+        "carpus_papylus",
+        "nazarius_companions",
+        "marcian_martyrius",
+        "terence_neonilla",
+        "zenobius_zenobia"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 180303120,
+      "sha1": "3fb45187e7e940ddbeb042932d084be25af33d3c",
+      "currentRevisionMatches": true,
+      "timestamp": "2025-12-19T15:04:49Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Menaion icon (17 c., TsAK) - November.jpg",
+      "ids": [
+        "cosmas_damian_asia",
+        "acindynus_pegasius",
+        "joannicius_great",
+        "galacteon_episteme",
+        "onesiphorus_porphyrius",
+        "gurias_samonas_abibus",
+        "alypius_stylite"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 180303117,
+      "sha1": "23665a25b6091d65de1605ca5698cbc54a1b3b40",
+      "currentRevisionMatches": true,
+      "timestamp": "2025-12-19T15:04:49Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Menaion icon (17 c., TsAK) - December.jpg",
+      "ids": [
+        "conception_theotokos",
+        "eustratius_companions",
+        "thyrsus_leucius",
+        "three_holy_youths",
+        "ten_martyrs_crete",
+        "synaxis_theotokos"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 180303100,
+      "sha1": "b6e0a5cb32de0701d6b9bd3db1d9461e9af39a77",
+      "currentRevisionMatches": true,
+      "timestamp": "2025-12-19T15:04:39Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Nicaea icon.jpg",
+      "ids": [
+        "nicaea_first_council"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 117976,
+      "sha1": "37ae41c6a03340690642affe1719d4f536f06699",
+      "currentRevisionMatches": true,
+      "timestamp": "2015-05-20T08:13:54Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Poland Black Madonna of Częstochowa.jpg",
+      "ids": [
+        "czestochowa_historical_copy"
+      ],
+      "registeredLicenses": [
+        "CC0 1.0"
+      ],
+      "pageId": 61565340,
+      "sha1": "7252d42929b208725082fe1f484636a3e05d8753",
+      "currentRevisionMatches": true,
+      "timestamp": "2017-08-08T23:00:02Z",
+      "metadata": {
+        "LicenseShortName": "CC0",
+        "UsageTerms": "Creative Commons Zero, Public Domain Dedication",
+        "AttributionRequired": "false",
+        "LicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "Copyrighted": "True",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Orthodox icon of Our Lady of the Sign. Veliky Novgorod, Russia.jpg",
+      "ids": [
+        "theotokos_sign_novgorod"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 7223410,
+      "sha1": "1881eed7029221b3eeadf1db6a0f48db9e851eb9",
+      "currentRevisionMatches": true,
+      "timestamp": "2009-07-06T11:20:08Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Жития Святых (1903-1911) - икона 05131 Ермил и Стратоник.png",
+      "ids": [
+        "hermylus_stratonicus"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 76119437,
+      "sha1": "fc7d7b16c8d0ada21b6d229186d233a9c0f83e64",
+      "currentRevisionMatches": true,
+      "timestamp": "2019-01-26T21:13:29Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Жития Святых (1903-1911) - икона 06151 Онисим.png",
+      "ids": [
+        "onesimus_apostle"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 76623966,
+      "sha1": "98a5b295eeb72dd2e7c07c89b0b19b9149fc3416",
+      "currentRevisionMatches": true,
+      "timestamp": "2019-02-16T21:07:43Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Жития Святых (1903-1911) - икона 06291 Кассиан.png",
+      "ids": [
+        "john_cassian"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 76907162,
+      "sha1": "c35a431206d3cde68f324adfba8168384279f06d",
+      "currentRevisionMatches": true,
+      "timestamp": "2019-02-26T23:17:45Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Жития Святых (1903-1911) - икона 07022 Арсений.png",
+      "ids": [
+        "arsenius_tver"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 77241744,
+      "sha1": "a25e18ae4bb69d254f602eca382e4f36947d1cc9",
+      "currentRevisionMatches": true,
+      "timestamp": "2019-03-10T19:52:03Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Жития Святых (1903-1911) - икона 01132 Корнилий.png",
+      "ids": [
+        "cornelius_centurion"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 75589607,
+      "sha1": "f3e9453cf7c8a2cf4f44604c59fe444d29be7951",
+      "currentRevisionMatches": true,
+      "timestamp": "2019-01-05T03:31:08Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Nil Sorsky (20th c., Atheism museum).jpg",
+      "ids": [
+        "nilus_sora"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 54341987,
+      "sha1": "85182fb01ec34961de6bb7df0d1e192b65345933",
+      "currentRevisionMatches": true,
+      "timestamp": "2016-12-21T19:58:20Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Жития Святых (1903-1911) - икона 05231 Климент.png",
+      "ids": [
+        "clement_ancyra"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 76295878,
+      "sha1": "925fad65ee282dba66648dd0105bf6f0ae9eea9b",
+      "currentRevisionMatches": true,
+      "timestamp": "2019-02-02T19:24:01Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Жития Святых (1903-1911) - икона 06161 Памфил.png",
+      "ids": [
+        "pamphilus_caesarea"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 76825734,
+      "sha1": "0795a6d3ef5cb28fd153a5999831482c73ddc24c",
+      "currentRevisionMatches": true,
+      "timestamp": "2019-02-24T20:55:04Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Saint Leo of Catania.jpg",
+      "ids": [
+        "leo_catania"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 11248204,
+      "sha1": "4d5f6a821eb52a08da17f22e529332fcb3c4a5cb",
+      "currentRevisionMatches": true,
+      "timestamp": "2010-08-22T10:53:52Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Church of Panagia tou Arakos, triumphal arch, wall paintings, Lagoudera, Cyprus - South side, St. Nicanor of Cyprus - MSBZ004 BF T Lag B 8 1 - Dumbarton Oaks.jpg",
+      "ids": [
+        "nicanor_deacon"
+      ],
+      "registeredLicenses": [
+        "CC0 1.0"
+      ],
+      "pageId": 89132182,
+      "sha1": "c202c1ab9d4f6a402f22a21a78cf91ebb9fdff17",
+      "currentRevisionMatches": true,
+      "timestamp": "2020-04-14T15:10:31Z",
+      "metadata": {
+        "LicenseShortName": "CC0",
+        "UsageTerms": "Creative Commons Zero, Public Domain Dedication",
+        "AttributionRequired": "false",
+        "LicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "Copyrighted": "True",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Жития Святых (1903-1911) - икона 06221 Маврикий.png",
+      "ids": [
+        "maurice_martyr"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 76906930,
+      "sha1": "2daf6a76a704ca454376235f745264167fdf9f45",
+      "currentRevisionMatches": true,
+      "timestamp": "2019-02-26T23:03:36Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Жития Святых (1903-1911) - икона 07071 Василий и Ефрем.png",
+      "ids": [
+        "basil_ephrem_cherson"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 77242538,
+      "sha1": "c79b2c1d019914ae4a9fdad5b099835133733a79",
+      "currentRevisionMatches": true,
+      "timestamp": "2019-03-10T20:25:14Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Жития Святых (1903-1911) - икона 07101 Кодрат.png",
+      "ids": [
+        "quadratus_nicomedia"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 77242563,
+      "sha1": "84945c003e270e57d37d36e442d4ba060177fdff",
+      "currentRevisionMatches": true,
+      "timestamp": "2019-03-10T20:25:33Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Жития Святых (1903-1911) - икона 07151 Никандр.png",
+      "ids": [
+        "nicander_martyr"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 77242585,
+      "sha1": "f54c8baf128e469f186e64cdddfcadde2a207d77",
+      "currentRevisionMatches": true,
+      "timestamp": "2019-03-10T20:25:58Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Жития Святых (1903-1911) - икона 07161 Савин.png",
+      "ids": [
+        "sabinus_martyr"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 77242590,
+      "sha1": "d5ab138107d3dc85e3e1f34967b37f07c964e116",
+      "currentRevisionMatches": true,
+      "timestamp": "2019-03-10T20:26:05Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Жития Святых (1903-1911) - икона 07191 Хрисанф и Дария.png",
+      "ids": [
+        "chrysanthus_daria"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 77242612,
+      "sha1": "36dd5443e6aca84707b80648fb5e9af74ea64a84",
+      "currentRevisionMatches": true,
+      "timestamp": "2019-03-10T20:26:30Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Жития Святых (1903-1911) - икона 07211 Фома.png",
+      "ids": [
+        "thomas_constantinople"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 77242622,
+      "sha1": "588884a9f09417c5a09054e05d846c9972a559c4",
+      "currentRevisionMatches": true,
+      "timestamp": "2019-03-10T20:26:44Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Жития Святых (1903-1911) - икона 07232 Никон Печерский.png",
+      "ids": [
+        "nikon_kyiv_caves"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 77242629,
+      "sha1": "234521c637d436268bdb1b04f799780ef9365bd7",
+      "currentRevisionMatches": true,
+      "timestamp": "2019-03-10T20:26:54Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Жития Святых (1903-1911) - икона 07241 Иаков.png",
+      "ids": [
+        "james_confessor_march24"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 77242636,
+      "sha1": "28343f03ec39009e7ebef56047ac3b94a72824bf",
+      "currentRevisionMatches": true,
+      "timestamp": "2019-03-10T20:27:02Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Жития Святых (1903-1911) - икона 07271 Иоанн Прозорливый Египетский.png",
+      "ids": [
+        "john_egypt_clairvoyant"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 77242654,
+      "sha1": "ae10ee3fa95a021115a6da1117dbbfead5c9602a",
+      "currentRevisionMatches": true,
+      "timestamp": "2019-03-10T20:27:23Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Жития Святых (1903-1911) - икона 07281 Евстратий.png",
+      "ids": [
+        "eustratius_kyiv_caves"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 77242656,
+      "sha1": "6d9127a9d3dace78fdf9bba142f85febec3ac6c4",
+      "currentRevisionMatches": true,
+      "timestamp": "2019-03-10T20:27:26Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Жития Святых (1903-1911) - икона 07291 Марк.png",
+      "ids": [
+        "mark_arethusa"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 77242663,
+      "sha1": "36e0d0acf61c24bc2a9e98048224f7c615fcc338",
+      "currentRevisionMatches": true,
+      "timestamp": "2019-03-10T20:27:33Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Жития Святых (1903-1911) - икона 07311 Ипатий.png",
+      "ids": [
+        "hypatius_gangra"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 77242672,
+      "sha1": "11a1f348e7c09b48b787579fb48752063d85bf2d",
+      "currentRevisionMatches": true,
+      "timestamp": "2019-03-10T20:27:40Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Жития Святых (1903-1911) - икона 08183 Косма и Авксентий.png",
+      "ids": [
+        "cosmas_auxentius"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 78013036,
+      "sha1": "dc4f6d21b60783695b7f1eebcce31ad6bca88cda",
+      "currentRevisionMatches": true,
+      "timestamp": "2019-04-14T02:42:05Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Жития Святых (1903-1911) - икона 08201 Анастасий.png",
+      "ids": [
+        "anastasius_antioch"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 78013041,
+      "sha1": "57e51c573a18d44aebd096ff2ea47dc6198b3e3b",
+      "currentRevisionMatches": true,
+      "timestamp": "2019-04-14T02:42:18Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Жития Святых (1903-1911) - икона 03031 Акепсим, Иосиф и Аифал.png",
+      "ids": [
+        "acepsimas_joseph_aithalas"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 83907036,
+      "sha1": "38de4d26705fc74ee6cd1d2413d154d629c43e4a",
+      "currentRevisionMatches": true,
+      "timestamp": "2019-11-12T23:43:01Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Агапит Безмедник Печерский патерик.jpg",
+      "ids": [
+        "agapitus_kyiv_caves"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 24780295,
+      "sha1": "203d1c7fc01d6194bea3e72533e4a3c9f50a2d48",
+      "currentRevisionMatches": true,
+      "timestamp": "2013-02-21T15:06:57Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Icon of the Theotokos of Pochaiv (19th century) - Vetka Museum.jpg",
+      "ids": [
+        "pochaiv_theotokos_vetka"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 204670894,
+      "sha1": "8c33a4c6b93478c13b64fa0e6755f196ecc65953",
+      "currentRevisionMatches": true,
+      "timestamp": "2026-12-11T21:11:19Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Прападобныя Антоній і Феадосій Пячэрскія. Канец XVII ст., Чарнігаўшчына.jpg",
+      "ids": [
+        "anthony_theodosius_chernihiv"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 32756542,
+      "sha1": "a8978a83ce8e296c68a38656c067ee6c569db887",
+      "currentRevisionMatches": true,
+      "timestamp": "2014-05-13T11:01:44Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Nestor 1842.png",
+      "ids": [
+        "nestor_chronicler"
+      ],
+      "registeredLicenses": [
+        "CC BY-SA 4.0"
+      ],
+      "pageId": 74471602,
+      "sha1": "1e872c6664ce603afcfed2912acbdc4581de1b57",
+      "currentRevisionMatches": true,
+      "timestamp": "2018-11-17T21:37:18Z",
+      "metadata": {
+        "LicenseShortName": "CC BY-SA 4.0",
+        "UsageTerms": "Creative Commons Attribution-Share Alike 4.0",
+        "AttributionRequired": "true",
+        "LicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "Copyrighted": "True",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Feodosiy chernigovskiy.jpg",
+      "ids": [
+        "theodosius_chernihiv"
+      ],
+      "registeredLicenses": [
+        "CC BY-SA 3.0"
+      ],
+      "pageId": 7055903,
+      "sha1": "9767138b5899320cce10ee6f2a0d7060dbfb7c80",
+      "currentRevisionMatches": true,
+      "timestamp": "2012-04-12T13:23:43Z",
+      "metadata": {
+        "LicenseShortName": "CC BY-SA 3.0",
+        "UsageTerms": "Creative Commons Attribution-Share Alike 3.0",
+        "AttributionRequired": "true",
+        "LicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "Copyrighted": "True",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Hiob Poczajowski.JPG",
+      "ids": [
+        "job_pochaiv"
+      ],
+      "registeredLicenses": [
+        "CC BY-SA 3.0"
+      ],
+      "pageId": 29148574,
+      "sha1": "13dce4a036506fd55533ec47fba4b90de664ac65",
+      "currentRevisionMatches": true,
+      "timestamp": "2013-10-23T10:38:18Z",
+      "metadata": {
+        "LicenseShortName": "CC BY-SA 3.0",
+        "UsageTerms": "Creative Commons Attribution-Share Alike 3.0",
+        "AttributionRequired": "true",
+        "LicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "Copyrighted": "True",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Дамиан целебник Печерский патерик.jpg",
+      "ids": [
+        "damian_kyiv_caves"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 24780275,
+      "sha1": "c510f27233ce98cb1bd1e3c6ae5f0179ad4369cd",
+      "currentRevisionMatches": true,
+      "timestamp": "2013-02-21T15:05:01Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Saint Ieremiya of Kyiv Caves.jpg",
+      "ids": [
+        "jeremiah_kyiv_caves"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 9375011,
+      "sha1": "648976497a2e2cff9277e9317d0fce6953a91745",
+      "currentRevisionMatches": true,
+      "timestamp": "2010-02-02T07:11:29Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Saint Matfey of Kyiv Caves.jpg",
+      "ids": [
+        "matthew_kyiv_caves"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 9375035,
+      "sha1": "daeb45d2dca4c0a3892830739fa58e241ea456de",
+      "currentRevisionMatches": true,
+      "timestamp": "2010-02-02T07:23:17Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Jesus healing a paralytic in Bethesda - Sant'Apollinare Nuovo - Ravenna 2016.jpg",
+      "ids": [
+        "healing_bethesda"
+      ],
+      "registeredLicenses": [
+        "CC BY-SA 4.0"
+      ],
+      "pageId": 52650783,
+      "sha1": "349faddd92e026fa22c2b2bf6d436755597ff3d1",
+      "currentRevisionMatches": true,
+      "timestamp": "2016-10-31T00:15:08Z",
+      "metadata": {
+        "LicenseShortName": "CC BY-SA 4.0",
+        "UsageTerms": "Creative Commons Attribution-Share Alike 4.0",
+        "AttributionRequired": "true",
+        "LicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "Copyrighted": "True",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Prepoloveniye (meso-pentecost).png",
+      "ids": [
+        "mid_pentecost"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 11109653,
+      "sha1": "134c13ca700921dbaaae1913ec29be4e1da000be",
+      "currentRevisionMatches": true,
+      "timestamp": "2010-08-07T02:53:17Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Christ Healing the Blind (Tzanes).png",
+      "ids": [
+        "healing_man_born_blind"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 120133841,
+      "sha1": "fefe6d937863af9fe48a04b0c7ab39a928320333",
+      "currentRevisionMatches": true,
+      "timestamp": "2022-07-05T23:27:24Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Saint Ignaty Pechersky.jpg",
+      "ids": [
+        "ignatius_kyiv_caves"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 8895851,
+      "sha1": "5c3a2034a720685bd3f9892d40c3e91f4d1f35c3",
+      "currentRevisionMatches": true,
+      "timestamp": "2010-01-03T06:59:53Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Antony Pechersky (fragment).jpg",
+      "ids": [
+        "anthony_kyiv_caves_svensk"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 4654907,
+      "sha1": "39202e5002822d7d66ceb7b735721879b93b1f7b",
+      "currentRevisionMatches": true,
+      "timestamp": "2010-11-13T04:14:31Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Venediktos Emporios Prodigal Son.png",
+      "ids": [
+        "prodigal_son"
+      ],
+      "registeredLicenses": [
+        "CC BY-SA 4.0"
+      ],
+      "pageId": 112471868,
+      "sha1": "7af4cbdaa2c19a8144c47f7dc62bb40e5d2f8e91",
+      "currentRevisionMatches": true,
+      "timestamp": "2021-11-13T11:45:17Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": false,
+      "reviewNotices": [],
+      "status": "manual_review"
+    },
+    {
+      "file": "Last Judgement Sinai 12th century.jpg",
+      "ids": [
+        "last_judgment_sinai"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 3859813,
+      "sha1": "46f392dee959f5141f66b9ae510dba2799273eb3",
+      "currentRevisionMatches": true,
+      "timestamp": "2008-04-10T18:08:50Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Pharisee and the Publican.png",
+      "ids": [
+        "publican_pharisee"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 120981385,
+      "sha1": "bc9d446b2cd03320ae4b21aee8f2ec9ed69611e5",
+      "currentRevisionMatches": true,
+      "timestamp": "2022-07-24T00:59:05Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Жития Святых (1903-1911) - икона 05082 Григорий Печерский.png",
+      "ids": [
+        "gregory_wonderworker_kyiv_caves"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 75969506,
+      "sha1": "df53b96fba82ecf0349c7a1cf359b218cf236607",
+      "currentRevisionMatches": true,
+      "timestamp": "2019-01-20T04:44:04Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Жития Святых (1903-1911) - икона 06273 Тит.png",
+      "ids": [
+        "titus_presbyter_kyiv_caves"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 76907097,
+      "sha1": "3a765e7703cc44824bbf91364c93998c85917af1",
+      "currentRevisionMatches": true,
+      "timestamp": "2019-02-26T23:13:31Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Никон Сухой Печерский.jpg",
+      "ids": [
+        "nikon_dry_kyiv_caves"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 33505821,
+      "sha1": "68cc00f495f2efe7211a34eb42ac5b3e9ab8b28c",
+      "currentRevisionMatches": true,
+      "timestamp": "2014-04-26T10:21:30Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Преподобные Марк Гробокопатель, Феофил Плачливый и его брат Иоанн Богоугодный.jpg",
+      "ids": [
+        "mark_theophilus_john_caves"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 79937997,
+      "sha1": "dc8821169ada232b387ed80b8d72327eb60b7459",
+      "currentRevisionMatches": true,
+      "timestamp": "2019-06-25T11:42:26Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Преподобные Спиридон и Никодим, просфорники Печерские.jpg",
+      "ids": [
+        "spyridon_nicodemus_caves"
+      ],
+      "registeredLicenses": [
+        "Public Domain Mark 1.0"
+      ],
+      "pageId": 77759261,
+      "sha1": "f81e832b2adc0c32f14ae355aece378bcd9d5a89",
+      "currentRevisionMatches": true,
+      "timestamp": "2019-04-03T19:03:44Z",
+      "metadata": {
+        "LicenseShortName": "Public domain",
+        "UsageTerms": "Public domain",
+        "AttributionRequired": "false",
+        "Copyrighted": "False",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "Battistero di San Giovanni mosaics n05.jpg",
+      "ids": [
+        "expulsion_eden_florence"
+      ],
+      "registeredLicenses": [
+        "CC BY 2.5"
+      ],
+      "pageId": 21549804,
+      "sha1": "5f0a5badbef411368af24b77b107215ec884c5c6",
+      "currentRevisionMatches": true,
+      "timestamp": "2012-09-22T23:37:41Z",
+      "metadata": {
+        "LicenseShortName": "CC BY 2.5",
+        "UsageTerms": "Creative Commons Attribution 2.5",
+        "AttributionRequired": "true",
+        "LicenseUrl": "https://creativecommons.org/licenses/by/2.5",
+        "Copyrighted": "True",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "T'oros Roslin Gospels, Christ curses the fig tree, Walters Manuscript W.539, fol. 90v.jpg",
+      "ids": [
+        "cursing_fig_tree_roslin"
+      ],
+      "registeredLicenses": [
+        "CC0 1.0"
+      ],
+      "pageId": 76780407,
+      "sha1": "5412a0c9887d374bd1ae4364593c1cb62775b655",
+      "currentRevisionMatches": true,
+      "timestamp": "2019-02-22T20:14:30Z",
+      "metadata": {
+        "LicenseShortName": "CC0",
+        "UsageTerms": "Creative Commons Zero, Public Domain Dedication",
+        "AttributionRequired": "false",
+        "LicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "Copyrighted": "True",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "The Parable of the -Ten- Virgins (he Parables of Our Lord and Saviour Jesus Christ) MET DP835787.jpg",
+      "ids": [
+        "ten_virgins_millais"
+      ],
+      "registeredLicenses": [
+        "CC0 1.0"
+      ],
+      "pageId": 60860743,
+      "sha1": "483c62758d3bee4dd1972fd2832786daa3f058fd",
+      "currentRevisionMatches": true,
+      "timestamp": "2017-07-11T19:32:38Z",
+      "metadata": {
+        "LicenseShortName": "CC0",
+        "UsageTerms": "Creative Commons Zero, Public Domain Dedication",
+        "AttributionRequired": "false",
+        "LicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "Copyrighted": "True",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    },
+    {
+      "file": "6852 les deniers de judas.JPG",
+      "ids": [
+        "judas_thirty_silver_planpinet"
+      ],
+      "registeredLicenses": [
+        "CC BY-SA 3.0"
+      ],
+      "pageId": 22922676,
+      "sha1": "26c79768069be3779fb3b628bc4ece531e95ad41",
+      "currentRevisionMatches": true,
+      "timestamp": "2012-11-29T21:08:00Z",
+      "metadata": {
+        "LicenseShortName": "CC BY-SA 3.0",
+        "UsageTerms": "Creative Commons Attribution-Share Alike 3.0",
+        "AttributionRequired": "true",
+        "LicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "Copyrighted": "True",
+        "Restrictions": ""
+      },
+      "licenseLabelMatches": true,
+      "reviewNotices": [],
+      "status": "metadata_match"
+    }
+  ]
+}
