@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "sourceCommit": "e3146082cd4d26e3469df0e1b9177ff8bad23594",
+  "runId": 49775723839,
+  "jobId": 153345706634,
+  "summary": {
+    "technicalPassIds": [
+      "ephrem_syrian",
+      "john_theologian",
+      "maximus_confessor",
+      "theodosius_cenobiarch"
+    ],
+    "assetsWritten": 0,
+    "approval": false
+  },
+  "records": [
+    {
+      "id": "john_theologian",
+      "rank": 1,
+      "file": "Holy Apostle and Evangelist John the Theologian. Icon. Greece, 16th century.jpg",
+      "sourceSha1": "222add34568302822d78f10372bf392cf29534b7",
+      "sourceBytes": 367743,
+      "timestamp": "2025-08-24T21:09:48Z",
+      "originalSize": [
+        788,
+        1080
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Holy_Apostle_and_Evangelist_John_the_Theologian._Icon._Greece%2C_16th_century.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 46444,
+      "webpQuality": 78,
+      "size": [
+        365,
+        500
+      ],
+      "derivedSha256": "c1497c385a70ba8a7a612a7148ee6157d0a3a8e3ab5a2fd0e1fe376012874450",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review"
+    },
+    {
+      "id": "john_theologian",
+      "rank": 2,
+      "file": "Saint Apostle and Evangelist John the Theologian. Icon of the Cretan school. 1449 - 1450. Andreas Ritsos.jpg",
+      "sourceSha1": "36b10edf518967a1d53545ebb672b75d6ac8ca9b",
+      "sourceBytes": 311668,
+      "timestamp": "2025-08-24T21:09:45Z",
+      "originalSize": [
+        645,
+        1080
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Saint_Apostle_and_Evangelist_John_the_Theologian._Icon_of_the_Cretan_school._1449_-_1450._Andreas_Ritsos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 46954,
+      "webpQuality": 68,
+      "size": [
+        352,
+        589
+      ],
+      "derivedSha256": "6efc4ac72dc306a18cb0a30e813c19b47eaebb79bc8509bb7a8315de4a727cf8",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review"
+    },
+    {
+      "id": "ephrem_syrian",
+      "rank": 1,
+      "file": "Mor Ephrem icon.jpg",
+      "sourceSha1": "1abde54a04967ab0ef45e20c9cb56e34ac50cd7a",
+      "sourceBytes": 39787,
+      "timestamp": "2008-11-12T13:55:16Z",
+      "originalSize": [
+        335,
+        400
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Mor_Ephrem_icon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 43528,
+      "webpQuality": 84,
+      "size": [
+        335,
+        400
+      ],
+      "derivedSha256": "25afa0a2894ba293673298e698aa4ee79ef797f0464bf6397396d9ba889e0b80",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review"
+    },
+    {
+      "id": "theodosius_cenobiarch",
+      "rank": 1,
+      "file": "Theodosius the Cenobiarch.jpg",
+      "sourceSha1": "7f8ed2b621286dcb447b252fbc109df7b705a174",
+      "sourceBytes": 65452,
+      "timestamp": "2008-08-12T00:56:03Z",
+      "originalSize": [
+        415,
+        450
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/9/95/Theodosius_the_Cenobiarch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 43382,
+      "webpQuality": 72,
+      "size": [
+        369,
+        400
+      ],
+      "derivedSha256": "523403b3c8d0cd9963167b713b4e532e1ec7934d16a0c928a63ea34e81d1a6a8",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review"
+    },
+    {
+      "id": "maximus_confessor",
+      "rank": 1,
+      "file": "Maksim ispovednik.jpg",
+      "sourceSha1": "9ce8e9ccf247eb968883c67146754f2d730935c6",
+      "sourceBytes": 745782,
+      "timestamp": "2007-12-08T09:10:53Z",
+      "originalSize": [
+        1400,
+        1764
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/46/Maksim_ispovednik.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 46288,
+      "webpQuality": 72,
+      "size": [
+        397,
+        500
+      ],
+      "derivedSha256": "2ea0d5c58453b7e99a48064ae27c30445f4c72188572ebe2ddb738fd8accea76",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review"
+    }
+  ],
+  "scope": "Observed encoding results only; not visual or legal approval; Ephrem provenance unresolved."
+}
