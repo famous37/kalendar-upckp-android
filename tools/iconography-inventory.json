@@ -7,11 +7,11 @@
     "ukEntries": 1829,
     "enEntries": 1869,
     "covered": 366,
-    "sourcePinned": 313,
+    "sourcePinned": 311,
     "uncovered": 0,
     "baseImages": 20,
-    "importRecords": 430,
-    "allImages": 450
+    "importRecords": 434,
+    "allImages": 454
   },
   "dates": [
     {
@@ -6699,7 +6699,10 @@
         "matthew_kyiv_caves",
         "anthony_kyiv_caves_svensk",
         "gregory_wonderworker_kyiv_caves",
-        "titus_presbyter_kyiv_caves"
+        "titus_presbyter_kyiv_caves",
+        "nikon_dry_kyiv_caves",
+        "mark_theophilus_john_caves",
+        "spyridon_nicodemus_caves"
       ],
       "coverage": "source_pending",
       "priority": "saints"
@@ -7548,9 +7551,10 @@
         "Venerable Maura (5th c.)."
       ],
       "icon_ids": [
-        "stachys_apostle"
+        "stachys_apostle",
+        "spyridon_nicodemus_caves"
       ],
-      "coverage": "source_pinned",
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -8539,7 +8543,8 @@
         "Venerable Luke the Stylite (c. 970–980)."
       ],
       "icon_ids": [
-        "daniel_stylite"
+        "daniel_stylite",
+        "nikon_dry_kyiv_caves"
       ],
       "coverage": "source_pinned",
       "priority": "saints"
@@ -8939,9 +8944,10 @@
         "Venerable Thaddeus the Confessor (818)."
       ],
       "icon_ids": [
-        "marcellus_akoimetoi"
+        "marcellus_akoimetoi",
+        "mark_theophilus_john_caves"
       ],
-      "coverage": "source_pinned",
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {

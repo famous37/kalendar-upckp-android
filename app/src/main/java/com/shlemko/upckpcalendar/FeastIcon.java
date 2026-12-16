@@ -13,6 +13,7 @@ final class FeastIcon {
             case -70: return "publican_pharisee";
             case -63: return "prodigal_son";
             case -56: return "last_judgment_sinai";
+            case -49: return "expulsion_eden_florence";
             case -43: return "theodore_tiron";
             case -42: return "triumph_orthodoxy";
             case -21: return "john_climacus";

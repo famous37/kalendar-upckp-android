@@ -350,7 +350,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.,_TsAK)_-_July_by_shakko.JPG",
       "sha1": "45a2d84f11e70f579ddbaaffe2c041e5c78c316d",
       "status": "crop_and_license_review_required",
-      "note": "Фото того самого музейного твору (КП-215, перша чверть XVII ст.), 2892×3641, ревізія 2026-05-17T15:09. CC BY-SA 4.0; Photo: Wikipedia / Shakko (Sofia Bagdasarova). Потрібна незалежна розмітка 32 фрагментів за підписами; старі координати не переносити. Похідні кадри мають зберігати атрибуцію, посилання на ліцензію та опис змін. Не активовано. Партія 19: повний оригінал переглянуто через вебінтерфейс, чотири ряди фігур, музейний опис підтверджує послідовність; SHA-1 повторно підтверджено в структурованих даних Commons. Локальне завантаження не вдалося (DNS), координати ще не встановлено. Партія 20: повторна локальна перевірка DNS upload.wikimedia.org неуспішна; кадри не змінено. Партія 21: повторна спроба curl до upload.wikimedia.org повернула код 6 (Could not resolve host). Партія 22: повторна спроба curl, код 6 (Could not resolve host); оригінал не отримано. Партія 23: фактичний curl HEAD до записаного оригіналу повернув код 6 (Could not resolve host: upload.wikimedia.org).",
+      "note": "Фото того самого музейного твору (КП-215, перша чверть XVII ст.), 2892×3641, ревізія 2026-05-17T15:09. CC BY-SA 4.0; Photo: Wikipedia / Shakko (Sofia Bagdasarova). Потрібна незалежна розмітка 32 фрагментів за підписами; старі координати не переносити. Похідні кадри мають зберігати атрибуцію, посилання на ліцензію та опис змін. Не активовано. Партія 19: повний оригінал переглянуто через вебінтерфейс, чотири ряди фігур, музейний опис підтверджує послідовність; SHA-1 повторно підтверджено в структурованих даних Commons. Локальне завантаження не вдалося (DNS), координати ще не встановлено. Партія 20: повторна локальна перевірка DNS upload.wikimedia.org неуспішна; кадри не змінено. Партія 21: повторна спроба curl до upload.wikimedia.org повернула код 6 (Could not resolve host). Партія 22: повторна спроба curl, код 6 (Could not resolve host); оригінал не отримано. Партія 23: фактичний curl HEAD до записаного оригіналу повернув код 6 (Could not resolve host: upload.wikimedia.org). Партія 24: curl -IL до точного original_url повернув код 6 (Could not resolve host: upload.wikimedia.org).",
       "affected_ids": [
         "cosmas_damian_rome",
         "robe_theotokos",
@@ -668,6 +668,57 @@
       "source": "https://commons.wikimedia.org/wiki/File:Prp._Feodor,_kniaz_Ostrozhskii.jpg",
       "status": "pre_release_review_required",
       "note": "1900, автор невідомий, 223×320, ревізія 2021-03-21T10:16. Commons просить PD-тег США; низька роздільна здатність. Також 08-28."
+    },
+    {
+      "date": "12-11",
+      "subject_uk": "Преподобний Никон Сухий Києво-Печерський",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B8%D0%BA%D0%BE%D0%BD_%D0%A1%D1%83%D1%85%D0%BE%D0%B9_%D0%9F%D0%B5%D1%87%D0%B5%D1%80%D1%81%D0%BA%D0%B8%D0%B9.jpg",
+      "status": "editorial_record_added_pending_asset_review",
+      "note": "Commons: PD-old-100-expired, PD США; SHA-1 опублікований. 33285 байтів за структурованими даними. Не плутати з Никоном Великим. Файл не отримано.",
+      "sha1": "68cc00f495f2efe7211a34eb42ac5b3e9ab8b28c"
+    },
+    {
+      "date": "12-29",
+      "subject_uk": "Преподобні Марко Гробокопатель, Феофіл та Іоан Києво-Печерські",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%9F%D1%80%D0%B5%D0%BF%D0%BE%D0%B4%D0%BE%D0%B1%D0%BD%D1%8B%D0%B5_%D0%9C%D0%B0%D1%80%D0%BA_%D0%93%D1%80%D0%BE%D0%B1%D0%BE%D0%BA%D0%BE%D0%BF%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%2C_%D0%A4%D0%B5%D0%BE%D1%84%D0%B8%D0%BB_%D0%9F%D0%BB%D0%B0%D1%87%D0%BB%D0%B8%D0%B2%D1%8B%D0%B9_%D0%B8_%D0%B5%D0%B3%D0%BE_%D0%B1%D1%80%D0%B0%D1%82_%D0%98%D0%BE%D0%B0%D0%BD%D0%BD_%D0%91%D0%BE%D0%B3%D0%BE%D1%83%D0%B3%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9.jpg",
+      "status": "editorial_record_added_pending_asset_review",
+      "note": "Commons: PD-old-70-expired, PD США. Назви відповідають спільній пам’яті 12-29; SHA-1 не наведено. Файл не отримано; не зараховувати як три окремі ікони."
+    },
+    {
+      "date": "10-31",
+      "subject_uk": "Преподобні Спиридон і Никодим, просфорники Києво-Печерські",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%9F%D1%80%D0%B5%D0%BF%D0%BE%D0%B4%D0%BE%D0%B1%D0%BD%D1%8B%D0%B5_%D0%A1%D0%BF%D0%B8%D1%80%D0%B8%D0%B4%D0%BE%D0%BD_%D0%B8_%D0%9D%D0%B8%D0%BA%D0%BE%D0%B4%D0%B8%D0%BC%2C_%D0%BF%D1%80%D0%BE%D1%81%D1%84%D0%BE%D1%80%D0%BD%D0%B8%D0%BA%D0%B8_%D0%9F%D0%B5%D1%87%D0%B5%D1%80%D1%81%D0%BA%D0%B8%D0%B5.jpg",
+      "status": "editorial_record_added_pending_asset_review",
+      "note": "Commons: PD-Art (PD-old-100-expired), PD США. Окреме джерело від гравюри, залишеної в черзі. SHA-1 не наведено; файл не отримано."
+    },
+    {
+      "date": "Pascha-49",
+      "subject_uk": "Вигнання Адама і Єви з раю",
+      "source": "https://commons.wikimedia.org/wiki/File:Battistero_di_San_Giovanni_mosaics_n05.jpg",
+      "status": "editorial_record_added_pending_asset_review",
+      "note": "Commons: власна фотографія Marie-Lan Nguyen (Jastrow), CC BY 2.5, 9.42 MB. Атрибуцію збережено дослівно за джерелом. Неділя сиропусна; SHA-1 не наведено. Файл і візуальний вміст локально не перевірено."
+    },
+    {
+      "date": "02-14",
+      "subject_uk": "Ісакій Києво-Печерський — літописна мініатюра видіння",
+      "source": "https://commons.wikimedia.org/wiki/File:Радзивіллівський_літопис_Печерський_монастир_і_видіння_Ісакія_(1074).jpg",
+      "sha1": "df89b2878d556821afcc9ad82c15b380651664e7",
+      "status": "historical_narrative_review_required",
+      "note": "Радзивіллівський літопис XV ст., 1093×618, 2019-10-03T18:12, PD-Art, PD США. Сюжет видіння, не портретна ікона. Потребує візуального огляду; не активовано."
+    },
+    {
+      "date": "08-11",
+      "subject_uk": "Василій і Феодор Києво-Печерські",
+      "source": "https://commons.wikimedia.org/wiki/File:Saint_Basil_and_Thedor_of_Kyiv_Caves.jpg",
+      "status": "pre_release_review_required",
+      "note": "450×327, 2009-02-21T19:54; нечітке датування Medieval age, відсутній PD-тег США. Також 09-28. Не активовано."
+    },
+    {
+      "date": "11-19",
+      "subject_uk": "Варлаам, ігумен Києво-Печерський",
+      "source": "https://commons.wikimedia.org/wiki/File:Saint_Barlaam_of_Kyiv_Caves.jpg",
+      "status": "pre_release_review_required",
+      "note": "413×531, 2009-04-06T20:15; заявлене XII ст., джерело Києво-Печерська лавра, без PD-тега США; уточнити датування. Також 09-28. Не активовано."
     }
   ]
 }

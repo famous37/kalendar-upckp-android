@@ -274,6 +274,12 @@ final class Artwork {
         if(md==928)ids.add("gregory_wonderworker_kyiv_caves");
         if(md==227)ids.add("titus_presbyter_kyiv_caves");
         if(md==928)ids.add("titus_presbyter_kyiv_caves");
+        if(md==1211)ids.add("nikon_dry_kyiv_caves");
+        if(md==928)ids.add("nikon_dry_kyiv_caves");
+        if(md==1229)ids.add("mark_theophilus_john_caves");
+        if(md==928)ids.add("mark_theophilus_john_caves");
+        if(md==1031)ids.add("spyridon_nicodemus_caves");
+        if(md==928)ids.add("spyridon_nicodemus_caves");
         ids.remove(FeastIcon.forDate(date));
         java.util.List<Work> result=new java.util.ArrayList<>();
         for(String id:ids){Work work=works.get(id);if(work!=null)result.add(work);}
