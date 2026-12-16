@@ -1,5 +1,8 @@
 name: Personal calendar test (no publication)
 on:
+  push:
+    branches: ['test/personal-4.2.2']
+    paths: ['.github/workflows/personal-test.yml']
   workflow_dispatch:
     inputs:
       build_confirmed:
@@ -11,7 +14,7 @@ permissions:
   contents: read
 jobs:
   test:
-    if: github.ref == 'refs/heads/test/personal-4.2.2' && inputs.build_confirmed == true
+    if: github.ref == 'refs/heads/test/personal-4.2.2' && (github.event_name == 'push' || inputs.build_confirmed == true)
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
@@ -62,14 +65,14 @@ jobs:
           disable-animations: true
           script: bash .github/scripts/prepare-test-emulator.sh && gradle --offline --no-daemon -PpersonalTest :app:connectedDebugAndroidTest
       - name: Upload test APK only in a private repository
-        if: github.event.repository.private
+        if: github.event_name == 'workflow_dispatch' && inputs.build_confirmed == true && github.event.repository.private
         uses: actions/upload-artifact@v5
         with:
           name: personal-calendar-debug
           path: app/build/outputs/apk/debug/*.apk
           retention-days: 7
       - name: Encrypt verified personal APK for private handoff
-        if: ${{ !github.event.repository.private }}
+        if: github.event_name == 'workflow_dispatch' && inputs.build_confirmed == true && !github.event.repository.private
         shell: bash
         run: |
           set -euo pipefail
@@ -107,9 +110,24 @@ jobs:
           openssl cms -encrypt -binary -aes-256-gcm -in "${apks[0]}" -outform DER -out "$RUNNER_TEMP/personal-handoff/Calendar-4.2.3-personal.apk.enc" "$RUNNER_TEMP/recipient.pem"
           sha256sum "${apks[0]}" | cut -d' ' -f1 > "$RUNNER_TEMP/personal-handoff/apk.sha256"
       - name: Upload encrypted test handoff
-        if: ${{ !github.event.repository.private }}
+        if: github.event_name == 'workflow_dispatch' && inputs.build_confirmed == true && !github.event.repository.private
         uses: actions/upload-artifact@v5
         with:
           name: personal-calendar-encrypted
           path: ${{ runner.temp }}/personal-handoff/
+          retention-days: 7
+
+      - name: Collect audit reports without APK publication
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: personal-calendar-audit-reports
+          path: |
+            app/build/reports/lint-results-debug.*
+            app/build/test-results/testDebugUnitTest/*.xml
+            app/build/outputs/androidTest-results/connected/**/*.xml
+            app/build/reports/androidTests/connected/
+            ${{ runner.temp }}/gradle-build.log
+            ${{ runner.temp }}/gradle-offline.log
+          if-no-files-found: warn
           retention-days: 7
