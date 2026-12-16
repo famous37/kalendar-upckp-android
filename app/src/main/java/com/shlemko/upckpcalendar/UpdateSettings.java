@@ -17,10 +17,10 @@ final class UpdateSettings {
         automatic.setOnCheckedChangeListener((v,checked)->{
             CalendarPreferences.prefs(a).edit().putBoolean("auto_updates",checked).apply();UpdateWorker.schedule(a);
         });body.addView(automatic);
-        ui.above(body,ui.text(a.getString(R.string.update_frequency),13,ui.muted),2);
-        ui.above(body,ui.text(a.getString(R.string.current_version,BuildConfig.VERSION_NAME),15,ui.ink),16);
-        TextView last=ui.text("",13,ui.muted);ui.above(body,last,5);
-        TextView result=ui.text("",15,ui.ink);ui.above(body,result,8);
+        ui.above(body,ui.text(a.getString(R.string.update_frequency),CalendarUi.META_SP,ui.muted),2);
+        ui.above(body,ui.text(a.getString(R.string.current_version,BuildConfig.VERSION_NAME),CalendarUi.CONTROL_SP,ui.ink),16);
+        TextView last=ui.text("",CalendarUi.META_SP,ui.muted);ui.above(body,last,5);
+        TextView result=ui.text("",CalendarUi.CONTROL_SP,ui.ink);ui.above(body,result,8);
         TextView open=ui.button(a.getString(R.string.open_release),()->{
             ExternalLinks.open(a,UpdateWorker.releaseUrl(a));
         });ui.above(body,open,6);
@@ -42,7 +42,7 @@ final class UpdateSettings {
                     if(!success)result.setText(R.string.update_error);check[0].setEnabled(true);});
             },"manual-release-check").start();
         });ui.above(body,check[0],8);
-        ui.above(body,ui.text(a.getString(R.string.update_policy),12,ui.muted),8);
+        ui.above(body,ui.text(a.getString(R.string.update_policy),CalendarUi.SMALL_SP,ui.muted),8);
         refresh.run();
         ScrollView scroll=ui.scroll(body);scroll.setFillViewport(false);
         CalendarDialog.read(a,a.getString(R.string.updates),scroll);

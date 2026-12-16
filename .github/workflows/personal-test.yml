@@ -10,10 +10,10 @@ jobs:
     if: github.ref == 'refs/heads/test/personal-4.2.2'
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
         with: {distribution: temurin, java-version: '17'}
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v5
         with: {gradle-version: '8.11.1'}
       - name: Import and verify historical icons
         run: |
@@ -54,7 +54,7 @@ jobs:
           script: bash .github/scripts/prepare-test-emulator.sh && gradle --offline --no-daemon -PpersonalTest :app:connectedDebugAndroidTest
       - name: Upload test APK only in a private repository
         if: github.event.repository.private
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: personal-calendar-debug
           path: app/build/outputs/apk/debug/*.apk
@@ -99,7 +99,7 @@ jobs:
           sha256sum "${apks[0]}" | cut -d' ' -f1 > "$RUNNER_TEMP/personal-handoff/apk.sha256"
       - name: Upload encrypted test handoff
         if: ${{ !github.event.repository.private }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: personal-calendar-encrypted
           path: ${{ runner.temp }}/personal-handoff/

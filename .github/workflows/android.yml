@@ -16,7 +16,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: actions/cache/restore@v4
         id: historical-art-cache
         with:
@@ -32,14 +32,14 @@ jobs:
         with:
           path: .cache/historical-art
           key: historical-art-v1-${{ hashFiles('tools/historical-art.json') }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: verified-calendar-art
           path: app/src/main/assets/art/
           if-no-files-found: error
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with: {distribution: temurin, java-version: '17'}
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v5
         with: {gradle-version: '8.11.1'}
       - name: Run independent calendar regression tests
         run: |
@@ -68,11 +68,11 @@ jobs:
             if [ "$attempt" -lt 3 ]; then sleep $((attempt * 30)); fi
           done
           exit 1
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: installable-test-apk
           path: app/build/outputs/apk/debug/*.apk
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: unsigned-build
           path: |
@@ -88,14 +88,14 @@ jobs:
       matrix:
         api: ['24', '30', '35', '37.0']
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: actions/download-artifact@v4
         with:
           name: verified-calendar-art
           path: app/src/main/assets/art/
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with: {distribution: temurin, java-version: '17'}
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v5
         with: {gradle-version: '8.11.1'}
       - name: Prepare instrumentation dependencies
         shell: bash
@@ -125,7 +125,7 @@ jobs:
           profile: pixel_2
           disable-animations: true
           script: bash .github/scripts/run-emulator-tests.sh "${{ matrix.api }}"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         if: always()
         with:
           name: android-${{ matrix.api }}-ui
@@ -148,14 +148,14 @@ jobs:
       group: calendar-signed-release
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: actions/download-artifact@v4
         with:
           name: verified-calendar-art
           path: app/src/main/assets/art/
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with: {distribution: temurin, java-version: '17'}
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v5
         with: {gradle-version: '8.11.1', cache-read-only: true}
       - name: Build and verify permanently signed APK and AAB
         env:
@@ -239,7 +239,7 @@ jobs:
           cp "$aab" signed-release/calendar.aab
           printf '%s\n' "$actual" > signed-release/certificate-sha256.txt
           (cd signed-release && sha256sum calendar.apk calendar.aab > SHA256SUMS.txt)
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: verified-signed-release
           path: signed-release/

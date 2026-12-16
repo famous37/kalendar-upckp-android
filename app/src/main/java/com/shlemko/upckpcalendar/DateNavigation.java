@@ -34,20 +34,20 @@ final class DateNavigation {
         EditText year=number(a,civil[0],tr("Рік","Year"),4);
         EditText month=number(a,civil[1],tr("Місяць","Month"),2);
         EditText day=number(a,monthOnly?1:civil[2],tr("День","Day"),2);
-        TextView label=a.ui.text(tr("Вхідний календар","Input calendar"),14,a.ui.muted);content.addView(label);a.ui.above(content,styles,4);
+        TextView label=a.ui.text(tr("Вхідний календар","Input calendar"),CalendarUi.BODY_SP,a.ui.muted);content.addView(label);a.ui.above(content,styles,4);
         String[] fields={tr("Рік","Year"),tr("Місяць","Month"),tr("День","Day")};
         EditText[] entries={year,month,day};
         boolean stacked=a.getResources().getConfiguration().screenWidthDp<360||a.getResources().getConfiguration().fontScale>1.3f;
         LinearLayout row=stacked?a.ui.column():a.ui.row();
         for(int i=0;i<entries.length;i++){
             LinearLayout field=a.ui.column();a.ui.pad(field,4,4,4,4);
-            field.addView(a.ui.text(fields[i],13,a.ui.muted));a.ui.above(field,entries[i],4);
+            field.addView(a.ui.text(fields[i],CalendarUi.META_SP,a.ui.muted));a.ui.above(field,entries[i],4);
             row.addView(field,stacked?a.ui.box(CalendarUi.MATCH,CalendarUi.WRAP):new LinearLayout.LayoutParams(0,CalendarUi.WRAP,i==0?1.3f:1f));
         }
         a.ui.above(content,row,12);
-        TextView comparison=a.ui.text("",14,a.ui.ink);
+        TextView comparison=a.ui.text("",CalendarUi.BODY_SP,a.ui.ink);
         comparison.setLineSpacing(a.ui.dp(4),1.08f);
-        comparison.setBackground(a.ui.shape(a.ui.bg,12,a.ui.border));
+        comparison.setBackground(a.ui.shape(a.ui.bg,CalendarUi.RADIUS_MD,a.ui.border));
         a.ui.pad(comparison,12,10,12,10);a.ui.above(content,comparison,8);
         content.addView(a.ui.link(R.drawable.ic_info,tr("Про календарні дати","About calendar dates"),"",()->
             CalendarDialog.message(a,tr("Про календарні дати","About calendar dates"),

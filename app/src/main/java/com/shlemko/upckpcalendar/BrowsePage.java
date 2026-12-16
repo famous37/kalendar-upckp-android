@@ -55,11 +55,11 @@ final class BrowsePage {
         empty.setGravity(Gravity.CENTER);
         ui.pad(empty, 16, 18, 16, 32);
         empty.addView(ui.image(search ? R.drawable.ic_search : R.drawable.ic_bookmark, ui.accent), ui.box(24,24));
-        emptyTitle = ui.text("", 18, ui.ink);
+        emptyTitle = ui.text("", SECTION_SP, ui.ink);
         emptyTitle.setTypeface(MEDIUM);
         emptyTitle.setGravity(Gravity.CENTER);
         ui.above(empty, emptyTitle, 12);
-        emptyHint = ui.text("", 14, ui.muted);
+        emptyHint = ui.body("", ui.muted);
         emptyHint.setGravity(Gravity.CENTER);
         ui.above(empty, emptyHint, 7);
         page.addView(empty, new LinearLayout.LayoutParams(MATCH, 0, 1));
@@ -87,7 +87,7 @@ final class BrowsePage {
     }
     private void addSearchBox(LinearLayout page) {
         LinearLayout box = ui.row();
-        box.setBackground(ui.shape(ui.surface, 12, ui.border));
+        box.setBackground(ui.shape(ui.surface, FIELD_RADIUS, ui.border));
         ui.pad(box, 13, 0, 0, 0);
         box.addView(ui.image(R.drawable.ic_search, ui.muted), ui.box(ICON,ICON));
         EditText input = ui.field();

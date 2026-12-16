@@ -18,7 +18,7 @@ final class DayPage {
         LinearLayout controls=ui.row();
         controls.addView(ui.icon(R.drawable.ic_left,ui.ink,a.getString(R.string.previous_day),() -> a.turnDay(-1)),ui.box(48,48));
         TextView today=ui.button(a.getString(R.string.today),() -> a.selectDay(ChurchDate.today()));
-        today.setBackground(ui.pressed(0,24,0));
+        today.setBackground(ui.pressed(0,PILL_RADIUS,0));
         controls.addView(today,ui.flex());
         controls.addView(ui.icon(R.drawable.ic_right,ui.ink,a.getString(R.string.next_day),() -> a.turnDay(1)),ui.box(48,48));
         page.addView(controls);
@@ -60,7 +60,7 @@ final class DayPage {
         Artwork.Work additional=a.prefs.getBoolean("show_icons",true)?Artwork.additionalForDate(a,date):null;
         if(additional!=null){
             LinearLayout link=ui.row();link.setGravity(Gravity.CENTER);link.setMinimumHeight(ui.dp(48));
-            link.setBackground(ui.pressed(0,8,0));link.setFocusable(true);
+            link.setBackground(ui.pressed(0,RADIUS_SM,0));link.setFocusable(true);
             link.addView(ui.image(R.drawable.ic_article,ui.accent),ui.box(ICON,ICON));
             TextView label=ui.text(Artwork.title(additional),Math.max(14,CalendarUi.READING_SP-2),ui.accent);
             ui.pad(label,8,0,0,0);link.addView(label,ui.flex());
@@ -109,7 +109,7 @@ final class DayPage {
         TextView civil=ui.metadata(date.weekday()+" · "+ChurchDate.full(date.civil),smallInk);
         civil.setGravity(Gravity.CENTER_VERTICAL);
         civil.setMinHeight(ui.dp(48));
-        civil.setBackground(ui.pressed(0,6,0));
+        civil.setBackground(ui.pressed(0,RADIUS_SM,0));
         civil.setFocusable(true);
         civil.setContentDescription(a.getString(R.string.choose_civil,ChurchDate.full(date.civil)));
         civil.setOnClickListener(v -> a.picker(date.jdn)); row.addView(civil,ui.flex());
@@ -123,7 +123,7 @@ final class DayPage {
         TextView headline=ui.serif(ChurchDate.format(primaryOld?date.old:date.civil),32,dateInk);
         headline.setOnClickListener(v->a.picker(date.jdn));headline.setFocusable(true);
         content.addView(headline);
-        TextView caption=ui.text(primaryOld?CalendarPreferences.label(a)+" · "+date.old[0]:a.getString(R.string.civil_year,date.civil[0]),14,smallInk);
+        TextView caption=ui.text(primaryOld?CalendarPreferences.label(a)+" · "+date.old[0]:a.getString(R.string.civil_year,date.civil[0]),BODY_SP,smallInk);
         ui.above(content,caption,3);
         frame.addView(content,new FrameLayout.LayoutParams(MATCH,WRAP)); return frame;
     }
@@ -134,7 +134,7 @@ final class DayPage {
     }
     private void illustration(LinearLayout page,Artwork.Work work) {
         FrameLayout frame=new FrameLayout(a);
-        frame.setBackground(ui.shape(ui.surface,12,0)); frame.setClipToOutline(true);
+        frame.setBackground(ui.shape(ui.surface,RADIUS_MD,0)); frame.setClipToOutline(true);
         ImageView image=new ImageView(a);
         image.setScaleType(ImageView.ScaleType.FIT_CENTER);
         image.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);

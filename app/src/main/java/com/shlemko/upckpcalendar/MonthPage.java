@@ -20,10 +20,10 @@ final class MonthPage {
         int width=a.getResources().getConfiguration().screenWidthDp;
         int gutter=width<384?Math.min(20,Math.max(4,(width-336)/2)):Math.max(20,(width-640)/2);
         float density=a.getResources().getDisplayMetrics().density;
-        float dateWidth=ui.text("30",18,ui.ink).getPaint().measureText("30");
+        float dateWidth=ui.text("30",SECTION_SP,ui.ink).getPaint().measureText("30");
         float weekdayWidth=0;
         for(String label:new String[]{"Mon","Tue","Wed","Thu","Fri","Sat","Sun","Пн","Вт","Ср","Чт","Пт","Сб","Нд"})
-            weekdayWidth=Math.max(weekdayWidth,ui.text(label,13,ui.ink).getPaint().measureText(label));
+            weekdayWidth=Math.max(weekdayWidth,ui.text(label,META_SP,ui.ink).getPaint().measureText(label));
         cellWidth=Math.max(48,(int)Math.ceil(Math.max(dateWidth,weekdayWidth)/density)+8);
         fixedCellWidth=width-2*gutter<7*cellWidth;
         int[] civil=CalendarMath.fromJulianDayGregorian(a.monthAnchor);
@@ -47,7 +47,7 @@ final class MonthPage {
         grid.setId(R.id.month_grid);
         LinearLayout weekhead=ui.row();
         for(int i=0;i<7;i++) {
-            TextView header=ui.text((ChurchDate.language.getLanguage().equals("en")?new String[]{"Mon","Tue","Wed","Thu","Fri","Sat","Sun"}[i]:WEEK[i]),13,i==6?ui.accent:ui.muted);
+            TextView header=ui.text((ChurchDate.language.getLanguage().equals("en")?new String[]{"Mon","Tue","Wed","Thu","Fri","Sat","Sun"}[i]:WEEK[i]),META_SP,i==6?ui.accent:ui.muted);
             header.setGravity(Gravity.CENTER);ui.pad(header,0,8,0,8);weekhead.addView(header,cellParams(WRAP));
         }
         grid.addView(weekhead);ui.rule(grid);
@@ -88,7 +88,7 @@ final class MonthPage {
             ui.above(preview,ui.reading(name,CalendarUi.READING_SP,ui.ink),4);
         TextView open=ui.button(a.getString(R.string.open_day),()->a.selectDay(selected.jdn));
         open.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);ui.pad(open,0,2,0,2);
-        open.setBackground(ui.pressed(0,6,0));preview.addView(open);
+        open.setBackground(ui.pressed(0,RADIUS_SM,0));preview.addView(open);
         ui.above(page,preview,10);
         page.addView(ui.link(R.drawable.ic_info,a.getString(R.string.legend),"",()->CalendarDialog.message(a,a.getString(R.string.legend),a.getString(R.string.legend_text))));
         page.addView(ui.link(R.drawable.ic_calculator,a.getString(R.string.feast_calculator),"",()->InfoPages.pascha(a,year)));
@@ -109,9 +109,9 @@ final class MonthPage {
         LinearLayout v=ui.column();v.setGravity(Gravity.CENTER);ui.pad(v,0,4,0,3);v.setMinimumHeight(ui.dp(52));
         boolean selected=d.jdn==a.monthAnchor, current=d.jdn==today, great=DayAppearance.great(d);
         int ink=selected?PAPER:great||Math.floorMod(d.jdn,7)==6?ui.accent:ui.ink;
-        v.setBackground(ui.pressed(selected?WINE:0,10,current?(selected?GOLD:ui.accent):0));
-        v.addView(ui.text(String.valueOf(d.civil[2]),18,ink),ui.box(WRAP,WRAP));
-        if(d.old[2]!=d.civil[2] || d.old[1]!=d.civil[1]) v.addView(ui.text(String.valueOf(d.old[2]),12,selected?PAPER:ui.muted),ui.box(WRAP,WRAP));
+        v.setBackground(ui.pressed(selected?WINE:0,RADIUS_MD,current?(selected?GOLD:ui.accent):0));
+        v.addView(ui.text(String.valueOf(d.civil[2]),SECTION_SP,ink),ui.box(WRAP,WRAP));
+        if(d.old[2]!=d.civil[2] || d.old[1]!=d.civil[1]) v.addView(ui.text(String.valueOf(d.old[2]),SMALL_SP,selected?PAPER:ui.muted),ui.box(WRAP,WRAP));
         v.addView(new Marks(a,ui,great,false,false,selected),ui.box(26,6));
         v.setContentDescription(d.weekday()+", "+ChurchDate.full(d.civil)+", "+CalendarPreferences.label(a)+", "+ChurchDate.format(d.old)
             +(current?", "+a.getString(R.string.today):"")+(great?", "+a.getString(R.string.great_feast):""));

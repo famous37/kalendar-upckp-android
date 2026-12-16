@@ -55,7 +55,7 @@ final class CalendarArticle {
             TextView name=ui.serif(section.getString("toc"),CalendarUi.READING_SP,ui.ink);
             ui.pad(name,4,0,8,0);row.addView(name,ui.flex());
             row.addView(ui.image(R.drawable.ic_right,ui.muted),ui.box(18,18));
-            row.setBackground(ui.pressed(0,8,0));row.setFocusable(true);
+            row.setBackground(ui.pressed(0,RADIUS_SM,0));row.setFocusable(true);
             row.setTag("article_toc_"+index);
             row.setContentDescription(section.getString("toc"));
             row.setOnClickListener(v->a.showArticleSection(index));page.addView(row,ui.box(MATCH,WRAP));ui.rule(page);
@@ -116,7 +116,7 @@ final class CalendarArticle {
             case "aside":{
                 TextView v=ui.serif(b.getString("text"),CalendarUi.READING_SP,ui.ink);
                 v.setTextIsSelectable(true);v.setLineSpacing(ui.dp(3),1.12f);
-                ui.pad(v,12,10,12,10);v.setBackground(ui.shape(ui.surface,10,ui.border));
+                ui.pad(v,12,10,12,10);v.setBackground(ui.shape(ui.surface,RADIUS_MD,ui.border));
                 ui.above(page,v,12);break;
             }
             case "table":table(b.getJSONArray("headers"),b.getJSONArray("rows"));break;
@@ -127,7 +127,7 @@ final class CalendarArticle {
                     String label=String.format(java.util.Locale.ROOT,"[%02d] %s",i+1,item.getString("text"));
                     TextView link=ui.serif(label,Math.max(15,CalendarUi.READING_SP-1),ui.accent);
                     ui.pad(link,0,8,0,8);link.setMinHeight(ui.dp(48));link.setFocusable(true);
-                    link.setBackground(ui.pressed(0,8,0));link.setOnClickListener(v->ExternalLinks.open(a,url));page.addView(link);ui.rule(page);
+                    link.setBackground(ui.pressed(0,RADIUS_SM,0));link.setOnClickListener(v->ExternalLinks.open(a,url));page.addView(link);ui.rule(page);
                 }break;
             }
             default:throw new JSONException("Unknown article block");
@@ -136,7 +136,7 @@ final class CalendarArticle {
     private void table(JSONArray headers,JSONArray rows)throws JSONException{
         // Keep all source cells, using grouped rows on phones and compact date pairs
         // rather than separate oversized cards or horizontally clipped tables.
-        LinearLayout group=ui.column();ui.pad(group,12,2,12,2);group.setBackground(ui.shape(ui.surface,12,ui.border));
+        LinearLayout group=ui.column();ui.pad(group,12,2,12,2);group.setBackground(ui.shape(ui.surface,RADIUS_MD,ui.border));
         for(int i=0;i<rows.length();i++){
             JSONArray row=rows.getJSONArray(i);
             if(row.length()!=headers.length())throw new JSONException("Table width");

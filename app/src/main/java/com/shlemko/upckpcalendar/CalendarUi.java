@@ -21,6 +21,9 @@ final class CalendarUi {
     static final int TOUCH=48, ICON=24, CONTROL_SP=16, SECTION_SP=18;
     static final int READING_SP=18, META_SP=13, TITLE_SP=22, ROW_HEIGHT=52, CARD_RADIUS=14, FIELD_RADIUS=12;
     static final int XS=4, SM=8, MD=12, LG=16, XL=20;
+    // Single type and corner scale: every screen draws from these, never from literals.
+    static final int BODY_SP=14, SMALL_SP=12;
+    static final int RADIUS_SM=8, RADIUS_MD=FIELD_RADIUS, SHEET_RADIUS=20, PILL_RADIUS=24;
     static final int WINE = 0xff602b3a, GOLD = 0xffc9ad83, PAPER = 0xfff4ebdb;
     final Activity activity;
     final boolean dark, black;
@@ -51,7 +54,8 @@ final class CalendarUi {
         return v;
     }
     TextView metadata(String label,int color){return text(label,META_SP,color);}
-    TextView sectionLabel(String label){TextView v=text(label,14,accent);v.setTypeface(MEDIUM);return v;}
+    TextView body(CharSequence label,int color){return text(label,BODY_SP,color);}
+    TextView sectionLabel(String label){TextView v=text(label,BODY_SP,accent);v.setTypeface(MEDIUM);return v;}
     void card(View v){v.setBackground(shape(surface,CARD_RADIUS,border));}
     void rowMetrics(LinearLayout row){pad(row,0,SM,0,SM);row.setMinimumHeight(dp(ROW_HEIGHT));}
     int dp(float n) { return Math.round(activity.getResources().getDisplayMetrics().density * n); }
@@ -153,7 +157,7 @@ final class CalendarUi {
         };
         spinner.setAdapter(adapter);spinner.setSelection(selected);
         spinner.setContentDescription(description);spinner.setMinimumHeight(dp(TOUCH));
-        spinner.setPopupBackgroundDrawable(shape(surface,10,border));
+        spinner.setPopupBackgroundDrawable(shape(surface,RADIUS_MD,border));
         // Retain the native drop-down affordance, tint it to the current palette.
         spinner.setBackgroundTintList(ColorStateList.valueOf(accent));
         return spinner;
@@ -165,7 +169,7 @@ final class CalendarUi {
         v.setMinHeight(dp(TOUCH));
     }
     TextView small(String value, int color) {
-        TextView v = text(value, 12, color);
+        TextView v = text(value, SMALL_SP, color);
         v.setTypeface(MEDIUM);
         v.setLetterSpacing(0.025f);
         return v;
@@ -202,7 +206,7 @@ final class CalendarUi {
         pad(b,inset,inset,inset,inset);
         b.setMinimumWidth(dp(TOUCH)); b.setMinimumHeight(dp(TOUCH));
         b.setContentDescription(description);
-        b.setBackground(pressed(0, 24, 0));
+        b.setBackground(pressed(0, PILL_RADIUS, 0));
         b.setOnClickListener(v -> click.run());
         b.setFocusable(true);
         return b;
@@ -211,9 +215,9 @@ final class CalendarUi {
         TextView b = text(label, CONTROL_SP, accent);
         b.setTypeface(MEDIUM);
         b.setGravity(Gravity.CENTER);
-        b.setMinHeight(dp(48));
+        b.setMinHeight(dp(TOUCH));
         pad(b, 10, 4, 10, 4);
-        b.setBackground(pressed(blush, 12, 0));
+        b.setBackground(pressed(blush, RADIUS_MD, 0));
         b.setFocusable(true);
         b.setOnClickListener(v -> click.run());
         return b;
@@ -242,7 +246,7 @@ final class CalendarUi {
         if (!detail.isEmpty()) above(words, metadata(detail,muted), 3);
         row.addView(words, flex());
         row.addView(image(R.drawable.ic_right, muted), box(18,18));
-        row.setBackground(pressed(0, 8, 0));
+        row.setBackground(pressed(0, RADIUS_SM, 0));
         row.setFocusable(true);
         row.setOnClickListener(v -> action.run());
         return row;

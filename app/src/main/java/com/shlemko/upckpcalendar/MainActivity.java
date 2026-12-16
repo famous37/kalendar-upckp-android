@@ -203,7 +203,7 @@ public final class MainActivity extends Activity {
         languageButton.setTextSize(CONTROL_SP);
         languageButton.setTypeface(CalendarUi.MEDIUM);
         languageButton.setLetterSpacing(0.01f);
-        languageButton.setBackground(ui.pressed(0,24,0));
+        languageButton.setBackground(ui.pressed(0,PILL_RADIUS,0));
         ui.pad(languageButton,0,0,0,0);
         languageButton.setGravity(android.view.Gravity.CENTER);
         languageButton.setContentDescription(getString(R.string.switch_language));
@@ -247,7 +247,7 @@ public final class MainActivity extends Activity {
             ImageView glyph = ui.image(TAB_ICONS[i], active ? ui.accent : ui.muted);
             ui.pad(glyph, 12, 7, 12, 7);
             glyph.setDuplicateParentStateEnabled(true);
-            glyph.setBackground(ui.pressed(active?ui.blush:0,12,0));
+            glyph.setBackground(ui.pressed(active?ui.blush:0,RADIUS_MD,0));
             item.addView(glyph, ui.box(48,38));
             item.setSelected(active);
             item.setFocusable(true);
@@ -265,12 +265,12 @@ public final class MainActivity extends Activity {
         LinearLayout item=ui.column();item.setGravity(Gravity.CENTER);item.setMinimumHeight(ui.dp(48));
         item.setTag(tag);item.setContentDescription(label);item.setEnabled(enabled);item.setFocusable(enabled);
         boolean selected=articleSection<0 && "article_nav_contents".equals(tag);
-        item.setBackground(ui.pressed(0,12,0));item.setSelected(selected);
+        item.setBackground(ui.pressed(0,RADIUS_MD,0));item.setSelected(selected);
         ImageView image=ui.image(icon,(enabled||selected)?ui.accent:ui.muted);
         image.setAlpha(enabled||selected?1f:.4f);
         ui.pad(image,12,7,12,7);
         image.setDuplicateParentStateEnabled(true);
-        image.setBackground(ui.pressed(selected?ui.blush:0,12,0));
+        image.setBackground(ui.pressed(selected?ui.blush:0,RADIUS_MD,0));
         item.addView(image,ui.box(48,38));
         if(enabled)item.setOnClickListener(v->action.run());tabs.addView(item,ui.flex());
     }

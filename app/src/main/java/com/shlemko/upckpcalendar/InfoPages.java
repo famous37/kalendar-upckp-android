@@ -80,8 +80,8 @@ final class InfoPages {
     private void switchRow(LinearLayout page,int title,int hint,boolean checked,Runnable change) {
         LinearLayout row=ui.row();ui.rowMetrics(row);
         LinearLayout words=ui.column();
-        words.addView(ui.text(a.getString(title),16,ui.ink));
-        if(hint!=0)ui.above(words,ui.text(a.getString(hint),14,ui.muted),2);
+        words.addView(ui.text(a.getString(title),CONTROL_SP,ui.ink));
+        if(hint!=0)ui.above(words,ui.text(a.getString(hint),BODY_SP,ui.muted),2);
         ui.pad(words,0,0,8,0);row.addView(words,ui.flex());
         Switch control=new Switch(a);ui.styleSwitch(control);control.setChecked(checked);
         control.setMinHeight(ui.dp(48));control.setMinWidth(ui.dp(48));
@@ -94,15 +94,15 @@ final class InfoPages {
         ui.card(header);
         header.addView(ui.image(R.drawable.launcher_selected,0),ui.box(56,56));
         LinearLayout identity=ui.column();ui.pad(identity,12,0,0,0);
-        TextView name=ui.text(a.getString(R.string.app_name),19,ui.ink);
+        TextView name=ui.text(a.getString(R.string.app_name),SECTION_SP,ui.ink);
         name.setTypeface(CalendarUi.MEDIUM);identity.addView(name);
-        ui.above(identity,ui.text(a.getString(R.string.about_version,BuildConfig.VERSION_NAME),12,ui.muted),2);
+        ui.above(identity,ui.text(a.getString(R.string.about_version,BuildConfig.VERSION_NAME),SMALL_SP,ui.muted),2);
         header.addView(identity,ui.flex());page.addView(header);
         aboutText(page,R.string.about_summary,12);
         aboutSection(page,R.string.about_content_heading,R.string.about_features);
         aboutSection(page,R.string.about_calendar_heading,R.string.about_traditions);
         aboutSection(page,R.string.about_dedication_heading,R.string.dedication);
-        ui.above(page,ui.text(a.getString(R.string.developer_credit),14,ui.muted),12);
+        ui.above(page,ui.text(a.getString(R.string.developer_credit),BODY_SP,ui.muted),12);
         ui.above(page,ui.sectionLabel(a.getString(R.string.about_sources_heading)),16);
         ui.rule(page);
         page.addView(ui.link(R.drawable.ic_book,a.getString(R.string.licenses),"",this::credits));
@@ -113,13 +113,13 @@ final class InfoPages {
         ui.heading(page,a.getString(title));aboutText(page,value,3);
     }
     private void aboutText(LinearLayout page,int resource,int spacing){
-        TextView body=ui.text(a.getString(resource),17,ui.ink);
+        TextView body=ui.text(a.getString(resource),CONTROL_SP,ui.ink);
         body.setLineSpacing(ui.dp(2),1.10f);body.setTextIsSelectable(true);
         ui.above(page,body,spacing);
     }
     private void credits() {
         LinearLayout body=ui.page();ui.pad(body,18,8,18,14);
-        body.addView(ui.text(a.getString(R.string.adaptations),14,ui.muted));
+        body.addView(ui.text(a.getString(R.string.adaptations),BODY_SP,ui.muted));
         for(Artwork.Work work:Artwork.catalogue(a))
             body.addView(ui.link(0,Artwork.title(work),Artwork.credit(work),()->ExternalLinks.open(a,work.source)));
         ui.rule(body);

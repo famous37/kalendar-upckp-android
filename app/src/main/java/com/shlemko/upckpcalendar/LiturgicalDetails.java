@@ -87,7 +87,7 @@ final class LiturgicalDetails {
     static void show(MainActivity a,ChurchDate date) {
         boolean en=date.locale.getLanguage().equals("en");
         LinearLayout body=a.ui.page();
-        TextView dateLabel=a.ui.text(date.weekday()+" · "+ChurchDate.full(date.civil,date.locale),14,a.ui.accent);
+        TextView dateLabel=a.ui.text(date.weekday()+" · "+ChurchDate.full(date.civil,date.locale),CalendarUi.BODY_SP,a.ui.accent);
         body.addView(dateLabel);
         CalendarData.Day commemorations=date.record(a.data);
         if(!date.movable().isEmpty())a.ui.above(body,a.ui.metadata(CommemorationUi.qualifiedMoving(date),a.ui.ink),4);

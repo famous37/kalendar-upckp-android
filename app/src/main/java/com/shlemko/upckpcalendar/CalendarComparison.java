@@ -47,12 +47,12 @@ final class CalendarComparison {
         String[] labels=en ? new String[]{"Julian · traditional Pascha","Revised Julian · traditional Pascha","Gregorian · Western Pascha"} :
             new String[]{"Юліанський · традиційна пасхалія","Новоюліанський · традиційна пасхалія","Григоріанський · західна пасхалія"};
         LinearLayout body=ui.page();
-        LinearLayout control=ui.row();control.addView(ui.text(en?"Civil year":"Цивільний рік",16,ui.ink),ui.flex());
+        LinearLayout control=ui.row();control.addView(ui.text(en?"Civil year":"Цивільний рік",CONTROL_SP,ui.ink),ui.flex());
         EditText year=ui.field();year.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);year.setTypeface(ui.controlFont());
         year.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(4)});
         year.setText(String.valueOf(Math.max(1,Math.min(9999,initialYear))));year.setSelectAllOnFocus(true);
         year.setContentDescription(en?"Civil year":"Цивільний рік");control.addView(year,ui.box(100,WRAP));body.addView(control);
-        ui.above(body,ui.text(en?"Civil dates for Byzantine models. Opening a date does not change your selected calendar.":"Цивільні дати для візантійських моделей. Перехід до дати не змінює обраного календаря.",14,ui.muted),4);
+        ui.above(body,ui.text(en?"Civil dates for Byzantine models. Opening a date does not change your selected calendar.":"Цивільні дати для візантійських моделей. Перехід до дати не змінює обраного календаря.",BODY_SP,ui.muted),4);
         LinearLayout results=ui.column();ScrollView scroll=ui.scroll(results);body.addView(scroll,new LinearLayout.LayoutParams(MATCH,0,1));
         CalendarDialog dialog=new CalendarDialog(a,title(a),body);
         Runnable update=()->{
@@ -66,11 +66,11 @@ final class CalendarComparison {
                 ui.above(results,ui.reading(en?entry.getKey():names.getOrDefault(entry.getKey(),entry.getKey()),CalendarUi.READING_SP,ui.ink),12);
                 for(int k=0;k<labels.length;k++){
                     java.util.List<Integer> occurrences=entry.getValue().get(k);
-                    if(occurrences.isEmpty())ui.above(results,ui.text(labels[k]+" · "+(en?"No occurrence in this civil year":"Немає дати в цьому цивільному році"),14,ui.muted),3);
+                    if(occurrences.isEmpty())ui.above(results,ui.text(labels[k]+" · "+(en?"No occurrence in this civil year":"Немає дати в цьому цивільному році"),BODY_SP,ui.muted),3);
                     for(int jdn:occurrences){
                         String value=ChurchDate.full(CalendarMath.fromJulianDayGregorian(jdn));
                         if(DateNavigation.supported(jdn))results.addView(ui.link(0,labels[k],value,()->{dialog.dismiss();a.selectDay(jdn);}));
-                        else ui.above(results,ui.text(labels[k]+" · "+value,14,ui.muted),3);
+                        else ui.above(results,ui.text(labels[k]+" · "+value,BODY_SP,ui.muted),3);
                     }
                 }
                 ui.rule(results);

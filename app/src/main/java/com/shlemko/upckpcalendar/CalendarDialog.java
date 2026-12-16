@@ -39,7 +39,7 @@ final class CalendarDialog {
             }
         };
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackground(compact?ui.shape(ui.surface,20,ui.border):new ColorDrawable(ui.bg));
+        root.setBackground(compact?ui.shape(ui.surface,SHEET_RADIUS,ui.border):new ColorDrawable(ui.bg));
         if(compact)root.setClipToOutline(true);
         root.setFocusableInTouchMode(true);
         int gutter=compact?ui.dp(16):ui.page().getPaddingLeft();
@@ -80,7 +80,7 @@ final class CalendarDialog {
     }
     void secondaryAction(String label,Runnable run){
         TextView secondary=ui.button(label,run);
-        secondary.setBackground(ui.pressed(0,12,ui.border));
+        secondary.setBackground(ui.pressed(0,RADIUS_MD,ui.border));
         if(actions.getChildCount()==1&&ui.activity.getResources().getConfiguration().fontScale<=1.3f
                 &&ui.activity.getResources().getConfiguration().screenWidthDp>=340){
             View primary=actions.getChildAt(0);
@@ -106,10 +106,10 @@ final class CalendarDialog {
             f.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(2)});
             f.setText(String.format(java.util.Locale.ROOT,"%02d",values[i]));
             f.setContentDescription(labels[i]);f.setSelectAllOnFocus(true);
-            ui.above(body,ui.text(labels[i],14,ui.muted),10);ui.above(body,f,4);
+            ui.above(body,ui.text(labels[i],BODY_SP,ui.muted),10);ui.above(body,f,4);
         }
         CalendarDialog sheet=new CalendarDialog(a,a.getString(R.string.reminder_time),ui.scroll(body),true);
-        TextView error=ui.text("",14,ui.accent);ui.above(body,error,8);
+        TextView error=ui.text("",BODY_SP,ui.accent);ui.above(body,error,8);
         TextView save=sheet.action(a.getString(R.string.choose),()->{
             int h=Integer.parseInt(hour.getText().toString()),m=Integer.parseInt(minute.getText().toString());
             sheet.dismiss();callback.accept(h*60+m);
@@ -164,11 +164,11 @@ final class CalendarDialog {
             LinearLayout row=ui.row();
             ui.pad(row,8,8,8,8);
             row.setMinimumHeight(ui.dp(52));
-            TextView label=ui.text(options[i],16,ui.ink);
+            TextView label=ui.text(options[i],CONTROL_SP,ui.ink);
             row.addView(label,ui.flex());
             if(i==selected)row.addView(ui.image(R.drawable.ic_check,ui.accent),ui.box(24,24));
             row.setSelected(i==selected);
-            row.setBackground(ui.pressed(i==selected?ui.blush:0,12,0));
+            row.setBackground(ui.pressed(i==selected?ui.blush:0,RADIUS_MD,0));
             row.setFocusable(true);
             row.setOnClickListener(v->{sheet.dismiss();callback.accept(index);});
             body.addView(row,ui.box(MATCH,WRAP));
