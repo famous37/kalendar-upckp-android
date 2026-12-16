@@ -1,0 +1,142 @@
+{
+  "agapitus_kyiv_caves": {
+    "approved": true,
+    "sha256": "0f6302c99eedce6f9fe66301c13c8262439b77c002aa982bd98a631bff9caa86"
+  },
+  "all_saints": {
+    "approved": true,
+    "sha256": "2a9e1b8b3acf48247f30fed3b726be88318664effbd947cf9070799521608fcc"
+  },
+  "annunciation": {
+    "approved": true,
+    "sha256": "462fc1c7b812ee750558b08b5246959e76600f1864775279badb8b5e552cd7ab"
+  },
+  "archangel_michael": {
+    "approved": true,
+    "sha256": "1853b4982c1874cdf541d7b2f624047a37c9e9d7999d74a74174a1ac40b513e2"
+  },
+  "ascension": {
+    "approved": true,
+    "sha256": "7b9cec886a02f4106cc6440e10edf7be5156503e60cb039d8bdfba041f0c3fda"
+  },
+  "baptism": {
+    "approved": true,
+    "sha256": "a5e0f43c53ff2a8c99f2230f20173e167322ea911fd4dfc6672121cb8303967d"
+  },
+  "bartholomew_barnabas": {
+    "approved": true,
+    "sha256": "d7994d564abf879e7a1b0c256ed02014f41853dddb6743fc201f6abe6ef3a162"
+  },
+  "beheading_john": {
+    "approved": true,
+    "sha256": "d4b0cfb6c897f11b97dadee9c76e34e12daba270a414fd1464f5e4f01faef4f6"
+  },
+  "circumcision": {
+    "approved": true,
+    "sha256": "097018b192f26db604b50947a482801424318c644f3fd06f65f684e5520f58ee"
+  },
+  "cross": {
+    "approved": true,
+    "sha256": "4318ce1b932d4eef461a4dffcc280f10222cb2c96bc290c52a1704e5ff47c212"
+  },
+  "demetrius": {
+    "approved": true,
+    "sha256": "6f55a0097ba6c5c5a69047241359dc56c9b00cfa93a5a99bdb06f7596261ec44"
+  },
+  "dormition": {
+    "approved": true,
+    "sha256": "52d73cd0d435d1d1cf3989174ef2d765697fe59fe46ae0a2fe04fe7647a818dd"
+  },
+  "elijah": {
+    "approved": true,
+    "sha256": "28f812f3ca9eff27f3abe03badcc7dfb40cb2c7a7e05cdf42ea46b503bc33063"
+  },
+  "george": {
+    "approved": true,
+    "sha256": "5022e77a71c4bc27afc8545344dcc192cb144140d22c0cf8f036a70d1e1136b9"
+  },
+  "gregory_palamas": {
+    "approved": true,
+    "sha256": "3fbae0ed958789fae385f42c2c189dbd8cbb26808c977b8f69ec20273033991f"
+  },
+  "john_climacus": {
+    "approved": true,
+    "sha256": "1ef0fe7210110cd829be06ed7d379d0aafad3015265972fade1114139b2e4ba4"
+  },
+  "lazarus_raising": {
+    "approved": true,
+    "sha256": "5f3655a9688c406072d62daa0358263494baaa744884bc6ded32cbd192b1b88c"
+  },
+  "mary_egypt": {
+    "approved": true,
+    "sha256": "5ae16f35a6a460875380837fc41146817a1013e110cdf14dc6764994993c14f6"
+  },
+  "meeting": {
+    "approved": true,
+    "sha256": "438df89367705e9465968e609fb3ddb30bc7069fb3d11e251f24f167b7286866"
+  },
+  "nativity": {
+    "approved": true,
+    "sha256": "53ef6ef46b4e11a76bf92963d473b87a54172324bb81cfe3e723037f889e41d6"
+  },
+  "nativity_john_baptist": {
+    "approved": true,
+    "sha256": "81146381fd53eecadd6ef9e548b5c047b90bd06d4f662a9864a2ba4074066d15"
+  },
+  "nativity_mary": {
+    "approved": true,
+    "sha256": "f65ff541d9f819a6e991e04149ceba8294e0c446dd2b04b2b85d2c4a94dc51a6"
+  },
+  "nicholas": {
+    "approved": true,
+    "sha256": "cf03141f53d7deef0e79ae33cc0f50b2bac28f3136f15fc05f6833b6fef39320"
+  },
+  "olha": {
+    "approved": true,
+    "sha256": "a31938bfcad13d24b43d85bb1b382f5eb301a9879835d025f46b684ab3b2cef7"
+  },
+  "palm": {
+    "approved": true,
+    "sha256": "7d0fb8086991e7c20916d317b772019ed9b001d437d29de0b529a229872b3891"
+  },
+  "panteleimon": {
+    "approved": true,
+    "sha256": "02458a195115aaed5b17cbc8168bb3d398a0574dba692b3f680965d949675fd7"
+  },
+  "pascha": {
+    "approved": true,
+    "sha256": "5d7a74af7769ec550c83964f636c933225b09c69de6014b541ea7b44d1c1b681"
+  },
+  "pentecost": {
+    "approved": true,
+    "sha256": "06ce99617d1afcf408377e49de7598129c1f9787eddffc3450c3eb0168a81d49"
+  },
+  "peter_paul": {
+    "approved": true,
+    "sha256": "5ec3e03970e27e5ecb2e95669aad975fdda9520ce9960fb279a14a0db36d2b9e"
+  },
+  "pokrov": {
+    "approved": true,
+    "sha256": "5bd89ccd36daf92964dc823205ce4ec8279901e3a6c0836bbc60a847c3989d66"
+  },
+  "presentation": {
+    "approved": true,
+    "sha256": "b35ef25e670246b929dfcd9ada51497967988c115aafe100276608bf36799b43"
+  },
+  "protection_cross": {
+    "approved": true,
+    "sha256": "5336f6a5db480245adf41303e74fa0189d7ebc6a7278e82df6d142a5b58b9f54"
+  },
+  "transfiguration": {
+    "approved": true,
+    "sha256": "d4b421bba344b3ede27f7830a872ab4192fc4bb1462ce08b5082e10eb3ce7f59"
+  },
+  "triumph_orthodoxy": {
+    "approved": true,
+    "sha256": "3b6162a9da470173cb24e4f510fba1ed8b78177300f9fcb6955b84a376261232"
+  },
+  "volodymyr": {
+    "approved": true,
+    "sha256": "6056fc36255cef9a8f91b5bb088041a66d01c27c70343b79b40cf3e422487d6e"
+  }
+}
