@@ -6,12 +6,12 @@
     "days": 366,
     "ukEntries": 1829,
     "enEntries": 1869,
-    "covered": 84,
-    "sourcePinned": 77,
-    "uncovered": 282,
+    "covered": 93,
+    "sourcePinned": 84,
+    "uncovered": 273,
     "baseImages": 20,
-    "importRecords": 67,
-    "allImages": 87
+    "importRecords": 72,
+    "allImages": 92
   },
   "dates": [
     {
@@ -536,8 +536,10 @@
         "Venerable Macarius of Zhabyn, wonderworker of Belev (1623).",
         "Martyrs Manuel, George, Peter and Leontius, bishops; Sionius, Gabriel, John, Leontius and Parodus, presbyters; and 377 others (c. 817)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "timothy_apostle"
+      ],
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -780,8 +782,10 @@
         "Venerable Peter of Galatia (429).",
         "Venerable Vendemian, hermit of Bithynia (c. 512)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "tryphon"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -848,8 +852,10 @@
         "Hieromartyr Abraham, Bishop of Arbela (c. 344–347).",
         "Venerable Nicholas the Confessor, abbot of Studion (868)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "isidore_pelusium"
+      ],
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -979,8 +985,10 @@
         "Virgin Martyrs Ennatha, Valentina and Paula (308).",
         "Icon of the Mother of God “Fiery in Appearance”."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "charalambos"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -1072,8 +1080,10 @@
         "Venerable Maron, Syrian hermit (4th c.).",
         "St Abraham, Bishop of Carrhae (5th c.)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "cyril_methodius"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -1280,8 +1290,10 @@
         "First (4th c.) and Second (452) Finding of the Head of John the Forerunner.",
         "Venerable Erasmus of the Kyiv Caves, in the Near Caves (c. 1160)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "john"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -1332,8 +1344,10 @@
         "Venerable Titus, formerly a soldier, of the Kyiv Caves, in the Far Caves (14th c.).",
         "Venerable Thalelaeus the Syrian (c. 460)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "basil_procopius"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -1360,8 +1374,10 @@
         "Hieromartyr Nestor, Bishop of Magydus (250).",
         "Venerable women Marina and Cyra (c. 450)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "basil_procopius"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -3275,8 +3291,10 @@
         "Third Finding of the Head of John the Forerunner and Baptist of the Lord (c. 850).",
         "Hieromartyr Therapon, Bishop of Cyprus (4th c.)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "john"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {

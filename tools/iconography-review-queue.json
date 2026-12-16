@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "scope": "Candidates excluded from active import until reviewed",
+  "entries": [
+    {
+      "date": "01-09",
+      "subject_uk": "Мученик Полієвкт Мелітинський",
+      "source": "https://commons.wikimedia.org/wiki/Menologion_of_Basil_II",
+      "folio": 302,
+      "status": "identity_and_visual_review_required",
+      "note": "Полієвкт Кесарійський (груднева пам’ять) не є безпечною заміною; ідентифікувати окремий файл арк. 302."
+    },
+    {
+      "date": "01-13",
+      "subject_uk": "Мученики Єрмил та Стратонік",
+      "source": "https://commons.wikimedia.org/wiki/File:Hermylus_and_Stratonicus_at_Belgrade_(Menologion_of_Basil_II).jpg",
+      "sha1": "4669d865ff5036ebb7a75fa6c6cbaded34619fb9",
+      "status": "visual_review_required",
+      "note": "Сцена мучеництва; знайти портретну альтернативу або перевірити історичне зображення."
+    },
+    {
+      "date": "01-23",
+      "subject_uk": "Священномученик Климент Анкирський",
+      "source": "https://commons.wikimedia.org/wiki/File:Menologion_of_Basil_II_-_Clement_of_Ankyra.jpg",
+      "sha1": "4e1c5cb37cf27cb0b2f787768166cbd06a133aed",
+      "status": "visual_review_required",
+      "note": "Категорія сцен страти; не активувати до огляду."
+    },
+    {
+      "date": "01-23",
+      "subject_uk": "Преподобний Геннадій Костромський",
+      "source": "https://commons.wikimedia.org/wiki/File:Gennady_Kostromskoy_and_Lyubimogradsky_(XVII_-XVIII_c.).jpeg",
+      "status": "source_details_required",
+      "note": "Альтернативний портрет святого цієї дати; сторінку повністю не вдалося відкрити."
+    },
+    {
+      "date": "02-23",
+      "subject_uk": "Священномученик Полікарп Смирнський",
+      "source": "https://commons.wikimedia.org/wiki/File:Polycarp_of_Smyrna,_Menologion_of_Basil_II.png",
+      "sha1": "b78accad31d3f8b2f894680f19c0332869aef18a",
+      "status": "visual_review_required",
+      "note": "Мінологій Василія II, арк. 419; сцена мучеництва."
+    }
+  ]
+}

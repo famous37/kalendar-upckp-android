@@ -1138,5 +1138,94 @@
       "06-28"
     ],
     "sha1": "2bdaf53a12f97407889d0c7713202d49cf3a2a74"
+  },
+  {
+    "id": "timothy_apostle",
+    "title": "Апостол Тимофій",
+    "title_en": "St Timothy of Ephesus",
+    "file": "Saint Timothy.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Saint_Timothy.jpg",
+    "revision_minute": "2008-03-22T04:47",
+    "original_width": 443,
+    "original_height": 600,
+    "artist": "Ікона · автор і дата невідомі",
+    "artist_en": "Icon · unknown artist and date",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "01-22"
+    ]
+  },
+  {
+    "id": "tryphon",
+    "title": "Мученик Трифон",
+    "title_en": "St Tryphon",
+    "file": "Saint-Triphon-icon-Sozopol-Bulgaria-1857.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Saint-Triphon-icon-Sozopol-Bulgaria-1857.jpg",
+    "revision_minute": "2009-02-18T23:42",
+    "original_width": 1974,
+    "original_height": 3207,
+    "artist": "Іконописець Димитрій · 1857 · храм святого Георгія, Созополь",
+    "artist_en": "Icon painter Dimitar · 1857 · St George Church, Sozopol",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "02-01"
+    ],
+    "sha1": "8e85cfad4940c911826ce0b2517abe3fe704bb33"
+  },
+  {
+    "id": "isidore_pelusium",
+    "title": "Преподобний Ісидор Пелусіотський",
+    "title_en": "St Isidore of Pelusium",
+    "file": "Isidore of Pelusium (Menologion of Basil II).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Isidore_of_Pelusium_(Menologion_of_Basil_II).jpg",
+    "revision_minute": "2012-08-09T09:16",
+    "original_width": 2693,
+    "original_height": 1780,
+    "artist": "Мінологій Василія II · близько 985 р. · Ватиканська бібліотека",
+    "artist_en": "Menologion of Basil II · circa 985 · Vatican Library",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "02-04"
+    ]
+  },
+  {
+    "id": "charalambos",
+    "title": "Священномученик Харалампій",
+    "title_en": "St Charalambos",
+    "file": "Haralambos.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Haralambos.jpg",
+    "revision_minute": "2007-03-13T19:49",
+    "original_width": 341,
+    "original_height": 504,
+    "artist": "Грецька ікона початку XVII ст. · фрагмент",
+    "artist_en": "Greek icon, early 17th century · detail",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "02-10"
+    ],
+    "sha1": "bb6b7694b7a2581f064ecaf0fe2e3f1875da5c7c"
+  },
+  {
+    "id": "basil_procopius",
+    "title": "Преподобні Василій і Прокопій Декаполіти",
+    "title_en": "Ss Basil and Procopius of Decapolis",
+    "file": "Basil and Procopius, Menologion of Basil II.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Basil_and_Procopius%2C_Menologion_of_Basil_II.png",
+    "revision_minute": "2025-08-17T11:11",
+    "original_width": 819,
+    "original_height": 547,
+    "artist": "Мінологій Василія II · близько 985 р. · Ватиканська бібліотека · арк. 426",
+    "artist_en": "Menologion of Basil II · circa 985 · Vatican Library · fol. 426",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "02-27",
+      "02-28"
+    ],
+    "sha1": "a374f011259746c209895be052f5281643883920"
   }
 ]

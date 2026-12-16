@@ -45,7 +45,14 @@ def revision_sha1(item):
     return info["sha1"]
 
 def download_verified(item):
-    expected = item.get("sha1") or revision_sha1(item)
+    expected = item.get("sha1")
+    # New records without a direct URL resolve the reviewed revision first.
+    # Where a published checksum is recorded, both checks must agree.
+    if not item.get("url") or not expected:
+        actual = revision_sha1(item)
+        if expected and expected != actual:
+            raise SystemExit("Commons SHA-1 does not match reviewed source: "+item["id"])
+        expected = actual
     if len(expected) != 40 or any(c not in "0123456789abcdef" for c in expected):
         raise SystemExit("Invalid checksum: " + item["id"])
     cached = cache / expected

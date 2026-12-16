@@ -55,7 +55,7 @@ public class FeastIconCatalogueTest {
                 assertTrue(in.read()!=-1);
             }
         }
-        assertEquals("Complete artwork catalogue",87,ids.size());
+        assertEquals("Complete artwork catalogue",92,ids.size());
         CalendarStyle original=ChurchDate.style;
         try{
             for(CalendarStyle style:CalendarStyle.values()){
@@ -68,7 +68,7 @@ public class FeastIconCatalogueTest {
                     if(key!=null){
                         assertTrue("Missing catalogue entry "+key,ids.contains(key));
                         assertNotNull(Artwork.forDate(ctx,day));
-                        if(!used.add(key))assertTrue("Repeated icon must depict the same saint on distinct authentic feasts",key.equals("john_theologian")||key.equals("gregory_palamas")||key.equals("theodore_stratelates")||key.equals("john_climacus")||key.equals("gabriel")||key.equals("mary_egypt")||key.equals("theodore_tiron")||key.equals("seraphim_sarov")||key.equals("john")||key.equals("chrysostom")||key.equals("ignatius_antioch")||key.equals("boris_gleb")||key.equals("nicholas")||key.equals("stephen")||key.equals("james_just")||key.equals("maximus_confessor")||key.equals("cyrus_john"));
+                        if(!used.add(key))assertTrue("Repeated icon must depict the same saint on distinct authentic feasts",key.equals("john_theologian")||key.equals("gregory_palamas")||key.equals("theodore_stratelates")||key.equals("john_climacus")||key.equals("gabriel")||key.equals("mary_egypt")||key.equals("theodore_tiron")||key.equals("seraphim_sarov")||key.equals("john")||key.equals("chrysostom")||key.equals("ignatius_antioch")||key.equals("boris_gleb")||key.equals("nicholas")||key.equals("stephen")||key.equals("james_just")||key.equals("maximus_confessor")||key.equals("cyrus_john")||key.equals("basil_procopius")||key.equals("cyril_methodius"));
                     }
                 }
                 assertEquals("chrysostom",FeastIcon.forDate(new ChurchDate(style.jdn(2027,11,13))));
