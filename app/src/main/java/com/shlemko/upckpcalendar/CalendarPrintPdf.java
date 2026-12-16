@@ -19,7 +19,8 @@ final class CalendarPrintPdf {
         final boolean art,color;
         Options(int year,int month,int mode,int paper,CalendarStyle style,Locale locale,boolean art,boolean color){
             if(year<2||year>9998||month<0||month>12||mode<0||mode>3||paper<0||paper>5||(paper==TWO_UP&&mode!=FLIP)
-                    ||(mode==CLASSIC&&(paper==A5||(month==0&&paper==A4))))
+                    ||(mode==CLASSIC&&(paper==A5||(month==0&&paper!=A2&&paper!=A1)))
+                    ||(mode==WALL&&month==0&&(paper==A5||paper==A4)))
                 throw new IllegalArgumentException("Invalid print options");
             this.year=year;this.month=month;this.mode=mode;this.paper=paper;this.style=style;this.locale=locale;this.art=mode!=FULL&&art;this.color=color;
         }
@@ -77,7 +78,7 @@ final class CalendarPrintPdf {
         return StaticLayout.Builder.obtain(s,0,s.length(),p,Math.max(1,width)).setAlignment(Layout.Alignment.ALIGN_NORMAL).setIncludePad(false).setLineSpacing(0,1.12f).build();
     }
     private void draw(StaticLayout l,float x,float top){c.save();c.translate(x,top);l.draw(c);c.restore();}
-    private void begin(){finish();page=doc.startPage(new PdfDocument.PageInfo.Builder(w,h,++n).create());c=page.getCanvas();fill(0,0,w,h,Color.WHITE);}
+    private void begin(){if(Thread.currentThread().isInterrupted())throw new java.util.concurrent.CancellationException("Print preview cancelled");finish();page=doc.startPage(new PdfDocument.PageInfo.Builder(w,h,++n).create());c=page.getCanvas();fill(0,0,w,h,Color.WHITE);}
     private void finish(){if(page!=null){doc.finishPage(page);page=null;c=null;}}
     private void flowPage(){begin();line(24,25,w-24,25,rule);line(24,h-24,w-24,h-24,rule);center(String.valueOf(n),w/2f,h-11,9,ink,serif);y=36;}
     private void flow(String s,float size,int color,Typeface font){
@@ -350,7 +351,7 @@ final class CalendarPrintPdf {
         float[] rh=new float[count];
         float dateWidth=0,total=0;
         for(;;){
-            dateWidth=Math.max(width*.22f,fs*3.8f);
+            dateWidth=Math.max(width*.19f,fs*3.8f);
             total=0;
             for(int i=0;i<count;i++){
                 dl[i]=layout(dates[i],(int)(dateWidth-2),fs,major[i]?red:ink,bold);
