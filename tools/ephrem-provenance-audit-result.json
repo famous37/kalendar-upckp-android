@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "run": 49777217038,
+  "job": 153350858695,
+  "head": "14056088bad2ccb153b30f2b4f932438a7049b13",
+  "records": [
+    {
+      "id": "ephrem_syrian",
+      "rank": 1,
+      "file": "Menologion of Basil II - Ephrem the Syrian.jpg",
+      "sourceSha1": "583986c31ed8e9b5f83b404c12e3f6edb71a9e6a",
+      "sourceBytes": 237460,
+      "timestamp": "2026-02-06T19:02:07Z",
+      "originalSize": [
+        734,
+        520
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Menologion_of_Basil_II_-_Ephrem_the_Syrian.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 46644,
+      "webpQuality": 78,
+      "size": [
+        529,
+        375
+      ],
+      "derivedSha256": "0782bcb9045020b9b6cd73c8c45939f50033b50e9e00eabf17e70116b1aa6705",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review"
+    },
+    {
+      "id": "ephrem_syrian",
+      "rank": 2,
+      "file": "Жития Святых (1903-1911) - икона 05281 Ефрем Сирин.png",
+      "sourceSha1": "3584cbb9d16058a260628044e265d4f86e9e2f87",
+      "sourceBytes": 26747,
+      "timestamp": "2019-02-02T19:44:13Z",
+      "originalSize": [
+        440,
+        1295
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8b/%D0%96%D0%B8%D1%82%D0%B8%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D1%8B%D1%85_%281903-1911%29_-_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0_05281_%D0%95%D1%84%D1%80%D0%B5%D0%BC_%D0%A1%D0%B8%D1%80%D0%B8%D0%BD.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 43942,
+      "webpQuality": 78,
+      "size": [
+        277,
+        816
+      ],
+      "derivedSha256": "a2f2670281dc8aeb76523e1ee9be2566d9933bfbd17e2eb7fca8051e8a51c575",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review"
+    }
+  ],
+  "technicalPassIds": [
+    "ephrem_syrian"
+  ],
+  "technicalCoverage": 247,
+  "catalogCount": 249,
+  "assetsWritten": 0,
+  "approval": false
+}
