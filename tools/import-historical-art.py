@@ -19,9 +19,14 @@ args = parser.parse_args()
 if (args.id or args.offline) and not args.audit_only:
     parser.error("--id and --offline require --audit-only")
 from PIL import Image, ImageOps
+from art_budget import encode_webp, require_budget
 
 root = Path(__file__).resolve().parents[1]
 items = json.loads((root / "tools/historical-art.json").read_text(encoding="utf-8"))
+inventory = json.loads((root / "tools/iconography-inventory.json").read_text(encoding="utf-8"))
+if len(items) != inventory["counts"]["importRecords"] or len({item["id"] for item in items}) != len(items):
+    raise SystemExit("Invalid editorial inventory count or duplicate ID")
+require_budget(inventory["counts"]["baseImages"] + len(items), 0)
 if args.id:
     unknown=set(args.id)-{item["id"] for item in items}
     if unknown:
@@ -142,14 +147,11 @@ for item in items:
             if image.size != (item["original_width"],item["original_height"]) or min(x,y)<0 or min(w,h)<=0 or x+w>image.width or y+h>image.height:
                 raise SystemExit("Invalid annotated crop: "+item["id"])
             image = image.crop((x,y,x+w,y+h))
-        image.thumbnail((1600,1600), Image.Resampling.LANCZOS)
-        output = io.BytesIO()
-        image.save(output, "WEBP", quality=88, method=6)
+        image, data, quality = encode_webp(image, item)
     credit = {k: item[k] for k in ("id","title","title_en","file","source","artist","license")}
     for key in ("artist_en", "licenseUrl"):
         if key in item: credit[key] = item[key]
-    data=output.getvalue()
-    credit.update(width=image.width,height=image.height,
+    credit.update(width=image.width,height=image.height,webpQuality=quality,webpBytes=len(data),
         changes=("Кадрування; " if "crop" in item else "")+"перетворення на WebP, за потреби зменшення розміру",
         changes_en=("Cropping; " if "crop" in item else "")+"WebP conversion, downscaling if needed",
         sourceSha1=sha1(raw).hexdigest(),derivedSha256=sha256(data).hexdigest())
@@ -159,18 +161,35 @@ for item in items:
         check.verify()
     prepared.append((credit,data))
 if args.audit_only:
-    print(json.dumps({"verified":len(prepared),"records":[credit for credit,_ in prepared]},ensure_ascii=False,indent=2))
+    print(json.dumps({"verified":len(prepared),"derivedBytes":sum(len(data) for _,data in prepared),"records":[credit for credit,_ in prepared]},ensure_ascii=False,indent=2))
     raise SystemExit(0)
+# Check all destinations before changing any application resources.
+plans = []
+new_ids = {credit["id"] for credit, _ in prepared}
 for directory in destinations:
     credits_path = directory / "credits.json"
     existing = json.loads(credits_path.read_text(encoding="utf-8"))
-    new_ids = {credit["id"] for credit, _ in prepared}
     existing = [row for row in existing if row["id"] not in new_ids and row["id"] != "byzantine_saints"]
+    retained = {row["id"] for row in existing}
+    if len(retained) != len(existing):
+        raise SystemExit("Duplicate retained artwork IDs")
+    actual = {path.stem for path in directory.glob("*.webp")}
+    if not retained <= actual or actual - retained - new_ids - {"byzantine_saints"}:
+        raise SystemExit("Missing or unregistered retained artwork in " + str(directory))
+    catalog = existing + [credit for credit, _ in prepared]
+    if len(catalog) != inventory["counts"]["allImages"]:
+        raise SystemExit("Incomplete artwork catalogue in " + str(directory))
+    encoded = (json.dumps(catalog, ensure_ascii=False, indent=2)+"\n").encode("utf-8")
+    total = (len(encoded) + sum((directory / (id + ".webp")).stat().st_size for id in retained)
+             + sum(len(data) for _, data in prepared))
+    require_budget(len(catalog), total)
+    print("Artwork budget:", directory, len(catalog), "images,", total, "bytes", flush=True)
+    plans.append((directory, credits_path, encoded))
+for directory, credits_path, encoded in plans:
     (directory / "byzantine_saints.webp").unlink(missing_ok=True)
     for credit, data in prepared:
         (directory / (credit["id"]+".webp")).write_bytes(data)
-        existing.append(credit)
-    credits_path.write_text(json.dumps(existing,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    credits_path.write_bytes(encoded)
 sw = root / "docs/sw.js"
 if not args.android_only and sw.exists() and root / "docs/data/art" in destinations:
     import re

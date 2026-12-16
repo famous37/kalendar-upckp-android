@@ -1,0 +1,43 @@
+import io
+import random
+import unittest
+from PIL import Image
+from art_budget import encode_webp, profile, require_budget, MAX_IMAGES, TOTAL_BYTES
+
+
+class ArtBudgetTests(unittest.TestCase):
+    def test_regular_and_feast(self):
+        original = Image.effect_noise((1600, 1200), 45).convert("RGB")
+        for item in ({"id": "regular"}, {"id": "feast", "paschaOffsets": [0]}):
+            image, data, quality = encode_webp(original, item)
+            maximum, minimum, cap = profile(item)
+            self.assertLessEqual(max(image.size), maximum)
+            self.assertGreaterEqual(max(image.size), minimum)
+            self.assertLessEqual(len(data), cap)
+            self.assertGreaterEqual(quality, 68)
+            with Image.open(io.BytesIO(data)) as decoded:
+                self.assertEqual(decoded.size, image.size)
+                self.assertEqual(decoded.format, "WEBP")
+                decoded.verify()
+        self.assertEqual(original.size, (1600, 1200))
+
+    def test_no_upscale(self):
+        image, _, _ = encode_webp(Image.new("RGB", (90, 120), "gold"), {"id": "small"})
+        self.assertEqual(image.size, (90, 120))
+
+    def test_budget_boundaries(self):
+        require_budget(MAX_IMAGES, TOTAL_BYTES)
+        with self.assertRaises(ValueError):
+            require_budget(MAX_IMAGES + 1, TOTAL_BYTES)
+        with self.assertRaises(ValueError):
+            require_budget(MAX_IMAGES, TOTAL_BYTES + 1)
+
+    def test_quality_floor_failure(self):
+        rng = random.Random(42)
+        original = Image.frombytes("RGB", (480, 480), rng.randbytes(480 * 480 * 3))
+        with self.assertRaises(ValueError):
+            encode_webp(original, {"id": "noisy"})
+
+
+if __name__ == "__main__":
+    unittest.main()

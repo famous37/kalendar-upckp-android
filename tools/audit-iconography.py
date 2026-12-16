@@ -12,6 +12,7 @@ inventory = load("tools/iconography-inventory.json")
 records = load("tools/historical-art.json")
 rows = inventory["dates"]
 counts = inventory["counts"]
+require(counts["allImages"] <= 457, "Editorial catalogue frozen at 457 artwork records")
 by_id = {r["id"]: r for r in records}
 require(len(by_id) == len(records) == counts["importRecords"], "Duplicate/missing import IDs")
 require(counts["allImages"] == counts["baseImages"] + len(records), "Image count mismatch")
