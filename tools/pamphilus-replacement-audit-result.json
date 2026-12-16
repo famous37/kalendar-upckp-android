@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "run": 49776613219,
+  "job": 153348757648,
+  "head": "797295249744fd5c8d2ec4ebdf329a76fac50fbe",
+  "records": [
+    {
+      "id": "pamphilus_caesarea",
+      "rank": 1,
+      "file": "Pamphilus of Caesarea.jpg",
+      "sourceSha1": "b88ce1b1af3ca00640b7963f428f0214773c4f32",
+      "sourceBytes": 294858,
+      "timestamp": "2016-09-19T08:25:46Z",
+      "originalSize": [
+        863,
+        599
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Pamphilus_of_Caesarea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 48124,
+      "webpQuality": 78,
+      "size": [
+        529,
+        367
+      ],
+      "derivedSha256": "7f786237d377f12d4170b3c4472e2dabc7055fd64de92ad11b5bb9f5729406e3",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review"
+    },
+    {
+      "id": "pamphilus_caesarea",
+      "rank": 2,
+      "file": "St. Pamphilus and St. Porphyrius, Martyrs Met DP890981.jpg",
+      "sourceSha1": "225729f652a244adf42da581939371f85ea59173",
+      "sourceBytes": 1348153,
+      "timestamp": "2020-05-20T13:02:24Z",
+      "originalSize": [
+        1693,
+        2073
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c1/St._Pamphilus_and_St._Porphyrius%2C_Martyrs_Met_DP890981.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 43854,
+      "webpQuality": 72,
+      "size": [
+        481,
+        589
+      ],
+      "derivedSha256": "746e631f5a34b9b865143db92ee20a9b365fc510a1df641c155a76eec8c98715",
+      "commonsLicense": "CC0",
+      "status": "technical_pass_pending_visual_and_license_review"
+    }
+  ],
+  "technicalPassIds": [
+    "pamphilus_caesarea"
+  ],
+  "technicalCoverage": 247,
+  "catalogCount": 249,
+  "assetsWritten": 0,
+  "approval": false
+}
