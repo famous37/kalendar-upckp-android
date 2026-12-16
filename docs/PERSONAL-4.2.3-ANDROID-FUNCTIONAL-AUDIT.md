@@ -11,3 +11,10 @@ Static inspection only; no runtime PASS claims. Reviewed branch test/personal-4.
 
 ## Remaining gates
 Runtime widget/reminder tests, airplane mode, timezone/DST, settings migration, external URL and WebView security, performance, current Play policy and physical-device testing. PDF baseline unchanged. Main and release APK/AAB must remain untouched. User-provided archive status 57/58 not independently verified here.
+
+## Widget security and CI follow-up
+- f825d65: personal debug QA now triggers on app source and test changes; no release package tasks added.
+- 5cc7e7b: widget update and resize validate provider ownership; 8942779 adds four JVM tests.
+- 3cfd25a: all three widget receivers are non-exported; system/launcher behavior requires instrumentation verification.
+- All three widget XML providers already request 30-minute periodic updates. Midnight timing remains inexact; no exact-alarm permission introduced.
+- Android QA 49918700212 was in progress at last inspection; no runtime PASS claimed. DailyReminder tests remain unverified. Main and release packages untouched.
