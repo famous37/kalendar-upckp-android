@@ -321,7 +321,7 @@ final class CalendarPrintPdf {
     private void wall(){
         begin();
         float margin=w*.028f,header=h*.09f,footer=h*.10f;
-        orthodoxCross(w/2f,header*.04f,header*.30f,red);
+        orthodoxCross(w/2f,header*.17f,header*.20f,red);
         fitCenter(title().toUpperCase(o.locale),w/2f,header*.60f,Math.min(w*.025f,header*.24f),w-2*margin,ink,serif);
         fitCenter(period()+" · "+style(),w/2f,header*.88f,Math.min(w*.018f,header*.19f),w-2*margin,red,bold);
         line(margin,header,w-margin,header,gold);
@@ -383,7 +383,7 @@ final class CalendarPrintPdf {
         // Fine double border and a single traditional cross; no crowded repeating motifs.
         printFrame(w,h,margin*.5f,frame);
         printFrame(w,h,margin*.78f,gold);
-        orthodoxCross(w/2f,header*.14f,header*.27f,red);
+        orthodoxCross(w/2f,Math.max(header*.21f,margin*.78f+3),header*.20f,red);
         fitCenter(title().toUpperCase(o.locale),w/2f,header*.68f,Math.min(w/28f,header*.22f),w-4*margin,ink,serif);
         fitCenter(period()+" · "+style()+" · "+pascha(),w/2f,header*.91f,Math.min(w/50f,header*.16f),w-4*margin,red,serif);
         line(margin,header,w-margin,header,frame);
