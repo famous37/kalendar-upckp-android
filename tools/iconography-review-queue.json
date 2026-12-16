@@ -168,14 +168,14 @@
       "subject_uk": "Апостол Филимон",
       "source": "https://commons.wikimedia.org/wiki/File:Onesimus_and_Philemon.jpg",
       "status": "pre_release_review_required",
-      "note": "Середньовічна мініатюра 385×292. Уточнити походження (EXIF British Library), права і придатність."
+      "note": "Середньовічна мініатюра 385×292. Уточнити походження (EXIF British Library), права і придатність. Для цієї дати обрано інший активний запис (philemon_apostle); цей кандидат не активовано."
     },
     {
       "date": "03-05",
       "subject_uk": "Феодор, Давид і Константин Ярославські",
       "source": "https://commons.wikimedia.org/wiki/File:Yaroslavl_saints_(15th_c.%2C_Museum_of_Russian_icon).jpg",
       "status": "pre_release_review_required",
-      "note": "Кінець XV ст., CC BY-SA 3.0, Museum of the Russian icon. Перед активацією забезпечити атрибуцію, посилання на ліцензію та позначення змін WebP.",
+      "note": "Кінець XV ст., CC BY-SA 3.0, Museum of the Russian icon. Перед активацією забезпечити атрибуцію, посилання на ліцензію та позначення змін WebP. Для цієї дати обрано інший активний запис (yaroslavl_princes); цей кандидат не активовано.",
       "sha1": "e2be1dcc17cd47cde890c7e5b9099831a3d98583"
     },
     {
@@ -183,14 +183,14 @@
       "subject_uk": "Знайдення Чесного Хреста",
       "source": "https://commons.wikimedia.org/wiki/File:St_Helena_finding_the_true_cross.jpg",
       "status": "pre_release_review_required",
-      "note": "Мініатюра близько 825, рукопис MS CLXV, Верчеллі. Уточнити права на репродукцію і відповідність редакційній політиці."
+      "note": "Мініатюра близько 825, рукопис MS CLXV, Верчеллі. Уточнити права на репродукцію і відповідність редакційній політиці. Для цієї дати обрано інший активний запис (czestochowa_historical_copy); цей кандидат не активовано."
     },
     {
       "date": "03-22",
       "subject_uk": "Ісаакій Далматський",
       "source": "https://commons.wikimedia.org/wiki/File:Isaac_of_Dalmatia.jpg",
       "status": "pre_release_review_required",
-      "note": "Ікона 338×450; автор і дата невідомі. Недостатньо відомостей для правової перевірки."
+      "note": "Ікона 338×450; автор і дата невідомі. Недостатньо відомостей для правової перевірки. Для цієї дати обрано інший активний запис (isaac_dalmatia); цей кандидат не активовано."
     },
     {
       "date": "03-23",
@@ -291,6 +291,21 @@
       "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.,_TsAK)_-_December.jpg",
       "status": "identity_and_visual_review_required",
       "note": "Анотація Eleuterus, музейне уточнення кафедри потребує звірки."
+    },
+    {
+      "date": "11-27",
+      "subject_uk": "Новгородська ікона «Знамення»",
+      "source": "https://commons.wikimedia.org/wiki/File:Orthodox_icon_of_Our_Lady_of_the_Sign._Veliky_Novgorod,_Russia.jpg",
+      "status": "pre_release_review_required",
+      "note": "Активний редакційний запис; уточнити підставу PD у США, перевірити оригінал і знайти більшу роздільну здатність."
+    },
+    {
+      "date": "05-29",
+      "subject_uk": "Перший Вселенський Собор",
+      "source": "https://commons.wikimedia.org/wiki/File:First_Council_of_Nicaea_Michael_Damaskinos.png",
+      "sha1": "7b62b0b76e6cbc68bc07a05fc4e2e9e1f3c52f30",
+      "status": "pre_release_review_required",
+      "note": "Альтернатива Михайла Дамаскина, 1324×1689; розбіжність PDM у тексті й CC BY-SA 4.0 у структурованих даних. Не активовано."
     }
   ]
 }

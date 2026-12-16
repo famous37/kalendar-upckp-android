@@ -26,6 +26,7 @@ final class FeastIcon {
             case -7: return "palm";
             case 0: return "pascha";
             case 39: return "ascension";
+            case 42: return "nicaea_first_council";
             case 49: return "pentecost";
             case 56: return "all_saints";
         }
@@ -33,6 +34,14 @@ final class FeastIcon {
     }
     static String fixedForDate(ChurchDate date) {
         switch (date.old[1] * 100 + date.old[2]) {
+            case 1127: return "theotokos_sign_novgorod";
+            case 306: return "czestochowa_historical_copy";
+            case 529: return "nicaea_first_council";
+            case 607: return "theodotus_ancyra";
+            case 322: return "isaac_dalmatia";
+            case 305: return "yaroslavl_princes";
+            case 303: return "basiliscus_comana";
+            case 219: return "philemon_apostle";
             case 101: return "circumcision";
             case 902: return "mamas_caesarea";
             case 903: return "anthimus_nicomedia";

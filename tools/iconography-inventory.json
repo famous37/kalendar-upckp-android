@@ -6,12 +6,12 @@
     "days": 366,
     "ukEntries": 1829,
     "enEntries": 1869,
-    "covered": 332,
-    "sourcePinned": 308,
-    "uncovered": 34,
+    "covered": 340,
+    "sourcePinned": 314,
+    "uncovered": 26,
     "baseImages": 20,
-    "importRecords": 382,
-    "allImages": 402
+    "importRecords": 385,
+    "allImages": 405
   },
   "dates": [
     {
@@ -1210,8 +1210,10 @@
         "Venerable Dositheus (7th c.), disciple of Venerable Abba Dorotheus.",
         "Venerable Rabulas (c. 530)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "philemon_apostle"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -1499,8 +1501,10 @@
         "Sts Zeno and Zoilus.",
         "Volokolamsk Icon of the Mother of God (1572)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "basiliscus_comana"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -1563,8 +1567,10 @@
         "Venerable Mark (5th c.).",
         "Venerable Hesychius (c. 790)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "yaroslavl_princes"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -1585,8 +1591,10 @@
         "Venerable Arcadius of Cyprus (c. 361).",
         "Częstochowa, Shestokovo and “Blessed Heaven” Icons of the Mother of God."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "czestochowa_historical_copy"
+      ],
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -1938,8 +1946,10 @@
         "Martyr Drosis, daughter of Emperor Trajan (104–117).",
         "Venerable Isaac of Dalmatia (4th c.)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "isaac_dalmatia"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -3539,8 +3549,10 @@
         "Venerable Martyr Theodosia the virgin (726–730).",
         "St Luke, Archbishop of Simferopol, confessor (1961)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "nicaea_first_council"
+      ],
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -3751,8 +3763,10 @@
         "Hieromartyr Marcellus, Pope of Rome; Martyrs Sisinius and Cyriacus, deacons; Smaragdus, Largius, Apronian, Saturninus, Papias and Maurus, soldiers; Crescentian; and Martyrs Priscilla, Lucina and Princess Artemia (304–310).",
         "Martyrs Caleria (Valeria), Kyriake and Mary at Caesarea in Palestine (4th c.)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "theodotus_ancyra"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -8074,8 +8088,10 @@
         "Venerable Romanus (5th c.).",
         "Icons of the Mother of God “The Sign”: Kursk (1295), Abalak (1637), Tsarskoye Selo and Seraphim–Ponetaevka (1879)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "theotokos_sign_novgorod"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {

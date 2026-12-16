@@ -21,6 +21,14 @@ public class FeastIconCatalogueTest {
                 }
                 assertEquals("innocent_irkutsk",FeastIcon.fixedForDate(new ChurchDate(style.jdn(2027,2,9))));
                 assertEquals("prochorus_apostle",FeastIcon.fixedForDate(new ChurchDate(style.jdn(2027,7,28))));
+                assertEquals("philemon_apostle",FeastIcon.fixedForDate(new ChurchDate(style.jdn(2027,2,19))));
+                assertEquals("basiliscus_comana",FeastIcon.fixedForDate(new ChurchDate(style.jdn(2027,3,3))));
+                assertEquals("yaroslavl_princes",FeastIcon.fixedForDate(new ChurchDate(style.jdn(2027,3,5))));
+                assertEquals("isaac_dalmatia",FeastIcon.fixedForDate(new ChurchDate(style.jdn(2027,3,22))));
+                assertEquals("theodotus_ancyra",FeastIcon.fixedForDate(new ChurchDate(style.jdn(2027,6,7))));
+                assertEquals("nicaea_first_council",FeastIcon.fixedForDate(new ChurchDate(style.jdn(2027,5,29))));
+                assertEquals("czestochowa_historical_copy",FeastIcon.fixedForDate(new ChurchDate(style.jdn(2027,3,6))));
+                assertEquals("theotokos_sign_novgorod",FeastIcon.fixedForDate(new ChurchDate(style.jdn(2027,11,27))));
             }
         }finally{ChurchDate.style=original;}
     }
@@ -58,7 +66,7 @@ public class FeastIconCatalogueTest {
                 assertTrue(in.read()!=-1);
             }
         }
-        assertEquals("Complete artwork catalogue",402,ids.size());
+        assertEquals("Complete artwork catalogue",405,ids.size());
         CalendarStyle original=ChurchDate.style;
         try{
             for(CalendarStyle style:CalendarStyle.values()){
@@ -71,7 +79,7 @@ public class FeastIconCatalogueTest {
                     if(key!=null){
                         assertTrue("Missing catalogue entry "+key,ids.contains(key));
                         assertNotNull(Artwork.forDate(ctx,day));
-                        if(!used.add(key))assertTrue("Repeated icon must depict the same saint on distinct authentic feasts",key.equals("john_theologian")||key.equals("gregory_palamas")||key.equals("theodore_stratelates")||key.equals("john_climacus")||key.equals("gabriel")||key.equals("mary_egypt")||key.equals("theodore_tiron")||key.equals("seraphim_sarov")||key.equals("john")||key.equals("chrysostom")||key.equals("ignatius_antioch")||key.equals("boris_gleb")||key.equals("nicholas")||key.equals("stephen")||key.equals("james_just")||key.equals("maximus_confessor")||key.equals("cyrus_john")||key.equals("basil_procopius")||key.equals("cyril_methodius")||key.equals("innocent_irkutsk")||key.equals("feodorovskaya")||key.equals("nikephoros_constantinople")||key.equals("photina_samaritan"));
+                        if(!used.add(key))assertTrue("Repeated icon must depict the same saint on distinct authentic feasts",key.equals("john_theologian")||key.equals("gregory_palamas")||key.equals("theodore_stratelates")||key.equals("john_climacus")||key.equals("gabriel")||key.equals("mary_egypt")||key.equals("theodore_tiron")||key.equals("seraphim_sarov")||key.equals("john")||key.equals("chrysostom")||key.equals("ignatius_antioch")||key.equals("boris_gleb")||key.equals("nicholas")||key.equals("stephen")||key.equals("james_just")||key.equals("maximus_confessor")||key.equals("cyrus_john")||key.equals("basil_procopius")||key.equals("cyril_methodius")||key.equals("innocent_irkutsk")||key.equals("feodorovskaya")||key.equals("nikephoros_constantinople")||key.equals("photina_samaritan")||key.equals("philemon_apostle")||key.equals("basiliscus_comana")||key.equals("yaroslavl_princes")||key.equals("isaac_dalmatia")||key.equals("theodotus_ancyra")||key.equals("nicaea_first_council"));
                     }
                 }
                 assertEquals("chrysostom",FeastIcon.forDate(new ChurchDate(style.jdn(2027,11,13))));

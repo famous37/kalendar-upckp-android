@@ -2833,7 +2833,8 @@
       729
     ],
     "dates": [
-      "05-18"
+      "05-18",
+      "06-07"
     ],
     "editorial_note": "Координати з поіменної анотації Commons. SHA-1 повного оригіналу; кадрування потребує візуального огляду."
   },
@@ -2958,6 +2959,7 @@
       714
     ],
     "dates": [
+      "03-03",
       "05-22"
     ],
     "editorial_note": "Координати з поіменної анотації Commons. SHA-1 повного оригіналу; кадрування потребує візуального огляду."
@@ -3158,6 +3160,7 @@
       740
     ],
     "dates": [
+      "03-22",
       "05-30"
     ],
     "editorial_note": "Координати з поіменної анотації Commons. SHA-1 повного оригіналу; кадрування потребує візуального огляду."
@@ -6133,6 +6136,7 @@
       781
     ],
     "dates": [
+      "03-05",
       "09-19"
     ],
     "editorial_note": "Координати з анотацій Commons, звірених із календарними пам'ятями. SHA-1 повного оригіналу; фрагмент ще не оглянуто."
@@ -7958,6 +7962,7 @@
       761
     ],
     "dates": [
+      "02-19",
       "11-22"
     ],
     "editorial_note": "Координати з анотацій Commons, звірених із календарними пам'ятями. SHA-1 повного оригіналу; фрагмент ще не оглянуто."
@@ -8811,5 +8816,63 @@
       "12-31"
     ],
     "editorial_note": "Координати з анотацій Commons, звірених із календарними пам'ятями. SHA-1 повного оригіналу; фрагмент ще не оглянуто."
+  },
+  {
+    "id": "nicaea_first_council",
+    "title": "Перший Вселенський Собор у Нікеї",
+    "title_en": "First Ecumenical Council of Nicaea",
+    "file": "Nicaea icon.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Nicaea_icon.jpg",
+    "revision_minute": "2015-05-20T08:13",
+    "original_width": 1024,
+    "original_height": 1388,
+    "artist": "Невідомий автор · ікона Собору",
+    "artist_en": "Unknown artist · icon of the Council",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "05-29"
+    ],
+    "paschaOffsets": [
+      42
+    ],
+    "editorial_note": "Commons зазначає PD у країні походження та США; дата створення ікони не встановлена. Іконографія містить пізнішу форму Символу віри. Оригінальні байти та зображення не перевірено."
+  },
+  {
+    "id": "czestochowa_historical_copy",
+    "title": "Ченстоховська ікона Божої Матері (історичний список)",
+    "title_en": "Our Lady of Częstochowa (historical copy)",
+    "file": "Poland Black Madonna of Częstochowa.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Poland_Black_Madonna_of_Cz%C4%99stochowa.jpg",
+    "revision_minute": "2017-08-08T23:00",
+    "original_width": 2384,
+    "original_height": 3688,
+    "artist": "Невідомий автор · 1630–1642 · Hofkirche, Neuburg an der Donau · фото Artinpl",
+    "artist_en": "Unknown artist · 1630–1642 · Hofkirche, Neuburg an der Donau · photo Artinpl",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "dates": [
+      "03-06"
+    ],
+    "editorial_note": "Історичний список, не оригінал із Ясної Гори. Commons: фото CC0, розмір і ревізія за історією файлу. Оригінальні байти та зображення не перевірено."
+  },
+  {
+    "id": "theotokos_sign_novgorod",
+    "title": "Новгородська ікона Божої Матері «Знамення»",
+    "title_en": "Our Lady of the Sign of Novgorod",
+    "file": "Orthodox icon of Our Lady of the Sign. Veliky Novgorod, Russia.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Orthodox_icon_of_Our_Lady_of_the_Sign._Veliky_Novgorod,_Russia.jpg",
+    "revision_minute": "2009-07-06T11:20",
+    "original_width": 563,
+    "original_height": 640,
+    "sha1": "1881eed7029221b3eeadf1db6a0f48db9e851eb9",
+    "artist": "Невідомий іконописець · перша половина XII ст.",
+    "artist_en": "Unknown icon painter · first half of the 12th century",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "11-27"
+    ],
+    "editorial_note": "PD-Art за Commons, опублікований SHA-1. Потрібне уточнення підстави PD у США і пошук якіснішого зображення; оригінальні байти та зображення не перевірено."
   }
 ]
