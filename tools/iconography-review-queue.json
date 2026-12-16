@@ -350,7 +350,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.,_TsAK)_-_July_by_shakko.JPG",
       "sha1": "45a2d84f11e70f579ddbaaffe2c041e5c78c316d",
       "status": "crop_and_license_review_required",
-      "note": "Фото того самого музейного твору (КП-215, перша чверть XVII ст.), 2892×3641, ревізія 2026-05-17T15:09. CC BY-SA 4.0; Photo: Wikipedia / Shakko (Sofia Bagdasarova). Потрібна незалежна розмітка 32 фрагментів за підписами; старі координати не переносити. Похідні кадри мають зберігати атрибуцію, посилання на ліцензію та опис змін. Не активовано. Партія 19: повний оригінал переглянуто через вебінтерфейс, чотири ряди фігур, музейний опис підтверджує послідовність; SHA-1 повторно підтверджено в структурованих даних Commons. Локальне завантаження не вдалося (DNS), координати ще не встановлено. Партія 20: повторна локальна перевірка DNS upload.wikimedia.org неуспішна; кадри не змінено. Партія 21: повторна спроба curl до upload.wikimedia.org повернула код 6 (Could not resolve host).",
+      "note": "Фото того самого музейного твору (КП-215, перша чверть XVII ст.), 2892×3641, ревізія 2026-05-17T15:09. CC BY-SA 4.0; Photo: Wikipedia / Shakko (Sofia Bagdasarova). Потрібна незалежна розмітка 32 фрагментів за підписами; старі координати не переносити. Похідні кадри мають зберігати атрибуцію, посилання на ліцензію та опис змін. Не активовано. Партія 19: повний оригінал переглянуто через вебінтерфейс, чотири ряди фігур, музейний опис підтверджує послідовність; SHA-1 повторно підтверджено в структурованих даних Commons. Локальне завантаження не вдалося (DNS), координати ще не встановлено. Партія 20: повторна локальна перевірка DNS upload.wikimedia.org неуспішна; кадри не змінено. Партія 21: повторна спроба curl до upload.wikimedia.org повернула код 6 (Could not resolve host). Партія 22: повторна спроба curl, код 6 (Could not resolve host); оригінал не отримано.",
       "affected_ids": [
         "cosmas_damian_rome",
         "robe_theotokos",
@@ -525,7 +525,8 @@
       "subject_uk": "Преподобні Спиридон і Никодим, просфорники Києво-Печерські",
       "source": "https://commons.wikimedia.org/wiki/File:Saint_Spyridon_and_Saint_Nicodemus_of_Kyiv_Caves.jpg",
       "status": "pre_release_review_required",
-      "note": "Партія 20: Гравер Ілля, Патерик 1661, 350×459; бракує окремої підстави PD у США; також 09-28. Не активовано."
+      "note": "Партія 20: Гравер Ілля, Патерик 1661, 350×459; бракує окремої підстави PD у США; також 09-28. Не активовано. Партія 22: Commons підтверджує SHA-1 та ревізію 2009-05-29T12:26. PD США ще не обґрунтовано.",
+      "sha1": "e8d1c6d61d7a20d2f3dfa48240f692934ad00a96"
     },
     {
       "date": "01-28",
@@ -593,6 +594,43 @@
       "source": "https://commons.wikimedia.org/wiki/File:Last_Judgement_Sinai_12th_century.jpg",
       "status": "editorial_record_added_pending_asset_review",
       "note": "Партія 21: Commons: PD-Art, PD у США; права стулка тетраптиха. SHA-1 не наведено, потрібна звірка API. Байти не перевірено."
+    },
+    {
+      "date": "Pascha-70",
+      "subject_uk": "Притча про митаря і фарисея",
+      "source": "https://commons.wikimedia.org/wiki/File:Pharisee_and_the_Publican.png",
+      "status": "editorial_record_added_pending_asset_review",
+      "note": "Commons: темпера на дереві, музейний інв. AMI 67, PD-Art із зазначенням PD у США. Ревізія та розміри перевірені; SHA-1 не наведено, байти не отримано."
+    },
+    {
+      "date": "Pascha-49",
+      "subject_uk": "Вигнання Адама і Єви з раю",
+      "source": "https://commons.wikimedia.org/wiki/File:06-manasses-chronicle.jpg",
+      "status": "pre_release_review_required",
+      "note": "Мініатюра 6 Манасієвої хроніки, XIV ст., 1934×1105, ревізія 2008-02-06T09:16. Скан видання 1962 року; Commons просить окрему підставу PD у США. Не активовано."
+    },
+    {
+      "date": "Pascha-49",
+      "subject_uk": "Вигнання Адама і Єви з раю (мозаїка Палатинської капели)",
+      "source": "https://commons.wikimedia.org/wiki/File:Garden_of_eden_mosaic.jpg",
+      "sha1": "ac866e8387c7b28855082a1ebfcfd54d632e5c6e",
+      "status": "pre_release_review_required",
+      "note": "Палермо, середина XII ст., 500×305, ревізія 2007-11-28T15:47. Бракує PD-тега США, низька роздільна здатність. Не активовано."
+    },
+    {
+      "date": "07-24",
+      "subject_uk": "Преподобний Полікарп Києво-Печерський",
+      "source": "https://commons.wikimedia.org/wiki/File:Saint_Polycarp_of_Kyiv.jpg",
+      "sha1": "5d11ea713c72bbec261e6cabc94cc78e0c279b18",
+      "status": "identity_and_license_review_required",
+      "note": "450×773, ревізія 2009-02-20T22:15. Сторінка називає XII ст., категорія вказує на розписи В. Васнецова у Володимирському соборі Києва; потрібне підтвердження атрибуції й підстава PD у США. Також 09-28. Не активовано."
+    },
+    {
+      "date": "09-28",
+      "subject_uk": "Собор преподобних Києво-Печерських у Ближніх печерах",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Synaxis_of_Kiev_Pechersk_saints_in_Near_Caves.jpg",
+      "status": "pre_release_review_required",
+      "note": "1894, 726×1024, ревізія 2009-01-08T01:01. Commons просить PD-тег США. Соборний образ не зараховувати як поіменне покриття кожного святого. Не активовано."
     }
   ]
 }

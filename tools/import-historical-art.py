@@ -68,6 +68,16 @@ def download_verified(item):
         if sha1(raw).hexdigest()!=expected:
             raise SystemExit("Offline SHA-1 mismatch: "+item["id"])
         return raw
+    # A pinned, byte-verified original is sufficient even when its URL was
+    # not recorded yet. Source dimensions and crop bounds are checked below.
+    if expected:
+        if len(expected) != 40 or any(c not in "0123456789abcdef" for c in expected):
+            raise SystemExit("Invalid checksum: " + item["id"])
+        pinned = cache / expected
+        if pinned.is_file() and pinned.stat().st_size <= 20_000_000:
+            raw = pinned.read_bytes()
+            if sha1(raw).hexdigest() == expected:
+                return raw
     # New records without a direct URL resolve the reviewed revision first.
     # Where a published checksum is recorded, both checks must agree.
     if not item.get("url") or not expected:

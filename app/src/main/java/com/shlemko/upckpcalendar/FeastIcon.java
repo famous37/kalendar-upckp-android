@@ -10,6 +10,7 @@ final class FeastIcon {
     static String movableForDate(ChurchDate date) {
         int delta = date.jdn - date.calendarStyle.pascha(date.civil[0]);
         switch (delta) {
+            case -70: return "publican_pharisee";
             case -63: return "prodigal_son";
             case -56: return "last_judgment_sinai";
             case -43: return "theodore_tiron";

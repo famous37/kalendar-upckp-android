@@ -9745,5 +9745,24 @@
     "editorial_note": "Commons: PD-Art, PD у США; права стулка тетраптиха. SHA-1 не наведено, потрібна звірка API. Байти не перевірено.",
     "license": "Public Domain Mark 1.0",
     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "id": "publican_pharisee",
+    "title": "Притча про митаря і фарисея",
+    "title_en": "Parable of the Publican and the Pharisee",
+    "file": "Pharisee and the Publican.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Pharisee_and_the_Publican.png",
+    "revision_minute": "2022-07-24T00:59",
+    "original_width": 1440,
+    "original_height": 1780,
+    "artist": "Венедикт Емпорій · 1600–1628 · Грецький інститут візантійських і поствізантійських студій, Венеція, AMI 67",
+    "artist_en": "Venediktos Emporios · 1600–1628 · Hellenic Institute of Byzantine and Post-Byzantine Studies, Venice, AMI 67",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [],
+    "paschaOffsets": [
+      -70
+    ],
+    "editorial_note": "Commons: темпера на дереві, музейний інв. AMI 67, PD-Art із зазначенням PD у США. Ревізія та розміри перевірені; SHA-1 не наведено, байти не отримано."
   }
 ]
