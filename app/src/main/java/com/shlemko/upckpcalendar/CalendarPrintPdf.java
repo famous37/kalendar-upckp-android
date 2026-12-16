@@ -19,7 +19,7 @@ final class CalendarPrintPdf {
         final boolean art,color;
         Options(int year,int month,int mode,int paper,CalendarStyle style,Locale locale,boolean art,boolean color){
             if(year<2||year>9998||month<0||month>12||mode<0||mode>3||paper<0||paper>5||(paper==TWO_UP&&mode!=FLIP)
-                    ||(mode==CLASSIC&&(paper==A5||(month==0&&paper!=A2&&paper!=A1)))
+                    ||(mode==CLASSIC&&paper!=A2&&paper!=A1)
                     ||(mode==WALL&&month==0&&(paper==A5||paper==A4)))
                 throw new IllegalArgumentException("Invalid print options");
             this.year=year;this.month=month;this.mode=mode;this.paper=paper;this.style=style;this.locale=locale;this.art=mode!=FULL&&art;this.color=color;
@@ -101,6 +101,11 @@ final class CalendarPrintPdf {
     private void line(float x,float y,float x2,float y2,int color){paint.setColor(color);paint.setStrokeWidth(.5f);c.drawLine(x,y,x2,y2,paint);}
     private void text(String s,float x,float y,float size,int color,Typeface f){paint.setTypeface(f);paint.setTextSize(size);paint.setColor(color);paint.setTextAlign(Paint.Align.LEFT);c.drawText(s,x,y,paint);}
     private void center(String s,float x,float y,float size,int color,Typeface f){paint.setTypeface(f);paint.setTextSize(size);text(s,x-paint.measureText(s)/2,y,size,color,f);}
+    private void fitCenter(String s,float x,float y,float size,float width,int color,Typeface f){
+        paint.setTypeface(f);paint.setTextSize(size);float measured=paint.measureText(s);
+        if(measured>width&&measured>0)size*=width/measured;
+        center(s,x,y,size,color,f);
+    }
     private StaticLayout layout(String s,int width,float size,int color,Typeface f){
         TextPaint p=new TextPaint(Paint.ANTI_ALIAS_FLAG);p.setTypeface(f);p.setColor(color);p.setTextSize(size);
         return StaticLayout.Builder.obtain(s,0,s.length(),p,Math.max(1,width)).setAlignment(Layout.Alignment.ALIGN_NORMAL).setIncludePad(false).setLineSpacing(0,1.12f).build();
@@ -150,9 +155,11 @@ final class CalendarPrintPdf {
         float margin=Math.max(30,w*.10f);
         line(margin,h*.16f,w-margin,h*.16f,gold);
         float titleSize=Math.min(34,w*.071f);
-        StaticLayout t=layout(title().toUpperCase(o.locale),(int)(w-2*margin),titleSize,ink,serif);
+        String name=title().toUpperCase(o.locale);
+        TextPaint tp=new TextPaint(Paint.ANTI_ALIAS_FLAG);tp.setTypeface(serif);tp.setTextSize(titleSize);tp.setColor(ink);
+        StaticLayout t=StaticLayout.Builder.obtain(name,0,name.length(),tp,(int)(w-2*margin)).setAlignment(Layout.Alignment.ALIGN_CENTER).setIncludePad(false).build();
         draw(t,margin,h*.29f);
-        center(period(),w/2f,h*.57f,Math.min(w*.10f,53),red,serif);
+        fitCenter(period(),w/2f,h*.57f,Math.min(w*.10f,53),w-2*margin,red,serif);
         center(style(),w/2f,h*.66f,Math.min(w*.035f,20),ink,serif);
         line(margin,h*.79f,w-margin,h*.79f,gold);
         center(tr("Місяцеслов · читання · богослужбовий устав","Menologion · readings · liturgical rubrics"),w/2f,h*.84f,Math.min(10,w*.024f),ink,serif);
@@ -316,7 +323,7 @@ final class CalendarPrintPdf {
     }
     private void classic(){
         begin();
-        float margin=Math.max(16,w*.014f),header=h*.075f,footer=h*.075f;
+        float margin=Math.max(16,w*.014f),header=h*.082f,footer=h*.092f;
         int frame=o.color?0xff823a35:ink,blue=o.color?0xff375569:ink;
         // Quiet double rule and repeating geometric crosses, not simulated gilding.
         paint.setColor(frame);paint.setStyle(Paint.Style.STROKE);paint.setStrokeWidth(1.2f);
@@ -329,7 +336,7 @@ final class CalendarPrintPdf {
             line(x,h-margin*.32f,x,h-margin*.66f,frame);line(x-2,h-margin*.49f,x+2,h-margin*.49f,frame);
         }
         center(title().toUpperCase(o.locale),w/2f,header*.47f,Math.min(w/28f,43),blue,serif);
-        center(period()+" · "+style(),w/2f,header*.77f,Math.min(w/48f,24),red,bold);
+        fitCenter(period()+" · "+style()+" · "+pascha(),w/2f,header*.77f,Math.min(w/50f,26),w-4*margin,red,serif);
         line(margin,header,w-margin,header,frame);
         float top=header+margin*.4f, bottom=h-footer, usableW=w-2*margin,usableH=bottom-top;
         if(o.month==0){
@@ -362,7 +369,9 @@ final class CalendarPrintPdf {
             }
         }
         line(margin,bottom,w-margin,bottom,frame);
-        footerAuthor(bottom+footer*.10f,footer*.83f);
+        String key=legend()+tr(" · червоним — неділі та великі свята"," · red: Sundays and great feasts");
+        fitCenter(key,w/2f,bottom+footer*.17f,w*.008f,w-4*margin,ink,sans);
+        footerAuthor(bottom+footer*.25f,footer*.55f);
         finish();
     }
     /** Measured variable-height entries: never ellipsize or clip a selected commemoration. */
@@ -388,7 +397,8 @@ final class CalendarPrintPdf {
             if(names.isEmpty()&&!rec.note.isEmpty())names.add(rec.note);
             labels[i]=String.join(" · ",names);
         }
-        float available=height-head,fs=Math.min(width/16f,o.month==0?15:19);
+        float minimum=o.month==0?(o.paper==A1?8f:6f):8f;
+        float available=height-head,fs=Math.max(minimum,Math.min(width/16f,o.month==0?15:19));
         StaticLayout[] dl=new StaticLayout[count],tl=new StaticLayout[count];
         float[] rh=new float[count];
         float dateWidth=0,total=0;
@@ -402,7 +412,6 @@ final class CalendarPrintPdf {
                 total+=rh[i];
             }
             if(total<=available)break;
-            float minimum=o.month==0?(o.paper==A1?8f:6f):8f;
             if(fs<=minimum)throw new IllegalArgumentException("Traditional calendar exceeds readable layout; use larger paper or shorter period");
             fs=Math.max(minimum,fs-.25f);
         }
