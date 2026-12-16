@@ -97,7 +97,25 @@ def inspect_suite(folder, root, render_dir=None, geometry_inspector=None):
             geometry = geometry_inspector(path, mode, paper, 0)
             identity = inspect_pdf(path, EXPECTED[name], catalog)
             with fitz.open(path) as doc:
-                errors = check_text([p.get_text() for p in doc], name, entries)
+                pages = [p.get_text() for p in doc]
+                errors = check_text(pages, name, entries)
+                content = norm('\n'.join(pages))
+                for required in ('Уклав і розробив Василь Шлемко',
+                                 'Email: drvasylshlemko@gmail.com',
+                                 'Website: drshlemko.com'):
+                    if norm(required) not in content:
+                        errors.append('Missing publication detail: '+required)
+                for unwanted in ('Джерела іконографії', 'commons.wikimedia.org',
+                                 'creativecommons.org', 'File:', 'WebP', 'sRGB',
+                                 'Репродукції адаптовано'):
+                    if norm(unwanted) in content:
+                        errors.append('Unwanted technical text: '+unwanted)
+                if mode == 'classic':
+                    for required in ('ЦЕРКОВНИЙ', 'КАЛЕНДАР', 'ПОСТИ',
+                                     'Великий піст', 'Петрів піст',
+                                     'Успенський піст', 'Різдвяний піст'):
+                        if norm(required) not in content:
+                            errors.append('Missing traditional poster section: '+required)
                 if render_dir:
                     out = render_dir/path.stem
                     out.mkdir(parents=True, exist_ok=True)
