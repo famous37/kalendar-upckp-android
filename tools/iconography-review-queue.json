@@ -16,7 +16,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:Hermylus_and_Stratonicus_at_Belgrade_(Menologion_of_Basil_II).jpg",
       "sha1": "4669d865ff5036ebb7a75fa6c6cbaded34619fb9",
       "status": "visual_review_required",
-      "note": "Сцена мучеництва; знайти портретну альтернативу або перевірити історичне зображення."
+      "note": "Сцена мучеництва; знайти портретну альтернативу або перевірити історичне зображення. Для цієї дати додано альтернативний редакційний запис hermylus_stratonicus; первинний кандидат залишається неактивним."
     },
     {
       "date": "01-23",
@@ -66,7 +66,7 @@
       "date": "02-29",
       "subject_uk": "Іоан Касіян Римлянин",
       "source": "https://commons.wikimedia.org/wiki/File:John_Cassian.jpeg",
-      "note": "Невідомі дата й автор; сторінка вказує, що бракує окремого обґрунтування public domain у США.",
+      "note": "Невідомі дата й автор; сторінка вказує, що бракує окремого обґрунтування public domain у США. Для цієї дати додано альтернативний редакційний запис john_cassian; первинний кандидат залишається неактивним.",
       "status": "pre_release_review_required"
     },
     {
@@ -145,7 +145,7 @@
       "subject_uk": "Апостол Онисим",
       "source": "https://commons.wikimedia.org/wiki/File:St.Onesimus.jpg",
       "status": "source_details_required",
-      "note": "205×275, дата і автор невідомі; потрібне надійніше джерело."
+      "note": "205×275, дата і автор невідомі; потрібне надійніше джерело. Для цієї дати додано альтернативний редакційний запис onesimus_apostle; первинний кандидат залишається неактивним."
     },
     {
       "date": "03-14",
@@ -160,7 +160,7 @@
       "subject_uk": "Апостол Онисим",
       "source": "https://commons.wikimedia.org/wiki/File:Onesimus_of_Byzantium_(Menologion_of_Basil_II).jpg",
       "status": "pre_release_review_required",
-      "note": "Мінологій, близько 985 р., 2126×1414; категорія сцен мучеництва. Не активувати до візуального огляду.",
+      "note": "Мінологій, близько 985 р., 2126×1414; категорія сцен мучеництва. Не активувати до візуального огляду. Для цієї дати додано альтернативний редакційний запис onesimus_apostle; первинний кандидат залишається неактивним.",
       "sha1": "4e403248c29db5c2003ae45073a67a6544734ba2"
     },
     {
@@ -248,7 +248,7 @@
       "subject_uk": "Корнилій Сотник",
       "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.,_TsAK)_-_September.jpg",
       "status": "identity_and_visual_review_required",
-      "note": "Анотація Coronatus of Nicomedia не відповідає Корнилію Сотнику, не використовувати."
+      "note": "Анотація Coronatus of Nicomedia не відповідає Корнилію Сотнику, не використовувати. Для цієї дати додано альтернативний редакційний запис cornelius_centurion; первинний кандидат залишається неактивним."
     },
     {
       "date": "11-03",
@@ -306,6 +306,43 @@
       "sha1": "7b62b0b76e6cbc68bc07a05fc4e2e9e1f3c52f30",
       "status": "pre_release_review_required",
       "note": "Альтернатива Михайла Дамаскина, 1324×1689; розбіжність PDM у тексті й CC BY-SA 4.0 у структурованих даних. Не активовано."
+    },
+    {
+      "date": "01-23",
+      "subject_uk": "Преподобний Геннадій Костромський",
+      "source": "https://commons.wikimedia.org/wiki/File:Gennady_Kostromskoy_and_Lyubimogradsky_(XVII_-XVIII_c.).jpeg",
+      "sha1": "f1ae437f3bad0443c4afd4fe386f1efc4128cd74",
+      "status": "pre_release_review_required",
+      "note": "Ікона кінця XVII – початку XVIII ст., ДІМ; 296×346, ревізія 2010-02-04T13:37. Commons не містить конкретної підстави PD у США. Не активовано."
+    },
+    {
+      "date": "12-28",
+      "subject_uk": "Апостол Никанор",
+      "source": "https://commons.wikimedia.org/wiki/File:Nicanor_the_Deacon_by_Fedor_Zubov_(1685,_Smolensky_cathedral_of_Novodevichiy_convent).jpg",
+      "status": "pre_release_review_required",
+      "note": "Федір Зубов, 1685, 711×1296, ревізія 2019-12-28T19:05. Історія файлу згадує логотип; потрібен огляд, чистіше джерело та підстава PD у США. Не активовано."
+    },
+    {
+      "date": "03-07",
+      "subject_uk": "Преподобний Павло Препростий",
+      "source": "https://commons.wikimedia.org/wiki/File:Paul_the_Simple_of_Egypt_(Menologion_of_Basil_II).jpg",
+      "status": "identity_and_visual_review_required",
+      "note": "Мініатюра 1084×747, ревізія 2016-02-17T18:09; попередня версія мала іншу атрибуцію (Іона пресвітер). Звірити з Vat.gr.1613, не активовано."
+    },
+    {
+      "date": "09-13",
+      "subject_uk": "Корнилій Сотник",
+      "source": "https://commons.wikimedia.org/wiki/File:Cornelius_the_centurion_by_O.Chirikov_(Muz.ist.relig).jpg",
+      "status": "pre_release_review_required",
+      "note": "Осип Чириков, XIX ст., музей історії релігії, 556×670, ревізія 2026-02-25T13:45. Потрібна підстава PD у США; альтернативно додано друковану ілюстрацію."
+    },
+    {
+      "date": "03-19",
+      "subject_uk": "Мученики Хрисанф і Дарія",
+      "source": "https://commons.wikimedia.org/wiki/File:Chrysanthus_and_Daria_of_Rome.jpg",
+      "sha1": "25f272cf5a34a7cc40adbf6d0eb0eaacd60b6b52",
+      "status": "visual_review_required",
+      "note": "Мінологій Василія II, 1949×1289, PD у країні походження та США, категорія сцен катувань. Не активовано до огляду."
     }
   ]
 }

@@ -6,12 +6,12 @@
     "days": 366,
     "ukEntries": 1829,
     "enEntries": 1869,
-    "covered": 340,
-    "sourcePinned": 314,
-    "uncovered": 26,
+    "covered": 346,
+    "sourcePinned": 318,
+    "uncovered": 20,
     "baseImages": 20,
-    "importRecords": 385,
-    "allImages": 405
+    "importRecords": 391,
+    "allImages": 411
   },
   "dates": [
     {
@@ -321,8 +321,10 @@
         "Martyr Peter of Ani (309–310).",
         "Venerable James, Bishop of Nisibis (350)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "hermylus_stratonicus"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -1123,8 +1125,10 @@
         "Venerable Eusebius, Syrian hermit (5th c.).",
         "Vilnius Icon of the Mother of God (translated to Vilnius in 1495) and Dalmatovo Icon (1646)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "onesimus_apostle"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -1427,8 +1431,10 @@
         "Venerable John, named Barsanuphius, Bishop of Damascus (5th c.).",
         "Devpeteruv Icon of the Mother of God (1392)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "john_cassian"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -1481,8 +1487,10 @@
         "The 440 Italian martyrs (579).",
         "Icon of the Mother of God “Sovereign” (1917)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "arsenius_tver"
+      ],
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -3013,8 +3021,10 @@
         "Venerable John of Zedazeni and his disciples: Habib, Bishop of Nekresi, Anthony of Martqopi, David of Gareja, Zeno of Ikalto, Thaddeus of Stepantsminda, Ise (Jesse), Bishop of Tsilkani, Joseph, Bishop of Alaverdi, Isidore of Samtavisi, Michael of Ulumbo, Pyrrhus of Breti, Stephen of Khirsa and Shio of Mgvime (6th c., Georgia).",
         "Liubech (11th c.) and Zhyrovichy (1470) Icons of the Mother of God."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "nilus_sora"
+      ],
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -6195,8 +6205,10 @@
         "Venerable Peter of Atroa (9th c.).",
         "Great Martyr Ketevan, Queen of Kakheti (1624, Georgia)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "cornelius_centurion"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
