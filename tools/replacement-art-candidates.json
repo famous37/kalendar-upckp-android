@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "scope": "Candidates only, existing two IDs; no active catalog expansion or approval",
+  "records": [
+    {
+      "id": "matthew_evangelist",
+      "rank": 1,
+      "file": "The Evangelists Matthew and Mark from a Gospel Book, St. Matthew, Walters Manuscript W.530.D-E, fol. W.530.Er.jpg",
+      "width": 1199,
+      "height": 1800,
+      "revision_minute": "2023-10-20T20:59",
+      "license": "CC0 1.0",
+      "artist": "Константинополь, друга чверть XII ст. · майстер Коккіновафос (атрибуція) · Walters Art Museum",
+      "artist_en": "Constantinople, second quarter of the 12th century · attributed to the Kokkinobaphos Master · Walters Art Museum",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Evangelists_Matthew_and_Mark_from_a_Gospel_Book%2C_St._Matthew%2C_Walters_Manuscript_W.530.D-E%2C_fol._W.530.Er.jpg",
+      "status": "page_metadata_reviewed_binary_pending"
+    },
+    {
+      "id": "matthew_evangelist",
+      "rank": 2,
+      "file": "Minuscule 45 f.6v.jpg",
+      "width": 599,
+      "height": 900,
+      "revision_minute": "2011-01-31T19:13",
+      "license": "Public Domain Mark 1.0",
+      "artist": "Невідомий автор · XIII ст. · Codex Baroccianus 31, арк. 6v",
+      "artist_en": "Unknown artist · 13th century · Codex Baroccianus 31, fol. 6v",
+      "source": "https://commons.wikimedia.org/wiki/File:Minuscule_45_f.6v.jpg",
+      "status": "page_metadata_reviewed_binary_pending"
+    },
+    {
+      "id": "tatiana",
+      "rank": 1,
+      "file": "Икона Святая Татьяна.jpg",
+      "width": 1200,
+      "height": 1454,
+      "revision_minute": "2013-08-23T12:12",
+      "license": "Public Domain Mark 1.0",
+      "artist": "Невідомий автор · не пізніше XIX ст.",
+      "artist_en": "Unknown artist · no later than the 19th century",
+      "note": "Commons requests US public domain tag; territorial status unresolved",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%98%D0%BA%D0%BE%D0%BD%D0%B0_%D0%A1%D0%B2%D1%8F%D1%82%D0%B0%D1%8F_%D0%A2%D0%B0%D1%82%D1%8C%D1%8F%D0%BD%D0%B0.jpg",
+      "status": "page_metadata_reviewed_binary_pending"
+    },
+    {
+      "id": "tatiana",
+      "rank": 2,
+      "file": "Икона Святая Татьяна ХIX.jpg",
+      "width": 552,
+      "height": 650,
+      "revision_minute": "2013-08-23T12:06",
+      "license": "Public Domain Mark 1.0",
+      "artist": "Невідомий автор · кінець XIX ст.",
+      "artist_en": "Unknown artist · late 19th century",
+      "note": "Commons requests US public domain tag; territorial status unresolved",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%98%D0%BA%D0%BE%D0%BD%D0%B0_%D0%A1%D0%B2%D1%8F%D1%82%D0%B0%D1%8F_%D0%A2%D0%B0%D1%82%D1%8C%D1%8F%D0%BD%D0%B0_%D0%A5IX.jpg",
+      "status": "page_metadata_reviewed_binary_pending"
+    },
+    {
+      "id": "tatiana",
+      "rank": 3,
+      "file": "Жития Святых (1903-1911) - икона 05121 Татиана.png",
+      "width": 477,
+      "height": 1327,
+      "revision_minute": "2019-01-25T20:15",
+      "license": "Public Domain Mark 1.0",
+      "artist": "Невідомий автор · друк до 1911 р. · кадрування Lozman",
+      "artist_en": "Unknown artist · printed before 1911 · crop by Lozman",
+      "note": "Monochrome printed illustration; reserve only; published crop, no new cropping",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%B8%D1%82%D0%B8%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D1%8B%D1%85_(1903-1911)_-_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0_05121_%D0%A2%D0%B0%D1%82%D0%B8%D0%B0%D0%BD%D0%B0.png",
+      "status": "page_metadata_reviewed_binary_pending"
+    }
+  ]
+}
