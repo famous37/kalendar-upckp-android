@@ -71,6 +71,12 @@ public class CalendarPrintTest {
         assertArrayEquals(new int[]{1684,1191},new CalendarPrintPdf.Options(2027,0,CalendarPrintPdf.CLASSIC,CalendarPrintPdf.A2,CalendarStyle.JULIAN,UK,true,true).size());
         assertArrayEquals(new int[]{2384,1684},new CalendarPrintPdf.Options(2027,0,CalendarPrintPdf.CLASSIC,CalendarPrintPdf.A1,CalendarStyle.JULIAN,UK,true,true).size());
     }
+    @Test(expected=IllegalArgumentException.class) public void rejectsSmallAnnualMenologion(){
+        new CalendarPrintPdf.Options(2027,0,CalendarPrintPdf.CLASSIC,CalendarPrintPdf.A3,CalendarStyle.JULIAN,UK,true,true);
+    }
+    @Test(expected=IllegalArgumentException.class) public void rejectsSmallAnnualWall(){
+        new CalendarPrintPdf.Options(2027,0,CalendarPrintPdf.WALL,CalendarPrintPdf.A4,CalendarStyle.JULIAN,UK,true,true);
+    }
     @Test(expected=IllegalArgumentException.class) public void rejectsTwoUpBook(){
         new CalendarPrintPdf.Options(2027,0,CalendarPrintPdf.FULL,CalendarPrintPdf.TWO_UP,CalendarStyle.JULIAN,UK,false,true);
     }
