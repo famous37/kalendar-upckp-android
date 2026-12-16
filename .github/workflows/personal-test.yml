@@ -20,9 +20,24 @@ jobs:
           python -m pip install --quiet Pillow==11.3.0
           python tools/import-historical-art.py --android-only
       - name: Build and test separate debug package
-        run: gradle --no-daemon -PpersonalTest :app:lintDebug :app:testDebugUnitTest :app:assembleDebug
-      - name: Compile instrumentation tests
-        run: gradle --no-daemon -PpersonalTest :app:assembleDebugAndroidTest
+        shell: bash
+        run: |
+          set -euo pipefail
+          tasks=(:app:lintDebug :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest)
+          if gradle --offline --no-daemon -PpersonalTest "${tasks[@]}" > "$RUNNER_TEMP/gradle-offline.log" 2>&1; then
+            cat "$RUNNER_TEMP/gradle-offline.log"
+            exit 0
+          fi
+          for attempt in 1 2 3 4; do
+            if gradle --no-daemon -PpersonalTest "${tasks[@]}" > "$RUNNER_TEMP/gradle-build.log" 2>&1; then
+              cat "$RUNNER_TEMP/gradle-build.log"
+              exit 0
+            fi
+            cat "$RUNNER_TEMP/gradle-build.log"
+            grep -Eqi '429|Too Many Requests|Read timed out|Connection reset|502 Bad Gateway|503 Service Unavailable|504 Gateway Timeout' "$RUNNER_TEMP/gradle-build.log" || exit 1
+            if [ "$attempt" -lt 4 ]; then sleep $((attempt * 45)); fi
+          done
+          exit 1
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -36,7 +51,7 @@ jobs:
           arch: x86_64
           profile: pixel_2
           disable-animations: true
-          script: bash .github/scripts/prepare-test-emulator.sh && gradle --no-daemon -PpersonalTest :app:connectedDebugAndroidTest
+          script: bash .github/scripts/prepare-test-emulator.sh && gradle --offline --no-daemon -PpersonalTest :app:connectedDebugAndroidTest
       - name: Upload test APK only in a private repository
         if: github.event.repository.private
         uses: actions/upload-artifact@v4
@@ -54,33 +69,33 @@ jobs:
           test "${#apks[@]}" -eq 1
           cat > "$RUNNER_TEMP/recipient.pem" <<'CERT'
           -----BEGIN CERTIFICATE-----
-          MIIENzCCAp+gAwIBAgIULlkS5iQ6zW7yEOoSZR+Y+LkgWt4wDQYJKoZIhvcNAQEL
-          BQAwKzEpMCcGA1UEAwwgQ2FsZW5kYXIgcGVyc29uYWwgdGVzdCB0cmFuc3BvcnQw
-          HhcNMjYxMjE2MDcxMzUzWhcNMjYxMjIzMDcxMzUzWjArMSkwJwYDVQQDDCBDYWxl
-          bmRhciBwZXJzb25hbCB0ZXN0IHRyYW5zcG9ydDCCAaIwDQYJKoZIhvcNAQEBBQAD
-          ggGPADCCAYoCggGBAMLdNKI5vg14G9IDQSUDqMv5agLsjoB9KZIpMGQwoBsaueHV
-          XxHVd0hqBkPKydvaCpoffCovrGM8AtIpGFq2QDc1HvtUOXFewrgpm1Pg48A3TJLr
-          pivNNN9G0dn/ZO/dZgKklC9jqJUSlP46sh/ADyDKQS0GukwN2ufLpbL+Tq4TSQPb
-          jbcS2xh/lhsFLtUScV137TINgP+cE5Kgz/HeK/8AIXEElHhRFmhCbD4TcvXZ3hH/
-          vwQ/H7ixfI1AmHMpP4mOe7iw7iBHHojjlyEIM9aqaTBm0qWQSI2VA6MWc7LFJ+AW
-          Jr/xVkyOw1wvkZuZfeKwo1HVJCtLw6B7UDUReRpku7oor7/Wnsgi+KSBjT6wWrug
-          IhAH0Mf/ss5y/0A32FH+DBTl1o23nzWyXRP068YlcP2cxK4p0Dbo/syP7o/4lpm8
-          3gRgQ7/rCbvIjNp760eY6MVETYErAFq3lLZLPRwN0HlxkblmxtqOYQtzXy/4HLiV
-          1Ax+r0Kcos8TidRs0wIDAQABo1MwUTAdBgNVHQ4EFgQUC7VP+O/Ol8oxEhLBGiRK
-          fqWpNc4wHwYDVR0jBBgwFoAUC7VP+O/Ol8oxEhLBGiRKfqWpNc4wDwYDVR0TAQH/
-          BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAYEAgM1FWXCJc3uDA1h0G8VQAzQlrhW6
-          tNttSrgzRQuRICaXOmiX7l19jblB9YZOpVgIgA06lnyK/W3lVTZvJN4Pz5kxMQi0
-          pY8YPjT7PMwvnz31YWkxKKtthdddZE1WCAwYgaQwgmUQAAMrdfdS1IafNyaKwYvl
-          PZazj4xuolp9jQPFgneayOFfPns4D1q75pqjrFq86VixbkvAH1LMgqCJHaKhc8a0
-          ONWG3omi+Waf28dylXxwA0ttmqZ0AOe+zUIX39jf4NLOdFQwAmYvNzurT9qdQy8n
-          oo+Rh88a3WlYFec44kaZE7JY1dDYSVre1y7qJAUnML/SBcVA4O6Yow7ToWls1QLG
-          tOsNzcHZn+M+20dVCTpSLehsMWWpNj+2rmQyBXHyb7MRy2rp1J1enExjFrzq76GK
-          ua4BW8khuSXpsqT4VgviSxLYonDTHax0B1C1YImFx3qHh6ZnhPp2OVnMVVfmxNPK
-          JIYnkJybjekLxvP5ZCbFzgAZs08JFTfCMYy0
+          MIIEMzCCApugAwIBAgIUOA6NmOna2HA3HdTfdFqr2mRuisUwDQYJKoZIhvcNAQEL
+          BQAwKTEnMCUGA1UEAwweQ2FsZW5kYXIgUGVyc29uYWwgVGVzdCBIYW5kb2ZmMB4X
+          DTI2MTIxNjA3MTk0OFoXDTI3MDExNTA3MTk0OFowKTEnMCUGA1UEAwweQ2FsZW5k
+          YXIgUGVyc29uYWwgVGVzdCBIYW5kb2ZmMIIBojANBgkqhkiG9w0BAQEFAAOCAY8A
+          MIIBigKCAYEA5VMEF0tDvNMTI0Ne1Ub1s8owQBOKktb5i/lC09rFe7PF9IwUM4Pj
+          m/xazanqR+OpknSYlCr24C1bxuVYt0I4DgezV1qKznxk0bkkh2/lUY+PPqgPEt19
+          FsUp6qFK5cndFDD1OBN1I9qvMC+48cXh/943o5S+GxXRTwByih5F6ElQJy1Z/Lk0
+          hL4PvZhJYPX1hng+bpZj1qhibq9w7Sgc1m09GkIUsu/gj55QMQUiVts71NBcMNR7
+          c434E5Z+RLZAkHm0Yy9dRNG71OK0hk1wtdaeTFDUINeCzBk1xEBYEIOBCxV+T/Bi
+          mabGS1mRBBQohpIsenjgkPCMDhXMuyzRga6UqMkuN4x2O9xwOFWkw4f+FTVwNxRI
+          CouVC+iqv7yaUzFS+GMF9g32TnWGI0JMc4taRwr1miCgUneDFj8on0eQsjE3G2gh
+          2WOG4T6WhbZxCL11YYqnX2ZyvI/b0O7aMWJDn21ygq5yIBwOVZ1h+LU/uL86yL3d
+          41yN5DeR4d7DAgMBAAGjUzBRMB0GA1UdDgQWBBSfarRFyGIzmh8i/YpjikpkUgP5
+          tzAfBgNVHSMEGDAWgBSfarRFyGIzmh8i/YpjikpkUgP5tzAPBgNVHRMBAf8EBTAD
+          AQH/MA0GCSqGSIb3DQEBCwUAA4IBgQAgkYYw8ZJBqs0uYRJPcThRud71iuVYp5Vq
+          GM/WLcHY13S+YxoHnmy0u65R+R4jxuSNwyM2vRfzffVNjjAkjrQUxN2LtuK/bDDr
+          sSCcAMwj6UJgMUGtZYYgsr5wf7npvAEyHEWejJWtA7VfoWJBuhNNjpekLDcXefZt
+          ji4HNQX3or0YGKBDaXe1xU8Aem1NEpQhCqpdp5jr4HVxCd9pKnwN5omqurJIxaQV
+          WSns0SXmqTAyPUK/8wfY4ZVjWfyKu5MgZQA9uobZqjECFAwqAlXIq7cWlyha2GJp
+          i8T02oJRZQXSQiPsFkK6dpjFLv5iFgZPpDk6s4dwp/Ury03clFeiH0lsSb6SKQZG
+          OCHatLIRl8Y2Mbmc/O4pm6chzPh5tsawsqQh9tcxpeZsLWRHJEKypLW4zwhj1v6Z
+          TU8rQSwoaajk8/uFCejPDZt1xXZfhaKYEfKEpehSAM3ZLr7HdM2+i5xOTJrPFS4u
+          HRYkY3aCgPxjSuXFheTnKpi46LKIVIQ=
           -----END CERTIFICATE-----
           CERT
           mkdir -p "$RUNNER_TEMP/personal-handoff"
-          openssl cms -encrypt -binary -aes256 -in "${apks[0]}" -outform DER -out "$RUNNER_TEMP/personal-handoff/Calendar-4.2.2-personal.apk.enc" "$RUNNER_TEMP/recipient.pem"
+          openssl cms -encrypt -binary -aes-256-gcm -in "${apks[0]}" -outform DER -out "$RUNNER_TEMP/personal-handoff/Calendar-4.2.2-personal.apk.enc" "$RUNNER_TEMP/recipient.pem"
           sha256sum "${apks[0]}" | cut -d' ' -f1 > "$RUNNER_TEMP/personal-handoff/apk.sha256"
       - name: Upload encrypted test handoff
         if: ${{ !github.event.repository.private }}
@@ -88,4 +103,4 @@ jobs:
         with:
           name: personal-calendar-encrypted
           path: ${{ runner.temp }}/personal-handoff/
-          retention-days: 1
+          retention-days: 7
