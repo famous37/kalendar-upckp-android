@@ -42,6 +42,47 @@ public class CalendarArticleTest {
             assertEquals(33,rows);assertEquals(18,links);
         }
     }
+    @Test public void allCuratedLinksUsePlaySafeDestinations()throws Exception{
+        Context ctx=InstrumentationRegistry.getInstrumentation().getTargetContext();
+        java.util.List<String> baseline=new java.util.ArrayList<>();
+        for(String lang:new String[]{"uk","en"}){
+            JSONObject article=new JSONObject(Artwork.assetText(ctx,"articles/calendar-"+lang+".json"));
+            JSONArray sections=article.getJSONArray("sections");
+            java.util.List<String> current=new java.util.ArrayList<>();
+            for(int s=0;s<sections.length();s++){
+                JSONArray blocks=sections.getJSONObject(s).getJSONArray("blocks");
+                for(int b=0;b<blocks.length();b++){
+                    JSONObject block=blocks.getJSONObject(b);
+                    if(!"sources".equals(block.getString("kind")))continue;
+                    JSONArray links=block.getJSONArray("links");
+                    for(int i=0;i<links.length();i++){
+                        String url=links.getJSONObject(i).getString("url");
+                        assertTrue(url,ExternalLinks.allowed(url,true));
+                        current.add(url);
+                    }
+                }
+            }
+            assertEquals(18,current.size());
+            assertEquals(18,new java.util.HashSet<>(current).size());
+            if("uk".equals(lang))baseline=current;else assertEquals(baseline,current);
+        }
+        java.util.Collection<Artwork.Work> artwork=Artwork.catalogue(ctx);
+        assertFalse(artwork.isEmpty());
+        for(Artwork.Work work:artwork)assertTrue(work.source,ExternalLinks.allowed(work.source,true));
+        assertTrue(ExternalLinks.allowed(ExternalLinks.PRIVACY,true));
+        assertTrue(ExternalLinks.allowed(ExternalLinks.PLAY_LISTING,true));
+        assertTrue(ExternalLinks.allowed("https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/sluzhebnyk/navchalni-vidomosti/",true));
+    }
+    @Test public void playBuildClearsLegacyUpdateState(){
+        if(!BuildConfig.PLAY_DISTRIBUTION)return;
+        Context ctx=InstrumentationRegistry.getInstrumentation().getTargetContext();
+        UpdateWorker.state(ctx).edit().putString("tag","v99.0.0").putString("url",UpdateWorker.PAGE+"/tag/v99.0.0").commit();
+        UpdateWorker.schedule(ctx);
+        assertFalse(UpdateWorker.enabled(ctx));
+        assertEquals("",UpdateWorker.latest(ctx));
+        assertFalse(UpdateWorker.state(ctx).contains("tag"));
+        assertEquals(ExternalLinks.PLAY_LISTING,UpdateWorker.releaseUrl(ctx));
+    }
     @Test public void nativeScreenAndBack(){
         rule.getScenario().onActivity(a->{a.navigate(MainActivity.Screen.DAY);});
         rule.getScenario().onActivity(a->{

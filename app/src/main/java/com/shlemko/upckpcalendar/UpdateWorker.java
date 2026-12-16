@@ -23,7 +23,17 @@ public final class UpdateWorker extends Worker {
     static boolean enabled(Context c){return !BuildConfig.PLAY_DISTRIBUTION && CalendarPreferences.prefs(c).getBoolean("auto_updates",true);}
     static void schedule(Context c){
         WorkManager wm=WorkManager.getInstance(c.getApplicationContext());
-        if(!enabled(c)){wm.cancelUniqueWork(DAILY);wm.cancelUniqueWork(FIRST);return;}
+        if(!enabled(c)){
+            wm.cancelUniqueWork(DAILY);wm.cancelUniqueWork(FIRST);
+            if(BuildConfig.PLAY_DISTRIBUTION){
+                state(c).edit().clear().apply();
+                NotificationManager nm=(NotificationManager)c.getSystemService(Context.NOTIFICATION_SERVICE);
+                if(nm!=null)nm.cancel(321);
+                // Release-specific PendingIntents have distinct data URIs; removing the
+                // notification removes their user-facing entry point.
+            }
+            return;
+        }
         Constraints constraints=new Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build();
         wm.enqueueUniquePeriodicWork(DAILY,ExistingPeriodicWorkPolicy.KEEP,
             new PeriodicWorkRequest.Builder(UpdateWorker.class,24,TimeUnit.HOURS)
@@ -39,6 +49,7 @@ public final class UpdateWorker extends Worker {
         catch(Exception e){return getRunAttemptCount()<2?Result.retry():Result.success();}
     }
     static String latest(Context c){
+        if(BuildConfig.PLAY_DISTRIBUTION)return "";
         String v=state(c).getString("tag","");
         ReleaseVersion found=ReleaseVersion.parse(v),current=ReleaseVersion.parse(BuildConfig.VERSION_NAME);
         return found!=null&&current!=null&&found.compareTo(current)>0?v:"";
@@ -89,10 +100,12 @@ public final class UpdateWorker extends Worker {
         }finally{connection.disconnect();}
     }
     static String releaseUrl(Context c){
+        if(BuildConfig.PLAY_DISTRIBUTION)return ExternalLinks.PLAY_LISTING;
         String url=state(c).getString("url","");
         return url.startsWith(PAGE+"/tag/")?url:PAGE;
     }
     private static boolean notifyUpdate(Context context,String tag,String url){
+        if(!enabled(context))return false;
         if(Build.VERSION.SDK_INT>=33&&context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED)return false;
         Context c=CalendarPreferences.localized(context);
         NotificationManager nm=(NotificationManager)c.getSystemService(Context.NOTIFICATION_SERVICE);

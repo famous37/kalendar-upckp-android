@@ -5,6 +5,7 @@ android {
     defaultConfig {
         // Retain the published application ID for in-place upgrades of the signed stable release.
         applicationId 'com.shlemko.upckpcalendar.beta'
+        manifestPlaceholders = [calendarLauncherLabel: '@string/launcher_name']
         minSdk 24
         targetSdk 36
         versionCode 42029
@@ -38,6 +39,7 @@ android {
             if (project.hasProperty('personalTest')) {
                 applicationIdSuffix '.personaltest'
                 versionNameSuffix '-personal'
+                manifestPlaceholders = [calendarLauncherLabel: '@string/launcher_personal']
             }
         }
         release {
