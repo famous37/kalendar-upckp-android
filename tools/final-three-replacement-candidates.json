@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "scope": "Remaining three existing IDs; no active source changes",
+  "records": [
+    {
+      "id": "pamphilus_caesarea",
+      "rank": 1,
+      "file": "Pamphilus of Caesarea.jpg",
+      "width": 863,
+      "height": 599,
+      "revision_minute": "2016-09-19T08:25",
+      "license": "Public Domain Mark 1.0",
+      "artist": "Менологій Василія II, бл. 985 р., Ватиканська бібліотека, Vat.gr.1613, с. 404",
+      "artist_en": "Menologion of Basil II, c. 985, Vatican Library, Vat.gr.1613, p. 404",
+      "source": "https://commons.wikimedia.org/wiki/File:Pamphilus_of_Caesarea.jpg",
+      "note": "PD-Art tag incomplete; underlying US public-domain basis and visual identity to be checked.",
+      "status": "source_metadata_reviewed_binary_visual_rights_pending"
+    },
+    {
+      "id": "pamphilus_caesarea",
+      "rank": 2,
+      "file": "St. Pamphilus and St. Porphyrius, Martyrs Met DP890981.jpg",
+      "width": 1693,
+      "height": 2073,
+      "revision_minute": "2020-05-20T13:02",
+      "sha1": "225729f652a244adf42da581939371f85ea59173",
+      "license": "CC0 1.0",
+      "artist": "Жак Калло, офорт, 1636, Метрополітен-музей",
+      "artist_en": "Jacques Callot, etching, 1636, Metropolitan Museum of Art",
+      "source": "https://commons.wikimedia.org/wiki/File:St._Pamphilus_and_St._Porphyrius,_Martyrs_Met_DP890981.jpg",
+      "museum": "https://www.metmuseum.org/art/collection/search/419725",
+      "note": "CC0 museum donation; Western devotional engraving, reserve only; visual suitability pending.",
+      "status": "source_metadata_reviewed_binary_visual_rights_pending"
+    }
+  ],
+  "researchLeads": [
+    {
+      "id": "maurice_martyr",
+      "source": "https://epantokrator.gr/Ο-Άγιος-Μαυρίκιος/",
+      "note": "Pantokrator monastery catalogue identifies the correct Apamean martyr, painting dated 1854; digital photo rights and dimensions not verified; do not import."
+    },
+    {
+      "id": "titus_presbyter_kyiv_caves",
+      "source": "https://kp.rusneb.ru/item/material/kievo-pecherskiy-paterik-prepodobnyy-tit-2",
+      "note": "Leontiy Tarasevych, later impression from 1702 plate, digital copy 2023; digital rights and pixel size not verified; do not import."
+    }
+  ],
+  "unresolved": [
+    "maurice_martyr",
+    "titus_presbyter_kyiv_caves"
+  ],
+  "approval": false
+}
