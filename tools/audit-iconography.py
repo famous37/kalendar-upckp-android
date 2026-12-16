@@ -68,6 +68,8 @@ for record in records:
                 f"Unmapped source {record['id']} {date}")
     for offset in record.get("paschaOffsets", []):
         require(movable.get(offset) == record["id"], f"Unmapped movable source {record['id']}")
+snapshot = load("app/src/androidTest/assets/expected-artwork.json")
+require(snapshot == {"count": counts["allImages"], "fixed": {date: row["icon_ids"] for date, row in day_map.items()}, "movable": {str(offset): icon for offset, icon in movable.items()}}, "Android test expectations out of sync")
 print(json.dumps({"dates": len(rows), "images": counts["allImages"], "fixedLinks": total,
                   "multiImageDates": multi, "movableRules": len(movable),
                   "sourcePinned": pinned, "covered": covered, "uncovered": len(rows)-covered}, ensure_ascii=False, indent=2))

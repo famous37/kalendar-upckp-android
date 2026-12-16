@@ -49,12 +49,6 @@ final class DayPage {
             TextView caption=ui.metadata(Artwork.title(work),ui.muted);
             caption.setGravity(Gravity.CENTER);ui.above(page,caption,2);
         }
-        else if(a.prefs.getBoolean("show_icons",true)) {
-            LinearLayout emblem=ui.row(); emblem.setGravity(Gravity.CENTER);
-            ImageView mark=ui.image(R.drawable.ic_day_cross,ui.accent);
-            mark.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-            emblem.addView(mark,ui.box(26,26)); ui.above(page,emblem,4);
-        }
         java.util.List<Artwork.Work> additionalWorks=a.prefs.getBoolean("show_icons",true)?Artwork.additionalWorksForDate(a,date):java.util.Collections.emptyList();
         for(Artwork.Work additional:additionalWorks){
             LinearLayout link=ui.row();link.setGravity(Gravity.CENTER);link.setMinimumHeight(ui.dp(48));
