@@ -46,7 +46,7 @@ final class IconViewer {
         Artwork.load(art,work,true,()->loading.setVisibility(View.GONE));
         return dialog;
     }
-    private static void showDetails(MainActivity a,Artwork.Work work){
+    static void showDetails(MainActivity a,Artwork.Work work){
         boolean en=ChurchDate.language.getLanguage().equals("en");
         LinearLayout body=a.ui.page();
         TextView credit=a.ui.text(Artwork.credit(work),CalendarUi.CONTROL_SP,a.ui.ink);
