@@ -1,0 +1,571 @@
+{
+  "schema": 1,
+  "runId": 49771294175,
+  "jobId": 153330449872,
+  "sourceCommit": "2e6f1c0c80ee72a787ab018d780fccb8aa8252ef",
+  "records": 229,
+  "prepared": 215,
+  "failed": 14,
+  "distinctOriginalDownloads": 155,
+  "assetsWritten": 0,
+  "visualApproval": false,
+  "failures": [
+    {
+      "id": "john_theologian",
+      "error": "Artwork cannot fit quality/size floor: john_theologian ((319, 400), 49996 bytes; cap 49152)",
+      "kind": "byte_cap"
+    },
+    {
+      "id": "anthony_great",
+      "error": "Artwork cannot fit quality/size floor: anthony_great ((353, 400), 49388 bytes; cap 49152)",
+      "kind": "byte_cap"
+    },
+    {
+      "id": "matthew_evangelist",
+      "error": "Insufficient actual artwork resolution: matthew_evangelist (222, 500)",
+      "kind": "dimensions"
+    },
+    {
+      "id": "tatiana",
+      "error": "Insufficient actual artwork resolution: tatiana (215, 300)",
+      "kind": "dimensions"
+    },
+    {
+      "id": "ephrem_syrian",
+      "error": "Artwork cannot fit quality/size floor: ephrem_syrian ((400, 390), 50498 bytes; cap 49152)",
+      "kind": "byte_cap"
+    },
+    {
+      "id": "theodosius_cenobiarch",
+      "error": "Artwork cannot fit quality/size floor: theodosius_cenobiarch ((395, 400), 56486 bytes; cap 49152)",
+      "kind": "byte_cap"
+    },
+    {
+      "id": "maximus_confessor",
+      "error": "Artwork cannot fit quality/size floor: maximus_confessor ((397, 400), 60808 bytes; cap 49152)",
+      "kind": "byte_cap"
+    },
+    {
+      "id": "polycarp",
+      "error": "Artwork cannot fit quality/size floor: polycarp ((240, 684), 59050 bytes; cap 49152)",
+      "kind": "byte_cap"
+    },
+    {
+      "id": "onesimus_apostle",
+      "error": "Artwork cannot fit quality/size floor: onesimus_apostle ((240, 685), 59206 bytes; cap 49152)",
+      "kind": "byte_cap"
+    },
+    {
+      "id": "john_cassian",
+      "error": "Artwork cannot fit quality/size floor: john_cassian ((240, 685), 55252 bytes; cap 49152)",
+      "kind": "byte_cap"
+    },
+    {
+      "id": "cornelius_centurion",
+      "error": "Artwork cannot fit quality/size floor: cornelius_centurion ((240, 736), 58324 bytes; cap 49152)",
+      "kind": "byte_cap"
+    },
+    {
+      "id": "pamphilus_caesarea",
+      "error": "Artwork cannot fit quality/size floor: pamphilus_caesarea ((240, 666), 61660 bytes; cap 49152)",
+      "kind": "byte_cap"
+    },
+    {
+      "id": "maurice_martyr",
+      "error": "Artwork cannot fit quality/size floor: maurice_martyr ((240, 683), 58868 bytes; cap 49152)",
+      "kind": "byte_cap"
+    },
+    {
+      "id": "titus_presbyter_kyiv_caves",
+      "error": "Artwork cannot fit quality/size floor: titus_presbyter_kyiv_caves ((240, 676), 57724 bytes; cap 49152)",
+      "kind": "byte_cap"
+    }
+  ],
+  "revisions": [
+    {
+      "id": "last_supper",
+      "timestamp": "2007-11-11T11:46:17Z",
+      "sha1": "7aaa6e1a55928948fe6e379bc61e9dfc54ac3040"
+    },
+    {
+      "id": "lamentation",
+      "timestamp": "2017-07-12T02:47:56Z",
+      "sha1": "518feaf5794f531b380ed46c8fa411c394b3ae5d"
+    },
+    {
+      "id": "barbara",
+      "timestamp": "2005-02-24T21:56:00Z",
+      "sha1": "5cd99c30f96bf06420e2980c9edaa44f00e762aa"
+    },
+    {
+      "id": "john_damascus",
+      "timestamp": "2025-07-15T10:11:11Z",
+      "sha1": "d1e2162aef13d4ee6e9f0fe44374a839d261abdf"
+    },
+    {
+      "id": "akathist",
+      "timestamp": "2008-09-25T12:34:28Z",
+      "sha1": "5f2221e802ed66f77daf786c5a8fa29ecf1bb201"
+    },
+    {
+      "id": "malachi",
+      "timestamp": "2026-02-03T15:12:00Z",
+      "sha1": "1046f64046a284fb317fe6fb9979d8d537280878"
+    },
+    {
+      "id": "syncletica",
+      "timestamp": "2012-08-09T10:06:55Z",
+      "sha1": "e03da8a7550e0c129001fd206d31b56fd1395939"
+    },
+    {
+      "id": "peter_chains",
+      "timestamp": "2026-02-04T13:42:57Z",
+      "sha1": "05bb95554ab6cdc04760e41ae0ddfe45fefe2ec7"
+    },
+    {
+      "id": "maximus_confessor",
+      "timestamp": "2010-03-11T14:52:37Z",
+      "sha1": "102eb7a96147a40f8e71099b44857a1e377fe8b1"
+    },
+    {
+      "id": "xenia_rome",
+      "timestamp": "2011-02-16T18:01:36Z",
+      "sha1": "aa3bd5d527de50a4681bccb9e0e0325d51687cdf"
+    },
+    {
+      "id": "timothy_apostle",
+      "timestamp": "2008-03-22T04:47:29Z",
+      "sha1": "8c0ea2a8b8c340059c0ccedca2d3f639130ddd9d"
+    },
+    {
+      "id": "tryphon",
+      "timestamp": "2009-02-18T23:42:38Z",
+      "sha1": "8e85cfad4940c911826ce0b2517abe3fe704bb33"
+    },
+    {
+      "id": "isidore_pelusium",
+      "timestamp": "2012-08-09T09:16:34Z",
+      "sha1": "d73a617ec847ae1d0993557eadb92ab4886f7352"
+    },
+    {
+      "id": "charalambos",
+      "timestamp": "2007-03-13T19:49:17Z",
+      "sha1": "bb6b7694b7a2581f064ecaf0fe2e3f1875da5c7c"
+    },
+    {
+      "id": "basil_procopius",
+      "timestamp": "2025-08-17T11:11:00Z",
+      "sha1": "a374f011259746c209895be052f5281643883920"
+    },
+    {
+      "id": "simeon_anna",
+      "timestamp": "2026-12-11T21:12:24Z",
+      "sha1": "602001877141206ae60adf3487b4afe2d1a50405"
+    },
+    {
+      "id": "photios",
+      "timestamp": "2014-11-12T17:22:41Z",
+      "sha1": "9e705851273ef57410d20bbe1bb143f3c9d56631"
+    },
+    {
+      "id": "luke_steiris",
+      "timestamp": "2015-01-25T13:17:30Z",
+      "sha1": "51872d352301cf18f3419a4000a6e262886bbea5"
+    },
+    {
+      "id": "blaise",
+      "timestamp": "2008-09-03T14:32:31Z",
+      "sha1": "88384374a57fb68972f72c0170139bbf6f63b362"
+    },
+    {
+      "id": "iveron",
+      "timestamp": "2019-10-23T14:25:51Z",
+      "sha1": "795be949d3bdb35927c64dff821567850bba76ea"
+    },
+    {
+      "id": "leo_great",
+      "timestamp": "2016-09-19T15:04:45Z",
+      "sha1": "03c0de57c1c49458b5c2fa1434a87b7654e38c2b"
+    },
+    {
+      "id": "polycarp",
+      "timestamp": "2019-02-26T23:04:14Z",
+      "sha1": "b767f227b1d58c34eba90e54085db99c52780afd"
+    },
+    {
+      "id": "simeon_myrrhstreaming",
+      "timestamp": "2009-01-01T03:07:16Z",
+      "sha1": "260d990838243b6ed5e0653cb3a9cd5ff59c54b5"
+    },
+    {
+      "id": "gerasimus_jordan",
+      "timestamp": "2018-09-27T12:50:10Z",
+      "sha1": "923fd09431dcd8718704f7335df9a752bdf4c9cd"
+    },
+    {
+      "id": "gregory_dialogist",
+      "timestamp": "2016-08-22T16:03:03Z",
+      "sha1": "651eabc7b287413a2ace1abc68af09e345f44d10"
+    },
+    {
+      "id": "cyril_jerusalem",
+      "timestamp": "2010-03-11T15:01:25Z",
+      "sha1": "b9bd1a9b3bf3b327e329ab14881da5eaf683523a"
+    },
+    {
+      "id": "porphyry_gaza",
+      "timestamp": "2015-06-10T06:14:53Z",
+      "sha1": "9a1a8e13e25b36b58c067bb11fda33b7e8bbe916"
+    },
+    {
+      "id": "innocent_irkutsk",
+      "timestamp": "2017-10-02T14:26:45Z",
+      "sha1": "d54da3cd78a05cc0ce1f7756fc1ecac604aa146d"
+    },
+    {
+      "id": "sophronius_jerusalem",
+      "timestamp": "2025-07-16T05:26:53Z",
+      "sha1": "34ede5b97295f6b6d534454ff47d9ca22f63d666"
+    },
+    {
+      "id": "feodorovskaya",
+      "timestamp": "2005-02-06T10:30:56Z",
+      "sha1": "f1330a15883cf5f1efc39285712782a371d77bd5"
+    },
+    {
+      "id": "kursk_root",
+      "timestamp": "2010-01-22T09:38:13Z",
+      "sha1": "9330eb7ec448134ea84d22d69c1b9425c288296e"
+    },
+    {
+      "id": "nikephoros_constantinople",
+      "timestamp": "2008-07-27T12:16:58Z",
+      "sha1": "050160f5e42df2633b2b62b8958dd087eec5723f"
+    },
+    {
+      "id": "alexius_rome",
+      "timestamp": "2008-01-24T10:45:10Z",
+      "sha1": "49487d51601e0cc8268c11e957ca06277daf1c96"
+    },
+    {
+      "id": "photina_samaritan",
+      "timestamp": "2025-08-06T22:39:35Z",
+      "sha1": "2abc3dce3e90a133c92e636eb2fdfde708481db8"
+    },
+    {
+      "id": "seventy_apostles",
+      "timestamp": "2025-12-19T15:04:43Z",
+      "sha1": "a534e3d0d798645401f6b79e34980cb59a960dd0"
+    },
+    {
+      "id": "titus_wonderworker",
+      "timestamp": "2025-12-19T15:04:40Z",
+      "sha1": "9abb8a74958edcac52c15eb73459f83312e4bac9"
+    },
+    {
+      "id": "jeremiah",
+      "timestamp": "2025-12-19T15:04:46Z",
+      "sha1": "705b6ceb88fddb5825cec2f8775aca4433acc115"
+    },
+    {
+      "id": "metrophanes_constantinople",
+      "timestamp": "2025-12-19T15:04:45Z",
+      "sha1": "02b3c4395af72f8a07d010e502ff72466b6a1592"
+    },
+    {
+      "id": "procession_cross",
+      "timestamp": "2025-12-19T15:04:39Z",
+      "sha1": "b8a0c65ba45074754f3021f49cdb55a3f4b1b900"
+    },
+    {
+      "id": "zechariah_baptist_father",
+      "timestamp": "2025-12-19T15:04:49Z",
+      "sha1": "c9ed5031b459b02bbee2aa15978a3074c0d9088c"
+    },
+    {
+      "id": "cyprian_justina",
+      "timestamp": "2025-12-19T15:04:49Z",
+      "sha1": "3fb45187e7e940ddbeb042932d084be25af33d3c"
+    },
+    {
+      "id": "cosmas_damian_asia",
+      "timestamp": "2025-12-19T15:04:49Z",
+      "sha1": "23665a25b6091d65de1605ca5698cbc54a1b3b40"
+    },
+    {
+      "id": "conception_theotokos",
+      "timestamp": "2025-12-19T15:04:39Z",
+      "sha1": "b6e0a5cb32de0701d6b9bd3db1d9461e9af39a77"
+    },
+    {
+      "id": "nicaea_first_council",
+      "timestamp": "2015-05-20T08:13:54Z",
+      "sha1": "37ae41c6a03340690642affe1719d4f536f06699"
+    },
+    {
+      "id": "czestochowa_historical_copy",
+      "timestamp": "2017-08-08T23:00:02Z",
+      "sha1": "7252d42929b208725082fe1f484636a3e05d8753"
+    },
+    {
+      "id": "theotokos_sign_novgorod",
+      "timestamp": "2009-07-06T11:20:08Z",
+      "sha1": "1881eed7029221b3eeadf1db6a0f48db9e851eb9"
+    },
+    {
+      "id": "hermylus_stratonicus",
+      "timestamp": "2019-01-26T21:13:29Z",
+      "sha1": "fc7d7b16c8d0ada21b6d229186d233a9c0f83e64"
+    },
+    {
+      "id": "onesimus_apostle",
+      "timestamp": "2019-02-16T21:07:43Z",
+      "sha1": "98a5b295eeb72dd2e7c07c89b0b19b9149fc3416"
+    },
+    {
+      "id": "john_cassian",
+      "timestamp": "2019-02-26T23:17:45Z",
+      "sha1": "c35a431206d3cde68f324adfba8168384279f06d"
+    },
+    {
+      "id": "arsenius_tver",
+      "timestamp": "2019-03-10T19:52:03Z",
+      "sha1": "a25e18ae4bb69d254f602eca382e4f36947d1cc9"
+    },
+    {
+      "id": "cornelius_centurion",
+      "timestamp": "2019-01-05T03:31:08Z",
+      "sha1": "f3e9453cf7c8a2cf4f44604c59fe444d29be7951"
+    },
+    {
+      "id": "nilus_sora",
+      "timestamp": "2016-12-21T19:58:20Z",
+      "sha1": "85182fb01ec34961de6bb7df0d1e192b65345933"
+    },
+    {
+      "id": "clement_ancyra",
+      "timestamp": "2019-02-02T19:24:01Z",
+      "sha1": "925fad65ee282dba66648dd0105bf6f0ae9eea9b"
+    },
+    {
+      "id": "pamphilus_caesarea",
+      "timestamp": "2019-02-24T20:55:04Z",
+      "sha1": "0795a6d3ef5cb28fd153a5999831482c73ddc24c"
+    },
+    {
+      "id": "leo_catania",
+      "timestamp": "2010-08-22T10:53:52Z",
+      "sha1": "4d5f6a821eb52a08da17f22e529332fcb3c4a5cb"
+    },
+    {
+      "id": "nicanor_deacon",
+      "timestamp": "2020-04-14T15:10:31Z",
+      "sha1": "c202c1ab9d4f6a402f22a21a78cf91ebb9fdff17"
+    },
+    {
+      "id": "maurice_martyr",
+      "timestamp": "2019-02-26T23:03:36Z",
+      "sha1": "2daf6a76a704ca454376235f745264167fdf9f45"
+    },
+    {
+      "id": "basil_ephrem_cherson",
+      "timestamp": "2019-03-10T20:25:14Z",
+      "sha1": "c79b2c1d019914ae4a9fdad5b099835133733a79"
+    },
+    {
+      "id": "quadratus_nicomedia",
+      "timestamp": "2019-03-10T20:25:33Z",
+      "sha1": "84945c003e270e57d37d36e442d4ba060177fdff"
+    },
+    {
+      "id": "nicander_martyr",
+      "timestamp": "2019-03-10T20:25:58Z",
+      "sha1": "f54c8baf128e469f186e64cdddfcadde2a207d77"
+    },
+    {
+      "id": "sabinus_martyr",
+      "timestamp": "2019-03-10T20:26:05Z",
+      "sha1": "d5ab138107d3dc85e3e1f34967b37f07c964e116"
+    },
+    {
+      "id": "chrysanthus_daria",
+      "timestamp": "2019-03-10T20:26:30Z",
+      "sha1": "36dd5443e6aca84707b80648fb5e9af74ea64a84"
+    },
+    {
+      "id": "thomas_constantinople",
+      "timestamp": "2019-03-10T20:26:44Z",
+      "sha1": "588884a9f09417c5a09054e05d846c9972a559c4"
+    },
+    {
+      "id": "nikon_kyiv_caves",
+      "timestamp": "2019-03-10T20:26:54Z",
+      "sha1": "234521c637d436268bdb1b04f799780ef9365bd7"
+    },
+    {
+      "id": "james_confessor_march24",
+      "timestamp": "2019-03-10T20:27:02Z",
+      "sha1": "28343f03ec39009e7ebef56047ac3b94a72824bf"
+    },
+    {
+      "id": "john_egypt_clairvoyant",
+      "timestamp": "2019-03-10T20:27:23Z",
+      "sha1": "ae10ee3fa95a021115a6da1117dbbfead5c9602a"
+    },
+    {
+      "id": "eustratius_kyiv_caves",
+      "timestamp": "2019-03-10T20:27:26Z",
+      "sha1": "6d9127a9d3dace78fdf9bba142f85febec3ac6c4"
+    },
+    {
+      "id": "mark_arethusa",
+      "timestamp": "2019-03-10T20:27:33Z",
+      "sha1": "36e0d0acf61c24bc2a9e98048224f7c615fcc338"
+    },
+    {
+      "id": "hypatius_gangra",
+      "timestamp": "2019-03-10T20:27:40Z",
+      "sha1": "11a1f348e7c09b48b787579fb48752063d85bf2d"
+    },
+    {
+      "id": "cosmas_auxentius",
+      "timestamp": "2019-04-14T02:42:05Z",
+      "sha1": "dc4f6d21b60783695b7f1eebcce31ad6bca88cda"
+    },
+    {
+      "id": "anastasius_antioch",
+      "timestamp": "2019-04-14T02:42:18Z",
+      "sha1": "57e51c573a18d44aebd096ff2ea47dc6198b3e3b"
+    },
+    {
+      "id": "acepsimas_joseph_aithalas",
+      "timestamp": "2019-11-12T23:43:01Z",
+      "sha1": "38de4d26705fc74ee6cd1d2413d154d629c43e4a"
+    },
+    {
+      "id": "agapitus_kyiv_caves",
+      "timestamp": "2013-02-21T15:06:57Z",
+      "sha1": "203d1c7fc01d6194bea3e72533e4a3c9f50a2d48"
+    },
+    {
+      "id": "pochaiv_theotokos_vetka",
+      "timestamp": "2026-12-11T21:11:19Z",
+      "sha1": "8c33a4c6b93478c13b64fa0e6755f196ecc65953"
+    },
+    {
+      "id": "anthony_theodosius_chernihiv",
+      "timestamp": "2014-05-13T11:01:44Z",
+      "sha1": "a8978a83ce8e296c68a38656c067ee6c569db887"
+    },
+    {
+      "id": "nestor_chronicler",
+      "timestamp": "2018-11-17T21:37:18Z",
+      "sha1": "1e872c6664ce603afcfed2912acbdc4581de1b57"
+    },
+    {
+      "id": "job_pochaiv",
+      "timestamp": "2013-10-23T10:38:18Z",
+      "sha1": "13dce4a036506fd55533ec47fba4b90de664ac65"
+    },
+    {
+      "id": "damian_kyiv_caves",
+      "timestamp": "2013-02-21T15:05:01Z",
+      "sha1": "c510f27233ce98cb1bd1e3c6ae5f0179ad4369cd"
+    },
+    {
+      "id": "jeremiah_kyiv_caves",
+      "timestamp": "2010-02-02T07:11:29Z",
+      "sha1": "648976497a2e2cff9277e9317d0fce6953a91745"
+    },
+    {
+      "id": "matthew_kyiv_caves",
+      "timestamp": "2010-02-02T07:23:17Z",
+      "sha1": "daeb45d2dca4c0a3892830739fa58e241ea456de"
+    },
+    {
+      "id": "healing_bethesda",
+      "timestamp": "2016-10-31T00:15:08Z",
+      "sha1": "349faddd92e026fa22c2b2bf6d436755597ff3d1"
+    },
+    {
+      "id": "mid_pentecost",
+      "timestamp": "2010-08-07T02:53:17Z",
+      "sha1": "134c13ca700921dbaaae1913ec29be4e1da000be"
+    },
+    {
+      "id": "healing_man_born_blind",
+      "timestamp": "2022-07-05T23:27:24Z",
+      "sha1": "fefe6d937863af9fe48a04b0c7ab39a928320333"
+    },
+    {
+      "id": "ignatius_kyiv_caves",
+      "timestamp": "2010-01-03T06:59:53Z",
+      "sha1": "5c3a2034a720685bd3f9892d40c3e91f4d1f35c3"
+    },
+    {
+      "id": "anthony_kyiv_caves_svensk",
+      "timestamp": "2010-11-13T04:14:31Z",
+      "sha1": "39202e5002822d7d66ceb7b735721879b93b1f7b"
+    },
+    {
+      "id": "prodigal_son",
+      "timestamp": "2021-11-13T11:45:17Z",
+      "sha1": "7af4cbdaa2c19a8144c47f7dc62bb40e5d2f8e91"
+    },
+    {
+      "id": "last_judgment_sinai",
+      "timestamp": "2008-04-10T18:08:50Z",
+      "sha1": "46f392dee959f5141f66b9ae510dba2799273eb3"
+    },
+    {
+      "id": "publican_pharisee",
+      "timestamp": "2022-07-24T00:59:05Z",
+      "sha1": "bc9d446b2cd03320ae4b21aee8f2ec9ed69611e5"
+    },
+    {
+      "id": "gregory_wonderworker_kyiv_caves",
+      "timestamp": "2019-01-20T04:44:04Z",
+      "sha1": "df53b96fba82ecf0349c7a1cf359b218cf236607"
+    },
+    {
+      "id": "titus_presbyter_kyiv_caves",
+      "timestamp": "2019-02-26T23:13:31Z",
+      "sha1": "3a765e7703cc44824bbf91364c93998c85917af1"
+    },
+    {
+      "id": "nikon_dry_kyiv_caves",
+      "timestamp": "2014-04-26T10:21:30Z",
+      "sha1": "68cc00f495f2efe7211a34eb42ac5b3e9ab8b28c"
+    },
+    {
+      "id": "mark_theophilus_john_caves",
+      "timestamp": "2019-06-25T11:42:26Z",
+      "sha1": "dc8821169ada232b387ed80b8d72327eb60b7459"
+    },
+    {
+      "id": "spyridon_nicodemus_caves",
+      "timestamp": "2019-04-03T19:03:44Z",
+      "sha1": "f81e832b2adc0c32f14ae355aece378bcd9d5a89"
+    },
+    {
+      "id": "expulsion_eden_florence",
+      "timestamp": "2012-09-22T23:37:41Z",
+      "sha1": "5f0a5badbef411368af24b77b107215ec884c5c6"
+    },
+    {
+      "id": "cursing_fig_tree_roslin",
+      "timestamp": "2019-02-22T20:14:30Z",
+      "sha1": "5412a0c9887d374bd1ae4364593c1cb62775b655"
+    },
+    {
+      "id": "ten_virgins_millais",
+      "timestamp": "2017-07-11T19:32:38Z",
+      "sha1": "483c62758d3bee4dd1972fd2832786daa3f058fd"
+    },
+    {
+      "id": "judas_thirty_silver_planpinet",
+      "timestamp": "2012-11-29T21:08:00Z",
+      "sha1": "26c79768069be3779fb3b628bc4ece531e95ad41"
+    }
+  ]
+}
