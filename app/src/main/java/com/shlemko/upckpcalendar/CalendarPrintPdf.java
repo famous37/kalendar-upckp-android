@@ -165,20 +165,30 @@ final class CalendarPrintPdf {
         center(tr("Місяцеслов · читання · богослужбовий устав","Menologion · readings · liturgical rubrics"),w/2f,h*.84f,Math.min(10,w*.024f),ink,serif);
     }
     /** Only separately reviewed print artwork is eligible. Never substitute app thumbnails. */
+    private final Map<String,Boolean> artworkAvailability=new HashMap<>();
+    private boolean artworkAvailable(String id){
+        if(id==null||!o.art)return false;
+        Boolean available=artworkAvailability.get(id);
+        if(available==null){
+            available=PrintArtwork.available(ctx,id);
+            artworkAvailability.put(id,available);
+        }
+        return available;
+    }
     private String monthArt(int m){
         if(!o.art)return null;
-        String major=null,other=null;
+        String best=null;int priority=0;
         for(int d=1;d<=days(m);d++){
             ChurchDate day=date(m,d);
-            if(day.jdn==o.style.pascha(o.year)&&PrintArtwork.available(ctx,"pascha"))return "pascha";
-            String fixed=day.old[1]==6&&day.old[2]==24?"nativity_john_baptist":FeastIcon.fixedForDate(day);
-            String movable=FeastIcon.movableForDate(day);
-            String id=PrintArtwork.available(ctx,movable)?movable:fixed;
-            if(!PrintArtwork.available(ctx,id))continue;
-            if(item(m,d).great&&major==null)major=id;
-            if(other==null)other=id;
+            for(String id:new String[]{PrintArtwork.movableSubject(day),PrintArtwork.fixedSubject(day)}){
+                int rank=PrintArtwork.priority(id);
+                if(rank>priority&&artworkAvailable(id)){
+                    best=id;priority=rank;
+                }
+            }
+            if(priority==100)break;
         }
-        return major==null?other:major;
+        return best;
     }
     private void image(String id,float x,float top,float width,float height){
         Bitmap b=PrintArtwork.decode(ctx,id);
@@ -242,7 +252,7 @@ final class CalendarPrintPdf {
     }
     private void cover(float ox,float oy,float pw,float ph){
         c.save();c.translate(ox,oy);c.scale(pw/595f,ph/420f);fill(0,0,595,420,Color.WHITE);
-        String a=o.art&&PrintArtwork.available(ctx,"pascha")?"pascha":null;
+        String a=artworkAvailable("pascha")?"pascha":null;
         line(24,24,571,24,gold);line(24,396,571,396,gold);
         if(a!=null)image(a,28,49,234,321);
         float x=a==null?50:284;int width=a==null?495:275;
@@ -271,7 +281,7 @@ final class CalendarPrintPdf {
         line(margin,header,w-margin,header,gold);
         float top=header+margin*.25f,bottom=h-footer;
         String a=o.month==0?"pascha":monthArt(o.month);
-        boolean illustrated=o.art&&PrintArtwork.available(ctx,a);
+        boolean illustrated=artworkAvailable(a);
         float gap=w*.012f;
         float artW=illustrated?(o.month==0?w*.24f:w*.32f):0;
         float usableW=w-2*margin-artW-(illustrated?2*gap:0);
@@ -340,7 +350,7 @@ final class CalendarPrintPdf {
         line(margin,header,w-margin,header,frame);
         float top=header+margin*.4f, bottom=h-footer, usableW=w-2*margin,usableH=bottom-top;
         if(o.month==0){
-            boolean illustrated=o.art&&PrintArtwork.available(ctx,"pascha");
+            boolean illustrated=artworkAvailable("pascha");
             float centerW=illustrated?usableW*.14f:0,gap=margin*.36f,col=(usableW-centerW-(illustrated?6:5)*gap)/6f,row=(usableH-gap)/2f;
             for(int m=1;m<=12;m++){
                 int slot=(m-1)%6;
@@ -356,7 +366,7 @@ final class CalendarPrintPdf {
         }else{
             float gap=margin*.5f;
             String a=monthArt(o.month);
-            boolean illustrated=PrintArtwork.available(ctx,a);
+            boolean illustrated=artworkAvailable(a);
             float artW=illustrated?usableW*.22f:0,col=(usableW-artW-(illustrated?3:2)*gap)/3f;
             for(int i=0;i<3;i++){
                 int first=i*11+1,last=Math.min(days(o.month),(i+1)*11);
