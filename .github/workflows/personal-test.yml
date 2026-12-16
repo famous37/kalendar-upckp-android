@@ -2,7 +2,12 @@ name: Personal calendar test (no publication)
 on:
   push:
     branches: ['test/personal-4.2.2']
-    paths: ['.github/workflows/personal-test.yml']
+    paths:
+      - '.github/workflows/personal-test.yml'
+      - 'app/src/**'
+      - 'app/build.gradle*'
+      - 'tools/verify-personal-art.py'
+      - '.github/scripts/prepare-test-emulator.sh'
   workflow_dispatch:
     inputs:
       build_confirmed:
