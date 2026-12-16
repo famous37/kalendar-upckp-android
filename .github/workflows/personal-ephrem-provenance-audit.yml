@@ -1,0 +1,69 @@
+name: Personal Ephrem provenance candidate audit
+on:
+  push:
+    branches:
+      - test/personal-4.2.2
+    paths:
+      - '.github/workflows/personal-ephrem-provenance-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/test/personal-4.2.2'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: python -m pip install --quiet Pillow==11.3.0
+      - name: Verify shortlisted originals and encode in memory
+        run: |
+          python -u - <<'PY'
+          import sys, runpy, json, io, time
+          from pathlib import Path
+          from hashlib import sha1, sha256
+          from PIL import Image, ImageOps
+          sys.path.insert(0, str(Path("tools").resolve()))
+          audit = runpy.run_path("tools/audit-base-art-originals.py")
+          rows = json.loads(Path("tools/final-provenance-followup.json").read_text())["records"]
+          passed = set()
+          for row in rows:
+              out = dict(id=row["id"], rank=row["rank"], file=row["file"])
+              try:
+                  info = audit["commons_info"](row["file"])
+                  if (row.get("sha1") and info["sha1"] != row["sha1"]) or info["timestamp"][:16] != row["revision_minute"] or [info["width"], info["height"]] != [row["width"], row["height"]]:
+                      raise ValueError("Source revision or dimensions changed")
+                  raw = audit["read_https"](info["url"], "upload.wikimedia.org", 20_000_000)
+                  if sha1(raw).hexdigest() != info["sha1"] or len(raw) != info["size"]:
+                      raise ValueError("Source bytes mismatch")
+                  with Image.open(io.BytesIO(raw)) as im:
+                      if im.size != (row["width"], row["height"]):
+                          raise ValueError("Original dimensions mismatch")
+                      original = ImageOps.exif_transpose(im).convert("RGB")
+                  audit["require_quality_dimensions"](original.size, row["id"])
+                  im, data, q = audit["encode_webp"](original, row)
+                  audit["require_quality_dimensions"](im.size, row["id"])
+                  with Image.open(io.BytesIO(data)) as check:
+                      if check.format != "WEBP" or check.size != im.size:
+                          raise ValueError("Derived WebP mismatch")
+                      check.verify()
+                  meta = info.get("extmetadata", {})
+                  out.update(sourceSha1=info["sha1"], sourceBytes=len(raw),
+                             timestamp=info["timestamp"], originalSize=list(original.size),
+                             sourceUrl=info["url"], webpBytes=len(data), webpQuality=q,
+                             size=list(im.size), derivedSha256=sha256(data).hexdigest(),
+                             commonsLicense=meta.get("LicenseShortName", {}).get("value"),
+                             status="technical_pass_pending_visual_and_license_review")
+                  passed.add(row["id"])
+              except (OSError, ValueError, KeyError, TypeError) as exc:
+                  out.update(status="rejected", error=str(exc))
+              print(json.dumps(out, ensure_ascii=False), flush=True)
+              time.sleep(2)
+          print(json.dumps({"technicalPassIds": sorted(passed), "assetsWritten": 0, "approval": False}))
+          if passed != {"ephrem_syrian"}:
+              raise SystemExit("No technically acceptable candidate for at least one record")
+          PY
+      - if: always()
+        run: git diff --exit-code -- app/src/main/assets/art tools/historical-art.json
