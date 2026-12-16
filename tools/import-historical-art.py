@@ -3,7 +3,7 @@
 Original checksums are pinned to Commons file records. No runtime network requests."""
 from pathlib import Path
 from urllib.request import Request, urlopen
-from urllib.parse import urlencode, unquote
+from urllib.parse import urlencode, unquote, urlparse
 from hashlib import sha1
 from urllib.error import HTTPError, URLError
 from email.utils import parsedate_to_datetime
@@ -29,7 +29,7 @@ def revision_sha1(item):
     minute = item["revision_minute"]
     params = urlencode({"action":"query", "titles":"File:"+item["file"],
         "prop":"imageinfo", "iiprop":"url|sha1|size|timestamp",
-        "iistart":minute+":59Z", "iilimit":"1", "format":"json", "formatversion":"2"})
+        "iilimit":"1", "format":"json", "formatversion":"2"})
     request = Request("https://commons.wikimedia.org/w/api.php?"+params,
         headers={"User-Agent":"UOC-KP-Calendar-art-import/1.2 (https://github.com/famous37/kalendar-upckp-android)"})
     with urlopen(request, timeout=60) as response:
@@ -37,9 +37,11 @@ def revision_sha1(item):
     info = metadata["query"]["pages"][0]["imageinfo"][0]
     if (not info["timestamp"].startswith(minute+":") or
         info["width"] != item["original_width"] or info["height"] != item["original_height"] or
-        unquote(info["url"]) != unquote(item["url"])):
-        raise SystemExit("Unexpected Commons revision: "+item["id"])
+        urlparse(info["url"]).scheme != "https" or urlparse(info["url"]).hostname != "upload.wikimedia.org" or
+        unquote(urlparse(info["url"]).path).rsplit("/",1)[-1].replace("_"," ") != item["file"]):
+        raise SystemExit("Unexpected Commons revision: "+item["id"]+" actual="+json.dumps(info,ensure_ascii=False))
     print("Verified revision", item["id"], info["timestamp"], info["sha1"], flush=True)
+    item["url"]=info["url"]
     return info["sha1"]
 
 def download_verified(item):

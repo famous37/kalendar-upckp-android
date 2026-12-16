@@ -46,10 +46,8 @@ final class DayPage {
         }
         if(work!=null){
             illustration(page,work);
-            if(movable.isEmpty()&&record.feast.isEmpty()&&!CommemorationUi.pairedFixed(date)){
-                TextView caption=ui.metadata(Artwork.title(work),ui.muted);
-                caption.setGravity(Gravity.CENTER);ui.above(page,caption,2);
-            }
+            TextView caption=ui.metadata(Artwork.title(work),ui.muted);
+            caption.setGravity(Gravity.CENTER);ui.above(page,caption,2);
         }
         else if(a.prefs.getBoolean("show_icons",true)) {
             LinearLayout emblem=ui.row(); emblem.setGravity(Gravity.CENTER);
@@ -57,11 +55,15 @@ final class DayPage {
             mark.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
             emblem.addView(mark,ui.box(26,26)); ui.above(page,emblem,4);
         }
-        Artwork.Work additional=a.prefs.getBoolean("show_icons",true)?Artwork.additionalForDate(a,date):null;
-        if(additional!=null){
+        java.util.List<Artwork.Work> additionalWorks=a.prefs.getBoolean("show_icons",true)?Artwork.additionalWorksForDate(a,date):java.util.Collections.emptyList();
+        for(Artwork.Work additional:additionalWorks){
             LinearLayout link=ui.row();link.setGravity(Gravity.CENTER);link.setMinimumHeight(ui.dp(48));
             link.setBackground(ui.pressed(0,RADIUS_SM,0));link.setFocusable(true);
-            link.addView(ui.image(R.drawable.ic_article,ui.accent),ui.box(ICON,ICON));
+            ImageView thumbnail=new ImageView(a);
+            thumbnail.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            thumbnail.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            link.addView(thumbnail,ui.box(56,72));
+            Artwork.load(thumbnail,additional,false);
             TextView label=ui.text(Artwork.title(additional),Math.max(14,CalendarUi.READING_SP-2),ui.accent);
             ui.pad(label,8,0,0,0);link.addView(label,ui.flex());
             link.setContentDescription(a.getString(R.string.open_icon,Artwork.title(additional)));

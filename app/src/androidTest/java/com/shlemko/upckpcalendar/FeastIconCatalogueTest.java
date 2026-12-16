@@ -21,6 +21,30 @@ public class FeastIconCatalogueTest {
             }
         }finally{ChurchDate.style=original;}
     }
+    @Test public void allGreatFeastsRetainTheirOwnIconEvenOnCollisions(){
+        Context ctx=InstrumentationRegistry.getInstrumentation().getTargetContext();
+        int[] dates={101,106,202,325,624,629,806,815,829,908,914,1001,1121,1225};
+        String[] expected={"circumcision","baptism","meeting","annunciation","john","peter_paul","transfiguration","dormition","beheading_john","nativity_mary","cross","pokrov","presentation","nativity"};
+        int[] offsets={-7,0,39,49};
+        String[] movable={"palm","pascha","ascension","pentecost"};
+        for(CalendarStyle style:CalendarStyle.values())for(int year=2026;year<=2035;year++){
+            for(int i=0;i<dates.length;i++){
+                ChurchDate day=new ChurchDate(style.jdn(year,dates[i]/100,dates[i]%100),style,java.util.Locale.forLanguageTag("uk-UA"));
+                assertEquals(expected[i],FeastIcon.fixedForDate(day));
+                Set<String> visible=new HashSet<>();
+                Artwork.Work main=Artwork.forDate(ctx,day);
+                if(main!=null)visible.add(main.id);
+                for(Artwork.Work work:Artwork.additionalWorksForDate(ctx,day))assertTrue(visible.add(work.id));
+                assertTrue(style+" "+year+" "+dates[i],visible.contains(expected[i]));
+                if(dates[i]==101)assertTrue(visible.contains("basil"));
+            }
+            for(int i=0;i<offsets.length;i++){
+                ChurchDate day=new ChurchDate(style.pascha(year)+offsets[i],style,java.util.Locale.forLanguageTag("uk-UA"));
+                assertEquals(movable[i],FeastIcon.forDate(day));
+                assertNotNull(Artwork.forDate(ctx,day));
+            }
+        }
+    }
     @Test public void assignedIconsExistAndMatchBundledCatalogue()throws Exception{
         Context ctx=InstrumentationRegistry.getInstrumentation().getTargetContext();
         Set<String> ids=new HashSet<>();
@@ -31,7 +55,7 @@ public class FeastIconCatalogueTest {
                 assertTrue(in.read()!=-1);
             }
         }
-        assertEquals("Complete artwork catalogue",60,ids.size());
+        assertEquals("Complete artwork catalogue",70,ids.size());
         CalendarStyle original=ChurchDate.style;
         try{
             for(CalendarStyle style:CalendarStyle.values()){

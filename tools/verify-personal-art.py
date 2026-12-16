@@ -11,7 +11,7 @@ def read(name): return archive.read(prefix+name) if archive else (directory/name
 names={n[len(prefix):] for n in archive.namelist() if n.startswith(prefix) and n.endswith(".webp")} if archive else {p.name for p in directory.glob("*.webp")}
 rows=json.loads(read("credits.json"))
 ids={r["id"] for r in rows}
-assert len(rows)==len(ids)==60,(len(rows),len(ids))
+assert len(rows)==len(ids)==70,(len(rows),len(ids))
 assert names=={i+".webp" for i in ids},(names^{i+".webp" for i in ids})
 for row in rows:
     assert row["source"].startswith("https://") and row["license"]
@@ -19,4 +19,5 @@ for row in rows:
         assert im.format=="WEBP" and im.size==(row["width"],row["height"]),row["id"]
         im.verify()
 assert {"theodore_tiron","sabbas_sanctified","onuphrius_great"}<=ids
-print("60/60 complete verified offline icons",flush=True)
+assert ["last_supper","thomas_sunday","circumcision","beheading_john","myrrhbearers","lamentation","olga","barbara","john_damascus","akathist"] and set(["last_supper","thomas_sunday","circumcision","beheading_john","myrrhbearers","lamentation","olga","barbara","john_damascus","akathist"])<=ids
+print("70/70 complete verified offline icons",flush=True)

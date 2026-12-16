@@ -101,10 +101,23 @@ final class Artwork {
         catalogue(ctx);
         return works.get(key);
     }
-    static Work additionalForDate(Context ctx,ChurchDate date){
-        if(date.old[1]!=11||date.old[2]!=24)return null;
+    static java.util.List<Work> additionalWorksForDate(Context ctx,ChurchDate date){
         catalogue(ctx);
-        return works.get("catherine");
+        java.util.LinkedHashSet<String> ids=new java.util.LinkedHashSet<>();
+        String fixed=FeastIcon.fixedForDate(date);
+        if(fixed!=null)ids.add(fixed);
+        int md=date.old[1]*100+date.old[2];
+        if(md==101)ids.add("basil");
+        if(md==1124)ids.add("catherine");
+        if(md==1204)ids.add("john_damascus");
+        ids.remove(FeastIcon.forDate(date));
+        java.util.List<Work> result=new java.util.ArrayList<>();
+        for(String id:ids){Work work=works.get(id);if(work!=null)result.add(work);}
+        return result;
+    }
+    static Work additionalForDate(Context ctx,ChurchDate date){
+        java.util.List<Work> all=additionalWorksForDate(ctx,date);
+        return all.isEmpty()?null:all.get(0);
     }
     static void load(ImageView view, Work work, boolean full) { load(view,work,full,()->{}); }
     static void load(ImageView view, Work work, boolean full, Runnable complete) {

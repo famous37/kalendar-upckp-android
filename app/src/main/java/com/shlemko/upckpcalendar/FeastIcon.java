@@ -4,6 +4,10 @@ package com.shlemko.upckpcalendar;
 final class FeastIcon {
     private FeastIcon() {}
     static String forDate(ChurchDate date) {
+        String movable=movableForDate(date);
+        return movable!=null?movable:fixedForDate(date);
+    }
+    static String movableForDate(ChurchDate date) {
         int delta = date.jdn - date.calendarStyle.pascha(date.civil[0]);
         switch (delta) {
             case -43: return "theodore_tiron";
@@ -11,7 +15,12 @@ final class FeastIcon {
             case -21: return "john_climacus";
             case -14: return "mary_egypt";
             case -35: return "gregory_palamas";
+            case -15: return "akathist";
+            case -3: return "last_supper";
             case -2: return "crucifixion";
+            case -1: return "lamentation";
+            case 7: return "thomas_sunday";
+            case 14: return "myrrhbearers";
             case -8: return "lazarus_raising";
             case -7: return "palm";
             case 0: return "pascha";
@@ -19,8 +28,14 @@ final class FeastIcon {
             case 49: return "pentecost";
             case 56: return "all_saints";
         }
+        return null;
+    }
+    static String fixedForDate(ChurchDate date) {
         switch (date.old[1] * 100 + date.old[2]) {
-            case 101: return "basil";
+            case 101: return "circumcision";
+            case 711: return "olga";
+            case 829: return "beheading_john";
+            case 1204: return "barbara";
             case 117: return "anthony_great";
             case 217: return "theodore_tiron";
             case 612: return "onuphrius_great";
