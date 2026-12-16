@@ -35,13 +35,12 @@ final class CalendarPrint {
         Spinner mode=ui.selector(modes,0,tr(en,"Тип видання","Edition"));field(ui,body,tr(en,"Тип видання","Edition"),mode);
         Spinner paper=ui.selector(new String[]{"A5","A4","A3",tr(en,"A4 · два A5 на аркуші","A4 · two A5 per sheet"),"A2","A1"},0,tr(en,"Формат паперу","Paper size"));
         field(ui,body,tr(en,"Формат паперу","Paper size"),paper);
-        Switch art=new Switch(a);ui.styleSwitch(art);art.setText(tr(en,"Ілюстрації для друку (за наявності)","Print illustrations (when available)"));art.setChecked(true);ui.above(body,art,10);
+        Switch art=new Switch(a);ui.styleSwitch(art);art.setText(tr(en,"Іконографія","Iconography"));art.setChecked(true);ui.above(body,art,10);
         Switch color=new Switch(a);ui.styleSwitch(color);color.setText(tr(en,"Кольоровий друк","Colour printing"));color.setChecked(true);ui.above(body,color,8);
         Spinner style=ui.selector(a.getResources().getStringArray(R.array.calendar_styles),CalendarPreferences.style(a).ordinal(),a.getString(R.string.calendar_style));
         field(ui,body,a.getString(R.string.calendar_style),style);
         Spinner language=ui.selector(new String[]{"Українська","English"},en?1:0,tr(en,"Мова видання","Edition language"));
         field(ui,body,tr(en,"Мова видання","Edition language"),language);
-        ui.above(body,ui.body(tr(en,"PDF для друку. Повне видання містить пам’яті, читання та уставні примітки. Два A5 на A4 — лише для перекидного видання; односторонній друк, масштаб 100%.","PDF for printing. Full edition includes commemorations, readings and rubrics. Two A5 on A4 is for the flip edition only; single-sided, actual size."),ui.ink),10);
         TextView error=ui.body("",ui.accent);ui.above(body,error,8);
         CalendarDialog dialog=new CalendarDialog(a,tr(en,"Календар для друку","Printable calendar"),ui.scroll(body),true);
         dialog.action(tr(en,"Створити PDF","Create PDF"),()->{
