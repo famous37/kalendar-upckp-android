@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "scope": "Five candidates for four existing IDs; no active source changes",
+  "records": [
+    {
+      "id": "polycarp",
+      "rank": 1,
+      "file": "Polycarp of Smyrna fresco.jpg",
+      "width": 753,
+      "height": 1184,
+      "revision_minute": "2024-03-06T08:21",
+      "sha1": "fe72d48fb4c3b31bfc764aa59c05bf6272ed112f",
+      "license": "CC0 1.0",
+      "artist": "Фреска XIV ст.; фото Wikivorker",
+      "artist_en": "14th-century fresco; photograph Wikivorker",
+      "note": "Commons description and category disagree about the church location; do not assert location until resolved.",
+      "source": "https://commons.wikimedia.org/wiki/File:Polycarp_of_Smyrna_fresco.jpg",
+      "status": "source_metadata_reviewed_binary_visual_rights_pending"
+    },
+    {
+      "id": "polycarp",
+      "rank": 2,
+      "file": "Polycarp of Smyrna, Menologion of Basil II.png",
+      "width": 979,
+      "height": 668,
+      "revision_minute": "2025-08-17T10:35",
+      "sha1": "b78accad31d3f8b2f894680f19c0332869aef18a",
+      "license": "Public Domain Mark 1.0",
+      "artist": "Менологій Василія II, бл. 985 р., Ватиканська бібліотека, с. 419",
+      "artist_en": "Menologion of Basil II, c. 985, Vatican Library, p. 419",
+      "note": "US public-domain tag requested on Commons; verify territorial rights.",
+      "source": "https://commons.wikimedia.org/wiki/File:Polycarp_of_Smyrna%2C_Menologion_of_Basil_II.png",
+      "status": "source_metadata_reviewed_binary_visual_rights_pending"
+    },
+    {
+      "id": "onesimus_apostle",
+      "rank": 1,
+      "file": "Onesimus of Byzantium (Menologion of Basil II).jpg",
+      "width": 2126,
+      "height": 1414,
+      "revision_minute": "2012-08-13T14:07",
+      "license": "Public Domain Mark 1.0",
+      "artist": "Менологій Василія II, бл. 985 р., Ватиканська бібліотека",
+      "artist_en": "Menologion of Basil II, c. 985, Vatican Library",
+      "note": "Commons identifies Apostle Onesimus of the Seventy; PD-Art with US public-domain assertion.",
+      "source": "https://commons.wikimedia.org/wiki/File:Onesimus_of_Byzantium_(Menologion_of_Basil_II).jpg",
+      "status": "source_metadata_reviewed_binary_visual_rights_pending"
+    },
+    {
+      "id": "john_cassian",
+      "rank": 1,
+      "file": "John Cassian.jpeg",
+      "width": 1118,
+      "height": 1600,
+      "revision_minute": "2015-01-31T13:27",
+      "license": "Public Domain Mark 1.0",
+      "note": "Unknown artist and date; secondary source. Reserve only until historical provenance and rights substantiated.",
+      "source": "https://commons.wikimedia.org/wiki/File:John_Cassian.jpeg",
+      "status": "source_metadata_reviewed_binary_visual_rights_pending"
+    },
+    {
+      "id": "cornelius_centurion",
+      "rank": 1,
+      "file": "Cornelius the centurion (Menologion of Basil II).jpg",
+      "width": 1076,
+      "height": 746,
+      "revision_minute": "2016-02-26T12:01",
+      "license": "Public Domain Mark 1.0",
+      "artist": "Менологій Василія II, бл. 985 р., Ватиканська бібліотека",
+      "artist_en": "Menologion of Basil II, c. 985, Vatican Library",
+      "note": "Commons links Vatican manuscript; PD-Art and US public-domain assertion.",
+      "source": "https://commons.wikimedia.org/wiki/File:Cornelius_the_centurion_(Menologion_of_Basil_II).jpg",
+      "status": "source_metadata_reviewed_binary_visual_rights_pending"
+    }
+  ],
+  "unresolved": [
+    "pamphilus_caesarea",
+    "maurice_martyr",
+    "titus_presbyter_kyiv_caves"
+  ],
+  "rejected": [
+    {
+      "id": "titus_presbyter_kyiv_caves",
+      "file": "Saint Tytus of Kyiv Caves.jpg",
+      "width": 127,
+      "height": 381,
+      "reason": "Below minimum dimensions; no upscale"
+    },
+    {
+      "id": "onesimus_apostle",
+      "file": "St.Onesimus.jpg",
+      "width": 205,
+      "height": 275,
+      "reason": "Below minimum dimensions; no upscale"
+    }
+  ]
+}
