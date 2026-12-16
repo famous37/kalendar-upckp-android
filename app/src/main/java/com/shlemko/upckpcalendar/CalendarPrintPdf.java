@@ -64,8 +64,7 @@ final class CalendarPrintPdf {
     private String period(){return o.month==0?String.valueOf(o.year):month(o.month)+" "+o.year;}
     private String style(){return o.style==CalendarStyle.JULIAN?tr("Юліанський календар","Julian calendar"):o.style==CalendarStyle.REVISED_JULIAN?tr("Новоюліанський календар","Revised Julian calendar"):tr("Григоріанський календар","Gregorian calendar");}
     private String pascha(){return tr("Пасха Христова: ","Pascha: ")+ChurchDate.full(CalendarMath.fromJulianDayGregorian(o.style.pascha(o.year)),o.locale);}
-    private String author(){return tr("Уклав і розробив д-р Василь Шлемко","Compiled and developed by Dr Vasyl Shlemko");}
-    private String vocation(){return tr("Лікар, православний християнин","Physician, Orthodox Christian");}
+    private String author(){return tr("Уклав і розробив Василь Шлемко","Compiled and developed by Vasyl Shlemko");}
     
     private ChurchDate date(int m,int d){return new ChurchDate(CalendarMath.gregorianToJdn(o.year,m,d),o.style,o.locale);}
     private int days(int m){return CalendarStyle.GREGORIAN.daysInMonth(o.year,m);}
@@ -254,11 +253,10 @@ final class CalendarPrintPdf {
         finish();
     }
     private void footerAuthor(float top,float height){
-        float fs=Math.min(w*.009f,height/5f),mid=w/2f;
+        float fs=Math.min(w*.009f,height/4f),mid=w/2f;
         center(author(),mid,top+fs,fs,ink,bold);
-        center(vocation(),mid,top+fs*2.15f,fs,ink,serif);
-        center("drvasylshlemko@gmail.com",mid,top+fs*3.3f,fs,ink,sans);
-        center("drshlemko.com",mid,top+fs*4.45f,fs,ink,sans);
+        center("drvasylshlemko@gmail.com",mid,top+fs*2.15f,fs,ink,sans);
+        center("drshlemko.com",mid,top+fs*3.3f,fs,ink,sans);
     }
     private void publicationPanel(float ox,float oy,float pw,float ph){
         c.save();c.translate(ox,oy);
@@ -269,9 +267,8 @@ final class CalendarPrintPdf {
         line(x-13,133,x+13,133,gold);line(x-7,142,x+7,147,gold);
         line(145,170,450,170,gold);
         center(author(),x,205,16,ink,bold);
-        center(vocation(),x,229,12,ink,serif);
-        center("drvasylshlemko@gmail.com",x,260,11,ink,sans);
-        center("drshlemko.com",x,278,11,ink,sans);
+        center("drvasylshlemko@gmail.com",x,229,11,ink,sans);
+        center("drshlemko.com",x,247,11,ink,sans);
         c.restore();
     }
     private void classic(){
