@@ -1,0 +1,473 @@
+{
+  "schema": 1,
+  "scope": "Actual user-exported WebP visual screening; preliminary choice per ID, no final rights or active import",
+  "archive": "icon-review-v3.zip",
+  "archiveSha256": "fe5fcdf15d2cc3e475b84c63d8296e2dc80ee99deca9a74d8c52990db61e2cb7",
+  "queueHead": "70d0bbb3d8b3c28a023af876b0721e6637dd7553",
+  "summary": {
+    "files": 25,
+    "decoded": 25,
+    "sha256Matches": 25,
+    "visualReviewed": 25,
+    "preferred": 13,
+    "totalBytes": 1139150,
+    "activeAssetsWritten": 0,
+    "finalRightsApproved": 0
+  },
+  "records": [
+    {
+      "index": 1,
+      "id": "matthew_evangelist",
+      "file": "The Evangelists Matthew and Mark from a Gospel Book, St. Matthew, Walters Manuscript W.530.D-E, fol. W.530.Er.jpg",
+      "sourceSha1": "a2fc4d7b124e05adc7f08fe62967fc2c68564436",
+      "derivedSha256": "98d09834e5ccc711bb2c712e3e3bb6d4535fbab876a4293d2fbec9fa0ab71f2a",
+      "bytes": 42130,
+      "size": [
+        544,
+        816
+      ],
+      "encodedWebpSeen": true,
+      "hashVerifiedAgainstQueue": true,
+      "editorialDisposition": "preferred",
+      "visualObservation": "Повний аркуш рукопису, читабельна постать євангеліста за письмом, напис Матфея; поля і темне тло збережені.",
+      "licenseApproval": false,
+      "active": false
+    },
+    {
+      "index": 2,
+      "id": "matthew_evangelist",
+      "file": "Minuscule 45 f.6v.jpg",
+      "sourceSha1": "2d31627a85559688870df3f6f4af322143421b64",
+      "derivedSha256": "3852ce5c406b15b672d4aea4771b53b9e9d072711ec5c585079aae1ac2f96ee9",
+      "bytes": 47202,
+      "size": [
+        509,
+        765
+      ],
+      "encodedWebpSeen": true,
+      "hashVerifiedAgainstQueue": true,
+      "editorialDisposition": "reserve",
+      "visualObservation": "Постать євангеліста за письмом, золоте тло з історичними втратами; ідентифікація за джерелом.",
+      "licenseApproval": false,
+      "active": false
+    },
+    {
+      "index": 3,
+      "id": "tatiana",
+      "file": "Икона Святая Татьяна.jpg",
+      "sourceSha1": "655184743c33a342d73c723fc536e067ce802dcf",
+      "derivedSha256": "1eb4762091d8e697afc5ae7d62562772ed5005acf12512ca464a0233b4ffda17",
+      "bytes": 48696,
+      "size": [
+        486,
+        589
+      ],
+      "encodedWebpSeen": true,
+      "hashVerifiedAgainstQueue": true,
+      "editorialDisposition": "reserve_rights",
+      "visualObservation": "Ікона мучениці перед Христом, напис Татіана; композиція чітка, але правове питання лишається.",
+      "licenseApproval": false,
+      "active": false
+    },
+    {
+      "index": 4,
+      "id": "tatiana",
+      "file": "Икона Святая Татьяна ХIX.jpg",
+      "sourceSha1": "ad83695ddcef38fb9ccf5a92ef5ff3b2366294a2",
+      "derivedSha256": "d331d490d98284b835f93b0c61e2e04c71baced02988db31514eb4e3b884a70d",
+      "bytes": 46408,
+      "size": [
+        408,
+        480
+      ],
+      "encodedWebpSeen": true,
+      "hashVerifiedAgainstQueue": true,
+      "editorialDisposition": "reserve_rights",
+      "visualObservation": "Поясна постать з хрестом і пальмовою гілкою, декоративна рама; ідентифікація за джерелом.",
+      "licenseApproval": false,
+      "active": false
+    },
+    {
+      "index": 5,
+      "id": "tatiana",
+      "file": "Жития Святых (1903-1911) - икона 05121 Татиана.png",
+      "sourceSha1": "89f7827ad150350b204cd9b263000c743e4fc8de",
+      "derivedSha256": "bdbd00ab8c4bcac14077121f2a50cbf68a0df445e51d8963c5053d019604b6ec",
+      "bytes": 47474,
+      "size": [
+        345,
+        960
+      ],
+      "encodedWebpSeen": true,
+      "hashVerifiedAgainstQueue": true,
+      "editorialDisposition": "preferred_pending_rights",
+      "visualObservation": "Контрастна чорно-біла ілюстрація з повним зображенням та підписом Татіани; не рівноцінна кольоровій іконі, але читабельна.",
+      "licenseApproval": false,
+      "active": false
+    },
+    {
+      "index": 6,
+      "id": "cross",
+      "file": "Unknown painter - Exaltation of the Cross - WGA23497.jpg",
+      "sourceSha1": "e4094258d57f165c0ae851f2b468c6574a36fe11",
+      "derivedSha256": "31458e1f4a3bd01af76a955bf71db587f52f0682f80634cae1d533eb9d88748b",
+      "bytes": 43136,
+      "size": [
+        376,
+        500
+      ],
+      "encodedWebpSeen": true,
+      "hashVerifiedAgainstQueue": true,
+      "editorialDisposition": "reserve_rights",
+      "visualObservation": "Виразна ікона Воздвиження, підпис свята, єпископ з хрестом у храмі; попереднє правове застереження.",
+      "licenseApproval": false,
+      "active": false
+    },
+    {
+      "index": 7,
+      "id": "cross",
+      "file": "Menologion of Basil 045.jpg",
+      "sourceSha1": "00caa02f451fa7fb02bd82d06f96e3e790a36c81",
+      "derivedSha256": "8128df83fec42d17accd3f4fc836caedbe96c13d26cc85da0248ed926e8a5055",
+      "bytes": 46412,
+      "size": [
+        480,
+        337
+      ],
+      "encodedWebpSeen": true,
+      "hashVerifiedAgainstQueue": true,
+      "editorialDisposition": "preferred_pending_rights",
+      "visualObservation": "Візантійська мініатюра з піднесенням хреста на амвоні; сюжет читабельний.",
+      "licenseApproval": false,
+      "active": false
+    },
+    {
+      "index": 8,
+      "id": "basil",
+      "file": "Basil of Caesarea icon.jpg",
+      "sourceSha1": "5418c6d4cc064f58ab5492a491cc66204b6960a9",
+      "derivedSha256": "3cc572888f9e718b87c8adceedcd78c7127077d07679ed42afceb9d7af4061b9",
+      "bytes": 47998,
+      "size": [
+        413,
+        589
+      ],
+      "encodedWebpSeen": true,
+      "hashVerifiedAgainstQueue": true,
+      "editorialDisposition": "reserve_rights",
+      "visualObservation": "Повнофігурний святитель з Євангелієм, напис Василія; виразний силует.",
+      "licenseApproval": false,
+      "active": false
+    },
+    {
+      "index": 9,
+      "id": "basil",
+      "file": "Basil-the-Great.jpg",
+      "sourceSha1": "78a98df9ef0bb0dbf04a5e25c45b88bc1733386a",
+      "derivedSha256": "759fc315c3386f6da5d17dd0387f9717403e326c65703fcc006d1ebab27111ae",
+      "bytes": 43596,
+      "size": [
+        305,
+        450
+      ],
+      "encodedWebpSeen": true,
+      "hashVerifiedAgainstQueue": true,
+      "editorialDisposition": "reserve_rights",
+      "visualObservation": "Святитель у хрещатих ризах, сувій та книга; частина сувою прилягає до краю.",
+      "licenseApproval": false,
+      "active": false
+    },
+    {
+      "index": 10,
+      "id": "basil",
+      "file": "Icon of Saint Basil the Great (19th century) - Chachersk Museum.jpg",
+      "sourceSha1": "e15f0a8c699b5896159689d07a8bbf9a337468cd",
+      "derivedSha256": "8481743fe03b90329cddce4968781ad197996dd0ff774df9f2ba755f72b693bf",
+      "bytes": 39422,
+      "size": [
+        480,
+        576
+      ],
+      "encodedWebpSeen": true,
+      "hashVerifiedAgainstQueue": true,
+      "editorialDisposition": "preferred_pending_rights",
+      "visualObservation": "Музейна поясна ікона Василія з книгою та благословенням; темний жовто-зелений тон, обличчя читабельне.",
+      "licenseApproval": false,
+      "active": false
+    },
+    {
+      "index": 11,
+      "id": "john_theologian",
+      "file": "Holy Apostle and Evangelist John the Theologian. Icon. Greece, 16th century.jpg",
+      "sourceSha1": "222add34568302822d78f10372bf392cf29534b7",
+      "derivedSha256": "c1497c385a70ba8a7a612a7148ee6157d0a3a8e3ab5a2fd0e1fe376012874450",
+      "bytes": 46444,
+      "size": [
+        365,
+        500
+      ],
+      "encodedWebpSeen": true,
+      "hashVerifiedAgainstQueue": true,
+      "editorialDisposition": "preferred_pending_rights",
+      "visualObservation": "Поясна ікона Іоана з відкритим Євангелієм, грецький напис, помітні історичні втрати фарби.",
+      "licenseApproval": false,
+      "active": false
+    },
+    {
+      "index": 12,
+      "id": "john_theologian",
+      "file": "Saint Apostle and Evangelist John the Theologian. Icon of the Cretan school. 1449 - 1450. Andreas Ritsos.jpg",
+      "sourceSha1": "36b10edf518967a1d53545ebb672b75d6ac8ca9b",
+      "derivedSha256": "6efc4ac72dc306a18cb0a30e813c19b47eaebb79bc8509bb7a8315de4a727cf8",
+      "bytes": 46954,
+      "size": [
+        352,
+        589
+      ],
+      "encodedWebpSeen": true,
+      "hashVerifiedAgainstQueue": true,
+      "editorialDisposition": "reserve_rights",
+      "visualObservation": "Поясна ікона Іоана з книгою, напис, пошкоджена поверхня; атрибуційне питання.",
+      "licenseApproval": false,
+      "active": false
+    },
+    {
+      "index": 13,
+      "id": "ephrem_syrian",
+      "file": "Mor Ephrem icon.jpg",
+      "sourceSha1": "1abde54a04967ab0ef45e20c9cb56e34ac50cd7a",
+      "derivedSha256": "25afa0a2894ba293673298e698aa4ee79ef797f0464bf6397396d9ba889e0b80",
+      "bytes": 43528,
+      "size": [
+        335,
+        400
+      ],
+      "encodedWebpSeen": true,
+      "hashVerifiedAgainstQueue": true,
+      "editorialDisposition": "hold_provenance",
+      "visualObservation": "Кольоровий образ ченця за письмом, сирійський текст; гарна читабельність, але походження невідоме.",
+      "licenseApproval": false,
+      "active": false
+    },
+    {
+      "index": 14,
+      "id": "theodosius_cenobiarch",
+      "file": "Theodosius the Cenobiarch.jpg",
+      "sourceSha1": "7f8ed2b621286dcb447b252fbc109df7b705a174",
+      "derivedSha256": "523403b3c8d0cd9963167b713b4e532e1ec7934d16a0c928a63ea34e81d1a6a8",
+      "bytes": 43382,
+      "size": [
+        369,
+        400
+      ],
+      "encodedWebpSeen": true,
+      "hashVerifiedAgainstQueue": true,
+      "editorialDisposition": "preferred_pending_rights",
+      "visualObservation": "Житійна ікона з центральним ченцем і клеймами; на малому екрані деталі клейм обмежені.",
+      "licenseApproval": false,
+      "active": false
+    },
+    {
+      "index": 15,
+      "id": "maximus_confessor",
+      "file": "Maksim ispovednik.jpg",
+      "sourceSha1": "9ce8e9ccf247eb968883c67146754f2d730935c6",
+      "derivedSha256": "2ea0d5c58453b7e99a48064ae27c30445f4c72188572ebe2ddb738fd8accea76",
+      "bytes": 46288,
+      "size": [
+        397,
+        500
+      ],
+      "encodedWebpSeen": true,
+      "hashVerifiedAgainstQueue": true,
+      "editorialDisposition": "preferred_pending_rights",
+      "visualObservation": "Житійна ікона з центральною постаттю Максима та клеймами; дрібні деталі, не окремий портрет.",
+      "licenseApproval": false,
+      "active": false
+    },
+    {
+      "index": 16,
+      "id": "polycarp",
+      "file": "Polycarp of Smyrna fresco.jpg",
+      "sourceSha1": "fe72d48fb4c3b31bfc764aa59c05bf6272ed112f",
+      "derivedSha256": "df04a2144a32bff5f50409278d1e3474b7e5c355fe59543051b69e7b2dd6da99",
+      "bytes": 44600,
+      "size": [
+        519,
+        816
+      ],
+      "encodedWebpSeen": true,
+      "hashVerifiedAgainstQueue": true,
+      "editorialDisposition": "preferred",
+      "visualObservation": "Чітке обличчя, грецький напис Полікарпа та єпископський омофор; збережені природні втрати фрески.",
+      "licenseApproval": false,
+      "active": false
+    },
+    {
+      "index": 17,
+      "id": "polycarp",
+      "file": "Polycarp of Smyrna, Menologion of Basil II.png",
+      "sourceSha1": "b78accad31d3f8b2f894680f19c0332869aef18a",
+      "derivedSha256": "d0082ea238355f131c09851fed52657780d90bb9e4277f248ba3000240cb4ee7",
+      "bytes": 47416,
+      "size": [
+        500,
+        341
+      ],
+      "encodedWebpSeen": true,
+      "hashVerifiedAgainstQueue": true,
+      "editorialDisposition": "reserve_rights",
+      "visualObservation": "Мініатюра мучеництва біля вогню; сюжет, не портрет, помітний напівпрозорий напис на зображенні.",
+      "licenseApproval": false,
+      "active": false
+    },
+    {
+      "index": 18,
+      "id": "onesimus_apostle",
+      "file": "Onesimus of Byzantium (Menologion of Basil II).jpg",
+      "sourceSha1": "4e403248c29db5c2003ae45073a67a6544734ba2",
+      "derivedSha256": "f802b258d10bdbaa490fbcedfc370ffbe536c82867f830881c29d9e9bbc3fc4e",
+      "bytes": 45440,
+      "size": [
+        589,
+        392
+      ],
+      "encodedWebpSeen": true,
+      "hashVerifiedAgainstQueue": true,
+      "editorialDisposition": "preferred_pending_rights",
+      "visualObservation": "Мініатюра мучеництва: німбований святий лежить, двоє виконавців з піднятими знаряддями; особа за джерелом, не портрет.",
+      "licenseApproval": false,
+      "active": false
+    },
+    {
+      "index": 19,
+      "id": "john_cassian",
+      "file": "John Cassian.jpeg",
+      "sourceSha1": "ce0ebcd73286aff8ed6e08922ad82854b6c57207",
+      "derivedSha256": "6841581138f9b606b3dbc8dee4bb5af9e6780a8ce94dea83aad7917fdc679c5f",
+      "bytes": 47640,
+      "size": [
+        570,
+        816
+      ],
+      "encodedWebpSeen": true,
+      "hashVerifiedAgainstQueue": true,
+      "editorialDisposition": "hold_provenance",
+      "visualObservation": "Виразна сучасна на вигляд ікона Касіяна, грецький напис і нижній підпис; невідомі автор та дата.",
+      "licenseApproval": false,
+      "active": false
+    },
+    {
+      "index": 20,
+      "id": "cornelius_centurion",
+      "file": "Cornelius the centurion (Menologion of Basil II).jpg",
+      "sourceSha1": "eb113a475493c7145d3629ed292102f014a99f98",
+      "derivedSha256": "648486a2058bd23ffcd61b181d1f25f6c7d371d0634091f61a10a65c493f79a8",
+      "bytes": 45786,
+      "size": [
+        500,
+        347
+      ],
+      "encodedWebpSeen": true,
+      "hashVerifiedAgainstQueue": true,
+      "editorialDisposition": "preferred_pending_rights",
+      "visualObservation": "Наративна мініатюра з руйнуванням будівлі й німбованою постаттю; особа за джерелом, не портрет.",
+      "licenseApproval": false,
+      "active": false
+    },
+    {
+      "index": 21,
+      "id": "pamphilus_caesarea",
+      "file": "Pamphilus of Caesarea.jpg",
+      "sourceSha1": "b88ce1b1af3ca00640b7963f428f0214773c4f32",
+      "derivedSha256": "7f786237d377f12d4170b3c4472e2dabc7055fd64de92ad11b5bb9f5729406e3",
+      "bytes": 48124,
+      "size": [
+        529,
+        367
+      ],
+      "encodedWebpSeen": true,
+      "hashVerifiedAgainstQueue": true,
+      "editorialDisposition": "preferred_pending_rights",
+      "visualObservation": "Візантійська сцена мучеництва кількох святих; Памфіл ідентифікується за джерелом, не індивідуальний портрет.",
+      "licenseApproval": false,
+      "active": false
+    },
+    {
+      "index": 22,
+      "id": "pamphilus_caesarea",
+      "file": "St. Pamphilus and St. Porphyrius, Martyrs Met DP890981.jpg",
+      "sourceSha1": "225729f652a244adf42da581939371f85ea59173",
+      "derivedSha256": "746e631f5a34b9b865143db92ee20a9b365fc510a1df641c155a76eec8c98715",
+      "bytes": 43854,
+      "size": [
+        481,
+        589
+      ],
+      "encodedWebpSeen": true,
+      "hashVerifiedAgainstQueue": true,
+      "editorialDisposition": "reserve",
+      "visualObservation": "Західний монохромний офорт мучеництва двох святих, слабший контраст і обрізаний верхній напис.",
+      "licenseApproval": false,
+      "active": false
+    },
+    {
+      "index": 23,
+      "id": "ephrem_syrian",
+      "file": "Menologion of Basil II - Ephrem the Syrian.jpg",
+      "sourceSha1": "583986c31ed8e9b5f83b404c12e3f6edb71a9e6a",
+      "derivedSha256": "0782bcb9045020b9b6cd73c8c45939f50033b50e9e00eabf17e70116b1aa6705",
+      "bytes": 46644,
+      "size": [
+        529,
+        375
+      ],
+      "encodedWebpSeen": true,
+      "hashVerifiedAgainstQueue": true,
+      "editorialDisposition": "reserve_rights",
+      "visualObservation": "Мініатюра поховання/успіння, ченці біля гробу; ідентифікація за джерелом, не портрет.",
+      "licenseApproval": false,
+      "active": false
+    },
+    {
+      "index": 24,
+      "id": "ephrem_syrian",
+      "file": "Жития Святых (1903-1911) - икона 05281 Ефрем Сирин.png",
+      "sourceSha1": "3584cbb9d16058a260628044e265d4f86e9e2f87",
+      "derivedSha256": "a2f2670281dc8aeb76523e1ee9be2566d9933bfbd17e2eb7fca8051e8a51c575",
+      "bytes": 43942,
+      "size": [
+        277,
+        816
+      ],
+      "encodedWebpSeen": true,
+      "hashVerifiedAgainstQueue": true,
+      "editorialDisposition": "preferred_pending_rights",
+      "visualObservation": "Контрастна монохромна постать Єфрема з сувоєм та підписом; менша деталізація обличчя.",
+      "licenseApproval": false,
+      "active": false
+    },
+    {
+      "index": 25,
+      "id": "john_cassian",
+      "file": "Иоанн Кассиан Римлянин.jpg",
+      "sourceSha1": "f9790f2f73ab5f9e10a5f58f95d3b966ecd3af8b",
+      "derivedSha256": "1400099fb3257a136095cbe18b408b665a98cc0b608b215eaff8cd808cac6364",
+      "bytes": 46634,
+      "size": [
+        408,
+        693
+      ],
+      "encodedWebpSeen": true,
+      "hashVerifiedAgainstQueue": true,
+      "editorialDisposition": "preferred_pending_rights",
+      "visualObservation": "Історична житійна ікона Касіяна, центральний образ, Богородиця та клейма; центральна постать мала, але ціла композиція читабельна.",
+      "licenseApproval": false,
+      "active": false
+    }
+  ],
+  "unresolved": [
+    "maurice_martyr",
+    "titus_presbyter_kyiv_caves"
+  ]
+}
