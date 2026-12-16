@@ -14,12 +14,14 @@ import java.io.*;
 import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import static com.shlemko.upckpcalendar.CalendarUi.*;
 
 /** Configure and save an offline PDF using Android's document picker. */
 final class CalendarPrint {
     static final int REQUEST=7412;
     private static final ExecutorService worker=Executors.newSingleThreadExecutor();
+    private static final ExecutorService previewWorker=Executors.newSingleThreadExecutor();
     private static String tr(boolean en,String uk,String english){return en?english:uk;}
     static void show(MainActivity a,int anchor){
         CalendarUi ui=a.ui;
@@ -57,7 +59,7 @@ final class CalendarPrint {
                 String[] types={"liturgical","flip","wall","classic"};
                 create.putExtra(Intent.EXTRA_TITLE,"Calendar-"+period+"-"+types[o.mode]+".pdf");
                 a.pendingCalendarPrint=b;a.startActivityForResult(create,REQUEST);dialog.dismiss();
-            }catch(IllegalArgumentException e){error.setText(tr(en,"Перевірте рік (2–9998) і формат. Річний місяцеслов: A3, A2 або A1; рекомендовано A2/A1.","Check year (2–9998) and paper size. Annual traditional calendar: A3, A2 or A1; A2/A1 recommended."));}
+            }catch(IllegalArgumentException e){error.setText(tr(en,"Перевірте рік (2–9998) і формат. Річний місяцеслов: A2 або A1. Настінний: A3 або більший.","Check year (2–9998) and paper size. Annual traditional calendar: A2 or A1. Wall calendar: A3 or larger."));}
             catch(android.content.ActivityNotFoundException e){a.pendingCalendarPrint=null;error.setText(tr(en,"Немає системного засобу збереження PDF.","No system PDF save provider."));}
         });
         dialog.secondaryAction(tr(en,"Попередній перегляд","Preview"),()->{
@@ -96,13 +98,14 @@ final class CalendarPrint {
         CalendarDialog dlg=new CalendarDialog(a,tr(en,"Попередній перегляд PDF","PDF preview"),ui.scroll(body));
         android.os.Handler main=new android.os.Handler(android.os.Looper.getMainLooper());
         final File[] pdf={null};final int[] current={0},count={0};final boolean[] busy={true},closed={false};
+        final Future<?>[] task={null};
         final TextView[] previous={null},next={null};
         Runnable buttons=()->{if(previous[0]!=null){previous[0].setEnabled(!busy[0]&&current[0]>0);previous[0].setAlpha(previous[0].isEnabled()?1f:.4f);}
             if(next[0]!=null){next[0].setEnabled(!busy[0]&&current[0]+1<count[0]);next[0].setAlpha(next[0].isEnabled()?1f:.4f);}};
         java.util.function.IntConsumer render=index->{
             if(closed[0]||busy[0]||pdf[0]==null||index<0||index>=count[0])return;
             busy[0]=true;buttons.run();File f=pdf[0];
-            worker.execute(()->{
+            task[0]=previewWorker.submit(()->{
                 Bitmap b=null;try{b=renderPreview(f,index);}catch(Exception e){android.util.Log.e("CalendarPrint","Preview page failed",e);}
                 final Bitmap rendered=b;
                 main.post(()->{if(closed[0]){if(rendered!=null)rendered.recycle();return;}
@@ -113,16 +116,16 @@ final class CalendarPrint {
         previous[0]=dlg.action(tr(en,"Попередня сторінка","Previous page"),()->render.accept(current[0]-1));
         next[0]=dlg.action(tr(en,"Наступна сторінка","Next page"),()->render.accept(current[0]+1));
         buttons.run();
-        dlg.dialog.setOnDismissListener(d->{closed[0]=true;picture.setImageDrawable(null);File f=pdf[0];pdf[0]=null;if(f!=null)worker.execute(()->f.delete());});
+        dlg.dialog.setOnDismissListener(d->{closed[0]=true;picture.setImageDrawable(null);if(task[0]!=null)task[0].cancel(true);File f=pdf[0];pdf[0]=null;if(f!=null)previewWorker.execute(()->f.delete());});
         dlg.show();
-        worker.execute(()->{
+        task[0]=previewWorker.submit(()->{
             File f=null;Bitmap b=null;int pages=0;
             try{
                 f=File.createTempFile("calendar-preview-",".pdf",ctx.getCacheDir());
                 try(OutputStream out=new BufferedOutputStream(new FileOutputStream(f))){CalendarPrintPdf.write(ctx,data,o,out);}
                 try(ParcelFileDescriptor fd=ParcelFileDescriptor.open(f,ParcelFileDescriptor.MODE_READ_ONLY);PdfRenderer renderer=new PdfRenderer(fd)){pages=renderer.getPageCount();}
                 b=renderPreview(f,0);
-            }catch(Exception e){android.util.Log.e("CalendarPrint","Preview failed",e);}
+            }catch(java.util.concurrent.CancellationException ignored){}catch(Exception e){android.util.Log.e("CalendarPrint","Preview failed",e);}
             final File result=f;final Bitmap first=b;final int total=pages;
             main.post(()->{
                 if(closed[0]||a.isFinishing()||a.isDestroyed()){if(first!=null)first.recycle();if(result!=null)result.delete();return;}
@@ -135,7 +138,7 @@ final class CalendarPrint {
     }
     private static Bitmap renderPreview(File f,int index)throws IOException{
         try(ParcelFileDescriptor fd=ParcelFileDescriptor.open(f,ParcelFileDescriptor.MODE_READ_ONLY);PdfRenderer renderer=new PdfRenderer(fd);PdfRenderer.Page page=renderer.openPage(index)){
-            float scale=1800f/Math.max(page.getWidth(),page.getHeight());
+            float scale=Math.min(1.5f,1800f/Math.max(page.getWidth(),page.getHeight()));
             Bitmap b=Bitmap.createBitmap(Math.max(1,Math.round(page.getWidth()*scale)),Math.max(1,Math.round(page.getHeight()*scale)),Bitmap.Config.ARGB_8888);
             b.eraseColor(android.graphics.Color.WHITE);
             try{page.render(b,null,null,PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY);return b;}catch(RuntimeException e){b.recycle();throw e;}
