@@ -23,11 +23,27 @@ import java.util.Locale;
 
 /** Three stateless launcher widgets sharing the same calendar calculations. */
 public class CalendarWidget extends AppWidgetProvider {
+    private static final String ROLLOVER="com.shlemko.upckpcalendar.WIDGET_ROLLOVER";
+    private static void scheduleRollover(Context context) {
+        AppWidgetManager widgets=AppWidgetManager.getInstance(context);
+        boolean active=false;
+        for(Class<?> provider:new Class<?>[]{CalendarWidget.class,CompactCalendarWidget.class,LargeCalendarWidget.class})
+            active |= widgets.getAppWidgetIds(new ComponentName(context,provider)).length>0;
+        android.app.AlarmManager alarms=context.getSystemService(android.app.AlarmManager.class);
+        if(alarms==null)return;
+        PendingIntent pending=PendingIntent.getBroadcast(context,674,
+            new Intent(context,CalendarWidget.class).setAction(ROLLOVER),
+            PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);
+        if(!active){alarms.cancel(pending);return;}
+        long next=DailyReminder.nextAlarmMillis(System.currentTimeMillis(),java.util.TimeZone.getDefault(),0);
+        alarms.setAndAllowWhileIdle(android.app.AlarmManager.RTC,next,pending);
+    }
+    @Override public void onDisabled(Context context){scheduleRollover(context);}
     protected int layoutResource(){return R.layout.widget_calendar;}
     @Override public void onReceive(Context context,Intent intent){
         super.onReceive(context,intent);
         String action=intent.getAction();
-        if(Intent.ACTION_DATE_CHANGED.equals(action)||Intent.ACTION_TIME_CHANGED.equals(action)||
+        if(ROLLOVER.equals(action)||Intent.ACTION_DATE_CHANGED.equals(action)||Intent.ACTION_TIME_CHANGED.equals(action)||
            Intent.ACTION_TIMEZONE_CHANGED.equals(action)||Intent.ACTION_BOOT_COMPLETED.equals(action)||
            Intent.ACTION_CONFIGURATION_CHANGED.equals(action)){
             refreshAll(context);
@@ -37,6 +53,7 @@ public class CalendarWidget extends AppWidgetProvider {
         if(ids==null)return;
         int[] owned=manager.getAppWidgetIds(new ComponentName(context,getClass()));
         for(int id:ids)if(ownsWidget(owned,id))render(context,manager,id,layoutResource());
+        scheduleRollover(context);
     }
     @Override public void onAppWidgetOptionsChanged(Context context,AppWidgetManager manager,int id,android.os.Bundle options) {
         if(ownsWidget(manager.getAppWidgetIds(new ComponentName(context,getClass())),id))
@@ -53,6 +70,7 @@ public class CalendarWidget extends AppWidgetProvider {
         updateProvider(context,manager,CalendarWidget.class,R.layout.widget_calendar);
         updateProvider(context,manager,CompactCalendarWidget.class,R.layout.widget_calendar_compact);
         updateProvider(context,manager,LargeCalendarWidget.class,R.layout.widget_calendar_large);
+        scheduleRollover(context);
     }
     private static void updateProvider(Context context,AppWidgetManager manager,Class<?> type,int layout){
         for(int id:manager.getAppWidgetIds(new ComponentName(context,type)))render(context,manager,id,layout);
