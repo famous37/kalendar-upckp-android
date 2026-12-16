@@ -47,10 +47,7 @@ final class IconViewer {
         TextView credit=a.ui.reading(Artwork.credit(work),CalendarUi.READING_SP,a.ui.ink);
         credit.setTextIsSelectable(true);body.addView(credit);
         CalendarDialog details=new CalendarDialog(a,Artwork.title(work),a.ui.scroll(body));
-        details.action(en?"Source":"Джерело",()->{
-            try{a.startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW,android.net.Uri.parse(work.source)));}
-            catch(android.content.ActivityNotFoundException ex){Toast.makeText(a,en?"No browser available":"Немає доступного браузера",Toast.LENGTH_SHORT).show();}
-        });
+        details.action(en?"Source":"Джерело",()->ExternalLinks.open(a,work.source));
         details.show();
     }
     private static final class ZoomArt extends ImageView {

@@ -9,7 +9,7 @@ android {
         targetSdk 36
         versionCode 42029
         versionName '4.2.2'
-        buildConfigField 'boolean', 'PLAY_DISTRIBUTION', project.hasProperty('playDistribution') ? 'true' : 'false'
+        buildConfigField 'boolean', 'PLAY_DISTRIBUTION', (project.hasProperty('playDistribution') || project.hasProperty('personalTest')) ? 'true' : 'false'
         testInstrumentationRunner 'com.shlemko.upckpcalendar.CalendarTestRunner'
     }
     bundle { language { enableSplit = false } }
@@ -33,7 +33,13 @@ android {
         }
     }
     buildTypes {
-        debug { minifyEnabled false }
+        debug {
+            minifyEnabled false
+            if (project.hasProperty('personalTest')) {
+                applicationIdSuffix '.personaltest'
+                versionNameSuffix '-personal'
+            }
+        }
         release {
             minifyEnabled false
             if (System.getenv('ANDROID_KEYSTORE_PATH')) {

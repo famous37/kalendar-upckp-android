@@ -1,14 +1,11 @@
 package com.shlemko.upckpcalendar;
 
-import android.content.Intent;
-import android.net.Uri;
 import android.os.Build;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
-import android.widget.Toast;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.json.JSONException;
@@ -130,7 +127,7 @@ final class CalendarArticle {
                     String label=String.format(java.util.Locale.ROOT,"[%02d] %s",i+1,item.getString("text"));
                     TextView link=ui.serif(label,Math.max(15,CalendarUi.READING_SP-1),ui.accent);
                     ui.pad(link,0,8,0,8);link.setMinHeight(ui.dp(48));link.setFocusable(true);
-                    link.setBackground(ui.pressed(0,8,0));link.setOnClickListener(v->open(url));page.addView(link);ui.rule(page);
+                    link.setBackground(ui.pressed(0,8,0));link.setOnClickListener(v->ExternalLinks.open(a,url));page.addView(link);ui.rule(page);
                 }break;
             }
             default:throw new JSONException("Unknown article block");
@@ -161,10 +158,5 @@ final class CalendarArticle {
             View gap=new View(a);group.addView(gap,ui.box(MATCH,10));
         }
         ui.above(page,group,12);
-    }
-    private void open(String url){
-        Uri uri=Uri.parse(url);if(!"https".equals(uri.getScheme()))return;
-        try{a.startActivity(new Intent(Intent.ACTION_VIEW,uri));}
-        catch(android.content.ActivityNotFoundException ex){Toast.makeText(a,en?"No browser available":"Немає доступного браузера",Toast.LENGTH_SHORT).show();}
     }
 }

@@ -104,4 +104,7 @@
     <string name="update_available">Доступне оновлення</string>
     <string name="update_notification">Нова версія: %s</string>
     <string name="update_policy">Завантаження та встановлення виконуються лише за вашим підтвердженням.</string>
+    <string name="external_link_invalid">Не вдалося відкрити посилання.</string>
+    <string name="external_link_no_browser">Немає доступного браузера.</string>
+    <string name="external_link_blocked">Це посилання недоступне у версії Google Play.</string>
 </resources>

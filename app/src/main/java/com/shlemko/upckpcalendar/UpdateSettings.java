@@ -1,7 +1,5 @@
 package com.shlemko.upckpcalendar;
 import android.app.AlertDialog;
-import android.content.Intent;
-import android.net.Uri;
 import android.widget.*;
 import android.view.View;
 import java.text.DateFormat;
@@ -9,9 +7,7 @@ import java.util.Date;
 final class UpdateSettings {
     static void show(MainActivity a){
         if(BuildConfig.PLAY_DISTRIBUTION){
-            String url="https://play.google.com/store/apps/details?id="+a.getPackageName();
-            try { a.startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(url))); }
-            catch(android.content.ActivityNotFoundException ignored){ Toast.makeText(a,url,Toast.LENGTH_LONG).show(); }
+            ExternalLinks.open(a,ExternalLinks.PLAY_LISTING);
             return;
         }
         CalendarUi ui=a.ui;
@@ -26,8 +22,7 @@ final class UpdateSettings {
         TextView last=ui.text("",13,ui.muted);ui.above(body,last,5);
         TextView result=ui.text("",15,ui.ink);ui.above(body,result,8);
         TextView open=ui.button(a.getString(R.string.open_release),()->{
-            try{a.startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(UpdateWorker.releaseUrl(a))));}
-            catch(android.content.ActivityNotFoundException ignored){Toast.makeText(a,UpdateWorker.releaseUrl(a),Toast.LENGTH_LONG).show();}
+            ExternalLinks.open(a,UpdateWorker.releaseUrl(a));
         });ui.above(body,open,6);
         Runnable refresh=()->{
             long stamp=UpdateWorker.state(a).getLong("last_success",0);

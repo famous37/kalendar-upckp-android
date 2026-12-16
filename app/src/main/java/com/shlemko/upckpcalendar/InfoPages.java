@@ -2,8 +2,6 @@ package com.shlemko.upckpcalendar;
 
 import android.app.AlertDialog;
 import android.app.TimePickerDialog;
-import android.content.Intent;
-import android.net.Uri;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.*;
@@ -108,7 +106,7 @@ final class InfoPages {
         ui.above(page,ui.sectionLabel(a.getString(R.string.about_sources_heading)),16);
         ui.rule(page);
         page.addView(ui.link(R.drawable.ic_book,a.getString(R.string.licenses),"",this::credits));
-        page.addView(ui.link(R.drawable.ic_info,a.getString(R.string.about_privacy),"",()->open("https://famous37.github.io/kalendar-upckp-android/privacy-calendar.html")));
+        page.addView(ui.link(R.drawable.ic_info,a.getString(R.string.about_privacy),"",()->ExternalLinks.open(a,ExternalLinks.PRIVACY)));
         return ui.scroll(page);
     }
     private void aboutSection(LinearLayout page,int title,int value){
@@ -123,17 +121,11 @@ final class InfoPages {
         LinearLayout body=ui.page();ui.pad(body,18,8,18,14);
         body.addView(ui.text(a.getString(R.string.adaptations),14,ui.muted));
         for(Artwork.Work work:Artwork.catalogue(a))
-            body.addView(ui.link(0,Artwork.title(work),Artwork.credit(work),()->open(work.source)));
+            body.addView(ui.link(0,Artwork.title(work),Artwork.credit(work),()->ExternalLinks.open(a,work.source)));
         ui.rule(body);
         body.addView(ui.link(0,a.getString(R.string.font_credit),"SIL Open Font License 1.1",()->CalendarDialog.message(a,a.getString(R.string.font_credit),Artwork.assetText(a,"fonts/LICENSE.txt"))));
-        body.addView(ui.link(0,a.getString(R.string.liturgical_source),"parafia.org.ua",()->open("https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/sluzhebnyk/navchalni-vidomosti/")));
+        body.addView(ui.link(0,a.getString(R.string.liturgical_source),"parafia.org.ua",()->ExternalLinks.open(a,"https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/sluzhebnyk/navchalni-vidomosti/")));
         CalendarDialog.read(a,a.getString(R.string.licenses),ui.scroll(body));
-    }
-    private void open(String url) {
-        Intent i=new Intent(Intent.ACTION_VIEW,Uri.parse(url));
-        try{a.startActivity(i);}catch(android.content.ActivityNotFoundException noBrowser){
-            CalendarDialog.message(a,a.getString(R.string.about),url);
-        }
     }
     static void pascha(MainActivity a,int year) { FeastCalculator.show(a,year); }
 }

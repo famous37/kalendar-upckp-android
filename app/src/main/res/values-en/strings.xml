@@ -124,4 +124,7 @@
     <string name="about_privacy">Privacy policy</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_sources_heading">Further information</string>
+    <string name="external_link_invalid">Unable to open the link.</string>
+    <string name="external_link_no_browser">No browser available.</string>
+    <string name="external_link_blocked">This link is unavailable in the Google Play edition.</string>
 </resources>

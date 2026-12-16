@@ -1,0 +1,26 @@
+name: Personal calendar test (no publication)
+on:
+  push:
+    branches: ['test/personal-4.2.2']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    if: github.ref == 'refs/heads/test/personal-4.2.2'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: gradle/actions/setup-gradle@v4
+        with: {gradle-version: '8.11.1'}
+      - name: Build and test separate debug package
+        run: gradle --no-daemon -PpersonalTest :app:lintDebug :app:testDebugUnitTest :app:assembleDebug
+      - name: Upload test APK only in a private repository
+        if: github.event.repository.private
+        uses: actions/upload-artifact@v4
+        with:
+          name: personal-calendar-debug
+          path: app/build/outputs/apk/debug/*.apk
+          retention-days: 7
