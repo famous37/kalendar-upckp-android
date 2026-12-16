@@ -55,7 +55,7 @@
     <string name="licenses">Джерела та ліцензії</string>
     <string name="font_credit">Noto Serif · The Noto Project Authors</string>
     <string name="liturgical_source">Служебник · «Навчальні відомості», розділ «Колір риз»</string>
-    <string name="adaptations">У виданні використано зменшені копії у форматі WebP. На сторінці дня показано фрагмент. Повне зображення відкривається дотиком.</string>
+    <string name="adaptations">Ікони та ілюстрації взято з відкритих джерел. Відомості про авторів, джерела та умови використання наведено нижче.</string>
     <string name="day_tab">День</string><string name="month_tab">Місяць</string><string name="search_tab">Пошук</string><string name="favorites_tab">Вибране</string>
     <string name="settings">Налаштування</string><string name="back">Назад</string>
     <string name="select_month">Обрати місяць</string><string name="select_year">Обрати рік</string>
