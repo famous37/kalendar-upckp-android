@@ -57,3 +57,6 @@ Dormition audit 49915020288 passed. Added 2000–2100 three-style regression cov
 
 ## Lenten collision regression
 Run 49915217334 passed. Added explicit Annunciation fasting collision regression across 1900–2200 and three styles. Tests preserve current unresolved SPECIAL handling; not a source validation. CI pending. No production changes.
+
+## Антипасха — додаткова джерельна звірка
+Звичайна служба: утреня Мф 28:16–20 (116), літургія Діян 5:12–20 (14), Ін 20:19–31 (65). У неділю ввечері великий прокимен, окреме Євангеліє Антипасхи не призначене. Не переносити пасхальне вечірнє Євангеліє на Антипасху. Джерела: https://azbyka.org/otechnik/Ioann_Maslov/lektsii-po-liturgike/6_2_7 ; https://posledovania.ru/bogosluzhebnye-ukazaniya/2018-04-15 ; https://www.pravenc.ru/text/115800.html . Історичний єрусалимський чин відрізняється. Це підтвердження загального уставу, не звірка конкретного архівного рядка УПЦ КП; кількість 24 груп поки не змінено. Код і дані не змінено.
