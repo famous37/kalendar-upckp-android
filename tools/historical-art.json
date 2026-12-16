@@ -914,5 +914,229 @@
       "01-29",
       "12-20"
     ]
+  },
+  {
+    "id": "malachi",
+    "title": "Пророк Малахія",
+    "title_en": "Prophet Malachi",
+    "file": "Menologion of Basil II - Malachi.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Menologion_of_Basil_II_-_Malachi.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Menologion_of_Basil_II_-_Malachi.jpg",
+    "revision_minute": "2026-02-03T15:12",
+    "original_width": 727,
+    "original_height": 502,
+    "artist": "Мінологій Василія II · близько 985 р. · Ватиканська бібліотека",
+    "artist_en": "Menologion of Basil II · circa 985 · Vatican Library",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "01-03"
+    ]
+  },
+  {
+    "id": "syncletica",
+    "title": "Преподобна Синклітикія Олександрійська",
+    "title_en": "St Syncletica of Alexandria",
+    "file": "Righteous Syncletica of Alexandria (Menologion of Basil II).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Righteous_Syncletica_of_Alexandria_(Menologion_of_Basil_II).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Righteous_Syncletica_of_Alexandria_(Menologion_of_Basil_II).jpg",
+    "revision_minute": "2012-08-09T10:06",
+    "original_width": 2243,
+    "original_height": 1526,
+    "artist": "Мінологій Василія II · близько 985 р. · Ватиканська бібліотека",
+    "artist_en": "Menologion of Basil II · circa 985 · Vatican Library",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "01-05"
+    ]
+  },
+  {
+    "id": "domnica",
+    "title": "Преподобна Домніка Константинопольська",
+    "title_en": "St Domnica of Constantinople",
+    "file": "Domnica of Constantinople (Menologion of Basil II).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Domnica_of_Constantinople_(Menologion_of_Basil_II).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Domnica_of_Constantinople_(Menologion_of_Basil_II).jpg",
+    "revision_minute": "2012-08-10T07:10",
+    "original_width": 1890,
+    "original_height": 1242,
+    "artist": "Мінологій Василія II · близько 985 р. · Ватиканська бібліотека",
+    "artist_en": "Menologion of Basil II · circa 985 · Vatican Library",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "01-08"
+    ],
+    "sha1": "fb500c59a4da07be97bd84352b2a1606c8d8dd94"
+  },
+  {
+    "id": "theodosius_cenobiarch",
+    "title": "Преподобний Феодосій Великий",
+    "title_en": "St Theodosius the Cenobiarch",
+    "file": "Theodosius the Cenobiarch (mosaic in Nea Moni).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Theodosius_the_Cenobiarch_(mosaic_in_Nea_Moni).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Theodosius_the_Cenobiarch_(mosaic_in_Nea_Moni).jpg",
+    "revision_minute": "2010-03-11T14:30",
+    "original_width": 953,
+    "original_height": 964,
+    "artist": "Мозаїка XI ст. · монастир Неа-Моні, Хіос",
+    "artist_en": "11th-century mosaic · Nea Moni, Chios",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "01-11"
+    ],
+    "sha1": "0c46fd94fa5d8b246b33ba74c78d8bf30ddd2284"
+  },
+  {
+    "id": "nino",
+    "title": "Рівноапостольна Ніна, просвітителька Грузії",
+    "title_en": "St Nino, Equal to the Apostles",
+    "file": "St. Nino.jpeg",
+    "source": "https://commons.wikimedia.org/wiki/File:St._Nino.jpeg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/St._Nino.jpeg",
+    "revision_minute": "2010-06-12T16:25",
+    "original_width": 565,
+    "original_height": 770,
+    "artist": "Михаїл Сабінін · 1882 р.",
+    "artist_en": "Mikhail Sabinin · 1882",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "01-14"
+    ],
+    "sha1": "946046a6e471f97ca560d65955b311040713ad0c"
+  },
+  {
+    "id": "paul_thebes",
+    "title": "Поховання преподобного Павла Фівейського",
+    "title_en": "Burial of St Paul of Thebes",
+    "file": "Menologion of Basil II - Anthony the Great at Paul of Thebes' body.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Menologion_of_Basil_II_-_Anthony_the_Great_at_Paul_of_Thebes'_body.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Menologion_of_Basil_II_-_Anthony_the_Great_at_Paul_of_Thebes'_body.jpg",
+    "revision_minute": "2026-02-04T12:49",
+    "original_width": 746,
+    "original_height": 509,
+    "artist": "Мінологій Василія II · близько 985 р. · Ватиканська бібліотека",
+    "artist_en": "Menologion of Basil II · circa 985 · Vatican Library",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "01-15"
+    ],
+    "sha1": "79fabeb5e3e0982895a040207d405987b5719dc6"
+  },
+  {
+    "id": "peter_chains",
+    "title": "Поклоніння чесним оковам апостола Петра",
+    "title_en": "Veneration of the Precious Chains of St Peter",
+    "file": "Menologion of Basil II - Veneration of S.Peter's chains.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Menologion_of_Basil_II_-_Veneration_of_S.Peter's_chains.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Menologion_of_Basil_II_-_Veneration_of_S.Peter's_chains.jpg",
+    "revision_minute": "2026-02-04T13:42",
+    "original_width": 746,
+    "original_height": 509,
+    "artist": "Мінологій Василія II · близько 985 р. · Ватиканська бібліотека",
+    "artist_en": "Menologion of Basil II · circa 985 · Vatican Library",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "01-16"
+    ]
+  },
+  {
+    "id": "macarius_great",
+    "title": "Преподобний Макарій Великий",
+    "title_en": "St Macarius the Great",
+    "file": "Macarius the Great.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Macarius_the_Great.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Macarius_the_Great.jpg",
+    "revision_minute": "2008-05-08T07:17",
+    "original_width": 327,
+    "original_height": 450,
+    "artist": "Фреска XVI ст. · автор невідомий",
+    "artist_en": "16th-century fresco · unknown artist",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "01-19"
+    ],
+    "sha1": "e6947730ce07dfee34c7be6236fb0a1351f01f5b"
+  },
+  {
+    "id": "maximus_confessor",
+    "title": "Преподобний Максим Сповідник",
+    "title_en": "St Maximus the Confessor",
+    "file": "Maximus the Confessor (mosaic).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Maximus_the_Confessor_(mosaic).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Maximus_the_Confessor_(mosaic).jpg",
+    "revision_minute": "2010-03-11T14:52",
+    "original_width": 641,
+    "original_height": 646,
+    "artist": "Мозаїка XI ст. · Неа-Моні, Хіос",
+    "artist_en": "11th-century mosaic · Nea Moni, Chios",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "01-21",
+      "08-13"
+    ]
+  },
+  {
+    "id": "xenia_rome",
+    "title": "Преподобна Ксенія Римська",
+    "title_en": "St Xenia of Rome",
+    "file": "Xenia of Rome.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Xenia_of_Rome.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Xenia_of_Rome.jpg",
+    "revision_minute": "2011-02-16T18:01",
+    "original_width": 930,
+    "original_height": 1177,
+    "artist": "Ікона з житієм · XVI ст. · автор невідомий",
+    "artist_en": "Vita icon · 16th century · unknown artist",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "01-24"
+    ]
+  },
+  {
+    "id": "xenophon_family",
+    "title": "Преподобні Ксенофонт, Марія, Аркадій та Іоан",
+    "title_en": "Ss Xenophon, Mary, Arcadius and John",
+    "file": "Xenophon and his wife, Saint Mary, and their two sons, Arcadius and John, of Constantinople (Menologion of Basil II).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Xenophon_and_his_wife%2C_Saint_Mary%2C_and_their_two_sons%2C_Arcadius_and_John%2C_of_Constantinople_(Menologion_of_Basil_II).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Xenophon_and_his_wife%2C_Saint_Mary%2C_and_their_two_sons%2C_Arcadius_and_John%2C_of_Constantinople_(Menologion_of_Basil_II).jpg",
+    "revision_minute": "2012-08-09T10:38",
+    "original_width": 1772,
+    "original_height": 1187,
+    "artist": "Мінологій Василія II · близько 985 р. · Ватиканська бібліотека",
+    "artist_en": "Menologion of Basil II · circa 985 · Vatican Library",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "01-26"
+    ],
+    "sha1": "8c99b65f8e3407d82aa20b16edcd56c90e5015de"
+  },
+  {
+    "id": "cyrus_john",
+    "title": "Безсрібники Кир та Іоан",
+    "title_en": "Ss Cyrus and John the Unmercenaries",
+    "file": "Жития Святых (1903-1911) - икона 05311 Кир и Иоанн.png",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%B8%D1%82%D0%B8%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D1%8B%D1%85_(1903-1911)_-_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0_05311_%D0%9A%D0%B8%D1%80_%D0%B8_%D0%98%D0%BE%D0%B0%D0%BD%D0%BD.png",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/42/%D0%96%D0%B8%D1%82%D0%B8%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D1%8B%D1%85_(1903-1911)_-_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0_05311_%D0%9A%D0%B8%D1%80_%D0%B8_%D0%98%D0%BE%D0%B0%D0%BD%D0%BD.png",
+    "original_width": 678,
+    "original_height": 1306,
+    "artist": "Ілюстрація видання житій святих 1903–1911 рр.",
+    "artist_en": "Illustration from the 1903–1911 Lives of the Saints edition",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "01-31",
+      "06-28"
+    ],
+    "sha1": "2bdaf53a12f97407889d0c7713202d49cf3a2a74"
   }
 ]

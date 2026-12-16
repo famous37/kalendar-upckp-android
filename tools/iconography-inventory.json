@@ -6,12 +6,12 @@
     "days": 366,
     "ukEntries": 1829,
     "enEntries": 1869,
-    "covered": 69,
-    "sourcePinned": 68,
-    "uncovered": 297,
+    "covered": 84,
+    "sourcePinned": 77,
+    "uncovered": 282,
     "baseImages": 20,
-    "importRecords": 55,
-    "allImages": 75
+    "importRecords": 67,
+    "allImages": 87
   },
   "dates": [
     {
@@ -74,8 +74,10 @@
         "Prophet Malachi (400 BC).",
         "Martyr Gordius (4th c.)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "malachi"
+      ],
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -97,8 +99,10 @@
         "Venerable Achilles the deacon, of the Kyiv Caves, in the Far Caves (14th c.).",
         "Venerable Martyr Zosimas and Martyr Athanasius (3rd–4th c.)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "james_just"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -122,8 +126,10 @@
         "Venerable Phosterius and Menas (6th c.).",
         "Venerable Gregory of Akritas (c. 820)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "syncletica"
+      ],
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -188,8 +194,10 @@
         "Venerable Elijah of Egypt (4th c.).",
         "Martyr Abo of Tbilisi (c. 790, Georgia)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "domnica"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -258,8 +266,10 @@
         "Venerable Theodosius of Antioch (c. 412).",
         "Yelets Icon of the Mother of God (1060)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "theodosius_cenobiarch"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -331,8 +341,10 @@
         "Venerable Theodulus (5th c.).",
         "Venerable Stephen (8th c.)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "nino"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -349,8 +361,10 @@
         "Venerable Martyr Pansophius (249–251).",
         "Venerable Prochorus (10th c.) and Gabriel (11th c., Serbia)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "paul_thebes"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -368,8 +382,10 @@
         "Martyrs Speusippus, Eleusippus, Meleusippus and their grandmother Leonilla, and with them Neon, Turbo and Jovilla (161–180).",
         "Martyr Danax the reader (2nd c.)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "peter_chains"
+      ],
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -444,8 +460,10 @@
         "St Arsenius, Archbishop of Corfu (8th c.).",
         "Venerable Anthony the Stylite of Martqopi (6th c., Georgia)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "macarius_great"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -494,8 +512,10 @@
         "Martyr Anastasius (662).",
         "Vatopedi Icons of the Mother of God, the Founder's Icon (4th c.) and “Joy” or “Consolation” (807)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "maximus_confessor"
+      ],
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -568,8 +588,10 @@
         "Venerable Macedonius, Syrian hermit (c. 420).",
         "Translation of the relics of Venerable Martyr Anastasius the Persian (7th c.)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "xenia_rome"
+      ],
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -620,8 +642,10 @@
         "St Joseph, Archbishop of Thessalonica (830).",
         "Right-believing David III the Restorer, King of Iberia and Abkhazia (1125, Georgia)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "xenophon_family"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -733,8 +757,10 @@
         "Martyrs Victorinus, Victor, Nicephorus, Claudius, Diodorus, Serapion and Papias (251).",
         "Martyr Tryphaena of Cyzicus."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "cyrus_john"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -4018,8 +4044,10 @@
         "Venerable Paul the physician.",
         "Icon of the Mother of God “Of the Three Hands” (8th c.)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "cyrus_john"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -5039,8 +5067,10 @@
         "Martyrs Hippolytus, Irenaeus, Abundius and Concordia in Rome (258).",
         "Minsk (1500), “Softener of Evil Hearts” (“Seven Arrows”, 1830) and “Of the Passion” (1641) Icons of the Mother of God."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "maximus_confessor"
+      ],
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
