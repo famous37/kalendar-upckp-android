@@ -194,7 +194,14 @@ final class CalendarPrintPdf {
         Bitmap b=PrintArtwork.decode(ctx,id);
         if(b==null)return;
         try{
-            float scale=Math.min(width/b.getWidth(),height/b.getHeight()),bw=b.getWidth()*scale,bh=b.getHeight()*scale;
+            // Constrain physical reproduction to the original pixels at 300 dpi.
+            // Account for the caller canvas scale (A5 panel and two-up layout).
+            Matrix transform=new Matrix();c.getMatrix(transform);
+            float[] basis={1,0,0,1};transform.mapVectors(basis);
+            float sx=(float)Math.hypot(basis[0],basis[1]);
+            float sy=(float)Math.hypot(basis[2],basis[3]);
+            float nativeScale=72f/(300f*Math.max(0.001f,Math.max(sx,sy)));
+            float scale=Math.min(nativeScale,Math.min(width/b.getWidth(),height/b.getHeight())),bw=b.getWidth()*scale,bh=b.getHeight()*scale;
             if(!o.color){ColorMatrix matrix=new ColorMatrix();matrix.setSaturation(0);paint.setColorFilter(new ColorMatrixColorFilter(matrix));}
             c.drawBitmap(b,null,new RectF(x+(width-bw)/2,top+(height-bh)/2,x+(width+bw)/2,top+(height+bh)/2),paint);
             used.add(id);
@@ -222,11 +229,16 @@ final class CalendarPrintPdf {
     private String legend(){return tr("Малі числа — церковний стиль · затінено пісні дні · * особливий устав","Small dates: church calendar · shaded: fast · * special rule");}
     private void panel(int m,float ox,float oy,float pw,float ph,boolean illustration){
         c.save();c.translate(ox,oy);c.scale(pw/595f,ph/420f);fill(0,0,595,420,Color.WHITE);
-        line(20,47,575,47,gold);text(month(m).toUpperCase(o.locale),20,36,26,ink,serif);center(String.valueOf(o.year),545,35,21,red,serif);
+        line(20,59,575,59,gold);text(month(m).toUpperCase(o.locale),20,48,26,ink,serif);center(String.valueOf(o.year),545,47,21,red,serif);
         String a=illustration?monthArt(m):null;
         float gx=a==null?20:222;
-        if(a!=null){image(a,20,58,192,235);String name=PrintArtwork.title(a,o.en());StaticLayout cap=layout(name,192,9,ink,serif);if(cap.getHeight()<=23)draw(cap,20,294);}
-        grid(m,gx,57,575-gx,247,false);line(20,315,575,315,gold);
+        if(a!=null){
+            String name=PrintArtwork.title(a,o.en());
+            StaticLayout cap=layout(name,192,9,ink,serif);
+            image(a,20,69,192,Math.max(1,234-cap.getHeight()));
+            draw(cap,20,303-cap.getHeight());
+        }
+        grid(m,gx,69,575-gx,235,false);line(20,315,575,315,gold);
         ArrayList<String> feasts=new ArrayList<>();
         for(int d=1;d<=days(m);d++){
             PrintDay p=item(m,d);
@@ -253,7 +265,7 @@ final class CalendarPrintPdf {
     private void cover(float ox,float oy,float pw,float ph){
         c.save();c.translate(ox,oy);c.scale(pw/595f,ph/420f);fill(0,0,595,420,Color.WHITE);
         String a=artworkAvailable("pascha")?"pascha":null;
-        line(24,24,571,24,gold);line(24,396,571,396,gold);
+        line(24,36,571,36,gold);line(24,396,571,396,gold);
         if(a!=null)image(a,28,49,234,321);
         float x=a==null?50:284;int width=a==null?495:275;
         draw(layout(title().toUpperCase(o.locale),width,a==null?34:27,ink,serif),x,84);
@@ -351,7 +363,7 @@ final class CalendarPrintPdf {
         float top=header+margin*.4f, bottom=h-footer, usableW=w-2*margin,usableH=bottom-top;
         if(o.month==0){
             boolean illustrated=artworkAvailable("pascha");
-            float centerW=illustrated?usableW*.14f:0,gap=margin*.36f,col=(usableW-centerW-(illustrated?6:5)*gap)/6f,row=(usableH-gap)/2f;
+            float centerW=illustrated?usableW*.17f:0,gap=margin*.36f,col=(usableW-centerW-(illustrated?6:5)*gap)/6f,row=(usableH-gap)/2f;
             for(int m=1;m<=12;m++){
                 int slot=(m-1)%6;
                 float x=margin+slot*(col+gap)+(illustrated&&slot>=3?centerW+gap:0);
