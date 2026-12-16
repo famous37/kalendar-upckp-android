@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "sourceCommit": "3c5e905f98220bff44b4429c2c38596e58859297",
+  "reviewDate": "2026-12-16",
+  "scope": "Direct visual inspection of 20 current bundled WebP images. Not optimized candidates, not specialist sign-off, not legal clearance.",
+  "summary": {
+    "inspected": 20,
+    "preliminarySubjectMatch": 19,
+    "iconographicDiscrepancy": 1,
+    "optimizedCandidatesReviewed": 0
+  },
+  "records": [
+    {
+      "id": "nativity",
+      "gitBlobSha1": "6e66e557be0d16f22c229f515c914e0790330fd6",
+      "note": "Nativity cave, infant, Mother of God, angels and ancillary scenes. Historic surface wear; license conflict remains.",
+      "status": "preliminary_subject_match",
+      "optimizedCandidateReviewed": false
+    },
+    {
+      "id": "baptism",
+      "gitBlobSha1": "aff61fa42041543aa782d465ec46ea554f3f2919",
+      "note": "Christ in Jordan, Baptist and angels; paint losses at top.",
+      "status": "preliminary_subject_match",
+      "optimizedCandidateReviewed": false
+    },
+    {
+      "id": "meeting",
+      "gitBlobSha1": "1f47ce1700edb3687d54839e3ff8c026f99f6377",
+      "note": "Presentation of Christ to Simeon; extensive darkening and abrasion, faces low contrast.",
+      "status": "preliminary_subject_match",
+      "optimizedCandidateReviewed": false
+    },
+    {
+      "id": "annunciation",
+      "gitBlobSha1": "c15299dccd41b8f516ee9ebd17ef9cd52ac35653",
+      "note": "Gabriel and Virgin; visible historic panel cracks.",
+      "status": "preliminary_subject_match",
+      "optimizedCandidateReviewed": false
+    },
+    {
+      "id": "peter_paul",
+      "gitBlobSha1": "bc344c92573e58bcc986fa0dace925ec5e204eda",
+      "note": "Two inscribed apostles, scroll and book; historic craquelure.",
+      "status": "preliminary_subject_match",
+      "optimizedCandidateReviewed": false
+    },
+    {
+      "id": "transfiguration",
+      "gitBlobSha1": "dc7dfdecb0fd60121c87e42896cd1c9512c40892",
+      "note": "Christ in mandorla with Moses, Elijah and three apostles; composition recognizable.",
+      "status": "preliminary_subject_match",
+      "optimizedCandidateReviewed": false
+    },
+    {
+      "id": "dormition",
+      "gitBlobSha1": "0b65bede969a3da23eea8e1cf23b1d940633ae51",
+      "note": "Virgin on bier, Christ holding soul, apostles and angels; panel seams.",
+      "status": "preliminary_subject_match",
+      "optimizedCandidateReviewed": false
+    },
+    {
+      "id": "nativity_mary",
+      "gitBlobSha1": "ae1736126127038945a899873e33f35450ee6c3e",
+      "note": "Inscribed Nativity of Theotokos; visible glare and uneven lighting in reproduction.",
+      "status": "preliminary_subject_match",
+      "optimizedCandidateReviewed": false
+    },
+    {
+      "id": "cross",
+      "gitBlobSha1": "97e2013ffe6f33aa99914ba49ef16ab879d95658",
+      "note": "Angel with cross over water basin, clergy and healing scene; inscription appears to refer to Procession of Precious Wood. Commons labels Exaltation; flag iconographic discrepancy.",
+      "status": "iconographic_discrepancy_review_required",
+      "optimizedCandidateReviewed": false
+    },
+    {
+      "id": "presentation",
+      "gitBlobSha1": "aca7fc72a31e0777aead3585f123b03602c3fc9b",
+      "note": "Child Mary received at temple; low detail but subject recognizable.",
+      "status": "preliminary_subject_match",
+      "optimizedCandidateReviewed": false
+    },
+    {
+      "id": "nicholas",
+      "gitBlobSha1": "907a7867ea72c2521445e5dd35aece467daab6b2",
+      "note": "Inscribed Nicholas with gospel, episcopal vestments and surrounding scenes.",
+      "status": "preliminary_subject_match",
+      "optimizedCandidateReviewed": false
+    },
+    {
+      "id": "palm",
+      "gitBlobSha1": "20c39609cc1e825013817ff08392f2c460cbe0e9",
+      "note": "Christ entering Jerusalem on donkey; substantial historic facial paint loss.",
+      "status": "preliminary_subject_match",
+      "optimizedCandidateReviewed": false
+    },
+    {
+      "id": "pascha",
+      "gitBlobSha1": "77827a9fc316e1e499617abab65058af0e7f4ea7",
+      "note": "Anastasis fresco, Christ raising Adam and Eve; curved architectural framing.",
+      "status": "preliminary_subject_match",
+      "optimizedCandidateReviewed": false
+    },
+    {
+      "id": "ascension",
+      "gitBlobSha1": "f7a17b6023d56afb7cb9289130e06de1f3f06572",
+      "note": "Christ ascending in mandorla, angels, Virgin and apostles; historic paint losses.",
+      "status": "preliminary_subject_match",
+      "optimizedCandidateReviewed": false
+    },
+    {
+      "id": "pentecost",
+      "gitBlobSha1": "8d4432665094a0c4f7a00c975965cc8585a64079",
+      "note": "Apostles seated in semicircle and Kosmos figure; subject recognizable.",
+      "status": "preliminary_subject_match",
+      "optimizedCandidateReviewed": false
+    },
+    {
+      "id": "all_saints",
+      "gitBlobSha1": "fa036df0c9f034759694a36ce354897e477f031d",
+      "note": "Christ surrounded by angels and groups of saints; fine details dense.",
+      "status": "preliminary_subject_match",
+      "optimizedCandidateReviewed": false
+    },
+    {
+      "id": "john",
+      "gitBlobSha1": "c499954f6866b622167bd9fbc220eba921d65cd7",
+      "note": "Winged John the Baptist with scroll and life scenes; recognizable.",
+      "status": "preliminary_subject_match",
+      "optimizedCandidateReviewed": false
+    },
+    {
+      "id": "george",
+      "gitBlobSha1": "896c2c072cc6463bec1b9346efabbfd4128cc2f2",
+      "note": "Standing military saint with spear and shield; historic abrasion and panel seams.",
+      "status": "preliminary_subject_match",
+      "optimizedCandidateReviewed": false
+    },
+    {
+      "id": "basil",
+      "gitBlobSha1": "cbce69df7171184c7d7b8facfced936d3f887462",
+      "note": "Inscribed Basil mosaic, omophorion and book; identifiable; byte cap unresolved.",
+      "status": "preliminary_subject_match",
+      "optimizedCandidateReviewed": false
+    },
+    {
+      "id": "apostles",
+      "gitBlobSha1": "fbd96df3231c60eab389ce950e9cc1ac62bd902b",
+      "note": "Twelve apostles in two rows; surrounding surface loss, central composition recognizable.",
+      "status": "preliminary_subject_match",
+      "optimizedCandidateReviewed": false
+    }
+  ]
+}
