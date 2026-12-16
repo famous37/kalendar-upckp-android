@@ -86,6 +86,26 @@ public class CalendarPrintTest {
         render(new CalendarPrintPdf.Options(2028,0,CalendarPrintPdf.FLIP,CalendarPrintPdf.A5,CalendarStyle.GREGORIAN,Locale.ENGLISH,false,false),14,14);
         render(new CalendarPrintPdf.Options(2100,2,CalendarPrintPdf.FULL,CalendarPrintPdf.A5,CalendarStyle.JULIAN,UK,false,true),3,100);
     }
+    @Test public void printArtworkMatchesActualFeastDates(){
+        for(int year:new int[]{2026,2027,2028,2100}){
+            for(CalendarStyle style:CalendarStyle.values()){
+                ChurchDate p=new ChurchDate(style.pascha(year),style,UK);
+                assertEquals("pascha",PrintArtwork.movableSubject(p));
+                assertEquals("ascension",PrintArtwork.movableSubject(new ChurchDate(p.jdn+39,style,UK)));
+                assertEquals("pentecost",PrintArtwork.movableSubject(new ChurchDate(p.jdn+49,style,UK)));
+                assertEquals("palm",PrintArtwork.movableSubject(new ChurchDate(p.jdn-7,style,UK)));
+                for(int j:CalendarMath.fixedDatesInCivilYear(style,year,6,24)){
+                    assertEquals("nativity_john_baptist",PrintArtwork.fixedSubject(new ChurchDate(j,style,UK)));
+                }
+                for(int j:CalendarMath.fixedDatesInCivilYear(style,year,12,25)){
+                    assertEquals("nativity",PrintArtwork.fixedSubject(new ChurchDate(j,style,UK)));
+                }
+            }
+        }
+        assertTrue(PrintArtwork.priority("pascha")>PrintArtwork.priority("nativity"));
+        assertTrue(PrintArtwork.priority("nativity")>PrintArtwork.priority("nicholas"));
+        assertEquals(0,PrintArtwork.priority(null));
+    }
     @Test public void sharedLiturgicalSourceHasBothLanguages(){
         for(Locale locale:new Locale[]{UK,Locale.ENGLISH}){
             ChurchDate d=new ChurchDate(CalendarMath.gregorianToJdn(2027,1,7),CalendarStyle.JULIAN,locale);
