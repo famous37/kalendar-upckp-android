@@ -38,8 +38,10 @@ public class CalendarPrintTest {
     }
     @Test public void printMonthAndYearFormats()throws Exception{
         render(new CalendarPrintPdf.Options(2027,0,CalendarPrintPdf.WALL,CalendarPrintPdf.A3,CalendarStyle.JULIAN,UK,false,true),1,1);
-        render(new CalendarPrintPdf.Options(2027,1,CalendarPrintPdf.FLIP,CalendarPrintPdf.A5,CalendarStyle.JULIAN,UK,true,true),2,5);
+        render(new CalendarPrintPdf.Options(2027,1,CalendarPrintPdf.FLIP,CalendarPrintPdf.A5,CalendarStyle.JULIAN,UK,true,true),1,1);
         render(new CalendarPrintPdf.Options(2027,0,CalendarPrintPdf.FLIP,CalendarPrintPdf.TWO_UP,CalendarStyle.JULIAN,Locale.ENGLISH,false,false),7,7);
+        render(new CalendarPrintPdf.Options(2027,0,CalendarPrintPdf.CLASSIC,CalendarPrintPdf.A2,CalendarStyle.JULIAN,UK,false,true),1,1);
+        render(new CalendarPrintPdf.Options(2028,2,CalendarPrintPdf.CLASSIC,CalendarPrintPdf.A4,CalendarStyle.JULIAN,Locale.ENGLISH,false,false),1,1);
         render(new CalendarPrintPdf.Options(2028,2,CalendarPrintPdf.FULL,CalendarPrintPdf.A5,CalendarStyle.JULIAN,UK,false,false),2,100);
     }
     @Test public void sharedLiturgicalSourceHasBothLanguages(){

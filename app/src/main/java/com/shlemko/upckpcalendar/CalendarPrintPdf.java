@@ -11,14 +11,15 @@ import java.util.*;
 
 /** Offline PDF editions using the application's calendar and lectionary. */
 final class CalendarPrintPdf {
-    static final int FULL=0, FLIP=1, WALL=2, A5=0, A4=1, A3=2, TWO_UP=3;
+    static final int FULL=0, FLIP=1, WALL=2, CLASSIC=3, A5=0, A4=1, A3=2, TWO_UP=3, A2=4, A1=5;
     static final class Options {
         final int year,month,mode,paper;
         final CalendarStyle style;
         final Locale locale;
         final boolean art,color;
         Options(int year,int month,int mode,int paper,CalendarStyle style,Locale locale,boolean art,boolean color){
-            if(year<2||year>9998||month<0||month>12||mode<0||mode>2||paper<0||paper>3||(paper==TWO_UP&&mode!=FLIP))
+            if(year<2||year>9998||month<0||month>12||mode<0||mode>3||paper<0||paper>5||(paper==TWO_UP&&mode!=FLIP)
+                    ||(mode==CLASSIC&&(paper==A5||(month==0&&paper==A4))))
                 throw new IllegalArgumentException("Invalid print options");
             this.year=year;this.month=month;this.mode=mode;this.paper=paper;this.style=style;this.locale=locale;this.art=art;this.color=color;
         }
@@ -27,7 +28,8 @@ final class CalendarPrintPdf {
         int last(){return month==0?12:month;}
         int[] size(){
             if(paper==TWO_UP)return new int[]{595,842};
-            int a=paper==A5?420:paper==A4?595:842,b=paper==A5?595:paper==A4?842:1191;
+            int a=paper==A5?420:paper==A4?595:paper==A3?842:paper==A2?1191:1684;
+            int b=paper==A5?595:paper==A4?842:paper==A3?1191:paper==A2?1684:2384;
             return mode==FULL?new int[]{a,b}:new int[]{b,a};
         }
     }
@@ -38,7 +40,7 @@ final class CalendarPrintPdf {
     private final Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG|Paint.FILTER_BITMAP_FLAG);
     private final Typeface serif,sans=Typeface.create("sans-serif",Typeface.NORMAL),bold=Typeface.create("sans-serif",Typeface.BOLD);
     private final int ink=0xff252525,red,gold,shade,rule=0xffb6afa6,w,h;
-    private final LinkedHashMap<String,Artwork.Work> used=new LinkedHashMap<>();
+    private final LinkedHashSet<String> used=new LinkedHashSet<>();
     private PdfDocument.Page page;
     private Canvas c;
     private float y;
@@ -51,8 +53,7 @@ final class CalendarPrintPdf {
     static void write(Context ctx,CalendarData data,Options o,OutputStream out)throws IOException{
         CalendarPrintPdf p=new CalendarPrintPdf(ctx,data,o);
         try{
-            if(o.mode==FULL)p.full();else if(o.mode==FLIP)p.flip();else p.wall();
-            if(!p.used.isEmpty())p.credits();
+            if(o.mode==FULL)p.full();else if(o.mode==FLIP)p.flip();else if(o.mode==CLASSIC)p.classic();else p.wall();
             p.finish();p.doc.writeTo(out);
         }finally{p.finish();p.doc.close();}
     }
@@ -62,6 +63,9 @@ final class CalendarPrintPdf {
     private String period(){return o.month==0?String.valueOf(o.year):month(o.month)+" "+o.year;}
     private String style(){return o.style==CalendarStyle.JULIAN?tr("Юліанський календар","Julian calendar"):o.style==CalendarStyle.REVISED_JULIAN?tr("Новоюліанський календар","Revised Julian calendar"):tr("Григоріанський календар","Gregorian calendar");}
     private String pascha(){return tr("Пасха Христова: ","Pascha: ")+ChurchDate.full(CalendarMath.fromJulianDayGregorian(o.style.pascha(o.year)),o.locale);}
+    private String author(){return tr("Уклав і розробив д-р Василь Шлемко","Compiled and developed by Dr Vasyl Shlemko");}
+    private String vocation(){return tr("Лікар, православний християнин","Physician, Orthodox Christian");}
+    private static final String CONTACT="drvasylshlemko@gmail.com · drshlemko.com";
     private String notice(){return tr("Авторське видання. Розрахункові читання та уставні збіги слід звіряти з богослужбовим календарем парафії.","Independent edition. Calculated readings and service coincidences should be checked against the parish liturgical calendar.");}
     private ChurchDate date(int m,int d){return new ChurchDate(CalendarMath.gregorianToJdn(o.year,m,d),o.style,o.locale);}
     private int days(int m){return CalendarStyle.GREGORIAN.daysInMonth(o.year,m);}
@@ -92,7 +96,7 @@ final class CalendarPrintPdf {
     }
     private void heading(String s,float size){if(y+size*3>h-32)flowPage();flow(s,size,red,bold);}
     private void full(){
-        flowPage();heading(title(),24);heading(period(),25);flow(style(),13,ink,bold);flow(pascha(),13,red,bold);flow(notice(),11,ink,sans);
+        flowPage();heading(title(),24);heading(period(),25);flow(style(),13,ink,bold);flow(pascha(),13,red,bold);flow(notice(),11,ink,sans);flow(author(),12,ink,bold);flow(vocation(),11,ink,sans);flow(CONTACT,10,ink,sans);
         heading(tr("Свята та пам’ятні дні","Feasts and commemorations"),14);
         for(FeastCalculator.Event e:FeastCalculator.events(o.style,o.year)){
             int[] d=CalendarMath.fromJulianDayGregorian(e.jdn);
@@ -114,28 +118,29 @@ final class CalendarPrintPdf {
             }
         }
     }
-    private Artwork.Work monthArt(int m){
+    /** Only separately reviewed print artwork is eligible. Never substitute app thumbnails. */
+    private String monthArt(int m){
         if(!o.art)return null;
-        Artwork.Work first=null,great=null;
+        String first=null;
         for(int d=1;d<=days(m);d++){
-            ChurchDate day=date(m,d);Artwork.Work a=Artwork.forDate(ctx,day);
-            if(a==null)continue;if(first==null)first=a;
-            if(day.jdn==o.style.pascha(o.year))return a;
-            if(great==null&&DayAppearance.great(day))great=a;
+            ChurchDate day=date(m,d);
+            if(day.jdn==o.style.pascha(o.year)&&PrintArtwork.available(ctx,"pascha"))return "pascha";
+            if(!DayAppearance.great(day))continue;
+            String id=FeastIcon.movableForDate(day);
+            if(!PrintArtwork.available(ctx,id))id=FeastIcon.fixedForDate(day);
+            if(first==null&&PrintArtwork.available(ctx,id))first=id;
         }
-        return great!=null?great:first;
+        return first;
     }
-    private void image(Artwork.Work a,float x,float top,float width,float height){
-        if(a==null)return;
-        try(InputStream in=ctx.getAssets().open("art/"+a.id+".webp")){
-            Bitmap b=BitmapFactory.decodeStream(in);if(b==null)return;
-            try{
-                float scale=Math.min(width/b.getWidth(),height/b.getHeight()),bw=b.getWidth()*scale,bh=b.getHeight()*scale;
-                if(!o.color){ColorMatrix matrix=new ColorMatrix();matrix.setSaturation(0);paint.setColorFilter(new ColorMatrixColorFilter(matrix));}
-                c.drawBitmap(b,null,new RectF(x+(width-bw)/2,top+(height-bh)/2,x+(width+bw)/2,top+(height+bh)/2),paint);
-                used.put(a.id,a);
-            }finally{paint.setColorFilter(null);b.recycle();}
-        }catch(IOException e){android.util.Log.w("CalendarPrint","Artwork unavailable",e);}
+    private void image(String id,float x,float top,float width,float height){
+        Bitmap b=PrintArtwork.decode(ctx,id);
+        if(b==null)return;
+        try{
+            float scale=Math.min(width/b.getWidth(),height/b.getHeight()),bw=b.getWidth()*scale,bh=b.getHeight()*scale;
+            if(!o.color){ColorMatrix matrix=new ColorMatrix();matrix.setSaturation(0);paint.setColorFilter(new ColorMatrixColorFilter(matrix));}
+            c.drawBitmap(b,null,new RectF(x+(width-bw)/2,top+(height-bh)/2,x+(width+bw)/2,top+(height+bh)/2),paint);
+            used.add(id);
+        }finally{paint.setColorFilter(null);b.recycle();}
     }
     private void grid(int m,float x,float top,float width,float height,boolean compact){
         String[] week=o.en()?new String[]{"Mon","Tue","Wed","Thu","Fri","Sat","Sun"}:new String[]{"Пн","Вт","Ср","Чт","Пт","Сб","Нд"};
@@ -159,9 +164,9 @@ final class CalendarPrintPdf {
     private void panel(int m,float ox,float oy,float pw,float ph,boolean illustration){
         c.save();c.translate(ox,oy);c.scale(pw/595f,ph/420f);fill(0,0,595,420,Color.WHITE);
         line(20,47,575,47,gold);text(month(m).toUpperCase(o.locale),20,36,25,ink,serif);center(String.valueOf(o.year),545,35,20,red,bold);
-        Artwork.Work a=illustration?monthArt(m):null;
+        String a=illustration?monthArt(m):null;
         float gx=a==null?20:224;
-        if(a!=null){image(a,20,58,192,235);String name=o.en()&&!a.titleEn.isEmpty()?a.titleEn:a.title;StaticLayout cap=layout(name,192,9,ink,serif);if(cap.getHeight()<=23)draw(cap,20,294);}
+        if(a!=null){image(a,20,58,192,235);String name=PrintArtwork.title(a,o.en());StaticLayout cap=layout(name,192,9,ink,serif);if(cap.getHeight()<=23)draw(cap,20,294);}
         grid(m,gx,57,575-gx,247,false);line(20,315,575,315,gold);
         ArrayList<String> feasts=new ArrayList<>();
         for(int d=1;d<=days(m);d++){
@@ -174,23 +179,27 @@ final class CalendarPrintPdf {
             StaticLayout l=layout(name,176,9,ink,sans);if(top[col]+l.getHeight()>387)continue;
             draw(l,20+col*187,top[col]);top[col]+=l.getHeight()+3;shown++;
         }
-        if(shown<feasts.size())text(tr("Інші пам’яті — у повному виданні.","More commemorations in the full edition."),20,397,8,ink,sans);
-        text(legend(),20,410,8,ink,sans);c.restore();
+        if(shown<feasts.size())text(tr("Інші пам’яті — у повному виданні.","More commemorations in the full edition."),20,391,7,ink,sans);
+        text(legend(),20,402,7,ink,sans);
+        center(author()+" · "+CONTACT,297.5f,413,7,ink,sans);c.restore();
     }
     private void cover(float ox,float oy,float pw,float ph){
         c.save();c.translate(ox,oy);c.scale(pw/595f,ph/420f);fill(0,0,595,420,Color.WHITE);
-        Artwork.Work a=o.art?Artwork.forDate(ctx,new ChurchDate(o.style.pascha(o.year),o.style,o.locale)):null;
+        String a=o.art&&PrintArtwork.available(ctx,"pascha")?"pascha":null;
         if(a!=null)image(a,20,54,220,312);
         float x=a==null?35:260;int width=a==null?525:305;
         draw(layout(title().toUpperCase(o.locale),width,24,ink,serif),x,80);
-        text(period(),x,200,28,red,bold);draw(layout(style(),width,15,ink,sans),x,222);draw(layout(pascha(),width,15,red,bold),x,260);draw(layout(notice(),width,10,ink,sans),x,320);c.restore();
+        text(period(),x,200,28,red,bold);draw(layout(style(),width,15,ink,sans),x,222);draw(layout(pascha(),width,15,red,bold),x,260);draw(layout(notice(),width,10,ink,sans),x,303);
+        center(author(),297.5f,383,10,ink,bold);center(vocation(),297.5f,397,9,ink,sans);center(CONTACT,297.5f,411,8,ink,sans);c.restore();
     }
     private void flip(){
-        int slot=0;boolean two=o.paper==TWO_UP;int count=o.last()-o.first()+1+(o.month==0?1:0);
+        int slot=0;boolean two=o.paper==TWO_UP;int count=o.last()-o.first()+1+(o.month==0?2:0);
         for(int i=0;i<count;i++){
             if(!two||slot==0)begin();
             float ph=two?420:h,oy=two?slot*421:0;
-            if(o.month==0&&i==0)cover(0,oy,w,ph);else panel(o.first()+i-(o.month==0?1:0),0,oy,w,ph,true);
+            if(o.month==0&&i==0)cover(0,oy,w,ph);
+            else if(o.month==0&&i==count-1)publicationPanel(0,oy,w,ph);
+            else panel(o.first()+i-(o.month==0?1:0),0,oy,w,ph,true);
             if(two&&slot==0){line(12,421,w-12,421,rule);slot=1;}else{finish();slot=0;}
         }
         finish();
@@ -201,14 +210,91 @@ final class CalendarPrintPdf {
         text(title()+" · "+period(),24,29,18,ink,serif);text(style()+" · "+pascha(),24,45,10,ink,sans);
         float cw=(w-48)/4f,ch=(h-82)/3f;
         for(int m=1;m<=12;m++){float x=24+(m-1)%4*cw,top=54+(m-1)/4*ch;text(month(m),x+4,top+12,11,red,bold);grid(m,x+4,top+16,cw-8,ch-20,true);}
-        text(legend(),24,h-10,8,ink,sans);finish();
+        text(legend(),24,h-23,8,ink,sans);center(author()+" · "+CONTACT,w/2f,h-10,8,ink,sans);finish();
     }
-    private void credits(){
-        flowPage();heading(tr("Відомості про іконографію","Artwork credits"),18);
-        for(Artwork.Work a:used.values()){
-            flow(o.en()&&!a.titleEn.isEmpty()?a.titleEn:a.title,12,ink,bold);flow(o.en()&&!a.creditEn.isEmpty()?a.creditEn:a.credit,10,ink,sans);
-            flow(a.source,9,ink,sans);flow(a.licenseUrl,9,ink,sans);flow(o.en()?a.changesEn:a.changes,9,ink,sans);
+    private void publicationPanel(float ox,float oy,float pw,float ph){
+        c.save();c.translate(ox,oy);c.scale(pw/595f,ph/420f);
+        fill(0,0,595,420,Color.WHITE);
+        center(tr("Відомості про видання","Publication details"),297.5f,55,20,red,serif);
+        line(35,68,560,68,gold);
+        center(author(),297.5f,110,16,ink,bold);
+        center(vocation(),297.5f,132,12,ink,sans);
+        center(CONTACT,297.5f,152,11,ink,sans);
+        draw(layout(notice(),505,12,ink,sans),45,178);
+        draw(layout(tr("Друк у фактичному розмірі (100%). Для перекидного видання залиште верхнє поле під пружину. Перед тиражем перевірте пробний примірник.","Print at actual size (100%). Allow top binding space for the flip edition. Check a proof before printing a run."),505,11,ink,sans),45,235);
+        if(!used.isEmpty())draw(layout(tr("Ілюстрації — новостворені зображення у традиційній іконографічній манері.","Illustrations are newly created images in the traditional iconographic manner."),505,10,ink,sans),45,303);
+        c.restore();
+    }
+    private void classic(){
+        begin();
+        float margin=Math.max(16,w*.014f),header=h*.083f,footer=h*.065f;
+        int frame=o.color?0xff823a35:ink,blue=o.color?0xff375569:ink;
+        // Quiet double rule and repeating geometric crosses, not simulated gilding.
+        paint.setColor(frame);paint.setStyle(Paint.Style.STROKE);paint.setStrokeWidth(1.2f);
+        c.drawRect(margin/2,margin/2,w-margin/2,h-margin/2,paint);
+        c.drawRect(margin*.78f,margin*.78f,w-margin*.78f,h-margin*.78f,paint);
+        paint.setStyle(Paint.Style.FILL);
+        float step=Math.max(16,w/75f);
+        for(float x=margin*1.3f;x<w-margin;x+=step){
+            line(x,margin*.32f,x,margin*.66f,frame);line(x-2,margin*.49f,x+2,margin*.49f,frame);
+            line(x,h-margin*.32f,x,h-margin*.66f,frame);line(x-2,h-margin*.49f,x+2,h-margin*.49f,frame);
         }
-        flow(notice(),10,ink,sans);
+        center(title().toUpperCase(o.locale),w/2f,header*.47f,Math.min(w/28f,43),blue,serif);
+        center(period()+" · "+style(),w/2f,header*.77f,Math.min(w/48f,24),red,bold);
+        line(margin,header,w-margin,header,frame);
+        float top=header+margin*.4f, bottom=h-footer, usableW=w-2*margin,usableH=bottom-top;
+        if(o.month==0){
+            float centerW=usableW*.16f,gap=margin*.36f,col=(usableW-centerW-6*gap)/6f,row=(usableH-gap)/2f;
+            for(int m=1;m<=12;m++){
+                int slot=(m-1)%6;
+                float x=margin+slot*(col+gap)+(slot>=3?centerW+gap:0);
+                monthList(m,1,days(m),x,top+((m-1)/6)*(row+gap),col,row,blue);
+            }
+            float cx=margin+3*(col+gap);
+            if(o.art&&PrintArtwork.available(ctx,"pascha"))image("pascha",cx+gap,top+gap,centerW-2*gap,usableH*.40f);
+            float infoTop=top+(used.contains("pascha")?usableH*.43f:usableH*.12f);
+            draw(layout(pascha(),(int)(centerW-2*gap),Math.min(centerW/11f,20),red,bold),cx+gap,infoTop);
+            draw(layout(tr("Дати подано за цивільним календарем. У дужках — дати обраного церковного календаря. Червоним — неділі та великі свята.","Civil dates are shown first. Parentheses give dates in the selected church calendar. Red: Sundays and great feasts."),(int)(centerW-2*gap),Math.min(centerW/14f,13),ink,sans),cx+gap,infoTop+usableH*.13f);
+            draw(layout(tr("Подано вибрані щоденні пам’яті. Повний місяцеслов — у богослужбовому виданні.","Selected daily commemorations. The full menologion is in the liturgical edition."),(int)(centerW-2*gap),Math.min(centerW/14f,13),ink,sans),cx+gap,infoTop+usableH*.32f);
+        }else{
+            float gap=margin*.5f,col=(usableW-2*gap)/3f;
+            for(int i=0;i<3;i++){
+                int first=i*11+1,last=Math.min(days(o.month),(i+1)*11);
+                if(first<=last)monthList(o.month,first,last,margin+i*(col+gap),top,col,usableH,blue);
+            }
+        }
+        line(margin,bottom,w-margin,bottom,frame);
+        float fs=Math.min(w/110f,13);
+        center(author()+" · "+vocation(),w/2f,bottom+footer*.35f,fs,ink,bold);
+        center(CONTACT,w/2f,bottom+footer*.64f,fs,ink,sans);
+        if(!used.isEmpty())center(tr("Новостворена іконографія","Newly created iconography"),w/2f,bottom+footer*.85f,Math.max(7,fs*.75f),ink,sans);
+        finish();
+    }
+    private void monthList(int m,int first,int last,float x,float top,float width,float height,int blue){
+        float head=Math.min(22,height*.06f),row=(height-head)/(last-first+1);
+        center(month(m).toUpperCase(o.locale),x+width/2,top+head*.75f,Math.min(width/10f,head*.75f),blue,bold);
+        line(x,top+head,x+width,top+head,rule);
+        for(int d=first;d<=last;d++){
+            ChurchDate day=date(m,d);CalendarData.Day rec=day.record(data);
+            boolean major=DayAppearance.great(day)||Math.floorMod(day.jdn,7)==6;
+            float y=top+head+(d-first)*row;
+            float fs=Math.min(Math.min(width/18f,row*.40f),o.month==0?13:19);
+            float dateWidth=Math.max(width*.20f,fs*3.6f);
+            String dates=String.valueOf(d);
+            if(!Arrays.equals(day.civil,day.old))dates+=" ("+day.old[2]+"."+day.old[1]+")";
+            draw(layout(dates,(int)dateWidth,fs,major?red:ink,bold),x+1,y+1);
+            LinkedHashSet<String> names=new LinkedHashSet<>();
+            names.addAll(CommemorationUi.titles(day,rec));
+            if(!rec.saints.isEmpty())names.add(rec.saints.get(0));
+            if(names.isEmpty()&&!rec.note.isEmpty())names.add(rec.note);
+            String label=String.join(" · ",names);
+            TextPaint tp=new TextPaint(Paint.ANTI_ALIAS_FLAG);tp.setTypeface(serif);tp.setTextSize(fs);tp.setColor(major?red:ink);
+            int tw=Math.max(1,(int)(width-dateWidth-3));
+            int maxLines=Math.max(1,(int)((row-2)/(fs*1.23f)));
+            StaticLayout l=StaticLayout.Builder.obtain(label,0,label.length(),tp,tw)
+                .setIncludePad(false).setMaxLines(maxLines).setEllipsize(android.text.TextUtils.TruncateAt.END).setEllipsizedWidth(tw).build();
+            c.save();c.clipRect(x+dateWidth,y,x+width,y+row);draw(l,x+dateWidth,y+1);c.restore();
+            line(x,y+row,x+width,y+row,rule);
+        }
     }
 }

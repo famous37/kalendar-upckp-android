@@ -30,12 +30,12 @@ final class CalendarPrint {
         String[] months=new String[13];months[0]=tr(en,"Увесь рік","Entire year");
         for(int i=1;i<=12;i++)months[i]=en?new java.text.DateFormatSymbols(Locale.ENGLISH).getMonths()[i-1]:ChurchDate.MONTH_NAMES[i-1];
         Spinner month=ui.selector(months,0,tr(en,"Період","Period"));field(ui,body,tr(en,"Період","Period"),month);
-        String[] modes=en?new String[]{"Full liturgical book","Illustrated flip calendar","Year / month wall calendar"}:
-            new String[]{"Повний богослужбовий календар","Ілюстрований перекидний календар","Настінний календар (рік / місяць)"};
+        String[] modes=en?new String[]{"Full liturgical book","Illustrated flip calendar","Year / month wall calendar","Traditional wall calendar with daily commemorations"}:
+            new String[]{"Повний богослужбовий календар","Ілюстрований перекидний календар","Настінний календар (рік / місяць)","Класичний настінний місяцеслов"};
         Spinner mode=ui.selector(modes,0,tr(en,"Тип видання","Edition"));field(ui,body,tr(en,"Тип видання","Edition"),mode);
-        Spinner paper=ui.selector(new String[]{"A5","A4","A3",tr(en,"A4 · два A5 на аркуші","A4 · two A5 per sheet")},0,tr(en,"Формат паперу","Paper size"));
+        Spinner paper=ui.selector(new String[]{"A5","A4","A3",tr(en,"A4 · два A5 на аркуші","A4 · two A5 per sheet"),"A2","A1"},0,tr(en,"Формат паперу","Paper size"));
         field(ui,body,tr(en,"Формат паперу","Paper size"),paper);
-        Switch art=new Switch(a);ui.styleSwitch(art);art.setText(tr(en,"Ілюстрації в перекидному календарі","Illustrations in flip calendar"));art.setChecked(true);ui.above(body,art,10);
+        Switch art=new Switch(a);ui.styleSwitch(art);art.setText(tr(en,"Ілюстрації для друку (за наявності)","Print illustrations (when available)"));art.setChecked(true);ui.above(body,art,10);
         Switch color=new Switch(a);ui.styleSwitch(color);color.setText(tr(en,"Кольоровий друк","Colour printing"));color.setChecked(true);ui.above(body,color,8);
         Spinner style=ui.selector(a.getResources().getStringArray(R.array.calendar_styles),CalendarPreferences.style(a).ordinal(),a.getString(R.string.calendar_style));
         field(ui,body,a.getString(R.string.calendar_style),style);
@@ -52,17 +52,18 @@ final class CalendarPrint {
                 b.putInt("style",o.style.ordinal());b.putString("locale",o.locale.toLanguageTag());b.putBoolean("art",o.art);b.putBoolean("color",o.color);
                 Intent create=new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/pdf");
                 String period=o.month==0?String.valueOf(y):String.format(Locale.ROOT,"%04d-%02d",y,o.month);
-                String[] types={"liturgical","flip","wall"};
+                String[] types={"liturgical","flip","wall","classic"};
                 create.putExtra(Intent.EXTRA_TITLE,"Calendar-"+period+"-"+types[o.mode]+".pdf");
                 a.pendingCalendarPrint=b;a.startActivityForResult(create,REQUEST);dialog.dismiss();
-            }catch(IllegalArgumentException e){error.setText(tr(en,"Перевірте рік (2–9998) та сумісність формату.","Check year (2–9998) and paper compatibility."));}
+            }catch(IllegalArgumentException e){error.setText(tr(en,"Перевірте рік (2–9998) і формат. Річний місяцеслов: A3, A2 або A1; рекомендовано A2/A1.","Check year (2–9998) and paper size. Annual traditional calendar: A3, A2 or A1; A2/A1 recommended."));}
             catch(android.content.ActivityNotFoundException e){a.pendingCalendarPrint=null;error.setText(tr(en,"Немає системного засобу збереження PDF.","No system PDF save provider."));}
         });
         mode.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener(){
             public void onItemSelected(android.widget.AdapterView<?> parent,View v,int position,long id){
-                art.setVisibility(position==CalendarPrintPdf.FLIP?View.VISIBLE:View.GONE);
+                art.setVisibility(position==CalendarPrintPdf.FLIP||position==CalendarPrintPdf.CLASSIC?View.VISIBLE:View.GONE);
                 if(position!=CalendarPrintPdf.FLIP&&paper.getSelectedItemPosition()==CalendarPrintPdf.TWO_UP)paper.setSelection(CalendarPrintPdf.A4);
                 if(position==CalendarPrintPdf.WALL&&paper.getSelectedItemPosition()==CalendarPrintPdf.A5)paper.setSelection(CalendarPrintPdf.A3);
+                if(position==CalendarPrintPdf.CLASSIC&&paper.getSelectedItemPosition()<CalendarPrintPdf.A3)paper.setSelection(CalendarPrintPdf.A2);
             }
             public void onNothingSelected(android.widget.AdapterView<?> parent){}
         });
