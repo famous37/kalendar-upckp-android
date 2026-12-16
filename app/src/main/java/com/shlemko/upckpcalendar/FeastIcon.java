@@ -31,6 +31,9 @@ final class FeastIcon {
             case 28: return "photina_samaritan";
             case -8: return "lazarus_raising";
             case -7: return "palm";
+            case -6: return "cursing_fig_tree_roslin";
+            case -5: return "ten_virgins_millais";
+            case -4: return "judas_thirty_silver_planpinet";
             case 0: return "pascha";
             case 39: return "ascension";
             case 42: return "nicaea_first_council";

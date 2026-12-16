@@ -9882,5 +9882,62 @@
       -49
     ],
     "editorial_note": "Commons: власна фотографія Marie-Lan Nguyen (Jastrow), CC BY 2.5, 9.42 MB. Атрибуцію збережено дослівно за джерелом. Неділя сиропусна; SHA-1 не наведено. Файл і візуальний вміст локально не перевірено."
+  },
+  {
+    "id": "cursing_fig_tree_roslin",
+    "title": "Прокляття безплідної смоківниці",
+    "title_en": "Christ curses the barren fig tree",
+    "file": "T'oros Roslin Gospels, Christ curses the fig tree, Walters Manuscript W.539, fol. 90v.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:T'oros_Roslin_Gospels%2C_Christ_curses_the_fig_tree%2C_Walters_Manuscript_W.539%2C_fol._90v.jpg",
+    "revision_minute": "2019-02-22T20:14",
+    "original_width": 1281,
+    "original_height": 1800,
+    "artist": "Торос Рослін · 1262 · Євангеліє W.539, арк. 90v · Walters Art Museum",
+    "artist_en": "T’oros Roslin · 1262 · Gospels W.539, fol. 90v · Walters Art Museum",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "dates": [],
+    "paschaOffsets": [
+      -6
+    ],
+    "editorial_note": "Великий понеділок; вірменська рукописна мініатюра. Commons підтверджує CC0 (Flickr review 2019-02-22), історію файлу та розміри. SHA-1 не наведено; байти не отримано."
+  },
+  {
+    "id": "ten_virgins_millais",
+    "title": "Притча про десять дів",
+    "title_en": "Parable of the Ten Virgins",
+    "file": "The Parable of the -Ten- Virgins (he Parables of Our Lord and Saviour Jesus Christ) MET DP835787.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Parable_of_the_-Ten-_Virgins_(he_Parables_of_Our_Lord_and_Saviour_Jesus_Christ)_MET_DP835787.jpg",
+    "revision_minute": "2017-07-11T19:32",
+    "original_width": 2704,
+    "original_height": 3422,
+    "artist": "Джон Еверетт Мілле, гравери брати Далзіл · 1864 · Metropolitan Museum of Art, 21.68.4(9); фото Hyla Skopitz / The Met",
+    "artist_en": "John Everett Millais, engraved by Dalziel Brothers · 1864 · Metropolitan Museum of Art, 21.68.4(9); photo Hyla Skopitz / The Met",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "dates": [],
+    "paschaOffsets": [
+      -5
+    ],
+    "editorial_note": "Великий вівторок; історична гравюра, не канонічна ікона. Commons: музейний цифровий файл CC0, ревізія та розміри підтверджені. SHA-1 не наведено; байти не отримано."
+  },
+  {
+    "id": "judas_thirty_silver_planpinet",
+    "title": "Юда отримує тридцять срібняків",
+    "title_en": "Judas receives thirty pieces of silver",
+    "file": "6852 les deniers de judas.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:6852_les_deniers_de_judas.JPG",
+    "revision_minute": "2012-11-29T21:08",
+    "original_width": 1384,
+    "original_height": 2076,
+    "artist": "Невідомий автор · фреска XVI ст., храм св. Севастіана, Планпіне, Франція · фото Berrucomons",
+    "artist_en": "Unknown artist · 16th-century fresco, Saint-Sébastien Church, Planpinet, France · photo Berrucomons",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "dates": [],
+    "paschaOffsets": [
+      -4
+    ],
+    "editorial_note": "Велика середа; сюжет угоди Юди (Мф. 26:14–16), не повернення срібняків після арешту. Commons: власна фотографія Berrucomons, CC BY-SA 3.0, ревізія та розміри звірені. SHA-1 не наведено; байти не отримано."
   }
 ]

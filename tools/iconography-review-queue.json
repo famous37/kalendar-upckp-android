@@ -350,7 +350,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.,_TsAK)_-_July_by_shakko.JPG",
       "sha1": "45a2d84f11e70f579ddbaaffe2c041e5c78c316d",
       "status": "crop_and_license_review_required",
-      "note": "Фото того самого музейного твору (КП-215, перша чверть XVII ст.), 2892×3641, ревізія 2026-05-17T15:09. CC BY-SA 4.0; Photo: Wikipedia / Shakko (Sofia Bagdasarova). Потрібна незалежна розмітка 32 фрагментів за підписами; старі координати не переносити. Похідні кадри мають зберігати атрибуцію, посилання на ліцензію та опис змін. Не активовано. Партія 19: повний оригінал переглянуто через вебінтерфейс, чотири ряди фігур, музейний опис підтверджує послідовність; SHA-1 повторно підтверджено в структурованих даних Commons. Локальне завантаження не вдалося (DNS), координати ще не встановлено. Партія 20: повторна локальна перевірка DNS upload.wikimedia.org неуспішна; кадри не змінено. Партія 21: повторна спроба curl до upload.wikimedia.org повернула код 6 (Could not resolve host). Партія 22: повторна спроба curl, код 6 (Could not resolve host); оригінал не отримано. Партія 23: фактичний curl HEAD до записаного оригіналу повернув код 6 (Could not resolve host: upload.wikimedia.org). Партія 24: curl -IL до точного original_url повернув код 6 (Could not resolve host: upload.wikimedia.org).",
+      "note": "Фото того самого музейного твору (КП-215, перша чверть XVII ст.), 2892×3641, ревізія 2026-05-17T15:09. CC BY-SA 4.0; Photo: Wikipedia / Shakko (Sofia Bagdasarova). Потрібна незалежна розмітка 32 фрагментів за підписами; старі координати не переносити. Похідні кадри мають зберігати атрибуцію, посилання на ліцензію та опис змін. Не активовано. Партія 19: повний оригінал переглянуто через вебінтерфейс, чотири ряди фігур, музейний опис підтверджує послідовність; SHA-1 повторно підтверджено в структурованих даних Commons. Локальне завантаження не вдалося (DNS), координати ще не встановлено. Партія 20: повторна локальна перевірка DNS upload.wikimedia.org неуспішна; кадри не змінено. Партія 21: повторна спроба curl до upload.wikimedia.org повернула код 6 (Could not resolve host). Партія 22: повторна спроба curl, код 6 (Could not resolve host); оригінал не отримано. Партія 23: фактичний curl HEAD до записаного оригіналу повернув код 6 (Could not resolve host: upload.wikimedia.org). Партія 24: curl -IL до точного original_url повернув код 6 (Could not resolve host: upload.wikimedia.org). Партія 25: локальний curl -IL з тайм-аутом 10 с повернув код 6, Could not resolve host: upload.wikimedia.org; файл не отримано.",
       "affected_ids": [
         "cosmas_damian_rome",
         "robe_theotokos",
@@ -719,6 +719,49 @@
       "source": "https://commons.wikimedia.org/wiki/File:Saint_Barlaam_of_Kyiv_Caves.jpg",
       "status": "pre_release_review_required",
       "note": "413×531, 2009-04-06T20:15; заявлене XII ст., джерело Києво-Печерська лавра, без PD-тега США; уточнити датування. Також 09-28. Не активовано."
+    },
+    {
+      "date": "Pascha-6",
+      "subject_uk": "Прокляття безплідної смоківниці",
+      "source": "https://commons.wikimedia.org/wiki/File:T'oros_Roslin_Gospels%2C_Christ_curses_the_fig_tree%2C_Walters_Manuscript_W.539%2C_fol._90v.jpg",
+      "status": "editorial_record_added_pending_asset_review",
+      "note": "Великий понеділок; вірменська рукописна мініатюра. Commons підтверджує CC0 (Flickr review 2019-02-22), історію файлу та розміри. SHA-1 не наведено; байти не отримано."
+    },
+    {
+      "date": "Pascha-5",
+      "subject_uk": "Притча про десять дів",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Parable_of_the_-Ten-_Virgins_(he_Parables_of_Our_Lord_and_Saviour_Jesus_Christ)_MET_DP835787.jpg",
+      "status": "editorial_record_added_pending_asset_review",
+      "note": "Великий вівторок; історична гравюра, не канонічна ікона. Commons: музейний цифровий файл CC0, ревізія та розміри підтверджені. SHA-1 не наведено; байти не отримано."
+    },
+    {
+      "date": "Pascha-4",
+      "subject_uk": "Юда отримує тридцять срібняків",
+      "source": "https://commons.wikimedia.org/wiki/File:6852_les_deniers_de_judas.JPG",
+      "status": "editorial_record_added_pending_asset_review",
+      "note": "Велика середа; сюжет угоди Юди (Мф. 26:14–16), не повернення срібняків після арешту. Commons: власна фотографія Berrucomons, CC BY-SA 3.0, ревізія та розміри звірені. SHA-1 не наведено; байти не отримано."
+    },
+    {
+      "date": "08-17",
+      "subject_uk": "Аліпій Києво-Печерський, іконописець",
+      "source": "https://commons.wikimedia.org/wiki/File:Icon_of_Saint_Reverend_Alipy_of_the_Caves.jpg",
+      "status": "pre_release_review_required",
+      "note": "XIX ст., 1280×1625, ревізія 2025-08-18T04:19; приватна колекція, Pravicon, невідомий автор. Commons прямо вимагає PD-тег США. Також 09-28. Не активовано."
+    },
+    {
+      "date": "08-17",
+      "subject_uk": "Аліпій Києво-Печерський, іконописець",
+      "source": "https://commons.wikimedia.org/wiki/File:Icon_of_Saint_Reverend_Alipy_the_Iconographer.jpg",
+      "status": "pre_release_review_required",
+      "note": "1900, 565×669, ревізія 2025-08-18T04:20; приватна колекція, Pravicon, невідомий автор. Commons прямо вимагає PD-тег США. Також 09-28. Не активовано."
+    },
+    {
+      "date": "Pascha-5",
+      "subject_uk": "Притча про десять дів — грецька мініатюра",
+      "source": "https://commons.wikimedia.org/wiki/File:Wise_and_Foolish_Virgins_illumination.jpg",
+      "sha1": "58957093c2d21efdfc29083923d1847de6b69627",
+      "status": "pre_release_review_required",
+      "note": "BnF Grec 54, арк. 91r, близько 1250, 1186×523, ревізія 2024-07-05T21:58. SHA-1 опублікований. Джерело блогу; потрібні первинна картка BnF та підтвердження PD у США. Не активовано."
     }
   ]
 }
