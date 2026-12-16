@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "scope": "All seven CC BY/CC BY-SA import records; source-page license versions checked, not legal clearance or verification of source bytes",
+  "records": [
+    {
+      "id": "nestor_chronicler",
+      "source": "https://commons.wikimedia.org/wiki/File:Nestor_1842.png",
+      "reviewedOn": "2026-12-16",
+      "registeredLicense": "CC BY-SA 4.0",
+      "sourcePageLicense": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourcePageRevisionMinute": "2018-11-17T21:37",
+      "sourcePageDimensions": [
+        646,
+        825
+      ],
+      "status": "license_version_matches_source_page",
+      "shareAlike": true,
+      "binaryVerification": "pending",
+      "visualReview": "pending"
+    },
+    {
+      "id": "theodosius_chernihiv",
+      "source": "https://commons.wikimedia.org/wiki/File:Feodosiy_chernigovskiy.jpg",
+      "reviewedOn": "2026-12-16",
+      "registeredLicense": "CC BY-SA 3.0",
+      "sourcePageLicense": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sourcePageRevisionMinute": "2012-04-12T13:23",
+      "sourcePageDimensions": [
+        406,
+        546
+      ],
+      "status": "license_version_matches_source_page",
+      "shareAlike": true,
+      "binaryVerification": "pending",
+      "visualReview": "pending"
+    },
+    {
+      "id": "job_pochaiv",
+      "source": "https://commons.wikimedia.org/wiki/File:Hiob_Poczajowski.JPG",
+      "reviewedOn": "2026-12-16",
+      "registeredLicense": "CC BY-SA 3.0",
+      "sourcePageLicense": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sourcePageRevisionMinute": "2013-10-23T10:38",
+      "sourcePageDimensions": [
+        1365,
+        1848
+      ],
+      "status": "license_version_matches_source_page",
+      "shareAlike": true,
+      "binaryVerification": "pending",
+      "visualReview": "pending"
+    },
+    {
+      "id": "healing_bethesda",
+      "source": "https://commons.wikimedia.org/wiki/File:Jesus_healing_a_paralytic_in_Bethesda_-_Sant'Apollinare_Nuovo_-_Ravenna_2016.jpg",
+      "reviewedOn": "2026-12-16",
+      "registeredLicense": "CC BY-SA 4.0",
+      "sourcePageLicense": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourcePageRevisionMinute": "2016-10-31T00:15",
+      "sourcePageDimensions": [
+        2074,
+        1259
+      ],
+      "status": "license_version_matches_source_page",
+      "shareAlike": true,
+      "binaryVerification": "pending",
+      "visualReview": "pending"
+    },
+    {
+      "id": "prodigal_son",
+      "source": "https://commons.wikimedia.org/wiki/File:Venediktos_Emporios_Prodigal_Son.png",
+      "reviewedOn": "2026-12-16",
+      "registeredLicense": "CC BY-SA 4.0",
+      "sourcePageLicense": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourcePageRevisionMinute": "2021-11-13T11:45",
+      "sourcePageDimensions": [
+        620,
+        721
+      ],
+      "status": "license_version_matches_source_page",
+      "shareAlike": true,
+      "binaryVerification": "pending",
+      "visualReview": "pending",
+      "publishedSha1": "7af4cbdaa2c19a8144c47f7dc62bb40e5d2f8e91",
+      "note": "Commons includes PD-Art and CC BY-SA 4.0; retain registered CC BY-SA terms."
+    },
+    {
+      "id": "expulsion_eden_florence",
+      "source": "https://commons.wikimedia.org/wiki/File:Battistero_di_San_Giovanni_mosaics_n05.jpg",
+      "reviewedOn": "2026-12-16",
+      "registeredLicense": "CC BY 2.5",
+      "sourcePageLicense": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+      "sourcePageRevisionMinute": "2012-09-22T23:37",
+      "sourcePageDimensions": [
+        3145,
+        2830
+      ],
+      "status": "license_version_matches_source_page",
+      "shareAlike": false,
+      "binaryVerification": "pending",
+      "visualReview": "pending"
+    },
+    {
+      "id": "judas_thirty_silver_planpinet",
+      "source": "https://commons.wikimedia.org/wiki/File:6852_les_deniers_de_judas.JPG",
+      "reviewedOn": "2026-12-16",
+      "registeredLicense": "CC BY-SA 3.0",
+      "sourcePageLicense": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sourcePageRevisionMinute": "2012-11-29T21:08",
+      "sourcePageDimensions": [
+        1384,
+        2076
+      ],
+      "status": "license_version_matches_source_page",
+      "shareAlike": true,
+      "binaryVerification": "pending",
+      "visualReview": "pending"
+    }
+  ]
+}
