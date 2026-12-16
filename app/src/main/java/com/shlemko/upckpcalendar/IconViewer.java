@@ -17,9 +17,9 @@ final class IconViewer {
         root.setBackgroundColor(ui.bg);
         root.addView(ui.dialogHeader(Artwork.title(work),a.getString(R.string.close),dialog::dismiss));
         ui.rule(root);
-        ZoomArt art = new ZoomArt(a, dialog::dismiss);
+        ZoomArt art = new ZoomArt(a);
         art.setContentDescription(Artwork.title(work));
-        art.setBackgroundColor(0xff100e10);
+        art.setBackgroundColor(ui.dark?0xff100e10:ui.surface);
         FrameLayout artworkFrame=new FrameLayout(a);
         artworkFrame.addView(art,new FrameLayout.LayoutParams(MATCH,MATCH));
         ProgressBar loading=new ProgressBar(a);
@@ -33,6 +33,7 @@ final class IconViewer {
         bottom.addView(new View(a),new LinearLayout.LayoutParams(0,0,1));
         bottom.addView(ui.icon(R.drawable.ic_minus,ui.accent,a.getString(R.string.zoom_out),() -> art.zoom(.67f)),ui.box(48,48));
         bottom.addView(ui.icon(R.drawable.ic_plus,ui.accent,a.getString(R.string.zoom_in),() -> art.zoom(1.5f)),ui.box(48,48));
+        bottom.addView(ui.icon(R.drawable.ic_expand,ui.accent,en?"Fit to screen":"Вписати в екран",art::reset),ui.box(TOUCH,TOUCH));
         ui.rule(root);root.addView(bottom);
         dialog.setContentView(root);
         Window window = dialog.getWindow();
@@ -43,7 +44,14 @@ final class IconViewer {
         window.setLayout(MATCH,MATCH);
         SystemBars.configure(window,ui.dark);
         root.requestApplyInsets();
-        Artwork.load(art,work,true,()->loading.setVisibility(View.GONE));
+        Artwork.load(art,work,true,()->{
+            loading.setVisibility(View.GONE);
+            if(art.getDrawable()==null){
+                TextView error=ui.text(en?"Image unavailable":"Зображення недоступне",CONTROL_SP,ui.muted);
+                error.setGravity(Gravity.CENTER);
+                artworkFrame.addView(error,new FrameLayout.LayoutParams(MATCH,WRAP,Gravity.CENTER));
+            }
+        });
         return dialog;
     }
     static void showDetails(MainActivity a,Artwork.Work work){
@@ -68,10 +76,8 @@ final class IconViewer {
         private final GestureDetector drag;
         private float factor=1f, dx, dy;
         private boolean multiTouch;
-        private final Runnable close;
-        ZoomArt(Context context, Runnable close) {
+        ZoomArt(Context context) {
             super(context);
-            this.close=close;
             setClickable(true);
             setFocusable(true);
             setScaleType(ScaleType.MATRIX);
@@ -82,17 +88,21 @@ final class IconViewer {
             });
             drag = new GestureDetector(context,new GestureDetector.SimpleOnGestureListener() {
                 @Override public boolean onDown(MotionEvent e) {return true;}
-                @Override public boolean onSingleTapUp(MotionEvent e) {
-                    if (!multiTouch && !pinch.isInProgress()) return performClick();
+                @Override public boolean onSingleTapConfirmed(MotionEvent e) {
+                    return !multiTouch && performClick();
+                }
+                @Override public boolean onDoubleTap(MotionEvent e) {
+                    if(!multiTouch){if(factor>1.01f)reset();else scaleAt(2f,e.getX(),e.getY());}
                     return true;
                 }
                 @Override public boolean onScroll(MotionEvent e,MotionEvent end,float x,float y) {
-                    if (!pinch.isInProgress()) {dx-=x; dy-=y; place();}
+                    if (!multiTouch && !pinch.isInProgress()) {dx-=x; dy-=y; place();}
                     return true;
                 }
             });
         }
         void zoom(float by) {scaleAt(by,getWidth()/2f,getHeight()/2f);}
+        void reset(){factor=1f;dx=dy=0f;place();}
         private void scaleAt(float by,float x,float y) {
             float next=Math.max(1f,Math.min(6f,factor*by)), ratio=next/factor;
             dx=(dx+getWidth()/2f-x)*ratio+x-getWidth()/2f;
@@ -119,6 +129,6 @@ final class IconViewer {
             pinch.onTouchEvent(e); drag.onTouchEvent(e);
             return true;
         }
-        @Override public boolean performClick() {super.performClick();close.run();return true;}
+        @Override public boolean performClick() {super.performClick();return true;}
     }
 }

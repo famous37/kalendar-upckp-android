@@ -24,7 +24,7 @@ public class IconViewerTest {
         }
         return null;
     }
-    @Test public void tapClosesIconViewer() {
+    @Test public void tapKeepsIconViewerOpen() {
         rule.getScenario().onActivity(a -> {
             a.selectDay(CalendarMath.gregorianToJdn(2026,4,12));
             Artwork.Work work=Artwork.forDate(a,a.date);
@@ -38,6 +38,8 @@ public class IconViewerTest {
             MotionEvent up=MotionEvent.obtain(time,time+60,MotionEvent.ACTION_UP,10,10,0);
             try {art.dispatchTouchEvent(down);art.dispatchTouchEvent(up);}
             finally {down.recycle();up.recycle();}
+            assertTrue(dialog.isShowing());
+            dialog.dismiss();
             assertFalse(dialog.isShowing());
         });
     }

@@ -19,10 +19,10 @@ import android.widget.TextView;
 final class CalendarUi {
     static final int MATCH = -1, WRAP = -2;
     static final int TOUCH=48, ICON=24, CONTROL_SP=16, SECTION_SP=18;
-    static final int READING_SP=18, META_SP=13, TITLE_SP=22, ROW_HEIGHT=52, CARD_RADIUS=14, FIELD_RADIUS=12;
+    static final int READING_SP=18, META_SP=14, TITLE_SP=22, ROW_HEIGHT=52, CARD_RADIUS=14, FIELD_RADIUS=12;
     static final int XS=4, SM=8, MD=12, LG=16, XL=20;
     // Single type and corner scale: every screen draws from these, never from literals.
-    static final int BODY_SP=14, SMALL_SP=12;
+    static final int BODY_SP=15, SMALL_SP=13;
     static final int RADIUS_SM=8, RADIUS_MD=FIELD_RADIUS, SHEET_RADIUS=20, PILL_RADIUS=24;
     static final int WINE = 0xff602b3a, GOLD = 0xffc9ad83, PAPER = 0xfff4ebdb;
     final Activity activity;
@@ -32,7 +32,8 @@ final class CalendarUi {
     private static Typeface book;
     static Typeface MEDIUM;
     Typeface readingFont(){return book;}
-    Typeface controlFont(){return Typeface.create("sans-serif",Typeface.NORMAL);}
+    private static final Typeface CONTROL_FONT=Typeface.create("sans-serif",Typeface.NORMAL);
+    Typeface controlFont(){return CONTROL_FONT;}
 
     CalendarUi(Activity activity) {
         this.activity = activity;
@@ -167,6 +168,8 @@ final class CalendarUi {
         v.setThumbTintList(new ColorStateList(new int[][]{new int[]{android.R.attr.state_checked},new int[]{}},new int[]{accent,muted}));
         v.setTrackTintList(new ColorStateList(new int[][]{new int[]{android.R.attr.state_checked},new int[]{}},new int[]{blush,border}));
         v.setMinHeight(dp(TOUCH));
+        v.setShowText(false);
+        v.setSwitchMinWidth(dp(44));
     }
     TextView small(String value, int color) {
         TextView v = text(value, SMALL_SP, color);
@@ -206,6 +209,7 @@ final class CalendarUi {
         pad(b,inset,inset,inset,inset);
         b.setMinimumWidth(dp(TOUCH)); b.setMinimumHeight(dp(TOUCH));
         b.setContentDescription(description);
+        if(Build.VERSION.SDK_INT>=26 && !description.isEmpty()) b.setTooltipText(description);
         b.setBackground(pressed(0, PILL_RADIUS, 0));
         b.setOnClickListener(v -> click.run());
         b.setFocusable(true);

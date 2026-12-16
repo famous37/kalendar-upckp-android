@@ -86,7 +86,11 @@ final class InfoPages {
         Switch control=new Switch(a);ui.styleSwitch(control);control.setChecked(checked);
         control.setMinHeight(ui.dp(48));control.setMinWidth(ui.dp(48));
         control.setContentDescription(a.getString(title));control.setOnClickListener(v->change.run());
-        row.addView(control);row.setOnClickListener(v->change.run());page.addView(row);
+        row.addView(control);
+        row.setBackground(ui.pressed(0,RADIUS_SM,0));
+        row.setOnClickListener(v->control.performClick());
+        row.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        page.addView(row);
     }
     View about() {
         LinearLayout page=ui.page();

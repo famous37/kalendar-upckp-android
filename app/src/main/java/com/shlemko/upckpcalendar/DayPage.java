@@ -56,10 +56,11 @@ final class DayPage {
             ImageView thumbnail=new ImageView(a);
             thumbnail.setScaleType(ImageView.ScaleType.FIT_CENTER);
             thumbnail.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-            link.addView(thumbnail,ui.box(56,72));
+            link.addView(thumbnail,ui.box(64,80));
             Artwork.load(thumbnail,additional,false);
             TextView label=ui.text(Artwork.title(additional),Math.max(14,CalendarUi.READING_SP-2),ui.accent);
-            ui.pad(label,8,0,0,0);link.addView(label,ui.flex());
+            ui.pad(label,12,0,8,0);link.addView(label,ui.flex());
+            link.addView(ui.image(R.drawable.ic_right,ui.muted),ui.box(18,18));
             link.setContentDescription(a.getString(R.string.open_icon,Artwork.title(additional)));
             link.setOnClickListener(v->IconViewer.open(a,additional));ui.above(page,link,4);
         }
@@ -135,9 +136,9 @@ final class DayPage {
         image.setScaleType(ImageView.ScaleType.FIT_CENTER);
         image.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         frame.addView(image,new FrameLayout.LayoutParams(MATCH,MATCH));
-        int width=Math.max(100,Math.min(300,a.getResources().getConfiguration().screenWidthDp-40));
+        int width=Math.max(100,Math.min(340,a.getResources().getConfiguration().screenWidthDp-40));
         float ratio=(float)work.height/Math.max(1,work.width);
-        int cap=Math.min(300,Math.max(112,Math.round(a.getResources().getConfiguration().screenHeightDp*.36f)));
+        int cap=Math.min(340,Math.max(112,Math.round(a.getResources().getConfiguration().screenHeightDp*.40f)));
         int height=Math.min(cap,Math.max(90,Math.round(width*ratio)));
         int imageWidth=Math.min(width,Math.max(1,Math.round(height/Math.max(.1f,ratio))));
         LinearLayout.LayoutParams artSize=ui.box(imageWidth,height); artSize.gravity=Gravity.CENTER_HORIZONTAL;

@@ -243,12 +243,17 @@ public final class MainActivity extends Activity {
             LinearLayout item = ui.column();
             item.setGravity(Gravity.CENTER);
             item.setMinimumHeight(ui.dp(48));
-            item.setBackgroundColor(android.graphics.Color.TRANSPARENT);
+            item.setBackground(ui.pressed(0,RADIUS_MD,0));
             ImageView glyph = ui.image(TAB_ICONS[i], active ? ui.accent : ui.muted);
             ui.pad(glyph, 12, 7, 12, 7);
             glyph.setDuplicateParentStateEnabled(true);
             glyph.setBackground(ui.pressed(active?ui.blush:0,RADIUS_MD,0));
             item.addView(glyph, ui.box(48,38));
+            TextView label=ui.text(getString(TAB_NAMES[i]),SMALL_SP,active?ui.accent:ui.muted);
+            label.setGravity(Gravity.CENTER);label.setMaxLines(2);
+            label.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            if(active)label.setTypeface(CalendarUi.MEDIUM);
+            ui.pad(label,2,0,2,3);item.addView(label,ui.box(MATCH,WRAP));
             item.setSelected(active);
             item.setFocusable(true);
             item.setContentDescription(getString(TAB_NAMES[i]));
@@ -272,6 +277,10 @@ public final class MainActivity extends Activity {
         image.setDuplicateParentStateEnabled(true);
         image.setBackground(ui.pressed(selected?ui.blush:0,RADIUS_MD,0));
         item.addView(image,ui.box(48,38));
+        TextView caption=ui.text(label,SMALL_SP,(enabled||selected)?ui.accent:ui.muted);
+        caption.setGravity(Gravity.CENTER);caption.setMaxLines(2);
+        caption.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        ui.pad(caption,2,0,2,3);item.addView(caption,ui.box(MATCH,WRAP));
         if(enabled)item.setOnClickListener(v->action.run());tabs.addView(item,ui.flex());
     }
     private void remember() {
