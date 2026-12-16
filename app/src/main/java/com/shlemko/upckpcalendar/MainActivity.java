@@ -37,6 +37,7 @@ public final class MainActivity extends Activity {
     static final Locale UK = Locale.forLanguageTag("uk-UA");
     CalendarUi ui;
     CalendarData data;
+    Bundle pendingCalendarPrint;
     SharedPreferences prefs;
     ChurchDate date;
     int monthAnchor, dayScroll, browseFirst, browseTop;
@@ -96,6 +97,7 @@ public final class MainActivity extends Activity {
         monthAnchor = date.jdn;
         lastMonthDay=date.jdn;
         if (saved != null) {
+            pendingCalendarPrint=saved.getBundle("pendingCalendarPrint");
             date = new ChurchDate(CalendarMath.clampSupported(saved.getInt("day", date.jdn)));
             monthAnchor = CalendarMath.clampSupported(saved.getInt("month", date.jdn));
             lastMonthDay=saved.getInt("lastMonthDay",date.jdn);
@@ -571,6 +573,10 @@ public final class MainActivity extends Activity {
         prefs.edit().putBoolean("daily_reminder",enabled).apply();
         DailyReminder.schedule(this);refreshSettings();
     }
+    @Override protected void onActivityResult(int request,int result,Intent intent){
+        super.onActivityResult(request,result,intent);
+        if(request==CalendarPrint.REQUEST)CalendarPrint.result(this,result,intent);
+    }
     @Override public void onRequestPermissionsResult(int code,String[] names,int[] results) {
         super.onRequestPermissionsResult(code,names,results);
         if(code==673 && results.length>0) {
@@ -592,6 +598,7 @@ public final class MainActivity extends Activity {
     }
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
+        if(pendingCalendarPrint!=null)out.putBundle("pendingCalendarPrint",pendingCalendarPrint);
         if (date == null) return;
         remember();
         out.putInt("lastMonthDay",lastMonthDay);out.putInt("monthScroll",monthScroll);out.putInt("settingsScroll",settingsScroll);
