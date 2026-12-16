@@ -69,3 +69,5 @@ Compared all 12 references in holyFridayHours() against Ukrainian Orthodox eTypi
 
 ## Royal Hours correction
 Corrected Jeremiah 12:15 to 12:1-5 in ninth hour, supported by UOC USA Rubrics 2022 p.34 https://uocofusa.org/files/clergy_page/Rubrics-2022.pdf and UOCC eTypikon 2021 p.80 https://pastyr.ca/wp-content/uploads/2021/03/eTypikon_2021_pastyr.ca_.pdf . All 12 Royal Hours references now covered by regression assertions. Primary Triodion not directly inspected; two Ukrainian Orthodox jurisdictional rubrics corroborate correction. Archive 24 groups unchanged. CI pending.
+
+CI 49916215780 failed one of 54 JUnit tests: stale Jeremiah expected value in AnnunciationPaschalTest line 51. Updated expected reference to corrected 12:1-5; production unchanged. Universal 150778684 and fixed 2328990 checks passed. Fresh CI pending.
