@@ -212,6 +212,8 @@ final class CalendarPrintPdf {
         begin();float mid=w/2f;
         line(28,25,mid-12,25,gold);line(mid+12,25,w-28,25,gold);
         sign(mid,25,4.4f,new int[]{3,0,1,2}[((Math.max(2,n)-2)/24)%4],gold);
+        fill(52,20,74,30,Color.WHITE);fill(w-74,20,w-52,30,Color.WHITE);
+        sign(63,25,4,n%2==0?0:1,gold);sign(w-63,25,4,n%2==0?2:3,gold);
         line(28,h-26,w-28,h-26,rule);
         center(String.valueOf(n),mid,h-12,9,ink,serif);y=39;
     }
@@ -255,18 +257,19 @@ final class CalendarPrintPdf {
     }
     private void bookCover(){
         begin();
-        float margin=Math.max(27,w*.08f),mid=w/2f;
-        manuscriptFrame(w,h,17);
-        frieze(margin,h*.065f,w-2*margin,4);frieze(margin,h*.935f,w-2*margin,4);
-        sacred(mid,h*.10f,h*.13f,red,gold);
-        line(margin,h*.245f,w-margin,h*.245f,gold);
+        c.save();c.scale(w/420f,h/595f);
+        printFrame(420,595,13,wine);printFrame(420,595,16,gold);
+        int[] seq={3,0,3,1,3,2,3};
+        friezePattern(30,27,360,6,seq);friezePattern(30,568,360,6,seq);
+        sacred(210,52,76,wine,gold);
         String[] lines=o.en()?new String[]{"ORTHODOX","LITURGICAL","CALENDAR"}:
             new String[]{"ПРАВОСЛАВНИЙ","БОГОСЛУЖБОВИЙ","КАЛЕНДАР"};
-        for(int i=0;i<3;i++)fitCenter(lines[i],mid,h*(181+i*39)/595f,27*w/420f,w-2*margin,wine,serifBold);
-        fitCenter(period(),mid,h*365/595f,66*w/420f,w-2*margin,wine,serifBold);
-        fitCenter(style(),mid,h*408/595f,16*w/420f,w-2*margin,ink,serif);
-        line(margin,h*456/595f,w-margin,h*456/595f,gold);
-        fitCenter(tr("Місяцеслов · читання · богослужбовий устав","Menologion · readings · liturgical rubrics"),mid,h*492/595f,11*w/420f,w-2*margin,ink,serif);
+        for(int i=0;i<3;i++)fitCenter(lines[i],210,181+i*39,27,360,wine,serifBold);
+        line(66,281,354,281,gold);
+        fitCenter(period(),210,365,66,360,wine,serifBold);
+        fitCenter(style(),210,408,16,360,ink,serif);
+        fitCenter(tr("Місяцеслов · читання · богослужбовий устав","Menologion · readings · liturgical rubrics"),210,492,11,360,ink,serif);
+        c.restore();
     }
     /** Only separately reviewed print artwork is eligible. Never substitute app thumbnails. */
     private final Map<String,Boolean> artworkAvailability=new HashMap<>();
@@ -381,6 +384,7 @@ final class CalendarPrintPdf {
         // Reserve the upper 20 pt for binding and keep the heading below it.
         manuscriptFrame(595,420,8);
         sign(297.5f,20,4.8f,3,gold);
+        sign(105,19,4.8f,0,gold);sign(190,19,4.8f,3,gold);sign(405,19,4.8f,3,gold);sign(490,19,4.8f,1,gold);
         monthRibbon(month(m).toUpperCase(o.locale)+" · "+o.year,20,30,555,32,23);
         String a=illustration?monthArt(m):null;
         float gx=a==null?25:220;
@@ -426,20 +430,23 @@ final class CalendarPrintPdf {
     private void cover(float ox,float oy,float pw,float ph){
         c.save();c.translate(ox,oy);c.scale(pw/595f,ph/420f);fill(0,0,595,420,Color.WHITE);
         String a=o.art?requireArtwork("pascha"):null;
-        manuscriptFrame(595,420,10);
-        frieze(27,29,541,4);frieze(27,391,541,4);
+        printFrame(595,420,13,wine);printFrame(595,420,16,gold);
+        int[] seq={3,0,3,1,3,2,3};
+        friezePattern(30,27,535,6.5f,seq);friezePattern(30,393,535,6.5f,seq);
         if(a!=null){
             image(a,28,45,242,289);
-            fitCenter(PrintArtwork.title(a,o.en()),149,347,12,242,red,serifBold);
-            fitCenter(paschaCaption(),149,363,10.6f,242,wine,serif);
+            fitCenter(PrintArtwork.title(a,o.en()),149,347,12,230,wine,serifBold);
+            fitCenter(paschaCaption(),149,363,10.6f,230,wine,serif);
         }
-        float x=a==null?50:284,width=a==null?495:275,mid=x+width/2;
-        sacred(mid,48,55,red,gold);
+        float mid=a==null?297.5f:421,width=a==null?495:272;
+        sacred(mid,55,55,wine,gold);
         String[] lines=o.en()?new String[]{"ORTHODOX","CALENDAR"}:new String[]{"ПРАВОСЛАВНИЙ","КАЛЕНДАР"};
         for(int i=0;i<lines.length;i++)fitCenter(lines[i],mid,158+i*35,24,width,wine,serifBold);
-        fitCenter(period(),mid,290,a==null?64:59,width,wine,serifBold);
+        line(mid-125,212,mid+125,212,gold);
+        fitCenter(period(),mid,290,59,width,wine,serifBold);
         fitCenter(style(),mid,326,14,width,ink,serif);
-        if(a==null)fitCenter(paschaCaption(),mid,354,13,width,red,serif);
+        if(a==null)fitCenter(paschaCaption(),mid,354,13,width,wine,serif);
+        else friezePattern(307,347,228,2.5f,new int[]{3,3,3,3,3,3,3});
         c.restore();
     }
     private void flip(){
@@ -536,16 +543,36 @@ final class CalendarPrintPdf {
     }
     private void publicationPanel(float ox,float oy,float pw,float ph){
         c.save();c.translate(ox,oy);
-        float margin=Math.min(pw,ph)*.055f,mid=pw/2f;
-        manuscriptFrame(pw,ph,margin*.55f);
-        frieze(margin,margin,pw-2*margin,4);frieze(margin,ph-margin,pw-2*margin,4);
-        sign(mid,ph*.145f,Math.min(13,pw*.028f),2,gold);
-        fitCenter(paschaCaption(),mid,ph*(pw>ph?.26f:.26f),18*Math.min(pw/420f,ph/420f),pw-2*margin,wine,serifBold);
-        float boxW=Math.min(pw*.75f,ph*1.05f);
-        fastingPanel(mid-boxW/2,ph*.34f,boxW,ph*.36f);
-        ornament(mid,ph*.75f,pw*.60f);
-        authorBlock(mid,ph*.80f,pw-2*margin,Math.min(12,pw*.025f),ink);
+        float mid=pw/2f;
+        printFrame(pw,ph,13,wine);printFrame(pw,ph,16,gold);
+        int[] seq={3,0,3,1,3,2,3};
+        friezePattern(30,27,pw-60,pw>ph?6.5f:6,seq);
+        friezePattern(30,ph-27,pw-60,pw>ph?6.5f:6,seq);
+        sign(mid,pw>ph?62.5f:88.5f,pw>ph?9:11,2,gold);
+        fitCenter(paschaCaption(),mid,ph*.26f,18,pw-60,wine,serifBold);
+        float x=pw*.18f,top=ph*.32f,width=pw*.64f,height=ph*.41f;
+        bookFastingPanel(x,top,width,height);
+        friezePattern(pw*.22f,ph*.78f,pw*.56f,2.5f,new int[]{3,3,3,3,3,3,3});
+        fitCenter(author(),mid,ph*.85f,12,pw-60,ink,serif);
+        fitCenter(contacts(),mid,ph*.89f,9.7f,pw-60,ink,sans);
         c.restore();
+    }
+    private void bookFastingPanel(float x,float top,float width,float height){
+        float mid=x+width/2,pad=width*.055f,header=height*.17f;
+        fill(x,top,x+width,top+height,pale);
+        Paint frame=new Paint(Paint.ANTI_ALIAS_FLAG);frame.setColor(gold);frame.setStyle(Paint.Style.STROKE);frame.setStrokeWidth(1);
+        c.drawRect(x,top,x+width,top+height,frame);frame.setStrokeWidth(.45f);
+        c.drawRect(x+3,top+3,x+width-3,top+height-3,frame);
+        fill(x+5,top+5,x+width-5,top+header,wine);
+        fitCenter(tr("БАГАТОДЕННІ ПОСТИ","MULTI-DAY FASTS"),mid,top+header*.70f,Math.min(width*.074f,height*.07f),width-2*pad-12,Color.WHITE,serifBold);
+        String[] names=o.en()?new String[]{"Great Lent and Holy Week","Apostles’ Fast","Dormition Fast","Nativity Fast"}:new String[]{"Великий піст і Страсний тиждень","Петрів піст","Успенський піст","Різдвяний піст"};
+        float step=(height-header-10)/4;
+        for(int i=0;i<names.length;i++){
+            float yy=top+header+5+i*step;
+            if(i>0)line(x+pad,yy,x+width-pad,yy,gold);
+            fitCenter(names[i],mid,yy+step*.37f,Math.min(width*.066f,step*.23f),width-2*pad,ink,serif);
+            fitCenter(fastingRanges(i),mid,yy+step*.73f,Math.min(width*.075f,step*.26f),width-2*pad,wine,serifBold);
+        }
     }
     private void classic(){
         begin();

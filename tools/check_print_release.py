@@ -104,6 +104,38 @@ def check_poster_hierarchy(page):
     return errors
 
 
+# Measured directly from the user-approved Refined ZIP (annual 2027 Julian).
+# Absolute PDF points; tolerance allows Android font metrics and sub-point rounding,
+# not a different composition. This is a geometry check, not pixel identity.
+REFINED_POSTER = {
+    'menologion-A2.pdf': ((717.0,216.1,967.0,552.9),68.0,596.9),
+    'menologion-A1.pdf': ((1015.9,314.2,1368.1,789.1),96.3,851.4),
+    'wall-A3.pdf': ((485.7,168.0,705.3,464.0),68.0,503.0),
+}
+
+def check_refined_coordinates(page, name):
+    expected, title_y, pascha_y = REFINED_POSTER[name]
+    errors = []
+    images = page.get_image_info()
+    if len(images) == 1:
+        actual = images[0]['bbox']
+        tolerance = page.rect.height * .018
+        if any(abs(a-b) > tolerance for a,b in zip(actual, expected)):
+            errors.append(f'Refined icon geometry drift: {actual} vs {expected}')
+    # Baselines are less renderer-dependent than the full typographic bounds.
+    lines = []
+    for block in page.get_text('dict', flags=fitz.TEXTFLAGS_DICT & ~fitz.TEXT_PRESERVE_IMAGES)['blocks']:
+        for line in block.get('lines', []):
+            spans = line['spans']
+            if spans:
+                lines.append((''.join(s['text'] for s in spans), spans[0]['origin'][1]))
+    for phrase, wanted in [('ПРАВОСЛАВНИЙ КАЛЕНДАР', title_y), ('Пасха Христова', pascha_y)]:
+        hits = [y for text,y in lines if norm(phrase) in norm(text)]
+        if len(hits) != 1 or abs(hits[0]-wanted)>page.rect.height*.025:
+            errors.append(f'Refined baseline drift: {phrase}: {hits} vs {wanted}')
+    return errors
+
+
 def inspect_suite(folder, root, render_dir=None, geometry_inspector=None):
     if geometry_inspector is None:
         from check_print_pdf import inspect as geometry_inspector
@@ -123,6 +155,7 @@ def inspect_suite(folder, root, render_dir=None, geometry_inspector=None):
                 errors = check_text(pages, name, entries)
                 if mode in ('wall', 'classic') and len(doc) == 1:
                     errors += check_poster_hierarchy(doc[0])
+                    errors += check_refined_coordinates(doc[0], name)
                 content = norm('\n'.join(pages))
                 for required in ('Уклав і розробив Василь Шлемко',
                                  'drvasylshlemko@gmail.com',
