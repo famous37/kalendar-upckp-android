@@ -150,14 +150,24 @@ final class TypikonRules {
         if(apostles||nat){
             // UOC-KP calendars 2018/2019: Entrance permits fish even on Wednesday or Friday.
             if(nat&&k==1121)return FastDegree.FISH;
-            if(weekend)return nat&&k>=1220?FastDegree.OIL:FastDegree.FISH;
-            return w==1||w==3?FastDegree.OIL:FastDegree.STRICT;
+            // Preserve the edition's stricter final Nativity period and do not
+            // extrapolate Slavonic service ranks to the Western Paschalion.
+            if(nat&&k>=1220)return weekend||w==1||w==3?FastDegree.OIL:FastDegree.STRICT;
+            ServiceRank.Rank rank=s==CalendarStyle.GREGORIAN?null:ServiceRank.serviceRank(j,s);
+            return moderateFastDegree(w,rank,apostles&&k==624);
         }
         if(weekly){
             if((delta>=7&&delta<49)||k==202||k==325||k==624||k==629||k==806||k==815||k==908||k==1001||k==1121||k==508||k==926)return FastDegree.FISH;
             return FastDegree.STRICT;
         }
         return FastDegree.FREE;
+    }
+    /** Typikon 33, 48 (Nov 14), 51; conservative Monday interpretation
+     * following Kashkin: oil rather than fish for middle-rank feasts. */
+    static FastDegree moderateFastDegree(int weekday,ServiceRank.Rank rank,boolean nativityOfForerunner){
+        if(nativityOfForerunner||weekday>=5||rank!=null&&rank.vigil)return FastDegree.FISH;
+        if(rank!=null&&rank.doxology)return weekday==1||weekday==3?FastDegree.FISH:FastDegree.OIL;
+        return weekday==1||weekday==3?FastDegree.OIL:FastDegree.STRICT;
     }
     static String fastingGuidance(FastDegree degree,boolean en){
         String common=en?"This is a traditional dietary guide, not an individual prescription. Local feast and parish rules, seafood and oil practices may differ.":"Це орієнтир традиційного посту, а не особистий припис. Місцеві святкові та храмові правила, вживання морепродуктів і різних олій можуть відрізнятися.";
