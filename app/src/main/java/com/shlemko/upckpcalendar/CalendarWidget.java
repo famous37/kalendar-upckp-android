@@ -34,10 +34,18 @@ public class CalendarWidget extends AppWidgetProvider {
         }
     }
     @Override public void onUpdate(Context context,AppWidgetManager manager,int[] ids){
-        for(int id:ids)render(context,manager,id,layoutResource());
+        if(ids==null)return;
+        int[] owned=manager.getAppWidgetIds(new ComponentName(context,getClass()));
+        for(int id:ids)if(ownsWidget(owned,id))render(context,manager,id,layoutResource());
     }
     @Override public void onAppWidgetOptionsChanged(Context context,AppWidgetManager manager,int id,android.os.Bundle options) {
-        render(context,manager,id,layoutResource());
+        if(ownsWidget(manager.getAppWidgetIds(new ComponentName(context,getClass())),id))
+            render(context,manager,id,layoutResource());
+    }
+    static boolean ownsWidget(int[] owned,int id){
+        if(id==AppWidgetManager.INVALID_APPWIDGET_ID || owned==null)return false;
+        for(int candidate:owned)if(candidate==id)return true;
+        return false;
     }
     public static void refreshAll(Context context){
         context=context.getApplicationContext();
