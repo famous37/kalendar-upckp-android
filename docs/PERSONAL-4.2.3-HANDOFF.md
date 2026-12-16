@@ -51,3 +51,6 @@ Integrated existing service-day rank in Apostles and Nativity fasts, preserving 
 
 ## Dormition baseline refinement
 Moderate fasting rank audit run 49914808560 completed successfully. Added distinct bilingual DRY and COOKED_NO_OIL degrees for ordinary Dormition weekdays, preserving Transfiguration and weekends. Based on prior documented chapter 33 review; fresh source URL was inaccessible in this pass. No claim of full local/temple exception coverage. Added 317 regression assertions; fresh CI pending. No PDF layout or release changes.
+
+## Lenten regression baseline
+Dormition audit 49915020288 passed. Added 2000–2100 three-style regression coverage for Lazarus Saturday through Holy Saturday, excluding explicit conflict and Annunciation cases. This locks existing behavior, not independent liturgical validation. Production fasting rules unchanged; fresh CI pending. Main and release untouched.
