@@ -38,6 +38,9 @@ public class CalendarPrintTest {
     }
     @Test public void printMonthAndYearFormats()throws Exception{
         render(new CalendarPrintPdf.Options(2027,0,CalendarPrintPdf.WALL,CalendarPrintPdf.A3,CalendarStyle.JULIAN,UK,false,true),1,1);
+        render(new CalendarPrintPdf.Options(2027,4,CalendarPrintPdf.WALL,CalendarPrintPdf.A3,CalendarStyle.JULIAN,UK,true,true),1,1);
+        render(new CalendarPrintPdf.Options(2027,0,CalendarPrintPdf.FLIP,CalendarPrintPdf.A5,CalendarStyle.JULIAN,UK,true,true),14,14);
+        render(new CalendarPrintPdf.Options(2027,0,CalendarPrintPdf.CLASSIC,CalendarPrintPdf.A1,CalendarStyle.JULIAN,UK,true,true),1,1);
         render(new CalendarPrintPdf.Options(2027,1,CalendarPrintPdf.FLIP,CalendarPrintPdf.A5,CalendarStyle.JULIAN,UK,true,true),2,2);
         render(new CalendarPrintPdf.Options(2027,0,CalendarPrintPdf.FLIP,CalendarPrintPdf.TWO_UP,CalendarStyle.JULIAN,Locale.ENGLISH,false,false),7,7);
         render(new CalendarPrintPdf.Options(2027,0,CalendarPrintPdf.CLASSIC,CalendarPrintPdf.A2,CalendarStyle.JULIAN,UK,false,true),1,1);
@@ -57,6 +60,16 @@ public class CalendarPrintTest {
         }
         assertEquals(CalendarMath.gregorianToJdn(2027,5,2),CalendarStyle.JULIAN.pascha(2027));
         assertEquals(29,CalendarStyle.GREGORIAN.daysInMonth(2028,2));
+    }
+    @Test public void liturgicalEditionNeverUsesArtwork(){
+        CalendarPrintPdf.Options o=new CalendarPrintPdf.Options(2027,0,CalendarPrintPdf.FULL,CalendarPrintPdf.A5,CalendarStyle.JULIAN,UK,true,true);
+        assertFalse(o.art);
+        assertArrayEquals(new int[]{420,595},o.size());
+    }
+    @Test public void posterFormatsMatchPaperSize(){
+        assertArrayEquals(new int[]{1191,842},new CalendarPrintPdf.Options(2027,0,CalendarPrintPdf.WALL,CalendarPrintPdf.A3,CalendarStyle.JULIAN,UK,true,true).size());
+        assertArrayEquals(new int[]{1684,1191},new CalendarPrintPdf.Options(2027,0,CalendarPrintPdf.CLASSIC,CalendarPrintPdf.A2,CalendarStyle.JULIAN,UK,true,true).size());
+        assertArrayEquals(new int[]{2384,1684},new CalendarPrintPdf.Options(2027,0,CalendarPrintPdf.CLASSIC,CalendarPrintPdf.A1,CalendarStyle.JULIAN,UK,true,true).size());
     }
     @Test(expected=IllegalArgumentException.class) public void rejectsTwoUpBook(){
         new CalendarPrintPdf.Options(2027,0,CalendarPrintPdf.FULL,CalendarPrintPdf.TWO_UP,CalendarStyle.JULIAN,UK,false,true);
