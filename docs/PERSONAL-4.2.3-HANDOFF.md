@@ -60,3 +60,6 @@ Run 49915217334 passed. Added explicit Annunciation fasting collision regression
 
 ## Антипасха — додаткова джерельна звірка
 Звичайна служба: утреня Мф 28:16–20 (116), літургія Діян 5:12–20 (14), Ін 20:19–31 (65). У неділю ввечері великий прокимен, окреме Євангеліє Антипасхи не призначене. Не переносити пасхальне вечірнє Євангеліє на Антипасху. Джерела: https://azbyka.org/otechnik/Ioann_Maslov/lektsii-po-liturgike/6_2_7 ; https://posledovania.ru/bogosluzhebnye-ukazaniya/2018-04-15 ; https://www.pravenc.ru/text/115800.html . Історичний єрусалимський чин відрізняється. Це підтвердження загального уставу, не звірка конкретного архівного рядка УПЦ КП; кількість 24 груп поки не змінено. Код і дані не змінено.
+
+## Страсні Євангелія — 12/12
+Зіставлено LectionaryCycle.passionGospels() з eTypikon 2021 (https://pastyr.ca/wp-content/uploads/2021/03/eTypikon_2021_pastyr.ca_.pdf, друк. с.80), https://goarchdiocese.ca/great-thursday-the-passion-in-twelve-gospel-readings/ та https://nynjoca.org/article/used-in-church . Усі 12 меж і порядок збігаються. Зачала: 46,58,109,59,111,67,113,111,61,69,62,114. Популярний огляд GOARCH USA помилково дублює дев'яте й одинадцяте читання; не використовувати для заміни. Архівні 24 групи окремо не закрито. Додано точний регресійний тест; CI pending.
