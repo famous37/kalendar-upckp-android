@@ -350,7 +350,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.,_TsAK)_-_July_by_shakko.JPG",
       "sha1": "45a2d84f11e70f579ddbaaffe2c041e5c78c316d",
       "status": "crop_and_license_review_required",
-      "note": "Фото того самого музейного твору (КП-215, перша чверть XVII ст.), 2892×3641, ревізія 2026-05-17T15:09. CC BY-SA 4.0; Photo: Wikipedia / Shakko (Sofia Bagdasarova). Потрібна незалежна розмітка 32 фрагментів за підписами; старі координати не переносити. Похідні кадри мають зберігати атрибуцію, посилання на ліцензію та опис змін. Не активовано.",
+      "note": "Фото того самого музейного твору (КП-215, перша чверть XVII ст.), 2892×3641, ревізія 2026-05-17T15:09. CC BY-SA 4.0; Photo: Wikipedia / Shakko (Sofia Bagdasarova). Потрібна незалежна розмітка 32 фрагментів за підписами; старі координати не переносити. Похідні кадри мають зберігати атрибуцію, посилання на ліцензію та опис змін. Не активовано. Партія 19: повний оригінал переглянуто через вебінтерфейс, чотири ряди фігур, музейний опис підтверджує послідовність; SHA-1 повторно підтверджено в структурованих даних Commons. Локальне завантаження не вдалося (DNS), координати ще не встановлено.",
       "affected_ids": [
         "cosmas_damian_rome",
         "robe_theotokos",
@@ -384,7 +384,11 @@
         "callinicus_cilicia",
         "silas_silvanus",
         "eudocimus"
-      ]
+      ],
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Menaion_icon_%2817_c.%2C_TsAK%29_-_July_by_shakko.JPG",
+      "original_width": 2892,
+      "original_height": 3641,
+      "original_bytes": 2997052
     },
     {
       "date": "03-07",
@@ -414,7 +418,7 @@
       "subject_uk": "Преподобний Нестор Літописець",
       "source": "https://commons.wikimedia.org/wiki/File:Nestor_1842.png",
       "status": "editorial_record_added_pending_asset_review",
-      "note": "Ікона 1842 р., 646×825; ревізія 2018-11-17T21:37; фото Martin Liebetruth, Niedersächsische Staats- und Universitätsbibliothek Göttingen, 2016, CC BY-SA 4.0. Не активовано до реалізації повної атрибуції. Метадані повторно звірено; редакційний запис додано після реалізації атрибуції. Байти не перевірено."
+      "note": "Ікона 1842 р., 646×825; ревізія 2018-11-17T21:37; фото Martin Liebetruth, Niedersächsische Staats- und Universitätsbibliothek Göttingen, 2016, CC BY-SA 4.0. Не активовано до реалізації повної атрибуції. Метадані повторно звірено; редакційний запис додано після реалізації атрибуції. Байти не перевірено. Партія 19: оригінальне зображення візуально переглянуто через веб; локальні байти ще не отримано."
     },
     {
       "date": "02-05",
@@ -422,7 +426,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:Feodosiy_chernigovskiy.jpg",
       "sha1": "9767138b5899320cce10ee6f2a0d7060dbfb7c80",
       "status": "editorial_record_added_pending_asset_review",
-      "note": "Ікона початку XX ст., фото Shakko, CC BY-SA 3.0, 406×546, ревізія 2012-04-12T13:23. Також 09-09. Не активовано. Метадані повторно звірено; редакційний запис додано після реалізації атрибуції. Байти не перевірено."
+      "note": "Ікона початку XX ст., фото Shakko, CC BY-SA 3.0, 406×546, ревізія 2012-04-12T13:23. Також 09-09. Не активовано. Метадані повторно звірено; редакційний запис додано після реалізації атрибуції. Байти не перевірено. Партія 19: оригінальне зображення візуально переглянуто через веб; локальні байти ще не отримано."
     },
     {
       "date": "05-06",
@@ -452,6 +456,32 @@
       "source": "https://commons.wikimedia.org/wiki/File:Гравюра_Іллі_1661.jpg",
       "status": "pre_release_review_required",
       "note": "Майстер Ілля, Києво-Печерський патерик 1661, Богородиця відправляє влахернських мулярів до Києва; 2835×2269, ревізія 2020-08-25T13:51. Бракує окремого американського PD-тега. Не плутати автора Іллю з Іллею Муромцем."
+    },
+    {
+      "date": "07-15",
+      "subject_uk": "Рівноапостольний князь Володимир Київський",
+      "source": "https://commons.wikimedia.org/wiki/File:Saint_Vladimir_icon_(GTG,_15_c.).jpg",
+      "sha1": "b13b4c9ed434b7187e3b9619f7f8f04b351a4e42",
+      "status": "license_review_required",
+      "note": "Новгород, перша третина XV ст., деісусний чин, Третьяковська галерея, інв. 12021. 1200×3250, 4173313 байти, ревізія 2015-04-05T21:51. Commons просить окреме обґрунтування PD у США; не замінено.",
+      "replacement_id": "volodymyr_kyiv"
+    },
+    {
+      "date": "07-21",
+      "subject_uk": "Пророк Єзекиїль",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Prophet_Ezekiel,_Kashin.jpg",
+      "status": "license_conflict_review_required",
+      "note": "Кашин, межа XV–XVI ст., 4400×6224, ревізія 2020-11-13T20:57. Оригінал візуально переглянуто через веб. Текст PD-Russia, структуровані дані CC BY-SA 4.0, автор цифрового зображення Michel Bakni. Потрібно звірити ліцензію репродукції; не замінено.",
+      "replacement_id": "ezekiel_prophet"
+    },
+    {
+      "date": "07-22",
+      "subject_uk": "Рівноапостольна Марія Магдалина",
+      "source": "https://commons.wikimedia.org/wiki/File:Свети_Марија_Магдалена_(_Saint_Mary_Magdalene).jpg",
+      "sha1": "7855ba41359e72cc7a9bbda5695ff0214f9dca08",
+      "status": "license_review_required",
+      "note": "Заявлене датування 1920, 550×665, ревізія 2024-10-10T13:27, джерело Online, лише PD US. Не активовано.",
+      "replacement_id": "mary_magdalene"
     }
   ]
 }

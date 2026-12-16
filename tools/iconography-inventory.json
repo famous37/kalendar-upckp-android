@@ -7,7 +7,7 @@
     "ukEntries": 1829,
     "enEntries": 1869,
     "covered": 366,
-    "sourcePinned": 311,
+    "sourcePinned": 313,
     "uncovered": 0,
     "baseImages": 20,
     "importRecords": 416,
@@ -914,7 +914,7 @@
         "agatha",
         "theodosius_chernihiv"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -6180,7 +6180,7 @@
         "severian_sebaste",
         "theodosius_chernihiv"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {

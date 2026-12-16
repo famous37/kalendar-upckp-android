@@ -13,11 +13,20 @@ import io, json, time, argparse
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--android-only", action="store_true", help="Do not modify web assets or service worker")
 parser.add_argument("--audit-only", action="store_true", help="Verify source and derived bytes without writing app or web assets")
+parser.add_argument("--id", action="append", default=[], help="Audit only the specified artwork ID; repeat as needed")
+parser.add_argument("--offline", action="store_true", help="Audit only already-cached originals with pinned SHA-1, without network access")
 args = parser.parse_args()
+if (args.id or args.offline) and not args.audit_only:
+    parser.error("--id and --offline require --audit-only")
 from PIL import Image, ImageOps
 
 root = Path(__file__).resolve().parents[1]
 items = json.loads((root / "tools/historical-art.json").read_text(encoding="utf-8"))
+if args.id:
+    unknown=set(args.id)-{item["id"] for item in items}
+    if unknown:
+        parser.error("Unknown artwork IDs: "+", ".join(sorted(unknown)))
+    items=[item for item in items if item["id"] in set(args.id)]
 destinations = [root / "app/src/main/assets/art"]
 if not args.android_only:
     destinations.append(root / "docs/data/art")
@@ -47,6 +56,18 @@ def revision_sha1(item):
 
 def download_verified(item):
     expected = item.get("sha1")
+    if args.offline:
+        if not expected or len(expected)!=40 or any(c not in "0123456789abcdef" for c in expected):
+            raise SystemExit("Offline audit requires pinned SHA-1: "+item["id"])
+        cached=cache/expected
+        if not cached.is_file():
+            raise SystemExit("Offline original missing: "+item["id"])
+        if cached.stat().st_size>20_000_000:
+            raise SystemExit("Offline original exceeds size limit: "+item["id"])
+        raw=cached.read_bytes()
+        if sha1(raw).hexdigest()!=expected:
+            raise SystemExit("Offline SHA-1 mismatch: "+item["id"])
+        return raw
     # New records without a direct URL resolve the reviewed revision first.
     # Where a published checksum is recorded, both checks must agree.
     if not item.get("url") or not expected:
