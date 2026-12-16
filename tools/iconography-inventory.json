@@ -6,12 +6,12 @@
     "days": 366,
     "ukEntries": 1829,
     "enEntries": 1869,
-    "covered": 102,
-    "sourcePinned": 86,
-    "uncovered": 264,
+    "covered": 107,
+    "sourcePinned": 88,
+    "uncovered": 259,
     "baseImages": 20,
-    "importRecords": 81,
-    "allImages": 101
+    "importRecords": 86,
+    "allImages": 106
   },
   "dates": [
     {
@@ -1065,8 +1065,10 @@
         "Right-believing Prince Kostiantyn Ostrozkyi (1608).",
         "Venerable Stephen, King of Serbia, Symeon in monasticism, the Myrrh-streamer (1200)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "simeon_myrrhstreaming"
+      ],
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -1342,8 +1344,10 @@
         "Venerable Sebastian of Poshekhonye (c. 1500).",
         "Martyr Sebastian (c. 66)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "porphyry_gaza"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -1516,8 +1520,10 @@
         "Translation of the relics of Right-believing Prince Wenceslaus of Bohemia (938).",
         "St Gregory, Bishop of Constantia in Cyprus."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "gerasimus_jordan"
+      ],
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -1702,8 +1708,10 @@
         "Venerable Symeon the New Theologian (1021).",
         "Lydda Icon of the Mother of God, not made by hands (on a pillar in Lydda) (1st c.)."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "gregory_dialogist"
+      ],
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {
@@ -1826,8 +1834,10 @@
         "Martyrs Trophimus and Eucarpus (c. 300).",
         "Venerable Aninas the monk."
       ],
-      "icon_ids": [],
-      "coverage": "uncovered",
+      "icon_ids": [
+        "cyril_jerusalem"
+      ],
+      "coverage": "source_pending",
       "priority": "saints"
     },
     {

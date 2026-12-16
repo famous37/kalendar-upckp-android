@@ -61,6 +61,48 @@
       "source": "https://commons.wikimedia.org/wiki/File:Leo_the_Great_the_Pope_of_Rome.jpg",
       "status": "pre_release_review_required",
       "note": "Тег PD-Art і структуровані дані CC BY-SA 4.0 не збігаються; уточнити та виконати умови ліцензії перед випуском"
+    },
+    {
+      "date": "02-29",
+      "subject_uk": "Іоан Касіян Римлянин",
+      "source": "https://commons.wikimedia.org/wiki/File:John_Cassian.jpeg",
+      "note": "Невідомі дата й автор; сторінка вказує, що бракує окремого обґрунтування public domain у США.",
+      "status": "pre_release_review_required"
+    },
+    {
+      "date": "03-14",
+      "subject_uk": "Венедикт Нурсійський",
+      "source": "https://commons.wikimedia.org/wiki/File:Benedict_of_Nursia.jpg",
+      "note": "Невідомі дата й автор; PD-Art без достатніх даних, 349×522.",
+      "status": "pre_release_review_required"
+    },
+    {
+      "date": "03-17",
+      "subject_uk": "Олексій, чоловік Божий",
+      "source": "https://commons.wikimedia.org/wiki/File:Hosios_Alexios_man_of_God.jpg",
+      "note": "CC BY-SA 4.0, фото Peloponnisios; треба підтвердити права на саму ікону й забезпечити атрибуцію та ліцензію похідного WebP.",
+      "status": "pre_release_review_required"
+    },
+    {
+      "date": "03-11",
+      "subject_uk": "Софроній Єрусалимський",
+      "source": "https://commons.wikimedia.org/wiki/File:Sophronius_of_Jerusalem.jpg",
+      "note": "Сторінка не відкрилася; дані оригіналу не підтверджено.",
+      "status": "pre_release_review_required"
+    },
+    {
+      "date": "02-26",
+      "subject_uk": "Порфирій Газький",
+      "source": "https://commons.wikimedia.org/wiki/File:Porphyry_of_Gaza_Icon_by_Osip_Chirikov.jpg",
+      "note": "Автор помер у 1903; Commons просить окремий тег public domain США. Остаточне правове підтвердження до випуску.",
+      "status": "pre_release_review_required"
+    },
+    {
+      "date": "03-04",
+      "subject_uk": "Герасим Йорданський",
+      "source": "https://commons.wikimedia.org/wiki/File:Saint_Gerasimus_of_Jordan_with_a_Lion._Icon._Russia,_16th_century.jpg",
+      "note": "Ікона XVI ст., Commons просить окремий тег public domain США. Перевірити перед випуском.",
+      "status": "pre_release_review_required"
     }
   ]
 }

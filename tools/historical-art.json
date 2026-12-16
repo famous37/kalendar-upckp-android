@@ -1382,5 +1382,92 @@
     "dates": [
       "02-25"
     ]
+  },
+  {
+    "id": "simeon_myrrhstreaming",
+    "title": "Преподобний Симеон Мироточивий",
+    "title_en": "St Simeon the Myrrh-streaming",
+    "file": "Nemanja Simeon Sopocani.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Nemanja_Simeon_Sopocani.jpg",
+    "revision_minute": "2009-01-01T03:07",
+    "original_width": 800,
+    "original_height": 1200,
+    "artist": "Фреска другої половини XIII ст. · монастир Сопочани, Сербія · невідомий автор",
+    "artist_en": "Fresco, second half of the 13th century · Sopoćani Monastery, Serbia · unknown painter",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "02-13"
+    ]
+  },
+  {
+    "id": "gerasimus_jordan",
+    "title": "Преподобний Герасим Йорданський",
+    "title_en": "St Gerasimus of the Jordan",
+    "file": "Saint Gerasimus of Jordan with a Lion. Icon. Russia, 16th century.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Saint_Gerasimus_of_Jordan_with_a_Lion._Icon._Russia%2C_16th_century.jpg",
+    "revision_minute": "2018-09-27T12:50",
+    "original_width": 2748,
+    "original_height": 3415,
+    "artist": "Ікона XVI ст. · невідомий автор",
+    "artist_en": "16th-century icon · unknown artist",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "03-04"
+    ],
+    "sha1": "923fd09431dcd8718704f7335df9a752bdf4c9cd"
+  },
+  {
+    "id": "gregory_dialogist",
+    "title": "Святитель Григорій Двоєслов, папа Римський",
+    "title_en": "St Gregory the Dialogist, Pope of Rome",
+    "file": "Άγιος Γρηγόριος ο Διάλογος 0633.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%CE%86%CE%B3%CE%B9%CE%BF%CF%82_%CE%93%CF%81%CE%B7%CE%B3%CF%8C%CF%81%CE%B9%CE%BF%CF%82_%CE%BF_%CE%94%CE%B9%CE%AC%CE%BB%CE%BF%CE%B3%CE%BF%CF%82_0633.jpg",
+    "revision_minute": "2016-08-22T16:03",
+    "original_width": 2736,
+    "original_height": 3008,
+    "artist": "Ікона другої половини XVII ст. · монастир Савватіана · колекція св. Катерини, Іракліон · фото C messier",
+    "artist_en": "Icon, second half of the 17th century · Savvathiana Monastery · Agia Aikaterini Collection, Heraklion · photo C messier",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "dates": [
+      "03-12"
+    ]
+  },
+  {
+    "id": "cyril_jerusalem",
+    "title": "Святитель Кирило Єрусалимський",
+    "title_en": "St Cyril of Jerusalem",
+    "file": "Saint Cyril of Jerusalem.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Saint_Cyril_of_Jerusalem.jpg",
+    "revision_minute": "2010-03-11T15:01",
+    "original_width": 600,
+    "original_height": 528,
+    "artist": "Фреска XIV ст. · невідомий автор",
+    "artist_en": "14th-century fresco · unknown painter",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "03-18"
+    ]
+  },
+  {
+    "id": "porphyry_gaza",
+    "title": "Святитель Порфирій Газький",
+    "title_en": "St Porphyry of Gaza",
+    "file": "Porphyry of Gaza Icon by Osip Chirikov.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Porphyry_of_Gaza_Icon_by_Osip_Chirikov.jpg",
+    "revision_minute": "2015-06-10T06:14",
+    "original_width": 1211,
+    "original_height": 1500,
+    "artist": "Осип Чириков (пом. 1903) · ікона",
+    "artist_en": "Osip Chirikov (d. 1903) · icon",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "02-26"
+    ],
+    "sha1": "9a1a8e13e25b36b58c067bb11fda33b7e8bbe916"
   }
 ]
