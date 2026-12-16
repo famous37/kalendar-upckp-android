@@ -47,16 +47,16 @@ def credit_catalog(text, subject_ids):
 def check_credits(text, subjects, entries):
     content = norm(text)
     required = set()
-    if subjects:
-        required.update(('Джерела іконографії', 'https://commons.wikimedia.org/wiki/', 'Обробка:'))
-    elif norm('Джерела іконографії') in content:
-        return ['Unexpected artwork credits in no-art edition']
     for subject in subjects:
         for url, author, license, license_url in entries[subject]:
-            required.update((url.split('/wiki/', 1)[1], author, license))
-            if license_url != '—':
-                required.add(license_url)
-    return ['Missing attribution text: '+x for x in sorted(required) if norm(x) not in content]
+            if not license.startswith('CC BY'):
+                continue
+            required.update((url.split('/wiki/', 1)[1], author, license, license_url,
+                             'https://commons.wikimedia.org/wiki/'))
+    errors = ['Missing attribution text: '+x for x in sorted(required) if norm(x) not in content]
+    if not required and ('file:' in content or 'commons.wikimedia.org/wiki/' in content):
+        errors.append('Unnecessary source paths in public-domain/no-art edition')
+    return errors
 
 
 def check_text(pages, name, entries):
@@ -104,9 +104,12 @@ def inspect_suite(folder, root, render_dir=None, geometry_inspector=None):
                     for i, page in enumerate(doc):
                         scale = min(2, 2400/max(page.rect.width, page.rect.height))
                         page.get_pixmap(matrix=fitz.Matrix(scale, scale), alpha=False).save(out/f'page-{i+1:04d}.png')
+            limit = {'full': 3, 'flip': 15, 'wall': 8, 'classic': 8}[mode] * 1024**2
+            if path.stat().st_size > limit:
+                errors.append(f'PDF size exceeds portable budget: {path.stat().st_size} > {limit} bytes')
             passed = geometry['passed'] and identity['passed'] and not errors
             files[name] = {'status': 'PASS' if passed else 'FAIL', 'passed': passed,
-                           'sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
+                           'sha256': hashlib.sha256(path.read_bytes()).hexdigest(), 'bytes': path.stat().st_size,
                            'geometry': geometry, 'identity': identity, 'text_errors': errors}
         except Exception as exc:
             files[name] = {'status': 'ERROR', 'passed': False, 'error': str(exc)}
