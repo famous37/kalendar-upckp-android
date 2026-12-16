@@ -106,6 +106,25 @@ public class CalendarPrintTest {
         assertTrue(PrintArtwork.priority("nativity")>PrintArtwork.priority("nicholas"));
         assertEquals(0,PrintArtwork.priority(null));
     }
+    @Test public void everyMonthHasEligiblePrintSubjectInRepresentativeYears(){
+        for(int year:new int[]{2024,2026,2027,2028,2030,2100}){
+            for(CalendarStyle style:CalendarStyle.values()){
+                for(int month=1;month<=12;month++){
+                    boolean found=false;
+                    for(int day=1;day<=CalendarStyle.GREGORIAN.daysInMonth(year,month);day++){
+                        ChurchDate d=new ChurchDate(CalendarMath.gregorianToJdn(year,month,day),style,UK);
+                        String fixed=PrintArtwork.fixedSubject(d),movable=PrintArtwork.movableSubject(d);
+                        if(fixed!=null||movable!=null){
+                            if(fixed!=null)assertFalse(PrintArtwork.title(fixed,false).isEmpty());
+                            if(movable!=null)assertFalse(PrintArtwork.title(movable,true).isEmpty());
+                            found=true;
+                        }
+                    }
+                    assertTrue("Missing eligible subject: "+year+"/"+month+" "+style,found);
+                }
+            }
+        }
+    }
     @Test public void sharedLiturgicalSourceHasBothLanguages(){
         for(Locale locale:new Locale[]{UK,Locale.ENGLISH}){
             ChurchDate d=new ChurchDate(CalendarMath.gregorianToJdn(2027,1,7),CalendarStyle.JULIAN,locale);
