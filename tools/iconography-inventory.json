@@ -7,11 +7,11 @@
     "ukEntries": 1829,
     "enEntries": 1869,
     "covered": 366,
-    "sourcePinned": 312,
+    "sourcePinned": 313,
     "uncovered": 0,
     "baseImages": 20,
-    "importRecords": 428,
-    "allImages": 448
+    "importRecords": 430,
+    "allImages": 450
   },
   "dates": [
     {
@@ -219,7 +219,8 @@
         "Martyr Abo of Tbilisi (c. 790, Georgia)."
       ],
       "icon_ids": [
-        "domnica"
+        "domnica",
+        "gregory_wonderworker_kyiv_caves"
       ],
       "coverage": "source_pinned",
       "priority": "saints"
@@ -1418,7 +1419,8 @@
         "Venerable Thalelaeus the Syrian (c. 460)."
       ],
       "icon_ids": [
-        "basil_procopius"
+        "basil_procopius",
+        "titus_presbyter_kyiv_caves"
       ],
       "coverage": "source_pinned",
       "priority": "saints"
@@ -2030,7 +2032,7 @@
       "icon_ids": [
         "nikon_kyiv_caves"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -6695,7 +6697,9 @@
         "damian_kyiv_caves",
         "jeremiah_kyiv_caves",
         "matthew_kyiv_caves",
-        "anthony_kyiv_caves_svensk"
+        "anthony_kyiv_caves_svensk",
+        "gregory_wonderworker_kyiv_caves",
+        "titus_presbyter_kyiv_caves"
       ],
       "coverage": "source_pending",
       "priority": "saints"

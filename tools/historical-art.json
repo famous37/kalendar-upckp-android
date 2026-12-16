@@ -9282,7 +9282,8 @@
       "03-23",
       "09-28"
     ],
-    "editorial_note": "Перевірено сторінку Commons, назву, датовану ревізію, розміри та PD у країні походження і США. SHA-1 отримати з API при перевірці ревізії. Фактичний файл не завантажено, не декодовано і візуально не перевірено."
+    "editorial_note": "Перевірено сторінку Commons, назву, датовану ревізію, розміри та PD у країні походження і США. SHA-1 отримати з API при перевірці ревізії. Фактичний файл не завантажено, не декодовано і візуально не перевірено. Партія 23: SHA-1 підтверджено у структурованих даних Commons; повторний запис не створено.",
+    "sha1": "234521c637d436268bdb1b04f799780ef9365bd7"
   },
   {
     "id": "james_confessor_march24",
@@ -9764,5 +9765,45 @@
       -70
     ],
     "editorial_note": "Commons: темпера на дереві, музейний інв. AMI 67, PD-Art із зазначенням PD у США. Ревізія та розміри перевірені; SHA-1 не наведено, байти не отримано."
+  },
+  {
+    "id": "gregory_wonderworker_kyiv_caves",
+    "title": "Преподобний Григорій Києво-Печерський, чудотворець",
+    "title_en": "St Gregory the Wonderworker of the Kyiv Caves",
+    "file": "Жития Святых (1903-1911) - икона 05082 Григорий Печерский.png",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%B8%D1%82%D0%B8%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D1%8B%D1%85_(1903-1911)_-_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0_05082_%D0%93%D1%80%D0%B8%D0%B3%D0%BE%D1%80%D0%B8%D0%B9_%D0%9F%D0%B5%D1%87%D0%B5%D1%80%D1%81%D0%BA%D0%B8%D0%B9.png",
+    "revision_minute": "2019-01-20T04:44",
+    "original_width": 452,
+    "original_height": 1343,
+    "sha1": "df53b96fba82ecf0349c7a1cf359b218cf236607",
+    "artist": "Невідомий художник · ілюстрація до видання Четьїх-Міней 1903–1911 · цифрове кадрування Lozman",
+    "artist_en": "Unknown artist · illustration from the 1903–1911 Menaion Reader · digital crop by Lozman",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "01-08",
+      "09-28"
+    ],
+    "editorial_note": "Commons: PD-old-100-expired, PD у США; ревізію, розміри та опублікований SHA-1 звірено. Січневий том, с. 257 (DjVu/255), житіє чудотворця; не Григорій затворник чи іконописець. Локальні байти не перевірено."
+  },
+  {
+    "id": "titus_presbyter_kyiv_caves",
+    "title": "Преподобний Тит Києво-Печерський, пресвітер",
+    "title_en": "St Titus the Presbyter of the Kyiv Caves",
+    "file": "Жития Святых (1903-1911) - икона 06273 Тит.png",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%B8%D1%82%D0%B8%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D1%8B%D1%85_(1903-1911)_-_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0_06273_%D0%A2%D0%B8%D1%82.png",
+    "revision_minute": "2019-02-26T23:13",
+    "original_width": 578,
+    "original_height": 1628,
+    "sha1": "3a765e7703cc44824bbf91364c93998c85917af1",
+    "artist": "Невідомий художник · ілюстрація до видання Четьїх-Міней 1903–1911 · цифрове кадрування Lozman",
+    "artist_en": "Unknown artist · illustration from the 1903–1911 Menaion Reader · digital crop by Lozman",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "dates": [
+      "02-27",
+      "09-28"
+    ],
+    "editorial_note": "Commons: PD-old-100-expired, PD у США; ревізію, розміри та опублікований SHA-1 звірено. Лютневий том, с. 485 (DjVu/483), житіє Тита пресвітера, не Тита-воїна. Локальні байти не перевірено."
   }
 ]

@@ -350,7 +350,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:Menaion_icon_(17_c.,_TsAK)_-_July_by_shakko.JPG",
       "sha1": "45a2d84f11e70f579ddbaaffe2c041e5c78c316d",
       "status": "crop_and_license_review_required",
-      "note": "Фото того самого музейного твору (КП-215, перша чверть XVII ст.), 2892×3641, ревізія 2026-05-17T15:09. CC BY-SA 4.0; Photo: Wikipedia / Shakko (Sofia Bagdasarova). Потрібна незалежна розмітка 32 фрагментів за підписами; старі координати не переносити. Похідні кадри мають зберігати атрибуцію, посилання на ліцензію та опис змін. Не активовано. Партія 19: повний оригінал переглянуто через вебінтерфейс, чотири ряди фігур, музейний опис підтверджує послідовність; SHA-1 повторно підтверджено в структурованих даних Commons. Локальне завантаження не вдалося (DNS), координати ще не встановлено. Партія 20: повторна локальна перевірка DNS upload.wikimedia.org неуспішна; кадри не змінено. Партія 21: повторна спроба curl до upload.wikimedia.org повернула код 6 (Could not resolve host). Партія 22: повторна спроба curl, код 6 (Could not resolve host); оригінал не отримано.",
+      "note": "Фото того самого музейного твору (КП-215, перша чверть XVII ст.), 2892×3641, ревізія 2026-05-17T15:09. CC BY-SA 4.0; Photo: Wikipedia / Shakko (Sofia Bagdasarova). Потрібна незалежна розмітка 32 фрагментів за підписами; старі координати не переносити. Похідні кадри мають зберігати атрибуцію, посилання на ліцензію та опис змін. Не активовано. Партія 19: повний оригінал переглянуто через вебінтерфейс, чотири ряди фігур, музейний опис підтверджує послідовність; SHA-1 повторно підтверджено в структурованих даних Commons. Локальне завантаження не вдалося (DNS), координати ще не встановлено. Партія 20: повторна локальна перевірка DNS upload.wikimedia.org неуспішна; кадри не змінено. Партія 21: повторна спроба curl до upload.wikimedia.org повернула код 6 (Could not resolve host). Партія 22: повторна спроба curl, код 6 (Could not resolve host); оригінал не отримано. Партія 23: фактичний curl HEAD до записаного оригіналу повернув код 6 (Could not resolve host: upload.wikimedia.org).",
       "affected_ids": [
         "cosmas_damian_rome",
         "robe_theotokos",
@@ -631,6 +631,43 @@
       "source": "https://commons.wikimedia.org/wiki/File:The_Synaxis_of_Kiev_Pechersk_saints_in_Near_Caves.jpg",
       "status": "pre_release_review_required",
       "note": "1894, 726×1024, ревізія 2009-01-08T01:01. Commons просить PD-тег США. Соборний образ не зараховувати як поіменне покриття кожного святого. Не активовано."
+    },
+    {
+      "date": "01-08",
+      "subject_uk": "Преподобний Григорій Києво-Печерський, чудотворець",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%B8%D1%82%D0%B8%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D1%8B%D1%85_(1903-1911)_-_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0_05082_%D0%93%D1%80%D0%B8%D0%B3%D0%BE%D1%80%D0%B8%D0%B9_%D0%9F%D0%B5%D1%87%D0%B5%D1%80%D1%81%D0%BA%D0%B8%D0%B9.png",
+      "sha1": "df53b96fba82ecf0349c7a1cf359b218cf236607",
+      "status": "editorial_record_added_pending_asset_review",
+      "note": "Commons: PD-old-100-expired, PD у США; ревізію, розміри та опублікований SHA-1 звірено. Січневий том, с. 257 (DjVu/255), житіє чудотворця; не Григорій затворник чи іконописець. Локальні байти не перевірено."
+    },
+    {
+      "date": "02-27",
+      "subject_uk": "Преподобний Тит Києво-Печерський, пресвітер",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%B8%D1%82%D0%B8%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D1%8B%D1%85_(1903-1911)_-_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0_06273_%D0%A2%D0%B8%D1%82.png",
+      "sha1": "3a765e7703cc44824bbf91364c93998c85917af1",
+      "status": "editorial_record_added_pending_asset_review",
+      "note": "Commons: PD-old-100-expired, PD у США; ревізію, розміри та опублікований SHA-1 звірено. Лютневий том, с. 485 (DjVu/483), житіє Тита пресвітера, не Тита-воїна. Локальні байти не перевірено."
+    },
+    {
+      "date": "11-19",
+      "subject_uk": "Варлаам Києво-Печерський",
+      "source": "https://commons.wikimedia.org/wiki/File:Varlaam_Pecherskiy.jpg",
+      "status": "historical_reconstruction_not_icon",
+      "note": "426×612, ревізія 2009-11-14T12:01, CC BY-SA 3.0, VRT #2009111410001819. Скульптурна реконструкція за черепом, не ікона."
+    },
+    {
+      "date": "09-28",
+      "subject_uk": "Онисифор Києво-Печерський",
+      "source": "https://commons.wikimedia.org/wiki/File:Onesiphorus_Pechersky_by_M.Dikarev_(1900,_Muz.ist.relig).jpg",
+      "status": "pre_release_review_required",
+      "note": "Ікона місячної мінеї, Михайло Дикарев, 1900, 529×644, музей історії релігії, державний каталог 1347006. Commons просить окремий PD-тег США."
+    },
+    {
+      "date": "08-11",
+      "subject_uk": "Преподобний Федір, князь Острозький",
+      "source": "https://commons.wikimedia.org/wiki/File:Prp._Feodor,_kniaz_Ostrozhskii.jpg",
+      "status": "pre_release_review_required",
+      "note": "1900, автор невідомий, 223×320, ревізія 2021-03-21T10:16. Commons просить PD-тег США; низька роздільна здатність. Також 08-28."
     }
   ]
 }
