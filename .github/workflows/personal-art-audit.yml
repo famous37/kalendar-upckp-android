@@ -1,0 +1,42 @@
+name: Personal iconography audit (no Android build)
+on:
+  push:
+    branches:
+      - test/personal-4.2.2
+    paths:
+      - '.github/workflows/personal-art-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/test/personal-4.2.2'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install image tools
+        run: python -m pip install --quiet Pillow==11.3.0
+      - name: Static inventory and budget tests
+        run: |
+          python tools/audit-iconography.py
+          python tools/test_art_budget.py
+      - name: Resolve and import artwork into temporary runner only
+        run: python -u tools/import-historical-art.py --android-only
+      - name: Verify physical resources and report
+        run: |
+          python tools/verify-personal-art.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          folder = Path("app/src/main/assets/art")
+          rows = json.loads((folder / "credits.json").read_text())
+          print("Physical WebP count:", len(list(folder.glob("*.webp"))))
+          print("Total artwork bytes:", sum(p.stat().st_size for p in folder.glob("*.webp")) + (folder / "credits.json").stat().st_size)
+          for row in rows:
+              print(json.dumps({k: row.get(k) for k in ("id", "width", "height", "webpBytes", "sourceSha1", "derivedSha256", "license")}, ensure_ascii=False))
+          print("Visual review and independent source-license review remain pending.")
+          PY
+      - name: No publication or package generation
+        if: always()
+        run: echo 'Audit only; no APK/AAB, uploads, commits, or release.'
