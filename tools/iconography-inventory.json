@@ -7,7 +7,7 @@
     "ukEntries": 1829,
     "enEntries": 1869,
     "covered": 232,
-    "sourcePinned": 178,
+    "sourcePinned": 232,
     "uncovered": 134,
     "baseImages": 20,
     "importRecords": 229,
@@ -77,7 +77,7 @@
       "icon_ids": [
         "malachi"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -113,7 +113,7 @@
         "carpus_apostle",
         "aristarchus_pudens_trophimus"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -140,7 +140,7 @@
       "icon_ids": [
         "syncletica"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -399,7 +399,7 @@
       "icon_ids": [
         "peter_chains"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -529,7 +529,7 @@
       "icon_ids": [
         "maximus_confessor"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -553,7 +553,7 @@
       "icon_ids": [
         "timothy_apostle"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -581,7 +581,7 @@
       "icon_ids": [
         "clement_ancyra"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -609,7 +609,7 @@
       "icon_ids": [
         "xenia_rome"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -847,7 +847,7 @@
       "icon_ids": [
         "simeon_anna"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -875,7 +875,7 @@
       "icon_ids": [
         "isidore_pelusium"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -925,7 +925,7 @@
       "icon_ids": [
         "photios"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -945,7 +945,7 @@
       "icon_ids": [
         "luke_steiris"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -990,7 +990,7 @@
       "icon_ids": [
         "innocent_irkutsk"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -1038,7 +1038,7 @@
       "icon_ids": [
         "blaise"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -1064,7 +1064,7 @@
       "icon_ids": [
         "iveron"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -1088,7 +1088,7 @@
       "icon_ids": [
         "simeon_myrrhstreaming"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -1163,7 +1163,7 @@
       "icon_ids": [
         "pamphilus_caesarea"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -1209,7 +1209,7 @@
       "icon_ids": [
         "leo_great"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -1257,7 +1257,7 @@
       "icon_ids": [
         "leo_catania"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -1299,7 +1299,7 @@
       "icon_ids": [
         "maurice_martyr"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -1503,7 +1503,7 @@
       "icon_ids": [
         "arsenius_tver"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -1611,7 +1611,7 @@
       "icon_ids": [
         "czestochowa_historical_copy"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -1634,7 +1634,7 @@
       "icon_ids": [
         "basil_ephrem_cherson"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -1659,7 +1659,7 @@
       "icon_ids": [
         "kursk_root"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -1703,7 +1703,7 @@
       "icon_ids": [
         "quadratus_nicomedia"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -1753,7 +1753,7 @@
       "icon_ids": [
         "gregory_dialogist"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -1780,7 +1780,7 @@
         "nikephoros_constantinople",
         "sabinus_martyr"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -1850,7 +1850,7 @@
       "icon_ids": [
         "sabinus_martyr"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -1890,7 +1890,7 @@
       "icon_ids": [
         "cyril_jerusalem"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -1939,7 +1939,7 @@
       "icon_ids": [
         "photina_samaritan"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -2082,7 +2082,7 @@
       "icon_ids": [
         "john_egypt_clairvoyant"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -2108,7 +2108,7 @@
       "icon_ids": [
         "eustratius_kyiv_caves"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -2130,7 +2130,7 @@
       "icon_ids": [
         "mark_arethusa"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -2185,7 +2185,7 @@
       "icon_ids": [
         "hypatius_gangra"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -2597,7 +2597,7 @@
       "icon_ids": [
         "cosmas_auxentius"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -2643,7 +2643,7 @@
       "icon_ids": [
         "anastasius_antioch"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -2941,7 +2941,7 @@
         "timothy_mavra",
         "anthony_theodosius_chernihiv"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -3032,7 +3032,7 @@
       "icon_ids": [
         "nilus_sora"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -3546,7 +3546,7 @@
       "icon_ids": [
         "nicaea_first_council"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -3604,7 +3604,7 @@
       "icon_ids": [
         "agapitus_kyiv_caves"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -4558,7 +4558,7 @@
         "anthony_theodosius_chernihiv",
         "anthony_kyiv_caves_svensk"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -4846,7 +4846,7 @@
       "icon_ids": [
         "pochaiv_theotokos_vetka"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -5297,7 +5297,7 @@
       "icon_ids": [
         "maximus_confessor"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -5759,7 +5759,7 @@
         "anthony_theodosius_chernihiv",
         "anthony_kyiv_caves_svensk"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -5925,7 +5925,7 @@
         "kursk_root",
         "pochaiv_theotokos_vetka"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "great_feast"
     },
     {
@@ -6451,7 +6451,7 @@
         "mark_theophilus_john_caves",
         "spyridon_nicodemus_caves"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -6634,7 +6634,7 @@
         "jeremiah_kyiv_caves",
         "matthew_kyiv_caves"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -7150,7 +7150,7 @@
       "icon_ids": [
         "nestor_chronicler"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -7260,7 +7260,7 @@
       "icon_ids": [
         "spyridon_nicodemus_caves"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -7328,7 +7328,7 @@
       "icon_ids": [
         "acepsimas_joseph_aithalas"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -7863,7 +7863,7 @@
         "innocent_irkutsk",
         "alypius_stylite"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -7896,7 +7896,7 @@
         "theotokos_sign_novgorod",
         "kursk_root"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -8043,7 +8043,7 @@
         "barbara",
         "john_damascus"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
@@ -8580,7 +8580,7 @@
       "icon_ids": [
         "mark_theophilus_john_caves"
       ],
-      "coverage": "source_pending",
+      "coverage": "source_pinned",
       "priority": "saints"
     },
     {
