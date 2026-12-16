@@ -114,7 +114,8 @@ public final class CalendarPrintExportTest {
                         File scratch=File.createTempFile("matrix-", ".pdf",ctx.getCacheDir());
                         try{
                             try(FileOutputStream out=new FileOutputStream(scratch)){
-                                CalendarPrintPdf.write(ctx,data,options,out);
+                                try{CalendarPrintPdf.write(ctx,data,options,out);}
+                                catch(IllegalArgumentException e){throw new AssertionError("Annual classic matrix: "+label,e);}
                             }
                             assertTrue(label,scratch.length()>1000);
                             try(ParcelFileDescriptor fd=ParcelFileDescriptor.open(scratch,ParcelFileDescriptor.MODE_READ_ONLY);

@@ -473,10 +473,11 @@ final class CalendarPrintPdf {
     /** Original Refined reference coordinates; only text/date content is dynamic. */
     private void referencePaschalCenter(float x,float width,float top,float split,boolean classic,boolean art){
         float s=classic?w/1684f:w/1191f,mid=x+width/2;
-        float crossH=(classic?85:48)*s,crossY=top+(classic?9:5)*s;
+        float crossH=Math.min((classic?85:48)*s,width*.33f),crossY=top+(classic?9:5)*s;
         sacred(mid,crossY,crossH,wine,gold);
-        sign(x+(classic?22:33)*s,crossY+crossH*(classic?.59f:.55f),7*s,3,gold);
-        sign(x+width-(classic?22:33)*s,crossY+crossH*(classic?.59f:.55f),7*s,3,gold);
+        float sideInset=Math.min((classic?22:33)*s,width*.085f),ornamentR=Math.min(7*s,width*.026f);
+        sign(x+sideInset,crossY+crossH*(classic?.59f:.55f),ornamentR,3,gold);
+        sign(x+width-sideInset,crossY+crossH*(classic?.59f:.55f),ornamentR,3,gold);
         float imageTop=crossY+crossH+(classic?12:9)*s,imageBottom=split-(classic?69:46)*s;
         if(art){
             // The original sample has a 7 pt inset on either side and centered aspect-preserving art.
@@ -614,38 +615,45 @@ final class CalendarPrintPdf {
      * All calendar text is measured before rendering. */
     private void annualClassic(float margin,float top,float usableW,float usableH,int blue){
         if(o.art)requireArtwork("pascha");
-        float s=w/1684f,gap=6.3f*s,artW=264*s;
-        float colW=(usableW-artW-6*gap)/6f;
-        float artX=w/2f-artW/2,split=o.paper==A1?911:632,bottom=top+usableH;
+        float s=w/1684f,referenceGap=6.3f*s,referenceArt=264*s;
+        float split=o.paper==A1?911:632,bottom=top+usableH;
         float minimum=o.paper==A1?8f:6f,preferred=o.paper==A1?8.8f:6f;
         int[][] order={{1,2,3,7,8,9},{4,5,6,10,11,12}};
-        // Preserve the approved column coordinates. For unusually dense years,
-        // adjust the middle divider only as much as required, never truncate text.
-        for(float fs=preferred;fs>=minimum-.001f;fs=Math.max(minimum,fs-.2f)){
-            MonthBlock[][] blocks=new MonthBlock[2][6];float[] heights=new float[2];
-            for(int row=0;row<2;row++)for(int j=0;j<6;j++){
-                int m=order[row][j];
-                blocks[row][j]=measureMonth(m,1,days(m),colW,fs,true);
-                heights[row]=Math.max(heights[row],blocks[row][j].height());
-            }
-            float low=top+heights[0]+8*s,high=bottom-heights[1]-6*s;
-            if(low<=high){
-                float divider=Math.max(low,Math.min(high,split));
-                for(int row=0;row<2;row++){
-                    float yy=row==0?top:divider+6*s,rowH=row==0?divider-top-8*s:bottom-yy;
-                    for(int j=0;j<6;j++){
-                        float x=margin+j*(colW+gap)+(j>=3?artW+gap:0);
-                        drawMonth(blocks[row][j],order[row][j],x,yy,colW,rowH,blue);
-                    }
+        // First exhaust the exact reference geometry at readable font sizes.
+        // Only if it cannot fit, lend width from the central panel to the
+        // text columns symmetrically. Never omit names or clip rows.
+        float smallestOverflow=Float.POSITIVE_INFINITY;
+        for(float ratio:new float[]{1f,.90f,.80f,.70f,.60f,.50f}){
+            float gap=referenceGap,artW=referenceArt*ratio;
+            float colW=(usableW-artW-6*gap)/6f,artX=w/2f-artW/2;
+            for(float fs=preferred;fs>=minimum-.001f;fs=Math.max(minimum,fs-.2f)){
+                MonthBlock[][] blocks=new MonthBlock[2][6];float[] heights=new float[2];
+                for(int row=0;row<2;row++)for(int j=0;j<6;j++){
+                    int m=order[row][j];
+                    blocks[row][j]=measureMonth(m,1,days(m),colW,fs,true);
+                    heights[row]=Math.max(heights[row],blocks[row][j].height());
                 }
-                friezePattern(30*s,divider,w-60*s,4.4f*s,new int[]{3,0,3,1,3,2,3,0,3,1,3});
-                referencePaschalCenter(artX,artW,top,divider,true,o.art);
-                referenceFastingPanel(artX,divider+9*s,artW,bottom-divider-9*s,true,s);
-                return;
+                float low=top+heights[0]+8*s,high=bottom-heights[1]-6*s;
+                smallestOverflow=Math.min(smallestOverflow,low-high);
+                if(low<=high){
+                    float divider=Math.max(low,Math.min(high,split));
+                    for(int row=0;row<2;row++){
+                        float yy=row==0?top:divider+6*s,rowH=row==0?divider-top-8*s:bottom-yy;
+                        for(int j=0;j<6;j++){
+                            float x=margin+j*(colW+gap)+(j>=3?artW+gap:0);
+                            drawMonth(blocks[row][j],order[row][j],x,yy,colW,rowH,blue);
+                        }
+                    }
+                    friezePattern(30*s,divider,w-60*s,4.4f*s,new int[]{3,0,3,1,3,2,3,0,3,1,3});
+                    referencePaschalCenter(artX,artW,top,divider,true,o.art);
+                    referenceFastingPanel(artX,divider+9*s,artW,bottom-divider-9*s,true,s);
+                    android.util.Log.i("CalendarPrintQA","Classic fit "+o.year+" "+o.style+" "+o.locale+" "+o.paper+" ratio="+ratio+" font="+fs);
+                    return;
+                }
+                if(fs<=minimum)break;
             }
-            if(fs<=minimum)break;
         }
-        throw new IllegalArgumentException("Traditional calendar exceeds the approved readable layout; use larger paper or shorter period");
+        throw new IllegalArgumentException("Traditional calendar exceeds readable layout: "+o.year+" "+o.style+" "+o.locale+" paper="+o.paper+" overflow="+smallestOverflow+" pt; use larger paper or shorter period");
     }
     private String fastingRanges(int category){
         ArrayList<String> ranges=new ArrayList<>();
