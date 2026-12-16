@@ -1,0 +1,694 @@
+{
+  "schema": 1,
+  "catalogCount": 249,
+  "technicalCoverage": 247,
+  "candidateCount": 24,
+  "distinctIds": 13,
+  "scope": "Consolidated technical reports only; no automatic approvals or source substitutions",
+  "records": [
+    {
+      "id": "matthew_evangelist",
+      "rank": 1,
+      "file": "The Evangelists Matthew and Mark from a Gospel Book, St. Matthew, Walters Manuscript W.530.D-E, fol. W.530.Er.jpg",
+      "sourceSha1": "a2fc4d7b124e05adc7f08fe62967fc2c68564436",
+      "sourceBytes": 784693,
+      "timestamp": "2023-10-20T20:59:11Z",
+      "originalSize": [
+        1199,
+        1800
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/The_Evangelists_Matthew_and_Mark_from_a_Gospel_Book%2C_St._Matthew%2C_Walters_Manuscript_W.530.D-E%2C_fol._W.530.Er.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 42130,
+      "webpQuality": 72,
+      "size": [
+        544,
+        816
+      ],
+      "derivedSha256": "98d09834e5ccc711bb2c712e3e3bb6d4535fbab876a4293d2fbec9fa0ab71f2a",
+      "commonsLicense": "CC0",
+      "status": "technical_pass_pending_visual_and_license_review",
+      "report": "tools/replacement-art-audit-result.json",
+      "run": 49773627396,
+      "visualApproval": false,
+      "licenseApproval": false,
+      "active": false,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:The_Evangelists_Matthew_and_Mark_from_a_Gospel_Book%2C_St._Matthew%2C_Walters_Manuscript_W.530.D-E%2C_fol._W.530.Er.jpg"
+    },
+    {
+      "id": "matthew_evangelist",
+      "rank": 2,
+      "file": "Minuscule 45 f.6v.jpg",
+      "sourceSha1": "2d31627a85559688870df3f6f4af322143421b64",
+      "sourceBytes": 77350,
+      "timestamp": "2011-01-31T19:13:08Z",
+      "originalSize": [
+        599,
+        900
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/d/df/Minuscule_45_f.6v.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 47202,
+      "webpQuality": 72,
+      "size": [
+        509,
+        765
+      ],
+      "derivedSha256": "3852ce5c406b15b672d4aea4771b53b9e9d072711ec5c585079aae1ac2f96ee9",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review",
+      "report": "tools/replacement-art-audit-result.json",
+      "run": 49773627396,
+      "visualApproval": false,
+      "licenseApproval": false,
+      "active": false,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Minuscule_45_f.6v.jpg"
+    },
+    {
+      "id": "tatiana",
+      "rank": 1,
+      "file": "Икона Святая Татьяна.jpg",
+      "sourceSha1": "655184743c33a342d73c723fc536e067ce802dcf",
+      "sourceBytes": 648127,
+      "timestamp": "2013-08-23T12:12:46Z",
+      "originalSize": [
+        1200,
+        1454
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/%D0%98%D0%BA%D0%BE%D0%BD%D0%B0_%D0%A1%D0%B2%D1%8F%D1%82%D0%B0%D1%8F_%D0%A2%D0%B0%D1%82%D1%8C%D1%8F%D0%BD%D0%B0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 48696,
+      "webpQuality": 78,
+      "size": [
+        486,
+        589
+      ],
+      "derivedSha256": "1eb4762091d8e697afc5ae7d62562772ed5005acf12512ca464a0233b4ffda17",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review",
+      "report": "tools/replacement-art-audit-result.json",
+      "run": 49773627396,
+      "visualApproval": false,
+      "licenseApproval": false,
+      "active": false,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:%D0%98%D0%BA%D0%BE%D0%BD%D0%B0_%D0%A1%D0%B2%D1%8F%D1%82%D0%B0%D1%8F_%D0%A2%D0%B0%D1%82%D1%8C%D1%8F%D0%BD%D0%B0.jpg"
+    },
+    {
+      "id": "tatiana",
+      "rank": 2,
+      "file": "Икона Святая Татьяна ХIX.jpg",
+      "sourceSha1": "ad83695ddcef38fb9ccf5a92ef5ff3b2366294a2",
+      "sourceBytes": 105288,
+      "timestamp": "2013-08-23T12:06:53Z",
+      "originalSize": [
+        552,
+        650
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/%D0%98%D0%BA%D0%BE%D0%BD%D0%B0_%D0%A1%D0%B2%D1%8F%D1%82%D0%B0%D1%8F_%D0%A2%D0%B0%D1%82%D1%8C%D1%8F%D0%BD%D0%B0_%D0%A5IX.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 46408,
+      "webpQuality": 72,
+      "size": [
+        408,
+        480
+      ],
+      "derivedSha256": "d331d490d98284b835f93b0c61e2e04c71baced02988db31514eb4e3b884a70d",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review",
+      "report": "tools/replacement-art-audit-result.json",
+      "run": 49773627396,
+      "visualApproval": false,
+      "licenseApproval": false,
+      "active": false,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:%D0%98%D0%BA%D0%BE%D0%BD%D0%B0_%D0%A1%D0%B2%D1%8F%D1%82%D0%B0%D1%8F_%D0%A2%D0%B0%D1%82%D1%8C%D1%8F%D0%BD%D0%B0_%D0%A5IX.jpg"
+    },
+    {
+      "id": "tatiana",
+      "rank": 3,
+      "file": "Жития Святых (1903-1911) - икона 05121 Татиана.png",
+      "sourceSha1": "89f7827ad150350b204cd9b263000c743e4fc8de",
+      "sourceBytes": 23776,
+      "timestamp": "2019-01-25T20:15:11Z",
+      "originalSize": [
+        477,
+        1327
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8d/%D0%96%D0%B8%D1%82%D0%B8%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D1%8B%D1%85_%281903-1911%29_-_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0_05121_%D0%A2%D0%B0%D1%82%D0%B8%D0%B0%D0%BD%D0%B0.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 47474,
+      "webpQuality": 78,
+      "size": [
+        345,
+        960
+      ],
+      "derivedSha256": "bdbd00ab8c4bcac14077121f2a50cbf68a0df445e51d8963c5053d019604b6ec",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review",
+      "report": "tools/replacement-art-audit-result.json",
+      "run": 49773627396,
+      "visualApproval": false,
+      "licenseApproval": false,
+      "active": false,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%B8%D1%82%D0%B8%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D1%8B%D1%85_(1903-1911)_-_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0_05121_%D0%A2%D0%B0%D1%82%D0%B8%D0%B0%D0%BD%D0%B0.png"
+    },
+    {
+      "id": "cross",
+      "rank": 1,
+      "file": "Unknown painter - Exaltation of the Cross - WGA23497.jpg",
+      "sourceSha1": "e4094258d57f165c0ae851f2b468c6574a36fe11",
+      "sourceBytes": 199387,
+      "timestamp": "2011-06-10T09:08:31Z",
+      "originalSize": [
+        810,
+        1077
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Unknown_painter_-_Exaltation_of_the_Cross_-_WGA23497.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 43136,
+      "webpQuality": 72,
+      "size": [
+        376,
+        500
+      ],
+      "derivedSha256": "31458e1f4a3bd01af76a955bf71db587f52f0682f80634cae1d533eb9d88748b",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review",
+      "report": "tools/cross-replacement-audit-result.json",
+      "run": 49775207903,
+      "visualApproval": false,
+      "licenseApproval": false,
+      "active": false,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Unknown_painter_-_Exaltation_of_the_Cross_-_WGA23497.jpg"
+    },
+    {
+      "id": "cross",
+      "rank": 2,
+      "file": "Menologion of Basil 045.jpg",
+      "sourceSha1": "00caa02f451fa7fb02bd82d06f96e3e790a36c81",
+      "sourceBytes": 144511,
+      "timestamp": "2016-02-14T21:06:16Z",
+      "originalSize": [
+        545,
+        383
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Menologion_of_Basil_045.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 46412,
+      "webpQuality": 72,
+      "size": [
+        480,
+        337
+      ],
+      "derivedSha256": "8128df83fec42d17accd3f4fc836caedbe96c13d26cc85da0248ed926e8a5055",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review",
+      "report": "tools/cross-replacement-audit-result.json",
+      "run": 49775207903,
+      "visualApproval": false,
+      "licenseApproval": false,
+      "active": false,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Menologion_of_Basil_045.jpg"
+    },
+    {
+      "id": "basil",
+      "rank": 1,
+      "file": "Basil of Caesarea icon.jpg",
+      "sourceSha1": "5418c6d4cc064f58ab5492a491cc66204b6960a9",
+      "sourceBytes": 520671,
+      "timestamp": "2009-07-06T10:35:38Z",
+      "originalSize": [
+        1059,
+        1511
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Basil_of_Caesarea_icon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 47998,
+      "webpQuality": 72,
+      "size": [
+        413,
+        589
+      ],
+      "derivedSha256": "3cc572888f9e718b87c8adceedcd78c7127077d07679ed42afceb9d7af4061b9",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review",
+      "report": "tools/basil-replacement-audit-result.json",
+      "run": 49775450647,
+      "visualApproval": false,
+      "licenseApproval": false,
+      "active": false,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Basil_of_Caesarea_icon.jpg"
+    },
+    {
+      "id": "basil",
+      "rank": 2,
+      "file": "Basil-the-Great.jpg",
+      "sourceSha1": "78a98df9ef0bb0dbf04a5e25c45b88bc1733386a",
+      "sourceBytes": 95411,
+      "timestamp": "2008-11-14T16:23:55Z",
+      "originalSize": [
+        305,
+        450
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/9/92/Basil-the-Great.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 43596,
+      "webpQuality": 78,
+      "size": [
+        305,
+        450
+      ],
+      "derivedSha256": "759fc315c3386f6da5d17dd0387f9717403e326c65703fcc006d1ebab27111ae",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review",
+      "report": "tools/basil-replacement-audit-result.json",
+      "run": 49775450647,
+      "visualApproval": false,
+      "licenseApproval": false,
+      "active": false,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Basil-the-Great.jpg"
+    },
+    {
+      "id": "basil",
+      "rank": 3,
+      "file": "Icon of Saint Basil the Great (19th century) - Chachersk Museum.jpg",
+      "sourceSha1": "e15f0a8c699b5896159689d07a8bbf9a337468cd",
+      "sourceBytes": 92962,
+      "timestamp": "2026-12-12T00:06:23Z",
+      "originalSize": [
+        480,
+        576
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/9/97/Icon_of_Saint_Basil_the_Great_%2819th_century%29_-_Chachersk_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 39422,
+      "webpQuality": 78,
+      "size": [
+        480,
+        576
+      ],
+      "derivedSha256": "8481743fe03b90329cddce4968781ad197996dd0ff774df9f2ba755f72b693bf",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review",
+      "report": "tools/basil-replacement-audit-result.json",
+      "run": 49775450647,
+      "visualApproval": false,
+      "licenseApproval": false,
+      "active": false,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Icon_of_Saint_Basil_the_Great_(19th_century)_-_Chachersk_Museum.jpg"
+    },
+    {
+      "id": "john_theologian",
+      "rank": 1,
+      "file": "Holy Apostle and Evangelist John the Theologian. Icon. Greece, 16th century.jpg",
+      "sourceSha1": "222add34568302822d78f10372bf392cf29534b7",
+      "sourceBytes": 367743,
+      "timestamp": "2025-08-24T21:09:48Z",
+      "originalSize": [
+        788,
+        1080
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Holy_Apostle_and_Evangelist_John_the_Theologian._Icon._Greece%2C_16th_century.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 46444,
+      "webpQuality": 78,
+      "size": [
+        365,
+        500
+      ],
+      "derivedSha256": "c1497c385a70ba8a7a612a7148ee6157d0a3a8e3ab5a2fd0e1fe376012874450",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review",
+      "report": "tools/remaining-art-replacement-audit-result.json",
+      "run": 49775723839,
+      "visualApproval": false,
+      "licenseApproval": false,
+      "active": false,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Holy_Apostle_and_Evangelist_John_the_Theologian._Icon._Greece%2C_16th_century.jpg"
+    },
+    {
+      "id": "john_theologian",
+      "rank": 2,
+      "file": "Saint Apostle and Evangelist John the Theologian. Icon of the Cretan school. 1449 - 1450. Andreas Ritsos.jpg",
+      "sourceSha1": "36b10edf518967a1d53545ebb672b75d6ac8ca9b",
+      "sourceBytes": 311668,
+      "timestamp": "2025-08-24T21:09:45Z",
+      "originalSize": [
+        645,
+        1080
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Saint_Apostle_and_Evangelist_John_the_Theologian._Icon_of_the_Cretan_school._1449_-_1450._Andreas_Ritsos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 46954,
+      "webpQuality": 68,
+      "size": [
+        352,
+        589
+      ],
+      "derivedSha256": "6efc4ac72dc306a18cb0a30e813c19b47eaebb79bc8509bb7a8315de4a727cf8",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review",
+      "report": "tools/remaining-art-replacement-audit-result.json",
+      "run": 49775723839,
+      "visualApproval": false,
+      "licenseApproval": false,
+      "active": false,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Saint_Apostle_and_Evangelist_John_the_Theologian._Icon_of_the_Cretan_school._1449_-_1450._Andreas_Ritsos.jpg"
+    },
+    {
+      "id": "ephrem_syrian",
+      "rank": 1,
+      "file": "Mor Ephrem icon.jpg",
+      "sourceSha1": "1abde54a04967ab0ef45e20c9cb56e34ac50cd7a",
+      "sourceBytes": 39787,
+      "timestamp": "2008-11-12T13:55:16Z",
+      "originalSize": [
+        335,
+        400
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Mor_Ephrem_icon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 43528,
+      "webpQuality": 84,
+      "size": [
+        335,
+        400
+      ],
+      "derivedSha256": "25afa0a2894ba293673298e698aa4ee79ef797f0464bf6397396d9ba889e0b80",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review",
+      "report": "tools/remaining-art-replacement-audit-result.json",
+      "run": 49775723839,
+      "visualApproval": false,
+      "licenseApproval": false,
+      "active": false,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Mor_Ephrem_icon.jpg"
+    },
+    {
+      "id": "theodosius_cenobiarch",
+      "rank": 1,
+      "file": "Theodosius the Cenobiarch.jpg",
+      "sourceSha1": "7f8ed2b621286dcb447b252fbc109df7b705a174",
+      "sourceBytes": 65452,
+      "timestamp": "2008-08-12T00:56:03Z",
+      "originalSize": [
+        415,
+        450
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/9/95/Theodosius_the_Cenobiarch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 43382,
+      "webpQuality": 72,
+      "size": [
+        369,
+        400
+      ],
+      "derivedSha256": "523403b3c8d0cd9963167b713b4e532e1ec7934d16a0c928a63ea34e81d1a6a8",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review",
+      "report": "tools/remaining-art-replacement-audit-result.json",
+      "run": 49775723839,
+      "visualApproval": false,
+      "licenseApproval": false,
+      "active": false,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Theodosius_the_Cenobiarch.jpg"
+    },
+    {
+      "id": "maximus_confessor",
+      "rank": 1,
+      "file": "Maksim ispovednik.jpg",
+      "sourceSha1": "9ce8e9ccf247eb968883c67146754f2d730935c6",
+      "sourceBytes": 745782,
+      "timestamp": "2007-12-08T09:10:53Z",
+      "originalSize": [
+        1400,
+        1764
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/46/Maksim_ispovednik.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 46288,
+      "webpQuality": 72,
+      "size": [
+        397,
+        500
+      ],
+      "derivedSha256": "2ea0d5c58453b7e99a48064ae27c30445f4c72188572ebe2ddb738fd8accea76",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review",
+      "report": "tools/remaining-art-replacement-audit-result.json",
+      "run": 49775723839,
+      "visualApproval": false,
+      "licenseApproval": false,
+      "active": false,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Maksim_ispovednik.jpg"
+    },
+    {
+      "id": "polycarp",
+      "rank": 1,
+      "file": "Polycarp of Smyrna fresco.jpg",
+      "sourceSha1": "fe72d48fb4c3b31bfc764aa59c05bf6272ed112f",
+      "sourceBytes": 153206,
+      "timestamp": "2024-03-06T08:21:51Z",
+      "originalSize": [
+        753,
+        1184
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Polycarp_of_Smyrna_fresco.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 44600,
+      "webpQuality": 72,
+      "size": [
+        519,
+        816
+      ],
+      "derivedSha256": "df04a2144a32bff5f50409278d1e3474b7e5c355fe59543051b69e7b2dd6da99",
+      "commonsLicense": "CC0",
+      "status": "technical_pass_pending_visual_and_license_review",
+      "report": "tools/final-seven-replacement-audit-result.json",
+      "run": 49776125021,
+      "visualApproval": false,
+      "licenseApproval": false,
+      "active": false,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Polycarp_of_Smyrna_fresco.jpg"
+    },
+    {
+      "id": "polycarp",
+      "rank": 2,
+      "file": "Polycarp of Smyrna, Menologion of Basil II.png",
+      "sourceSha1": "b78accad31d3f8b2f894680f19c0332869aef18a",
+      "sourceBytes": 2064727,
+      "timestamp": "2025-08-17T10:35:04Z",
+      "originalSize": [
+        979,
+        668
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Polycarp_of_Smyrna%2C_Menologion_of_Basil_II.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 47416,
+      "webpQuality": 72,
+      "size": [
+        500,
+        341
+      ],
+      "derivedSha256": "d0082ea238355f131c09851fed52657780d90bb9e4277f248ba3000240cb4ee7",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review",
+      "report": "tools/final-seven-replacement-audit-result.json",
+      "run": 49776125021,
+      "visualApproval": false,
+      "licenseApproval": false,
+      "active": false,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Polycarp_of_Smyrna%2C_Menologion_of_Basil_II.png"
+    },
+    {
+      "id": "onesimus_apostle",
+      "rank": 1,
+      "file": "Onesimus of Byzantium (Menologion of Basil II).jpg",
+      "sourceSha1": "4e403248c29db5c2003ae45073a67a6544734ba2",
+      "sourceBytes": 1519517,
+      "timestamp": "2012-08-13T14:07:41Z",
+      "originalSize": [
+        2126,
+        1414
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/7/72/Onesimus_of_Byzantium_%28Menologion_of_Basil_II%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 45440,
+      "webpQuality": 72,
+      "size": [
+        589,
+        392
+      ],
+      "derivedSha256": "f802b258d10bdbaa490fbcedfc370ffbe536c82867f830881c29d9e9bbc3fc4e",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review",
+      "report": "tools/final-seven-replacement-audit-result.json",
+      "run": 49776125021,
+      "visualApproval": false,
+      "licenseApproval": false,
+      "active": false,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Onesimus_of_Byzantium_(Menologion_of_Basil_II).jpg"
+    },
+    {
+      "id": "john_cassian",
+      "rank": 1,
+      "file": "John Cassian.jpeg",
+      "sourceSha1": "ce0ebcd73286aff8ed6e08922ad82854b6c57207",
+      "sourceBytes": 373600,
+      "timestamp": "2015-01-31T13:27:09Z",
+      "originalSize": [
+        1118,
+        1600
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a0/John_Cassian.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 47640,
+      "webpQuality": 68,
+      "size": [
+        570,
+        816
+      ],
+      "derivedSha256": "6841581138f9b606b3dbc8dee4bb5af9e6780a8ce94dea83aad7917fdc679c5f",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review",
+      "report": "tools/final-seven-replacement-audit-result.json",
+      "run": 49776125021,
+      "visualApproval": false,
+      "licenseApproval": false,
+      "active": false,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:John_Cassian.jpeg"
+    },
+    {
+      "id": "cornelius_centurion",
+      "rank": 1,
+      "file": "Cornelius the centurion (Menologion of Basil II).jpg",
+      "sourceSha1": "eb113a475493c7145d3629ed292102f014a99f98",
+      "sourceBytes": 546584,
+      "timestamp": "2016-02-26T12:01:16Z",
+      "originalSize": [
+        1076,
+        746
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Cornelius_the_centurion_%28Menologion_of_Basil_II%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 45786,
+      "webpQuality": 78,
+      "size": [
+        500,
+        347
+      ],
+      "derivedSha256": "648486a2058bd23ffcd61b181d1f25f6c7d371d0634091f61a10a65c493f79a8",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review",
+      "report": "tools/final-seven-replacement-audit-result.json",
+      "run": 49776125021,
+      "visualApproval": false,
+      "licenseApproval": false,
+      "active": false,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Cornelius_the_centurion_(Menologion_of_Basil_II).jpg"
+    },
+    {
+      "id": "pamphilus_caesarea",
+      "rank": 1,
+      "file": "Pamphilus of Caesarea.jpg",
+      "sourceSha1": "b88ce1b1af3ca00640b7963f428f0214773c4f32",
+      "sourceBytes": 294858,
+      "timestamp": "2016-09-19T08:25:46Z",
+      "originalSize": [
+        863,
+        599
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Pamphilus_of_Caesarea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 48124,
+      "webpQuality": 78,
+      "size": [
+        529,
+        367
+      ],
+      "derivedSha256": "7f786237d377f12d4170b3c4472e2dabc7055fd64de92ad11b5bb9f5729406e3",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review",
+      "report": "tools/pamphilus-replacement-audit-result.json",
+      "run": 49776613219,
+      "visualApproval": false,
+      "licenseApproval": false,
+      "active": false,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Pamphilus_of_Caesarea.jpg"
+    },
+    {
+      "id": "pamphilus_caesarea",
+      "rank": 2,
+      "file": "St. Pamphilus and St. Porphyrius, Martyrs Met DP890981.jpg",
+      "sourceSha1": "225729f652a244adf42da581939371f85ea59173",
+      "sourceBytes": 1348153,
+      "timestamp": "2020-05-20T13:02:24Z",
+      "originalSize": [
+        1693,
+        2073
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c1/St._Pamphilus_and_St._Porphyrius%2C_Martyrs_Met_DP890981.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 43854,
+      "webpQuality": 72,
+      "size": [
+        481,
+        589
+      ],
+      "derivedSha256": "746e631f5a34b9b865143db92ee20a9b365fc510a1df641c155a76eec8c98715",
+      "commonsLicense": "CC0",
+      "status": "technical_pass_pending_visual_and_license_review",
+      "report": "tools/pamphilus-replacement-audit-result.json",
+      "run": 49776613219,
+      "visualApproval": false,
+      "licenseApproval": false,
+      "active": false,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:St._Pamphilus_and_St._Porphyrius%2C_Martyrs_Met_DP890981.jpg"
+    },
+    {
+      "id": "ephrem_syrian",
+      "rank": 1,
+      "file": "Menologion of Basil II - Ephrem the Syrian.jpg",
+      "sourceSha1": "583986c31ed8e9b5f83b404c12e3f6edb71a9e6a",
+      "sourceBytes": 237460,
+      "timestamp": "2026-02-06T19:02:07Z",
+      "originalSize": [
+        734,
+        520
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Menologion_of_Basil_II_-_Ephrem_the_Syrian.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 46644,
+      "webpQuality": 78,
+      "size": [
+        529,
+        375
+      ],
+      "derivedSha256": "0782bcb9045020b9b6cd73c8c45939f50033b50e9e00eabf17e70116b1aa6705",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review",
+      "report": "tools/ephrem-provenance-audit-result.json",
+      "run": 49777217038,
+      "visualApproval": false,
+      "licenseApproval": false,
+      "active": false,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Menologion_of_Basil_II_-_Ephrem_the_Syrian.jpg"
+    },
+    {
+      "id": "ephrem_syrian",
+      "rank": 2,
+      "file": "Жития Святых (1903-1911) - икона 05281 Ефрем Сирин.png",
+      "sourceSha1": "3584cbb9d16058a260628044e265d4f86e9e2f87",
+      "sourceBytes": 26747,
+      "timestamp": "2019-02-02T19:44:13Z",
+      "originalSize": [
+        440,
+        1295
+      ],
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8b/%D0%96%D0%B8%D1%82%D0%B8%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D1%8B%D1%85_%281903-1911%29_-_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0_05281_%D0%95%D1%84%D1%80%D0%B5%D0%BC_%D0%A1%D0%B8%D1%80%D0%B8%D0%BD.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "webpBytes": 43942,
+      "webpQuality": 78,
+      "size": [
+        277,
+        816
+      ],
+      "derivedSha256": "a2f2670281dc8aeb76523e1ee9be2566d9933bfbd17e2eb7fca8051e8a51c575",
+      "commonsLicense": "Public domain",
+      "status": "technical_pass_pending_visual_and_license_review",
+      "report": "tools/ephrem-provenance-audit-result.json",
+      "run": 49777217038,
+      "visualApproval": false,
+      "licenseApproval": false,
+      "active": false,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%B8%D1%82%D0%B8%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D1%8B%D1%85_(1903-1911)_-_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0_05281_%D0%95%D1%84%D1%80%D0%B5%D0%BC_%D0%A1%D0%B8%D1%80%D0%B8%D0%BD.png"
+    }
+  ],
+  "unresolved": [
+    "maurice_martyr",
+    "titus_presbyter_kyiv_caves"
+  ],
+  "editorialCautions": {
+    "ephrem_syrian": "Prefer documented alternatives over Mor Ephrem icon.jpg; Menologion classified among dormitions/relics, verify scene, no approval.",
+    "john_cassian": "Unknown date and artist; obtain independent provenance.",
+    "polycarp": "Resolve rank 1 location discrepancy.",
+    "tatiana": "Territorial public-domain issue remains.",
+    "pamphilus_caesarea": "Territorial caveat for Menologion; CC0 Met candidate is Western devotional print."
+  },
+  "assetsWritten": 0
+}
