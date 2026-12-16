@@ -1,0 +1,95 @@
+name: Personal Basil artwork encoding trial
+on:
+  push:
+    branches:
+      - test/personal-4.2.2
+    paths:
+      - '.github/workflows/personal-basil-encoding.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  trial:
+    if: github.ref == 'refs/heads/test/personal-4.2.2'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Install encoding tools
+        run: |
+          python -m pip install --quiet Pillow==11.3.0
+          if ! command -v cwebp >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y webp
+          fi
+          cwebp -version
+      - name: Trial pinned Basil original without writing app resources
+        run: |
+          python -u - <<'PY'
+          import io, json, runpy, subprocess, tempfile, math
+          from hashlib import sha1, sha256
+          from pathlib import Path
+          from PIL import Image, ImageOps, ImageChops, ImageStat
+          audit = runpy.run_path("tools/audit-base-art-originals.py")
+          report = json.loads(Path("tools/base-art-originals-audit-result.json").read_text())
+          record = next(x for x in report["records"] if x["id"] == "basil")
+          info = audit["commons_info"]("Basil of Caesarea.jpg")
+          assert info["sha1"] == record["sourceSha1"]
+          assert [info["width"], info["height"]] == record["sourceSize"]
+          raw = audit["read_https"](info["url"], "upload.wikimedia.org", 20_000_000)
+          assert len(raw) == record["sourceBytes"] and sha1(raw).hexdigest() == record["sourceSha1"]
+          with Image.open(io.BytesIO(raw)) as im:
+              assert list(im.size) == record["sourceSize"]
+              original = ImageOps.exif_transpose(im).convert("RGB")
+          cap = 48 * 1024
+          trials = []
+          failures = []
+          with tempfile.TemporaryDirectory() as tmp:
+              src = Path(tmp) / "input.png"
+              dst = Path(tmp) / "output.webp"
+              for long_side in (478, 440, 420, 400):
+                  resized = original.copy()
+                  resized.thumbnail((long_side, long_side), Image.Resampling.LANCZOS)
+                  audit["require_quality_dimensions"](resized.size, "basil")
+                  resized.save(src)
+                  for quality in (84, 78, 72, 68):
+                      for preset in ("photo", "picture", "default"):
+                          for sns, sharp in ((25, False), (50, False), (75, False), (50, True)):
+                              cmd = ["cwebp", "-quiet", "-preset", preset, "-q", str(quality),
+                                     "-m", "6", "-sns", str(sns)]
+                              if sharp:
+                                  cmd.append("-sharp_yuv")
+                              cmd += [str(src), "-o", str(dst)]
+                              proc = subprocess.run(cmd, capture_output=True, timeout=20)
+                              if proc.returncode:
+                                  failures.append({"preset": preset, "quality": quality, "error": proc.stderr.decode(errors="replace")[:500]})
+                                  continue
+                              data = dst.read_bytes()
+                              if len(data) > cap:
+                                  continue
+                              with Image.open(io.BytesIO(data)) as im:
+                                  assert im.format == "WEBP" and im.size == resized.size
+                                  decoded = im.convert("RGB")
+                              # Compare to original grid; penalizes loss of spatial detail too.
+                              expanded = decoded.resize(original.size, Image.Resampling.LANCZOS)
+                              rms = ImageStat.Stat(ImageChops.difference(original, expanded)).rms
+                              mse = sum(v*v for v in rms) / 3
+                              psnr = 10 * math.log10(65025 / max(mse, 1e-12))
+                              trials.append({"size": list(decoded.size), "bytes": len(data),
+                                             "quality": quality, "preset": preset, "sns": sns,
+                                             "sharpYuv": sharp, "psnrDb": round(psnr, 4),
+                                             "sha256": sha256(data).hexdigest()})
+          trials.sort(key=lambda x: (x["psnrDb"], x["quality"], x["size"][1]), reverse=True)
+          print(json.dumps({"id": "basil", "sourceSha1": sha1(raw).hexdigest(),
+                            "byteCap": cap, "attempted": 192, "encoderErrors": len(failures),
+                            "qualifyingCandidates": len(trials), "bestCandidates": trials[:10],
+                            "errors": failures[:3], "assetsWritten": 0,
+                            "visualReviewRequired": True}, ensure_ascii=False, indent=2))
+          if not trials:
+              raise SystemExit("No qualifying candidate; original retained")
+          PY
+      - name: Verify no assets changed
+        if: always()
+        run: git diff --exit-code -- app/src/main/assets/art
