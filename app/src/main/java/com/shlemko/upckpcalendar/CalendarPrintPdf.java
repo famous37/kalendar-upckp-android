@@ -40,7 +40,7 @@ final class CalendarPrintPdf {
     private final PdfDocument doc=new PdfDocument();
     private final Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG|Paint.FILTER_BITMAP_FLAG|Paint.SUBPIXEL_TEXT_FLAG);
     private final Typeface serif,serifBold,sans=Typeface.create("sans-serif",Typeface.NORMAL),bold=Typeface.create("sans-serif",Typeface.BOLD);
-    private final int ink,red,gold,shade,rule,w,h;
+    private final int ink,red,gold,shade,rule,w,h,wine,green,pale;
     private final LinkedHashSet<String> used=new LinkedHashSet<>();
     private final PrintDay[][] calendar=new PrintDay[12][];
     private PdfDocument.Page page;
@@ -50,10 +50,13 @@ final class CalendarPrintPdf {
     private CalendarPrintPdf(Context ctx,CalendarData data,Options o){
         this.ctx=ctx;this.data=data;this.o=o;int[] size=o.size();w=size[0];h=size[1];
         serif=Typeface.createFromAsset(ctx.getAssets(),"fonts/NotoSerif-Regular.ttf");
-        serifBold=Typeface.create(serif,Typeface.BOLD);
-        ink=o.color?0xff27221e:0xff333333;
+        serifBold=Typeface.createFromAsset(ctx.getAssets(),"fonts/NotoSerif-Bold.ttf");
+        ink=o.color?0xff302923:0xff333333;
+        wine=o.color?0xff5b1b28:Color.BLACK;
+        green=o.color?0xff52664b:0xff777777;
+        pale=o.color?0xfff9f5ed:0xfff5f5f5;
         red=o.color?0xff60242d:Color.BLACK;
-        gold=o.color?0xff94703b:0xff777777;
+        gold=o.color?0xffa47b40:0xff777777;
         shade=o.color?0xfff2eadb:0xffeaeaea;
         rule=o.color?0xffd3c8b6:0xffc8c8c8;
     }
@@ -108,66 +111,68 @@ final class CalendarPrintPdf {
     /** Eight-ended Orthodox cross, in vector geometry independent of fonts and artwork. */
     private void orthodoxCross(float cx,float top,float height,int color){
         Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);
-        p.setColor(color);p.setStyle(Paint.Style.STROKE);
-        p.setStrokeWidth(height*.075f);p.setStrokeCap(Paint.Cap.SQUARE);
-        c.drawLine(cx,top+height*.045f,cx,top+height*.955f,p);
-        c.drawLine(cx-height*.16f,top+height*.22f,cx+height*.16f,top+height*.22f,p);
-        c.drawLine(cx-height*.32f,top+height*.43f,cx+height*.32f,top+height*.43f,p);
-        // The footrest rises to the viewer's left (Christ's right).
-        c.drawLine(cx-height*.19f,top+height*.65f,cx+height*.19f,top+height*.79f,p);
+        p.setStyle(Paint.Style.STROKE);p.setStrokeCap(Paint.Cap.SQUARE);
+        float[][] segments={{0,.06f,0,.94f},{-.17f,.24f,.17f,.24f},{-.33f,.44f,.33f,.44f},{-.20f,.66f,.20f,.80f}};
+        for(int layer=0;layer<2;layer++){
+            p.setColor(layer==0?gold:color);p.setStrokeWidth(height*(layer==0?.097f:.073f));
+            for(float[] s:segments)c.drawLine(cx+s[0]*height,top+s[1]*height,cx+s[2]*height,top+s[3]*height,p);
+        }
     }
-    /** Vector early-Christian ornament: botanical vine, not abstract rings. */
     private void sign(float x,float y,float r,int kind,int color){
         c.save();c.translate(x,y);c.scale(r,r);
         Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);p.setColor(color);p.setStyle(Paint.Style.STROKE);
-        p.setStrokeWidth(.10f);p.setStrokeCap(Paint.Cap.ROUND);p.setStrokeJoin(Paint.Join.ROUND);
+        p.setStrokeWidth(.10625f);p.setStrokeCap(Paint.Cap.ROUND);p.setStrokeJoin(Paint.Join.ROUND);
         Path q=new Path();
-        if(kind==0){ // Ichthys
-            q.moveTo(-1.1f,0);q.cubicTo(-.45f,-.85f,.36f,-.48f,1.03f,.58f);
-            q.moveTo(-1.1f,0);q.cubicTo(-.45f,.85f,.36f,.48f,1.03f,-.58f);
-            c.drawPath(q,p);p.setStyle(Paint.Style.FILL);c.drawCircle(-.72f,-.04f,.06f,p);
-        }else if(kind==1){ // anchor
-            c.drawCircle(0,-.80f,.15f,p);c.drawLine(0,-.65f,0,.83f,p);
-            c.drawLine(-.5f,-.28f,.5f,-.28f,p);
-            q.moveTo(-.84f,.18f);q.cubicTo(-.86f,.85f,-.35f,1.02f,0,.83f);
-            q.cubicTo(.35f,1.02f,.86f,.85f,.84f,.18f);
-            q.moveTo(-1,.41f);q.lineTo(-.84f,.18f);q.lineTo(-.62f,.41f);
-            q.moveTo(.62f,.41f);q.lineTo(.84f,.18f);q.lineTo(1,.41f);c.drawPath(q,p);
-        }else if(kind==2){ // Chi-Rho, secondary ornament only
-            c.drawLine(0,-1,0,1,p);c.drawLine(-.7f,-.65f,.7f,.65f,p);
-            c.drawLine(-.7f,.65f,.7f,-.65f,p);
-            q.moveTo(0,-.95f);q.cubicTo(.82f,-1,.83f,-.23f,0,-.25f);c.drawPath(q,p);
-        }else{ // vine with lobed leaves and grape cluster
-            q.moveTo(-2,0);q.cubicTo(-1.2f,-.65f,-.7f,.65f,0,0);q.cubicTo(.7f,-.65f,1.2f,.65f,2,0);
-            c.drawPath(q,p);
-            for(int i=0;i<2;i++){
-                c.save();c.translate(i==0?-1.05f:1.02f,0);if(i==1)c.scale(-1,-1);
-                Path leaf=new Path();leaf.moveTo(0,0);leaf.lineTo(-.37f,-.28f);leaf.lineTo(-.65f,-.25f);
-                leaf.lineTo(-.63f,-.56f);leaf.lineTo(-.83f,-.74f);leaf.lineTo(-.42f,-.78f);
-                leaf.lineTo(-.21f,-1.08f);leaf.lineTo(.03f,-.82f);leaf.lineTo(.33f,-.92f);
-                leaf.lineTo(.29f,-.58f);leaf.lineTo(.52f,-.38f);leaf.lineTo(.20f,-.28f);leaf.close();
-                c.drawPath(leaf,p);c.drawLine(0,0,-.21f,-.81f,p);c.restore();
+        if(kind==0){
+            q.moveTo(-1.5f,0);q.cubicTo(-.5f,-1,.5f,-.6f,1.3f,.75f);
+            q.moveTo(-1.5f,0);q.cubicTo(-.5f,1,.5f,.6f,1.3f,-.75f);
+            c.drawPath(q,p);p.setStyle(Paint.Style.FILL);c.drawCircle(-.95f,-.06f,.09f,p);
+        }else if(kind==1){
+            c.drawCircle(0,-.9f,.17f,p);c.drawLine(0,-.72f,0,.88f,p);c.drawLine(-.57f,-.28f,.57f,-.28f,p);
+            q.moveTo(-.94f,.18f);q.cubicTo(-.9f,.83f,-.37f,1.1f,0,.88f);
+            q.cubicTo(.37f,1.1f,.9f,.83f,.94f,.18f);
+            q.moveTo(-1.13f,.48f);q.lineTo(-.94f,.18f);q.lineTo(-.62f,.44f);
+            q.moveTo(.62f,.44f);q.lineTo(.94f,.18f);q.lineTo(1.13f,.48f);c.drawPath(q,p);
+        }else if(kind==2){
+            c.drawLine(0,-1.05f,0,1.05f,p);c.drawLine(-.75f,-.7f,.75f,.7f,p);
+            c.drawLine(-.75f,.7f,.75f,-.7f,p);q.moveTo(0,-1.02f);q.cubicTo(.99f,-1.1f,.99f,-.21f,0,-.22f);c.drawPath(q,p);
+        }else{
+            q.moveTo(-2.4f,0);q.cubicTo(-1.6f,-.65f,-.8f,.65f,0,0);q.cubicTo(.8f,-.65f,1.6f,.65f,2.4f,0);c.drawPath(q,p);
+            for(int s:new int[]{-1,1}){
+                c.save();c.scale(s,1);
+                Path leaf=new Path();leaf.moveTo(.85f,.1f);leaf.lineTo(.6f,-.4f);leaf.lineTo(.35f,-.52f);
+                leaf.lineTo(.7f,-.65f);leaf.lineTo(.86f,-1.13f);leaf.lineTo(1.12f,-.77f);leaf.lineTo(1.53f,-.86f);
+                leaf.lineTo(1.39f,-.48f);leaf.lineTo(1.67f,-.27f);leaf.lineTo(1.2f,-.25f);leaf.close();
+                p.setStyle(Paint.Style.FILL);p.setColor(o.color?0xffedf0e5:0xffeeeeee);c.drawPath(leaf,p);
+                p.setStyle(Paint.Style.STROKE);p.setColor(green);p.setStrokeWidth(.09375f);c.drawPath(leaf,p);
+                p.setStrokeWidth(.075f);c.drawLine(.85f,.1f,.9f,-.88f,p);
+                p.setColor(color);p.setStrokeWidth(.10625f);Path tendril=new Path();tendril.moveTo(1.5f,0);
+                tendril.cubicTo(2,-.3f,2.15f,-.85f,1.82f,-.75f);tendril.cubicTo(1.58f,-.68f,1.8f,-.45f,1.93f,-.61f);
+                c.drawPath(tendril,p);c.restore();
             }
-            c.drawLine(0,0,0,.26f,p);
-            for(int row=0;row<3;row++)for(int j=0;j<3-row;j++)
-                c.drawCircle((j-(2-row)/2f)*.28f,.38f+row*.25f,.115f,p);
-            Path tendril=new Path();tendril.moveTo(.35f,-.12f);tendril.cubicTo(.48f,-.7f,.95f,-.76f,.82f,-.42f);c.drawPath(tendril,p);
+            c.drawLine(0,0,0,.26f,p);p.setStrokeWidth(.075f);
+            for(int j=0;j<3;j++)for(int k=0;k<3-j;k++){
+                float gx=(k-(2-j)/2f)*.3f,gy=.36f+j*.28f;
+                p.setStyle(Paint.Style.FILL);p.setColor(o.color?0xffe5c98f:0xffcccccc);c.drawCircle(gx,gy,.13f,p);
+                p.setStyle(Paint.Style.STROKE);p.setColor(color);c.drawCircle(gx,gy,.13f,p);
+            }
         }
         c.restore();
     }
     private void sacred(float x,float top,float height,int color,int side){
-        orthodoxCross(x,top,height,color);
-        center("Α",x-height*.78f,top+height*.56f,height*.30f,side,serif);
-        center("Ω",x+height*.78f,top+height*.56f,height*.30f,side,serif);
+        orthodoxCross(x,top,height,wine);
+        center("Α",x-height*.63f,top+height*.52f,height*.25f,side,serif);
+        center("Ω",x+height*.63f,top+height*.52f,height*.25f,side,serif);
     }
     private void frieze(float left,float yy,float width,float radius){
-        int count=Math.max(3,Math.min(13,Math.round(width/Math.max(44,radius*12))));
-        float step=width/count;float r=Math.min(radius,step/8);
-        for(int i=0;i<count;i++){
-            float mid=left+(i+.5f)*step;
-            int kind=(i%3!=1)?3:(i/3)%3;float half=(kind==3?2.3f:1.4f)*r;
+        friezePattern(left,yy,width,radius,new int[]{3,0,3,1,3,2,3,0,3});
+    }
+    private void friezePattern(float left,float yy,float width,float radius,int[] seq){
+        float step=width/seq.length,r=Math.min(radius,step/6);
+        for(int i=0;i<seq.length;i++){
+            float mid=left+(i+.5f)*step,half=r*(seq[i]==3?2.55f:1.75f);
             line(left+i*step+2,yy,mid-half,yy,gold);line(mid+half,yy,left+(i+1)*step-2,yy,gold);
-            sign(mid,yy,r,kind,gold);
+            sign(mid,yy,r,seq[i],gold);
         }
     }
     private void manuscriptFrame(float width,float height,float inset){
@@ -206,7 +211,7 @@ final class CalendarPrintPdf {
     private void flowPage(){
         begin();float mid=w/2f;
         line(28,25,mid-12,25,gold);line(mid+12,25,w-28,25,gold);
-        sign(mid,25,4,0,gold);
+        sign(mid,25,4.4f,new int[]{3,0,1,2}[((Math.max(2,n)-2)/24)%4],gold);
         line(28,h-26,w-28,h-26,rule);
         center(String.valueOf(n),mid,h-12,9,ink,serif);y=39;
     }
@@ -310,7 +315,7 @@ final class CalendarPrintPdf {
     private void ornament(float cx,float yy,float width){
         frieze(cx-width/2,yy,width,Math.min(4,width/100f));
     }
-    private void image(String id,float x,float top,float width,float height){
+    private RectF image(String id,float x,float top,float width,float height){
         Bitmap source=PrintArtwork.decode(ctx,id);
         if(source==null)throw new IllegalStateException("Cannot decode approved print artwork: "+id);
         Bitmap reduced=null,monochrome=null;
@@ -342,6 +347,7 @@ final class CalendarPrintPdf {
             }
             c.drawBitmap(printable,null,new RectF(l,t,l+bw,t+bh),paint);
             used.add(id);
+            return new RectF(l,t,l+bw,t+bh);
         }finally{
             paint.setColorFilter(null);
             if(monochrome!=null)monochrome.recycle();
@@ -374,7 +380,7 @@ final class CalendarPrintPdf {
         c.save();c.translate(ox,oy);c.scale(pw/595f,ph/420f);fill(0,0,595,420,Color.WHITE);
         // Reserve the upper 20 pt for binding and keep the heading below it.
         manuscriptFrame(595,420,8);
-        sign(297.5f,20,3.6f,3,gold);
+        sign(297.5f,20,4.8f,3,gold);
         monthRibbon(month(m).toUpperCase(o.locale)+" · "+o.year,20,30,555,32,23);
         String a=illustration?monthArt(m):null;
         float gx=a==null?25:220;
@@ -515,7 +521,7 @@ final class CalendarPrintPdf {
         finish();
     }
     /** Colophon: language-specific, separate safe footer zones. */
-    private String contacts(){return tr("Електронна пошта: ","Email: ")+"drvasylshlemko@gmail.com  ·  "+tr("Вебсайт: ","Website: ")+"drshlemko.com";}
+    private String contacts(){return "drvasylshlemko@gmail.com · drshlemko.com";}
     private void authorBlock(float x,float top,float width,float size,int color){
         fitCenter(author(),x,top+size,size,width,color,serif);
         fitCenter(contacts(),x,top+size*2.35f,size*.85f,width,color,sans);
