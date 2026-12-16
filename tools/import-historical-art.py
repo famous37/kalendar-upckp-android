@@ -15,6 +15,7 @@ parser.add_argument("--android-only", action="store_true", help="Do not modify w
 parser.add_argument("--audit-only", action="store_true", help="Verify source and derived bytes without writing app or web assets")
 parser.add_argument("--id", action="append", default=[], help="Audit only the specified artwork ID; repeat as needed")
 parser.add_argument("--offline", action="store_true", help="Audit only already-cached originals with pinned SHA-1, without network access")
+parser.add_argument("--collect-errors", action="store_true", help="Collect per-image quality failures; never write an incomplete catalogue")
 args = parser.parse_args()
 if (args.id or args.offline) and not args.audit_only:
     parser.error("--id and --offline require --audit-only")
@@ -134,34 +135,44 @@ def download_verified(item):
     return raw
 
 prepared = []
+failures = []
 for item in items:
-    if item["license"].startswith("CC BY") and (not item.get("licenseUrl","").startswith("https://creativecommons.org/licenses/") or not item.get("artist_en") or not item.get("artist")):
-        raise SystemExit("Incomplete CC attribution: "+item["id"])
-    raw = download_verified(item)
-    with Image.open(io.BytesIO(raw)) as original:
-        if "original_width" in item and original.size != (item["original_width"],item["original_height"]):
-            raise SystemExit("Unexpected source dimensions: "+item["id"])
-        image = ImageOps.exif_transpose(original).convert("RGB")
-        if "crop" in item:
-            x,y,w,h = item["crop"]
-            if image.size != (item["original_width"],item["original_height"]) or min(x,y)<0 or min(w,h)<=0 or x+w>image.width or y+h>image.height:
-                raise SystemExit("Invalid annotated crop: "+item["id"])
-            image = image.crop((x,y,x+w,y+h))
-        require_quality_dimensions(image.size, item["id"])
-        image, data, quality = encode_webp(image, item)
-        require_quality_dimensions(image.size, item["id"])
-    credit = {k: item[k] for k in ("id","title","title_en","file","source","artist","license")}
-    for key in ("artist_en", "licenseUrl"):
-        if key in item: credit[key] = item[key]
-    credit.update(width=image.width,height=image.height,webpQuality=quality,webpBytes=len(data),
-        changes=("Кадрування; " if "crop" in item else "")+"перетворення на WebP, за потреби зменшення розміру",
-        changes_en=("Cropping; " if "crop" in item else "")+"WebP conversion, downscaling if needed",
-        sourceSha1=sha1(raw).hexdigest(),derivedSha256=sha256(data).hexdigest())
-    with Image.open(io.BytesIO(data)) as check:
-        if check.format!="WEBP" or check.size!=(credit["width"],credit["height"]):
-            raise SystemExit("Invalid derived image: "+item["id"])
-        check.verify()
-    prepared.append((credit,data))
+    try:
+        if item["license"].startswith("CC BY") and (not item.get("licenseUrl","").startswith("https://creativecommons.org/licenses/") or not item.get("artist_en") or not item.get("artist")):
+            raise SystemExit("Incomplete CC attribution: "+item["id"])
+        raw = download_verified(item)
+        with Image.open(io.BytesIO(raw)) as original:
+            if "original_width" in item and original.size != (item["original_width"],item["original_height"]):
+                raise SystemExit("Unexpected source dimensions: "+item["id"])
+            image = ImageOps.exif_transpose(original).convert("RGB")
+            if "crop" in item:
+                x,y,w,h = item["crop"]
+                if image.size != (item["original_width"],item["original_height"]) or min(x,y)<0 or min(w,h)<=0 or x+w>image.width or y+h>image.height:
+                    raise SystemExit("Invalid annotated crop: "+item["id"])
+                image = image.crop((x,y,x+w,y+h))
+            require_quality_dimensions(image.size, item["id"])
+            image, data, quality = encode_webp(image, item)
+            require_quality_dimensions(image.size, item["id"])
+        credit = {k: item[k] for k in ("id","title","title_en","file","source","artist","license")}
+        for key in ("artist_en", "licenseUrl"):
+            if key in item: credit[key] = item[key]
+        credit.update(width=image.width,height=image.height,webpQuality=quality,webpBytes=len(data),
+            changes=("Кадрування; " if "crop" in item else "")+"перетворення на WebP, за потреби зменшення розміру",
+            changes_en=("Cropping; " if "crop" in item else "")+"WebP conversion, downscaling if needed",
+            sourceSha1=sha1(raw).hexdigest(),derivedSha256=sha256(data).hexdigest())
+        with Image.open(io.BytesIO(data)) as check:
+            if check.format!="WEBP" or check.size!=(credit["width"],credit["height"]):
+                raise SystemExit("Invalid derived image: "+item["id"])
+            check.verify()
+        prepared.append((credit,data))
+    except ValueError as exc:
+        if not args.collect_errors:
+            raise
+        failures.append({"id": item["id"], "error": str(exc)})
+        print("Quality rejection:", item["id"], str(exc), flush=True)
+if failures:
+    print(json.dumps({"prepared": len(prepared), "qualityFailures": failures}, ensure_ascii=False, indent=2), flush=True)
+    raise SystemExit("Incomplete artwork catalogue; no resources written")
 if args.audit_only:
     print(json.dumps({"verified":len(prepared),"derivedBytes":sum(len(data) for _,data in prepared),"records":[credit for credit,_ in prepared]},ensure_ascii=False,indent=2))
     raise SystemExit(0)
