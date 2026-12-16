@@ -64,18 +64,28 @@ final class PrintArtwork {
             default:return 40;
         }
     }
-    static boolean available(Context ctx,String id){
-        if(!allowed.contains(id))return false;
-        try(InputStream in=ctx.getAssets().open("print-art/"+id+".webp")){
-            BitmapFactory.Options opts=new BitmapFactory.Options();opts.inJustDecodeBounds=true;
-            BitmapFactory.decodeStream(in,null,opts);
-            return Math.min(opts.outWidth,opts.outHeight)>=1000&&Math.max(opts.outWidth,opts.outHeight)<=5000
-                &&(long)opts.outWidth*opts.outHeight<=16000000L;
-        }catch(Exception e){return false;}
+    private static final String[] FORMATS={".webp",".png"};
+    private static String assetPath(Context ctx,String id){
+        if(!allowed.contains(id))return null;
+        for(String extension:FORMATS){
+            String path="print-art/"+id+extension;
+            try(InputStream in=ctx.getAssets().open(path)){
+                BitmapFactory.Options opts=new BitmapFactory.Options();
+                opts.inJustDecodeBounds=true;
+                BitmapFactory.decodeStream(in,null,opts);
+                String expected=extension.equals(".png")?"image/png":"image/webp";
+                if(expected.equals(opts.outMimeType)&&Math.min(opts.outWidth,opts.outHeight)>=1000
+                    &&Math.max(opts.outWidth,opts.outHeight)<=5000
+                    &&(long)opts.outWidth*opts.outHeight<=16000000L)return path;
+            }catch(Exception ignored){}
+        }
+        return null;
     }
+    static boolean available(Context ctx,String id){return assetPath(ctx,id)!=null;}
     static Bitmap decode(Context ctx,String id){
-        if(!available(ctx,id))return null;
-        try(InputStream in=ctx.getAssets().open("print-art/"+id+".webp")){
+        String path=assetPath(ctx,id);
+        if(path==null)return null;
+        try(InputStream in=ctx.getAssets().open(path)){
             BitmapFactory.Options opts=new BitmapFactory.Options();opts.inPreferredConfig=Bitmap.Config.ARGB_8888;
             return BitmapFactory.decodeStream(in,null,opts);
         }catch(Exception e){return null;}
