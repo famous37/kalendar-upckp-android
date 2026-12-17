@@ -9,6 +9,24 @@ import java.util.Calendar;
 
 public final class DailyReminder extends BroadcastReceiver {
     private static final String FIRE="com.shlemko.upckpcalendar.DAILY", CHANNEL="church_day";
+    private static final String OPEN_DAY="com.shlemko.upckpcalendar.OPEN_REMINDER";
+    private static final String EXTRA_DAY="reminder_civil_jdn";
+    static final String LAST_DAY="last_posted_reminder_jdn";
+
+    static Intent openIntent(Context c,int jdn) {
+        return new Intent(c,MainActivity.class).setAction(OPEN_DAY).putExtra(EXTRA_DAY,jdn)
+                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP|Intent.FLAG_ACTIVITY_SINGLE_TOP);
+    }
+    // MainActivity is exported. Treat the extra only as a bounded date, never an instruction.
+    static int targetDay(Intent intent) {
+        if (!OPEN_DAY.equals(intent.getAction())) return 0;
+        int jdn=intent.getIntExtra(EXTRA_DAY,0);
+        return CalendarMath.supported(jdn)?jdn:0;
+    }
+    static boolean alreadyPosted(SharedPreferences p,int jdn) {
+        try { return p.getInt(LAST_DAY,0)==jdn; }
+        catch (ClassCastException invalid) { return false; }
+    }
     private static PendingIntent alarm(Context c) {
         return PendingIntent.getBroadcast(c,672,new Intent(c,DailyReminder.class).setAction(FIRE),PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);
     }
@@ -65,8 +83,10 @@ public final class DailyReminder extends BroadcastReceiver {
     }
     @Override public void onReceive(Context c,Intent intent) {
         c=CalendarPreferences.localized(c);
-        if(FIRE.equals(intent.getAction()) && enabled(CalendarPreferences.prefs(c)) && allowed(c)) {
-            ChurchDate d=CalendarPreferences.date(c,ChurchDate.today());
+        SharedPreferences prefs=CalendarPreferences.prefs(c);
+        int today=ChurchDate.today();
+        if(FIRE.equals(intent.getAction()) && enabled(prefs) && allowed(c) && !alreadyPosted(prefs,today)) {
+            ChurchDate d=CalendarPreferences.date(c,today);
             try {
                 CalendarData.Day record=d.record(CalendarData.load(c));
                 String label=DayAppearance.title(d.movable().isEmpty()?record.headline():d.movable(),d.locale);
@@ -76,13 +96,15 @@ public final class DailyReminder extends BroadcastReceiver {
                     manager.createNotificationChannel(new NotificationChannel(CHANNEL,c.getString(R.string.notification_channel),NotificationManager.IMPORTANCE_DEFAULT));
                     notification=new Notification.Builder(c,CHANNEL);
                 } else notification=new Notification.Builder(c);
-                Intent open=new Intent(c,MainActivity.class).putExtra("open_today",true).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP|Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                Intent open=openIntent(c,d.jdn);
                 notification.setSmallIcon(R.drawable.ic_notification).setColor(CalendarUi.WINE)
                     .setContentTitle(d.weekday()+" · "+ChurchDate.format(d.old,d.locale)+" "+CalendarPreferences.label(c))
                     .setContentText(label).setStyle(new Notification.BigTextStyle().bigText(label))
                     .setContentIntent(PendingIntent.getActivity(c,673,open,PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT))
                     .setAutoCancel(true).setCategory(Notification.CATEGORY_REMINDER);
                 manager.notify(673,notification.build());
+                // A clock change or delivery retry must not re-alert on this local day.
+                prefs.edit().putInt(LAST_DAY,d.jdn).apply();
             } catch (Exception error) {android.util.Log.e("CalendarReminder","Daily entry",error);}
         }
         schedule(c);

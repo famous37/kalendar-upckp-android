@@ -90,6 +90,8 @@ public final class MainActivity extends Activity {
         int last = prefs.contains("civil_jdn") ? prefs.getInt("civil_jdn", observedToday)
                 : ChurchDate.fromMillis(prefs.getLong("last_selected_day", System.currentTimeMillis()));
         if (last == prefs.getInt("seen_today", observedToday) || getIntent().getBooleanExtra("open_today", false)) last = observedToday;
+        int reminderDay=DailyReminder.targetDay(getIntent());
+        if (reminderDay!=0) last=reminderDay;
         date = new ChurchDate(last);
         boolean sameDay=last==prefs.getInt("civil_jdn",last);
         dayFirst=sameDay?Math.max(0,prefs.getInt("day_first",0)):0;
@@ -620,10 +622,15 @@ public final class MainActivity extends Activity {
     @Override protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
-        if (intent.getBooleanExtra("open_today", false) && date != null) {
+        int target=DailyReminder.targetDay(intent);
+        if (target==0 && intent.getBooleanExtra("open_today",false)) target=ChurchDate.today();
+        if (target!=0 && date!=null) {
+            // The activity might have been stopped across midnight. Do not advance
+            // the selected reminder to today's date in onStart().
+            observedToday=ChurchDate.today();
             detailOrigin = Screen.DAY;
-            if (screen == Screen.DAY) selectDay(ChurchDate.today());
-            else navigateToDay(ChurchDate.today());
+            if (screen == Screen.DAY) selectDay(target);
+            else navigateToDay(target);
         }
     }
     @Override protected void onStart() {

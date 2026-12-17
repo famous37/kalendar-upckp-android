@@ -42,6 +42,8 @@ public class IdleReminderTest {
         NotificationManager manager = c.getSystemService(NotificationManager.class);
         SharedPreferences p = CalendarPreferences.prefs(c);
         SharedPreferences.Editor restore = p.edit();
+        if (p.contains(DailyReminder.LAST_DAY)) restore.putInt(DailyReminder.LAST_DAY,p.getInt(DailyReminder.LAST_DAY,0));
+        else restore.remove(DailyReminder.LAST_DAY);
         if (p.contains("daily_reminder")) restore.putBoolean("daily_reminder",DailyReminder.enabled(p));
         else restore.remove("daily_reminder");
         if (p.contains("reminder_minutes")) restore.putInt("reminder_minutes",DailyReminder.minutes(p));
@@ -58,7 +60,7 @@ public class IdleReminderTest {
             target.set(Calendar.SECOND, 0);
             target.set(Calendar.MILLISECOND, 0);
             int minutes = target.get(Calendar.HOUR_OF_DAY)*60 + target.get(Calendar.MINUTE);
-            p.edit().putBoolean("daily_reminder",true).putInt("reminder_minutes",minutes).commit();
+            p.edit().remove(DailyReminder.LAST_DAY).putBoolean("daily_reminder",true).putInt("reminder_minutes",minutes).commit();
             DailyReminder.schedule(c);
             long deadline = SystemClock.elapsedRealtime() + 180000;
             while (!active(manager) && SystemClock.elapsedRealtime() < deadline) {

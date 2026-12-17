@@ -9,6 +9,7 @@ import android.content.SharedPreferences;
 import android.os.Build;
 import android.os.SystemClock;
 import android.service.notification.StatusBarNotification;
+import androidx.test.core.app.ActivityScenario;
 import androidx.test.platform.app.InstrumentationRegistry;
 import java.util.TimeZone;
 import org.junit.Test;
@@ -61,6 +62,8 @@ public class CalendarDeliveryTest {
         NotificationManager manager = c.getSystemService(NotificationManager.class);
         SharedPreferences prefs = CalendarPreferences.prefs(c);
         boolean hadKey = prefs.contains("daily_reminder");
+        boolean hadLast = prefs.contains(DailyReminder.LAST_DAY);
+        int last = prefs.getInt(DailyReminder.LAST_DAY,0);
         boolean previous = DailyReminder.enabled(prefs);
         instrumentation.getUiAutomation().grantRuntimePermission(c.getPackageName(),
                 Manifest.permission.POST_NOTIFICATIONS);
@@ -69,7 +72,7 @@ public class CalendarDeliveryTest {
         try {
             assertTrue(DailyReminder.allowed(c));
             assertNull(posted(manager));
-            prefs.edit().putBoolean("daily_reminder", false).commit();
+            prefs.edit().remove(DailyReminder.LAST_DAY).putBoolean("daily_reminder", false).commit();
             receiver.onReceive(c, fire);
             SystemClock.sleep(500);
             assertNull(posted(manager));
@@ -85,13 +88,64 @@ public class CalendarDeliveryTest {
             assertNotNull(result.contentIntent);
             assertNotNull(result.extras.getCharSequence(Notification.EXTRA_TITLE));
             assertNotNull(result.extras.getCharSequence(Notification.EXTRA_TEXT));
+            assertTrue(DailyReminder.alreadyPosted(prefs,ChurchDate.today()));
+            manager.cancel(673);
+            long end = SystemClock.elapsedRealtime() + 5000;
+            while (posted(manager) != null && SystemClock.elapsedRealtime() < end)
+                SystemClock.sleep(50);
+            assertNull(posted(manager));
+            receiver.onReceive(c,fire);
+            SystemClock.sleep(500);
+            assertNull("A retry must not restore a dismissed reminder on the same day",posted(manager));
         } finally {
             manager.cancel(673);
             SharedPreferences.Editor edit = prefs.edit();
+            if (hadLast) edit.putInt(DailyReminder.LAST_DAY,last);
+            else edit.remove(DailyReminder.LAST_DAY);
             if (hadKey) edit.putBoolean("daily_reminder", previous);
             else edit.remove("daily_reminder");
             edit.commit();
             DailyReminder.schedule(c);
+        }
+    }
+
+    @Test public void lateReminderOpensItsOwnDayButWidgetOpensToday() {
+        Context c=InstrumentationRegistry.getInstrumentation().getTargetContext();
+        int yesterday=ChurchDate.today()-1;
+        Intent launch=DailyReminder.openIntent(c,yesterday).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        try (ActivityScenario<MainActivity> activity=ActivityScenario.launch(launch)) {
+            activity.onActivity(a->{
+                assertEquals(yesterday,a.date.jdn);
+                a.navigate(MainActivity.Screen.MONTH);
+                a.onNewIntent(DailyReminder.openIntent(c,yesterday-1));
+                assertEquals(MainActivity.Screen.DAY,a.screen);
+                assertEquals(yesterday-1,a.date.jdn);
+            });
+            activity.recreate();
+            activity.onActivity(a->{
+                assertEquals(yesterday-1,a.date.jdn);
+                a.onNewIntent(DailyReminder.openIntent(c,Integer.MAX_VALUE));
+                assertEquals(yesterday-1,a.date.jdn);
+                a.onNewIntent(new Intent(c,MainActivity.class).putExtra("open_today",true));
+                assertEquals(ChurchDate.today(),a.date.jdn);
+            });
+        }
+    }
+
+    @Test public void reminderDeduplicationUsesCivilDayNotElapsedHours() {
+        Context c=InstrumentationRegistry.getInstrumentation().getTargetContext();
+        SharedPreferences p=c.getSharedPreferences("reminder_day_test",0);
+        try {
+            int j=CalendarMath.gregorianToJdn(2028,2,29);
+            p.edit().putInt(DailyReminder.LAST_DAY,j).apply();
+            assertTrue(DailyReminder.alreadyPosted(p,j));
+            assertFalse(DailyReminder.alreadyPosted(p,j+1));
+            p.edit().putString(DailyReminder.LAST_DAY,"invalid").apply();
+            assertFalse(DailyReminder.alreadyPosted(p,j));
+            assertEquals(0,DailyReminder.targetDay(DailyReminder.openIntent(c,-1)));
+            assertEquals(0,DailyReminder.targetDay(DailyReminder.openIntent(c,j).setAction(null)));
+        } finally {
+            p.edit().clear().apply();
         }
     }
 }
