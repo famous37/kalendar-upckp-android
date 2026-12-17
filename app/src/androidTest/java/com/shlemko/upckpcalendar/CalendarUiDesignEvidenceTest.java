@@ -100,8 +100,10 @@ public final class CalendarUiDesignEvidenceTest {
         onView(withContentDescription(tr("Наступний місяць","Next month")))
             .perform(ReaderTestActions.safeScrollTo()).check(matches(isDisplayed()));
         capture("month");
-        onView(withText(tr("Відкрити день","Open day"))).perform(ReaderTestActions.safeScrollTo());
-        checkText(feast[0],true);
+        String openDay=tr("Відкрити день","Open day");
+        onView(withText(openDay)).perform(ReaderTestActions.safeScrollTo());
+        // The feast also appears farther below in the month's event list.
+        checkText(allOf(withText(feast[0]),withParent(hasDescendant(withText(openDay)))),true);
         capture("month-selection");
 
         onView(withContentDescription(tr("Налаштування","Settings"))).perform(click());
@@ -185,7 +187,9 @@ public final class CalendarUiDesignEvidenceTest {
         return null;
     }
     private void checkText(String text,boolean inCalendarScroll){
-        org.hamcrest.Matcher<View> title=allOf(withText(text),not(isAssignableFrom(android.widget.EditText.class)));
+        checkText(allOf(withText(text),not(isAssignableFrom(android.widget.EditText.class))),inCalendarScroll);
+    }
+    private void checkText(org.hamcrest.Matcher<View> title,boolean inCalendarScroll){
         if(inCalendarScroll){
             // At 200% the holiday can be below the fold; keep the viewport
             // restriction after scrolling to the real text, not before.
