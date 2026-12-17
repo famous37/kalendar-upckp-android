@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-17",
+  "branch": "test/personal-4.2.2",
+  "status": "PIXEL PERSONAL DEBUG VERIFIED ON AVD; OFFICIAL RELEASE NOT READY",
+  "source_sha": "cee3055882127888fc2abcc242572fcce06c491b",
+  "last_app_code_sha": "2c8da280fd927e0199a0c929ef290f3129618f71",
+  "workflow_sha": "5abb3e4ffed2a607447e681b12bb0f19dbb3d82f",
+  "source_commit_differences": [
+    ".github/workflows/pixel-personal-debug-handoff-20261217.yml"
+  ],
+  "main_sha": "921ba2aa5f8f019862fdb40c91c8537b2cee366f",
+  "run": {
+    "id": 50025364034,
+    "job_id": 154209037911,
+    "result": "success",
+    "kind": "one-time explicit Pixel debug request",
+    "failed_setup_attempt": {
+      "id": 50025047923,
+      "reason": "Pillow absent after successful Gradle debug build; no upload and no app test on that run."
+    }
+  },
+  "transport": {
+    "public_ci_artifact_type": "CMS AuthEnvelopedData AES-256-GCM only; fresh RSA-3072 recipient certificate",
+    "artifact_id": 17102341873,
+    "artifact_sha256": "84bdb8ae5a655410e4e3d9e02828934b53772a242dae157978b8999001068a7b",
+    "retention_days": 1,
+    "plaintext_uploaded_to_github": false,
+    "local_decryption_verified": true
+  },
+  "apk": {
+    "name": "Calendar-4.2.3-personal-Pixel-debug.apk",
+    "sha256": "2e24c59f0f44297864b5246cc90a73c18aa2810352be55b1a65cdd65b155e745",
+    "bytes": 79869830,
+    "application_id": "com.shlemko.upckpcalendar.beta.personaltest",
+    "version_name": "4.2.3-personal",
+    "version_code": 42030,
+    "min_sdk": 24,
+    "target_sdk": 36,
+    "variant": "debug -PpersonalTest",
+    "debuggable": true,
+    "touches_production_package": false,
+    "offline_illustrations": 249,
+    "native_libraries": 0,
+    "local_binary_manifest_check": "PASS",
+    "local_apksig_verification": "PASS (APK Signature Scheme v2, Android Debug certificate)",
+    "debug_signer_certificate_sha256": "07a7afdd2ec6bb57523b170f412926be25bd80d1edcee47557cbd18c8f225f2d"
+  },
+  "emulator": {
+    "avd": "Pixel 2 profile, x86_64, Android 15 / API 35 (not physical)",
+    "android_build": "sdk_gphone64_x86_64-userdebug 15 AE3A.240806.043 12960925 dev-keys",
+    "airplane_mode": "1",
+    "installed_sha256": "2e24c59f0f44297864b5246cc90a73c18aa2810352be55b1a65cdd65b155e745",
+    "offline_launch": "PASS",
+    "cold_start_ms": 3239,
+    "installation": "PASS",
+    "home_screenshot_observation": "First screen visible in English, St Barbara icon and navigation display; airplane mode stays on.",
+    "physical_pixel_test": "Not run"
+  },
+  "release_apk_or_aab_assembled": false,
+  "production_key_used": false,
+  "published": false,
+  "official_remaining": "See docs/PERSONAL-4.2.3-FINAL-RELEASE-READINESS.md. A side-by-side debug install is not a production signature / in-place upgrade test."
+}
