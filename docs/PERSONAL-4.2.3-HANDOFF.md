@@ -1,6 +1,6 @@
 # Personal 4.2.3 — Vitis release candidate checkpoint
 
-**Поточний етап:** [ширша перевірка календаря, навігації й богослужбових вказівок](PERSONAL-4.2.3-CALENDAR-RUNTIME-POLISH.md). До підтвердження нового стану окремий тестовий APK не збирати. [Попереднє підтвердження шрифтів, верстки й друку](PERSONAL-4.2.3-PIXEL-PRINT-AND-UI-REGRESSION.md) збережено з його SHA. Офіційний реліз залишається NOT READY.
+**Поточний етап:** [перевірку календаря, навігації й богослужбових вказівок завершено для окремої тестової збірки](PERSONAL-4.2.3-CALENDAR-RUNTIME-POLISH.md), код `5826713`. На складання окремого APK для Pixel потрібен новий дозвіл власника; його ще не створено. [Докази перевірки шрифтів і верстки](PERSONAL-4.2.3-PIXEL-PRINT-AND-UI-REGRESSION.md) збережено окремо. Офіційний реліз залишається **NOT READY**.
 
 ## 17.12.2026 • NOT READY • [2c8da28](https://github.com/famous37/kalendar-upckp-android/commit/2c8da280fd927e0199a0c929ef290f3129618f71)
 

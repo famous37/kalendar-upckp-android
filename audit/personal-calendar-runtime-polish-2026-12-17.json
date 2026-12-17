@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "checked": "2026-12-17",
+  "branch": "test/personal-4.2.2",
+  "code_commit": "5826713e7d6cb722f762001fbf96e2f54d1a8852",
+  "observed_main": "921ba2aa5f8f019862fdb40c91c8537b2cee366f",
+  "status": {
+    "separate_test_apk": "ready_for_explicit_owner_approval",
+    "official_release": "NOT READY",
+    "apk_for_delivery_built": false,
+    "release_apk_or_aab_built": false
+  },
+  "calendar": {
+    "actions_run": 50044993922,
+    "jvm_tests": 64,
+    "civil_year_span": [
+      1900,
+      2200
+    ],
+    "civil_days": 109938,
+    "calendar_style_dates": 329814,
+    "civil_month_grids": 3612,
+    "month_slots": 151704,
+    "fixed_date_occurrence_sets": 330498,
+    "pascha_cases": 903,
+    "universal_calendar_assertions": 150778684,
+    "universal_calendar_civil_days": 3652059
+  },
+  "source_witness": {
+    "uoc_kp_2018_table": {
+      "source": "https://ukrcoc.org/wp-content/uploads/2017/10/Calendar-2018.pdf#page=80",
+      "folio": 144,
+      "years": [
+        2026,
+        2035
+      ],
+      "exact_printed_date_cells": 79,
+      "total_printed_date_cells": 80,
+      "apostles_fast_lengths": 10,
+      "annunciation_categories": 10,
+      "exception": "The printed Forgiveness Sunday 2028 is 27 March (Monday); 49 days before Pascha on 16 April is Sunday 27 February. Retain 27 February."
+    },
+    "uoc_kp_holy_saturday_pascha": {
+      "source": "https://ukrcoc.org/wp-content/uploads/2017/10/Calendar-2018.pdf#page=28",
+      "printed_folios": [
+        92,
+        93
+      ],
+      "android_run": 50043889970,
+      "android_artifact": 17111706234,
+      "actual_pass": 2,
+      "scope": "Two Android UI scenarios passed: Holy Saturday/Annunciation 2018 followed by Pascha (verified against the cited annual edition), plus twelve Passion Gospels with an intercalated Gospel on the 2034 Annunciation/Good Friday (an app test of the encoded rubric, not a published UOC-KP calendar for 2034)."
+    },
+    "archive_groups_closed": 57,
+    "archive_groups_total": 58,
+    "open_archive_group": "Hebrews 318 start verse varies with appointment; preserve 7:25 and 7:26 as documented instead of imposing a single start. Local unresolved Typikon precedence remains explicit."
+  },
+  "pdf": {
+    "actions_run": 50043889947,
+    "artifact_id": 17109858955,
+    "source_commit": "ebd2c5b1d1801410a9c2c041cf0dfabdf09c5ae5",
+    "artifact_sha256": "475bddc195b22c9ad85a484762e5234fec60b7b9e3516af41fb5a2a3d81b70e0",
+    "formats": 5,
+    "files_pass": 23,
+    "files_fail": 0,
+    "pages": 1253,
+    "month_ribbons": 245,
+    "weekday_bands": 97,
+    "date_grid_cells": 2949,
+    "classic_table_rules": 503,
+    "embedded_numeral_pairs": 24348,
+    "civil_date_cells": 7389,
+    "parity_errors": 0,
+    "print_art": 35,
+    "scope": "Ukrainian and English, color and monochrome for annual 2027 across all five formats, plus three partial-month outputs for 2026/2028 with the three styles represented across the matrix. No generator or printed resource changed after this tested source."
+  },
+  "compatibility": {
+    "actions_run": 50044994092,
+    "separate_test_invocations": 102,
+    "fail": 0,
+    "skip": 0,
+    "pass_by_api": {
+      "24": {
+        "pass": 30,
+        "base": 26,
+        "calendar_surfaces": 4,
+        "artifact_id": 17111560653,
+        "sha256": "4a3999bfa7c38a6288bd41a47410c394a148ca8e2ceb8b578a0eb793fb74e834"
+      },
+      "30": {
+        "pass": 36,
+        "base": 26,
+        "calendar_surfaces": 4,
+        "small_geometry": 2,
+        "tablet_geometry": 2,
+        "tablet_navigation": 2,
+        "artifact_id": 17111172132,
+        "sha256": "1f4929c8fd424798eff0c4966b388fc4fad64852b3ebf0827644f73a89606efe"
+      },
+      "36": {
+        "pass": 36,
+        "base": 26,
+        "calendar_surfaces": 4,
+        "small_geometry": 2,
+        "tablet_geometry": 2,
+        "tablet_navigation": 2,
+        "artifact_id": 17111042526,
+        "sha256": "677522c9c34d36ac6bb707296272eefb1e7f8efd4ace979b1e29fcb2f12d036b"
+      }
+    }
+  },
+  "android35": {
+    "actions_run": 50044993997,
+    "artifact_id": 17112785165,
+    "artifact_sha256": "d1dbe443c37cb810aabac2f9504e735eadba0a837510d3f413dc2ece3685ccfb",
+    "status": "PASS",
+    "jvm_pass": 131,
+    "instrumentation_pass": 80,
+    "instrumentation_fail": 0,
+    "instrumentation_skip": 2,
+    "skip_cases": {
+      "CalendarPrintExportTest#exportApprovedAnnualPrintSuite": "Separate Android PDF action 50043889947; this is not a PASS in the default instrumentation XML.",
+      "CalendarNavigationPolishTest#narrowMonthKeepsSundayInViewAndExposesSelectedNode": "Consciously not run on the default viewport; its separate 320 dp / 160% device run passed in this job."
+    },
+    "narrow_calendar_swipe_pass": 1,
+    "print_portrait": {
+      "pass": 4,
+      "viewport_dp": [
+        320,
+        526
+      ],
+      "system_font_scale": 1.6,
+      "real_ime": true
+    },
+    "print_landscape": {
+      "pass": 4,
+      "viewport_dp": [
+        526,
+        320
+      ],
+      "system_font_scale": 1.6,
+      "real_ime": true
+    },
+    "lint_errors": 0,
+    "lint_warnings": 49,
+    "debug_migration": {
+      "from": 42029,
+      "to": 42030,
+      "isolated_same_debug_key": true,
+      "persisted_fields": 8,
+      "production_migration": "not verified"
+    },
+    "debug_package": "com.shlemko.upckpcalendar.beta.personaltest",
+    "offline_art_count": 249,
+    "ui_vector_inventory": 31,
+    "upload_apk_steps": "skipped",
+    "artifact_contains_apk_or_aab": false
+  },
+  "limits": [
+    "Runtime node roles and checked state do not replace TalkBack on the Pixel.",
+    "Physical launcher, true scheduled multi-day notifications under device restrictions, OEM behavior, and signed production migration are separate checks.",
+    "Android 17 previously failed before app install; no app runtime PASS is claimed there.",
+    "Archived sources and computational reference dates cannot determine parish-specific start times or unverified local precedence."
+  ]
+}
