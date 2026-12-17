@@ -78,7 +78,10 @@
         "https://visnyk.nmiu.org/index.php/nv/article/view/632"
       ],
       "previewSha256": "3c61fcab918086d4f5d28f0e4ce82821e673af5ce22b699d561b26a4dce26024",
-      "pixels": [1600, 2126],
+      "pixels": [
+        1600,
+        2126
+      ],
       "note": "The engraving is distinct from the modern photograph of КПЛ-Ж-1870 and from Titus the soldier. Do not import until reuse is verified."
     },
     {
@@ -87,5 +90,83 @@
       "identity": "Мученик Маврикій і 70 воїнів, 22 лютого церковного календаря (УПЦ КП, 2019, с. 23).",
       "note": "Do not substitute Maurice of the Theban Legion or an unattributed figure in the February Menaion."
     }
-  ]
+  ],
+  "bilingual_fixed_review": {
+    "source": "app/src/main/assets/source_calendar_2019.json, days[].commemorations by old_style_date (2019 UOC-KP); collated against fixed UK and supplied EN 2027. The annual archive is unmodified.",
+    "rows": [
+      {
+        "key": "03-07",
+        "pages": [26],
+        "locale": "uk",
+        "correction": "Restore the Surety of Sinners icon."
+      },
+      {
+        "key": "04-03",
+        "pages": [34],
+        "locale": "uk",
+        "correction": "Restore the Unfading Flower icon."
+      },
+      {
+        "key": "04-19",
+        "pages": [38, 39],
+        "locale": "uk",
+        "correction": "Repair split word and spelling of Antioch in Pisidia."
+      },
+      {
+        "key": "05-18",
+        "pages": [46],
+        "locale": "en",
+        "correction": "Restore the Holy Fathers of the Seven Ecumenical Councils. This is distinct from the movable Sunday of the Six Councils."
+      },
+      {
+        "key": "06-30",
+        "pages": [56, 57],
+        "locale": "uk",
+        "correction": "Restore the Volyn icon alongside Balykino and Horbanivka."
+      },
+      {
+        "key": "09-08",
+        "pages": [74],
+        "locale": "uk",
+        "correction": "Restore the Kamianka-Strumylova icon within the group, preserving all other icons."
+      },
+      {
+        "key": "10-13",
+        "pages": [84],
+        "locale": "uk",
+        "correction": "Restore the Seven Lakes icon."
+      },
+      {
+        "key": "01-06",
+        "pages": [11, 12],
+        "locale": "en",
+        "correction": "One full heading for Theophany."
+      },
+      {
+        "key": "06-24",
+        "pages": [55],
+        "locale": "en",
+        "correction": "One full heading for Nativity of John the Forerunner."
+      },
+      {
+        "key": "06-29",
+        "pages": [56],
+        "locale": "en",
+        "correction": "One full heading for Peter and Paul; preserve the year and separate Kasperivka."
+      },
+      {
+        "key": "10-01",
+        "pages": [81],
+        "locale": "en",
+        "correction": "One full heading for Protection of the Theotokos."
+      }
+    ],
+    "open": [
+      {
+        "key": "12-25",
+        "pages": [8, 101],
+        "issue": "Magi named in Ukrainian legacy table only. Neither annual 2019 Christmas entry supplies these names. Do not silently erase the local record or promote it to an official annual commemoration without another witness."
+      }
+    ]
+  }
 }

@@ -12,6 +12,35 @@ public final class TextCorrections {
         if(julianMonth==8&&julianDay==2){
             result=result.replace("архидияк;Стефана","архідиякона Стефана");
         }
-        return display(result);
+        result=display(result);
+        // Fixed commemorations witnessed by the 2019 UOC-KP calendar and
+        // the bundled English table. Never rewrite the underlying editions.
+        switch (julianMonth*100+julianDay) {
+            case 307:
+                if (!result.contains("Споручниця грішних"))
+                    result+=";Ікони Божої Матері «Споручниця грішних»";
+                break;
+            case 403:
+                if (!result.contains("Нев’янучий цвіт"))
+                    result+=";Ікони Божої Матері «Нев’янучий цвіт»";
+                break;
+            case 419:
+                result=result.replace("Антиохії Писидій ської","Антіохії Пісідійської");
+                break;
+            case 630:
+                if (!result.contains("Волинської"))
+                    result=result.replace("Баликінської (1711)", "Волинської (ХХ ст.), Баликінської (1711)");
+                break;
+            case 908:
+                if (!result.contains("Кам’янка-Струмилової"))
+                    result=result.replace("Холмської, Курської “Знамення” (1295);Почаївської (1559), Ліснінської та Домницької (1696)",
+                            "Курської «Знамення» (1295), Почаївської (1559), Домницької (1696), Холмської, Ліснинської та Кам’янка-Струмилової (XVII)");
+                break;
+            case 1013:
+                if (!result.contains("Семиозерної"))
+                    result+=";Семиозерної ікони Божої Матері (ХVІІ)";
+                break;
+        }
+        return result;
     }
 }

@@ -160,6 +160,23 @@ public final class CalendarData {
         if(key.equals("01-05") || key.equals("12-24")) names.removeIf(n -> n.toLowerCase(java.util.Locale.ROOT).startsWith("eve of "));
         if(key.equals("09-01")) names.removeIf(n -> n.equals("September.") || n.toLowerCase(java.util.Locale.ROOT).startsWith("beginning of the indiction"));
         if(key.equals("12-26")) feast="Synaxis of the Most Holy Theotokos";
+        // UOC-KP 2019, p. 46: fixed May 18, not the movable Sunday of the Six Councils.
+        if(key.equals("05-18") && names.stream().noneMatch(n->n.contains("Seven Ecumenical Councils")))
+            names.add(0,"Commemoration of the Holy Fathers of the Seven Ecumenical Councils.");
+        // Preserve the full printed title as the heading instead of displaying
+        // the same observance twice, once as a feast and again as a saint.
+        if(!names.isEmpty()&&!feast.isEmpty()) {
+            String first=names.get(0);
+            if(key.equals("01-06")&&first.equals("HOLY THEOPHANY: THE BAPTISM OF OUR LORD, GOD AND SAVIOUR JESUS CHRIST.")){
+                feast="Holy Theophany: the Baptism of Our Lord, God and Saviour Jesus Christ";
+                names.remove(0);
+            } else if((key.equals("06-24")&&first.equals("Nativity of the honourable and glorious Prophet, Forerunner and Baptist of the Lord John.")) ||
+                      (key.equals("06-29")&&first.equals("The glorious and all-praised chiefs of the Apostles, Peter and Paul (c. 67).")) ||
+                      (key.equals("10-01")&&first.equals("Protection of our Most Holy Lady the Theotokos and Ever-Virgin Mary."))){
+                feast=first.substring(0,first.length()-1);
+                names.remove(0);
+            }
+        }
         ArrayList<String> notes=new ArrayList<>();
         names.removeIf(n -> {
             String lower=n.toLowerCase(java.util.Locale.ROOT);
