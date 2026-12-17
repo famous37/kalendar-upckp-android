@@ -200,13 +200,17 @@ public final class MainActivity extends Activity {
             if(stage.getPaddingTop()!=top||stage.getPaddingBottom()!=bottom)stage.setPadding(0,top,0,bottom);
         }
     }
+    boolean usesCompactMainToolbar(){
+        android.content.res.Configuration config=getResources().getConfiguration();
+        return config.screenWidthDp<400&&config.fontScale>=1.55f;
+    }
     private void toolbar() {
         bar.removeAllViews();
         boolean nested = screen == Screen.SETTINGS || screen == Screen.ABOUT || screen == Screen.ARTICLE;
         android.content.res.Configuration config=getResources().getConfiguration();
         // Keep the app's cross and identity at large text, but give the
         // records back the space formerly taken by the three-line title.
-        boolean compactBrand=!nested&&config.screenWidthDp<400&&config.fontScale>=1.55f;
+        boolean compactBrand=!nested&&usesCompactMainToolbar();
         if (nested) bar.addView(ui.icon(R.drawable.ic_left, ui.ink, getString(R.string.back), this::back), ui.box(48,48));
         else {
             ImageView mark = ui.image(R.drawable.ic_cross_book, ui.accent);
@@ -218,10 +222,18 @@ public final class MainActivity extends Activity {
             }
         }
         String title = screen == Screen.ARTICLE ? CalendarArticle.title(this) : screen == Screen.ABOUT ? getString(R.string.about) : screen == Screen.SETTINGS ? getString(R.string.settings) : getString(R.string.app_name);
-        TextView name = ui.text(compactBrand?getString(R.string.toolbar_calendar_compact):title, config.screenWidthDp<380?17:18, ui.ink);
+        String visibleTitle=title,spokenTitle=title;
+        if(compactBrand){
+            if(screen==Screen.SEARCH){
+                visibleTitle=getString(R.string.search_tab);spokenTitle=visibleTitle+". "+title;
+            }else if(screen==Screen.FAVORITES){
+                visibleTitle=getString(R.string.favorites_tab);spokenTitle=getString(R.string.favorites_title)+". "+title;
+            }else visibleTitle=getString(R.string.toolbar_calendar_compact);
+        }
+        TextView name = ui.text(visibleTitle,config.screenWidthDp<380?17:18,ui.ink);
         name.setTypeface(CalendarUi.MEDIUM);
         if(Build.VERSION.SDK_INT>=28)name.setAccessibilityHeading(true);
-        if(compactBrand)name.setContentDescription(title);
+        if(compactBrand)name.setContentDescription(spokenTitle);
         ui.pad(name,nested?2:8,5,0,5);
         name.setMaxLines(!compactBrand&&config.fontScale>1.3f?3:2);
         name.setEllipsize(android.text.TextUtils.TruncateAt.END);

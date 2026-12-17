@@ -38,7 +38,9 @@ final class BrowsePage {
     View build(boolean search) {
         LinearLayout page = ui.page();
         page.setPadding(page.getPaddingLeft(), page.getPaddingTop(), page.getPaddingRight(), 0);
-        page.addView(ui.screenTitle(search ? a.getString(R.string.search_tab) : a.getString(R.string.favorites_title)));
+        // At very large text the toolbar already names this section.
+        // A second heading displaces the matching rows on a narrow screen.
+        if(!a.usesCompactMainToolbar())page.addView(ui.screenTitle(search?a.getString(R.string.search_tab):a.getString(R.string.favorites_title)));
         if (search) addSearchBox(page);
         section = ui.small("", ui.accent);
         ui.above(page, section, 10);

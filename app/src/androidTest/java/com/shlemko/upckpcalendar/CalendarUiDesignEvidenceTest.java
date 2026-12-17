@@ -91,6 +91,8 @@ public final class CalendarUiDesignEvidenceTest {
                 +" "+cfg.screenWidthDp+"x"+cfg.screenHeightDp+" at "+cfg.fontScale);
         });
         checkTabs();
+        String brand=tr("Церковний календар","Orthodox Church Calendar");
+        if(testing()&&scale>=1.55f)assertCompactHeading(tr("Календар","Calendar"),brand);
         capture("day-cover");
         checkText(feast[0],true);
         capture("day");
@@ -118,13 +120,14 @@ public final class CalendarUiDesignEvidenceTest {
         assertTrue(prefs.getBoolean("church_first",false));
 
         onView(withContentDescription(tr("Пошук","Search"))).perform(click());
-        if(testing()&&scale>=1.55f)assertCompactBrand();
+        if(testing()&&scale>=1.55f)assertCompactHeading(tr("Пошук","Search"),tr("Пошук","Search")+". "+brand);
         onView(withContentDescription(tr("Пошук у календарі","Search calendar")))
             .perform(replaceText(feast[0]),closeSoftKeyboard());
         checkTabs();
         checkIndexedDay();
         capture("search");
         onView(withContentDescription(tr("Вибране","Saved"))).perform(click());
+        if(testing()&&scale>=1.55f)assertCompactHeading(tr("Вибране","Saved"),tr("Вибрані дні","Saved days")+". "+brand);
         checkTabs();
         checkIndexedDay();
         capture("favorites");
@@ -221,9 +224,8 @@ public final class CalendarUiDesignEvidenceTest {
             }
         });
     }
-    private void assertCompactBrand(){
-        onView(allOf(withText(tr("Календар","Calendar")),
-            withContentDescription(tr("Церковний календар","Orthodox Church Calendar")))).check((v,e)->{
+    private void assertCompactHeading(String title,String announcement){
+        onView(allOf(withText(title),withContentDescription(announcement))).check((v,e)->{
             if(e!=null)throw e;
             TextView name=(TextView)v;
             assertTypeBounds(name);
@@ -231,7 +233,7 @@ public final class CalendarUiDesignEvidenceTest {
             AccessibilityNodeInfo node=name.createAccessibilityNodeInfo();
             try{
                 assertTrue(node.isHeading());
-                assertEquals(tr("Церковний календар","Orthodox Church Calendar"),node.getContentDescription().toString());
+                assertEquals(announcement,node.getContentDescription().toString());
             }finally{node.recycle();}
         });
     }
