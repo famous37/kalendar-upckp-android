@@ -79,6 +79,9 @@ else
     adb shell svc data disable
 fi
 test "$(adb shell settings get global airplane_mode_on | tr -d '\r')" = 1
+if [[ "$api" == 35 ]]; then
+    python3 .github/scripts/check-personal-upgrade.py
+fi
 if [[ "$api" == 37.0 ]]; then
     page="$(adb shell getconf PAGE_SIZE | tr -d '\r')"
     echo "Android 17 page size: $page" | tee "$out/page-size.txt"
