@@ -183,7 +183,7 @@ public final class CalendarUiDesignEvidenceTest {
         return null;
     }
     private void checkText(String text,boolean dialog){
-        androidx.test.espresso.ViewInteraction match=onView(allOf(withText(text),isDisplayed()));
+        androidx.test.espresso.ViewInteraction match=onView(allOf(withText(text),not(isAssignableFrom(android.widget.EditText.class)),isDisplayed()));
         if(dialog)match=match.inRoot(isDialog());
         match.check((v,e)->{if(e!=null)throw e;if(testing())assertTypeBounds((TextView)v);});
     }
