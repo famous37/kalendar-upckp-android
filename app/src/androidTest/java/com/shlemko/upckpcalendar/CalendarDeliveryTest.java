@@ -136,8 +136,14 @@ public class CalendarDeliveryTest {
                 assertEquals(yesterday-1,a.date.jdn);
                 a.onNewIntent(DailyReminder.openIntent(c,Integer.MAX_VALUE));
                 assertEquals(yesterday-1,a.date.jdn);
-                a.onNewIntent(new Intent(c,MainActivity.class).putExtra("open_today",true));
-                assertEquals(ChurchDate.today(),a.date.jdn);
+                // ActivityScenario tracks the original launch action when closing.
+                // Restore that action after exercising the distinct widget intent.
+                try {
+                    a.onNewIntent(new Intent(c,MainActivity.class).putExtra("open_today",true));
+                    assertEquals(ChurchDate.today(),a.date.jdn);
+                } finally {
+                    a.setIntent(launch);
+                }
             });
         }
     }

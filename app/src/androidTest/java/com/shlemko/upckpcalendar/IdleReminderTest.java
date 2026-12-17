@@ -53,7 +53,16 @@ public class IdleReminderTest {
         assertTrue(DailyReminder.allowed(c));
         assertFalse(active(manager));
         try {
+            shell("dumpsys battery unplug");
+            shell("input keyevent 223"); // KEYCODE_SLEEP
+            long sleepDeadline=SystemClock.elapsedRealtime()+10000;
+            while (power.isInteractive() && SystemClock.elapsedRealtime()<sleepDeadline)
+                SystemClock.sleep(100);
+            assertFalse("Display did not enter sleep",power.isInteractive());
             shell("dumpsys deviceidle force-idle");
+            long enterDeadline=SystemClock.elapsedRealtime()+15000;
+            while (!power.isDeviceIdleMode() && SystemClock.elapsedRealtime()<enterDeadline)
+                SystemClock.sleep(100);
             assertTrue("Emulator did not enter deep idle", power.isDeviceIdleMode());
             Calendar target = Calendar.getInstance();
             target.add(Calendar.SECOND, 70);
@@ -73,6 +82,9 @@ public class IdleReminderTest {
         } finally {
             try {
                 shell("dumpsys deviceidle unforce");
+                shell("dumpsys battery reset");
+                shell("input keyevent 224"); // KEYCODE_WAKEUP
+                shell("wm dismiss-keyguard");
             } finally {
                 manager.cancel(673);
                 restore.commit();
