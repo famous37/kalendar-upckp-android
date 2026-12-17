@@ -113,6 +113,7 @@ run base "$(IFS=,; echo "${classes[*]}")"
 # Verify the changed calendar entry points on every supported smoke OS, not
 # only on the default API 35 phone. No assumptions in these selections.
 nav="$namespace.CalendarNavigationPolishTest"
+run visual-controls "$namespace.UiIconAuditTest,$namespace.CalendarDialogTest#settingsSwitchHasNativeStatesAndMovesOnOldAndroidToo"
 run calendar-surfaces "$nav#relatedCommemorationsBackAndReturnAfterRecreation,$nav#pickerRejectsCivilCenturyLeapAndAcceptsJulianLeap,$namespace.LiturgicalSurfaceTest"
 if [[ "$api" != 24 ]]; then
     for profile in small:640x1136:320:1.4 tablet:2000x1500:240:1.15; do

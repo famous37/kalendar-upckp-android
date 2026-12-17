@@ -79,6 +79,45 @@ public class CalendarDialogTest {
             sheet.show();sheet.dismiss();
         });
     }
+    @Test public void settingsSwitchHasNativeStatesAndMovesOnOldAndroidToo(){
+        android.content.Context ctx=androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().getTargetContext();
+        android.content.SharedPreferences prefs=CalendarPreferences.prefs(ctx);
+        boolean had=prefs.contains("church_first"),prior=prefs.getBoolean("church_first",true);
+        assertTrue(prefs.edit().putBoolean("church_first",true).commit());
+        try{
+            rule.getScenario().recreate();
+            onView(withContentDescription("Налаштування")).perform(click());
+            int[] centers={0,0};
+            for(int i=0;i<2;i++){
+                final int index=i;boolean enabled=i==0;
+                onView(withContentDescription("Церковна дата на першому місці")).perform(ReaderTestActions.safeScrollTo())
+                    .check((view,error)->{
+                        if(error!=null)throw error;
+                        android.widget.Switch sw=(android.widget.Switch)view;
+                        sw.jumpDrawablesToCurrentState();
+                        android.view.accessibility.AccessibilityNodeInfo node=sw.createAccessibilityNodeInfo();
+                        try{
+                            assertTrue(node.isCheckable());assertEquals(enabled,node.isChecked());
+                            assertEquals("android.widget.Switch",node.getClassName().toString());
+                        }finally{node.recycle();}
+                        assertTrue("48dp touch target",sw.getWidth()>=Math.round(48*sw.getResources().getDisplayMetrics().density)
+                            &&sw.getHeight()>=Math.round(48*sw.getResources().getDisplayMetrics().density));
+                        android.graphics.Bitmap pixels=android.graphics.Bitmap.createBitmap(sw.getWidth(),sw.getHeight(),android.graphics.Bitmap.Config.ARGB_8888);
+                        try{
+                            sw.draw(new android.graphics.Canvas(pixels));
+                            centers[index]=sw.getThumbDrawable().getBounds().centerX();
+                        }finally{pixels.recycle();}
+                    });
+                if(enabled)onView(withContentDescription("Церковна дата на першому місці")).perform(click());
+            }
+            assertTrue("Position also distinguishes the control without colour",centers[0]>centers[1]);
+            assertFalse(prefs.getBoolean("church_first",true));
+        }finally{
+            android.content.SharedPreferences.Editor edit=prefs.edit();
+            if(had)edit.putBoolean("church_first",prior);else edit.remove("church_first");
+            assertTrue(edit.commit());
+        }
+    }
     @Test public void dateDialogDoesNotChangeCalendarPreferenceUntilSelection(){
         rule.getScenario().onActivity(a->{
             CalendarStyle original=CalendarPreferences.style(a);
