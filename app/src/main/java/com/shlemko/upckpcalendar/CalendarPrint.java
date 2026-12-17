@@ -32,6 +32,7 @@ final class CalendarPrint {
         int[] date=CalendarMath.fromJulianDayGregorian(anchor);
         LinearLayout body=ui.page();
         EditText year=ui.field();year.setInputType(InputType.TYPE_CLASS_NUMBER);year.setTypeface(ui.controlFont());
+        year.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_DONE|android.view.inputmethod.EditorInfo.IME_FLAG_NO_EXTRACT_UI);
         year.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(4)});
         year.setText(draft==null?String.valueOf(date[0]):draft.getString("year_text",String.valueOf(date[0])));
         year.setSelectAllOnFocus(true);year.setContentDescription(tr(en,"Рік","Year"));
@@ -97,6 +98,7 @@ final class CalendarPrint {
                 String[] types={"liturgical","flip","wall","classic"};
                 String[] sizes={"A5","A4","A3","A4-2up","A2","A1"};
                 create.putExtra(Intent.EXTRA_TITLE,"Calendar-"+period+"-"+types[o.mode]+"-"+sizes[o.paper]+"-"+o.style.name().toLowerCase(Locale.ROOT)+"-"+o.locale.getLanguage()+".pdf");
+                if(a.calendarPrintForm!=null)b.putBundle("form",a.calendarPrintForm.get());
                 a.pendingCalendarPrint=b;a.startActivityForResult(create,REQUEST);dialog.dismiss();
             }catch(IllegalArgumentException e){problem.accept(tr(en,"Введіть рік від 2 до 9998 та перевірте формат паперу.","Enter a year from 2 to 9998 and check the paper size."));}
             catch(android.content.ActivityNotFoundException e){a.pendingCalendarPrint=null;problem.accept(tr(en,"Немає системного засобу збереження PDF.","No system PDF save provider."));}
@@ -177,8 +179,10 @@ final class CalendarPrint {
                     else{current[0]=index;setPicture.accept(rendered);status.setText((index+1)+" / "+count[0]);}buttons.run();});
             });
         };
-        previous[0]=dlg.action(tr(en,"Попередня сторінка","Previous page"),()->render.accept(current[0]-1));
         next[0]=dlg.action(tr(en,"Наступна сторінка","Next page"),()->render.accept(current[0]+1));
+        previous[0]=dlg.secondaryAction(tr(en,"Попередня сторінка","Previous page"),()->render.accept(current[0]-1));
+        ui.buttonSymbol(previous[0],R.drawable.ic_left,ui.ink);
+        ui.buttonSymbol(next[0],R.drawable.ic_right,ui.ink);
         buttons.run();
         dlg.dialog.setOnDismissListener(d->{closed[0]=true;setPicture.accept(null);if(task[0]!=null)task[0].cancel(true);File f=pdf[0];pdf[0]=null;if(f!=null)previewWorker.execute(()->f.delete());});
         dlg.show();
@@ -219,14 +223,27 @@ final class CalendarPrint {
                 && !android.text.TextUtils.isEmpty(uri.getAuthority())
                 && !android.text.TextUtils.isEmpty(uri.getPath());
     }
+    private static void restoreAfterPicker(MainActivity a,Bundle request){
+        Bundle draft=request.getBundle("form");
+        if(draft!=null&&!a.isFinishing()&&!a.isDestroyed())a.getWindow().getDecorView().post(()->{
+            if(a.pendingCalendarPrint==null&&!a.isFinishing()&&!a.isDestroyed())show(a,a.monthAnchor,draft);
+        });
+    }
     static void result(MainActivity a,int resultCode,Intent intent){
         Bundle b=a.pendingCalendarPrint;a.pendingCalendarPrint=null;
-        if(resultCode!=Activity.RESULT_OK||intent==null||intent.getData()==null||b==null)return;
+        if(b==null)return;
+        if(resultCode!=Activity.RESULT_OK||intent==null||intent.getData()==null){
+            // Cancelling the system destination picker is not cancelling the
+            // form. No document is created, and all unsubmitted choices return.
+            restoreAfterPicker(a,b);
+            return;
+        }
         Uri uri=intent.getData();
         if(!documentDestination(uri)){
             Toast.makeText(a,tr(CalendarPreferences.language(a).getLanguage().equals("en"),
                     "Не вдалося зберегти PDF. Виберіть іншу папку.","Could not save PDF. Choose another folder."),
                     Toast.LENGTH_LONG).show();
+            restoreAfterPicker(a,b);
             return;
         }
         CalendarPrintPdf.Options o;

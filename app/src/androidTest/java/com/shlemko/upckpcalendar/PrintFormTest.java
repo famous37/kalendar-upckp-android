@@ -22,6 +22,7 @@ import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.*;
 import static androidx.test.espresso.assertion.ViewAssertions.*;
 import static androidx.test.espresso.matcher.RootMatchers.isDialog;
+import static androidx.test.espresso.matcher.RootMatchers.isPlatformPopup;
 import static androidx.test.espresso.matcher.ViewMatchers.*;
 
 public class PrintFormTest {
@@ -30,6 +31,15 @@ public class PrintFormTest {
         onView(withContentDescription("Місяць")).perform(click());
         onView(withText("Календар для друку")).perform(ReaderTestActions.safeScrollTo(),click());
         assertFooter();
+    }
+    private String shell(String command)throws Exception{
+        android.os.ParcelFileDescriptor fd=InstrumentationRegistry.getInstrumentation().getUiAutomation().executeShellCommand(command);
+        try(java.io.BufferedReader in=new java.io.BufferedReader(new java.io.InputStreamReader(
+            new android.os.ParcelFileDescriptor.AutoCloseInputStream(fd),java.nio.charset.StandardCharsets.UTF_8))){
+            StringBuilder text=new StringBuilder();
+            for(String line;(line=in.readLine())!=null;)text.append(line).append('\n');
+            return text.toString();
+        }
     }
     private void assertFooter(){
         for(String name:new String[]{"Перегляд PDF","Створити PDF"}){
@@ -40,6 +50,7 @@ public class PrintFormTest {
                 assertTrue(name,v.getGlobalVisibleRect(shown));
                 assertEquals(name+" clipped height",v.getHeight(),shown.height());
                 assertTrue("48dp hit target",v.getHeight()>=Math.round(48*v.getResources().getDisplayMetrics().density));
+                assertEquals(android.widget.Button.class.getName(),v.getAccessibilityClassName().toString());
             });
         }
     }
@@ -59,7 +70,7 @@ public class PrintFormTest {
                 .perform(replaceText("2028"),closeSoftKeyboard());
             onView(withContentDescription("Тип видання")).inRoot(isDialog())
                 .perform(ReaderTestActions.safeScrollTo(),click());
-            onData(is("Ілюстрований перекидний календар")).perform(click());
+            onData(is("Ілюстрований перекидний календар")).inRoot(isPlatformPopup()).perform(click());
             onView(withContentDescription("Іконографія")).inRoot(isDialog())
                 .perform(ReaderTestActions.safeScrollTo()).check(matches(isChecked()));
             onView(withContentDescription("Кольоровий друк")).inRoot(isDialog())
@@ -96,21 +107,84 @@ public class PrintFormTest {
         });
         onView(withContentDescription("Рік")).inRoot(isDialog()).perform(click());
         // Real IME on the Android 35 runner when available, not a mock margin.
-        onView(withContentDescription("Рік")).inRoot(isDialog()).check((view,error)->{
-            if(error!=null)throw error;
-            assertTrue("Year field is focused",view.hasFocus());
-            if(Build.VERSION.SDK_INT>=30){
-                android.view.WindowInsets insets=view.getRootWindowInsets();
-                boolean visible=insets!=null&&insets.isVisible(android.view.WindowInsets.Type.ime());
-                android.util.Log.i("PersonalCalendarQA","Print IME visible="+visible);
-            }
-        });
+        if(Build.VERSION.SDK_INT>=30){
+            boolean[] shown={false};
+            long until=android.os.SystemClock.uptimeMillis()+3000;
+            do{
+                onView(withContentDescription("Рік")).inRoot(isDialog()).check((view,error)->{
+                    if(error!=null)throw error;
+                    assertTrue("Year field is focused",view.hasFocus());
+                    android.view.WindowInsets insets=view.getRootWindowInsets();
+                    shown[0]=insets!=null&&insets.isVisible(android.view.WindowInsets.Type.ime());
+                });
+                if(!shown[0])android.os.SystemClock.sleep(60);
+            }while(!shown[0]&&android.os.SystemClock.uptimeMillis()<until);
+            android.util.Log.i("PersonalCalendarQA","Print IME visible="+shown[0]+" profile="+cfg);
+            if(!cfg.equals("normal"))assertTrue("Numeric keyboard is actually visible in "+cfg,shown[0]);
+        }
         assertFooter();
         onView(withContentDescription("Рік")).inRoot(isDialog()).perform(closeSoftKeyboard());
         onView(withContentDescription("Мова видання")).inRoot(isDialog())
             .perform(ReaderTestActions.safeScrollTo()).check(matches(isDisplayed()));
         assertFooter();
         onView(withContentDescription("Закрити")).inRoot(isDialog()).perform(click());
+    }
+    @Test public void previewAndCancellingRealDocumentPickerKeepTheDraft() throws Exception {
+        openFromMonth();
+        onView(withContentDescription("Рік")).inRoot(isDialog())
+            .perform(click(),replaceText("2028"),closeSoftKeyboard());
+        onView(withContentDescription("Період")).inRoot(isDialog())
+            .perform(ReaderTestActions.safeScrollTo(),click());
+        onData(is("Лютий")).inRoot(isPlatformPopup()).perform(click());
+        onView(withContentDescription("Тип видання")).inRoot(isDialog())
+            .perform(ReaderTestActions.safeScrollTo(),click());
+        onData(is("Ілюстрований перекидний календар")).inRoot(isPlatformPopup()).perform(click());
+        onView(withContentDescription("Кольоровий друк")).inRoot(isDialog())
+            .perform(ReaderTestActions.safeScrollTo(),click());
+        onView(withText("Перегляд PDF")).inRoot(isDialog()).perform(click());
+        waitForPage("1 / 2");
+        onView(withText("Наступна сторінка")).inRoot(isDialog()).perform(click());
+        waitForPage("2 / 2");
+        // Both the form and its preview own a close button. Close only the
+        // topmost window via Back; reopening must not switch the edition.
+        androidx.test.espresso.Espresso.pressBack();
+        assertFooter();
+        onView(withText("Створити PDF")).inRoot(isDialog()).perform(click());
+        long deadline=android.os.SystemClock.uptimeMillis()+6000;
+        boolean picker=false;
+        while(android.os.SystemClock.uptimeMillis()<deadline){
+            for(String line:shell("dumpsys activity activities").split("\\n"))
+                if(line.contains("ResumedActivity")&&line.contains("documentsui")&&line.contains("PickActivity"))picker=true;
+            if(picker)break;
+            android.os.SystemClock.sleep(75);
+        }
+        assertTrue("Android document picker actually opened",picker);
+        shell("input keyevent KEYCODE_BACK");
+        assertFooter();
+        rule.getScenario().onActivity(a->{
+            assertNull(a.pendingCalendarPrint);
+            assertNotNull(a.calendarPrintForm);
+            android.os.Bundle b=a.calendarPrintForm.get();
+            assertEquals("2028",b.getString("year_text"));
+            assertEquals(2,b.getInt("month"));
+            assertEquals(CalendarPrintPdf.FLIP,b.getInt("mode"));
+            assertFalse(b.getBoolean("color"));
+        });
+        onView(withContentDescription("Закрити")).inRoot(isDialog()).perform(click());
+    }
+    private void waitForPage(String page){
+        long deadline=android.os.SystemClock.uptimeMillis()+12000;
+        androidx.test.espresso.NoMatchingViewException missing=null;
+        do{
+            try{
+                onView(withText(page)).inRoot(isDialog()).check(matches(isDisplayed()));
+                return;
+            }catch(androidx.test.espresso.NoMatchingViewException next){
+                missing=next;
+                android.os.SystemClock.sleep(80);
+            }
+        }while(android.os.SystemClock.uptimeMillis()<deadline);
+        assertNotNull(missing);throw missing;
     }
     @Test public void compactDialogReservesFooterBeforeLongScroll(){
         rule.getScenario().onActivity(a->{

@@ -95,6 +95,10 @@ final class CalendarUi {
     }
     TextView text(CharSequence value, float size, int color) {
         TextView v = new TextView(activity);
+        typography(v,value,size,color);
+        return v;
+    }
+    private void typography(TextView v,CharSequence value,float size,int color){
         v.setTypeface(controlFont());
         v.setText(value);
         v.setTextSize(size);
@@ -102,7 +106,6 @@ final class CalendarUi {
         v.setIncludeFontPadding(true);
         if (Build.VERSION.SDK_INT >= 28) v.setFallbackLineSpacing(true);
         v.setLineSpacing(dp(1), 1.04f);
-        return v;
     }
     TextView serif(String value, float size, int color) {
         TextView v = text(value, size, color);
@@ -220,7 +223,12 @@ final class CalendarUi {
         return b;
     }
     TextView button(String label, Runnable click) {
-        TextView b = text(label, CONTROL_SP, accent);
+        TextView b = new TextView(activity) {
+            // Retain the calibrated TextView geometry but expose a real
+            // button role to accessibility services and switch access.
+            @Override public CharSequence getAccessibilityClassName(){return android.widget.Button.class.getName();}
+        };
+        typography(b,label,CONTROL_SP,accent);
         b.setTypeface(MEDIUM);
         b.setGravity(Gravity.CENTER);
         b.setMinHeight(dp(TOUCH));

@@ -30,7 +30,7 @@ final class BrowsePage {
     private CalendarIndex index;
     private ListView list;
     private TextView section, emptyTitle, emptyHint;
-    private LinearLayout empty;
+    private android.widget.ScrollView empty;
     private Rows rows;
     private ImageButton clear;
 
@@ -51,17 +51,20 @@ final class BrowsePage {
         list.setAdapter(rows);
         list.setOnItemClickListener((parent, v, pos, id) -> a.selectDay(rows.items.get(pos).date.jdn));
         page.addView(list, new LinearLayout.LayoutParams(MATCH, 0, 1));
-        empty = ui.column();
-        empty.setGravity(Gravity.CENTER);
-        ui.pad(empty, 16, 18, 16, 32);
-        empty.addView(ui.image(search ? R.drawable.ic_search : R.drawable.ic_bookmark, ui.accent), ui.box(24,24));
+        LinearLayout emptyContent = ui.column();
+        emptyContent.setGravity(Gravity.CENTER);
+        ui.pad(emptyContent, 16, 18, 16, 32);
+        emptyContent.addView(ui.image(search ? R.drawable.ic_search : R.drawable.ic_bookmark, ui.accent), ui.box(24,24));
         emptyTitle = ui.text("", SECTION_SP, ui.ink);
         emptyTitle.setTypeface(MEDIUM);
         emptyTitle.setGravity(Gravity.CENTER);
-        ui.above(empty, emptyTitle, 12);
+        ui.above(emptyContent, emptyTitle, 12);
         emptyHint = ui.body("", ui.muted);
         emptyHint.setGravity(Gravity.CENTER);
-        ui.above(empty, emptyHint, 7);
+        ui.above(emptyContent, emptyHint, 7);
+        // The result area's empty state can outgrow a narrow landscape
+        // viewport with the keyboard or large system text. Keep it readable.
+        empty=ui.scroll(emptyContent);
         page.addView(empty, new LinearLayout.LayoutParams(MATCH, 0, 1));
 
         if (search) {
@@ -87,7 +90,7 @@ final class BrowsePage {
     }
     private void addSearchBox(LinearLayout page) {
         LinearLayout box = ui.row();
-        box.setBackground(ui.shape(ui.surface, FIELD_RADIUS, ui.border));
+        box.setBackground(ui.shape(ui.surface, FIELD_RADIUS, Color.parseColor(ThemeTokens.controlOutline(ui.dark))));
         ui.pad(box, 13, 0, 0, 0);
         box.addView(ui.image(R.drawable.ic_search, ui.muted), ui.box(ICON,ICON));
         EditText input = ui.field();

@@ -97,8 +97,7 @@ final class CalendarDialog {
     TextView secondaryAction(String label,Runnable run){
         TextView secondary=ui.button(label,run);
         secondary.setBackground(ui.pressed(0,RADIUS_MD,ui.border));
-        if(actions.getChildCount()==1&&ui.activity.getResources().getConfiguration().fontScale<=1.3f
-                &&ui.activity.getResources().getConfiguration().screenWidthDp>=340){
+        if(actions.getChildCount()==1&&fitsSideBySide((TextView)actions.getChildAt(0),secondary)){
             View primary=actions.getChildAt(0);
             actions.removeView(primary);actions.setOrientation(LinearLayout.HORIZONTAL);
             actions.addView(secondary,new LinearLayout.LayoutParams(0,WRAP,1));
@@ -106,6 +105,19 @@ final class CalendarDialog {
             actions.addView(primary,p);
         }else {stackActions();ui.above(actions,secondary,6);}
         return secondary;
+    }
+    private boolean fitsSideBySide(TextView a,TextView b){
+        int width=ui.activity.getResources().getConfiguration().screenWidthDp;
+        if(compact)width=Math.min(480,width-24);
+        int half=(ui.dp(width)-actions.getPaddingLeft()-actions.getPaddingRight()-ui.dp(12))/2;
+        // Reserve 26dp for a 20dp glyph + gap even when callers attach
+        // the vector afterward. Use actual scaled text width in landscape
+        // so both buttons can remain single-line above the numeric IME.
+        return fitsAction(a,half)&&fitsAction(b,half);
+    }
+    private boolean fitsAction(TextView view,int width){
+        return view.getPaint().measureText(view.getText().toString())
+            +view.getPaddingLeft()+view.getPaddingRight()+ui.dp(28)<=width;
     }
     private void stackActions(){
         if(actions.getOrientation()==LinearLayout.VERTICAL)return;

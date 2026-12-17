@@ -7,7 +7,10 @@ out="$RUNNER_TEMP/personal-runtime"
 mkdir -p "$out/screens"
 adb logcat -s PersonalCalendarQA:I > "$out/measurements.txt" &
 stream=$!
-trap 'kill "$stream" 2>/dev/null || true' EXIT
+collect_screens() {
+    adb pull /sdcard/Pictures/KalendarThemeQA/. "$out/screens" || true
+}
+trap 'collect_screens; kill "$stream" 2>/dev/null || true' EXIT
 # Gradle's host-side Unified Test Platform dependencies may not have been
 # fetched by assembleDebugAndroidTest. Do not rerun failed device tests.
 # Only a documented UTP cache miss before instrumentation may warm the HOST.
@@ -42,7 +45,7 @@ restore_display() {
         *) adb shell wm user-rotation free ;;
     esac
 }
-trap 'restore_display || true; kill "$stream" 2>/dev/null || true' EXIT
+trap 'restore_display || true; collect_screens; kill "$stream" 2>/dev/null || true' EXIT
 adb shell wm size 840x1380
 adb shell settings put system font_scale 1.6
 adb shell settings put secure show_ime_with_hard_keyboard 1
@@ -53,7 +56,7 @@ for spec in "0 narrow-portrait" "1 narrow-landscape"; do
     adb shell cmd connectivity airplane-mode | grep -qi enabled
     adb shell am instrument -w -r -e class com.shlemko.upckpcalendar.PrintFormTest \
         -e printConfiguration "$profile" "$runner" | tee "$out/print-$profile.txt"
-    grep -q '^OK (3 tests)' "$out/print-$profile.txt"
+    grep -q '^OK (4 tests)' "$out/print-$profile.txt"
 done
 restore_display
 trap 'kill "$stream" 2>/dev/null || true' EXIT
@@ -66,6 +69,6 @@ for theme in light dark system amoled; do
     done
 done
 for screen in settings search favorites; do test -s "$out/screens/light-$screen.png"; done
-for screen in print-dark-footer-{normal,narrow-portrait,narrow-landscape}; do
+for screen in print-dark-footer-{normal,narrow-portrait,narrow-landscape} ui-icon-atlas-{light,dark}; do
     test -s "$out/screens/$screen.png"
 done
