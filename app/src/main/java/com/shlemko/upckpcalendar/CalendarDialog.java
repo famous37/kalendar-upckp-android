@@ -18,6 +18,8 @@ final class CalendarDialog {
     final LinearLayout actions;
     private final LinearLayout root;
     private final boolean compact;
+    private TextView primary,secondary;
+    private boolean pairNormallyHorizontal,compactEditing;
     CalendarDialog(MainActivity a,String title,View content) {
         this(a,title,content,false);
     }
@@ -97,6 +99,16 @@ final class CalendarDialog {
                 header.setVisibility(shortEdit?View.GONE:View.VISIBLE);
                 headerRule.setVisibility(shortEdit?View.GONE:View.VISIBLE);
                 actions.setPadding(gutter,ui.dp(shortEdit?2:8),gutter,ui.dp(shortEdit?2:8));
+                // A landscape IME should not force both 48dp actions onto
+                // separate rows just because optional icons took their room.
+                // Labels stay at the exact chosen type size and keep their roles.
+                boolean noChrome=shortEdit&&getWidth(a)>=460;
+                if(noChrome!=compactEditing&&primary!=null&&secondary!=null&&actions.getChildCount()==2){
+                    compactEditing=noChrome;
+                    ui.actionSymbolVisible(primary,!noChrome);
+                    ui.actionSymbolVisible(secondary,!noChrome);
+                    arrangePair(noChrome||pairNormallyHorizontal);
+                }
                 root.setPadding(l,t,r,Math.max(b,ime));
                 if(ime>b&&editor instanceof android.widget.EditText)editor.post(()->{
                     if(editor.hasFocus())editor.requestRectangleOnScreen(
@@ -107,24 +119,37 @@ final class CalendarDialog {
             });
         }
     }
+    private static int getWidth(MainActivity a){return a.getResources().getConfiguration().screenWidthDp;}
     TextView action(String label,Runnable run){
         actions.setVisibility(View.VISIBLE);
-        TextView button=ui.button(label,run);
+        TextView button=ui.dialogAction(label,true,run);
+        if(actions.getChildCount()==0)primary=button;
         stackActions();
         ui.above(actions,button,actions.getChildCount()==0?0:6);
         return button;
     }
     TextView secondaryAction(String label,Runnable run){
-        TextView secondary=ui.button(label,run);
-        secondary.setBackground(ui.pressed(0,RADIUS_MD,ui.border));
-        if(actions.getChildCount()==1&&fitsSideBySide((TextView)actions.getChildAt(0),secondary)){
-            View primary=actions.getChildAt(0);
-            actions.removeView(primary);actions.setOrientation(LinearLayout.HORIZONTAL);
+        TextView button=ui.dialogAction(label,false,run);
+        if(actions.getChildCount()==1&&primary!=null){
+            secondary=button;
+            pairNormallyHorizontal=fitsSideBySide(primary,secondary);
+            arrangePair(pairNormallyHorizontal);
+        }else{
+            stackActions();ui.above(actions,button,6);
+        }
+        return button;
+    }
+    private void arrangePair(boolean horizontal){
+        actions.removeAllViews();
+        actions.setOrientation(horizontal?LinearLayout.HORIZONTAL:LinearLayout.VERTICAL);
+        if(horizontal){
             actions.addView(secondary,new LinearLayout.LayoutParams(0,WRAP,1));
-            LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,WRAP,1);p.leftMargin=ui.dp(8);
+            LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,WRAP,1);
+            p.setMarginStart(ui.dp(8));
             actions.addView(primary,p);
-        }else {stackActions();ui.above(actions,secondary,6);}
-        return secondary;
+        }else{
+            actions.addView(primary,ui.box(MATCH,WRAP));ui.above(actions,secondary,6);
+        }
     }
     private boolean fitsSideBySide(TextView a,TextView b){
         int width=ui.activity.getResources().getConfiguration().screenWidthDp;

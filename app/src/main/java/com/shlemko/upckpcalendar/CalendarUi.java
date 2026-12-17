@@ -22,14 +22,14 @@ final class CalendarUi {
     static final int READING_SP=18, META_SP=14, TITLE_SP=22, ROW_HEIGHT=52, CARD_RADIUS=14, FIELD_RADIUS=12;
     static final int XS=4, SM=8, MD=12, LG=16, XL=20;
     // Single type and corner scale: every screen draws from these, never from literals.
-    static final int BODY_SP=15, SMALL_SP=13;
+    static final int BODY_SP=15, SMALL_SP=13, FEAST_TITLE_SP=21, DATE_TITLE_SP=31;
     static final int RADIUS_SM=8, RADIUS_MD=FIELD_RADIUS, SHEET_RADIUS=20, PILL_RADIUS=24;
     static final int WINE = 0xff602b3a, GOLD = 0xffc9ad83, PAPER = 0xfff4ebdb;
     final Activity activity;
     final boolean dark, black;
     final int bg, surface, ink, muted, border, blush;
     int accent;
-    private static Typeface book;
+    private static Typeface book,bookBold;
     static Typeface MEDIUM;
     Typeface readingFont(){return book;}
     private static final Typeface CONTROL_FONT=Typeface.create("sans-serif",Typeface.NORMAL);
@@ -39,7 +39,11 @@ final class CalendarUi {
         this.activity = activity;
         dark = UiTheme.isDark(activity);
         black = activity.getSharedPreferences("calendar_settings", 0).getInt("theme", 0) == 3;
-        if (book == null) { book = Typeface.createFromAsset(activity.getAssets(), "fonts/NotoSerif-Regular.ttf"); MEDIUM=Typeface.create("sans-serif-medium",Typeface.NORMAL); }
+        if (book == null) {
+            book=Typeface.createFromAsset(activity.getAssets(),"fonts/NotoSerif-Regular.ttf");
+            bookBold=Typeface.createFromAsset(activity.getAssets(),"fonts/NotoSerif-Bold.ttf");
+            MEDIUM=Typeface.create("sans-serif-medium",Typeface.NORMAL);
+        }
         bg = black ? Color.BLACK : Color.parseColor(ThemeTokens.background(dark));
         surface = black ? 0xff100e10 : Color.parseColor(ThemeTokens.surface(dark));
         ink = Color.parseColor(ThemeTokens.ink(dark));
@@ -112,12 +116,21 @@ final class CalendarUi {
         v.setTypeface(book);
         return v;
     }
+    TextView editorialTitle(String label,float size,int color){
+        TextView v=text(label,size,color);
+        v.setTypeface(bookBold);
+        v.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_BALANCED);
+        v.setLineSpacing(dp(2),1.08f);
+        if(Build.VERSION.SDK_INT>=28)v.setAccessibilityHeading(true);
+        return v;
+    }
     LinearLayout dialogHeader(String title,String closeLabel,Runnable close){
         LinearLayout header=row();
         int gutter=page().getPaddingLeft();
         header.setPadding(gutter,dp(4),Math.max(dp(8),gutter-dp(12)),dp(4));
         TextView heading=text(title,SECTION_SP,ink);
         heading.setTypeface(MEDIUM);
+        heading.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_BALANCED);
         if(Build.VERSION.SDK_INT>=28)heading.setAccessibilityHeading(true);
         header.addView(heading,flex());
         header.addView(icon(R.drawable.ic_close,ink,closeLabel,close),box(TOUCH,TOUCH));
@@ -173,7 +186,10 @@ final class CalendarUi {
         return spinner;
     }
     CalendarToggle toggle(String title,String hint,boolean checked){
-        return new CalendarToggle(this,title,hint,checked);
+        return toggle(0,title,hint,checked);
+    }
+    CalendarToggle toggle(int symbol,String title,String hint,boolean checked){
+        return new CalendarToggle(this,symbol,title,hint,checked);
     }
     TextView small(String value, int color) {
         TextView v = text(value, SMALL_SP, color);
@@ -222,12 +238,37 @@ final class CalendarUi {
         b.setFocusable(true);
         return b;
     }
+    private final class ActionText extends TextView {
+        private Drawable symbol;
+        ActionText(){super(CalendarUi.this.activity);}
+        void symbol(Drawable value){symbol=value;showSymbol(true);}
+        void showSymbol(boolean visible){
+            Drawable current=visible?symbol:null;
+            if(getCompoundDrawablesRelative()[0]==current)return;
+            setCompoundDrawablesRelative(current,null,null,null);
+            if(current==null)setPaddingRelative(dp(12),getPaddingTop(),dp(12),getPaddingBottom());
+        }
+        @Override public CharSequence getAccessibilityClassName(){return android.widget.Button.class.getName();}
+        @Override protected void onMeasure(int widthSpec,int heightSpec){
+            Drawable start=getCompoundDrawablesRelative()[0];
+            if(start!=null){
+                // Android anchors compound icons at the padding. Center the
+                // icon and a short label together, without shrinking the text
+                // or changing the actual accessible label.
+                int inset=dp(12);
+                if(MeasureSpec.getMode(widthSpec)==MeasureSpec.EXACTLY){
+                    int run=(int)Math.ceil(getPaint().measureText(getText().toString()))
+                        +start.getBounds().width()+getCompoundDrawablePadding()+dp(2);
+                    inset=Math.max(inset,(MeasureSpec.getSize(widthSpec)-run)/2);
+                }
+                if(getPaddingStart()!=inset||getPaddingEnd()!=inset)
+                    setPaddingRelative(inset,getPaddingTop(),inset,getPaddingBottom());
+            }
+            super.onMeasure(widthSpec,heightSpec);
+        }
+    }
     TextView button(String label, Runnable click) {
-        TextView b = new TextView(activity) {
-            // Retain the calibrated TextView geometry but expose a real
-            // button role to accessibility services and switch access.
-            @Override public CharSequence getAccessibilityClassName(){return android.widget.Button.class.getName();}
-        };
+        TextView b=new ActionText();
         typography(b,label,CONTROL_SP,accent);
         b.setTypeface(MEDIUM);
         b.setGravity(Gravity.CENTER);
@@ -239,11 +280,33 @@ final class CalendarUi {
         b.setOnClickListener(v -> click.run());
         return b;
     }
+    TextView dialogAction(String label,boolean primary,Runnable click){
+        TextView b=button(label,click);
+        if(!primary){
+            b.setBackground(pressed(surface,RADIUS_MD,Color.parseColor(ThemeTokens.controlOutline(dark))));
+            return b;
+        }
+        int fill=Color.parseColor(ThemeTokens.actionFill(dark));
+        int foreground=Color.parseColor(ThemeTokens.actionInk(dark));
+        b.setTextColor(foreground);
+        // Keep text contrast and a visible outline when keyboard focus enters a
+        // solid action. The foreground also supplies the controlled ripple.
+        StateListDrawable states=new StateListDrawable();
+        states.addState(new int[]{android.R.attr.state_focused},shape(fill,RADIUS_MD,foreground));
+        states.addState(new int[]{},shape(fill,RADIUS_MD,Color.TRANSPARENT));
+        b.setBackground(new android.graphics.drawable.RippleDrawable(
+            ColorStateList.valueOf((foreground&0x00ffffff)|0x24000000),states,shape(Color.WHITE,RADIUS_MD,0)));
+        return b;
+    }
     void buttonSymbol(TextView button,int resource,int color){
         Drawable icon=activity.getDrawable(resource).mutate();
         icon.setBounds(0,0,dp(20),dp(20));icon.setTint(color);
-        button.setCompoundDrawablesRelative(icon,null,null,null);
+        if(button instanceof ActionText)((ActionText)button).symbol(icon);
+        else button.setCompoundDrawablesRelative(icon,null,null,null);
         button.setCompoundDrawablePadding(dp(6));
+    }
+    void actionSymbolVisible(TextView button,boolean visible){
+        if(button instanceof ActionText)((ActionText)button).showSymbol(visible);
     }
     void rule(LinearLayout parent) {
         View line = new View(activity);

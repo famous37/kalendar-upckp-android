@@ -87,7 +87,7 @@ final class MonthPage {
         preview.addView(previewDate);
         CalendarData.Day selectedRecord=selected.record(a.data);
         for(String name:CommemorationUi.titles(selected,selectedRecord))
-            ui.above(preview,ui.reading(name,CalendarUi.READING_SP,ui.ink),4);
+            ui.above(preview,ui.editorialTitle(name,CalendarUi.SECTION_SP,ui.ink),4);
         TextView open=ui.button(a.getString(R.string.open_day),()->a.selectDay(selected.jdn));
         open.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);ui.pad(open,0,2,0,2);
         open.setBackground(ui.pressed(0,RADIUS_SM,0));preview.addView(open);

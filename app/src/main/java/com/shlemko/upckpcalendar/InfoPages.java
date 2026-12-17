@@ -28,19 +28,19 @@ final class InfoPages {
         page.addView(ui.link(R.drawable.ic_month,a.getString(R.string.calendar_style),styles[style],()->CalendarDialog.choose(a,a.getString(R.string.calendar_style),styles,style,which->{
                 a.prefs.edit().putInt("calendar_style",which).apply();CalendarWidget.refreshAll(a);a.recreate();
             })));
-        toggle(page,R.string.church_first,0,"church_first",true);
+        toggle(page,R.drawable.ic_date_jump,R.string.church_first,0,"church_first",true);
         page.addView(ui.link(R.drawable.ic_calculator,a.getString(R.string.feast_calculator),"",()->FeastCalculator.show(a,a.date.civil[0])));
         page.addView(ui.link(R.drawable.ic_compare,CalendarComparison.title(a),"",()->CalendarComparison.show(a,a.date.civil[0])));
         group(page,R.string.readability);
         page.addView(ui.link(R.drawable.ic_text_size,a.getString(R.string.font_size),sizes[size],()->CalendarDialog.choose(a,a.getString(R.string.font_size),sizes,size,which->{
                 a.setFontSize(SP[which]);
             })));
-        group(page,R.string.colors);toggle(page,R.string.seasonal,0,"seasonal",false);
-        group(page,R.string.artwork);toggle(page,R.string.feast_icons,0,"show_icons",true);
-        toggle(page,R.string.ornaments,0,"decor",true);
+        group(page,R.string.colors);toggle(page,R.drawable.ic_leaf,R.string.seasonal,0,"seasonal",false);
+        group(page,R.string.artwork);toggle(page,R.drawable.ic_preview,R.string.feast_icons,0,"show_icons",true);
+        toggle(page,R.drawable.ic_day_cross,R.string.ornaments,0,"decor",true);
         group(page,R.string.notifications);
         boolean reminder=DailyReminder.enabled(a.prefs)&&DailyReminder.allowed(a);
-        switchRow(page,R.string.daily_reminder,0,reminder,()->a.setReminder(!reminder));
+        switchRow(page,R.drawable.ic_bell,R.string.daily_reminder,0,reminder,()->a.setReminder(!reminder));
         if(reminder) {
             int minutes=DailyReminder.minutes(a.prefs);
             page.addView(ui.link(R.drawable.ic_bell,a.getString(R.string.reminder_time),String.format(MainActivity.UK,"%02d:%02d",minutes/60,minutes%60),()->
@@ -71,14 +71,14 @@ final class InfoPages {
         if(android.os.Build.VERSION.SDK_INT>=28)label.setAccessibilityHeading(true);
         ui.above(page,label,page.getChildCount()==0?1:12);
     }
-    private void toggle(LinearLayout page,int title,int hint,String key,boolean defaultValue) {
+    private void toggle(LinearLayout page,int symbol,int title,int hint,String key,boolean defaultValue) {
         boolean value=a.prefs.getBoolean(key,defaultValue);
-        switchRow(page,title,hint,value,()->{
+        switchRow(page,symbol,title,hint,value,()->{
             a.prefs.edit().putBoolean(key,!value).apply();CalendarWidget.refreshAll(a);a.refreshSettings();
         });
     }
-    private void switchRow(LinearLayout page,int title,int hint,boolean checked,Runnable change) {
-        CalendarToggle control=ui.toggle(a.getString(title),hint==0?"":a.getString(hint),checked);
+    private void switchRow(LinearLayout page,int symbol,int title,int hint,boolean checked,Runnable change) {
+        CalendarToggle control=ui.toggle(symbol,a.getString(title),hint==0?"":a.getString(hint),checked);
         control.setOnCheckedChangeListener((button,value)->change.run());
         page.addView(control,ui.box(MATCH,WRAP));
     }

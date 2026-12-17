@@ -31,6 +31,8 @@
     <string name="theme">Оформлення</string>
     <string-array name="themes"><item>Системна</item><item>Світла</item><item>Темна</item><item>AMOLED</item></string-array>
     <string name="dates">Календар та дати</string>
+    <string name="control_on">Увімкнено</string>
+    <string name="control_off">Вимкнено</string>
     <string name="church_first">Церковна дата на першому місці</string>
     <string name="church_first_hint">Визначає, яку дату показувати великим шрифтом.</string>
     <string name="readability">Шрифт і читабельність</string>

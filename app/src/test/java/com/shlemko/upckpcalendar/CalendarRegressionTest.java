@@ -12,8 +12,15 @@ public class CalendarRegressionTest {
         for(boolean dark:new boolean[]{false,true}){
             String surface=ThemeTokens.surface(dark);
             assertTrue("Off outline",ThemeTokens.contrastRatio(ThemeTokens.controlOutline(dark),surface)>=3);
+            assertTrue("Primary action must differ from the sheet",
+                ThemeTokens.contrastRatio(ThemeTokens.actionFill(dark),surface)>=3);
+            assertTrue("Primary action label",
+                ThemeTokens.contrastRatio(ThemeTokens.actionFill(dark),ThemeTokens.actionInk(dark))>=7);
+            assertTrue("State word, on",ThemeTokens.contrastRatio(ThemeTokens.accent(dark),ThemeTokens.background(dark))>=4.5);
             for(boolean on:new boolean[]{false,true}){
                 assertTrue("Thumb contrast",ThemeTokens.contrastRatio(ThemeTokens.toggleTrack(dark,on),ThemeTokens.toggleThumb(dark,on))>=3);
+                assertTrue("Non-colour thumb mark contrast",
+                    ThemeTokens.contrastRatio(ThemeTokens.toggleThumb(dark,on),ThemeTokens.toggleMark(dark,on))>=4.5);
             }
         }
     }

@@ -225,7 +225,7 @@ public final class MainActivity extends Activity {
         languageButton.setTextSize(CONTROL_SP);
         languageButton.setTypeface(CalendarUi.MEDIUM);
         languageButton.setLetterSpacing(0.01f);
-        languageButton.setBackground(ui.pressed(0,PILL_RADIUS,0));
+        languageButton.setBackground(ui.pressed(ui.surface,RADIUS_SM,ui.border));
         ui.pad(languageButton,0,0,0,0);
         languageButton.setGravity(android.view.Gravity.CENTER);
         languageButton.setContentDescription(getString(R.string.switch_language));
@@ -245,6 +245,7 @@ public final class MainActivity extends Activity {
     }
     private void navigation() {
         tabs.removeAllViews();
+        tabs.setOrientation(LinearLayout.HORIZONTAL);
         if(screen==Screen.ARTICLE){
             boolean en=ChurchDate.language.getLanguage().equals("en");
             if(articleSection<0){
@@ -258,24 +259,27 @@ public final class MainActivity extends Activity {
             }
             return;
         }
+        boolean twoColumns=useTwoColumnTabs();
+        LinearLayout tabRow=tabs;
+        if(twoColumns)tabs.setOrientation(LinearLayout.VERTICAL);
         for (int i = 0; i < TABS.length; i++) {
             Screen target = TABS[i];
             boolean active = screen == target;
-            LinearLayout item = ui.column();
-            item.setGravity(Gravity.CENTER);
-            item.setMinimumHeight(ui.dp(48));
+            if(twoColumns&&i%2==0){
+                tabRow=ui.row();
+                tabs.addView(tabRow,ui.box(MATCH,WRAP));
+            }
+            LinearLayout item=new LinearLayout(this){
+                @Override public CharSequence getAccessibilityClassName(){return android.widget.Button.class.getName();}
+            };
+            item.setOrientation(twoColumns?LinearLayout.HORIZONTAL:LinearLayout.VERTICAL);
+            item.setGravity(twoColumns?Gravity.CENTER_VERTICAL:Gravity.CENTER);
+            item.setMinimumHeight(ui.dp(TOUCH));
             item.setBackground(ui.pressed(0,RADIUS_MD,0));
-            ImageView glyph = ui.image(TAB_ICONS[i], active ? ui.accent : ui.muted);
-            ui.pad(glyph, 12, 7, 12, 7);
-            glyph.setDuplicateParentStateEnabled(true);
-            glyph.setBackground(ui.pressed(active?ui.blush:0,RADIUS_MD,0));
-            item.addView(glyph, ui.box(48,38));
-            TextView label=ui.text(getString(TAB_NAMES[i]),SMALL_SP,active?ui.accent:ui.muted);
-            label.setGravity(Gravity.CENTER);label.setMaxLines(2);
-            label.setEllipsize(android.text.TextUtils.TruncateAt.END);
-            label.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-            if(active)label.setTypeface(CalendarUi.MEDIUM);
-            ui.pad(label,2,0,2,3);item.addView(label,ui.box(MATCH,WRAP));
+            ImageView glyph=navGlyph(TAB_ICONS[i],active,true,twoColumns);
+            item.addView(glyph,ui.box(twoColumns?38:48,36));
+            TextView label=navLabel(getString(TAB_NAMES[i]),active,twoColumns);
+            item.addView(label,twoColumns?ui.flex():ui.box(MATCH,WRAP));
             item.setSelected(active);
             item.setFocusable(true);
             item.setContentDescription(getString(TAB_NAMES[i]));
@@ -294,25 +298,50 @@ public final class MainActivity extends Activity {
                 }
                 navigate(target);
             });
-            tabs.addView(item, ui.flex());
+            tabRow.addView(item,ui.flex());
         }
+    }
+    private boolean useTwoColumnTabs(){
+        int width=getResources().getConfiguration().screenWidthDp;
+        if(width>440)return false;
+        // Measure each actual label with the platform's SP conversion
+        // (including non-linear scaling on Android 14+) instead of cutting
+        // labels or reducing the user's requested text size.
+        android.graphics.Paint paint=new android.graphics.Paint();
+        paint.setTypeface(CalendarUi.MEDIUM);
+        paint.setTextSize(android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_SP,
+            SMALL_SP,getResources().getDisplayMetrics()));
+        int available=(ui.dp(width)-ui.dp(12))/TABS.length-ui.dp(8);
+        for(int name:TAB_NAMES)if(paint.measureText(getString(name))>available)return true;
+        return false;
+    }
+    private ImageView navGlyph(int icon,boolean active,boolean enabled,boolean inline){
+        ImageView glyph=ui.image(icon,active?ui.accent:ui.muted);
+        if(inline)ui.pad(glyph,7,6,7,6);else ui.pad(glyph,12,6,12,6);
+        glyph.setDuplicateParentStateEnabled(true);
+        if(active)glyph.setBackground(ui.pressed(ui.blush,PILL_RADIUS,0));
+        if(!enabled&&!active)glyph.setAlpha(.42f);
+        return glyph;
+    }
+    private TextView navLabel(String label,boolean active,boolean inline){
+        TextView text=ui.text(label,SMALL_SP,active?ui.accent:ui.muted);
+        text.setGravity(inline?Gravity.START|Gravity.CENTER_VERTICAL:Gravity.CENTER);
+        text.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_BALANCED);
+        text.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        text.setTag("calendar_tab_label");
+        if(active)text.setTypeface(CalendarUi.MEDIUM);
+        ui.pad(text,inline?5:2,0,inline?4:2,inline?0:3);
+        return text;
     }
     private void articleNav(int icon,String label,boolean enabled,Runnable action,String tag){
         LinearLayout item=ui.column();item.setGravity(Gravity.CENTER);item.setMinimumHeight(ui.dp(48));
         item.setTag(tag);item.setContentDescription(label);item.setEnabled(enabled);item.setFocusable(enabled);
         boolean selected=articleSection<0 && "article_nav_contents".equals(tag);
         item.setBackground(ui.pressed(0,RADIUS_MD,0));item.setSelected(selected);
-        ImageView image=ui.image(icon,(enabled||selected)?ui.accent:ui.muted);
-        image.setAlpha(enabled||selected?1f:.4f);
-        ui.pad(image,12,7,12,7);
-        image.setDuplicateParentStateEnabled(true);
-        image.setBackground(ui.pressed(selected?ui.blush:0,RADIUS_MD,0));
-        item.addView(image,ui.box(48,38));
-        TextView caption=ui.text(label,SMALL_SP,(enabled||selected)?ui.accent:ui.muted);
-        caption.setGravity(Gravity.CENTER);caption.setMaxLines(2);
-        caption.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        caption.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        ui.pad(caption,2,0,2,3);item.addView(caption,ui.box(MATCH,WRAP));
+        ImageView glyph=navGlyph(icon,selected,enabled,false);
+        item.addView(glyph,ui.box(48,36));
+        TextView caption=navLabel(label,selected,false);
+        item.addView(caption,ui.box(MATCH,WRAP));
         if(enabled)item.setOnClickListener(v->action.run());tabs.addView(item,ui.flex());
     }
     private void remember() {

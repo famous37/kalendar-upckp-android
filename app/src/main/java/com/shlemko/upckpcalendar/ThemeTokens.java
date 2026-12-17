@@ -10,6 +10,11 @@ public final class ThemeTokens {
     public static String accent(boolean dark){return dark?"#DDC39D":"#602B3A";}
     /** A stronger outline for interactive controls, separate from decorative rules. */
     public static String controlOutline(boolean dark){return dark?"#9C8E86":"#7E6C65";}
+    public static String actionFill(boolean dark){return dark?"#DDC39D":"#602B3A";}
+    public static String actionInk(boolean dark){return dark?"#24171B":"#FCF9F2";}
+    public static String toggleMark(boolean dark,boolean checked){
+        return checked?(dark?"#FCF9F2":"#602B3A"):(dark?"#211E20":"#FCF9F2");
+    }
     public static String toggleTrack(boolean dark,boolean checked){return checked?(dark?"#DDC39D":"#602B3A"):(dark?"#211E20":"#FCF9F2");}
     public static String toggleThumb(boolean dark,boolean checked){return checked?(dark?"#38262C":"#FCF9F2"):(dark?"#C0B2AA":"#685955");}
     public static String border(boolean dark){return dark?"#493D3E":"#DCCFBC";}

@@ -30,6 +30,8 @@
     <string name="appearance">Appearance</string>
     <string name="theme">Theme</string>
     <string name="dates">Calendar and dates</string>
+    <string name="control_on">On</string>
+    <string name="control_off">Off</string>
     <string name="church_first">Church date first</string>
     <string name="church_first_hint">Choose which date appears in large type.</string>
     <string name="readability">Text and readability</string>

@@ -115,7 +115,7 @@ final class DayPage {
         boolean primaryOld=CalendarPreferences.churchFirst(a);
         if (!primaryOld && !java.util.Arrays.equals(date.old,date.civil)) civil.setText(date.weekday()+" · "+ChurchDate.full(date.old));
         if (java.util.Arrays.equals(date.old,date.civil)) civil.setText(date.weekday());
-        TextView headline=ui.serif(ChurchDate.format(date.primaryDate(primaryOld),date.locale),32,dateInk);
+        TextView headline=ui.editorialTitle(ChurchDate.format(date.primaryDate(primaryOld),date.locale),CalendarUi.DATE_TITLE_SP,dateInk);
         headline.setOnClickListener(v->a.picker(date.jdn));headline.setFocusable(true);
         content.addView(headline);
         TextView caption=ui.text(primaryOld?CalendarPreferences.label(a)+" · "+date.old[0]:a.getString(R.string.civil_year,date.civil[0]),BODY_SP,smallInk);
@@ -159,7 +159,7 @@ final class DayPage {
         row.addView(rule,new LinearLayout.LayoutParams(ui.dp(24),Math.max(1,ui.dp(.7f))));
     }
     private void feast(LinearLayout page,String name) {
-        TextView title=ui.serif(DayAppearance.title(name),CalendarUi.READING_SP+4,ui.ink);
+        TextView title=ui.editorialTitle(DayAppearance.title(name),FEAST_TITLE_SP,ui.ink);
         title.setGravity(Gravity.CENTER); title.setTextIsSelectable(true);
         ui.above(page,title,3);
     }

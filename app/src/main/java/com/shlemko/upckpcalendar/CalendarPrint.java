@@ -107,8 +107,8 @@ final class CalendarPrint {
             try{problem.accept("");preview(a,options(year,month,mode,selectedPaper(paper[0],paperIds[0]),style,language,art,color),en);}
             catch(IllegalArgumentException e){problem.accept(tr(en,"Введіть рік від 2 до 9998 та перевірте формат паперу.","Enter a year from 2 to 9998 and check the paper size."));}
         });
-        ui.buttonSymbol(createPdf,R.drawable.ic_print,ui.ink);
-        ui.buttonSymbol(previewPdf,R.drawable.ic_preview,ui.ink);
+        ui.buttonSymbol(createPdf,R.drawable.ic_print,createPdf.getCurrentTextColor());
+        ui.buttonSymbol(previewPdf,R.drawable.ic_preview,previewPdf.getCurrentTextColor());
         Runnable artStatus=()->{
             boolean visible=mode.getSelectedItemPosition()!=CalendarPrintPdf.FULL;
             art.setVisibility(visible?View.VISIBLE:View.GONE);
@@ -181,8 +181,8 @@ final class CalendarPrint {
         };
         next[0]=dlg.action(tr(en,"Наступна сторінка","Next page"),()->render.accept(current[0]+1));
         previous[0]=dlg.secondaryAction(tr(en,"Попередня сторінка","Previous page"),()->render.accept(current[0]-1));
-        ui.buttonSymbol(previous[0],R.drawable.ic_left,ui.ink);
-        ui.buttonSymbol(next[0],R.drawable.ic_right,ui.ink);
+        ui.buttonSymbol(previous[0],R.drawable.ic_left,previous[0].getCurrentTextColor());
+        ui.buttonSymbol(next[0],R.drawable.ic_right,next[0].getCurrentTextColor());
         buttons.run();
         dlg.dialog.setOnDismissListener(d->{closed[0]=true;setPicture.accept(null);if(task[0]!=null)task[0].cancel(true);File f=pdf[0];pdf[0]=null;if(f!=null)previewWorker.execute(()->f.delete());});
         dlg.show();
