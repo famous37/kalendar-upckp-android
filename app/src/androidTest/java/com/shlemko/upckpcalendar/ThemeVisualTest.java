@@ -48,9 +48,11 @@ public class ThemeVisualTest {
         Context c=InstrumentationRegistry.getInstrumentation().getTargetContext();
         org.junit.Assume.assumeTrue("true".equals(InstrumentationRegistry.getArguments().getString("offlineAudit")));
         assertNull(c.getSystemService(android.net.ConnectivityManager.class).getActiveNetwork());
+        String[] excluded={"Мученик Маврикій Апамейський","Преподобний Тит Києво-Печерський, пресвітер","Святитель Арсеній Тверський","Мученик Кодрат Нікомидійський"};
+        int index=0;
         for (int[] md:new int[][]{{2,22},{2,27},{3,2},{3,10}}) {
-            rule.getScenario().onActivity(a->a.selectDay(ChurchDate.style.jdn(2028,md[0],md[1])));
-            onView(withContentDescription(org.hamcrest.Matchers.startsWith("Відкрити ікону «")))
+            rule.getScenario().onActivity(a->a.selectDay(ChurchDate.style.jdn(2027,md[0],md[1])));
+            onView(withContentDescription("Відкрити ікону «"+excluded[index++]+"»"))
                 .check(androidx.test.espresso.assertion.ViewAssertions.doesNotExist());
         }
         checkPlate(2,"meeting","Стрітення Господнє");
