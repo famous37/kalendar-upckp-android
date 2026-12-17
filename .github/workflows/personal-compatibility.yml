@@ -50,6 +50,7 @@ jobs:
           target: ${{ matrix.target }}
           arch: x86_64
           profile: pixel_2
+          disk-size: 6G
           disable-animations: true
           script: bash .github/scripts/personal-compatibility.sh "${{ matrix.api }}"
       - uses: actions/upload-artifact@v5

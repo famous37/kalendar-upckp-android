@@ -11,8 +11,30 @@ pkg=com.shlemko.upckpcalendar.beta.personaltest
 namespace=com.shlemko.upckpcalendar
 runner="$pkg.test/$namespace.CalendarTestRunner"
 if [[ "$api" == 24 ]]; then
-    adb shell settings put global airplane_mode_on 1
-    adb shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state true
+    # Android 7 protects the airplane broadcast. Toggle it through Settings,
+    # then verify both the global flag below and the actual network in the app.
+    adb shell am start -W -a android.settings.AIRPLANE_MODE_SETTINGS
+    python3 - <<'PYUI'
+import re
+import subprocess
+import time
+import xml.etree.ElementTree as ET
+
+def shell(*args):
+    return subprocess.check_output(["adb", "shell", *args], timeout=30).decode().strip()
+
+for attempt in range(5):
+    if shell("settings", "get", "global", "airplane_mode_on") == "1":
+        break
+    shell("uiautomator", "dump", "/data/local/tmp/airplane.xml")
+    tree = ET.fromstring(shell("cat", "/data/local/tmp/airplane.xml"))
+    label = next((n for n in tree.iter() if n.get("text", "").lower()=="airplane mode"), None)
+    if label is not None:
+        x,y,r,b = map(int,re.findall(r"\d+",label.get("bounds")))
+        shell("input","tap",str((x+r)//2),str((y+b)//2))
+    time.sleep(1)
+PYUI
+    adb shell input keyevent HOME
 else
     adb shell cmd connectivity airplane-mode enable
 fi
@@ -23,6 +45,7 @@ if [[ "$api" == 37.0 ]]; then
     page="$(adb shell getconf PAGE_SIZE | tr -d '\r')"
     echo "Android 17 page size: $page" | tee "$out/page-size.txt"
 fi
+adb shell df /data
 adb install -t app/build/outputs/apk/debug/app-debug.apk
 adb install -t app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 run() {
