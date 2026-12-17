@@ -30,7 +30,7 @@ final class Menologion2019 {
         if(old[1]==12) theophany=style.jdn(y+1,1,6);
         if(j==previous(theophany,5)) add(out,en,"Субота перед Богоявленням","Saturday before Theophany");
         if(j==previous(theophany,6)) add(out,en,"Неділя перед Богоявленням","Sunday before Theophany");
-        if(j==next(theophany,5)) {add(out,en,"Субота після Богоявлення","Saturday after Theophany"); add(out,en,"Прп. Пахомія Кенського (ХVI)","Venerable Pachomius of Kens (16th c.)");}
+        if(j==next(theophany,5)) {add(out,en,"Субота після Богоявлення","Saturday after Theophany"); add(out,en,"Прп. Пахомія Кенського (ХVI)","Venerable Pachomius of Kena (16th c.)");}
         if(j==next(theophany,6)) add(out,en,"Неділя після Богоявлення","Sunday after Theophany");
         if(j==next(style.jdn(y,4,23),6)) add(out,en,"Львівської ікони Божої Матері","Lviv Icon of the Mother of God");
         if(j==sixCouncilsSunday(y,style)) add(out,en,"Пам’ять свв. отців шістьох Вселенських соборів","Holy Fathers of the Six Ecumenical Councils");

@@ -210,4 +210,33 @@ public class CalendarUiTest {
         rule.getScenario().recreate();
         onView(withText(R.string.developer_credit)).perform(scrollTo()).check(matches(isDisplayed()));
     }
+
+    @Test public void movableMemorialsDoNotLeakFromFixedSourceRows() throws Exception {
+        CalendarData data=CalendarData.load(InstrumentationRegistry.getInstrumentation().getTargetContext());
+        java.util.Locale uk=java.util.Locale.forLanguageTag("uk-UA"),en=java.util.Locale.ENGLISH;
+        CalendarStyle style=CalendarStyle.JULIAN;
+        // The original 2019 edition explicitly calls these observances movable.
+        int p=style.pascha(2019);
+        assertEquals(CalendarMath.gregorianToJdn(2019,3,7),p-52);
+        assertEquals(CalendarMath.gregorianToJdn(2019,3,9),p-50);
+        assertEquals(CalendarMath.gregorianToJdn(2019,3,17),p-42);
+        for (java.util.Locale lang : new java.util.Locale[]{uk,en}) {
+            boolean english=lang.equals(en);
+            String pachomius=english?"Pachomius of Ken":"Пахомія Кенського";
+            String shio=english?"Shio of Mgvime":"Шіо Мгвимського";
+            String stromyn=english?"Stromyn":"Стромин";
+            assertFalse(new ChurchDate(style.jdn(2019,1,10),style,lang).record(data).saints.toString().contains(pachomius));
+            assertTrue(new ChurchDate(CalendarMath.gregorianToJdn(2019,1,26),style,lang).record(data).saints.toString().contains(pachomius));
+            assertFalse(new ChurchDate(style.jdn(2019,2,14),style,lang).record(data).saints.toString().contains(shio));
+            assertTrue(new ChurchDate(p-52,style,lang).record(data).saints.toString().contains(shio));
+            assertFalse(new ChurchDate(style.jdn(2019,2,16),style,lang).record(data).saints.toString().contains("що в подвигу просяяли"));
+            assertFalse(CommemorationUi.movingTitle(new ChurchDate(p-50,style,lang)).isEmpty());
+            assertFalse(new ChurchDate(style.jdn(2019,2,24),style,lang).record(data).saints.toString().contains(stromyn));
+            assertTrue(new ChurchDate(p-42,style,lang).record(data).saints.toString().contains(stromyn));
+            // Do not remove the separate attestations in May and July.
+            assertTrue(new ChurchDate(style.jdn(2019,5,9),style,lang).record(data).saints.toString().contains(english?"Shio":"Шіо"));
+            assertTrue(new ChurchDate(style.jdn(2019,7,9),style,lang).record(data).saints.toString().contains(stromyn));
+        }
+        assertFalse(new ChurchDate(style.jdn(2027,9,1),style,en).record(data).saints.contains("September."));
+    }
 }

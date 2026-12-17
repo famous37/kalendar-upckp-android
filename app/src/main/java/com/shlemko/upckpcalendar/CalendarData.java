@@ -72,14 +72,20 @@ public final class CalendarData {
         Day base=localizedFixed(date);
         boolean en=date.locale.getLanguage().equals("en");
         ArrayList<String> names=new ArrayList<>(base.saints);
-        names.removeIf(n -> n.contains("Пахомія Кенського") || n.startsWith("Прав. Йосифа Обручника, Давида, царя, і Якова") || n.startsWith("Righteous Joseph the Betrothed, David") || n.startsWith("Venerable Pachomius of Kens"));
+        names.removeIf(n -> n.contains("Пахомія Кенського") || n.startsWith("Прав. Йосифа Обручника, Давида, царя, і Якова") || n.startsWith("Righteous Joseph the Betrothed, David") || n.startsWith("Venerable Pachomius of Kens") || n.startsWith("Venerable Pachomius of Kena"));
+        // Fixed tables came from individual editions. UOC-KP 2019 pp. 13, 23,
+        // 25–26 assigns these memories to relative days. Remove only the stale
+        // rows, before applying Menologion2019 and the movable feast heading.
+        int md=date.old[1]*100+date.old[2];
+        if(md==214)names.remove("Прп. Шіо Мгвимського (VI, Груз.)");
+        if(md==216)names.remove("Всіх преподобних отців, що в подвигу просяяли");
+        if(md==224)names.remove("Ікони Божої Матері Кіпрської в с. Стромини Московської області");
         for(String addition:Menologion2019.memorials(date.jdn,date.calendarStyle,en)) if(!names.contains(addition)) names.add(addition);
         String note=base.note;
         String ordinaryPeriod=LiturgicalCalendar.ordinaryFestalPeriod(date.old[1],date.old[2],en);
         if(!ordinaryPeriod.isEmpty())note=ordinaryPeriod;
         if(date.old[1]==7&&date.old[2]==31)
             note=en?"Forefeast of the Procession of the Precious Cross · Eve of the Dormition Fast":"Передсвято винесення Чесного Хреста · Заговини на Успенський піст";
-        int md=date.old[1]*100+date.old[2];
         // Use a common nominal heading before applying tradition-specific service rules.
         if(md==201)note=en?"Forefeast of the Meeting of the Lord":"Передсвято Стрітення Господнього";
         if(md==203)note=en?"Afterfeast of the Meeting of the Lord":"Післясвято Стрітення Господнього";
@@ -152,7 +158,7 @@ public final class CalendarData {
             case "12-24": feast="Eve of the Nativity of Christ (Christmas Eve)"; break;
         }
         if(key.equals("01-05") || key.equals("12-24")) names.removeIf(n -> n.toLowerCase(java.util.Locale.ROOT).startsWith("eve of "));
-        if(key.equals("09-01")) names.removeIf(n -> n.toLowerCase(java.util.Locale.ROOT).startsWith("beginning of the indiction"));
+        if(key.equals("09-01")) names.removeIf(n -> n.equals("September.") || n.toLowerCase(java.util.Locale.ROOT).startsWith("beginning of the indiction"));
         if(key.equals("12-26")) feast="Synaxis of the Most Holy Theotokos";
         ArrayList<String> notes=new ArrayList<>();
         names.removeIf(n -> {
