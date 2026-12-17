@@ -4,6 +4,7 @@ on:
     branches: ['test/personal-4.2.2']
     paths:
       - '.github/workflows/personal-test.yml'
+      - '.github/scripts/check-personal-upgrade.py'
       - 'app/src/**'
       - 'app/build.gradle*'
       - 'tools/verify-personal-art.py'
@@ -63,6 +64,19 @@ jobs:
           exit 1
       - name: Verify APK assets before emulator
         run: python tools/verify-personal-art.py app/build/outputs/apk/debug/*.apk
+      - name: Check out pinned 4.2.2 sources for upgrade test
+        uses: actions/checkout@v5
+        with:
+          ref: 26f84817144eb6d622da700704203f18234cb34d
+          path: baseline422
+          persist-credentials: false
+      - name: Build isolated 4.2.2 debug baseline with matching package and debug key
+        run: |
+          set -euo pipefail
+          sed -i 's/debug { minifyEnabled false }/debug { applicationIdSuffix ".personaltest"; minifyEnabled false }/' baseline422/app/build.gradle
+          grep -F 'applicationIdSuffix ".personaltest"' baseline422/app/build.gradle
+          cp settings.gradle baseline422/settings.gradle
+          gradle -p baseline422 --offline --no-daemon -PplayDistribution :app:assembleDebug
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -82,6 +96,7 @@ jobs:
             adb shell svc wifi disable
             adb shell svc data disable
             adb shell cmd connectivity airplane-mode | grep -qi enabled
+            python3 .github/scripts/check-personal-upgrade.py
             gradle --offline --no-daemon -PpersonalTest -Pandroid.testInstrumentationRunnerArguments.offlineAudit=true :app:connectedDebugAndroidTest
       - name: Upload test APK only in a private repository
         if: github.event_name == 'workflow_dispatch' && inputs.build_confirmed == true && github.event.repository.private
