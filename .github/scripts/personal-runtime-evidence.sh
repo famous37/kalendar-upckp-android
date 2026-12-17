@@ -22,6 +22,41 @@ if ! gradle --offline "${connected[@]}" 2>&1 | tee "$RUNNER_TEMP/connected-offli
     gradle "${connected[@]}"
 fi
 adb shell cmd connectivity airplane-mode | grep -qi enabled
+# The user's tall dark print dialog lost its footer. Use the package already
+# built by the connected debug test on a narrow disposable AVD, in both
+# orientations at an enlarged system font. These are targeted form tests only.
+app=com.shlemko.upckpcalendar.beta.personaltest
+runner="$app.test/com.shlemko.upckpcalendar.CalendarTestRunner"
+adb install -r -t app/build/outputs/apk/debug/app-debug.apk
+adb install -r -t app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+old_font="$(adb shell settings get system font_scale | tr -d '\r')"
+old_ime="$(adb shell settings get secure show_ime_with_hard_keyboard | tr -d '\r')"
+old_size="$(adb shell wm size | tr -d '\r' | sed -n 's/^Override size: //p')"
+old_rotation="$(adb shell wm user-rotation | tr -d '\r')"
+restore_display() {
+    if [[ "$old_font" == null ]]; then adb shell settings delete system font_scale; else adb shell settings put system font_scale "$old_font"; fi
+    if [[ "$old_ime" == null ]]; then adb shell settings delete secure show_ime_with_hard_keyboard; else adb shell settings put secure show_ime_with_hard_keyboard "$old_ime"; fi
+    if [[ -z "$old_size" ]]; then adb shell wm size reset; else adb shell wm size "$old_size"; fi
+    case "$old_rotation" in
+        "lock 0"|"lock 1"|"lock 2"|"lock 3") adb shell wm user-rotation $old_rotation ;;
+        *) adb shell wm user-rotation free ;;
+    esac
+}
+trap 'restore_display || true; kill "$stream" 2>/dev/null || true' EXIT
+adb shell wm size 840x1380
+adb shell settings put system font_scale 1.6
+adb shell settings put secure show_ime_with_hard_keyboard 1
+for spec in "0 narrow-portrait" "1 narrow-landscape"; do
+    read -r angle profile <<< "$spec"
+    adb shell wm user-rotation lock "$angle"
+    adb shell am force-stop "$app"
+    adb shell cmd connectivity airplane-mode | grep -qi enabled
+    adb shell am instrument -w -r -e class com.shlemko.upckpcalendar.PrintFormTest \
+        -e printConfiguration "$profile" "$runner" | tee "$out/print-$profile.txt"
+    grep -q '^OK (3 tests)' "$out/print-$profile.txt"
+done
+restore_display
+trap 'kill "$stream" 2>/dev/null || true' EXIT
 adb pull /sdcard/Pictures/KalendarThemeQA/. "$out/screens"
 grep -F 'TransitionsUs=' "$out/measurements.txt"
 grep -F 'indexUs=' "$out/measurements.txt"
@@ -31,3 +66,6 @@ for theme in light dark system amoled; do
     done
 done
 for screen in settings search favorites; do test -s "$out/screens/light-$screen.png"; done
+for screen in print-dark-footer-{normal,narrow-portrait,narrow-landscape}; do
+    test -s "$out/screens/$screen.png"
+done

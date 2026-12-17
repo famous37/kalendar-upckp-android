@@ -7,6 +7,17 @@ import static org.junit.Assert.*;
 
 /** In-process regression suite, independent of Android device. */
 public class CalendarRegressionTest {
+
+    @org.junit.Test public void switchBoundariesAndThumbsAreVisibleWithoutHue(){
+        for(boolean dark:new boolean[]{false,true}){
+            String surface=ThemeTokens.surface(dark);
+            assertTrue("Off outline",ThemeTokens.contrastRatio(ThemeTokens.controlOutline(dark),surface)>=3);
+            for(boolean on:new boolean[]{false,true}){
+                assertTrue("Thumb contrast",ThemeTokens.contrastRatio(ThemeTokens.toggleTrack(dark,on),ThemeTokens.toggleThumb(dark,on))>=3);
+            }
+        }
+    }
+
     @Test public void verifiedMemorialCorrectionAndNoOtherChanges(){
         assertEquals("Перенесення мощей архідиякона Стефана",
             TextCorrections.saints(8,2,"Перенесення мощей архидияк;Стефана"));

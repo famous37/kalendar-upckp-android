@@ -136,7 +136,7 @@ final class CalendarUi {
         v.setTextColor(ink);
         v.setHintTextColor(muted);
         v.setSingleLine(true);
-        v.setBackground(shape(surface,FIELD_RADIUS,border));
+        v.setBackground(shape(surface,FIELD_RADIUS,Color.parseColor(ThemeTokens.controlOutline(dark))));
         pad(v,10,6,10,6);
         // setSingleLine/setInputType may change TextView line constraints; retain a View-level touch minimum.
         v.setMinimumHeight(dp(TOUCH));v.setMinHeight(dp(TOUCH));
@@ -146,7 +146,7 @@ final class CalendarUi {
         android.widget.ArrayAdapter<String> adapter=new android.widget.ArrayAdapter<String>(activity,android.R.layout.simple_spinner_item,labels){
             @Override public View getView(int position,View convert,android.view.ViewGroup parent){
                 TextView t=text(getItem(position),CONTROL_SP,ink);
-                t.setGravity(Gravity.CENTER_VERTICAL);pad(t,10,8,28,8);
+                t.setGravity(Gravity.CENTER_VERTICAL);pad(t,10,8,36,8);
                 return t;
             }
             @Override public View getDropDownView(int position,View convert,android.view.ViewGroup parent){
@@ -159,17 +159,18 @@ final class CalendarUi {
         spinner.setAdapter(adapter);spinner.setSelection(selected);
         spinner.setContentDescription(description);spinner.setMinimumHeight(dp(TOUCH));
         spinner.setPopupBackgroundDrawable(shape(surface,RADIUS_MD,border));
-        // Retain the native drop-down affordance, tint it to the current palette.
-        spinner.setBackgroundTintList(ColorStateList.valueOf(accent));
+        Drawable arrow=activity.getDrawable(R.drawable.ic_chevron_down).mutate();
+        arrow.setTint(ink);
+        android.graphics.drawable.LayerDrawable field=new android.graphics.drawable.LayerDrawable(
+            new Drawable[]{pressed(surface,FIELD_RADIUS,Color.parseColor(ThemeTokens.controlOutline(dark))),arrow});
+        field.setLayerSize(1,dp(20),dp(20));
+        field.setLayerInsetEnd(1,dp(10));
+        field.setLayerGravity(1,Gravity.END|Gravity.CENTER_VERTICAL);
+        spinner.setBackground(field);
         return spinner;
     }
-    void styleSwitch(android.widget.Switch v){
-        v.setTypeface(controlFont());v.setTextSize(CONTROL_SP);v.setTextColor(ink);
-        v.setThumbTintList(new ColorStateList(new int[][]{new int[]{android.R.attr.state_checked},new int[]{}},new int[]{accent,muted}));
-        v.setTrackTintList(new ColorStateList(new int[][]{new int[]{android.R.attr.state_checked},new int[]{}},new int[]{blush,border}));
-        v.setMinHeight(dp(TOUCH));
-        v.setShowText(false);
-        v.setSwitchMinWidth(dp(44));
+    CalendarToggle toggle(String title,String hint,boolean checked){
+        return new CalendarToggle(this,title,hint,checked);
     }
     TextView small(String value, int color) {
         TextView v = text(value, SMALL_SP, color);
@@ -229,6 +230,12 @@ final class CalendarUi {
         b.setFocusable(true);
         b.setOnClickListener(v -> click.run());
         return b;
+    }
+    void buttonSymbol(TextView button,int resource,int color){
+        Drawable icon=activity.getDrawable(resource).mutate();
+        icon.setBounds(0,0,dp(20),dp(20));icon.setTint(color);
+        button.setCompoundDrawablesRelative(icon,null,null,null);
+        button.setCompoundDrawablePadding(dp(6));
     }
     void rule(LinearLayout parent) {
         View line = new View(activity);

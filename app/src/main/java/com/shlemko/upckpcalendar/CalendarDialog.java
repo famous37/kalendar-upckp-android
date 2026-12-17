@@ -33,7 +33,21 @@ final class CalendarDialog {
                     int cap=ui.dp((int)(getResources().getConfiguration().screenHeightDp*.85f));
                     if(View.MeasureSpec.getMode(heightSpec)!=View.MeasureSpec.UNSPECIFIED)
                         cap=Math.min(cap,View.MeasureSpec.getSize(heightSpec));
-                    heightSpec=View.MeasureSpec.makeMeasureSpec(Math.max(1,cap),View.MeasureSpec.AT_MOST);
+                    // Reserve measured chrome before giving the scroll body its
+                    // weighted remainder. A WRAP_CONTENT weighted ScrollView
+                    // in an AT_MOST window can consume the footer's space.
+                    int desired=getPaddingTop()+getPaddingBottom();
+                    for(int i=0;i<getChildCount();i++){
+                        View v=getChildAt(i);
+                        if(v.getVisibility()==View.GONE)continue;
+                        LinearLayout.LayoutParams p=(LinearLayout.LayoutParams)v.getLayoutParams();
+                        int width=getChildMeasureSpec(widthSpec,getPaddingLeft()+getPaddingRight()+p.leftMargin+p.rightMargin,p.width);
+                        int mode=p.height>0?MeasureSpec.EXACTLY:MeasureSpec.AT_MOST;
+                        int requested=p.height>0?p.height:cap;
+                        v.measure(width,MeasureSpec.makeMeasureSpec(Math.max(0,requested),mode));
+                        desired+=v.getMeasuredHeight()+p.topMargin+p.bottomMargin;
+                    }
+                    heightSpec=MeasureSpec.makeMeasureSpec(Math.max(1,Math.min(cap,desired)),MeasureSpec.EXACTLY);
                 }
                 super.onMeasure(widthSpec,heightSpec);
             }
@@ -42,6 +56,7 @@ final class CalendarDialog {
         root.setBackground(compact?ui.shape(ui.surface,SHEET_RADIUS,ui.border):new ColorDrawable(ui.bg));
         if(compact)root.setClipToOutline(true);
         root.setFocusableInTouchMode(true);
+        root.setDescendantFocusability(android.view.ViewGroup.FOCUS_BEFORE_DESCENDANTS);
         int gutter=compact?ui.dp(16):ui.page().getPaddingLeft();
         LinearLayout header=ui.dialogHeader(title,a.getString(R.string.close),dialog::dismiss);
         if(compact)ui.pad(header,16,4,4,4);
@@ -52,7 +67,7 @@ final class CalendarDialog {
             scroll.setFillViewport(false);
             if(scroll.getChildCount()>0)ui.pad(scroll.getChildAt(0),16,12,16,12);
         }
-        root.addView(content,new LinearLayout.LayoutParams(MATCH,compact?WRAP:0,1));
+        root.addView(content,new LinearLayout.LayoutParams(MATCH,0,1));
         actions=ui.column();
         actions.setPadding(gutter,ui.dp(8),gutter,ui.dp(8));
         actions.setVisibility(View.GONE);
@@ -79,7 +94,7 @@ final class CalendarDialog {
         ui.above(actions,button,actions.getChildCount()==0?0:6);
         return button;
     }
-    void secondaryAction(String label,Runnable run){
+    TextView secondaryAction(String label,Runnable run){
         TextView secondary=ui.button(label,run);
         secondary.setBackground(ui.pressed(0,RADIUS_MD,ui.border));
         if(actions.getChildCount()==1&&ui.activity.getResources().getConfiguration().fontScale<=1.3f
@@ -90,6 +105,7 @@ final class CalendarDialog {
             LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,WRAP,1);p.leftMargin=ui.dp(8);
             actions.addView(primary,p);
         }else {stackActions();ui.above(actions,secondary,6);}
+        return secondary;
     }
     private void stackActions(){
         if(actions.getOrientation()==LinearLayout.VERTICAL)return;

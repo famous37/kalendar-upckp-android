@@ -12,8 +12,7 @@ final class UpdateSettings {
         }
         CalendarUi ui=a.ui;
         LinearLayout body=ui.page();
-        Switch automatic=new Switch(a);automatic.setText(R.string.auto_updates);
-        ui.styleSwitch(automatic);automatic.setChecked(UpdateWorker.enabled(a));automatic.setMinHeight(ui.dp(48));
+        CalendarToggle automatic=ui.toggle(a.getString(R.string.auto_updates),"",UpdateWorker.enabled(a));
         automatic.setOnCheckedChangeListener((v,checked)->{
             CalendarPreferences.prefs(a).edit().putBoolean("auto_updates",checked).apply();UpdateWorker.schedule(a);
         });body.addView(automatic);

@@ -38,6 +38,7 @@ public final class MainActivity extends Activity {
     CalendarUi ui;
     CalendarData data;
     Bundle pendingCalendarPrint;
+    java.util.function.Supplier<Bundle> calendarPrintForm;
     SharedPreferences prefs;
     ChurchDate date;
     int monthAnchor, dayScroll, browseFirst, browseTop;
@@ -122,6 +123,12 @@ public final class MainActivity extends Activity {
         browse = new BrowsePage(this);
         buildShell();
         render();
+        if(saved!=null&&pendingCalendarPrint==null){
+            Bundle restored=saved.getBundle("calendarPrintForm");
+            if(restored!=null)root.post(()->{
+                if(!isFinishing()&&!isDestroyed())CalendarPrint.show(this,monthAnchor,restored);
+            });
+        }
         UpdateWorker.schedule(this);
 
     }
@@ -602,6 +609,8 @@ public final class MainActivity extends Activity {
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         if(pendingCalendarPrint!=null)out.putBundle("pendingCalendarPrint",pendingCalendarPrint);
+        if(calendarPrintForm!=null&&pendingCalendarPrint==null)
+            out.putBundle("calendarPrintForm",calendarPrintForm.get());
         if (date == null) return;
         remember();
         out.putInt("lastMonthDay",lastMonthDay);out.putInt("monthScroll",monthScroll);out.putInt("settingsScroll",settingsScroll);

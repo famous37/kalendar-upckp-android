@@ -23,21 +23,30 @@ final class CalendarPrint {
     private static final ExecutorService worker=Executors.newSingleThreadExecutor();
     private static final ExecutorService previewWorker=Executors.newSingleThreadExecutor();
     private static String tr(boolean en,String uk,String english){return en?english:uk;}
-    static void show(MainActivity a,int anchor){
+    static void show(MainActivity a,int anchor){show(a,anchor,null);}
+
+    static void show(MainActivity a,int anchor,Bundle draft){
+        if(a.calendarPrintForm!=null)return;
         CalendarUi ui=a.ui;
         boolean en=CalendarPreferences.language(a).getLanguage().equals("en");
         int[] date=CalendarMath.fromJulianDayGregorian(anchor);
         LinearLayout body=ui.page();
         EditText year=ui.field();year.setInputType(InputType.TYPE_CLASS_NUMBER);year.setTypeface(ui.controlFont());
         year.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(4)});
-        year.setText(String.valueOf(date[0]));year.setSelectAllOnFocus(true);year.setContentDescription(tr(en,"Рік","Year"));
+        year.setText(draft==null?String.valueOf(date[0]):draft.getString("year_text",String.valueOf(date[0])));
+        year.setSelectAllOnFocus(true);year.setContentDescription(tr(en,"Рік","Year"));
         field(ui,body,tr(en,"Рік","Year"),year);
+        TextView error=ui.body("",ui.accent);
+        if(android.os.Build.VERSION.SDK_INT>=19)error.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        error.setVisibility(View.GONE);ui.above(body,error,4);
+        ScrollView form=ui.scroll(body);
+        form.setVerticalScrollBarEnabled(true);
         String[] months=new String[13];months[0]=tr(en,"Увесь рік","Entire year");
         for(int i=1;i<=12;i++)months[i]=en?new java.text.DateFormatSymbols(Locale.ENGLISH).getMonths()[i-1]:ChurchDate.MONTH_NAMES[i-1];
-        Spinner month=ui.selector(months,0,tr(en,"Період","Period"));field(ui,body,tr(en,"Період","Period"),month);
+        Spinner month=ui.selector(months,draft==null?0:draft.getInt("month"),tr(en,"Період","Period"));field(ui,body,tr(en,"Період","Period"),month);
         String[] modes=en?new String[]{"Full liturgical book","Illustrated flip calendar","Year / month wall calendar","Traditional wall calendar with daily commemorations"}:
             new String[]{"Повний богослужбовий календар","Ілюстрований перекидний календар","Настінний календар (рік / місяць)","Класичний настінний місяцеслов"};
-        Spinner mode=ui.selector(modes,0,tr(en,"Тип видання","Edition"));field(ui,body,tr(en,"Тип видання","Edition"),mode);
+        Spinner mode=ui.selector(modes,draft==null?0:draft.getInt("mode"),tr(en,"Тип видання","Edition"));field(ui,body,tr(en,"Тип видання","Edition"),mode);
         String[] paperLabels={"A5","A4","A3",tr(en,"A4 · два A5 на аркуші","A4 · two A5 per sheet"),"A2","A1"};
         LinearLayout paperHost=ui.column();
         final Spinner[] paper={null};final int[][] paperIds={null};
@@ -45,7 +54,7 @@ final class CalendarPrint {
         Runnable updatePaper=()->{
             int edition=mode.getSelectedItemPosition();
             int oldIndex=paper[0]==null?-1:paper[0].getSelectedItemPosition();
-            int previous=oldIndex<0?CalendarPrintPdf.A5:paperIds[0][oldIndex];
+            int previous=oldIndex<0?(draft==null?CalendarPrintPdf.A5:draft.getInt("paper")):paperIds[0][oldIndex];
             int[] ids=edition==CalendarPrintPdf.CLASSIC?new int[]{CalendarPrintPdf.A2,CalendarPrintPdf.A1}:
                 edition==CalendarPrintPdf.WALL?new int[]{CalendarPrintPdf.A3,CalendarPrintPdf.A2,CalendarPrintPdf.A1}:
                 edition==CalendarPrintPdf.FLIP?new int[]{CalendarPrintPdf.A5,CalendarPrintPdf.A4,CalendarPrintPdf.A3,CalendarPrintPdf.TWO_UP}:
@@ -56,18 +65,31 @@ final class CalendarPrint {
             paperHost.removeAllViews();paperHost.addView(paper[0],new LinearLayout.LayoutParams(-1,-2));
         };
         updatePaper.run();
-        Switch art=new Switch(a);ui.styleSwitch(art);art.setText(tr(en,"Іконографія","Iconography"));art.setChecked(true);ui.above(body,art,10);
-        Switch color=new Switch(a);ui.styleSwitch(color);color.setText(tr(en,"Кольоровий друк","Colour printing"));color.setChecked(true);ui.above(body,color,8);
-        Spinner style=ui.selector(a.getResources().getStringArray(R.array.calendar_styles),CalendarPreferences.style(a).ordinal(),a.getString(R.string.calendar_style));
+        CalendarToggle art=ui.toggle(tr(en,"Іконографія","Iconography"),"",draft==null||draft.getBoolean("art",true));ui.above(body,art,10);
+        CalendarToggle color=ui.toggle(tr(en,"Кольоровий друк","Colour printing"),"",draft==null||draft.getBoolean("color",true));
+        color.setTag("print_color_toggle");ui.above(body,color,8);
+        Spinner style=ui.selector(a.getResources().getStringArray(R.array.calendar_styles),draft==null?CalendarPreferences.style(a).ordinal():draft.getInt("style"),a.getString(R.string.calendar_style));
         field(ui,body,a.getString(R.string.calendar_style),style);
-        Spinner language=ui.selector(new String[]{"Українська","English"},en?1:0,tr(en,"Мова видання","Edition language"));
+        Spinner language=ui.selector(new String[]{"Українська","English"},draft==null?(en?1:0):draft.getInt("language"),tr(en,"Мова видання","Edition language"));
         field(ui,body,tr(en,"Мова видання","Edition language"),language);
         TextView artNote=ui.body("",ui.muted);ui.above(body,artNote,6);
-        TextView error=ui.body("",ui.accent);ui.above(body,error,8);
-        CalendarDialog dialog=new CalendarDialog(a,tr(en,"Календар для друку","Printable calendar"),ui.scroll(body),true);
-        dialog.action(tr(en,"Створити PDF","Create PDF"),()->{
+        // This is a multi-field editor, not a small confirmation sheet. Use the
+        // inset-aware full dialog with one scrolling body and permanent footer.
+        CalendarDialog dialog=new CalendarDialog(a,tr(en,"Календар для друку","Printable calendar"),form);
+        dialog.actions.setTag("print_actions");
+        form.setTag("print_form_scroll");
+        java.util.function.Consumer<String> problem=message->{
+            error.setText(message);error.setVisibility(message.isEmpty()?View.GONE:View.VISIBLE);
+            if(!message.isEmpty())form.post(()->form.smoothScrollTo(0,0));
+        };
+        year.addTextChangedListener(new android.text.TextWatcher(){
+            public void beforeTextChanged(CharSequence x,int start,int count,int after){}
+            public void onTextChanged(CharSequence x,int start,int before,int count){}
+            public void afterTextChanged(android.text.Editable x){if(error.getVisibility()==View.VISIBLE)problem.accept("");}
+        });
+        TextView createPdf=dialog.action(tr(en,"Створити PDF","Create PDF"),()->{
             try{
-                CalendarPrintPdf.Options o=options(year,month,mode,paperIds[0][paper[0].getSelectedItemPosition()],style,language,art,color);
+                CalendarPrintPdf.Options o=options(year,month,mode,selectedPaper(paper[0],paperIds[0]),style,language,art,color);
                 Bundle b=new Bundle();b.putInt("year",o.year);b.putInt("month",o.month);b.putInt("mode",o.mode);b.putInt("paper",o.paper);
                 b.putInt("style",o.style.ordinal());b.putString("locale",o.locale.toLanguageTag());b.putBoolean("art",o.art);b.putBoolean("color",o.color);
                 Intent create=new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/pdf");
@@ -76,13 +98,15 @@ final class CalendarPrint {
                 String[] sizes={"A5","A4","A3","A4-2up","A2","A1"};
                 create.putExtra(Intent.EXTRA_TITLE,"Calendar-"+period+"-"+types[o.mode]+"-"+sizes[o.paper]+"-"+o.style.name().toLowerCase(Locale.ROOT)+"-"+o.locale.getLanguage()+".pdf");
                 a.pendingCalendarPrint=b;a.startActivityForResult(create,REQUEST);dialog.dismiss();
-            }catch(IllegalArgumentException e){error.setText(tr(en,"Перевірте рік (2–9998) і формат. Місяцеслов: A2 або A1. Настінний: A3 або більший.","Check year (2–9998) and paper size. Traditional calendar: A2 or A1. Wall calendar: A3 or larger."));}
-            catch(android.content.ActivityNotFoundException e){a.pendingCalendarPrint=null;error.setText(tr(en,"Немає системного засобу збереження PDF.","No system PDF save provider."));}
+            }catch(IllegalArgumentException e){problem.accept(tr(en,"Введіть рік від 2 до 9998 та перевірте формат паперу.","Enter a year from 2 to 9998 and check the paper size."));}
+            catch(android.content.ActivityNotFoundException e){a.pendingCalendarPrint=null;problem.accept(tr(en,"Немає системного засобу збереження PDF.","No system PDF save provider."));}
         });
-        dialog.secondaryAction(tr(en,"Попередній перегляд","Preview"),()->{
-            try{error.setText("");preview(a,options(year,month,mode,paperIds[0][paper[0].getSelectedItemPosition()],style,language,art,color),en);}
-            catch(IllegalArgumentException e){error.setText(tr(en,"Перевірте рік і формат паперу.","Check the year and paper size."));}
+        TextView previewPdf=dialog.secondaryAction(tr(en,"Перегляд PDF","PDF preview"),()->{
+            try{problem.accept("");preview(a,options(year,month,mode,selectedPaper(paper[0],paperIds[0]),style,language,art,color),en);}
+            catch(IllegalArgumentException e){problem.accept(tr(en,"Введіть рік від 2 до 9998 та перевірте формат паперу.","Enter a year from 2 to 9998 and check the paper size."));}
         });
+        ui.buttonSymbol(createPdf,R.drawable.ic_print,ui.ink);
+        ui.buttonSymbol(previewPdf,R.drawable.ic_preview,ui.ink);
         Runnable artStatus=()->{
             boolean visible=mode.getSelectedItemPosition()!=CalendarPrintPdf.FULL;
             art.setVisibility(visible?View.VISIBLE:View.GONE);
@@ -97,9 +121,27 @@ final class CalendarPrint {
             }
             public void onNothingSelected(android.widget.AdapterView<?> parent){}
         });
+        // Activity recreation (rotation/font/theme) keeps the unsubmitted form.
+        // Never persist it as an export request or launch the picker on restore.
+        java.util.function.Supplier<Bundle> formState=()->{
+            Bundle b=new Bundle();
+            b.putString("year_text",year.getText().toString());b.putInt("month",month.getSelectedItemPosition());
+            b.putInt("mode",mode.getSelectedItemPosition());
+            b.putInt("paper",selectedPaper(paper[0],paperIds[0]));
+            b.putInt("style",style.getSelectedItemPosition());b.putInt("language",language.getSelectedItemPosition());
+            b.putBoolean("art",art.isChecked());b.putBoolean("color",color.isChecked());b.putInt("body_y",form.getScrollY());
+            return b;
+        };
+        a.calendarPrintForm=formState;
+        dialog.dialog.setOnDismissListener(d->{if(a.calendarPrintForm==formState)a.calendarPrintForm=null;});
         artStatus.run();dialog.show();
+        if(draft!=null)form.post(()->form.scrollTo(0,draft.getInt("body_y")));
     }
-    private static CalendarPrintPdf.Options options(EditText year,Spinner month,Spinner mode,int paper,Spinner style,Spinner language,Switch art,Switch color){
+    private static int selectedPaper(Spinner view,int[] ids){
+        int index=view.getSelectedItemPosition();
+        return ids[index>=0&&index<ids.length?index:0];
+    }
+    private static CalendarPrintPdf.Options options(EditText year,Spinner month,Spinner mode,int paper,Spinner style,Spinner language,CalendarToggle art,CalendarToggle color){
         return new CalendarPrintPdf.Options(Integer.parseInt(year.getText().toString()),month.getSelectedItemPosition(),mode.getSelectedItemPosition(),paper,CalendarStyle.of(style.getSelectedItemPosition()),language.getSelectedItemPosition()==1?Locale.ENGLISH:Locale.forLanguageTag("uk-UA"),art.isChecked(),color.isChecked());
     }
     /** Render the actual exported PDF, not an approximation of the layout. */
@@ -166,7 +208,11 @@ final class CalendarPrint {
             try{page.render(b,null,null,PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY);return b;}catch(RuntimeException e){b.recycle();throw e;}
         }
     }
-    private static void field(CalendarUi ui,LinearLayout body,String name,View view){ui.above(body,ui.metadata(name,ui.muted),10);ui.above(body,view,4);}
+    private static void field(CalendarUi ui,LinearLayout body,String name,View view){
+        TextView label=ui.metadata(name,ui.muted);
+        if(view.getId()==View.NO_ID)view.setId(View.generateViewId());
+        label.setLabelFor(view.getId());ui.above(body,label,10);ui.above(body,view,4);
+    }
     static boolean documentDestination(Uri uri) {
         // ACTION_CREATE_DOCUMENT returns a provider URI, not a filesystem path or a URL.
         return uri!=null && "content".equals(uri.getScheme())
