@@ -97,8 +97,8 @@ public class CalendarWidget extends AppWidgetProvider {
             accent=DayAppearance.accent(day,dark,accent);
         views.setTextColor(R.id.widget_date,ink); views.setTextColor(R.id.widget_saints,ink);
         views.setTextColor(R.id.widget_title,accent); views.setTextColor(R.id.widget_civil,accent);
-        boolean churchFirst=CalendarPreferences.prefs(context).getBoolean("church_first",true);
-        int[] primary=churchFirst?day.old:day.civil, secondary=churchFirst?day.civil:day.old;
+        boolean churchFirst=CalendarPreferences.churchFirst(context);
+        int[] primary=day.primaryDate(churchFirst),secondary=day.secondaryDate(churchFirst);
         float density=context.getResources().getDisplayMetrics().density;
         // The API 26 layouts keep a larger image and smaller insets than the fallback.
         boolean modern=android.os.Build.VERSION.SDK_INT>=26;
@@ -107,7 +107,7 @@ public class CalendarWidget extends AppWidgetProvider {
         int textWidth=Math.max(24,Math.round((width-iconSize-padding*2-5-6)*density));
         int available=Math.max(1,Math.round((height-padding*2-4)*density));
         String dateText=compact||width<220?shortDate(primary):ChurchDate.full(primary,day.locale);
-        String titleText=CalendarPreferences.label(context), civilText=shortDate(secondary);
+        String titleText=CalendarPreferences.dateLabel(context,day,churchFirst),civilText=shortDate(secondary);
         boolean showTitle=!compact, showCivil=!Arrays.equals(primary,secondary)&&(!compact||height>=76);
         float scale=CalendarPreferences.fontMultiplier(context);
         int dateFont=Math.max(12,Math.round((large?24:compact?17:20)*scale)),
@@ -134,6 +134,9 @@ public class CalendarWidget extends AppWidgetProvider {
         int room=Math.max(1,Math.min(large?7:compact?2:4,
             (int)((available-header-density*2)/Math.max(1,paint.getFontSpacing()))));
         views.setTextViewText(R.id.widget_date,dateText);
+        views.setContentDescription(R.id.widget_date,titleText+": "+ChurchDate.full(primary,day.locale));
+        views.setContentDescription(R.id.widget_civil,CalendarPreferences.dateLabel(context,day,!churchFirst)
+            +": "+ChurchDate.full(secondary,day.locale));
         views.setTextViewTextSize(R.id.widget_date,TypedValue.COMPLEX_UNIT_SP,dateFont);
         views.setTextViewText(R.id.widget_title,titleText);
         views.setTextViewTextSize(R.id.widget_title,TypedValue.COMPLEX_UNIT_SP,metaFont);

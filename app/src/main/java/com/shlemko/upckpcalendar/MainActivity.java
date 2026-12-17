@@ -43,7 +43,10 @@ public final class MainActivity extends Activity {
     ChurchDate date;
     int monthAnchor, dayScroll, browseFirst, browseTop;
     private int dayFirst;
-    private int monthScroll, settingsScroll, searchFirst, searchTop, savedFirst, savedTop;
+    private int monthScroll, monthHorizontal, settingsScroll, searchFirst, searchTop, savedFirst, savedTop;
+    private int searchYear, favoritesYear;
+    private static final int MAX_RELATED_HISTORY=16;
+    private final java.util.ArrayDeque<int[]> relatedHistory=new java.util.ArrayDeque<>();
     private float downX, downY;
     private boolean swipeEligible;
     private Screen swipeScreen;
@@ -115,7 +118,13 @@ public final class MainActivity extends Activity {
             query = saved.getString("query", "");
             browseFirst = saved.getInt("browseFirst");
             browseTop = saved.getInt("browseTop");
-            monthScroll=saved.getInt("monthScroll"); settingsScroll=saved.getInt("settingsScroll");
+            monthScroll=saved.getInt("monthScroll"); monthHorizontal=saved.getInt("monthHorizontal");
+            settingsScroll=saved.getInt("settingsScroll");
+            searchYear=saved.getInt("searchYear");favoritesYear=saved.getInt("favoritesYear");
+            int[] related=saved.getIntArray("relatedHistory");
+            if(related!=null)for(int i=0;i+2<related.length&&relatedHistory.size()<MAX_RELATED_HISTORY;i+=3)
+                if(DateNavigation.supported(related[i]))
+                    relatedHistory.addLast(new int[]{related[i],Math.max(0,related[i+1]),related[i+2]});
             searchFirst=saved.getInt("searchFirst");searchTop=saved.getInt("searchTop");
             savedFirst=saved.getInt("savedFirst");savedTop=saved.getInt("savedTop");
         }
@@ -273,7 +282,16 @@ public final class MainActivity extends Activity {
             item.setOnClickListener(v -> {
                 if (target == screen) return;
                 detailOrigin = Screen.DAY;
-                if (target == Screen.MONTH && date.jdn != lastMonthDay) { monthAnchor = date.jdn; monthScroll=0; lastMonthDay=date.jdn; }
+                relatedHistory.clear();
+                if(target==Screen.SEARCH&&searchYear!=date.civil[0]){
+                    searchYear=date.civil[0];searchFirst=0;searchTop=0;
+                }
+                if(target==Screen.FAVORITES&&favoritesYear!=date.civil[0]){
+                    favoritesYear=date.civil[0];savedFirst=0;savedTop=0;
+                }
+                if (target == Screen.MONTH && date.jdn != lastMonthDay) {
+                    monthAnchor=date.jdn;monthScroll=0;monthHorizontal=0;lastMonthDay=date.jdn;
+                }
                 navigate(target);
             });
             tabs.addView(item, ui.flex());
@@ -301,7 +319,11 @@ public final class MainActivity extends Activity {
         if (screen == Screen.DAY && pageView instanceof DayList) {
             DayList day=(DayList)pageView;dayFirst=day.firstRow();dayScroll=day.rowOffset();
         }
-        if (screen == Screen.MONTH && pageView != null) monthScroll=pageView.getScrollY();
+        if(screen==Screen.MONTH&&pageView!=null){
+            monthScroll=pageView.getScrollY();
+            View narrow=pageView.findViewById(R.id.narrow_month);
+            if(narrow!=null)monthHorizontal=narrow.getScrollX();
+        }
         if (screen == Screen.SETTINGS && pageView != null) settingsScroll=pageView.getScrollY();
         if (screen == Screen.ARTICLE && pageView != null) {
             articleScroll=pageView.getScrollY();
@@ -338,6 +360,11 @@ public final class MainActivity extends Activity {
             int y = offset;
             dayPage.post(() -> dayPage.scrollTo(0, y));
         }
+        if(screen==Screen.MONTH&&monthHorizontal>0){
+            View narrow=pageView.findViewById(R.id.narrow_month);
+            int x=monthHorizontal;
+            if(narrow!=null)narrow.post(()->narrow.scrollTo(x,0));
+        }
         updateBackHandler();
         if(accentAnimator!=null)accentAnimator.cancel();
         int targetColor=ui.accent;
@@ -354,7 +381,7 @@ public final class MainActivity extends Activity {
     }
     private void updateBackHandler() {
         if (Build.VERSION.SDK_INT < 33) return;
-        boolean nested=screen!=Screen.DAY || detailOrigin!=Screen.DAY;
+        boolean nested=screen!=Screen.DAY||detailOrigin!=Screen.DAY||!relatedHistory.isEmpty();
         if (!nested && backHandler!=null) {
             getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(backHandler);backHandler=null;
         } else if (nested && backHandler==null) {
@@ -395,7 +422,7 @@ public final class MainActivity extends Activity {
         int last=first+MonthGrid.daysInMonth(nextYear,nextMonth)-1;
         if(last<DateNavigation.MIN||first>DateNavigation.MAX)return;
         monthAnchor=Math.max(DateNavigation.MIN,Math.min(DateNavigation.MAX,candidate));
-        monthScroll=0;render();enter(step);stage.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
+        monthScroll=0;monthHorizontal=0;render();enter(step);stage.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
     }
     private boolean inNarrowGrid(float screenY) {
         View grid=stage.findViewById(R.id.narrow_month);
@@ -494,6 +521,25 @@ public final class MainActivity extends Activity {
             render();enter(direction);
         }
     }
+    int browseYear(boolean search){
+        int value=search?searchYear:favoritesYear;
+        return value>0?value:date.civil[0];
+    }
+    void openRelatedDay(int jdn){
+        if(screen!=Screen.DAY||date.jdn==jdn||!DateNavigation.supported(jdn))return;
+        if(!relatedHistory.isEmpty()&&relatedHistory.peekLast()[0]==jdn){
+            returnFromRelatedDay();return;
+        }
+        remember();
+        if(relatedHistory.size()==MAX_RELATED_HISTORY)relatedHistory.removeFirst();
+        relatedHistory.addLast(new int[]{date.jdn,dayFirst,dayScroll});
+        selectDay(jdn);
+    }
+    private void returnFromRelatedDay(){
+        int[] previous=relatedHistory.removeLast();
+        date=new ChurchDate(previous[0]);dayFirst=previous[1];dayScroll=previous[2];
+        render();enter(-1);
+    }
     private void navigateToDay(int jdn) {
         date = new ChurchDate(jdn);
         dayFirst=0;dayScroll = 0;
@@ -533,6 +579,7 @@ public final class MainActivity extends Activity {
             case ABOUT: navigate(Screen.SETTINGS); break;
             case SETTINGS: navigate(settingsOrigin); break;
             case DAY:
+                if(!relatedHistory.isEmpty()){returnFromRelatedDay();return;}
                 if (detailOrigin == Screen.DAY) { finish(); return; }
                 Screen origin = detailOrigin;
                 detailOrigin = Screen.DAY;
@@ -540,6 +587,7 @@ public final class MainActivity extends Activity {
                 break;
             default:
                 detailOrigin = Screen.DAY;
+                relatedHistory.clear();
                 navigate(Screen.DAY);
         }
     }
@@ -614,6 +662,10 @@ public final class MainActivity extends Activity {
         if (date == null) return;
         remember();
         out.putInt("lastMonthDay",lastMonthDay);out.putInt("monthScroll",monthScroll);out.putInt("settingsScroll",settingsScroll);
+        out.putInt("monthHorizontal",monthHorizontal);out.putInt("searchYear",searchYear);out.putInt("favoritesYear",favoritesYear);
+        int[] related=new int[relatedHistory.size()*3];int entry=0;
+        for(int[] item:relatedHistory){System.arraycopy(item,0,related,entry,3);entry+=3;}
+        out.putIntArray("relatedHistory",related);
         out.putInt("searchFirst",searchFirst);out.putInt("searchTop",searchTop);out.putInt("savedFirst",savedFirst);out.putInt("savedTop",savedTop);
         out.putInt("day", date.jdn); out.putInt("month", monthAnchor);
         out.putString("screen", screen.name()); out.putString("detailOrigin", detailOrigin.name());
@@ -643,6 +695,7 @@ public final class MainActivity extends Activity {
             // the selected reminder to today's date in onStart().
             observedToday=ChurchDate.today();
             detailOrigin = Screen.DAY;
+            relatedHistory.clear();
             if (screen == Screen.DAY) selectDay(target);
             else navigateToDay(target);
         }

@@ -17,6 +17,14 @@ final class CalendarPreferences {
         try { return p.getString(key,fallback); }
         catch(ClassCastException e) { return fallback; }
     }
+    static boolean churchFirst(Context c) {
+        try{return prefs(c).getBoolean("church_first",true);}
+        catch(ClassCastException ignored){return true;}
+    }
+    static String dateLabel(Context c,ChurchDate date,boolean churchFirst){
+        return churchFirst?c.getResources().getStringArray(R.array.calendar_styles)[date.calendarStyle.ordinal()]
+            :c.getString(R.string.civil_date);
+    }
     static CalendarStyle style(Context c) { return CalendarStyle.of(readInt(prefs(c),"calendar_style",0)); }
     static Locale languageForSystem(Locale system) {
         String code=system.getLanguage();

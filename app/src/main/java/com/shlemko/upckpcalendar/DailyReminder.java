@@ -91,6 +91,11 @@ public final class DailyReminder extends BroadcastReceiver {
         }
         throw new IllegalStateException("Unable to schedule daily reminder");
     }
+    static String title(Context c,ChurchDate date){
+        boolean churchFirst=CalendarPreferences.churchFirst(c);
+        return date.weekday()+" · "+ChurchDate.full(date.primaryDate(churchFirst),date.locale)
+            +" · "+CalendarPreferences.dateLabel(c,date,churchFirst);
+    }
     @Override public void onReceive(Context c,Intent intent) {
         c=CalendarPreferences.localized(c);
         SharedPreferences prefs=CalendarPreferences.prefs(c);
@@ -99,7 +104,8 @@ public final class DailyReminder extends BroadcastReceiver {
             ChurchDate d=CalendarPreferences.date(c,today);
             try {
                 CalendarData.Day record=d.record(CalendarData.load(c));
-                String label=DayAppearance.title(d.movable().isEmpty()?record.headline():d.movable(),d.locale);
+                String label=String.join(" · ",CommemorationUi.titles(d,record));
+                if(label.isEmpty())label=c.getString(R.string.open_calendar);
                 NotificationManager manager=c.getSystemService(NotificationManager.class);
                 Notification.Builder notification;
                 if(Build.VERSION.SDK_INT>=26) {
@@ -108,7 +114,7 @@ public final class DailyReminder extends BroadcastReceiver {
                 } else notification=new Notification.Builder(c);
                 Intent open=openIntent(c,d.jdn);
                 notification.setSmallIcon(R.drawable.ic_notification).setColor(CalendarUi.WINE)
-                    .setContentTitle(d.weekday()+" · "+ChurchDate.format(d.old,d.locale)+" "+CalendarPreferences.label(c))
+                    .setContentTitle(title(c,d))
                     .setContentText(label).setStyle(new Notification.BigTextStyle().bigText(label))
                     .setContentIntent(PendingIntent.getActivity(c,673,open,PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT))
                     .setAutoCancel(true).setCategory(Notification.CATEGORY_REMINDER);

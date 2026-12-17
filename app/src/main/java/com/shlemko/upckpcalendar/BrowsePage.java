@@ -68,22 +68,22 @@ final class BrowsePage {
         page.addView(empty, new LinearLayout.LayoutParams(MATCH, 0, 1));
 
         if (search) {
-            if (index == null || !index.matches(a.date.civil[0], a.date.calendarStyle, a.date.locale))
-                index = new CalendarIndex(a.data, a.date.civil[0], a.date.calendarStyle, a.date.locale);
+            if(index==null||!index.matches(a.browseYear(true),a.date.calendarStyle,a.date.locale))
+                index=new CalendarIndex(a.data,a.browseYear(true),a.date.calendarStyle,a.date.locale);
             filter(a.query);
         } else {
             ArrayList<CalendarIndex.Result> hits = new ArrayList<>();
             TreeSet<Integer> dates = new TreeSet<>();
-            for (String key : a.favorites()) {
-                int jdn = ChurchDate.favoriteInYear(key, a.date);
-                if (jdn != 0) dates.add(jdn);
-            }
+            ChurchDate anchor=CalendarPreferences.date(a,
+                CalendarMath.clampSupported(CalendarMath.gregorianToJdn(a.browseYear(false),1,1)));
+            for(String key:a.favorites())
+                for(int jdn:ChurchDate.favoritesInCivilYear(key,anchor))dates.add(jdn);
             for (int jdn : dates) {
                 ChurchDate date = new ChurchDate(jdn, a.date.calendarStyle, a.date.locale);
                 String movable = date.movable();
                 hits.add(new CalendarIndex.Result(date, movable.isEmpty() ? date.record(a.data).headline() : movable));
             }
-            display(hits, CalendarPreferences.label(a), a.getString(R.string.no_favorites), a.getString(R.string.save_hint));
+            display(hits, CalendarPreferences.label(a)+" · "+a.browseYear(false), a.getString(R.string.no_favorites), a.getString(R.string.save_hint));
         }
         list.setSelectionFromTop(a.browseFirst, a.browseTop);
         return page;
@@ -131,8 +131,10 @@ final class BrowsePage {
     private void filter(String value) {
         List<CalendarIndex.Result> hits = index.find(value);
         clear.setVisibility(value.isEmpty() ? View.INVISIBLE : View.VISIBLE);
-        String title = value.trim().isEmpty() ? a.getString(R.string.feasts_of_year,index.year) : a.getString(R.string.found_count,hits.size());
+        String title = value.trim().isEmpty() ? a.getString(R.string.feasts_of_year,index.year) : a.getString(R.string.found_count,hits.size())+" · "+index.year;
         display(hits, title, a.getString(R.string.no_results), a.getString(R.string.search_examples));
+        // Keep the chosen year explicit even when a query has no hits.
+        section.setVisibility(View.VISIBLE);
     }
     private void display(List<CalendarIndex.Result> hits, String title, String headline, String hint) {
         rows.items = hits;

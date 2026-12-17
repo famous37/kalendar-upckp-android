@@ -65,6 +65,10 @@ public class CalendarDeliveryTest {
         boolean hadLast = prefs.contains(DailyReminder.LAST_DAY);
         int last = prefs.getInt(DailyReminder.LAST_DAY,0);
         boolean previous = DailyReminder.enabled(prefs);
+        boolean hadChurchFirst=prefs.contains("church_first");
+        boolean oldChurchFirst=CalendarPreferences.churchFirst(c);
+        boolean hadStyle=prefs.contains("calendar_style");
+        int oldStyle=CalendarPreferences.style(c).ordinal();
         instrumentation.getUiAutomation().grantRuntimePermission(c.getPackageName(),
                 Manifest.permission.POST_NOTIFICATIONS);
         DailyReminder receiver = new DailyReminder();
@@ -76,7 +80,8 @@ public class CalendarDeliveryTest {
             receiver.onReceive(c, fire);
             SystemClock.sleep(500);
             assertNull(posted(manager));
-            prefs.edit().putBoolean("daily_reminder", true).commit();
+            prefs.edit().putBoolean("daily_reminder",true).putBoolean("church_first",false)
+                .putInt("calendar_style",CalendarStyle.JULIAN.ordinal()).commit();
             c.sendBroadcast(fire);
             long deadline = SystemClock.elapsedRealtime() + 10000;
             Notification result;
@@ -86,7 +91,13 @@ public class CalendarDeliveryTest {
             assertEquals("church_day", result.getChannelId());
             assertEquals(Notification.CATEGORY_REMINDER, result.category);
             assertNotNull(result.contentIntent);
-            assertNotNull(result.extras.getCharSequence(Notification.EXTRA_TITLE));
+            ChurchDate today=CalendarPreferences.date(c,ChurchDate.today());
+            String civil=ChurchDate.full(today.civil,today.locale);
+            String church=ChurchDate.full(today.old,today.locale);
+            assertNotEquals(civil,church);
+            String civilTitle=result.extras.getCharSequence(Notification.EXTRA_TITLE).toString();
+            assertTrue(civilTitle,civilTitle.contains(civil)&&!civilTitle.contains(church));
+            assertTrue(civilTitle,civilTitle.contains(CalendarPreferences.localized(c).getString(R.string.civil_date)));
             assertNotNull(result.extras.getCharSequence(Notification.EXTRA_TEXT));
             assertTrue(DailyReminder.alreadyPosted(prefs,ChurchDate.today()));
             manager.cancel(673);
@@ -107,6 +118,15 @@ public class CalendarDeliveryTest {
             assertNotNull(recovered);
             DailyReminder.recoverOnResume(c);
             assertEquals(recovered,android.app.PendingIntent.getBroadcast(c,672,fire,existing));
+            // Start a new delivery in the test only, without altering the
+            // app's same-day deduplication policy for a preference change.
+            prefs.edit().remove(DailyReminder.LAST_DAY).putBoolean("church_first",true).commit();
+            c.sendBroadcast(fire);
+            long newDelivery=SystemClock.elapsedRealtime()+10000;
+            while((result=posted(manager))==null&&SystemClock.elapsedRealtime()<newDelivery)SystemClock.sleep(100);
+            assertNotNull(result);
+            String churchTitle=result.extras.getCharSequence(Notification.EXTRA_TITLE).toString();
+            assertTrue(churchTitle,churchTitle.contains(church)&&!churchTitle.contains(civil));
         } finally {
             manager.cancel(673);
             SharedPreferences.Editor edit = prefs.edit();
@@ -114,6 +134,8 @@ public class CalendarDeliveryTest {
             else edit.remove(DailyReminder.LAST_DAY);
             if (hadKey) edit.putBoolean("daily_reminder", previous);
             else edit.remove("daily_reminder");
+            if(hadChurchFirst)edit.putBoolean("church_first",oldChurchFirst);else edit.remove("church_first");
+            if(hadStyle)edit.putInt("calendar_style",oldStyle);else edit.remove("calendar_style");
             edit.commit();
             DailyReminder.schedule(c);
         }

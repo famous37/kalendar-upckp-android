@@ -69,6 +69,11 @@ for spec in "0 narrow-portrait" "1 narrow-landscape"; do
     adb shell am instrument -w -r -e class com.shlemko.upckpcalendar.PrintFormTest \
         -e printConfiguration "$profile" "$runner" | tee "$out/print-$profile.txt"
     grep -q '^OK (4 tests)' "$out/print-$profile.txt"
+    if [[ "$profile" == narrow-portrait ]]; then
+        adb shell am instrument -w -r -e class 'com.shlemko.upckpcalendar.CalendarNavigationPolishTest#narrowMonthKeepsSundayInViewAndExposesSelectedNode' \
+          -e auditNarrowMonth true "$runner" | tee "$out/calendar-narrow-sunday.txt"
+        grep -q '^OK (1 test)' "$out/calendar-narrow-sunday.txt"
+    fi
 done
 restore_display
 trap 'kill "$stream" 2>/dev/null || true' EXIT

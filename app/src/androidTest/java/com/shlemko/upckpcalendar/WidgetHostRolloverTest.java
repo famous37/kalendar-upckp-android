@@ -27,25 +27,32 @@ public class WidgetHostRolloverTest {
 
     private void awaitDates() {
         ChurchDate day = CalendarPreferences.date(context, ChurchDate.today());
-        int[] primary = CalendarPreferences.prefs(context).getBoolean("church_first",true)
-                ? day.old : day.civil;
+        boolean churchFirst=CalendarPreferences.churchFirst(context);
+        // Assert the visible primary number and its TalkBack label after
+        // actual RemoteViews application by all three widget hosts.
+        int[] primary=churchFirst?day.old:day.civil;
         String shortDate = CalendarWidget.shortDate(primary);
         String full = ChurchDate.full(primary,day.locale);
-        String[] actual = new String[3];
+        String title=(churchFirst?CalendarPreferences.label(CalendarPreferences.localized(context)):
+            CalendarPreferences.localized(context).getString(R.string.civil_date))+": "+full;
+        String[] actual=new String[3],labels=new String[3];
         long deadline = SystemClock.elapsedRealtime() + 15000;
         do {
             runner.runOnMainSync(() -> {
                 for (int i=0; i<views.length; i++) {
                     TextView date = views[i].findViewById(R.id.widget_date);
-                    actual[i] = date == null ? null : date.getText().toString();
+                    actual[i]=date==null?null:date.getText().toString();
+                    labels[i]=date==null||date.getContentDescription()==null?null:date.getContentDescription().toString();
                 }
             });
             boolean ready = true;
-            for (String text : actual) ready &= shortDate.equals(text) || full.equals(text);
+            for(int i=0;i<actual.length;i++)
+                ready&=(shortDate.equals(actual[i])||full.equals(actual[i]))&&title.equals(labels[i]);
             if (ready) return;
             SystemClock.sleep(150);
         } while (SystemClock.elapsedRealtime() < deadline);
-        fail("Expected " + shortDate + " or " + full + ", got " + java.util.Arrays.toString(actual));
+        fail("Expected "+shortDate+" or "+full+" with "+title+", got "+java.util.Arrays.toString(actual)
+            +" and labels "+java.util.Arrays.toString(labels));
     }
 
     private void resizeAndAwaitCards(int width,int height,boolean compact) {
@@ -76,6 +83,8 @@ public class WidgetHostRolloverTest {
         assumeTrue("true".equals(InstrumentationRegistry.getArguments().getString("offlineAudit"))
                 && context.getPackageName().endsWith(".personaltest"));
         TimeZone original = TimeZone.getDefault();
+        android.content.SharedPreferences prefs=CalendarPreferences.prefs(context);
+        boolean hadDateOrder=prefs.contains("church_first"),dateOrder=CalendarPreferences.churchFirst(context);
         AppWidgetHost host = new AppWidgetHost(context, 48623);
         try {
             TimeZone.setDefault(TimeZone.getTimeZone("GMT-12:00"));
@@ -103,6 +112,9 @@ public class WidgetHostRolloverTest {
             awaitDates();
             resizeAndAwaitCards(320,210,false);
             awaitDates();
+            prefs.edit().putBoolean("church_first",!dateOrder).commit();
+            CalendarWidget.refreshAll(context);
+            awaitDates();
             // Local dates one day apart at the same instant.
             TimeZone.setDefault(TimeZone.getTimeZone("GMT+12:00"));
             assertEquals(first+1,ChurchDate.today());
@@ -110,6 +122,8 @@ public class WidgetHostRolloverTest {
                     .setAction("com.shlemko.upckpcalendar.WIDGET_ROLLOVER"));
             awaitDates();
         } finally {
+            if(hadDateOrder)prefs.edit().putBoolean("church_first",dateOrder).commit();
+            else prefs.edit().remove("church_first").commit();
             TimeZone.setDefault(original);
             host.stopListening();
             host.deleteHost();

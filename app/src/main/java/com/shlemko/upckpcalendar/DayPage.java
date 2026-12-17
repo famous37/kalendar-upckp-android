@@ -69,7 +69,7 @@ final class DayPage {
             String detail=ChurchDate.format(other.old,date.locale);
             if(!java.util.Arrays.equals(other.old,other.civil))detail+=" · "+ChurchDate.full(other.civil,date.locale);
             else detail=ChurchDate.full(other.civil,date.locale);
-            page.addView(ui.link(R.drawable.ic_date_jump,related.label,detail,()->a.selectDay(related.jdn)));
+            page.addView(ui.link(R.drawable.ic_date_jump,related.label,detail,()->a.openRelatedDay(related.jdn)));
         }
         page.addView(ui.link(R.drawable.ic_book, date.locale.getLanguage().equals("en")?"Readings and rubrics":"Читання та устав","",()->LiturgicalDetails.show(a,date)));
         if (!record.saints.isEmpty()) ui.heading(page,a.getString(R.string.saints));
@@ -114,10 +114,10 @@ final class DayPage {
         ImageButton bookmark=ui.icon(R.drawable.ic_bookmark,smallInk,"",() -> {});
         mark(bookmark,saved); bookmark.setOnClickListener(v -> mark(bookmark,a.toggleFavorite()));
         row.addView(bookmark,ui.box(48,48)); content.addView(row);
-        boolean primaryOld=a.prefs.getBoolean("church_first",true);
+        boolean primaryOld=CalendarPreferences.churchFirst(a);
         if (!primaryOld && !java.util.Arrays.equals(date.old,date.civil)) civil.setText(date.weekday()+" · "+ChurchDate.full(date.old));
         if (java.util.Arrays.equals(date.old,date.civil)) civil.setText(date.weekday());
-        TextView headline=ui.serif(ChurchDate.format(primaryOld?date.old:date.civil),32,dateInk);
+        TextView headline=ui.serif(ChurchDate.format(date.primaryDate(primaryOld),date.locale),32,dateInk);
         headline.setOnClickListener(v->a.picker(date.jdn));headline.setFocusable(true);
         content.addView(headline);
         TextView caption=ui.text(primaryOld?CalendarPreferences.label(a)+" · "+date.old[0]:a.getString(R.string.civil_year,date.civil[0]),BODY_SP,smallInk);

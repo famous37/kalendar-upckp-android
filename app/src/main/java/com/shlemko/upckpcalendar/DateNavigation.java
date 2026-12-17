@@ -24,6 +24,8 @@ final class DateNavigation {
     private static EditText number(MainActivity a,int value,String label,int digits){
         EditText input=a.ui.field();
         input.setInputType(InputType.TYPE_CLASS_NUMBER);input.setTypeface(a.ui.controlFont());
+        input.setImeOptions(android.view.inputmethod.EditorInfo.IME_FLAG_NO_EXTRACT_UI
+            |android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
         input.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(digits)});
         input.setHint(label);input.setContentDescription(label);input.setText(String.valueOf(value));input.setSelectAllOnFocus(true);return input;
     }
@@ -62,7 +64,7 @@ final class DateNavigation {
                 chosen[0]=j;valid[0]=true;StringBuilder out=new StringBuilder();
                 for(CalendarStyle s:CalendarStyle.values()){int[] d=s.date(j);if(out.length()>0)out.append("\n");out.append(labels()[s.ordinal()]).append(": ").append(String.format(Locale.ROOT,"%02d.%02d.%04d",d[2],d[1],d[0]));}
                 comparison.setText(out);comparison.setTextColor(a.ui.ink);
-            }catch(RuntimeException e){valid[0]=false;comparison.setTextColor(a.ui.accent);comparison.setText(tr("Некоректна дата або дата поза підтримуваним діапазоном.","Invalid date or date outside the supported range."));}
+            }catch(IllegalArgumentException e){valid[0]=false;comparison.setTextColor(a.ui.accent);comparison.setText(tr("Некоректна дата або дата поза підтримуваним діапазоном.","Invalid date or date outside the supported range."));}
             if(confirm[0]!=null){confirm[0].setEnabled(valid[0]);confirm[0].setAlpha(valid[0]?1f:.45f);}
         };
         android.text.TextWatcher watcher=new android.text.TextWatcher(){public void beforeTextChanged(CharSequence s,int start,int count,int after){}public void onTextChanged(CharSequence s,int start,int before,int count){refresh.run();}public void afterTextChanged(android.text.Editable s){}};
@@ -81,7 +83,11 @@ final class DateNavigation {
             }
             public void onNothingSelected(AdapterView<?> parent){}
         });
-        CalendarDialog sheet=new CalendarDialog(a,tr("Перейти до дати","Go to date"),a.ui.scroll(content),true);
+        android.content.res.Configuration cfg=a.getResources().getConfiguration();
+        // A three-field form needs the same protected footer and IME
+        // reservations as the print setup on short or magnified displays.
+        boolean compact=cfg.screenWidthDp>=360&&cfg.screenHeightDp>=480&&cfg.fontScale<=1.3f;
+        CalendarDialog sheet=new CalendarDialog(a,tr("Перейти до дати","Go to date"),a.ui.scroll(content),compact);
         confirm[0]=sheet.action(a.getString(R.string.choose),()->{
             refresh.run();if(valid[0]){sheet.dismiss();if(monthOnly)a.previewMonthDay(chosen[0]);else a.selectDay(chosen[0]);}
         });
