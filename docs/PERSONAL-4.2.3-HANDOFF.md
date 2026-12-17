@@ -1,5 +1,7 @@
 # Personal 4.2.3 — Vitis release candidate checkpoint
 
+**Після зворотного зв’язку на Pixel:** [Робота після перевірки на Pixel](PERSONAL-4.2.3-PIXEL-PRINT-AND-UI-REGRESSION.md). Відновлюватися з цього журналу, звірити результати двох нових CI, не збирати новий окремий APK без дозволу.
+
 ## 17.12.2026 • NOT READY • [2c8da28](https://github.com/famous37/kalendar-upckp-android/commit/2c8da280fd927e0199a0c929ef290f3129618f71)
 
 [Єдиний актуальний звіт і ручні перевірки](PERSONAL-4.2.3-FINAL-RELEASE-READINESS.md) · [Лічильники і SHA-256](../audit/personal-runtime-evidence-2026-12-17.json) · [Звірка джерел](../audit/personal-source-followup-2026-12-17.json)

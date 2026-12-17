@@ -1,5 +1,7 @@
 # Android functional audit — personal 4.2.3
 
+**Після перевірки на Pixel:** [Робота після перевірки на Pixel](PERSONAL-4.2.3-PIXEL-PRINT-AND-UI-REGRESSION.md); окремо задокументовано дефект шрифту, матрицю PDF і ще не підтверджені тести оновленого інтерфейсу.
+
 ## 17.12.2026 • NOT READY • [2c8da28](https://github.com/famous37/kalendar-upckp-android/commit/2c8da280fd927e0199a0c929ef290f3129618f71)
 
 [Єдиний актуальний звіт і ручні перевірки](PERSONAL-4.2.3-FINAL-RELEASE-READINESS.md) · [Лічильники і SHA-256](../audit/personal-runtime-evidence-2026-12-17.json) · [Звірка джерел](../audit/personal-source-followup-2026-12-17.json)
