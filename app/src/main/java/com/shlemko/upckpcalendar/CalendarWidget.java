@@ -45,7 +45,7 @@ public class CalendarWidget extends AppWidgetProvider {
         String action=intent.getAction();
         if(ROLLOVER.equals(action)||Intent.ACTION_DATE_CHANGED.equals(action)||Intent.ACTION_TIME_CHANGED.equals(action)||
            Intent.ACTION_TIMEZONE_CHANGED.equals(action)||Intent.ACTION_BOOT_COMPLETED.equals(action)||
-           Intent.ACTION_CONFIGURATION_CHANGED.equals(action)){
+           Intent.ACTION_MY_PACKAGE_REPLACED.equals(action)||Intent.ACTION_CONFIGURATION_CHANGED.equals(action)){
             refreshAll(context);
         }
     }

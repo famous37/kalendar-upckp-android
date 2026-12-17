@@ -27,8 +27,15 @@ public final class DailyReminder extends BroadcastReceiver {
         try { return p.getInt(LAST_DAY,0)==jdn; }
         catch (ClassCastException invalid) { return false; }
     }
-    private static PendingIntent alarm(Context c) {
-        return PendingIntent.getBroadcast(c,672,new Intent(c,DailyReminder.class).setAction(FIRE),PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);
+    private static PendingIntent alarm(Context c,int flags) {
+        return PendingIntent.getBroadcast(c,672,new Intent(c,DailyReminder.class).setAction(FIRE),
+                PendingIntent.FLAG_IMMUTABLE|flags);
+    }
+    // Do not reschedule a live inexact alarm on every resume: a deferred delivery
+    // just after its requested minute would otherwise get moved to tomorrow.
+    static void recoverOnResume(Context c) {
+        if (!enabled(CalendarPreferences.prefs(c))) return;
+        if (!allowed(c) || alarm(c,PendingIntent.FLAG_NO_CREATE)==null) schedule(c);
     }
     static boolean allowed(Context c) {
         NotificationManager manager=c.getSystemService(NotificationManager.class);
@@ -57,9 +64,12 @@ public final class DailyReminder extends BroadcastReceiver {
     static void schedule(Context c) {
         SharedPreferences p=c.getSharedPreferences("calendar_settings",Context.MODE_PRIVATE);
         AlarmManager manager=c.getSystemService(AlarmManager.class);
-        PendingIntent intent=alarm(c);
+        PendingIntent intent=alarm(c,PendingIntent.FLAG_UPDATE_CURRENT);
         manager.cancel(intent);
-        if(!enabled(p) || !allowed(c)) return;
+        if(!enabled(p) || !allowed(c)) {
+            intent.cancel();
+            return;
+        }
         long next=nextAlarmMillis(System.currentTimeMillis(),java.util.TimeZone.getDefault(),minutes(p));
         // An inexact local alarm follows Doze and requires no exact-alarm permission.
         manager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP,next,intent);

@@ -97,6 +97,16 @@ public class CalendarDeliveryTest {
             receiver.onReceive(c,fire);
             SystemClock.sleep(500);
             assertNull("A retry must not restore a dismissed reminder on the same day",posted(manager));
+            prefs.edit().putBoolean("daily_reminder",false).commit();
+            DailyReminder.schedule(c);
+            int existing=android.app.PendingIntent.FLAG_IMMUTABLE|android.app.PendingIntent.FLAG_NO_CREATE;
+            assertNull(android.app.PendingIntent.getBroadcast(c,672,fire,existing));
+            prefs.edit().putBoolean("daily_reminder",true).commit();
+            DailyReminder.recoverOnResume(c);
+            android.app.PendingIntent recovered=android.app.PendingIntent.getBroadcast(c,672,fire,existing);
+            assertNotNull(recovered);
+            DailyReminder.recoverOnResume(c);
+            assertEquals(recovered,android.app.PendingIntent.getBroadcast(c,672,fire,existing));
         } finally {
             manager.cancel(673);
             SharedPreferences.Editor edit = prefs.edit();

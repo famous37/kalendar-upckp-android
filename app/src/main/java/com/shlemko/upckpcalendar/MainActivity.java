@@ -611,6 +611,10 @@ public final class MainActivity extends Activity {
         out.putString("articleOrigin",articleOrigin.name()); out.putInt("articleScroll",articleScroll); out.putInt("articleSection",articleSection);
         out.putString("query", query); out.putInt("browseFirst", browseFirst); out.putInt("browseTop", browseTop);
     }
+    @Override protected void onResume() {
+        super.onResume();
+        if (date!=null) DailyReminder.recoverOnResume(this);
+    }
     @Override protected void onPause() {
         if (date != null) {
             remember();
