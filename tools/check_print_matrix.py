@@ -255,6 +255,8 @@ def audit(path, case, contact_dir):
     content = textnorm(text)
     if str(year) not in content or textnorm(STYLES[style][lang == 'en']) not in content:
         errors.append('Year or calendar style missing')
+    if month and mode == 'flip' and style == 'gregorian' and 'small dates:' in content:
+        errors.append('Single month advertises secondary dates that are not present')
     if any(textnorm(names[m-1]) not in content for m in months):
         errors.append('Civil month label missing')
     if year == 2027:

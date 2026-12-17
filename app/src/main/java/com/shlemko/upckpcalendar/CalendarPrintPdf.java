@@ -410,6 +410,15 @@ final class CalendarPrintPdf {
         }
     }
     private String legend(){return tr("Малі дати — церковний стиль  ·  Затінення — піст  ·  * особливий устав","Small dates: church calendar  ·  Shading: fast  ·  * special rule");}
+    private String panelLegend(int m){
+        // A single month has no annual cover to identify the selected style.
+        if(o.month==0)return legend();
+        for(int day=1;day<=days(m);day++){
+            ChurchDate p=date(m,day);
+            if(!Arrays.equals(p.old,p.civil))return style()+"  ·  "+legend();
+        }
+        return style()+"  ·  "+tr("Затінення — піст  ·  * особливий устав","Shading: fast  ·  * special rule");
+    }
     private void panel(int m,float ox,float oy,float pw,float ph,boolean illustration){
         c.save();c.translate(ox,oy);c.scale(pw/595f,ph/420f);fill(0,0,595,420,Color.WHITE);
         // Reserve the upper 20 pt for binding and keep the heading below it.
@@ -455,7 +464,7 @@ final class CalendarPrintPdf {
             fs-=.5f;
         }
         for(int i=0;i<feasts.size();i++)draw(layout(feasts.get(i),176,fs,ink,serif),20+columns[i]*187,positions[i]);
-        fitCenter(legend(),297.5f,400,9,540,ink,serif);
+        fitCenter(panelLegend(m),297.5f,400,9,540,ink,serif);
         c.restore();
     }
     private void cover(float ox,float oy,float pw,float ph){
