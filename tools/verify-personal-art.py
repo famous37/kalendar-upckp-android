@@ -7,6 +7,11 @@ from art_budget import profile, require_budget, require_quality_dimensions
 root=Path(__file__).resolve().parents[1]
 if len(sys.argv)>2: raise SystemExit("Expected a single APK")
 archive=zipfile.ZipFile(sys.argv[1]) if len(sys.argv)==2 else None
+if archive:
+    natives = sorted(name for name in archive.namelist() if name.lower().endswith(".so"))
+    print(f"Debug archive: {Path(sys.argv[1]).stat().st_size} bytes; packaged .so: {len(natives)}")
+    if natives:
+        raise ValueError(f"Native payload requires separate ELF and 16 KB ZIP alignment review: {natives}")
 prefix="assets/art/"
 directory=root/"app/src/main/assets/art"
 def read(name): return archive.read(prefix+name) if archive else (directory/name).read_bytes()
@@ -26,6 +31,7 @@ assert len(rows)==len(ids)==expected-len(unavailable),(len(rows),len(ids),expect
 assert names=={i+".webp" for i in ids},(names^{i+".webp" for i in ids})
 imported={row["id"]:row for row in json.loads((root/"tools/historical-art.json").read_text(encoding="utf-8"))}
 assert set(imported)-unavailable<=ids
+pixels={}
 for row in rows:
     assert row["source"].startswith("https://") and row["license"]
     data=read(row["id"]+".webp")
@@ -47,6 +53,13 @@ for row in rows:
     with Image.open(io.BytesIO(data)) as im:
         assert im.format=="WEBP" and im.size==(row["width"],row["height"]),row["id"]
         im.verify()
+    # verify() alone can be a no-op for WebP. Actually decode every packaged image.
+    with Image.open(io.BytesIO(data)) as im:
+        rgba=im.convert("RGBA")
+        key=(rgba.size,sha256(rgba.tobytes()).hexdigest())
+        if key in pixels:
+            raise ValueError(f"Duplicate artwork pixels: {pixels[key]}, {row['id']}")
+        pixels[key]=row["id"]
 assert {"theodore_tiron","sabbas_sanctified","onuphrius_great"}<=ids
 assert ["last_supper","thomas_sunday","circumcision","beheading_john","myrrhbearers","lamentation","olga","barbara","john_damascus","akathist"] and set(["last_supper","thomas_sunday","circumcision","beheading_john","myrrhbearers","lamentation","olga","barbara","john_damascus","akathist"])<=ids
 print(f"{len(ids)} verified offline icons; {len(unavailable)} unavailable",flush=True)

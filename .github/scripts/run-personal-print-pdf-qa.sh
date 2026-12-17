@@ -6,6 +6,12 @@ pkg=com.shlemko.upckpcalendar.beta.personaltest
 testpkg="$pkg.test"
 runner="$testpkg/com.shlemko.upckpcalendar.CalendarTestRunner"
 adb wait-for-device
+# Exercise the actual export and all five layouts without a default network.
+test "$(adb shell getprop ro.kernel.qemu | tr -d '\r')" = 1
+adb shell cmd connectivity airplane-mode enable
+adb shell svc wifi disable
+adb shell svc data disable
+adb shell cmd connectivity airplane-mode | grep -qi enabled
 trap 'adb logcat -d -t 3000 > "$out/logcat.txt" || true' EXIT
 adb install -t app/build/outputs/apk/debug/app-debug.apk
 adb install -t app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk

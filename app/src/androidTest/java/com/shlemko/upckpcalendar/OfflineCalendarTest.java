@@ -38,6 +38,11 @@ public class OfflineCalendarTest {
                 }
             }
         }
+        long start = android.os.SystemClock.elapsedRealtimeNanos();
+        CalendarIndex index = new CalendarIndex(data,2028,CalendarStyle.JULIAN,new Locale("uk"));
+        long indexed = android.os.SystemClock.elapsedRealtimeNanos();
+        for(int i=0;i<20;i++) assertFalse(index.find("Касіяна Римлянина").isEmpty());
+        long searched = android.os.SystemClock.elapsedRealtimeNanos();
         Collection<Artwork.Work> works = Artwork.catalogue(c);
         assertFalse(works.isEmpty());
         BitmapFactory.Options options = new BitmapFactory.Options();
@@ -49,6 +54,10 @@ public class OfflineCalendarTest {
                 image.recycle();
             }
         }
+        long decoded = android.os.SystemClock.elapsedRealtimeNanos();
+        System.out.println("Offline debug samples: indexUs="+(indexed-start)/1000
+                +" search20Us="+(searched-indexed)/1000+" iconCount="+works.size()
+                +" sampledDecodeUs="+(decoded-searched)/1000+" pssKiB="+android.os.Debug.getPss());
         assertOffline(c);
     }
 }

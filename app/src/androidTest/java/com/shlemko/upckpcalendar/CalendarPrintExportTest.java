@@ -98,6 +98,8 @@ public final class CalendarPrintExportTest {
         assertTrue(dir.isDirectory() || dir.mkdirs());
         Locale uk = Locale.forLanguageTag("uk-UA");
         CalendarData data = CalendarData.load(ctx);
+        assertNull("PDF suite must run offline",ctx.getSystemService(
+                android.net.ConnectivityManager.class).getActiveNetwork());
         export(ctx, data, dir, uk, "liturgical-A5.pdf", CalendarPrintPdf.FULL, CalendarPrintPdf.A5, false, -1);
         export(ctx, data, dir, uk, "flip-A5.pdf", CalendarPrintPdf.FLIP, CalendarPrintPdf.A5, true, 14);
         export(ctx, data, dir, uk, "wall-A3.pdf", CalendarPrintPdf.WALL, CalendarPrintPdf.A3, true, 1);
@@ -159,6 +161,17 @@ public final class CalendarPrintExportTest {
                 assertVariant(ctx,data,options,count);
             }
         }
+        // December/January boundaries and the next leap-year February in the
+        // supported ten-year window, beyond the reference calendar.
+        for (int[] ym : new int[][]{{2026,12},{2027,1},{2028,2},{2035,12}}) {
+            for (CalendarStyle style : styles) {
+                boolean english=ym[0]%2==0;
+                CalendarPrintPdf.Options options=new CalendarPrintPdf.Options(
+                        ym[0],ym[1],CalendarPrintPdf.FULL,CalendarPrintPdf.A5,style,
+                        english?Locale.ENGLISH:uk,false,!english);
+                assertVariant(ctx,data,options,-1);
+            }
+        }
         // Also validate grayscale for actual annual icon-bearing editions.
         for(int i=1;i<=4;i++){
             CalendarPrintPdf.Options options=new CalendarPrintPdf.Options(
@@ -215,11 +228,15 @@ public final class CalendarPrintExportTest {
         File target = new File(dir, name);
         assertFalse("Remove previous exports before a fresh run: " + target, target.exists());
         File temp = File.createTempFile("print-qa-", ".tmp", dir);
+        long started = android.os.SystemClock.elapsedRealtime();
         try {
             try (FileOutputStream out = new FileOutputStream(temp)) {
                 CalendarPrintPdf.write(ctx, data, opts, out);
                 out.getFD().sync();
             }
+            android.util.Log.i("CalendarPrintQA","EXPORT "+name+" bytes="+temp.length()
+                    +" elapsedMs="+(android.os.SystemClock.elapsedRealtime()-started)
+                    +" pssKiB="+android.os.Debug.getPss());
             assertTrue("PDF is empty: " + name, temp.length() > 1000);
             try (ParcelFileDescriptor fd = ParcelFileDescriptor.open(temp, ParcelFileDescriptor.MODE_READ_ONLY);
                  PdfRenderer pdf = new PdfRenderer(fd)) {

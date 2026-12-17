@@ -34,21 +34,44 @@ def values(xml):
             for node in ET.fromstring(xml)}
 
 
-def verify(version, code):
-    details = adb("shell", "dumpsys", "package", PKG)
-    if "versionCode=" + code + " " not in details or "versionName=" + version not in details:
-        raise RuntimeError("Unexpected installed version: " + version)
+def launch(label):
     result = adb("shell", "am", "start", "-W", "-n",
                  PKG + "/com.shlemko.upckpcalendar.MainActivity")
     if "Status: ok" not in result:
         raise RuntimeError(result)
+    print(label, *[line for line in result.splitlines()
+                    if line.startswith(("LaunchState:", "TotalTime:", "WaitTime:"))], flush=True)
     time.sleep(3)
+
+
+def verify(version, code):
+    details = adb("shell", "dumpsys", "package", PKG)
+    if "versionCode=" + code + " " not in details or "versionName=" + version not in details:
+        raise RuntimeError("Unexpected installed version: " + version)
+    launch(version + " after install")
     activities = adb("shell", "dumpsys", "activity", "activities")
     if not any(PKG in line and "MainActivity" in line and "resumedactivity" in line.lower()
                for line in activities.splitlines()):
         raise RuntimeError("Calendar failed to reach foreground: " + version)
     adb("shell", "input", "keyevent", "HOME")
     time.sleep(1)
+    if code == "42030":
+        launch(version + " after HOME")
+        memory = adb("shell", "dumpsys", "meminfo", PKG)
+        print("Post-resume debug memory (KiB):", *[line.strip() for line in memory.splitlines()
+                                                     if "TOTAL PSS:" in line], flush=True)
+        # Test grant, process restart on revoke, and permission restoration only
+        # on the isolated, seeded emulator install. Never target the release ID.
+        notification = "android.permission.POST_NOTIFICATIONS"
+        for operation, expected in [("grant", "granted=true"), ("revoke", "granted=false"),
+                                    ("grant", "granted=true")]:
+            adb("shell", "pm", operation, PKG, notification)
+            launch("Notification permission " + operation)
+            lines = adb("shell", "dumpsys", "package", PKG).splitlines()
+            if not any(notification + ":" in line and expected in line for line in lines):
+                raise RuntimeError("Runtime permission state did not change: " + operation)
+        adb("shell", "input", "keyevent", "HOME")
+        time.sleep(1)
     adb("shell", "am", "force-stop", PKG)
     actual = values(adb("exec-out", "run-as", PKG, "cat", PREFS))
     for key, value in values(SEED).items():
