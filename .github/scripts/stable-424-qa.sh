@@ -92,6 +92,15 @@ run reader "$namespace.CalendarArticleTest#nativeScreenAndBack,$namespace.Calend
 if [[ "$api" == 35 ]]; then
     run calendar "$namespace.CalendarNavigationPolishTest#relatedCommemorationsBackAndReturnAfterRecreation,$namespace.CalendarNavigationPolishTest#pickerRejectsCivilCenturyLeapAndAcceptsJulianLeap,$namespace.CalendarNavigationPolishTest#searchBackRetainsYearAndFixedBookmarkStaysInThatCivilYear,$namespace.CalendarUiTest,$namespace.CalendarPrintTest"
 fi
+if [[ "$api" == 35 ]]; then
+    run dialogs "$namespace.CalendarDialogTest,$namespace.PrintFormTest#realPrintEntryKeepsActionsVisibleAndSettingsAcrossRecreation,$namespace.PrintFormTest#tallFormAndNumericKeyboardDoNotHideFooter"
+    for theme in 1 2; do
+      for screen in DAY MONTH SEARCH FAVORITES SETTINGS ABOUT ARTICLE; do
+        adb exec-out run-as "$pkg" cat "files/chrome-$theme-$screen.png" > "$out/chrome-$theme-$screen.png"
+        test -s "$out/chrome-$theme-$screen.png"
+      done
+    done
+fi
 adb exec-out run-as "$pkg" cat files/translucent-bars.png > "$out/translucent-bars.png"
 test -s "$out/translucent-bars.png"
 if [[ "$api" != 24 ]]; then
@@ -99,6 +108,6 @@ if [[ "$api" != 24 ]]; then
     adb shell wm density 320
     adb shell settings put system font_scale 1.6
     sleep 2
-    run narrow "$namespace.BottomNavigationStyleTest#iconOnlyTabsRemainUsableInBothLanguages,$namespace.SystemBarsTest"
+    run narrow "$namespace.BottomNavigationStyleTest#iconOnlyTabsRemainUsableInBothLanguages,$namespace.SystemBarsTest#systemBarsAndInteractiveInsets"
 fi
 if [[ "$target" == google_apis_ps16k ]]; then test "$page" = 16384; fi

@@ -30,14 +30,17 @@ final class BrowsePage {
     private CalendarIndex index;
     private ListView list;
     private TextView section, emptyTitle, emptyHint;
-    private android.widget.ScrollView empty;
+    private LinearLayout emptyContent;
     private Rows rows;
     private ImageButton clear;
 
     BrowsePage(MainActivity a) { this.a = a; ui = a.ui; }
     View build(boolean search) {
         LinearLayout page = ui.page();
-        page.setPadding(page.getPaddingLeft(), page.getPaddingTop(), page.getPaddingRight(), 0);
+        // Search controls and section titles are a scrollable list header.
+        // A separately inset fixed title would leave an opaque strip at the top.
+        int gutter=page.getPaddingLeft();
+        page.setPadding(0,page.getPaddingTop(),0,ui.dp(6));
         // At very large text the toolbar already names this section.
         // A second heading displaces the matching rows on a narrow screen.
         if(!a.usesCompactMainToolbar())page.addView(ui.screenTitle(search?a.getString(R.string.search_tab):a.getString(R.string.favorites_title)));
@@ -48,12 +51,14 @@ final class BrowsePage {
         list.setDivider(new ColorDrawable(ui.border));
         list.setDividerHeight(Math.max(1, ui.dp(.75f)));
         list.setVerticalScrollBarEnabled(false);
+        list.setTag("browse_list");
         list.setCacheColorHint(Color.TRANSPARENT);
-        rows = new Rows();
-        list.setAdapter(rows);
-        list.setOnItemClickListener((parent, v, pos, id) -> a.selectDay(rows.items.get(pos).date.jdn));
-        page.addView(list, new LinearLayout.LayoutParams(MATCH, 0, 1));
-        LinearLayout emptyContent = ui.column();
+        list.setPadding(gutter,0,gutter,0);
+        list.setClipToPadding(false);
+        list.setItemsCanFocus(true);
+        list.addHeaderView(page,null,false);
+        list.setHeaderDividersEnabled(false);
+        emptyContent = ui.column();
         emptyContent.setGravity(Gravity.CENTER);
         ui.pad(emptyContent, 16, 18, 16, 32);
         emptyContent.addView(ui.image(search ? R.drawable.ic_search : R.drawable.ic_bookmark, ui.accent), ui.box(24,24));
@@ -64,10 +69,14 @@ final class BrowsePage {
         emptyHint = ui.body("", ui.muted);
         emptyHint.setGravity(Gravity.CENTER);
         ui.above(emptyContent, emptyHint, 7);
-        // The result area's empty state can outgrow a narrow landscape
-        // viewport with the keyboard or large system text. Keep it readable.
-        empty=ui.scroll(emptyContent);
-        page.addView(empty, new LinearLayout.LayoutParams(MATCH, 0, 1));
+        // Keep the empty message in the same scroll surface as the header.
+        // It can grow freely in landscape or with larger system text.
+        rows = new Rows();
+        list.setAdapter(rows);
+        list.setOnItemClickListener((parent, v, pos, id) -> {
+            Object result=parent.getItemAtPosition(pos);
+            if(result instanceof CalendarIndex.Result)a.selectDay(((CalendarIndex.Result)result).date.jdn);
+        });
 
         if (search) {
             if(index==null||!index.matches(a.browseYear(true),a.date.calendarStyle,a.date.locale))
@@ -88,7 +97,7 @@ final class BrowsePage {
             display(hits, CalendarPreferences.label(a)+" · "+a.browseYear(false), a.getString(R.string.no_favorites), a.getString(R.string.save_hint));
         }
         list.setSelectionFromTop(a.browseFirst, a.browseTop);
-        return page;
+        return list;
     }
     private void addSearchBox(LinearLayout page) {
         LinearLayout box = ui.row();
@@ -125,7 +134,7 @@ final class BrowsePage {
                 a.query = s.toString();
                 filter(a.query);
                 list.setSelection(0);
-                CalendarMotion.results(list.getVisibility()==View.VISIBLE?list:empty);
+                // Keep the editing field stable while the adapter updates.
             }
             @Override public void afterTextChanged(Editable e) {}
         });
@@ -143,22 +152,35 @@ final class BrowsePage {
         rows.notifyDataSetChanged();
         section.setText(title);
         section.setVisibility(hits.isEmpty() ? View.GONE : View.VISIBLE);
-        list.setVisibility(hits.isEmpty() ? View.GONE : View.VISIBLE);
-        empty.setVisibility(hits.isEmpty() ? View.VISIBLE : View.GONE);
+
         emptyTitle.setText(headline);
         emptyHint.setText(hint);
+    }
+    void setPanelInsets(int top,int bottom){
+        if(list==null || (list.getPaddingTop()==top&&list.getPaddingBottom()==bottom))return;
+        int first=list.getFirstVisiblePosition();
+        int offset=list.getChildCount()==0?a.browseTop:list.getChildAt(0).getTop()-list.getPaddingTop();
+        if(list.getChildCount()==0)first=a.browseFirst;
+        list.setPadding(list.getPaddingLeft(),top,list.getPaddingRight(),bottom);
+        list.setClipToPadding(false);
+        list.setSelectionFromTop(first,offset);
     }
     void remember() {
         if (list == null) return;
         a.browseFirst = list.getFirstVisiblePosition();
-        a.browseTop = list.getChildCount() == 0 ? 0 : list.getChildAt(0).getTop();
+        a.browseTop = list.getChildCount() == 0 ? 0 : list.getChildAt(0).getTop()-list.getPaddingTop();
     }
     private final class Rows extends BaseAdapter {
         List<CalendarIndex.Result> items = Collections.emptyList();
-        @Override public int getCount() { return items.size(); }
-        @Override public CalendarIndex.Result getItem(int index) { return items.get(index); }
-        @Override public long getItemId(int index) { return getItem(index).date.jdn; }
+        @Override public int getCount() { return Math.max(1,items.size()); }
+        @Override public CalendarIndex.Result getItem(int index) { return items.isEmpty()?null:items.get(index); }
+        @Override public long getItemId(int index) { return items.isEmpty()?-1:getItem(index).date.jdn; }
+        @Override public boolean areAllItemsEnabled(){return false;}
+        @Override public boolean isEnabled(int index){return !items.isEmpty();}
+        @Override public int getViewTypeCount(){return 2;}
+        @Override public int getItemViewType(int index){return items.isEmpty()?1:0;}
         @Override public View getView(int index, View recycled, ViewGroup parent) {
+            if(items.isEmpty())return emptyContent;
             LinearLayout row;
             TextView label, dates;
             if (recycled == null) {

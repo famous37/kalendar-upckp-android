@@ -250,13 +250,13 @@ public class CalendarUiTest {
         onView(withContentDescription("Додати день до вибраного")).perform(click());
         onView(withContentDescription("Вибране")).perform(click());
         onView(withText("Вибрані дні")).check(matches(isDisplayed()));
-        onData(org.hamcrest.Matchers.anything()).atPosition(0).perform(click());
+        onData(org.hamcrest.Matchers.instanceOf(CalendarIndex.Result.class)).atPosition(0).perform(click());
         onView(withContentDescription("Прибрати день із вибраного")).perform(click());
         pressBack();
         onView(withText("Ще немає вибраних днів")).check(matches(isDisplayed()));
         onView(withContentDescription("Пошук")).perform(click());
         onView(isAssignableFrom(EditText.class)).perform(replaceText("Пасха"), closeSoftKeyboard());
-        onData(org.hamcrest.Matchers.anything()).atPosition(0).perform(click());
+        onData(org.hamcrest.Matchers.instanceOf(CalendarIndex.Result.class)).atPosition(0).perform(click());
         onView(withText("30 березня")).check(matches(isDisplayed()));
         pressBack();
         onView(withContentDescription("Пошук у календарі")).check(matches(withText("Пасха")));

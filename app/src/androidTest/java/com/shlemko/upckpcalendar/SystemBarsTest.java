@@ -54,4 +54,64 @@ public class SystemBarsTest {
             }
         });
     }
+    @Test public void allSevenMainScreensShareTranslucentPanels() throws Exception{
+        android.content.SharedPreferences prefs=CalendarPreferences.prefs(InstrumentationRegistry.getInstrumentation().getTargetContext());
+        int originalTheme=prefs.getInt("theme",0);
+        java.util.Set<String> originalFavorites=new java.util.HashSet<>(prefs.getStringSet("favorite_old_dates",java.util.Collections.emptySet()));
+        try{
+        java.util.Set<String> favorites=new java.util.HashSet<>();
+        for(int d=1;d<=25;d++)favorites.add(String.format(java.util.Locale.ROOT,"01-%02d",d));
+        assertTrue(prefs.edit().putStringSet("favorite_old_dates",favorites).commit());
+        for(int theme:new int[]{1,2}){
+            rule.getScenario().onActivity(a->{
+                a.prefs.edit().putInt("theme",theme).commit();
+            });
+            rule.getScenario().recreate();
+            for(MainActivity.Screen screen:MainActivity.Screen.values()){
+                rule.getScenario().onActivity(a->{a.navigate(screen);});
+                InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+                android.os.SystemClock.sleep(350);
+                rule.getScenario().onActivity(a->{
+                    View root=a.getWindow().getDecorView().findViewWithTag("calendar_root");
+                    android.widget.FrameLayout stage=root.findViewWithTag("calendar_stage");
+                    View top=root.findViewWithTag("calendar_top"),bottom=root.findViewWithTag("calendar_bottom");
+                    View page=stage.getChildAt(0);
+                    int[] xy=new int[2],txy=new int[2],bxy=new int[2];
+                    page.getLocationInWindow(xy);top.getLocationInWindow(txy);bottom.getLocationInWindow(bxy);
+                    assertEquals(screen+" top stage padding",0,stage.getPaddingTop());
+                    assertEquals(screen+" bottom stage padding",0,stage.getPaddingBottom());
+                    assertTrue(screen+" content behind header",xy[1]<=txy[1]);
+                    assertTrue(screen+" content behind footer",xy[1]+page.getHeight()>=bxy[1]+bottom.getHeight());
+                    assertTrue(screen+" first content inset",page.getPaddingTop()>=top.getHeight());
+                    assertTrue(screen+" last content inset",page.getPaddingBottom()>=bottom.getHeight());
+                    assertFalse(screen+" content must draw into safe padding",((android.view.ViewGroup)page).getClipToPadding());
+                    for(View panel:new View[]{top,bottom}){
+                        int[] colors=((android.graphics.drawable.GradientDrawable)panel.getBackground()).getColors();
+                        for(int color:colors)assertTrue(screen+" panel alpha",Color.alpha(color)<255);
+                    }
+                    // Long pages must actually scroll under the header, not merely have a transparent background.
+                    if(page instanceof android.widget.ScrollView && page.canScrollVertically(1)){
+                        page.scrollBy(0,a.ui.dp(32));assertTrue(screen+" content scroll",page.getScrollY()>0);
+                    }
+                    if(screen==MainActivity.Screen.SEARCH || screen==MainActivity.Screen.FAVORITES){
+                        android.widget.ListView list=(android.widget.ListView)page;
+                        assertTrue("Browse header is part of scrolling content",list.getHeaderViewsCount()>0);
+                        if(list.canScrollVertically(1)){
+                            list.scrollListBy(a.ui.dp(32));
+                            assertTrue("Search header scrolls beneath toolbar",list.getChildAt(0).getTop()<list.getPaddingTop());
+                        }
+                    }
+                });
+                android.graphics.Bitmap frame=InstrumentationRegistry.getInstrumentation().getUiAutomation().takeScreenshot();
+                assertNotNull(frame);
+                try(java.io.FileOutputStream output=new java.io.FileOutputStream(
+                    new java.io.File(InstrumentationRegistry.getInstrumentation().getTargetContext().getFilesDir(),
+                    "chrome-"+theme+"-"+screen.name()+".png"))){
+                    assertTrue(frame.compress(android.graphics.Bitmap.CompressFormat.PNG,100,output));
+                }finally{frame.recycle();}
+            }
+        }
+        }finally{prefs.edit().putInt("theme",originalTheme).putStringSet("favorite_old_dates",originalFavorites).commit();}
+    }
+
 }

@@ -189,18 +189,17 @@ public final class MainActivity extends Activity {
         if(pageView==null||stage==null||bar==null||tabs==null)return;
         int top=Math.max(safeTop+ui.dp(48),bar.getHeight());
         int bottom=keyboardVisible?0:Math.max(safeBottom+ui.dp(48),tabs.getHeight());
-        if(screen==Screen.DAY && pageView instanceof DayList){
-            // Version 4.2.2's translucent chrome overlays the scrolling content.
-            // Inset the first/last rows, not the entire RecyclerView.
-            if(stage.getPaddingTop()!=0||stage.getPaddingBottom()!=0)stage.setPadding(0,0,0,0);
+        // Every main screen fills the same edge-to-edge stage. Only the
+        // first and last content rows receive safe-area insets; all content
+        // can scroll underneath the translucent top and bottom panels.
+        if(stage.getPaddingTop()!=0||stage.getPaddingBottom()!=0)stage.setPadding(0,0,0,0);
+        if(pageView instanceof DayList){
             ((DayList)pageView).setPanelInsets(top,bottom);
-        }else if(screen==Screen.ARTICLE && pageView instanceof ScrollView){
-            if(stage.getPaddingTop()!=0||stage.getPaddingBottom()!=0)stage.setPadding(0,0,0,0);
+        }else if(pageView instanceof android.widget.ListView){
+            browse.setPanelInsets(top,bottom);
+        }else if(pageView instanceof ScrollView){
             if(pageView.getPaddingTop()!=top||pageView.getPaddingBottom()!=bottom)pageView.setPadding(pageView.getPaddingLeft(),top,pageView.getPaddingRight(),bottom);
             ((ScrollView)pageView).setClipToPadding(false);
-        }else{
-            // Keep the month grid, settings and interactive lists unobscured.
-            if(stage.getPaddingTop()!=top||stage.getPaddingBottom()!=bottom)stage.setPadding(0,top,0,bottom);
         }
     }
 

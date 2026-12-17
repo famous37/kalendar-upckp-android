@@ -75,6 +75,33 @@ final class CalendarDialog {
         actions.setPadding(gutter,ui.dp(8),gutter,ui.dp(8));
         actions.setVisibility(View.GONE);
         root.addView(actions,ui.box(MATCH,WRAP));
+        // Full-screen readers/forms have the same translucent chrome as the
+        // calendar. Compact selection dialogs keep their own bounded layout.
+        if(!compact && content instanceof android.widget.ScrollView){
+            android.widget.ScrollView scroll=(android.widget.ScrollView)content;
+            int originalTop=scroll.getPaddingTop(),originalBottom=scroll.getPaddingBottom();
+            root.removeAllViews();
+            android.widget.FrameLayout overlay=new android.widget.FrameLayout(a);
+            root.addView(overlay,new LinearLayout.LayoutParams(MATCH,0,1));
+            overlay.addView(scroll,new android.widget.FrameLayout.LayoutParams(MATCH,MATCH));
+            LinearLayout headerPanel=ui.column();
+            headerPanel.addView(header,ui.box(MATCH,WRAP));
+            headerPanel.addView(headerRule);
+            headerPanel.setBackground(SystemBars.scrim(ui.bg,true));
+            actions.setBackground(SystemBars.scrim(ui.bg,false));
+            overlay.addView(headerPanel,new android.widget.FrameLayout.LayoutParams(MATCH,WRAP,Gravity.TOP));
+            overlay.addView(actions,new android.widget.FrameLayout.LayoutParams(MATCH,WRAP,Gravity.BOTTOM));
+            scroll.setClipToPadding(false);
+            Runnable update=()->{
+                int top=originalTop+headerPanel.getHeight();
+                int bottom=originalBottom+(actions.getVisibility()==View.VISIBLE?actions.getHeight():0);
+                if(scroll.getPaddingTop()!=top||scroll.getPaddingBottom()!=bottom)
+                    scroll.setPadding(scroll.getPaddingLeft(),top,scroll.getPaddingRight(),bottom);
+            };
+            headerPanel.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->update.run());
+            actions.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->update.run());
+            overlay.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->update.run());
+        }
         dialog.setContentView(root);
         Window w=dialog.getWindow();
         w.setBackgroundDrawable(new ColorDrawable(compact?android.graphics.Color.TRANSPARENT:ui.bg));

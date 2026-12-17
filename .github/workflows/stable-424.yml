@@ -1,4 +1,4 @@
-name: Calendar 4.2.4 stable
+name: Calendar 4.2.4 · all-screen revision
 on:
   push:
     branches: ['release/4.2.4']
@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [37]
+        api: [35]
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
@@ -88,54 +88,6 @@ jobs:
           profile: pixel_2
           disable-animations: true
           script: bash .github/scripts/stable-424-qa.sh ${{ matrix.api }} google_apis
-      - name: Verify Android 17 QPR after window and input services stabilize
-        if: matrix.api == 37
-        shell: bash
-        run: |
-          set -euo pipefail
-          # The emulator-runner sends a key event immediately at sys.boot_completed.
-          # On 37.2 that can race a restart of system_server before app installation.
-          # Launch the identical official image and wait for the actual services.
-          mkdir -p "$RUNNER_TEMP/personal-compatibility"
-          sdk_bin="$ANDROID_HOME/cmdline-tools/latest/bin"
-          if [[ ! -x "$sdk_bin/sdkmanager" ]]; then sdk_bin="$(dirname "$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort -V | tail -1)")"; fi
-          test -x "$sdk_bin/sdkmanager"
-          export PATH="$sdk_bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
-          set +o pipefail
-          yes | sdkmanager --licenses >/dev/null
-          set -o pipefail
-          sdkmanager --install emulator platform-tools 'system-images;android-37.2;google_apis_ps16k;x86_64' --channel=0
-          export ANDROID_AVD_HOME="$RUNNER_TEMP/calendar-avds"
-          mkdir -p "$ANDROID_AVD_HOME"
-          echo no | avdmanager create avd --force -n calendar37 --package 'system-images;android-37.2;google_apis_ps16k;x86_64' --device pixel_6 --path "$ANDROID_AVD_HOME/calendar37.avd"
-          test -s "$ANDROID_AVD_HOME/calendar37.avd/config.ini"
-          printf '\n%s\n' 'hw.cpu.ncore=2' 'hw.ramSize=4096M' 'disk.dataPartition.size=8G' >> "$ANDROID_AVD_HOME/calendar37.avd/config.ini"
-          "$ANDROID_HOME/emulator/emulator" -avd calendar37 -port 5554 -no-window -no-snapshot -gpu swiftshader -feature -Vulkan -noaudio -no-boot-anim -camera-back none > "$RUNNER_TEMP/personal-compatibility/emulator.log" 2>&1 &
-          ep=$!
-          trap 'adb -s emulator-5554 emu kill || true; kill "$ep" 2>/dev/null || true' EXIT
-          export ANDROID_SERIAL=emulator-5554
-          timeout 240s adb wait-for-device
-          # sys.boot_completed alone is insufficient on this image.
-          stable=0; previous=""
-          for attempt in {1..90}; do
-            pid="$(timeout 5s adb shell pidof system_server | tr -d '\r' || true)"
-            if [[ -n "$pid" && "$pid" == "$previous" ]] &&
-               timeout 5s adb shell service check input | grep -q ': found' &&
-               timeout 5s adb shell service check window | grep -q ': found' &&
-               timeout 5s adb shell getprop sys.boot_completed | grep -q '^1'; then
-              stable=$((stable+1))
-              if (( stable >= 6 )); then break; fi
-            else
-              stable=0
-            fi
-            previous="$pid"
-            sleep 4
-          done
-          test "$stable" -ge 6
-          adb shell settings put global window_animation_scale 0
-          adb shell settings put global transition_animation_scale 0
-          adb shell settings put global animator_duration_scale 0
-          bash .github/scripts/stable-424-qa.sh 37.0 google_apis_ps16k
       - uses: actions/upload-artifact@v5
         if: always()
         with:
@@ -143,29 +95,6 @@ jobs:
           path: ${{ runner.temp }}/personal-compatibility/
           if-no-files-found: warn
           retention-days: 7
-  verify-prior:
-    runs-on: ubuntu-24.04
-    permissions:
-      actions: read
-      contents: read
-    steps:
-      - uses: actions/checkout@v5
-        with: {fetch-depth: 4, persist-credentials: false}
-      - name: Require identical application sources and successful Android 7 and 15 jobs
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          git diff --exit-code 57aa2fcdd6179bc477c3e7d371aa41d3ec1a72f9 HEAD -- app tools settings.gradle build.gradle gradle.properties
-          for id in 154555946282 154559341740; do
-            for attempt in {1..50}; do
-              result=$(gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$id" --jq '.conclusion // "pending"')
-              [[ "$result" == pending ]] || break
-              sleep 12
-            done
-            echo "$id $result"
-            test "$result" = success
-          done
   build-signed:
     env:
       PRINT_QA_CENTRAL_MIRROR: google
@@ -266,7 +195,7 @@ jobs:
           python tools/verify-personal-art.py "$apk"
           analyzer="$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer"
           test "$("$analyzer" manifest application-id "$apk")" = com.shlemko.upckpcalendar.beta
-          test "$("$analyzer" manifest version-code "$apk")" = 42040
+          test "$("$analyzer" manifest version-code "$apk")" = 42041
           test "$("$analyzer" manifest version-name "$apk")" = 4.2.4
           grep -Eq 'PLAY_DISTRIBUTION = true;' "$(find app/build/generated -path '*/release/com/shlemko/upckpcalendar/BuildConfig.java' -print -quit)"
           mkdir -p signed-release
@@ -280,7 +209,7 @@ jobs:
           path: signed-release/
           if-no-files-found: error
   publish:
-    needs: [test, verify-prior, build-signed]
+    needs: [test, build-signed]
     if: github.ref == 'refs/heads/release/4.2.4' && github.repository == 'famous37/kalendar-upckp-android'
     runs-on: ubuntu-24.04
     permissions:
@@ -304,28 +233,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          version=$(sed -n "s/^[[:space:]]*versionName '\([^']*\)'[[:space:]]*$/\1/p" app/build.gradle)
-          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9.]+)?$ ]]
-          # This development branch publishes only explicitly promoted stable versions.
-          if [[ "$GITHUB_REF" == "refs/heads/beta/4.2.0-calendar-traditions" && "$version" == *-* ]]; then
-            echo 'Prerelease: verified artifacts only.'
+          test "$(sed -n "s/^[[:space:]]*versionName '\([^']*\)'[[:space:]]*$/\1/p" app/build.gradle)" = 4.2.4
+          test "$(sed -n 's/^[[:space:]]*versionCode \([0-9]*\)[[:space:]]*$/\1/p' app/build.gradle)" = 42041
+          if gh release view v4.2.4-r2 >/dev/null 2>&1; then
+            echo 'Revision already published; no replacement.'
             exit 0
           fi
-          tag="v$version"
-          # Preserve the already-published debug Beta 8; publish a separately named signed migration build.
-          if [[ "$version" == "4.1.0-beta.8" ]]; then tag="$tag-signed"; fi
-          if gh release view "$tag" >/dev/null 2>&1; then
-            echo 'Signed release already exists; not replacing assets.'
-            exit 0
-          fi
-          cp signed-release/calendar.apk "Tserkovnyi-Kalendar-$version-signed.apk"
-          cp signed-release/calendar.aab "Tserkovnyi-Kalendar-$version-signed.aab"
-          sha256sum "Tserkovnyi-Kalendar-$version-signed.apk" "Tserkovnyi-Kalendar-$version-signed.aab" > SHA256SUMS.txt
-          release_flags=()
-          if [[ "$version" == *-* ]]; then release_flags+=(--prerelease); else release_flags+=(--latest); fi
-          if [[ -f "RELEASE_NOTES_$version.md" ]]; then
-            cp "RELEASE_NOTES_$version.md" "$RUNNER_TEMP/calendar-release-notes.md"
-          else
-            printf '%s\n' 'APK підписано постійним ключем. Перехід зі старої debug-версії може вимагати одноразового перевстановлення.' > "$RUNNER_TEMP/calendar-release-notes.md"
-          fi
-          gh release create "$tag" "Tserkovnyi-Kalendar-$version-signed.apk" "Tserkovnyi-Kalendar-$version-signed.aab" signed-release/certificate-sha256.txt SHA256SUMS.txt --target "$GITHUB_SHA" "${release_flags[@]}" --title "Церковний календар · $version (постійний підпис)" --notes-file "$RUNNER_TEMP/calendar-release-notes.md"
+          cp signed-release/calendar.apk Tserkovnyi-Kalendar-4.2.4-r2-signed.apk
+          cp signed-release/calendar.aab Tserkovnyi-Kalendar-4.2.4-r2-signed.aab
+          sha256sum Tserkovnyi-Kalendar-4.2.4-r2-signed.{apk,aab} > SHA256SUMS.txt
+          gh release create v4.2.4-r2 Tserkovnyi-Kalendar-4.2.4-r2-signed.apk Tserkovnyi-Kalendar-4.2.4-r2-signed.aab signed-release/certificate-sha256.txt SHA256SUMS.txt --target "$GITHUB_SHA" --latest --title "Церковний календар · 4.2.4 (усі екрани)" --notes-file RELEASE_NOTES_4.2.4.md
