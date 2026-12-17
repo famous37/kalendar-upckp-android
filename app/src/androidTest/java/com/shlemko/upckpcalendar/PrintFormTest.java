@@ -154,7 +154,8 @@ public class PrintFormTest {
         boolean picker=false;
         while(android.os.SystemClock.uptimeMillis()<deadline){
             for(String line:shell("dumpsys activity activities").split("\\n"))
-                if(line.contains("ResumedActivity")&&line.contains("documentsui")&&line.contains("PickActivity"))picker=true;
+                if(line.contains("ResumedActivity")&&line.contains("documentsui")&&
+                    (line.contains("PickActivity") || (Build.VERSION.SDK_INT<=25 && line.contains("DocumentsActivity"))))picker=true;
             if(picker)break;
             android.os.SystemClock.sleep(75);
         }
