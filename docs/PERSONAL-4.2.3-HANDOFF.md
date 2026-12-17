@@ -1,5 +1,12 @@
 # Personal 4.2.3 — Vitis release candidate checkpoint
 
+## 17.12.2026 • NOT READY • 3df3a10f9247b7caa726e33f390b9364743d226d
+
+[Єдиний актуальний звіт і перелік блокерів](PERSONAL-4.2.3-FINAL-RELEASE-READINESS.md). Тільки test/personal-4.2.2, без merge, релізного APK/AAB і публікації. Останній підтверджений попередній Android 35 d241d08: 129/0/0 JVM, 61/0/1 Android, lint 0 помилок і 48 попереджень. Після виправлення панелі малого екрана, нерухомих пам’ятей та перевірки офлайн-стану звірити [Android](https://github.com/famous37/kalendar-upckp-android/actions/runs/50009141453), [версії ОС](https://github.com/famous37/kalendar-upckp-android/actions/runs/50009141416) та [PDF](https://github.com/famous37/kalendar-upckp-android/actions/runs/50009141366) із SHA коду. Календар [успішний](https://github.com/famous37/kalendar-upckp-android/actions/runs/50009141501); 57/58 архівних груп, 247/249 екранних сюжетів, 35/35 друкованих репродукцій залишені без заміни. Ручне тестування і підписана міграція не закриті.
+
+## Попередні контрольні точки (історія, не статус останнього SHA)
+
+
 ## Verified state
 - Branch: `test/personal-4.2.2` only.
 - Generator commit: `da36cb8a61dee0a1a6ba0f02c2ead3a9a8561b31`.
