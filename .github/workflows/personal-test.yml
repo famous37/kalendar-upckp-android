@@ -5,6 +5,8 @@ on:
     paths:
       - '.github/workflows/personal-test.yml'
       - '.github/scripts/check-personal-upgrade.py'
+      - '.github/scripts/personal-debug-audit.py'
+      - '.github/scripts/personal-runtime-evidence.sh'
       - 'app/src/**'
       - 'app/build.gradle*'
       - 'tools/verify-personal-art.py'
@@ -64,6 +66,18 @@ jobs:
           exit 1
       - name: Verify APK assets before emulator
         run: python tools/verify-personal-art.py app/build/outputs/apk/debug/*.apk
+      - name: Inspect final debug manifest and record resolved runtime dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          audit="$RUNNER_TEMP/personal-runtime"
+          mkdir -p "$audit"
+          analyzer="${ANDROID_HOME}/cmdline-tools/latest/bin/apkanalyzer"
+          if [[ ! -x "$analyzer" ]]; then analyzer="$(command -v apkanalyzer)"; fi
+          "$analyzer" manifest print app/build/outputs/apk/debug/app-debug.apk > "$audit/manifest.xml"
+          python3 .github/scripts/personal-debug-audit.py "$audit/manifest.xml" | tee "$audit/surface.json"
+          gradle --offline --no-daemon -PpersonalTest :app:dependencies --configuration debugRuntimeClasspath > "$audit/dependencies.txt"
+          if grep -E '[[:space:]]FAILED([[:space:]]|$)' "$audit/dependencies.txt"; then exit 1; fi
       - name: Check out pinned 4.2.2 sources for upgrade test
         uses: actions/checkout@v5
         with:
@@ -97,7 +111,7 @@ jobs:
             adb shell svc data disable
             adb shell cmd connectivity airplane-mode | grep -qi enabled
             python3 .github/scripts/check-personal-upgrade.py
-            gradle --offline --no-daemon -PpersonalTest -Pandroid.testInstrumentationRunnerArguments.offlineAudit=true :app:connectedDebugAndroidTest
+            bash .github/scripts/personal-runtime-evidence.sh
       - name: Upload test APK only in a private repository
         if: github.event_name == 'workflow_dispatch' && inputs.build_confirmed == true && github.event.repository.private
         uses: actions/upload-artifact@v5
@@ -157,6 +171,7 @@ jobs:
         with:
           name: personal-calendar-audit-reports
           path: |
+            ${{ runner.temp }}/personal-runtime/
             app/build/reports/lint-results-debug.*
             app/build/test-results/testDebugUnitTest/*.xml
             app/build/outputs/androidTest-results/connected/**/*.xml

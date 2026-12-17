@@ -59,7 +59,7 @@ public class OfflineCalendarTest {
             }
         }
         long decoded = android.os.SystemClock.elapsedRealtimeNanos();
-        System.out.println("Offline debug samples: indexUs="+(indexed-start)/1000
+        android.util.Log.i("PersonalCalendarQA","Offline debug samples: indexUs="+(indexed-start)/1000
                 +" search20Us="+(searched-indexed)/1000+" iconCount="+works.size()
                 +" sampledDecodeUs="+(decoded-searched)/1000+" pssKiB="+android.os.Debug.getPss());
         assertOffline(c);

@@ -38,6 +38,29 @@ public class DayScrollTest {
         onView(withTagValue(org.hamcrest.Matchers.is((Object)"day_article_entry"))).check(matches(isDisplayed())).perform(click());
         rule.getScenario().onActivity(a->assertEquals(MainActivity.Screen.ARTICLE,a.screen));
     }
+    @Test public void consecutiveDateTransitionsReachLeapDayAndMarch() {
+        android.app.Instrumentation runner=androidx.test.platform.app.InstrumentationRegistry.getInstrumentation();
+        int first=CalendarMath.gregorianToJdn(2028,2,24);
+        long[] samples=new long[12];
+        int before=android.os.Debug.getPss();
+        for(int i=0;i<samples.length;i++) {
+            int target=first+i;
+            long start=android.os.SystemClock.elapsedRealtimeNanos();
+            rule.getScenario().onActivity(a->a.selectDay(target));
+            runner.waitForIdleSync();
+            samples[i]=(android.os.SystemClock.elapsedRealtimeNanos()-start)/1000;
+            rule.getScenario().onActivity(a->{
+                assertEquals(target,a.date.jdn);
+                assertEquals(MainActivity.Screen.DAY,a.screen);
+                DayList day=a.getWindow().getDecorView().findViewWithTag("day_list");
+                assertNotNull(day);
+                assertEquals(a.date.record(a.data).saints.size()+2,day.getAdapter().getItemCount());
+            });
+        }
+        // Time to the UI queue becoming idle, not frame latency or a release SLA.
+        android.util.Log.i("PersonalCalendarQA","TransitionsUs="+java.util.Arrays.toString(samples)
+                +" pssBeforeKiB="+before+" pssAfterKiB="+android.os.Debug.getPss());
+    }
     private static androidx.test.espresso.ViewAction verticalSwipe(){
         androidx.test.espresso.action.CoordinatesProvider start=v->point(v,.52f,.76f);
         androidx.test.espresso.action.CoordinatesProvider end=v->point(v,.49f,.29f);
