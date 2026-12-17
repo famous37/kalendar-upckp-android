@@ -1,0 +1,81 @@
+package com.shlemko.upckpcalendar;
+
+import android.Manifest;
+import android.app.Notification;
+import android.app.NotificationManager;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.os.Build;
+import android.os.SystemClock;
+import android.service.notification.StatusBarNotification;
+import androidx.test.platform.app.InstrumentationRegistry;
+import java.util.TimeZone;
+import org.junit.Test;
+import static org.junit.Assert.*;
+import static org.junit.Assume.assumeTrue;
+
+public class CalendarDeliveryTest {
+    @Test public void widgetMidnightAcrossShortAndLongDays() {
+        TimeZone zone = TimeZone.getTimeZone("Europe/Berlin");
+        // Local midnight on the 2026 spring and autumn clock change dates.
+        long[] starts = {1774738800000L, 1792879200000L};
+        int[] hours = {23, 25};
+        for (int i = 0; i < starts.length; i++) {
+            long next = DailyReminder.nextAlarmMillis(starts[i], zone, 0);
+            assertEquals(starts[i] + hours[i] * 3600000L, next);
+            int today = ChurchDate.fromMillis(starts[i], zone);
+            assertEquals(today, ChurchDate.fromMillis(next - 1, zone));
+            assertEquals(today + 1, ChurchDate.fromMillis(next, zone));
+        }
+    }
+
+    private static Notification posted(NotificationManager manager) {
+        for (StatusBarNotification item : manager.getActiveNotifications())
+            if (item.getId() == 673) return item.getNotification();
+        return null;
+    }
+
+    @Test public void emulatorPostsOnlyWhenEnabled() {
+        assumeTrue(Build.VERSION.SDK_INT >= 33 && BuildConfig.DEBUG &&
+                ("ranchu".equals(Build.HARDWARE) || "goldfish".equals(Build.HARDWARE)
+                || Build.MODEL.contains("sdk_gphone")));
+        android.app.Instrumentation instrumentation = InstrumentationRegistry.getInstrumentation();
+        Context c = instrumentation.getTargetContext();
+        NotificationManager manager = c.getSystemService(NotificationManager.class);
+        SharedPreferences prefs = CalendarPreferences.prefs(c);
+        boolean hadKey = prefs.contains("daily_reminder");
+        boolean previous = DailyReminder.enabled(prefs);
+        instrumentation.getUiAutomation().grantRuntimePermission(c.getPackageName(),
+                Manifest.permission.POST_NOTIFICATIONS);
+        DailyReminder receiver = new DailyReminder();
+        Intent fire = new Intent(c, DailyReminder.class).setAction("com.shlemko.upckpcalendar.DAILY");
+        try {
+            assertTrue(DailyReminder.allowed(c));
+            assertNull(posted(manager));
+            prefs.edit().putBoolean("daily_reminder", false).commit();
+            receiver.onReceive(c, fire);
+            SystemClock.sleep(500);
+            assertNull(posted(manager));
+            prefs.edit().putBoolean("daily_reminder", true).commit();
+            c.sendBroadcast(fire);
+            long deadline = SystemClock.elapsedRealtime() + 10000;
+            Notification result;
+            while ((result = posted(manager)) == null && SystemClock.elapsedRealtime() < deadline)
+                SystemClock.sleep(100);
+            assertNotNull("No reminder in Android NotificationManager", result);
+            assertEquals("church_day", result.getChannelId());
+            assertEquals(Notification.CATEGORY_REMINDER, result.category);
+            assertNotNull(result.contentIntent);
+            assertNotNull(result.extras.getCharSequence(Notification.EXTRA_TITLE));
+            assertNotNull(result.extras.getCharSequence(Notification.EXTRA_TEXT));
+        } finally {
+            manager.cancel(673);
+            SharedPreferences.Editor edit = prefs.edit();
+            if (hadKey) edit.putBoolean("daily_reminder", previous);
+            else edit.remove("daily_reminder");
+            edit.commit();
+            DailyReminder.schedule(c);
+        }
+    }
+}
