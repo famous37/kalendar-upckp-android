@@ -5,6 +5,10 @@ on:
     paths:
       - '.github/workflows/personal-compatibility.yml'
       - '.github/scripts/personal-compatibility.sh'
+      - 'app/src/main/java/com/shlemko/upckpcalendar/CalendarData.java'
+      - 'app/src/main/java/com/shlemko/upckpcalendar/TextCorrections.java'
+      - 'app/src/androidTest/java/com/shlemko/upckpcalendar/DayScrollTest.java'
+      - 'app/src/androidTest/java/com/shlemko/upckpcalendar/EnglishCalendarTest.java'
   workflow_dispatch:
 permissions:
   contents: read

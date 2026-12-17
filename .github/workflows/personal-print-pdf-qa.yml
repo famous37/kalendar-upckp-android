@@ -6,6 +6,8 @@ on:
       - '.github/workflows/personal-print-pdf-qa.yml'
       - '.github/scripts/run-personal-print-pdf-qa.sh'
       - 'app/src/main/java/com/shlemko/upckpcalendar/CalendarPrintPdf.java'
+      - 'app/src/main/java/com/shlemko/upckpcalendar/CalendarData.java'
+      - 'app/src/main/java/com/shlemko/upckpcalendar/TextCorrections.java'
       - 'app/src/androidTest/java/com/shlemko/upckpcalendar/CalendarPrintExportTest.java'
       - 'tools/check_print*.py'
       - 'settings.gradle'

@@ -42,7 +42,7 @@ public class DayScrollTest {
         android.app.Instrumentation runner=androidx.test.platform.app.InstrumentationRegistry.getInstrumentation();
         int first=CalendarMath.gregorianToJdn(2028,2,24);
         long[] samples=new long[12];
-        int before=android.os.Debug.getPss();
+        long before=android.os.Debug.getPss();
         for(int i=0;i<samples.length;i++) {
             int target=first+i;
             long start=android.os.SystemClock.elapsedRealtimeNanos();
