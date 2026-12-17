@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [24]
+        api: [37]
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
@@ -105,8 +105,11 @@ jobs:
           yes | sdkmanager --licenses >/dev/null
           set -o pipefail
           sdkmanager --install emulator platform-tools 'system-images;android-37.2;google_apis_ps16k;x86_64' --channel=0
-          echo no | avdmanager create avd --force -n calendar37 --package 'system-images;android-37.2;google_apis_ps16k;x86_64' --device pixel_6
-          printf '\n%s\n' 'hw.cpu.ncore=2' 'hw.ramSize=4096M' 'disk.dataPartition.size=8G' >> "$HOME/.android/avd/calendar37.avd/config.ini"
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/calendar-avds"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo no | avdmanager create avd --force -n calendar37 --package 'system-images;android-37.2;google_apis_ps16k;x86_64' --device pixel_6 --path "$ANDROID_AVD_HOME/calendar37.avd"
+          test -s "$ANDROID_AVD_HOME/calendar37.avd/config.ini"
+          printf '\n%s\n' 'hw.cpu.ncore=2' 'hw.ramSize=4096M' 'disk.dataPartition.size=8G' >> "$ANDROID_AVD_HOME/calendar37.avd/config.ini"
           "$ANDROID_HOME/emulator/emulator" -avd calendar37 -port 5554 -no-window -no-snapshot -gpu swiftshader -feature -Vulkan -noaudio -no-boot-anim -camera-back none > "$RUNNER_TEMP/personal-compatibility/emulator.log" 2>&1 &
           ep=$!
           trap 'adb -s emulator-5554 emu kill || true; kill "$ep" 2>/dev/null || true' EXIT
@@ -148,13 +151,13 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with: {fetch-depth: 4, persist-credentials: false}
-      - name: Require identical application sources and successful Android 15 and 17 jobs
+      - name: Require identical application sources and successful Android 7 and 15 jobs
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           git diff --exit-code 57aa2fcdd6179bc477c3e7d371aa41d3ec1a72f9 HEAD -- app tools settings.gradle build.gradle gradle.properties
-          for id in 154555946282 154557733615; do
+          for id in 154555946282 154559341740; do
             for attempt in {1..50}; do
               result=$(gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$id" --jq '.conclusion // "pending"')
               [[ "$result" == pending ]] || break
@@ -163,14 +166,13 @@ jobs:
             echo "$id $result"
             test "$result" = success
           done
-  publish-signed:
+  build-signed:
     env:
       PRINT_QA_CENTRAL_MIRROR: google
     if: github.ref == 'refs/heads/release/4.2.4' && github.repository == 'famous37/kalendar-upckp-android'
-    needs: [test, verify-prior]
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
     concurrency:
       group: calendar-signed-release
       cancel-in-progress: false
@@ -277,6 +279,24 @@ jobs:
           name: verified-signed-release
           path: signed-release/
           if-no-files-found: error
+  publish:
+    needs: [test, verify-prior, build-signed]
+    if: github.ref == 'refs/heads/release/4.2.4' && github.repository == 'famous37/kalendar-upckp-android'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v5
+        with:
+          name: verified-signed-release
+          path: signed-release
+      - name: Verify signed build transfer
+        run: |
+          cd signed-release
+          sha256sum -c SHA256SUMS.txt
+          test "$(cat certificate-sha256.txt)" = 404e1b254a634b5fd4f0c2d5d97dff53524accaf97edb5296fe30243dbc83e49
       - name: Publish verified signed release
         if: github.ref == 'refs/heads/release/4.2.4'
         env:
