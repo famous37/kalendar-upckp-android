@@ -91,15 +91,17 @@ public final class CalendarUiDesignEvidenceTest {
                 +" "+cfg.screenWidthDp+"x"+cfg.screenHeightDp+" at "+cfg.fontScale);
         });
         checkTabs();
-        checkText(feast[0],false);
+        capture("day-cover");
+        checkText(feast[0],true);
         capture("day");
 
         onView(withContentDescription(tr("Місяць","Month"))).perform(click());
         checkTabs();
-        onView(withContentDescription(tr("Наступний місяць","Next month"))).check(matches(isDisplayed()));
+        onView(withContentDescription(tr("Наступний місяць","Next month")))
+            .perform(ReaderTestActions.safeScrollTo()).check(matches(isDisplayed()));
         capture("month");
         onView(withText(tr("Відкрити день","Open day"))).perform(ReaderTestActions.safeScrollTo());
-        checkText(feast[0],false);
+        checkText(feast[0],true);
         capture("month-selection");
 
         onView(withContentDescription(tr("Налаштування","Settings"))).perform(click());
@@ -182,10 +184,16 @@ public final class CalendarUiDesignEvidenceTest {
         }
         return null;
     }
-    private void checkText(String text,boolean dialog){
-        androidx.test.espresso.ViewInteraction match=onView(allOf(withText(text),not(isAssignableFrom(android.widget.EditText.class)),isDisplayed()));
-        if(dialog)match=match.inRoot(isDialog());
-        match.check((v,e)->{if(e!=null)throw e;if(testing())assertTypeBounds((TextView)v);});
+    private void checkText(String text,boolean inCalendarScroll){
+        org.hamcrest.Matcher<View> title=allOf(withText(text),not(isAssignableFrom(android.widget.EditText.class)));
+        if(inCalendarScroll){
+            // At 200% the holiday can be below the fold; keep the viewport
+            // restriction after scrolling to the real text, not before.
+            onView(title).perform(ReaderTestActions.safeScrollTo());
+        }
+        onView(allOf(title,isDisplayed())).check((v,e)->{
+            if(e!=null)throw e;if(testing())assertTypeBounds((TextView)v);
+        });
     }
     private static void assertTypeBounds(TextView text){
         android.text.Layout line=text.getLayout();
