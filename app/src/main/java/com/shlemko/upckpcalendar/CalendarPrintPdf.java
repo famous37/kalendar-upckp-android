@@ -38,7 +38,8 @@ final class CalendarPrintPdf {
     private final CalendarData data;
     private final Options o;
     private final PdfDocument doc=new PdfDocument();
-    private final Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG|Paint.FILTER_BITMAP_FLAG|Paint.SUBPIXEL_TEXT_FLAG);
+    private final Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG|Paint.FILTER_BITMAP_FLAG);
+    private final TextPaint linePaint;
     private final Typeface serif,serifBold,sans=Typeface.create("sans-serif",Typeface.NORMAL),bold=Typeface.create("sans-serif",Typeface.BOLD);
     private final int ink,red,gold,shade,rule,w,h,wine,green,pale;
     private final LinkedHashSet<String> used=new LinkedHashSet<>();
@@ -49,6 +50,7 @@ final class CalendarPrintPdf {
     private int n;
     private CalendarPrintPdf(Context ctx,CalendarData data,Options o){
         this.ctx=ctx;this.data=data;this.o=o;int[] size=o.size();w=size[0];h=size[1];
+        linePaint=pdfTextPaint();
         serif=Typeface.createFromAsset(ctx.getAssets(),"fonts/NotoSerif-Regular.ttf");
         serifBold=Typeface.createFromAsset(ctx.getAssets(),"fonts/NotoSerif-Bold.ttf");
         ink=o.color?0xff302923:0xff333333;
@@ -194,16 +196,45 @@ final class CalendarPrintPdf {
         p.setStyle(Paint.Style.STROKE);p.setColor(color);p.setStrokeWidth(.65f);
         c.drawRect(inset,inset,width-inset,height-inset,p);
     }
-    private void text(String s,float x,float y,float size,int color,Typeface f){paint.setTypeface(f);paint.setTextSize(size);paint.setColor(color);paint.setTextAlign(Paint.Align.LEFT);c.drawText(s,x,y,paint);}
-    private void center(String s,float x,float y,float size,int color,Typeface f){paint.setTypeface(f);paint.setTextSize(size);text(s,x-paint.measureText(s)/2,y,size,color,f);}
+    /**
+     * Android's PDF canvas records the shaped positions, including hinted
+     * integer advances. At small sizes the old flags put 4.83 pt digits
+     * 4 pt apart, so the embedded outlines really overlapped in readers.
+     * Keep fractional advances for both measuring and drawing; do not
+     * rasterize text or add arbitrary tracking.
+     */
+    private TextPaint pdfTextPaint(){
+        TextPaint p=new TextPaint(Paint.ANTI_ALIAS_FLAG|Paint.LINEAR_TEXT_FLAG|Paint.SUBPIXEL_TEXT_FLAG);
+        p.setHinting(Paint.HINTING_OFF);
+        p.setTextLocale(o.locale);
+        return p;
+    }
+    private void type(TextPaint p,Typeface face,float size,int color){
+        p.setTypeface(face);p.setTextSize(size);p.setColor(color);
+    }
+    private float measure(String s,float size,Typeface f){
+        type(linePaint,f,size,ink);
+        return linePaint.measureText(s);
+    }
+    private void text(String s,float x,float y,float size,int color,Typeface f){
+        type(linePaint,f,size,color);
+        c.drawText(s,x,y,linePaint);
+    }
+    private void center(String s,float x,float y,float size,int color,Typeface f){
+        text(s,x-measure(s,size,f)/2,y,size,color,f);
+    }
     private void fitCenter(String s,float x,float y,float size,float width,int color,Typeface f){
-        paint.setTypeface(f);paint.setTextSize(size);float measured=paint.measureText(s);
+        float measured=measure(s,size,f);
         if(measured>width&&measured>0)size*=width/measured;
         center(s,x,y,size,color,f);
     }
     private StaticLayout layout(String s,int width,float size,int color,Typeface f){
-        TextPaint p=new TextPaint(Paint.ANTI_ALIAS_FLAG|Paint.SUBPIXEL_TEXT_FLAG);p.setTypeface(f);p.setColor(color);p.setTextSize(size);
-        return StaticLayout.Builder.obtain(s,0,s.length(),p,Math.max(1,width)).setAlignment(Layout.Alignment.ALIGN_NORMAL).setIncludePad(false).setLineSpacing(0,1.12f).build();
+        return paragraph(s,width,size,color,f,1.12f);
+    }
+    private StaticLayout paragraph(String s,int width,float size,int color,Typeface f,float spacing){
+        TextPaint p=pdfTextPaint();type(p,f,size,color);
+        return StaticLayout.Builder.obtain(s,0,s.length(),p,Math.max(1,width))
+            .setAlignment(Layout.Alignment.ALIGN_NORMAL).setIncludePad(false).setLineSpacing(0,spacing).build();
     }
     private void draw(StaticLayout l,float x,float top){c.save();c.translate(x,top);l.draw(c);c.restore();}
     private void begin(){if(Thread.currentThread().isInterrupted())throw new java.util.concurrent.CancellationException("Print preview cancelled");finish();page=doc.startPage(new PdfDocument.PageInfo.Builder(w,h,++n).create());c=page.getCanvas();fill(0,0,w,h,Color.WHITE);}
@@ -571,8 +602,8 @@ final class CalendarPrintPdf {
         for(int i=0;i<names.length;i++){
             float yy=top+header+5+i*step;
             if(i>0)line(x+pad,yy,x+width-pad,yy,gold);
-            fitCenter(names[i],mid,yy+step*.37f,Math.min(width*.066f,step*.23f),width-2*pad,ink,serif);
-            fitCenter(fastingRanges(i),mid,yy+step*.73f,Math.min(width*.075f,step*.26f),width-2*pad,wine,serifBold);
+            fitCenter(names[i],mid,yy+step*.36f,Math.min(width*.066f,step*.27f),width-2*pad,ink,serif);
+            fitCenter(fastingRanges(i),mid,yy+step*.76f,Math.min(width*.075f,step*.31f),width-2*pad,wine,serifBold);
         }
     }
     private void classic(){
@@ -705,17 +736,13 @@ final class CalendarPrintPdf {
         float height(){float total=head;for(float v:heights)total+=v;return total;}
     }
     private StaticLayout compactLayout(String s,int width,float size,int color,Typeface face,boolean compact){
-        if(!compact)return layout(s,width,size,color,face);
-        TextPaint p=new TextPaint(Paint.ANTI_ALIAS_FLAG|Paint.SUBPIXEL_TEXT_FLAG);p.setTypeface(face);p.setColor(color);p.setTextSize(size);
-        return StaticLayout.Builder.obtain(s,0,s.length(),p,Math.max(1,width))
-            .setAlignment(Layout.Alignment.ALIGN_NORMAL).setIncludePad(false).setLineSpacing(0,1f).build();
+        return paragraph(s,width,size,color,face,compact?1f:1.12f);
     }
     private MonthBlock measureMonth(int m,int first,int last,float width,float fs,boolean compact){
         int count=last-first+1;
         String[] dates=new String[count],labels=new String[count];
         boolean[] major=new boolean[count],fast=new boolean[count];
         float dateWidth=0;
-        paint.setTypeface(bold);paint.setTextSize(fs);
         for(int i=0;i<count;i++){
             PrintDay p=item(m,first+i);ChurchDate day=p.date;CalendarData.Day rec=p.record;
             major[i]=p.great||p.sunday;
@@ -724,7 +751,7 @@ final class CalendarPrintPdf {
             dates[i]=String.valueOf(first+i);
             if(!Arrays.equals(day.civil,day.old))dates[i]+=" ("+day.old[2]+"."+day.old[1]+")";
             if(degree==TypikonRules.FastDegree.SPECIAL)dates[i]+=" *";
-            dateWidth=Math.max(dateWidth,paint.measureText(dates[i])+4);
+            dateWidth=Math.max(dateWidth,measure(dates[i],fs,bold)+4);
             LinkedHashSet<String> names=new LinkedHashSet<>(p.titles);
             if(o.month!=0)names.addAll(rec.saints);
             else if(!rec.saints.isEmpty())names.add(rec.saints.get(0));
