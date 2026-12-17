@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
-import {chromium} from 'playwright';
+import {chromium,webkit,firefox} from 'playwright';
 const server=spawn('python3',['-m','http.server','8765','--bind','127.0.0.1','--directory','docs'],{stdio:'ignore'});
 const base='http://127.0.0.1:8765/';
 let browser;
@@ -141,5 +141,28 @@ try {
     await (await dl).saveAs('proof/'+edition+'-'+size.slice(0,2)+'.pdf');
   }
   assert.deepEqual(errors,[]);
+  for (const engine of [webkit,firefox]) {
+    const other=await engine.launch({headless:true});
+    try{
+      const pg=await other.newPage({locale:'uk-UA'});
+      pg.on('pageerror',e=>console.log(engine.name(),e.message));
+      await pg.goto(base+'#date=2027-01-14');
+      await pg.locator('.cover-date').waitFor();
+      await pg.locator('#language').click();
+      for(const [width,height] of [[320,568],[844,390],[768,1024],[1440,900]]){
+        await pg.setViewportSize({width,height});
+        await pg.locator('#settings').click();
+        await pg.locator('#dialog [data-action=print]').click();
+        assert.ok(await pg.locator('#pdfForm').isVisible());
+        assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1 && document.querySelector('.dialog-body').scrollWidth<=document.querySelector('.dialog-body').clientWidth+1),engine.name()+' '+width);
+        await pg.keyboard.press('Escape');
+      }
+      await pg.locator('.day-main [data-action=print]').click();
+      await pg.locator('#pm').selectOption('1');
+      await pg.locator('#pdfForm button').click();
+      await pg.locator('#pdfResult a[download]').waitFor({timeout:60000});
+      console.log('PASS',engine.name(),'responsive print and PDF');
+    }finally{await other.close()}
+  }
   console.log('PASS: vector calendar icon, seven viewport sizes, date input validation, calendar navigation, language, theme, offline reload');
 } finally {await browser?.close();server.kill();}

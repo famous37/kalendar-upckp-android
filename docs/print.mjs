@@ -61,13 +61,15 @@ export function printForm(state,open,tr){
  content.push({...center(label,19*unit),pageBreak:i===(m||1)?undefined:'before',margin:[0,0,0,8]});
  for(const d of days){
  const rows=JSON.parse(details(d.j,style,l)).rows;
- const date=new Intl.DateTimeFormat(locale,{weekday:'long',month:'long',day:'numeric'}).format(new Date(y,i-1,d.civil[2]));
+ const weekday=new Intl.DateTimeFormat(locale,{weekday:'long',timeZone:'UTC'}).format(new Date((d.j-2440588)*86400000));
+ const date=weekday[0].toUpperCase()+weekday.slice(1)+' · '+(en?name+' '+d.civil[2]:d.civil[2]+' '+new Intl.DateTimeFormat('uk',{day:'numeric',month:'long',timeZone:'UTC'}).formatToParts(new Date((d.j-2440588)*86400000)).find(x=>x.type==='month').value);
+ const first=rows.findIndex(r=>r.kind==='heading');
  content.push({text:date+'   ·   '+subtitle+' '+d.old[2]+'.'+d.old[1],fontSize:13*unit+2,bold:true,color:ink,margin:[0,8,0,4]},
- ...[summary(d),d.note,d.saints.join(' '),d.fasting].filter(Boolean).map(text=>({text,margin:[0,0,0,3]})),
- ...rows.filter(r=>r.kind!=='link').map(r=>({text:r.text,bold:r.kind.includes('heading'),color:r.kind.includes('heading')?ink:'#222222',margin:[0,1,0,1]})));
+ ...[summary(d),d.note,d.saints.filter(x=>!summary(d).includes(x)).join(' · '),d.fasting].filter(Boolean).map(text=>({text,margin:[0,0,0,3]})),
+ ...rows.slice(Math.max(0,first)).filter(r=>r.kind!=='link').map(r=>({text:r.text,bold:r.kind.includes('heading'),color:r.kind.includes('heading')?ink:'#222222',margin:[0,1,0,1]})));
  }continue}
  const daysOfWeek=t(['Пн','Вт','Ср','Чт','Пт','Сб','Нд'],['Mo','Tu','We','Th','Fr','Sa','Su']);
- const u=k===1?width/595:width/1684;
+ const u=k===1?width/595:k===2?width/1250:width/1450;
  let node;
  if(k===3){
  node={stack:[center(name,15*u),...days.map(d=>{let line=summary(d)||d.saints[0]||'—';return {text:d.civil[2]+'  '+line.split(/[.;]/)[0].slice(0,60)+(line.split(/[.;]/)[0].length>60?'…':''),fontSize:9*u,margin:[0,1*u,0,1*u],color:summary(d)?ink:'#222222'}})]};
@@ -79,16 +81,17 @@ export function printForm(state,open,tr){
  if(k===1){
  const available=['nativity','meeting','annunciation','pascha','ascension','pentecost','peter_paul','transfiguration','nativity_mary','pokrov','archangel_michael','nicholas'];
  const id=days.map(d=>d.art).find(id=>id==='pascha')||days.map(d=>d.art).find(id=>available.includes(id))||available[i-1];
- const pic=await art(id,width*.32,width*.43);
+ const pic=await art(id,width*.32,width*.48);
  const caption=t(['Різдво Христове','Стрітення','Благовіщення','Пасха','Вознесіння','П’ятдесятниця','Апостоли Петро і Павло','Преображення','Різдво Богородиці','Покрова','Архангел Михаїл','Святитель Миколай'],['Nativity','Meeting of the Lord','Annunciation','Pascha','Ascension','Pentecost','Peter and Paul','Transfiguration','Nativity of Mary','Protection of the Theotokos','Archangel Michael','St Nicholas'])[available.indexOf(id)];
  const block={stack:[center(title+' · '+subtitle,13*u,gold),{margin:[0,12*u,0,0],columns:[{width:'36%',stack:[pic,center(caption,10*u)]},node],columnGap:10*u},center(t('Великі цифри — цивільна дата','Large numbers show the civil date'),9*u,gold)]};
- if(two&&flips.length%2)block.margin=[0,70,0,0];else if(flips.length)block.pageBreak='before';flips.push(block);
+ if(two&&flips.length%2)block.margin=[0,95,0,0];else if(flips.length)block.pageBreak='before';flips.push(block);
  }else grids.push(node);
  }
  content.push(...flips);
- if(grids.length){const cols=k===3?3:3;for(let n=0;n<12;n+=cols)content.push({columns:grids.slice(n,n+cols),columnGap:7*unit,margin:[0,6*unit,0,0]});if(k===2&&style!==2)content.push(center(t('Великі цифри — цивільна дата, малі — церковна','Large numbers show civil dates, small numbers show church dates'),8*unit,gold))}
- const doc={info:{title:title+' '+y},pageSize:paper,pageOrientation:land?'landscape':'portrait',pageMargins:k===0?[30,32,30,36]:[16*unit,13*unit,16*unit,13*unit],defaultStyle:{fontSize:paper==='A5'?9:11},content};
- if(!k)doc.footer=n=>center(String(n),9,gold);
+ if(grids.length){const cols=3;for(let n=0;n<12;n+=cols)content.push({columns:grids.slice(n,n+cols),columnGap:7*unit,margin:[0,6*unit,0,0]});if(k===2&&style!==2)content.push(center(t('Великі цифри — цивільна дата, малі — церковна','Large numbers show civil dates, small numbers show church dates'),8*unit,gold))}
+ const doc={info:{title:title+' '+y},pageSize:paper,pageOrientation:land?'landscape':'portrait',pageMargins:k===0?[30,32,30,36]:[18*unit,18*unit,18*unit,18*unit],defaultStyle:{fontSize:paper==='A5'?9:11},content};
+ if(!k)doc.footer=n=>n===1?'':center(String(n),9,gold);
+ doc.background=()=>({canvas:[{type:'rect',x:8,y:8,w:width-16,h:height-16,lineWidth:.85,lineColor:gold},{type:'rect',x:11,y:11,w:width-22,h:height-22,lineWidth:.35,lineColor:ink}]});
  const blob=await new Promise((resolve,reject)=>{const timeout=setTimeout(()=>reject(Error('timeout')),150000);window.pdfMake.createPdf(doc).getBlob(b=>{clearTimeout(timeout);resolve(b)})});
  if(!token())return;
  activeURL=URL.createObjectURL(blob);out.replaceChildren();
