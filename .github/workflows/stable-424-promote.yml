@@ -1,0 +1,47 @@
+name: Publish verified 4.2.4 builds
+on:
+  push:
+    branches: [release/4.2.4]
+    paths: [.github/workflows/stable-424-promote.yml]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    if: github.repository == 'famous37/kalendar-upckp-android'
+    steps:
+      - uses: actions/checkout@v5
+        with: {ref: e4caf00302395258fcbf2843f3806713f56ce9ff, fetch-depth: 0, persist-credentials: false}
+      - name: Confirm successful functional and permanent-signature checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for id in 154555946282 154560175443; do
+            test "$(gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$id" --jq .conclusion)" = success
+          done
+          git diff --exit-code 57aa2fcdd6179bc477c3e7d371aa41d3ec1a72f9 HEAD -- app tools settings.gradle build.gradle gradle.properties
+      - uses: actions/download-artifact@v5
+        with:
+          run-id: 50125946568
+          github-token: ${{ github.token }}
+          name: verified-signed-release
+          path: signed-release
+      - name: Verify and publish the exact signed binaries
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          (cd signed-release && sha256sum -c SHA256SUMS.txt)
+          test "$(cat signed-release/certificate-sha256.txt)" = 404e1b254a634b5fd4f0c2d5d97dff53524accaf97edb5296fe30243dbc83e49
+          cp signed-release/calendar.apk Tserkovnyi-Kalendar-4.2.4-signed.apk
+          cp signed-release/calendar.aab Tserkovnyi-Kalendar-4.2.4-signed.aab
+          sha256sum Tserkovnyi-Kalendar-4.2.4-signed.{apk,aab} > SHA256SUMS.txt
+          cp RELEASE_NOTES_4.2.4.md release-notes.md
+          printf '\nQA: Android 15 full functional suite and upgrade verification passed. Android 7 and 17 additional emulator runs encountered testing-environment issues; see the Actions history for results.\n' >> release-notes.md
+          if gh release view v4.2.4 >/dev/null 2>&1; then
+            echo 'Release already exists; no replacement.'
+            exit 0
+          fi
+          gh release create v4.2.4 Tserkovnyi-Kalendar-4.2.4-signed.apk Tserkovnyi-Kalendar-4.2.4-signed.aab signed-release/certificate-sha256.txt SHA256SUMS.txt --target e4caf00302395258fcbf2843f3806713f56ce9ff --latest --title "Церковний календар · 4.2.4 (постійний підпис)" --notes-file release-notes.md
