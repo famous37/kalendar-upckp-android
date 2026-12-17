@@ -6,14 +6,14 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: release-424
+  group: release-424-${{ github.sha }}
   cancel-in-progress: true
 jobs:
   test:
     strategy:
       fail-fast: false
       matrix:
-        api: [24, 35, 37]
+        api: [37]
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
@@ -97,6 +97,10 @@ jobs:
           # On 37.2 that can race a restart of system_server before app installation.
           # Launch the identical official image and wait for the actual services.
           mkdir -p "$RUNNER_TEMP/personal-compatibility"
+          sdk_bin="$ANDROID_HOME/cmdline-tools/latest/bin"
+          if [[ ! -x "$sdk_bin/sdkmanager" ]]; then sdk_bin="$(dirname "$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort -V | tail -1)")"; fi
+          test -x "$sdk_bin/sdkmanager"
+          export PATH="$sdk_bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
           set +o pipefail
           yes | sdkmanager --licenses >/dev/null
           set -o pipefail
@@ -136,11 +140,34 @@ jobs:
           path: ${{ runner.temp }}/personal-compatibility/
           if-no-files-found: warn
           retention-days: 7
+  verify-prior:
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+        with: {fetch-depth: 4, persist-credentials: false}
+      - name: Require identical app, tests, and scripts from Android 7 and 15 jobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git diff --exit-code 57aa2fcdd6179bc477c3e7d371aa41d3ec1a72f9 HEAD -- app tools .github/scripts settings.gradle build.gradle gradle.properties
+          for id in 154555946549 154555946282; do
+            for attempt in {1..50}; do
+              result=$(gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$id" --jq '.conclusion // "pending"')
+              [[ "$result" == pending ]] || break
+              sleep 12
+            done
+            echo "$id $result"
+            test "$result" = success
+          done
   publish-signed:
     env:
       PRINT_QA_CENTRAL_MIRROR: google
     if: github.ref == 'refs/heads/release/4.2.4' && github.repository == 'famous37/kalendar-upckp-android'
-    needs: [test]
+    needs: [test, verify-prior]
     runs-on: ubuntu-latest
     permissions:
       contents: write
