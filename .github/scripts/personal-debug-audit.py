@@ -23,7 +23,7 @@ def audit(xml):
     errors = []
     package = manifest.get("package")
     if (package != PKG or app.get(A+"debuggable") != "true" or
-            manifest.get(A+"versionCode") != "42040" or manifest.get(A+"versionName") != "4.2.4-personal"):
+            manifest.get(A+"versionCode") != "42041" or manifest.get(A+"versionName") != "4.2.4-personal"):
         errors.append("Not the expected isolated 4.2.4-personal debug package")
     if (sdk.get(A+"minSdkVersion"), sdk.get(A+"targetSdkVersion")) != ("24", "36"):
         errors.append("Unexpected SDK range")
