@@ -34,17 +34,18 @@ for attempt in range(5):
         shell("input","tap",str((x+r)//2),str((y+b)//2))
     time.sleep(1)
 PYUI
-    adb shell input keyevent HOME
+    echo "Verifying the Android 7 Settings toggle"
 else
     adb shell cmd connectivity airplane-mode enable
+    adb shell svc wifi disable
+    adb shell svc data disable
 fi
-adb shell svc wifi disable
-adb shell svc data disable
 test "$(adb shell settings get global airplane_mode_on | tr -d '\r')" = 1
 if [[ "$api" == 37.0 ]]; then
     page="$(adb shell getconf PAGE_SIZE | tr -d '\r')"
     echo "Android 17 page size: $page" | tee "$out/page-size.txt"
 fi
+echo "Checking free space"
 adb shell df /data
 adb install -t app/build/outputs/apk/debug/app-debug.apk
 adb install -t app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
@@ -58,6 +59,7 @@ run() {
         return 1
     fi
 }
+echo "Starting offline debug instrumentation"
 classes=()
 for name in OfflineCalendarTest EnglishCalendarTest CalendarPrintTest GlobalTypographyTest SystemBarsTest MonthGeometryTest CalendarDialogTest; do
     classes+=("$namespace.$name")

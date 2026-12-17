@@ -98,8 +98,13 @@ public final class CalendarPrintExportTest {
         assertTrue(dir.isDirectory() || dir.mkdirs());
         Locale uk = Locale.forLanguageTag("uk-UA");
         CalendarData data = CalendarData.load(ctx);
-        assertNull("PDF suite must run offline",ctx.getSystemService(
-                android.net.ConnectivityManager.class).getActiveNetwork());
+        android.net.ConnectivityManager network=ctx.getSystemService(android.net.ConnectivityManager.class);
+        long deadline=android.os.SystemClock.elapsedRealtime()+45000;
+        while(network.getActiveNetwork()!=null && android.os.SystemClock.elapsedRealtime()<deadline)
+            android.os.SystemClock.sleep(250);
+        assertEquals(1,android.provider.Settings.Global.getInt(ctx.getContentResolver(),
+                android.provider.Settings.Global.AIRPLANE_MODE_ON,0));
+        assertNull("PDF suite must run offline",network.getActiveNetwork());
         export(ctx, data, dir, uk, "liturgical-A5.pdf", CalendarPrintPdf.FULL, CalendarPrintPdf.A5, false, -1);
         export(ctx, data, dir, uk, "flip-A5.pdf", CalendarPrintPdf.FLIP, CalendarPrintPdf.A5, true, 14);
         export(ctx, data, dir, uk, "wall-A3.pdf", CalendarPrintPdf.WALL, CalendarPrintPdf.A3, true, 1);

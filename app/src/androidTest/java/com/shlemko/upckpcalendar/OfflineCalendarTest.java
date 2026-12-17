@@ -24,6 +24,10 @@ public class OfflineCalendarTest {
     @Test public void bundledDaysAndIconsWithoutNetwork() throws Exception {
         assumeTrue("true".equals(InstrumentationRegistry.getArguments().getString("offlineAudit")));
         Context c = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        ConnectivityManager network=c.getSystemService(ConnectivityManager.class);
+        long deadline=android.os.SystemClock.elapsedRealtime()+45000;
+        while (network.getActiveNetwork()!=null && android.os.SystemClock.elapsedRealtime()<deadline)
+            android.os.SystemClock.sleep(250);
         assertOffline(c);
         CalendarData data = CalendarData.load(c);
         for (CalendarStyle style : CalendarStyle.values()) {
