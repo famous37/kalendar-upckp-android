@@ -42,10 +42,20 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+          cache: maven
+          cache-dependency-path: tools/web-engine/pom.xml
       - name: Build shared Android calendar engine for browser
         run: |
           python3 tools/web-engine/prepare.py .android-source
-          mvn -B -f tools/web-engine/pom.xml process-classes
+          if ! timeout 90s mvn -B -f tools/web-engine/pom.xml process-classes; then
+            echo "Retrying calendar build using the Maven Central mirror"
+            cat > "$RUNNER_TEMP/maven-mirror.xml" <<'XML'
+          <settings xmlns="http://maven.apache.org/SETTINGS/1.0.0">
+            <mirrors><mirror><id>central-google</id><mirrorOf>central</mirrorOf><url>https://maven-central.storage-download.googleapis.com/maven2</url></mirror></mirrors>
+          </settings>
+          XML
+            mvn -B -U -s "$RUNNER_TEMP/maven-mirror.xml" -f tools/web-engine/pom.xml process-classes
+          fi
           test -s docs/android-engine.mjs
       - name: Prepare installable PWA icons
         run: |
