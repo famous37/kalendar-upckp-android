@@ -120,7 +120,7 @@ jobs:
             echo "Running $cls"
             adb shell am instrument -w -e class "com.shlemko.upckpcalendar.$cls" com.shlemko.upckpcalendar.beta.test/com.shlemko.upckpcalendar.CalendarTestRunner | tee "$RUNNER_TEMP/$cls.log"
             n=$(sed -nE 's/^OK \(([0-9]+) tests?\).*/\1/p' "$RUNNER_TEMP/$cls.log")
-            test -n "$n"
+            if [[ -z "$n" ]]; then adb shell dumpsys activity activities | grep -i resumed; exit 1; fi
             total=$((total+n))
           done
           echo "Ran $total tests"
@@ -200,7 +200,7 @@ jobs:
   publish-signed:
     env:
       PRINT_QA_CENTRAL_MIRROR: google
-    if: github.event.before == '3f6df2413984fa1d8c798b57aadd64638a8f4660' && github.ref == 'refs/heads/release/4.2.3' && github.repository == 'famous37/kalendar-upckp-android'
+    if: github.event.before == 'b7f9ea1d03167f1c07869c25b86a2cb2db4eddfb' && github.ref == 'refs/heads/release/4.2.3' && github.repository == 'famous37/kalendar-upckp-android'
     needs: [test, emulator, api24]
     runs-on: ubuntu-latest
     permissions:
