@@ -26,3 +26,6 @@ Runtime widget/reminder tests, airplane mode, timezone/DST, settings migration, 
 - Verified the shared midnight calculation and civil day boundary for Berlin's 23/25-hour days. Launcher rendering and real alarm delivery across midnight remain open for all three widget sizes.
 - Personal CI retries transient dependency failures using the existing Google Maven Central mirror. No release packaging or publication.
 - Next checks include actual launcher refresh, airplane mode, physical-device delivery and upgrade testing.
+
+## 2026-12-17 — Offline Android 35
+[Run 49984719053](https://github.com/famous37/kalendar-upckp-android/actions/runs/49984719053) on 20924081d76484fb11aab01b79590bf69eae1573 succeeded. Of 57 instrumentation tests, 56 passed and only the separate annual PDF export skipped. The disposable emulator entered airplane mode with Wi-Fi and mobile data disabled before instrumentation. OfflineCalendarTest confirmed airplane mode and a null active network before and after checking 18 day headings (2027-01-07, 2028-02-29, 2028-12-31 across three styles and Ukrainian/English) and decoding downsampled WebP images for every entry returned by Artwork.catalogue. This checks availability, not textual accuracy or full-resolution quality. Network restoration, real launcher rollover, Doze delivery and signed in-place upgrades remain unverified.
