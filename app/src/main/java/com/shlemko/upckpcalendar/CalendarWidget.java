@@ -100,7 +100,10 @@ public class CalendarWidget extends AppWidgetProvider {
         boolean churchFirst=CalendarPreferences.prefs(context).getBoolean("church_first",true);
         int[] primary=churchFirst?day.old:day.civil, secondary=churchFirst?day.civil:day.old;
         float density=context.getResources().getDisplayMetrics().density;
-        int iconSize=compact?26:large?44:36, padding=compact?6:large?10:8;
+        // The API 26 layouts keep a larger image and smaller insets than the fallback.
+        boolean modern=android.os.Build.VERSION.SDK_INT>=26;
+        int iconSize=modern?(compact?30:large?60:42):(compact?26:large?44:36);
+        int padding=modern?(compact?4:large?8:6):(compact?6:large?10:8);
         int textWidth=Math.max(24,Math.round((width-iconSize-padding*2-5-6)*density));
         int available=Math.max(1,Math.round((height-padding*2-4)*density));
         String dateText=compact||width<220?shortDate(primary):ChurchDate.full(primary,day.locale);
@@ -108,7 +111,7 @@ public class CalendarWidget extends AppWidgetProvider {
         boolean showTitle=!compact, showCivil=!Arrays.equals(primary,secondary)&&(!compact||height>=76);
         float scale=CalendarPreferences.fontMultiplier(context);
         int dateFont=Math.max(12,Math.round((large?24:compact?17:20)*scale)),
-            metaFont=Math.max(10,Math.round((compact?11:12)*scale)),
+            metaFont=Math.max(11,Math.round((compact?11:12)*scale)),
             font=Math.max(11,Math.round((large?16:compact?14:15)*scale));
         android.text.TextPaint datePaint=paint(context,dateFont,true), metaPaint=paint(context,metaFont,false), paint=paint(context,font,false);
         // Measure with the actual scaled system font, including user accessibility settings.
@@ -116,10 +119,10 @@ public class CalendarWidget extends AppWidgetProvider {
         while(lines(dateText,datePaint,textWidth)>1 && dateFont>12)datePaint=paint(context,--dateFont,true);
         if(lines(dateText,datePaint,textWidth)>1)dateText=shortDate(primary);
         int header=headerHeight(dateText,datePaint,metaPaint,textWidth,showTitle,showCivil);
-        while(header+paint.getFontSpacing()+density*2>available && (font>11||dateFont>13||metaFont>10)){
+        while(header+paint.getFontSpacing()+density*2>available && (font>11||dateFont>13||metaFont>11)){
             if(font>11)paint=paint(context,--font,false);
             if(dateFont>13)datePaint=paint(context,--dateFont,true);
-            if(metaFont>10)metaPaint=paint(context,--metaFont,false);
+            if(metaFont>11)metaPaint=paint(context,--metaFont,false);
             header=headerHeight(dateText,datePaint,metaPaint,textWidth,showTitle,showCivil);
         }
         if(header+paint.getFontSpacing()+density*2>available && showTitle){

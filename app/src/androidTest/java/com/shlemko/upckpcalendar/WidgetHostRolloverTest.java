@@ -48,6 +48,30 @@ public class WidgetHostRolloverTest {
         fail("Expected " + shortDate + " or " + full + ", got " + java.util.Arrays.toString(actual));
     }
 
+    private void resizeAndAwaitCards(int width,int height,boolean compact) {
+        android.os.Bundle size=new android.os.Bundle();
+        size.putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH,width);
+        size.putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH,width);
+        size.putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT,height);
+        size.putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT,height);
+        for (int id:ids) manager.updateAppWidgetOptions(id,size);
+        long deadline=SystemClock.elapsedRealtime()+15000;
+        boolean[] ready=new boolean[views.length];
+        do {
+            runner.runOnMainSync(()->{
+                for (int i=0;i<views.length;i++) {
+                    android.view.View card=views[i].findViewById(R.id.widget_card);
+                    TextView title=views[i].findViewById(R.id.widget_title);
+                    ready[i]=card!=null && card.hasOnClickListeners() && card.getBackground()!=null
+                            && title!=null && (title.getVisibility()==android.view.View.VISIBLE)==!compact;
+                }
+            });
+            if (ready[0] && ready[1] && ready[2]) return;
+            SystemClock.sleep(150);
+        } while (SystemClock.elapsedRealtime()<deadline);
+        fail("Widget tap/resize at "+width+"x"+height+": "+java.util.Arrays.toString(ready));
+    }
+
     @Test public void allBoundProvidersUpdateAfterRollover() {
         assumeTrue("true".equals(InstrumentationRegistry.getArguments().getString("offlineAudit"))
                 && context.getPackageName().endsWith(".personaltest"));
@@ -72,6 +96,12 @@ public class WidgetHostRolloverTest {
                     views[i] = host.createView(context,ids[i],manager.getAppWidgetInfo(ids[i]));
             });
             CalendarWidget.refreshAll(context);
+            awaitDates();
+            // Reuse the existing host: all three providers must attach the tap
+            // listener and background, and respond to real host option changes.
+            resizeAndAwaitCards(130,62,true);
+            awaitDates();
+            resizeAndAwaitCards(320,210,false);
             awaitDates();
             // Local dates one day apart at the same instant.
             TimeZone.setDefault(TimeZone.getTimeZone("GMT+12:00"));
