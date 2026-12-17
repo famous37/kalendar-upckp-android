@@ -1,0 +1,251 @@
+{
+  "schema": 1,
+  "checked": "2026-12-17",
+  "branch": "test/personal-4.2.2",
+  "baseline_ui_sha": "5826713e7d6cb722f762001fbf96e2f54d1a8852",
+  "observed_main_sha": "921ba2aa5f8f019862fdb40c91c8537b2cee366f",
+  "scope": {
+    "redrawn_outline_vectors": 30,
+    "native_android_vectors_drawn_per_palette": 31,
+    "drawn_palettes": [
+      "light",
+      "dark"
+    ],
+    "primary_action_text_contrast_light_dark": [
+      10.49,
+      10.19
+    ],
+    "off_thumb_mark_contrast_light_dark": [
+      6.34,
+      8.02
+    ],
+    "off_switch_outline_contrast_light_dark": [
+      4.73,
+      5.21
+    ],
+    "changed_pdf_generator_or_print_assets_or_font_binaries": false,
+    "changed_liturgical_data_or_calendar_rules": false
+  },
+  "android_initial_full": {
+    "source_commit": "97d3b50fe8d7bae9d1377591479308058b738772",
+    "actions_run": 50053828365,
+    "artifact_id": 17117411314,
+    "artifact_sha256": "864b4d655757036e44065f06a5e18019b64bdf3419f14998cc2a4ca7b294e83f",
+    "api_level": 35,
+    "jvm_pass_fail_skip": [
+      131,
+      0,
+      0
+    ],
+    "connected_pass_fail_skip": [
+      81,
+      0,
+      3
+    ],
+    "separate_narrow_sunday": [
+      1,
+      0,
+      0
+    ],
+    "separate_print_narrow_portrait": [
+      4,
+      0,
+      0
+    ],
+    "separate_print_narrow_landscape": [
+      4,
+      0,
+      0
+    ],
+    "lint_errors": 0,
+    "lint_warnings": 49
+  },
+  "visual_before_final_compact_brand": {
+    "source_commit": "a4b7edb7ac56063222d169ab77b1c3139427b12c",
+    "actions_run": 50055613790,
+    "artifact_id": 17119275454,
+    "artifact_sha256": "6394cd5557351eaf69df70e5b78138e251c40aa8afdbb3399c1ebbe41a84c195",
+    "pass_fail_skip": [
+      7,
+      0,
+      0
+    ],
+    "paired_screen_captures": {
+      "font100": 18,
+      "font160": 20,
+      "font200": 20
+    },
+    "manual_discovery": "At 200% the three-line English brand reduced the search result viewport; the next commit introduces a shorter visible title only for narrow large-text windows."
+  },
+  "legacy_native_visual_compatibility": {
+    "source_commit": "a8d6e2bf20424e00d4e2475f86c7ec6e0dba2c6c",
+    "actions_run": 50052979963,
+    "before_final_state_label_and_compact_brand_fixes": true,
+    "by_api": {
+      "24": {
+        "pass_fail_skip": [
+          33,
+          0,
+          0
+        ],
+        "artifact_id": 17116885217,
+        "artifact_sha256": "7a3bcf3b4d61732d33d394d249c22ee9eb5d39502a4c6c6da39cbc54635f770a"
+      },
+      "30": {
+        "pass_fail_skip": [
+          39,
+          0,
+          0
+        ],
+        "artifact_id": 17117260360,
+        "artifact_sha256": "e3737430c92616a61fa385bb821291c27a383c593e65860cbdec28ad680eb431"
+      },
+      "36": {
+        "pass_fail_skip": [
+          39,
+          0,
+          0
+        ],
+        "artifact_id": 17114664965,
+        "artifact_sha256": "068eb70abfb6ef60e2d4fd4bbffad097953176e044dbe5d4696644b88d7791ae"
+      }
+    }
+  },
+  "unchanged_pdf_prior_actual_export": {
+    "actions_run": 50043889947,
+    "source_commit": "ebd2c5b1d1801410a9c2c041cf0dfabdf09c5ae5",
+    "formats": 5,
+    "pdfs": 23,
+    "pages": 1253
+  },
+  "unchanged_calendar_last_jvm_run": {
+    "actions_run": 50057660556,
+    "pass_fail_skip": [
+      64,
+      0,
+      0
+    ],
+    "civil_years": [
+      1900,
+      2200
+    ],
+    "civil_dates": 109938,
+    "calendar_style_dates": 329814,
+    "universal_calendar_checks": 150778684,
+    "source_commit": "e0fc4d6678417aad038ec1b067b63e2f223b2fcc"
+  },
+  "release": {
+    "new_apk_for_delivery_built": false,
+    "release_apk_or_aab_built": false,
+    "official_release": "NOT READY",
+    "physical_pixel_talkback_verified": false,
+    "separate_test_apk": "verified_candidate_awaiting_explicit_owner_approval"
+  },
+  "verified_app_sha": "e0fc4d6678417aad038ec1b067b63e2f223b2fcc",
+  "visual_final": {
+    "source_commit": "e0fc4d6678417aad038ec1b067b63e2f223b2fcc",
+    "actions_run": 50057660378,
+    "artifact_id": 17117394272,
+    "artifact_sha256": "a62d88185455fe36a18625225d37b8ceb7b81d7cd5ce2036ba6135b27b2bb250",
+    "instrumentation_pass_fail_skip": [
+      7,
+      0,
+      0
+    ],
+    "paired_screen_captures": {
+      "font100": 18,
+      "font160": 20,
+      "font200": 20
+    },
+    "raw_captures": {
+      "before": 58,
+      "after": 58
+    },
+    "profiles": [
+      {
+        "font_scale": 1.0,
+        "resolution_px": [
+          1080,
+          1920
+        ],
+        "actual_locales_themes": [
+          "uk light",
+          "uk dark"
+        ]
+      },
+      {
+        "font_scale": 1.6,
+        "resolution_px": [
+          840,
+          1380
+        ],
+        "actual_locales_themes": [
+          "uk light",
+          "en dark"
+        ]
+      },
+      {
+        "font_scale": 2.0,
+        "resolution_px": [
+          840,
+          1380
+        ],
+        "actual_locales_themes": [
+          "uk light",
+          "en dark"
+        ]
+      }
+    ],
+    "verified_surfaces": [
+      "Day",
+      "Month grid and selected day",
+      "Search exact dated result",
+      "Saved exact dated result",
+      "Settings on and off",
+      "Print form and real Android IME"
+    ],
+    "separate_test": "Real numeric IME at 200% in landscape; both print action labels and year editor remain reachable.",
+    "manual_review": "Selected pairs confirm the complete three-line Ukrainian result in search and saved, the full English search result with next date, clearer print actions, no duplicated word breaks in the tab labels, and shape plus words for switch states. Not a physical handset or spoken TalkBack test."
+  },
+  "android_final_full": {
+    "source_commit": "e0fc4d6678417aad038ec1b067b63e2f223b2fcc",
+    "actions_run": 50057660375,
+    "artifact_id": 17117484826,
+    "artifact_sha256": "8e51f96e36a9528982eeeae7a1c1472bd4ce105f6d2b23f4edd12725861ce9ac",
+    "api_level": 35,
+    "jvm_pass_fail_skip": [
+      131,
+      0,
+      0
+    ],
+    "connected_pass_fail_skip": [
+      81,
+      0,
+      3
+    ],
+    "separate_narrow_sunday": [
+      1,
+      0,
+      0
+    ],
+    "separate_print_narrow_portrait": [
+      4,
+      0,
+      0
+    ],
+    "separate_print_narrow_landscape": [
+      4,
+      0,
+      0
+    ],
+    "lint_errors": 0,
+    "lint_warnings": 49,
+    "artifact_contains_apk_or_aab": false,
+    "apk_upload_and_handoff_steps": "SKIP",
+    "connected_skip_tests": [
+      "CalendarNavigationPolishTest narrowMonthKeepsSundayInViewAndExposesSelectedNode",
+      "CalendarPrintExportTest exportApprovedAnnualPrintSuite",
+      "CalendarUiDesignEvidenceTest realScreensAtRequestedSystemScale"
+    ]
+  }
+}

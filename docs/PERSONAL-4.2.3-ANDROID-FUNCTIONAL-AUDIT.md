@@ -1,8 +1,8 @@
 # Android functional audit — personal 4.2.3
 
-**Поточний етап:** [перевірку календаря, навігації й богослужбових вказівок завершено для окремої тестової збірки](PERSONAL-4.2.3-CALENDAR-RUNTIME-POLISH.md), код `5826713`. Після окремого дозволу власника [зібрано й перевірено тестовий APK для Pixel](PERSONAL-4.2.3-PIXEL-POLISHED-HANDOFF.md); фізична перевірка ще попереду. [Докази перевірки шрифтів і верстки](PERSONAL-4.2.3-PIXEL-PRINT-AND-UI-REGRESSION.md) збережено окремо. Офіційний реліз залишається **NOT READY**.
+**Поточний етап:** [Відшліфовано Android-інтерфейс і перевірено в Android-емуляторі](PERSONAL-4.2.3-NATIVE-UI-POLISH.md) (код [`e0fc4d6`](https://github.com/famous37/kalendar-upckp-android/commit/e0fc4d6678417aad038ec1b067b63e2f223b2fcc)). Код готовий до нової окремої тестової збірки на Pixel після дозволу; пакет цього етапу для передавання не створювався. [Раніше переданий Pixel APK](PERSONAL-4.2.3-PIXEL-POLISHED-HANDOFF.md) не містить цього оновлення. Офіційний реліз **NOT READY**.
 
-## 17.12.2026 • NOT READY • [2c8da28](https://github.com/famous37/kalendar-upckp-android/commit/2c8da280fd927e0199a0c929ef290f3129618f71)
+## Попередня контрольна точка 17.12.2026 • NOT READY • [2c8da28](https://github.com/famous37/kalendar-upckp-android/commit/2c8da280fd927e0199a0c929ef290f3129618f71)
 
 [Єдиний актуальний звіт і ручні перевірки](PERSONAL-4.2.3-FINAL-RELEASE-READINESS.md) · [Лічильники і SHA-256](../audit/personal-runtime-evidence-2026-12-17.json) · [Звірка джерел](../audit/personal-source-followup-2026-12-17.json)
 
