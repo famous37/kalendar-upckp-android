@@ -36,7 +36,7 @@ final class AnnunciationCycle {
             (en?"No separate leave-taking service. The appointed hymns of the Archangel and both canons of March 26 are assigned to a Compline in the sixth week of Lent; exact day requires the rubric.":"Окремої служби віддання немає. Стихири Архангела й обидва канони 26 березня переносяться на повечір’я шостої седмиці посту; день визначається за уставом."));
         if(greatCanonDelta(f)!=-17){
             if(d==-19)r.add(en?"Great Canon service transferred to Tuesday of the fifth week.":"Службу Великого канону перенесено на вівторок п’ятої седмиці.");
-            if(d==-17)r.add(en?"The Great Canon service was held on Tuesday.":"Служба Великого канону відбулася у вівторок.");
+            if(d==-17)r.add(en?"The Typikon appoints the Great Canon service for Tuesday this week.":"За уставом службу Великого канону цього тижня призначено на вівторок.");
         }
         return r;
     }

@@ -66,6 +66,43 @@ public final class CivilDateWindowAudit {
     private static void require(boolean ok,String where,int n){
         if(!ok)throw new AssertionError(where+" at "+n);
     }
+    /** UOC-KP 2018 printed table, folio 144. Civil dates, not app-generated fixtures. */
+    private static void checkKyivPatriarchateTable(){
+        int[] offsets={-70,-56,-49,-7,0,24,39,49};
+        int[] apostles={34,14,30,38,18,33,14,22,37,17};
+        int[] annunciation={-5,-25,-9,-1,-21,-6,-25,-17,-2,-22};
+        int[][] printed={
+            {201,215,222,405,412,506,521,531}, // 2026
+            {221,307,314,425,502,526,610,620},
+            {206,220,327,409,416,510,525,604}, // March 27 is a printed typo in the Cheesefare column.
+            {128,211,218,401,408,502,517,527},
+            {217,303,310,421,428,522,606,616},
+            {202,216,223,406,413,507,522,601},
+            {222,307,314,425,502,526,610,620},
+            {213,227,306,417,424,518,602,612},
+            {129,212,219,402,409,503,518,528},
+            {218,304,311,422,429,523,607,617}
+        };
+        int anchors=0;
+        for(int i=0;i<printed.length;i++){
+            int y=2026+i,p=CalendarStyle.JULIAN.pascha(y);
+            for(int column=0;column<offsets.length;column++){
+                int md=printed[i][column];
+                LocalDate printedDate=LocalDate.of(y,md/100,md%100);
+                if(y==2028&&column==2){
+                    require(printedDate.getDayOfWeek()==DayOfWeek.MONDAY,"documented printed typo, not a Sunday",y);
+                    require(jdn(LocalDate.of(2028,2,27))==p-49,"verified actual Cheesefare Sunday",y);
+                    continue;
+                }
+                require(jdn(printedDate)==p+offsets[column],"Kyiv Patriarchate printed movable date column "+column,y);
+                anchors++;
+            }
+            require(julianReference(y,6,28)-(p+57)+1==apostles[i],"Kyiv Patriarchate printed Apostles Fast duration",y);
+            require(julianReference(y,3,25)-p==annunciation[i],"Kyiv Patriarchate printed Annunciation collision",y);
+        }
+        System.out.printf("Kyiv Patriarchate printed 2018 Paschal table (folio 144): %d date anchors, 10 fast durations, 10 Annunciation categories; one documented misprint, 27 March 2028 -> 27 February.%n",anchors);
+    }
+
     public static void main(String[] args){
         require(julianReference(1899,12,20)==jdn(LocalDate.of(FIRST,1,1)),"independent epoch",FIRST);
         Cursor[] cursors={new Cursor(CalendarStyle.JULIAN,1899,12,20),
@@ -149,6 +186,7 @@ public final class CivilDateWindowAudit {
         require(julianReference(2100,2,29)==julian29,"Julian leap day survives civil century",julian29);
         require(!CalendarStyle.REVISED_JULIAN.leap(2100)&&!CalendarStyle.GREGORIAN.leap(2100),"no Revised/Gregorian Feb 29 in 2100",2100);
         require(jdn(LocalDate.of(2028,1,1))-jdn(LocalDate.of(2027,12,31))==1,"civil year boundary",2028);
+        checkKyivPatriarchateTable();
         System.out.printf("Independent %d–%d: %d civil days; %d church-style date conversions; %d grids / %d cells; %d fixed-date occurrence sets; %d independently dated Paschas. Annunciation routes early=%d late=%d bright=%d.%n",
             FIRST,LAST,civil,styleDates,grids,grids*42,fixedSets,paschas,holyEarly,holyLate,bright);
     }

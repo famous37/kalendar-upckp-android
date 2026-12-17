@@ -85,11 +85,18 @@ final class LiturgicalDetails {
     static void show(MainActivity a,ChurchDate date) {
         boolean en=date.locale.getLanguage().equals("en");
         LinearLayout body=a.ui.page();
-        TextView dateLabel=a.ui.text(date.weekday()+" · "+ChurchDate.full(date.civil,date.locale),CalendarUi.BODY_SP,a.ui.accent);
+        boolean churchFirst=CalendarPreferences.churchFirst(a);
+        int[] primary=date.primaryDate(churchFirst),secondary=date.secondaryDate(churchFirst);
+        TextView dateLabel=a.ui.text(date.weekday()+" · "+ChurchDate.full(primary,date.locale),CalendarUi.BODY_SP,a.ui.accent);
         body.addView(dateLabel);
+        if(!java.util.Arrays.equals(primary,secondary))
+            a.ui.above(body,a.ui.metadata(ChurchDate.full(secondary,date.locale)+" · "+
+                CalendarPreferences.dateLabel(a,date,!churchFirst),a.ui.muted),4);
         CalendarData.Day commemorations=date.record(a.data);
-        if(!date.movable().isEmpty())a.ui.above(body,a.ui.metadata(CommemorationUi.qualifiedMoving(date),a.ui.ink),4);
-        if(!commemorations.feast.isEmpty())a.ui.above(body,a.ui.metadata(DayAppearance.title(commemorations.feast,date.locale),a.ui.ink),4);
+        for(String title:CommemorationUi.titles(date,commemorations))
+            a.ui.above(body,a.ui.metadata(title,a.ui.ink),4);
+        a.ui.above(body,a.ui.metadata(en?"The Hours are names of services. Check start times with your parish.":
+            "Часи — назви богослужінь. Час початку уточнюйте в парафії.",a.ui.muted),8);
         TypikonRules.FastDegree guidance=collect(a,date,new Sink(){
             public void heading(String label){a.ui.heading(body,label);}
             public void add(String text){
