@@ -62,6 +62,7 @@ final class CalendarDialog {
         if(compact)ui.pad(header,16,4,4,4);
         root.addView(header,ui.box(MATCH,WRAP));
         ui.rule(root);
+        View headerRule=root.getChildAt(root.getChildCount()-1);
         if(compact&&content instanceof android.widget.ScrollView){
             android.widget.ScrollView scroll=(android.widget.ScrollView)content;
             scroll.setFillViewport(false);
@@ -84,7 +85,26 @@ final class CalendarDialog {
             dialog.setCanceledOnTouchOutside(true);
         }else{
             SystemBars.configure(w,ui.dark);
-            SystemBars.listen(root,(l,t,r,b,ime)->root.setPadding(l,t,r,Math.max(b,ime)));
+            SystemBars.listen(root,(l,t,r,b,ime)->{
+                View editor=root.findFocus();
+                int room=(root.getHeight()>0?root.getHeight():
+                    ui.dp(a.getResources().getConfiguration().screenHeightDp))-t-Math.max(b,ime);
+                // In landscape a hardware-scale numeric IME can leave too
+                // little room for a title, year field and a 48dp button row.
+                // Reserve the editor and actions; bring the title back as
+                // soon as the user dismisses the keyboard.
+                boolean shortEdit=ime>b&&room<ui.dp(205);
+                header.setVisibility(shortEdit?View.GONE:View.VISIBLE);
+                headerRule.setVisibility(shortEdit?View.GONE:View.VISIBLE);
+                actions.setPadding(gutter,ui.dp(shortEdit?2:8),gutter,ui.dp(shortEdit?2:8));
+                root.setPadding(l,t,r,Math.max(b,ime));
+                if(ime>b&&editor instanceof android.widget.EditText)editor.post(()->{
+                    if(editor.hasFocus())editor.requestRectangleOnScreen(
+                        new android.graphics.Rect(0,0,editor.getWidth(),editor.getHeight()),true);
+                });
+                if(BuildConfig.DEBUG&&ime>b)
+                    android.util.Log.i("PersonalCalendarQA","Dialog IME roomPx="+room+" bottomInset="+ime+" compactChrome="+shortEdit);
+            });
         }
     }
     TextView action(String label,Runnable run){

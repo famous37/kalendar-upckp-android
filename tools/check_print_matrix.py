@@ -16,6 +16,7 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.ttLib import TTFont
 from PIL import Image, ImageChops, ImageDraw
 
+from check_print_bands import band_report
 from check_print_pdf import inspect
 from check_print_release import FORMATS, MONTHS
 
@@ -65,11 +66,11 @@ class FontAudit:
             pen = BoundsPen(glyphs)
             glyphs[glyph].draw(pen)
             unit = font['head'].unitsPerEm
-            self.metrics[key] = (font['hmtx'][glyph][0]/unit,
-                                 (pen.bounds[0]/unit, pen.bounds[2]/unit) if pen.bounds else None)
+            outline=tuple(v/unit for v in pen.bounds) if pen.bounds else None
+            self.metrics[key]=(font['hmtx'][glyph][0]/unit,outline)
         return self.metrics[key]
 
-    def page(self, page, probe):
+    def page(self, page, probe, banded):
         embedded = {}
         for xref, ext, _, font, *_ in page.get_fonts():
             if ext != 'ttf':
@@ -79,12 +80,25 @@ class FontAudit:
             embedded[font.split('+')[-1]] = xref
         pairs, squeezed, touching, misses, examples = 0, 0, 0, 0, {}
         least, gap = None, None
+        outlines = []
         for row in page.get_texttrace():
             xref = embedded.get(row['font'].split('+')[-1])
             if xref is None or row['dir'] != (1.0, 0.0):
                 continue
             size, chars = row['size'], row['chars']
             txt = ''.join(chr(c[0]) for c in chars)
+            rgb=tuple(round(v*255) for v in row['color'])
+            if banded and (rgb==(255,255,255) or banded=='classic'):
+                for code,g,(x,y),_ in chars:
+                    if g<0:
+                        continue
+                    try:
+                        _,edge=self.glyph(xref,g)
+                    except IndexError:
+                        continue
+                    if edge:
+                        outlines.append((chr(code),(x,y),fitz.Rect(x+size*edge[0],y-size*edge[3],
+                            x+size*edge[2],y-size*edge[1]),rgb))
             is_probe = probe and (txt in RANGES or txt in FAST['uk'] or txt in FAST['en'])
             probe_ratios = []
             for left, right in zip(chars, chars[1:]):
@@ -116,13 +130,13 @@ class FontAudit:
                 least = ratio if least is None else min(least, ratio)
                 squeezed += ratio < .94
                 if ink_l and ink_r:
-                    separation = size*(advance+ink_r[0]-ink_l[1])
+                    separation = size*(advance+ink_r[0]-ink_l[2])
                     gap = separation if gap is None else min(gap, separation)
                     touching += separation < -.015
             if is_probe and probe_ratios:
                 examples[txt] = {'font': row['font'], 'size_pt': round(size, 3),
                                  'min_actual_over_hmtx': round(min(probe_ratios), 5)}
-        return dict(digit_pairs=pairs, squeezed=squeezed, overlapping_ink=touching,
+        return outlines, dict(digit_pairs=pairs, squeezed=squeezed, overlapping_ink=touching,
                     unmapped=misses, min_actual_over_hmtx=None if least is None else round(least, 5),
                     min_digit_ink_gap_pt=None if gap is None else round(gap, 4), probe_lines=examples)
 
@@ -186,6 +200,9 @@ def audit(path, case, contact_dir):
     result['year'], result['style'], result['locale'], result['palette'] = year, style, lang, color
     result['pages_checked'] = 0
     result['date_cells_checked'] = 0
+    bands=dict(month_ribbons=0,small_panel_headers=0,weekday_bands=0,date_grid_cells=0,
+               date_grid_glyphs=0,classic_date_table_rules=0,min_title_gap_pt=float('inf'),
+               min_weekday_gap_pt=float('inf'),min_date_cell_gap_pt=float('inf'))
     months = [month] if month else range(1, 13)
     days = [date(year, m, d) for m in months for d in range(1, calendar.monthrange(year, m)[1]+1)]
     names = MONTHS if lang == 'uk' else EN
@@ -196,8 +213,10 @@ def audit(path, case, contact_dir):
         for i, page in enumerate(doc):
             text, sp = page.get_text(), list(spans(page))
             page_text.append(text)
-            stats = fonts.page(page, i == len(doc)-1)
-            result['pages'][i]['glyphs'] = stats
+            outlines,stats=fonts.page(page,i==len(doc)-1,mode)
+            result['pages'][i]['glyphs']=stats
+            for reason in band_report(page,mode,outlines,contact_dir,Path(name).stem,bands):
+                errors.append(f'p{i+1}: {reason}')
             if stats['squeezed'] or stats['overlapping_ink']:
                 errors.append(f'p{i+1}: {stats["squeezed"]} compressed and {stats["overlapping_ink"]} touching embedded-font digit pairs')
             if any(x in text for x in ('\ufffd', '\ufffc')):
@@ -237,6 +256,15 @@ def audit(path, case, contact_dir):
                     page.get_pixmap(matrix=fitz.Matrix(3,3),clip=clip,alpha=False).save(contact_dir/f'{Path(name).stem}-fasts.png')
             result['pages_checked'] += 1
     text = '\n'.join(page_text)
+    want_periods=1 if month else 12
+    if bands['month_ribbons']!=want_periods:
+        errors.append(f'Expected {want_periods} inspected month ribbons; got {bands["month_ribbons"]}')
+    if mode in ('flip','wall'):
+        if bands['weekday_bands']!=want_periods or bands['date_grid_cells']!=len(days):
+            errors.append(f'Incomplete geometric month-grid audit: {bands["weekday_bands"]} bands, {bands["date_grid_cells"]} day cells')
+    if mode=='classic' and bands['classic_date_table_rules']<want_periods:
+        errors.append('Incomplete classic table rule audit')
+    result['band_geometry']={k:None if v==float('inf') else round(v,4) for k,v in bands.items()}
     if mode == 'full':
         weekdays = list(calendar.day_name) if lang == 'en' else UK_WEEK
         want = [f'{d.day} {(EN if lang == "en" else UK_DATES)[d.month-1]} {year} · {weekdays[d.weekday()]}' for d in days]
@@ -319,6 +347,10 @@ def main():
                   pages=sum(r.get('pages_checked',0) for r in results.values()),
                   civil_date_cells=sum(r.get('date_cells_checked',0) for r in results.values()),
                   embedded_digit_pairs=sum(r.get('embedded_digit_pairs',0) for r in results.values()),
+                  month_ribbons=sum(r.get('band_geometry',{}).get('month_ribbons',0) for r in results.values()),
+                  weekday_bands=sum(r.get('band_geometry',{}).get('weekday_bands',0) for r in results.values()),
+                  date_grid_cells=sum(r.get('band_geometry',{}).get('date_grid_cells',0) for r in results.values()),
+                  classic_date_table_rules=sum(r.get('band_geometry',{}).get('classic_date_table_rules',0) for r in results.values()),
                   parity_errors=parity)
     for n,r in results.items():
         print(n,r.get('pages_checked',0),'PASS' if r['passed'] else json.dumps(r['errors'][:12],ensure_ascii=False))

@@ -184,12 +184,16 @@ final class CalendarPrintPdf {
     }
     private void monthRibbon(String name,float x,float top,float width,float height,float size){
         fill(x,top,x+width,top+height,red);
-        line(x+2,top+2,x+width-2,top+2,gold);line(x+2,top+height-2,x+width-2,top+height-2,gold);
-        float inset=Math.min(width*.10f,height*.80f);
-        float mark=Math.min(height*.43f,12);
-        center("Α",x+inset,top+height*.68f,mark,Color.WHITE,serif);
-        center("Ω",x+width-inset,top+height*.68f,mark,Color.WHITE,serif);
-        fitCenter(name,x+width/2,top+height*.73f,size,width-2*inset-2*mark-4,Color.WHITE,serifBold);
+        float edge=Math.min(2,height*.13f);
+        line(x+2,top+edge,x+width-2,top+edge,gold);
+        line(x+2,top+height-edge,x+width-2,top+height-edge,gold);
+        float inset=Math.min(width*.10f,height*.80f),mark=Math.min(height*.43f,12);
+        float insideTop=top+edge+.25f,insideHeight=height-2*edge-.5f;
+        float safeY=Math.min(1.15f,insideHeight*.14f);
+        inkCenter("Α",x,insideTop,2*inset,insideHeight,mark,1,safeY,Color.WHITE,serif);
+        inkCenter("Ω",x+width-2*inset,insideTop,2*inset,insideHeight,mark,1,safeY,Color.WHITE,serif);
+        inkCenter(name,x+inset+mark+2,insideTop,width-2*inset-2*mark-4,insideHeight,
+            size,.5f,safeY,Color.WHITE,serifBold);
     }
     private void printFrame(float width,float height,float inset,int color){
         Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -227,6 +231,48 @@ final class CalendarPrintPdf {
         float measured=measure(s,size,f);
         if(measured>width&&measured>0)size*=width/measured;
         center(s,x,y,size,color,f);
+    }
+    private final Path textOutline=new Path();
+    private RectF glyphInk(String value,float size,Typeface face){
+        type(linePaint,face,size,ink);
+        textOutline.rewind();
+        linePaint.getTextPath(value,0,value.length(),0,0,textOutline);
+        RectF bounds=new RectF();
+        textOutline.computeBounds(bounds,true);
+        return bounds;
+    }
+    /**
+     * Fit the shaped ink, not a fixed baseline. The whole row shares one
+     * baseline so letters with ascenders and descenders do not jump. Paths
+     * are only measured: real, selectable text is still sent to PdfDocument.
+     */
+    private void inkBand(String[] names,float x,float top,float width,float height,float size,
+            float padX,float padY,int color,int lastColor,Typeface face){
+        if(width<=2*padX||height<=2*padY)return;
+        float column=width/names.length,lo=0,hi=0;
+        RectF[] boxes=new RectF[names.length];
+        for(int attempt=0;attempt<3;attempt++){
+            lo=Float.POSITIVE_INFINITY;hi=Float.NEGATIVE_INFINITY;
+            float widest=0;
+            for(int i=0;i<names.length;i++){
+                RectF bounds=glyphInk(names[i],size,face);
+                boxes[i]=bounds;
+                lo=Math.min(lo,bounds.top);hi=Math.max(hi,bounds.bottom);
+                widest=Math.max(widest,bounds.width());
+            }
+            if(widest<=0||hi<=lo)return;
+            float shrink=Math.min((column-2*padX)/widest,(height-2*padY)/(hi-lo));
+            if(shrink>=.9999f||attempt==2)break;
+            size*=shrink*.995f;
+        }
+        float baseline=top+(height-lo-hi)/2;
+        for(int i=0;i<names.length;i++)
+            text(names[i],x+(i+.5f)*column-boxes[i].centerX(),baseline,size,
+                i+1==names.length?lastColor:color,face);
+    }
+    private void inkCenter(String name,float x,float top,float width,float height,float size,
+            float padX,float padY,int color,Typeface face){
+        inkBand(new String[]{name},x,top,width,height,size,padX,padY,color,color,face);
     }
     private StaticLayout layout(String s,int width,float size,int color,Typeface f){
         return paragraph(s,width,size,color,f,1.12f);
@@ -393,9 +439,9 @@ final class CalendarPrintPdf {
         String[] week=o.en()?new String[]{"Mon","Tue","Wed","Thu","Fri","Sat","Sun"}:new String[]{"Пн","Вт","Ср","Чт","Пт","Сб","Нд"};
         int offset=Math.floorMod(date(m,1).jdn,7);
         int rows=(offset+days(m)+6)/7;
-        float cw=width/7f,header=compact?Math.max(12,Math.min(22,cw*.42f)):23,ch=(height-header)/rows;
+        float cw=width/7f,header=compact?Math.max(15,Math.min(24,cw*.48f)):23,ch=(height-header)/rows;
         fill(x,top,x+width,top+header,o.color?0xfff7f1e4:0xffeeeeee);
-        for(int i=0;i<7;i++)center(week[i],x+(i+.5f)*cw,top+header-6,Math.min(compact?11:13,cw*.33f),i==6?red:ink,bold);
+        inkBand(week,x,top,width,header,Math.min(compact?11:13,cw*.39f),1,1.35f,ink,red,bold);
         line(x,top+header,x+width,top+header,rule);
         for(int d=1;d<=days(m);d++){
             PrintDay p=item(m,d);ChurchDate day=p.date;int pos=offset+d-1,col=pos%7,row=pos/7;float l=x+col*cw,t=top+header+row*ch;
@@ -403,8 +449,14 @@ final class CalendarPrintPdf {
             if(fast!=TypikonRules.FastDegree.FREE&&fast!=TypikonRules.FastDegree.SPECIAL)fill(l+.5f,t+.5f,l+cw-.5f,t+ch-.5f,shade);
             if(fast==TypikonRules.FastDegree.SPECIAL)text("*",l+1,t+6,6,ink,bold);
             boolean feast=p.great;
-            center(String.valueOf(d),l+cw/2,t+ch*.51f,Math.min(compact?Math.max(15,w/65f):32,Math.min(cw*.68f,ch*.56f)),feast||col==6?red:ink,bold);
-            if(!Arrays.equals(day.old,day.civil))center(day.old[2]+"."+day.old[1],l+cw/2,t+ch*.85f,Math.min(compact?Math.max(8,w/125f):12,ch*.26f),ink,sans);
+            boolean dual=!Arrays.equals(day.old,day.civil);
+            float upper=ch*(dual?.625f:1f);
+            float topInset=Math.min(3.5f,ch*.095f),clearance=Math.min(1.2f,ch*.042f);
+            inkCenter(String.valueOf(d),l,t+topInset,cw,upper-topInset,
+                Math.min(compact?Math.max(15,w/65f):32,Math.min(cw*.68f,ch*.56f)),1,clearance,feast||col==6?red:ink,bold);
+            if(dual)
+                inkCenter(day.old[2]+"."+day.old[1],l,t+upper,cw,ch-upper,
+                    Math.min(compact?Math.max(8,w/125f):12,ch*.26f),1,clearance,ink,sans);
             if(feast)fill(l+cw-4,t+2,l+cw-1,t+5,red);
             line(l,t+ch,l+cw,t+ch,rule);
         }
@@ -605,7 +657,8 @@ final class CalendarPrintPdf {
         c.drawRect(x,top,x+width,top+height,frame);frame.setStrokeWidth(.45f);
         c.drawRect(x+3,top+3,x+width-3,top+height-3,frame);
         fill(x+5,top+5,x+width-5,top+header,wine);
-        fitCenter(tr("БАГАТОДЕННІ ПОСТИ","MULTI-DAY FASTS"),mid,top+header*.70f,Math.min(width*.074f,height*.07f),width-2*pad-12,Color.WHITE,serifBold);
+        inkCenter(tr("БАГАТОДЕННІ ПОСТИ","MULTI-DAY FASTS"),x+5,top+5,width-10,header-5,
+            Math.min(width*.074f,height*.07f),pad,1.35f,Color.WHITE,serifBold);
         String[] names=o.en()?new String[]{"Great Lent and Holy Week","Apostles’ Fast","Dormition Fast","Nativity Fast"}:new String[]{"Великий піст і Страсний тиждень","Петрів піст","Успенський піст","Різдвяний піст"};
         float step=(height-header-10)/4;
         for(int i=0;i<names.length;i++){
@@ -720,7 +773,8 @@ final class CalendarPrintPdf {
         c.drawRect(x+4*s,top+3*s,x+width-4*s,top+height-3*s,frame);
         fill(x+5*s,top+5*s,x+width-5*s,top+5*s+bh,wine);
         String[] names=o.en()?new String[]{"Great Lent and Holy Week","Apostles’ Fast","Dormition Fast","Nativity Fast"}:new String[]{"Великий піст і Страсний тиждень","Петрів піст","Успенський піст","Різдвяний піст"};
-        fitCenter(tr("БАГАТОДЕННІ ПОСТИ","MULTI-DAY FASTS"),mid,top+5*s+bh*.67f,(classic?17:15)*s,width-22*s,Color.WHITE,serifBold);
+        inkCenter(tr("БАГАТОДЕННІ ПОСТИ","MULTI-DAY FASTS"),x+5*s,top+5*s,width-10*s,bh,
+            (classic?17:15)*s,6*s,1.35f*s,Color.WHITE,serifBold);
         float start=top+bh+10*s,row=(top+height-start-6*s)/4;
         for(int i=0;i<names.length;i++){
             float yy=start+i*row;
