@@ -160,7 +160,19 @@ public class PrintFormTest {
             android.os.SystemClock.sleep(75);
         }
         assertTrue("Android document picker actually opened",picker);
-        shell("input keyevent KEYCODE_BACK");
+        if(Build.VERSION.SDK_INT<=25){
+            // Nougat can show a drawer or keyboard before leaving DocumentsUI.
+            android.os.SystemClock.sleep(1200);
+            for(int attempt=0;attempt<4;attempt++){
+                String state=shell("dumpsys activity activities");
+                boolean documents=false;
+                for(String line:state.split("\\n"))
+                    if(line.contains("ResumedActivity") && line.contains("documentsui"))documents=true;
+                if(!documents)break;
+                shell("input keyevent KEYCODE_BACK");
+                android.os.SystemClock.sleep(900);
+            }
+        } else shell("input keyevent KEYCODE_BACK");
         assertFooter();
         rule.getScenario().onActivity(a->{
             assertNull(a.pendingCalendarPrint);
