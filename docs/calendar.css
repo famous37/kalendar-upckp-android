@@ -157,3 +157,14 @@ dialog[data-kind=reader] .dialog-body>.rubrics{max-inline-size:var(--reading-wid
   main{padding:0}
   .day-main{max-inline-size:none}
 }
+
+#language{background:transparent;border:0;box-shadow:none;color:inherit}
+.paperBtn{display:flex;text-align:center;align-items:center;justify-content:center;width:100%;min-height:48px;border:1px solid currentColor;border-radius:14px;padding:10px 12px;margin:10px 0;font:inherit;font-weight:600;background:transparent;color:inherit;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box}
+.paperBtn:active{opacity:.7}
+#pdfForm,#remForm{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+#pdfForm label,#remForm label,#pdfForm select,#pdfForm input,#remForm input{display:block;min-width:0;width:100%;max-width:100%;box-sizing:border-box}
+#pdfForm select,#pdfForm input,#remForm input{min-height:48px;font-size:max(1rem,16px);margin-top:5px}
+#pdfForm button,#remForm button{background:#76283a;color:white;border:0}
+#pdfResult{display:block;overflow-wrap:anywhere}
+@media(min-width:600px){#pdfForm{grid-template-columns:repeat(2,minmax(0,1fr))}#pdfForm button,#pdfResult{grid-column:1/-1}}
+@media print{.paperBtn{display:none}}

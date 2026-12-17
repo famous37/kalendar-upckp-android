@@ -35,7 +35,7 @@ jobs:
       - name: Check out exact Android calendar source
         uses: actions/checkout@v4
         with:
-          ref: 26f84817144eb6d622da700704203f18234cb34d
+          ref: 03da0c3c22b62a286d31d6219ae799f4d62f3d9c
           path: .android-source
           persist-credentials: false
       - uses: actions/setup-java@v4
@@ -62,7 +62,25 @@ jobs:
           PY
 
       - name: Import and verify historical icons
-        run: python tools/import-historical-art.py
+        run: |
+          set -eu
+          cd .android-source
+          python tools/verify-personal-art.py
+          cd ..
+          rm -rf docs/data/art
+          cp -r .android-source/app/src/main/assets/{art,print-art,print-art-attribution.md} docs/data/
+          python - <<'PY'
+          import json,pathlib
+          d=pathlib.Path('docs/data')
+          assert len(list((d/'art').glob('*.webp')))==221
+          files=sorted(str(p.relative_to(d)) for p in (d/'print-art').glob('*.webp'))
+          assert len(files)==35
+          (d/'print-files.json').write_text(json.dumps(files))
+          PY
+          npm pack --ignore-scripts pdfmake@0.2.20 --silent
+          tar -xzf pdfmake-0.2.20.tgz package/build/pdfmake.min.js package/build/vfs_fonts.js package/LICENSE
+          cp package/build/*.js docs/
+          cp package/LICENSE docs/pdfmake-LICENSE.txt
 
       - name: Refresh PWA cache version for every deployment
         env:
@@ -96,6 +114,7 @@ jobs:
       - name: Verify calendar calculations and JavaScript
         run: |
           node --check docs/calendar.mjs
+          node --check docs/print.mjs
           node docs/calendar.test.mjs
           node tools/web-engine/test-engine.mjs
           node --check docs/sw.js

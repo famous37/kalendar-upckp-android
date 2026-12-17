@@ -117,6 +117,16 @@ try {
   assert.equal(await page.locator('html').getAttribute('lang'),'en');
   await page.locator('[data-action=rubrics]').click();
   await page.locator('.rubrics .rubric-heading').first().waitFor();
+  await page.keyboard.press('Escape');
+  await page.locator('.day-main [data-action=print]').click();
+  await page.locator('#py').fill('2027');
+  await page.locator('#pm').selectOption('1');
+  for(const l of ['0','1']){
+    await page.locator('#pl').selectOption(l);
+    await page.locator('#pdfForm button').click();
+    await page.locator('#pdfResult a[download]').waitFor({timeout:60000});
+    assert.ok(await page.evaluate(async()=> (await (await fetch(document.querySelector('#pdfResult a').href)).blob()).size>9000));
+  }
   assert.deepEqual(errors,[]);
   console.log('PASS: vector calendar icon, seven viewport sizes, date input validation, calendar navigation, language, theme, offline reload');
 } finally {await browser?.close();server.kill();}
