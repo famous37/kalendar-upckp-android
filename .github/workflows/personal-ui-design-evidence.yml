@@ -72,6 +72,7 @@ jobs:
           pkg=com.shlemko.upckpcalendar.beta.personaltest
           namespace=com.shlemko.upckpcalendar
           runner="$pkg.test/$namespace.CalendarTestRunner"
+          outcome=0
           for phase in before after; do
             src="$PWD"
             if [[ "$phase" == before ]]; then src="$RUNNER_TEMP/calendar-before"; fi
@@ -83,11 +84,16 @@ jobs:
               adb shell wm size "$size"
               adb shell settings put system font_scale "$scale"
               adb shell cmd connectivity airplane-mode | grep -qi enabled
-              adb shell am instrument -w -r -e class "$namespace.CalendarUiDesignEvidenceTest" \
-                -e uiEvidencePhase "$phase" -e uiEvidenceProfile "$profile" "$runner" | tee "$out/$phase-$profile.txt"
-              adb exec-out run-as "$pkg" tar -cf - -C files/calendar-ui-evidence "$phase" | tar -xf - -C "$out"
-              grep -q '^OK (1 test)' "$out/$phase-$profile.txt"
-              if grep -Eq 'INSTRUMENTATION_STATUS_CODE: -[1-4]' "$out/$phase-$profile.txt"; then exit 1; fi
+              log="$out/$phase-$profile.txt"
+              if ! adb shell am instrument -w -r -e class "$namespace.CalendarUiDesignEvidenceTest" \
+                -e uiEvidencePhase "$phase" -e uiEvidenceProfile "$profile" "$runner" | tee "$log"; then outcome=1; fi
+              if ! adb exec-out run-as "$pkg" tar -cf - -C files/calendar-ui-evidence "$phase" | tar -xf - -C "$out"; then
+                outcome=1
+              fi
+              if ! grep -q '^OK (1 test)' "$log" || grep -Eq 'INSTRUMENTATION_STATUS_CODE: -[1-4]' "$log"; then
+                echo "::error::UI evidence did not pass for $phase $profile"
+                outcome=1
+              fi
             done
           done
           adb shell am force-stop "$pkg"
@@ -96,6 +102,7 @@ jobs:
              -e printConfiguration narrow-landscape-font200 "$runner" | tee "$out/after-font200-landscape.txt"
           grep -q '^OK (1 test)' "$out/after-font200-landscape.txt"
           if grep -Eq 'INSTRUMENTATION_STATUS_CODE: -[1-4]' "$out/after-font200-landscape.txt"; then exit 1; fi
+          exit "$outcome"
           UI_REVIEW
           bash -n "$RUNNER_TEMP/calendar-ui-review.sh"
       - uses: reactivecircus/android-emulator-runner@v2
@@ -117,12 +124,11 @@ jobs:
           import os
           root=Path(os.environ['RUNNER_TEMP'])/'ui-review'
           before=root/'before';after=root/'after'
-          assert before.is_dir() and after.is_dir(), 'paired evidence was not produced'
           first={p.name for p in before.glob('*.png')}
           second={p.name for p in after.glob('*.png')}
-          assert first==second and len(second)>=40, (len(first),len(second),first^second)
+          common=first&second
           paired=root/'paired';paired.mkdir(exist_ok=True)
-          for name in sorted(first):
+          for name in sorted(common):
               with Image.open(before/name) as left,Image.open(after/name) as right:
                   assert left.size==right.size
                   left=left.convert('RGB');right=right.convert('RGB')
@@ -132,7 +138,8 @@ jobs:
                   draw.text((12,10),'Before',fill='#602b3a');draw.text((left.width+24,10),'After',fill='#602b3a')
                   result.paste(left,(12,32));result.paste(right,(left.width+24,32))
                   result.save(paired/(Path(name).stem+'.jpg'),quality=92,subsampling=0)
-          print('Paired real emulator captures:',len(first))
+          print('Paired real emulator captures:',len(common))
+          assert first==second and len(common)>=40, (len(first),len(second),first^second)
           PY
       - uses: actions/upload-artifact@v5
         if: always()
