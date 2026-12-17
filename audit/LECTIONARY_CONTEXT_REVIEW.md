@@ -39,3 +39,7 @@ Corrected Jeremiah 12:15 to 12:1-5 in ninth hour, supported by UOC USA Rubrics 2
 
 ### Holy Week resource audit
 CI 49916651976 completed successfully: 61 JUnit tests, 17 classes, 2328990 fixed lectionary checks. Compared lectionary_cycle.json offsets -3/-2/-1 against https://goarchdiocese.ca/lectionary/ and https://www.byzcath.org/index.php/resources/worship-prayer-old/lectionary-mainmenu-114 : Thursday composite Gospel 5/5 and prophecies 3/3, Friday composite Gospel 5/5 and prophecies 3/3, Saturday prophecies 15/15 and liturgy readings 2/2. Retain Job 42:12-16 as Greek Orthodox source uses it; https://allsaintsorthodox.org/wp-content/uploads/2025/04/Guide-to-Holy-Week.pdf gives 42:12-17; versification/text boundary not independently resolved. No production changes. This is reference-level comparison, not full archive or primary Triodion audit.
+
+### 17.12.2026 • Первинна українська Тріодь
+
+[Звірка рубрик, самого тексту і біблійної нумерації](personal-triodion-2026-12-17.json) замінює попередній висновок для Іов. 42 та уточнює попереднє порівняння з іншими юрисдикціями. Додано Перший час четверга; в уточнених читаннях враховано Єр. 12:6–8, Іов. 42:17 та Дан. 3:24–56. На вечірні суботи Соф. 3:8–15 збережено за фактичним текстом. Наявність Гал. 3:13–14 на утрені суботи звірити окремо. Жодну редакцію архівів 2018/2019 не змінено.

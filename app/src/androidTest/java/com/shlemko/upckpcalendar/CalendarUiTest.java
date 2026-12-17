@@ -59,6 +59,52 @@ public class CalendarUiTest {
         assertEquals(CalendarIndex.fold("пам’ять"),CalendarIndex.fold("пам'ять"));
     }
 
+    @Test public void ukrainianTriodionIsPackagedWithoutMissingHolyWeekReadings() throws Exception {
+        Context ctx=InstrumentationRegistry.getInstrumentation().getTargetContext();
+        org.json.JSONObject data=new org.json.JSONObject(Artwork.assetText(ctx,"lectionary_cycle.json"));
+        LiturgicalDetails.validateCycle(data);
+        org.json.JSONObject seasonal=data.getJSONObject("seasonalOffice");
+        org.json.JSONArray thu=seasonal.getJSONArray("-3"),fri=seasonal.getJSONArray("-2"),sat=seasonal.getJSONArray("-1");
+        assertEquals(4,thu.length());
+        assertEquals("First Hour",thu.getJSONArray(0).getString(0));
+        assertEquals("Jer 11:18-23; 12:1-11,14-15",thu.getJSONArray(0).getString(1));
+        assertEquals(LectionaryCycle.holyFridayHours()[3][0],thu.getJSONArray(0).getString(1));
+        for(int i=1;i<4;i++) assertEquals("Vespers",thu.getJSONArray(i).getString(0));
+        assertEquals("Job 38:1-23,42:1-5",thu.getJSONArray(2).getString(1));
+        assertEquals(3,fri.length());
+        assertEquals("Job 42:12-17",fri.getJSONArray(1).getString(1));
+        assertEquals(16,sat.length()); // Matins followed by fifteen Vespers readings
+        assertEquals("Matins",sat.getJSONArray(0).getString(0));
+        for(int i=1;i<16;i++) assertEquals("Vespers",sat.getJSONArray(i).getString(0));
+        assertEquals("Zeph 3:8-15",sat.getJSONArray(7).getString(1));
+        assertEquals("Dan 3:1-56 (LXX), Song of the Three Holy Children",sat.getJSONArray(15).getString(1));
+        // Exercise the same UA and EN strings a reader sees on screen and in A5.
+        int pascha=CalendarMath.orthodoxPaschaJdn(2027);
+        for(java.util.Locale locale:new java.util.Locale[]{java.util.Locale.forLanguageTag("uk-UA"),java.util.Locale.ENGLISH}){
+            boolean en=locale.getLanguage().equals("en");
+            java.util.List<String> lines=new java.util.ArrayList<>();
+            LiturgicalDetails.Sink sink=new LiturgicalDetails.Sink(){
+                public void heading(String text){lines.add(text);}
+                public void add(String text){lines.add(text);}
+            };
+            String jer=en?"Jer 11:18–23; 12:1–11,14–15":"Єр. 11:18–23; 12:1–11,14–15";
+            LiturgicalDetails.collect(ctx,new ChurchDate(pascha-3,CalendarStyle.JULIAN,locale),sink);
+            int first=lines.indexOf(en?"First Hour":"Перший час");
+            assertTrue(lines.toString(),first>=0);
+            assertEquals(jer,lines.get(first+1));
+            lines.clear();
+            LiturgicalDetails.collect(ctx,new ChurchDate(pascha-2,CalendarStyle.JULIAN,locale),sink);
+            int ninth=lines.indexOf(en?"Ninth Hour":"Дев’ятий час");
+            assertTrue(lines.toString(),ninth>=0);
+            assertEquals(jer,lines.get(ninth+1));
+            assertTrue(lines.toString(),lines.contains(en?"Job 42:12–17":"Іов. 42:12–17"));
+            lines.clear();
+            LiturgicalDetails.collect(ctx,new ChurchDate(pascha-1,CalendarStyle.JULIAN,locale),sink);
+            assertTrue(lines.toString(),lines.contains(en?"Dan 3:1–56 (LXX), Song of the Three Holy Children":
+                    "Дан. 3:1–56 (Септуагінта), Пісня трьох отроків"));
+        }
+    }
+
     @Test public void lectionaryCorpusIsValidatedBeforeUse() throws Exception {
         Context ctx=InstrumentationRegistry.getInstrumentation().getTargetContext();
         org.json.JSONObject corpus;

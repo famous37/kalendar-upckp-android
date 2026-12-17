@@ -48,7 +48,7 @@ public class AnnunciationPaschalTest {
         assertEquals(4,hours.length);
         for(String[] hour:hours)assertEquals(3,hour.length);
         assertEquals("Zech 11:10-13",hours[0][0]);
-        assertEquals("Jer 11:18-23; 12:1-5,9-11,14-15",hours[3][0]);
+        assertEquals("Jer 11:18-23; 12:1-11,14-15",hours[3][0]);
     }
     @Test public void palmSundayMatinsTakesPrecedence(){
         for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){

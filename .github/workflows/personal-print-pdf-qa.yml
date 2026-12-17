@@ -6,6 +6,10 @@ on:
       - '.github/workflows/personal-print-pdf-qa.yml'
       - '.github/scripts/run-personal-print-pdf-qa.sh'
       - 'app/src/main/java/com/shlemko/upckpcalendar/CalendarPrintPdf.java'
+      # The full A5 booklet collects the same daily readings as the screen.
+      - 'app/src/main/java/com/shlemko/upckpcalendar/LiturgicalDetails.java'
+      - 'app/src/main/java/com/shlemko/upckpcalendar/LectionaryCycle.java'
+      - 'app/src/main/assets/lectionary_cycle.json'
       - 'app/src/main/java/com/shlemko/upckpcalendar/CalendarData.java'
       - 'app/src/main/java/com/shlemko/upckpcalendar/TextCorrections.java'
       - 'app/src/androidTest/java/com/shlemko/upckpcalendar/CalendarPrintExportTest.java'

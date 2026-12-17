@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "checked": "2026-12-17",
+  "scope": "Primary Ukrainian UOC-KP service book, Holy Week readings only. Preserve the two annual archives; do not change yearly data or unrelated traditions. Not an audit of the entire Typikon.",
+  "edition": {
+    "url": "https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/triod-postova/",
+    "provenance": "Постова Тріодь: благословення патріарха Філарета, у передмові зазначено перекладацьку комісію Київського Патріархату."
+  },
+  "sources": {
+    "monday": "https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/triod-postova/u-svyatyj-i-velykyj-ponedilok/",
+    "tuesday": "https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/triod-postova/u-svyatyj-i-velykyj-vivtorok/",
+    "wednesday": "https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/triod-postova/u-svyatu-i-velyku-seredu/",
+    "thursday": "https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/triod-postova/u-svyatyj-i-velykyj-chetver/",
+    "passion": "https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/triod-postova/chyn-svyatyh-i-spasytelnyh-strastej-hospoda-nashoho-isusa-hrysta/",
+    "friday": "https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/triod-postova/chasy-velykoji-pyatnytsi/",
+    "saturday": "https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/triod-postova/svyata-i-velyka-subota/",
+    "bible": {
+      "job": "https://biblio.cerkva.info/bibliia/knyha-iova/",
+      "jeremiah": "https://biblio.cerkva.info/bibliia/knyha-proroka-ieremii/",
+      "daniel": "https://biblio.cerkva.info/bibliia/knyha-proroka-danyila/",
+      "zephaniah": "https://biblio.cerkva.info/bibliia/knyha-proroka-sofonii/"
+    }
+  },
+  "changes": [
+    {
+      "service": "Holy Thursday · First Hour",
+      "path": "seasonalOffice/-3/0",
+      "before": null,
+      "after": "Jer 11:18-23; 12:1-11,14-15",
+      "evidence": "First Hour rubric, Jeremian prophecy before the heading of the Liturgy. Preserve the separate three Vespers readings."
+    },
+    {
+      "service": "Great Friday · Ninth Hour",
+      "path": "LectionaryCycle.holyFridayHours[3][0]",
+      "before": "Jer 11:18-23; 12:1-5,9-11,14-15",
+      "after": "Jer 11:18-23; 12:1-11,14-15",
+      "evidence": "The Friday heading abbreviates the reading to Jer 11:18–12:5 but the reading itself continues through the relatives, inheritance/house, lion, mottled bird and vineyard (12:6–11, verse 11 partial), then moves directly to 12:14–15. In the Thursday and Friday texts, 1,947 of 1,949 normalized letters coincide. Thursday gives the expanded reference. Follow the full local text here, not the divergent rubrics used by Ukrainian jurisdictions abroad. Retain the shorter US/Canadian witness only as a documented variant.",
+      "variant_sources": [
+        "https://uocofusa.org/files/clergy_page/Rubrics-2022.pdf#page=34",
+        "https://pastyr.ca/wp-content/uploads/2021/03/eTypikon_2021_pastyr.ca_.pdf#page=80"
+      ]
+    },
+    {
+      "service": "Great Friday · Vespers, prophecy 2",
+      "path": "seasonalOffice/-2/1",
+      "before": "Job 42:12-16",
+      "after": "Job 42:12-17",
+      "evidence": "Explicit heading and terminal sentence on the death of Job both include verse 17. Local biblical versification checked. No change to the Thursday Job passage."
+    },
+    {
+      "service": "Holy Saturday · Vespers, prophecy 15",
+      "path": "seasonalOffice/-1/15",
+      "before": "Dan 3:1-23 (LXX), Song of the Three Holy Children",
+      "after": "Dan 3:1-56 (LXX), Song of the Three Holy Children",
+      "evidence": "The heading explicitly ends at 56. The final doxology in the prose corresponds to 3:56 and is followed by the sung verses beginning with 3:57. Preserve the separate Song."
+    }
+  ],
+  "retained": [
+    {
+      "service": "Monday, Tuesday, Wednesday",
+      "basis": "Nine Old Testament pericopes (three per day) matched by printed references.",
+      "references": [
+        [
+          [
+            "Sixth Hour",
+            "Ezek 1:1-20"
+          ],
+          [
+            "Vespers",
+            "Ex 1:1-20"
+          ],
+          [
+            "Vespers",
+            "Job 1:1-12"
+          ]
+        ],
+        [
+          [
+            "Sixth Hour",
+            "Ezek 1:21-28"
+          ],
+          [
+            "Vespers",
+            "Ex 2:5-10"
+          ],
+          [
+            "Vespers",
+            "Job 1:13-22"
+          ]
+        ],
+        [
+          [
+            "Sixth Hour",
+            "Ezek 2:3-3:3"
+          ],
+          [
+            "Vespers",
+            "Ex 2:11-22"
+          ],
+          [
+            "Vespers",
+            "Job 2:1-10"
+          ]
+        ]
+      ]
+    },
+    {
+      "service": "Holy Saturday · Vespers, prophecy 7",
+      "reference": "Zeph 3:8-15",
+      "basis": "Electronic heading gives an impossible endpoint of 35. The final sentence of the reading corresponds to 3:15, before the next prophecy. Do not extend to 35."
+    },
+    {
+      "service": "Twelve Passion Gospels",
+      "basis": "Only the sequence of book and lection numbers was checked directly in the Triodion against the UOC-KP annual witnesses, not a claim that every Greek or Slavonic incipit was reviewed.",
+      "numbers": [
+        "Jn 46",
+        "Jn 58",
+        "Mt 109",
+        "Jn 59",
+        "Mt 111",
+        "Mk 67",
+        "Mt 113",
+        "Lk 111",
+        "Jn 61",
+        "Mk 69",
+        "Jn 62",
+        "Mt 114"
+      ]
+    }
+  ],
+  "open": [
+    {
+      "service": "Holy Saturday Matins",
+      "issue": "Electronic heading 1 Cor 5:7-8; the actual text begins within 5:6. Separate Gal 3:13-14 in the app requires collation with the printed service and annual lectionaries. Not changed."
+    }
+  ],
+  "archive_heb_318": "Separate group; no impact."
+}

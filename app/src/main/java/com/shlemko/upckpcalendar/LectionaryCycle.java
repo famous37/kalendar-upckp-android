@@ -346,19 +346,30 @@ final class LectionaryCycle {
         return out;
     }
     /** Holy Friday Royal Hours: prophecy, Apostle, Gospel for each Hour.
-     * Byzantine-Slavonic lectionary; preserve the existing verse numbering. */
+     * The UOC-KP Triodion text includes Jer 12:6-8 in the Ninth Hour.
+     * See audit/personal-triodion-2026-12-17.json for the shorter heading. */
     static String[][] holyFridayHours(){
         return new String[][]{
             {"Zech 11:10-13","Gal 6:14-18","Mt 27:1-56"},
             {"Isa 50:4-11","Rom 5:6-11","Mk 15:16-41"},
             {"Isa 52:13-54:1","Heb 2:11-18","Lk 23:32-49"},
-            {"Jer 11:18-23; 12:1-5,9-11,14-15","Heb 10:19-31","Jn 18:28-19:37"}
+            {"Jer 11:18-23; 12:1-11,14-15","Heb 10:19-31","Jn 18:28-19:37"}
         };
     }
     static String[] passionGospels(){
         return new String[]{"Jn 13:31-18:1","Jn 18:1-28","Mt 26:57-75","Jn 18:28-19:16",
             "Mt 27:3-32","Mk 15:16-32","Mt 27:33-54","Lk 23:32-49","Jn 19:25-37",
             "Mk 15:43-47","Jn 19:38-42","Mt 27:62-66"};
+    }
+    static String seasonalService(String name,boolean en){
+        if(en)return name;
+        switch(name){
+            case "First Hour": return "Перший час";
+            case "Sixth Hour": return "Шостий час";
+            case "Matins": return "Утреня";
+            case "Vespers": return "Вечірня";
+            default: throw new IllegalArgumentException("Unknown seasonal service: "+name);
+        }
     }
     static String localize(String s,boolean en){
         String[][] names={{"1Cor","1 Кор."},{"2Cor","2 Кор."},{"1Thess","1 Сол."},{"2Thess","2 Сол."},{"1Tim","1 Тим."},{"2Tim","2 Тим."},{"1Pet","1 Пет."},{"2Pet","2 Пет."},{"1Jn","1 Ін."},{"2Jn","2 Ін."},{"3Jn","3 Ін."},{"Prov","Притч."},{"Joel","Іоїл."},{"Zech","Зах."},{"Ezek","Єз."},{"Job","Іов."},{"Jonah","Іона."},{"Zeph","Соф."},{"Jer","Єр."},{"Gen","Бут."},{"Ex","Вих."},{"Num","Чис."},{"Josh","Нав."},{"Judg","Суд."},{"1Kgs","3 Цар."},{"2Kgs","4 Цар."},{"Isa","Іс."},{"Mic","Мих."},{"Bar","Вар."},{"Dan","Дан."},{"Acts","Діян."},{"Rom","Рим."},{"Heb","Євр."},{"Gal","Гал."},{"Eph","Еф."},{"Phil","Флп."},{"Col","Кол."},{"Tit","Тит."},{"Jas","Як."},{"Jude","Іуд."},{"Mt","Мф."},{"Mk","Мк."},{"Lk","Лк."},{"Jn","Ін."}};

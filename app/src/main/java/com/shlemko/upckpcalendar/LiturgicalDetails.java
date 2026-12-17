@@ -233,7 +233,7 @@ final class LiturgicalDetails {
                             JSONArray row=seasonal.getJSONArray(n);
                             String label=row.getString(0);
                             if(!label.equals(last)){
-                                String localized=en?label:label.equals("Sixth Hour")?"Шостий час":label.equals("Matins")?"Утреня":"Вечірня";
+                                String localized=LectionaryCycle.seasonalService(label,en);
                                 sink.add(localized);last=label;
                             }
                             sink.add(LectionaryCycle.localize(row.getString(1),en));
