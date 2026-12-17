@@ -36,6 +36,12 @@ public class CalendarPrintTest {
             }
         }finally{f.delete();}
     }
+    @Test public void providerDocumentIsTheOnlyPrintDestination() {
+        assertTrue(CalendarPrint.documentDestination(android.net.Uri.parse("content://documents/document/2027.pdf")));
+        assertFalse(CalendarPrint.documentDestination(null));
+        for (String other:new String[]{"file:///calendar.pdf","https://example.org/2027.pdf","content://","content://documents"})
+            assertFalse(CalendarPrint.documentDestination(android.net.Uri.parse(other)));
+    }
     @Test public void printMonthAndYearFormats()throws Exception{
         render(new CalendarPrintPdf.Options(2027,0,CalendarPrintPdf.WALL,CalendarPrintPdf.A3,CalendarStyle.JULIAN,UK,false,true),1,1);
         render(new CalendarPrintPdf.Options(2027,4,CalendarPrintPdf.WALL,CalendarPrintPdf.A3,CalendarStyle.JULIAN,UK,true,true),1,1);

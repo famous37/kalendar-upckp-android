@@ -167,10 +167,22 @@ final class CalendarPrint {
         }
     }
     private static void field(CalendarUi ui,LinearLayout body,String name,View view){ui.above(body,ui.metadata(name,ui.muted),10);ui.above(body,view,4);}
+    static boolean documentDestination(Uri uri) {
+        // ACTION_CREATE_DOCUMENT returns a provider URI, not a filesystem path or a URL.
+        return uri!=null && "content".equals(uri.getScheme())
+                && !android.text.TextUtils.isEmpty(uri.getAuthority())
+                && !android.text.TextUtils.isEmpty(uri.getPath());
+    }
     static void result(MainActivity a,int resultCode,Intent intent){
         Bundle b=a.pendingCalendarPrint;a.pendingCalendarPrint=null;
         if(resultCode!=Activity.RESULT_OK||intent==null||intent.getData()==null||b==null)return;
         Uri uri=intent.getData();
+        if(!documentDestination(uri)){
+            Toast.makeText(a,tr(CalendarPreferences.language(a).getLanguage().equals("en"),
+                    "Не вдалося зберегти PDF. Виберіть іншу папку.","Could not save PDF. Choose another folder."),
+                    Toast.LENGTH_LONG).show();
+            return;
+        }
         CalendarPrintPdf.Options o;
         try{o=new CalendarPrintPdf.Options(b.getInt("year"),b.getInt("month"),b.getInt("mode"),b.getInt("paper"),CalendarStyle.of(b.getInt("style")),Locale.forLanguageTag(b.getString("locale","uk")),b.getBoolean("art"),b.getBoolean("color"));}
         catch(IllegalArgumentException e){Toast.makeText(a,tr(CalendarPreferences.language(a).getLanguage().equals("en"),"Недійсні параметри PDF. Повторіть вибір.","Invalid PDF options. Please select again."),Toast.LENGTH_LONG).show();return;}
@@ -194,7 +206,9 @@ final class CalendarPrint {
                 Toast.makeText(ctx,saved?tr(en,"PDF збережено","PDF saved"):tr(en,"Не вдалося створити PDF","PDF export failed"),Toast.LENGTH_LONG).show();
                 if(saved&&!a.isFinishing()&&!a.isDestroyed()){
                     Intent open=new Intent(Intent.ACTION_VIEW).setDataAndType(uri,"application/pdf").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                    try{a.startActivity(open);}catch(android.content.ActivityNotFoundException ignored){}
+                    // A missing viewer or a provider withdrawing its read grant
+                    // cannot invalidate the file we have already saved.
+                    try{a.startActivity(open);}catch(android.content.ActivityNotFoundException|SecurityException ignored){}
                 }
             });
         });

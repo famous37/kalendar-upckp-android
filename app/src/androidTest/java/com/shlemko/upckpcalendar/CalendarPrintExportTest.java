@@ -178,6 +178,8 @@ public final class CalendarPrintExportTest {
                 2027,0,variants[i][0],variants[i][1],CalendarStyle.JULIAN,uk,true,false);
             assertVariant(ctx,data,options,i==1?14:1);
         }
+        assertNull("PDF suite regained network during export",ctx.getSystemService(
+                android.net.ConnectivityManager.class).getActiveNetwork());
     }
     private void assertVariant(Context ctx,CalendarData data,CalendarPrintPdf.Options options,int count) throws Exception {
         String label=options.year+"-"+options.month+"-"+options.style+"-"+options.locale.getLanguage()+
