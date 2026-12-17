@@ -63,9 +63,10 @@ public class FeastIconCatalogueTest {
             JSONArray absent=new JSONArray(availability);
             for(int i=0;i<absent.length();i++)unavailable.add(absent.getString(i));
         }
-        assertTrue(java.util.Arrays.asList("maurice_martyr","titus_presbyter_kyiv_caves").containsAll(unavailable));
+        assertTrue("Missing reviewed plates: "+unavailable,unavailable.isEmpty());
         assertTrue(java.util.Collections.disjoint(ids,unavailable));
-        assertEquals(spec.getInt("count")-unavailable.size(),ids.size());
+        assertEquals(249,spec.getInt("count"));
+        assertEquals(spec.getInt("count"),ids.size());
         assertFalse(ids.contains("byzantine_saints"));
         assertFalse(ids.contains("prochorus_apostle"));
         assertFalse(ids.contains("volodymyr_kyiv"));

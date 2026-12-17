@@ -25,7 +25,7 @@ try:
     unavailable=set(json.loads(read("unavailable.json")))
 except (FileNotFoundError, KeyError):
     unavailable=set()
-assert unavailable <= {"maurice_martyr","titus_presbyter_kyiv_caves"},unavailable
+assert not unavailable, "Missing reviewed plate: " + str(unavailable)
 assert not ids & unavailable
 assert len(rows)==len(ids)==expected-len(unavailable),(len(rows),len(ids),expected,unavailable)
 assert names=={i+".webp" for i in ids},(names^{i+".webp" for i in ids})

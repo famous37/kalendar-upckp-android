@@ -16,7 +16,7 @@ from art_budget import encode_webp, profile, require_budget, require_quality_dim
 ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / "app/src/main/assets/art"
 TOOLS = ROOT / "tools"
-UNAVAILABLE = {"maurice_martyr", "titus_presbyter_kyiv_caves"}
+HALFTONE = {"maurice_martyr", "titus_presbyter_kyiv_caves"}
 MOVABLE = {"palm", "pascha", "ascension", "pentecost", "all_saints"}
 
 def read(name):
@@ -86,7 +86,7 @@ def main():
         time.sleep(2)
         with Image.open(io.BytesIO(raw)) as im:
             return ImageOps.exif_transpose(im).convert("RGB")
-    ordinary = [row for row in historical if row["id"] not in selected and row["id"] not in UNAVAILABLE and row["id"] != "anthony_great"]
+    ordinary = [row for row in historical if row["id"] not in selected and row["id"] not in HALFTONE and row["id"] != "anthony_great"]
     require(len(ordinary) == 215, "Unexpected standard import count")
     with tempfile.TemporaryDirectory(prefix="personal-art-") as tmp:
         stage = Path(tmp)
@@ -148,12 +148,32 @@ def main():
         im.save(src)
         subprocess.run(["cwebp", "-quiet", "-preset", best["preset"], "-q", str(best["quality"]), "-m", "6", "-sns", str(best["sns"]), str(src), "-o", str(dst)], check=True)
         credits.append(store(folder, row, im, dst.read_bytes(), best["quality"], row["sha1"], best["sha256"]))
+        # The two binary halftone plates need a distinct resampling kernel.
+        # Reuse the reviewed, pinned WebP files instead of re-encoding them
+        # with Lanczos; fail before changing any assets if their identity differs.
+        audit_file = ROOT / "audit/personal-february-screen-plates-2026-12-17.json"
+        pinned = json.loads(audit_file.read_text(encoding="utf-8"))["records"]
+        require({r["id"] for r in pinned} == HALFTONE, "February plate registry mismatch")
+        existing_by_id = {r["id"]: r for r in existing}
+        for record in pinned:
+            ident = record["id"]
+            current = existing_by_id[ident]
+            row = historical_by_id[ident]
+            require(row["sha1"] == current["sourceSha1"] == record["sourceSha1"], "Changed source: " + ident)
+            raw = (ART / (ident + ".webp")).read_bytes()
+            require(current["derivedSha256"] == record["derivedSha256"] == sha256(raw).hexdigest(),
+                    "Unreviewed plate: " + ident)
+            require(len(raw) == current["webpBytes"] == record["webpBytes"] <= profile(row)[2],
+                    "February plate size changed: " + ident)
+            require_quality_dimensions(record["size"], ident)
+            (folder / (ident + ".webp")).write_bytes(raw)
+            credits.append(current)
         credits.sort(key=lambda x: x["id"])
         ids = {x["id"] for x in credits}
-        require(len(credits) == len(ids) == 247 and ids == (imported_ids | set(base)) - UNAVAILABLE, "Incomplete staged collection")
+        require(len(credits) == len(ids) == 249 and ids == (imported_ids | set(base)), "Incomplete staged collection")
         require({p.stem for p in folder.glob("*.webp")} == ids, "Staged files mismatch")
         dump(folder / "credits.json", credits)
-        dump(folder / "unavailable.json", sorted(UNAVAILABLE))
+        dump(folder / "unavailable.json", [])
         require_budget(len(credits), sum(p.stat().st_size for p in folder.iterdir() if p.is_file()))
         # Only after the complete available collection passes validation, write active assets.
         for p in ART.glob("*.webp"):
@@ -170,7 +190,7 @@ def main():
             day["coverage"] = "no_quality_source" if not planned else "source_pinned" if pinned else "source_pending"
         inventory["counts"]["sourcePinned"] = sum(day["coverage"] == "source_pinned" for day in inventory["dates"])
         dump(TOOLS / "iconography-inventory.json", inventory)
-        print("Imported 247 offline artworks; two unavailable images intentionally omitted.", flush=True)
+        print("Imported all 249 offline artworks.", flush=True)
 
 if __name__ == "__main__":
     main()

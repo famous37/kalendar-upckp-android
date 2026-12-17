@@ -43,6 +43,53 @@ public class ThemeVisualTest {
                 .edit().putInt("theme",0).commit();
         }
     }
+    @Test public void februaryPlatesOpenFromTheirDayWithoutNetwork() throws Exception {
+        org.junit.Assume.assumeTrue(Build.VERSION.SDK_INT >= 29);
+        Context c=InstrumentationRegistry.getInstrumentation().getTargetContext();
+        org.junit.Assume.assumeTrue("true".equals(InstrumentationRegistry.getArguments().getString("offlineAudit")));
+        assertNull(c.getSystemService(android.net.ConnectivityManager.class).getActiveNetwork());
+        checkPlate(22,"maurice_martyr","Мученик Маврикій Апамейський");
+        checkPlate(27,"titus_presbyter_kyiv_caves","Преподобний Тит Києво-Печерський, пресвітер");
+        assertNull(c.getSystemService(android.net.ConnectivityManager.class).getActiveNetwork());
+    }
+
+    private void checkPlate(int day,String id,String title) throws Exception {
+        rule.getScenario().onActivity(a->a.selectDay(ChurchDate.style.jdn(2028,2,day)));
+        onView(withContentDescription("Відкрити ікону «"+title+"»"))
+                .perform(ReaderTestActions.safeScrollTo(),click());
+        long start=android.os.SystemClock.uptimeMillis();
+        do {
+            Rect area=new Rect();
+            onView(withContentDescription(title)).check((view,missing)->{
+                if(missing!=null) throw missing;
+                android.widget.ImageView art=(android.widget.ImageView)view;
+                assertEquals(id+"-full",art.getTag());
+                if(art.getDrawable()==null) return;
+                android.graphics.RectF bounds=new android.graphics.RectF(art.getDrawable().getBounds());
+                art.getImageMatrix().mapRect(bounds);
+                bounds.round(area);
+                int[] origin=new int[2];
+                art.getLocationOnScreen(origin);
+                area.offset(origin[0],origin[1]);
+            });
+            if(!area.isEmpty()) {
+                Bitmap shot=InstrumentationRegistry.getInstrumentation().getUiAutomation().takeScreenshot();
+                assertNotNull("Screen: "+id,shot);
+                int changes=plateDetail(shot,new Rect(area));
+                android.util.Log.i("PersonalCalendarQA","February plate="+id+" visibleRect="+area.toShortString()
+                        +" contrasts="+changes+"/132");
+                if(changes>=24) {
+                    capture(id,shot);
+                    onView(withContentDescription("Закрити")).perform(click());
+                    return;
+                }
+                shot.recycle();
+            }
+            android.os.SystemClock.sleep(50);
+        } while(android.os.SystemClock.uptimeMillis()-start<4000L);
+        fail("Offline icon viewer did not display "+id);
+    }
+
     private void verify(int mode,String tag,int expectedBarColor) throws Exception {
         Context context=InstrumentationRegistry.getInstrumentation().getTargetContext();
         SharedPreferences p=context.getSharedPreferences("calendar_settings",Context.MODE_PRIVATE);

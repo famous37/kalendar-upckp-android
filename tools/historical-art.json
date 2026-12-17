@@ -3991,21 +3991,21 @@
   },
   {
     "id": "maurice_martyr",
-    "title": "Мученик Маврикій",
-    "title_en": "Martyr Maurice",
+    "title": "Мученик Маврикій Апамейський",
+    "title_en": "Martyr Maurice of Apamea",
     "file": "Жития Святых (1903-1911) - икона 06221 Маврикий.png",
     "source": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%B8%D1%82%D0%B8%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D1%8B%D1%85_(1903-1911)_-_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0_06221_%D0%9C%D0%B0%D0%B2%D1%80%D0%B8%D0%BA%D0%B8%D0%B9.png",
     "revision_minute": "2019-02-26T23:03",
     "original_width": 589,
     "original_height": 1674,
-    "artist": "Невідомий автор · історична друкована ілюстрація Четьїх-Міней, до 1911 р. · цифрове кадрування Lozman",
-    "artist_en": "Unknown artist · historical printed Menaion Reader illustration, before 1911 · digital crop by Lozman",
+    "artist": "Невідомий художник · Четьї-Мінеї, лютий, до 1911 р. · цифрове кадрування Lozman",
+    "artist_en": "Unknown artist · Menaion Reader, February, before 1911 · digital crop by Lozman",
     "license": "Public Domain Mark 1.0",
     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
     "dates": [
       "02-22"
     ],
-    "editorial_note": "Перевірено сторінку Commons, назву, датовану ревізію, розміри та PD у країні походження і США. SHA-1 отримати з API при перевірці ревізії. Фактичний файл не завантажено, не декодовано і візуально не перевірено.",
+    "editorial_note": "Перевірено байти SHA-1, обидві позначки суспільного надбання, оригінал і WebP. Лютневий том, DjVu/391: Маврикій із Фотином і 70 воїнами.",
     "sha1": "2daf6a76a704ca454376235f745264167fdf9f45"
   },
   {
@@ -4671,15 +4671,15 @@
     "original_width": 578,
     "original_height": 1628,
     "sha1": "3a765e7703cc44824bbf91364c93998c85917af1",
-    "artist": "Невідомий художник · ілюстрація до видання Четьїх-Міней 1903–1911 · цифрове кадрування Lozman",
-    "artist_en": "Unknown artist · illustration from the 1903–1911 Menaion Reader · digital crop by Lozman",
+    "artist": "Невідомий художник · Четьї-Мінеї, лютий, до 1911 р. · цифрове кадрування Lozman",
+    "artist_en": "Unknown artist · Menaion Reader, February, before 1911 · digital crop by Lozman",
     "license": "Public Domain Mark 1.0",
     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
     "dates": [
       "02-27",
       "09-28"
     ],
-    "editorial_note": "Commons: PD-old-100-expired, PD у США; ревізію, розміри та опублікований SHA-1 звірено. Лютневий том, с. 485 (DjVu/483), житіє Тита пресвітера, не Тита-воїна. Локальні байти не перевірено."
+    "editorial_note": "Перевірено байти SHA-1, обидві позначки суспільного надбання, оригінал і WebP. Лютневий том, DjVu/483: Тит пресвітер Печерський, не воїн."
   },
   {
     "id": "nikon_dry_kyiv_caves",
