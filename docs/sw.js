@@ -1,6 +1,6 @@
 /* Постійна адреса календаря; кеш змінюється під час кожного розгортання. */
 const CACHE = 'upckp-site-__DEPLOY_REVISION__';
-const PRECACHE = ["./print.mjs","./pdfmake.min.js","./vfs_fonts.js","./data/print-files.json","./index.html","./calendar.css","./calendar.mjs","./calendar-core.mjs","./android-engine.mjs","./data/lectionary_cycle.json","./data/articles/calendar-uk.json","./data/articles/calendar-en.json","./site.webmanifest","./icon.png","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./privacy-calendar.html","./data/calendar.json","./data/calendar_en_2027.json","./data/fonts/NotoSerif-Regular.ttf","./data/art/credits.json"];
+const PRECACHE = ["./print.mjs","./pdfmake.min.js","./vfs_fonts.js","./print-fonts.js","./pdf-viewer.mjs","./pdf.worker.mjs","./data/print-files.json","./data/print-art/pascha.webp","./index.html","./calendar.css","./calendar.mjs","./calendar-core.mjs","./android-engine.mjs","./data/lectionary_cycle.json","./data/articles/calendar-uk.json","./data/articles/calendar-en.json","./site.webmanifest","./icon.png","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./privacy-calendar.html","./data/calendar.json","./data/calendar_en_2027.json","./data/fonts/NotoSerif-Regular.ttf","./data/art/credits.json"];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(PRECACHE)).then(() => self.skipWaiting()));
@@ -22,7 +22,7 @@ self.addEventListener('fetch', event => {
   // Online users always get the latest version; saved files work offline.
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    if (/\/(?:data\/|pdfmake.min.js|vfs_fonts.js)/.test(new URL(request.url).pathname)) {
+    if (/\/(?:data\/|pdfmake.min.js|vfs_fonts.js|print-fonts.js|pdf-viewer.mjs|pdf.worker.mjs)/.test(new URL(request.url).pathname)) {
       const hit=await cache.match(request);if(hit)return hit;
     }
     try {

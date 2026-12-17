@@ -81,6 +81,19 @@ jobs:
           tar -xzf pdfmake-0.2.20.tgz package/build/pdfmake.min.js package/build/vfs_fonts.js package/LICENSE
           cp package/build/*.js docs/
           cp package/LICENSE docs/pdfmake-LICENSE.txt
+          python - <<'PY'
+          import json,base64,pathlib
+          src=pathlib.Path('.android-source/app/src/main/assets/fonts')
+          names=['NotoSerif-Regular.ttf','NotoSerif-Bold.ttf']
+          vfs={n:base64.b64encode((src/n).read_bytes()).decode() for n in names}
+          pathlib.Path('docs/print-fonts.js').write_text('window.pdfMake.addVirtualFileSystem('+json.dumps(vfs)+');window.pdfMake.addFonts({NotoSerif:{normal:"NotoSerif-Regular.ttf",bold:"NotoSerif-Bold.ttf",italics:"NotoSerif-Regular.ttf",bolditalics:"NotoSerif-Bold.ttf"}});')
+          PY
+          cp .android-source/app/src/main/assets/fonts/LICENSE.txt docs/print-fonts-LICENSE.txt
+          npm pack --ignore-scripts pdfjs-dist@4.10.38 --silent
+          tar -xzf pdfjs-dist-4.10.38.tgz package/legacy/build/pdf.mjs package/legacy/build/pdf.worker.mjs package/LICENSE
+          cp package/legacy/build/pdf.mjs docs/pdf-viewer.mjs
+          cp package/legacy/build/pdf.worker.mjs docs/pdf.worker.mjs
+          cp package/LICENSE docs/pdfjs-LICENSE.txt
 
       - name: Refresh PWA cache version for every deployment
         env:

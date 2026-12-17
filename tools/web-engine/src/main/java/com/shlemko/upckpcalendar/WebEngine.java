@@ -41,11 +41,15 @@ public final class WebEngine {
             rel.append("{\"j\":").append(x.jdn).append(",\"label\":").append(q(x.label)).append('}');
         }
         rel.append(']');
+        String mov=PrintArtwork.movableSubject(d),fix=PrintArtwork.fixedSubject(d);
+        String print=PrintArtwork.priority(mov)>=PrintArtwork.priority(fix)?mov:fix;
         return "{\"j\":"+j+",\"civil\":"+ints(d.civil)+",\"old\":"+ints(d.old)
           +",\"feast\":"+q(DayAppearance.title(r.feast,d.locale))+",\"moving\":"+q(CommemorationUi.movingTitle(d))
           +",\"note\":"+q(r.note)+",\"saints\":"+strings(r.saints)
           +",\"fasting\":"+q(d.fasting().equals(LiturgicalCalendar.NO_FAST_MARK)?"":("en".equals(lang)?LiturgicalDetails.fastEnglish(d.fasting()):d.fasting()))
           +",\"art\":"+q(FeastIcon.forDate(d))+",\"fixedArt\":"+q(FeastIcon.fixedForDate(d))+",\"great\":"+DayAppearance.great(d)
+          +",\"fastDegree\":"+q(TypikonRules.fastingDegree(j,d.calendarStyle).name())
+          +",\"printArt\":"+q(print)+",\"printArtPriority\":"+PrintArtwork.priority(print)+",\"printArtTitle\":"+q(PrintArtwork.title(print,"en".equals(lang)))
           +",\"movingCategory\":"+q(CommemorationUi.movingCategory(d))+",\"fixedCategory\":"+q(CommemorationUi.fixedCategory(d))
           +",\"fixedSaint\":"+q(CommemorationUi.fixedSaint(d))+",\"related\":"+rel
           +",\"titles\":"+strings(CommemorationUi.titles(d,r))+",\"favorite\":"+q(d.favoriteKey())

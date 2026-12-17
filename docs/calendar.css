@@ -170,3 +170,13 @@ dialog[data-kind=reader] .dialog-body>.rubrics{max-inline-size:var(--reading-wid
 @media print{.paperBtn{display:none}}
 
 .companion img{object-fit:contain;flex:none;border-radius:5px}.companion .name{flex:1;min-width:0;overflow-wrap:anywhere}
+
+#pdfResult .paperBtn{margin:5px 4px 5px 0;display:inline-flex;align-items:center;justify-content:center;text-align:center;white-space:normal}
+.pdfPreview{min-width:0;width:100%;margin-top:12px;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg)}
+.pdfPreview canvas{display:block;max-width:100%;height:auto;margin:0 auto;background:white}
+.previewBar,.artZoom{display:flex;align-items:center;justify-content:center;gap:12px;padding:5px;flex-wrap:wrap}
+#pdfResult .previewBar button,.artZoom button{min-width:44px;min-height:44px;border-radius:9px;color:var(--accent);background:var(--badge);font-size:1.12em}
+#pdfResult .previewBar button:disabled,.artZoom button:disabled{opacity:.4}
+.artViewport{overflow:auto;max-height:60dvh;min-width:0;touch-action:pan-x pan-y pinch-zoom;overscroll-behavior:contain}
+.artViewport .full-art{margin:0 auto;display:block;height:auto}
+@media(max-height:500px){.artViewport{max-height:48dvh}}

@@ -21,6 +21,11 @@ for name in names:
         text=target.read_text(encoding='utf8')
         assert 'private static String fastEnglish(' in text
         target.write_text(text.replace('private static String fastEnglish(', 'static String fastEnglish('),encoding='utf8')
+# Keep Android print subject selection; omit only bitmap-loading methods.
+source=(src/'PrintArtwork.java').read_text(encoding='utf8')
+source=source[:source.index('    private static final String[] FORMATS=')]+'}\n'
+source=re.sub(r'^import android\.[^\n]+\n','',source,flags=re.M)
+(dest/'PrintArtwork.java').write_text(source,encoding='utf8')
 assets=android/'app/src/main/assets'
 for file in ['calendar.json','calendar_en_2027.json','lectionary_cycle.json','articles/calendar-en.json','articles/calendar-uk.json']:
     out=root/'docs/data'/file

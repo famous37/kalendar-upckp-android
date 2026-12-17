@@ -98,7 +98,7 @@ try {
     await checkDialog('Article '+width);
     if(await page.locator('[data-action=art]').count()){
       await page.locator('[data-action=art]').click();
-      await checkDialog('Icon '+width);
+      await page.locator('#artPlus').click();assert.equal(await page.locator('#artReset').textContent(),'150%');await page.locator('#artReset').click();await checkDialog('Icon '+width);
     }
     const selector=await nav();
     await page.locator(selector+' [data-view=month]').click();
@@ -124,21 +124,27 @@ try {
   await page.locator('#pm').selectOption('1');
   for(const l of ['0','1']){
     await page.locator('#pl').selectOption(l);
-    await page.locator('#pdfForm button').click();
+    await page.locator('#pdfForm button[type=submit]').click();
     await page.locator('#pdfResult a[download]').waitFor({timeout:60000});
     assert.ok(await page.evaluate(async()=> (await (await fetch(document.querySelector('#pdfResult a').href)).blob()).size>9000));
+    if(l==='1'){await page.locator('#pdfResult button').click();await page.locator('#pdfPage').filter({hasText:/1 \/ [1-9]/}).waitFor({timeout:30000});await page.locator('#pdfNext').click();await page.locator('#pdfPage').filter({hasText:/2 \/ [1-9]/}).waitFor();}
   }
   const fs=await import('node:fs/promises');
   await fs.mkdir('proof',{recursive:true});
-  for(const [edition,size,month] of [['0','A5','1'],['1','A5','1'],['1','A4 · 2 × A5','0'],['2','A3','0'],['3','A2','0']]){
+  for(const [edition,size,month] of [['0','A5','1'],['1','A5','1'],['1','A4 · 2 × A5','0'],['2','A3','0'],['2','A4','4'],['3','A2','0'],['3','A2','4']]){
     await page.locator('#pe').selectOption(edition);
-    if(+edition<2)await page.locator('#pm').selectOption(month);
+    await page.locator('#pm').selectOption(month);
     await page.locator('#ps').selectOption(size);
     await page.locator('#pl').selectOption('0');
-    await page.locator('#pdfForm button').click();
+    await page.locator('#pdfForm button[type=submit]').click();
     const dl=page.waitForEvent('download',{timeout:90000});
     await page.locator('#pdfResult a[download]').click({timeout:90000});
-    await (await dl).saveAs('proof/'+edition+'-'+size.slice(0,2)+'.pdf');
+    await (await dl).saveAs('proof/'+edition+'-'+size.slice(0,2)+'-'+month+'.pdf');
+    const meta=await page.evaluate(async()=>{const lib=await import('./pdf-viewer.mjs');lib.GlobalWorkerOptions.workerSrc=new URL('./pdf.worker.mjs',location.href).href;const data=new Uint8Array(await (await fetch(document.querySelector('#pdfResult a').href)).arrayBuffer());const task=lib.getDocument({data,isEvalSupported:false});const pdf=await task.promise;const view=(await pdf.getPage(1)).view;const meta={pages:pdf.numPages,width:view[2],height:view[3]};await task.destroy();return meta});
+    console.log('PDF',edition,size,month,meta);
+    if(+edition>=2||(+edition===1&&month!=='0'))assert.equal(meta.pages,1,'Single-sheet edition '+edition+' '+month);
+    if(+edition===1&&month==='0')assert.equal(meta.pages,6,'Two-up annual');
+    assert.equal(meta.width>meta.height,+edition!==0&&!size.includes('×'),'Paper orientation');
   }
   assert.deepEqual(errors,[]);
   for (const engine of [webkit,firefox]) {
@@ -159,7 +165,7 @@ try {
       }
       await pg.locator('.day-main [data-action=print]').click();
       await pg.locator('#pm').selectOption('1');
-      await pg.locator('#pdfForm button').click();
+      await pg.locator('#pdfForm button[type=submit]').click();
       await pg.locator('#pdfResult a[download]').waitFor({timeout:60000});
       console.log('PASS',engine.name(),'responsive print and PDF');
     }finally{await other.close()}
