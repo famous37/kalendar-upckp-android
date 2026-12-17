@@ -203,22 +203,27 @@ public final class MainActivity extends Activity {
     private void toolbar() {
         bar.removeAllViews();
         boolean nested = screen == Screen.SETTINGS || screen == Screen.ABOUT || screen == Screen.ARTICLE;
+        android.content.res.Configuration config=getResources().getConfiguration();
+        // Keep the app's cross and identity at large text, but give the
+        // records back the space formerly taken by the three-line title.
+        boolean compactBrand=!nested&&config.screenWidthDp<400&&config.fontScale>=1.55f;
         if (nested) bar.addView(ui.icon(R.drawable.ic_left, ui.ink, getString(R.string.back), this::back), ui.box(48,48));
         else {
             ImageView mark = ui.image(R.drawable.ic_cross_book, ui.accent);
             ui.pad(mark, 0, 0, 0, 0);
             bar.addView(mark, ui.box(28,28));
-            if (prefs.getBoolean("decor",true)) {
+            if (!compactBrand&&prefs.getBoolean("decor",true)) {
                 View divider = new View(this); divider.setBackgroundColor(ui.border);
                 LinearLayout.LayoutParams lp=ui.box(1,25);lp.leftMargin=ui.dp(10);bar.addView(divider,lp);
             }
         }
         String title = screen == Screen.ARTICLE ? CalendarArticle.title(this) : screen == Screen.ABOUT ? getString(R.string.about) : screen == Screen.SETTINGS ? getString(R.string.settings) : getString(R.string.app_name);
-        TextView name = ui.text(title, getResources().getConfiguration().screenWidthDp<380?17:18, ui.ink);
+        TextView name = ui.text(compactBrand?getString(R.string.toolbar_calendar_compact):title, config.screenWidthDp<380?17:18, ui.ink);
         name.setTypeface(CalendarUi.MEDIUM);
         if(Build.VERSION.SDK_INT>=28)name.setAccessibilityHeading(true);
-        ui.pad(name, nested ? 2 : 8, 5, 0, 5);
-        name.setMaxLines(getResources().getConfiguration().fontScale>1.3f?3:2);
+        if(compactBrand)name.setContentDescription(title);
+        ui.pad(name,nested?2:8,5,0,5);
+        name.setMaxLines(!compactBrand&&config.fontScale>1.3f?3:2);
         name.setEllipsize(android.text.TextUtils.TruncateAt.END);
         bar.addView(name, ui.flex());
         TextView languageButton=ui.button(ChurchDate.language.getLanguage().equals("en")?"UA":"EN",this::toggleLanguage);

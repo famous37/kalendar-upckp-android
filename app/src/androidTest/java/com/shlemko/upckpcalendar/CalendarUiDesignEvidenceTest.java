@@ -118,6 +118,7 @@ public final class CalendarUiDesignEvidenceTest {
         assertTrue(prefs.getBoolean("church_first",false));
 
         onView(withContentDescription(tr("Пошук","Search"))).perform(click());
+        if(testing()&&scale>=1.55f)assertCompactBrand();
         onView(withContentDescription(tr("Пошук у календарі","Search calendar")))
             .perform(replaceText(feast[0]),closeSoftKeyboard());
         checkTabs();
@@ -216,7 +217,22 @@ public final class CalendarUiDesignEvidenceTest {
             if(testing()){
                 assertTypeBounds(title);
                 assertEquals(title.getWidth(),complete.width());
+                assertEquals("The result title is fully readable inside the visible list",title.getHeight(),complete.height());
             }
+        });
+    }
+    private void assertCompactBrand(){
+        onView(allOf(withText(tr("Календар","Calendar")),
+            withContentDescription(tr("Церковний календар","Orthodox Church Calendar")))).check((v,e)->{
+            if(e!=null)throw e;
+            TextView name=(TextView)v;
+            assertTypeBounds(name);
+            assertEquals("Compact brand must leave room for the list",1,name.getLineCount());
+            AccessibilityNodeInfo node=name.createAccessibilityNodeInfo();
+            try{
+                assertTrue(node.isHeading());
+                assertEquals(tr("Церковний календар","Orthodox Church Calendar"),node.getContentDescription().toString());
+            }finally{node.recycle();}
         });
     }
     private static void assertTypeBounds(TextView text){
@@ -291,7 +307,16 @@ public final class CalendarUiDesignEvidenceTest {
     }
     private static int dp(View v,int n){return Math.round(n*v.getResources().getDisplayMetrics().density);}
     private void capture(String role)throws Exception{
-        InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+        android.app.Instrumentation runner=InstrumentationRegistry.getInstrumentation();
+        runner.waitForIdleSync();
+        // Layout assertions can finish before SurfaceFlinger presents the
+        // scrolled view. Capture after Android has presented the new frame.
+        java.util.concurrent.CountDownLatch frames=new java.util.concurrent.CountDownLatch(1);
+        runner.runOnMainSync(()->{
+            android.view.Choreographer choreographer=android.view.Choreographer.getInstance();
+            choreographer.postFrameCallback(first->choreographer.postFrameCallback(second->frames.countDown()));
+        });
+        assertTrue("Android did not advance to the settled screen",frames.await(3,java.util.concurrent.TimeUnit.SECONDS));
         Bitmap bmp=InstrumentationRegistry.getInstrumentation().getUiAutomation().takeScreenshot();
         assertNotNull(role,bmp);
         File dir=new File(ctx.getFilesDir(),"calendar-ui-evidence/"+phase);

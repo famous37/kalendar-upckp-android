@@ -91,6 +91,7 @@
     <string name="calendar_style">Calendar style</string>
     <string name="translation_notice">The interface is translated; feast names and saints without a verified English translation remain in Ukrainian.</string>
     <string name="app_name">Orthodox Church Calendar</string>
+    <string name="toolbar_calendar_compact">Calendar</string>
     <string name="widget_description">Date and commemoration</string>
     <string name="widget_compact_description">Date and feast</string>
     <string name="widget_large_description">Feasts and saints of the day</string>
