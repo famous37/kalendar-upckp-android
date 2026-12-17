@@ -18,3 +18,11 @@ Runtime widget/reminder tests, airplane mode, timezone/DST, settings migration, 
 - 3cfd25a: all three widget receivers are non-exported; system/launcher behavior requires instrumentation verification.
 - All three widget XML providers already request 30-minute periodic updates. Midnight timing remains inexact; no exact-alarm permission introduced.
 - Android QA 49918700212 was in progress at last inspection; no runtime PASS claimed. DailyReminder tests remain unverified. Main and release packages untouched.
+
+## 2026-12-17 — Reminder delivery and midnight calculations
+- Supersedes the earlier pending reminder status. [Android 35 run 49983680543](https://github.com/famous37/kalendar-upckp-android/actions/runs/49983680543) at 604f572 passed debug lint, unit tests, artwork checks and emulator instrumentation. 55 passed, zero failed. Only CalendarPrintExportTest.exportApprovedAnnualPrintSuite skipped (separate PDF workflow).
+- A manually triggered broadcast posted notification 673 with content, channel and tap intent on the emulator. Disabled reminders suppressed posting. No claim about scheduled delivery latency under Doze or physical-device visibility.
+- Receiver and settings now share validated reminder values. Invalid minutes fall back to 08:00. Strings containing valid minutes are supported. Only a boolean true opts in.
+- Verified the shared midnight calculation and civil day boundary for Berlin's 23/25-hour days. Launcher rendering and real alarm delivery across midnight remain open for all three widget sizes.
+- Personal CI retries transient dependency failures using the existing Google Maven Central mirror. No release packaging or publication.
+- Next checks include actual launcher refresh, airplane mode, physical-device delivery and upgrade testing.
