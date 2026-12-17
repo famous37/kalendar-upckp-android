@@ -1,10 +1,11 @@
 {
-  "code_head": "e18a1cfcae38d79272bf92009074c5e3e1dd255e",
-  "android_api": 35,
-  "run_id": 50034387924,
-  "artifact_id": 17107550040,
-  "artifact_sha256": "91a1ab7c8c8a297410119e820e4aa12ce8217d11f041b70ad6f1add7ce7b47c0",
+  "code_head": "25911feff66e3b40eca4657186630589cbd9fc88",
+  "pdf_audit_head": "a3f3a4c64c95faa5fc98230fee5eaef8797f1d36",
+  "run_id": 50039507509,
+  "artifact_id": 17108123569,
+  "artifact_sha256": "e39af3d2f079d8a8d3f4d8b30f6bbde7092f6c3c6ff77ced839ad0dd9ef32501",
   "status": "PASS",
+  "android_api": 35,
   "renderers": [
     "Android PdfRenderer (offline)",
     "PyMuPDF 1.26.4"
@@ -15,11 +16,25 @@
     "pages": 1253,
     "civil_date_cells": 7389,
     "embedded_digit_pairs": 24348,
+    "month_ribbons": 245,
+    "weekday_bands": 97,
+    "date_grid_cells": 2949,
+    "classic_date_table_rules": 503,
     "parity_errors": []
+  },
+  "min_gaps": {
+    "min_title_gap_pt": 0.9776,
+    "min_weekday_gap_pt": 2.1081,
+    "min_date_cell_gap_pt": 1.0801
   },
   "approved_print_images": 35,
   "contact_sheets": 45,
-  "min_digit_gap_pt": 0.1836,
+  "comparison_wall_a3_july_and_september_pt": {
+    "old_top": -0.8668,
+    "old_bottom": 4.1662,
+    "fixed_top": 2.3594,
+    "fixed_bottom": 2.3581
+  },
   "documents": {
     "uk-color-liturgical-A5.pdf": {
       "year": 2027,
@@ -30,10 +45,21 @@
       "palette": "color",
       "style": "julian",
       "passed": true,
-      "sha256": "62bee7e9d269ae32f6164781f71f506fda1a795537759cbf9b5170fc1748e14b",
+      "sha256": "08762682edd24603138ab34706594739ebb5de3a4bba5a5e738704f4a9fe79b0",
       "pages_checked": 287,
       "date_cells_checked": 365,
-      "embedded_digit_pairs": 4372
+      "embedded_digit_pairs": 4372,
+      "band_geometry": {
+        "month_ribbons": 12,
+        "small_panel_headers": 1,
+        "weekday_bands": 0,
+        "date_grid_cells": 0,
+        "date_grid_glyphs": 0,
+        "classic_date_table_rules": 0,
+        "min_title_gap_pt": 2.1089,
+        "min_weekday_gap_pt": null,
+        "min_date_cell_gap_pt": null
+      }
     },
     "uk-color-flip-A5.pdf": {
       "year": 2027,
@@ -44,10 +70,21 @@
       "palette": "color",
       "style": "julian",
       "passed": true,
-      "sha256": "a5408e68c8de02d9674c4bcff3eb1591872392c3f927bb7fc359d97b978e77ad",
+      "sha256": "615c02d3258f9f4b3a8f0f78113f15cd47cf388935f606fc88d7551dd646a226",
       "pages_checked": 14,
       "date_cells_checked": 365,
-      "embedded_digit_pairs": 86
+      "embedded_digit_pairs": 86,
+      "band_geometry": {
+        "month_ribbons": 12,
+        "small_panel_headers": 1,
+        "weekday_bands": 12,
+        "date_grid_cells": 365,
+        "date_grid_glyphs": 2067,
+        "classic_date_table_rules": 0,
+        "min_title_gap_pt": 2.9744,
+        "min_weekday_gap_pt": 4.9849,
+        "min_date_cell_gap_pt": 1.0801
+      }
     },
     "uk-color-wall-A3.pdf": {
       "year": 2027,
@@ -58,10 +95,21 @@
       "palette": "color",
       "style": "julian",
       "passed": true,
-      "sha256": "20639badc2260b8fc79290f8539ea6927413345288d466fccf44256cb26fa617",
+      "sha256": "58b99fb69b04667bbc98f579669c43bf23bb6f916e6a4d298efb9232963a5746",
       "pages_checked": 1,
       "date_cells_checked": 365,
-      "embedded_digit_pairs": 26
+      "embedded_digit_pairs": 26,
+      "band_geometry": {
+        "month_ribbons": 12,
+        "small_panel_headers": 1,
+        "weekday_bands": 12,
+        "date_grid_cells": 365,
+        "date_grid_glyphs": 2067,
+        "classic_date_table_rules": 0,
+        "min_title_gap_pt": 3.2634,
+        "min_weekday_gap_pt": 2.1081,
+        "min_date_cell_gap_pt": 1.0801
+      }
     },
     "uk-color-menologion-A2.pdf": {
       "year": 2027,
@@ -72,10 +120,21 @@
       "palette": "color",
       "style": "julian",
       "passed": true,
-      "sha256": "4f0070093b33c299a13a8395f9defff9914e974a16857ebc4bd2a9b5093841a8",
+      "sha256": "ef048f8276edbef0c5262bf14f56f4241d4e68fe9ff70aa3364d910f1e757295",
       "pages_checked": 1,
       "date_cells_checked": 365,
-      "embedded_digit_pairs": 685
+      "embedded_digit_pairs": 685,
+      "band_geometry": {
+        "month_ribbons": 12,
+        "small_panel_headers": 0,
+        "weekday_bands": 0,
+        "date_grid_cells": 0,
+        "date_grid_glyphs": 0,
+        "classic_date_table_rules": 59,
+        "min_title_gap_pt": 0.9776,
+        "min_weekday_gap_pt": null,
+        "min_date_cell_gap_pt": null
+      }
     },
     "uk-color-menologion-A1.pdf": {
       "year": 2027,
@@ -86,10 +145,21 @@
       "palette": "color",
       "style": "julian",
       "passed": true,
-      "sha256": "ddee0d935c40cc3f2b1e546e42c06471b0a5bb3f7d3a710749d149d49f4f2834",
+      "sha256": "5c33dc0babb43844dadaf4050b7de625f8357848b23f4aafd84db131897b1544",
       "pages_checked": 1,
       "date_cells_checked": 365,
-      "embedded_digit_pairs": 685
+      "embedded_digit_pairs": 685,
+      "band_geometry": {
+        "month_ribbons": 12,
+        "small_panel_headers": 0,
+        "weekday_bands": 0,
+        "date_grid_cells": 0,
+        "date_grid_glyphs": 0,
+        "classic_date_table_rules": 59,
+        "min_title_gap_pt": 1.166,
+        "min_weekday_gap_pt": null,
+        "min_date_cell_gap_pt": null
+      }
     },
     "uk-mono-liturgical-A5.pdf": {
       "year": 2027,
@@ -100,10 +170,21 @@
       "palette": "mono",
       "style": "julian",
       "passed": true,
-      "sha256": "a552ecf7f54c5618a3f60b21a4960fe9921a49f93ec120ccbcc8fafa8bae587e",
+      "sha256": "b0c68dab774be8e091cbde5271fc7eed776ee929389e36839bfc2c90b58e0669",
       "pages_checked": 287,
       "date_cells_checked": 365,
-      "embedded_digit_pairs": 4372
+      "embedded_digit_pairs": 4372,
+      "band_geometry": {
+        "month_ribbons": 12,
+        "small_panel_headers": 1,
+        "weekday_bands": 0,
+        "date_grid_cells": 0,
+        "date_grid_glyphs": 0,
+        "classic_date_table_rules": 0,
+        "min_title_gap_pt": 2.1089,
+        "min_weekday_gap_pt": null,
+        "min_date_cell_gap_pt": null
+      }
     },
     "uk-mono-flip-A5.pdf": {
       "year": 2027,
@@ -114,10 +195,21 @@
       "palette": "mono",
       "style": "julian",
       "passed": true,
-      "sha256": "f442ae438a58adb299a641859e9e3c4a0b53b82291401e8211652fe80fa5da84",
+      "sha256": "1b65dbd13f71683d8f965f33b7b71ea0b3606a9679a9839271f83c1b4ba586ff",
       "pages_checked": 14,
       "date_cells_checked": 365,
-      "embedded_digit_pairs": 86
+      "embedded_digit_pairs": 86,
+      "band_geometry": {
+        "month_ribbons": 12,
+        "small_panel_headers": 1,
+        "weekday_bands": 12,
+        "date_grid_cells": 365,
+        "date_grid_glyphs": 2067,
+        "classic_date_table_rules": 0,
+        "min_title_gap_pt": 2.9744,
+        "min_weekday_gap_pt": 4.9849,
+        "min_date_cell_gap_pt": 1.0801
+      }
     },
     "uk-mono-wall-A3.pdf": {
       "year": 2027,
@@ -128,10 +220,21 @@
       "palette": "mono",
       "style": "julian",
       "passed": true,
-      "sha256": "42226108b2005224c9f03a9129e66181d1b107f5e9670e2e37f250dbd4adcd13",
+      "sha256": "5be6d18fdf03addc6bd282360b611258b7a9d753a48df23bd05a9c941e80e719",
       "pages_checked": 1,
       "date_cells_checked": 365,
-      "embedded_digit_pairs": 26
+      "embedded_digit_pairs": 26,
+      "band_geometry": {
+        "month_ribbons": 12,
+        "small_panel_headers": 1,
+        "weekday_bands": 12,
+        "date_grid_cells": 365,
+        "date_grid_glyphs": 2067,
+        "classic_date_table_rules": 0,
+        "min_title_gap_pt": 3.2634,
+        "min_weekday_gap_pt": 2.1081,
+        "min_date_cell_gap_pt": 1.0801
+      }
     },
     "uk-mono-menologion-A2.pdf": {
       "year": 2027,
@@ -142,10 +245,21 @@
       "palette": "mono",
       "style": "julian",
       "passed": true,
-      "sha256": "3684986463e7e49123b8ad4df1a71a6f760d3af148b799ba0f9e47cea61744f4",
+      "sha256": "42ee1bdebd823dd8ee667ae41089727ace72a28d206aa3864436df46e7fc8dc9",
       "pages_checked": 1,
       "date_cells_checked": 365,
-      "embedded_digit_pairs": 685
+      "embedded_digit_pairs": 685,
+      "band_geometry": {
+        "month_ribbons": 12,
+        "small_panel_headers": 0,
+        "weekday_bands": 0,
+        "date_grid_cells": 0,
+        "date_grid_glyphs": 0,
+        "classic_date_table_rules": 59,
+        "min_title_gap_pt": 0.9776,
+        "min_weekday_gap_pt": null,
+        "min_date_cell_gap_pt": null
+      }
     },
     "uk-mono-menologion-A1.pdf": {
       "year": 2027,
@@ -156,10 +270,21 @@
       "palette": "mono",
       "style": "julian",
       "passed": true,
-      "sha256": "f0ed5f49d9a206dc8e3fb5cd01f7835fcef205b2097e3f54c8c810c6127a4eef",
+      "sha256": "f3aee9af9a5de4db7283bc4aeceab0de8fa2bc87d8b5c2b30ffe781c408e4d9c",
       "pages_checked": 1,
       "date_cells_checked": 365,
-      "embedded_digit_pairs": 685
+      "embedded_digit_pairs": 685,
+      "band_geometry": {
+        "month_ribbons": 12,
+        "small_panel_headers": 0,
+        "weekday_bands": 0,
+        "date_grid_cells": 0,
+        "date_grid_glyphs": 0,
+        "classic_date_table_rules": 59,
+        "min_title_gap_pt": 1.166,
+        "min_weekday_gap_pt": null,
+        "min_date_cell_gap_pt": null
+      }
     },
     "en-color-liturgical-A5.pdf": {
       "year": 2027,
@@ -170,10 +295,21 @@
       "palette": "color",
       "style": "julian",
       "passed": true,
-      "sha256": "e8a385b0e1ae41541d10bf13ea72b0e417df3f893783e2a92958869b892c3172",
+      "sha256": "cf5a272273333ae45de40cc3d680593be5ead5cf58f1fe39b3a5e1972a8978ed",
       "pages_checked": 292,
       "date_cells_checked": 365,
-      "embedded_digit_pairs": 4587
+      "embedded_digit_pairs": 4587,
+      "band_geometry": {
+        "month_ribbons": 12,
+        "small_panel_headers": 1,
+        "weekday_bands": 0,
+        "date_grid_cells": 0,
+        "date_grid_glyphs": 0,
+        "classic_date_table_rules": 0,
+        "min_title_gap_pt": 1.6497,
+        "min_weekday_gap_pt": null,
+        "min_date_cell_gap_pt": null
+      }
     },
     "en-color-flip-A5.pdf": {
       "year": 2027,
@@ -184,10 +320,21 @@
       "palette": "color",
       "style": "julian",
       "passed": true,
-      "sha256": "152f7ce4161c11cf40ec33670f6482919ae86f40f9a73834de0b39a8fcdc8f87",
+      "sha256": "c7ccaf9c660445d6ff0e023a6064da09b0f41e7bcdd9a5dac6e7b6fb71aebee1",
       "pages_checked": 14,
       "date_cells_checked": 365,
-      "embedded_digit_pairs": 86
+      "embedded_digit_pairs": 86,
+      "band_geometry": {
+        "month_ribbons": 12,
+        "small_panel_headers": 1,
+        "weekday_bands": 12,
+        "date_grid_cells": 365,
+        "date_grid_glyphs": 2067,
+        "classic_date_table_rules": 0,
+        "min_title_gap_pt": 2.6627,
+        "min_weekday_gap_pt": 6.3115,
+        "min_date_cell_gap_pt": 1.0801
+      }
     },
     "en-color-wall-A3.pdf": {
       "year": 2027,
@@ -198,10 +345,21 @@
       "palette": "color",
       "style": "julian",
       "passed": true,
-      "sha256": "6f6df5ee954c5d371092fb739bf956e55b2984b875a8effb4f54d69d1e00126b",
+      "sha256": "638394f1d91d5b19f6f8e054ec666e2e6e4b5adb35262fef53415d69d02883ff",
       "pages_checked": 1,
       "date_cells_checked": 365,
-      "embedded_digit_pairs": 26
+      "embedded_digit_pairs": 26,
+      "band_geometry": {
+        "month_ribbons": 12,
+        "small_panel_headers": 1,
+        "weekday_bands": 12,
+        "date_grid_cells": 365,
+        "date_grid_glyphs": 2067,
+        "classic_date_table_rules": 0,
+        "min_title_gap_pt": 3.1244,
+        "min_weekday_gap_pt": 3.1969,
+        "min_date_cell_gap_pt": 1.0801
+      }
     },
     "en-color-menologion-A2.pdf": {
       "year": 2027,
@@ -212,10 +370,21 @@
       "palette": "color",
       "style": "julian",
       "passed": true,
-      "sha256": "02b38043b879d5322636190fc293d0dbd8a4f35e6af5e144ba91c1ccc221dac8",
+      "sha256": "6bb51471123379602be0de68edf43d3bcc5d5f2ac203d6661377839d9f8a1b16",
       "pages_checked": 1,
       "date_cells_checked": 365,
-      "embedded_digit_pairs": 651
+      "embedded_digit_pairs": 651,
+      "band_geometry": {
+        "month_ribbons": 12,
+        "small_panel_headers": 0,
+        "weekday_bands": 0,
+        "date_grid_cells": 0,
+        "date_grid_glyphs": 0,
+        "classic_date_table_rules": 59,
+        "min_title_gap_pt": 0.9776,
+        "min_weekday_gap_pt": null,
+        "min_date_cell_gap_pt": null
+      }
     },
     "en-color-menologion-A1.pdf": {
       "year": 2027,
@@ -226,10 +395,21 @@
       "palette": "color",
       "style": "julian",
       "passed": true,
-      "sha256": "4df1f9a5f7e2d216044c11199a4cf99c36da8e71b351ecf89f63ee0f33e743e3",
+      "sha256": "72f0dda27b62a38495247e1e8e1bf0980c2274d96707de917cce3037c39c174c",
       "pages_checked": 1,
       "date_cells_checked": 365,
-      "embedded_digit_pairs": 651
+      "embedded_digit_pairs": 651,
+      "band_geometry": {
+        "month_ribbons": 12,
+        "small_panel_headers": 0,
+        "weekday_bands": 0,
+        "date_grid_cells": 0,
+        "date_grid_glyphs": 0,
+        "classic_date_table_rules": 59,
+        "min_title_gap_pt": 1.1662,
+        "min_weekday_gap_pt": null,
+        "min_date_cell_gap_pt": null
+      }
     },
     "en-mono-liturgical-A5.pdf": {
       "year": 2027,
@@ -240,10 +420,21 @@
       "palette": "mono",
       "style": "julian",
       "passed": true,
-      "sha256": "ce2759dff8071da0da65b6d3e9e4e0d5b2155ad09350d16a066aad2e0004e0f9",
+      "sha256": "cd718ee9806a2ebf24631b1145c469a52520399455443b0ee9a44684615d8109",
       "pages_checked": 292,
       "date_cells_checked": 365,
-      "embedded_digit_pairs": 4587
+      "embedded_digit_pairs": 4587,
+      "band_geometry": {
+        "month_ribbons": 12,
+        "small_panel_headers": 1,
+        "weekday_bands": 0,
+        "date_grid_cells": 0,
+        "date_grid_glyphs": 0,
+        "classic_date_table_rules": 0,
+        "min_title_gap_pt": 1.6497,
+        "min_weekday_gap_pt": null,
+        "min_date_cell_gap_pt": null
+      }
     },
     "en-mono-flip-A5.pdf": {
       "year": 2027,
@@ -254,10 +445,21 @@
       "palette": "mono",
       "style": "julian",
       "passed": true,
-      "sha256": "42ed6e6f72a3c1a5d61a1b6f24cf19780c88028c4e57310203d02935d42dbc6f",
+      "sha256": "c81d471cc1c6a1b9c43765c08edb1d2c2299de0c045d621547843fe978269a9b",
       "pages_checked": 14,
       "date_cells_checked": 365,
-      "embedded_digit_pairs": 86
+      "embedded_digit_pairs": 86,
+      "band_geometry": {
+        "month_ribbons": 12,
+        "small_panel_headers": 1,
+        "weekday_bands": 12,
+        "date_grid_cells": 365,
+        "date_grid_glyphs": 2067,
+        "classic_date_table_rules": 0,
+        "min_title_gap_pt": 2.6627,
+        "min_weekday_gap_pt": 6.3115,
+        "min_date_cell_gap_pt": 1.0801
+      }
     },
     "en-mono-wall-A3.pdf": {
       "year": 2027,
@@ -268,10 +470,21 @@
       "palette": "mono",
       "style": "julian",
       "passed": true,
-      "sha256": "7bb3c713a7d459c39d7abd3a29e2b231a69b0b29ba5874e0db73b65b2fb23081",
+      "sha256": "ead48456240dcf5db0aafbe8760fea22642fe850f574e1643a411116d1ae9506",
       "pages_checked": 1,
       "date_cells_checked": 365,
-      "embedded_digit_pairs": 26
+      "embedded_digit_pairs": 26,
+      "band_geometry": {
+        "month_ribbons": 12,
+        "small_panel_headers": 1,
+        "weekday_bands": 12,
+        "date_grid_cells": 365,
+        "date_grid_glyphs": 2067,
+        "classic_date_table_rules": 0,
+        "min_title_gap_pt": 3.1244,
+        "min_weekday_gap_pt": 3.1969,
+        "min_date_cell_gap_pt": 1.0801
+      }
     },
     "en-mono-menologion-A2.pdf": {
       "year": 2027,
@@ -282,10 +495,21 @@
       "palette": "mono",
       "style": "julian",
       "passed": true,
-      "sha256": "bdbe0d31cf74c416d86c7b4fc30516d6cdb08b9a0fa58bbea4717ba92d8462d1",
+      "sha256": "090c6e839b75b75b96bc060fd5e4798d8d73e8eda817bcabba68c2214a42f11b",
       "pages_checked": 1,
       "date_cells_checked": 365,
-      "embedded_digit_pairs": 651
+      "embedded_digit_pairs": 651,
+      "band_geometry": {
+        "month_ribbons": 12,
+        "small_panel_headers": 0,
+        "weekday_bands": 0,
+        "date_grid_cells": 0,
+        "date_grid_glyphs": 0,
+        "classic_date_table_rules": 59,
+        "min_title_gap_pt": 0.9776,
+        "min_weekday_gap_pt": null,
+        "min_date_cell_gap_pt": null
+      }
     },
     "en-mono-menologion-A1.pdf": {
       "year": 2027,
@@ -296,10 +520,21 @@
       "palette": "mono",
       "style": "julian",
       "passed": true,
-      "sha256": "d54ae8624890ca9e48128cdd54db82493cebe78d8ae7c75d10f938e8920e539c",
+      "sha256": "5050ce761f2dd1ae9d094b40e88e4a636832a3f265f84f23516490235f5dfa78",
       "pages_checked": 1,
       "date_cells_checked": 365,
-      "embedded_digit_pairs": 651
+      "embedded_digit_pairs": 651,
+      "band_geometry": {
+        "month_ribbons": 12,
+        "small_panel_headers": 0,
+        "weekday_bands": 0,
+        "date_grid_cells": 0,
+        "date_grid_glyphs": 0,
+        "classic_date_table_rules": 59,
+        "min_title_gap_pt": 1.1662,
+        "min_weekday_gap_pt": null,
+        "min_date_cell_gap_pt": null
+      }
     },
     "extra-2028-02-uk-revised-mono-liturgical-A5.pdf": {
       "year": 2028,
@@ -310,10 +545,21 @@
       "palette": "mono",
       "style": "revised",
       "passed": true,
-      "sha256": "1517a86c1b061f451b836846c9bba556a1b77ff70d65784fe72258a8aa97683d",
+      "sha256": "acc560dd8584c7a3d65426ce1eab648f7b903bc4f2da5e6552ac30f4eec4615f",
       "pages_checked": 24,
       "date_cells_checked": 29,
-      "embedded_digit_pairs": 317
+      "embedded_digit_pairs": 317,
+      "band_geometry": {
+        "month_ribbons": 1,
+        "small_panel_headers": 1,
+        "weekday_bands": 0,
+        "date_grid_cells": 0,
+        "date_grid_glyphs": 0,
+        "classic_date_table_rules": 0,
+        "min_title_gap_pt": 4.0295,
+        "min_weekday_gap_pt": null,
+        "min_date_cell_gap_pt": null
+      }
     },
     "extra-2028-02-en-gregorian-color-flip-A5.pdf": {
       "year": 2028,
@@ -324,10 +570,21 @@
       "palette": "color",
       "style": "gregorian",
       "passed": true,
-      "sha256": "16b5c95a25051a42665215e4b798ec5ac1dc8cc22b5ef7ca16c551ee1eefff2c",
+      "sha256": "7b48d95a07bf64080adb422f80f1749a67b911f4999abac67259ca8721df8c35",
       "pages_checked": 2,
       "date_cells_checked": 29,
-      "embedded_digit_pairs": 24
+      "embedded_digit_pairs": 24,
+      "band_geometry": {
+        "month_ribbons": 1,
+        "small_panel_headers": 1,
+        "weekday_bands": 1,
+        "date_grid_cells": 29,
+        "date_grid_glyphs": 49,
+        "classic_date_table_rules": 0,
+        "min_title_gap_pt": 5.3075,
+        "min_weekday_gap_pt": 6.3115,
+        "min_date_cell_gap_pt": 9.816
+      }
     },
     "extra-2026-12-en-julian-mono-menologion-A2.pdf": {
       "year": 2026,
@@ -338,15 +595,75 @@
       "palette": "mono",
       "style": "julian",
       "passed": true,
-      "sha256": "b4b226f7e09c7cee0b5dcfb2e3f48038d028956153a613cdc73f0d858e9db50b",
+      "sha256": "616099434658d0d9f2d6c6878c2883af6428e01acfeab4ea8e0bef05338819a4",
       "pages_checked": 1,
       "date_cells_checked": 31,
-      "embedded_digit_pairs": 297
+      "embedded_digit_pairs": 297,
+      "band_geometry": {
+        "month_ribbons": 3,
+        "small_panel_headers": 0,
+        "weekday_bands": 0,
+        "date_grid_cells": 0,
+        "date_grid_glyphs": 0,
+        "classic_date_table_rules": 31,
+        "min_title_gap_pt": 3.7595,
+        "min_weekday_gap_pt": null,
+        "min_date_cell_gap_pt": null
+      }
     }
+  },
+  "android_runtime": {
+    "run_id": 50037902199,
+    "artifact_id": 17108147292,
+    "artifact_sha256": "8b9951392a752717869b2bd4676fb7dc19c241b7723e790a874f2b404e732ee1",
+    "connected_pass": 73,
+    "connected_fail": 0,
+    "connected_skip": 1,
+    "dedicated_skip": "PDF matrix is separately run",
+    "jvm_pass": 131,
+    "jvm_fail": 0,
+    "jvm_skip": 0,
+    "lint_errors": 0,
+    "lint_warnings": 50,
+    "narrow_profiles": [
+      {
+        "viewport_dp": [
+          320,
+          526
+        ],
+        "orientation": "portrait",
+        "font_scale": 1.6,
+        "ime_visible": true,
+        "passed": 4
+      },
+      {
+        "viewport_dp": [
+          526,
+          320
+        ],
+        "orientation": "landscape",
+        "font_scale": 1.6,
+        "ime_visible": true,
+        "passed": 4
+      }
+    ],
+    "vectors": 31,
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "superseded_pre_band_proof": {
+    "code_head": "e18a1cfcae38d79272bf92009074c5e3e1dd255e",
+    "run_id": 50034387924,
+    "artifact_id": 17107550040,
+    "artifact_sha256": "91a1ab7c8c8a297410119e820e4aa12ce8217d11f041b70ad6f1add7ce7b47c0"
   },
   "limits": [
     "Scope is exactly the named exports, not every year, PDF reader or available printer.",
     "Digit outline comparisons use embedded TrueType glyphs; fallback text is checked structurally.",
     "Physical Pixel retest and print remain separate. This is not a release readiness decision."
-  ]
+  ],
+  "release_readiness": "NOT READY",
+  "standalone_apk": "Not built for handoff. Separate approval required."
 }
