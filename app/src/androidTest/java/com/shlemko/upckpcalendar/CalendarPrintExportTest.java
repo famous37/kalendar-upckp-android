@@ -110,6 +110,7 @@ public final class CalendarPrintExportTest {
         export(ctx, data, dir, uk, "wall-A3.pdf", CalendarPrintPdf.WALL, CalendarPrintPdf.A3, true, 1);
         export(ctx, data, dir, uk, "menologion-A2.pdf", CalendarPrintPdf.CLASSIC, CalendarPrintPdf.A2, true, 1);
         export(ctx, data, dir, uk, "menologion-A1.pdf", CalendarPrintPdf.CLASSIC, CalendarPrintPdf.A1, true, 1);
+        exportTypographyMatrix(ctx,data,dir,uk);
         // Exercise real PDF rendering for leap years, a non-leap century and
         // all calendar styles/locales, independently of the golden 2027 suite.
         for(int year:new int[]{2024,2027,2100}){
@@ -185,6 +186,61 @@ public final class CalendarPrintExportTest {
         }
         assertNull("PDF suite regained network during export",ctx.getSystemService(
                 android.net.ConnectivityManager.class).getActiveNetwork());
+    }
+    /** The other 15 annual exports plus three independently inspectable samples.
+     * The original five Ukrainian colour files are reused, not generated twice. */
+    private void exportTypographyMatrix(Context ctx,CalendarData data,File baseline,Locale uk)throws Exception{
+        File matrix=new File(baseline,"typography");
+        assertTrue(matrix.isDirectory()||matrix.mkdirs());
+        int[][] kinds={{CalendarPrintPdf.FULL,CalendarPrintPdf.A5},{CalendarPrintPdf.FLIP,CalendarPrintPdf.A5},
+            {CalendarPrintPdf.WALL,CalendarPrintPdf.A3},{CalendarPrintPdf.CLASSIC,CalendarPrintPdf.A2},
+            {CalendarPrintPdf.CLASSIC,CalendarPrintPdf.A1}};
+        String[] names={"liturgical-A5","flip-A5","wall-A3","menologion-A2","menologion-A1"};
+        for(Locale locale:new Locale[]{uk,Locale.ENGLISH})for(boolean color:new boolean[]{true,false}){
+            if(locale.equals(uk)&&color)continue;
+            for(int i=0;i<kinds.length;i++){
+                CalendarPrintPdf.Options options=new CalendarPrintPdf.Options(2027,0,kinds[i][0],kinds[i][1],
+                    CalendarStyle.JULIAN,locale,i!=0,color);
+                writeMatrix(ctx,data,matrix,locale.getLanguage()+"-"+(color?"color":"mono")+"-"+names[i],options,i==1?14:i==0?-1:1);
+            }
+        }
+        writeMatrix(ctx,data,matrix,"extra-2028-02-uk-revised-mono-liturgical-A5",
+            new CalendarPrintPdf.Options(2028,2,CalendarPrintPdf.FULL,CalendarPrintPdf.A5,CalendarStyle.REVISED_JULIAN,uk,false,false),-1);
+        writeMatrix(ctx,data,matrix,"extra-2028-02-en-gregorian-color-flip-A5",
+            new CalendarPrintPdf.Options(2028,2,CalendarPrintPdf.FLIP,CalendarPrintPdf.A5,CalendarStyle.GREGORIAN,Locale.ENGLISH,true,true),2);
+        writeMatrix(ctx,data,matrix,"extra-2026-12-en-julian-mono-menologion-A2",
+            new CalendarPrintPdf.Options(2026,12,CalendarPrintPdf.CLASSIC,CalendarPrintPdf.A2,CalendarStyle.JULIAN,Locale.ENGLISH,true,false),1);
+    }
+    private void writeMatrix(Context ctx,CalendarData data,File parent,String label,
+            CalendarPrintPdf.Options options,int pageCount)throws Exception{
+        File file=new File(parent,label+".pdf");
+        try(FileOutputStream out=new FileOutputStream(file)){CalendarPrintPdf.write(ctx,data,options,out);}
+        assertTrue(label,file.length()>1000);
+        try(ParcelFileDescriptor fd=ParcelFileDescriptor.open(file,ParcelFileDescriptor.MODE_READ_ONLY);
+            PdfRenderer pdf=new PdfRenderer(fd)){
+            int n=pdf.getPageCount();
+            if(pageCount>0)assertEquals(label,pageCount,n);
+            else assertTrue(label,n>=3);
+            for(int i=0;i<n;i++)try(PdfRenderer.Page page=pdf.openPage(i)){
+                int[] size=options.size();
+                assertEquals(label,size[0],page.getWidth());assertEquals(label,size[1],page.getHeight());
+                // Exercise PDFium on every Android-generated page as well as
+                // the independent host-side text and glyph audits.
+                float scale=300f/Math.max(size[0],size[1]);
+                Bitmap b=Bitmap.createBitmap(Math.max(1,Math.round(size[0]*scale)),
+                    Math.max(1,Math.round(size[1]*scale)),Bitmap.Config.ARGB_8888);
+                try{
+                    b.eraseColor(android.graphics.Color.WHITE);
+                    page.render(b,null,null,PdfRenderer.Page.RENDER_MODE_FOR_PRINT);
+                    boolean ink=false;
+                    for(int y=1;!ink&&y<b.getHeight();y+=2)for(int x=1;x<b.getWidth();x+=2){
+                        if((b.getPixel(x,y)&0xffffff)<0xf0f0f0){ink=true;break;}
+                    }
+                    assertTrue(label+" blank page "+(i+1),ink);
+                }finally{b.recycle();}
+            }
+            android.util.Log.i("CalendarPrintQA","TYPOGRAPHY "+label+" pages="+n+" rendered_with=Android_PdfRenderer");
+        }
     }
     private void assertVariant(Context ctx,CalendarData data,CalendarPrintPdf.Options options,int count) throws Exception {
         String label=options.year+"-"+options.month+"-"+options.style+"-"+options.locale.getLanguage()+

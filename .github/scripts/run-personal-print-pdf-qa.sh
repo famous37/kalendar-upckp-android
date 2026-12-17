@@ -45,7 +45,28 @@ done
 qa_rc=0
 python tools/check_print_release.py "$out/pdfs" --output "$out/report.json" --render-dir "$out/rendered" || qa_rc=$?
 python -c 'import json,sys; r=json.load(open(sys.argv[1])); print(json.dumps({k:{"status":v.get("status"),"error":v.get("error"),"text_errors":v.get("text_errors"),"geometry_errors":v.get("geometry",{}).get("errors"),"identity_errors":v.get("identity",{}).get("errors")} for k,v in r["files"].items()},ensure_ascii=False,indent=2))' "$out/report.json"
+# Transfer extension PDFs to transient scratch only. Publish the all-page
+# proof/contact sheets and original five review PDFs, never any APK.
+extra="$RUNNER_TEMP/print-matrix-pdfs"
+mkdir -p "$extra"
+python tools/check_print_matrix.py --names > "$out/matrix-expected.txt"
+test "$(wc -l < "$out/matrix-expected.txt")" -eq 18
+while IFS= read -r name; do
+  tmp="$extra/$name.part"
+  if adb exec-out run-as "$pkg" cat "files/calendar-print-qa-2027/typography/$name" > "$tmp" && test "$(wc -c < "$tmp")" -gt 1000 && test "$(head -c 5 "$tmp")" = "%PDF-"; then
+    mv "$tmp" "$extra/$name"
+  else
+    echo "::error::Android PDF transfer failed: $name"
+    rm -f "$tmp"
+    transfer_rc=1
+  fi
+done < "$out/matrix-expected.txt"
+matrix_rc=0
+python tools/check_print_matrix.py "$out/pdfs" "$extra" \
+  --output "$out/typography/report.json" --contact-dir "$out/typography/contact-sheets" \
+  | tee "$out/typography-summary.txt" || matrix_rc=$?
 test "$instrument_rc" -eq 0
 grep -F 'OK (1 test)' "$out/android-test.txt"
 test "$transfer_rc" -eq 0
 test "$qa_rc" -eq 0
+test "$matrix_rc" -eq 0
