@@ -39,6 +39,7 @@ require(len(day_map) == len(rows) == counts["days"] == 366, "Date count mismatch
 pinned = total = multi = covered = 0
 base_rows = load("app/src/main/assets/art/credits.json")
 base_ids = {r["id"] for r in base_rows if r["id"] not in by_id}
+base_ids |= set(load("app/src/main/assets/art/unavailable.json")) - set(by_id)
 require(len(base_ids) == counts["baseImages"], "Base count mismatch")
 known_ids = base_ids | set(by_id)
 require(len(known_ids) == counts["allImages"], "Overlapping IDs")

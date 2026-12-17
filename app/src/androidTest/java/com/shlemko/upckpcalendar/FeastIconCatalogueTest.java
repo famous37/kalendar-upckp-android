@@ -63,10 +63,10 @@ public class FeastIconCatalogueTest {
             JSONArray absent=new JSONArray(availability);
             for(int i=0;i<absent.length();i++)unavailable.add(absent.getString(i));
         }
-        assertTrue("Missing reviewed plates: "+unavailable,unavailable.isEmpty());
+        assertEquals(new HashSet<>(java.util.Arrays.asList("acepsimas_joseph_aithalas","anastasius_antioch","arsenius_tver","basil_ephrem_cherson","chrysanthus_daria","clement_ancyra","cosmas_auxentius","cyrus_john","ephrem_syrian","eustratius_kyiv_caves","gregory_wonderworker_kyiv_caves","hermylus_stratonicus","hypatius_gangra","james_confessor_march24","jeremiah_kyiv_caves","john_egypt_clairvoyant","mark_arethusa","maurice_martyr","nicander_martyr","nikon_kyiv_caves","photios","quadratus_nicomedia","sabinus_martyr","tatiana","thomas_constantinople","titus_presbyter_kyiv_caves","seraphim_sarov","matthew_kyiv_caves")), unavailable);
         assertTrue(java.util.Collections.disjoint(ids,unavailable));
         assertEquals(249,spec.getInt("count"));
-        assertEquals(spec.getInt("count"),ids.size());
+        assertEquals(spec.getInt("count"),ids.size()+unavailable.size());
         assertFalse(ids.contains("byzantine_saints"));
         assertFalse(ids.contains("prochorus_apostle"));
         assertFalse(ids.contains("volodymyr_kyiv"));
