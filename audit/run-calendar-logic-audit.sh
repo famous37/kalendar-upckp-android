@@ -7,7 +7,7 @@ qa=$(mktemp -d)
 trap 'rm -rf "$qa"' EXIT
 mkdir -p "$qa/classes"
 main=(CalendarMath CalendarStyle MonthGrid LiturgicalCalendar FeastNames Menologion2019 TypikonRules SundayCycle MeetingCycle SaintCoincidences FixedLectionary LectionaryCycle ServiceRank PsalterCycle AnnunciationCycle AnnunciationHolyWeek AnnunciationPaschal)
-standalone=(CalendarFormulaTest FixedLectionaryFormulaTest UniversalCalendarAudit)
+standalone=(CalendarFormulaTest FixedLectionaryFormulaTest CivilDateWindowAudit UniversalCalendarAudit)
 unit=(CalendarStyleTest SourceCalendarParityTest MarkChapterTest MeetingCycleTest SaintCoincidencesTest LectionaryCycleTest PsalterCycleTest AnnunciationCycleTest AnnunciationHolyWeekTest AnnunciationPaschalTest AnnunciationLiturgyTest DormitionFastTest LentenCollisionTest LentenFastRegressionTest ModerateFastRankTest PassionGospelsTest RoyalHoursTest)
 files=()
 for c in "${main[@]}"; do files+=("$src/$c.java"); done
