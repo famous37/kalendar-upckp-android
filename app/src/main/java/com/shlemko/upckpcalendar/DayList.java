@@ -52,6 +52,17 @@ final class DayList extends RecyclerView {
         final TextView text;
         Holder(View root,TextView text){super(root);this.text=text;}
     }
+    void setPanelInsets(int top,int bottom){
+        if(getPaddingTop()==top&&getPaddingBottom()==bottom&&!getClipToPadding())return;
+        // Relayout after a status-bar or title-size change without hiding
+        // the current record beneath the toolbar or losing the saved offset.
+        int position=layout.findFirstVisibleItemPosition();
+        View anchor=position==NO_POSITION?null:layout.findViewByPosition(position);
+        int offset=anchor==null?0:layout.getDecoratedTop(anchor)-getPaddingTop();
+        setPadding(getPaddingLeft(),top,getPaddingRight(),bottom);
+        setClipToPadding(false);
+        if(anchor!=null)layout.scrollToPositionWithOffset(position,offset);
+    }
     int firstRow(){return Math.max(0,layout.findFirstVisibleItemPosition());}
     int rowOffset(){
         View row=layout.findViewByPosition(firstRow());

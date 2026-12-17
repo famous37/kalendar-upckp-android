@@ -26,8 +26,18 @@ public class SystemBarsTest {
             list.getLocationInWindow(listXY);
             top.getLocationInWindow(topXY);
             bottom.getLocationInWindow(bottomXY);
-            assertTrue("Day under toolbar",listXY[1]>=topXY[1]+top.getHeight());
-            assertTrue("Day under navigation",listXY[1]+list.getHeight()<=bottomXY[1]);
+            assertTrue("Content must extend behind toolbar",listXY[1]<=topXY[1]);
+            assertTrue("Content must extend behind navigation",listXY[1]+list.getHeight()>=bottomXY[1]+bottom.getHeight());
+            assertTrue("First row starts clear of toolbar",list.getPaddingTop()>=top.getHeight());
+            assertTrue("Last row ends clear of navigation",list.getPaddingBottom()>=bottom.getHeight());
+            assertFalse(((android.view.ViewGroup)list).getClipToPadding());
+            for(View panel:new View[]{top,bottom}){
+                assertTrue(panel.getBackground() instanceof android.graphics.drawable.GradientDrawable);
+                int[] colors=((android.graphics.drawable.GradientDrawable)panel.getBackground()).getColors();
+                assertNotNull(colors);
+                assertTrue(colors.length>=2);
+                for(int color:colors)assertTrue("Panels retain translucency",Color.alpha(color)<255);
+            }
             if(Build.VERSION.SDK_INT>=30)assertEquals(0,root.getPaddingTop());
             if(Build.VERSION.SDK_INT<35){
                 assertEquals(Color.TRANSPARENT,a.getWindow().getStatusBarColor());

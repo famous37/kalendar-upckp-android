@@ -189,17 +189,21 @@ public final class MainActivity extends Activity {
         if(pageView==null||stage==null||bar==null||tabs==null)return;
         int top=Math.max(safeTop+ui.dp(48),bar.getHeight());
         int bottom=keyboardVisible?0:Math.max(safeBottom+ui.dp(48),tabs.getHeight());
-        if(screen==Screen.ARTICLE && pageView instanceof ScrollView){
+        if(screen==Screen.DAY && pageView instanceof DayList){
+            // Version 4.2.2's translucent chrome overlays the scrolling content.
+            // Inset the first/last rows, not the entire RecyclerView.
+            if(stage.getPaddingTop()!=0||stage.getPaddingBottom()!=0)stage.setPadding(0,0,0,0);
+            ((DayList)pageView).setPanelInsets(top,bottom);
+        }else if(screen==Screen.ARTICLE && pageView instanceof ScrollView){
             if(stage.getPaddingTop()!=0||stage.getPaddingBottom()!=0)stage.setPadding(0,0,0,0);
             if(pageView.getPaddingTop()!=top||pageView.getPaddingBottom()!=bottom)pageView.setPadding(pageView.getPaddingLeft(),top,pageView.getPaddingRight(),bottom);
             ((ScrollView)pageView).setClipToPadding(false);
         }else{
-            // Keep list content between the measured bars. At 320 dp / 1.4x
-            // the two-line title is taller than the first layout estimate;
-            // RecyclerView must not restore its first row underneath it.
+            // Keep the month grid, settings and interactive lists unobscured.
             if(stage.getPaddingTop()!=top||stage.getPaddingBottom()!=bottom)stage.setPadding(0,top,0,bottom);
         }
     }
+
     boolean usesCompactMainToolbar(){
         android.content.res.Configuration config=getResources().getConfiguration();
         return config.screenWidthDp<400&&config.fontScale>=1.55f;
@@ -276,27 +280,18 @@ public final class MainActivity extends Activity {
             }
             return;
         }
-        boolean twoColumns=useTwoColumnTabs();
-        LinearLayout tabRow=tabs;
-        if(twoColumns)tabs.setOrientation(LinearLayout.VERTICAL);
         for (int i = 0; i < TABS.length; i++) {
             Screen target = TABS[i];
             boolean active = screen == target;
-            if(twoColumns&&i%2==0){
-                tabRow=ui.row();
-                tabs.addView(tabRow,ui.box(MATCH,WRAP));
-            }
             LinearLayout item=new LinearLayout(this){
                 @Override public CharSequence getAccessibilityClassName(){return android.widget.Button.class.getName();}
             };
-            item.setOrientation(twoColumns?LinearLayout.HORIZONTAL:LinearLayout.VERTICAL);
-            item.setGravity(twoColumns?Gravity.CENTER_VERTICAL:Gravity.CENTER);
+            item.setOrientation(LinearLayout.VERTICAL);
+            item.setGravity(Gravity.CENTER);
             item.setMinimumHeight(ui.dp(TOUCH));
             item.setBackground(ui.pressed(0,RADIUS_MD,0));
-            ImageView glyph=navGlyph(TAB_ICONS[i],active,true,twoColumns);
-            item.addView(glyph,ui.box(twoColumns?38:48,36));
-            TextView label=navLabel(getString(TAB_NAMES[i]),active,twoColumns);
-            item.addView(label,twoColumns?ui.flex():ui.box(MATCH,WRAP));
+            ImageView glyph=navGlyph(TAB_ICONS[i],active,true);
+            item.addView(glyph,ui.box(48,38));
             item.setSelected(active);
             item.setFocusable(true);
             item.setContentDescription(getString(TAB_NAMES[i]));
@@ -315,50 +310,26 @@ public final class MainActivity extends Activity {
                 }
                 navigate(target);
             });
-            tabRow.addView(item,ui.flex());
+            tabs.addView(item,ui.flex());
         }
     }
-    private boolean useTwoColumnTabs(){
-        int width=getResources().getConfiguration().screenWidthDp;
-        if(width>440)return false;
-        // Measure each actual label with the platform's SP conversion
-        // (including non-linear scaling on Android 14+) instead of cutting
-        // labels or reducing the user's requested text size.
-        android.graphics.Paint paint=new android.graphics.Paint();
-        paint.setTypeface(CalendarUi.MEDIUM);
-        paint.setTextSize(android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_SP,
-            SMALL_SP,getResources().getDisplayMetrics()));
-        int available=(ui.dp(width)-ui.dp(12))/TABS.length-ui.dp(8);
-        for(int name:TAB_NAMES)if(paint.measureText(getString(name))>available)return true;
-        return false;
-    }
-    private ImageView navGlyph(int icon,boolean active,boolean enabled,boolean inline){
+    private ImageView navGlyph(int icon,boolean active,boolean enabled){
         ImageView glyph=ui.image(icon,active?ui.accent:ui.muted);
-        if(inline)ui.pad(glyph,7,6,7,6);else ui.pad(glyph,12,6,12,6);
+        ui.pad(glyph,12,7,12,7);
         glyph.setDuplicateParentStateEnabled(true);
+        glyph.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         if(active)glyph.setBackground(ui.pressed(ui.blush,PILL_RADIUS,0));
         if(!enabled&&!active)glyph.setAlpha(.42f);
         return glyph;
-    }
-    private TextView navLabel(String label,boolean active,boolean inline){
-        TextView text=ui.text(label,SMALL_SP,active?ui.accent:ui.muted);
-        text.setGravity(inline?Gravity.START|Gravity.CENTER_VERTICAL:Gravity.CENTER);
-        ui.balance(text);
-        text.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        text.setTag("calendar_tab_label");
-        if(active)text.setTypeface(CalendarUi.MEDIUM);
-        ui.pad(text,inline?5:2,0,inline?4:2,inline?0:3);
-        return text;
     }
     private void articleNav(int icon,String label,boolean enabled,Runnable action,String tag){
         LinearLayout item=ui.column();item.setGravity(Gravity.CENTER);item.setMinimumHeight(ui.dp(48));
         item.setTag(tag);item.setContentDescription(label);item.setEnabled(enabled);item.setFocusable(enabled);
         boolean selected=articleSection<0 && "article_nav_contents".equals(tag);
         item.setBackground(ui.pressed(0,RADIUS_MD,0));item.setSelected(selected);
-        ImageView glyph=navGlyph(icon,selected,enabled,false);
-        item.addView(glyph,ui.box(48,36));
-        TextView caption=navLabel(label,selected,false);
-        item.addView(caption,ui.box(MATCH,WRAP));
+        ImageView glyph=navGlyph(icon,selected,enabled);
+        if(enabled)glyph.setImageTintList(android.content.res.ColorStateList.valueOf(ui.accent));
+        item.addView(glyph,ui.box(48,38));
         if(enabled)item.setOnClickListener(v->action.run());tabs.addView(item,ui.flex());
     }
     private void remember() {

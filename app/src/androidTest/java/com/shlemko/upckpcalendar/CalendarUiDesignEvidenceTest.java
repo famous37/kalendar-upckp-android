@@ -168,14 +168,13 @@ public final class CalendarUiDesignEvidenceTest {
         for(String tag:tabs)onView(withContentDescription(tag)).check((v,e)->{
             if(e!=null)throw e;
             TextView caption=findText(v,tag);
-            assertNotNull(tag,caption);
             if(testing()){
+                assertNull("Icon-only tab: "+tag,caption);
                 assertTrue("Tab touch width: "+tag,v.getWidth()>=dp(v,48));
                 assertTrue("Tab touch height: "+tag,v.getHeight()>=dp(v,48));
-                assertTypeBounds(caption);
-                Rect shown=new Rect();assertTrue(caption.getGlobalVisibleRect(shown));
-                assertEquals(tag,caption.getHeight(),shown.height());
-            }
+                assertEquals(1,((ViewGroup)v).getChildCount());
+                assertTrue(((ViewGroup)v).getChildAt(0) instanceof android.widget.ImageView);
+            }else assertNotNull(tag,caption);
         });
     }
     private static TextView findText(View v,String tag){

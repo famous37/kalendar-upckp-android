@@ -8,8 +8,8 @@ android {
         manifestPlaceholders = [calendarLauncherLabel: '@string/launcher_name']
         minSdk 24
         targetSdk 36
-        versionCode 42030
-        versionName '4.2.3'
+        versionCode 42040
+        versionName '4.2.4'
         buildConfigField 'boolean', 'PLAY_DISTRIBUTION', (project.hasProperty('playDistribution') || project.hasProperty('personalTest')) ? 'true' : 'false'
         testInstrumentationRunner 'com.shlemko.upckpcalendar.CalendarTestRunner'
     }

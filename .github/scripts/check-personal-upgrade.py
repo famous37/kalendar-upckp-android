@@ -55,7 +55,7 @@ def verify(version, code):
         raise RuntimeError("Calendar failed to reach foreground: " + version)
     adb("shell", "input", "keyevent", "HOME")
     time.sleep(1)
-    if code == "42030":
+    if code == "42040":
         launch(version + " after HOME")
         memory = adb("shell", "dumpsys", "meminfo", PKG)
         print("Post-resume debug memory (KiB):", *[line.strip() for line in memory.splitlines()
@@ -87,5 +87,5 @@ adb("shell", "run-as", PKG, "mkdir", "-p", "shared_prefs")
 adb("shell", "-T", "run-as", PKG, "tee", PREFS, data=SEED)
 verify("4.2.2", "42029")
 adb("install", "-r", "-t", apk("."))
-verify("4.2.3-personal", "42030")
+verify("4.2.4-personal", "42040")
 adb("uninstall", PKG)
