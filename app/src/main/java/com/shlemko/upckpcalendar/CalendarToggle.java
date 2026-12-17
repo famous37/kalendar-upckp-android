@@ -83,7 +83,12 @@ final class CalendarToggle extends LinearLayout {
             device.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
             device.addView(control,ui.box(CalendarUi.WRAP,CalendarUi.WRAP));
             stateLabel.setGravity(Gravity.CENTER);
-            ui.above(device,stateLabel,0);
+            // A MATCH_PARENT child in a WRAP_CONTENT column initially took
+            // the 56dp track width and painted the last Ukrainian letter
+            // outside the row. Reserve the wider word, avoiding a jump on toggle.
+            int stateWidth=(int)Math.ceil(Math.max(stateLabel.getPaint().measureText(on),stateLabel.getPaint().measureText(off)))+ui.dp(2);
+            stateLabel.setMinWidth(stateWidth);
+            device.addView(stateLabel,ui.box(CalendarUi.WRAP,CalendarUi.WRAP));
             addView(device,ui.box(CalendarUi.WRAP,CalendarUi.WRAP));
         }
         display(checked);
