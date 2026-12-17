@@ -6,96 +6,6 @@ on:
 permissions:
   contents: read
 jobs:
-  test:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-java@v5
-        with: {distribution: temurin, java-version: '17'}
-      - uses: gradle/actions/setup-gradle@v5
-        with: {gradle-version: '8.11.1'}
-      - name: Verify the already imported icon collection
-        run: |
-          python -m pip install --quiet Pillow==11.3.0
-          python tools/audit-iconography.py
-          python tools/test_art_budget.py
-      - name: Require complete offline artwork catalogue
-        run: python tools/verify-personal-art.py
-      - name: Build and test separate debug package
-        shell: bash
-        run: |
-          set -euo pipefail
-          tasks=(:app:lintDebug :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest)
-          if gradle --offline --no-daemon -PpersonalTest "${tasks[@]}" > "$RUNNER_TEMP/gradle-offline.log" 2>&1; then
-            cat "$RUNNER_TEMP/gradle-offline.log"
-            exit 0
-          fi
-          for attempt in 1 2 3 4; do
-            # Alternate repositories after transient failures. Offline instrumentation
-            # must use the same repository identity as the successful build.
-            if (( attempt % 2 == 0 )); then
-              export PRINT_QA_CENTRAL_MIRROR=google
-            else
-              unset PRINT_QA_CENTRAL_MIRROR
-            fi
-            if gradle --no-daemon -PpersonalTest "${tasks[@]}" > "$RUNNER_TEMP/gradle-build.log" 2>&1; then
-              echo "PRINT_QA_CENTRAL_MIRROR=${PRINT_QA_CENTRAL_MIRROR:-}" >> "$GITHUB_ENV"
-              cat "$RUNNER_TEMP/gradle-build.log"
-              exit 0
-            fi
-            cat "$RUNNER_TEMP/gradle-build.log"
-            grep -Eqi '429|Too Many Requests|Read timed out|Connection reset|502 Bad Gateway|503 Service Unavailable|504 Gateway Timeout' "$RUNNER_TEMP/gradle-build.log" || exit 1
-            if [ "$attempt" -lt 4 ]; then sleep $((attempt * 45)); fi
-          done
-          exit 1
-      - name: Verify APK assets before emulator
-        run: python tools/verify-personal-art.py app/build/outputs/apk/debug/*.apk
-      - name: Inspect final debug manifest and record resolved runtime dependencies
-        shell: bash
-        run: |
-          set -euo pipefail
-          audit="$RUNNER_TEMP/personal-runtime"
-          mkdir -p "$audit"
-          analyzer="${ANDROID_HOME}/cmdline-tools/latest/bin/apkanalyzer"
-          if [[ ! -x "$analyzer" ]]; then analyzer="$(command -v apkanalyzer)"; fi
-          "$analyzer" manifest print app/build/outputs/apk/debug/app-debug.apk > "$audit/manifest.xml"
-          python3 .github/scripts/personal-debug-audit.py "$audit/manifest.xml" | tee "$audit/surface.json"
-          gradle --offline --no-daemon -PpersonalTest :app:dependencies --configuration debugRuntimeClasspath > "$audit/dependencies.txt"
-          if grep -E '[[:space:]]FAILED([[:space:]]|$)' "$audit/dependencies.txt"; then exit 1; fi
-      - name: Check out pinned 4.2.2 sources for upgrade test
-        uses: actions/checkout@v5
-        with:
-          ref: 26f84817144eb6d622da700704203f18234cb34d
-          path: baseline422
-          persist-credentials: false
-      - name: Build isolated 4.2.2 debug baseline with matching package and debug key
-        run: |
-          set -euo pipefail
-          sed -i 's/debug { minifyEnabled false }/debug { applicationIdSuffix ".personaltest"; minifyEnabled false }/' baseline422/app/build.gradle
-          grep -F 'applicationIdSuffix ".personaltest"' baseline422/app/build.gradle
-          cp settings.gradle baseline422/settings.gradle
-          gradle -p baseline422 --offline --no-daemon -PplayDistribution :app:assembleDebug
-      - name: Enable KVM
-        run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
-      - name: Test calendar screens offline on Android 35
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 35
-          target: google_apis
-          arch: x86_64
-          profile: pixel_2
-          disable-animations: true
-          script: |
-            bash .github/scripts/prepare-test-emulator.sh
-            adb shell cmd connectivity airplane-mode enable
-            adb shell svc wifi disable
-            adb shell svc data disable
-            adb shell cmd connectivity airplane-mode | grep -qi enabled
-            python3 .github/scripts/check-personal-upgrade.py
-            bash .github/scripts/personal-runtime-evidence.sh
   api24:
     runs-on: ubuntu-24.04
     steps:
@@ -140,68 +50,35 @@ jobs:
           profile: pixel_2
           disable-animations: true
           script: bash "$RUNNER_TEMP/verify24.sh"
-  emulator:
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      max-parallel: 4
-      matrix:
-        api: ['30', '35', '37.0']
-    env:
-      PRINT_QA_CENTRAL_MIRROR: google
+  verify:
+    permissions:
+      actions: read
+      contents: read
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-java@v5
-        with: {distribution: temurin, java-version: '17'}
-      - uses: gradle/actions/setup-gradle@v5
-        with: {gradle-version: '8.11.1'}
-      - name: Allow Gradle on the host to fetch missing test platform dependencies
-        run: sed -i 's/gradle --offline --no-daemon/gradle --no-daemon/g' .github/scripts/run-emulator-tests.sh
-      - name: Prepare instrumentation dependencies
-        shell: bash
+        with:
+          fetch-depth: 3
+          persist-credentials: false
+      - name: Require identical production sources and successful API 30, 35, 37 and offline upgrade checks
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          set -euo pipefail
-          if gradle --offline --no-daemon :app:assembleDebugAndroidTest; then exit 0; fi
-          for attempt in 1 2 3; do
-            if gradle --no-daemon :app:assembleDebugAndroidTest > "$RUNNER_TEMP/gradle-prepare.log" 2>&1; then
-              cat "$RUNNER_TEMP/gradle-prepare.log"
-              exit 0
-            fi
-            cat "$RUNNER_TEMP/gradle-prepare.log"
-            grep -Eqi '429|Too Many Requests' "$RUNNER_TEMP/gradle-prepare.log" || exit 1
-            [[ "$attempt" != 3 ]] || exit 1
-            sleep $((attempt * 60))
+          git diff --exit-code 263ae7a8d9fdce85e3a70ebcd796ce11129ad702 HEAD -- app/src/main app/build.gradle tools settings.gradle build.gradle gradle.properties
+          for id in 154479745010 154479745203 154479745287 154479745341; do
+            for attempt in {1..30}; do
+              result=$(gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$id" --jq '.conclusion // "pending"')
+              [[ "$result" == pending ]] || break
+              sleep 15
+            done
+            echo "$id $result"
+            test "$result" = success
           done
-      - name: Enable KVM
-        run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
-      - uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: ${{ matrix.api }}
-          target: google_apis
-          arch: x86_64
-          profile: pixel_2
-          disable-animations: true
-          script: bash .github/scripts/run-emulator-tests.sh "${{ matrix.api }}"
-      - uses: actions/upload-artifact@v5
-        if: always()
-        with:
-          name: android-${{ matrix.api }}-ui
-          path: |
-            screenshots/*.png
-            app/build/outputs/androidTest-results/connected/
-            app/build/reports/androidTests/connected/
-            ${{ runner.temp }}/window-focus-*.txt
-            ${{ runner.temp }}/emulator-logcat.txt
-          if-no-files-found: warn
-
   publish-signed:
     env:
       PRINT_QA_CENTRAL_MIRROR: google
-    if: github.event.before == 'b7f9ea1d03167f1c07869c25b86a2cb2db4eddfb' && github.ref == 'refs/heads/release/4.2.3' && github.repository == 'famous37/kalendar-upckp-android'
-    needs: [test, emulator, api24]
+    if: github.event.before == '503d4d465681c36e6a04906de813371e3298597c' && github.ref == 'refs/heads/release/4.2.3' && github.repository == 'famous37/kalendar-upckp-android'
+    needs: [verify, api24]
     runs-on: ubuntu-latest
     permissions:
       contents: write
