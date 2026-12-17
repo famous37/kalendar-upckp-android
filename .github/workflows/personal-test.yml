@@ -68,7 +68,7 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - name: Test calendar screens on Android 35
+      - name: Test calendar screens offline on Android 35
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
@@ -76,7 +76,13 @@ jobs:
           arch: x86_64
           profile: pixel_2
           disable-animations: true
-          script: bash .github/scripts/prepare-test-emulator.sh && gradle --offline --no-daemon -PpersonalTest :app:connectedDebugAndroidTest
+          script: |
+            bash .github/scripts/prepare-test-emulator.sh
+            adb shell cmd connectivity airplane-mode enable
+            adb shell svc wifi disable
+            adb shell svc data disable
+            adb shell cmd connectivity airplane-mode | grep -qi enabled
+            gradle --offline --no-daemon -PpersonalTest -Pandroid.testInstrumentationRunnerArguments.offlineAudit=true :app:connectedDebugAndroidTest
       - name: Upload test APK only in a private repository
         if: github.event_name == 'workflow_dispatch' && inputs.build_confirmed == true && github.event.repository.private
         uses: actions/upload-artifact@v5
