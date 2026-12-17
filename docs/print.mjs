@@ -49,7 +49,7 @@ export function printForm(state,open,tr){
  const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);
  if(bw){let buf=ctx.getImageData(0,0,c.width,c.height),p=buf.data;for(let a=0;a<p.length;a+=4)p[a]=p[a+1]=p[a+2]=Math.round(p[a]*.299+p[a+1]*.587+p[a+2]*.114);ctx.putImageData(buf,0,0)}
  return {image:c.toDataURL('image/jpeg',.89),fit:[w,h],alignment:'center'}};
- if(!k)content.push({stack:[cross(unit*2),{...center(title,29*unit),margin:[0,28,0,8]},center(String(y),58*unit),center(subtitle,17*unit,gold),center(m?names[m-1]:'',15*unit)],margin:[0,height*.19,0,0],pageBreak:'after'});
+ if(!k)content.push({stack:[cross(unit*2),{...center(title,29*unit),margin:[0,28,0,8]},center(String(y),58*unit),center(subtitle,17*unit,gold),center(m?names[m-1]:'',15*unit),{...center(t('Місяцеслов · читання · богослужбовий устав','Menologion · readings · liturgical rubrics'),11*unit,gold),margin:[0,28*unit,0,0]}],margin:[0,height*.19,0,0],pageBreak:'after'});
  if(k>=2)content.push(...heading);
  let grids=[],flips=[],wallArt,wallCaption;
  for(let i=m||1;i<=(m||12);i++){
@@ -73,7 +73,7 @@ export function printForm(state,open,tr){
  ...rows.slice(Math.max(0,first)).filter(r=>r.kind!=='link').map(r=>({text:r.text,bold:r.kind.includes('heading'),color:r.kind.includes('heading')?ink:'#222222',margin:[0,1,0,1]})));
  }continue}
  const daysOfWeek=t(['Пн','Вт','Ср','Чт','Пт','Сб','Нд'],['Mo','Tu','We','Th','Fr','Sa','Su']);
- const u=k===1?width/595:k===2?(m?width/595:width/1700):width/1684;
+ const u=k===1?width/595:k===2?(m?width/595:width/2050):width/1684;
  let node;
  if(k===3){
    const cols=m?3:1, colW=m?(width-54*unit)/3:(width-48*unit)/6;
@@ -110,13 +110,14 @@ export function printForm(state,open,tr){
  }else content.push(...(m?grids:grouping(6,grids)));
  }
  const doc={info:{title:title+' '+y},pageSize:paper,pageOrientation:land?'landscape':'portrait',pageMargins:k===0?[30,32,30,36]:[18*unit,18*unit,18*unit,18*unit],defaultStyle:{font:'NotoSerif',fontSize:paper==='A5'?9:11,lineHeight:1.12},content};
- if(!k)doc.footer=n=>n===1?'':center(String(n),9,gold);
+ if(!k)doc.footer=n=>n===1?'':center(String(n),9,gold);else doc.footer=()=>center(t('Уклав і розробив Василь Шлемко','Compiled and designed by Vasyl Shlemko'),5.5*unit,gold);
  doc.background=()=>({canvas:[{type:'rect',x:8,y:8,w:width-16,h:height-16,lineWidth:.85,lineColor:gold},{type:'rect',x:11,y:11,w:width-22,h:height-22,lineWidth:.35,lineColor:ink}]});
  const blob=await new Promise((resolve,reject)=>{const timeout=setTimeout(()=>reject(Error('timeout')),150000);window.pdfMake.createPdf(doc).getBlob(b=>{clearTimeout(timeout);resolve(b)})});
  if(!token())return;
  activeURL=URL.createObjectURL(blob);out.replaceChildren();
  const preview=document.createElement('button');preview.type='button';preview.className='paperBtn';preview.textContent=tr('Попередній перегляд PDF','PDF preview');preview.onclick=()=>showPreview(blob,out,tr,preview);out.append(preview);
  for(const download of [false,true]){let a=document.createElement('a');a.href=activeURL;a.className='paperBtn';a.textContent=download?tr('Зберегти PDF','Save PDF'):tr('Переглянути й друкувати','Preview and print');if(download)a.download='Calendar-'+y+'-'+(m||'annual')+'-'+paper+'.pdf';else{a.target='_blank';a.rel='noopener'}out.append(a)}
+ if(k){const credits=document.createElement('a');credits.className='credit';credits.href='./data/print-art-attribution.md';credits.target='_blank';credits.rel='noopener';credits.textContent=tr('Джерела історичних ікон','Historical icon sources');out.append(credits)}
  }catch(err){console.error(err);out.textContent=tr('Не вдалося створити PDF. Спробуйте коротший період або перевірте підключення.','Could not create PDF. Try a shorter period or check your connection.')}
  finally{controls.forEach(x=>x.disabled=false)}
  };
