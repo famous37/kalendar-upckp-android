@@ -49,7 +49,7 @@ public class BottomNavigationStyleTest {
         String old=CalendarPreferences.prefs(ctx).getString("language","uk");
         try{
             for(String lang:new String[]{"uk","en"}){
-                rule.getScenario().onActivity(a->a.prefs.edit().putString("language",lang).commit());
+                rule.getScenario().onActivity(a->{a.navigate(MainActivity.Screen.DAY);a.prefs.edit().putString("language",lang).commit();});
                 rule.getScenario().recreate();
                 for(int i=0;i<4;i++){
                     final int index=i;
@@ -64,7 +64,7 @@ public class BottomNavigationStyleTest {
                 rule.getScenario().onActivity(a->verify(a,3,1));
             }
         }finally{
-            rule.getScenario().onActivity(a->a.prefs.edit().putString("language",old).commit());
+            rule.getScenario().onActivity(a->{a.navigate(MainActivity.Screen.DAY);a.prefs.edit().putString("language",old).commit();});
             rule.getScenario().recreate();
         }
     }
