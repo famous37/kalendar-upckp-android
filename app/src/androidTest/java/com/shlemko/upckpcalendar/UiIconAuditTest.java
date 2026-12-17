@@ -28,7 +28,7 @@ public class UiIconAuditTest {
         ArrayList<Field> icons=new ArrayList<>();
         for(Field f:R.drawable.class.getFields())if(f.getName().startsWith("ic_"))icons.add(f);
         icons.sort(Comparator.comparing(Field::getName));
-        assertTrue("Full navigation and notification inventory",icons.size()>=31);
+        assertEquals("30 interface outlines and the system notification silhouette",31,icons.size());
         int side=96, cols=5, rows=(icons.size()+cols-1)/cols;
         Paint label=new Paint(Paint.ANTI_ALIAS_FLAG);label.setTextSize(13);label.setTextAlign(Paint.Align.CENTER);
         for(boolean dark:new boolean[]{false,true}){
@@ -52,6 +52,12 @@ public class UiIconAuditTest {
                         }
                         assertTrue(name+" invisible",pixels>=100);
                         assertTrue(name+" clipped by viewport",left>=2&&top>=2&&right<side-2&&bottom<side-2);
+                        if(!name.equals("ic_notification")){
+                            // Measure the painted bounds on Android, not just the XML viewport.
+                            // Preserve room for asymmetric icon silhouettes and their antialiasing.
+                            assertTrue(name+" optically displaced",
+                                Math.abs(left+right-(side-1))<=18&&Math.abs(top+bottom-(side-1))<=18);
+                        }
                         int x=(i%cols)*164,y=(i/cols)*126;
                         out.drawBitmap(swatch,x+34,y+5,null);
                         out.drawText(name.substring(3),x+82,y+113,label);
