@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   exact-debug:
-    if: github.repository == 'famous37/kalendar-upckp-android' && github.ref == 'refs/heads/test/personal-4.2.2' && github.event.before == 'cee3055882127888fc2abcc242572fcce06c491b' && github.run_attempt == 1
+    if: github.repository == 'famous37/kalendar-upckp-android' && github.ref == 'refs/heads/test/personal-4.2.2' && github.event.before == '4ab14d83c2bde3d543a7304b1c98626f4503ded3' && github.run_attempt == 1
     runs-on: ubuntu-24.04
     timeout-minutes: 28
     env:
@@ -29,6 +29,8 @@ jobs:
         with:
           gradle-version: '8.11.1'
           cache-read-only: true
+      - name: Prepare the already pinned artwork verification dependency
+        run: python3 -m pip install --quiet Pillow==11.3.0
       - name: Build and inspect only the isolated personal debug APK
         shell: bash
         run: |
@@ -89,6 +91,50 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
+      - name: Prepare an exact offline smoke script
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/pixel-install.sh" <<'VERIFY_PIXEL'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          test "$(adb shell getprop ro.kernel.qemu | tr -d "\r")" = 1
+          test "$(adb shell getprop ro.build.version.sdk | tr -d "\r")" = 35
+          target="$RUNNER_TEMP/pixel-apk"
+          apk="$target/$APK_NAME"
+          bash .github/scripts/prepare-test-emulator.sh
+          adb shell cmd connectivity airplane-mode enable
+          adb shell svc wifi disable
+          adb shell svc data disable
+          adb shell cmd connectivity airplane-mode | grep -qi enabled
+          test "$(adb shell settings get global airplane_mode_on | tr -d "\r")" = 1
+          adb install "$apk" | tee "$target/install.txt"
+          grep -qx Success "$target/install.txt"
+          path="$(adb shell pm path "$PACKAGE" | tr -d "\r" | sed -n "s/^package://p")"
+          [[ "$path" == /data/app/*/base.apk && "$path" != *[[:space:]]* ]]
+          expected="$(sha256sum "$apk" | cut -d" " -f1)"
+          installed="$(adb shell sha256sum "$path" | tr -d "\r" | cut -d" " -f1)"
+          test "$installed" = "$expected"
+          adb shell am start -W -n "$PACKAGE/com.shlemko.upckpcalendar.MainActivity" | tee "$target/launch.txt"
+          grep -Eq "^Status: ok" "$target/launch.txt"
+          grep -F "$PACKAGE/" "$target/launch.txt"
+          adb shell uiautomator dump /sdcard/pixel-personal-smoke.xml
+          adb pull /sdcard/pixel-personal-smoke.xml "$target/home.xml"
+          grep -Fq "$PACKAGE" "$target/home.xml"
+          grep -Eq "Церковний календар|Church Calendar" "$target/home.xml"
+          adb exec-out screencap -p > "$target/home.png"
+          test -s "$target/home.png"
+          adb shell pidof "$PACKAGE"
+          test "$(adb shell settings get global airplane_mode_on | tr -d "\r")" = 1
+          {
+            echo "avd=Pixel 2 profile, x86_64, Android 15 / API 35 (not physical)"
+            echo "android_build=$(adb shell getprop ro.build.display.id | tr -d "\r")"
+            echo "airplane_mode=1"
+            echo "installed_sha256=$installed"
+            echo "offline_launch=PASS"
+          } | tee "$target/offline-smoke.txt"
+          VERIFY_PIXEL
+          bash -n "$RUNNER_TEMP/pixel-install.sh"
       - name: Install, hash the installed APK and launch the same bytes offline on Android 15
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2 observed
         with:
@@ -98,44 +144,7 @@ jobs:
           profile: pixel_2
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           disable-animations: true
-          script: |
-            bash -euo pipefail -c '
-              test "$(adb shell getprop ro.kernel.qemu | tr -d "\r")" = 1
-              test "$(adb shell getprop ro.build.version.sdk | tr -d "\r")" = 35
-              target="$RUNNER_TEMP/pixel-apk"
-              apk="$target/$APK_NAME"
-              bash .github/scripts/prepare-test-emulator.sh
-              adb shell cmd connectivity airplane-mode enable
-              adb shell svc wifi disable
-              adb shell svc data disable
-              adb shell cmd connectivity airplane-mode | grep -qi enabled
-              test "$(adb shell settings get global airplane_mode_on | tr -d "\r")" = 1
-              adb install "$apk" | tee "$target/install.txt"
-              grep -qx Success "$target/install.txt"
-              path="$(adb shell pm path "$PACKAGE" | tr -d "\r" | sed -n "s/^package://p")"
-              [[ "$path" == /data/app/*/base.apk && "$path" != *[[:space:]]* ]]
-              expected="$(sha256sum "$apk" | cut -d" " -f1)"
-              installed="$(adb shell sha256sum "$path" | tr -d "\r" | cut -d" " -f1)"
-              test "$installed" = "$expected"
-              adb shell am start -W -n "$PACKAGE/com.shlemko.upckpcalendar.MainActivity" | tee "$target/launch.txt"
-              grep -Eq "^Status: ok" "$target/launch.txt"
-              grep -F "$PACKAGE/" "$target/launch.txt"
-              adb shell uiautomator dump /sdcard/pixel-personal-smoke.xml
-              adb pull /sdcard/pixel-personal-smoke.xml "$target/home.xml"
-              grep -Fq "$PACKAGE" "$target/home.xml"
-              grep -Eq "Церковний календар|Church Calendar" "$target/home.xml"
-              adb exec-out screencap -p > "$target/home.png"
-              test -s "$target/home.png"
-              adb shell pidof "$PACKAGE"
-              test "$(adb shell settings get global airplane_mode_on | tr -d "\r")" = 1
-              {
-                echo "avd=Pixel 2 profile, x86_64, Android 15 / API 35 (not physical)"
-                echo "android_build=$(adb shell getprop ro.build.display.id | tr -d "\r")"
-                echo "airplane_mode=1"
-                echo "installed_sha256=$installed"
-                echo "offline_launch=PASS"
-              } | tee "$target/offline-smoke.txt"
-            '
+          script: bash "$RUNNER_TEMP/pixel-install.sh"
       - name: Seal the internal handoff with the pinned short-lived public certificate
         shell: bash
         run: |
