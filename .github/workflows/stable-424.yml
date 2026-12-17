@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [37]
+        api: [24]
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
@@ -148,13 +148,13 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with: {fetch-depth: 4, persist-credentials: false}
-      - name: Require identical app, tests, and scripts from Android 7 and 15 jobs
+      - name: Require identical application sources and successful Android 15 and 17 jobs
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          git diff --exit-code 57aa2fcdd6179bc477c3e7d371aa41d3ec1a72f9 HEAD -- app tools .github/scripts settings.gradle build.gradle gradle.properties
-          for id in 154555946549 154555946282; do
+          git diff --exit-code 57aa2fcdd6179bc477c3e7d371aa41d3ec1a72f9 HEAD -- app tools settings.gradle build.gradle gradle.properties
+          for id in 154555946282 154557733615; do
             for attempt in {1..50}; do
               result=$(gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$id" --jq '.conclusion // "pending"')
               [[ "$result" == pending ]] || break

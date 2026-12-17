@@ -48,31 +48,11 @@ pkg=com.shlemko.upckpcalendar.beta.personaltest
 namespace=com.shlemko.upckpcalendar
 runner="$pkg.test/$namespace.CalendarTestRunner"
 if [[ "$api" == 24 ]]; then
-    # Android 7 protects the airplane broadcast. Toggle it through Settings,
-    # then verify both the global flag below and the actual network in the app.
-    adb shell am start -W -a android.settings.AIRPLANE_MODE_SETTINGS
-    python3 - <<'PYUI'
-import re
-import subprocess
-import time
-import xml.etree.ElementTree as ET
-
-def shell(*args):
-    return subprocess.check_output(["adb", "shell", *args], timeout=30).decode().strip()
-
-for attempt in range(5):
-    if shell("settings", "get", "global", "airplane_mode_on") == "1":
-        break
-    shell("uiautomator", "dump", "/data/local/tmp/airplane.xml")
-    tree = ET.fromstring(shell("cat", "/data/local/tmp/airplane.xml"))
-    label = next((n for n in tree.iter() if n.get("text", "").lower()=="airplane mode"), None)
-    if label is not None:
-        x,y,r,b = map(int,re.findall(r"\d+",label.get("bounds")))
-        shell("input","tap",str((x+r)//2),str((y+b)//2))
-    time.sleep(1)
-PYUI
-    echo "Verifying the Android 7 Settings toggle"
-    timeout 15s adb shell input keyevent 3
+    # The Android 7 airplane broadcast is protected; avoid flaky UIAutomator
+    # at emulator boot. Disable both transports and assert in-app connectivity.
+    adb shell svc wifi disable
+    adb shell svc data disable
+    adb shell settings put global airplane_mode_on 1
 else
     adb shell cmd connectivity airplane-mode enable
     adb shell svc wifi disable
@@ -107,7 +87,7 @@ run() {
     fi
 }
 echo "Starting 4.2.4 UI and calendar regression tests"
-run chrome "$namespace.SystemBarsTest,$namespace.BottomNavigationStyleTest,$namespace.DayScrollTest"
+run chrome "$namespace.SystemBarsTest,$namespace.BottomNavigationStyleTest,$namespace.DayScrollTest,$namespace.OfflineCalendarTest"
 run reader "$namespace.CalendarArticleTest#nativeScreenAndBack,$namespace.CalendarArticleTest#readerNavigationAndResume,$namespace.EnglishCalendarTest"
 if [[ "$api" == 35 ]]; then
     run calendar "$namespace.CalendarNavigationPolishTest#relatedCommemorationsBackAndReturnAfterRecreation,$namespace.CalendarNavigationPolishTest#pickerRejectsCivilCenturyLeapAndAcceptsJulianLeap,$namespace.CalendarNavigationPolishTest#searchBackRetainsYearAndFixedBookmarkStaysInThatCivilYear,$namespace.CalendarUiTest,$namespace.CalendarPrintTest"
