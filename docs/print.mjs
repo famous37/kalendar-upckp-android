@@ -26,6 +26,7 @@ export function printForm(state,open,tr){
  $('pe').onchange();
  const reset=()=>{if(activeURL)URL.revokeObjectURL(activeURL);activeURL=null;viewer?.destroy().catch(()=>{});viewer=null;out.replaceChildren()};
  form.oninput=reset;
+ $('dialog').addEventListener('close',reset,{once:true});
  form.onsubmit=async ev=>{
  ev.preventDefault();reset();const y=+$('py').value,m=+$('pm').value,k=+$('pe').value,size=$('ps').value,style=+$('pc').value,en=+$('pl').value,bw=+$('pb').value;
  const l=en?'en':'uk',t=(a,b)=>en?b:a;
