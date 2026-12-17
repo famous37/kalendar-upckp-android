@@ -44,7 +44,15 @@ jobs:
             exit 0
           fi
           for attempt in 1 2 3 4; do
+            # Alternate repositories after transient failures. Offline instrumentation
+            # must use the same repository identity as the successful build.
+            if (( attempt % 2 == 0 )); then
+              export PRINT_QA_CENTRAL_MIRROR=google
+            else
+              unset PRINT_QA_CENTRAL_MIRROR
+            fi
             if gradle --no-daemon -PpersonalTest "${tasks[@]}" > "$RUNNER_TEMP/gradle-build.log" 2>&1; then
+              echo "PRINT_QA_CENTRAL_MIRROR=${PRINT_QA_CENTRAL_MIRROR:-}" >> "$GITHUB_ENV"
               cat "$RUNNER_TEMP/gradle-build.log"
               exit 0
             fi
