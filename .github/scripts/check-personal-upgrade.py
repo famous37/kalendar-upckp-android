@@ -1,0 +1,68 @@
+"""In-place debug upgrade on a disposable Android emulator, before instrumentation."""
+import subprocess
+import time
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+PKG = "com.shlemko.upckpcalendar.beta.personaltest"
+PREFS = "shared_prefs/calendar_settings.xml"
+SEED = b"""<map>
+<string name="language">en</string>
+<int name="theme" value="2" />
+<int name="calendar_style" value="1" />
+<int name="reminder_minutes" value="557" />
+<boolean name="daily_reminder" value="true" />
+<boolean name="seasonal" value="true" />
+<boolean name="church_first" value="false" />
+<set name="favorite_old_dates"><string>12-25</string><string>pascha:0</string></set>
+</map>"""
+
+
+def adb(*args, data=None):
+    return subprocess.run(["adb", *args], input=data, stdout=subprocess.PIPE,
+                          check=True, timeout=120).stdout.decode().strip()
+
+
+def apk(root):
+    path, = Path(root).glob("app/build/outputs/apk/debug/*.apk")
+    return str(path)
+
+
+def values(xml):
+    return {node.attrib["name"]: (node.tag, node.get("value"), node.text.strip()
+            if node.tag == "string" else "", sorted(n.text for n in node))
+            for node in ET.fromstring(xml)}
+
+
+def verify(version, code):
+    details = adb("shell", "dumpsys", "package", PKG)
+    if "versionCode=" + code + " " not in details or "versionName=" + version not in details:
+        raise RuntimeError("Unexpected installed version: " + version)
+    result = adb("shell", "am", "start", "-W", "-n",
+                 PKG + "/com.shlemko.upckpcalendar.MainActivity")
+    if "Status: ok" not in result:
+        raise RuntimeError(result)
+    time.sleep(3)
+    activities = adb("shell", "dumpsys", "activity", "activities")
+    if not any(PKG in line and "MainActivity" in line and "resumedactivity" in line.lower()
+               for line in activities.splitlines()):
+        raise RuntimeError("Calendar failed to reach foreground: " + version)
+    adb("shell", "input", "keyevent", "HOME")
+    time.sleep(1)
+    adb("shell", "am", "force-stop", PKG)
+    actual = values(adb("exec-out", "run-as", PKG, "cat", PREFS))
+    for key, value in values(SEED).items():
+        if actual.get(key) != value:
+            raise RuntimeError(f"{version}: changed {key}: {actual.get(key)}")
+    print(version, "foreground launch and eight persisted fields OK", flush=True)
+
+
+if adb("shell", "getprop", "ro.kernel.qemu") != "1":
+    raise RuntimeError("Disposable emulator required")
+adb("install", "-t", apk("baseline422"))
+adb("shell", "run-as", PKG, "mkdir", "-p", "shared_prefs")
+adb("shell", "-T", "run-as", PKG, "tee", PREFS, data=SEED)
+verify("4.2.2", "42029")
+adb("install", "-r", "-t", apk("."))
+verify("4.2.3-personal", "42030")
+adb("uninstall", PKG)
