@@ -1,0 +1,60 @@
+name: Personal Android 17 QPR 16 KiB (debug only)
+on:
+  push:
+    branches: ['test/personal-4.2.2']
+    paths: ['.github/workflows/personal-api37-qpr.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qpr:
+    if: github.repository == 'famous37/kalendar-upckp-android' && github.ref == 'refs/heads/test/personal-4.2.2'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: '17'}
+      - uses: gradle/actions/setup-gradle@v5
+        with: {gradle-version: '8.11.1'}
+      - name: Build only the personal debug app and its tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          build=(gradle --no-daemon -PpersonalTest :app:assembleDebug :app:assembleDebugAndroidTest)
+          if ! "${build[@]}" 2>&1 | tee "$RUNNER_TEMP/build.txt"; then
+            grep -Eqi '429|50[0234]|Read timed out|Could not GET|Connection reset' "$RUNNER_TEMP/build.txt"
+            PRINT_QA_CENTRAL_MIRROR=google "${build[@]}"
+          fi
+      - name: Enable emulator acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      # Keep the base 37.0 results separate: this is the newer 37.2 image.
+      # Test the same API-37 assertions using the documented GLES fallback
+      # after RegionSampling crashed on base images before app installation.
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: '37.0'
+          system-image-api-level: '37.2'
+          target: google_apis_ps16k
+          arch: x86_64
+          profile: pixel_6
+          disk-size: 8G
+          ram-size: 4096M
+          emulator-options: -no-window -no-snapshot -gpu swiftshader -feature -Vulkan -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: |
+            mkdir -p "$RUNNER_TEMP/personal-compatibility"
+            adb shell getprop ro.build.fingerprint | tee "$RUNNER_TEMP/personal-compatibility/avd-build.txt"
+            adb shell getconf PAGE_SIZE | tee "$RUNNER_TEMP/personal-compatibility/avd-pages.txt"
+            bash .github/scripts/personal-compatibility.sh 37.0 google_apis_ps16k
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: personal-compatibility-37.2-google_apis_ps16k
+          path: ${{ runner.temp }}/personal-compatibility/
+          if-no-files-found: warn
+          retention-days: 7
