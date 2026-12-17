@@ -168,5 +168,149 @@
         "issue": "Magi named in Ukrainian legacy table only. Neither annual 2019 Christmas entry supplies these names. Do not silently erase the local record or promote it to an official annual commemoration without another witness."
       }
     ]
+  },
+  "screen_art_identity_join": {
+    "app_head": "02309444ddf5342db0fd184e98c6fb737e9116fc",
+    "manifest_path": "app/src/main/assets/art/credits.json",
+    "manifest_sha256": "faa2de59235920f3587454a14c7499846d89443743af9aab97955afc2be395b7",
+    "scope": "Screen only. Bundled SHA-256 and byte sizes rechecked against all 247 credit records. Source SHA-1 and identities linked to stored evidence, not a fresh download or legal/visual clearance. Menaion panels are represented by separate crops of common source files.",
+    "bundled_webp": 247,
+    "bundled_webp_bytes": 11691620,
+    "distinct_source_sha1": 173,
+    "distinct_derived_sha256": 247,
+    "labels": {
+      "CC BY 2.5": 2,
+      "CC BY-SA 3.0": 3,
+      "CC BY-SA 4.0": 4,
+      "CC0 1.0": 11,
+      "Public Domain Mark 1.0": 207,
+      "Public domain": 18,
+      "Public domain (PD-Art)": 1,
+      "Public domain (dedicated by photographer)": 1
+    },
+    "matched_by_identity_and_revision": {
+      "tools/source-license-audit-result.json": {
+        "metadata": 213,
+        "manual_review_see_screen_art": [
+          "catherine",
+          "mercurius",
+          "prodigal_son"
+        ]
+      }
+    },
+    "matched_additionally_by_candidate_or_derived_digest": {
+      "tools/base-art-originals-audit-result.json": [
+        "all_saints",
+        "annunciation",
+        "apostles",
+        "ascension",
+        "baptism",
+        "dormition",
+        "george",
+        "john",
+        "meeting",
+        "nativity",
+        "nativity_mary",
+        "nicholas",
+        "palm",
+        "pascha",
+        "pentecost",
+        "peter_paul",
+        "presentation",
+        "transfiguration"
+      ],
+      "tools/basil-replacement-audit-result.json": [
+        "basil"
+      ],
+      "tools/cassian-provenance-audit-result.json": [
+        "john_cassian"
+      ],
+      "tools/cross-replacement-audit-result.json": [
+        "cross"
+      ],
+      "tools/ephrem-provenance-audit-result.json": [
+        "ephrem_syrian"
+      ],
+      "tools/final-seven-replacement-audit-result.json": [
+        "cornelius_centurion",
+        "onesimus_apostle",
+        "polycarp"
+      ],
+      "tools/pamphilus-replacement-audit-result.json": [
+        "pamphilus_caesarea"
+      ],
+      "tools/remaining-art-replacement-audit-result.json": [
+        "john_theologian",
+        "maximus_confessor",
+        "theodosius_cenobiarch"
+      ],
+      "tools/replacement-art-audit-result.json": [
+        "matthew_evangelist",
+        "tatiana"
+      ]
+    },
+    "remaining_screen_subjects": [
+      "maurice_martyr",
+      "titus_presbyter_kyiv_caves"
+    ],
+    "print_assets_changed": false
+  },
+  "fixed_bilingual_run": {
+    "app_head": "02309444ddf5342db0fd184e98c6fb737e9116fc",
+    "scope": "Host Java run over CalendarData/ChurchDate loaded from app assets via a test Context, not a device or a full editorial review. Terms compared: nonempty headlines, exact item duplicates within each language, consistent presence of feast and note, Cyrillic in English, and Pascha search by style/year/language.",
+    "civil_years": [
+      1900,
+      2200
+    ],
+    "style_date_pairs": 329814,
+    "blank_headlines": 0,
+    "same_day_identical_entries": 0,
+    "mismatched_feast_or_note_presence": 0,
+    "cyrillic_in_english": 0,
+    "pascha_search_by_style_and_language_2026_2035": {
+      "tested": 60,
+      "failed": 0
+    },
+    "differences_in_saints_list_length": 24411,
+    "julian_2028_sample": {
+      "different_length_dates": 27,
+      "editorial_grouping_examples": {
+        "01-04": "Dionysius and Symeon separately or within a larger list",
+        "06-30": "Twelve apostles named in the UK heading, expanded EN memorial",
+        "07-08": "Grouped copies of the Kazan icon",
+        "08-28": "Seven concluding Kyiv Caves names grouped inside the English Synaxis",
+        "08-30": "Serbian hierarchs grouped differently"
+      },
+      "unresolved_named_magi": "12-25",
+      "keys": [
+        "01-04",
+        "01-10",
+        "01-16",
+        "01-29",
+        "02-03",
+        "03-08",
+        "03-19",
+        "03-24",
+        "03-30",
+        "04-03",
+        "04-19",
+        "04-20",
+        "04-26",
+        "04-29",
+        "05-06",
+        "06-30",
+        "07-08",
+        "08-09",
+        "08-15",
+        "08-27",
+        "08-28",
+        "08-30",
+        "09-09",
+        "10-13",
+        "12-05",
+        "12-11",
+        "12-25"
+      ]
+    }
   }
 }
