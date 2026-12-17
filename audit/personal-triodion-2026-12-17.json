@@ -218,6 +218,18 @@
       ]
     },
     "comparison": "The annual witnesses each have one Hebrews 318 beginning at 7:25 for Theodosius on February 18 and ten other appointments beginning at 7:26. The 2020-01-03 entry in the 2019 volume is for Peter of Kyiv with Luke 24, not Theodosius with John 36. Keep the appointing day distinct. Two annual publications must not be generalized to the text of the Apostolos or treated as independent evidence for a universal incipit.",
-    "apostolos": "The UOC-KP service Apostolos appendix gives Heb 7:26–8:2 for 318 in the common service for a single hierarch and on Lent II, but neither appointment is specifically for Theodosius of Chernihiv. Do not treat the general reading as date-specific evidence."
+    "apostolos": "The UOC-KP service Apostolos appendix gives Heb 7:26–8:2 for 318 in the common service for a single hierarch and on Lent II, but neither appointment is specifically for Theodosius of Chernihiv. Do not treat the general reading as date-specific evidence.",
+    "later_comparator": {
+      "issuer": "Orthodox Church of Ukraine",
+      "year": 2021,
+      "source": "https://www.pomisna.info/wp-content/uploads/2021/02/calendar_2021.pdf#page=12",
+      "Theodosius_pdf_page": 12,
+      "reference": "Heb 7:25–8:2 with Jn 10:9–16",
+      "other_hierarchs_pdf_pages": [
+        6,
+        11
+      ],
+      "limit": "Another later edition may reflect the same inherited practice. Context only, not proof of provenance or the canonical unit. No changes to implementation or 57/58 status."
+    }
   }
 }

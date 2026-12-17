@@ -342,9 +342,17 @@
       "sources": [
         "https://ukrcoc.org/wp-content/uploads/2017/10/Calendar-2018.pdf#page=6",
         "https://ukrcoc.org/wp-content/uploads/2017/10/Calendar-2018.pdf#page=78",
-        "https://www.pravoslaviavolyni.org.ua/stattia/43-pokloninnia-volkhviv/"
+        "https://www.pravoslaviavolyni.org.ua/stattia/43-pokloninnia-volkhviv/",
+        "https://www.pravoslaviavolyni.org.ua/img/img-newspaper/VEV201601134.pdf#page=3"
       ],
-      "provenance": "2018 UOC-KP annual Nativity service appoints Mt 2:1–12 (PDF p. 6), without listing named Magi as saints. The two Nativity days in the UOC-KP 2019 volume likewise do not add a saints row. Priest Andrii Khromiak, Волинські єпархіальні відомості, 2016 № 1 (134), discusses the Adoration in the Byzantine Menologion of Basil II as an episode and distinguishes that from a separate canonical glorification. The old named row remains in calendar.json, without altering the day, art, Gospel or ritual."
+      "provenance": "2018 UOC-KP annual Nativity service appoints Mt 2:1–12 (PDF p. 6), without listing named Magi as saints. The two Nativity days in the UOC-KP 2019 volume likewise do not add a saints row. Priest Andrii Khromiak, Волинські єпархіальні відомості, 2016 № 1 (134), discusses the Adoration in the Byzantine Menologion of Basil II as an episode and distinguishes that from a separate canonical glorification. The old named row remains in calendar.json, without altering the day, art, Gospel or ritual.",
+      "primary_diocesan_pdf": {
+        "issue": "Волинські єпархіальні відомості, січень 2016 № 1 (134)",
+        "page": 3,
+        "article": "Поклоніння волхвів",
+        "author": "о. Андрій Хромяк",
+        "sha256": "f1c702e7d690c0bdb823407cc2516d9deb90926bb04708892d2ddd3bf000b958"
+      }
     },
     {
       "date": "06-30",
@@ -399,7 +407,24 @@
     "different_length_rows_after": 25,
     "remaining_only_grouping": 25,
     "nativity_note_search_assertions": 6,
-    "nativity_added_feasts": 0
+    "nativity_added_feasts": 0,
+    "screening_1900_2200": {
+      "app_head": "2c8da280fd927e0199a0c929ef290f3129618f71",
+      "calendar": "Gregorian civil dates, all three calendar styles, both locale output records",
+      "attempted_pairs": 329814,
+      "blank_headlines": 0,
+      "same_date_identical_list_entries": 0,
+      "where_feast_or_note_presence_differs": 0,
+      "cyrillic_leaks_in_en": 0,
+      "unique_date_count_after_sample": 25,
+      "different_memorial_list_length_before": 24411,
+      "different_memorial_list_length_after": 22605,
+      "pascha_lookup_2026_2035": {
+        "assertions": 60,
+        "pass": 60
+      },
+      "limit": "Count-only screen, not evidence of canonical equivalence. Do not force the remaining rows to the same size; 25 in the reviewed 2028 Julian sample match by identity."
+    }
   },
   "open": [
     "Unreviewed same-count rows can still differ in scope or naming. No blanket bilingual PASS.",

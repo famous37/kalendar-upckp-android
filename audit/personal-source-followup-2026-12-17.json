@@ -216,9 +216,11 @@
           8,
           101
         ],
-        "issue": "Magi named in Ukrainian legacy table only. Neither annual 2019 Christmas entry supplies these names. Do not silently erase the local record or promote it to an official annual commemoration without another witness."
+        "issue": "Magi named in Ukrainian legacy table only. Neither annual 2019 Christmas entry supplies these names. Do not silently erase the local record or promote it to an official annual commemoration without another witness.",
+        "status": "Historical pre-2c8da28 observation; superseded by the source-backed bilingual Nativity note. Original source row kept."
       }
-    ]
+    ],
+    "follow_up": "audit/personal-bilingual-fixed-review-2026-12-17.json"
   },
   "screen_art_identity_join": {
     "app_head": "02309444ddf5342db0fd184e98c6fb737e9116fc",

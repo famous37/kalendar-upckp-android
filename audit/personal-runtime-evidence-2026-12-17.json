@@ -366,6 +366,151 @@
         "FAIL": 0,
         "SKIP": 0
       }
+    },
+    {
+      "source_sha": "2c8da280fd927e0199a0c929ef290f3129618f71",
+      "run": 50020754605,
+      "artifact_id": 17100457515,
+      "artifact_sha256": "b0a9f5bef35747a5d6224e641fd72626e53fcf0da11fb2ee4762fdd99bd124fa",
+      "jvm": {
+        "PASS": 130,
+        "FAIL": 0,
+        "SKIP": 0
+      },
+      "instrumentation_api35": {
+        "PASS": 68,
+        "FAIL": 0,
+        "SKIP": 1,
+        "skipped_test_names": [
+          "exportApprovedAnnualPrintSuite"
+        ],
+        "elapsed_seconds": 137.6
+      },
+      "lint": {
+        "Warning": 48,
+        "issues": {
+          "ClickableViewAccessibility": 1,
+          "DataExtractionRules": 1,
+          "GradleDependency": 1,
+          "MonochromeLauncherIcon": 1,
+          "ObsoleteSdkInt": 1,
+          "SetTextI18n": 4,
+          "UnusedAttribute": 8,
+          "UnusedResources": 25,
+          "UnusedTranslation": 1,
+          "UseRequiresApi": 1,
+          "UselessParent": 3,
+          "ViewConstructor": 1
+        }
+      },
+      "merged_manifest_sha256": "5b45878421b09c5bcfe0a39163e8abc00566f5f3bc4a5ca2e56070c31bad30bd",
+      "screenshots": 17,
+      "nativity_frames": [
+        {
+          "theme": "light",
+          "frame": 1,
+          "drawable_and_view_elapsed_ms": 51,
+          "sample_elapsed_ms": 146,
+          "visible_rect": "[248,1026][831,1696]",
+          "luminance_transitions_over_20": 0
+        },
+        {
+          "theme": "light",
+          "frame": 2,
+          "drawable_and_view_elapsed_ms": 198,
+          "sample_elapsed_ms": 237,
+          "visible_rect": "[248,1026][831,1696]",
+          "luminance_transitions_over_20": 64
+        },
+        {
+          "theme": "dark",
+          "frame": 1,
+          "drawable_and_view_elapsed_ms": 0,
+          "sample_elapsed_ms": 108,
+          "visible_rect": "[248,1026][831,1696]",
+          "luminance_transitions_over_20": 64
+        },
+        {
+          "theme": "amoled",
+          "frame": 1,
+          "drawable_and_view_elapsed_ms": 18,
+          "sample_elapsed_ms": 81,
+          "visible_rect": "[248,1026][831,1696]",
+          "luminance_transitions_over_20": 64
+        },
+        {
+          "theme": "system",
+          "frame": 1,
+          "drawable_and_view_elapsed_ms": 0,
+          "sample_elapsed_ms": 96,
+          "visible_rect": "[248,1026][831,1696]",
+          "luminance_transitions_over_20": 64
+        }
+      ],
+      "february_viewer": [
+        {
+          "id": "maurice_martyr",
+          "visible_rect": "[273,213][807,1729]",
+          "luminance_transitions_over_20": 88
+        },
+        {
+          "id": "titus_presbyter_kyiv_caves",
+          "visible_rect": "[271,213][809,1729]",
+          "luminance_transitions_over_20": 102
+        }
+      ],
+      "viewer_frame_sha256": {
+        "maurice_martyr": "5488220f3bc9f644e16e647e48daaa2f3dff8f98d7c40e674baa0008b361b7e6",
+        "titus_presbyter_kyiv_caves": "fdb5876c5ee5898f6b8de25bb82298b3741874ed1d6fb161b4862ba7e650099a",
+        "light-home": "670552e538b044fa00fb3f3e3deccce8c50e297aa5bc2fe657cc08882ef4b050"
+      },
+      "measurements": {
+        "transitions_us": [
+          134612,
+          72076,
+          90727,
+          71237,
+          66125,
+          97098,
+          86547,
+          91946,
+          73175,
+          81642,
+          106200,
+          78914
+        ],
+        "median_us": 84094.5,
+        "pss_before_after_kib": [
+          115056,
+          141356
+        ],
+        "index_us": 158128,
+        "search_20_us": 391402,
+        "sampled_decode_count": 249,
+        "sampled_decode_us": 1101118,
+        "pss_after_decode_kib": 138190,
+        "cold_total_ms": 2382,
+        "after_home_hot_total_ms": 144,
+        "after_home_pss_kib": 69293
+      },
+      "debug_archive_bytes": 79869830,
+      "packaged_so_files": 0,
+      "art_budget_tests": {
+        "PASS": 6,
+        "FAIL": 0,
+        "SKIP": 0
+      },
+      "bilingual_cases": {
+        "nativityEpisodeStaysVisibleWhenSwitchingLanguage": {
+          "seconds": 1.478,
+          "result": "PASS"
+        },
+        "bilingualNativityEpisodeAndFixedWordingUseTheRightFields": {
+          "seconds": 1.141,
+          "result": "PASS"
+        }
+      },
+      "visual_finding": "The actual rendered light home screenshot shows the Nativity episode as a note and visible historical artwork. Both February viewers remain visible. Light theme first sampled frame still blank; contrast shown in next frame. Timing is debug/AVD only."
     }
   ],
   "packaged_debug_surface": {
@@ -737,9 +882,220 @@
       "avd-pages": "16384",
       "system_image": "android-37.2;google_apis_ps16k;x86_64",
       "result": "ENVIRONMENT FAILED: SurfaceFlinger RegionSampling / system stability failure before install; no application test executed"
+    },
+    {
+      "run": 50020754629,
+      "source_sha": "2c8da280fd927e0199a0c929ef290f3129618f71",
+      "smoke": {
+        "24": {
+          "source_sha": "2c8da280fd927e0199a0c929ef290f3129618f71",
+          "run": 50020754629,
+          "artifact_id": 17101051260,
+          "artifact_sha256": "a6fea6f8207d68b3b0daa99e7d20325d76ce7aecee109f112539590b39ad57c6",
+          "base": {
+            "PASS": 26,
+            "FAIL": 0,
+            "SKIP": 0
+          }
+        },
+        "30": {
+          "source_sha": "2c8da280fd927e0199a0c929ef290f3129618f71",
+          "run": 50020754629,
+          "artifact_id": 17099658186,
+          "artifact_sha256": "fd9b456b0c54cab9e9f7f2edd403e2b544ce557e905d55925a926bab3ffe3ed3",
+          "base": {
+            "PASS": 26,
+            "FAIL": 0,
+            "SKIP": 0
+          },
+          "small": {
+            "PASS": 2,
+            "FAIL": 0,
+            "SKIP": 0
+          },
+          "tablet": {
+            "PASS": 2,
+            "FAIL": 0,
+            "SKIP": 0
+          }
+        },
+        "36": {
+          "source_sha": "2c8da280fd927e0199a0c929ef290f3129618f71",
+          "run": 50020754629,
+          "artifact_id": 17101200244,
+          "artifact_sha256": "0ea78c26af22da87830938d8b8289781bd9101ea7b417cdfe75854f1cd3d9712",
+          "base": {
+            "PASS": 26,
+            "FAIL": 0,
+            "SKIP": 0
+          },
+          "small": {
+            "PASS": 2,
+            "FAIL": 0,
+            "SKIP": 0
+          },
+          "tablet": {
+            "PASS": 2,
+            "FAIL": 0,
+            "SKIP": 0
+          }
+        }
+      },
+      "api24_first_attempt": {
+        "job": 154193320006,
+        "result": "Maven dependency resolution failure before AVD, no app test"
+      },
+      "api24_debug_retry_job": 154196657493,
+      "api37": "Not run; failed before install on previous AVD tests. Explicit opt-in probes retained. Android 17 device still unverified."
     }
   ],
   "latest_print": {
+    "source_sha": "2c8da280fd927e0199a0c929ef290f3129618f71",
+    "run": 50020754578,
+    "artifact_id": 17100017594,
+    "artifact_sha256": "683514ab8a1cf9b3074777e85b55a5a6829e7442e9d66e758521c599777a9ae0",
+    "android": {
+      "PASS": 1,
+      "FAIL": 0,
+      "SKIP": 0
+    },
+    "scope": "Annual 2027 Ukrainian Julian exports only",
+    "assets": 35,
+    "export": {
+      "liturgical-A5.pdf": {
+        "sha256": "b618181fba6a1f7ad7ecde2c8d72195959f0f155f2e1320f2a2a924b7c5e1cb8",
+        "bytes": 1150546,
+        "elapsed_ms": 2744,
+        "pss_kib": 103427,
+        "pages": 288,
+        "geometry_errors": 0,
+        "warnings": 0
+      },
+      "flip-A5.pdf": {
+        "sha256": "ce1bbdb9a00abf47eeb9d99dfb3a62f30d51d28dee95c23e3f8d71733975f5f5",
+        "bytes": 5285397,
+        "elapsed_ms": 1562,
+        "pss_kib": 88319,
+        "pages": 14,
+        "geometry_errors": 0,
+        "warnings": 2
+      },
+      "wall-A3.pdf": {
+        "sha256": "2265ee568bff4e9c6aa1c15bf69bee61b129d86fe2ec2d494ab46b80d4e3bd59",
+        "bytes": 1161239,
+        "elapsed_ms": 216,
+        "pss_kib": 91083,
+        "pages": 1,
+        "geometry_errors": 0,
+        "warnings": 1
+      },
+      "menologion-A2.pdf": {
+        "sha256": "e03d741c35c9612993a929245ec1966a5aa244220b4206a9812aa68b12a3776e",
+        "bytes": 1494082,
+        "elapsed_ms": 268,
+        "pss_kib": 91667,
+        "pages": 1,
+        "geometry_errors": 0,
+        "warnings": 1
+      },
+      "menologion-A1.pdf": {
+        "sha256": "49ffbd0c2791f0c73da605dfc8947fa18e6b5e30168fc47434a55a7c743085ac",
+        "bytes": 2894020,
+        "elapsed_ms": 329,
+        "pss_kib": 89895,
+        "pages": 1,
+        "geometry_errors": 0,
+        "warnings": 1
+      }
+    },
+    "manual_print_approval": "outstanding",
+    "vs_9f99db5": {
+      "flip-A5.pdf": {
+        "old_pages": 14,
+        "new_pages": 14,
+        "changed_rendered_pngs": 0,
+        "changed_text_segments": [],
+        "changed_text_segments_all": 0
+      },
+      "liturgical-A5.pdf": {
+        "old_pages": 288,
+        "new_pages": 288,
+        "changed_rendered_pngs": 3,
+        "changed_text_segments": [
+          [
+            "волхвів: Мельхіора, Гаспара і Вальтасара",
+            "волхвів"
+          ],
+          [
+            "(305)",
+            "(305–311)"
+          ],
+          [
+            "Вар лаама",
+            "Варлаама"
+          ]
+        ],
+        "changed_text_segments_all": 3,
+        "rows": {
+          "Поклоніння волхвів": [
+            8
+          ],
+          "Аназаврського (305–311)": [
+            73
+          ],
+          "Варлаама та Іоасафа": [
+            265
+          ]
+        },
+        "distinct_civil_date_weekday_pairs": 365
+      },
+      "menologion-A1.pdf": {
+        "old_pages": 1,
+        "new_pages": 1,
+        "changed_rendered_pngs": 1,
+        "changed_text_segments": [
+          [
+            "· Поклоніння волхвів: Мельхіора, Гаспара і Вальтасара",
+            ""
+          ]
+        ],
+        "changed_text_segments_all": 1
+      },
+      "menologion-A2.pdf": {
+        "old_pages": 1,
+        "new_pages": 1,
+        "changed_rendered_pngs": 1,
+        "changed_text_segments": [
+          [
+            "· Поклоніння волхвів: Мельхіора, Гаспара і Вальтасара",
+            ""
+          ]
+        ],
+        "changed_text_segments_all": 1
+      },
+      "wall-A3.pdf": {
+        "old_pages": 1,
+        "new_pages": 1,
+        "changed_rendered_pngs": 0,
+        "changed_text_segments": [],
+        "changed_text_segments_all": 0
+      }
+    },
+    "visual_scope": "Reviewed the three changed full A5 pages and loss of unverified Magi names in the same January cells on A1/A2; no new overlap observed. Vitis sample archive equivalence not asserted."
+  },
+  "latest_calendar_logic": {
+    "run": 50020754671,
+    "source_sha": "2c8da280fd927e0199a0c929ef290f3129618f71",
+    "regressions": {
+      "PASS": 64,
+      "FAIL": 0,
+      "SKIP": 0
+    },
+    "civil_dates": 3652059,
+    "invariant_checks": 150778684,
+    "fixed_reading_checks": 2328990
+  },
+  "previous_print": {
     "source_sha": "9f99db54ca708152e1e3afda5aebd3e31ec7bea4",
     "run": 50017555473,
     "artifact_id": 17098651522,
@@ -862,7 +1218,7 @@
       "review": "All four changed A5 pages 101–104 inspected. No new clipping or overlapping text was seen. The Ninth Hour continues across pages 102–103. The external Vitis-Refined-PDF.zip is not the reference for this per-page binary comparison."
     }
   },
-  "latest_calendar_logic": {
+  "previous_calendar_logic": {
     "run": 50017555568,
     "source_sha": "9f99db54ca708152e1e3afda5aebd3e31ec7bea4",
     "regressions": {
