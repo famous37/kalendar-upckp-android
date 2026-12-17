@@ -20,6 +20,14 @@ public class SystemBarsTest {
             View root=a.getWindow().getDecorView().findViewWithTag("calendar_root");
             View top=root.findViewWithTag("calendar_top"),bottom=root.findViewWithTag("calendar_bottom");
             assertNotNull(top);assertNotNull(bottom);
+            View list=root.findViewWithTag("day_list");
+            assertNotNull("Day list unavailable",list);
+            int[] listXY=new int[2],topXY=new int[2],bottomXY=new int[2];
+            list.getLocationInWindow(listXY);
+            top.getLocationInWindow(topXY);
+            bottom.getLocationInWindow(bottomXY);
+            assertTrue("Day under toolbar",listXY[1]>=topXY[1]+top.getHeight());
+            assertTrue("Day under navigation",listXY[1]+list.getHeight()<=bottomXY[1]);
             if(Build.VERSION.SDK_INT>=30)assertEquals(0,root.getPaddingTop());
             if(Build.VERSION.SDK_INT<35){
                 assertEquals(Color.TRANSPARENT,a.getWindow().getStatusBarColor());

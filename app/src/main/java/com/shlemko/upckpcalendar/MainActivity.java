@@ -173,13 +173,14 @@ public final class MainActivity extends Activity {
         if(pageView==null||stage==null||bar==null||tabs==null)return;
         int top=Math.max(safeTop+ui.dp(48),bar.getHeight());
         int bottom=keyboardVisible?0:Math.max(safeBottom+ui.dp(48),tabs.getHeight());
-        if((screen==Screen.DAY && pageView instanceof DayList)||(screen==Screen.ARTICLE && pageView instanceof ScrollView)){
+        if(screen==Screen.ARTICLE && pageView instanceof ScrollView){
             if(stage.getPaddingTop()!=0||stage.getPaddingBottom()!=0)stage.setPadding(0,0,0,0);
             if(pageView.getPaddingTop()!=top||pageView.getPaddingBottom()!=bottom)pageView.setPadding(pageView.getPaddingLeft(),top,pageView.getPaddingRight(),bottom);
-            if(pageView instanceof DayList)((DayList)pageView).setClipToPadding(false);
-            else ((ScrollView)pageView).setClipToPadding(false);
+            ((ScrollView)pageView).setClipToPadding(false);
         }else{
-            // Settings, month and lists retain an unobscured interactive viewport.
+            // Keep list content between the measured bars. At 320 dp / 1.4x
+            // the two-line title is taller than the first layout estimate;
+            // RecyclerView must not restore its first row underneath it.
             if(stage.getPaddingTop()!=top||stage.getPaddingBottom()!=bottom)stage.setPadding(0,top,0,bottom);
         }
     }
