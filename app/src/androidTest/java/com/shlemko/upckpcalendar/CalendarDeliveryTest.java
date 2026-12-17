@@ -30,6 +30,22 @@ public class CalendarDeliveryTest {
         }
     }
 
+    @Test public void pickerAndSchedulerShareValidMinutes() {
+        Context c = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        SharedPreferences p = c.getSharedPreferences("picker_limits_test", 0);
+        try {
+            for (int value : new int[]{-1, 0, 1439, 1440, Integer.MAX_VALUE}) {
+                int expected = value < 0 || value >= 1440 ? 480 : value;
+                p.edit().putInt("reminder_minutes", value).apply();
+                assertEquals(expected, DailyReminder.minutes(p));
+                p.edit().putString("reminder_minutes", Integer.toString(value)).apply();
+                assertEquals(expected, DailyReminder.minutes(p));
+            }
+        } finally {
+            p.edit().clear().apply();
+        }
+    }
+
     private static Notification posted(NotificationManager manager) {
         for (StatusBarNotification item : manager.getActiveNotifications())
             if (item.getId() == 673) return item.getNotification();
