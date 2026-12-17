@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/personal-ui-design-evidence.yml'
       - 'app/src/androidTest/java/com/shlemko/upckpcalendar/CalendarUiDesignEvidenceTest.java'
+      - 'app/src/main/java/com/shlemko/upckpcalendar/CalendarUi.java'
   workflow_dispatch:
 permissions:
   contents: read

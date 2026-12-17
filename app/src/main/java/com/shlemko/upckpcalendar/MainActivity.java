@@ -326,7 +326,7 @@ public final class MainActivity extends Activity {
     private TextView navLabel(String label,boolean active,boolean inline){
         TextView text=ui.text(label,SMALL_SP,active?ui.accent:ui.muted);
         text.setGravity(inline?Gravity.START|Gravity.CENTER_VERTICAL:Gravity.CENTER);
-        text.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_BALANCED);
+        ui.balance(text);
         text.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         text.setTag("calendar_tab_label");
         if(active)text.setTypeface(CalendarUi.MEDIUM);

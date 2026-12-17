@@ -164,7 +164,7 @@ final class BrowsePage {
                 ui.pad(row, 0, 8, 4, 8);
                 dates = ui.metadata("",ui.muted);
                 label = ui.reading("", Math.max(16,CalendarUi.READING_SP-1), ui.ink);
-                label.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_BALANCED);
+                ui.balance(label);
                 label.setMinHeight(ui.dp(24));
                 row.addView(dates);
                 ui.above(row, label, 4);

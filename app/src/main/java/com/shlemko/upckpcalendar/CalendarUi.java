@@ -116,10 +116,13 @@ final class CalendarUi {
         v.setTypeface(book);
         return v;
     }
+    void balance(TextView v){
+        if(Build.VERSION.SDK_INT>=29)v.setBreakStrategy(android.graphics.text.LineBreaker.BREAK_STRATEGY_BALANCED);
+    }
     TextView editorialTitle(String label,float size,int color){
         TextView v=text(label,size,color);
         v.setTypeface(bookBold);
-        v.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_BALANCED);
+        balance(v);
         v.setLineSpacing(dp(2),1.08f);
         if(Build.VERSION.SDK_INT>=28)v.setAccessibilityHeading(true);
         return v;
@@ -130,7 +133,7 @@ final class CalendarUi {
         header.setPadding(gutter,dp(4),Math.max(dp(8),gutter-dp(12)),dp(4));
         TextView heading=text(title,SECTION_SP,ink);
         heading.setTypeface(MEDIUM);
-        heading.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_BALANCED);
+        balance(heading);
         if(Build.VERSION.SDK_INT>=28)heading.setAccessibilityHeading(true);
         header.addView(heading,flex());
         header.addView(icon(R.drawable.ic_close,ink,closeLabel,close),box(TOUCH,TOUCH));
