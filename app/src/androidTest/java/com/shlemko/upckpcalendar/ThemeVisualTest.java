@@ -48,8 +48,13 @@ public class ThemeVisualTest {
         Context c=InstrumentationRegistry.getInstrumentation().getTargetContext();
         org.junit.Assume.assumeTrue("true".equals(InstrumentationRegistry.getArguments().getString("offlineAudit")));
         assertNull(c.getSystemService(android.net.ConnectivityManager.class).getActiveNetwork());
-        checkPlate(22,"maurice_martyr","Мученик Маврикій Апамейський");
-        checkPlate(27,"titus_presbyter_kyiv_caves","Преподобний Тит Києво-Печерський, пресвітер");
+        for (int[] md:new int[][]{{2,22},{2,27},{3,2},{3,10}}) {
+            rule.getScenario().onActivity(a->a.selectDay(ChurchDate.style.jdn(2028,md[0],md[1])));
+            onView(withContentDescription(org.hamcrest.Matchers.startsWith("Відкрити ікону «")))
+                .check(androidx.test.espresso.assertion.ViewAssertions.doesNotExist());
+        }
+        checkPlate(2,"meeting","Стрітення Господнє");
+        checkPlate(23,"polycarp","Священномученик Полікарп Смирнський");
         assertNull(c.getSystemService(android.net.ConnectivityManager.class).getActiveNetwork());
     }
 
