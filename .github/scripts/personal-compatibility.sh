@@ -110,6 +110,10 @@ for name in OfflineCalendarTest EnglishCalendarTest CalendarPrintTest GlobalTypo
 done
 classes+=("$namespace.CalendarDeliveryTest#lateReminderOpensItsOwnDayButWidgetOpensToday")
 run base "$(IFS=,; echo "${classes[*]}")"
+# Verify the changed calendar entry points on every supported smoke OS, not
+# only on the default API 35 phone. No assumptions in these selections.
+nav="$namespace.CalendarNavigationPolishTest"
+run calendar-surfaces "$nav#relatedCommemorationsBackAndReturnAfterRecreation,$nav#pickerRejectsCivilCenturyLeapAndAcceptsJulianLeap,$namespace.LiturgicalSurfaceTest"
 if [[ "$api" != 24 ]]; then
     for profile in small:640x1136:320:1.4 tablet:2000x1500:240:1.15; do
         IFS=: read -r label dimensions density scale <<< "$profile"
@@ -118,6 +122,9 @@ if [[ "$api" != 24 ]]; then
         adb shell settings put system font_scale "$scale"
         sleep 2
         run "$label" "$namespace.MonthGeometryTest,$namespace.SystemBarsTest"
+        if [[ "$label" == tablet ]]; then
+            run tablet-calendar-navigation "$nav#civilMonthAcrossNewYearAndStyleLanguageSurviveBack,$nav#monthPickerKeepsTheSelectedDayWhenDatesAreConfirmedUnchanged"
+        fi
         adb shell am start -W -n "$pkg/$namespace.MainActivity"
         sleep 2
         adb exec-out screencap -p > "$out/$label.png"

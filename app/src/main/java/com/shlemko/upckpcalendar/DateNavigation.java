@@ -35,7 +35,7 @@ final class DateNavigation {
         int[] civil=CalendarMath.fromJulianDayGregorian(initial);
         EditText year=number(a,civil[0],tr("Рік","Year"),4);
         EditText month=number(a,civil[1],tr("Місяць","Month"),2);
-        EditText day=number(a,monthOnly?1:civil[2],tr("День","Day"),2);
+        EditText day=number(a,civil[2],tr("День","Day"),2);
         TextView label=a.ui.text(tr("Вхідний календар","Input calendar"),CalendarUi.BODY_SP,a.ui.muted);content.addView(label);a.ui.above(content,styles,4);
         String[] fields={tr("Рік","Year"),tr("Місяць","Month"),tr("День","Day")};
         EditText[] entries={year,month,day};

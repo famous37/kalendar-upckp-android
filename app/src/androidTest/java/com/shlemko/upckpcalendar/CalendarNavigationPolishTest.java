@@ -8,7 +8,6 @@ import android.widget.HorizontalScrollView;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
-import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
@@ -33,14 +32,14 @@ import static org.junit.Assert.*;
 @RunWith(AndroidJUnit4.class)
 public class CalendarNavigationPolishTest {
     @Rule public ActivityScenarioRule<MainActivity> rule=new ActivityScenarioRule<>(MainActivity.class);
-    private static final String[] KEYS={"calendar_style","language","theme","fontSize","favorite_old_dates","show_icons"};
+    private static final String[] KEYS={"calendar_style","language","theme","fontSize","favorite_old_dates","show_icons","church_first"};
     private SharedPreferences prefs;
     private Map<String,?> before;
     @Before public void setup(){
         Context c=InstrumentationRegistry.getInstrumentation().getTargetContext();
         prefs=CalendarPreferences.prefs(c);before=prefs.getAll();
         assertTrue(prefs.edit().putInt("calendar_style",0).putString("language","uk").putInt("theme",1)
-            .putInt("fontSize",18).putBoolean("show_icons",false).remove("favorite_old_dates").commit());
+            .putInt("fontSize",18).putBoolean("show_icons",false).putBoolean("church_first",true).remove("favorite_old_dates").commit());
         rule.getScenario().recreate();
     }
     @After public void cleanup(){
@@ -59,7 +58,7 @@ public class CalendarNavigationPolishTest {
         }
         e.commit();
     }
-    private static int civil(int y,int m,int d){return (int)(LocalDate.of(y,m,d).toEpochDay()+2440588);}
+    private static int civil(int y,int m,int d){return ReaderTestActions.civilJdn(y,m,d);}
     private void arrangeDay(int day){rule.getScenario().onActivity(a->a.selectDay(day));}
     private void assertDay(int expected){
         rule.getScenario().onActivity(a->{
@@ -131,6 +130,8 @@ public class CalendarNavigationPolishTest {
             assertArrayEquals(new int[]{nativity},ChurchDate.favoritesInCivilYear("12-25",a.date));
         });
         onView(withContentDescription("Вибране")).perform(click());
+        onView(withContentDescription("Юліанський: 25 грудня 2026 · Цивільна дата: 7 січня 2027"))
+            .check(matches(isDisplayed()));
         onData(resultFor(nativity)).perform(click());
         assertDay(nativity);
         onView(withContentDescription("Пошук")).perform(click());
@@ -173,8 +174,20 @@ public class CalendarNavigationPolishTest {
         onView(withText("January 2028")).check(matches(isDisplayed()));
         onView(withContentDescription(startsWith("Month and year,"))).perform(click());
         onView(withText("Today")).inRoot(isDialog()).perform(click());
-        LocalDate today=LocalDate.now();
-        rule.getScenario().onActivity(a->assertEquals(civil(today.getYear(),today.getMonthValue(),today.getDayOfMonth()),a.monthAnchor));
+        rule.getScenario().onActivity(a->assertEquals(ReaderTestActions.civilToday(),a.monthAnchor));
+    }
+
+    @Test public void monthPickerKeepsTheSelectedDayWhenDatesAreConfirmedUnchanged(){
+        int selected=civil(2027,1,15);
+        arrangeDay(selected);
+        onView(withContentDescription("Місяць")).perform(click());
+        onView(withContentDescription(containsString("Юліанський: 2 січня 2027 · Цивільна дата: 15 січня 2027")))
+            .perform(ReaderTestActions.safeScrollTo()).check(matches(isDisplayed()));
+        onView(withContentDescription(startsWith("Місяць і рік,")))
+            .perform(ReaderTestActions.safeScrollTo(),click());
+        onView(withContentDescription("День")).inRoot(isDialog()).check(matches(withText("15")));
+        onView(withText("Обрати")).inRoot(isDialog()).perform(click());
+        rule.getScenario().onActivity(a->assertEquals(selected,a.monthAnchor));
     }
 
     @Test public void narrowMonthKeepsSundayInViewAndExposesSelectedNode(){
@@ -182,7 +195,7 @@ public class CalendarNavigationPolishTest {
         org.junit.Assume.assumeTrue("Dedicated narrow viewport check",narrow);
         arrangeDay(civil(2026,11,1)); // Sunday at the far edge of a Monday-first grid.
         onView(withContentDescription("Місяць")).perform(click());
-        onView(withId(R.id.narrow_month)).perform(swipeLeft());
+        onView(withId(R.id.narrow_month)).perform(ReaderTestActions.swipeVisibleRowLeft());
         org.hamcrest.Matcher<View> sunday=withContentDescription(startsWith("Неділя, 1 листопада 2026,"));
         onView(sunday).check(matches(isCompletelyDisplayed())).perform(click());
         onView(sunday).check(matches(isCompletelyDisplayed())).check((v,e)->{

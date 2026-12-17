@@ -4,7 +4,6 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
-import java.time.LocalDate;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -21,7 +20,7 @@ import static org.junit.Assert.*;
 public class LiturgicalSurfaceTest {
     @Rule public ActivityScenarioRule<MainActivity> rule=new ActivityScenarioRule<>(MainActivity.class);
     private void date(int year,int month,int day){
-        rule.getScenario().onActivity(a->a.selectDay((int)(LocalDate.of(year,month,day).toEpochDay()+2440588)));
+        rule.getScenario().onActivity(a->a.selectDay(ReaderTestActions.civilJdn(year,month,day)));
     }
     private void rubrics(){
         onView(withText("Читання та устав")).perform(ReaderTestActions.safeScrollTo(),click());

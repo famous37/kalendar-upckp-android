@@ -82,7 +82,9 @@ final class MonthPage {
         ChurchDate selected=new ChurchDate(a.monthAnchor);
         LinearLayout preview=ui.column();ui.pad(preview,14,9,14,5);
         ui.card(preview);
-        preview.addView(ui.metadata(selected.weekday()+" · "+ChurchDate.full(selected.civil),ui.accent));
+        TextView previewDate=ui.metadata(selected.weekday()+" · "+CalendarPreferences.datePair(a,selected,false),ui.accent);
+        previewDate.setContentDescription(selected.weekday()+", "+CalendarPreferences.datePair(a,selected,true));
+        preview.addView(previewDate);
         CalendarData.Day selectedRecord=selected.record(a.data);
         for(String name:CommemorationUi.titles(selected,selectedRecord))
             ui.above(preview,ui.reading(name,CalendarUi.READING_SP,ui.ink),4);

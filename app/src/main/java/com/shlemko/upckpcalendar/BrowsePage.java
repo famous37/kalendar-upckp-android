@@ -174,7 +174,8 @@ final class BrowsePage {
             }
             CalendarIndex.Result value = getItem(index);
             ChurchDate d = value.date;
-            dates.setText(java.util.Arrays.equals(d.old,d.civil)?ChurchDate.full(d.civil,d.locale):ChurchDate.format(d.old,d.locale)+" · "+ChurchDate.full(d.civil,d.locale));
+            dates.setText(CalendarPreferences.datePair(a,d,false));
+            dates.setContentDescription(CalendarPreferences.datePair(a,d,true));
             label.setText(CommemorationUi.label(d,value.label));
             return row;
         }

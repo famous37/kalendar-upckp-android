@@ -25,6 +25,18 @@ final class CalendarPreferences {
         return churchFirst?c.getResources().getStringArray(R.array.calendar_styles)[date.calendarStyle.ordinal()]
             :c.getString(R.string.civil_date);
     }
+    // Compact summary for month previews, search, saved and related days.
+    // Always print the second year when the two calendars cross New Year.
+    static String datePair(Context c,ChurchDate date,boolean named){
+        boolean churchFirst=churchFirst(c);
+        int[] first=date.primaryDate(churchFirst),second=date.secondaryDate(churchFirst);
+        String primary=ChurchDate.full(first,date.locale);
+        if(java.util.Arrays.equals(first,second))return primary;
+        String secondary=first[0]==second[0]&&!named?ChurchDate.format(second,date.locale)
+            :ChurchDate.full(second,date.locale);
+        if(!named)return primary+" · "+secondary;
+        return dateLabel(c,date,churchFirst)+": "+primary+" · "+dateLabel(c,date,!churchFirst)+": "+secondary;
+    }
     static CalendarStyle style(Context c) { return CalendarStyle.of(readInt(prefs(c),"calendar_style",0)); }
     static Locale languageForSystem(Locale system) {
         String code=system.getLanguage();

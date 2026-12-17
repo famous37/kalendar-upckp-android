@@ -66,9 +66,7 @@ final class DayPage {
         }
         for(CommemorationUi.Related related:CommemorationUi.related(date)){
             ChurchDate other=new ChurchDate(related.jdn,date.calendarStyle,date.locale);
-            String detail=ChurchDate.format(other.old,date.locale);
-            if(!java.util.Arrays.equals(other.old,other.civil))detail+=" · "+ChurchDate.full(other.civil,date.locale);
-            else detail=ChurchDate.full(other.civil,date.locale);
+            String detail=CalendarPreferences.datePair(a,other,false);
             page.addView(ui.link(R.drawable.ic_date_jump,related.label,detail,()->a.openRelatedDay(related.jdn)));
         }
         page.addView(ui.link(R.drawable.ic_book, date.locale.getLanguage().equals("en")?"Readings and rubrics":"Читання та устав","",()->LiturgicalDetails.show(a,date)));
