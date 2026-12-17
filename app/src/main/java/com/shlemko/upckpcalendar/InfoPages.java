@@ -39,10 +39,10 @@ final class InfoPages {
         group(page,R.string.artwork);toggle(page,R.string.feast_icons,0,"show_icons",true);
         toggle(page,R.string.ornaments,0,"decor",true);
         group(page,R.string.notifications);
-        boolean reminder=a.prefs.getBoolean("daily_reminder",false)&&DailyReminder.allowed(a);
+        boolean reminder=DailyReminder.enabled(a.prefs)&&DailyReminder.allowed(a);
         switchRow(page,R.string.daily_reminder,0,reminder,()->a.setReminder(!reminder));
         if(reminder) {
-            int minutes=a.prefs.getInt("reminder_minutes",480);
+            int minutes=DailyReminder.minutes(a.prefs);
             page.addView(ui.link(R.drawable.ic_bell,a.getString(R.string.reminder_time),String.format(MainActivity.UK,"%02d:%02d",minutes/60,minutes%60),()->
                 CalendarDialog.time(a,minutes,value->{
                     a.prefs.edit().putInt("reminder_minutes",value).apply();DailyReminder.schedule(a);a.refreshSettings();
