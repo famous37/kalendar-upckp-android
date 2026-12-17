@@ -36,10 +36,15 @@ old_font="$(adb shell settings get system font_scale | tr -d '\r')"
 old_ime="$(adb shell settings get secure show_ime_with_hard_keyboard | tr -d '\r')"
 old_size="$(adb shell wm size | tr -d '\r' | sed -n 's/^Override size: //p')"
 old_rotation="$(adb shell wm user-rotation | tr -d '\r')"
+old_fixed="$(adb shell wm fixed-to-user-rotation | tr -d '\r')"
 restore_display() {
     if [[ "$old_font" == null ]]; then adb shell settings delete system font_scale; else adb shell settings put system font_scale "$old_font"; fi
     if [[ "$old_ime" == null ]]; then adb shell settings delete secure show_ime_with_hard_keyboard; else adb shell settings put secure show_ime_with_hard_keyboard "$old_ime"; fi
     if [[ -z "$old_size" ]]; then adb shell wm size reset; else adb shell wm size "$old_size"; fi
+    case "$old_fixed" in enabled|disabled|default)
+        adb shell wm fixed-to-user-rotation "$old_fixed";;
+        *) adb shell wm fixed-to-user-rotation default;;
+    esac
     case "$old_rotation" in
         "lock 0"|"lock 1"|"lock 2"|"lock 3") adb shell wm user-rotation $old_rotation ;;
         *) adb shell wm user-rotation free ;;
@@ -49,10 +54,17 @@ trap 'restore_display || true; collect_screens; kill "$stream" 2>/dev/null || tr
 adb shell wm size 840x1380
 adb shell settings put system font_scale 1.6
 adb shell settings put secure show_ime_with_hard_keyboard 1
+# Lock actual display orientation, not just the user's preferred angle.
+# API 35 can remain portrait while the launcher or picker requests portrait.
+adb shell wm fixed-to-user-rotation enabled
 for spec in "0 narrow-portrait" "1 narrow-landscape"; do
     read -r angle profile <<< "$spec"
-    adb shell wm user-rotation lock "$angle"
     adb shell am force-stop "$app"
+    adb shell wm user-rotation lock "$angle"
+    test "$(adb shell wm user-rotation | tr -d '\r')" = "lock $angle"
+    # Capture independently for triage. PrintFormTest still asserts the live
+    # app configuration, actual keyboard visibility and footer geometry.
+    adb shell dumpsys window displays > "$out/display-$profile.txt"
     adb shell cmd connectivity airplane-mode | grep -qi enabled
     adb shell am instrument -w -r -e class com.shlemko.upckpcalendar.PrintFormTest \
         -e printConfiguration "$profile" "$runner" | tee "$out/print-$profile.txt"
