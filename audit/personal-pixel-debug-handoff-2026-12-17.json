@@ -59,5 +59,13 @@
   "release_apk_or_aab_assembled": false,
   "production_key_used": false,
   "published": false,
-  "official_remaining": "See docs/PERSONAL-4.2.3-FINAL-RELEASE-READINESS.md. A side-by-side debug install is not a production signature / in-place upgrade test."
+  "official_remaining": "See docs/PERSONAL-4.2.3-FINAL-RELEASE-READINESS.md. A side-by-side debug install is not a production signature / in-place upgrade test.",
+  "delivery": {
+    "status": "delivered to the requesting owner",
+    "channel": "Google Drive, owner-only",
+    "checksum_verified_after_upload": true,
+    "public_link": false,
+    "physical_pixel_result": "pending owner test",
+    "note": "The download link is in the owner’s conversation only. Do not publish or reuse release signing with this debug package."
+  }
 }
