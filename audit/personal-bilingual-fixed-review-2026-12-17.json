@@ -1,0 +1,408 @@
+{
+  "checked": "2026-12-17",
+  "scope": "Collate all 27 differing row counts in the existing Julian 2028 sample against the exact 2019 UOC-KP primary edition extraction and its page references. Count memories, not visual lines or coincident annual rubrics. Also compare source-confirmed textual differences on two equal-count dates. Not an assertion of complete bilingual collation for all dates, hymns or services.",
+  "baseline_app_head": "9f99db54ca708152e1e3afda5aebd3e31ec7bea4",
+  "source_uk": "app/src/main/assets/calendar.json",
+  "source_en": "app/src/main/assets/calendar_en_2027.json",
+  "uoc_kp_2019_reference": {
+    "data": "app/src/main/assets/source_calendar_2019.json",
+    "source_edition_audit": "SOURCE_VERIFICATION_2019.md",
+    "method": "Use fixed old_style_date instead of transferring a movable 2019 observance."
+  },
+  "uoc_kp_2018_reference": {
+    "url": "https://ukrcoc.org/wp-content/uploads/2017/10/Calendar-2018.pdf",
+    "sha256": "33754cce000bfa4e2617f2636730665ed4042983e792336d50c4b0bea4e06b1e",
+    "physical_pages": 144
+  },
+  "manual_sample": [
+    {
+      "date": "01-04",
+      "source_civil_dates": [
+        "2019-01-17"
+      ],
+      "source_pdf_pages": [
+        11
+      ],
+      "outcome": "same_memories_different_grouping",
+      "reason": "Dionysius the Areopagite and Simeon Niger separately (UA) or in the group of Seventy (EN); both names retained."
+    },
+    {
+      "date": "01-10",
+      "source_civil_dates": [
+        "2019-01-23"
+      ],
+      "source_pdf_pages": [
+        12,
+        13
+      ],
+      "outcome": "same_memories_different_grouping",
+      "reason": "Macarius and Theosebia joined in UA but split in EN. Movable Sunday after Theophany shown in both."
+    },
+    {
+      "date": "01-16",
+      "source_civil_dates": [
+        "2019-01-29"
+      ],
+      "source_pdf_pages": [
+        14
+      ],
+      "outcome": "same_memories_different_grouping",
+      "reason": "Veneration of the Chains and Righteous Maximus share a line in UA."
+    },
+    {
+      "date": "01-29",
+      "source_civil_dates": [
+        "2019-02-11"
+      ],
+      "source_pdf_pages": [
+        17
+      ],
+      "outcome": "same_memories_different_grouping",
+      "reason": "Perm hierarchs and the group of Romanus share a line in UA."
+    },
+    {
+      "date": "02-03",
+      "source_civil_dates": [
+        "2019-02-16"
+      ],
+      "source_pdf_pages": [
+        18,
+        19
+      ],
+      "outcome": "same_memories_different_grouping",
+      "reason": "Symeon the God-receiver and Anna grouped with St Nicholas of Japan in UA."
+    },
+    {
+      "date": "03-08",
+      "source_civil_dates": [
+        "2019-03-21"
+      ],
+      "source_pdf_pages": [
+        26,
+        27
+      ],
+      "outcome": "same_memories_different_grouping",
+      "reason": "Apostle Hermas shares a line with Lazarus and Athanasius in UA."
+    },
+    {
+      "date": "03-19",
+      "source_civil_dates": [
+        "2019-04-01"
+      ],
+      "source_pdf_pages": [
+        30
+      ],
+      "outcome": "same_memories_different_grouping",
+      "reason": "Sophia of Slutsk shares a line with Chrysanthus and Daria in UA."
+    },
+    {
+      "date": "03-24",
+      "source_civil_dates": [
+        "2019-04-06"
+      ],
+      "source_pdf_pages": [
+        31
+      ],
+      "outcome": "same_memories_different_grouping",
+      "reason": "Zechariah the monk and Artemon grouped in UA; both distinct Zechariahs remain in both languages."
+    },
+    {
+      "date": "03-30",
+      "source_civil_dates": [
+        "2019-04-12"
+      ],
+      "source_pdf_pages": [
+        32,
+        33
+      ],
+      "outcome": "same_memories_different_grouping",
+      "reason": "The apostolic group and St Eubula grouped in UA."
+    },
+    {
+      "date": "04-03",
+      "source_civil_dates": [
+        "2019-04-16"
+      ],
+      "source_pdf_pages": [
+        34
+      ],
+      "outcome": "same_memories_different_grouping",
+      "reason": "Illyricus and Elpidiphorus with his companions grouped in UA; the Unfading Flower icon is present in both."
+    },
+    {
+      "date": "04-19",
+      "source_civil_dates": [
+        "2019-05-02"
+      ],
+      "source_pdf_pages": [
+        38,
+        39
+      ],
+      "outcome": "same_memories_different_grouping",
+      "reason": "Paphnutius and George the Confessor share a line in UA."
+    },
+    {
+      "date": "04-20",
+      "source_civil_dates": [
+        "2019-05-03"
+      ],
+      "source_pdf_pages": [
+        39
+      ],
+      "outcome": "same_memories_different_grouping",
+      "reason": "Theodore Trichinas and Alexander of Oshevensk share a line in UA; the Life-Giving Spring stays movable."
+    },
+    {
+      "date": "04-26",
+      "source_civil_dates": [
+        "2019-05-09"
+      ],
+      "source_pdf_pages": [
+        40
+      ],
+      "outcome": "same_memories_different_grouping",
+      "reason": "Basil of Amasea and Glaphyra share a line in UA; May 9 national remembrance present in both."
+    },
+    {
+      "date": "04-29",
+      "source_civil_dates": [
+        "2019-05-12"
+      ],
+      "source_pdf_pages": [
+        41
+      ],
+      "outcome": "same_memories_different_grouping",
+      "reason": "Memnon and the martyrs Diodorus and Rhodopianus share a line in UA; do not fix the 2019 movable observances."
+    },
+    {
+      "date": "05-06",
+      "source_civil_dates": [
+        "2019-05-19"
+      ],
+      "source_pdf_pages": [
+        43
+      ],
+      "outcome": "same_memories_different_grouping",
+      "reason": "Parthenius and Barbarus the former robber share a line in UA; both distinct Barbarus records remain."
+    },
+    {
+      "date": "06-30",
+      "source_civil_dates": [
+        "2019-07-13"
+      ],
+      "source_pdf_pages": [
+        56,
+        57
+      ],
+      "outcome": "duplicate_heading_removed",
+      "reason": "The English list repeated an expanded heading already announced under a shorter title. Promote the complete Twelve Apostles heading; no name or icon is removed. This is a duplicate, not a lost saint."
+    },
+    {
+      "date": "07-08",
+      "source_civil_dates": [
+        "2019-07-21"
+      ],
+      "source_pdf_pages": [
+        58,
+        59
+      ],
+      "outcome": "same_memories_different_grouping",
+      "reason": "Listed copies of the Kazan icon are split at one semicolon in UA, joined in EN."
+    },
+    {
+      "date": "08-09",
+      "source_civil_dates": [
+        "2019-08-22"
+      ],
+      "source_pdf_pages": [
+        66
+      ],
+      "outcome": "same_memories_different_grouping",
+      "reason": "Anthony of Alexandria and Psoes of Egypt share a line in UA."
+    },
+    {
+      "date": "08-15",
+      "source_civil_dates": [
+        "2019-08-28"
+      ],
+      "source_pdf_pages": [
+        67,
+        68
+      ],
+      "outcome": "same_memories_different_grouping",
+      "reason": "The second list of Theotokos icons shares a line with Dormition icon copies in UA; no icon dropped."
+    },
+    {
+      "date": "08-27",
+      "source_civil_dates": [
+        "2019-09-09"
+      ],
+      "source_pdf_pages": [
+        70
+      ],
+      "outcome": "same_memories_different_grouping",
+      "reason": "Anthusa and Sabbas share a line in UA."
+    },
+    {
+      "date": "08-28",
+      "source_civil_dates": [
+        "2019-09-10"
+      ],
+      "source_pdf_pages": [
+        70,
+        71
+      ],
+      "outcome": "same_memories_different_grouping",
+      "reason": "Acindynus, Amphilochius, Daniel, Dositheus, Eulogius, Isidore and Timothy form a separate final row in UA, included in the longer EN list. All seven are present."
+    },
+    {
+      "date": "08-30",
+      "source_civil_dates": [
+        "2019-09-12"
+      ],
+      "source_pdf_pages": [
+        71,
+        72
+      ],
+      "outcome": "same_memories_different_grouping",
+      "reason": "Serbian bishops, archbishops and patriarchs form separate lines in UA, one enumerated list in EN."
+    },
+    {
+      "date": "09-09",
+      "source_civil_dates": [
+        "2019-09-22"
+      ],
+      "source_pdf_pages": [
+        74,
+        75
+      ],
+      "outcome": "same_memories_different_grouping",
+      "reason": "Severian is on the same UA line as Joachim and Anna."
+    },
+    {
+      "date": "10-13",
+      "source_civil_dates": [
+        "2019-10-26"
+      ],
+      "source_pdf_pages": [
+        84
+      ],
+      "outcome": "same_memories_different_grouping",
+      "reason": "Iveron icon and the group of Carpus share a line in UA; Seven Lakes present in both."
+    },
+    {
+      "date": "12-05",
+      "source_civil_dates": [
+        "2019-12-18"
+      ],
+      "source_pdf_pages": [
+        96
+      ],
+      "outcome": "same_memories_different_grouping",
+      "reason": "Anastasius shares a line with Cyrion and Zechariah in UA."
+    },
+    {
+      "date": "12-11",
+      "source_civil_dates": [
+        "2019-12-24"
+      ],
+      "source_pdf_pages": [
+        97,
+        98
+      ],
+      "outcome": "same_memories_different_grouping",
+      "reason": "Luke the Stylite shares a line with Acepsius and Aithalas in UA; movable forefathers present in both."
+    },
+    {
+      "date": "12-25",
+      "source_civil_dates": [
+        "2019-01-07",
+        "2020-01-07"
+      ],
+      "source_pdf_pages": [
+        8,
+        101
+      ],
+      "outcome": "bilingual_nativity_note",
+      "reason": "The underlying UA table carries traditional names, the EN table has no line. Present the Adoration of the Magi as a short Nativity note in both languages, not a new feast, group of saints, or service. The original legacy UA text stays unchanged."
+    }
+  ],
+  "selected_fixes": [
+    {
+      "date": "12-25",
+      "languages": [
+        "uk",
+        "en"
+      ],
+      "kind": "placement_and_localization",
+      "actual_titles": [
+        "Поклоніння волхвів",
+        "Adoration of the Magi"
+      ],
+      "sources": [
+        "https://ukrcoc.org/wp-content/uploads/2017/10/Calendar-2018.pdf#page=6",
+        "https://ukrcoc.org/wp-content/uploads/2017/10/Calendar-2018.pdf#page=78",
+        "https://www.pravoslaviavolyni.org.ua/stattia/43-pokloninnia-volkhviv/"
+      ],
+      "provenance": "2018 UOC-KP annual Nativity service appoints Mt 2:1–12 (PDF p. 6), without listing named Magi as saints. The two Nativity days in the UOC-KP 2019 volume likewise do not add a saints row. Priest Andrii Khromiak, Волинські єпархіальні відомості, 2016 № 1 (134), discusses the Adoration in the Byzantine Menologion of Basil II as an episode and distinguishes that from a separate canonical glorification. The old named row remains in calendar.json, without altering the day, art, Gospel or ritual."
+    },
+    {
+      "date": "06-30",
+      "languages": [
+        "en"
+      ],
+      "kind": "duplicate_heading",
+      "before": "Short feast title plus the same Synaxis again with all names under commemorations",
+      "after": "Full title with all apostolic names once, in the feast heading",
+      "sources": [
+        "https://ukrcoc.org/wp-content/uploads/2017/10/Calendar-2018.pdf#page=46",
+        "UOC-KP 2019 PDF pp. 56–57"
+      ],
+      "preserve": "Unchanged supplied source. Other fixed saints and all three icon names remain."
+    },
+    {
+      "date": "03-16",
+      "languages": [
+        "uk"
+      ],
+      "kind": "abbreviated_source_range",
+      "before": "Юліана Аназаврського (305)",
+      "after": "Юліана Аназаврського (305–311)",
+      "sources": [
+        "https://ukrcoc.org/wp-content/uploads/2017/10/Calendar-2018.pdf#page=25",
+        "UOC-KP 2019 PDF p. 29"
+      ],
+      "preserve": "Match both printed Ukrainian calendar editions and the English table. This is a hagiographic date range, not an inferred exact year."
+    },
+    {
+      "date": "11-19",
+      "languages": [
+        "uk"
+      ],
+      "kind": "split_name",
+      "before": "Прп. Вар лаама та Іоасафа",
+      "after": "Прп. Варлаама та Іоасафа",
+      "sources": [
+        "https://ukrcoc.org/wp-content/uploads/2017/10/Calendar-2018.pdf#page=72",
+        "UOC-KP 2019 PDF pp. 92–93"
+      ],
+      "preserve": "Join the line-break fragment. Do not merge Martyr Barlaam, Barlaam with Joasaph, and Barlaam the abbot of the Kyiv Caves."
+    }
+  ],
+  "host_verification": {
+    "year": 2028,
+    "methods": "Real CalendarData, ChurchDate and CalendarIndex with bundled JSON under a host Context shim. Compare each output field before and after. Actual UI/device and PDF remain separate suites.",
+    "style_language_date_records": 2196,
+    "changed": 15,
+    "expected_changed_cells": "12-25 notes and UA memorial classification; 06-30 EN heading/list; 03-16 UA range; 11-19 UA word. Each on the three supported styles.",
+    "different_length_rows_before": 27,
+    "different_length_rows_after": 25,
+    "remaining_only_grouping": 25,
+    "nativity_note_search_assertions": 6,
+    "nativity_added_feasts": 0
+  },
+  "open": [
+    "Unreviewed same-count rows can still differ in scope or naming. No blanket bilingual PASS.",
+    "Archive group Hebrews 318, typikon issues, source permissions, mandatory device and production signing checks remain open."
+  ]
+}

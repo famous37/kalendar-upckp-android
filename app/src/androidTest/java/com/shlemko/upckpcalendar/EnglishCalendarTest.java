@@ -12,8 +12,8 @@ public class EnglishCalendarTest {
                 "Волинської","Кам’янка-Струмилової","Семиозерної"};
         String[] en={"Surety of Sinners","Unfading Flower","Pisidia","Seven Ecumenical Councils",
                 "Volyn","Kamianka-Strumylova","Seven Lakes"};
-        int[] feastDays={106,624,629,1001};
-        String[] tokens={"Theophany","Baptist of the Lord John","Peter and Paul","Protection of our Most Holy Lady"};
+        int[] feastDays={106,624,629,630,1001};
+        String[] tokens={"Theophany","Baptist of the Lord John","Peter and Paul","Twelve Apostles","Protection of our Most Holy Lady"};
         for(CalendarStyle mode:CalendarStyle.values()) {
             for(int i=0;i<keys.length;i++){
                 int j=mode.jdn(2028,keys[i]/100,keys[i]%100);
@@ -32,6 +32,34 @@ public class EnglishCalendarTest {
                 assertTrue(d.feast,d.feast.contains(tokens[i]));
                 assertFalse(d.saints.toString().contains(tokens[i]));
                 if(feastDays[i]==629)assertTrue(d.saints.toString().contains("Kasperivka"));
+                if(feastDays[i]==630) {
+                    assertTrue(d.feast,d.feast.endsWith("Simon the Zealot and Matthias"));
+                    assertTrue(d.saints.toString().contains("Volyn"));
+                }
+            }
+        }
+    }
+    @Test public void bilingualNativityEpisodeAndFixedWordingUseTheRightFields() throws Exception {
+        CalendarData data=CalendarData.load(InstrumentationRegistry.getInstrumentation().getTargetContext());
+        Locale uk=Locale.forLanguageTag("uk-UA");
+        assertTrue("The legacy editorial source stays intact",data.getOld(12,25).saints.toString().contains("Мельхіора"));
+        for(CalendarStyle style:CalendarStyle.values()) {
+            int j=style.jdn(2028,12,25);
+            for(Locale locale:new Locale[]{uk,Locale.ENGLISH}) {
+                boolean en=locale.equals(Locale.ENGLISH);
+                ChurchDate christmas=new ChurchDate(j,style,locale);
+                CalendarData.Day row=christmas.record(data);
+                String note=en?"Adoration of the Magi":"Поклоніння волхвів";
+                assertEquals(note,row.note);
+                assertTrue(row.feast,row.feast.contains(en?"Nativity of Christ":"РІЗДВО"));
+                assertFalse(row.saints.toString(),row.saints.toString().contains(note));
+                CalendarIndex index=new CalendarIndex(data,christmas.civil[0],style,locale);
+                assertTrue(note,index.find(note).stream().anyMatch(x->x.date.jdn==j&&x.label.equals(note)));
+                String julian=new ChurchDate(style.jdn(2028,3,16),style,locale).record(data).saints.toString();
+                assertTrue(julian,julian.contains(en?"Julian of Anazarbus (305–311)":"Юліана Аназаврського (305–311)"));
+                String barlaam=new ChurchDate(style.jdn(2028,11,19),style,locale).record(data).saints.toString();
+                assertTrue(barlaam,barlaam.contains(en?"Barlaam and Joasaph":"Варлаама та Іоасафа"));
+                assertFalse(barlaam,barlaam.contains("Вар лаама"));
             }
         }
     }

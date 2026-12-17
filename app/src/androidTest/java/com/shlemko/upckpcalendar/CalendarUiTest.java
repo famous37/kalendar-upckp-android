@@ -25,6 +25,17 @@ import static org.hamcrest.Matchers.startsWith;
 public class CalendarUiTest {
     @Rule public ActivityScenarioRule<MainActivity> rule = new ActivityScenarioRule<>(MainActivity.class);
 
+    @Test public void nativityEpisodeStaysVisibleWhenSwitchingLanguage() {
+        rule.getScenario().onActivity(a->a.selectDay(ChurchDate.style.jdn(2027,12,25)));
+        onView(withText("Поклоніння волхвів")).check(matches(isDisplayed()));
+        onView(withText("EN")).perform(click());
+        try {
+            onView(withText("Adoration of the Magi")).check(matches(isDisplayed()));
+        } finally {
+            onView(withText("UA")).perform(click());
+        }
+        onView(withText("Поклоніння волхвів")).check(matches(isDisplayed()));
+    }
     @Test public void dataAndSearchAreComplete() throws Exception {
         Context ctx = InstrumentationRegistry.getInstrumentation().getTargetContext();
         CalendarData data = CalendarData.load(ctx);

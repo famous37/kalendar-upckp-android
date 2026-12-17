@@ -82,6 +82,13 @@ public final class CalendarData {
         if(md==224)names.remove("Ікони Божої Матері Кіпрської в с. Стромини Московської області");
         for(String addition:Menologion2019.memorials(date.jdn,date.calendarStyle,en)) if(!names.contains(addition)) names.add(addition);
         String note=base.note;
+        if(md==1225){
+            // A Nativity episode, not an additional feast or a list of canonized saints.
+            // UOC-KP annual 2018, PDF p. 6 (Mt 2:1–12); Volyn Diocesan News 2016, no. 1 (134).
+            // Preserve the old named entry in calendar.json, but not as a saint row.
+            names.removeIf(n->n.startsWith("Поклоніння волхвів: "));
+            note=en?"Adoration of the Magi":"Поклоніння волхвів";
+        }
         String ordinaryPeriod=LiturgicalCalendar.ordinaryFestalPeriod(date.old[1],date.old[2],en);
         if(!ordinaryPeriod.isEmpty())note=ordinaryPeriod;
         if(date.old[1]==7&&date.old[2]==31)
@@ -172,6 +179,7 @@ public final class CalendarData {
                 names.remove(0);
             } else if((key.equals("06-24")&&first.equals("Nativity of the honourable and glorious Prophet, Forerunner and Baptist of the Lord John.")) ||
                       (key.equals("06-29")&&first.equals("The glorious and all-praised chiefs of the Apostles, Peter and Paul (c. 67).")) ||
+                      (key.equals("06-30")&&first.startsWith("Synaxis of the glorious and all-praised Twelve Apostles: ")&&first.endsWith(".")) ||
                       (key.equals("10-01")&&first.equals("Protection of our Most Holy Lady the Theotokos and Ever-Virgin Mary."))){
                 feast=first.substring(0,first.length()-1);
                 names.remove(0);

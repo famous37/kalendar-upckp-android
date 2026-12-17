@@ -24,6 +24,10 @@ public final class TextCorrections {
                 if (!result.contains("Нев’янучий цвіт"))
                     result+=";Ікони Божої Матері «Нев’янучий цвіт»";
                 break;
+            case 316:
+                // UOC-KP annual editions: 2018 PDF p. 25 and 2019 PDF p. 29.
+                result=result.replace("Юліана Аназаврського (305)", "Юліана Аназаврського (305–311)");
+                break;
             case 419:
                 result=result.replace("Антиохії Писидій ської","Антіохії Пісідійської");
                 break;
@@ -39,6 +43,10 @@ public final class TextCorrections {
             case 1013:
                 if (!result.contains("Семиозерної"))
                     result+=";Семиозерної ікони Божої Матері (ХVІІ)";
+                break;
+            case 1119:
+                // Join the name divided at the end of a printed line.
+                result=result.replace("Прп. Вар лаама та Іоасафа", "Прп. Варлаама та Іоасафа");
                 break;
         }
         return result;

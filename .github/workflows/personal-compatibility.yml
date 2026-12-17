@@ -10,6 +10,12 @@ on:
       - 'app/src/androidTest/java/com/shlemko/upckpcalendar/DayScrollTest.java'
       - 'app/src/androidTest/java/com/shlemko/upckpcalendar/EnglishCalendarTest.java'
   workflow_dispatch:
+    inputs:
+      android17:
+        description: 'Also attempt Android 17 AVDs once a stable system image is available (keeps all assertions)'
+        type: boolean
+        required: false
+        default: false
 permissions:
   contents: read
 jobs:
@@ -23,12 +29,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - {api: '24', target: google_apis}
-          - {api: '30', target: google_apis}
-          - {api: '36', target: google_apis}
-          - {api: '37.0', target: google_apis}
-          - {api: '37.0', target: google_apis_ps16k}
+        # Standard and 16 KiB Android 17 AVDs were failing before install.
+        # Keep them as explicit probes, not a false app failure on every push.
+        include: ${{ fromJSON(inputs.android17 == true
+          && '[{"api":"24","target":"google_apis"},{"api":"30","target":"google_apis"},{"api":"36","target":"google_apis"},{"api":"37.0","target":"google_apis"},{"api":"37.0","target":"google_apis_ps16k"}]'
+          || '[{"api":"24","target":"google_apis"},{"api":"30","target":"google_apis"},{"api":"36","target":"google_apis"}]') }}
     steps:
       - uses: actions/checkout@v5
         with: {persist-credentials: false}
