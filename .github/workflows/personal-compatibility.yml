@@ -8,11 +8,11 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-concurrency:
-  group: personal-compatibility-${{ github.ref }}
-  cancel-in-progress: true
 jobs:
   matrix:
+    concurrency:
+      group: personal-compatibility-${{ github.ref }}-${{ matrix.api }}-${{ matrix.target }}
+      cancel-in-progress: false
     if: github.repository == 'famous37/kalendar-upckp-android' && github.ref == 'refs/heads/test/personal-4.2.2'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
@@ -21,7 +21,9 @@ jobs:
       matrix:
         include:
           - {api: '24', target: google_apis}
+          - {api: '30', target: google_apis}
           - {api: '36', target: google_apis}
+          - {api: '37.0', target: google_apis}
           - {api: '37.0', target: google_apis_ps16k}
     steps:
       - uses: actions/checkout@v5
@@ -50,15 +52,15 @@ jobs:
           target: ${{ matrix.target }}
           arch: x86_64
           profile: pixel_2
-          disk-size: 6G
-          ram-size: 4096M
+          disk-size: ${{ matrix.api == '37.0' && '8G' || '4096M' }}
+          ram-size: ${{ matrix.api == '24' && '2048M' || '4096M' }}
           emulator-options: -no-window -no-snapshot -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
-          script: bash .github/scripts/personal-compatibility.sh "${{ matrix.api }}"
+          script: bash .github/scripts/personal-compatibility.sh "${{ matrix.api }}" "${{ matrix.target }}"
       - uses: actions/upload-artifact@v5
         if: always()
         with:
-          name: personal-compatibility-${{ matrix.api }}
+          name: personal-compatibility-${{ matrix.api }}-${{ matrix.target }}
           path: ${{ runner.temp }}/personal-compatibility/
           if-no-files-found: warn
           retention-days: 7

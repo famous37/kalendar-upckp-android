@@ -2,11 +2,48 @@
 # Disposable emulator only. No release IDs, system wallets, credentials or APK uploads.
 set -euo pipefail
 api="${1:?specify API level}"
+target="${2:?specify emulator target}"
 test "$(adb shell getprop ro.kernel.qemu | tr -d '\r')" = 1
 test "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" = "${api%%.*}"
-bash .github/scripts/prepare-test-emulator.sh
 out="$RUNNER_TEMP/personal-compatibility"
 mkdir -p "$out"
+diagnostics() {
+    local status=$?
+    if (( status != 0 )); then
+        echo "AVD diagnostic on $api $target, status $status" | tee "$out/diagnostic.txt"
+        timeout 10s adb shell df /data | tee -a "$out/diagnostic.txt" || true
+        timeout 10s adb shell getprop sys.boot_completed | tee -a "$out/diagnostic.txt" || true
+        timeout 10s adb logcat -d -b crash -t 100 | grep -E 'AndroidRuntime|Fatal signal|system_server' | tail -40 | tee -a "$out/diagnostic.txt" || true
+    fi
+}
+trap diagnostics EXIT
+# Android 17 AVDs can restart system_server shortly after sys.boot_completed.
+# Require a stable, live window/input stack before any install or app tests.
+if [[ "$api" == 37.0 ]]; then
+    stable=0; previous=""
+    for attempt in $(seq 1 40); do
+        pid="$(timeout 5s adb shell pidof system_server | tr -d '\r' || true)"
+        if [[ -n "$pid" && "$pid" == "$previous" ]] &&
+           timeout 5s adb shell service check input | grep -q ': found' &&
+           timeout 5s adb shell service check window | grep -q ': found' &&
+           timeout 5s adb shell getprop sys.boot_completed | grep -q '^1'; then
+            stable=$((stable+1))
+            if (( stable >= 6 )); then break; fi
+        else
+            stable=0
+        fi
+        previous="$pid"
+        sleep 4
+    done
+    test "$stable" -ge 6
+    adb shell settings put system screen_off_timeout 2147483647
+    adb shell input keyevent 224
+    adb shell wm dismiss-keyguard
+    adb shell input keyevent 3
+else
+    timeout 160s bash .github/scripts/prepare-test-emulator.sh
+fi
+printf '%s\n' "$GITHUB_SHA" > "$out/source-commit.txt"
 pkg=com.shlemko.upckpcalendar.beta.personaltest
 namespace=com.shlemko.upckpcalendar
 runner="$pkg.test/$namespace.CalendarTestRunner"
@@ -35,6 +72,7 @@ for attempt in range(5):
     time.sleep(1)
 PYUI
     echo "Verifying the Android 7 Settings toggle"
+    timeout 15s adb shell input keyevent 3
 else
     adb shell cmd connectivity airplane-mode enable
     adb shell svc wifi disable
@@ -47,11 +85,17 @@ if [[ "$api" == 37.0 ]]; then
 fi
 echo "Checking free space"
 adb shell df /data
-adb install -t app/build/outputs/apk/debug/app-debug.apk
-adb install -t app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+install_debug() {
+    local opts=()
+    if [[ "$api" == 24 ]]; then opts=(--no-streaming); fi
+    echo "Installing $1"
+    timeout 180s adb install "${opts[@]}" -t "$1"
+}
+install_debug app/build/outputs/apk/debug/app-debug.apk
+install_debug app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 run() {
     local label="$1" classes="$2"
-    adb shell am instrument -w -r -e offlineAudit true -e class "$classes" "$runner" | tee "$out/$label.txt"
+    timeout 480s adb shell am instrument -w -r -e offlineAudit true -e class "$classes" "$runner" | tee "$out/$label.txt"
     grep -Eq 'OK \([1-9][0-9]* tests?\)' "$out/$label.txt"
     # AndroidJUnitRunner uses -3/-4 for ignored tests/assumption failures.
     if grep -Eq 'INSTRUMENTATION_STATUS_CODE: -[1-4]' "$out/$label.txt"; then
@@ -79,4 +123,4 @@ if [[ "$api" != 24 ]]; then
         adb exec-out screencap -p > "$out/$label.png"
     done
 fi
-if [[ "$api" == 37.0 ]]; then test "$page" = 16384; fi
+if [[ "$target" == google_apis_ps16k ]]; then test "$page" = 16384; fi
