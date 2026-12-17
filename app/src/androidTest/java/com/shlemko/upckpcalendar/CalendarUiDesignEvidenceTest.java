@@ -108,7 +108,6 @@ public final class CalendarUiDesignEvidenceTest {
 
         onView(withContentDescription(tr("Налаштування","Settings"))).perform(click());
         String first=tr("Церковна дата на першому місці","Church date first");
-        onView(withContentDescription(first)).perform(ReaderTestActions.safeScrollTo());
         switchNode(first,true);
         capture("settings-on");
         onView(withContentDescription(first)).perform(click());
@@ -122,11 +121,11 @@ public final class CalendarUiDesignEvidenceTest {
         onView(withContentDescription(tr("Пошук у календарі","Search calendar")))
             .perform(replaceText(feast[0]),closeSoftKeyboard());
         checkTabs();
-        checkText(feast[0],false);
+        checkIndexedDay();
         capture("search");
         onView(withContentDescription(tr("Вибране","Saved"))).perform(click());
         checkTabs();
-        checkText(feast[0],false);
+        checkIndexedDay();
         capture("favorites");
 
         onView(withContentDescription(tr("Місяць","Month"))).perform(click());
@@ -199,6 +198,27 @@ public final class CalendarUiDesignEvidenceTest {
             if(e!=null)throw e;if(testing())assertTypeBounds((TextView)v);
         });
     }
+    private void checkIndexedDay(){
+        final int wanted=ReaderTestActions.civilJdn(2027,1,7);
+        // The English query matches several feasts. Scroll the actual dated
+        // adapter row into view rather than matching another visible title.
+        onData(new org.hamcrest.TypeSafeMatcher<CalendarIndex.Result>(){
+            @Override public boolean matchesSafely(CalendarIndex.Result item){return item.date.jdn==wanted;}
+            @Override public void describeTo(org.hamcrest.Description d){d.appendText("indexed row for January 7, 2027");}
+        }).check((v,e)->{
+            if(e!=null)throw e;
+            ViewGroup item=(ViewGroup)v;
+            assertEquals(2,item.getChildCount());
+            TextView title=(TextView)item.getChildAt(1);
+            assertTrue("A result has a meaningful visible title",title.length()>0);
+            Rect complete=new Rect();
+            assertTrue(title.getGlobalVisibleRect(complete));
+            if(testing()){
+                assertTypeBounds(title);
+                assertEquals(title.getWidth(),complete.width());
+            }
+        });
+    }
     private static void assertTypeBounds(TextView text){
         android.text.Layout line=text.getLayout();
         assertNotNull(text.getText().toString(),line);
@@ -211,6 +231,11 @@ public final class CalendarUiDesignEvidenceTest {
         }
     }
     private void switchNode(String found,boolean checked){
+        // On a large font the status can be next to the title below the
+        // short thumb. Scroll the complete control before validating visibility.
+        if(testing())onView(allOf(isAssignableFrom(CalendarToggle.class),hasDescendant(withContentDescription(found))))
+            .perform(ReaderTestActions.safeScrollTo());
+        else onView(withContentDescription(found)).perform(ReaderTestActions.safeScrollTo());
         onView(withContentDescription(found)).check((v,e)->{
             if(e!=null)throw e;
             AccessibilityNodeInfo node=v.createAccessibilityNodeInfo();
@@ -230,6 +255,7 @@ public final class CalendarUiDesignEvidenceTest {
                         visible.getPaint().measureText(who)<=visible.getWidth()+.5f||visible.getLineCount()>1);
                     Rect rect=new Rect();assertTrue(who,visible.getGlobalVisibleRect(rect));
                     assertEquals("Status clipped horizontally: "+who,visible.getWidth(),rect.width());
+                    assertEquals("Status clipped vertically: "+who,visible.getHeight(),rect.height());
                 }
             }finally{node.recycle();}
         });
