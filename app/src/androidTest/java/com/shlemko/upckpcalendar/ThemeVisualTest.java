@@ -8,6 +8,7 @@ import android.os.Build;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.Color;
+import android.graphics.Rect;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
 import androidx.test.platform.app.InstrumentationRegistry;
@@ -53,8 +54,7 @@ public class ThemeVisualTest {
             activity.selectDay(CalendarMath.gregorianToJdn(2027,1,7));
         });
         onView(withContentDescription("Відкрити ікону «Різдво Христове»")).check(matches(isDisplayed()));
-        awaitImage();
-        capture(tag+"-home");
+        capture(tag+"-home", visibleNativity(tag));
         if(mode==1) {
             onView(withContentDescription("Відкрити ікону «Різдво Христове»")).perform(ReaderTestActions.safeScrollTo(),click());
             onView(withContentDescription("Збільшити")).perform(click());
@@ -76,20 +76,65 @@ public class ThemeVisualTest {
         }
         onView(withContentDescription("День")).perform(click());
     }
-    private void awaitImage() throws Exception {
-        for(int i=0;i<80;i++) {
-            java.util.concurrent.atomic.AtomicBoolean ready=new java.util.concurrent.atomic.AtomicBoolean();
+    // A drawable may be attached before SurfaceFlinger presents it. The first
+    // light-theme capture used to contain just an empty solid-colour panel.
+    // Check the actual pixels of the visible interior and save that SAME frame.
+    private Bitmap visibleNativity(String tag) {
+        long start=android.os.SystemClock.uptimeMillis(), deadline=start+4000L;
+        int frame=0;
+        do {
+            Rect area=new Rect();
             rule.getScenario().onActivity(a->{
                 android.widget.ImageView art=a.getWindow().getDecorView().findViewWithTag("nativity-page");
-                ready.set(art!=null && art.getDrawable()!=null);
+                if(art==null || art.getDrawable()==null || !art.getLocalVisibleRect(area)) {
+                    area.setEmpty();
+                    return;
+                }
+                int[] origin=new int[2];
+                art.getLocationOnScreen(origin);
+                area.offset(origin[0],origin[1]);
             });
-            if(ready.get())return;
+            if(area.width()>=48 && area.height()>=48) {
+                long readyMs=android.os.SystemClock.uptimeMillis()-start;
+                Bitmap shot=InstrumentationRegistry.getInstrumentation().getUiAutomation().takeScreenshot();
+                assertNotNull("Nativity screenshot: "+tag,shot);
+                int changes=plateDetail(shot,new Rect(area));
+                android.util.Log.i("PersonalCalendarQA", "Nativity theme="+tag+" frame="+(++frame)
+                        +" drawableVisibleMs="+readyMs+" sampledMs="+(android.os.SystemClock.uptimeMillis()-start)
+                        +" visibleRect="+area.toShortString()+" contrasts="+changes+"/132");
+                if(changes>=24) return shot;
+                shot.recycle();
+            }
             android.os.SystemClock.sleep(50);
-        }
-        fail("The Nativity plate did not decode");
+        } while(android.os.SystemClock.uptimeMillis()<deadline);
+        throw new AssertionError("No visible offline Nativity plate on "+tag+" home within 4 s");
     }
-    private void capture(String name) throws Exception{
-        Bitmap bitmap=InstrumentationRegistry.getInstrumentation().getUiAutomation().takeScreenshot();
+    private static int plateDetail(Bitmap shot,Rect area) {
+        area.inset(area.width()/5,area.height()/5);
+        if(!new Rect(0,0,shot.getWidth(),shot.getHeight()).contains(area)) return -1;
+        // UiAutomation may return a hardware-backed frame. Use a readable copy.
+        Bitmap pixels=shot.copy(Bitmap.Config.ARGB_8888,false);
+        assertNotNull("Readable screenshot",pixels);
+        try {
+            int changes=0;
+            for(int row=1;row<=12;row++) {
+                int previous=0;
+                for(int col=1;col<=12;col++) {
+                    int c=pixels.getPixel(area.left+col*area.width()/13,area.top+row*area.height()/13);
+                    int value=(Color.red(c)+2*Color.green(c)+Color.blue(c))/4;
+                    if(col>1 && Math.abs(value-previous)>20) changes++;
+                    previous=value;
+                }
+            }
+            return changes;
+        } finally {
+            pixels.recycle();
+        }
+    }
+    private void capture(String name) throws Exception {
+        capture(name,InstrumentationRegistry.getInstrumentation().getUiAutomation().takeScreenshot());
+    }
+    private void capture(String name, Bitmap bitmap) throws Exception {
         assertNotNull("Screenshot of "+name,bitmap);
         assertTrue("Emulator must support MediaStore scoped storage",Build.VERSION.SDK_INT>=29);
         Context context=InstrumentationRegistry.getInstrumentation().getTargetContext();
