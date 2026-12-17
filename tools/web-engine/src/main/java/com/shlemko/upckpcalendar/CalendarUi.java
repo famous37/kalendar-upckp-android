@@ -1,7 +1,7 @@
 package com.shlemko.upckpcalendar;
 import android.widget.*;
 final class CalendarUi {
-    static final int READING_SP=18;
+    static final int READING_SP=18, BODY_SP=16;
     int ink=0,accent=1,muted=2;
     LinearLayout page(){return new LinearLayout();}
     TextView text(String s,int size,int color){return new TextView("meta",s);}
