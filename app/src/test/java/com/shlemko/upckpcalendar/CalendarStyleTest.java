@@ -21,4 +21,18 @@ public class CalendarStyleTest {
             assertArrayEquals(new int[]{y,12,25},CalendarMath.fromRevisedJdn(j));
         }
     }
+
+    @Test public void independentPaschaDatesFor2026Through2035() {
+        // Civil MMDD fixtures generated independently using python-dateutil.easter
+        // methods EASTER_ORTHODOX and EASTER_WESTERN, not the app's formulas.
+        int[] eastern={412,502,416,408,428,413,502,424,409,429};
+        int[] western={405,328,416,401,421,413,328,417,409,325};
+        for (int year=2026;year<=2035;year++) {
+            for (CalendarStyle style:CalendarStyle.values()) {
+                int md=(style==CalendarStyle.GREGORIAN?western:eastern)[year-2026];
+                assertArrayEquals(style+" "+year,new int[]{year,md/100,md%100},
+                        CalendarMath.fromJulianDayGregorian(style.pascha(year)));
+            }
+        }
+    }
 }

@@ -330,14 +330,37 @@
         }
       ],
       "status": "needs_context",
-      "comment": "Для святителя Феодосія Чернігівського 5 лютого обидва календарі УПЦ КП 2018/2019 друкують Євр 7:25–8:2 та Ін 10:9–16; саме цей локальний варіант додано до універсального місяцеслова. Інші служби з 318-м зачалом зберігають Євр 7:26–8:2. Остаточна незалежна звірка меж читання з українською Мінеєю ще не завершена. Календар ПЦУ 2021, с.12 PDF, незалежно підтверджує Євр 7:25–8:2 та Ін 10:9–16 на 5/18 лютого. УПЦ США 2011 має іншу пару читань. Українську Мінею безпосередньо не звірено.",
+      "comment": "Свт. Феодосій Чернігівський, 5/18 лютого. Річні календарі УПЦ КП 2018/2019 (2019: с. 19) подають Євр 7:25–8:2 та Ін 10:9–16. ПЦУ 2021 (PDF, с. 12) збігається, УПЦ США 2011 відрізняється. Мінея УПЦ КП, Житомирська єпархія, у лютому відсилає до 9/22 вересня. Там служба святителю прямо поширена й на 5/18 лютого; на літургії святителю зазначено Євр, зач. 335 та Лк, зач. 24. Це інша пара, а не доказ першого вірша зач. 318. Зберегти місцевий варіант річних календарів без перенесення вірша 25 на інші пам’яті. Для незалежного висновку потрібне джерело саме на цю пам’ять із зач. 318 і межами або інципітом.",
       "sources": [
         "https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/mineya-svyatkova-chastyna-2/mefodiya-i-kyryla/",
         "https://posledovania.ru/bogosluzhebnye-ukazaniya/2024-02-18",
         "https://www.pomisna.info/wp-content/uploads/2021/02/calendar_2021.pdf#page=12",
-        "https://uocofusa.net/files/spiritual_resources%20/2011-Calendar.pdf#page=16"
+        "https://uocofusa.net/files/spiritual_resources%20/2011-Calendar.pdf#page=16",
+        "https://docs.google.com/document/d/1G32-uf62QZ1IyzPn6Uo-wvgJSRyEYrZo/edit",
+        "https://docs.google.com/document/d/1iTu7dVvmuMGcSbLVZzkLb8fQ-dXQh3EY/edit"
       ],
-      "verification": "local_variant_corroborated_by_OCU_2021_primary_menaion_pending"
+      "verification": "local_annual_pair_attested_menaion_distinct_service_start_of_318_unresolved",
+      "sourceContexts": {
+        "uocKpAnnual": {
+          "date": "02-05",
+          "civilExample": "2019-02-18",
+          "references": [
+            "Heb 7:25-8:2",
+            "Jn 10:9-16"
+          ],
+          "decision": "preserve"
+        },
+        "uocKpZhytomyrMenaion": {
+          "referFrom": "02-05",
+          "service": "09-09",
+          "section": "На літургії, святителю",
+          "lectionNumbers": [
+            "Heb 335",
+            "Lk 24"
+          ],
+          "decision": "different_pair_no_global_substitution"
+        }
+      }
     },
     {
       "key": "Мк:2",

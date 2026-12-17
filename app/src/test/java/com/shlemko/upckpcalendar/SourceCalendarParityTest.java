@@ -155,4 +155,26 @@ public class SourceCalendarParityTest {
             }
         }
     }
+
+    @Test public void theodosiusKeepsAnnualLocalPairWithoutChangingOtherServices(){
+        // UOC-KP 2019 p. 19; the Zhytomyr Menaion instead assigns Heb 335 / Lk 24.
+        // These are distinct service witnesses. See audit/lectionary-variants-review-2019.json.
+        for(int year:new int[]{2018,2019}) {
+            int local=0,ordinary=0;
+            for(FixedLectionary.Entry e:FixedLectionary.readings(j(year,2,18),S)){
+                if(e.key!=205)continue;
+                assertEquals("Heb 7:25-8:2",e.apostle);
+                assertEquals("Jn 10:9-16",e.gospel);
+                local++;
+            }
+            for(FixedLectionary.Entry e:FixedLectionary.readings(j(year,1,14),S)){
+                if(e.key==101 && "St Basil the Great".equals(e.title(true))){
+                    assertEquals("Heb 7:26-8:2",e.apostle);
+                    ordinary++;
+                }
+            }
+            assertEquals(1,local);
+            assertEquals(1,ordinary);
+        }
+    }
 }
