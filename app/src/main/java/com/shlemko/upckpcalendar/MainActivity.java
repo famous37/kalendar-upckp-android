@@ -242,8 +242,8 @@ public final class MainActivity extends Activity {
         languageButton.setTextSize(CONTROL_SP);
         languageButton.setTypeface(CalendarUi.MEDIUM);
         languageButton.setLetterSpacing(0.01f);
-        languageButton.setBackground(ui.pressed(ui.surface,RADIUS_SM,ui.border));
-        ui.pad(languageButton,0,0,0,0);
+        languageButton.setTextColor(ui.ink);
+        languageButton.setBackground(ui.pressed(0,PILL_RADIUS,0));
         languageButton.setGravity(android.view.Gravity.CENTER);
         languageButton.setContentDescription(getString(R.string.switch_language));
         languageButton.setMinimumWidth(ui.dp(TOUCH));
