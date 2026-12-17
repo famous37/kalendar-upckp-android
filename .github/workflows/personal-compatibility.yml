@@ -58,7 +58,10 @@ jobs:
           profile: pixel_2
           disk-size: ${{ matrix.api == '37.0' && '8G' || '4096M' }}
           ram-size: ${{ matrix.api == '24' && '2048M' || '4096M' }}
-          emulator-options: -no-window -no-snapshot -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          # API 37 SurfaceFlinger/RegionSampling crashed on swiftshader_indirect
+          # during AVD startup, before our package was installed. Keep both
+          # standard and 16 KiB images and all of their runtime assertions.
+          emulator-options: -no-window -no-snapshot -gpu ${{ matrix.api == '37.0' && 'lavapipe' || 'software' }} -noaudio -no-boot-anim -camera-back none
           disable-animations: true
           script: bash .github/scripts/personal-compatibility.sh "${{ matrix.api }}" "${{ matrix.target }}"
       - uses: actions/upload-artifact@v5
