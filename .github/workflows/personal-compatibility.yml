@@ -1,0 +1,61 @@
+name: Personal compatibility (debug only)
+on:
+  push:
+    branches: ['test/personal-4.2.2']
+    paths:
+      - '.github/workflows/personal-compatibility.yml'
+      - '.github/scripts/personal-compatibility.sh'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: personal-compatibility-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  matrix:
+    if: github.repository == 'famous37/kalendar-upckp-android' && github.ref == 'refs/heads/test/personal-4.2.2'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {api: '24', target: google_apis}
+          - {api: '36', target: google_apis}
+          - {api: '37.0', target: google_apis_ps16k}
+    steps:
+      - uses: actions/checkout@v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: '17'}
+      - uses: gradle/actions/setup-gradle@v5
+        with: {gradle-version: '8.11.1'}
+      - name: Build only the personal debug app and its tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          build=(gradle --no-daemon -PpersonalTest :app:assembleDebug :app:assembleDebugAndroidTest)
+          if ! "${build[@]}" 2>&1 | tee "$RUNNER_TEMP/build.txt"; then
+            grep -Eqi '429|50[0234]|Read timed out|Could not GET|Connection reset' "$RUNNER_TEMP/build.txt"
+            PRINT_QA_CENTRAL_MIRROR=google "${build[@]}"
+          fi
+      - name: Enable emulator acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: ${{ matrix.target }}
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          script: bash .github/scripts/personal-compatibility.sh "${{ matrix.api }}"
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: personal-compatibility-${{ matrix.api }}
+          path: ${{ runner.temp }}/personal-compatibility/
+          if-no-files-found: warn
+          retention-days: 7
