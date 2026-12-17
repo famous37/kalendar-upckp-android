@@ -18,7 +18,8 @@ HEADING_FILL = {(96, 36, 45), (91, 27, 40), (0, 0, 0)}
 TEXT_FILL = {(48, 41, 35), (51, 51, 51), (96, 36, 45), (0, 0, 0)}
 RULE_STROKE = {(211, 200, 182), (200, 200, 200)}
 GOLD_STROKE = {(164, 123, 64), (119, 119, 119)}
-PATH = re.compile(r'<path transform="matrix\(([^"]+)\)" d="([^"]+)" fill="#([a-fA-F0-9]{6})"[^>]*/>')
+PATH = re.compile(r'<path transform="matrix\(([^"]+)\)" d="([^"]+)"([^>]*)/>')
+SVG_FILL = re.compile(r' fill="#([a-fA-F0-9]{6})"')
 
 
 def rgb(value):
@@ -35,8 +36,16 @@ def bounds(path):
 def direct_glyphs(page, gridboxes):
     """Horizontal inline Type3 paths, inspecting only glyphs in active grids."""
     result = []
-    for t,path,color in PATH.findall(page.get_svg_image(text_as_path=True)):
-        if tuple(bytes.fromhex(color)) not in TEXT_FILL:
+    for t,path,attrs in PATH.findall(page.get_svg_image(text_as_path=True)):
+        fill=SVG_FILL.search(attrs)
+        if fill:
+            color=tuple(bytes.fromhex(fill[1]))
+        elif ' fill=' in attrs:
+            continue
+        else:
+            # MuPDF omits fill for standard SVG black (e.g. mono Sunday).
+            color=(0,0,0)
+        if color not in TEXT_FILL:
             continue
         a,b,c,d,x,y = (float(v) for v in re.split(r'[, ]+',t))
         if not (abs(b)<.00001 and abs(c)<.00001 and .001<a<.08 and .001<d<.08):

@@ -257,8 +257,11 @@ def audit(path, case, contact_dir):
             result['pages_checked'] += 1
     text = '\n'.join(page_text)
     want_periods=1 if month else 12
-    if bands['month_ribbons']!=want_periods:
-        errors.append(f'Expected {want_periods} inspected month ribbons; got {bands["month_ribbons"]}')
+    # Standalone classic sheets deliberately split a month into blocks of
+    # eleven days, each with its own identically named ribbon.
+    want_ribbons=(len(days)+10)//11 if month and mode=='classic' else want_periods
+    if bands['month_ribbons']!=want_ribbons:
+        errors.append(f'Expected {want_ribbons} inspected month ribbons; got {bands["month_ribbons"]}')
     if mode in ('flip','wall'):
         if bands['weekday_bands']!=want_periods or bands['date_grid_cells']!=len(days):
             errors.append(f'Incomplete geometric month-grid audit: {bands["weekday_bands"]} bands, {bands["date_grid_cells"]} day cells')
