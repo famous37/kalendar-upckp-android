@@ -28,11 +28,13 @@ public final class DailyReminder extends BroadcastReceiver {
         catch (ClassCastException invalid) { return false; }
     }
     static int minutes(SharedPreferences p) {
-        try { return p.getInt("reminder_minutes",480); }
+        int value;
+        try { value = p.getInt("reminder_minutes",480); }
         catch (ClassCastException legacy) {
-            try { return Integer.parseInt(p.getString("reminder_minutes","")); }
+            try { value = Integer.parseInt(p.getString("reminder_minutes","")); }
             catch (ClassCastException | NumberFormatException invalid) { return 480; }
         }
+        return value >= 0 && value < 1440 ? value : 480;
     }
     static void schedule(Context c) {
         SharedPreferences p=c.getSharedPreferences("calendar_settings",Context.MODE_PRIVATE);
