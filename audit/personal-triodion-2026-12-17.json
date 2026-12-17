@@ -19,6 +19,17 @@
       "jeremiah": "https://biblio.cerkva.info/bibliia/knyha-proroka-ieremii/",
       "daniel": "https://biblio.cerkva.info/bibliia/knyha-proroka-danyila/",
       "zephaniah": "https://biblio.cerkva.info/bibliia/knyha-proroka-sofonii/"
+    },
+    "calendar2018": {
+      "url": "https://ukrcoc.org/wp-content/uploads/2017/10/Calendar-2018.pdf",
+      "sha256": "33754cce000bfa4e2617f2636730665ed4042983e792336d50c4b0bea4e06b1e",
+      "publisher": "Видавниче управління Української Православної Церкви Київського Патріархату",
+      "note": "Digitized copy, 144 physical PDF pages; cite PDF page numbers distinct from printed folios."
+    },
+    "apostolos": {
+      "edition": "https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/bohosluzhbovyj-apostol/",
+      "appendix": "https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/bohosluzhbovyj-apostol/dodatky-do-apostola/",
+      "context": "Prepared by the theological commission of the Holy Synod of the UOC-KP, under Patriarch Filaret; cf. the preface."
     }
   },
   "changes": [
@@ -126,13 +137,87 @@
         "Jn 62",
         "Mt 114"
       ]
+    },
+    {
+      "service": "Holy Saturday Matins · ordinary year",
+      "reference": "1Cor 5:6-8 and Gal 3:13-14; Mt 27:62-66",
+      "annual": {
+        "file": "app/src/main/assets/source_calendar_2019.json",
+        "day": "2019-04-27",
+        "page": 37,
+        "zachala": [
+          133,
+          206,
+          114
+        ],
+        "audit": "SOURCE_VERIFICATION_2019.md"
+      },
+      "basis": "The 2019 UOC-KP annual record explicitly gives both apostolic readings in this sequence. Its starting verse agrees with the actual incipit of the Triodion. The electronic Triodion heading instead begins at 5:7 and its text ends before the separate reading from Galatians. Retain the local annual appointment. Do not remove Galatians or truncate the opening verse on the strength of the electronic heading alone. Independent corroboration in the UOC-KP service Apostolos appendix for Holy Saturday Matins: the composite appointment numbered 133 explicitly contains both 1 Cor 5:6–8 and Gal 3:13–14. The annual gives the second part its own number 206."
+    },
+    {
+      "service": "Annunciation coinciding with Holy Saturday · 2018-04-07",
+      "annual": {
+        "url": "https://ukrcoc.org/wp-content/uploads/2017/10/Calendar-2018.pdf#page=28",
+        "pdf_pages": [
+          28,
+          29
+        ],
+        "printed_folios": [
+          92,
+          93
+        ]
+      },
+      "context": "Read the full rubrics, not only the abbreviated extraction. Matins: the festal Gospel during Polyeleos, followed later by the ordinary Saturday prophecy, Apostle and Gospel after the Great Doxology. Vespers with Basil: fifteen prophecies and readings of the day before those of the feast. The feast ends without a separate leave-taking. The preceding day’s Vespers give the additional five prophecies. No forefeast or afterfeast on this coincidence.",
+      "app": "Existing AnnunciationPaschal.ofDelta(-1) preserves the festal and post-Doxology Matins sequence, 15 prophecies and day-first Liturgy order in the Ukrainian and English models. The 2018 printed text is not a claim that the ordinary readings are numbered on that page; cf. the 2019 annual entry and separate Typikon evidence."
     }
   ],
   "open": [
     {
-      "service": "Holy Saturday Matins",
-      "issue": "Electronic heading 1 Cor 5:7-8; the actual text begins within 5:6. Separate Gal 3:13-14 in the app requires collation with the printed service and annual lectionaries. Not changed."
+      "service": "Holy Saturday with Annunciation, printed double heading",
+      "issue": "The adjacent 2018 page headings name both Chrysostom and Basil, while the detailed Vespers order explicitly specifies Basil. Use the detailed order and do not schedule two liturgies. Record the edition inconsistency; it is not proof of a second service."
     }
   ],
-  "archive_heb_318": "Separate group; no impact."
+  "archive_heb_318": {
+    "status": "needs_context; preserve 57/58 closed",
+    "calendar_2018": {
+      "url": "https://ukrcoc.org/wp-content/uploads/2017/10/Calendar-2018.pdf#page=15",
+      "printed_folio": 79,
+      "pdf_page": 15,
+      "heb_7_25": [
+        15
+      ],
+      "heb_7_26": [
+        5,
+        7,
+        10,
+        13,
+        18,
+        59,
+        62,
+        70,
+        71,
+        75
+      ]
+    },
+    "calendar_2019": {
+      "file": "app/src/main/assets/source_calendar_2019.json",
+      "heb_7_25": [
+        19
+      ],
+      "heb_7_26": [
+        10,
+        13,
+        17,
+        27,
+        44,
+        77,
+        89,
+        91,
+        97,
+        100
+      ]
+    },
+    "comparison": "The annual witnesses each have one Hebrews 318 beginning at 7:25 for Theodosius on February 18 and ten other appointments beginning at 7:26. The 2020-01-03 entry in the 2019 volume is for Peter of Kyiv with Luke 24, not Theodosius with John 36. Keep the appointing day distinct. Two annual publications must not be generalized to the text of the Apostolos or treated as independent evidence for a universal incipit.",
+    "apostolos": "The UOC-KP service Apostolos appendix gives Heb 7:26–8:2 for 318 in the common service for a single hierarch and on Lent II, but neither appointment is specifically for Theodosius of Chernihiv. Do not treat the general reading as date-specific evidence."
+  }
 }

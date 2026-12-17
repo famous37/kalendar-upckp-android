@@ -9,7 +9,9 @@
       "locale": "en",
       "identity": "Venerable Pachomius of Kena",
       "annual_witness": "2019-01-26",
-      "pages": [13],
+      "pages": [
+        13
+      ],
       "rule": "Saturday after Theophany; use Menologion2019, not fixed January 10"
     },
     {
@@ -17,7 +19,9 @@
       "locale": "uk",
       "identity": "Прп. Шіо Мгвимський",
       "annual_witness": "2019-03-07",
-      "pages": [23],
+      "pages": [
+        23
+      ],
       "rule": "Cheesefare Thursday (Pascha - 52); retain separate May 9, p. 44"
     },
     {
@@ -25,7 +29,9 @@
       "locale": "uk",
       "identity": "Собор усіх преподобних отців",
       "annual_witness": "2019-03-09",
-      "pages": [23],
+      "pages": [
+        23
+      ],
       "rule": "Cheesefare Saturday (Pascha - 50); an existing movable heading"
     },
     {
@@ -33,7 +39,10 @@
       "locale": "uk",
       "identity": "Кіпрська ікона Божої Матері в Стромині",
       "annual_witness": "2019-03-17",
-      "pages": [25, 26],
+      "pages": [
+        25,
+        26
+      ],
       "rule": "First Sunday of Great Lent (Pascha - 42); retain separate July 9, p. 59"
     },
     {
@@ -70,25 +79,39 @@
     },
     {
       "id": "titus_presbyter_kyiv_caves",
-      "status": "candidate_only_digital_reuse_conditions_not_established",
-      "identity": "Києво-Печерський патерик. Преподобний Тит. Гравюра Леонтія Тарасевича, дошка 1702 р., шифр Е Олс/5-980.",
-      "source": "https://kp.rusneb.ru/item/material/kievo-pecherskiy-paterik-prepodobnyy-tit-2",
-      "related": [
-        "https://irbis-nbuv.gov.ua/dlib/item/0000467",
-        "https://visnyk.nmiu.org/index.php/nv/article/view/632"
-      ],
-      "previewSha256": "3c61fcab918086d4f5d28f0e4ce82821e673af5ce22b699d561b26a4dce26024",
-      "pixels": [
-        1600,
-        2126
-      ],
-      "note": "The engraving is distinct from the modern photograph of КПЛ-Ж-1870 and from Titus the soldier. Do not import until reuse is verified."
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%B8%D1%82%D0%B8%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D1%8B%D1%85_(1903-1911)_-_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0_06273_%D0%A2%D0%B8%D1%82.png",
+      "sourceSha1": "3a765e7703cc44824bbf91364c93998c85917af1",
+      "status": "bundled_February_Menaion_Reader_plate_confirmed_in_offline_viewer",
+      "evidence": "audit/personal-february-screen-plates-2026-12-17.json",
+      "discarded_candidate": {
+        "id": "titus_presbyter_kyiv_caves",
+        "status": "candidate_only_digital_reuse_conditions_not_established",
+        "identity": "Києво-Печерський патерик. Преподобний Тит. Гравюра Леонтія Тарасевича, дошка 1702 р., шифр Е Олс/5-980.",
+        "source": "https://kp.rusneb.ru/item/material/kievo-pecherskiy-paterik-prepodobnyy-tit-2",
+        "related": [
+          "https://irbis-nbuv.gov.ua/dlib/item/0000467",
+          "https://visnyk.nmiu.org/index.php/nv/article/view/632"
+        ],
+        "previewSha256": "3c61fcab918086d4f5d28f0e4ce82821e673af5ce22b699d561b26a4dce26024",
+        "pixels": [
+          1600,
+          2126
+        ],
+        "note": "The engraving is distinct from the modern photograph of КПЛ-Ж-1870 and from Titus the soldier. Do not import until reuse is verified."
+      }
     },
     {
       "id": "maurice_martyr",
-      "status": "unavailable_positive_subject_identification_and_reuse_required",
-      "identity": "Мученик Маврикій і 70 воїнів, 22 лютого церковного календаря (УПЦ КП, 2019, с. 23).",
-      "note": "Do not substitute Maurice of the Theban Legion or an unattributed figure in the February Menaion."
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%96%D0%B8%D1%82%D0%B8%D1%8F_%D0%A1%D0%B2%D1%8F%D1%82%D1%8B%D1%85_(1903-1911)_-_%D0%B8%D0%BA%D0%BE%D0%BD%D0%B0_06221_%D0%9C%D0%B0%D0%B2%D1%80%D0%B8%D0%BA%D0%B8%D0%B9.png",
+      "sourceSha1": "2daf6a76a704ca454376235f745264167fdf9f45",
+      "status": "bundled_February_Menaion_Reader_plate_confirmed_in_offline_viewer",
+      "evidence": "audit/personal-february-screen-plates-2026-12-17.json",
+      "discarded_candidate": {
+        "id": "maurice_martyr",
+        "status": "unavailable_positive_subject_identification_and_reuse_required",
+        "identity": "Мученик Маврикій і 70 воїнів, 22 лютого церковного календаря (УПЦ КП, 2019, с. 23).",
+        "note": "Do not substitute Maurice of the Theban Legion or an unattributed figure in the February Menaion."
+      }
     }
   ],
   "bilingual_fixed_review": {
@@ -96,67 +119,92 @@
     "rows": [
       {
         "key": "03-07",
-        "pages": [26],
+        "pages": [
+          26
+        ],
         "locale": "uk",
         "correction": "Restore the Surety of Sinners icon."
       },
       {
         "key": "04-03",
-        "pages": [34],
+        "pages": [
+          34
+        ],
         "locale": "uk",
         "correction": "Restore the Unfading Flower icon."
       },
       {
         "key": "04-19",
-        "pages": [38, 39],
+        "pages": [
+          38,
+          39
+        ],
         "locale": "uk",
         "correction": "Repair split word and spelling of Antioch in Pisidia."
       },
       {
         "key": "05-18",
-        "pages": [46],
+        "pages": [
+          46
+        ],
         "locale": "en",
         "correction": "Restore the Holy Fathers of the Seven Ecumenical Councils. This is distinct from the movable Sunday of the Six Councils."
       },
       {
         "key": "06-30",
-        "pages": [56, 57],
+        "pages": [
+          56,
+          57
+        ],
         "locale": "uk",
         "correction": "Restore the Volyn icon alongside Balykino and Horbanivka."
       },
       {
         "key": "09-08",
-        "pages": [74],
+        "pages": [
+          74
+        ],
         "locale": "uk",
         "correction": "Restore the Kamianka-Strumylova icon within the group, preserving all other icons."
       },
       {
         "key": "10-13",
-        "pages": [84],
+        "pages": [
+          84
+        ],
         "locale": "uk",
         "correction": "Restore the Seven Lakes icon."
       },
       {
         "key": "01-06",
-        "pages": [11, 12],
+        "pages": [
+          11,
+          12
+        ],
         "locale": "en",
         "correction": "One full heading for Theophany."
       },
       {
         "key": "06-24",
-        "pages": [55],
+        "pages": [
+          55
+        ],
         "locale": "en",
         "correction": "One full heading for Nativity of John the Forerunner."
       },
       {
         "key": "06-29",
-        "pages": [56],
+        "pages": [
+          56
+        ],
         "locale": "en",
         "correction": "One full heading for Peter and Paul; preserve the year and separate Kasperivka."
       },
       {
         "key": "10-01",
-        "pages": [81],
+        "pages": [
+          81
+        ],
         "locale": "en",
         "correction": "One full heading for Protection of the Theotokos."
       }
@@ -164,7 +212,10 @@
     "open": [
       {
         "key": "12-25",
-        "pages": [8, 101],
+        "pages": [
+          8,
+          101
+        ],
         "issue": "Magi named in Ukrainian legacy table only. Neither annual 2019 Christmas entry supplies these names. Do not silently erase the local record or promote it to an official annual commemoration without another witness."
       }
     ]
@@ -173,7 +224,7 @@
     "app_head": "02309444ddf5342db0fd184e98c6fb737e9116fc",
     "manifest_path": "app/src/main/assets/art/credits.json",
     "manifest_sha256": "faa2de59235920f3587454a14c7499846d89443743af9aab97955afc2be395b7",
-    "scope": "Screen only. Bundled SHA-256 and byte sizes rechecked against all 247 credit records. Source SHA-1 and identities linked to stored evidence, not a fresh download or legal/visual clearance. Menaion panels are represented by separate crops of common source files.",
+    "scope": "Historical 0230944 baseline: bundled SHA-256 and byte sizes rechecked against all 247 credit records. Source SHA-1 and identities linked to stored evidence, not a fresh download or legal/visual clearance. Menaion panels are separate crops of common source files. Superseded by screen_art_latest for the two missing subjects.",
     "bundled_webp": 247,
     "bundled_webp_bytes": 11691620,
     "distinct_source_sha1": 173,
@@ -312,5 +363,31 @@
         "12-25"
       ]
     }
+  },
+  "screen_art_latest": {
+    "app_head": "c95259c377848cf66afbc3bea241c23d24917ed0",
+    "scope": "Unique screen subjects, not calendar dates. The two February additions were also checked at source and in the actual offline Android 35 viewer, including the visible pixel region. Not a legal or canonical attestation for every entry.",
+    "manifest_path": "app/src/main/assets/art/credits.json",
+    "manifest_sha256": "aeba6e5bb1a003641495bc8b2d7032f044b0d306e49fa86bfe66c89978665342",
+    "distinct_derived_sha256": 249,
+    "bundled_webp": 249,
+    "bundled_webp_bytes": 11786768,
+    "distinct_source_sha1": 175,
+    "distinct_rgba": 249,
+    "labels": {
+      "CC BY 2.5": 2,
+      "CC BY-SA 3.0": 3,
+      "CC BY-SA 4.0": 4,
+      "CC0 1.0": 11,
+      "Public Domain Mark 1.0": 209,
+      "Public domain": 18,
+      "Public domain (PD-Art)": 1,
+      "Public domain (dedicated by photographer)": 1
+    },
+    "additional_evidence": "audit/personal-february-screen-plates-2026-12-17.json",
+    "runtime": "audit/personal-runtime-evidence-2026-12-17.json",
+    "verified_action_run": 50016010561,
+    "remaining_screen_subjects": [],
+    "print_assets_changed": false
   }
 }

@@ -1,0 +1,877 @@
+{
+  "as_of": "2026-12-17",
+  "branch": "test/personal-4.2.2",
+  "status": "NOT READY",
+  "note": "No production build, no signing or publishing. Test counts are separate per SHA and environment, not additive. Attached artifact digests identify the original CI reports, not an APK. See docs/PERSONAL-4.2.3-FINAL-RELEASE-READINESS.md.",
+  "calendar_logic": {
+    "run": 50011747513,
+    "source_sha": "02309444ddf5342db0fd184e98c6fb737e9116fc",
+    "regressions": {
+      "PASS": 63,
+      "FAIL": 0,
+      "SKIP": 0
+    },
+    "civil_dates": 3652059,
+    "invariant_checks": 150778684,
+    "fixed_reading_checks": 2328990
+  },
+  "api35": [
+    {
+      "source_sha": "02309444ddf5342db0fd184e98c6fb737e9116fc",
+      "run": 50011746578,
+      "artifact_id": 17096239620,
+      "artifact_sha256": "fc744060edd43af5f8a3fcdb5d233cff76b8e269e15baa471e3f367027bec8ee",
+      "jvm": {
+        "PASS": 129,
+        "FAIL": 0,
+        "SKIP": 0
+      },
+      "instrumentation_api35": {
+        "PASS": 64,
+        "FAIL": 0,
+        "SKIP": 1,
+        "skipped_test_names": [
+          "exportApprovedAnnualPrintSuite"
+        ],
+        "elapsed_seconds": 208.151
+      },
+      "lint": {
+        "Warning": 48,
+        "issues": {
+          "ClickableViewAccessibility": 1,
+          "DataExtractionRules": 1,
+          "GradleDependency": 1,
+          "MonochromeLauncherIcon": 1,
+          "ObsoleteSdkInt": 1,
+          "SetTextI18n": 4,
+          "UnusedAttribute": 8,
+          "UnusedResources": 25,
+          "UnusedTranslation": 1,
+          "UseRequiresApi": 1,
+          "UselessParent": 3,
+          "ViewConstructor": 1
+        }
+      },
+      "merged_manifest_sha256": "5b45878421b09c5bcfe0a39163e8abc00566f5f3bc4a5ca2e56070c31bad30bd",
+      "screenshots": 15,
+      "measurements": {
+        "transitions_us": [
+          185580,
+          111390,
+          123090,
+          117252,
+          111563,
+          111954,
+          136968,
+          101168,
+          88902,
+          61038,
+          107808,
+          59914
+        ],
+        "median_us": 111476.5,
+        "pss_before_after_kib": [
+          120681,
+          121637
+        ],
+        "index_us": 387165,
+        "search_20_us": 289513,
+        "sampled_decode_count": 247,
+        "sampled_decode_us": 1011747,
+        "pss_after_decode_kib": 127002,
+        "cold_total_ms": 2469,
+        "after_home_hot_total_ms": 111,
+        "after_home_pss_kib": 71220
+      },
+      "debug_archive_bytes": 79773314,
+      "packaged_so_files": 0,
+      "visual_finding": "The first light Nativity home capture was blank after drawable assignment. The other home captures had visible detail. The old assertion did not test actual pixels."
+    },
+    {
+      "source_sha": "1a0bb0b741904fccce5d3bc9471f80346a552e24",
+      "run": 50014313170,
+      "artifact_id": 17097577686,
+      "artifact_sha256": "9a0e11721b2f5340423583ecbd25822e6e86f278abcdb6b52d5b4684b5fd3878",
+      "jvm": {
+        "PASS": 129,
+        "FAIL": 0,
+        "SKIP": 0
+      },
+      "result": "Missing host UTP dependencies prior to instrumentation; no API 35 app result",
+      "lint": {
+        "Warning": 48
+      }
+    },
+    {
+      "source_sha": "c95259c377848cf66afbc3bea241c23d24917ed0",
+      "run": 50016010561,
+      "artifact_id": 17099620092,
+      "artifact_sha256": "8b3fbb54a800f4b22ab4c54c1d382f17f530016091107945b39eedbde20ac475",
+      "jvm": {
+        "PASS": 129,
+        "FAIL": 0,
+        "SKIP": 0
+      },
+      "instrumentation_api35": {
+        "PASS": 65,
+        "FAIL": 0,
+        "SKIP": 1,
+        "skipped_test_names": [
+          "exportApprovedAnnualPrintSuite"
+        ],
+        "elapsed_seconds": 125.857
+      },
+      "lint": {
+        "Warning": 48,
+        "issues": {
+          "ClickableViewAccessibility": 1,
+          "DataExtractionRules": 1,
+          "GradleDependency": 1,
+          "MonochromeLauncherIcon": 1,
+          "ObsoleteSdkInt": 1,
+          "SetTextI18n": 4,
+          "UnusedAttribute": 8,
+          "UnusedResources": 25,
+          "UnusedTranslation": 1,
+          "UseRequiresApi": 1,
+          "UselessParent": 3,
+          "ViewConstructor": 1
+        }
+      },
+      "merged_manifest_sha256": "5b45878421b09c5bcfe0a39163e8abc00566f5f3bc4a5ca2e56070c31bad30bd",
+      "screenshots": 17,
+      "nativity_frames": [
+        {
+          "theme": "light",
+          "frame": 1,
+          "drawable_and_view_elapsed_ms": 0,
+          "sample_elapsed_ms": 136,
+          "visible_rect": "[248,947][831,1696]",
+          "luminance_transitions_over_20": 0
+        },
+        {
+          "theme": "light",
+          "frame": 2,
+          "drawable_and_view_elapsed_ms": 188,
+          "sample_elapsed_ms": 223,
+          "visible_rect": "[248,947][831,1696]",
+          "luminance_transitions_over_20": 71
+        },
+        {
+          "theme": "dark",
+          "frame": 1,
+          "drawable_and_view_elapsed_ms": 0,
+          "sample_elapsed_ms": 91,
+          "visible_rect": "[248,947][831,1696]",
+          "luminance_transitions_over_20": 76
+        },
+        {
+          "theme": "amoled",
+          "frame": 1,
+          "drawable_and_view_elapsed_ms": 0,
+          "sample_elapsed_ms": 66,
+          "visible_rect": "[248,947][831,1696]",
+          "luminance_transitions_over_20": 71
+        },
+        {
+          "theme": "system",
+          "frame": 1,
+          "drawable_and_view_elapsed_ms": 0,
+          "sample_elapsed_ms": 62,
+          "visible_rect": "[248,947][831,1696]",
+          "luminance_transitions_over_20": 71
+        }
+      ],
+      "february_viewer": [
+        {
+          "id": "maurice_martyr",
+          "visible_rect": "[273,213][807,1729]",
+          "luminance_transitions_over_20": 88
+        },
+        {
+          "id": "titus_presbyter_kyiv_caves",
+          "visible_rect": "[271,213][809,1729]",
+          "luminance_transitions_over_20": 102
+        }
+      ],
+      "viewer_frame_sha256": {
+        "maurice_martyr": "8a6c5d8ed601b099207fea8d9e11c82875b8c1eceb61493712cb6736f7a4eee1",
+        "titus_presbyter_kyiv_caves": "3234f0cae104b620ffd8f7fc52424091a13d7c9ff22bf975ec4e8ff96d209aaa",
+        "light-home": "b2311dfd8d1b416bbcde5e8da8af342b24bb58ac42a88d29eb3b99f01c785fae"
+      },
+      "measurements": {
+        "transitions_us": [
+          276536,
+          86848,
+          122918,
+          112642,
+          112421,
+          131621,
+          52421,
+          113851,
+          76402,
+          74631,
+          78085,
+          114623
+        ],
+        "median_us": 112531.5,
+        "pss_before_after_kib": [
+          113984,
+          142432
+        ],
+        "index_us": 422287,
+        "search_20_us": 135048,
+        "sampled_decode_count": 249,
+        "sampled_decode_us": 1074965,
+        "pss_after_decode_kib": 139004,
+        "cold_total_ms": 3614,
+        "after_home_hot_total_ms": 55,
+        "after_home_pss_kib": 70626
+      },
+      "debug_archive_bytes": 79869378,
+      "packaged_so_files": 0,
+      "visual_finding": "Same light Nativity bounds: the initial frame was empty at 136 ms; the image is visible in the next frame sampled by 223 ms. Offline full-viewer screenshots for both February prints show the correct subject title and composition."
+    },
+    {
+      "source_sha": "9f99db54ca708152e1e3afda5aebd3e31ec7bea4",
+      "run": 50017555553,
+      "artifact_id": 17099576079,
+      "artifact_sha256": "9e42b8cd7cc8bb8e10e038e62d7c84b364a7ff9bfce2bde939c1097326870456",
+      "jvm": {
+        "PASS": 130,
+        "FAIL": 0,
+        "SKIP": 0
+      },
+      "instrumentation_api35": {
+        "PASS": 66,
+        "FAIL": 0,
+        "SKIP": 1,
+        "skipped_test_names": [
+          "exportApprovedAnnualPrintSuite"
+        ],
+        "elapsed_seconds": 150.239
+      },
+      "lint": {
+        "Warning": 48,
+        "issues": {
+          "ClickableViewAccessibility": 1,
+          "DataExtractionRules": 1,
+          "GradleDependency": 1,
+          "MonochromeLauncherIcon": 1,
+          "ObsoleteSdkInt": 1,
+          "SetTextI18n": 4,
+          "UnusedAttribute": 8,
+          "UnusedResources": 25,
+          "UnusedTranslation": 1,
+          "UseRequiresApi": 1,
+          "UselessParent": 3,
+          "ViewConstructor": 1
+        }
+      },
+      "merged_manifest_sha256": "5b45878421b09c5bcfe0a39163e8abc00566f5f3bc4a5ca2e56070c31bad30bd",
+      "screenshots": 17,
+      "nativity_frames": [
+        {
+          "theme": "light",
+          "frame": 1,
+          "drawable_and_view_elapsed_ms": 10,
+          "sample_elapsed_ms": 145,
+          "visible_rect": "[248,947][831,1696]",
+          "luminance_transitions_over_20": 0
+        },
+        {
+          "theme": "light",
+          "frame": 2,
+          "drawable_and_view_elapsed_ms": 197,
+          "sample_elapsed_ms": 232,
+          "visible_rect": "[248,947][831,1696]",
+          "luminance_transitions_over_20": 71
+        },
+        {
+          "theme": "dark",
+          "frame": 1,
+          "drawable_and_view_elapsed_ms": 0,
+          "sample_elapsed_ms": 113,
+          "visible_rect": "[248,947][831,1696]",
+          "luminance_transitions_over_20": 71
+        },
+        {
+          "theme": "amoled",
+          "frame": 1,
+          "drawable_and_view_elapsed_ms": 1,
+          "sample_elapsed_ms": 56,
+          "visible_rect": "[248,947][831,1696]",
+          "luminance_transitions_over_20": 71
+        },
+        {
+          "theme": "system",
+          "frame": 1,
+          "drawable_and_view_elapsed_ms": 0,
+          "sample_elapsed_ms": 89,
+          "visible_rect": "[248,947][831,1696]",
+          "luminance_transitions_over_20": 71
+        }
+      ],
+      "february_viewer": [
+        {
+          "id": "maurice_martyr",
+          "visible_rect": "[273,213][807,1729]",
+          "luminance_transitions_over_20": 88
+        },
+        {
+          "id": "titus_presbyter_kyiv_caves",
+          "visible_rect": "[271,213][809,1729]",
+          "luminance_transitions_over_20": 102
+        }
+      ],
+      "viewer_frame_sha256": {
+        "maurice_martyr": "4254913d90f130c7432d7e570086047b18b47e2f5401b3e5eb7877cfcf6ae5e1",
+        "titus_presbyter_kyiv_caves": "bc7ed088e916afd0cfbd13135be61c8abe6ab8bd669bd32e2dff49cb2d526fe9",
+        "light-home": "c767551e144b1492747f89763723141e5b6ce594382c194cd5f39a3bbeae5fe8"
+      },
+      "measurements": {
+        "transitions_us": [
+          76904,
+          99051,
+          129342,
+          134434,
+          114994,
+          102509,
+          81057,
+          82898,
+          92465,
+          96997,
+          80722,
+          61988
+        ],
+        "median_us": 94731.0,
+        "pss_before_after_kib": [
+          127691,
+          140875
+        ],
+        "index_us": 623037,
+        "search_20_us": 406341,
+        "sampled_decode_count": 249,
+        "sampled_decode_us": 1210743,
+        "pss_after_decode_kib": 137402,
+        "cold_total_ms": 3064,
+        "after_home_hot_total_ms": 95,
+        "after_home_pss_kib": 71900
+      },
+      "debug_archive_bytes": 79869554,
+      "packaged_so_files": 0,
+      "visual_finding": "The two full-size February works remain visible in the viewer and Nativity is present in the saved light frame. The same on-device exercise checks all four Holy Week changes in Ukrainian and English against the text provider used for both screen and print.",
+      "art_budget_tests": {
+        "PASS": 6,
+        "FAIL": 0,
+        "SKIP": 0
+      }
+    }
+  ],
+  "packaged_debug_surface": {
+    "package": "com.shlemko.upckpcalendar.beta.personaltest",
+    "permissions": [
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.FOREGROUND_SERVICE",
+      "android.permission.INTERNET",
+      "android.permission.POST_NOTIFICATIONS",
+      "android.permission.RECEIVE_BOOT_COMPLETED",
+      "android.permission.WAKE_LOCK",
+      "com.shlemko.upckpcalendar.beta.personaltest.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+    ],
+    "components": [
+      {
+        "kind": "activity",
+        "name": "com.shlemko.upckpcalendar.MainActivity",
+        "exported": "true",
+        "permission": null
+      },
+      {
+        "kind": "receiver",
+        "name": "com.shlemko.upckpcalendar.DailyReminder",
+        "exported": "false",
+        "permission": null
+      },
+      {
+        "kind": "receiver",
+        "name": "com.shlemko.upckpcalendar.CalendarWidget",
+        "exported": "false",
+        "permission": null
+      },
+      {
+        "kind": "receiver",
+        "name": "com.shlemko.upckpcalendar.CompactCalendarWidget",
+        "exported": "false",
+        "permission": null
+      },
+      {
+        "kind": "receiver",
+        "name": "com.shlemko.upckpcalendar.LargeCalendarWidget",
+        "exported": "false",
+        "permission": null
+      },
+      {
+        "kind": "provider",
+        "name": "androidx.startup.InitializationProvider",
+        "exported": "false",
+        "permission": null
+      },
+      {
+        "kind": "service",
+        "name": "androidx.work.impl.background.systemalarm.SystemAlarmService",
+        "exported": "false",
+        "permission": null
+      },
+      {
+        "kind": "service",
+        "name": "androidx.work.impl.background.systemjob.SystemJobService",
+        "exported": "true",
+        "permission": "android.permission.BIND_JOB_SERVICE"
+      },
+      {
+        "kind": "service",
+        "name": "androidx.work.impl.foreground.SystemForegroundService",
+        "exported": "false",
+        "permission": null
+      },
+      {
+        "kind": "receiver",
+        "name": "androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver",
+        "exported": "false",
+        "permission": null
+      },
+      {
+        "kind": "receiver",
+        "name": "androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy",
+        "exported": "false",
+        "permission": null
+      },
+      {
+        "kind": "receiver",
+        "name": "androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy",
+        "exported": "false",
+        "permission": null
+      },
+      {
+        "kind": "receiver",
+        "name": "androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy",
+        "exported": "false",
+        "permission": null
+      },
+      {
+        "kind": "receiver",
+        "name": "androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy",
+        "exported": "false",
+        "permission": null
+      },
+      {
+        "kind": "receiver",
+        "name": "androidx.work.impl.background.systemalarm.RescheduleReceiver",
+        "exported": "false",
+        "permission": null
+      },
+      {
+        "kind": "receiver",
+        "name": "androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver",
+        "exported": "false",
+        "permission": null
+      },
+      {
+        "kind": "receiver",
+        "name": "androidx.work.impl.diagnostics.DiagnosticsReceiver",
+        "exported": "true",
+        "permission": "android.permission.DUMP"
+      },
+      {
+        "kind": "service",
+        "name": "androidx.room.MultiInstanceInvalidationService",
+        "exported": "false",
+        "permission": null
+      },
+      {
+        "kind": "receiver",
+        "name": "androidx.profileinstaller.ProfileInstallReceiver",
+        "exported": "true",
+        "permission": "android.permission.DUMP"
+      }
+    ],
+    "errors": []
+  },
+  "dependencies": {
+    "scope": "debugRuntimeClasspath Maven releases only, 2026-12-17; no claim for unpublished issues, build plugins, production graph or non-code assets",
+    "coordinates": [
+      "androidx.annotation:annotation:1.8.1",
+      "androidx.annotation:annotation-experimental:1.4.1",
+      "androidx.annotation:annotation-jvm:1.8.1",
+      "androidx.arch.core:core-common:2.2.0",
+      "androidx.arch.core:core-runtime:2.2.0",
+      "androidx.collection:collection:1.4.2",
+      "androidx.collection:collection-jvm:1.4.2",
+      "androidx.concurrent:concurrent-futures:1.1.0",
+      "androidx.concurrent:concurrent-futures-ktx:1.1.0",
+      "androidx.core:core:1.13.0",
+      "androidx.core:core-ktx:1.13.0",
+      "androidx.customview:customview:1.0.0",
+      "androidx.customview:customview-poolingcontainer:1.0.0",
+      "androidx.interpolator:interpolator:1.0.0",
+      "androidx.lifecycle:lifecycle-common:2.6.2",
+      "androidx.lifecycle:lifecycle-livedata:2.6.2",
+      "androidx.lifecycle:lifecycle-livedata-core:2.6.2",
+      "androidx.lifecycle:lifecycle-runtime:2.6.2",
+      "androidx.lifecycle:lifecycle-service:2.6.2",
+      "androidx.profileinstaller:profileinstaller:1.3.1",
+      "androidx.recyclerview:recyclerview:1.4.0",
+      "androidx.room:room-common:2.6.1",
+      "androidx.room:room-ktx:2.6.1",
+      "androidx.room:room-runtime:2.6.1",
+      "androidx.sqlite:sqlite:2.4.0",
+      "androidx.sqlite:sqlite-framework:2.4.0",
+      "androidx.startup:startup-runtime:1.1.1",
+      "androidx.tracing:tracing:1.2.0",
+      "androidx.tracing:tracing-ktx:1.2.0",
+      "androidx.versionedparcelable:versionedparcelable:1.1.1",
+      "androidx.work:work-runtime:2.10.1",
+      "com.google.guava:listenablefuture:1.0",
+      "org.jetbrains.kotlin:kotlin-stdlib:1.8.22",
+      "org.jetbrains.kotlin:kotlin-stdlib-common:1.8.22",
+      "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22",
+      "org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22",
+      "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3",
+      "org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.7.3",
+      "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3",
+      "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.7.3",
+      "org.jetbrains:annotations:23.0.0"
+    ],
+    "license": "Apache-2.0 per Maven metadata, 40 direct POM declarations plus listenablefuture via guava-parent:26.0-android",
+    "parent_pom": "https://repo.maven.apache.org/maven2/com/google/guava/guava-parent/26.0-android/guava-parent-26.0-android.pom",
+    "osv_endpoint": "https://api.osv.dev/v1/querybatch",
+    "returned_results": 41,
+    "matching_advisories": []
+  },
+  "print": {
+    "source_sha": "02309444ddf5342db0fd184e98c6fb737e9116fc",
+    "run": 50011746514,
+    "artifact_id": 17095328708,
+    "artifact_sha256": "a37306aef7c3630bdb26ecaab155c5f068803deb247c9a0c7019560b40012d4e",
+    "android": {
+      "PASS": 1,
+      "FAIL": 0,
+      "SKIP": 0
+    },
+    "scope": "Annual 2027 Ukrainian Julian exports only",
+    "assets": 35,
+    "export": {
+      "liturgical-A5.pdf": {
+        "sha256": "624e23d0344b9e9594474e16605df5465333cdce4369f482465ed4decf8fd542",
+        "bytes": 1150454,
+        "elapsed_ms": 2870,
+        "pss_kib": 109157,
+        "pages": 288,
+        "geometry_errors": 0,
+        "warnings": 0
+      },
+      "flip-A5.pdf": {
+        "sha256": "ce1bbdb9a00abf47eeb9d99dfb3a62f30d51d28dee95c23e3f8d71733975f5f5",
+        "bytes": 5285397,
+        "elapsed_ms": 1926,
+        "pss_kib": 87527,
+        "pages": 14,
+        "geometry_errors": 0,
+        "warnings": 2
+      },
+      "wall-A3.pdf": {
+        "sha256": "2265ee568bff4e9c6aa1c15bf69bee61b129d86fe2ec2d494ab46b80d4e3bd59",
+        "bytes": 1161239,
+        "elapsed_ms": 233,
+        "pss_kib": 90527,
+        "pages": 1,
+        "geometry_errors": 0,
+        "warnings": 1
+      },
+      "menologion-A2.pdf": {
+        "sha256": "ea31c86d4673b47e0d376b5bed3d47434da41bf1a6d9def7c35ea38b675183a4",
+        "bytes": 1494123,
+        "elapsed_ms": 290,
+        "pss_kib": 91887,
+        "pages": 1,
+        "geometry_errors": 0,
+        "warnings": 1
+      },
+      "menologion-A1.pdf": {
+        "sha256": "8f73b9a5972ecacde1e43ce95bde0b32d3f2ed8fe24ae073954460d8efa39800",
+        "bytes": 2894067,
+        "elapsed_ms": 337,
+        "pss_kib": 89971,
+        "pages": 1,
+        "geometry_errors": 0,
+        "warnings": 1
+      }
+    },
+    "manual_print_approval": "outstanding"
+  },
+  "compatibility": [
+    {
+      "run": 50011746555,
+      "smoke": {
+        "24": {
+          "source_sha": "02309444ddf5342db0fd184e98c6fb737e9116fc",
+          "run": 50011746555,
+          "artifact_id": 17096282743,
+          "artifact_sha256": "a0f1de505c0a198f2da51d12846267110928be2b516578ed538f2e77618a1635",
+          "base": {
+            "PASS": 25,
+            "FAIL": 0,
+            "SKIP": 0
+          }
+        },
+        "30": {
+          "source_sha": "02309444ddf5342db0fd184e98c6fb737e9116fc",
+          "run": 50011746555,
+          "artifact_id": 17096487872,
+          "artifact_sha256": "435be72cc14d56f760e750ab59cd8e8b26dbb6769fd223495562bdefee1b1283",
+          "base": {
+            "PASS": 25,
+            "FAIL": 0,
+            "SKIP": 0
+          },
+          "small": {
+            "PASS": 2,
+            "FAIL": 0,
+            "SKIP": 0
+          },
+          "tablet": {
+            "PASS": 2,
+            "FAIL": 0,
+            "SKIP": 0
+          }
+        },
+        "36": {
+          "source_sha": "02309444ddf5342db0fd184e98c6fb737e9116fc",
+          "run": 50011746555,
+          "artifact_id": 17095933900,
+          "artifact_sha256": "cfe1cecf5609ea905388280b2a1e13b6618db86020aba3da700798fb5eb81c37",
+          "base": {
+            "PASS": 25,
+            "FAIL": 0,
+            "SKIP": 0
+          },
+          "small": {
+            "PASS": 2,
+            "FAIL": 0,
+            "SKIP": 0
+          },
+          "tablet": {
+            "PASS": 2,
+            "FAIL": 0,
+            "SKIP": 0
+          }
+        }
+      },
+      "37.0": "Both standard and 16 KiB Android 17 images failed during system/launcher setup before installation. No app result."
+    },
+    {
+      "run": 50012834937,
+      "smoke": {
+        "24": {
+          "source_sha": "8d9108b1d3a176975312f660d2a5f62af4811983",
+          "run": 50012834937,
+          "artifact_id": 17096087837,
+          "artifact_sha256": "bf1889cdc031e8433005d4e0849a0339c293de91bdc4e5f89163790a17625559",
+          "base": {
+            "PASS": 25,
+            "FAIL": 0,
+            "SKIP": 0
+          }
+        },
+        "30": {
+          "source_sha": "8d9108b1d3a176975312f660d2a5f62af4811983",
+          "run": 50012834937,
+          "artifact_id": 17095693437,
+          "artifact_sha256": "495c8c0c471cfdb9f06808b293cdaa63b3fd3e30c32626d8a573af40dc68fb67",
+          "base": {
+            "PASS": 25,
+            "FAIL": 0,
+            "SKIP": 0
+          },
+          "small": {
+            "PASS": 2,
+            "FAIL": 0,
+            "SKIP": 0
+          },
+          "tablet": {
+            "PASS": 2,
+            "FAIL": 0,
+            "SKIP": 0
+          }
+        },
+        "36": {
+          "source_sha": "8d9108b1d3a176975312f660d2a5f62af4811983",
+          "run": 50012834937,
+          "artifact_id": 17096459685,
+          "artifact_sha256": "7bb774bddd9d11a6f143a22ec865cb7dcee6e583b3a507936792f1ed60be5108",
+          "base": {
+            "PASS": 25,
+            "FAIL": 0,
+            "SKIP": 0
+          },
+          "small": {
+            "PASS": 2,
+            "FAIL": 0,
+            "SKIP": 0
+          },
+          "tablet": {
+            "PASS": 2,
+            "FAIL": 0,
+            "SKIP": 0
+          }
+        }
+      },
+      "37.0": "Both standard and 16 KiB Android 17 images failed during system/launcher setup before installation. No app result."
+    },
+    {
+      "source_sha": "2528b7ca02c69d013cb03b02678fa23780f4e531",
+      "run": 50013561497,
+      "artifact_id": 17096887468,
+      "artifact_sha256": "c6cf78e0b13523f8f4cd94b950fe8ef92376859499b11d18c6b821ededb466bf",
+      "avd-build": "google/sdk_gphone16k_x86_64/emu64xa16k:17/CP41.260831.015/16516427:userdebug/dev-keys",
+      "avd-pages": "16384",
+      "system_image": "android-37.2;google_apis_ps16k;x86_64",
+      "result": "ENVIRONMENT FAILED: SurfaceFlinger RegionSampling / system stability failure before install; no application test executed"
+    }
+  ],
+  "latest_print": {
+    "source_sha": "9f99db54ca708152e1e3afda5aebd3e31ec7bea4",
+    "run": 50017555473,
+    "artifact_id": 17098651522,
+    "artifact_sha256": "da9bf2fdbc7f94b5b5f50d9f6cb4a4cac15f6c74a371d2fde29dede2e44ada22",
+    "android": {
+      "PASS": 1,
+      "FAIL": 0,
+      "SKIP": 0
+    },
+    "scope": "Annual 2027 Ukrainian Julian exports only",
+    "assets": 35,
+    "export": {
+      "liturgical-A5.pdf": {
+        "sha256": "83a2d157306a68df1d6d5cc16649eb414965a1092eb839ba02b028cea739c0b5",
+        "bytes": 1150600,
+        "elapsed_ms": 2390,
+        "pss_kib": 107284,
+        "pages": 288,
+        "geometry_errors": 0,
+        "warnings": 0
+      },
+      "flip-A5.pdf": {
+        "sha256": "ce1bbdb9a00abf47eeb9d99dfb3a62f30d51d28dee95c23e3f8d71733975f5f5",
+        "bytes": 5285397,
+        "elapsed_ms": 1584,
+        "pss_kib": 86401,
+        "pages": 14,
+        "geometry_errors": 0,
+        "warnings": 2
+      },
+      "wall-A3.pdf": {
+        "sha256": "2265ee568bff4e9c6aa1c15bf69bee61b129d86fe2ec2d494ab46b80d4e3bd59",
+        "bytes": 1161239,
+        "elapsed_ms": 213,
+        "pss_kib": 89157,
+        "pages": 1,
+        "geometry_errors": 0,
+        "warnings": 1
+      },
+      "menologion-A2.pdf": {
+        "sha256": "ea31c86d4673b47e0d376b5bed3d47434da41bf1a6d9def7c35ea38b675183a4",
+        "bytes": 1494123,
+        "elapsed_ms": 270,
+        "pss_kib": 90625,
+        "pages": 1,
+        "geometry_errors": 0,
+        "warnings": 1
+      },
+      "menologion-A1.pdf": {
+        "sha256": "8f73b9a5972ecacde1e43ce95bde0b32d3f2ed8fe24ae073954460d8efa39800",
+        "bytes": 2894067,
+        "elapsed_ms": 317,
+        "pss_kib": 88893,
+        "pages": 1,
+        "geometry_errors": 0,
+        "warnings": 1
+      }
+    },
+    "manual_print_approval": "outstanding",
+    "vs_0230944": {
+      "scope": "Annual 2027 UA Julian A5 vs 0230944, per-page rendered PNG bytes and plain text without footer folios",
+      "checked_civil_date_weekday_pairs": 365,
+      "missing": [],
+      "duplicate": [],
+      "relevant_page_numbers": {
+        "Споручниц": [
+          64
+        ],
+        "Нев’янучий": [
+          89
+        ],
+        "Волинської": [
+          158
+        ],
+        "Кам’янка": [
+          211
+        ],
+        "Семиозерної": [
+          240
+        ],
+        "Пісідійської": [
+          105
+        ],
+        "Єр. 11:18–23; 12:1–11,14–15": [
+          101,
+          102
+        ],
+        "Іов. 42:12–17": [
+          102
+        ],
+        "Дан. 3:1–56": [
+          104
+        ],
+        "Соф. 3:8–15": [
+          104
+        ]
+      },
+      "rendered_pages": 305,
+      "different_rendered_pages": {
+        "liturgical-A5": 4
+      },
+      "text_differences": [
+        [
+          "",
+          "Перший час Єр. 11:18–23; 12:1–11,14–15"
+        ],
+        [
+          "42:12–16",
+          "42:12–17"
+        ],
+        [
+          "12:1–5,9–11,14–15",
+          "12:1–11,14–15"
+        ],
+        [
+          "3:1–23",
+          "3:1–56"
+        ]
+      ],
+      "review": "All four changed A5 pages 101–104 inspected. No new clipping or overlapping text was seen. The Ninth Hour continues across pages 102–103. The external Vitis-Refined-PDF.zip is not the reference for this per-page binary comparison."
+    }
+  },
+  "latest_calendar_logic": {
+    "run": 50017555568,
+    "source_sha": "9f99db54ca708152e1e3afda5aebd3e31ec7bea4",
+    "regressions": {
+      "PASS": 64,
+      "FAIL": 0,
+      "SKIP": 0
+    },
+    "civil_dates": 3652059,
+    "invariant_checks": 150778684,
+    "fixed_reading_checks": 2328990
+  }
+}
