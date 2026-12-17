@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "checked": "2026-12-17",
+  "scope": "Individual source checks only; not a blanket liturgical, visual or rights clearance.",
+  "source": "app/src/main/assets/source_calendar_2019.json",
+  "fixed_table_residue": [
+    {
+      "key": "01-10",
+      "locale": "en",
+      "identity": "Venerable Pachomius of Kena",
+      "annual_witness": "2019-01-26",
+      "pages": [13],
+      "rule": "Saturday after Theophany; use Menologion2019, not fixed January 10"
+    },
+    {
+      "key": "02-14",
+      "locale": "uk",
+      "identity": "Прп. Шіо Мгвимський",
+      "annual_witness": "2019-03-07",
+      "pages": [23],
+      "rule": "Cheesefare Thursday (Pascha - 52); retain separate May 9, p. 44"
+    },
+    {
+      "key": "02-16",
+      "locale": "uk",
+      "identity": "Собор усіх преподобних отців",
+      "annual_witness": "2019-03-09",
+      "pages": [23],
+      "rule": "Cheesefare Saturday (Pascha - 50); an existing movable heading"
+    },
+    {
+      "key": "02-24",
+      "locale": "uk",
+      "identity": "Кіпрська ікона Божої Матері в Стромині",
+      "annual_witness": "2019-03-17",
+      "pages": [25, 26],
+      "rule": "First Sunday of Great Lent (Pascha - 42); retain separate July 9, p. 59"
+    },
+    {
+      "key": "09-01",
+      "locale": "en",
+      "identity": "September.",
+      "rule": "Exclude the month heading from the list of saints. Retain the Indiction and the full list."
+    }
+  ],
+  "screen_art": [
+    {
+      "id": "nativity",
+      "scope": "Screen only. No print changes.",
+      "source": "https://commons.wikimedia.org/wiki/File:Nativity_of_christ.jpg",
+      "sourceSha1": "82f9000f1c7a7839d592b3ef1b1da70ef269ae30",
+      "status": "conservative_photo_attribution_added_licensing_conflict_remains",
+      "evidence": "The description has a PD-Russia tag. The photographer field names Michel Bakni and structured data lists CC BY-SA 4.0. Credit the photographer in both languages, link to the more restrictive terms and describe adaptation. The icon painter remains unknown. Do not treat the conflicting source record as legal clearance.",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "mercurius",
+      "source": "https://commons.wikimedia.org/wiki/File:Saint_Mercurius_killing_Iulian.jpg",
+      "status": "PD-Art_label_corresponds_to_description_territorial_review_open"
+    },
+    {
+      "id": "catherine",
+      "source": "https://commons.wikimedia.org/wiki/File:Icon_of_Saint_Catherine.jpg",
+      "status": "photographer_Orthodox33_worldwide_PD_dedication_confirmed_on_source_page"
+    },
+    {
+      "id": "prodigal_son",
+      "source": "https://commons.wikimedia.org/wiki/File:Venediktos_Emporios_Prodigal_Son.png",
+      "status": "PD-Art_and_explicit_CC_BY_SA_4_license_on_file_page_retain_attribution"
+    },
+    {
+      "id": "titus_presbyter_kyiv_caves",
+      "status": "candidate_only_digital_reuse_conditions_not_established",
+      "identity": "Києво-Печерський патерик. Преподобний Тит. Гравюра Леонтія Тарасевича, дошка 1702 р., шифр Е Олс/5-980.",
+      "source": "https://kp.rusneb.ru/item/material/kievo-pecherskiy-paterik-prepodobnyy-tit-2",
+      "related": [
+        "https://irbis-nbuv.gov.ua/dlib/item/0000467",
+        "https://visnyk.nmiu.org/index.php/nv/article/view/632"
+      ],
+      "previewSha256": "3c61fcab918086d4f5d28f0e4ce82821e673af5ce22b699d561b26a4dce26024",
+      "pixels": [1600, 2126],
+      "note": "The engraving is distinct from the modern photograph of КПЛ-Ж-1870 and from Titus the soldier. Do not import until reuse is verified."
+    },
+    {
+      "id": "maurice_martyr",
+      "status": "unavailable_positive_subject_identification_and_reuse_required",
+      "identity": "Мученик Маврикій і 70 воїнів, 22 лютого церковного календаря (УПЦ КП, 2019, с. 23).",
+      "note": "Do not substitute Maurice of the Theban Legion or an unattributed figure in the February Menaion."
+    }
+  ]
+}
