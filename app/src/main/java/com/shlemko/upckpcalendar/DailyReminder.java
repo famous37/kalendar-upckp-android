@@ -22,13 +22,25 @@ public final class DailyReminder extends BroadcastReceiver {
         }
         return true;
     }
+    static boolean enabled(SharedPreferences p) {
+        // Only an explicit boolean opt-in may enable notifications.
+        try { return p.getBoolean("daily_reminder",false); }
+        catch (ClassCastException invalid) { return false; }
+    }
+    static int minutes(SharedPreferences p) {
+        try { return p.getInt("reminder_minutes",480); }
+        catch (ClassCastException legacy) {
+            try { return Integer.parseInt(p.getString("reminder_minutes","")); }
+            catch (ClassCastException | NumberFormatException invalid) { return 480; }
+        }
+    }
     static void schedule(Context c) {
         SharedPreferences p=c.getSharedPreferences("calendar_settings",Context.MODE_PRIVATE);
         AlarmManager manager=c.getSystemService(AlarmManager.class);
         PendingIntent intent=alarm(c);
         manager.cancel(intent);
-        if(!p.getBoolean("daily_reminder",false) || !allowed(c)) return;
-        long next=nextAlarmMillis(System.currentTimeMillis(),java.util.TimeZone.getDefault(),p.getInt("reminder_minutes",480));
+        if(!enabled(p) || !allowed(c)) return;
+        long next=nextAlarmMillis(System.currentTimeMillis(),java.util.TimeZone.getDefault(),minutes(p));
         // An inexact local alarm follows Doze and requires no exact-alarm permission.
         manager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP,next,intent);
     }
@@ -51,7 +63,7 @@ public final class DailyReminder extends BroadcastReceiver {
     }
     @Override public void onReceive(Context c,Intent intent) {
         c=CalendarPreferences.localized(c);
-        if(FIRE.equals(intent.getAction()) && c.getSharedPreferences("calendar_settings",0).getBoolean("daily_reminder",false) && allowed(c)) {
+        if(FIRE.equals(intent.getAction()) && enabled(CalendarPreferences.prefs(c)) && allowed(c)) {
             ChurchDate d=CalendarPreferences.date(c,ChurchDate.today());
             try {
                 CalendarData.Day record=d.record(CalendarData.load(c));
