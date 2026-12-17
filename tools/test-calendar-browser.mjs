@@ -12,7 +12,7 @@ try {
   browser=await chromium.launch({headless:true});
   const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',locale:'uk-UA'});
   const page=await context.newPage();
-  const errors=[];
+  const errors=[];page.on('console',m=>{if(m.type()==='error')console.log(m.text())});page.on('pageerror',e=>console.log(e.message));
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base+'#date=2027-01-07');
   await page.locator('.cover-date').waitFor();
@@ -111,6 +111,7 @@ try {
   assert.equal(await page.locator('#dialog').isVisible(),false);
   await page.setViewportSize({width:390,height:844});
   await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);
+  await page.evaluate(async()=>{const files=await (await fetch('./data/print-files.json')).json();for(const file of files)await (await fetch('./data/'+file)).arrayBuffer()});
   await context.setOffline(true);
   await page.reload();
   await page.locator('.cover-date').waitFor();
@@ -126,6 +127,18 @@ try {
     await page.locator('#pdfForm button').click();
     await page.locator('#pdfResult a[download]').waitFor({timeout:60000});
     assert.ok(await page.evaluate(async()=> (await (await fetch(document.querySelector('#pdfResult a').href)).blob()).size>9000));
+  }
+  const fs=await import('node:fs/promises');
+  await fs.mkdir('proof',{recursive:true});
+  for(const [edition,size,month] of [['0','A5','1'],['1','A5','1'],['1','A4 · 2 × A5','0'],['2','A3','0'],['3','A2','0']]){
+    await page.locator('#pe').selectOption(edition);
+    if(+edition<2)await page.locator('#pm').selectOption(month);
+    await page.locator('#ps').selectOption(size);
+    await page.locator('#pl').selectOption('0');
+    await page.locator('#pdfForm button').click();
+    const dl=page.waitForEvent('download',{timeout:90000});
+    await page.locator('#pdfResult a[download]').click({timeout:90000});
+    await (await dl).saveAs('proof/'+edition+'-'+size.slice(0,2)+'.pdf');
   }
   assert.deepEqual(errors,[]);
   console.log('PASS: vector calendar icon, seven viewport sizes, date input validation, calendar navigation, language, theme, offline reload');

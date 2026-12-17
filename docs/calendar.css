@@ -168,3 +168,5 @@ dialog[data-kind=reader] .dialog-body>.rubrics{max-inline-size:var(--reading-wid
 #pdfResult{display:block;overflow-wrap:anywhere}
 @media(min-width:600px){#pdfForm{grid-template-columns:repeat(2,minmax(0,1fr))}#pdfForm button,#pdfResult{grid-column:1/-1}}
 @media print{.paperBtn{display:none}}
+
+.companion img{object-fit:contain;flex:none;border-radius:5px}.companion .name{flex:1;min-width:0;overflow-wrap:anywhere}
