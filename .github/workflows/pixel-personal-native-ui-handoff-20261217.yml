@@ -1,0 +1,261 @@
+# One-time, authorized installation test. Only ciphertext is retained by Actions.
+name: Pixel personal native UI handoff · e0fc4d6
+on:
+  push:
+    branches: ['test/personal-4.2.2']
+    paths: ['.github/workflows/pixel-personal-native-ui-handoff-20261217.yml']
+permissions:
+  contents: read
+concurrency:
+  group: kalendar-personal-pixel-native-ui-e0fc4d6
+  cancel-in-progress: false
+jobs:
+  exact-debug:
+    if: github.repository == 'famous37/kalendar-upckp-android' && github.ref == 'refs/heads/test/personal-4.2.2' && github.event.before == 'a4542846ac50d766ef8441a611f38ac72eb42239' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 32
+    env:
+      SOURCE_REF: e0fc4d6678417aad038ec1b067b63e2f223b2fcc
+      PACKAGE: com.shlemko.upckpcalendar.beta.personaltest
+      APK_NAME: Calendar-4.2.3-personal-Pixel-native-UI-e0fc4d6.apk
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5 observed
+        with:
+          ref: e0fc4d6678417aad038ec1b067b63e2f223b2fcc
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5 observed
+        with: {distribution: temurin, java-version: '17'}
+      - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5 observed
+        with:
+          gradle-version: '8.11.1'
+          cache-read-only: true
+      - name: Prepare the pinned verification dependency
+        run: python3 -m pip install --quiet Pillow==11.3.0
+      - name: Build and inspect only the isolated personal debug APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_REF"
+          test -z "$(git status --porcelain)"
+          unset ANDROID_KEYSTORE_PATH ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD
+          mkdir -p "$RUNNER_TEMP/pixel-apk"
+          target="$RUNNER_TEMP/pixel-apk"
+          build=(gradle --no-daemon -PpersonalTest :app:assembleDebug :app:assembleDebugAndroidTest)
+          if ! "${build[@]}" --offline > "$RUNNER_TEMP/pixel-debug-gradle.log" 2>&1; then
+            if ! "${build[@]}" > "$RUNNER_TEMP/pixel-debug-gradle.log" 2>&1; then
+              cat "$RUNNER_TEMP/pixel-debug-gradle.log"
+              grep -Eqi '429|502|503|504|Read timed out|Could not GET|Connection reset|Could not find org[.]jetbrains[.]kotlin' "$RUNNER_TEMP/pixel-debug-gradle.log"
+              PRINT_QA_CENTRAL_MIRROR=google "${build[@]}" > "$RUNNER_TEMP/pixel-debug-gradle.log" 2>&1 || { cat "$RUNNER_TEMP/pixel-debug-gradle.log"; exit 1; }
+            fi
+          fi
+          cat "$RUNNER_TEMP/pixel-debug-gradle.log"
+          shopt -s nullglob
+          apks=(app/build/outputs/apk/debug/*.apk)
+          test "${#apks[@]}" -eq 1
+          test ! -d app/build/outputs/apk/release
+          test ! -d app/build/outputs/bundle/release
+          cp -- "${apks[0]}" "$target/$APK_NAME"
+          chmod 0400 "$target/$APK_NAME"
+          apk="$target/$APK_NAME"
+          python3 tools/verify-personal-art.py "$apk"
+          analyzer="$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer"
+          if [[ ! -x "$analyzer" ]]; then analyzer="$(command -v apkanalyzer)"; fi
+          mapfile -t signers < <(find "$ANDROID_HOME/build-tools" -maxdepth 2 -name apksigner -type f | sort -V)
+          test "${#signers[@]}" -ge 1
+          "${signers[-1]}" verify --verbose --print-certs "$apk" | tee "$target/signature.txt"
+          grep -Fq 'CN=Android Debug' "$target/signature.txt"
+          grep -Eq 'Verified using v[234].*true' "$target/signature.txt"
+          "$analyzer" manifest print "$apk" > "$target/manifest.xml"
+          mapfile -t badgers < <(find "$ANDROID_HOME/build-tools" -maxdepth 2 -name aapt -type f | sort -V)
+          test "${#badgers[@]}" -ge 1
+          "${badgers[-1]}" dump badging "$apk" > "$target/full-badging.txt"
+          grep -m 1 -x "application-label:'Church Calendar (Test)'" "$target/full-badging.txt" | tee "$target/label.txt"
+          export PIXEL_WORK="$target"
+          python3 - <<'PY'
+          import hashlib, os, pathlib, xml.etree.ElementTree as ET, zipfile
+          root=pathlib.Path(os.environ['PIXEL_WORK'])
+          apk=root/os.environ['APK_NAME']
+          m=ET.parse(root/'manifest.xml').getroot()
+          ns='{http://schemas.android.com/apk/res/android}'
+          assert m.get('package')==os.environ['PACKAGE']
+          assert m.get(ns+'versionCode')=='42030' and m.get(ns+'versionName')=='4.2.3-personal'
+          sdk=m.find('uses-sdk')
+          assert sdk.get(ns+'minSdkVersion')=='24' and sdk.get(ns+'targetSdkVersion')=='36'
+          assert m.find('application').get(ns+'debuggable')=='true'
+          with zipfile.ZipFile(apk) as z:
+              assert z.testzip() is None
+              assert not any(p.endswith('.so') for p in z.namelist())
+          digest=hashlib.sha256(apk.read_bytes()).hexdigest()
+          lines=[f"source={os.environ['SOURCE_REF']}",'variant=debug -PpersonalTest',f"applicationId={m.get('package')}",'versionName=4.2.3-personal','versionCode=42030','minSdk=24','targetSdk=36','debuggable=true','native_libraries=0',f"bytes={apk.stat().st_size}",f"sha256={digest}"]
+          (root/'exact-apk.txt').write_text('\n'.join(lines)+'\n',encoding='utf-8')
+          print('\n'.join(lines))
+          PY
+      - name: Enable KVM for the disposable AVD
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Prepare an exact offline smoke script
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/pixel-install.sh" <<'VERIFY_PIXEL'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          test "$(adb shell getprop ro.kernel.qemu | tr -d "\r")" = 1
+          test "$(adb shell getprop ro.build.version.sdk | tr -d "\r")" = 35
+          target="$RUNNER_TEMP/pixel-apk"
+          apk="$target/$APK_NAME"
+          bash .github/scripts/prepare-test-emulator.sh
+          adb shell cmd connectivity airplane-mode enable
+          adb shell svc wifi disable
+          adb shell svc data disable
+          adb shell cmd connectivity airplane-mode | grep -qi enabled
+          test "$(adb shell settings get global airplane_mode_on | tr -d "\r")" = 1
+          adb install "$apk" | tee "$target/install.txt"
+          grep -qx Success "$target/install.txt"
+          path="$(adb shell pm path "$PACKAGE" | tr -d "\r" | sed -n "s/^package://p")"
+          [[ "$path" == /data/app/*/base.apk && "$path" != *[[:space:]]* ]]
+          expected="$(sha256sum "$apk" | cut -d" " -f1)"
+          installed="$(adb shell sha256sum "$path" | tr -d "\r" | cut -d" " -f1)"
+          test "$installed" = "$expected"
+          adb shell am start -W -n "$PACKAGE/com.shlemko.upckpcalendar.MainActivity" | tee "$target/launch.txt"
+          grep -Eq "^Status: ok" "$target/launch.txt"
+          grep -F "$PACKAGE/" "$target/launch.txt"
+          adb shell uiautomator dump /sdcard/pixel-personal-smoke.xml
+          adb pull /sdcard/pixel-personal-smoke.xml "$target/home.xml"
+          grep -Fq "$PACKAGE" "$target/home.xml"
+          grep -Eq "Церковний календар|Church Calendar" "$target/home.xml"
+          adb exec-out screencap -p > "$target/home.png"
+          test -s "$target/home.png"
+          adb shell pidof "$PACKAGE"
+          adb install -t app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk | tee "$target/install-test.txt"
+          grep -qx Success "$target/install-test.txt"
+          adb shell cmd connectivity airplane-mode enable
+          adb shell svc wifi disable
+          adb shell svc data disable
+          adb shell settings put secure show_ime_with_hard_keyboard 1
+          adb shell wm fixed-to-user-rotation enabled
+          adb shell wm user-rotation lock 0
+          ident=com.shlemko.upckpcalendar
+          run_at_source(){
+            local output="$1"
+            shift
+            adb shell am instrument -w -r "$@" "$PACKAGE.test/$ident.CalendarTestRunner" | tee "$target/$output"
+            grep -Eq '^OK \(1 test\)' "$target/$output"
+            if grep -Eq 'INSTRUMENTATION_STATUS_CODE: -[1-4]' "$target/$output"; then return 1; fi
+            sha="$(adb shell sha256sum "$path" | tr -d "\r" | cut -d" " -f1)"
+            test "$sha" = "$expected"
+          }
+          run_at_source offline-android.txt -e class "$ident.OfflineCalendarTest" -e offlineAudit true
+          adb shell am force-stop "$PACKAGE"
+          adb shell wm size 840x1380
+          adb shell settings put system font_scale 2.0
+          run_at_source ui-font200.txt -e class "$ident.CalendarUiDesignEvidenceTest" -e uiEvidencePhase after -e uiEvidenceProfile font200
+          mkdir -p "$target/exact-ui"
+          for image in font200-uk-light-search font200-en-dark-search font200-uk-light-settings-off font200-en-dark-settings-on font200-uk-light-print-ime font200-en-dark-print-ime; do
+            adb exec-out run-as "$PACKAGE" cat "files/calendar-ui-evidence/after/$image.png" > "$target/exact-ui/$image.png"
+            test -s "$target/exact-ui/$image.png"
+          done
+          export PIXEL_WORK="$target"
+          python3 - <<'VERIFY_CAPTURES'
+          import os,pathlib
+          from PIL import Image
+          paths=tuple((pathlib.Path(os.environ['PIXEL_WORK'])/'exact-ui').glob('*.png'))
+          assert len(paths)==6
+          for p in paths:
+              with Image.open(p) as im:
+                  assert im.size==(840,1380), (p,im.size)
+                  im.verify()
+          VERIFY_CAPTURES
+          adb shell am force-stop "$PACKAGE"
+          adb shell wm user-rotation lock 1
+          run_at_source ui-font200-landscape.txt -e class "$ident.PrintFormTest#tallFormAndNumericKeyboardDoNotHideFooter" -e printConfiguration narrow-landscape-font200
+          test "$(adb shell settings get global airplane_mode_on | tr -d "\r")" = 1
+          adb shell cmd connectivity airplane-mode | grep -qi enabled
+          {
+            echo "avd=Pixel 2 profile, x86_64, Android 15 / API 35 (not physical)"
+            echo "android_build=$(adb shell getprop ro.build.display.id | tr -d "\r")"
+            echo "airplane_mode=1"
+            echo "installed_sha256=$installed"
+            echo "offline_launch=PASS"
+            echo "active_network_absent=PASS"
+            echo "ui_font200_search_switches_print=PASS"
+            echo "landscape_real_print_keyboard=PASS"
+            echo "same_bytes_after_ui_tests=PASS"
+          } | tee "$target/offline-smoke.txt"
+          VERIFY_PIXEL
+          bash -n "$RUNNER_TEMP/pixel-install.sh"
+      - name: Install, hash the installed APK and launch the same bytes offline on Android 15
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2 observed
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          disable-animations: true
+          script: bash "$RUNNER_TEMP/pixel-install.sh"
+      - name: Seal the internal handoff with the pinned short-lived public certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          target="$RUNNER_TEMP/pixel-apk"
+          grep -qx 'offline_launch=PASS' "$target/offline-smoke.txt"
+          grep -xq 'same_bytes_after_ui_tests=PASS' "$target/offline-smoke.txt"
+          grep -xq 'active_network_absent=PASS' "$target/offline-smoke.txt"
+          grep -xq 'ui_font200_search_switches_print=PASS' "$target/offline-smoke.txt"
+          grep -xq 'landscape_real_print_keyboard=PASS' "$target/offline-smoke.txt"
+          expected="$(sed -n 's/^installed_sha256=//p' "$target/offline-smoke.txt")"
+          printf '%s  %s\n' "$expected" "$target/$APK_NAME" | sha256sum --check --status
+          cat > "$RUNNER_TEMP/pixel-recipient.pem" <<'PUBLIC_CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIEUTCCArmgAwIBAgIUG5IwjLRZaIDAgwOxjZ74ZbdXNy4wDQYJKoZIhvcNAQEL
+          BQAwODE2MDQGA1UEAwwtQ2FsZW5kYXIgUGl4ZWwgUHJpdmF0ZSBVSSBRQSBUcmFu
+          c2ZlciBlMGZjNGQ2MB4XDTI2MTIxNzEzMDcyN1oXDTI2MTIxOTEzMDcyN1owODE2
+          MDQGA1UEAwwtQ2FsZW5kYXIgUGl4ZWwgUHJpdmF0ZSBVSSBRQSBUcmFuc2ZlciBl
+          MGZjNGQ2MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEApubu0q2IaQOG
+          PMUnJWYQ+KvU5PT5ivSQ8IUkOdmwteiJ+akoxZyGeSsubfmqyHdZyvoR8L7Ej+pD
+          40h7O9l9vFUz+aA2CE2BXoTxInnfJKEyW8nj2SWeYRagb4VFIoxt2Voj/SEyluXh
+          Z2lrlEYZGxH7R73zfGfilxtfCyKh9u4zyUOKshsPVKVASVr5pO1tzPMGZUh8QN1B
+          hGtdzKVv7wNopaT53FKxQMv72i7rqkGsaXPnoeLTYkwy4kCFbC50wx9jyeg/QV0a
+          n3v0tgPHgDbibhscCj6z7smwP10wGaiM3ewjF+jak8iUXscO5OrK8ljcy2kdP0S9
+          OXm8vJq290OHy9eWLYkYBmrHFa63h65pbXzNHc2pkFQOvUUjjqtEkhGYZFxKLPPy
+          pN+G1yc5DFbT8kgKrp9tUsCaeHRXGWuP0dR8QmWJuPms9dssFo15SzQfQR5SxWD9
+          Vl3R4Wa5VAwuSWxte9gsUsSaDt36565vSOeyVvkw4d6BGiOcQWFZAgMBAAGjUzBR
+          MB0GA1UdDgQWBBSzoF7WP4IKQTBkbTVxaWqvVloeSjAfBgNVHSMEGDAWgBSzoF7W
+          P4IKQTBkbTVxaWqvVloeSjAPBgNVHRMBAf8EBTADAQH/MA0GCSqGSIb3DQEBCwUA
+          A4IBgQAYgFnkFFHXYWVGsnf1YAzSfSShkXcKZZDDLiAckTGvyj0XGB/ikFBp1iv2
+          KsZDufm4p1XgRXfu/6pRUyhX2F12ik/cU2MCvOOvoBknKqqebDc60hqWnBeZaLBi
+          t9wLqOYLjS2RUuYjUVSI/5yiuPL/1g/yAOso7xA3E1bRi2sdjjKE/2D5kx7pqXcQ
+          RB7YLOBdU43CgzkoE24PU7tt+gYi9RocL3rRGIic8Tb2HMbtiX5w8AFDDPN/NDns
+          gbXq7LdSD0W5OyzZP4oZ6VqEnZsAZoACsWSue7vT4lIznzpHet/9Y12CE75fDDf4
+          zcIPaTnb6DAd4ZDunf7f1oOy3nko01eqpXhjXK+aXbr/bHjX01YFy/QL9LMzM06P
+          gTsuEXqFHQ8iiIMmbOHltUNFpaJcV5RN6E7oFZOhtofiNAluS4nz/xq9C27yh2GB
+          gKy0dGlio0nwuyGVezVqjCQ64FKlCIU0tR/taugg4w+itqmebj1z6S4dLN1ZmT8D
+          7rCrCfE=
+          -----END CERTIFICATE-----
+          PUBLIC_CERT
+          fingerprint="$(openssl x509 -in "$RUNNER_TEMP/pixel-recipient.pem" -noout -sha256 -fingerprint | cut -d= -f2)"
+          test "$fingerprint" = "56:B5:E7:C6:2A:A5:D5:9D:C5:55:D0:75:EC:FA:10:A6:EB:72:A1:35:A7:B6:C7:0D:95:B5:CF:5D:13:7F:B1:C1"
+          mkdir -p "$RUNNER_TEMP/pixel-cms"
+          export PIXEL_WORK="$target"
+          python3 - <<'PY'
+          import os,pathlib,zipfile
+          source=pathlib.Path(os.environ['PIXEL_WORK'])
+          names=[os.environ['APK_NAME'],'exact-apk.txt','offline-smoke.txt','signature.txt','manifest.xml','label.txt',
+              'install.txt','install-test.txt','launch.txt','home.png','home.xml',
+              'offline-android.txt','ui-font200.txt','ui-font200-landscape.txt']
+          names += [str(x.relative_to(source)) for x in sorted((source/'exact-ui').glob('*.png'))]
+          with zipfile.ZipFile(source/'internal-pixel-handoff.zip','w',compression=zipfile.ZIP_STORED) as z:
+              for name in names: z.write(source/name,name)
+          PY
+          openssl cms -encrypt -binary -aes-256-gcm -in "$target/internal-pixel-handoff.zip" -outform DER -out "$RUNNER_TEMP/pixel-cms/personal-pixel-native-ui-e0fc4d6.cms" "$RUNNER_TEMP/pixel-recipient.pem"
+      - name: Retain one encrypted transfer file only
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5 observed
+        with:
+          name: personal-pixel-native-ui-encrypted
+          path: ${{ runner.temp }}/pixel-cms/personal-pixel-native-ui-e0fc4d6.cms
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
