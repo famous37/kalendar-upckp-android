@@ -192,6 +192,9 @@ try {
         assert.ok(await pg.locator('#pdfForm').isVisible());
         assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1 && document.querySelector('.dialog-body').scrollWidth<=document.querySelector('.dialog-body').clientWidth+1),engine.name()+' '+width);
         await pg.keyboard.press('Escape');
+        await pg.locator('.preferences').waitFor();
+        await pg.locator('#dialog [data-action=close]').click();
+        await pg.locator('#dialog').waitFor({state:'hidden'});
       }
       await pg.locator('.day-main [data-action=print]').click();
       await pg.locator('#pm').selectOption('1');
