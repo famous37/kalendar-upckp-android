@@ -19,10 +19,25 @@ try {
   await page.locator('#mark svg').waitFor();
   assert.ok((await page.locator('.cover-date').textContent()).includes('25'));
   const nav=async()=>await page.locator('#mobileNav').isVisible()?'#mobileNav':'#desktopNav';
+  // Check computed opacity after cascade and breakpoint changes, including dialog overlays.
+  async function checkGlass(selector){
+    const result=await page.locator(selector).evaluate(el=>{
+      const style=getComputedStyle(el);
+      const ctx=document.createElement('canvas').getContext('2d');
+      ctx.fillStyle=style.backgroundColor;
+      ctx.fillRect(0,0,1,1);
+      return {alpha:ctx.getImageData(0,0,1,1).data[3]/255,opacity:style.opacity,background:style.backgroundImage};
+    });
+    assert.ok(result.alpha>0&&result.alpha<.6,selector+' alpha '+result.alpha);
+    assert.equal(result.opacity,'1');
+    assert.equal(result.background,'none');
+  }
   for(const [width,height] of [[320,640],[390,844],[844,390],[768,1024],[1024,768],[1440,900],[1920,1080]]){
     await page.setViewportSize({width,height});
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'Day overflow '+width);
     const selector=await nav();
+    await checkGlass('header');
+    if(selector==='#mobileNav')await checkGlass(selector);
     await page.locator(selector+' [data-view=month]').click();
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'Month overflow '+width);
     await page.locator('.month-head [data-action=pickMonth]').click();
@@ -39,6 +54,9 @@ try {
     await page.locator('[data-action=today]').click();
     await page.locator(selector+' [data-view=search]').click();
     await page.locator('#q').fill('Миколай');
+    await checkGlass('header');
+    await page.locator(selector+' [data-view=saved]').click();
+    if(selector==='#mobileNav')await checkGlass(selector);
     await page.locator(selector+' [data-view=day]').click();
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'Navigation overflow '+width);
   }
@@ -93,6 +111,7 @@ try {
   const checkDialog=async(label)=>{
     const d=page.locator('#dialog');
     await d.locator('.dialog-body').waitFor();
+    await checkGlass('#dialog .dialog-head');
     assert.equal(await d.getAttribute('aria-labelledby'),'dialogTitle');
     const metrics=await d.evaluate(el=>{
       const r=el.getBoundingClientRect(),h=el.querySelector('.dialog-head').getBoundingClientRect(),b=el.querySelector('.dialog-body');
@@ -124,6 +143,8 @@ try {
       await page.locator('#artPlus').click();assert.equal(await page.locator('#artReset').textContent(),'150%');await page.locator('#artReset').click();await checkDialog('Icon '+width);
     }
     const selector=await nav();
+    await checkGlass('header');
+    if(selector==='#mobileNav')await checkGlass(selector);
     await page.locator(selector+' [data-view=month]').click();
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'Large-text month '+width);
     await page.locator(selector+' [data-view=day]').click();
