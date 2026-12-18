@@ -35,3 +35,35 @@ for file in ['calendar.json','calendar_en_2027.json','lectionary_cycle.json','ar
 shutil.copyfile(android/'tools/historical-art.json',root/'tools/historical-art.json')
 shutil.copyfile(android/'tools/import-historical-art.py',root/'tools/import-historical-art.py')
 print('Prepared',len(names),'Android calendar modules and exact assets.')
+
+# Compile the release compositor itself. Only platform graphics, thread
+# cancellation and bitmap IO belong to the browser backend.
+shutil.copyfile(src/'PrintCredits.java',dest/'PrintCredits.java')
+feasts=(src/'FeastCalculator.java').read_text().split('    static void show(')[0]
+(dest/'FeastCalculator.java').write_text(feasts.replace('import android.view.Gravity;','')+'}\n')
+pdf=(src/'CalendarPrintPdf.java').read_text()
+pdf=re.sub(r'import android.graphics\.\*;.*?import android.text.TextPaint;',
+           'import static com.shlemko.upckpcalendar.WebGraphics.*;',pdf,flags=re.S)
+pdf=pdf.replace('if(Thread.currentThread().isInterrupted())throw new java.util.concurrent.CancellationException("Print preview cancelled");','')
+pdf=pdf.replace('PrintArtwork.available(ctx,id)','WebGraphics.available(id)')
+pdf=pdf.replace('android.util.Log.i(', 'WebGraphics.log(')
+pdf=pdf[:pdf.index('        Bitmap source=')]+"""
+        float scale=Math.min((width-8)/imageWidth(id),(height-8)/imageHeight(id));
+        float bw=imageWidth(id)*scale,bh=imageHeight(id)*scale;
+        float l=x+(width-bw)/2,t=top+(height-bh)/2;
+        fill(l-3,t-3,l+bw+3,t+bh+3,gold);
+        fill(l-1,t-1,l+bw+1,t+bh+1,o.color?0xfffaf6ec:Color.WHITE);
+        WebGraphics.imageAt(id,l,t,bw,bh);
+        used.add(id);
+        return new RectF(l,t,l+bw,t+bh);
+    }
+    static String subjects(Context ctx,CalendarData data,Options options){
+        CalendarPrintPdf p=new CalendarPrintPdf(ctx,data,options);
+        if(!options.art)return "";
+        if(options.month==0)p.used.add(p.requireArtwork("pascha"));
+        if(options.month!=0||options.mode==FLIP)
+            for(int m=options.first();m<=options.last();m++)p.used.add(p.monthArt(m));
+        return String.join(",",p.used);
+    }
+""" +pdf[pdf.index('    private void grid('):]
+(dest/'CalendarPrintPdf.java').write_text(pdf)

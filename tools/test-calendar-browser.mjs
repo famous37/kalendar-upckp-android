@@ -142,10 +142,17 @@ try {
     await (await dl).saveAs('proof/'+edition+'-'+size.slice(0,2)+'-'+month+'.pdf');
     const meta=await page.evaluate(async()=>{const lib=await import('./pdf-viewer.mjs');lib.GlobalWorkerOptions.workerSrc=new URL('./pdf.worker.mjs',location.href).href;const data=new Uint8Array(await (await fetch(document.querySelector('#pdfResult a').href)).arrayBuffer());const task=lib.getDocument({data,isEvalSupported:false});const pdf=await task.promise;const view=(await pdf.getPage(1)).view;const meta={pages:pdf.numPages,width:view[2],height:view[3]};await task.destroy();return meta});
     console.log('PDF',edition,size,month,meta);
-    if(+edition>=2||(+edition===1&&month!=='0'))assert.equal(meta.pages,1,'Single-sheet edition '+edition+' '+month);
-    if(+edition===1&&month==='0')assert.equal(meta.pages,6,'Two-up annual');
+    if(+edition===1&&month!=='0')assert.equal(meta.pages,2,'Month and publication panel');
+    if(+edition>=2)assert.equal(meta.pages,1,'Single-sheet edition '+edition+' '+month);
+    if(+edition===1&&month==='0')assert.equal(meta.pages,7,'Two-up annual');
     assert.equal(meta.width>meta.height,+edition!==0&&!size.includes('×'),'Paper orientation');
   }
+  await page.locator('#pa').selectOption('1');
+  await page.locator('#pb').selectOption('1');
+  await page.locator('#pdfForm button[type=submit]').click();
+  await page.locator('#pdfResult a[download]').waitFor({timeout:60000});
+  assert.match(await page.locator('a[download]').getAttribute('download'),/-mono.pdf$/);
+  assert.equal(await page.locator('#pdfResult .credit').count(),0);
   assert.deepEqual(errors,[]);
   for (const engine of [webkit,firefox]) {
     const other=await engine.launch({headless:true});

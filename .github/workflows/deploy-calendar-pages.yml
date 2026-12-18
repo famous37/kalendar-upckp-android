@@ -35,7 +35,7 @@ jobs:
       - name: Check out exact Android calendar source
         uses: actions/checkout@v4
         with:
-          ref: 03da0c3c22b62a286d31d6219ae799f4d62f3d9c
+          ref: 98f801ef0c1b57292be25f1f344f45f19c9dd629
           path: .android-source
           persist-credentials: false
       - uses: actions/setup-java@v4
@@ -88,16 +88,14 @@ jobs:
           (d/'print-files.json').write_text(json.dumps(files))
           PY
           npm pack --ignore-scripts pdfmake@0.2.20 --silent
-          tar -xzf pdfmake-0.2.20.tgz package/build/pdfmake.min.js package/build/vfs_fonts.js package/LICENSE
-          cp package/build/*.js docs/
+          tar -xzf pdfmake-0.2.20.tgz package/build/vfs_fonts.js package/LICENSE
+          cp package/build/vfs_fonts.js docs/
           cp package/LICENSE docs/pdfmake-LICENSE.txt
-          python - <<'PY'
-          import json,base64,pathlib
-          src=pathlib.Path('.android-source/app/src/main/assets/fonts')
-          names=['NotoSerif-Regular.ttf','NotoSerif-Bold.ttf']
-          vfs={n:base64.b64encode((src/n).read_bytes()).decode() for n in names}
-          pathlib.Path('docs/print-fonts.js').write_text('window.pdfMake.addVirtualFileSystem('+json.dumps(vfs)+');window.pdfMake.addFonts({NotoSerif:{normal:"NotoSerif-Regular.ttf",bold:"NotoSerif-Bold.ttf",italics:"NotoSerif-Regular.ttf",bolditalics:"NotoSerif-Bold.ttf"}});')
-          PY
+          npm pack --ignore-scripts pdfkit@0.15.2 --silent
+          tar -xzf pdfkit-0.15.2.tgz package/js/pdfkit.standalone.js package/LICENSE
+          cp package/js/pdfkit.standalone.js docs/pdfkit.js
+          cp package/LICENSE docs/pdfkit-LICENSE.txt
+          cp .android-source/app/src/main/assets/fonts/NotoSerif-{Regular,Bold}.ttf docs/data/fonts/
           cp .android-source/app/src/main/assets/fonts/LICENSE.txt docs/print-fonts-LICENSE.txt
           npm pack --ignore-scripts pdfjs-dist@4.10.38 --silent
           tar -xzf pdfjs-dist-4.10.38.tgz package/legacy/build/pdf.mjs package/legacy/build/pdf.worker.mjs package/LICENSE

@@ -71,4 +71,11 @@ public final class WebEngine {
         }
         return b.append("],\"guidance\":").append(q(a.guidance)).append('}').toString();
     }
+    @JSExport public static String printEdition(int year,int month,int edition,int paper,int style,boolean english,boolean color,boolean art,boolean prepare) throws java.io.IOException {
+        CalendarPrintPdf.Options options=new CalendarPrintPdf.Options(year,month,edition,paper,
+            CalendarStyle.of(style),english?Locale.ENGLISH:new Locale("uk","UA"),art,color);
+        if(prepare)return CalendarPrintPdf.subjects(activity,activity.data,options);
+        CalendarPrintPdf.write(activity,activity.data,options,null);
+        return "";
+    }
 }
