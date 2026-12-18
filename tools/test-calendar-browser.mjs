@@ -42,6 +42,29 @@ try {
     await page.locator(selector+' [data-view=day]').click();
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'Navigation overflow '+width);
   }
+  for(const [width,height] of [[320,568],[980,2020],[1200,850]]){
+    await page.setViewportSize({width,height});
+    const buttons=page.locator('.day-main .actions button');
+    assert.deepEqual(await buttons.evaluateAll(items=>items.map(el=>el.dataset.action)),['article','pick','calculator','print','share']);
+    assert.equal(await page.locator('.day-main [data-action=print]').count(),1);
+    assert.ok(await buttons.evaluateAll(items=>items.every(el=>{
+      const r=el.getBoundingClientRect();
+      return r.width>=44&&r.height>=44&&r.top===items[0].getBoundingClientRect().top&&el.querySelector('svg')&&el.getAttribute('aria-label');
+    })));
+    assert.equal(await page.locator('.day-grid aside').isVisible(),width===1200);
+    assert.ok(await page.evaluate(()=>Math.abs(document.querySelector('.day-grid').getBoundingClientRect().top-document.querySelector('.cover').getBoundingClientRect().top)<2));
+    await page.locator('#settings').click();
+    await page.locator('#dialog [data-action=print]').click();
+    await page.locator('#pdfForm').waitFor();
+    await page.locator('#dialog [data-action=back]').click();
+    await page.locator('#dialog [data-action=article]').click();
+    await page.locator('#dialog [data-action="article:0"]').click();
+    await page.keyboard.press('Escape');
+    await page.locator('#dialog [data-action="article:0"]').waitFor();
+    await page.keyboard.press('Escape');
+    await page.locator('.preferences').waitFor();
+    await page.keyboard.press('Escape');
+  }
   await page.locator('[data-action=calculator]').click();
   await page.locator('#calcYear').fill('2027');
   await page.locator('#calcStyle').selectOption('julian');

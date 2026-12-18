@@ -22,7 +22,7 @@ export function printForm(state,open,tr){
  $('pe').onchange();
  const reset=()=>{if(activeURL)URL.revokeObjectURL(activeURL);activeURL=null;viewer?.destroy().catch(()=>{});viewer=null;out.replaceChildren()};
  form.oninput=reset;
- $('dialog').addEventListener('close',reset,{once:true});
+ form.addEventListener('dispose',reset,{once:true});
  form.onsubmit=async ev=>{
  ev.preventDefault();reset();const y=+$('py').value,m=+$('pm').value,k=+$('pe').value,size=$('ps').value,style=+$('pc').value,en=+$('pl').value,bw=+$('pb').value;
  const paper=size.slice(0,2),paperIndex=size.includes('×')?3:['A5','A4','A3','','A2','A1'].indexOf(paper);
@@ -35,7 +35,7 @@ export function printForm(state,open,tr){
  const abort=new AbortController();
  cancel.onclick=()=>abort.abort();
  const stop=()=>abort.abort();
- $('dialog').addEventListener('close',stop,{once:true});
+ form.addEventListener('dispose',stop,{once:true});
  let worker;
  try{
  const blob=await new Promise((resolve,reject)=>{
@@ -72,7 +72,7 @@ export function printForm(state,open,tr){
  for(const download of [false,true]){let a=document.createElement('a');a.href=activeURL;a.className='paperBtn';a.textContent=download?tr('Зберегти PDF','Save PDF'):tr('Переглянути й друкувати','Preview and print');if(download)a.download='Calendar-'+y+'-'+(m||'annual')+'-'+['liturgical','flip','wall','classic'][k]+'-'+(paperIndex===3?'A4-2up':paper)+'-'+styles[style]+'-'+(en?'en':'uk')+(bw?'-mono':'')+'.pdf';else{a.target='_blank';a.rel='noopener'}out.append(a)}
  if(k&&$('pa').value==='0'){const credits=document.createElement('a');credits.className='credit';credits.href='./data/print-art-attribution.md';credits.target='_blank';credits.rel='noopener';credits.textContent=tr('Джерела історичних ікон','Historical icon sources');out.append(credits)}
  }catch(err){if(abort.signal.aborted){out.replaceChildren();return}console.error(err);out.textContent=tr('Не вдалося створити PDF. Спробуйте коротший період або перевірте підключення.','Could not create PDF. Try a shorter period or check your connection.')}
- finally{worker?.terminate();$('dialog').removeEventListener('close',stop);controls.forEach(x=>x.disabled=false)}
+ finally{worker?.terminate();form.removeEventListener('dispose',stop);controls.forEach(x=>x.disabled=false)}
  };
 }
 
