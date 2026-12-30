@@ -98,6 +98,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
+      - name: Verify recovery of the committed source before generating assets
+        run: python3 tools/calendar-checkpoint.py "$RUNNER_TEMP/calendar-source"
+      - uses: actions/upload-artifact@v4
+        if: contains(github.event.head_commit.message, '[checkpoint]') || github.event_name == 'workflow_dispatch'
+        with:
+          name: calendar-source
+          path: ${{ runner.temp }}/calendar-source
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
       - name: Prepare verified bilingual Scripture passages
         env:
           GH_TOKEN: ${{ github.token }}

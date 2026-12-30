@@ -156,6 +156,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 62. Огляд усіх 24 пунктів, звіти та поточний стан збережено. The reports refer to source 1ba89a1. Normal CI passed on both platforms without creating a test APK. The five-year and service-role reports matched the earlier measurements.
 
+63. Перевірено відновлення архіву з Git. Окрему копію вихідного коду можна відтворити за SHA. See [recovery instructions](RESTORE.md) for a fresh clone, file checks and a portable source snapshot.
+
 ### Повторна перевірка · Reproduce
 
 Use the extracted browser artifact from the verified run as `preview`. A raw repository checkout does not contain the generated engine and Bible packs.
