@@ -25,6 +25,8 @@ final class InfoPages {
         boolean en=CalendarPreferences.language(a).getLanguage().equals("en");
         page.addView(ui.link(R.drawable.ic_preview,en?"Day layout":"Вигляд дня",
                 en?"Sections and evening preparation":"Розділи й вечірня підготовка",()->DayLayout.show(a)));
+        page.addView(ui.link(R.drawable.ic_preview,en?"Home screen widgets":"Віджети головного екрана",
+                en?"Theme and text size for each widget":"Тема й розмір тексту кожного віджета",()->WidgetStyle.show(a)));
         group(page,R.string.dates);
         String[] styles=a.getResources().getStringArray(R.array.calendar_styles);
         int style=CalendarPreferences.style(a).ordinal();

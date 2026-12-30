@@ -39,9 +39,11 @@ public class CalendarWidget extends AppWidgetProvider {
         alarms.setAndAllowWhileIdle(android.app.AlarmManager.RTC,next,pending);
     }
     @Override public void onDeleted(Context context,int[] ids){
+        if(ids!=null)for(int id:ids)WidgetStyle.remove(context,id);
         if(kind(getClass())>=6&&ids!=null)for(int id:ids)WidgetPanels.remove(context,id);
     }
     @Override public void onRestored(Context context,int[] oldIds,int[] newIds){
+        if(oldIds!=null&&newIds!=null)WidgetStyle.restore(context,oldIds,newIds);
         if(kind(getClass())>=6&&oldIds!=null&&newIds!=null)
             for(int i=0;i<Math.min(oldIds.length,newIds.length);i++)WidgetPanels.restore(context,oldIds[i],newIds[i]);
     }
@@ -126,9 +128,10 @@ public class CalendarWidget extends AppWidgetProvider {
         if(height<=0)height=compact?62:large?170:95;
         ChurchDate day=CalendarPreferences.date(context,ChurchDate.today());
         RemoteViews views=new RemoteViews(context.getPackageName(),layout);
-        boolean dark=UiTheme.isDark(context);
+        WidgetStyle style=WidgetStyle.load(context,id);
+        boolean dark=style.dark(context);
         views.setInt(R.id.widget_card,"setBackgroundResource",
-            context.getSharedPreferences("calendar_settings",0).getInt("theme",0)==3 ? R.drawable.widget_background_black : dark?R.drawable.widget_background:R.drawable.widget_background_light);
+            style.background(context,dark));
         int accent=Color.parseColor(ThemeTokens.accent(dark)),ink=Color.parseColor(ThemeTokens.ink(dark));
         if(context.getSharedPreferences("calendar_settings",0).getBoolean("seasonal",false))
             accent=DayAppearance.accent(day,dark,accent);
@@ -146,7 +149,7 @@ public class CalendarWidget extends AppWidgetProvider {
         String dateText=compact||width<220?shortDate(primary):ChurchDate.full(primary,day.locale);
         String titleText=CalendarPreferences.dateLabel(context,day,churchFirst),civilText=shortDate(secondary);
         boolean showTitle=!compact, showCivil=!Arrays.equals(primary,secondary)&&(!compact||height>=76);
-        float scale=CalendarPreferences.fontMultiplier(context);
+        float scale=style.multiplier(CalendarPreferences.fontMultiplier(context));
         int dateFont=Math.max(12,Math.round((large?24:compact?17:20)*scale)),
             metaFont=Math.max(11,Math.round((compact?11:12)*scale)),
             font=Math.max(11,Math.round((large?16:compact?14:15)*scale));

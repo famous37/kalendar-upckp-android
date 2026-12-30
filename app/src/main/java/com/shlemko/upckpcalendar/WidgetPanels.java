@@ -135,11 +135,11 @@ final class WidgetPanels {
     static void render(Context c,AppWidgetManager manager,int id,int width,int height,boolean month){
         ChurchDate day=CalendarPreferences.date(c,ChurchDate.today());
         boolean en="en".equals(day.locale.getLanguage()),alternate=prefs(c).getBoolean(key(id),false);
-        boolean dark=UiTheme.isDark(c);
+        WidgetStyle style=WidgetStyle.load(c,id);
+        boolean dark=style.dark(c);
         int ink=Color.parseColor(ThemeTokens.ink(dark)),accent=Color.parseColor(ThemeTokens.accent(dark));
         RemoteViews views=new RemoteViews(c.getPackageName(),R.layout.widget_panel);
-        views.setInt(R.id.widget_card,"setBackgroundResource",CalendarPreferences.prefs(c).getInt("theme",0)==3?
-                R.drawable.widget_background_black:dark?R.drawable.widget_background:R.drawable.widget_background_light);
+        views.setInt(R.id.widget_card,"setBackgroundResource",style.background(c,dark));
         String title,control="",description="",accessibility;
         CharSequence text;
         if(month){
@@ -185,7 +185,7 @@ final class WidgetPanels {
         TextPaint paint=new TextPaint(Paint.ANTI_ALIAS_FLAG);
         paint.setTypeface(Typeface.MONOSPACE);
         int size=Math.max(10,Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP,
-                (month?18:16)*CalendarPreferences.fontMultiplier(c),c.getResources().getDisplayMetrics())));
+                (month?18:16)*style.multiplier(CalendarPreferences.fontMultiplier(c)),c.getResources().getDisplayMetrics())));
         final int floor=Math.max(9,Math.round((month?8:11)*density));
         while(size>floor){
             paint.setTextSize(size);
