@@ -170,3 +170,16 @@ The Monday evening heading names a canon to the Theotokos. Ode one has a separat
 - The final adverb is rendered as a plea when all hope is gone, in light of Ukrainian 348.
 - The model is printed in the Slavonic heading at 115 and parallel 542. Ukrainian 352 gives only the tone.
 - Both Slavonic witnesses specify a bow and one troparion after the Lord’s Prayer.
+
+## Глас 5. Повечір’я на середу
+
+Вівторок увечері. В обох мовах перевірено 41 позицію. Усі 32 тропарі подано окремо, вісім ірмосів спільні з недільним каноном. Після шостої пісні тричі «Господи, помилуй», славослів’я й сідальний, спільний з утренею середи після другої кафизми. У сьомій пісні ірмос звірено з паралеллю 540, утренею 289 та грецьким рядком 7065.
+
+Наприкінці «Достойно є», поклін, Трисвяте, після «Отче наш» один тропар, звичайне продовження й відпуст. Грецькою звірено тільки ірмоси. Переклади подано на редакторську перевірку.
+
+Church Slavonic 61–148, parallel Slavonic 480–568, Ukrainian Tuesday Compline 311–403. Greek irmos lines indicate the opening texts in the Heirmologion. The Greek witness covers irmoi only.
+
+- [Слов’янський Октоїх](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/5_4.html)
+- [Слов’янська паралель](https://octoechos.org/t5-4-wednesday.html)
+- [Українське видання](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-5-vivtorok/)
+- [Грецький Ірмологій](https://azbyka.ru/otechnik/greek/irmologij-i-samoglasny-na-grecheskom-jazyke/)

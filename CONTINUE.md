@@ -12,7 +12,7 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 ### Наступний блок · Next work
 
-- Етап 186. Додати канон повечір’я на середу п’ятого гласу. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
+- Етап 187. Додати канон повечір’я на четвер п’ятого гласу. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
 - Check Greek, Slavonic and Ukrainian witnesses. Keep the independent counts in `tools/octoechos_edition.py` aligned with the checked sources, including first lines, explicit repetitions and any variants in the Saturday condition. Review both generated indices with `python3 tools/build-octoechos.py --refresh-index`. Keep one commit per block.
 - Для 25 травня при збігу з Вознесінням потрібен окремий місцевий припис. Слово «спасительному» лишено без наголосу до прямого підтвердження. The 25 May coincidence and the unmarked adjective still need direct local evidence.
 
@@ -405,6 +405,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 184. Повечір’я на понеділок п’ятого гласу. Вісім пісень і сідальний після шостої. 41 позиція, далі звичайне закінчення.
 
 185. Повечір’я на вівторок п’ятого гласу. У першій пісні між ірмосом і тропарями є окремий приспів. Збережено всі 42 позиції. Перевірка в обох мовах розрізняє приспів, чотири тропарі та прикінцеве славослів’я.
+
+186. Повечір’я на середу п’ятого гласу. 41 позиція, по чотири тропарі в кожній пісні. Після «Отче наш» вказано тропар в однині.
 
 ### Повторна перевірка · Reproduce
 
