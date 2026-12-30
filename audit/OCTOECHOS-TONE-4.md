@@ -152,3 +152,27 @@ The Sunday evening heading names a canon to the Theotokos without a further qual
 - The sessional heading gives the tone and no model.
 - The object of veneration is understood as the One born of Mary. The Ukrainian witness uses the noun for nativity.
 - Both Slavonic endings specify several troparia after the Lord’s Prayer, while Ukrainian 604 uses the singular. All three specify a prostration.
+
+## Tone 4 Tuesday compline canon
+
+Order by group is 5,5,5,5,5,1,5,5,5. The first, fourth, fifth and sixth irmoi are shared with the Resurrection canon and the eighth with the Sunday Theotokos canon. No full Greek comparison of the Compline troparia was available.
+
+The repository renderer checked the isolated 41-position selection in Ukrainian and English. The 9 groups contain 36 new bilingual records and 5 references. All references resolved. Translations are working drafts for editorial review.
+
+- [Source](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/4_3.html)
+- [Parallel source](https://octoechos.org/t4-3-tuesday.html)
+- [Ukrainian comparison source](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-4-ponedilok/)
+- [Irmos comparison source](https://azbyka.ru/otechnik/greek/irmologij-i-samoglasny-na-grecheskom-jazyke/)
+
+Checked 2026-12-30. Slavonic 62–149, parallel 484–571 and Ukrainian Monday evening 278–371. Greek Heirmologion line locators apply to the irmoi only.
+
+The Monday evening heading names a canon to the Theotokos without a further qualification. The legacy selection key is retained. There are eight odes with 32 troparia and the two doxology cues per ode. After ode six sing the Kyrie three times and the combined doxology before the sessional in Tone 4. The end specifies It is truly meet without a bow and plural troparia after the Lord’s Prayer.
+
+- The joined form in the principal text is read as a causal conjunction with parallel 506 and Ukrainian 302.
+- Both Slavonic witnesses and Ukrainian 310 describe the healer in terms of freedom from pain.
+- There is no named model in the sessional heading.
+- Greek 5722 refers to the Chaldeans setting an unjust trap for the righteous. The Slavonic and Ukrainian texts speak instead of justice catching them.
+- The historical designation Hagarenes is retained as given in both Slavonic witnesses and Ukrainian 344.
+- The Slavonic epithet of the tabernacle implies equal splendour without naming a second term of comparison.
+- The second stanza of ode eight does not contain the refrain found in the other three.
+- The singular historical designation in both Slavonic sources and Ukrainian 364 is retained. The figure is the adversary in this particular prayer.
