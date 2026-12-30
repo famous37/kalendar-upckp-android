@@ -1,6 +1,6 @@
-# Android · Перевірка етапу 101 / Stage 101 verification
+# Android · Перевірка етапу 136 / Stage 136 verification
 
-[Звіт Android / Android job](https://github.com/famous37/kalendar-upckp-android/actions/runs/52716339577/job/163150821233) · 204/204 · Android Lint 0 errors, 11 warnings.
+[Звіт Android / Android job](https://github.com/famous37/kalendar-upckp-android/actions/runs/52733831394/job/163209783518) · 212/212 · Android Lint 0 errors, 6 warnings.
 
 Перевірено код і компіляцію тестів для пристрою. Тестового пакета не створено. Попередження залишено видимими. Перед випуском кожну групу можна перевірити окремо.
 
@@ -11,14 +11,13 @@ Unit tests ran and instrumentation tests compiled. The device suite was not exec
 | UnusedAttribute | 2 | Повернення й вибір мови на старих Android. Check the pre-33 back handler and in-app language selection alongside the newer manifest settings. |
 | GradleDependency | 1 | Перевірити сумісність новішої бібліотеки WorkManager із проєктом. Test reminders, rescheduling and older Android versions before upgrading. |
 | UnusedTranslation | 1 | Для системної російської мови ярлики українські. Validate the launcher fallback and the two choices in the language picker. |
-| UnusedResources | 1 | Назва стабільної версії потрібна в Gradle. Keep launcher_name for the production manifest placeholder even though the debug variant uses launcher_personal. |
-| UselessParent | 3 | Перевірити вкладені контейнери трьох віджетів. Test resize, dark backgrounds and tap targets before changing RemoteViews. |
-| MonochromeLauncherIcon | 1 | Окремий ресурс є в mipmap-anydpi-v33. Verify both the themed icon and the older v26 foreground on a launcher. |
 | ViewConstructor | 2 | CalendarToggle і DayList створюються в коді. Review custom constructors before introducing XML inflation. |
 
-У класі ReaderSelectionsTest є вісім сценаріїв. Перевіряються зміна гласу й дня служби, повернення до списку, вечір напередодні, суботні хвалітні, ірмос восьмого гласу, пошкоджений Октоїх, добірки псалмів, граничні номери та пошук апостолів. Ці тести скомпільовано. Запуск на пристрої ще попереду.
+У класі ReaderSelectionsTest є десять сценаріїв. Додано спільне читання обох канонів за піснями й перевірку цивільного вечора в другому гласі. Перевіряються зміна гласу й дня служби, повернення до списку, вечір напередодні, суботні хвалітні, ірмос восьмого гласу, пошкоджений Октоїх, добірки псалмів, граничні номери та пошук апостолів. Ці тести скомпільовано. Запуск на пристрої ще попереду.
 
 ReaderSelectionsTest is included in the explicit device suite. Android compilation and unit results do not demonstrate touch handling, TalkBack operation, or successful execution on an emulator. Check the keyboard on narrow screens and repeat with a large system font.
+
+[На етапі 101](https://github.com/famous37/kalendar-upckp-android/actions/runs/52716339577/job/163150821233) було 204 модульні тести та 11 попереджень. У поточному звіті немає трьох попереджень про вкладені контейнери, одного про ресурс назви й одного про монохромний шар піктограми. Оновлення віджетів і відновлення їхніх номерів треба окремо перевірити в системній оболонці.
 
 ## Перенесення даних · Data migration
 

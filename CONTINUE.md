@@ -4,21 +4,21 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 ## Звідки продовжити · Resume here
 
-[Поточний огляд 24 пунктів · Current coverage](STATUS-NEXT.md) · [Відновлення · Recovery](RESTORE.md) · [Код · Source](https://github.com/famous37/kalendar-upckp-android/commit/f45b4c1f49c5a14380e1aa20c40c0baad6f7c5f9) · [Тести · Actions](https://github.com/famous37/kalendar-upckp-android/actions/runs/52716339577)
+[Поточний огляд 24 пунктів · Current coverage](STATUS-NEXT.md) · [Відновлення · Recovery](RESTORE.md) · [Код · Source](https://github.com/famous37/kalendar-upckp-android/commit/fd9007ce113c81c9125b985adbd2e3fda7a9eb1b) · [Тести · Actions](https://github.com/famous37/kalendar-upckp-android/actions/runs/52733831394)
 
-Починайте з вершини `dev/calendar-next`. Після етапів 30–101 нового APK ще немає. Звичайна перевірка компілює Android і тести та будує тимчасову браузерну версію. Стабільна гілка й GitHub Pages без змін. Іменини та дні пам’яті вибирає людина. Зберігайте обмеження щодо невстановлених зображень і липневого фраґмента КП-215.
+Починайте з вершини `dev/calendar-next`. Після етапів 30–136 нового APK ще немає. Звичайна перевірка компілює Android і тести та будує тимчасову браузерну версію. Стабільна гілка й GitHub Pages без змін. Іменини та дні пам’яті вибирає людина. Зберігайте обмеження щодо невстановлених зображень і липневого фраґмента КП-215.
 
 Start at the branch tip, including the latest review. Preserve one commit per stage and validate both languages. Avoid the device packaging marker during source work. Version 4.3.0-alpha.3 (43003) is reserved for testing. Verify signing compatibility before packaging. See the current review for the remaining source and hardware checks.
 
 ### Наступний блок · Next work
 
-- Етап 137. Звірити чисту копію з GitHub, звіти обох збірок і стан 24 пунктів. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
-- Check Greek, Slavonic and Ukrainian witnesses. Review both generated indices with `python3 tools/build-octoechos.py --refresh-index`. Keep one commit per block.
+- Етап 138. Третій глас. Почати з понеділка, звіривши вечірню напередодні, утреню й літургію. Далі пройти по черзі шість буденних добірок, шість повечір’їв і дванадцять канонів кожного з гласів 3–8. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
+- Check Greek, Slavonic and Ukrainian witnesses. Keep the independent counts in `tools/octoechos_edition.py` aligned with the checked sources, including first lines, explicit repetitions and any variants in the Saturday condition. Review both generated indices with `python3 tools/build-octoechos.py --refresh-index`. Keep one commit per block.
 - Для 25 травня при збігу з Вознесінням потрібен окремий місцевий припис. Слово «спасительному» лишено без наголосу до прямого підтвердження. The 25 May coincidence and the unmarked adjective still need direct local evidence.
 
 - Звірити потрібні уставні приписи й повні тексти з виданнями УПЦ КП. Десять груп Маркових глав описано в [реєстрі](audit/MARK_CHAPTERS.md). Do not silently transfer unverified services.
 - Перевірено 23 прив’язки у [17 англійських уривках](audit/JEROME-BOUNDARIES.md). Далі доповнювати Синаксар, святоотцівські тлумачення та Мінею за джерелами обома мовами. Keep edition labels and comparison translations separate.
-- Переглянути [11 попереджень Android](audit/ANDROID-NEXT.md) і постачання додаткових файлів. Run device checks only when ready for a new test build. Earlier certificates and emulator results apply to the historical build below.
+- Переглянути [6 попереджень Android](audit/ANDROID-NEXT.md) і постачання додаткових файлів. Run device checks only when ready for a new test build. Earlier certificates and emulator results apply to the historical build below.
 
 ### Попередні пакети · Historical 4.3.0-alpha.2 only
 
@@ -308,12 +308,15 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 136. Усі 72 добірки мають пряме покликання на українське видання. Вечірню окремо прив’язано до попереднього цивільного дня. Both readers check all 84 comparison destinations in each language and reject a shifted weekday.
 
+137. Відновлено контрольну копію етапу 136. Збіглися 937 файлів дерева Git, два пакети Октоїха та 63 перевірки цілости вебзбірки. All 34 code and content stages from 103 to 136 passed both jobs. See STATUS-NEXT.md for the 24 work areas, device checks and outstanding texts.
+
 ### Повторна перевірка · Reproduce
 
 Use the extracted browser artifact from the verified run as `preview`. A raw repository checkout does not contain the generated engine and Bible packs.
 
 ```sh
 python3 tools/test-calendar-version.py
+python3 tools/build-octoechos.py
 python3 tools/test-octoechos.py preview/data
 node tools/test-calendar-octoechos.mjs preview/data
 node tools/test-calendar-offline-packs.mjs
