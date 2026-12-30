@@ -2,12 +2,14 @@
 Робоча гілка dev/calendar-next. Збірка Android має суфікс .personaltest. Стабільні APK, Google Play і Pages не оновлюються.
 Development starts at Android 98f801e and web 0d3d553. Check both jobs for each exact SHA in Calendar · Android and web validation. Use one commit per stage, both languages and both clients. Never use the July KP-215 crop.
 
+[Як перевірити · How to test](TESTING-NEXT.md)
+
 ## Хід роботи · Progress
 1. Пошук і поширення · Bilingual search, civil year, style-aware date links, upcoming dates. Legacy website ignores style until updated.
 
 2. Пом’яник та іменини · Private local names, inclusive 3rd, 9th and 40th days, anniversaries, saved calendar style, print slips and selected saint from the day. Check the two PDF print paths on devices. No private names in normal calendar exports.
 
-3. Біблійні читання · The workflow verifies Bible 3.2.0 and generates offline passages in both languages. Before a local Gradle or web build run the Scripture preparation step from .github/workflows/calendar-next.yml. Preserve source numbering and never fill gaps with inferred text. Cross-references, the Psalter and patristic links still need work.
+3. Біблійні читання · The workflow verifies Bible 3.2.0 and generates offline passages in both languages. Before a local Gradle or web build run the Scripture preparation step from .github/workflows/calendar-next.yml. Preserve source numbering and never fill gaps with inferred text. The Psalter and initial commentary index were added in stages 14–15. See below for coverage.
 
 4. Огляд року · Year, month and week navigation, fasting periods, comparison of three styles with service readings, selectable feast and fast ICS export. Test selected date near New Year in all styles.
 
@@ -29,7 +31,7 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 13. Парафіяльний вісник · Week from Monday through Sunday, optional parish, service times and notices in an A4 print preview. No personal list is used.
 
-14a. Джерела · First bilingual Synaxarion selection, historical dates and a build-time patristic index. Only precise verse links in the public Bible edition are eligible. UI and complete coverage pending.
+14a. Джерела · First bilingual Synaxarion selection, historical dates and a build-time patristic index. Only precise verse links in the public Bible edition are eligible. Reader integration follows in 14b.
 
 15a. Псалтир · Check source book, chapter inventory and Septuagint numbering before grouping Psalms 1–150 into 20 kathismas. Psalm 151 is outside the cycle.
 
@@ -44,6 +46,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 18. Перевірка · Android airplane-mode and browser tests now open the new tools, check Psalms 118 and 150 and exercise combined rank and reading searches. Check both CI jobs before selecting an APK.
 
 19. Ізольована збірка 4.3.0-alpha.1 · Separate test package, SHA-256 and 995 shared files validated in APK and web preview. Calendar in the browser requires a local HTTP server or HTTPS. Do not publish this branch to the stable channels. The personal debug key is temporary.
+
+19b. Перевірка пакування · The web job copies the Synaxarion in prepare.py. The independent Android job now also copies that input into its parity fixture before comparing all 995 resources byte for byte.
 
 ## План · Scope
 - 24, 16. Спільна логіка і пошук · Parity, rank coverage, reading and service filters.

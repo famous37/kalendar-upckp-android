@@ -37,7 +37,8 @@ jobs:
       - name: Verify packaged bilingual assets
         run: |
           python3 tools/check-bilingual-packs.py app/src/main/assets app/build/outputs/apk/debug/app-debug.apk
-          python3 tools/check-bilingual-packs.py docs/data
+          cp app/src/main/assets/saints-starter.json docs/data/
+          python3 tools/check-bilingual-packs.py docs/data app/build/outputs/apk/debug/app-debug.apk
           cd app/build/outputs/apk/debug
           cp app-debug.apk Kalendar-UPCKP-4.3.0-alpha.1.apk
           sha256sum Kalendar-UPCKP-4.3.0-alpha.1.apk > SHA256SUMS.txt
