@@ -210,3 +210,27 @@ Thursday Compline for Friday. All eight irmoi, four troparia per ode and the ses
 - Greek 1113 has the harvesting of fruit. The Slavonic image is of eating the fruit of sin, as in Ukrainian 351.
 - The Greek text links the first garment to divine rebirth. The Slavonic book has no such phrase.
 - Both Slavonic texts explicitly direct a bow and the priest’s exclamation after the Lord’s Prayer before the troparia. Ukrainian 375 omits mention of the exclamation.
+
+## Tone 3 Saturday compline canon
+
+Resurrection irmoi occur in odes 1, 3, 4, 5 and 7. Ode 9 shares the Monday Compline irmos. Odes 6 and 8 have their own texts here. The closing rubric proceeds from It is truly meet to the Trisagion, the Lord’s Prayer and the troparia with no explicit bow or priestly exclamation.
+
+Both languages passed a separate render with the calendar generator. 9 groups, 41 positions, 35 new bilingual texts and 6 references. All references resolved. The translations await editorial review.
+
+- [Source](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/3_7.html)
+- [Parallel source](https://octoechos.org/t3-7-saturday.html)
+- [Slavonic comparison](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/01_bogorodichnik_kniga/bogorodichnik/3-6.html)
+- [Irmos comparison source](https://blagovist.info/irmolohiy/irmosy-hlas-3)
+- [Greek octoechos](https://azbyka.ru/otechnik/greek/oktoih-na-grecheskom-jazyke/3)
+- [Ukrainian comparison source](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-3-pyatnytsya/)
+- [Resurrection irmoi source](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/3_1.html)
+
+Consulted 2026-12-30. Slavonic 61–145, parallel 514–599, Bogorodichnik 32–111, Ukrainian Friday evening 294–385. Greek numbers identify corresponding irmoi, sometimes in other services.
+
+Friday Compline for Saturday. The eight odes each contain an irmos and four troparia, with a sessional hymn after ode 6. The Greek comparison concerns the irmoi only.
+
+- The Slavonic construction is compressed. We read the first fruits of our nature as received from the Virgin, following the sense of Ukrainian 317.
+- The difficult Slavonic opening, also found at Bogorodichnik 65, is read in the light of Ukrainian 332 as approaching suffering and death through sin.
+- The Slavonic irmos and Heirmologion 370 conclude with a prayer for guidance towards the light. Greek 1697 ends in an offering of vocal praise. Greek 1682 and 1711 give incipits only.
+- The Slavonic singular is read as an agent of corruption aiming many illnesses at the speaker. Ukrainian 343 instead makes the illnesses the subject.
+- The sessional hymn after ode 6 preserves both statements about the incarnation and perpetual virginity. No model or bow is specified here.

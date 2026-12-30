@@ -12,7 +12,7 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 ### Наступний блок · Next work
 
-- Етап 149. Звірити й додати повечір’я на суботу, вказівки після шостої та дев’ятої пісень. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
+- Етап 150. Додати покликання на англійські видання відповідного богослужбового дня. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
 - Check Greek, Slavonic and Ukrainian witnesses. Keep the independent counts in `tools/octoechos_edition.py` aligned with the checked sources, including first lines, explicit repetitions and any variants in the Saturday condition. Review both generated indices with `python3 tools/build-octoechos.py --refresh-index`. Keep one commit per block.
 - Для 25 травня при збігу з Вознесінням потрібен окремий місцевий припис. Слово «спасительному» лишено без наголосу до прямого підтвердження. The 25 May coincidence and the unmarked adjective still need direct local evidence.
 
@@ -331,6 +331,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 147. На четвер третього гласу додано молебний канон Богородиці. Для п’ятої пісні використано ірмос Стрітення, для восьмої — хрестовоскресний. Дев’ятий ірмос подано окремо.
 
 148. Повечір’я на п’ятницю третього гласу. У порядку завершення збережено виголос священника після «Отче наш» перед тропарями. Перевірено його місце в обох мовах.
+
+149. Повечір’я на суботу третього гласу. У шостій і восьмій піснях окремі ірмоси. Після «Достойно є» немає додаткової вказівки на поклін. У шести повечір’ях разом 246 позицій.
 
 ### Повторна перевірка · Reproduce
 
