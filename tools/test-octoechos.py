@@ -53,6 +53,20 @@ for lang in ('uk','en'):
     for word,active in [(('Трисвяте','Trisagion'),[1,2,3,4]),(('Отче наш','Lord’s Prayer'),[2,3,4])]:
         assert [i for i,line in enumerate(closing) if word[int(lang=='en')] in line]==active
     assert all(('відпуст' if lang=='uk' else 'dismissal') in b['closing'] for b in compline)
+    evenings3=[b for b in compline if b['tone']==3]
+    for b in evenings3:
+        d=b['day']
+        assert (('молебний' if lang=='uk' else 'supplicatory') in b['title'])==(d in (2,5))
+        closing=b['closing']
+        assert ('Трисвяте' if lang=='uk' else 'Trisagion') in closing
+        assert ('Отче наш' if lang=='uk' else 'Lord’s Prayer') in closing
+        assert (('земний поклін' if lang=='uk' else 'a prostration') in closing)==(d==4)
+        assert (bow in closing)==(d not in ((7,) if lang=='uk' else (4,7)))
+        assert (('виголос' if lang=='uk' else 'exclamation') in closing)==(d==6)
+        plural='тропарі.' if lang=='uk' else 'the troparia.'
+        singular='тропар.' if lang=='uk' else 'the troparion.'
+        assert (singular if d in (3,4) else plural) in closing
+    assert evenings3[0]['groups'][-1][1][0][1]==records['octoechos.weekday.3.mon.compline.theotokos.9.irmos'][lang]
     shared_opening=records['HymnCycle.resurrectionIrmos(2,1)'][lang]
     for b in pack:
         if b['tone']==2 and b['key'] in ['first_resurrection','theotokos_supplicatory',

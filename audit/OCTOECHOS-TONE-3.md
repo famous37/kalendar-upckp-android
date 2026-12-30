@@ -116,3 +116,25 @@ The direction at 23 refers to the order of Saturday in Tone 1. Friday evening is
 У середу на стиховні утрені (347) подвиги згадано в множині. У четвер (344) й у суботу на хвалітних (350) — в однині. Уточнено обидва переклади. Після цієї звірки четвер має 27 власних текстів і чотири повторно використані позиції. Перевірка джерела відхиляє покликання на інший день або глас, навіть коли адреса належить тому самому виданню.
 
 The Wednesday aposticha retain the plural. Thursday now uses a separate record in the singular. Saturday also has the singular. The seven Saturday groups contain 7, 4, 3, 4, 6, 4 and 6 positions.
+
+## Tone 3 Monday compline canon
+
+The order is 5,5,5,5,5,1,5,5,5. The ninth irmos is new. The ending has plural troparia. No Greek comparison of the complete Compline troparia was available.
+
+The repository renderer checked the isolated 41-position selection in Ukrainian and English. The 9 groups contain 34 new bilingual records and 7 references. All references resolved. Translations are working drafts for editorial review.
+
+- [Source](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/3_2.html)
+- [Parallel source](https://octoechos.org/t3-2-monday.html)
+- [Ukrainian comparison source](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-3-nedilya/)
+- [Irmos comparison source](https://azbyka.ru/otechnik/greek/irmologij-i-samoglasny-na-grecheskom-jazyke/)
+
+Checked 2026-12-30. Slavonic 65–150, parallel 488–573 and Ukrainian Sunday evening 486–576. Greek Heirmologion line locators apply only to the irmoi. The shared third irmos is indexed as ode four in the Greek list at 4100, but the Slavonic and Ukrainian orders place it at ode three.
+
+The complete Sunday evening canon with 32 troparia, a sessional after ode six and the closing cue. The two doxology positions per ode and the threefold Kyrie before the sessional are preserved. The closing order directs a bow after It is truly meet.
+
+- The unbearable fire is taken as an image of Christ, drying up the stream of sin.
+- Ukrainian line 504 clarifies the reference to the fiery powers.
+- Both Slavonic witnesses give a heifer and a calf. The Ukrainian edition uses the corresponding images of a ewe and lamb.
+- The model is the cue given at 119. The Greek Monday Matins parallel is at line 95.
+- The cloth and the garment of flesh retain the weaving metaphor. The role of the Spirit in this compressed clause needs checking against a full Greek Compline witness.
+- The pasture of corruption is a difficult image. The relation between corruption and human nature remains an editorial reading.

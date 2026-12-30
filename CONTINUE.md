@@ -12,7 +12,7 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 ### Наступний блок · Next work
 
-- Етап 144. Перевірити повечір’я на понеділок третього гласу, починаючи з недільного вечора. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
+- Етап 145. Звірити вівторкове повечір’я, зокрема ірмос Стрітення. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
 - Check Greek, Slavonic and Ukrainian witnesses. Keep the independent counts in `tools/octoechos_edition.py` aligned with the checked sources, including first lines, explicit repetitions and any variants in the Saturday condition. Review both generated indices with `python3 tools/build-octoechos.py --refresh-index`. Keep one commit per block.
 - Для 25 травня при збігу з Вознесінням потрібен окремий місцевий припис. Слово «спасительному» лишено без наголосу до прямого підтвердження. The 25 May coincidence and the unmarked adjective still need direct local evidence.
 
@@ -321,6 +321,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 142. П’ятниця третього гласу. До семи розділів додано 26 нових текстів і п’ять покликань на спільні. Окремо передано прохання до Розп’ятого й варіянти, відмінні від середи.
 
 143. Субота третього гласу. 34 позиції, серед них шість на хвалітних. Звірено відмінність числа в мученичних середи, четверга та суботи. В обох читачах захищено покликання на джерело від підміни іншим гласом чи днем.
+
+144. Повечір’я на понеділок третього гласу. Вісім пісень, окремий сідальний після шостої та завершення з поклоном і тропарями. Зіставлено дев’ятий ірмос.
 
 ### Повторна перевірка · Reproduce
 
