@@ -1,12 +1,17 @@
 package com.shlemko.upckpcalendar;
 
 import android.content.Context;
+import android.content.pm.ApplicationInfo;
 import android.content.res.AssetManager;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipFile;
 import java.util.Arrays;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -34,50 +39,71 @@ final class OfflinePacks {
         en="en".equals(a.date.locale.getLanguage());
         LinearLayout body=ui.page();
         dialog=new CalendarDialog(a,en?"Offline content":"Матеріяли офлайн",ui.scroll(body));
-        ui.above(body,ui.body(en?"These files come with the app. The check reads the installed files without using the internet.":
-                "Файли входять до застосунку. Перевірка відбувається на пристрої без з’єднання з інтернетом.",ui.ink),8);
+        ui.above(body,ui.body(en?"These files are bundled with the app. They cannot be removed or downloaded separately. This check runs offline.":
+                "Файли входять до застосунку. Окремо вилучати чи завантажувати їх неможливо. Перевірка відбувається без інтернету.",ui.ink),8);
         status=ui.sectionLabel("");
         status.setAccessibilityLiveRegion(android.view.View.ACCESSIBILITY_LIVE_REGION_POLITE);
         ui.above(body,status,12);
         results=ui.column();body.addView(results);
         ui.above(body,ui.metadata(en?
-                "The count covers readable, non-empty files. Sizes refer to their contents, not the installed app. If files are missing, check for an update.":
-                "Підраховано непорожні файли, які вдалося прочитати. Зазначено обсяг їхнього вмісту. Якщо бракує файлів, перевірте наявність оновлення.",ui.muted),16);
+                "Sizes show uncompressed file contents. The check compares each file’s size and CRC-32 checksum with the installed package. If a check fails again, update the app. Back up personal entries before reinstalling.":
+                "Наведено обсяг вмісту без стиснення. Розмір і контрольну суму CRC-32 кожного файлу звіряємо з пакетом застосунку. Якщо повторна перевірка виявить помилку, оновіть застосунок. Перед перевстановленням створіть резервну копію особистих записів.",ui.muted),16);
         recheck=dialog.action(en?"Check again":"Перевірити ще раз",this::audit);
         dialog.dialog.setOnDismissListener(d->{if(work!=null)work.cancel(true);});
     }
     static void show(MainActivity a){
         OfflinePacks p=new OfflinePacks(a);p.dialog.show();p.audit();
     }
+    // Read package metadata once per audit, including APK splits if present.
+    // Missing metadata is reported separately from damaged or unreadable assets.
+    private static Map<String,ZipEntry> metadata(Context context,List<Pack> packs)throws InterruptedException{
+        Map<String,ZipEntry> result=new HashMap<>();
+        ApplicationInfo app=context.getApplicationInfo();
+        List<String> archives=new ArrayList<>();
+        archives.add(app.sourceDir);
+        if(app.splitSourceDirs!=null)archives.addAll(Arrays.asList(app.splitSourceDirs));
+        for(String archive:archives){
+            try(ZipFile apk=new ZipFile(archive)){
+                for(Pack pack:packs)for(String path:pack.paths){
+                    if(Thread.currentThread().isInterrupted())throw new InterruptedException();
+                    ZipEntry entry=apk.getEntry("assets/"+path);
+                    if(entry!=null&&entry.getCrc()>=0&&entry.getSize()>=0)result.put(path,entry);
+                }
+            }catch(IOException|RuntimeException inaccessible){/* Still test AssetManager readability. */}
+        }
+        return result;
+    }
     private static final class Pack {
         final String label;
         final Set<String> paths=new LinkedHashSet<>();
         final int expected;
         long bytes;
-        int count;
+        int count,verified;
+        String firstProblem="";
         boolean valid=true;
         Pack(String label,int expected,String... files){
             this.label=label;this.expected=expected;
             paths.addAll(Arrays.asList(files));
         }
         boolean ready(){return valid&&count==expected&&paths.size()==expected;}
-        void inspect(AssetManager assets,byte[] block)throws InterruptedException{
+        void inspect(AssetManager assets,byte[] block,Map<String,ZipEntry> expected)throws InterruptedException{
             for(String path:paths){
                 if(Thread.currentThread().isInterrupted())throw new InterruptedException();
                 try(InputStream in=assets.open(path,AssetManager.ACCESS_STREAMING)){
-                    long size=0;int got;
-                    while((got=in.read(block))!=-1){
-                        if(Thread.currentThread().isInterrupted())throw new InterruptedException();
-                        size+=got;
-                    }
-                    if(size>0){bytes+=size;count++;}
-                }catch(IOException|RuntimeException ex){valid=false;}
+                    ZipEntry entry=expected.get(path);
+                    bytes+=OfflineIntegrity.check(in,block,entry);
+                    count++;
+                    if(entry!=null)verified++;
+                }catch(IOException|RuntimeException ex){
+                    valid=false;
+                    if(firstProblem.isEmpty())firstProblem=path;
+                }
             }
         }
     }
     private List<Pack> inventory(Context context){
         List<Pack> list=new ArrayList<>();
-        list.add(new Pack(en?"Calendar and rubrics":"Календар та устав",7,"saints-starter.json",
+        list.add(new Pack(en?"Calendar and rubrics":"Календар та устав",8,"saints-starter.json","widget-thoughts.json",
                 "calendar.json","calendar_en_2027.json","lectionary_cycle.json",
                 "articles/calendar-uk.json","articles/calendar-en.json","art/credits.json"));
         list.add(new Pack(en?"Readings in Ukrainian":"Читання українською",2,"readings-uk.json","psalter-uk.json"));
@@ -135,7 +161,15 @@ final class OfflinePacks {
             try{
                 List<Pack> packs=inventory(context);
                 byte[] block=new byte[32768];
-                for(Pack pack:packs)pack.inspect(context.getAssets(),block);
+                Map<String,ZipEntry> expected=metadata(context,packs);
+                for(int i=0;i<packs.size();i++){
+                    Pack pack=packs.get(i);
+                    String label=pack.label+" · "+(i+1)+" / "+packs.size();
+                    a.runOnUiThread(()->{
+                        if(dialog.dialog.isShowing()&&!a.isFinishing()&&!a.isDestroyed())status.setText(label);
+                    });
+                    pack.inspect(context.getAssets(),block,expected);
+                }
                 a.runOnUiThread(()->finish(packs));
             }catch(InterruptedException stopped){Thread.currentThread().interrupt();}
             catch(RuntimeException unavailable){a.runOnUiThread(()->finish(null));}
@@ -144,14 +178,23 @@ final class OfflinePacks {
     private void finish(List<Pack> packs){
         if(!dialog.dialog.isShowing()||a.isFinishing()||a.isDestroyed())return;
         recheck.setEnabled(true);recheck.setAlpha(1);
-        if(packs==null){status.setText(en?"Check unavailable.":"Не вдалося перевірити файли.");return;}
-        long total=0;boolean ready=true;
+        if(packs==null){status.setText(en?"Check unavailable. Try again.":"Не вдалося перевірити файли. Спробуйте ще раз.");return;}
+        long total=0;boolean ready=true,complete=true;
         for(Pack item:packs){
             total+=item.bytes;ready&=item.ready();
             ui.heading(results,item.label);
-            String note=item.ready()?(en?"Available":"Доступно"):(en?"Incomplete":"Неповний комплект");
+            boolean checked=item.verified==item.count;
+            complete&=checked;
+            String note=!item.ready()?(en?"Missing or damaged":"Бракує файлів або їх пошкоджено"):
+                    checked?(en?"Verified":"Перевірено"):(en?"Readable":"Доступно для читання");
             ui.above(results,ui.body(note+" · "+item.count+" / "+item.expected+" · "+size(item.bytes),item.ready()?ui.muted:ui.accent),4);
+            if(!checked)ui.above(results,ui.metadata((en?"CRC-32 verified":"Звірено CRC-32")+" · "+item.verified+" / "+item.count,ui.muted),4);
+            if(!item.ready())ui.above(results,ui.metadata(item.firstProblem.isEmpty()?
+                    (en?"Check the collection index.":"Перевірте перелік файлів збірки."):
+                    (en?"First failed file · ":"Перший проблемний файл · ")+item.firstProblem,ui.accent),4);
         }
-        status.setText((ready?(en?"Available offline":"Доступно офлайн"):(en?"Some files are missing":"Бракує частини файлів"))+" · "+size(total));
+        status.setText((!ready?(en?"Check failed. Try again.":"Виявлено помилки. Перевірте ще раз."):
+                complete?(en?"Verified offline":"Перевірено офлайн"):
+                (en?"Readable files · some checksums unavailable":"Файли читаються · не всі контрольні суми доступні"))+" · "+size(total));
     }
 }
