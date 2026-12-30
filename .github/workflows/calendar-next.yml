@@ -99,7 +99,8 @@ jobs:
           retention-days: 14
   web:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    # Ubuntu mirrors occasionally take over 20 minutes to install browser dependencies.
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
@@ -244,11 +245,15 @@ jobs:
           node tools/audit-liturgical-readers.mjs docs 2026 2030
           node --check docs/sw.js
 
-      - name: Test responsive browser and offline navigation
+      - name: Install pinned browser test dependencies
+        timeout-minutes: 27
         run: |
           npm install --no-save --no-package-lock playwright@1.56.1
           npx playwright install --with-deps chromium firefox webkit
-          node tools/test-calendar-browser.mjs
+
+      - name: Test responsive browser and offline navigation
+        timeout-minutes: 6
+        run: node tools/test-calendar-browser.mjs
 
       - uses: actions/upload-artifact@v4
         with:

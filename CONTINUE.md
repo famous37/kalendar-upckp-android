@@ -12,7 +12,7 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 ### Наступний блок · Next work
 
-- Етап 168. Перевірити тривалість встановлення засобів тестування й повечір’я на суботу четвертого гласу. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
+- Етап 169. Перевірити повечір’я на суботу четвертого гласу. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
 - Check Greek, Slavonic and Ukrainian witnesses. Keep the independent counts in `tools/octoechos_edition.py` aligned with the checked sources, including first lines, explicit repetitions and any variants in the Saturday condition. Review both generated indices with `python3 tools/build-octoechos.py --refresh-index`. Keep one commit per block.
 - Для 25 травня при збігу з Вознесінням потрібен окремий місцевий припис. Слово «спасительному» лишено без наголосу до прямого підтвердження. The 25 May coincidence and the unmarked adjective still need direct local evidence.
 
@@ -369,6 +369,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 166. Повечір’я на четвер четвертого гласу. У вісім пісень і сідальний увійшла 41 позиція. Для третьої пісні звірено й додано окремий ірмос.
 
 167. Повечір’я на п’ятницю четвертого гласу. Додано 32 тропарі й окремий ірмос. Для сідального й семи ірмосів використано звірені покликання. Перед відпустом зазначено один тропар.
+
+168. Встановлення залежностей браузера винесено в окремий крок. Повільне отримання пакетів Ubuntu на етапі 141 забрало майже весь попередній час перевірки. Набір команд, перелік браузерів, права й перевірки Android залишилися без змін.
 
 ### Повторна перевірка · Reproduce
 
