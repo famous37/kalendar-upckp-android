@@ -12,7 +12,7 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 ### Наступний блок · Next work
 
-- Етап 103. Додати порівняння з українським виданням для повечір’я на четвер. Далі продовжити [Октоїх](audit/OCTOECHOS-WITNESSES.md) з канонів утрені на вівторок першого гласу. У перших шести буденних добірках уже є піснеспіви поза канонами й окремі канони повечір’я. Утреня понеділка має два канони. Далі лишаються інші утрені й буденні служби решти гласів. У звіреному ірмосі восьмого гласу збережіть посилання на спільний текст.
+- Етап 104. Продовжити [Октоїх](audit/OCTOECHOS-WITNESSES.md) з канонів утрені на вівторок першого гласу. У перших шести буденних добірках уже є піснеспіви поза канонами й окремі канони повечір’я. Утреня понеділка має два канони. Далі лишаються інші утрені й буденні служби решти гласів. У звіреному ірмосі восьмого гласу збережіть посилання на спільний текст.
 - For the next source block, start with Tuesday Matins in Tone 1. Check the Greek and Slavonic witnesses, preceding civil evening and actual service day. Keep the bilingual editorial status. On deliberate changes to the selection inventory, run `python3 tools/build-octoechos.py --refresh-index`, inspect both reader diffs and run the checks below. Keep one commit per block.
 - Для 25 травня при збігу з Вознесінням потрібен окремий місцевий припис. Слово «спасительному» лишено без наголосу до прямого підтвердження. The 25 May coincidence and the unmarked adjective still need direct local evidence.
 
@@ -239,6 +239,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 101. Октоїх можна відкрити за днем служби. Біля повечір’я зазначено попередній цивільний вечір. Вибір зберігається, коли повертаєтесь із тексту. The day filter is hidden for Sunday-only tones. Checked all 38 selections offline in each language, including returning from a different tone.
 
 102. Відновлено 911 файлів етапу 101. Збіглися дерево Git і обидва пакети Октоїха. Звірено 10 956 поєднань дати, стилю й мови, 39 420 поєднань ролей і фільтрів, 96 PDF. The extended audit found only the expected 24 changes in Psalter shortcuts. Android 204/204. No package or deployment.
+
+103. Повечір’я середи на четвер, глас 1. Зіставлено 41 позицію з українським виданням. Відмінності в першому ірмосі, сідальному та восьмій пісні задокументовано. Android and web link to the Ukrainian comparison after the text.
 
 ### Повторна перевірка · Reproduce
 

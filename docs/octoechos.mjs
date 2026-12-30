@@ -63,6 +63,7 @@ export function validBookList(list){
        !Array.isArray(b.groups))return false;
     if(!Number.isInteger(b.day)||typeof b.evening!=='string'||
        text(b.evening)!==b.key.startsWith('theotokos_supplicatory'))return false;
+    if('ukEdition' in b && !validSource(b.ukEdition))return false;
     const sizes=[];
     for(const g of b.groups){
       if(!Array.isArray(g)||g.length!==2||!text(g[0])||!Array.isArray(g[1]))return false;
@@ -117,8 +118,10 @@ export async function showOctoechos(tone,{lang,open,tr,esc}){
           (provisional?'<p class="rubric-meta">'+mark+'</p>':'')+'<p>'+esc(line)+'</p>').join('')+'</details>').join('');
         const link=source.protocol==='https:'&&!source.username&&!source.password&&!source.port?
           '<p><a href="'+esc(source.href)+'" rel="noopener noreferrer" target="_blank">'+tr('Джерело','Source')+'</a></p>':'';
+        const comparison=b.ukEdition?'<p><a href="'+esc(b.ukEdition)+'" rel="noopener noreferrer" target="_blank">'+
+          tr('Українське видання для порівняння','Compare the Ukrainian edition')+'</a></p>':'';
         open(bookLabel(b.title),'<article class="rubrics" id="octoechosText"><h3>'+toneLabel+' '+b.tone+(b.evening?' · '+esc(b.evening):'')+
-          '</h3><p class="rubric-meta">'+hint+'</p>'+content+link+'</article>','canon');
+          '</h3><p class="rubric-meta">'+hint+'</p>'+content+link+comparison+'</article>','canon');
       };
     };
     day.onchange=selector.onchange=paint;

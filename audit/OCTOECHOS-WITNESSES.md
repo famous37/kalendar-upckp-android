@@ -44,3 +44,13 @@ The Friday Compline canon refers to the first Nativity irmos in Odes 3 to 6. In 
 30 грудня 2026 року звірено 519 позицій першого гласу в 13 файлах буденних служб. У 510 випадках порівняно початок тексту з відповідним рядком слов’янського видання без урахування наголосів, пунктуації й регістру літер. Ще дев’ять рядків указують на повтор. У каноні ангелам це вісім ірмосів попереднього канону. На вечірні перед п’ятницею це повтор четвертої стихири. Перевірено також, що посилання ведуть до належних текстів.
 
 All 519 weekday source positions in this edition were examined. The 510 incipit matches and nine repeat instructions identify the underlying stanzas. This check does not certify the full translation, local rubrics or the remainder of the Octoechos. Three Ukrainian renderings at Compline were clarified, two for Tuesday and one for Saturday. Wednesday’s 31 source locators were realigned with the same edition used for Compline.
+
+## Середа ввечері на четвер · Wednesday evening for Thursday
+
+[Українська передмова](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/) пов’язує книгу з комісією УПЦ Київського Патріярхату. Для зіставлення вжито [електронну публікацію «Нашої Парафії»](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-1-sereda/), «У середу на повечір’ї», рядки 286–376. День у заголовку означає цивільний вечір. День служби в календарі — четвер. Зіставлено вісім ірмосів, 32 тропарі та сідальний по шостій пісні. В українській публікації три перші тропарі шостої пісні зведено в один абзац. У читальні вони мають окремі місця. Перший тропар дев’ятої пісні, навпаки, розбито у джерелі між рядками 368 і 369.
+
+- 1, ірмос. Українське й церковнослов’янське електронні видання мають «останню». Для спільного ірмосу збережено «переможну» за [друкованим Октоїхом](https://myrrh-bearers.org/publications/Octoechos-Slavonic.pdf#page=62) та [грецьким Ірмологієм](https://azbyka.ru/otechnik/greek/irmologij-i-samoglasny-na-grecheskom-jazyke/). Указівник веде до того самого ірмосу, що й на повечір’ї перед вівторком.
+- По 6-й пісні. Українське видання називає Сина провіщеним пророками. Обидва переклади в застосунку зберігають активну форму [слов’янського тексту](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/1_5.html), рядок 122.
+- 8, тропар 2. Перша особа в проханні про приборкання пристрастей підтверджується також українським виданням, рядок 359.
+
+The independent bilingual reading remains distinct from the linked Ukrainian edition. The comparison covers the canon and sessional hymn. It does not assign this service to a particular date or establish the full order of Compline.

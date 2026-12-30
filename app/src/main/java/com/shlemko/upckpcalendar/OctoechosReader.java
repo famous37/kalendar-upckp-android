@@ -75,6 +75,8 @@ final class OctoechosReader {
             JSONObject b=data.getJSONObject(i);
             if(!(b.get("tone") instanceof Integer)||!text(b.get("key"))||!text(b.get("title"))
                     ||!ExternalLinks.valid(b.getString("source")))throw new IllegalArgumentException();
+            if(b.has("ukEdition")&&(!text(b.get("ukEdition"))||!ExternalLinks.valid(b.getString("ukEdition"))))
+                throw new IllegalArgumentException();
             if(!(b.get("day") instanceof Integer)||!(b.get("evening") instanceof String)
                     ||text(b.get("evening"))!=b.getString("key").startsWith("theotokos_supplicatory"))
                 throw new IllegalArgumentException();
@@ -191,6 +193,9 @@ final class OctoechosReader {
         }
         String source=book.optString("source");
         if(ExternalLinks.valid(source))page.addView(ui.link(R.drawable.ic_book,en?"Source":"Джерело","",()->ExternalLinks.open(a,source)));
+        String comparison=book.optString("ukEdition");
+        if(ExternalLinks.valid(comparison))page.addView(ui.link(R.drawable.ic_book,
+                en?"Compare the Ukrainian edition":"Українське видання для порівняння","",()->ExternalLinks.open(a,comparison)));
         CalendarDialog.read(a,title,ui.scroll(page));
     }
 }

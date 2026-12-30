@@ -162,6 +162,10 @@ def render(records,books,lang):
                 label=SERVICES[section['service']][i]+' · '+SLOTS[section['slot']][i]
                 groups.append([label,[verse(h) for h in section['hymns']]])
         out.append(dict(key=key,tone=tone,day=day,evening=evening,title=BOOKS[key][i],source=url,groups=groups))
+        if 'ukrainian_comparison_source_url' in book:
+            comparison=book['ukrainian_comparison_source_url']
+            assert re.fullmatch(r'https://parafia[.]org[.]ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-[1-8]-[a-z-]+/',comparison)
+            out[-1]['ukEdition']=comparison
     return out
 
 

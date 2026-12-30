@@ -23,6 +23,11 @@ for lang in ('uk','en'):
             if len(rows)==1:continue
             assert rows[3][0].startswith('Слава…' if lang=='uk' else 'Glory…')
             assert rows[4][0].startswith('І нині…' if lang=='uk' else 'Both now…')
+    thu=compline[3]
+    assert thu['evening']==('У середу ввечері' if lang=='uk' else 'Wednesday evening')
+    assert thu['ukEdition'].endswith('/hlas-1-sereda/')
+    assert thu['groups'][0][1][0]==compline[1]['groups'][0][1][0]
+    assert ('моєї плоті' if lang=='uk' else 'my flesh') in thu['groups'][7][1][2][1]
     friday=compline[4]['groups'][2][1][0]
     assert friday[1]==records['KatavasiaCycle.text(Cycle.NATIVITY,4,en)'][lang]
     assert ('Ти прийшов, Всехвальний' if lang=='uk' else 'you came, O Praised One') in friday[1]

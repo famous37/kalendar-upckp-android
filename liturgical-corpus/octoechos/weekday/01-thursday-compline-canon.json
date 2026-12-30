@@ -254,7 +254,7 @@
           "theme": "theotokion",
           "source_line": 115,
           "source_incipit": "Треволнения",
-          "uk": "Бурхливі хвилі помислів, навала пристрастей і глибина гріхів бурхають у моїй окаянній душі. Поможи мені, Свята Владичице!",
+          "uk": "Хвилі помислів, навала пристрастей і глибина гріхів бентежать мою окаянну душу. Поможи мені, Свята Владичице!",
           "en": "My wretched soul is tossed by the surging waves of my thoughts, the onslaught of the passions and the depth of my sins. Help me, O holy Lady!",
           "doxology": "glory"
         },
@@ -451,7 +451,7 @@
   "editorial_notes": [
     {
       "id": "octoechos.weekday.1.tue.compline.theotokos.1.irmos",
-      "note": "The online Slavonic reading has “last song”. The printed Slavonic Octoechos, PDF page 62, has “song of victory”, also supported by the Greek irmologion at line 1761. The reference uses this reading."
+      "note": "The online Slavonic reading has “last song”. The printed Slavonic Octoechos, PDF page 62, has “song of victory”, also supported by the Greek irmologion at line 1761. The reference uses this reading. The Ukrainian web edition agrees with the web Slavonic reading here. Preserve both witnesses without changing the shared irmos."
     },
     {
       "id": "octoechos.weekday.1.thu.compline.theotokos.1.1",
@@ -463,9 +463,15 @@
     },
     {
       "id": "octoechos.weekday.1.thu.compline.theotokos.8.2",
-      "note": "The primary web reading has a second-person possessive. The Blahovist parallel and the Slavonic Octoechos, PDF page 64, both read “my flesh”, agreeing with “my soul” later in the same prayer."
+      "note": "The primary web reading has a second-person possessive. The Blahovist parallel and the Slavonic Octoechos, PDF page 64, both read “my flesh”, agreeing with “my soul” later in the same prayer. The Ukrainian Compline text also has the first person."
+    },
+    {
+      "id": "octoechos.weekday.1.thu.compline.theotokos.after6.sessional",
+      "note": "The Ukrainian edition describes the Son as proclaimed by the prophets. The independent translation follows the active participle in the Slavonic text, the One who spoke through the prophets."
     }
   ],
   "slavonic_comparison_source_url": "https://myrrh-bearers.org/publications/Octoechos-Slavonic.pdf#page=62",
-  "lexical_comparison_source_url": "https://www.rp-net.ru/tools/d_cnt.php?IBLOCK_ID=47&ID=7044#page=148"
+  "lexical_comparison_source_url": "https://www.rp-net.ru/tools/d_cnt.php?IBLOCK_ID=47&ID=7044#page=148",
+  "ukrainian_comparison_source_url": "https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-1-sereda/",
+  "ukrainian_locator_note": "Wednesday evening for Thursday, Tone 1, Compline, Odes 1–9 (no Ode 2), lines 286–376. Compare 41 placements. In Ode 6 the first three troparia share one paragraph. See audit/OCTOECHOS-WITNESSES.md."
 }
