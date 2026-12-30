@@ -306,3 +306,17 @@ Tuesday Matins. Interleave both canons by ode. There are four Forerunner stanzas
 - The reference to a share in the adversary’s lot is an interpretation of the compressed Slavonic phrase. Ukrainian 187 omits this part. Greek 571 speaks of abduction and plunder.
 - Odes eight and nine of the Forerunner each have an additional independent troparion in all three languages.
 - The instruction to guard the lamp and the resolve of the will follows both Slavonic witnesses, Ukrainian 232 and Greek 727.
+
+## Глас 4. Утреня середи
+
+Перевірено 85 позицій у 16 групах обома мовами. Канон Хресту й мученикам має 40 тропарів, Богородичний 29. 67 нових текстів, 16 посилань на ірмоси й два на спільні тропарі повечір’я на четвер без перенесення славослів’я. Початковий тропар Богородичного канону співають двічі в піснях 1, 3 і 4. У піснях 1, 4, 6–9 його ірмос спільний із попереднім каноном.
+
+Рядок 287 звірено з паралеллю 702 та українським 162, де Вічний одягає праотця. Грецький рядок 470 містить інше закінчення. Збережено додаткові слов’янські строфи, відсутні в грецькій добірці. Окремої вказівки співати Пісню Богородиці немає. Після дев’ятої пісні «Достойно є», земний поклін, єктенія, світильний і звичайні псалми. Переклади потребують редакторської перевірки.
+
+Slavonic 178–347, parallel Slavonic 591–762, Ukrainian 49–217, Greek 117–647. Greek source lines refer to the weekday office and Greek irmos lines to entry headings in the separate Heirmologion. The Slavonic sequence determines placement and rubrics. The primary day heading is on line 22. Other captures may number these lines two earlier.
+
+- [Слов’янський Октоїх](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/4_4.html)
+- [Слов’янська паралель](https://octoechos.org/t4-4-wednesday.html)
+- [Українське видання](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-4-sereda/)
+- [Грецький Октоїх](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone4Wed.htm)
+- [Грецький Ірмологій](https://azbyka.ru/otechnik/greek/irmologij-i-samoglasny-na-grecheskom-jazyke/)

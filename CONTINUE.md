@@ -12,7 +12,7 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 ### Наступний блок · Next work
 
-- Етап 172. Додати канони утрені середи четвертого гласу. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
+- Етап 173. Додати канони апостолам і святителю Миколаю та звірити перехід від дев’ятої пісні до стихир. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
 - Check Greek, Slavonic and Ukrainian witnesses. Keep the independent counts in `tools/octoechos_edition.py` aligned with the checked sources, including first lines, explicit repetitions and any variants in the Saturday condition. Review both generated indices with `python3 tools/build-octoechos.py --refresh-index`. Keep one commit per block.
 - Для 25 травня при збігу з Вознесінням потрібен окремий місцевий припис. Слово «спасительному» лишено без наголосу до прямого підтвердження. The 25 May coincidence and the unmarked adjective still need direct local evidence.
 
@@ -377,6 +377,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 170. На утрені понеділка четвертого гласу 81 позиція. У двох канонах спільні сім ірмосів. Перевірено шість вказівок на повтор і поклін після «Достойно є».
 
 171. На утрені вівторка четвертого гласу збережено 90 позицій. У каноні Предтечі восьма й дев’ята пісні мають по додатковому тропарю.
+
+172. Утреня середи четвертого гласу. 85 позицій, три вказівки на повтор і земний поклін у завершенні. За джерелом після восьмої пісні додаткової вказівки немає.
 
 ### Повторна перевірка · Reproduce
 
