@@ -27,7 +27,7 @@ source=source[:source.index('    private static final String[] FORMATS=')]+'}\n'
 source=re.sub(r'^import android\.[^\n]+\n','',source,flags=re.M)
 (dest/'PrintArtwork.java').write_text(source,encoding='utf8')
 assets=android/'app/src/main/assets'
-for file in ['widget-thoughts.json','saints-starter.json','calendar.json','calendar_en_2027.json','lectionary_cycle.json','articles/calendar-en.json','articles/calendar-uk.json']:
+for file in ['church-history.json','widget-thoughts.json','saints-starter.json','calendar.json','calendar_en_2027.json','lectionary_cycle.json','articles/calendar-en.json','articles/calendar-uk.json']:
     out=root/'docs/data'/file
     out.parent.mkdir(parents=True,exist_ok=True)
     shutil.copyfile(assets/file,out)

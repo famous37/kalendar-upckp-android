@@ -131,7 +131,11 @@ try {
       assert.equal(await page.locator('[data-saint-list] summary').count(),5);
       await filter.selectOption({index:0});
       await page.locator(form).selectOption({index:2});
-      assert.equal(await page.locator('[data-saint-list] summary').count(),7);
+      assert.equal(await page.locator('[data-saint-list] summary').count(),21);
+      await page.fill('#saintLibrary input[type=search]','1995');
+      assert.equal(await page.locator('[data-saint-list] summary').count(),2);
+      await page.locator('[data-saint-list] summary').first().click();
+      assert((await page.locator('[data-saint-list] details[open] a').getAttribute('href')).startsWith('https://risu.ua/'));
     }
     if(action==='alerts')assert.equal(await page.locator('#alertExport input[name="personal"]').isChecked(),false);
     await page.keyboard.press('Escape');

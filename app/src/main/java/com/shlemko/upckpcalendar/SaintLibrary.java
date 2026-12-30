@@ -48,6 +48,11 @@ final class SaintLibrary {
         try{
             JSONArray data=new JSONArray(Artwork.assetText(a,"saints-starter.json"));
             for(int i=0;i<data.length();i++)saints.add(new Saint(data.getJSONObject(i)));
+            JSONArray milestones=new JSONArray(Artwork.assetText(a,"church-history.json"));
+            for(int i=0;i<milestones.length();i++){
+                Event entry=new Event(null,milestones.getJSONObject(i),"");
+                if(entry.target>=0)events.add(entry);
+            }
             Collator order=Collator.getInstance(day.locale);
             saints.sort((s,t)->order.compare(s.name,t.name));
             events.sort((s,t)->Integer.compare(s.target,t.target));
@@ -135,11 +140,14 @@ final class SaintLibrary {
     }
     private final class Event {
         final Saint saint;
-        final String text,dateLabel,search;
+        final String text,dateLabel,search,source,url;
         final int target;
         final boolean today;
         Event(Saint saint,JSONObject event,String names)throws JSONException{
             this.saint=saint;
+            JSONObject citation=event.optJSONObject("source");
+            source=citation==null?"":citation.getString("title");
+            url=citation==null?"":citation.getString("url");
             search=CalendarIndex.fold(names+" "+event.getString("date")+" "+event.getString("uk")+" "+event.getString("en"));
             String calendar=event.getString("calendar");
             if(!"julian".equals(calendar)&&!"gregorian".equals(calendar))throw new JSONException("calendar");
@@ -229,12 +237,24 @@ final class SaintLibrary {
             if(byDay?!e.today:!CalendarIndex.containsAll(e.search,terms))continue;
             if(byDay&&!history)ui.heading(results,tr("Історія Церкви","Church history"));
             history=true;
-            results.addView(ui.link(0,e.dateLabel,e.text,()->profile(e.saint)));
+            results.addView(ui.link(0,e.dateLabel,e.text,()->eventDetails(e)));
         }
         if(selected==1)status.setText(tr("Знайдено святих","Saints found")+" · "+results.getChildCount());
         if(!byDay&&!people&&!history)results.addView(ui.metadata(tr("Нічого не знайдено.","No matches."),ui.muted));
     }
 
+    private void eventDetails(Event event){
+        if(event.saint!=null){profile(event.saint);return;}
+        LinearLayout page=ui.page();
+        CalendarDialog reader=new CalendarDialog(a,tr("Історія Церкви","Church history"),ui.scroll(page));
+        link(page,reader,event.dateLabel,event.target);
+        ui.above(page,ui.reading(event.text,CalendarUi.READING_SP,ui.ink),12);
+        if(ExternalLinks.valid(event.url)){
+            ui.heading(page,tr("Джерело","Source"));
+            page.addView(ui.link(0,event.source,"",()->ExternalLinks.open(a,event.url)));
+        }
+        reader.show();
+    }
     private void link(LinearLayout page,CalendarDialog reader,String text,int j){
         if(j<0){page.addView(ui.metadata(text,ui.muted));return;}
         String civil=ChurchDate.full(CalendarMath.fromJulianDayGregorian(j),day.locale);

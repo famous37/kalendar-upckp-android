@@ -50,7 +50,7 @@ jobs:
         if: contains(github.event.head_commit.message, '[device]')
         run: |
           python3 tools/check-bilingual-packs.py app/src/main/assets app/build/outputs/apk/debug/app-debug.apk
-          cp app/src/main/assets/saints-starter.json docs/data/
+          cp app/src/main/assets/{saints-starter,widget-thoughts,church-history}.json docs/data/
           python3 tools/check-bilingual-packs.py docs/data app/build/outputs/apk/debug/app-debug.apk
           cd app/build/outputs/apk/debug
           cp app-debug.apk Kalendar-UPCKP-4.3.0-alpha.2.apk

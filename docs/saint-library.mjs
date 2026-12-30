@@ -26,7 +26,7 @@ export function lifePeriod(input){
   return start>0 && end>=start?[start,end]:null;
 }
 
-export function saintIndex(records,{j,style,lang},query='',{category='',period=''}={}) {
+export function saintIndex(records,{j,style,lang,milestones=[]},query='',{category='',period=''}={}) {
   const range=lifePeriod(period);
   const church = styleDate(j,style);
   const terms = fold(query).split(/\s+/).filter(Boolean);
@@ -42,10 +42,11 @@ export function saintIndex(records,{j,style,lang},query='',{category='',period='
     return terms.every(term=>text.includes(term));
   }).sort((a,b)=>a[lang].name.localeCompare(b[lang].name,lang));
   const events = saints.flatMap(saint=>(saint.history||[]).map(event=>({saint,event,target:eventTarget(event)})))
+    .concat(milestones.map(event=>({saint:null,event,target:eventTarget(event)})))
     .filter(({target,event,saint})=>{
       if(target===null)return false;
       // A match in one event must not return every event in the saint's life.
-      const line=fold([saint.uk.name,saint.en.name,event.date,event.uk,event.en].join(' '));
+      const line=fold([saint?.uk.name,saint?.en.name,event.date,event.uk,event.en].join(' '));
       return terms.every(term=>line.includes(term));
     }).sort((a,b)=>a.target-b.target);
   return {church,saints,events,invalidPeriod:!range,
@@ -71,8 +72,13 @@ export async function showSaintLibrary({state,tr,open,esc,fd,styleLabel}) {
     const response=await fetch(new URL('./data/saints-starter.json',import.meta.url));
     if(!response.ok) throw Error('synaxarion');
     const records=await response.json();
+    let milestones=[];
+    try{
+      const extra=await fetch(new URL('./data/church-history.json',import.meta.url));
+      if(extra.ok){const items=await extra.json();if(Array.isArray(items))milestones=items}
+    }catch{/* Older offline installations still carry the lives. */}
     if(!root.isConnected) return;
-    const today=saintIndex(records,state);
+    const today=saintIndex(records,{...state,milestones});
     const hasDay=today.fixed.length || today.anniversaries.length;
     const day=tr('На вибраний день','Selected day');
     const history=tr('Історія Церкви','Church history');
@@ -94,6 +100,12 @@ export async function showSaintLibrary({state,tr,open,esc,fd,styleLabel}) {
       '<button type="button" class="result" data-j="'+target+'"><span class="name">'+esc(label)+'<small>'+
       tr('Цивільна дата','Civil date')+' · '+esc(fd(jdnToGreg(target)))+'</small></span></button>';
     const profile=(s,event=null)=>{
+      if(!s&&event){
+        const when=fd(parts(event.date))+' · '+styleLabel(event.calendar);
+        return '<details class="rubric-guidance"><summary>'+esc(when)+'<br>'+esc(event[lang])+
+          '</summary>'+targetLink(eventTarget(event),when)+heading(tr('Джерело','Source'))+
+          sourceLink(event.source,esc)+'</details>';
+      }
       const t=s[lang];
       const summary=event ? dateLabel(parts(event.date),event.calendar)+'<br>'+esc(event[lang]) :
         esc(t.name)+' · '+esc(s.years);
@@ -134,7 +146,7 @@ export async function showSaintLibrary({state,tr,open,esc,fd,styleLabel}) {
       input.placeholder=mode===2?eventSearch:search;
       input.setAttribute('aria-label',input.placeholder);
       const options=mode===1?{category:category.value,period:years.value}:{};
-      const rows=mode===0?today:saintIndex(records,{lang,style,j},input.value,options);
+      const rows=mode===0?today:saintIndex(records,{lang,style,j,milestones},input.value,options);
       years.setAttribute('aria-invalid',String(rows.invalidPeriod));
       status.textContent='';
       if(rows.invalidPeriod){

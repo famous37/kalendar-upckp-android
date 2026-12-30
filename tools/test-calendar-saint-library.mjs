@@ -65,3 +65,16 @@ for(const j of [MIN_JDN,MAX_JDN])for(const style of ['julian','revised','gregori
   }
 }
 console.log('Synaxarion verified across three calendar styles and both languages.');
+const milestones=JSON.parse(readFileSync(new URL('../app/src/main/assets/church-history.json',import.meta.url),'utf8'));
+for(const style of ['julian','revised','gregorian'])for(const lang of ['uk','en']){
+ const index=(j,q='')=>saintIndex(data,{j,style,lang,milestones},q);
+ const j=gJdn(2027,10,20);
+ assert.equal(index(j,'1995').events.length,2);
+ assert(index(j).anniversaries.some(e=>e.event.date==='1995-10-20'&&e.saint===null));
+ assert(!index(gJdn(1920,10,20)).anniversaries.some(e=>e.event.date==='1995-10-20'));
+ for(const event of milestones){
+    assert(event.uk&&event.en&&event.source.url.startsWith('https://'));
+    const target=eventTarget(event);
+    assert(target&&index(target).anniversaries.some(e=>e.event===event));
+ }
+}

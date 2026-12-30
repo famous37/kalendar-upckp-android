@@ -124,6 +124,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 46. Керування додатковими матеріялами в браузері. Перевірка обсягу та цілісности в Android. Browser removal protects the core cache and preserves the prior copy on failed refresh. Android checks packaged data, without deleting bundled files.
 
+47. До семи подій у житіях додано 14 окремих історичних дат із джерелами. Search the councils and Ukrainian Church chronology without assigning historical events to unrelated saints. Retain original Julian or Gregorian dates and compare both clients.
+
 ### Повторна перевірка · Reproduce
 
 Run with the extracted web preview as the first directory and the APK as the last argument to the Python checker.

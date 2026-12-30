@@ -103,7 +103,7 @@ final class OfflinePacks {
     }
     private List<Pack> inventory(Context context){
         List<Pack> list=new ArrayList<>();
-        list.add(new Pack(en?"Calendar and rubrics":"Календар та устав",8,"saints-starter.json","widget-thoughts.json",
+        list.add(new Pack(en?"Calendar and rubrics":"Календар та устав",9,"saints-starter.json","widget-thoughts.json","church-history.json",
                 "calendar.json","calendar_en_2027.json","lectionary_cycle.json",
                 "articles/calendar-uk.json","articles/calendar-en.json","art/credits.json"));
         list.add(new Pack(en?"Readings in Ukrainian":"Читання українською",2,"readings-uk.json","psalter-uk.json"));
