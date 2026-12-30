@@ -448,6 +448,8 @@ Use the branch tip for development. The tested package comes from stage 205. Do 
 
 207. Прибрано дубльований підпис стану перемикача. Збережено системне озвучення, позначку й рух повзунка. Відновлено відсутній фраґмент журналу за попередніми комітами.
 
+208. Кнопка «Читання дня» об’єднує Писання, Псалтир і докладні настанови. Пом’яник перенесено до піктограм біля поширення. Збережено особисті дати й попередні налаштування.
+
 ### Повторна перевірка · Reproduce
 
 Use the extracted web preview as `preview`. The final comparisons also need previews from stage 190 and alpha.2.

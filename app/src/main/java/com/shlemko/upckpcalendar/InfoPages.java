@@ -48,8 +48,7 @@ final class InfoPages {
         toggle(page,R.drawable.ic_day_cross,R.string.ornaments,0,"decor",true);
         page.addView(ui.link(R.drawable.ic_preview,en?"Home screen widgets":"Віджети головного екрана",
                 en?"Theme and text size for each widget":"Тема й розмір тексту кожного віджета",()->WidgetStyle.show(a)));
-        page=section(root,2,R.drawable.ic_bell,en?"Prayer list and reminders":"Пом’яник і нагадування",en);
-        page.addView(ui.link(R.drawable.ic_cross_book,en?"Prayer list and name days":"Пом’яник та іменини","",()->PersonalCalendar.show(a)));
+        page=section(root,2,R.drawable.ic_bell,en?"Reminders and parish feast":"Нагадування і храмове свято",en);
         boolean reminder=DailyReminder.enabled(a.prefs)&&DailyReminder.allowed(a);
         switchRow(page,R.drawable.ic_bell,R.string.daily_reminder,0,reminder,()->a.setReminder(!reminder));
         if(reminder) {

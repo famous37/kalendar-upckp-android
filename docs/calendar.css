@@ -369,12 +369,10 @@ dialog[data-kind=reader] .dialog-body>.rubrics{max-inline-size:var(--reading-wid
 .inline-office p{white-space:pre-line}
 .inline-office .scripture-ref{text-align:start;font:inherit;max-width:100%;overflow-wrap:anywhere}
 
-.day-extras{margin:.6rem 0;display:flex;flex-wrap:wrap;gap:8px}
-.day-extras button{min-height:48px;flex:1 1 7em;overflow-wrap:anywhere}
+.personal-day{text-align:center;color:var(--accent)}
 .parish-setting summary,.psalm-catalogue summary{min-height:48px;padding:.7rem .25rem;color:var(--accent);cursor:pointer;font:600 1rem/1.5 var(--ui-font)}
 .parish-setting button{max-width:100%;white-space:normal}
 #saintLibrary [hidden],.saints[hidden]{display:none}
-.day-extras button:focus-visible{outline:2px solid currentColor}
 
 .selected-day{font:500 1rem/1.5 var(--ui-font);overflow-wrap:anywhere;padding:.25rem 0 .7rem;border-bottom:1px solid var(--border);margin-bottom:.65rem}
 .selected-day strong{display:block;color:var(--accent);margin-bottom:.2rem}

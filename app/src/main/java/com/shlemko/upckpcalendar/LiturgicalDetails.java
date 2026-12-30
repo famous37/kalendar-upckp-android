@@ -114,10 +114,16 @@ final class LiturgicalDetails {
         CalendarUi.dayHeader(a,page,date);
         class Sections implements Sink{
             LinearLayout body=page;
-            public void finishServices(){body=a.ui.supplement(page,en);}
+            boolean linked,skipSchedule;
+            public void finishServices(){
+                linked=a.ui.psalterLink(a,page,date,en);
+                body=a.ui.supplement(page,en);
+            }
             final boolean showDiet=CalendarPreferences.showDietaryDetails(a,date);
             boolean suppressFood;
             public void heading(String label){
+                skipSchedule=linked&&label.equals(en?"Psalter · ordinary rule":"Псалтир · рядовий устав");
+                if(skipSchedule)return;
                 suppressFood=!showDiet&&label.equals(en?"Fasting":"Піст");
                 a.ui.heading(body,label);
                 if(suppressFood){
@@ -130,7 +136,7 @@ final class LiturgicalDetails {
                 }
             }
             public void add(String text){
-                if(suppressFood||text.isEmpty())return;
+                if(skipSchedule||suppressFood||text.isEmpty())return;
                 TextView t=a.ui.reading(text,CalendarUi.READING_SP,a.ui.ink);
                 t.setTextIsSelectable(true);
                 ScriptureReader.bind(a,t,text,en);

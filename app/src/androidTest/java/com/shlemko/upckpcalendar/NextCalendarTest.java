@@ -107,13 +107,15 @@ public class NextCalendarTest {
     @Test public void psalterOpensForJanuaryEighthWithoutIntermediateScreens(){
         int selected=CalendarMath.gregorianToJdn(2027,1,8);
         rule.getScenario().onActivity(a->a.selectDay(selected));
-        onView(withText("Псалтир")).perform(ReaderTestActions.safeScrollTo(),click());
+        onView(withText("Псалтир")).check(androidx.test.espresso.assertion.ViewAssertions.doesNotExist());
+        onView(withText("Читання дня")).perform(ReaderTestActions.safeScrollTo(),click());
+        onView(withText("Псалтир")).inRoot(isDialog()).perform(ReaderTestActions.safeScrollTo(),click());
         title("Псалтир");
         for(String s:new String[]{"26 грудня 2026","8 січня 2027","Собор Пресвятої Богородиці"})
             onView(withText(containsString(s))).inRoot(isDialog()).check(matches(isDisplayed()));
         for(String removed:new String[]{"Октоїх","Піснеспіви дня","Читання за службами","Для читця й хору","Чому саме так?","Храмове свято"})
             onView(withText(removed)).inRoot(isDialog()).check(androidx.test.espresso.assertion.ViewAssertions.doesNotExist());
-        pressBack();
+        pressBack();title("Читання дня");pressBack();
         rule.getScenario().onActivity(a->assertEquals(selected,a.date.jdn));
     }
     @Test public void printAndAlerts(){

@@ -149,8 +149,8 @@ final class PersonalCalendar {
         ui.above(body,ui.metadata(en?"Saved only on this device. Names are not included when sharing a calendar day.":
             "Імена зберігаються лише на цьому пристрої. Коли ви ділитеся днем календаря, імена не поширюються.",ui.muted),8);
         if(entries.isEmpty()){
-            ui.above(body,ui.body(en?"Add a name day or keep a prayer list for health and repose. To select a saint, open the day of commemoration.":
-                "Додайте іменини або ведіть пом’яник за здоров’я та за упокій. Щоб вибрати святого, відкрийте день його пам’яті.",ui.ink),16);
+            ui.above(body,ui.body(en?"Save names for prayer for the living or the departed. Choose a saint’s day to remember a name day.":
+                "Тут можна записати імена для молитви за здоров’я та за упокій. Щоб пам’ятати про іменини, виберіть день пам’яті святого.",ui.ink),16);
             return;
         }
         int now=ChurchDate.today();

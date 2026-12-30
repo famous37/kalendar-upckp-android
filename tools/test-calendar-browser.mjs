@@ -49,8 +49,9 @@ try {
   for(const locale of ['uk-UA','en-GB']){
     const pg=await browser.newPage({locale,viewport:{width:390,height:840},serviceWorkers:'block',reducedMotion:'reduce'});
     await pg.goto(base+'#date=2027-04-07&style=julian');
-    await pg.locator('.day-extras [data-action=personal]').waitFor();
-    assert.equal(await pg.locator('.day-extras button:visible').count(),2);
+    await pg.locator('.actions [data-action=personal]').waitFor();
+    assert.equal(await pg.locator('.day-main [data-action=personal]').count(),1);
+    assert.equal(await pg.locator('.day-main [data-action^="psalter:"]').count(),0);
     await pg.evaluate(()=>document.fonts.ready);
     await pg.screenshot({path:'proof/ui/'+locale+'-day.png'});
     await pg.locator('#settings').click();
@@ -89,7 +90,8 @@ try {
     const pg=await browser.newPage({locale,viewport:{width:320,height:710},serviceWorkers:'block'});
     await pg.goto(base+'#date=2027-08-01&style=julian');
     await pg.locator('.day-main [data-action=rubrics]').waitFor();
-    await pg.locator('[data-action^="psalter:"]').click();
+    await pg.locator('.day-main [data-action=rubrics]').click();
+    await pg.locator('#dialog [data-action^="psalter:"]').click();
     await pg.locator('[data-daily-kathisma]').first().waitFor();
     assert.equal(await pg.locator('[data-action^="office:"],[data-action^="octoechos:"],[data-books],.service,.parish-setting').count(),0);
     assert.equal(await pg.locator('#openPsalm:visible').count(),0);
@@ -100,7 +102,8 @@ try {
     const pg=await browser.newPage({locale,viewport:{width:320,height:710},serviceWorkers:'block'});
     await pg.goto(base+'#date=2027-07-11&style=julian');
     await pg.locator('.day-main [data-action=rubrics]').waitFor();
-    await pg.locator('[data-action^="psalter:"]').click();
+    await pg.locator('.day-main [data-action=rubrics]').click();
+    await pg.locator('#dialog [data-action^="psalter:"]').click();
     await pg.locator('.psalm-catalogue summary').waitFor();
     const buttons=pg.locator('[data-daily-kathisma]');
     assert.deepEqual(await buttons.evaluateAll(nodes=>nodes.map(n=>n.dataset.dailyKathisma)),['2','3']);
@@ -118,13 +121,13 @@ try {
     const uk=locale==='uk-UA';
     await pg.goto(base+'#date=2027-01-08&style=julian');
     await pg.locator('.saint').first().waitFor();
-    await pg.locator('[data-action^="psalter:"]').click();
+    await pg.locator('.day-main [data-action=rubrics]').click();
+    await pg.locator('#dialog [data-action^="psalter:"]').click();
     await pg.locator('[data-daily-kathisma]').first().waitFor();
     assert.deepEqual(await pg.locator('[data-daily-kathisma]').evaluateAll(nodes=>nodes.map(n=>n.dataset.dailyKathisma)),['17','19','20','18']);
     assert((await pg.locator('.selected-day').innerText()).includes(uk?'8 січня 2027':'8 January 2027'));
     await pg.screenshot({path:'proof/ui/'+locale+'-psalter.png'});
     await pg.keyboard.press('Escape');
-    await pg.locator('.day-main [data-action=rubrics]').click();
     assert.equal(await pg.locator('#dialog .scripture-ref:visible').count(),4);
     assert.equal(await pg.locator('#dialog .day-more[open]').count(),0);
     const context=await pg.locator('#dialog .selected-day').innerText();
@@ -219,7 +222,8 @@ try {
   assert.equal(await page.locator('.parish-mark').count(),0);
   await page.locator('[data-action=prev]').first().click();
   await page.locator('.parish-mark').waitFor();
-  await page.locator('[data-action^="psalter:"]').click();
+  await page.locator('.day-main [data-action=rubrics]').click();
+    await page.locator('#dialog [data-action^="psalter:"]').click();
   await page.locator('[data-psalm-set="0"]').click();
   assert.deepEqual(await page.locator('#dialog .rubrics h3').allTextContents(),[3,37,62,87,102,142].map(n=>'Псалом '+n));
   await page.keyboard.press('Escape');
@@ -236,7 +240,6 @@ try {
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('[data-kathisma]').count(),20);
   await page.keyboard.press('Escape');
-  await page.locator('[data-action=rubrics]').click();
   await page.locator('.scripture-ref').filter({hasText:'1:1–17'}).last().click();
   await page.locator('#verses .verse-label').first().waitFor();
   assert.equal(await page.locator('#verses .verse-label').count(),17);
@@ -546,7 +549,8 @@ try {
   await page.locator('#dialog [data-action=close]').click();
   await page.locator('.day-main [data-action=rubrics]').waitFor();
   assert.equal(await page.locator('[data-action^="octoechos:"],[data-action^="office:"]').count(),0);
-  await page.locator('[data-action^="psalter:"]').click();
+  await page.locator('.day-main [data-action=rubrics]').click();
+    await page.locator('#dialog [data-action^="psalter:"]').click();
   await page.locator('#kathismas .result').first().waitFor();
   if(await page.locator('.psalm-catalogue').count())await page.locator('.psalm-catalogue summary').click();
   await page.locator('[data-psalm-set="4"]').click();

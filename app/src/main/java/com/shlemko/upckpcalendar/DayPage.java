@@ -49,7 +49,6 @@ final class DayPage {
             band(page,en?"Parish feast":"Храмове свято");
         DaySections layout=DayLayout.read(a);
         DayLayout.evening(a,page,date,layout);
-        boolean grouped=layout.groupExtras();
         // Keep saints virtualised. Place any following sections in the existing footer.
         LinearLayout below=ui.column(),target=page;
         java.util.List<String> saints=layout.visible("saints")?record.saints:java.util.Collections.emptyList();
@@ -87,51 +86,21 @@ final class DayPage {
             if("readings".equals(section)){
                 target.addView(ui.link(R.drawable.ic_book, en?"Daily readings":"Читання дня","",()->LiturgicalDetails.show(a,date)));
             }else if("service".equals(section)){
-                if(grouped)continue;
-                target.addView(serviceLink(en));
                 if(layout.inline()&&!(layout.evening&&date.jdn==ChurchDate.today()&&CalendarMath.supported(date.jdn+1)))
                     target.addView(DayLayout.sheet(a,date));
             }else if("fasting".equals(section)){
                 boolean hide=CalendarPreferences.hideDiet(a);
                 String summary=FastingPeriod.display(YearOverview.fasting(date,en,true),hide);
-                TextView fast=ui.body((en?"Calendar · ":"За календарем · ")+summary,ui.accent);
+                TextView fast=ui.body(summary,ui.accent);
                 fast.setGravity(Gravity.CENTER);ui.above(target,fast,8);
                 String countdown=FastingPeriod.countdown(date);
                 if(!countdown.isEmpty()){
                     TextView period=ui.metadata(countdown,ui.muted);
                     period.setGravity(Gravity.CENTER);ui.above(target,period,5);
                 }
-                if(!hide){
-                    if(date.calendarStyle==CalendarStyle.GREGORIAN)
-                        ui.above(target,ui.metadata(en?"The fasting degree has not been verified for the Western Paschalion.":
-                            "Для західної пасхалії ступінь посту не звірено.",ui.muted),6);
-                    else ui.above(target,ui.button(en?"Fasting degree and guidance":"Ступінь посту й настанови",
-                            ()->fastDetails(date)),5);
-                }
             }else if("personal".equals(section)){
                 java.util.List<String> events=PersonalCalendar.onDay(a,date);
-                View personal=ui.link(R.drawable.ic_cross_book,en?"Prayer list and name days":"Пом’яник та іменини",
-                        String.join("\n",events),()->PersonalCalendar.show(a));
-                if(!grouped||!events.isEmpty())target.addView(personal);
-                if(grouped){
-                    if(!events.isEmpty())target.addView(serviceLink(en));
-                    else{
-                        boolean stack=a.getResources().getConfiguration().fontScale>1.3f||
-                                a.getResources().getConfiguration().screenWidthDp<340;
-                        LinearLayout row=stack?ui.column():ui.row();
-                        TextView psalter=ui.button(en?"Psalter":"Псалтир",()->PsalterReader.show(a,date));
-                        TextView prayer=ui.button(en?"Prayer list":"Пом’яник",()->PersonalCalendar.show(a));
-                        if(stack){
-                            row.addView(psalter,ui.box(MATCH,WRAP));
-                            ui.above(row,prayer,6);
-                        }else{
-                            row.addView(psalter,ui.flex());
-                            LinearLayout.LayoutParams params=ui.flex();params.setMarginStart(ui.dp(8));
-                            row.addView(prayer,params);
-                        }
-                        ui.above(target,row,8);
-                    }
-                }
+                if(!events.isEmpty())ui.above(target,ui.metadata(String.join("\n",events),ui.accent),8);
             }else if("saints".equals(section)){
                 String dayLink=SaintLibrary.dayLink(a,date);
                 if(!saints.isEmpty()||!dayLink.isEmpty())ui.heading(target,a.getString(R.string.saints));
@@ -149,32 +118,12 @@ final class DayPage {
         LinearLayout actions=ui.row(); actions.setGravity(Gravity.END);
         actions.addView(ui.icon(R.drawable.ic_date_jump,ui.accent,ChurchDate.language.getLanguage().equals("en")?"Go to date":"Перейти до дати",()->a.picker(date.jdn)),ui.box(48,48));
         actions.addView(ui.icon(R.drawable.ic_calculator,ui.accent,a.getString(R.string.feast_calculator),()->FeastCalculator.show(a,date.civil[0])),ui.box(48,48));
+        actions.addView(ui.icon(R.drawable.ic_cross_book,ui.accent,en?"Prayer list and name days":"Пом’яник та іменини",()->PersonalCalendar.show(a)),ui.box(48,48));
         actions.addView(ui.icon(R.drawable.ic_share,ui.accent,a.getString(R.string.share_day),a::share),ui.box(48,48));
         footer.addView(actions,ui.box(WRAP,WRAP));
         if(below.getChildCount()==0)return new DayList(a,page,saints,footer);
         below.addView(footer,ui.box(MATCH,WRAP));
         return new DayList(a,page,saints,below);
-    }
-    private View serviceLink(boolean en){
-        return ui.link(R.drawable.ic_book,en?"Psalter":"Псалтир","",()->PsalterReader.show(a,date));
-    }
-    private void fastDetails(ChurchDate date){
-        boolean en="en".equals(date.locale.getLanguage());
-        String summary=YearOverview.fasting(date,en,true);
-        StringBuilder text=new StringBuilder();
-        // Reuse the daily rubric, including the special Annunciation chapters.
-        TypikonRules.FastDegree degree=LiturgicalDetails.collect(a,date,new LiturgicalDetails.Sink(){
-            boolean fasting;
-            public void heading(String label){fasting=label.equals(en?"Fasting":"Піст");}
-            public void add(String value){
-                if(!fasting||value.isEmpty()||value.equals(summary))return;
-                if(text.length()>0)text.append("\n");
-                text.append(value);
-            }
-        });
-        String heading=en?"Typikon · daily rubric":"Типікон · устав дня";
-        String guide=en?"General guidance":"Загальні настанови";
-        CalendarDialog.message(a,heading,text+"\n\n"+guide+"\n"+TypikonRules.fastingGuidance(degree,en));
     }
     private FrameLayout cover() {
         FrameLayout frame=new FrameLayout(a);

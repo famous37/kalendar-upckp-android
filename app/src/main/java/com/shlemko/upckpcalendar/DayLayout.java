@@ -81,15 +81,22 @@ final class DayLayout {
     private void sections(){
         int offset=scroll.getScrollY();
         rows.removeAllViews();
-        String[] choices=new String[draft.order.size()];
-        for(int i=0;i<choices.length;i++)choices[i]=(i+1)+" · "+label(draft.order.get(i));
+        // Keep legacy slots in backups and preserve the inline-reading preset.
+        java.util.List<String> movable=new java.util.ArrayList<>(draft.order);
+        movable.remove("service");movable.remove("personal");
+        String[] choices=new String[movable.size()];
+        for(int i=0;i<choices.length;i++)choices[i]=(i+1)+" · "+label(movable.get(i));
         for(int i=0;i<choices.length;i++){
             int position=i;
-            String key=draft.order.get(i),title=label(key);
+            String key=movable.get(i),title=label(key);
             LinearLayout row=ui.row();
             TextView move=ui.button(String.valueOf(i+1),()->CalendarDialog.choose(a,
                     (en?"Move · ":"Пересунути · ")+title,choices,position,target->{
-                        draft.move(key,target);sections();
+                        movable.remove(key);movable.add(target,key);
+                        int n=0;
+                        for(int slot=0;slot<draft.order.size();slot++)
+                            if(movable.contains(draft.order.get(slot)))draft.order.set(slot,movable.get(n++));
+                        sections();
                     }));
             move.setContentDescription((en?"Move section · ":"Пересунути розділ · ")+choices[i]);
             row.addView(move,ui.box(48,48));

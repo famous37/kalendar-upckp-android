@@ -86,20 +86,9 @@ const rec=j=>{const k=[j,state.style,state.lang].join(':');if(recordCache.has(k)
 const overview=createOverview({state,tr,open,esc,rec,exactTitles,styleLabel,fd,weekday,androidDay,androidDetails,hasReading});
 const personal=createPersonal({state,tr,open,esc,rec,fd,render,dayHeader,
  recForStyle:(j,s)=>JSON.parse(androidDay(j,['julian','revised','gregorian'].indexOf(s),state.lang))});
-function dailyExtras(e){
- if(personal.onDay(e.j).length)return personalLink(e)+serviceLink(e);
- return '<div class="day-extras"><button class="text-button" data-action="psalter:'+e.j+'">'+
- tr('Псалтир','Psalter')+'</button><button class="text-button" data-action="personal">'+
- tr('Пом’яник','Prayer list')+'</button></div>';
-}
-function serviceLink(e){
- return '<button class="result rubric-link" data-action="psalter:'+e.j+'"><span class="name">'+tr('Псалтир','Psalter')+'</span>'+ico('right')+'</button>';
-}
 function personalLink(e){
  const events=personal.onDay(e.j);
- return '<button class="result personal-day" data-action="personal">'+ico('cross_book')+
- '<span class="name">'+tr('Пом’яник та іменини','Prayer list and name days')+
- events.map(n=>'<small>'+esc(n)+'</small>').join('')+'</span>'+ico('right')+'</button>';
+ return events.length?'<p class="personal-day">'+events.map(esc).join('<br>')+'</p>':'';
 }
 function saintRow(n,i){
  return '<div class="saint"><span>'+esc(n)+'</span>'+btn('saint:'+i,'date_jump',
@@ -141,9 +130,14 @@ function openRubrics(j=state.j){
    if(x.kind!=='meta'&&hasReading(x.text))return '<button type="button" class="rubric-text scripture-ref" data-action="passage">'+esc(x.text)+'</button>';
    return '<p class="rubric-'+(x.kind==='meta'?'meta':'text')+'">'+esc(x.text)+'</p>';
  }).join('');
- const content=end<0?display(rows):display(rows.slice(0,end))+
-   '<details class="rubric-guidance day-more"><summary>'+tr('Докладніше про день','More about this day')+'</summary>'+
-   display(rows.slice(end))+'</details>';
+ const extra=rows.slice(end<0?rows.length:end);
+ if(extra[0]?.text===additional[0]){
+   extra.shift();
+   while(extra.length&&extra[0].kind!=='heading')extra.shift();
+ }
+ const content=display(end<0?rows:rows.slice(0,end))+
+   '<button type="button" class="result" data-action="psalter:'+j+'">'+ico('book')+'<span class="name">'+tr('Псалтир','Psalter')+'</span>'+ico('right')+'</button>'+
+   (extra.length?'<details class="rubric-guidance day-more"><summary>'+tr('Докладніше про день','More about this day')+'</summary>'+display(extra)+'</details>':'');
  open(tr('Читання дня','Daily readings'),'<article class="rubrics">'+dayHeader(j)+content+'</article>','rubrics');
 }
 async function passage(text){
@@ -198,6 +192,7 @@ function dayActions(){
   ['pick','date_jump',tr('Перейти до дати','Go to date')],
   ['calculator','calculator',tr('Калькулятор свят','Feast calculator')],
   ['print','print',tr('Календар для друку · PDF','Printable calendar · PDF')],
+  ['personal','cross_book',tr('Пом’яник та іменини','Prayer list and name days')],
   ['share','share',tr('Поділитися','Share')]
  ];
  return '<div class="actions" role="group" aria-label="'+tr('Дії з календарем','Calendar tools')+'">'+actions.map(a=>btn(...a)).join('')+'</div>';
@@ -205,8 +200,8 @@ function dayActions(){
 function day(){let e=rec(state.j),a=state.church?e.old:e.civil,b=state.church?e.civil:e.old,alt=encodeDate(a)!==encodeDate(b)?' · '+fd(b)+' · '+(state.church?tr('Цивільна дата','Civil date'):styleLabel()):'',feasts=exactTitles(e),work=credits.find(x=>x.id===e.art);return '<div class="day-grid"><section class="day-main">'+sharedNotice()+'<div class="cover"><div class="cover-mark">'+ico('day_cross')+'</div><div class="cover-row"><button class="small" data-action="pick">'+esc(weekday(e.j)+alt)+'</button>'+btn('bookmark',saved(e)?'bookmark_saved':'bookmark',tr('Вибране','Bookmark'))+'</div><button class="cover-date" data-action="pick" aria-label="'+tr('Перейти до дати','Go to date')+'">'+esc(fd(a,false))+'</button><div class="small">'+esc((state.church?styleLabel():tr('Цивільний','Civil'))+' · '+a[0])+'</div></div><div class="day-switch">'+btn('prev','left',tr('Попередній день','Previous day'))+'<button data-action="today">'+tr('Сьогодні','Today')+'</button>'+btn('next','right',tr('Наступний день','Next day'))+'</div>'+ ([e.moving?[e.movingCategory,e.moving]:null,(e.feast||e.fixedSaint)&&e.moving!==(e.feast||e.fixedSaint)?[e.fixedCategory,e.feast||e.fixedSaint]:null].filter(Boolean).map(([label,name])=>'<div class="band">'+esc(label)+'</div><h1 class="feast">'+esc(name)+'</h1>').join(''))+(e.note?'<p class="art-caption">'+esc(e.note)+'</p>':'') +(read('parish_date',0)===e.old[1]*100+e.old[2]?'<div class="band parish-mark">'+tr('Храмове свято','Parish feast')+'</div>':'')+dayContent({state,today,tr,esc,fd,ico,jdnToGreg,inline:j=>inlineOffice(j,{esc,dailyPlan,styleIndex,state,fd,rec,exactTitles,hasReading})},{
  icons:()=>(state.icons?(work?'<button class="art" style="--art-ratio:'+(work.width/work.height)+'" data-action="art" aria-label="'+tr('Відкрити ікону','Open icon')+'"><img src="./data/art/'+work.id+'.webp" alt="'+esc(state.lang==='uk'?work.title:titleEn(work))+'" width="'+work.width+'" height="'+work.height+'" decoding="async"></button>':''):'')+(state.icons&&work&&!feasts.length?'<p class="art-caption">'+esc(state.lang==='en'?titleEn(work):work.title)+'</p>':'')+e.related.map(r=>'<button class="result related" data-j="'+r.j+'"><span class="name">'+esc(r.label)+'<small>'+esc(fd(styleDate(r.j,state.style))+(state.style==='gregorian'?'':' · '+fd(jdnToGreg(r.j))))+'</small></span>'+ico('right')+'</button>').join('') +additionalIcon(e),
  readings:()=>'<button class="result rubric-link" data-action="rubrics"><span class="name">'+tr('Читання дня','Daily readings')+'</span>'+ico('right')+'</button>',
- service:()=>serviceLink(e),extras:()=>dailyExtras(e),
- fasting:()=>dayFasting(e,{state,tr,esc,fd,androidDetails}),
+ service:()=>'',
+ fasting:()=>dayFasting(e,{state,tr,esc,fd,androidDetails,compact:true}),
  personal:()=>personalLink(e),
  saints:()=>'<section class="saints"'+(e.saints.length?'':' hidden')+'><h2>'+tr('Святі та пам’яті дня','Saints and commemorations')+'</h2><div id="dailyLives"></div>'+e.saints.map(saintRow).join('')+'</section>'
 })+dayActions()+'</section><aside><section class="panel">'+monthHeader(true)+grid(true)+'</section><section class="panel upcoming"><h2>'+tr('Найближчі свята','Upcoming feasts')+'</h2>'+upcoming()+'</section></aside></div>'}
@@ -259,7 +254,7 @@ function watchHeader(d){
 function open(title,html,panel='form'){
  const d=$('#dialog');
  if(!d.open){dialogOrigin=document.activeElement;parents.length=0}
- else if((d.dataset.panel==='reader'&&d.querySelector('#saintLibrary')&&['art','personal'].includes(panel))||(['gallery','week'].includes(d.dataset.panel)&&panel==='art')||(d.dataset.panel==='psalter'&&panel==='kathisma')||(['rubrics','overview','week'].includes(d.dataset.panel)&&panel==='passage')||(d.dataset.panel==='settings'&&panel!=='settings')|| (d.dataset.panel==='contents'&&panel==='chapter')){
+ else if((d.dataset.panel==='reader'&&d.querySelector('#saintLibrary')&&['art','personal'].includes(panel))||(['gallery','week'].includes(d.dataset.panel)&&panel==='art')||(d.dataset.panel==='rubrics'&&panel==='psalter')||(d.dataset.panel==='psalter'&&panel==='kathisma')||(['rubrics','overview','week'].includes(d.dataset.panel)&&panel==='passage')||(d.dataset.panel==='settings'&&panel!=='settings')|| (d.dataset.panel==='contents'&&panel==='chapter')){
   d.querySelector('#serviceReader')?.dispatchEvent(new Event('pause'));
   parents.push({nodes:[...d.childNodes],kind:d.dataset.kind,panel:d.dataset.panel,top:d.querySelector('.dialog-body').scrollTop,focus:document.activeElement});
  }
@@ -326,7 +321,7 @@ function settings(){
  open(tr('Налаштування','Settings'),'<div class="preferences">'+
   group('calendar','month',tr('Календар і мова','Calendar and language'),calendar)+
   group('appearance','book',tr('Вигляд','Appearance'),display)+
-  group('reminders','bell',tr('Пом’яник і нагадування','Prayer list and reminders'),tool('personal','cross_book',tr('Пом’яник та іменини','Prayer list and name days'))+
+  group('reminders','bell',tr('Нагадування і храмове свято','Reminders and parish feast'),
     tool('reminder','bell',tr('Щоденне нагадування','Daily reminder'))+
     tool('alerts','bell',tr('Вибрані нагадування','Selected reminders'))+parishSetting())+
   group('overview','month',tr('Огляди й дати','Overviews and dates'),tool('week','month',tr('Огляд тижня','Week at a glance'))+

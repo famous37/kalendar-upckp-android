@@ -4,6 +4,7 @@ final class CalendarUi {
     static final int READING_SP=18, BODY_SP=16;
     int ink=0,accent=1,muted=2;
     // Keep the flat, complete rows used by search, print and historical comparisons.
+    boolean psalterLink(MainActivity a,LinearLayout page,ChurchDate date,boolean en){return false;}
     LinearLayout supplement(LinearLayout page,boolean en){return page;}
     static void dayHeader(MainActivity a,LinearLayout body,ChurchDate date){
         boolean en=date.locale.getLanguage().equals("en");

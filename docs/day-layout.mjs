@@ -94,16 +94,21 @@ export function showDayLayout({state,tr,open,render,back}){
     form.querySelector('#eveningLabel').style.display=enabled.checked?'':'none';
   }
   function rebuild(focus){
-    rows.innerHTML=draft.order.map((k,i)=>'<div class="layout-row"><select aria-label="'+tr('Пересунути розділ · ','Move section · ')+labels[k]+'" data-move="'+k+'">'+
-      draft.order.map((_,n)=>'<option value="'+n+'" '+(n===i?'selected':'')+'>'+(n+1)+'</option>').join('')+'</select>'+
+    const movable=draft.order.filter(key=>!['service','personal'].includes(key));
+    rows.innerHTML=movable.map((k,i)=>'<div class="layout-row"><select aria-label="'+tr('Пересунути розділ · ','Move section · ')+labels[k]+'" data-move="'+k+'">'+
+      movable.map((_,n)=>'<option value="'+n+'" '+(n===i?'selected':'')+'>'+(n+1)+'</option>').join('')+'</select>'+
       '<label class="layout-check"><input type="checkbox" data-section="'+k+'" '+(draft.hidden.includes(k)?'':'checked')+'>'+labels[k]+'</label></div>').join('');
     if(focus)rows.querySelector('[data-move="'+focus+'"]').focus({preventScroll:true});
   }
   rows.onchange=e=>{
     const {move,section}=e.target.dataset;
     if(move){
-      draft.order.splice(draft.order.indexOf(move),1);
-      draft.order.splice(+e.target.value,0,move);rebuild(move);
+      const movable=draft.order.filter(key=>!['service','personal'].includes(key));
+      movable.splice(movable.indexOf(move),1);
+      movable.splice(+e.target.value,0,move);
+      let slot=0;
+      draft.order=draft.order.map(key=>movable.includes(key)?movable[slot++]:key);
+      rebuild(move);
     }else if(section){
       draft.hidden=draft.hidden.filter(key=>key!==section);
       if(!e.target.checked)draft.hidden.push(section);

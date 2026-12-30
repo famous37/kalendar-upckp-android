@@ -61,12 +61,13 @@ export function visibleRubrics(rows,e,style,tr,hide=hideDiet()){
   }
   return visible;
 }
-export function dayFasting(e,{state,tr,esc,fd,androidDetails}){
+export function dayFasting(e,{state,tr,esc,fd,androidDetails,compact=false}){
   const hide=hideDiet();
   const general=calendarLabel(e,tr,hide);
   const status=countdown(e.j,state.style,tr,fd);
-  let html='<section class="fast-note" data-fasting><p>'+tr('За календарем · ','Calendar · ')+esc(general)+'</p>'+
+  let html='<section class="fast-note" data-fasting><p>'+esc(general)+'</p>'+
     (status?'<p style="white-space:pre-line">'+esc(status)+'</p>':'');
+  if(compact)return html+'</section>';
   if(!hide&&state.style==='gregorian')html+='<p>'+unverified(tr)+'</p>';
   else if(!hide){
     let lines=[],guidance='';

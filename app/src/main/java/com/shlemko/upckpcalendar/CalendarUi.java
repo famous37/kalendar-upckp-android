@@ -75,6 +75,10 @@ final class CalendarUi {
             for(String title:CommemorationUi.titles(day,record))ui.above(page,ui.body(title,ui.ink),6);
     }
 
+    boolean psalterLink(MainActivity a,LinearLayout page,ChurchDate date,boolean en){
+        page.addView(link(R.drawable.ic_book,en?"Psalter":"Псалтир","",()->PsalterReader.show(a,date)));
+        return true;
+    }
     LinearLayout supplement(LinearLayout page,boolean en){
         LinearLayout more=column();
         more.setVisibility(View.GONE);
