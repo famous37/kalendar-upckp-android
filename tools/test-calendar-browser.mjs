@@ -56,6 +56,22 @@ try {
     assert(await pg.locator('#officeParts').evaluate(el=>el.scrollWidth<=el.clientWidth+2));
     await pg.close();
   }
+  for(const locale of ['uk-UA','en-GB']){
+    const pg=await browser.newPage({locale,viewport:{width:320,height:710},serviceWorkers:'block'});
+    await pg.goto(base+'#date=2027-07-11&style=julian');
+    await pg.locator('[data-action^="service:"]').first().click();
+    await pg.locator('[data-action^="psalter:"]').click();
+    await pg.locator('#openPsalm').waitFor();
+    const buttons=pg.locator('[data-daily-kathisma]');
+    assert.deepEqual(await buttons.evaluateAll(nodes=>nodes.map(n=>n.dataset.dailyKathisma)),['2','3']);
+    await buttons.first().click();
+    assert.equal(await pg.locator('#dialogTitle').textContent(),locale==='uk-UA'?'Кафизма 2':'Kathisma 2');
+    const text=await pg.locator('#dialog .rubrics').innerText();
+    await pg.keyboard.press('Escape');
+    await pg.locator('[data-kathisma="1"]').click();
+    assert.equal(await pg.locator('#dialog .rubrics').innerText(),text);
+    await pg.close();
+  }
   // A running page must cross midnight including year boundaries. A shared date is fixed.
   for(const pinned of [false,true]){
     const pg=await browser.newPage({locale:'uk-UA',timezoneId:'UTC',serviceWorkers:'block'});

@@ -5,7 +5,23 @@ function psalmRow([number,text],esc,tr){
   return '<p>'+(label?'<span class="verse-label">'+esc(label)+'</span> ':'')+esc(text)+'</p>';
 }
 
-export async function showPsalter(j,{state,open,esc,tr,fd,weekday,rec,styleIndex,serviceTexts,psalmSets}){
+// The engine supplies whole kathismas only. Never infer a reading from the
+// numbers in a translated rubric (a psalm or a single antiphon may be named).
+function readingLinks(readings,name,range,tr,esc){
+  if(!readings?.length)return '';
+  const links=[];
+  for(const [office,nums] of readings){
+    for(const number of nums){
+      if(!Number.isInteger(number)||number<1||number>20)return '';
+      const i=number-1;
+      links.push('<button type="button" class="result" data-daily-kathisma="'+number+'"><span class="name">'+
+        esc(office+' · '+name(i))+'<small>'+esc(range(i))+'</small></span></button>');
+    }
+  }
+  return '<h3>'+tr('Кафизми за рядовим уставом','Kathismas in the ordinary order')+'</h3>'+links.join('');
+}
+
+export async function showPsalter(j,{state,open,esc,tr,fd,weekday,rec,styleIndex,serviceTexts,psalmSets,psalterReadings}){
   const style=styleIndex();
   const item=JSON.parse(serviceTexts(j,style,state.lang)).find(g=>g.title.startsWith(tr('Псалтир ·','Psalter ·')));
   open(tr('Псалтир','Psalter'),'<article class="rubrics"><h3>'+esc(weekday(j)+' · '+fd(rec(j).civil))+'</h3>'+
@@ -21,10 +37,16 @@ export async function showPsalter(j,{state,open,esc,tr,fd,weekday,rec,styleIndex
     if(!root.isConnected)return;
     if(groups.length!==20)throw Error();
     const name=i=>tr('Кафизма ','Kathisma ')+(i+1);
+    const range=i=>{
+      const group=groups[i],first=group[0][0],last=group[group.length-1][0];
+      return first===last?tr('Псалом ','Psalm ')+first:tr('Псалми ','Psalms ')+first+'–'+last;
+    };
     const psalms=groups.flat();
     const sets=psalmSets?JSON.parse(psalmSets(state.lang)):[];
     if(psalmSets&&(psalms.length!==150||psalms.some(([n,rows],i)=>n!==i+1||!rows.length)))throw Error();
-    root.innerHTML='<form id="openPsalm" novalidate><label>'+tr('Номер псалма · 1–150','Psalm number · 1–150')+
+    const readings=style!==2&&item&&psalterReadings?JSON.parse(psalterReadings(j,style,state.lang)):[];
+    root.innerHTML=readingLinks(readings,name,range,tr,esc)+
+      '<form id="openPsalm" novalidate><label>'+tr('Номер псалма · 1–150','Psalm number · 1–150')+
       '<input name="psalm" type="text" inputmode="numeric" autocomplete="off" required></label>'+
       '<button type="submit" class="text-button">'+tr('Відкрити псалом','Open psalm')+'</button><p role="alert"></p></form>'+
       '<h3>'+tr('Утреня та звичайні часи','Matins and the ordinary Hours')+'</h3><p class="rubric-meta">'+
@@ -32,11 +54,9 @@ export async function showPsalter(j,{state,open,esc,tr,fd,weekday,rec,styleIndex
         'Septuagint numbering. Reference texts only. The Royal and Paschal Hours have a different order.')+'</p>'+
       sets.map(([label,nums],i)=>'<button type="button" class="result" data-psalm-set="'+i+'"><span class="name">'+esc(label)+
         '<small>'+nums.join(', ')+'</small></span></button>').join('')+
-      '<h3>'+tr('Усі кафизми','All kathismas')+'</h3>'+groups.map((group,i)=>{
-      const first=group[0][0],last=group[group.length-1][0];
-      const title=first===last?tr('Псалом ','Psalm ')+first:tr('Псалми ','Psalms ')+first+'–'+last;
-      return '<button type="button" class="result" data-kathisma="'+i+'"><span class="name">'+esc(name(i)+' · '+title)+'</span></button>';
-    }).join('');
+      '<h3>'+tr('Усі кафизми','All kathismas')+'</h3>'+groups.map((_,i)=>
+        '<button type="button" class="result" data-kathisma="'+i+'"><span class="name">'+esc(name(i)+' · '+range(i))+'</span></button>'
+      ).join('');
     const read=(title,group)=>{
       open(title,'<article class="rubrics">'+group.map(([n,rows])=>'<h3>'+tr('Псалом ','Psalm ')+esc(n)+'</h3>'+
         rows.map(row=>psalmRow(row,esc,tr)).join('')).join('')+
@@ -53,14 +73,14 @@ export async function showPsalter(j,{state,open,esc,tr,fd,weekday,rec,styleIndex
       read(tr('Псалом ','Psalm ')+n,[psalms[n-1]]);
     };
     root.onclick=e=>{
-      const b=e.target.closest('[data-kathisma],[data-psalm-set]');
+      const b=e.target.closest('[data-kathisma],[data-daily-kathisma],[data-psalm-set]');
       if(!b)return;
       if(b.dataset.psalmSet!==undefined){
         const [label,nums]=sets[Number(b.dataset.psalmSet)];
         read(label,nums.map(n=>psalms[n-1]));
       }else{
-        const i=Number(b.dataset.kathisma);
-        read(name(i),groups[i]);
+        const i=b.dataset.dailyKathisma===undefined?Number(b.dataset.kathisma):Number(b.dataset.dailyKathisma)-1;
+        if(Number.isInteger(i)&&groups[i])read(name(i),groups[i]);
       }
     };
   }catch{root.textContent=tr('Псалтир недоступний.','Psalter unavailable.')}

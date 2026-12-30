@@ -83,6 +83,16 @@ public final class WebEngine {
         return strings(Highlights.rows(activity,activity.data,date(j,style,lang),kind));
     }
     @JSExport public static String parishQr(int j,int style){return ParishDates.qr(j,CalendarStyle.of(style));}
+    @JSExport public static String psalterReadings(int j,int style,String lang){
+        if(style<0||style>1)return "[]";
+        PsalterCycle.Schedule schedule=PsalterCycle.schedule(j,CalendarStyle.of(style),"en".equals(lang));
+        StringBuilder out=new StringBuilder("[");
+        for(PsalterCycle.Reading r:schedule.readings){
+            if(out.length()>1)out.append(',');
+            out.append('[').append(q(r.office)).append(',').append(ints(r.kathismas)).append(']');
+        }
+        return out.append(']').toString();
+    }
     @JSExport public static String psalmSets(String lang){
         String[] titles=PsalterCycle.selectionNames("en".equals(lang));
         StringBuilder out=new StringBuilder("[");

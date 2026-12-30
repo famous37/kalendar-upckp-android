@@ -106,9 +106,27 @@ final class PsalterCycle {
         for(int v:values){if(b.length()>0)b.append(", ");b.append(v);}
         return b.toString();
     }
+    /** Only complete, definite kathismas. Numbers use the printed 1–20 numbering. */
+    static final class Reading {
+        final String office;
+        final int[] kathismas;
+        Reading(String office,int[] kathismas){this.office=office;this.kathismas=kathismas;}
+    }
+    static final class Schedule {
+        final List<String> notes=new ArrayList<>();
+        final List<Reading> readings=new ArrayList<>();
+        private void full(String office,int... kathismas){
+            notes.add(office+": "+numbers(kathismas));
+            readings.add(new Reading(office,kathismas));
+        }
+    }
     static List<String> notes(int j,CalendarStyle s,boolean en){
-        List<String> out=new ArrayList<>();
-        if(s==CalendarStyle.GREGORIAN)return out;
+        return schedule(j,s,en).notes;
+    }
+    static Schedule schedule(int j,CalendarStyle s,boolean en){
+        Schedule schedule=new Schedule();
+        List<String> out=schedule.notes;
+        if(s==CalendarStyle.GREGORIAN||!CalendarMath.supported(j))return schedule;
         Period p=period(j,s);
         int[][] row=ordinary(j,s);
         int w=Math.floorMod(j,7),d=LectionaryCycle.deltaToUpcoming(j,s),e=LectionaryCycle.elapsed(j,s);
@@ -128,21 +146,22 @@ final class PsalterCycle {
             if(p==Period.PASCHAL&&rank!=null&&rank.polyeleos)
                 out.add(en?"No ordinary kathismas; polyeleos if the festal service is appointed.":"Рядових кафизм немає; полієлей за призначеною святковою службою.");
             else out.add(en?"Kathisma reading is suspended.":"Читання кафизм припиняється.");
-            return out;
+            return schedule;
         }
         if(p==Period.HOLY_WEEK&&d==-1){
             out.add(en?"Matins: kathisma 17 with the Praises.":"Утреня: 17-та кафизма з похвалами.");
-            return out;
+            schedule.readings.add(new Reading(en?eng[0]:uk[0],new int[]{17}));
+            return schedule;
         }
         if(p!=Period.PASCHAL&&p!=Period.HOLY_WEEK&&w<=5)
-            out.add((en?"Midnight Office: ":"Полунощниця: ")+(w==5?9:17));
+            schedule.full(en?"Midnight Office":"Полунощниця",w==5?9:17);
         for(int i=0;i<6;i++){
             if(i==5&&ordinarySeason&&w!=5&&nextFestal){
                 if(LectionaryCycle.fixedLordFeast(j+1,s)&&w!=6)
                     out.add(en?"Vespers that evening: no kathisma (Lord's feast).":"Вечірня цього дня: без кафизми (Господнє свято).");
                 else out.add(en?"Vespers that evening: first antiphon of kathisma 1.":"Вечірня цього дня: перший антифон 1-ї кафизми.");
             }else if(row[i].length>0){
-                out.add((en?eng[i]:uk[i])+": "+numbers(row[i]));
+                schedule.full(en?eng[i]:uk[i],row[i]);
             }
         }
         if(w==6&&p!=Period.PASCHAL){
@@ -152,8 +171,11 @@ final class PsalterCycle {
                 out.add(en?"Matins: polyeleos.":"Утреня: полієлей.");
             else if(d!=-7)out.add(en?"Matins: kathisma 17 when no polyeleos is appointed.":"Утреня: 17-та кафизма, якщо не призначено полієлею.");
         }
-        if((ordinarySeason&&currentFestal)||transferred||p==Period.FIFTH_TRANSFER||p==Period.FIFTH_WEDNESDAY)
+        if((ordinarySeason&&currentFestal)||transferred||p==Period.FIFTH_TRANSFER||p==Period.FIFTH_WEDNESDAY){
             out.add(en?"Festal and local service rubrics may modify the ordinary Psalter order.":"Святковий і місцевий устав можуть змінювати рядовий порядок Псалтиря.");
-        return out;
+            // Leave the ordinary table for reference when its use is uncertain.
+            schedule.readings.clear();
+        }
+        return schedule;
     }
 }

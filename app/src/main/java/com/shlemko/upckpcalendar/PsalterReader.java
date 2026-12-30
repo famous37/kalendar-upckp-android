@@ -19,7 +19,8 @@ final class PsalterReader {
         if(date.calendarStyle==CalendarStyle.GREGORIAN)
             ui.above(body,ui.metadata(en?"The Gregorian calendar has no daily reading schedule here. All 20 kathismas are available.":
                     "Для григоріанського календаря немає щоденного розкладу читання. Доступні всі 20 кафизм.",ui.muted),8);
-        for(String line:PsalterCycle.notes(date.jdn,date.calendarStyle,en))
+        PsalterCycle.Schedule schedule=PsalterCycle.schedule(date.jdn,date.calendarStyle,en);
+        for(String line:schedule.notes)
             ui.above(body,ui.body(line,ui.ink),8);
 
         TextView status=ui.metadata(en?"Loading…":"Завантаження…",ui.muted);
@@ -47,6 +48,16 @@ final class PsalterReader {
                 a.runOnUiThread(()->{
                     if(a.isDestroyed()||a.isFinishing()||!dialog.dialog.isShowing())return;
                     body.removeView(status);
+                    if(!schedule.readings.isEmpty()){
+                        ui.heading(body,en?"Kathismas in the ordinary order":"Кафизми за рядовим уставом");
+                        for(PsalterCycle.Reading reading:schedule.readings){
+                            for(int number:reading.kathismas){
+                                String title=(en?"Kathisma ":"Кафизма ")+number;
+                                body.addView(ui.link(0,reading.office+" · "+title,ranges[number-1],
+                                    ()->read(a,pack.optJSONArray(number-1),title,en)));
+                            }
+                        }
+                    }
                     selections(a,body,psalms,en);
                     ui.heading(body,en?"All kathismas":"Усі кафизми");
                     for(int i=0;i<20;i++){

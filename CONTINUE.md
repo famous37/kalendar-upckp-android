@@ -198,6 +198,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 83. Додано [332 наголоси для читання](audit/HYMN-ACCENTS.md) у 16 українських текстах за вибором. Optional, reversible Ukrainian stress marks in Sunday troparia and kontakia of all eight tones. English text and printed or shared content stay unchanged.
 
+84. Повні кафизми відкриваються одразу з розкладу Псалтиря. Для непевного призначення або лише одного антифону посилання на повну кафизму немає. The daily schedule and its direct links share one source. Compared 15,342 combinations and checked 35,002 direct links without a change to existing rubric text.
+
 ### Повторна перевірка · Reproduce
 
 Use the extracted browser artifact from the verified run as `preview`. A raw repository checkout does not contain the generated engine and Bible packs.
