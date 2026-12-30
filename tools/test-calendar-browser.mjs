@@ -296,8 +296,13 @@ try {
   await page.locator('[data-action=article]').first().click();
   await page.locator('.rubrics').waitFor();
   await page.locator('#dialog [data-action=close]').first().click();
+  assert.equal(await page.locator('link[rel=manifest]').getAttribute('href'),'./site.webmanifest');
+  assert.match(await page.title(),/Церковний календар/);
   await page.locator('#language').click();
   assert.equal(await page.locator('html').getAttribute('lang'),'en');
+  assert.match(await page.title(),/Orthodox Church Calendar/);
+  assert.equal(await page.locator('link[rel=manifest]').getAttribute('href'),'./site-en.webmanifest');
+  assert.equal(await page.evaluate(async()=> (await (await fetch(document.querySelector('link[rel=manifest]').href)).json()).lang),'en');
   await page.locator('#settings').click();
   await page.locator('[data-setting=theme]').selectOption('dark');
   assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
@@ -363,6 +368,9 @@ try {
   await page.reload();
   await page.locator('.cover-date').waitFor();
   assert.equal(await page.locator('html').getAttribute('lang'),'en');
+  assert.match(await page.title(),/Orthodox Church Calendar/);
+  assert.equal(await page.locator('link[rel=manifest]').getAttribute('href'),'./site-en.webmanifest');
+  assert.equal(await page.evaluate(async()=> (await (await fetch(document.querySelector('link[rel=manifest]').href)).json()).lang),'en');
   await page.locator('#settings').click();
   await page.locator('#dialog [data-action=offline]').click();
   await page.locator('#packRows > *').first().waitFor();

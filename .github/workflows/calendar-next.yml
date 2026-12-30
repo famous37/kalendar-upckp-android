@@ -125,6 +125,7 @@ jobs:
       - name: Run independent feature tests
         run: |
           python3 -B tools/test-patristic-boundaries.py docs/data
+          python3 -B tools/test-calendar-launchers.py
           node tools/test-patristic-reader.mjs
           node tools/test-calendar-psalter.mjs docs/data
           for t in tools/test-calendar-*.mjs; do

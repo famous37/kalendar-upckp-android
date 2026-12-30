@@ -166,6 +166,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 67. Окремі тропарі й кондаки на дев’ять апостольських пам’ятей. Сім замінили загальний зразок, дві дати додано. [Texts and sources](audit/APOSTLE_HYMNS.md) document the reading translations and variant choices. Shared Android and browser logic keeps existing style restrictions.
 
+68. Назва для встановлення вебверсії, заголовок і опис відповідають вибраній мові. Дані віджетів розділено для Android 7–11 і 12+. Ten widget providers retain their size fallbacks and layouts. Both offline web manifests share an application ID, scope and icons. Test with the launcher and a fresh installation is still needed.
+
 ### Повторна перевірка · Reproduce
 
 Use the extracted browser artifact from the verified run as `preview`. A raw repository checkout does not contain the generated engine and Bible packs.

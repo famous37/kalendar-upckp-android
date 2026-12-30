@@ -172,7 +172,13 @@ function additionalIcon(e){
 
 const btn=(action,icon,label)=>'<button type="button" class="icon-button" data-action="'+action+'" aria-label="'+esc(label)+'" title="'+esc(label)+'">'+ico(icon)+'</button>';
 const nav=()=>[['day','book',tr('День','Day')],['month','month',tr('Місяць','Month')],['search','search',tr('Пошук','Search')],['saved','bookmark',tr('Вибране','Saved')]].map(([v,i,l])=>'<button class="nav-button '+(state.view===v?'active':'')+'" data-view="'+v+'" aria-label="'+esc(l)+'" aria-current="'+(state.view===v?'page':'false')+'"><span class="glyph">'+ico(i)+'</span><span class="label">'+l+'</span></button>').join('');
-function theme(){let t=state.theme==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):state.theme;document.documentElement.dataset.theme=t;document.documentElement.style.setProperty('--scale',Math.max(.85,Math.min(1.5,state.scale/100)));$('meta[name=theme-color]').content=t==='light'?'#f7f3eb':t==='black'?'#000000':'#161416';document.documentElement.lang=state.lang}
+function theme(){let t=state.theme==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):state.theme;document.documentElement.dataset.theme=t;document.documentElement.style.setProperty('--scale',Math.max(.85,Math.min(1.5,state.scale/100)));$('meta[name=theme-color]').content=t==='light'?'#f7f3eb':t==='black'?'#000000':'#161416';document.documentElement.lang=state.lang;
+ const manifest=$('link[rel="manifest"]'),href=tr('./site.webmanifest','./site-en.webmanifest');
+ if(manifest.getAttribute('href')!==href)manifest.setAttribute('href',href);
+ document.title=tr('Церковний календар УПЦ КП','Orthodox Church Calendar · UOC-KP');
+ $('meta[name=description]').content=tr('Православний календар — свята, святі, пости, історичні ікони та календарі для друку у форматі PDF.',
+   'Orthodox feasts, saints, fasts, historical icons and printable PDF calendars.');
+}
 function setDate(j,live=false){if(!Number.isInteger(j)||j<MIN_JDN||j>MAX_JDN)return;followToday=live;positions.set(state.view,scrollY);positions.set('day',0);state.j=j;state.month=jdnToGreg(j).slice(0,2);state.view='day';updateAddress();render();scrollTo(0,0)}
 const positions=new Map();
 function view(v){
