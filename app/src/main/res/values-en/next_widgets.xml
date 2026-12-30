@@ -1,0 +1,7 @@
+<resources>
+    <string name="next_pascha">Pascha countdown</string>
+    <string name="next_fasting">Fasting · seven days</string>
+    <string name="next_upcoming">Upcoming feasts</string>
+    <string name="next_gospel">Gospel of the day</string>
+    <string name="next_icon">Icon of the day</string>
+</resources>

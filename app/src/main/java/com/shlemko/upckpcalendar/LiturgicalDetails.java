@@ -69,7 +69,7 @@ final class LiturgicalDetails {
             for(String reading:hours[i])sink.add(LectionaryCycle.localize(reading,en));
         }
     }
-    private static String fastEnglish(String s) {
+    static String fastEnglish(String s) {
         if(s.contains("Великий")) return "Great Lent";
         if(s.contains("Страсний")) return "Holy Week";
         if(s.contains("Петрів")) return "Apostles’ Fast";

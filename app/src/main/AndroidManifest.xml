@@ -45,5 +45,25 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_large_info"/>
         </receiver>
+        <receiver android:name=".PaschaWidget" android:exported="false" android:label="@string/next_pascha">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_next_pascha"/>
+        </receiver>
+        <receiver android:name=".FastingWidget" android:exported="false" android:label="@string/next_fasting">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_next_fasting"/>
+        </receiver>
+        <receiver android:name=".UpcomingWidget" android:exported="false" android:label="@string/next_upcoming">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_next_upcoming"/>
+        </receiver>
+        <receiver android:name=".GospelWidget" android:exported="false" android:label="@string/next_gospel">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_next_gospel"/>
+        </receiver>
+        <receiver android:name=".IconWidget" android:exported="false" android:label="@string/next_icon">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_next_icon"/>
+        </receiver>
     </application>
 </manifest>

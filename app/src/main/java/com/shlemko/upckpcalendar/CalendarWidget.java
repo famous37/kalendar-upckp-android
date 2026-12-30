@@ -21,13 +21,13 @@ import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Locale;
 
-/** Three stateless launcher widgets sharing the same calendar calculations. */
+/** Stateless launcher widgets sharing the same calendar calculations. */
 public class CalendarWidget extends AppWidgetProvider {
     private static final String ROLLOVER="com.shlemko.upckpcalendar.WIDGET_ROLLOVER";
     private static void scheduleRollover(Context context) {
         AppWidgetManager widgets=AppWidgetManager.getInstance(context);
         boolean active=false;
-        for(Class<?> provider:new Class<?>[]{CalendarWidget.class,CompactCalendarWidget.class,LargeCalendarWidget.class})
+        for(Class<?> provider:new Class<?>[]{CalendarWidget.class,CompactCalendarWidget.class,LargeCalendarWidget.class,PaschaWidget.class,FastingWidget.class,UpcomingWidget.class,GospelWidget.class,IconWidget.class})
             active |= widgets.getAppWidgetIds(new ComponentName(context,provider)).length>0;
         android.app.AlarmManager alarms=context.getSystemService(android.app.AlarmManager.class);
         if(alarms==null)return;
@@ -52,12 +52,12 @@ public class CalendarWidget extends AppWidgetProvider {
     @Override public void onUpdate(Context context,AppWidgetManager manager,int[] ids){
         if(ids==null)return;
         int[] owned=manager.getAppWidgetIds(new ComponentName(context,getClass()));
-        for(int id:ids)if(ownsWidget(owned,id))render(context,manager,id,layoutResource());
+        for(int id:ids)if(ownsWidget(owned,id))render(context,manager,id,layoutResource(),kind(getClass()));
         scheduleRollover(context);
     }
     @Override public void onAppWidgetOptionsChanged(Context context,AppWidgetManager manager,int id,android.os.Bundle options) {
         if(ownsWidget(manager.getAppWidgetIds(new ComponentName(context,getClass())),id))
-            render(context,manager,id,layoutResource());
+            render(context,manager,id,layoutResource(),kind(getClass()));
     }
     static boolean ownsWidget(int[] owned,int id){
         if(id==AppWidgetManager.INVALID_APPWIDGET_ID || owned==null)return false;
@@ -70,12 +70,25 @@ public class CalendarWidget extends AppWidgetProvider {
         updateProvider(context,manager,CalendarWidget.class,R.layout.widget_calendar);
         updateProvider(context,manager,CompactCalendarWidget.class,R.layout.widget_calendar_compact);
         updateProvider(context,manager,LargeCalendarWidget.class,R.layout.widget_calendar_large);
+        updateProvider(context,manager,PaschaWidget.class,R.layout.widget_calendar_large);
+        updateProvider(context,manager,FastingWidget.class,R.layout.widget_calendar_large);
+        updateProvider(context,manager,UpcomingWidget.class,R.layout.widget_calendar_large);
+        updateProvider(context,manager,GospelWidget.class,R.layout.widget_calendar_large);
+        updateProvider(context,manager,IconWidget.class,R.layout.widget_calendar_large);
         scheduleRollover(context);
     }
     private static void updateProvider(Context context,AppWidgetManager manager,Class<?> type,int layout){
-        for(int id:manager.getAppWidgetIds(new ComponentName(context,type)))render(context,manager,id,layout);
+        for(int id:manager.getAppWidgetIds(new ComponentName(context,type)))render(context,manager,id,layout,kind(type));
     }
-    private static void render(Context context,AppWidgetManager manager,int id,int layout){
+    private static int kind(Class<?> type){
+        if(type==PaschaWidget.class)return 1;
+        if(type==FastingWidget.class)return 2;
+        if(type==UpcomingWidget.class)return 3;
+        if(type==GospelWidget.class)return 4;
+        if(type==IconWidget.class)return 5;
+        return 0;
+    }
+    private static void render(Context context,AppWidgetManager manager,int id,int layout,int kind){
         context=CalendarPreferences.localized(context);
         Bundle size=manager.getAppWidgetOptions(id);
         int width=size.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH,0);
@@ -153,10 +166,20 @@ public class CalendarWidget extends AppWidgetProvider {
             if(!data.feast.isEmpty())names.add(DayAppearance.title(data.feast,day.locale));
             names.addAll(data.saints);
             if(names.isEmpty())names.add(context.getString(R.string.open_calendar));
+            if(kind>0){
+                List<String> rows=Highlights.rows(context,CalendarData.load(context),day,kind);
+                if(kind==5){
+                    Artwork.Work work=Artwork.forDate(context,day);
+                    if(work!=null)rows.add(Artwork.title(work));
+                }
+                if(!rows.isEmpty()){names.clear();names.addAll(rows);}
+                int[] headings={0,R.string.next_pascha,R.string.next_fasting,R.string.next_upcoming,R.string.next_gospel,R.string.next_icon};
+                views.setTextViewText(R.id.widget_title,context.getString(headings[kind]));
+            }
             String separator=large?"\n":" · ";
             List<String> chosen=new ArrayList<>();
             for(String name:names) {
-                String candidate=shortMemorial(name,compact||width<220);
+                String candidate=kind==0?shortMemorial(name,compact||width<220):name;
                 if(candidate.isEmpty()||chosen.contains(candidate))continue;
                 String trial=chosen.isEmpty()?candidate:android.text.TextUtils.join(separator,chosen)+separator+candidate;
                 if(lines(trial,paint,textWidth)<=room) chosen.add(candidate);

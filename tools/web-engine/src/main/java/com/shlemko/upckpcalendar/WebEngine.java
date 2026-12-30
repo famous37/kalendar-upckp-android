@@ -71,6 +71,9 @@ public final class WebEngine {
         }
         return b.append("],\"guidance\":").append(q(a.guidance)).append('}').toString();
     }
+    @JSExport public static String highlights(int j,int style,String lang,int kind){
+        return strings(Highlights.rows(activity,activity.data,date(j,style,lang),kind));
+    }
     @JSExport public static String serviceTexts(int j,int style,String lang){
         StringBuilder b=new StringBuilder("[");
         for(ServiceTexts.Section s:ServiceTexts.forDay(j,CalendarStyle.of(style),"en".equals(lang))){

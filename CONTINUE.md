@@ -19,6 +19,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 8. Листівки · Settings → Create a card. Four PNG layouts, public date and feast only, optional original artwork with attribution. Keep prayer names outside this path.
 
+9. Віджети й огляд тижня · Five additional Android widgets for the Pascha countdown, seven days of fasting, upcoming feasts, Gospel references and icon of the day. The browser week overview uses the same Java module. No private names are displayed.
+
 ## План · Scope
 - 24, 16. Спільна логіка і пошук · Parity, rank coverage, reading and service filters.
 - 10, 11, 22. Пом’яник, іменини та дні пам’яті · Private prayer lists, name days, commemorations, backup.
