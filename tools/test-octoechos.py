@@ -8,14 +8,14 @@ for lang in ('uk','en'):
     pack=render(records,books,lang)
     if len(sys.argv)>1:
         assert json.loads((Path(sys.argv[1])/f'octoechos-{lang}.json').read_text())==pack
-    assert [sum(b['tone']==t for b in pack) for t in range(1,9)]==[27,4]+[3]*6
-    assert sum(len(b['groups']) for b in pack)==391
+    assert [sum(b['tone']==t for b in pack) for t in range(1,9)]==[27,5]+[3]*6
+    assert sum(len(b['groups']) for b in pack)==398
     compline=[b for b in pack if b['key'].startswith('theotokos_supplicatory')]
     assert len(compline)==6
     assert [b['day'] for b in compline]==[2,3,4,5,6,7]
     assert [sum(b['day']==d and b['tone']==1 for b in pack) for d in range(1,8)]==[3,4,4,4,4,4,4]
     assert all(b['day']==1 for b in pack if b['tone']>2)
-    assert [b['day'] for b in pack if b['tone']==2]==[1,1,1]+list(range(2,3))
+    assert [b['day'] for b in pack if b['tone']==2]==[1,1,1]+list(range(2,4))
     second_monday=next(b for b in pack if b['tone']==2 and b['day']==2)
     conditional='коли немає Мінеї' if lang=='uk' else 'if there is no Menaion'
     assert [i for i,v in enumerate(second_monday['groups'][0][1]) if conditional in v[0]]==[3,4,5]

@@ -12,7 +12,7 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 ### Наступний блок · Next work
 
-- Етап 115. Продовжити другий глас із вівторка. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
+- Етап 116. Додати піснеспіви середи другого гласу. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
 - Check Greek, Slavonic and Ukrainian witnesses. Review both generated indices with `python3 tools/build-octoechos.py --refresh-index`. Keep one commit per block.
 - Для 25 травня при збігу з Вознесінням потрібен окремий місцевий припис. Слово «спасительному» лишено без наголосу до прямого підтвердження. The 25 May coincidence and the unmarked adjective still need direct local evidence.
 
@@ -263,6 +263,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 113. Під час відновлення віджетів усі початкові значення читаються до зміни номерів. Added tests for swaps, overlapping IDs and damaged input.
 
 114. На кожному з шести повечір’їв першого гласу показано вказівки перед сідальним і після канону. All 18 weekday canons link to the corresponding Ukrainian witness.
+
+115. Другий глас, вівторок. 28 нових текстів і три спільні. The Forerunner stichera are not marked conditional in the witness.
 
 ### Повторна перевірка · Reproduce
 

@@ -15,7 +15,7 @@ def check(root):
         filename=f'octoechos-{lang}.json'
         book=json.loads((root/filename).read_bytes())
         shape=[(b['key'],b['tone'],[len(group[1]) for group in b['groups']],b['day'],bool(b['evening'])) for b in book]
-        assert len(shape)==49 and sum(sum(row[2]) for row in shape)==1733
+        assert len(shape)==50 and sum(sum(row[2]) for row in shape)==1764
         assert structure is None or structure==shape
         structure=shape
         paths.append(filename)
