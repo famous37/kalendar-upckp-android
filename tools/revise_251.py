@@ -19,6 +19,10 @@ def revise(source,target):
     for row in (here/'lives-255.tsv').read_text().splitlines():
         n,i,u,e=row.split('\t')
         pairs.setdefault(n,{})[int(i)]=(u,e)
+    fixes={}
+    for row in (here/'lives-260.tsv').read_text().splitlines():
+        n,i,u,e=row.split('\t')
+        fixes.setdefault(n,{})[int(i)]=(u,e)
     result={}
     _,aliases,base=calendar()
     calendar_originals=[v for k,v in base.items() if aliases.get(k,k)==""]
@@ -32,7 +36,11 @@ def revise(source,target):
         else:u,e=map(list,zip(*(apply(n,i,a,b) for i,(a,b) in enumerate(zip(u,e)))))
         for i,(a,b) in pairs.get(n,{}).items():u[i],e[i]=a,b
         if u not in calendar_originals:u,e=map(list,zip(*(polish(n,i,a,b) for i,(a,b) in enumerate(zip(u,e)))))
+        for i,(a,b) in fixes.pop(n,{}).items():
+            if a!='=':u[i]=a
+            e[i]=b
         result[key]=(u,e)
+    assert not fixes
     uk={k:result[sha256(encode(v)).hexdigest()][0] for k,v in ua.items()}
     eng={sha256(encode(u)).hexdigest():e for u,e in result.values()}
     full,stats=build(uk,eng)
