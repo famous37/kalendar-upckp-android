@@ -57,7 +57,9 @@ export async function auditOctoechos(browser,base,lang,width){
              const actual=Array.from(part.querySelectorAll('h4'),h=>h.nextElementSibling.textContent);
              const expected=choices.slice(0,2).flatMap(b=>b.groups[i][1].map(v=>v[1]));
              check(JSON.stringify(actual)===JSON.stringify(expected),'paired stanzas '+d+'/'+i);
-             if(i>=6&&choices[0].paired[i-5])check(part.lastElementChild.textContent===choices[0].paired[i-5],'paired cue');
+             const expectedCue=i>=6?choices[0].paired[i-5]:'';
+             if(expectedCue)check(part.lastElementChild.textContent===expectedCue,'paired cue');
+             else check(part.lastElementChild.textContent===expected.at(-1),'unexpected paired cue');
            }
            q('#dialog').dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}));
            check(q('#octoechosDay').value===String(d),'paired return '+d);

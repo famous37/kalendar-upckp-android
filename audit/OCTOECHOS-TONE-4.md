@@ -320,3 +320,23 @@ Slavonic 178–347, parallel Slavonic 591–762, Ukrainian 49–217, Greek 117�
 - [Українське видання](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-4-sereda/)
 - [Грецький Октоїх](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone4Wed.htm)
 - [Грецький Ірмологій](https://azbyka.ru/otechnik/greek/irmologij-i-samoglasny-na-grecheskom-jazyke/)
+
+## Глас 4. Утреня четверга
+
+Перевірено обома мовами 83 позиції в 16 групах. Канон апостолам має 32 тропарі, канон святителю Миколаю 35. Усі 16 ірмосів подано за посиланнями. Перший тропар апостолам у кожній пісні співають двічі. У піснях 4, 8 і 9 другого канону по п’ять тропарів. У восьмій Троїчний перед Богородичним.
+
+Атрибуцію другого канону Йосифові підтверджують обидва слов’янські видання і грецький акростих. Українське видання у рядку 65 називає Феофана. Збережено слов’янські читання про народ і місто та розширені приспіви восьмої пісні. Окремої рубрики про Пісню Богородиці немає. Після пісні 9 усі чотири видання відразу переходять до стиховні, отже завершальних рубрик не додано. Переклади потребують редакторської перевірки.
+
+Slavonic 181–342, parallel Slavonic 591–753, Ukrainian 51–225, Greek 111–671. Greek source lines refer to the weekday office and Greek irmos lines to entry headings in the separate Heirmologion. The Slavonic sequence determines placement and rubrics.
+
+- [Слов’янський Октоїх](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/4_5.html)
+- [Слов’янська паралель](https://octoechos.org/t4-5-thursday.html)
+- [Українське видання](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-4-chetver/)
+- [Грецький Октоїх](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone4Thu.htm)
+- [Грецький Ірмологій](https://azbyka.ru/otechnik/greek/irmologij-i-samoglasny-na-grecheskom-jazyke/)
+
+### Завершення утрені четверга · Thursday Matins
+
+Після богородичного дев’ятої пісні у слов’янському тексті (342) відразу починаються стихири на стиховні (344). У читанні за піснями не додано завершення із сусідніх днів. Пропуск одного припису в тексті не свідчить про скасування відповідної молитви.
+
+The day has no printed closing cue in this sequence. The shared index records the exception. Both readers reject an ending borrowed from another day and reject missing endings elsewhere.

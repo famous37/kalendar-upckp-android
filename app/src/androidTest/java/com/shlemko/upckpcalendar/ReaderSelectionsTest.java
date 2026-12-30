@@ -131,6 +131,18 @@ public class ReaderSelectionsTest {
             links.put(0,key);
             OctoechosReader.validate(data);
             JSONObject first=data.getJSONObject(0);
+            JSONArray shortEnding=null;
+            for(int i=0;i<data.length();i++){
+                JSONObject candidate=data.getJSONObject(i);
+                if(candidate.getInt("tone")==4&&candidate.getString("key").equals("apostles_thursday"))
+                    shortEnding=candidate.getJSONArray("paired");
+            }
+            assertNotNull(shortEnding);
+            assertEquals("",shortEnding.getString(2));
+            shortEnding.put(2,links.getString(2));
+            rejects(data);
+            shortEnding.put(2,"");
+            OctoechosReader.validate(data);
             String original=first.getString("source");
             first.put("source",original.replace("glas-1/","glas-2/"));
             rejects(data);

@@ -98,6 +98,8 @@ const inventory=[
   "4/3/forerunner_tuesday/5,5,5,5,5,5,6,6",
   "4/4/cross_wednesday/6,6,6,6,6,6,6,6/theotokos_wednesday",
   "4/4/theotokos_wednesday/4,4,4,5,5,5,5,5",
+  "4/5/apostles_thursday/5,5,5,5,5,5,5,5/nicholas_thursday/no-ending",
+  "4/5/nicholas_thursday/5,5,6,5,5,5,6,6",
   "4/2/theotokos_supplicatory/5,5,5,5,5,1,5,5,5",
   "4/3/theotokos_supplicatory_tuesday/5,5,5,5,5,1,5,5,5",
   "4/4/theotokos_supplicatory_wednesday/5,5,5,5,5,1,5,5,5",
