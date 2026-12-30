@@ -126,3 +126,25 @@ Friday Vespers and Saturday Matins and Beatitudes in Slavonic order. The service
 - Greek 45 places this hymn in the evening aposticha. Greek 740 and 743 are different hymns at the Praises.
 - Greek 757 clarifies the image of voices singing in harmony.
 - The hymn is addressed to the Trinity and asks salvation for the departed. The following Theotokion has its own Both now.
+
+## Tone 5 Monday compline canon
+
+Order by group is 5,5,5,5,5,1,5,5,5. All eight irmoi are shared with the Sunday Resurrection canon. No full Greek comparison of the Compline troparia was available. See also the [Sunday Theotokos canon](https://azbyka.ru/bogosluzhenie/oktoih-voskresnyj-glas-5/) for the related stanza in ode nine.
+
+The repository renderer checked the isolated 41-position selection in Ukrainian and English. The 9 groups contain 33 new bilingual records and 8 references. All references resolved. Translations are working drafts for editorial review.
+
+- [Source](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/5_2.html)
+- [Parallel source](https://octoechos.org/t5-2-monday.html)
+- [Ukrainian comparison source](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-5-nedilya/)
+- [Irmos comparison source](https://azbyka.ru/otechnik/greek/irmologij-i-samoglasny-na-grecheskom-jazyke/)
+
+Checked 2026-12-30. Slavonic 59–147, parallel 472–560 and Ukrainian Sunday evening 536–627. Greek Heirmologion locators are for the irmoi only.
+
+The Sunday evening heading explicitly names a supplicatory canon. Eight odes contain 32 troparia and the two doxology cues per ode. After ode six sing the Kyrie three times and the combined doxology before the sessional in Tone 5. After It is truly meet the Slavonic order directs the usual continuation and dismissal.
+
+- Greek 7236 confirms the self-emptying of Christ. Ukrainian 562 speaks instead of suffering on the Cross.
+- The condensed image of weaving is read with Ukrainian 563. The garment of incorruption belongs to the following plea.
+- The Song of Songs imagery follows the Slavonic, which speaks of the incarnation being foreknown. Ukrainian 579 describes its fulfilment.
+- The sessional heading gives no model.
+- Sunday Theotokos 5.9.4 has a related text at current web line 312. Its final invocation says Virgin where both Compline witnesses refer to her who gave birth. The Compline wording is retained separately.
+- Neither Slavonic text nor Ukrainian 627 adds a specific bow, Trisagion or troparion to the abbreviated ending.

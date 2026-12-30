@@ -12,7 +12,7 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 ### Наступний блок · Next work
 
-- Етап 184. Додати канон повечір’я на понеділок п’ятого гласу. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
+- Етап 185. Додати канон повечір’я на вівторок і звірити окремий приспів. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
 - Check Greek, Slavonic and Ukrainian witnesses. Keep the independent counts in `tools/octoechos_edition.py` aligned with the checked sources, including first lines, explicit repetitions and any variants in the Saturday condition. Review both generated indices with `python3 tools/build-octoechos.py --refresh-index`. Keep one commit per block.
 - Для 25 травня при збігу з Вознесінням потрібен окремий місцевий припис. Слово «спасительному» лишено без наголосу до прямого підтвердження. The 25 May coincidence and the unmarked adjective still need direct local evidence.
 
@@ -401,6 +401,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 182. Відновлено копії 156 і 175. Перевірено 38 запусків GitHub Actions для етапів 138–175. Для 175 збігаються всі 975 файлів дерева Git і обидва пакети Октоїха. У браузері звірено 9 120 позицій офлайн. Окремо перевірено 10 956 поєднань дати, стилю та мови. Дані огляду зафіксовано на етапі 175.
 
 183. Субота п’ятого гласу. 34 позиції. Перевірено повтор стихири мученикам та сідального в четвер, число позицій в усіх 42 розділах буденних піснеспівів.
+
+184. Повечір’я на понеділок п’ятого гласу. Вісім пісень і сідальний після шостої. 41 позиція, далі звичайне закінчення.
 
 ### Повторна перевірка · Reproduce
 
