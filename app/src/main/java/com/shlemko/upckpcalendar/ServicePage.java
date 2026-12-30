@@ -1,0 +1,47 @@
+package com.shlemko.upckpcalendar;
+
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.List;
+
+final class ServicePage {
+    static void show(MainActivity a,ChurchDate date){
+        CalendarUi ui=a.ui;
+        boolean en=date.locale.getLanguage().equals("en");
+        LinearLayout body=ui.page();
+        CalendarDialog panel=new CalendarDialog(a,en?"Service preparation":"До богослужіння",ui.scroll(body));
+        body.addView(ui.sectionLabel(date.weekday()+" · "+ChurchDate.full(date.civil,date.locale)));
+        for(String title:CommemorationUi.titles(date,date.record(a.data)))ui.above(body,ui.body(title,ui.ink),6);
+        body.addView(ui.link(R.drawable.ic_book,en?"Readings and rubrics":"Читання та устав","",()->LiturgicalDetails.show(a,date)));
+        List<ServiceTexts.Section> sections=ServiceTexts.forDay(date.jdn,date.calendarStyle,en);
+        if(!sections.isEmpty()){
+            ui.heading(body,en?"For the reader and choir":"Для читця й хору");
+            for(ServiceTexts.Section section:sections){
+                body.addView(ui.link(0,section.title,"",()->read(a,date,section)));
+                ui.rule(body);
+            }
+            ui.above(body,ui.metadata(en?
+                "Reading translations of the Slavonic texts. For combined feasts and transfers, follow the order appointed in your parish.":
+                "Переклади зі слов’янських богослужбових книг для читання. У разі збігу свят і перенесення служб звірте порядок із приписом своєї парафії.",ui.muted),14);
+        }else ui.above(body,ui.metadata(en?"No verified hymn selection for this day and style.":
+                "Для цього дня й стилю немає звіреної добірки піснеспівів.",ui.muted),10);
+        if(CalendarMath.supported(date.jdn+1)){
+            ChurchDate next=new ChurchDate(date.jdn+1,date.calendarStyle,date.locale);
+            panel.action((en?"Next day · ":"Наступний день · ")+ChurchDate.format(next.civil,next.locale),
+                    ()->{panel.dismiss();show(a,next);});
+        }
+        panel.show();
+    }
+    private static void read(MainActivity a,ChurchDate d,ServiceTexts.Section s){
+        LinearLayout text=a.ui.page();
+        text.setKeepScreenOn(true);
+        text.addView(a.ui.metadata(d.weekday()+" · "+ChurchDate.full(d.civil,d.locale),a.ui.muted));
+        for(String line:s.rows){
+            TextView t=a.ui.reading(line,CalendarUi.READING_SP,a.ui.ink);
+            t.setTextIsSelectable(true);
+            a.ui.above(text,t,12);
+        }
+        CalendarDialog.read(a,s.title,a.ui.scroll(text));
+    }
+    private ServicePage(){}
+}

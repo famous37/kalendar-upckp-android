@@ -11,6 +11,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 4. Огляд року · Year, month and week navigation, fasting periods, comparison of three styles with service readings, selectable feast and fast ICS export. Test selected date near New Year in all styles.
 
+5. До богослужіння · Existing reading editions of the Octoechos, Menaion, Common Menaion, katavasias, preceding evening, liturgy and Psalter are now available through the shared engine. These selections do not determine local combinations or replace an official service book.
+
 ## План · Scope
 - 24, 16. Спільна логіка і пошук · Parity, rank coverage, reading and service filters.
 - 10, 11, 22. Пом’яник, іменини та дні пам’яті · Private prayer lists, name days, commemorations, backup.

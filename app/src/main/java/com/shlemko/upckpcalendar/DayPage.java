@@ -71,6 +71,7 @@ final class DayPage {
         }
         page.addView(ui.link(R.drawable.ic_book, date.locale.getLanguage().equals("en")?"Readings and rubrics":"Читання та устав","",()->LiturgicalDetails.show(a,date)));
         boolean en=date.locale.getLanguage().equals("en");
+        page.addView(ui.link(R.drawable.ic_article,en?"Service preparation":"До богослужіння","",()->ServicePage.show(a,date)));
         java.util.List<String> events=PersonalCalendar.onDay(a,date);
         page.addView(ui.link(R.drawable.ic_cross_book,en?"Prayer list and name days":"Пом’яник та іменини",
                 events.isEmpty()?"":String.join("\n",events),()->PersonalCalendar.show(a)));

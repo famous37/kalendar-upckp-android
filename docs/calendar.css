@@ -329,3 +329,8 @@ dialog[data-kind=reader] .dialog-body>.rubrics{max-inline-size:var(--reading-wid
 #verses p{margin:.45em 0}
 #verses .verse-label{font: .78em var(--ui-font);font-variant-numeric:tabular-nums;color:var(--accent);margin-inline-end:.25em}
 #verses .rubric-meta{margin-top:1.25rem;border-top:1px solid var(--border);padding-top:.8em;color:var(--muted)}
+
+.service details{border-bottom:1px solid var(--border);padding:.35em 0}
+.service summary{font-family:var(--ui-font);font-size:1rem;color:var(--accent);min-height:44px;cursor:pointer;padding:.55em 0}
+.service .result>svg{flex:none;width:22px;height:22px}
+.service .rubric-meta{margin-top:1.5em;color:var(--muted)}

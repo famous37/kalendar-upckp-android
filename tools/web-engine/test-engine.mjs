@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import {initialize,day,details,favoriteDate} from '../../docs/android-engine.mjs';
+import {initialize,day,details,favoriteDate,serviceTexts} from '../../docs/android-engine.mjs';
 import {gJdn,easter,styleDate,styleJdn} from '../../docs/calendar-core.mjs';
 const read=n=>fs.readFileSync(new URL('../../docs/data/'+n,import.meta.url),'utf8');
 initialize(read('calendar.json'),read('calendar_en_2027.json'),read('lectionary_cycle.json'));
@@ -22,3 +22,11 @@ assert.equal(favoriteDate(mary.favorite,mary.j,0,'uk'),mary.j);
 const pascha=JSON.parse(details(gJdn(2027,5,2),0,'en'));
 assert.ok(pascha.rows.some(x=>/John|Jn 1|Pascha/i.test(x.text)));
 console.log('Shared Android liturgical engine: calendar, paired dates, readings, rubrics and fasting guidance verified.');
+
+for(const lang of ['uk','en']){
+  for(const style of [0,1]){
+    const parts=JSON.parse(serviceTexts(gJdn(2027,5,2),style,lang));
+    assert.ok(parts.some(x=>x.rows.some(t=>t.includes(lang==='en'?'Troparion':'Тропар'))));
+  }
+  assert.deepEqual(JSON.parse(serviceTexts(gJdn(2027,5,2),2,lang)),[]);
+}
