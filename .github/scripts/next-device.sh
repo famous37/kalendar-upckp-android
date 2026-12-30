@@ -25,6 +25,9 @@ run_calendar_checks() {
     grep -Eq 'OK \([1-9][0-9]* tests?\)' "$report"
     if grep -Eq 'INSTRUMENTATION_STATUS_CODE: -[1-4]' "$report"; then return 1; fi
 }
+run_calendar_checks glass "$ns.GlassReaderTest"
+adb exec-out run-as "$app" cat cache/glass.jpg > "$out/glass.jpg"
+test -s "$out/glass.jpg"
 run_calendar_checks delivery "$ns.CalendarDeliveryTest,$ns.ReminderRecoveryTest,$ns.WidgetHostRolloverTest"
 run_calendar_checks controls "$ns.CalendarDialogTest,$ns.PreferenceCompatibilityTest,$ns.DayScrollTest"
 run_calendar_checks print "$ns.CalendarPrintTest,$ns.PrintFormTest#realPrintEntryKeepsActionsVisibleAndSettingsAcrossRecreation,$ns.PrintFormTest#tallFormAndNumericKeyboardDoNotHideFooter"
