@@ -1,0 +1,4 @@
+# Історичні уточнення
+
+- **Матфей.** [Євсевій, Церковна історія, III, 39, 16](https://www.newadvent.org/fathers/250103.htm) наводить свідчення Папія про вислови Господа. [Огляд питання про мову й передання](https://www.newadvent.org/cathen/10057a.htm). Розрізнено збірку висловів та грецький євангельський текст.
+- **Гавриїл Білостоцький.** [Piotr Chomik, Święty Gabriel Zabłudowski – pomiędzy mitem a rzeczywistością](https://repozytorium.uwb.edu.pl/jspui/bitstream/11320/17369/1/P_Chomik_Swiety_Gabriel_Zabludowski.pdf) і [дослідження надгробного напису](https://www.slovene.ru/ojs/index.php/slovene/article/view/654). Усунуто анахронічну згадку про Гродненську губернію в XVII столітті. Відомості про шанування дитини відокремлено від пізнішого звинувачення в ритуальному вбивстві. Збережено церковне передання про віднайдення й перенесення мощей.
