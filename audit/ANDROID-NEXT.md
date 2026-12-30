@@ -25,3 +25,13 @@ ReaderSelectionsTest is included in the explicit device suite. Android compilati
 Особистий пом’яник зберігається на пристрої. До зміни інсталяції треба перевірити ручну копію JSON. Вона не зашифрована. Копія вихідного коду не містить приватних записів користувача.
 
 The reserved test version is 4.3.0-alpha.3 (43003). Before an update, compare the actual signing certificate with the installed test app. Do not remove the existing app or clear its data to resolve an incompatible signature. Confirm export, restore and conflict handling in a separate test profile. The stable 4.2.4 application ID and version remain unchanged.
+
+## Додаткова перевірка віджетів та ярликів · Launcher follow-up
+
+У трьох віджетах Android 7 картка з тлом і ділянкою натискання тепер займає всю надану площу. Збережено відступи, шрифти, розміри зображень і дочірні елементи. Для Android 8 і новіших у [визначенні адаптивної піктограми](https://developer.android.com/develop/ui/views/launch/icon_design_adaptive) є окремий монохромний шар. Кольорові шари й піктограма Android 7 залишилися без змін.
+
+`tools/test-calendar-launchers.py` checks all six widget layouts and all three icon variants. Two device tests in `NextCalendarTest` exercise the two labels in four locale configurations, icon inflation and `RemoteViews` measurement. They complement the separate `WidgetHostRolloverTest` for real host updates. The default device workflow uses API 35. Android 7 and 8 need separate runs.
+
+- Two API 33 manifest attributes stay enabled. Older devices retain `MainActivity.onBackPressed()` and in-app language selection. Android 13 system app-language changes still need a check against manual choices.
+- The Russian resource directory contains only Ukrainian launcher and widget labels. Keeping the two offered interface languages and the stable label for the production build is deliberate.
+- WorkManager remains at 2.10.1 pending compatibility testing. Both custom views require runtime data. Keep their existing constructors until a real XML use case is tested. No warnings were suppressed.

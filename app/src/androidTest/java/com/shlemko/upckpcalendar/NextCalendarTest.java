@@ -122,4 +122,60 @@ public class NextCalendarTest {
         }
         pressBack();pressBack();
     }
+    @Test public void launcherLabelsAndAdaptiveLayers(){
+        rule.getScenario().onActivity(a->{
+            for(String tag:new String[]{"uk-UA","ru-RU","en-GB","am-ET"}){
+                android.content.res.Configuration cfg=new android.content.res.Configuration(
+                        a.getResources().getConfiguration());
+                cfg.setLocale(java.util.Locale.forLanguageTag(tag));
+                android.content.Context local=a.createConfigurationContext(cfg);
+                boolean uk=tag.startsWith("uk-")||tag.startsWith("ru-");
+                assertEquals(tag,uk?"Церковний календар":"Orthodox Church Calendar",
+                        local.getString(R.string.launcher_name));
+                assertEquals(tag,uk?"Церковний календар (тест)":"Church Calendar (Test)",
+                        local.getString(R.string.launcher_personal));
+            }
+            android.graphics.drawable.Drawable icon=a.getDrawable(R.mipmap.ic_church_calendar);
+            assertNotNull(icon);
+            if(android.os.Build.VERSION.SDK_INT>=26)checkAdaptiveLayers(icon);
+        });
+    }
+    @androidx.annotation.RequiresApi(26)
+    private static void checkAdaptiveLayers(android.graphics.drawable.Drawable icon){
+        assertTrue(icon instanceof android.graphics.drawable.AdaptiveIconDrawable);
+        android.graphics.drawable.AdaptiveIconDrawable adaptive=
+                (android.graphics.drawable.AdaptiveIconDrawable)icon;
+        assertNotNull(adaptive.getForeground());
+        assertNotNull(adaptive.getBackground());
+        if(android.os.Build.VERSION.SDK_INT>=33)assertNotNull(adaptive.getMonochrome());
+    }
+    @Test public void remoteCalendarCardsFillEveryHostSize(){
+        rule.getScenario().onActivity(a->{
+            int[] layouts={R.layout.widget_calendar_compact,R.layout.widget_calendar,
+                    R.layout.widget_calendar_large};
+            int[][] dp={{130,62},{180,95},{320,210}};
+            float density=a.getResources().getDisplayMetrics().density;
+            for(int i=0;i<layouts.length;i++){
+                int w=Math.round(dp[i][0]*density),h=Math.round(dp[i][1]*density);
+                android.widget.RemoteViews template=new android.widget.RemoteViews(
+                        a.getPackageName(),layouts[i]);
+                template.setTextViewText(R.id.widget_date,"01.05.2027");
+                template.setTextViewText(R.id.widget_saints,"Святі дня");
+                android.widget.FrameLayout host=new android.widget.FrameLayout(a);
+                View root=template.apply(a,host);
+                host.addView(root);
+                host.measure(View.MeasureSpec.makeMeasureSpec(w,View.MeasureSpec.EXACTLY),
+                        View.MeasureSpec.makeMeasureSpec(h,View.MeasureSpec.EXACTLY));
+                host.layout(0,0,w,h);
+                View card=root.findViewById(R.id.widget_card);
+                assertSame(root,card);
+                assertNotNull(card.getBackground());
+                assertEquals(w,card.getWidth());
+                assertEquals(h,card.getHeight());
+                TextView date=card.findViewById(R.id.widget_date);
+                assertEquals("01.05.2027",date.getText().toString());
+                assertTrue(date.getWidth()>0&&date.getHeight()>0);
+            }
+        });
+    }
 }
