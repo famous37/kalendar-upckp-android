@@ -105,3 +105,28 @@ Thursday Vespers through Friday Matins and the Beatitudes. The first of the addi
 - Both Slavonic copies have victors over barbarians here, in contrast to the defenders in the related Monday sticheron.
 - The Slavonic Vespers hymn at 44 has a disobedient assembly. Here it is an unbelieving assembly.
 - Greek 735 concludes on the following line. This stanza speaks of the Son united with the Father and the Spirit.
+
+## Tone 4 Saturday hymns
+
+The seven groups contain 7, 4, 3, 4, 7, 4 and 6 positions. The first sticheron is sung twice, and the doxology at the Praises is split. Nine positions have doxology cues.
+
+Both languages passed a separate render with the calendar generator. 7 groups, 35 positions, 24 new bilingual texts and 11 references. All references resolved. The translations await editorial review.
+
+- [Greek comparison](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone4Sat.htm)
+- [Source](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/4_7.html)
+- [Parallel source](https://blagovist.info/oktoikh-hlas-4-subota)
+- [Ukrainian comparison source](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-4-subota-2/)
+- [Ukrainian vespers source](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-4-pyatnytsya/)
+
+Checked on 2026-12-30. Slavonic 23–63, 151–170 and 351–390. Parallel Slavonic 91–127, 222–241 and 427–465. Ukrainian Friday 252–291 and Saturday 20–40 and 225–265. Greek locators include corresponding stanzas at different positions.
+
+Friday Vespers, two sets of Saturday sessional hymns, the Praises, the Matins aposticha and the Beatitudes in Slavonic order. The service directions are referred to Tone 1 at 23. Canons and fixed psalm verses are separate.
+
+- Both Slavonic headings and Ukrainian 263 direct a repeat of the opening sticheron. The later heading at 39 does not impose a condition about the Menaion.
+- Both Slavonic Saturday positions give a contrite soul. The Thursday version and Greek 723 refer to the cold endured by the martyrs.
+- The entire Theotokion occupies Slavonic 50–51 and 116–117, Ukrainian 279 and Greek 38. The single position includes the shepherd finding the lost sheep.
+- The Greek order differs. It places this hymn after the Amomos, and both hymns at Slavonic 163 and 166 after the first recitation.
+- The first martyrikon at the Praises repeats the Friday aposticha reading. The Greek sequence opens with the next hymn.
+- At the Praises the doxology is divided between the funeral sticheron at 360 and the Theotokion at 361.
+- Ukrainian 245 continues at 247. The Greek aposticha add a separate funeral hymn at 762 before the Theotokion. Neither Slavonic witness has it here.
+- The two operations and the two wills in Christ are expressly affirmed in the Slavonic and the Greek.

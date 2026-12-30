@@ -418,3 +418,7 @@ After consolidation, Monday Matins has 75 new records and ten references. Friday
 - [Commit](https://github.com/famous37/kalendar-upckp-android/commit/a767cc6763621fceced097b6f3ed2d4b75341683) `a767cc6763621fceced097b6f3ed2d4b75341683`
 - Git tree `21054e64a070990c90bf5d9e3354068789e65386`
 - SHA-256 of the inner source ZIP `077545289982ec62c3bfa5a58092c629598c6784ca7e69e4beba895810e93ff6`
+
+[Перевірка Android і браузера](https://github.com/famous37/kalendar-upckp-android/actions/runs/52738861664) завершилася успішно. Android пройшов 212 тестів. Перевірка коду дала шість попереджень і жодної помилки. Після відновлення з архіву обидва мовні пакети збіглися побайтно з вебверсією. Перевірено 63 обов’язкові файли кешу, 10 956 поєднань дати, стилю та мови за 2026–2030 роки й 24 874 покликання на Псалтир.
+
+Chromium at 320 px checked each language offline after reload. It traversed 96 selections, 768 sections, 3,607 positions and 210 comparison links per language. Each language has 3,127 distinct text strings. The two packs together use 3,031 bilingual records from the JSON corpus and additional shared texts from the Java engine. No APK or device run was requested by this checkpoint.

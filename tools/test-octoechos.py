@@ -30,6 +30,11 @@ for lang in ('uk','en'):
         assert conditional_rows==([3,4,5] if b['day'] in (2,4,6) else []), b['key']
     opening=fourth_week[4]['groups'][0][1]
     assert opening[3]==opening[4] and opening[3]!=opening[5]
+    saturday4=fourth_week[5]['groups']
+    assert [len(rows) for _,rows in saturday4]==[7,4,3,4,7,4,6]
+    assert saturday4[0][1][0]==saturday4[0][1][1]
+    assert saturday4[4][1][-2][0].startswith('Слава…' if lang=='uk' else 'Glory…')
+    assert saturday4[4][1][-1][0].startswith('І нині…' if lang=='uk' else 'Both now…')
     assert all(bool(b['evening'])==(b in compline) for b in pack)
     for tone,(_,count,_,_,_) in TONES.items():
         assert [b['ukEdition'].split('/')[-2] for b in compline if b['tone']==tone]==[
