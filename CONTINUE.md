@@ -17,6 +17,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 7. Резервна копія · The local JSON format includes prayer lists, name days and favourites. No automatic sync. Files are unencrypted. Review changes before import, keep local data on conflicts. UI preferences are outside this first schema.
 
+8. Листівки · Settings → Create a card. Four PNG layouts, public date and feast only, optional original artwork with attribution. Keep prayer names outside this path.
+
 ## План · Scope
 - 24, 16. Спільна логіка і пошук · Parity, rank coverage, reading and service filters.
 - 10, 11, 22. Пом’яник, іменини та дні пам’яті · Private prayer lists, name days, commemorations, backup.
