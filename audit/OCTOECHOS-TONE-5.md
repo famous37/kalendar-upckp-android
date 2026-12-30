@@ -183,3 +183,16 @@ Church Slavonic 61–148, parallel Slavonic 480–568, Ukrainian Tuesday Complin
 - [Слов’янська паралель](https://octoechos.org/t5-4-wednesday.html)
 - [Українське видання](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-5-vivtorok/)
 - [Грецький Ірмологій](https://azbyka.ru/otechnik/greek/irmologij-i-samoglasny-na-grecheskom-jazyke/)
+
+## Глас 5. Повечір’я на четвер
+
+Середа ввечері. В обох мовах перевірено 42 позиції. 34 нових тексти охоплюють 32 тропарі, сідальний і окремий ірмос третьої пісні. Сім ірмосів спільні з катавасіями Вознесіння. Третій ірмос прославляє триденне воскресіння, грецький відповідник прославляє Вознесіння. Грецькою звірено тільки ірмоси.
+
+Заспів у рядку 66 збігається з повечір’ям на вівторок, його збережено один раз перед першим тропарем. Після шостої пісні тричі «Господи, помилуй», славослів’я й сідальний. У кінці «Достойно є», поклін, Трисвяте, після «Отче наш» тропарі, звичайне продовження й відпуст. Переклади потребують редакторської перевірки.
+
+Church Slavonic 59–154, parallel Slavonic 473–566, Ukrainian Wednesday Compline 288–385. Greek irmos lines indicate the opening texts in the Heirmologion. The Greek witness covers irmoi only.
+
+- [Слов’янський Октоїх](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/5_5.html)
+- [Слов’янська паралель](https://octoechos.org/t5-5-thursday.html)
+- [Українське видання](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-5-sereda/)
+- [Грецький Ірмологій](https://azbyka.ru/otechnik/greek/irmologij-i-samoglasny-na-grecheskom-jazyke/)

@@ -9,12 +9,12 @@ TONES = {
     2: (6, 6, 6, 216, 1040),
     3: (6, 6, 6, 216, 1032),
     4: (6, 6, 6, 216, 1046),
-    5: (6, 3, 0, 93, 415),
+    5: (6, 4, 0, 102, 457),
     6: (0, 0, 0, 24, 102),
     7: (0, 0, 0, 24, 97),
     8: (0, 0, 0, 24, 96),
 }
-BILINGUAL_RECORDS = 4079
+BILINGUAL_RECORDS = 4113
 WEEKDAYS = ('monday','tuesday','wednesday','thursday','friday','saturday')
 SUNDAY = ('first_resurrection','cross_resurrection','theotokos')
 MATINS = (('penitential','angels'), ('penitential_tuesday','forerunner_tuesday'),
