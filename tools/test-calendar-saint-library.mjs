@@ -6,7 +6,7 @@ import {gJdn,styleDate,MIN_JDN,MAX_JDN} from '../docs/calendar-core.mjs';
 import {eventTarget,fixedTarget,saintIndex,lifePeriod,profileArtId} from '../docs/saint-library.mjs';
 
 const data=JSON.parse(readFileSync(new URL('../app/src/main/assets/saints-starter.json',import.meta.url),'utf8'));
-assert.ok(data.length>=35);
+assert.ok(data.length>=47);
 assert.equal(new Set(data.map(s=>s.key)).size,data.length);
 const artDir=process.env.ART_DIR||fileURLToPath(new URL('../app/src/main/assets/art/',import.meta.url));
 // Explicitly reviewed individual depictions. Exclude shared scenes and namesakes.
@@ -14,7 +14,7 @@ const matches=Object.fromEntries([
   'basil','gregory_theologian','chrysostom','theodosius_caves','agapitus_kyiv_caves',
   'anthony_kyiv_caves_svensk','olga','nestor_chronicler','gregory_nyssa','leo_great',
   'gregory_dialogist','cyril_jerusalem','gregory_palamas','anthony_great',
-  'maximus_confessor','john_climacus','mary_egypt'
+  'maximus_confessor','john_climacus','mary_egypt','job_pochaiv','theodosius_chernihiv'
 ].map(key=>[key,key]));
 matches.damian_healer_caves='damian_kyiv_caves';
 matches.sava_sanctified='sabbas_sanctified';
@@ -60,8 +60,8 @@ for(const saint of data){
 const day=(m,d,style='julian',q='')=>saintIndex(data,{j:gJdn(2027,m,d),style,lang:'en'},q);
 const keys=items=>items.map(s=>s.key).sort();
 const filter=(category,period='',query='')=>keys(saintIndex(data,{j:gJdn(2027,1,1),style:'julian',lang:'uk'},query,{category,period}).saints);
-assert.equal(filter('venerable').length,20);
-assert.equal(filter('hierarch').length,12);
+assert.equal(filter('venerable').length,30);
+assert.equal(filter('hierarch').length,14);
 assert.equal(filter('equal_apostles').length,3);
 assert.deepEqual(filter('hierarch','360'),['ambrose_milan','athanasius_alexandria','basil','chrysostom','cyril_jerusalem','gregory_nyssa','gregory_theologian']);
 assert.deepEqual(filter('venerable','350 – 380'),['anthony_great','ephrem_syrian','macrina_younger']);
@@ -95,6 +95,12 @@ for(const j of [MIN_JDN,MAX_JDN])for(const style of ['julian','revised','gregori
   }
 }
 console.log('Synaxarion verified across three calendar styles and both languages.');
+// A shared first name must not merge two different people or their dates.
+assert.deepEqual(keys(day(1,1,'julian','Амфілохій').saints),['amphilochius_pochaiv','amphilochius_volhynia']);
+assert.deepEqual(keys(day(5,12,'julian','Amphilochius').fixed),['amphilochius_pochaiv']);
+assert.deepEqual(keys(day(10,23,'julian','Amphilochius').fixed),['amphilochius_volhynia']);
+assert.deepEqual(day(5,12,'revised','Amphilochius').anniversaries.map(e=>e.event.date),['2002-05-12']);
+assert.deepEqual(day(2,18,'revised','Theodosius').anniversaries.map(e=>e.event.date),['1696-02-05']);
 const milestones=JSON.parse(readFileSync(new URL('../app/src/main/assets/church-history.json',import.meta.url),'utf8'));
 for(const style of ['julian','revised','gregorian'])for(const lang of ['uk','en']){
  const index=(j,q='')=>saintIndex(data,{j,style,lang,milestones},q);

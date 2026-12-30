@@ -162,6 +162,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 65. Додати іменини тепер можна з кожної дати в житії. Ім’я людини вписують окремо. Тест у браузері охопив дві мови, три стилі та обидві дати Василія Великого. The selected saint, date and calendar carry over without changing the day on screen. Cancel returns to the expanded life. Android device test added, execution pending.
 
+66. Дванадцять двомовних житій, 22 прив’язки, дев’ять історичних подій та два індивідуальні зображення з каталогу. У тестах окремо перевірено обох Амфілохіїв. The Synaxarion now has 47 lives, 80 fixed links, 93 source links and 21 reviewed depictions. The timeline has 30 entries, including 14 independent events.
+
 ### Повторна перевірка · Reproduce
 
 Use the extracted browser artifact from the verified run as `preview`. A raw repository checkout does not contain the generated engine and Bible packs.

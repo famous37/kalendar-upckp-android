@@ -1204,5 +1204,471 @@
         "url": "https://www.oca.org/saints/lives/2026/12/31/103701-venerable-melania-the-younger-of-rome"
       }
     ]
+  },
+  {
+    "key": "gregory_wonderworker_caves",
+    "dates": [
+      "01-08",
+      "09-28"
+    ],
+    "years": "† 1093",
+    "category": "venerable",
+    "lifeYears": [
+      null,
+      1093
+    ],
+    "uk": {
+      "name": "Преподобний Григорій, чудотворець Печерський",
+      "life": "Григорій навчався чернечого життя у преподобного Феодосія в Києві. Його єдиним майном були книги. За монастирським переказом, князь Ростислав наказав утопити ченця в Дніпрі.",
+      "works": "Києво-Печерський патерик оповідає, як Григорій зустрічав злодіїв, що зазіхали на його книги й городину. Після розмови з ченцем вони каялися і бралися до чесної праці."
+    },
+    "en": {
+      "name": "St Gregory the Wonderworker of the Kyiv Caves",
+      "life": "Gregory learnt the monastic way of life from St Theodosius in Kyiv. His books were his only possessions. According to monastic tradition, Prince Rostyslav ordered him drowned in the Dnipro.",
+      "works": "The Kyiv Caves Patericon recounts how Gregory spoke with thieves who came for his books or the produce of his garden. They repented and began to earn an honest living."
+    },
+    "sources": [
+      {
+        "title": "Києво-Печерський патерик · Слово 28",
+        "url": "https://izbornyk.org.ua/paterikon/pat28.htm"
+      },
+      {
+        "title": "Orthodox Church in America · St Gregory the Wonderworker of the Kyiv Caves",
+        "url": "https://www.oca.org/saints/lives/2026/01/08/100115-venerable-gregory-wonderworker-of-the-kiev-near-caves"
+      }
+    ]
+  },
+  {
+    "key": "ephraim_pereiaslav",
+    "dates": [
+      "01-28",
+      "09-28"
+    ],
+    "years": "† ≈1098",
+    "category": "venerable",
+    "lifeYears": [
+      null,
+      1098
+    ],
+    "uk": {
+      "name": "Преподобний Єфрем Печерський, єпископ Переяславський",
+      "life": "Єфрем відав скарбницею київського князя Ізяслава Ярославича. Ставши ченцем Печерського монастиря, з благословення преподобного Антонія вирушив до Константинополя. Згодом очолив Переяславську єпархію.",
+      "works": "На прохання преподобного Феодосія Єфрем переписав у Константинополі Студійський устав для київської братії. У Переяславі дбав про будівництво храмів і притулків для вбогих та подорожніх."
+    },
+    "en": {
+      "name": "St Ephraim of the Kyiv Caves, Bishop of Pereiaslav",
+      "life": "Ephraim served as treasurer to Prince Iziaslav Yaroslavich of Kyiv. After becoming a monk of the Caves, he travelled to Constantinople with St Anthony’s blessing. He later became bishop of Pereiaslav.",
+      "works": "At the request of St Theodosius, Ephraim copied the Studite rule in Constantinople for the monks in Kyiv. In Pereiaslav he built churches and provided lodgings for the poor and for travellers."
+    },
+    "sources": [
+      {
+        "title": "Наша Парафія · Преподобний Єфрем Печерський, єпископ Переяславський",
+        "url": "https://parafia.org.ua/biblioteka/knygy-broshury/zhyttya-svyatyh/prepodobnyj-efrem-pecherskyj-jepyskop-pereyaslavskyj/"
+      },
+      {
+        "title": "Orthodox Church in America · St Ephraim of the Kyiv Caves, Bishop of Pereiaslav",
+        "url": "https://www.oca.org/saints/lives/2026/01/28/100331-saint-ephraim-bishop-of-pereyaslavl-kiev-caves-far-caves"
+      }
+    ]
+  },
+  {
+    "key": "theodosius_chernihiv",
+    "artId": "theodosius_chernihiv",
+    "dates": [
+      "02-05",
+      "09-09"
+    ],
+    "years": "† 1696",
+    "category": "hierarch",
+    "lifeYears": [
+      null,
+      1696
+    ],
+    "uk": {
+      "name": "Святитель Феодосій Углицький, архієпископ Чернігівський",
+      "life": "Феодосій походив зі священничої родини з Поділля. Навчався в Київській братській школі. Був ігуменом Видубицького монастиря в Києві, а згодом архимандритом Єлецького монастиря в Чернігові.",
+      "works": "У Видубицькому монастирі Феодосій зібрав хор і заснував скит для братів, які прагнули усамітнення. На Чернігівській катедрі дбав про освіту духовенства й запрошував учених ченців із Києва."
+    },
+    "en": {
+      "name": "St Theodosius Uhlytskyi, Archbishop of Chernihiv",
+      "life": "Born into a priest’s family in Podillia, Theodosius studied at the Kyiv Brotherhood School. He served as abbot of the Vydubychi Monastery in Kyiv and later as archimandrite of the Yelets Monastery in Chernihiv.",
+      "works": "At Vydubychi he formed a choir and founded a skete for monks seeking solitude. As archbishop of Chernihiv he invited learned monks from Kyiv to help educate the clergy."
+    },
+    "sources": [
+      {
+        "title": "Orthodox Church in America · St Theodosius Uhlytskyi, Archbishop of Chernihiv",
+        "url": "https://www.oca.org/saints/lives/2026/02/05/100432-repose-of-saint-theodosius-of-chernigov"
+      },
+      {
+        "title": "Свято-Вознесенський монастир ПЦУ · Святитель Феодосій Чернігівський",
+        "url": "https://monasteryocu.org/publications/5-lyutoho-svyatytelya-feodosiya-arkhiyepyskopa-chernihivskoho"
+      }
+    ],
+    "history": [
+      {
+        "date": "1696-02-05",
+        "uk": "Упокоївся святитель Феодосій, архієпископ Чернігівський.",
+        "en": "St Theodosius, Archbishop of Chernihiv, died.",
+        "calendar": "julian"
+      },
+      {
+        "date": "1896-09-09",
+        "uk": "У Чернігові відбулося прославлення святителя Феодосія Углицького.",
+        "en": "St Theodosius Uhlytskyi was glorified in Chernihiv.",
+        "calendar": "julian"
+      }
+    ]
+  },
+  {
+    "key": "erasmus_caves",
+    "dates": [
+      "02-24",
+      "09-28"
+    ],
+    "years": "† ≈1160",
+    "category": "venerable",
+    "lifeYears": [
+      null,
+      1160
+    ],
+    "uk": {
+      "name": "Преподобний Еразм Печерський",
+      "life": "Еразм віддав свій статок на оздоблення Печерського храму в Києві. Згодом засумнівався, чи не краще було б роздати все вбогим, і занепав духом. Під час тяжкої хвороби покаявся перед братією і прийняв схиму.",
+      "works": "У посланні до ченця Полікарпа єпископ Симон згадує ікони, для яких Еразм замовив коштовні шати. За часів Симона ці ікони ще можна було бачити над вівтарем."
+    },
+    "en": {
+      "name": "St Erasmus of the Kyiv Caves",
+      "life": "Erasmus devoted his fortune to adorning the monastery church in Kyiv. He grew despondent, wondering whether he should have given it all to the poor. During a severe illness he confessed before the brethren and took the monastic schema.",
+      "works": "In a letter to the monk Polycarp, Bishop Simon describes the precious coverings Erasmus provided for the icons. In Simon’s day the icons could still be seen above the altar."
+    },
+    "sources": [
+      {
+        "title": "Києво-Печерський патерик · Слово 21",
+        "url": "https://izbornyk.org.ua/paterikon/pat21.htm"
+      },
+      {
+        "title": "Orthodox Church in America · St Erasmus of the Kyiv Caves",
+        "url": "https://www.oca.org/saints/lives/2026/02/24/100604-venerable-erasmus-of-the-kiev-near-caves"
+      }
+    ]
+  },
+  {
+    "key": "titus_presbyter_caves",
+    "dates": [
+      "02-27",
+      "09-28"
+    ],
+    "years": "† ≈1190",
+    "category": "venerable",
+    "lifeYears": [
+      null,
+      1190
+    ],
+    "uk": {
+      "name": "Преподобний Тит, пресвітер Печерський",
+      "life": "Священник Тит і диякон Євагрій служили в Печерському монастирі в Києві. Колись близькі друзі, вони так посварилися, що навіть у храмі уникали один одного.",
+      "works": "У Києво-Печерському патерику є оповідь про те, як тяжко хворий Тит попросив братію привести Євагрія до його ложа. Зі сльозами він просив у колишнього друга прощення."
+    },
+    "en": {
+      "name": "St Titus the Presbyter of the Kyiv Caves",
+      "life": "Titus, a priest, and Evagrius, a deacon, served together at the Caves Monastery in Kyiv. Once close friends, they became so estranged that they avoided each other even in church.",
+      "works": "The Kyiv Caves Patericon tells how Titus, gravely ill, asked the monks to bring Evagrius to his bedside. In tears he begged his former friend to forgive him."
+    },
+    "sources": [
+      {
+        "title": "Києво-Печерський патерик · Слово 23",
+        "url": "https://izbornyk.org.ua/paterikon/pat23.htm"
+      },
+      {
+        "title": "Orthodox Church in America · St Titus the Presbyter of the Kyiv Caves",
+        "url": "https://www.oca.org/saints/lives/2026/02/27/100611-venerable-titus-the-presbyter-of-the-kiev-near-caves"
+      }
+    ]
+  },
+  {
+    "key": "stephen_volhynia",
+    "dates": [
+      "04-27"
+    ],
+    "years": "† 1094",
+    "category": "venerable",
+    "lifeYears": [
+      null,
+      1094
+    ],
+    "uk": {
+      "name": "Преподобний Стефан, ігумен Печерський, єпископ Володимиро-Волинський",
+      "life": "У Києво-Печерському монастирі Стефан керував співом братії. Ченці обрали його наступником ігумена Феодосія. Згодом він став єпископом Володимира на Волині.",
+      "works": "За ігуменства Стефана тривало будівництво Успенського собору. Залишивши Печерську обитель, Стефан заснував у Києві на Клові монастир на честь Покладення ризи Пресвятої Богородиці."
+    },
+    "en": {
+      "name": "St Stephen, Abbot of the Kyiv Caves and Bishop of Volodymyr in Volhynia",
+      "life": "Stephen led the singing at the Caves Monastery in Kyiv. The monks chose him to succeed St Theodosius as abbot. He later became bishop of Volodymyr in Volhynia.",
+      "works": "Work on the Dormition Cathedral continued during his abbacy. After leaving the Caves, Stephen founded a monastery at Klov in Kyiv dedicated to the Placing of the Robe of the Mother of God."
+    },
+    "sources": [
+      {
+        "title": "Наша Парафія · Преподобний Стефан, ігумен Печерський",
+        "url": "https://parafia.org.ua/biblioteka/knygy-broshury/zhyttya-svyatyh/prepodobnyj-stefan-ihumen/"
+      },
+      {
+        "title": "Orthodox Church in America · St Stephen, Abbot of the Kyiv Caves and Bishop of Volodymyr in Volhynia",
+        "url": "https://www.oca.org/saints/lives/2026/04/27/101213-venerable-stephen-abbot-of-the-kiev-far-caves-and-bishop-of-vlad"
+      }
+    ],
+    "history": [
+      {
+        "date": "1094-04-27",
+        "uk": "Упокоївся преподобний Стефан, колишній ігумен Печерський і єпископ Володимира на Волині.",
+        "en": "St Stephen, former abbot of the Kyiv Caves and Bishop of Volodymyr in Volhynia, died.",
+        "calendar": "julian"
+      }
+    ]
+  },
+  {
+    "key": "amphilochius_pochaiv",
+    "dates": [
+      "04-29"
+    ],
+    "years": "1894–1971",
+    "category": "venerable",
+    "lifeYears": [
+      1894,
+      1971
+    ],
+    "uk": {
+      "name": "Преподобний Амфілохій Почаївський",
+      "life": "Яків Головатюк народився в селі Мала Іловиця на Тернопільщині. У Почаївській лаврі прийняв чернечий постриг з іменем Йосиф. Згодом, під час постригу у велику схиму, дістав ім’я Амфілохій.",
+      "works": "До отця Йосифа приходили по допомогу хворі та їхні рідні. 1962 року, коли радянська влада спробувала відібрати в лаври Троїцький собор, він разом із вірянами став на захист храму."
+    },
+    "en": {
+      "name": "St Amphilochius of Pochaiv",
+      "life": "Yakiv Holovatiuk was born in Mala Ilovytsia in the Ternopil region. At the Pochaiv Lavra he was tonsured a monk with the name Joseph. He later received the name Amphilochius when he took the Great Schema.",
+      "works": "Sick people and their families came to Fr Joseph for help. In 1962 he joined local worshippers in defending Holy Trinity Cathedral when the Soviet authorities tried to seize it from the Lavra."
+    },
+    "sources": [
+      {
+        "title": "Тернопільська єпархія ПЦУ · Преподобний Амфілохій Почаївський",
+        "url": "https://cerkva.te.ua/prepodobnyj-amfilohij-pochayivskyj/"
+      },
+      {
+        "title": "Вінницько-Барська єпархія · Преподобний Амфілохій Почаївський",
+        "url": "https://orthodox.vinnica.ua/en/prepodobnyy-amfilokhiy-pochayivskyy"
+      }
+    ],
+    "history": [
+      {
+        "date": "1971-01-01",
+        "uk": "Упокоївся преподобний Амфілохій Почаївський.",
+        "en": "St Amphilochius of Pochaiv died.",
+        "calendar": "gregorian"
+      },
+      {
+        "date": "2002-05-12",
+        "uk": "У Почаєві відбулося прославлення преподобного Амфілохія.",
+        "en": "St Amphilochius was glorified in Pochaiv.",
+        "calendar": "gregorian"
+      }
+    ]
+  },
+  {
+    "key": "job_pochaiv",
+    "artId": "job_pochaiv",
+    "dates": [
+      "05-06",
+      "08-28",
+      "10-28"
+    ],
+    "years": "≈1551–1651",
+    "category": "venerable",
+    "lifeYears": [
+      1551,
+      1651
+    ],
+    "uk": {
+      "name": "Преподобний Іов Почаївський",
+      "life": "Іван Желізо походив із Покуття. На прохання князя Василя-Костянтина Острозького прийшов до Хрестовоздвиженського монастиря в Дубні, де став ігуменом. Згодом оселився в печері на Почаївській горі. Тамтешня братія обрала його настоятелем.",
+      "works": "Іов дбав про переписування й поширення православних книг. Його повчання увійшли до збірки «Пчола Почаївська». Житіє ігумена уклав його учень, ієромонах Досифей."
+    },
+    "en": {
+      "name": "St Job, Abbot of Pochaiv",
+      "life": "Ivan Zhelizo came from Pokuttia. At the request of Prince Vasyl-Kostiantyn Ostrozkyi he went to the Monastery of the Exaltation of the Cross in Dubno, where he became abbot. Later he settled in a cave on Pochaiv Hill. The monks there elected him their superior.",
+      "works": "Job helped copy and circulate Orthodox books. His teachings are collected in The Bee of Pochaiv. His disciple Dositheus, a priest-monk, wrote his Life."
+    },
+    "sources": [
+      {
+        "title": "Тернопільщина · Іов Почаївський",
+        "url": "https://irp.te.ua/iov-pochaivskyj/"
+      },
+      {
+        "title": "Orthodox Church in America · St Job, Abbot of Pochaiv",
+        "url": "https://www.oca.org/saints/lives/2026/10/28/103087-repose-of-venerable-job-the-wonderworker-abbot-of-pochaev"
+      },
+      {
+        "title": "Orthodox Church in America · Recovery of the relics of St Job of Pochaiv",
+        "url": "https://www.oca.org/saints/lives/2026/08/28/102415-recovery-of-the-relics-of-saint-job-of-pochaev"
+      }
+    ],
+    "history": [
+      {
+        "date": "1651-10-28",
+        "uk": "Упокоївся преподобний Іов, ігумен Почаївський.",
+        "en": "St Job, Abbot of Pochaiv, died.",
+        "calendar": "julian"
+      },
+      {
+        "date": "1659-08-28",
+        "uk": "У Почаєві знайдено мощі преподобного Іова.",
+        "en": "The relics of St Job were uncovered in Pochaiv.",
+        "calendar": "julian"
+      }
+    ]
+  },
+  {
+    "key": "polycarp_archimandrite_caves",
+    "dates": [
+      "07-24",
+      "09-28"
+    ],
+    "years": "† 1182",
+    "category": "venerable",
+    "lifeYears": [
+      null,
+      1182
+    ],
+    "uk": {
+      "name": "Преподобний Полікарп, архимандрит Печерський",
+      "life": "У XII столітті Полікарп очолював Печерський монастир у Києві. Серед тих, хто приходив до нього за духовною порадою, був київський князь Ростислав, який мріяв про чернецтво.",
+      "works": "У розмові з Ростиславом Полікарп нагадав князеві про його обов’язок чинити праведний суд. Києво-Печерський патерик зберіг розповідь про поховання архимандрита й обрання його наступника Василія."
+    },
+    "en": {
+      "name": "St Polycarp, Archimandrite of the Kyiv Caves",
+      "life": "Polycarp led the Caves Monastery in Kyiv in the twelfth century. Prince Rostyslav of Kyiv, who longed to become a monk, was among those who sought his spiritual counsel.",
+      "works": "Polycarp reminded Rostyslav of his duty as a prince to judge justly. The Kyiv Caves Patericon records the archimandrite’s burial and the election of Basil as his successor."
+    },
+    "sources": [
+      {
+        "title": "Києво-Печерський патерик · Слово 38",
+        "url": "https://litopys.org.ua/paterikon/pat38.htm"
+      },
+      {
+        "title": "Orthodox Church in America · St Polycarp, Archimandrite of the Kyiv Caves",
+        "url": "https://www.oca.org/saints/lives/2026/07/24/102085-venerable-polycarp-archimandrite-of-the-kiev-far-caves"
+      }
+    ],
+    "history": [
+      {
+        "date": "1182-07-24",
+        "uk": "Упокоївся преподобний Полікарп, архимандрит Києво-Печерського монастиря.",
+        "en": "St Polycarp, Archimandrite of the Caves Monastery in Kyiv, died.",
+        "calendar": "julian"
+      }
+    ]
+  },
+  {
+    "key": "moses_hungarian_caves",
+    "dates": [
+      "07-26",
+      "09-28"
+    ],
+    "years": "† ≈1043",
+    "category": "venerable",
+    "lifeYears": [
+      null,
+      1043
+    ],
+    "uk": {
+      "name": "Преподобний Мойсей Угрин Печерський",
+      "life": "Мойсей був угорцем і служив князеві Борису. Після загибелі князя знайшов притулок у князівни Предслави в Києві. Коли 1018 року Болеслав Хоробрий захопив місто, Мойсея вивезли до Польщі як бранця.",
+      "works": "За Києво-Печерським патериком, у полоні Мойсей відмовився від примусового шлюбу й таємно прийняв постриг від афонського ієромонаха. Пам’ять про нього збереглася в Ближніх печерах Київської лаври."
+    },
+    "en": {
+      "name": "St Moses the Hungarian of the Kyiv Caves",
+      "life": "Moses, a Hungarian, served Prince Boris. After the prince was killed, Moses found refuge with Princess Predslava in Kyiv. When Bolesław took the city in 1018, Moses was taken captive to Poland.",
+      "works": "The Kyiv Caves Patericon relates that Moses resisted a forced marriage while in captivity. A priest-monk from Mount Athos secretly tonsured him. His memory is honoured in the Near Caves of the Kyiv Lavra."
+    },
+    "sources": [
+      {
+        "title": "Києво-Печерський патерик · Слово 30",
+        "url": "https://litopys.org.ua/paterikon/pat30.htm"
+      },
+      {
+        "title": "Orthodox Church in America · St Moses the Hungarian of the Kyiv Caves",
+        "url": "https://www.oca.org/saints/lives/2026/07/26/102095-venerable-moses-the-hungarian-of-the-kiev-near-caves"
+      }
+    ]
+  },
+  {
+    "key": "pimen_much_ailing_caves",
+    "dates": [
+      "08-07",
+      "09-28"
+    ],
+    "years": "† ≈1110",
+    "category": "venerable",
+    "lifeYears": [
+      null,
+      1110
+    ],
+    "uk": {
+      "name": "Преподобний Пимен Багатохворобливий, Печерський",
+      "life": "Пимен від дитинства тяжко хворів. На його прохання батьки привезли його до Печерського монастиря в Києві. Вони молилися за одужання сина, а сам Пимен прагнув залишитися з братією і стати ченцем.",
+      "works": "Києво-Печерський патерик розповідає про співчуття Пимена до іншого недужого брата. Перед упокоєнням Пимен прийшов до храму, попрощався з ченцями й причастився Святих Таїн."
+    },
+    "en": {
+      "name": "St Pimen the Much-ailing of the Kyiv Caves",
+      "life": "Pimen had been seriously ill since childhood. At his request his parents brought him to the Caves Monastery in Kyiv. They prayed for their son to regain his health, while Pimen longed to stay with the community and become a monk.",
+      "works": "The Kyiv Caves Patericon recalls Pimen’s compassion for a fellow monk who was also ill. Before he died, Pimen came to the church, took leave of the brethren and received Holy Communion."
+    },
+    "sources": [
+      {
+        "title": "Києво-Печерський патерик · Слово 35",
+        "url": "https://izbornyk.org.ua/paterikon/pat35.htm"
+      },
+      {
+        "title": "Orthodox Church in America · St Pimen the Much-ailing of the Kyiv Caves",
+        "url": "https://www.oca.org/saints/lives/2026/08/07/102220-venerable-pimen-the-much-ailing-of-the-kiev-near-caves"
+      }
+    ]
+  },
+  {
+    "key": "amphilochius_volhynia",
+    "dates": [
+      "10-10"
+    ],
+    "years": "† 1122",
+    "category": "hierarch",
+    "lifeYears": [
+      null,
+      1122
+    ],
+    "uk": {
+      "name": "Святитель Амфілохій, єпископ Володимиро-Волинський",
+      "life": "Амфілохій був ченцем Києво-Печерського монастиря. 1105 року митрополит Київський Никифор висвятив його на єпископа Володимира на Волині. Наприкінці життя Амфілохій повернувся до Печерської обителі.",
+      "works": "За церковним переказом, святитель навчав віри новоохрещених і мирив князів під час міжусобиць. Його споминають у день Собору Волинських святих."
+    },
+    "en": {
+      "name": "St Amphilochius, Bishop of Volodymyr in Volhynia",
+      "life": "Amphilochius was a monk of the Caves Monastery in Kyiv. In 1105 Metropolitan Nikephoros of Kyiv consecrated him bishop of Volodymyr in Volhynia. Towards the end of his life he returned to the Caves.",
+      "works": "Church tradition recalls his care for newly baptised Christians and his efforts to reconcile rival princes. He is commemorated on the feast of the Synaxis of the Saints of Volhynia."
+    },
+    "sources": [
+      {
+        "title": "Наша Парафія · Святитель Амфілохій, єпископ Волинський",
+        "url": "https://parafia.org.ua/biblioteka/knygy-broshury/zhyttya-svyatyh/svyatytel-amfilohij-jepyskop/"
+      },
+      {
+        "title": "Orthodox Church in America · St Amphilochius, Bishop of Volodymyr in Volhynia",
+        "url": "https://www.oca.org/saints/lives/2026/10/10/102922-saint-amphilochius-bishop-of-vladimir-volhynia"
+      }
+    ],
+    "history": [
+      {
+        "date": "1105-08-27",
+        "uk": "Митрополит Київський Никифор висвятив Амфілохія на єпископа Володимира на Волині.",
+        "en": "Metropolitan Nikephoros of Kyiv consecrated Amphilochius bishop of Volodymyr in Volhynia.",
+        "calendar": "julian"
+      }
+    ]
   }
 ]

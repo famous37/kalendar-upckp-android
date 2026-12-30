@@ -162,7 +162,7 @@ try {
       assert(await basil.evaluate(x=>x.open));
       assert.equal(await page.evaluate(()=>localStorage.getItem('upckp_personal_v1')),null);
       await page.locator(form).selectOption({index:2});
-      assert.equal(await page.locator('[data-saint-list] summary').count(),21);
+      assert.equal(await page.locator('[data-saint-list] summary').count(),30);
       await page.fill('#saintLibrary input[type=search]','1995');
       assert.equal(await page.locator('[data-saint-list] summary').count(),2);
       await page.locator('[data-saint-list] summary').first().click();
