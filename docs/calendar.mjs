@@ -181,7 +181,7 @@ function grid(mini){let [y,m]=state.month,first=gJdn(y,m,1),offset=mod(first,7),
 function result(e,n){return '<button class="result" data-j="'+e.j+'"><span class="when">'+esc(fd(e.old,false))+'</span><span class="name">'+esc(n)+'<small>'+esc(fd(e.civil))+'</small></span>'+ico('right')+'</button>'}
 function quickWeek(){
  const j=state.j,e=rec(j),w=credits.find(x=>x.id===e.art);
- const groups=[tr('До Пасхи','Pascha countdown'),tr('Пости на сім днів','Fasting · seven days'),tr('Найближчі свята','Upcoming feasts'),tr('Євангеліє дня','Gospel of the day')];
+ const groups=[tr('До Пасхи','Pascha countdown'),tr('Пости на сім днів','Fasting · seven days'),tr('Найближчі великі свята','Upcoming great feasts'),tr('Євангеліє дня','Gospel of the day')];
  const html=groups.map((title,i)=>{
    const rows=JSON.parse(highlights(j,styleIndex(),state.lang,i+1));
    if(!rows.length)return '';

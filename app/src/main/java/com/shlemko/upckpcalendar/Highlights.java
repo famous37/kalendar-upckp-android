@@ -7,6 +7,18 @@ import android.content.Context;
 
 /** Public text only. Keep home-screen summaries independent of the prayer list. */
 final class Highlights {
+    // Some festal readings have a service name or number instead of a Gospel label.
+    static boolean gospelLine(String line){
+        int split=line.lastIndexOf(": ");
+        String part=split<0?line:line.substring(split+2);
+        int dot=part.indexOf(". ");
+        if(dot>0&&dot<3&&Character.isDigit(part.charAt(0))&&(dot==1||Character.isDigit(part.charAt(1))))
+            part=part.substring(dot+2);
+        for(String book:new String[]{"Mt ","Mk ","Lk ","Jn ","Мф. ","Мк. ","Лк. ","Ін. "})
+            if(part.startsWith(book)&&part.length()>book.length()&&Character.isDigit(part.charAt(book.length()))
+                &&part.indexOf(':',book.length()+1)>book.length())return true;
+        return false;
+    }
     static List<String> rows(Context c,CalendarData data,ChurchDate d,int kind){
         boolean en="en".equals(d.locale.getLanguage());
         List<String> out=new ArrayList<>();
@@ -26,22 +38,28 @@ final class Highlights {
             }
             if(out.isEmpty())out.add(en?"No fast marked for the next seven days":"На найближчі сім днів посту не зазначено");
         }else if(kind==3){
-            for(int n=j+1;n<=j+100&&out.size()<4&&CalendarMath.supported(n);n++){
+            for(int n=j+1;n<=j+366&&out.size()<4&&CalendarMath.supported(n);n++){
                 ChurchDate next=new ChurchDate(n,style,d.locale);
-                if(next.movable().isEmpty()&&next.record(data).feast.isEmpty())continue;
-                List<String> titles=CommemorationUi.titles(next,next.record(data));
-                if(titles.isEmpty())continue;
-                String title=titles.get(0);
-                if(title.equals("Bright Week")||title.equals("Світлий тиждень"))continue;
+                if(!DayAppearance.great(next))continue;
+                String title=CommemorationUi.movingGreat(next)?CommemorationUi.movingTitle(next):"";
+                if(CommemorationUi.fixedGreat(next)){
+                    String fixed=DayAppearance.title(next.record(data).feast,d.locale);
+                    if(!fixed.isEmpty()&&!fixed.equals(title))title+=title.isEmpty()?fixed:" · "+fixed;
+                }
+                if(title.isEmpty())continue;
                 out.add(ChurchDate.format(next.civil,d.locale)+" · "+title);
             }
         }else if(kind==4){
+            List<String> other=new ArrayList<>();
             LiturgicalDetails.collect(c,d,new LiturgicalDetails.Sink(){
                 public void heading(String title){}
                 public void add(String line){
-                    if(line.startsWith(en?"Gospel: ":"Євангеліє: ")&&!out.contains(line))out.add(line);
+                    if(line.startsWith(en?"Gospel: ":"Євангеліє: ")){
+                        if(!out.contains(line))out.add(line);
+                    }else if(gospelLine(line)&&!other.contains(line))other.add(line);
                 }
             });
+            if(out.isEmpty())out.addAll(other);
             if(out.isEmpty())out.add(en?"See readings and rubrics for this day":"Див. читання та устав дня");
         }
         return out;

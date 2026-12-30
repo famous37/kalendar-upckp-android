@@ -75,6 +75,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 23. Пошук і навігація · Added Ukrainian name inflection cases on both platforms, limited Synaxarion history matches to the event requested, and kept the year loader alive while opening readings from comparison.
 
+24. Євангеліє та свята · Use the actual Gospel references in weekend, Royal Hours and Holy Week readings if there is no labelled Gospel. Distinguish Johannine epistles. The dedicated widget and week overview now filter great feasts.
+
 ### Повторна перевірка · Reproduce
 
 Run with the extracted web preview as the first directory and the APK as the last argument to the Python checker.

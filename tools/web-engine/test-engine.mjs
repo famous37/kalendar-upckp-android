@@ -43,3 +43,12 @@ for(const lang of ['uk','en']){
   assert.equal(JSON.parse(details(gJdn(2027,12,25),2,lang)).rank,0);
   assert.equal(JSON.parse(details(gJdn(2027,12,25),2,lang)).fast,0);
 }
+for(const lang of ['uk','en']){
+  for(const [m,d] of [[1,2],[1,6],[1,23],[4,26],[4,27],[4,28],[4,30]]){
+    const row=JSON.parse(highlights(gJdn(2027,m,d),0,lang,4));
+    assert(row.some(t=>/(?:Mt|Mk|Lk|Jn|Мф[.]|Мк[.]|Лк[.]|Ін[.]) [0-9]+:/.test(t)),[lang,m,d,row]);
+  }
+  const big=JSON.parse(highlights(gJdn(2027,1,1),0,lang,3));
+  assert.equal(big.length,4);
+  assert.match(big[0],/Nativity|Різдво/);
+}
