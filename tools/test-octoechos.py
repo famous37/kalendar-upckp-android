@@ -29,6 +29,13 @@ for lang in ('uk','en'):
             if len(rows)==1:continue
             assert rows[3][0].startswith('Слава…' if lang=='uk' else 'Glory…')
             assert rows[4][0].startswith('І нині…' if lang=='uk' else 'Both now…')
+    monday2,tuesday2=[b for b in compline if b['tone']==2][:2]
+    assert ('похвальний' if lang=='uk' else 'of praise') in monday2['title']
+    assert monday2['groups'][0][1][0]==tuesday2['groups'][0][1][0]
+    for i in [3,8]:
+        assert monday2['groups'][i][1][0]==tuesday2['groups'][i][1][0]
+    bow='поклін' if lang=='uk' else 'a bow'
+    assert bow not in monday2['closing'] and bow in tuesday2['closing']
     thu=compline[3]
     assert thu['evening']==('У середу ввечері' if lang=='uk' else 'Wednesday evening')
     assert thu['ukEdition'].endswith('/hlas-1-sereda/')

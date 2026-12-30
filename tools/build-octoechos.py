@@ -198,7 +198,11 @@ def render(records,books,lang):
             for section in book['sections']:
                 label=SERVICES[section['service']][i]+' · '+SLOTS[section['slot']][i]
                 groups.append([label,[verse(h) for h in section['hymns']]])
-        out.append(dict(key=key,tone=tone,day=day,evening=evening,title=BOOKS[key][i],source=url,groups=groups))
+        title=BOOKS[key][i]
+        if key=='theotokos_supplicatory' and tone==2:
+            title=('На понеділок · похвальний канон Богородиці на повечір’ї',
+                   'For Monday · canon of praise to the Theotokos at Compline')[i]
+        out.append(dict(key=key,tone=tone,day=day,evening=evening,title=title,source=url,groups=groups))
         if book.get('paired_key'):
             partner=books[book['paired_key'],tone]
             assert partner[2]==day and partner[0]==url
@@ -230,6 +234,8 @@ def render(records,books,lang):
             out[-1]['beforeSessional']=('«Господи, помилуй» тричі. Слава… І нині…',
                                          '“Lord, have mercy” three times. Glory… Both now…')[i]
             out[-1]['closing']=('Після канону — «Достойно є…»','After the canon, “It is truly meet…”')[i]
+            if book['closing_rubric'].get('bow'):
+                out[-1]['closing']+=(' і поклін',' and a bow')[i]
         if 'ukrainian_comparison_source_url' in book:
             comparison=book['ukrainian_comparison_source_url']
             assert re.fullmatch(r'https://parafia[.]org[.]ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-[1-8]-[a-z-]+(?:-2)?/',comparison)

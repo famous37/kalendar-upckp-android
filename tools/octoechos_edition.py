@@ -6,7 +6,7 @@ import re
 # Each row gives non-canon weekdays, Compline canons, Matins pairs, sections, positions.
 TONES = {
     1: (6, 6, 6, 216, 1045),
-    2: (6, 0, 0, 66, 273),
+    2: (6, 2, 0, 84, 355),
     3: (0, 0, 0, 24, 84),
     4: (0, 0, 0, 24, 93),
     5: (0, 0, 0, 24, 102),
@@ -14,7 +14,7 @@ TONES = {
     7: (0, 0, 0, 24, 97),
     8: (0, 0, 0, 24, 96),
 }
-BILINGUAL_RECORDS = 1591
+BILINGUAL_RECORDS = 1664
 WEEKDAYS = ('monday','tuesday','wednesday','thursday','friday','saturday')
 SUNDAY = ('first_resurrection','cross_resurrection','theotokos')
 MATINS = (('penitential','angels'), ('penitential_tuesday','forerunner_tuesday'),

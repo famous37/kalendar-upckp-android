@@ -1,0 +1,576 @@
+{
+  "schema_version": 1,
+  "corpus": "octoechos",
+  "cycle": "weekday",
+  "tone": 2,
+  "liturgical_day": "tuesday",
+  "service": "compline",
+  "civil_day": "monday_evening",
+  "canon": "theotokos_supplicatory_tuesday",
+  "status": "draft_translations_for_editorial_review",
+  "source_language": "cu",
+  "translation_languages": [
+    "uk",
+    "en"
+  ],
+  "source_url": "https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/2_3.html",
+  "parallel_source_url": "https://octoechos.org/t2-3-tuesday.html",
+  "irmos_comparison_source_url": "https://azbyka.ru/otechnik/greek/irmologij-i-samoglasny-na-grecheskom-jazyke/",
+  "ukrainian_comparison_source_url": "https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-2-ponedilok/",
+  "ukrainian_sessional_rubric_line": 360,
+  "source_locator_note": "Primary Church Slavonic text, lines 65–150. Web line numbers and incipits identify the positions as consulted on 2026-12-30. Greek references identify irmos headings only. The Ukrainian edition is a comparison witness.",
+  "scope_note": "Canon to the Theotokos on Monday evening. The bow follows It is truly meet. Eight odes with 32 troparia, one sessional hymn after ode 6 and the cue for the fixed ending of Compline.",
+  "odes": [
+    {
+      "ode": 1,
+      "irmos": {
+        "status": "existing_text_reference",
+        "ref": "HymnCycle.resurrectionIrmos(2,1)",
+        "source_line": 70,
+        "source_incipit": "Во глубине постла иногда",
+        "parallel_source_line": 501,
+        "ukrainian_source_line": 310,
+        "greek_irmos_source_line": 2086
+      },
+      "hymns": [
+        {
+          "id": "octoechos.weekday.2.tue.compline.theotokos.1.1",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 72,
+          "source_incipit": "Похваления Ти присноцветущий венец",
+          "parallel_source_line": 503,
+          "ukrainian_source_line": 312,
+          "uk": "Вічноквітучий вінець хвали, що його Церква виростила Духом, приносить вона Тобі в піснях, Чиста Богоневісто. Разом з архангелом Гавриїлом радісно співає Тобі й вінчає Тебе з честю.",
+          "en": "The Church offers you in song a garland of praise, ever in bloom, which she has brought forth by the Spirit. With the Archangel Gabriel she sings for joy and crowns you with honour, O pure Bride of God."
+        },
+        {
+          "id": "octoechos.weekday.2.tue.compline.theotokos.1.2",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 73,
+          "source_incipit": "Возделавши живоносный Виноград Мати",
+          "parallel_source_line": 504,
+          "ukrainian_source_line": 313,
+          "uk": "Виплекавши живоносну Лозу, Христа Бога, Ти понад усяке розуміння явилася святою землею Отця, Всеоспівана Мати Божа. Ти, Чиста, сповнена Божої благодаті, напоїла цілий світ питвом життя.",
+          "en": "Having tended the life-giving Vine, Christ our God, beyond all understanding you were revealed as the holy soil of the Father, O Mother of God whom all praise. Pure One, graced by God, you gave the whole world the draught of life to drink."
+        },
+        {
+          "id": "octoechos.weekday.2.tue.compline.theotokos.1.3",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 75,
+          "source_incipit": "Волнующагося люте прегрешении всего",
+          "parallel_source_line": 506,
+          "ukrainian_source_line": 315,
+          "uk": "Коли цілий світ люто кидало хвилями гріхів і він уже потопав, Ти, Пречиста, народила Христа, Бога і Господа всіх нас, Керманича, що певно веде нас до пристані спасіння.",
+          "en": "When the whole world was tossed by the fierce waves of sin and was sinking beneath them, you bore Christ, O all-pure One, the God and Lord of us all and the Helmsman who steers us safely to the haven of salvation.",
+          "doxology": "glory"
+        },
+        {
+          "id": "octoechos.weekday.2.tue.compline.theotokos.1.4",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 76,
+          "source_incipit": "Прибежище и спасения граде",
+          "parallel_source_line": 507,
+          "ukrainian_source_line": 316,
+          "uk": "Прибіжище й місто спасіння, Маріє, Мати Божа, усі з вірою молимо Тебе й гаряче благаємо прийняти прохання вірних слуг Твоїх і звільнити всіх нас від осуду за гріхи.",
+          "en": "Our refuge and city of salvation, Mary, Mother of God, we all pray to you in faith and earnestly implore you to receive the petitions of your faithful servants and release us all from condemnation for our sins.",
+          "doxology": "both_now"
+        }
+      ]
+    },
+    {
+      "ode": 3,
+      "irmos": {
+        "id": "octoechos.weekday.2.tue.compline.theotokos.3.irmos",
+        "kind": "irmos",
+        "source_line": 79,
+        "source_incipit": "Утверди нас в Тебе",
+        "parallel_source_line": 510,
+        "ukrainian_source_line": 320,
+        "uk": "Утверди нас у Тобі, Господи, що на дереві умертвив гріх, і насади страх Твій у серцях наших, бо ми оспівуємо Тебе.",
+        "en": "Establish us in You, O Lord, who put sin to death upon the tree, and plant the fear of You in the hearts of us who sing Your praise.",
+        "greek_irmos_source_line": 2835
+      },
+      "hymns": [
+        {
+          "id": "octoechos.weekday.2.tue.compline.theotokos.3.1",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 81,
+          "source_incipit": "Начало отвращения Бога бысть",
+          "parallel_source_line": 512,
+          "ukrainian_source_line": 322,
+          "uk": "Коли Єва піддалася омані, Бог почав відвертатися від людей. Свята ж Богородиця знову привела до нас Бога.",
+          "en": "When Eve was deceived, God began to turn away from mankind. But the holy Mother of God brought God back to us."
+        },
+        {
+          "id": "octoechos.weekday.2.tue.compline.theotokos.3.2",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 83,
+          "source_incipit": "Жизни Тя Сокровище Препетая",
+          "parallel_source_line": 514,
+          "ukrainian_source_line": 323,
+          "uk": "Славний Йоаким дає світові Тебе, Скарбнице життя, і тішиться Тобою, благословенним дитям, Всеоспівана, бо Ти прийшла як надія до бездітних батьків.",
+          "en": "Glorious Joachim brings you into the world, O Treasury of life, and delights in you, his blessed child, O Lady praised by all. For you came as the hope of childless parents."
+        },
+        {
+          "id": "octoechos.weekday.2.tue.compline.theotokos.3.3",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 84,
+          "source_incipit": "От Анны радость роду",
+          "parallel_source_line": 515,
+          "ukrainian_source_line": 325,
+          "uk": "Від Анни зацвіла радість для людського роду, бо Ти, Дівою бувши, народжуєш Царя. І радість Твого материнства поділяють жінки, яких Ти звільнила від прокляття.",
+          "en": "From Anna joy blossomed for the human race, for as a virgin you give birth to the King. The women whom you freed from the curse share the joy of your childbearing.",
+          "doxology": "glory"
+        },
+        {
+          "id": "octoechos.weekday.2.tue.compline.theotokos.3.4",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 86,
+          "source_incipit": "Купина в Синаи проображаше",
+          "parallel_source_line": 517,
+          "ukrainian_source_line": 327,
+          "uk": "Купина на Синаї провіщала преславне народження від Тебе Сина, Діво, бо, прийнявши в лоно вогонь Божества, Ти не обпалилася, Чиста.",
+          "en": "The bush on Sinai foreshadowed the glory of your childbearing, O Virgin. For you received the fire of the Godhead in your womb and were not scorched, pure One.",
+          "doxology": "both_now"
+        }
+      ]
+    },
+    {
+      "ode": 4,
+      "irmos": {
+        "status": "existing_text_reference",
+        "ref": "octoechos.cross-resurrection.2.4.irmos",
+        "source_line": 89,
+        "source_incipit": "Услышах Господи славное Твое",
+        "parallel_source_line": 520,
+        "ukrainian_source_line": 331,
+        "greek_irmos_source_line": 1812
+      },
+      "hymns": [
+        {
+          "id": "octoechos.weekday.2.tue.compline.theotokos.4.1",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 91,
+          "source_incipit": "Иаков Тя яко лествицу",
+          "parallel_source_line": 522,
+          "ukrainian_source_line": 332,
+          "uk": "У богонатхненному видінні, Діво, Яків провидів Тебе в образі драбини, на вершині якої стояв Бог.",
+          "en": "In a vision worthy of God, O Virgin, Jacob foresaw you as the ladder at whose summit God stood."
+        },
+        {
+          "id": "octoechos.weekday.2.tue.compline.theotokos.4.2",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 93,
+          "source_incipit": "Ангельское снитие еже к",
+          "parallel_source_line": 524,
+          "ukrainian_source_line": 334,
+          "uk": "Сходження ангелів провістило прихід до нас Слова через Тебе, Пречиста.",
+          "en": "The descent of the angels foretold the coming of the Word to us through you, all-pure One."
+        },
+        {
+          "id": "octoechos.weekday.2.tue.compline.theotokos.4.3",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 95,
+          "source_incipit": "Утроба Твоя препетая и",
+          "parallel_source_line": 526,
+          "ukrainian_source_line": 336,
+          "uk": "Усякої хвали гідне лоно Твоє і блаженні груди Твої, Діво, бо завдяки їм усі ми знайшли життя.",
+          "en": "Worthy of all praise is your womb and blessed are your breasts, O Virgin, for through them we have all found life.",
+          "doxology": "glory"
+        },
+        {
+          "id": "octoechos.weekday.2.tue.compline.theotokos.4.4",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 96,
+          "source_incipit": "Тайно воспеваем Тя Мати",
+          "parallel_source_line": 527,
+          "ukrainian_source_line": 338,
+          "uk": "Таїнственно оспівуємо Тебе, Мати Божа, голосами правовірних, а Твоїми молитвами Церква зберігає цю віру.",
+          "en": "In mystery we sing of you, O Mother of God, with voices confessing the true faith in which your prayers preserve the Church.",
+          "doxology": "both_now"
+        }
+      ]
+    },
+    {
+      "ode": 5,
+      "irmos": {
+        "status": "existing_text_reference",
+        "ref": "octoechos.weekday.2.mon.compline.theotokos.5.irmos",
+        "source_line": 99,
+        "source_incipit": "Просвещение во тьме лежащих",
+        "parallel_source_line": 530,
+        "ukrainian_source_line": 341,
+        "greek_irmos_source_line": 2492
+      },
+      "hymns": [
+        {
+          "id": "octoechos.weekday.2.tue.compline.theotokos.5.1",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 101,
+          "source_incipit": "Закона и ковчега честнейшу",
+          "parallel_source_line": 532,
+          "ukrainian_source_line": 343,
+          "uk": "Оспівуємо Тебе, Богородице Маріє, як гідну більшої чести, ніж Закон і Ковчег. Бо Ти, Всеоспівана, несла Творця і Бога всіх, немов Ковчег скрижалі.",
+          "en": "We sing of you, Mary, Mother of God, as worthy of greater honour than the Law and the Ark. For you whom all praise carried the Creator and God of all as the Ark carried the tablets."
+        },
+        {
+          "id": "octoechos.weekday.2.tue.compline.theotokos.5.2",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 103,
+          "source_incipit": "Престол Божия Божия Слова",
+          "parallel_source_line": 534,
+          "ukrainian_source_line": 345,
+          "uk": "Як престол Божого Слова прославляємо Тебе, Богородице. На ньому Бог явився, сидячи як людина, і Ти стала вищою за херувимів.",
+          "en": "We glorify you, O Mother of God, as the throne of the Word of God. Upon it God appeared seated as a man, and you were exalted above the cherubim."
+        },
+        {
+          "id": "octoechos.weekday.2.tue.compline.theotokos.5.3",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 104,
+          "source_incipit": "Разрешила еси Дево от",
+          "parallel_source_line": 535,
+          "ukrainian_source_line": 346,
+          "uk": "Народивши Бога, Діво, Ти визволила весь людський рід із гіркої неволі й обдарувала жіноче єство честю Христової свободи.",
+          "en": "In giving birth to God, O Virgin, you released the whole human race from bitter bondage and honoured womankind with the freedom of Christ.",
+          "doxology": "glory"
+        },
+        {
+          "id": "octoechos.weekday.2.tue.compline.theotokos.5.4",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 106,
+          "source_incipit": "Родила еси Сына Дева",
+          "parallel_source_line": 537,
+          "ukrainian_source_line": 348,
+          "uk": "Дівою Ти народила Сина, і ось жінки перемагають ворога. Тому й поспішають до Тебе, Отроковице, зберігаючи дівство.",
+          "en": "As a virgin you bore a Son, and now women openly vanquish the enemy. And so they hasten to you, O Maiden, keeping their virginity.",
+          "doxology": "both_now"
+        }
+      ]
+    },
+    {
+      "ode": 6,
+      "irmos": {
+        "status": "existing_text_reference",
+        "ref": "HymnCycle.resurrectionIrmos(2,6)",
+        "source_line": 109,
+        "source_incipit": "В бездне греховней валяяся",
+        "parallel_source_line": 540,
+        "ukrainian_source_line": 352,
+        "greek_irmos_source_line": 2076
+      },
+      "hymns": [
+        {
+          "id": "octoechos.weekday.2.tue.compline.theotokos.6.1",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 111,
+          "source_incipit": "Яже миру радость Богородице",
+          "parallel_source_line": 542,
+          "ukrainian_source_line": 353,
+          "uk": "«Радуйся!» — з вірою взиваємо до Тебе разом з ангелом, Чиста Діво Богородице, радосте світу. Сподоби нас Твоєї радости і розвій наш смуток.",
+          "en": "“Rejoice!” we cry to you in faith with the angel, pure Virgin Mother of God, joy of the world. Count us worthy of your joy and dispel our sorrow."
+        },
+        {
+          "id": "octoechos.weekday.2.tue.compline.theotokos.6.2",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 113,
+          "source_incipit": "Радости неотемлемыя жилище Тя",
+          "parallel_source_line": 544,
+          "ukrainian_source_line": 355,
+          "uk": "З вірою вихваляємо Тебе, Мати Приснодіво, як оселю радости, якої ніхто не відніме. Сподоби нас Твоєї радости і розвій наш смуток.",
+          "en": "In faith we praise you, ever-Virgin Mother, as the dwelling place of joy that none can take away. Count us worthy of your joy and dispel our sorrow."
+        },
+        {
+          "id": "octoechos.weekday.2.tue.compline.theotokos.6.3",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 114,
+          "source_incipit": "Небо небес вышшее явилася",
+          "parallel_source_line": 545,
+          "ukrainian_source_line": 357,
+          "uk": "Божественною славою Твоєю, Богоневісто, Ти явилася небом, вищим за небеса. Бог наш оселився в Тобі і явився мені.",
+          "en": "In your divine glory, O Bride of God, you were revealed as a heaven higher than the heavens. Our God made His dwelling in you and appeared to me.",
+          "doxology": "glory"
+        },
+        {
+          "id": "octoechos.weekday.2.tue.compline.theotokos.6.4",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 116,
+          "source_incipit": "Ныне естество женское возрадовася",
+          "parallel_source_line": 547,
+          "ukrainian_source_line": 359,
+          "uk": "Нині зраділо жіноче єство, нині смуток ущух і розквітла радість, бо Марія народила Радість, Спаса Христа Бога.",
+          "en": "Now womankind rejoices, now grief has ceased and joy has blossomed, for Mary has given birth to Joy, Christ our God and Saviour.",
+          "doxology": "both_now"
+        }
+      ]
+    },
+    {
+      "ode": 7,
+      "irmos": {
+        "id": "octoechos.weekday.2.tue.compline.theotokos.7.irmos",
+        "kind": "irmos",
+        "source_line": 124,
+        "source_incipit": "Образу златому на поле",
+        "parallel_source_line": 555,
+        "ukrainian_source_line": 368,
+        "uk": "Коли на полі Деїрському поклонялися золотому бовванові, три отроки Твої знехтували безбожним наказом. Вкинуті в самий вогонь і зрошені росою, вони співали. Благословенний Ти, Боже отців наших.",
+        "en": "When the golden image was worshipped on the plain of Dura, Your three youths defied the godless command. Cast into the midst of the fire and refreshed with dew, they sang, “Blessed are You, O God of our fathers.”",
+        "greek_irmos_source_line": 2010
+      },
+      "hymns": [
+        {
+          "id": "octoechos.weekday.2.tue.compline.theotokos.7.1",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 126,
+          "source_incipit": "Руно иногда Гедеоново еже",
+          "parallel_source_line": 557,
+          "ukrainian_source_line": 369,
+          "uk": "Колись руно Гедеонове провіщало зішестя на Тебе Божого Слова, Чиста. Як руно прийняло росу, так Ти зачала, Нетлінна Діво. Тому всі взиваємо до Тебе. Благословенний Плід лона Твого, Чиста.",
+          "en": "Gideon’s fleece of old prefigured the descent of the Word of God upon you, pure One. As the fleece received the dew, so you conceived, O incorrupt Virgin. Therefore we all cry to you, “Blessed is the Fruit of your womb, pure One.”"
+        },
+        {
+          "id": "octoechos.weekday.2.tue.compline.theotokos.7.2",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 127,
+          "source_incipit": "Нова и страшна и",
+          "parallel_source_line": 558,
+          "ukrainian_source_line": 371,
+          "uk": "Нові й трепетні, істинні й дивні Твої таїнства, Маріє, Мати Христа Бога нашого. Через Тебе ми всі примирилися з Богом і Владикою і нині з ангелами співаємо. Благословенний Плід лона Твого, Чиста.",
+          "en": "New and awe-inspiring, true and wondrous are your mysteries, Mary, Mother of Christ our God. Through you we were all reconciled to our God and Master, and now with the angels we sing, “Blessed is the Fruit of your womb, pure One.”"
+        },
+        {
+          "id": "octoechos.weekday.2.tue.compline.theotokos.7.3",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 129,
+          "source_incipit": "Иже прежде Гедеон предвествует",
+          "parallel_source_line": 560,
+          "ukrainian_source_line": 372,
+          "uk": "Приносячи повну чашу води, витиснутої з руна, Гедеон колись виразно провістив, що Ти народиш Бога, Чиста. Бо Він усією повнотою Божества оселився в Тобі, Пречиста. Благословенний Плід лона Твого, Чиста.",
+          "en": "Gideon of old plainly foretells your giving birth to God, pure One, as he brings a bowl full of water wrung from the fleece. For in His divinity He dwelt wholly within you, all-pure One. Blessed is the Fruit of your womb, pure One.",
+          "doxology": "glory"
+        },
+        {
+          "id": "octoechos.weekday.2.tue.compline.theotokos.7.4",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 130,
+          "source_incipit": "Рождши Бога и Спаса",
+          "parallel_source_line": 561,
+          "ukrainian_source_line": 374,
+          "uk": "Маріє, народивши Бога і Спаса всіх, Ти підводиш зневірених, оновлюєш грішників, даєш надію безнадійним і поміч тим, хто співає. Благословенний Плід лона Твого, Чиста.",
+          "en": "Mary, who bore the God and Saviour of all, you raise up those in despair, renew sinners, give hope to the hopeless and help those who sing, “Blessed is the Fruit of your womb, pure One.”",
+          "doxology": "both_now"
+        }
+      ]
+    },
+    {
+      "ode": 8,
+      "irmos": {
+        "id": "octoechos.weekday.2.tue.compline.theotokos.8.irmos",
+        "kind": "irmos",
+        "source_line": 133,
+        "source_incipit": "В пещь огненную ко",
+        "parallel_source_line": 564,
+        "ukrainian_source_line": 377,
+        "uk": "Бога, що зійшов у вогненну піч до єврейських отроків і перемінив полум’я на росу, оспівуйте, усі творіння, як Господа і превозносьте повіки.",
+        "en": "All you works of creation, praise as Lord the God who came down into the fiery furnace to the Hebrew youths and changed the flame into dew. Exalt Him above all for ever.",
+        "greek_irmos_source_line": 3106
+      },
+      "hymns": [
+        {
+          "id": "octoechos.weekday.2.tue.compline.theotokos.8.1",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 135,
+          "source_incipit": "Нов рай нам явилася",
+          "parallel_source_line": 566,
+          "ukrainian_source_line": 379,
+          "uk": "Новим раєм явилася Ти нам, Пресвята Богородице. Як сад, без сімені Ти виростила дерево, що дає життя замість смерти, — Господа, Який усіх нас годує безсмертним життям.",
+          "en": "You were revealed to us as a new paradise, most holy Mother of God. Like a garden you brought forth without seed the tree of life in place of the tree of death, the Lord who feeds us all with immortal life."
+        },
+        {
+          "id": "octoechos.weekday.2.tue.compline.theotokos.8.2",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 136,
+          "source_incipit": "Воспевает вся Христова Церковь",
+          "parallel_source_line": 567,
+          "ukrainian_source_line": 381,
+          "uk": "Уся Христова Церква оспівує народження від Тебе Сина, Богородице, бо спасаються всі грішні й убогі, що з любов’ю прибігають до Тебе. Адже Христос прийшов на землю, щоб спасти людей.",
+          "en": "The whole Church of Christ sings of your childbearing, O Mother of God, for all the sinful and poor who hasten to you in love are saved. Christ has come to earth to save mankind."
+        },
+        {
+          "id": "octoechos.weekday.2.tue.compline.theotokos.8.3",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 138,
+          "source_incipit": "Свобождается осуждения прабаба Тобою",
+          "parallel_source_line": 569,
+          "ukrainian_source_line": 382,
+          "uk": "Через Тебе, Діво Богородице, праматір звільняється від осуду. І ось нині жінки терплять страждання за Христа, і радіє жіноче єство, як звіщає першомучениця Текля.",
+          "en": "Through you, O Virgin Mother of God, our first mother is freed from condemnation. Behold, women now suffer for Christ and womankind rejoices, as Thecla the first woman martyr proclaims.",
+          "doxology": "glory"
+        },
+        {
+          "id": "octoechos.weekday.2.tue.compline.theotokos.8.4",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 139,
+          "source_incipit": "Никтоже погибе Чистая иже",
+          "parallel_source_line": 570,
+          "ukrainian_source_line": 384,
+          "uk": "Ніхто не загинув із тих, хто в правдивій вірі поклав на Тебе надію, Чиста Діво, Мати Божа, хіба той, хто через заздрість відступається і відмовляється вшанувати Твій писаний образ.",
+          "en": "No one who has placed hope in you in the true faith has perished, pure Virgin Mother of God, save only the one who out of envy turns away and refuses to venerate your painted image.",
+          "doxology": "both_now"
+        }
+      ]
+    },
+    {
+      "ode": 9,
+      "irmos": {
+        "status": "existing_text_reference",
+        "ref": "octoechos.weekday.2.mon.compline.theotokos.9.irmos",
+        "source_line": 142,
+        "source_incipit": "Яже прежде солнца Светильника",
+        "parallel_source_line": 573,
+        "ukrainian_source_line": 388,
+        "greek_irmos_source_line": 2244
+      },
+      "hymns": [
+        {
+          "id": "octoechos.weekday.2.tue.compline.theotokos.9.1",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 144,
+          "source_incipit": "Приклони ми ухо Твое",
+          "parallel_source_line": 575,
+          "ukrainian_source_line": 389,
+          "uk": "Прихили вухо Твоє, Пресвята Діво, до мене, що з вірою і хвалою оспівую народження від Тебе Сина. Прийми пісню уст моїх, як дари вдовиці, і випроси мені прощення гріхів.",
+          "en": "Incline your ear to me, most holy Virgin, as I sing in faith of your childbearing with words of praise. Receive the song of my lips as the widow’s offerings and ask forgiveness of my sins."
+        },
+        {
+          "id": "octoechos.weekday.2.tue.compline.theotokos.9.2",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 145,
+          "source_incipit": "Сияет доброта Твоя блистает",
+          "parallel_source_line": 576,
+          "ukrainian_source_line": 391,
+          "uk": "Сяє краса Твоя, ясніє блиск чистоти Твоєї, Чиста, та ще ясніше засяяло народження від Тебе Сина. Бо від Тебе народився Бог, Творець сонця і всього творіння. Тому всі Тебе величаємо.",
+          "en": "Your beauty shines, the splendour of your purity gleams, O pure One, and your childbearing outshines them both. For God, the Maker of the sun and of all creation, was born of you. Therefore we all magnify you."
+        },
+        {
+          "id": "octoechos.weekday.2.tue.compline.theotokos.9.3",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 147,
+          "source_incipit": "Свет Тя чистоты и",
+          "parallel_source_line": 578,
+          "ukrainian_source_line": 393,
+          "uk": "Богородице, богонатхненними піснями оспівуємо Тебе як світло чистоти, жезл дівства й Матір Божу. Підносимо голос хвали й молимо Тебе утвердити нас у дівстві та зберегти в чистоті.",
+          "en": "O Mother of God, in hymns befitting God we sing of you as the light of purity, the rod of virginity and the Mother of God. With voices raised in praise we beg you to strengthen us in virginity and keep us in purity.",
+          "doxology": "glory"
+        },
+        {
+          "id": "octoechos.weekday.2.tue.compline.theotokos.9.4",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 148,
+          "source_incipit": "Тело и душу нескверну",
+          "parallel_source_line": 579,
+          "ukrainian_source_line": 394,
+          "uk": "Ти зберегла тіло й душу нескверними для Бога, Чиста, і Цар Христос забажав краси Твоєї. Звершуючи моє спасіння, Він явив Тебе, преславна Маріє, Матір’ю Свого воплочення.",
+          "en": "You kept your body and soul undefiled for God, pure One, and Christ the King desired your beauty. In bringing about my salvation He revealed you, most glorious Mary, as the Mother of His incarnation.",
+          "doxology": "both_now"
+        }
+      ]
+    }
+  ],
+  "interludes": [
+    {
+      "after_ode": 6,
+      "source_line": 118,
+      "parallel_source_line": 549,
+      "sessional_heading_line": 119,
+      "preceding_rubrics": [
+        {
+          "ref": "kyrie_eleison",
+          "repeat": 3
+        },
+        {
+          "ref": "glory_both_now"
+        }
+      ],
+      "hymns": [
+        {
+          "id": "octoechos.weekday.2.tue.compline.theotokos.after6.sessional",
+          "kind": "sessional_hymn",
+          "theme": "theotokion",
+          "source_line": 121,
+          "source_incipit": "Души моея леность лютую",
+          "parallel_source_line": 552,
+          "ukrainian_source_line": 364,
+          "uk": "Зглянься, Мати Божа, на тяжке лінивство душі моєї та знемогу серця мого. Зціли їх молитвами Твоїми і сподоби мене долі спасенних, визволяючи мене від темряви й муки, бо Ти єдина моя надія і втіха.",
+          "en": "Look upon the grievous sloth of my soul and the weariness of my heart, O Mother of God. Heal them by your prayers and grant me a share in the lot of the saved. Deliver me from darkness and torment, for you alone are my hope and consolation.",
+          "tone": 2,
+          "model_incipit": "Милосердия сущи"
+        }
+      ]
+    }
+  ],
+  "closing_rubric": {
+    "ref": "axion_estin",
+    "source_line": 150,
+    "parallel_source_line": 581,
+    "ukrainian_source_line": 396,
+    "bow": true
+  },
+  "editorial_notes": [
+    {
+      "id": "octoechos.weekday.2.tue.compline.theotokos.3.1",
+      "note": "Both Slavonic witnesses read the turning of God away from mankind. The Ukrainian comparison at line 322 inverts the direction. Check the Greek before settling the reading."
+    },
+    {
+      "id": "octoechos.weekday.2.tue.compline.theotokos.3.3",
+      "note": "Both Slavonic witnesses include the Virgin giving birth to the King, which differs from the Ukrainian comparison at line 325."
+    },
+    {
+      "id": "octoechos.weekday.2.tue.compline.theotokos.4.4",
+      "note": "The relation between Orthodox voices and the Church being preserved is interpretive. Compare the Greek troparion."
+    },
+    {
+      "id": "octoechos.weekday.2.tue.compline.theotokos.5.2",
+      "note": "The main digital text repeats Божия. Read Тя Божия with the parallel Slavonic witness at line 534, supported by the Ukrainian comparison at line 345. The source incipit records the primary reading."
+    },
+    {
+      "id": "octoechos.weekday.2.tue.compline.theotokos.7.3",
+      "note": "The bowl of water wrung from Gideon’s fleece is the sign in Judges 6:38."
+    },
+    {
+      "id": "octoechos.weekday.2.tue.compline.theotokos.8.4",
+      "note": "The concluding warning about refusing to venerate the painted image is present in both Slavonic witnesses and the Ukrainian comparison."
+    }
+  ]
+}

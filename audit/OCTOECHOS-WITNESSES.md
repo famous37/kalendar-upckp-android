@@ -173,3 +173,25 @@ No additional Tone 1 hymn IDs qualify for `if_no_menaion` or `if_no_menaion_stic
 30 грудня 2026 року перевірено назви й адреси 64 сторінок з [українського змісту](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/) та 64 файлів з [англійського покажчика](https://www.st-sergius.org/services2.html). У кожному гласі українська субота ввечері відкриває цикл, а суботня утреня завершує його. У виданні англійською окремо подано воскресні піснеспіви й недільну службу. Усі адреси відкриваються тільки на вимогу читача.
 
 These are external references. They are excluded from the offline text count. The link check verifies destination, tone, day and document type. It does not certify agreement between the editions. The automated offline browser audit checks the destinations rendered for each tone and verifies that the app makes no request to an external host.
+
+## Tone 2 Compline · Sunday and Monday evenings
+
+Verified two full orders of eight odes (1, 3–9), four troparia per ode, a sessional after ode 6, Glory/Both now on positions 3 and 4, and the transition from the canon to the fixed order of Compline. Both language packs rendered with the repository’s builder using an in-memory extended inventory.
+
+| Liturgical day | Civil evening | New records | Shared | Positions |
+|---|---|---:|---:|---:|
+| Monday | Sunday | 37 | 4 | 41 |
+| Tuesday | Monday | 36 | 5 | 41 |
+
+All 73 new records passed the repository language checks. The 9 references resolve without cycles. Monday reuses the Sunday resurrection irmoi 1 and 6, the cross-resurrection irmos 8 and the first Monday Matins Theotokion at the kathisma. Tuesday reuses the Sunday resurrection irmoi 1 and 6, cross-resurrection irmos 4 and Monday Compline irmoi 5 and 9. Both packs keep the shared sessional free of a second doxology. The two orders add 18 groups and 82 positions.
+
+### Reading order
+
+The historical heading at Monday line 67 (parallel 487, Ukrainian 494) specifies a canon of praise. Keep the legacy key for compatibility. Display “На понеділок · похвальний канон Богородиці на повечір’ї” / “For Monday · canon of praise to the Theotokos at Compline” for Tone 2. Tuesday line 150 (parallel 581, Ukrainian 396) explicitly directs a bow after “It is truly meet”. Read closing_rubric.bow in the UI. Monday has no such bow. The fixed prayers after the cue remain in the ordinary order of Compline.
+
+### Textual evidence
+
+- [Slavonic Monday](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/2_2.html) lines 65–147, [parallel](https://octoechos.org/t2-2-monday.html) 487–568 and [Ukrainian Sunday evening](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-2-nedilya/) 494–581.
+- [Slavonic Tuesday](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/2_3.html) lines 65–150, [parallel](https://octoechos.org/t2-3-tuesday.html) 501–581 and [Ukrainian Monday evening](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-2-ponedilok/) 310–396.
+- [Greek Heirmologion](https://azbyka.ru/otechnik/greek/irmologij-i-samoglasny-na-grecheskom-jazyke/) for 15 irmos positions, [Slavonic Heirmologion](https://blagovist.info/irmolohiy/irmosy-hlas-2) line 530 for Monday ode 7. The first irmos’ inherited wording about a power beyond weapons warrants review against Greek line 2091.
+- All translations are working drafts from the historical Slavonic. Modern Ukrainian comparisons establish order, variants and cues. Greek witnesses for individual troparia remain to be checked. The editorial notes retain difficult readings, notably Monday’s leaven and ark images, Tuesday’s Eve passage and the duplicated Божия in Tuesday line 103, corrected following the parallel Slavonic line 534 and the Ukrainian line 345.

@@ -12,7 +12,7 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 ### Наступний блок · Next work
 
-- Етап 124. Додати повечір’я другого гласу на понеділок і вівторок. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
+- Етап 125. Додати повечір’я другого гласу на середу й четвер. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
 - Check Greek, Slavonic and Ukrainian witnesses. Review both generated indices with `python3 tools/build-octoechos.py --refresh-index`. Keep one commit per block.
 - Для 25 травня при збігу з Вознесінням потрібен окремий місцевий припис. Слово «спасительному» лишено без наголосу до прямого підтвердження. The 25 May coincidence and the unmarked adjective still need direct local evidence.
 
@@ -281,6 +281,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 122. З чистої копії відновлено 924 файли етапу 121. Додано перевірку складу за гласом і днем, писемности обох перекладів та використання кожного запису. Both packs remain byte-identical.
 
 123. Утреня першого гласу. За вибором дня можна читати обидва канони за піснями. Умова поминання видима до відкриття. Both readers pair eight odes on each of six weekdays, retain individual access and preserve the distinct closing directions.
+
+124. Другий глас, повечір’я на понеділок та вівторок. Додано 82 позиції, збережено окрему назву похвального канону та припис про поклін. Both reading editions resolve nine shared positions and 73 new records.
 
 ### Повторна перевірка · Reproduce
 
