@@ -9,6 +9,32 @@ from pathlib import Path
 from zipfile import ZipFile
 from calendar_lives import SHELF, build, calendar, encode, load, require, unique, verify
 import json
+import re
+
+
+def polish(slug, entry):
+    """Remove stray note numbers and break very long paragraphs on sentence boundaries."""
+    titles = {'prorok-mykhey': 'Пророк Михей Мораститець',
+              'prorok_mykhey': 'Пророк Михей, син Іємвлая'}
+    fixes = {'Пысля': 'Після', 'Эфес': 'Ефес', 'чудотворыння': 'чудотворіння',
+             'силомыць': 'силоміць', 'ымовірно': 'імовірно', 'свыт': 'світ'}
+    result = [titles.get(slug, entry[0])]
+    for line in entry[1:]:
+        for old, new in fixes.items():
+            line = line.replace(old, new)
+        line = re.sub(r'\[(?:\d{1,3}|\*Вестник Белорусского экзархата[^\]]*)\]', '', line).strip()
+        line = re.sub(r' +([.,!?])', r'\1', line)
+        line = re.sub(' {2,}', ' ', line)
+        while len(line) > 1250:
+            cuts = list(re.finditer(r'(?<=[.!?]) (?=[А-ЯІЇЄҐ«])', line[:1150]))
+            if not cuts or cuts[-1].start() < 280:
+                break
+            pos = cuts[-1].start()
+            result.append(line[:pos])
+            line = line[pos+1:]
+        if line and line != result[-1]:
+            result.append(line)
+    return result
 
 
 def collect(folder):
@@ -23,7 +49,17 @@ def collect(folder):
         if slug in revisions and len(''.join(entry[1:])) < len(''.join(revisions[slug][1:])):
             entry = revisions[slug]
         require(entry, 'missing ' + slug)
-        entries[slug] = entry
+        entries[slug] = polish(slug, entry)
+    # These particular duplicate titles were checked as two commemorations of one life.
+    # Different prophets named Micah, or other namesakes, must never be merged by name.
+    for prefix in ('Преподобні Іоанн і Лонгин Ярензькі', 'Преподобний Анін Халкідонський',
+                   'Священномученик Фока, єпископ Синопійський',
+                   'Священномученик Олександр, єпископ Єрусалимський'):
+        same = [key for key, rows in entries.items() if rows[0].startswith(prefix)]
+        if len(same) == 2 and entries[same[0]][0] == entries[same[1]][0]:
+            longer = max((entries[key] for key in same), key=lambda rows: len(''.join(rows)))
+            for key in same:
+                entries[key] = longer
     return entries
 
 

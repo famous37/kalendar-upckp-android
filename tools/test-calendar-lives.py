@@ -3,7 +3,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 from pathlib import Path
 import calendar_lives as lives
-from personal_reading import recover
+from personal_reading import recover, polish
 
 
 class OfflineReading(unittest.TestCase):
@@ -31,6 +31,14 @@ class OfflineReading(unittest.TestCase):
             lives.validate(article, key)
         data.pop(next(aliases.get(k, k) for k in keys if '02-29' in keys[k] and aliases.get(k, k)))
         self.assertRaises(ValueError, lives.build, data)
+
+    def test_editorial_boundaries(self):
+        body = ' '.join(['Тут починається наступне речення.'] * 140)
+        rows = polish('x', ['Назва', body])
+        self.assertGreater(len(rows), 2)
+        self.assertEqual(' '.join(rows[1:]), body)
+        self.assertNotEqual(polish('prorok-mykhey', ['Михей'])[0],
+                            polish('prorok_mykhey', ['Михей'])[0])
 
     def test_bad_article(self):
         for value in ([], ['Святитель', '…'], ['Святитель', '<script>' * 20],
