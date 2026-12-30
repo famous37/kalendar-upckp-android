@@ -105,6 +105,9 @@ for lang in ('uk','en'):
     monday_pair=next(b['paired'] for b in pairs if b['tone']==2 and b['day']==2)
     assert monday_pair[1]==('Пісня Богородиці' if lang=='uk' else 'The Magnificat')
     assert monday_pair[2].endswith('Далі за звичаєм.' if lang=='uk' else 'Continue as usual.')
+    john=next(b for b in pack if b['tone']==2 and b['key']=='forerunner_tuesday')
+    assert [len(r) for _,r in john['groups']]==[5,5,6,6,5,5,6,6]
+    assert john['groups'][-1][1][-1][0]==('Тропар' if lang=='uk' else 'Troparion')
     first_tone=[b['paired'] for b in pairs if b['tone']==1]
     assert [bool(p[1]) for p in first_tone]==[False,False,True,True,True,True]
     assert ('поклін' if lang=='uk' else 'a bow') in first_tone[1][2]

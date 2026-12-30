@@ -277,3 +277,21 @@ The [Greek Monday service](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/
 The first martyrion of penitential Ode 4 at 230 is supported by both Slavonic witnesses and Ukrainian 110. Neither Greek Monday selection has this text at the same position. Both Greek selections include a further penitential stanza followed by a different martyrion. The translations follow the Slavonic order. Review the sense of angelic illumination at 240, 260, 280 and 342, and the pronoun after personified Righteousness at 322. The word in the Theotokion at 190 means dispassion. The otherwise similar Saturday Compline text reads immortality.
 
 Both language packs passed the repository’s translation, source-reference and inventory checks in memory. This pair adds 67 translated records and 16 references across 16 groups. From the six Tone 2 Compline canons the new inventory is 1,863 corpus records, with Tone 2 at 136 groups and 602 positions.
+
+## Tone 2 Tuesday Matins
+
+All 92 reading positions were aligned in the four witnesses. The Slavonic text supplies the base for both independent translations. Greek and Ukrainian provide comparison readings. Each stanza carries its own locators.
+
+| Canon | Positions by ode 1, 3, 4, 5, 6, 7, 8, 9 | New bilingual records | References |
+|---|---|---:|---:|
+| Penitential and martyrs | 6,6,6,6,6,6,6,6 | 48 | 0 |
+| St John the Forerunner | 5,5,6,6,5,5,6,6 | 36 | 8 |
+
+The first canon contains 16 penitential troparia, 16 martyrika, 8 Theotokia and 8 newly translated irmoi. The second reuses resurrection irmoi 1, 4, 6, 7, 8, 9 and Monday Compline irmoi 3 and 5. Each ode has distinct irmoi. The closing sequence directs a bow after “It is truly meet”, the litany, the exapostilarion and the usual psalms. The Slavonic text specifies no intervening Magnificat rubric.
+
+The builder rendered Ukrainian and English with an in-memory test inventory extended by the two Tuesday canons. The test checked all 84 new bilingual records and resolved all 8 references. The original repository was left untouched.
+
+- [Church Slavonic](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/2_3.html) 180–357 and [parallel Slavonic](https://blagovist.info/oktoikh-hlas-2-vivtorok2) 215–396 both attribute the canons to Joseph and preserve both acrostic headings.
+- [Greek](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone2Tue.htm) 112–717 and [Ukrainian](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-2-vivtorok/) 51–237 agree in stanza count and order.
+- The Forerunner’s final stanza addresses John and asks him to pray together with the Mother of God. Both Slavonic texts and the Ukrainian edition omit the Theotokion label. The Greek Marian refrain at line 716 supports the theme. The JSON keeps the stanza as a troparion with a Marian theme.
+- Editorial notes flag the language of condemnation or hopelessness in ode 3, Teman or the south in ode 4, lifting one’s head in ode 5 and the river imagery of the Forerunner ode 5. The translations remain drafts pending editorial review.

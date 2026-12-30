@@ -12,7 +12,7 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 ### Наступний блок · Next work
 
-- Етап 131. Додати покаянний канон і канон Предтечі на вівторок другого гласу. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
+- Етап 132. Додати обидва канони утрені середи другого гласу. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
 - Check Greek, Slavonic and Ukrainian witnesses. Review both generated indices with `python3 tools/build-octoechos.py --refresh-index`. Keep one commit per block.
 - Для 25 травня при збігу з Вознесінням потрібен окремий місцевий припис. Слово «спасительному» лишено без наголосу до прямого підтвердження. The 25 May coincidence and the unmarked adjective still need direct local evidence.
 
@@ -295,6 +295,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 129. Додано два сценарії Android для спільного читання, суботньої умови та цивільного вечора. Ten reader scenarios are ready for device testing. The damaged-pack test rejects a missing or mismatched canon partner. Device execution is pending.
 
 130. Утреня понеділка другого гласу. 83 позиції. Два різні ряди ірмосів, чотири вказівки на повтор, окремий припис після восьмої пісні. Both languages preserve the shorter ending without adding an appointment for psalms.
+
+131. Утреня вівторка другого гласу, 92 позиції. Останній тропар зберігає звертання до Предтечі. No extra Theotokion heading is supplied where the two base texts give none.
 
 ### Повторна перевірка · Reproduce
 
