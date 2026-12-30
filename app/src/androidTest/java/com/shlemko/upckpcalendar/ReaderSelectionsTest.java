@@ -175,9 +175,12 @@ public class ReaderSelectionsTest {
         openRow("Апостол Матфій");
         contains("I ст.");
         contains("Дні пам’яті");
-        contains("Джерела");
+        excludes("Джерела");
         excludes("Відкрити зображення");
         pressBack();pressBack();
         checkDay();
+        rule.getScenario().onActivity(MainActivity::about);
+        onView(isRoot()).check(matches(hasDescendant(withText("Джерела"))));
+        onView(isRoot()).check(matches(hasDescendant(withText(startsWith("Житія святих ·")))));
     }
 }

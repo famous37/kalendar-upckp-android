@@ -29,7 +29,9 @@ final class LifeArticle {
         for(Element element:body.select("p,h2,h3,h4,li")){
             String line=clean(element.text());
             String lower=line.toLowerCase(Locale.ROOT);
-            if(lower.matches("^(тропар.*|кондак.*|молитв[аи] .*|інші святі.*|джерел[оа][: ].*|акафіст.*|також читайте.*|читайте також.*)$"))break;
+            boolean heading=element.tagName().startsWith("h");
+            if(lower.matches("^(тропар.*|кондак.*|джерел[оа]($|:.*)|акафіст.*|також читайте.*|читайте також.*)$")||
+                    (heading&&lower.matches("^(молитв[аи]|інші святі).*")))break;
             if(!element.tagName().equals("p")&&!element.tagName().equals("li"))continue;
             if(element.tagName().equals("li")&&element.selectFirst("p")!=null)continue;
             if(line.isEmpty()||line.equals(result.get(result.size()-1))||line.contains("://")||line.contains("<")||

@@ -107,7 +107,7 @@ final class LifeReader {
                         if(!dialog.dialog.isShowing())return;
                         exportCopy.setVisibility(present>0?android.view.View.VISIBLE:android.view.View.GONE);
                         boolean running=prefs.getBoolean("running",false);
-                        status.setText((en?"Saved on this phone · ":"Збережено на телефоні · ")+present+" / "+all);
+                        status.setText(a.getString(R.string.life_shelf_count,present,all));
                         if(present==all&&all>0){
                             action.setText(en?"Done":"Готово");
                             action.setOnClickListener(v->dialog.dialog.dismiss());

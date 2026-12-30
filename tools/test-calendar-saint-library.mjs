@@ -13,7 +13,7 @@ const editions=JSON.parse(readFileSync(new URL('../app/src/main/assets/saint-edi
 const targets=new Set(), shelf=new Set();
 const {targets:aliasesFor,combine,validate}=await import('../docs/life-copy.mjs');
 const aliases=aliasesFor(links,editions);
-assert.equal(aliases.size,1641);
+assert.equal(aliases.size,1667);
 const copy={[editions['@basil']]:['Василій','Житіє святителя']};
 const restored=Object.create(null);
 combine(restored,validate(copy,aliases),aliases);
@@ -43,12 +43,20 @@ for(const [day,entries] of Object.entries(links))for(const [label,value] of Obje
     }
     if(id.startsWith('@')){
       const item=data.find(s=>s.key===id.slice(1));
-      assert(item?.dates.includes(day),day+' '+id);
+      const synaxis=day==='08-28'&&Array.isArray(value)&&['@theodosius_caves','@amphilochius_volhynia'].includes(id);
+      assert(item&&(item.dates.includes(day)||synaxis),day+' '+id);
       linked.add(item.key);
     }else if(id.startsWith('https://')){
       assert(['parafia.org.ua','bogoslov.kharkov.ua','www.oca.org','www.keuapc.org'].includes(new URL(id).hostname));
     }else assert.match(id,/^[a-z0-9_-]+(?:\/[a-z0-9_-]+)*$/);
   }
+}
+// Some long lists are split into two printed lines in Ukrainian but not English.
+for(const [day,people] of [['01-04',72],['08-28',52],['08-30',13]]){
+  const sequence=latin=>Object.entries(links[day]).filter(([text,value])=>Array.isArray(value)&&/^[A-Z]/.test(text)===latin)
+    .flatMap(([,parts])=>parts.map(([,key])=>key));
+  assert.equal(sequence(false).length,people+1);
+  assert.deepEqual(sequence(true),sequence(false),day);
 }
 const builtIn=new Set([...Object.keys(stories),...data.map(s=>'@'+s.key)]);
 assert.equal(builtIn.size,96);
@@ -57,8 +65,8 @@ for(const key of ['01-01','01-08','12-06','12-26']){
   for(const [,id] of Array.isArray(value)?value:[[0,value]])assert(builtIn.has(id),key+' '+id);
  }
 }
-assert.equal(targets.size,1660);
-assert.equal(shelf.size,1641);
+assert.equal(targets.size,1686);
+assert.equal(shelf.size,1667);
 assert(Object.keys(stories).every(id=>targets.has(id)));
 assert(Object.keys(editions).every(id=>targets.has(id)));
 assert.equal(linked.size,data.length);

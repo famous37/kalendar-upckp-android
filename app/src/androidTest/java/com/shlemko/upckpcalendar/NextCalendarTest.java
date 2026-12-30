@@ -86,7 +86,7 @@ public class NextCalendarTest {
             String key=(String)LifeLinks.find(a,a.date,label);
             assertTrue(key.contains("zatvornyk"));
             assertTrue(LifeReader.local(a,key).length()>=3);
-            try{assertEquals(1641,LifeDownloadWorker.books(a).size());}
+            try{assertEquals(1667,LifeDownloadWorker.books(a).size());}
             catch(org.json.JSONException bad){throw new AssertionError(bad);}
             android.widget.TextView row=new android.widget.TextView(a);
             LifeLinks.bind(a,a.date,row,label,false);

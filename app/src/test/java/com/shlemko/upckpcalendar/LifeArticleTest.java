@@ -17,6 +17,10 @@ public class LifeArticleTest {
         try{assertEquals(Arrays.asList("Святитель",p,q),LifeArticle.paragraphs(source));}
         catch(IOException failure){throw new AssertionError(failure);}
     }
+    @Test public void keepsNarrativeAfterTheWordsOtherSaints()throws IOException{
+        String story="Інші святі діви залишилися вірні Христові навіть перед загрозою смерти.";
+        assertEquals(story,LifeArticle.paragraphs(OPEN+"<p>"+story+"</p><h2>Інші святі</h2><p>Список</p>"+CLOSE).get(1));
+    }
     @Test public void doesNotStoreErrorsOrMenu(){
         for(String input:new String[]{"Please try later",OPEN+"<p>Ще в розробці</p>"+CLOSE,
                 OPEN+"<section class='bvsv'><p>Інші святі та імена календаря цього дня, інші дати свята.</p></section>"+CLOSE}){
