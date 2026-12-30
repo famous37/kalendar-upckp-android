@@ -12,7 +12,7 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 ### Наступний блок · Next work
 
-- Етап 141. Перевірити четвер третього гласу, зокрема стихири й умову щодо Мінеї. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
+- Етап 142. Зіставити п’ятничні піснеспіви третього гласу із середою та зберегти відмінності. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
 - Check Greek, Slavonic and Ukrainian witnesses. Keep the independent counts in `tools/octoechos_edition.py` aligned with the checked sources, including first lines, explicit repetitions and any variants in the Saturday condition. Review both generated indices with `python3 tools/build-octoechos.py --refresh-index`. Keep one commit per block.
 - Для 25 травня при збігу з Вознесінням потрібен окремий місцевий припис. Слово «спасительному» лишено без наголосу до прямого підтвердження. The 25 May coincidence and the unmarked adjective still need direct local evidence.
 
@@ -315,6 +315,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 139. Вівторок третього гласу. 28 нових текстів і три спільні з понеділком. Збірка перевіряє порядок рядків, початки строф, відомі умови й безпосередні повтори в усіх буденних добірках, зокрема в обох канонах за кожною піснею.
 
 140. Середа третього гласу. Збережено 31 позицію. Перший тропар блаженних спільний із понеділком. Для додаткових богородичних не перенесено умови попередніх днів.
+
+141. Четвер третього гласу. Збережено повтор сідального після другої кафизми. Для трьох стихир святителю Миколаю вказано умову відсутности Мінеї. Додано 26 нових текстів, ще п’ять позицій використовують наявні.
 
 ### Повторна перевірка · Reproduce
 

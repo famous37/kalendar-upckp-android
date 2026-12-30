@@ -1,0 +1,478 @@
+{
+  "schema_version": 1,
+  "corpus": "octoechos",
+  "cycle": "weekday",
+  "tone": 3,
+  "liturgical_day": "thursday",
+  "status": "draft_translations_for_editorial_review",
+  "source_language": "cu",
+  "translation_languages": [
+    "uk",
+    "en"
+  ],
+  "source_url": "https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/3_5.html",
+  "parallel_source_url": "https://octoechos.org/t3-5-thursday.html",
+  "greek_comparison_url": "https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone3Thu.htm",
+  "ukrainian_comparison_source_url": "https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-3-chetver/",
+  "ukrainian_vespers_source_url": "https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-3-sereda/",
+  "source_locator_note": "Compared on 2026-12-30. Slavonic lines 23–62, 149–175, 336–363. Parallel Slavonic 433–471, 558–584, 745–776. Ukrainian Wednesday evening 246–287 and Thursday 22–47, 217–243. Greek 2–116 and 665–713, including corresponding hymns at other positions.",
+  "scope_note": "Seven groups from Wednesday Vespers through the Beatitudes on Thursday. The stichera of St Nicholas are conditional. The repeated sessional hymn is placed after its psalm verse in the second group at Matins.",
+  "sections": [
+    {
+      "service": "vespers",
+      "slot": "lord_i_have_cried",
+      "hymns": [
+        {
+          "id": "octoechos.weekday.3.thu.vespers.lord_i_have_cried.1",
+          "kind": "sticheron",
+          "theme": "apostles",
+          "source_line": 29,
+          "source_incipit": "Молитвами честных и Божественных",
+          "parallel_source_line": 439,
+          "ukrainian_source_line": 254,
+          "greek_source_line": 10,
+          "model_incipit": "Велия мученик",
+          "model_source_line": 25,
+          "uk": "За молитвами чесних і божественних апостолів Твоїх, милосердний Чоловіколюбче, єдиний Милостивий, даруй рабам Твоїм Своє смирення і спаси від небезпек тих, що Тебе оспівують і з вірою Тобі поклоняються.",
+          "en": "Through the prayers of Your honoured and godly apostles, O compassionate Lover of mankind, You alone who are merciful, give Your servants Your humility and save from danger those who sing Your praise and worship You in faith."
+        },
+        {
+          "id": "octoechos.weekday.3.thu.vespers.lord_i_have_cried.2",
+          "kind": "sticheron",
+          "theme": "apostles",
+          "source_line": 32,
+          "source_incipit": "Егда на престолех обоюнадесятих",
+          "parallel_source_line": 442,
+          "ukrainian_source_line": 257,
+          "model_incipit": "Велия мученик",
+          "model_source_line": 25,
+          "uk": "Коли разом із Суддею всіх ви сядете на дванадцятьох престолах судити все творіння, вчиніть, щоб я уникнув осуду, і визволіть мене від темряви й усякої муки, доброчинці мої, божественні апостоли.",
+          "en": "When you sit upon twelve thrones with the Judge of all to judge the whole creation, let me escape condemnation. Free me from darkness and every torment, my benefactors, O divine apostles."
+        },
+        {
+          "id": "octoechos.weekday.3.thu.vespers.lord_i_have_cried.3",
+          "kind": "sticheron",
+          "theme": "apostles",
+          "source_line": 35,
+          "source_incipit": "От стрел нечестиваго избавите",
+          "parallel_source_line": 445,
+          "ukrainian_source_line": 261,
+          "greek_source_line": 15,
+          "model_incipit": "Велия мученик",
+          "model_source_line": 25,
+          "uk": "Ви на власні очі бачили Бога, тож визволіть мене від стріл нечестивого, приборкайте його підступи й освіжіть мене росою Духа. Благаю вас, мудрі доброчинці мої, божественні апостоли.",
+          "en": "You who saw God with your own eyes, deliver me from the arrows of the wicked one, quench his plots and refresh me with the dew of the Spirit. I implore you, my wise benefactors, O divine apostles."
+        },
+        {
+          "id": "octoechos.weekday.3.thu.vespers.lord_i_have_cried.4",
+          "kind": "sticheron",
+          "theme": "nicholas",
+          "source_line": 40,
+          "source_incipit": "Уязвен бых окаянный змииным",
+          "parallel_source_line": 450,
+          "ukrainian_source_line": 266,
+          "greek_source_line": 35,
+          "rubric": "if_no_menaion",
+          "rubric_source_line": 37,
+          "model_incipit": "Велия мученик",
+          "model_source_line": 37,
+          "uk": "Змій укусив мене, окаянного, і лежу я повалений, мертвий, без дихання. Пильною молитвою твоєю мерщій підведи мене, всеблаженний святителю, щоб я прославив благодать твою, що так скоро відгукується на благання.",
+          "en": "Wretched as I am, I was wounded by the serpent’s bite and lie stricken, dead and breathless. By your watchful prayer raise me up at once, most blessed hierarch, that I may glorify the grace given you to answer so swiftly."
+        },
+        {
+          "id": "octoechos.weekday.3.thu.vespers.lord_i_have_cried.5",
+          "kind": "sticheron",
+          "theme": "nicholas",
+          "source_line": 44,
+          "source_incipit": "Ума моего помрачившася злыми",
+          "parallel_source_line": 454,
+          "ukrainian_source_line": 269,
+          "rubric": "if_no_menaion",
+          "rubric_source_line": 37,
+          "model_incipit": "Велия мученик",
+          "model_source_line": 37,
+          "uk": "Бачить лукавий, що мій розум затьмарений лихими помислами і я лежу повалений, та й далі без упину розставляє на мене сіті. Ти ж як Бог змилосердься і спаси мене молитвами Миколая.",
+          "en": "The crafty deceiver sees my mind darkened by evil thoughts and me lying prostrate, yet he never ceases to lay snares for me. As God, have compassion on me and save me through the prayers of Nicholas."
+        },
+        {
+          "id": "octoechos.weekday.3.thu.vespers.lord_i_have_cried.6",
+          "kind": "sticheron",
+          "theme": "nicholas",
+          "source_line": 47,
+          "source_incipit": "Великое спасение всем нам",
+          "parallel_source_line": 457,
+          "ukrainian_source_line": 273,
+          "greek_source_line": 30,
+          "rubric": "if_no_menaion",
+          "rubric_source_line": 37,
+          "model_incipit": "Велия мученик",
+          "model_source_line": 37,
+          "uk": "Великим спасінням став ти для всіх нас, преблаженний Миколаю, бо визволяєш рабів твоїх від усяких бід і напастей, спокус, недуг, скрути й невидимих ворогів.",
+          "en": "You have proved a great deliverance for us all, most blessed Nicholas, for you rescue your servants from all dangers and afflictions, from trials, sickness, distress and unseen enemies."
+        },
+        {
+          "id": "octoechos.weekday.3.thu.vespers.lord_i_have_cried.7",
+          "kind": "sticheron",
+          "theme": "theotokion",
+          "source_line": 49,
+          "source_incipit": "Велия чудес Твоих Чистая",
+          "parallel_source_line": 459,
+          "ukrainian_source_line": 274,
+          "doxology": "glory_both_now",
+          "uk": "Велика сила Твоїх чудес, Чиста! Ти визволяєш із біди, рятуєш від смерти, вихоплюєш із несподіваних напастей, розвіюєш скорботи й віднімаєш людські гріхи.",
+          "en": "Great is the power of your wonders, O pure Virgin! You deliver us from trouble, save us from death, snatch us from sudden perils, dispel sorrows and take away the sins of men."
+        }
+      ]
+    },
+    {
+      "service": "vespers",
+      "slot": "aposticha",
+      "hymns": [
+        {
+          "id": "octoechos.weekday.3.thu.vespers.aposticha.1",
+          "kind": "sticheron",
+          "theme": "apostles",
+          "source_line": 54,
+          "source_incipit": "Во всю землю изыде",
+          "parallel_source_line": 464,
+          "ukrainian_source_line": 280,
+          "greek_source_line": 52,
+          "uk": "По всій землі пролунав ваш голос, святі апостоли. Звіщаючи пізнання Бога, ви зруйнували оману ідолів. Ось ваш добрий подвиг, блаженні! Тому оспівуємо і прославляємо пам’ять кожного з вас.",
+          "en": "Your voice has gone out into all the earth, holy apostles. By proclaiming the knowledge of God you shattered the deceit of idols. Such was your noble struggle, O blessed ones. Therefore we sing and glorify the memory of each of you."
+        },
+        {
+          "id": "octoechos.weekday.3.thu.vespers.aposticha.2",
+          "kind": "sticheron",
+          "theme": "apostles",
+          "source_line": 57,
+          "source_incipit": "Живоноснаго винограда суще лозие",
+          "parallel_source_line": 467,
+          "ukrainian_source_line": 283,
+          "uk": "Ви, славні апостоли, галузки життєдайної Виноградини, самих себе принесли Богові як плід благочестя. Маючи сміливість перед Ним, просіть дарувати душам нашим мир і велику милість.",
+          "en": "As branches of the life-giving Vine, O glorious apostles, you offered yourselves to God as the fruit of true worship. Having boldness before Him, ask Him to grant our souls peace and great mercy."
+        },
+        {
+          "id": "octoechos.weekday.3.thu.vespers.aposticha.3",
+          "kind": "sticheron",
+          "theme": "martyrion",
+          "source_line": 60,
+          "source_incipit": "Мученицы Твои Господи верою",
+          "parallel_source_line": 470,
+          "ukrainian_source_line": 286,
+          "greek_source_line": 64,
+          "uk": "Господи, Твої мученики, утверджені вірою і зміцнені надією, єдналися душею в любові до Твого Хреста й знищили тиранію ворога. Одержавши вінці, вони разом із безтілесними силами моляться за душі наші.",
+          "en": "O Lord, Your martyrs, steadfast in faith and strengthened by hope, were united in soul by love of Your Cross and broke the enemy’s tyranny. Having won their crowns, they pray with the bodiless powers for our souls."
+        },
+        {
+          "id": "octoechos.weekday.3.thu.vespers.aposticha.4",
+          "kind": "sticheron",
+          "theme": "theotokion",
+          "source_line": 62,
+          "source_incipit": "Вельми согрешающа мя Отроковице",
+          "parallel_source_line": 471,
+          "ukrainian_source_line": 287,
+          "doxology": "glory_both_now",
+          "uk": "Отроковице, могутньою молитвою Твоєю вирви мене, великого грішника, з нестерпного полум’я. Виправ мене, Чиста, Своїми благаннями і материнськими молитвами веди мене стежками спасіння.",
+          "en": "O Maiden, by your mighty prayer snatch me, a grievous sinner, from the torment of the flame. Set me right by your supplications, O pure Virgin, and guide me by your motherly prayers along the paths of salvation."
+        }
+      ]
+    },
+    {
+      "service": "matins",
+      "slot": "kathisma_1",
+      "hymns": [
+        {
+          "id": "octoechos.weekday.3.thu.matins.kathisma_1.1",
+          "kind": "sessional_hymn",
+          "theme": "apostles",
+          "source_line": 153,
+          "source_incipit": "Приидите вси апостолы восхвалим",
+          "parallel_source_line": 562,
+          "ukrainian_source_line": 26,
+          "greek_source_line": 93,
+          "uk": "Прийдіть усі, прославмо апостолів як керманичів. Адже вони розвіяли ідольську оману, піднесли нас до світла життя й навчили вірувати у Тройцю. Тому ми, вірні, звершуючи нині чесну пам’ять їхню, славимо Христа Бога нашого.",
+          "en": "Come, all of you, let us praise the apostles as our pilots. They dispelled the deceit of idols, led us up to the light of life and taught us to believe in the Trinity. Therefore, as we keep their honoured memory today, we the faithful glorify Christ our God."
+        },
+        {
+          "id": "octoechos.weekday.3.thu.matins.kathisma_1.2",
+          "kind": "sessional_hymn",
+          "theme": "apostles",
+          "source_line": 156,
+          "source_incipit": "Апостол Твоих память уяснил",
+          "parallel_source_line": 565,
+          "ukrainian_source_line": 29,
+          "greek_source_line": 78,
+          "uk": "Всесильний Господи, Ти звеличив пам’ять Твоїх апостолів, бо зміцнив їх наслідувати Твої страсті, і вони мужньо перемогли ворожу силу. Тому й одержали дари зцілень. Молитвами їхніми, Чоловіколюбче, даруй мир народові Твоєму.",
+          "en": "Almighty Lord, You made the memory of Your apostles shine forth, for You gave them strength to imitate Your Passion, and they bravely overcame the power of the enemy. Thus they received the gifts of healing. By their prayers, O Lover of mankind, grant peace to Your people."
+        },
+        {
+          "id": "octoechos.weekday.3.thu.matins.kathisma_1.3",
+          "kind": "sessional_hymn",
+          "theme": "theotokion",
+          "source_line": 157,
+          "source_incipit": "Непостижимаго и неописаннаго единосущнаго",
+          "parallel_source_line": 566,
+          "ukrainian_source_line": 31,
+          "doxology": "glory_both_now",
+          "uk": "Незбагненного і Неописанного, єдиносущного безначальному Отцеві, Ти таємно вмістила у Своєму лоні, Богородице. Славлячи на землі народження Його від Тебе, ми пізнали єдине й незмішане Божество Тройці. Тому з подякою кличемо до Тебе «Радуйся, Обрадувана!»",
+          "en": "O Mother of God, you mystically held in your womb Him who is beyond comprehension and all bounds, of one essence with the Father without beginning. As we glorify His birth from you in the world, we have come to know the one unconfused Godhead of the Trinity. So in thanksgiving we cry to you, “Rejoice, O full of grace!”"
+        }
+      ]
+    },
+    {
+      "service": "matins",
+      "slot": "kathisma_2",
+      "hymns": [
+        {
+          "id": "octoechos.weekday.3.thu.matins.kathisma_2.1",
+          "kind": "sessional_hymn",
+          "theme": "apostles",
+          "source_line": 160,
+          "source_incipit": "Всю напоиша землю струями",
+          "parallel_source_line": 569,
+          "ukrainian_source_line": 34,
+          "greek_source_line": 81,
+          "uk": "Потоками Божого слова апостоли напоїли всю землю. Зріс колос віри й наповнив усі кінці світу, бо вони зрізали весь кукіль. Так привели вони всіх до Христа Бога, хрестячи в ім’я несотвореної Тройці.",
+          "en": "The apostles watered all the earth with streams of the word of God. The ear of faith sprang up and filled the ends of the world, for they had cut down all the weeds. Thus they brought everyone to Christ our God, baptising them in the name of the uncreated Trinity."
+        },
+        {
+          "ref": "octoechos.weekday.3.thu.matins.kathisma_2.1",
+          "status": "existing_text_reference",
+          "kind": "sessional_hymn",
+          "theme": "apostles",
+          "source_line": 164,
+          "source_incipit": "Всю напоиша землю струями",
+          "parallel_source_line": 573,
+          "ukrainian_source_line": 38,
+          "rubric": "repeat_preceding_sessional_hymn",
+          "rubric_source_line": 164,
+          "rubric_incipit": "И паки глаголем тойже седален",
+          "position_note": "Repeat the preceding sessional hymn, after the psalm verse. The Greek order does not repeat it here."
+        },
+        {
+          "id": "octoechos.weekday.3.thu.matins.kathisma_2.3",
+          "kind": "sessional_hymn",
+          "theme": "martyrion",
+          "source_line": 168,
+          "source_incipit": "Страстотерпцы святии молите милостиваго",
+          "parallel_source_line": 577,
+          "ukrainian_source_line": 40,
+          "uk": "Святі страстотерпці, моліть милосердного Бога дарувати душам нашим відпущення гріхів.",
+          "en": "Holy passion-bearers, pray to the merciful God to grant our souls forgiveness of sins."
+        },
+        {
+          "id": "octoechos.weekday.3.thu.matins.kathisma_2.4",
+          "kind": "sessional_hymn",
+          "theme": "theotokion",
+          "source_line": 169,
+          "source_incipit": "Пророцы проповедаша апостоли научиша",
+          "parallel_source_line": 578,
+          "ukrainian_source_line": 41,
+          "doxology": "glory_both_now",
+          "uk": "Пророки звіщали, апостоли навчали, мученики сповідували, і ми увірували, що Ти воістину Богородиця. Тому й величаємо Твої роди, Пречиста.",
+          "en": "The prophets proclaimed, the apostles taught, the martyrs confessed, and we have come to believe that you are truly the Mother of God. Therefore we magnify your childbearing, most pure Virgin."
+        }
+      ]
+    },
+    {
+      "service": "matins",
+      "slot": "kathisma_3",
+      "hymns": [
+        {
+          "id": "octoechos.weekday.3.thu.matins.kathisma_3.1",
+          "kind": "sessional_hymn",
+          "theme": "apostles",
+          "source_line": 173,
+          "source_incipit": "Апостолы Твоя Христе",
+          "parallel_source_line": 582,
+          "ukrainian_source_line": 45,
+          "uk": "Христе, з милосердя Твого Ти послав Своїх апостолів до кінців землі, мов гострі стріли, щоб уражати всяке нечестя і згубну марноту та насаджувати спасенне вчення. За їхніми молитвами, Щедрий, подай мир душам нашим.",
+          "en": "O Christ, in Your mercy You sent Your apostles to the ends of the earth like keenly sharpened arrows to strike down all impiety and wicked vanity and to plant the teachings of salvation. By their prayers, O compassionate Lord, grant peace to our souls."
+        },
+        {
+          "id": "octoechos.weekday.3.thu.matins.kathisma_3.2",
+          "kind": "sessional_hymn",
+          "theme": "nicholas",
+          "source_line": 174,
+          "source_incipit": "Тебе проповедника истины",
+          "parallel_source_line": 583,
+          "ukrainian_source_line": 46,
+          "greek_source_line": 107,
+          "uk": "Миколаю, славимо й оспівуємо тебе як проповідника істини й найясніше світило світу. З вірою просимо тебе, святий, як ти вихопив невинних від смерти, так і нас визволи від небезпек, скорбот і всякого тяжкого лиха.",
+          "en": "O Nicholas, we praise and hymn you as a preacher of truth and a radiant light for the world. In faith we cry and pray, as you snatched the innocent from death, O holy one, so deliver us from danger, sorrow and every grievous affliction."
+        },
+        {
+          "id": "octoechos.weekday.3.thu.matins.kathisma_3.3",
+          "kind": "sessional_hymn",
+          "theme": "theotokion",
+          "source_line": 175,
+          "source_incipit": "Умертвившуюся душу мою согрешеньми",
+          "parallel_source_line": 584,
+          "ukrainian_source_line": 47,
+          "doxology": "glory_both_now",
+          "uk": "Всенепорочна Владичице, оживи мою душу, вмертвілу від численних гріхів, бо Ти маєш материнську сміливість перед Сином Твоїм. Ти єдина понад усяке розуміння і думку породила Слово, співбезначальне Отцеві й Духові, що повсякчас дарує світові життя, нетління й велику милість.",
+          "en": "All-blameless Lady, give life to my soul dead through many sins, for you have a mother’s boldness before your Son. You alone, beyond all understanding and thought, bore the Word who with the Father and the Spirit is without beginning and ever grants the world life, incorruption and great mercy."
+        }
+      ]
+    },
+    {
+      "service": "matins",
+      "slot": "aposticha",
+      "hymns": [
+        {
+          "ref": "octoechos.weekday.3.thu.vespers.aposticha.1",
+          "status": "existing_text_reference",
+          "kind": "sticheron",
+          "theme": "apostles",
+          "source_line": 337,
+          "source_incipit": "Во всю землю изыде",
+          "parallel_source_line": 746,
+          "ukrainian_source_line": 219,
+          "greek_source_line": 665,
+          "position_note": "The Vespers and Matins aposticha have the same text, apart from a connective and word order. The Greek uses the same hymn at 52 and 665."
+        },
+        {
+          "id": "octoechos.weekday.3.thu.matins.aposticha.2",
+          "kind": "sticheron",
+          "theme": "apostles",
+          "source_line": 340,
+          "source_incipit": "Христовы заповеди непорочно сохраньше",
+          "parallel_source_line": 749,
+          "ukrainian_source_line": 222,
+          "greek_source_line": 670,
+          "uk": "Бездоганно додержуючи Христових заповідей, ви, святі апостоли, даром одержали й даром даєте, зціляючи недуги наших душ і тіл. Тож, маючи сміливість перед Христом, моліть Його помилувати душі наші.",
+          "en": "O holy apostles, you kept the commandments of Christ without reproach. Freely you received and freely you give, healing the afflictions of our souls and bodies. Since you have boldness before Him, ask Him to have mercy on our souls."
+        },
+        {
+          "ref": "octoechos.weekday.3.wed.matins.aposticha.3",
+          "status": "existing_text_reference",
+          "kind": "sticheron",
+          "theme": "martyrion",
+          "source_line": 344,
+          "source_incipit": "Яко светила в мире",
+          "parallel_source_line": 753,
+          "ukrainian_source_line": 225,
+          "position_note": "This rendering also serves the Wednesday aposticha. The forms for the good fight differ in number."
+        },
+        {
+          "ref": "octoechos.weekday.3.tue.matins.aposticha.4",
+          "status": "existing_text_reference",
+          "kind": "sticheron",
+          "theme": "theotokion",
+          "source_line": 345,
+          "source_incipit": "Без семене зачала еси",
+          "parallel_source_line": 754,
+          "ukrainian_source_line": 227,
+          "doxology": "glory_both_now",
+          "position_note": "The same Theotokion appears at the Tuesday Matins aposticha, line 357."
+        }
+      ]
+    },
+    {
+      "service": "liturgy",
+      "slot": "beatitudes",
+      "hymns": [
+        {
+          "ref": "octoechos.weekday.3.mon.liturgy.beatitudes.1",
+          "status": "existing_text_reference",
+          "kind": "beatitude_troparion",
+          "theme": "apostles",
+          "source_line": 350,
+          "source_incipit": "Отвергша Христе заповедь Твою",
+          "parallel_source_line": 761,
+          "ukrainian_source_line": 232,
+          "greek_source_line": 688,
+          "position_note": "The opening Beatitude corresponds to Monday. Greek 688 and Ukrainian 232 support the participial reading for the thief."
+        },
+        {
+          "id": "octoechos.weekday.3.thu.liturgy.beatitudes.2",
+          "kind": "beatitude_troparion",
+          "theme": "apostles",
+          "source_line": 354,
+          "source_incipit": "Иже тростию крестною из",
+          "parallel_source_line": 764,
+          "ukrainian_source_line": 234,
+          "greek_source_line": 696,
+          "uk": "Тростиною Хреста ви, апостоли, витягли людей із глибини невідання й прогнали із землі оману еллінів. Ви стали справді вірними спасителями тих, хто вірує. Тому вас ублажаємо.",
+          "en": "With the Cross as your fishing rod, O apostles, you drew men out of the depths of ignorance and drove the error of the Greeks from the earth. You proved true guides to salvation for the faithful. Therefore we call you blessed."
+        },
+        {
+          "id": "octoechos.weekday.3.thu.liturgy.beatitudes.3",
+          "kind": "beatitude_troparion",
+          "theme": "apostles",
+          "source_line": 357,
+          "source_incipit": "Яко лучы тайныя",
+          "parallel_source_line": 768,
+          "ukrainian_source_line": 237,
+          "greek_source_line": 701,
+          "uk": "Мов таємничі промені й світила Сонця правди, ви, славні апостоли, розігнали морок нечестя і спрямували всі народи до світла богопізнання. Тому й шануємо вас.",
+          "en": "As mystic rays and lights of the Sun of righteousness, O glorious apostles, you scattered the darkness of impiety and guided all nations to the light of the knowledge of God. Therefore we honour you."
+        },
+        {
+          "id": "octoechos.weekday.3.thu.liturgy.beatitudes.4",
+          "kind": "beatitude_troparion",
+          "theme": "martyrion",
+          "source_line": 360,
+          "source_incipit": "Мук разжжения претерпесте свыше",
+          "parallel_source_line": 771,
+          "ukrainian_source_line": 240,
+          "greek_source_line": 706,
+          "uk": "Перетерпівши жар мук, ви, страстотерпці, прийняли з висоти росу благодаті. Як мудрі й побожні угодники Христові, повсякчас зціляєте людські пристрасті. Тому з вірою шануємо вас, святі.",
+          "en": "Having endured the heat of torments, O passion-bearers, you received the dew of grace from on high. As wise and devout servants of Christ, you ever heal the passions of men. Therefore we honour you in faith, O saints."
+        },
+        {
+          "id": "octoechos.weekday.3.thu.liturgy.beatitudes.5",
+          "kind": "beatitude_troparion",
+          "theme": "triadikon",
+          "source_line": 362,
+          "source_incipit": "Троицы священнии проповедницы Петре",
+          "parallel_source_line": 772,
+          "ukrainian_source_line": 242,
+          "greek_source_line": 710,
+          "doxology": "glory",
+          "uk": "Священні проповідники Тройці, Петре і Павле, Марку й Луко, Матфею, Симоне, Якове, Андрію, Іоане, Фомо, Варфоломію і мудрий Филипе, завжди ревно благайте Її визволити нас з усякої скрути.",
+          "en": "Holy heralds of the Trinity, Peter and Paul, Mark and Luke, Matthew, Simon, James, Andrew, John, Thomas, Bartholomew and wise Philip, ever entreat the Trinity with fervour to deliver us from every distress."
+        },
+        {
+          "id": "octoechos.weekday.3.thu.liturgy.beatitudes.6",
+          "kind": "beatitude_troparion",
+          "theme": "theotokion",
+          "source_line": 363,
+          "source_incipit": "Апостолов доброто и святых",
+          "parallel_source_line": 774,
+          "ukrainian_source_line": 243,
+          "greek_source_line": 713,
+          "doxology": "both_now",
+          "uk": "Окрасо апостолів і радосте святих страстотерпців, сповнена Божої благодаті Владичице, моли за нас Спасителя і Бога всіх, щоб ми одержали відпущення гріхів і всі стали причасниками божественного життя.",
+          "en": "Adornment of the apostles and joy of the holy passion-bearers, O Lady full of God’s grace, pray for us to the Saviour and God of all, that we may receive forgiveness of our sins and all share in the divine life."
+        }
+      ]
+    }
+  ],
+  "editorial_notes": [
+    {
+      "id": "octoechos.weekday.3.thu.vespers.lord_i_have_cried.1",
+      "note": "The two Slavonic witnesses and Ukrainian 254 ask for humility. The Greek at 10 asks for peace."
+    },
+    {
+      "id": "octoechos.weekday.3.thu.vespers.lord_i_have_cried.4",
+      "note": "Slavonic 37 and parallel 447 direct the stichera of the saint from the Menaion. If it is absent, use these three stichera of St Nicholas in the same tone and model. Compare Ukrainian 262."
+    },
+    {
+      "id": "octoechos.weekday.3.thu.matins.kathisma_1.1",
+      "note": "The Greek counterpart is at the second recitation. The Slavonic has pilots, while Greek 93 has divine songs."
+    },
+    {
+      "id": "octoechos.weekday.3.thu.matins.kathisma_2.3",
+      "note": "Ukrainian 40 places the short martyr hymn at the end of the preceding psalm verse in the same paragraph."
+    },
+    {
+      "id": "octoechos.weekday.3.thu.liturgy.beatitudes.2",
+      "note": "The Ukrainian text shares a paragraph with the preceding Beatitude verse at line 234."
+    },
+    {
+      "id": "octoechos.weekday.3.thu.liturgy.beatitudes.5",
+      "note": "The twelve names follow the Slavonic and Ukrainian order, where Thomas precedes Bartholomew and Philip. Greek 710 puts Thomas last."
+    }
+  ]
+}
