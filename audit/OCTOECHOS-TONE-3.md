@@ -410,3 +410,11 @@ The heading of the second canon is conditional. The refrains occur in the first 
 Збіг у слов’янському тексті підтверджено для ірмосу шостої пісні в понеділок на утрені (272) й на повечір’ї на п’ятницю (102). Спільний тропар восьмої пісні на повечір’ї на четвер (131) і на утрені п’ятниці (313) також має один переклад. Для вівторка (297) вибрано ірмос без доданого «Господи», як на повечір’ї на п’ятницю (116). У понеділок (291) це звертання є в джерелі.
 
 After consolidation, Monday Matins has 75 new records and ten references. Friday Matins has 70 new records and 18 references. The Tuesday substitution changes the target of the reference. The number of positions is unchanged. The distinct Monday invocation remains in both languages.
+
+## Відновлення · Recovery
+
+З [архіву етапу 156](https://github.com/famous37/kalendar-upckp-android/actions/runs/52738861664) у чистій теці відновлено 956 файлів. Збіглися ідентифікатор дерева Git і обидва мовні пакети після повторної побудови. Окремо перевірено 124 пари ресурсів Android, шість макетів віджетів і три варіянти піктограми.
+
+- [Commit](https://github.com/famous37/kalendar-upckp-android/commit/a767cc6763621fceced097b6f3ed2d4b75341683) `a767cc6763621fceced097b6f3ed2d4b75341683`
+- Git tree `21054e64a070990c90bf5d9e3354068789e65386`
+- SHA-256 of the inner source ZIP `077545289982ec62c3bfa5a58092c629598c6784ca7e69e4beba895810e93ff6`

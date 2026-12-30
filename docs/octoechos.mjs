@@ -92,6 +92,7 @@ const inventory=[
   "4/1/first_resurrection/4,4,4,4,4,4,4,4",
   "4/1/cross_resurrection/4,4,4,4,4,4,4,4",
   "4/1/theotokos/3,3,4,4,3,4,4,4",
+  "4/2/monday/7,4,3,4,3,4,6",
   "5/1/first_resurrection/4,4,4,4,4,4,4,4",
   "5/1/cross_resurrection/4,4,4,5,4,5,4,4",
   "5/1/theotokos/4,4,5,4,4,5,5,5",

@@ -1,0 +1,470 @@
+{
+  "schema_version": 1,
+  "corpus": "octoechos",
+  "cycle": "weekday",
+  "tone": 4,
+  "liturgical_day": "monday",
+  "status": "draft_translations_for_editorial_review",
+  "source_language": "cu",
+  "translation_languages": [
+    "uk",
+    "en"
+  ],
+  "source_url": "https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/4_2.html",
+  "parallel_source_url": "https://octoechos.org/t4-2-monday.html",
+  "greek_comparison_url": "https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone4Mon.htm",
+  "ukrainian_comparison_source_url": "https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-4-ponedilok/",
+  "ukrainian_vespers_source_url": "https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-4-nedilya/",
+  "source_locator_note": "Checked 2026-12-30. Slavonic 23–62, 149–177 and 341–365. Ukrainian Sunday evening 469–513 and Monday 22–50, 210–234. Greek locators point to corresponding stanzas only.",
+  "scope_note": "Sunday Vespers, Monday Matins and Beatitudes. Psalm verses and fixed prayers belong to the ordinary order.",
+  "sections": [
+    {
+      "service": "vespers",
+      "slot": "lord_i_have_cried",
+      "hymns": [
+        {
+          "id": "octoechos.weekday.4.mon.vespers.lord_i_have_cried.1",
+          "kind": "sticheron",
+          "theme": "penitential",
+          "source_line": 28,
+          "source_incipit": "Согреших к Тебе Человеколюбче",
+          "parallel_source_line": 436,
+          "ukrainian_source_line": 477,
+          "uk": "Чоловіколюбче, якби я згрішив перед Тобою в міру людської немочі, то просив би прощення. Та я переступив міру людську, межу природи й саму межу прощення. Ти ж, Спасе мій, понад закони природи й понад розуміння став людиною. Незбагненним Твоїм чоловіколюбством помилуй мене, що повертаюся до Тебе.",
+          "en": "O Lover of mankind, had I sinned against You as human nature allows, I might ask forgiveness. Yet I have sinned beyond human measure, beyond nature and beyond forgiveness. My Saviour, You became man in a way surpassing the laws of nature and all understanding. In Your love for mankind beyond all thought, have mercy on me as I turn back to You."
+        },
+        {
+          "id": "octoechos.weekday.4.mon.vespers.lord_i_have_cried.2",
+          "kind": "sticheron",
+          "theme": "penitential",
+          "source_line": 31,
+          "source_incipit": "Положил еси покаяние согрешающым",
+          "parallel_source_line": 439,
+          "ukrainian_source_line": 480,
+          "uk": "Христе, покаяння Ти встановив для грішників, а праведні його не потребують. Маю перед очима розбійника й блудного сина, Манасію і блудницю, гонителя, митаря й того, хто Тебе зрікся. Як же мені впасти у відчай, коли знаю Твоє чоловіколюбство й безмірну доброту, Спасе мій? Повертаюся зі сльозами і твердо надіюся, що Ти приймеш мене.",
+          "en": "O Christ, You ordained repentance for sinners and the righteous have no need of it. I have before me the thief and the prodigal, Manasseh and the harlot, the persecutor, the tax collector and the one who denied You. How can I despair when I know Your love for mankind and Your surpassing goodness, my Saviour? I turn back weeping, full of hope that You will receive me."
+        },
+        {
+          "id": "octoechos.weekday.4.mon.vespers.lord_i_have_cried.3",
+          "kind": "sticheron",
+          "theme": "penitential",
+          "source_line": 34,
+          "source_incipit": "Даждь ми умиление и",
+          "parallel_source_line": 442,
+          "ukrainian_source_line": 483,
+          "uk": "Дай мені розчулення, відразу до зла й цілковите виправлення, Боже, Царю всіх, бо я потонув у тілесних пристрастях і далеко відійшов від Тебе. З великої доброти спаси мене, блудного, що зовсім утратив надію, Ісусе всесильний, Спасе душ наших.",
+          "en": "Grant me compunction, estrangement from evil and complete amendment, O God, King of all, for I am sunk in bodily passions and have wandered far from You. In Your great goodness save me, a prodigal bereft of all hope, almighty Jesus, Saviour of our souls."
+        },
+        {
+          "id": "octoechos.weekday.4.mon.vespers.lord_i_have_cried.4",
+          "kind": "sticheron",
+          "theme": "angels",
+          "source_line": 41,
+          "source_incipit": "Божественныя светлости приятная жилища",
+          "parallel_source_line": 447,
+          "ukrainian_source_line": 488,
+          "greek_source_line": 25,
+          "rubric": "if_no_menaion",
+          "uk": "Безсмертний, Ти вчинив ангельські воїнства оселями, відкритими для божественного сяйва, і всечесними вмістилищами світла. Божим Своїм устроєм поставив їх споглядати Твою славу й служити їй, могутньо здійснювати Твоє слово та сповняти Твою всетворчу й пресвяту волю.",
+          "en": "Immortal One, You established the angelic hosts as dwellings open to divine radiance and vessels of light worthy of all honour. In Your divine ordering You appointed them to behold and serve Your glory, to carry out Your word with power and fulfil Your all-creating and most holy will."
+        },
+        {
+          "id": "octoechos.weekday.4.mon.vespers.lord_i_have_cried.5",
+          "kind": "sticheron",
+          "theme": "angels",
+          "source_line": 44,
+          "source_incipit": "Благости пучину явити восхотев",
+          "parallel_source_line": 450,
+          "greek_source_line": 30,
+          "rubric": "if_no_menaion",
+          "uk": "Благий і Безначальний, бажаючи явити безодню доброти, Ти спершу створив Своїм всесильним помахом і божественним велінням ангельські хори й чини сил. Бо справді належало, Владико, щоб добро розлилося й поширилося та стало даром для багатьох.",
+          "en": "Good One without beginning, wishing to reveal the ocean of Your goodness, You first created the angelic choirs and the ranks of the powers by Your almighty gesture and divine command. For it was truly fitting, O Master, that goodness should pour forth and spread abroad to become a gift to many."
+        },
+        {
+          "id": "octoechos.weekday.4.mon.vespers.lord_i_have_cried.6",
+          "kind": "sticheron",
+          "theme": "angels",
+          "source_line": 47,
+          "source_incipit": "Серафими шестокрилатии Херувими многоочитии",
+          "parallel_source_line": 453,
+          "ukrainian_source_line": 491,
+          "greek_source_line": 35,
+          "rubric": "if_no_menaion",
+          "uk": "Шестикрилі серафими, многоокі херувими й превисокі престоли стоять навколо Тебе, безпосередньо причащаючись Твого всетворчого сяйва. Господства, начала, власті, архангели, ангели й божественні сили, хвалячи славу Твою, Вседержителю, молять Тебе за нас.",
+          "en": "Six-winged seraphim, many-eyed cherubim and thrones exalted on high stand about You, sharing directly in Your all-creating radiance. Dominions, principalities, authorities, archangels, angels and divine powers acclaim Your glory, Almighty One, and intercede with You for us."
+        },
+        {
+          "id": "octoechos.weekday.4.mon.vespers.lord_i_have_cried.7",
+          "kind": "sticheron",
+          "theme": "theotokion",
+          "source_line": 48,
+          "source_incipit": "Превозшедши чины ангельския Всенепорочная",
+          "parallel_source_line": 454,
+          "ukrainian_source_line": 492,
+          "doxology": "glory_both_now",
+          "uk": "Всенепорочна, Ти перевершила ангельські чини. Разом з ангелами завжди благай Владику ангелів і всього творіння дарувати нам прощення гріхів і визволення від пристрастей, щоб тоді ми стали гідними співцями Його слави та спадкоємцями нетлінної поживи.",
+          "en": "All-immaculate One, you have surpassed the ranks of angels. With the angels ever entreat the Ruler of angels and of all creation to grant us forgiveness of sins and freedom from passions, and in that day to make us worthy singers of His glory and heirs to food that does not perish."
+        }
+      ]
+    },
+    {
+      "service": "vespers",
+      "slot": "aposticha",
+      "hymns": [
+        {
+          "id": "octoechos.weekday.4.mon.vespers.aposticha.1",
+          "kind": "sticheron",
+          "theme": "penitential",
+          "source_line": 53,
+          "source_incipit": "Хотех слезами омыти моих",
+          "parallel_source_line": 459,
+          "ukrainian_source_line": 501,
+          "greek_source_line": 43,
+          "uk": "Сльозами хотів я змити запис моїх гріхів, Господи, і покаянням догодити Тобі в час, що лишився мені жити. Та ворог зводить мене й воює проти моєї душі. Господи, поки я ще до краю не загинув, спаси мене!",
+          "en": "I wished to wash away the record of my sins with tears, O Lord, and to please You by repentance for the rest of my life. Yet the enemy deceives me and makes war on my soul. Lord, save me before I perish utterly!"
+        },
+        {
+          "id": "octoechos.weekday.4.mon.vespers.aposticha.2",
+          "kind": "sticheron",
+          "theme": "penitential",
+          "source_line": 56,
+          "source_incipit": "Кто обуреваем и притекая",
+          "parallel_source_line": 462,
+          "ukrainian_source_line": 504,
+          "greek_source_line": 48,
+          "uk": "Хто, захоплений бурею, поспішає до Твоєї пристані, Господи, і не знаходить спасіння? Який недужий звертається до Тебе по ліки й не одужує, Творче всього і Лікарю хворих? Господи, поки я ще до краю не загинув, спаси мене!",
+          "en": "Who, caught in a storm and hastening to Your haven, O Lord, fails to find safety? What sick person turns to Your remedy and remains unhealed, Maker of all and Physician of the sick? Lord, save me before I perish utterly!"
+        },
+        {
+          "id": "octoechos.weekday.4.mon.vespers.aposticha.3",
+          "kind": "sticheron",
+          "theme": "martyrion",
+          "source_line": 59,
+          "source_incipit": "Прославляяйся в памятех святых",
+          "parallel_source_line": 465,
+          "ukrainian_source_line": 508,
+          "greek_source_line": 53,
+          "uk": "Христе Боже, Тебе прославляють у дні пам’яті святих Твоїх. Зглянься на їхні молитви й зішли нам велику милість.",
+          "en": "Christ our God, You are glorified whenever Your saints are commemorated. Hear their prayers and send down upon us great mercy."
+        },
+        {
+          "id": "octoechos.weekday.4.mon.vespers.aposticha.4",
+          "kind": "sticheron",
+          "theme": "theotokion",
+          "source_line": 61,
+          "source_incipit": "Радуйся Света облаче Радуйся",
+          "parallel_source_line": 467,
+          "ukrainian_source_line": 509,
+          "greek_source_line": 57,
+          "doxology": "glory_both_now",
+          "uk": "Радуйся, Хмаро світла! Радуйся, ясний Свічнику! Радуйся, Посудино з манною! Радуйся, Жезле Аарона! Радуйся, Купино неопалима! Радуйся, Весільна світлице! Радуйся, Престоле! Радуйся, свята Горо! Радуйся, Прибіжище! Радуйся, божественна Трапезо! Радуйся, таємнича Брамо! Радуйся, Радосте всіх!",
+          "en": "Rejoice, cloud of light! Rejoice, shining lampstand! Rejoice, vessel of manna! Rejoice, rod of Aaron! Rejoice, bush unconsumed! Rejoice, bridal chamber! Rejoice, throne! Rejoice, holy mountain! Rejoice, refuge! Rejoice, divine table! Rejoice, mystical gate! Rejoice, joy of all!"
+        }
+      ]
+    },
+    {
+      "service": "matins",
+      "slot": "kathisma_1",
+      "hymns": [
+        {
+          "id": "octoechos.weekday.4.mon.matins.kathisma_1.1",
+          "kind": "sessional_hymn",
+          "theme": "penitential",
+          "source_line": 153,
+          "source_incipit": "Смиренную мою душу посети",
+          "parallel_source_line": 559,
+          "ukrainian_source_line": 26,
+          "greek_source_line": 66,
+          "uk": "Господи, навідай мою вбогу душу, що весь вік змарнувала в гріхах. Прийми мене, як блудницю, і спаси.",
+          "en": "Visit my lowly soul, O Lord, for it has spent a lifetime in sin. Receive me as You received the harlot and save me."
+        },
+        {
+          "id": "octoechos.weekday.4.mon.matins.kathisma_1.2",
+          "kind": "sessional_hymn",
+          "theme": "penitential",
+          "source_line": 157,
+          "source_incipit": "Преплавая пучину настоящаго жития",
+          "parallel_source_line": 563,
+          "ukrainian_source_line": 30,
+          "greek_source_line": 70,
+          "uk": "Пливучи морем цього життя, думаю про безодню численних моїх провин. Не маючи керманича для своїх думок, кличу до Тебе Петровим голосом «Спаси мене, Христе, спаси мене, Боже, у Своєму чоловіколюбстві!»",
+          "en": "As I sail the sea of this present life, I ponder the abyss of my many wrongs. With no one to steer my thoughts I cry to You in Peter’s words, “Save me, O Christ! Save me, O God, in Your love for mankind!”"
+        },
+        {
+          "id": "octoechos.weekday.4.mon.matins.kathisma_1.3",
+          "kind": "sessional_hymn",
+          "theme": "theotokion",
+          "source_line": 158,
+          "source_incipit": "Стена непобедимая нам христианом",
+          "parallel_source_line": 564,
+          "ukrainian_source_line": 31,
+          "doxology": "glory_both_now",
+          "uk": "Діво Богородице, Ти для нас, християн, нездоланна стіна. Під Твій захист прибігаємо й лишаємося неушкодженими, а коли знову грішимо, маємо в Тобі Молитовницю. Із вдячністю кличемо Тобі «Радуйся, Благодатна, Господь із Тобою!»",
+          "en": "Virgin Mother of God, you are an impregnable wall for us Christians. When we flee to you we remain unharmed, and when we sin again we have you to intercede for us. With thanksgiving we cry to you, “Rejoice, full of grace, the Lord is with you!”"
+        }
+      ]
+    },
+    {
+      "service": "matins",
+      "slot": "kathisma_2",
+      "hymns": [
+        {
+          "id": "octoechos.weekday.4.mon.matins.kathisma_2.1",
+          "kind": "sessional_hymn",
+          "theme": "penitential",
+          "source_line": 161,
+          "source_incipit": "Скоро совнидем в невестник",
+          "parallel_source_line": 567,
+          "ukrainian_source_line": 35,
+          "greek_source_line": 82,
+          "uk": "Поспішімо разом до весільної світлиці Христа, щоб усім почути божественний голос Христа, Бога нашого. «Прийдіть, ви, що любите небесну славу! Засвітіть вірою свої світильники і прийміть її разом із мудрими дівами».",
+          "en": "Let us hasten together into the bridal chamber of Christ, that all may hear the divine voice of Christ our God. “Come, you who love heavenly glory! Light your lamps with faith and receive that glory with the wise virgins.”"
+        },
+        {
+          "id": "octoechos.weekday.4.mon.matins.kathisma_2.2",
+          "kind": "sessional_hymn",
+          "theme": "penitential",
+          "source_line": 164,
+          "source_incipit": "Множеством прегрешений моих осуждаем",
+          "parallel_source_line": 570,
+          "ukrainian_source_line": 38,
+          "uk": "Безліч моїх гріхів мене засуджує, страх перед муками бентежить. Христе Боже наш, Тобі, що маєш владу над життям і смертю, від серця приношу сльози покаяння і з розчуленням взиваю «Згрішив я, Господи, спаси мене!»",
+          "en": "My many offences condemn me and the fear of torment troubles me. Christ our God, to You who have power over life and death I offer heartfelt tears of repentance, and in compunction I cry, “I have sinned, O Lord, save me!”"
+        },
+        {
+          "id": "octoechos.weekday.4.mon.matins.kathisma_2.3",
+          "kind": "sessional_hymn",
+          "theme": "martyrion",
+          "source_line": 168,
+          "source_incipit": "Днесь ангельская воинства в",
+          "parallel_source_line": 574,
+          "ukrainian_source_line": 42,
+          "greek_source_line": 101,
+          "uk": "Сьогодні, у день пам’яті страстотерпців, прийшли ангельські воїнства просвітити думки вірних і благодаттю осяяти вселенну. Боже, зглянься на їхні молитви й даруй нам велику милість.",
+          "en": "Today, at the commemoration of the martyrs, the angelic hosts have come to enlighten the minds of the faithful and make the world radiant with grace. O God, hear their prayers and grant us great mercy."
+        },
+        {
+          "id": "octoechos.weekday.4.mon.matins.kathisma_2.4",
+          "kind": "sessional_hymn",
+          "theme": "theotokion",
+          "source_line": 169,
+          "source_incipit": "Еже от ангела слово",
+          "parallel_source_line": 575,
+          "ukrainian_source_line": 43,
+          "doxology": "glory_both_now",
+          "uk": "Діво, прийнявши у Своє лоно слово від ангела, Ти народила воплоченого Христа Бога, Еммануїла. Богородице, молись за душі наші.",
+          "en": "O Virgin, you received in your womb the word brought by the angel and gave birth to Christ our God made flesh, Emmanuel. Mother of God, pray for our souls."
+        }
+      ]
+    },
+    {
+      "service": "matins",
+      "slot": "kathisma_3",
+      "hymns": [
+        {
+          "id": "octoechos.weekday.4.mon.matins.kathisma_3.1",
+          "kind": "sessional_hymn",
+          "theme": "angels",
+          "source_line": 175,
+          "source_incipit": "Невещественными усты Троице Пребожественная",
+          "parallel_source_line": 579,
+          "ukrainian_source_line": 47,
+          "greek_source_line": 97,
+          "uk": "Пребожественна Тройце, нематеріальними устами безнастанно оспівують Тебе хори безтілесних і з острахом стоять перед Тобою, кличучи «Святе Єство у трьох Іпостасях!» Їхніми молитвами помилуй творіння рук Твоїх, Єдиний Чоловіколюбче.",
+          "en": "Trinity beyond all divinity, with immaterial lips the choirs of the bodiless sing to You unceasingly. They stand before You in awe, crying, “Holy is the one Nature in three Persons!” Through their prayers have mercy on the work of Your hands, only Lover of mankind."
+        },
+        {
+          "id": "octoechos.weekday.4.mon.matins.kathisma_3.2",
+          "kind": "sessional_hymn",
+          "theme": "angels",
+          "source_line": 176,
+          "source_incipit": "Ангельстии чини со страхом",
+          "parallel_source_line": 580,
+          "ukrainian_source_line": 48,
+          "uk": "Ангельські чини з острахом стоять перед Твоїм престолом, Владико, і, завжди осяяні промінням, що з нього лине, безупинно співають Тобі переможну пісню. Господи, їхніми святими молитвами даруй світові мир, а нам прощення гріхів.",
+          "en": "The ranks of angels stand in awe before Your throne, O Master. Ever illumined by the rays that stream from it, they sing You the hymn of victory without ceasing. O Lord, through their holy prayers grant peace to the world and forgiveness of our sins."
+        },
+        {
+          "id": "octoechos.weekday.4.mon.matins.kathisma_3.3",
+          "kind": "sessional_hymn",
+          "theme": "theotokion",
+          "source_line": 177,
+          "source_incipit": "Дево Всенепорочная яже пресущнаго",
+          "parallel_source_line": 581,
+          "ukrainian_source_line": 50,
+          "doxology": "glory_both_now",
+          "uk": "Всенепорочна Діво, Ти народила Бога, вищого понад усяке буття. Разом із безтілесними невпинно благай Його ще до кінця дарувати прощення гріхів і виправлення життя нам, що з вірою й любов’ю, як належить, оспівуємо Тебе, єдина Всехвальна.",
+          "en": "All-immaculate Virgin, you bore God who is beyond all being. With the bodiless powers constantly entreat Him to grant us forgiveness of sins and amendment of life before the end, as we sing your due praise with faith and love, O Maiden alone praised by all."
+        }
+      ]
+    },
+    {
+      "service": "matins",
+      "slot": "aposticha",
+      "hymns": [
+        {
+          "id": "octoechos.weekday.4.mon.matins.aposticha.1",
+          "kind": "sticheron",
+          "theme": "penitential",
+          "source_line": 342,
+          "source_incipit": "Омый мя слезами моими",
+          "parallel_source_line": 747,
+          "ukrainian_source_line": 212,
+          "greek_source_line": 654,
+          "uk": "Спасе, обмий мене моїми сльозами, бо я заплямував себе багатьма гріхами. Тому й припадаю до Тебе. Згрішив я, Боже, помилуй мене!",
+          "en": "Wash me with my own tears, O Saviour, for I have defiled myself with many sins. I fall down before You. I have sinned, O God, have mercy on me!"
+        },
+        {
+          "id": "octoechos.weekday.4.mon.matins.aposticha.2",
+          "kind": "sticheron",
+          "theme": "penitential",
+          "source_line": 345,
+          "source_incipit": "Овча есмь словеснаго Твоего",
+          "parallel_source_line": 750,
+          "ukrainian_source_line": 215,
+          "greek_source_line": 649,
+          "uk": "Я вівця Твоєї словесної отари й до Тебе прибігаю, Пастирю добрий. Відшукай мене, заблуканого, Боже, і помилуй мене.",
+          "en": "I am a sheep of Your rational flock and I run to You, the good Shepherd. Seek me out in my wandering, O God, and have mercy on me."
+        },
+        {
+          "id": "octoechos.weekday.4.mon.matins.aposticha.3",
+          "kind": "sticheron",
+          "theme": "martyrion",
+          "source_line": 348,
+          "source_incipit": "Кто не ужасается зря",
+          "parallel_source_line": 753,
+          "ukrainian_source_line": 218,
+          "greek_source_line": 659,
+          "uk": "Хто не здивується, святі мученики, бачачи, яким добрим подвигом ви подвизалися? Як ви, у тілі перебуваючи, здолали безтілесного ворога, сповідуючи Христа й озброївшись хрестом! Тому гідно стали ви гонителями бісів і захисниками від варварів, невпинно молячись за спасіння душ наших.",
+          "en": "Who is not awestruck, holy martyrs, at the good fight you fought? How wondrously, while still in the flesh, you conquered the bodiless enemy, confessing Christ and armed with the Cross! Worthily you became expellers of demons and defenders against barbarians, praying unceasingly for the salvation of our souls."
+        },
+        {
+          "id": "octoechos.weekday.4.mon.matins.aposticha.4",
+          "kind": "sticheron",
+          "theme": "theotokion",
+          "source_line": 349,
+          "source_incipit": "Богородице всех Царице православных",
+          "parallel_source_line": 754,
+          "ukrainian_source_line": 220,
+          "doxology": "glory_both_now",
+          "uk": "Богородице, Царице всіх, похвало православних, розвій заколоти єретиків і засором, Пречиста, тих, що не вклоняються Твоєму чесному образові й не шанують його.",
+          "en": "Mother of God, Queen of all, boast of the Orthodox, put an end to the tumults of heretics. Put to shame, all-pure One, those who neither bow before your venerable image nor honour it."
+        }
+      ]
+    },
+    {
+      "service": "liturgy",
+      "slot": "beatitudes",
+      "hymns": [
+        {
+          "id": "octoechos.weekday.4.mon.liturgy.beatitudes.1",
+          "kind": "beatitude_troparion",
+          "theme": "penitential",
+          "source_line": 354,
+          "source_incipit": "Древом Адам рая бысть",
+          "parallel_source_line": 761,
+          "ukrainian_source_line": 224,
+          "greek_source_line": 674,
+          "uk": "Через дерево Адам позбувся раю, а через дерево хреста розбійник оселився в раю. Один скуштував плід і знехтував заповіддю Творця. Другий, розіп’ятий поруч, визнав прихованого Бога й закликав «Пом’яни мене у Царстві Твоїм!»",
+          "en": "Through a tree Adam was exiled from Paradise and through the tree of the Cross the thief came to dwell there. The one tasted the fruit and cast aside his Maker’s command. The other, crucified beside the Lord, acknowledged the hidden God and cried, “Remember me in Your kingdom!”"
+        },
+        {
+          "id": "octoechos.weekday.4.mon.liturgy.beatitudes.2",
+          "kind": "beatitude_troparion",
+          "theme": "penitential",
+          "source_line": 357,
+          "source_incipit": "Паче всех человек на",
+          "parallel_source_line": 764,
+          "ukrainian_source_line": 225,
+          "greek_source_line": 679,
+          "uk": "Більше за всіх людей на землі згрішив я й боюся Твого нелицемірного суду, Всеблагий. Ти ж, Чоловіколюбче, даруй мені покаяння, що змиває всяку скверну, щоб я тоді уникнув осуду й визволився від муки.",
+          "en": "I have sinned more than all people on earth and I fear the impartial judgement to come, O supremely good One. Spare me condemnation then and deliver me from torment, O Lover of mankind, by granting me repentance that washes away every stain."
+        },
+        {
+          "id": "octoechos.weekday.4.mon.liturgy.beatitudes.3",
+          "kind": "beatitude_troparion",
+          "theme": "angels",
+          "source_line": 360,
+          "source_incipit": "Херувими и Серафими Власти",
+          "parallel_source_line": 767,
+          "ukrainian_source_line": 228,
+          "greek_source_line": 684,
+          "uk": "Херувими й серафими, власті, престоли, архангели, господства й сили, святі ангели та найвищі начала, ви нині стоїте перед Владикою всіх. Випросіть прощення гріхів і виправлення життя всім, що з вірою взивають «Пом’яни нас у Царстві Твоїм!»",
+          "en": "Cherubim and seraphim, authorities, thrones, archangels, dominions and powers, holy angels and principalities on high, as you stand now before the Master of all, ask forgiveness of sins and amendment of life for all who cry in faith, “Remember us in Your kingdom!”"
+        },
+        {
+          "id": "octoechos.weekday.4.mon.liturgy.beatitudes.4",
+          "kind": "beatitude_troparion",
+          "theme": "martyrion",
+          "source_line": 363,
+          "source_incipit": "Примешающеся огню хврастную прелесть",
+          "parallel_source_line": 770,
+          "ukrainian_source_line": 231,
+          "greek_source_line": 689,
+          "uk": "Увійшовши у вогонь, ви спалили оману, немов сухе галуззя, страстотерпці Христові. Потоками своєї крови ви цілковито потопили змія безодні. Здобувши перемогу, всехвальні, радієте з небесними воїнствами й ревно молитеся, щоб ми спаслися.",
+          "en": "Entering the fire, you burned up delusion like dry brushwood, martyrs of Christ. In the flood of your own blood you utterly drowned the serpent of the deep. Victorious, O martyrs praised by all, you rejoice with the hosts on high and pray fervently that we may be saved."
+        },
+        {
+          "id": "octoechos.weekday.4.mon.liturgy.beatitudes.5",
+          "kind": "beatitude_troparion",
+          "theme": "triadikon",
+          "source_line": 364,
+          "source_incipit": "Трисолнечная заре яже в",
+          "parallel_source_line": 771,
+          "ukrainian_source_line": 233,
+          "greek_source_line": 692,
+          "doxology": "glory",
+          "uk": "Трисонячне Сяйво, що наповнюєш світ світлом, прожени люті пристрасті моєї душі й зішли мені осяяння та очищення від гріхів. З вірою взиваю нині до Тебе, безначального Отця, співпрестольного Сина і Духа. Тройце, всетворча Сило, спаси нас!",
+          "en": "Radiance of three Suns shining throughout the world, drive the fierce passions from my soul and send me light and cleansing from my sins. In faith I now cry to You, Father without beginning, Son enthroned with Him, and Spirit. O Trinity, all-creating Power, save us!"
+        },
+        {
+          "id": "octoechos.weekday.4.mon.liturgy.beatitudes.6",
+          "kind": "beatitude_troparion",
+          "theme": "theotokion",
+          "source_line": 365,
+          "source_incipit": "Согрешающаго присно и леностию",
+          "parallel_source_line": 772,
+          "ukrainian_source_line": 234,
+          "greek_source_line": 695,
+          "doxology": "both_now",
+          "uk": "Чиста, зглянься на мене, що завжди грішу й цілком у полоні лінощів. Виправ мене дорогами покаяння, дай розчулення моїй розгубленій душі, Пречиста, Надіє непосоромна тих, що з любов’ю Тебе оспівують і з вірою взивають «Пом’яни й нас, Діво Всехвальна!»",
+          "en": "Pure One, take pity on me, ever sinning and wholly captive to sloth. Set me right in the ways of repentance and grant compunction to my bewildered soul, all-pure One, unfailing hope of those who praise you with love and cry in faith, “Remember us also, O Virgin praised by all!”"
+        }
+      ]
+    }
+  ],
+  "editorial_notes": [
+    {
+      "id": "octoechos.weekday.4.mon.vespers.lord_i_have_cried.1",
+      "note": "The first three penitential stichera differ from those in the Greek witness. The order follows both Slavonic texts and Ukrainian Vespers."
+    },
+    {
+      "id": "octoechos.weekday.4.mon.vespers.lord_i_have_cried.4",
+      "note": "Line 36 prescribes the three angelic stichera if the Menaion is absent."
+    },
+    {
+      "id": "octoechos.weekday.4.mon.vespers.lord_i_have_cried.5",
+      "note": "This middle angelic sticheron is preserved in the two Slavonic witnesses and Greek 30. The Ukrainian sequence goes from the first to the third."
+    },
+    {
+      "id": "octoechos.weekday.4.mon.vespers.aposticha.4",
+      "note": "All twelve greetings follow the Slavonic witness. Greek 57 varies several titles and closes with hope in place of joy."
+    },
+    {
+      "id": "octoechos.weekday.4.mon.matins.kathisma_2.3",
+      "note": "Greek 101 places the martyrikon after the third recitation. Both Slavonic texts and Ukrainian 42 place it after the second."
+    },
+    {
+      "id": "octoechos.weekday.4.mon.matins.aposticha.1",
+      "note": "The two opening Matins aposticha are in reverse order in Greek."
+    },
+    {
+      "id": "octoechos.weekday.4.mon.liturgy.beatitudes.2",
+      "note": "Ukrainian line 225 includes both the verse and the stanza."
+    },
+    {
+      "id": "octoechos.weekday.4.mon.liturgy.beatitudes.6",
+      "note": "The Slavonic conclusion is addressed to the Virgin. Greek 695 ends with a petition to Christ."
+    }
+  ]
+}
