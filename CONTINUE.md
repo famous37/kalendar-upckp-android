@@ -2,7 +2,25 @@
 Робоча гілка dev/calendar-next. Збірка Android має суфікс .personaltest. Стабільні APK, Google Play і Pages не оновлюються.
 Development starts at Android 98f801e and web 0d3d553. Check both jobs for each exact SHA in Calendar · Android and web validation. Use one commit per stage, both languages and both clients. Never use the July KP-215 crop.
 
-[Як перевірити · How to test](TESTING-NEXT.md)
+## Звідки продовжити · Resume here
+
+- Останній перевірений код [2e88b2273ca8](https://github.com/famous37/kalendar-upckp-android/commit/2e88b2273ca88d1d2e2934448fbd8bf8e6933b70). [Результати перевірок та пакети](https://github.com/famous37/kalendar-upckp-android/actions/runs/52690938365). Збірки GitHub Actions зберігаються 14 днів. Починайте нові зміни з вершини гілки `dev/calendar-next`, щоб зберегти також останні записи перевірки.
+- Start from the current branch tip, including the audit and this log. Build with the pinned Bible input and workflow from the verified commit. Include `[device]` in the commit title for Android emulator checks. Changes to the APK or site require validation on both platforms. Release signing, main and live Pages were left unchanged.
+- [Перевірка · How to test](TESTING-NEXT.md). Імена та дні пам’яті вибирає користувач. Календар не призначає святим професій чи життєвих ролей.
+
+### Наступний блок · Next work
+
+1. Звірити нумерацію віршів за виданнями. У пакеті з 901 біблійного покликання залишилося 1 українське й 14 англійських без точної відповідности. Повний список міститься в аудиті. Only introduce a verse mapping with documented edition evidence and boundary tests.
+2. Розширювати синаксар і святоотцівські тлумачення. Зберігати окремі джерела кожною мовою. Distinguish a whole work linked to a reading from a direct verse commentary.
+3. Доповнювати ранґи, поєднання й перенесення служб за звіреним уставом. Зберегти пояснення для варіянтів, що залежать від парафії. A complete Typikon and a full service book remain outside this alpha’s coverage.
+4. Перевірити на фізичному телефоні віджети після опівночі, друк A4, сповіщення та відновлення після оновлення. Емулятор перевірено на Android 15, API 35. Test a physical Android 17 device before promoting the build. Review the 61 Android lint warnings, including localisation and accessibility.
+
+### Пакети · SHA-256
+
+| File | SHA-256 |
+| --- | --- |
+| Kalendar-UPCKP-4.3.0-alpha.1.apk | `f92f994ce6c3b6edfb7eb8304c2c7b58f6a3d6f4e0294eca8541ecdaa2a5e311` |
+| Kalendar-UPCKP-4.3.0-alpha.1-web.zip | `70e2b6d26330bce5e484c9c8e11b5b02010d8f7879ef51c1b3ef4dba1a49c4fe` |
 
 ## Хід роботи · Progress
 1. Пошук і поширення · Bilingual search, civil year, style-aware date links, upcoming dates. Legacy website ignores style until updated.
@@ -48,6 +66,19 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 19. Ізольована збірка 4.3.0-alpha.1 · Separate test package, SHA-256 and 995 shared files validated in APK and web preview. Calendar in the browser requires a local HTTP server or HTTPS. Do not publish this branch to the stable channels. The personal debug key is temporary.
 
 19b. Перевірка пакування · The web job copies the Synaxarion in prepare.py. The independent Android job now also copies that input into its parity fixture before comparing all 995 resources byte for byte.
+
+20. Контроль якости · 159 Android unit tests, 10 emulator checks in airplane mode, zero lint errors. Browser tests include Chromium, WebKit and Firefox. Separately checked JSON restore, A4 bulletin, ICS reminders, 4K PNG and attributed commentary on both language interfaces. Physical printing and device-specific background behaviour remain unverified.
+
+### Повторна перевірка · Reproduce
+
+Run with the extracted web preview as the first directory and the APK as the last argument to the Python checker.
+
+```sh
+node tools/audit-calendar-preview.mjs docs 2026 2030
+python3 tools/check-bilingual-packs.py docs/data Kalendar-UPCKP-4.3.0-alpha.1.apk
+```
+
+For 2026–2030, each language has 5,478 date/style combinations and 12,636 rows with recognised Scripture references. Exact matches account for 12,626 Ukrainian and 12,496 English rows. These are occurrences, not distinct verses. Same date, fixed calendar, feast flag, artwork key, service rank and fasting degree across languages. This is a software comparison, not a liturgical peer review. The 995 shared files are the Synaxarion, Psalter, Scripture and linked commentary assets. Combined digest `4a58511c0c8239190448d33cde043f4d62819bd9e5ffb1d752d55399a7ea6de6`.
 
 ## План · Scope
 - 24, 16. Спільна логіка і пошук · Parity, rank coverage, reading and service filters.
