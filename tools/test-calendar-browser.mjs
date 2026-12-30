@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {mkdir} from 'node:fs/promises';
 import {spawn} from 'node:child_process';
 import {chromium,webkit,firefox} from 'playwright';
 const lives=JSON.parse(readFileSync(new URL('../app/src/main/assets/saints-starter.json',import.meta.url),'utf8'));
@@ -44,7 +45,7 @@ try {
     await new Promise(r=>setTimeout(r,150));
   }
   browser=await chromium.launch({headless:true});
-  await fs.mkdir('proof/ui',{recursive:true});
+  await mkdir('proof/ui',{recursive:true});
   for(const locale of ['uk-UA','en-GB']){
     const pg=await browser.newPage({locale,viewport:{width:390,height:840},serviceWorkers:'block',reducedMotion:'reduce'});
     await pg.goto(base+'#date=2027-04-07&style=julian');
@@ -529,8 +530,7 @@ try {
     assert.ok(await page.evaluate(async()=> (await (await fetch(document.querySelector('#pdfResult a').href)).blob()).size>9000));
     if(l==='1'){await page.locator('#pdfResult button').click();await page.locator('#pdfPage').filter({hasText:/1 \/ [1-9]/}).waitFor({timeout:30000});await page.locator('#pdfNext').click();await page.locator('#pdfPage').filter({hasText:/2 \/ [1-9]/}).waitFor();}
   }
-  const fs=await import('node:fs/promises');
-  await fs.mkdir('proof',{recursive:true});
+  await mkdir('proof',{recursive:true});
   for(const [edition,size,month] of [['0','A5','1'],['1','A5','1'],['1','A4 · 2 × A5','0'],['2','A3','0'],['2','A4','4'],['3','A2','0'],['3','A2','4']]){
     await page.locator('#pe').selectOption(edition);
     await page.locator('#pm').selectOption(month);
