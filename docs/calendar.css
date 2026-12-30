@@ -225,7 +225,7 @@ dialog[data-kind=reader] .dialog-body>.rubrics{max-inline-size:var(--reading-wid
 @media screen {
   .day-main{margin-block:0;align-self:start}
   .actions{
-    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;
+    display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;
     margin:1rem 0 0;padding:4px;border:1px solid var(--border);
     border-radius:var(--radius);background:var(--surface)
   }

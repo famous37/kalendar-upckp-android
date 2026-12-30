@@ -397,7 +397,7 @@ try {
   for(const [width,height] of [[320,568],[980,2020],[1200,850]]){
     await page.setViewportSize({width,height});
     const buttons=page.locator('.day-main .actions button');
-    assert.deepEqual(await buttons.evaluateAll(items=>items.map(el=>el.dataset.action)),['article','pick','calculator','print','share']);
+    assert.deepEqual(await buttons.evaluateAll(items=>items.map(el=>el.dataset.action)),['article','pick','calculator','print','personal','share']);
     assert.equal(await page.locator('.day-main [data-action=print]').count(),1);
     assert.ok(await buttons.evaluateAll(items=>items.every(el=>{
       const r=el.getBoundingClientRect();
