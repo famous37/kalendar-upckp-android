@@ -13,6 +13,8 @@ const inventory=[
   "1/1/theotokos/4,4,4,4,4,4,4,4",
   "1/2/penitential/6,6,6,6,6,6,6,6",
   "1/2/angels/4,4,4,4,4,5,5,5",
+  "1/3/penitential_tuesday/6,6,6,6,6,6,6,6",
+  "1/3/forerunner_tuesday/5,5,5,5,5,6,5,6",
   "1/2/theotokos_supplicatory/5,5,5,5,5,1,5,5,5",
   "1/3/theotokos_supplicatory_tuesday/5,5,5,5,5,1,5,5,5",
   "1/4/theotokos_supplicatory_wednesday/5,5,5,5,5,1,5,5,5",
@@ -88,7 +90,7 @@ export async function showOctoechos(tone,{lang,open,tr,esc}){
     const list=await response.json();
     if(!validBookList(list))throw Error('Octoechos');
     if(!host.isConnected)return;
-    const hint=tr('Переклади для читання, що проходять редакційну перевірку. Подано окремі тексти без уставних повторів.','Reading translations under editorial review. Selected texts are given without prescribed repetitions.');
+    const hint=tr('Переклади для читання, що проходять редакційну перевірку. Позначка «двічі» стосується тільки вказаного піснеспіву. Повний порядок залежить від служби.','Reading translations under editorial review. A “twice” mark applies only to the indicated hymn. The full order depends on the service.');
     const lead=tone?tr('Глас рядової недільної утрені','Tone of ordinary Sunday Matins')+' · '+tone:
       tr('Виберіть глас для перегляду.','Choose a tone to browse.');
     const dayNames=tr(['Усі дні','Неділя','Понеділок','Вівторок','Середа','Четвер','П’ятниця','Субота'],

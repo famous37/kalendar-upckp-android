@@ -8,12 +8,12 @@ for lang in ('uk','en'):
     pack=render(records,books,lang)
     if len(sys.argv)>1:
         assert json.loads((Path(sys.argv[1])/f'octoechos-{lang}.json').read_text())==pack
-    assert [sum(b['tone']==t for b in pack) for t in range(1,9)]==[17]+[3]*7
-    assert sum(len(b['groups']) for b in pack)==304
+    assert [sum(b['tone']==t for b in pack) for t in range(1,9)]==[19]+[3]*7
+    assert sum(len(b['groups']) for b in pack)==320
     compline=[b for b in pack if b['key'].startswith('theotokos_supplicatory')]
     assert len(compline)==6
     assert [b['day'] for b in compline]==[2,3,4,5,6,7]
-    assert [sum(b['day']==d and b['tone']==1 for b in pack) for d in range(1,8)]==[3,4,2,2,2,2,2]
+    assert [sum(b['day']==d and b['tone']==1 for b in pack) for d in range(1,8)]==[3,4,4,2,2,2,2]
     assert all(b['day']==1 for b in pack if b['tone']!=1)
     assert all(bool(b['evening'])==(b in compline) for b in pack)
     for b in compline:
@@ -35,6 +35,18 @@ for lang in ('uk','en'):
     sessional=compline[2]['groups'][5][1][0]
     shared_hymn=wed['groups'][3][1][3]
     assert sessional[1]==shared_hymn[1] and sessional[0]!=shared_hymn[0]
+    def one(key):
+        return next(b for b in pack if b['key']==key and b['tone']==1)
+    first,second=map(one,('penitential_tuesday','forerunner_tuesday'))
+    assert first['day']==second['day']==3
+    assert first['ukEdition']==second['ukEdition'] and first['ukEdition'].endswith('/hlas-1-vivtorok/')
+    assert [len(rows) for _,rows in second['groups']]==[5,5,5,5,5,6,5,6]
+    for (_,a),(_,b) in zip(first['groups'],second['groups']):
+        assert a[0]==b[0] and len(a)==6
+        assert [line[0] for line in a[3:5]]==[('Мученичий' if lang=='uk' else 'Martyrikon')]*2
+    def repeats(key):
+        return sum(label.endswith((' · двічі',' · twice')) for _,rows in one(key)['groups'] for label,_,_ in rows)
+    assert repeats('angels')==4 and repeats('forerunner_tuesday')==0
     flagged = [s for b in pack for _,v in b['groups'] for s in v if s[2]]
     assert not flagged
     shared='octoechos.cross-resurrection.8.4.irmos'

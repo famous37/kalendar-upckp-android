@@ -13,6 +13,8 @@ BOOKS = {
     'theotokos': ('Богородичний канон','Canon to the Theotokos'),
     'penitential': ('Понеділок · покаянний канон утрені','Monday · penitential canon at Matins'),
     'angels': ('Понеділок · канон ангелам на утрені','Monday · canon to the angels at Matins'),
+    'penitential_tuesday': ('Вівторок · покаянний канон утрені', 'Tuesday · penitential canon at Matins'),
+    'forerunner_tuesday': ('Вівторок · канон Іоанові Предтечі на утрені', 'Tuesday · canon to St John the Forerunner at Matins'),
     'theotokos_supplicatory': ('На понеділок · молебний канон Богородиці на повечір’ї','For Monday · supplicatory canon to the Theotokos at Compline'),
     'theotokos_supplicatory_tuesday': ('На вівторок · канон Богородиці на повечір’ї','For Tuesday · canon to the Theotokos at Compline'),
     'theotokos_supplicatory_wednesday': ('На середу · канон Богородиці на повечір’ї','For Wednesday · canon to the Theotokos at Compline'),
@@ -107,6 +109,18 @@ def load():
             assert [(s['service'],s['slot']) for s in data['sections']]==list(zip(services,slots)),day
             add(day,data['tone'],data['source_url'],data,weekday+2)
         else:
+            if data.get('service')=='matins':
+                weekday=WEEKDAYS.index(data['liturgical_day'])
+                assert data['source_url'].endswith(f"/{data['tone']}_{weekday+2}.html")
+                assert data['canon_order']=='interleave_by_ode' and len(data['canons'])==2
+                first,second=data['canons']
+                for a,b in zip(first['odes'],second['odes']):
+                    ir=b['irmos']
+                    if ir.get('rubric')=='same_irmos_as_preceding_canon':
+                        assert ir['ref']==(a['irmos'].get('ref') or a['irmos']['id'])
+                for item in data['canons']:
+                    if 'ukrainian_comparison_source_url' in data:
+                        item['ukrainian_comparison_source_url']=data['ukrainian_comparison_source_url']
             if data.get('service')=='compline':
                 day=data['liturgical_day']
                 weekday=WEEKDAYS.index(day)
@@ -120,7 +134,7 @@ def load():
             for canon in data.get('canons',[data]):
                 add(canon['canon'],data['tone'],data['source_url'],canon,WEEKDAYS.index(data['liturgical_day'])+2)
     expected = {(key,n) for key in BOOKS for n in range(1,9 if key in list(BOOKS)[:3] else 2)}
-    assert set(books)==expected and len(records)==1067+88
+    assert set(books)==expected and len(records)==1141+88
     return records,books
 
 
@@ -137,6 +151,11 @@ def render(records,books,lang):
         label=KINDS[row['kind']][i]
         if entry.get('doxology'):
             label=DOXOLOGY[entry['doxology']][i]+' · '+label
+        if entry.get('theme')=='martyrion' and row['kind']=='troparion':
+            label=label.replace(KINDS['troparion'][i],('Мученичий','Martyrikon')[i])
+        if 'explicit_repeat' in entry:
+            assert type(entry['explicit_repeat']) is int and entry['explicit_repeat']==2
+            label+=(' · двічі',' · twice')[i]
         return [label,row[lang],bool(flag)]
 
     out=[]
@@ -202,7 +221,7 @@ if __name__=='__main__':
     for lang,pack in zip(('uk','en'),packs):
         lines=[entry for book in pack for _,group in book['groups'] for entry in group]
         print(lang,len(pack),'selections',len(lines),'texts',sum(v[2] for v in lines),'provisional placements')
-        assert len(lines)==1272 and len({v[1] for v in lines})>650
+        assert len(lines)==1362 and len({v[1] for v in lines})>650
         assert all(any(x[lang]==line[1] for line in lines) for x in records.values() if 'id' in x)
         for target in targets:
             folder=Path(target)

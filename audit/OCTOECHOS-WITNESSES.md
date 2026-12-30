@@ -54,3 +54,13 @@ All 519 weekday source positions in this edition were examined. The 510 incipit 
 - 8, тропар 2. Перша особа в проханні про приборкання пристрастей підтверджується також українським виданням, рядок 359.
 
 The independent bilingual reading remains distinct from the linked Ukrainian edition. The comparison covers the canon and sessional hymn. It does not assign this service to a particular date or establish the full order of Compline.
+
+## Утреня першого гласу · Tone 1 Matins
+
+### Вівторок · Tuesday
+
+[Слов’янський текст](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/1_3.html), рядки 179–340 · [Українське видання](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-1-vivtorok/), рання, рядки 59–230 · [Грецький Октоїх](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone1Tue.htm), рядки 115–715.
+
+Покаянний канон має 40 тропарів, канон Предтечі — 34. Збережено по вісім ірмосів у кожному. Сім ірмосів збігаються з каноном повечір’я на вівторок, п’ятий — з повечір’ям на четвер. У Богородичному п’ятої пісні покаянного канону йдеться про дві волі й одну Іпостась. У сьомій пісні другого канону перед Богородичним є Троїчний.
+
+The Greek heading of each canon names Joseph. The Greek Forerunner Ode 8 supplies its own irmos (601) and an additional troparion (627). Neither belongs to the Slavonic sequence. The Ukrainian text (201–208) likewise calls for the same irmos and gives four stanzas. The shared reference follows those two witnesses. Both readers now show explicit repeat instructions without doubling the selectable text.

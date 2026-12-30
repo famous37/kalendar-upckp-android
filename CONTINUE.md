@@ -12,8 +12,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 ### Наступний блок · Next work
 
-- Етап 104. Продовжити [Октоїх](audit/OCTOECHOS-WITNESSES.md) з канонів утрені на вівторок першого гласу. У перших шести буденних добірках уже є піснеспіви поза канонами й окремі канони повечір’я. Утреня понеділка має два канони. Далі лишаються інші утрені й буденні служби решти гласів. У звіреному ірмосі восьмого гласу збережіть посилання на спільний текст.
-- For the next source block, start with Tuesday Matins in Tone 1. Check the Greek and Slavonic witnesses, preceding civil evening and actual service day. Keep the bilingual editorial status. On deliberate changes to the selection inventory, run `python3 tools/build-octoechos.py --refresh-index`, inspect both reader diffs and run the checks below. Keep one commit per block.
+- Етап 105. Опрацювати канони утрені на середу першого гласу. Потім продовжити буденні служби решти гласів. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
+- Check Greek, Slavonic and Ukrainian witnesses. Review both generated indices with `python3 tools/build-octoechos.py --refresh-index`. Keep one commit per block.
 - Для 25 травня при збігу з Вознесінням потрібен окремий місцевий припис. Слово «спасительному» лишено без наголосу до прямого підтвердження. The 25 May coincidence and the unmarked adjective still need direct local evidence.
 
 - Звірити потрібні уставні приписи й повні тексти з виданнями УПЦ КП. Десять груп Маркових глав описано в [реєстрі](audit/MARK_CHAPTERS.md). Do not silently transfer unverified services.
@@ -241,6 +241,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 102. Відновлено 911 файлів етапу 101. Збіглися дерево Git і обидва пакети Октоїха. Звірено 10 956 поєднань дати, стилю й мови, 39 420 поєднань ролей і фільтрів, 96 PDF. The extended audit found only the expected 24 changes in Psalter shortcuts. Android 204/204. No package or deployment.
 
 103. Повечір’я середи на четвер, глас 1. Зіставлено 41 позицію з українським виданням. Відмінності в першому ірмосі, сідальному та восьмій пісні задокументовано. Android and web link to the Ukrainian comparison after the text.
+
+104. Глас 1 · Вівторок. Два канони утрені, 90 позицій кожною мовою. 74 new bilingual texts. See [source comparisons](audit/OCTOECHOS-WITNESSES.md).
 
 ### Повторна перевірка · Reproduce
 

@@ -514,7 +514,7 @@ try {
   assert.equal(await page.inputValue('#octoechosTone'),'8');
   await page.selectOption('#octoechosTone','1');
   const dayFilter=page.locator('#octoechosDay');
-  for(const [index,expected] of [17,3,4,2,2,2,2,2].entries()){
+  for(const [index,expected] of [19,3,4,4,2,2,2,2].entries()){
     await dayFilter.selectOption(String(index));
     assert.equal(await page.locator('[data-canon]').count(),expected);
   }
@@ -529,6 +529,12 @@ try {
   await page.selectOption('#octoechosTone','1');
   assert.equal(await dayFilter.inputValue(),'7');
   await dayFilter.selectOption('0');
+  await page.locator('[data-canon]').filter({hasText:'Tuesday · canon to St John'}).click();
+  assert.equal(await page.locator('#octoechosText summary').count(),8);
+  assert.match(await page.locator('#octoechosText a').last().getAttribute('href'),/hlas-1-vivtorok/);
+  await page.locator('#octoechosText summary').nth(6).click();
+  assert.equal(await page.locator('#octoechosText details[open] h4').count(),5);
+  await page.keyboard.press('Escape');
   for(const weekday of ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']){
     await page.locator('[data-canon]').filter({hasText:weekday+' · hymns'}).click();
     const headings=page.locator('#octoechosText summary');
