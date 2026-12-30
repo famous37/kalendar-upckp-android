@@ -55,7 +55,14 @@ public final class WebEngine {
           +",\"titles\":"+strings(CommemorationUi.titles(d,r))+",\"favorite\":"+q(d.favoriteKey())
           +",\"additionalArt\":"+q(d.old[1]==11&&d.old[2]==24?"catherine":"")+"}";
     }
-    private static String ints(int[] a){return "["+a[0]+","+a[1]+","+a[2]+"]";}
+    private static String ints(int[] a){
+        StringBuilder out=new StringBuilder("[");
+        for(int i=0;i<a.length;i++){
+            if(i>0)out.append(',');
+            out.append(a[i]);
+        }
+        return out.append(']').toString();
+    }
     @JSExport public static int favoriteDate(String key,int anchor,int style,String lang){return ChurchDate.favoriteInYear(key,date(anchor,style,lang));}
     @JSExport public static String details(int j,int style,String lang){
         MainActivity a=activity;
@@ -76,6 +83,15 @@ public final class WebEngine {
         return strings(Highlights.rows(activity,activity.data,date(j,style,lang),kind));
     }
     @JSExport public static String parishQr(int j,int style){return ParishDates.qr(j,CalendarStyle.of(style));}
+    @JSExport public static String psalmSets(String lang){
+        String[] titles=PsalterCycle.selectionNames("en".equals(lang));
+        StringBuilder out=new StringBuilder("[");
+        for(int i=0;i<titles.length;i++){
+            if(i>0)out.append(',');
+            out.append('[').append(q(titles[i])).append(',').append(ints(PsalterCycle.selection(i))).append(']');
+        }
+        return out.append(']').toString();
+    }
     @JSExport public static int bookTone(int j,int style){
         return ServiceBooks.suggestedTone(j,CalendarStyle.of(style));
     }

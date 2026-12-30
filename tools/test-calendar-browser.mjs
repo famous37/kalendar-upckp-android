@@ -103,6 +103,16 @@ try {
   }
 
   await page.locator('[data-action^="psalter:"]').click();
+  await page.locator('[data-psalm-set="0"]').click();
+  assert.deepEqual(await page.locator('#dialog .rubrics h3').allTextContents(),[3,37,62,87,102,142].map(n=>'Псалом '+n));
+  await page.keyboard.press('Escape');
+  await page.fill('#openPsalm input','151');
+  await page.click('#openPsalm button');
+  assert.equal(await page.getAttribute('#openPsalm input','aria-invalid'),'true');
+  await page.fill('#openPsalm input','50');
+  await page.press('#openPsalm input','Enter');
+  assert.equal(await page.locator('#dialog .rubrics h3').textContent(),'Псалом 50');
+  await page.keyboard.press('Escape');
   await page.locator('[data-kathisma="16"]').click();
   assert.equal(await page.locator('#dialogTitle').textContent(),'Кафизма 17');
   assert.equal(await page.locator('#dialog .rubrics h3').textContent(),'Псалом 118');
@@ -400,6 +410,9 @@ try {
   assert.equal(await page.inputValue('#octoechosTone'),'8');
   await page.keyboard.press('Escape');
   await page.locator('[data-action^="psalter:"]').click();
+  await page.locator('[data-psalm-set="4"]').click();
+  assert.deepEqual(await page.locator('#dialog .rubrics h3').allTextContents(),['Psalm 83','Psalm 84','Psalm 85']);
+  await page.keyboard.press('Escape');
   await page.locator('[data-kathisma="19"]').click();
   assert.equal(await page.locator('#dialog .rubrics h3').last().textContent(),'Psalm 150');
   await page.locator('#dialog [data-action=close]').click();

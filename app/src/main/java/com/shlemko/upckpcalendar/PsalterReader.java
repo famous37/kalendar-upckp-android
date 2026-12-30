@@ -21,7 +21,7 @@ final class PsalterReader {
                     "Для григоріанського календаря немає щоденного розкладу читання. Доступні всі 20 кафизм.",ui.muted),8);
         for(String line:PsalterCycle.notes(date.jdn,date.calendarStyle,en))
             ui.above(body,ui.body(line,ui.ink),8);
-        ui.heading(body,en?"All kathismas":"Усі кафизми");
+
         TextView status=ui.metadata(en?"Loading…":"Завантаження…",ui.muted);
         body.addView(status);
         dialog.show();
@@ -31,14 +31,24 @@ final class PsalterReader {
                 JSONArray pack=new JSONArray(Artwork.assetText(context,en?"psalter-en.json":"psalter-uk.json"));
                 if(pack.length()!=20)throw new IllegalArgumentException();
                 String[] ranges=new String[20];
+                JSONArray[] psalms=new JSONArray[151];
+                int expected=1;
                 for(int i=0;i<20;i++){
                     JSONArray group=pack.getJSONArray(i);
+                    for(int p=0;p<group.length();p++){
+                        JSONArray ps=group.getJSONArray(p);
+                        if(expected>150||ps.getInt(0)!=expected||ps.getJSONArray(1).length()==0)throw new IllegalArgumentException();
+                        psalms[expected++]=ps;
+                    }
                     int start=group.getJSONArray(0).getInt(0),end=group.getJSONArray(group.length()-1).getInt(0);
                     ranges[i]=(start==end?(en?"Psalm ":"Псалом ")+start:(en?"Psalms ":"Псалми ")+start+"–"+end);
                 }
+                if(expected!=151)throw new IllegalArgumentException();
                 a.runOnUiThread(()->{
                     if(a.isDestroyed()||a.isFinishing()||!dialog.dialog.isShowing())return;
                     body.removeView(status);
+                    selections(a,body,psalms,en);
+                    ui.heading(body,en?"All kathismas":"Усі кафизми");
                     for(int i=0;i<20;i++){
                         final int which=i;
                         String title=(en?"Kathisma ":"Кафизма ")+(i+1);
@@ -49,6 +59,48 @@ final class PsalterReader {
                 a.runOnUiThread(()->{if(dialog.dialog.isShowing())status.setText(en?"Psalter unavailable.":"Псалтир недоступний.");});
             }
         });
+    }
+    private static void selections(MainActivity a,LinearLayout page,JSONArray[] psalms,boolean en){
+        CalendarUi ui=a.ui;
+        String title=en?"Psalm number · 1–150":"Номер псалма · 1–150";
+        android.widget.EditText number=ui.field();
+        number.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        number.setSingleLine();
+        number.setId(android.view.View.generateViewId());
+        TextView label=ui.body(title,ui.ink);
+        label.setLabelFor(number.getId());
+        ui.above(page,label,12);
+        ui.above(page,number,6);
+        Runnable open=()->{
+            int value=0;
+            try{value=Integer.parseInt(number.getText().toString().trim());}catch(NumberFormatException ignored){}
+            if(value<1||value>150){
+                number.setError(en?"Enter a number from 1 to 150.":"Уведіть число від 1 до 150.");
+                number.requestFocus();
+                return;
+            }
+            number.setError(null);
+            read(a,new JSONArray().put(psalms[value]),(en?"Psalm ":"Псалом ")+value,en);
+        };
+        number.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_GO);
+        number.setOnEditorActionListener((v,id,event)->{
+            if(id!=android.view.inputmethod.EditorInfo.IME_ACTION_GO)return false;
+            open.run();return true;
+        });
+        ui.above(page,ui.button(en?"Open psalm":"Відкрити псалом",open),6);
+        ui.heading(page,en?"Matins and the ordinary Hours":"Утреня та звичайні часи");
+        page.addView(ui.metadata(en?"Septuagint numbering. Reference texts only. The Royal and Paschal Hours have a different order.":
+                "Нумерація Септуаґінти. Тексти для довідки. Царські та Пасхальні часи мають інший чин.",ui.muted));
+        String[] names=PsalterCycle.selectionNames(en);
+        for(int i=0;i<names.length;i++){
+            int[] ids=PsalterCycle.selection(i);
+            String name=names[i];
+            page.addView(ui.link(0,name,PsalterCycle.numbers(ids),()->{
+                JSONArray selected=new JSONArray();
+                for(int id:ids)selected.put(psalms[id]);
+                read(a,selected,name,en);
+            }));
+        }
     }
     private static void addVerses(CalendarUi ui,LinearLayout body,StringBuilder text){
         if(text.length()==0)return;

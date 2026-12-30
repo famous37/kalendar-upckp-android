@@ -10,6 +10,14 @@ import java.util.List;
  */
 final class PsalterCycle {
     private PsalterCycle(){}
+    // Septuagint numbering. Reference selections, independent of the daily assignment.
+    // See audit/PSALM-SELECTIONS.md for sources and liturgical limits.
+    private static final int[][] SELECTIONS={{3,37,62,87,102,142},{5,89,100},{16,24,50},{53,54,90},{83,84,85}};
+    static String[] selectionNames(boolean en){
+        return en?new String[]{"Six Psalms","First Hour","Third Hour","Sixth Hour","Ninth Hour"}:
+                new String[]{"Шестипсалміє","Перший час","Третій час","Шостий час","Дев’ятий час"};
+    }
+    static int[] selection(int index){return SELECTIONS[index].clone();}
     enum Period { SUMMER, WINTER, LENT, FIFTH_WEEK, FIFTH_TRANSFER, FIFTH_WEDNESDAY, HOLY_WEEK, PASCHAL }
     private static final int[][][] SUMMER={
         {{4,5},{},{},{},{},{6}},{{7,8},{},{},{},{},{9}},{{10,11},{},{},{},{},{12}},

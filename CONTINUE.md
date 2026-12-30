@@ -182,6 +182,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 75. З підготовки до служби й усіх трьох режимів можна відкрити офлайн-Октоїх. Вісім гласів, воскресні, хрестовоскресні й богородичні канони, вибрані буденні тексти першого гласу. The reader labels editorial drafts and the uncertain irmos. Tone suggestions use only the existing ordinary Sunday Matins rule.
 
+76. Перехід до кожного з 150 псалмів, Шестипсалміє та чотири звичайні часи. Порядок кафизм не змінено. [Selections and numbering](audit/PSALM-SELECTIONS.md) use the same text packs and shared Java definitions, with checks for invalid input and all six Matins psalms.
+
 ### Повторна перевірка · Reproduce
 
 Use the extracted browser artifact from the verified run as `preview`. A raw repository checkout does not contain the generated engine and Bible packs.
