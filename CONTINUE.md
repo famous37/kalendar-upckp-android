@@ -4,17 +4,19 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 ## Звідки продовжити · Resume here
 
-[Поточний огляд 24 пунктів · Current coverage](STATUS-NEXT.md) · [Відновлення · Recovery](RESTORE.md) · [Код · Source](https://github.com/famous37/kalendar-upckp-android/commit/c2c3f4aa6fdb09f8dd350fb01c2e99ebc1f2ef58) · [Тести · Actions](https://github.com/famous37/kalendar-upckp-android/actions/runs/52705377809)
+[Поточний огляд 24 пунктів · Current coverage](STATUS-NEXT.md) · [Відновлення · Recovery](RESTORE.md) · [Код · Source](https://github.com/famous37/kalendar-upckp-android/commit/9288caa3afd21b2934ee74c77c302682b7fbe152) · [Тести · Actions](https://github.com/famous37/kalendar-upckp-android/actions/runs/52712158380)
 
-Починайте з вершини `dev/calendar-next`. Після етапів 30–72 нового APK ще немає. Звичайна перевірка компілює Android і тести та будує тимчасову браузерну версію. Стабільна гілка й GitHub Pages без змін. Іменини та дні пам’яті вибирає людина. Зберігайте обмеження щодо невстановлених зображень і липневого фраґмента КП-215.
+Починайте з вершини `dev/calendar-next`. Після етапів 30–91 нового APK ще немає. Звичайна перевірка компілює Android і тести та будує тимчасову браузерну версію. Стабільна гілка й GitHub Pages без змін. Іменини та дні пам’яті вибирає людина. Зберігайте обмеження щодо невстановлених зображень і липневого фраґмента КП-215.
 
 Start at the branch tip, including the latest review. Preserve one commit per stage and validate both languages. Avoid the device packaging marker during source work. Version 4.3.0-alpha.3 (43003) is reserved for testing. Verify signing compatibility before packaging. See the current review for the remaining source and hardware checks.
 
 ### Наступний блок · Next work
 
-- Звірити потрібні уставні приписи й повні тексти з виданнями УПЦ КП. Сім груп Маркових глав описано в [реєстрі](audit/MARK_CHAPTERS.md). Do not silently transfer unverified services.
+- Продовжити з етапу 93. У восьмому гласі звірити варіянт ірмосу четвертої пісні хрестовоскресного канону, відтак доповнювати буденні служби Октоїха. Для 25 травня при збігу з Вознесінням потрібен окремий припис. Слово «спасительному» збережено без наголосу до прямого підтвердження. Continue with primary text witnesses for the remaining weekday offices, the disputed irmos and the Ascension coincidence.
+
+- Звірити потрібні уставні приписи й повні тексти з виданнями УПЦ КП. Десять груп Маркових глав описано в [реєстрі](audit/MARK_CHAPTERS.md). Do not silently transfer unverified services.
 - Перевірено 23 прив’язки у [17 англійських уривках](audit/JEROME-BOUNDARIES.md). Далі доповнювати Синаксар, святоотцівські тлумачення та Мінею за джерелами обома мовами. Keep edition labels and comparison translations separate.
-- Переглянути [12 попереджень Android](audit/ANDROID-NEXT.md) і постачання додаткових файлів. Run device checks only when ready for a new test build. Earlier certificates and emulator results apply to the historical build below.
+- Переглянути [11 попереджень Android](audit/ANDROID-NEXT.md) і постачання додаткових файлів. Run device checks only when ready for a new test build. Earlier certificates and emulator results apply to the historical build below.
 
 ### Попередні пакети · Historical 4.3.0-alpha.2 only
 
@@ -214,12 +216,18 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 91. За першого відкриття браузер чекає на готовність офлайн-сховища й дає скасувати перевірку. First-run storage waits for this tab’s service worker, with cancellation, retry and a bounded timeout. Verified both languages with a deliberately delayed installation and all nine inventory groups.
 
+92. З архіву етапу 91 відновлено 901 файл у чистій теці. Звірено дерево Git, перевірки на Android та у браузері, логіку дат, читання й друк. [Огляд 24 пунктів](STATUS-NEXT.md) · [Виміри](audit/NEXT-COVERAGE.json). Verified the source checkpoint, generated web build and Android reports for the same commit. Device testing remains pending.
+
 ### Повторна перевірка · Reproduce
 
 Use the extracted browser artifact from the verified run as `preview`. A raw repository checkout does not contain the generated engine and Bible packs.
 
 ```sh
 python3 tools/test-calendar-version.py
+python3 tools/test-octoechos.py preview/data
+node tools/test-calendar-octoechos.mjs preview/data
+node tools/test-calendar-offline-packs.mjs
+node tools/audit-liturgical-readers.mjs preview 2026 2030
 python3 tools/test-calendar-launchers.py
 python3 tools/test-calendar-languages.py
 python3 -B tools/test-patristic-boundaries.py preview/data

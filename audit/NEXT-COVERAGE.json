@@ -1,16 +1,16 @@
 {
-  "preview": "d8aae0b2b47a0357a235f99ab5b18578bc63ff61",
+  "preview": "9288caa3afd21b2934ee74c77c302682b7fbe152",
   "dateRange": [
     {
       "lang": "uk",
       "from": 2026,
       "to": 2030,
       "days": 5478,
-      "groups": 12675,
-      "resolvedRows": 12626,
-      "withEditionNumbering": 12636,
-      "includingComparison": 12636,
-      "referenceRows": 12636,
+      "groups": 12803,
+      "resolvedRows": 12625,
+      "withEditionNumbering": 12635,
+      "includingComparison": 12635,
+      "referenceRows": 12635,
       "references": 899,
       "withCommentary": 171,
       "unresolved": {
@@ -22,11 +22,11 @@
       "from": 2026,
       "to": 2030,
       "days": 5478,
-      "groups": 12675,
-      "resolvedRows": 12496,
-      "withEditionNumbering": 12516,
-      "includingComparison": 12636,
-      "referenceRows": 12636,
+      "groups": 12803,
+      "resolvedRows": 12495,
+      "withEditionNumbering": 12515,
+      "includingComparison": 12635,
+      "referenceRows": 12635,
       "references": 899,
       "withCommentary": 535,
       "unresolved": {
@@ -134,9 +134,9 @@
       "lang": "uk",
       "dates": 365,
       "total": 6570,
-      "sections": 2237,
+      "sections": 2251,
       "withReadings": 361,
-      "empty": 516
+      "empty": 513
     },
     {
       "year": 2027,
@@ -144,9 +144,9 @@
       "lang": "en",
       "dates": 365,
       "total": 6570,
-      "sections": 2237,
+      "sections": 2251,
       "withReadings": 361,
-      "empty": 516
+      "empty": 513
     },
     {
       "year": 2027,
@@ -154,9 +154,9 @@
       "lang": "uk",
       "dates": 365,
       "total": 6570,
-      "sections": 2234,
+      "sections": 2248,
       "withReadings": 362,
-      "empty": 501
+      "empty": 498
     },
     {
       "year": 2027,
@@ -164,9 +164,9 @@
       "lang": "en",
       "dates": 365,
       "total": 6570,
-      "sections": 2234,
+      "sections": 2248,
       "withReadings": 362,
-      "empty": 501
+      "empty": 498
     },
     {
       "year": 2027,
@@ -872,11 +872,12 @@
         "read": 6,
         "problems": []
       }
-    ]
+    ],
+    "testedSource": "e42ed059a2e32e19d773c31bd287462ccd555d09"
   },
   "assets": {
-    "count": 997,
-    "combinedDigest": "7c879ed376295b87a3696ff91a7f790ca0be307eaab099353b25d84448b8cc5f",
+    "count": 999,
+    "combinedDigest": "13710161b0425dac78eab739e3b8e34f1434569cf3ca529ac8ca11f7acff07d7",
     "uk": {
       "inventory": 901,
       "exact": 900,
@@ -891,10 +892,11 @@
     }
   },
   "commemorations": {
-    "lives": 47,
-    "dates": 80,
-    "sources": 93,
-    "portraits": 21,
+    "transferDates": 8,
+    "lives": 62,
+    "dates": 113,
+    "sources": 151,
+    "portraits": 29,
     "events": 30,
     "years": [
       2027,
@@ -903,10 +905,10 @@
       2799,
       2800
     ],
-    "nameDayCases": 2400,
+    "nameDayCases": 3390,
     "historyCases": 180,
-    "hymnCases": 180,
-    "restrictedCases": 90
+    "hymnCases": 520,
+    "restrictedCases": 260
   },
   "jerome": {
     "links": 23,
@@ -916,7 +918,7 @@
     "context": 9,
     "totalEnglishLinks": 1397
   },
-  "webRun": 52704820214,
+  "webRun": 52712158380,
   "recovery": [
     {
       "stage": 63,
@@ -941,21 +943,60 @@
       "files": 883,
       "archiveSHA256": "43124b6380762a3914617c0a1f6c04bca428df4e5388183be5b1f992aa9b9833",
       "gitWriteTreeChecked": true
+    },
+    {
+      "stage": 79,
+      "commit": "92e6245af3df4b2b827bd4c103f40bb3b66d0886",
+      "tree": "1fce5b67949b2af68bf2706f8eed8b988bf9adbe",
+      "files": 893,
+      "archiveSHA256": "d3cd32eece20c89a1480dc32ee5d21c7979a4fbb065f255a4ed688f7523ee9f3",
+      "gitWriteTreeChecked": true
+    },
+    {
+      "stage": 88,
+      "commit": "484f0585602d3970cb641adddd4152fe3f3493ce",
+      "tree": "bd95a6b5e880dac06bf09e1b0c059c7f16383b5d",
+      "files": 899,
+      "archiveSHA256": "3414c6707da4eed4105597fbebcd2d87752c8bcc9290d0457a2329c10dac9ea6",
+      "gitWriteTreeChecked": true
+    },
+    {
+      "stage": 89,
+      "commit": "5632d2608785c0da30aef8592233212a238f75a0",
+      "tree": "b303ecbc04e9b0bcddcef65e519f4858e0b81170",
+      "files": 900,
+      "archiveSHA256": "024d88668f15fab0679de9cf73a39dfa23e8c3c0514392cc563d5438513e91a8",
+      "gitWriteTreeChecked": true
+    },
+    {
+      "stage": 90,
+      "commit": "e42ed059a2e32e19d773c31bd287462ccd555d09",
+      "tree": "ae875f477f1015a5f3abd49b490e6784c59ca8ab",
+      "files": 901,
+      "archiveSHA256": "9bf09e4dca74c8a5ebad946a219a9a683427819884e42f675b02656fa6710093",
+      "gitWriteTreeChecked": true
+    },
+    {
+      "stage": 91,
+      "commit": "9288caa3afd21b2934ee74c77c302682b7fbe152",
+      "tree": "12a3d63e5ad648ed8d6f9331cd4c93a6fe0bd194",
+      "files": 901,
+      "archiveSHA256": "a0b5d320458e550812769fa9128b073312bae7fd0b0850bd46b403782d8c4328",
+      "gitWriteTreeChecked": true
     }
   ],
   "validation": {
-    "source": "c2c3f4aa6fdb09f8dd350fb01c2e99ebc1f2ef58",
-    "workflow": 52705377809,
-    "tests": 185,
+    "source": "9288caa3afd21b2934ee74c77c302682b7fbe152",
+    "workflow": 52712158380,
+    "tests": 202,
     "failed": 0,
     "skipped": 0,
     "lintErrors": 0,
-    "lintWarnings": 12,
+    "lintWarnings": 11,
     "lint": {
       "UnusedAttribute": 2,
       "GradleDependency": 1,
       "UnusedTranslation": 1,
-      "ObsoleteSdkInt": 1,
       "UnusedResources": 1,
       "UselessParent": 3,
       "MonochromeLauncherIcon": 1,
@@ -963,7 +1004,10 @@
     },
     "pairedResources": 124,
     "apkBuilt": false,
-    "deviceTestsRun": false
+    "deviceTestsRun": false,
+    "deviceTestsCompiled": true,
+    "androidJob": 163136842630,
+    "webJob": 163136843100
   },
   "stageRuns": [
     {
@@ -1025,6 +1069,172 @@
       "commit": "c2c3f4aa6fdb09f8dd350fb01c2e99ebc1f2ef58",
       "run": 52705377809,
       "result": "success"
+    },
+    {
+      "stage": 74,
+      "commit": "009c0aaf0d1ac5d609195b28698a3412502d6e44",
+      "run": 52706936784,
+      "result": "success"
+    },
+    {
+      "stage": 75,
+      "commit": "f2172aacbce3e10f72b63e4d89f7d2150b6e7603",
+      "run": 52707227300,
+      "result": "success"
+    },
+    {
+      "stage": 76,
+      "commit": "83e0293cc73b08b8879f7de024fef1f7e129ae23",
+      "run": 52707492457,
+      "result": "success"
+    },
+    {
+      "stage": 77,
+      "commit": "7bb2983dbced931bb17aebd19258c59038890b27",
+      "run": 52707586205,
+      "result": "success"
+    },
+    {
+      "stage": 78,
+      "commit": "78cbc3496a1b4d190d0e410d78ec1d15ceb37330",
+      "run": 52707759134,
+      "result": "success"
+    },
+    {
+      "stage": 79,
+      "commit": "92e6245af3df4b2b827bd4c103f40bb3b66d0886",
+      "run": 52707908059,
+      "result": "success"
+    },
+    {
+      "stage": 80,
+      "commit": "c85e7a320d5560b6b09b0b9f1234de38bdade1f4",
+      "run": 52708394512,
+      "result": "success"
+    },
+    {
+      "stage": 81,
+      "commit": "11283c26a01a30cd4c7ac2a5470c7ffedc6721ec",
+      "run": 52708515445,
+      "result": "success"
+    },
+    {
+      "stage": 82,
+      "commit": "a9d446bac9b5e42a0d98117d1e57b0a7d1fa5445",
+      "run": 52708635925,
+      "result": "success"
+    },
+    {
+      "stage": 83,
+      "commit": "bca1c9e407e86e03c13e79fa99aab2406140f027",
+      "run": 52708830438,
+      "result": "success"
+    },
+    {
+      "stage": 84,
+      "commit": "7f80a4c287dfb77596a54f7bb41adc68fc078cae",
+      "run": 52709054465,
+      "result": "success"
+    },
+    {
+      "stage": 85,
+      "commit": "075d6403896f1478c410a1b1e8b5fc5c07003a08",
+      "run": 52709348154,
+      "result": "success"
+    },
+    {
+      "stage": 86,
+      "commit": "77c3b7ef70588b1fffb24d5da6a92798df79a9da",
+      "run": 52709502538,
+      "result": "success"
+    },
+    {
+      "stage": 87,
+      "commit": "2e1e29a35fb26a75bd0d0481679a87dd86eb7f42",
+      "run": 52709846932,
+      "result": "success"
+    },
+    {
+      "stage": 88,
+      "commit": "484f0585602d3970cb641adddd4152fe3f3493ce",
+      "run": 52710098709,
+      "result": "success"
+    },
+    {
+      "stage": 89,
+      "commit": "5632d2608785c0da30aef8592233212a238f75a0",
+      "run": 52711176708,
+      "result": "success"
+    },
+    {
+      "stage": 90,
+      "commit": "e42ed059a2e32e19d773c31bd287462ccd555d09",
+      "run": 52711617695,
+      "result": "success"
+    },
+    {
+      "stage": 91,
+      "commit": "9288caa3afd21b2934ee74c77c302682b7fbe152",
+      "run": 52712158380,
+      "result": "success"
     }
+  ],
+  "independentChecks": {
+    "universal": 150778684,
+    "fixedLectionary": 2368986,
+    "civilDays": 3652059,
+    "yearRange": [
+      1,
+      9999
+    ],
+    "independentWindow": [
+      1900,
+      2200
+    ],
+    "styleConversions": 329814,
+    "paschas": 903
+  },
+  "octoechos": {
+    "languages": [
+      "uk",
+      "en"
+    ],
+    "selectionsPerLanguage": 29,
+    "sectionsPerLanguage": 231,
+    "rowsPerLanguage": 938,
+    "provisionalIrmosPlacementsPerLanguage": 2,
+    "sundayCanons": 24
+  },
+  "stressMarks": {
+    "language": "uk",
+    "hymns": 16,
+    "marks": 332,
+    "wordsLeftUnmarkedPendingReview": 1
+  },
+  "readerAudit": {
+    "start": 2026,
+    "end": 2030,
+    "views": 10956,
+    "links": 24898,
+    "properSections": 990,
+    "stressedRows": 645,
+    "uniqueStressedHymns": 16
+  },
+  "offlineIntegrity": {
+    "requiredWebFiles": 63,
+    "androidPackagedComparison": false,
+    "coldStart": {
+      "verifiedLanguages": [
+        "uk",
+        "en"
+      ],
+      "cancelRetry": true,
+      "groups": 9
+    }
+  },
+  "extendedAuditBase": "e42ed059a2e32e19d773c31bd287462ccd555d09",
+  "webFilesChangedSinceExtendedAudit": [
+    "offline-packs.mjs",
+    "sw.js"
   ]
 }
