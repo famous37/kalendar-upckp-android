@@ -29,6 +29,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 13. Парафіяльний вісник · Week from Monday through Sunday, optional parish, service times and notices in an A4 print preview. No personal list is used.
 
+14a. Джерела · First bilingual Synaxarion selection, historical dates and a build-time patristic index. Only precise verse links in the public Bible edition are eligible. UI and complete coverage pending.
+
 ## План · Scope
 - 24, 16. Спільна логіка і пошук · Parity, rank coverage, reading and service filters.
 - 10, 11, 22. Пом’яник, іменини та дні пам’яті · Private prayer lists, name days, commemorations, backup.
