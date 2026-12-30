@@ -50,9 +50,10 @@ The development workflow builds a temporary preview. Its source checkout alone l
 python3 tools/test-calendar-lives.py
 python3 tools/personal_reading.py --apk "$PERSONAL_APK" --output "$HOME/Lives-UA.json"
 python3 tools/calendar_lives.py --archive "$HOME/Lives-UA.json" --verify "$PERSONAL_APK"
+node tools/verify-life-apk.mjs "$PERSONAL_APK" "$EXTRACTED_WEB_PREVIEW"
 ```
 
-Підготуйте спільні ресурси календаря згідно з calendar-next.yml. Параметр personalLives вказує на читацьку копію за межами робочого каталогу.
+Для перевірки дат EXTRACTED_WEB_PREVIEW вказує на розпаковану контрольну вебзбірку відповідного етапу. Підготуйте спільні ресурси календаря згідно з calendar-next.yml. Параметр personalLives вказує на читацьку копію за межами робочого каталогу.
 
 ```sh
 gradle -PpersonalTest -PpersonalLives="$HOME/Lives-UA.json" :app:assembleDebug
