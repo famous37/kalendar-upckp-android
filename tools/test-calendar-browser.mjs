@@ -35,6 +35,40 @@ try {
   assert.equal(data.url,base+'#date=2027-01-07&style=julian');
   assert.ok(!JSON.stringify(data).includes('PrivateTestEntry'));
   await page.evaluate(()=>{localStorage.removeItem('upckp_personal_v1');delete navigator.share});
+  // Check the finished build with genuine data, including nested back navigation.
+  await page.goto(base+'#date=2027-05-02&style=julian');
+  await page.locator('.cover-date').filter({hasText:'19'}).waitFor();
+  await page.locator('[data-action^="service:"]').first().click();
+  await page.locator('.service details summary').first().waitFor();
+  await page.locator('[data-action^="serviceRead:"]').click();
+  await page.locator('.scripture-ref').filter({hasText:'1:1–17'}).last().click();
+  await page.locator('#verses .verse-label').first().waitFor();
+  assert.equal(await page.locator('#verses .verse-label').count(),17);
+  await page.keyboard.press('Escape');
+  await page.locator('.rubrics .scripture-ref').first().waitFor();
+  await page.keyboard.press('Escape');
+  await page.locator('.service').waitFor();
+  await page.keyboard.press('Escape');
+  await page.locator('#settings').click();
+  await page.locator('#dialog [data-action=gallery]').click();
+  await page.locator('.gallery-icon').first().click();
+  await page.locator('.full-art').waitFor();
+  await page.keyboard.press('Escape');
+  await page.locator('#iconGallery').waitFor();
+  await page.keyboard.press('Escape');
+  await page.locator('#dialog [data-action=backup]').click();
+  await page.locator('#localBackup').waitFor();
+  await page.keyboard.press('Escape');
+  await page.locator('#dialog [data-action=postcard]').click();
+  await page.locator('.share-card button:enabled').waitFor();
+  assert.ok(await page.locator('.share-card canvas').evaluate(c=>c.width>0&&c.height>0));
+  await page.keyboard.press('Escape');
+  await page.locator('#dialog [data-action=overview]').click();
+  await page.locator('.ov-selected [data-compare]').click();
+  assert.equal(await page.locator('.ov-styles .ov-card').count(),3);
+  await page.locator('#dialog [data-action=close]').click();
+  await page.goto(base+'#date=2027-01-07');
+  await page.locator('.cover-date').filter({hasText:'25'}).waitFor();
   const nav=async()=>await page.locator('#mobileNav').isVisible()?'#mobileNav':'#desktopNav';
   // Check computed opacity after cascade and breakpoint changes, including dialog overlays.
   async function checkGlass(selector){
