@@ -12,7 +12,7 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 ### Наступний блок · Next work
 
-- Етап 175. Звірити обидва канони суботньої утрені, повтори й підсумкові числа четвертого гласу. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
+- Етап 176. Посилити перевірку Пісні Богородиці після восьмої пісні на Android і в браузері. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
 - Check Greek, Slavonic and Ukrainian witnesses. Keep the independent counts in `tools/octoechos_edition.py` aligned with the checked sources, including first lines, explicit repetitions and any variants in the Saturday condition. Review both generated indices with `python3 tools/build-octoechos.py --refresh-index`. Keep one commit per block.
 - Для 25 травня при збігу з Вознесінням потрібен окремий місцевий припис. Слово «спасительному» лишено без наголосу до прямого підтвердження. The 25 May coincidence and the unmarked adjective still need direct local evidence.
 
@@ -383,6 +383,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 173. Четвер, утреня четвертого гласу. 83 позиції, вісім повторів. Після дев’ятої пісні джерела переходять до стиховні. У браузері й на Android додано тести проти зайвого закінчення.
 
 174. П’ятниця, утреня четвертого гласу. 88 позицій у шістнадцятьох піснях двох канонів. Зіставлено ірмоси й чотири спільні тропарі з попередніми добірками.
+
+175. Завершено буденні добірки четвертого гласу. На суботній утрені 48 позицій канону святим і 42 умовного канону за спочилих. Підтверджено дев’ять позначок «І нині» за українським виданням. Звірено спільний ірмос і додано контроль меж багаторядкових піснеспівів. Разом по 4 560 позицій і 120 добірок у кожній мові.
 
 ### Повторна перевірка · Reproduce
 

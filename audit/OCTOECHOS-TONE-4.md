@@ -365,3 +365,50 @@ The Cross and Theotokos canons alternate by ode. Both retain the source count, t
 - Greek 563 supports the contrast between long-standing bonds and the Timeless One entering time.
 - Ukrainian 189 and 190 place the two martyr hymns in reverse order. Slavonic 319 and 320 agree with Greek 578 and 586. The individual Ukrainian locators follow the content.
 - Greek 661 has a further political petition absent from both Slavonic witnesses and Ukrainian 213. The text follows the Slavonic ending.
+
+## Tone 4 Saturday matins canons
+
+The first canon has 48 positions and the second 42, including two refrains in ode 1. Both have eight Glory and eight Both now cues, including nine confirmed by the Ukrainian comparison. The second canon shares the first canon’s irmoi in odes 5 and 9. The order closes with It is truly meet, a bow, the litany, the exapostilarion and the usual psalms.
+
+Both languages passed a separate render with the calendar generator. 16 groups, 90 positions, 72 new bilingual texts and 18 references. All references resolved. The translations await editorial review.
+
+- [Source](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/4_7.html)
+- [Parallel source](https://blagovist.info/oktoikh-hlas-4-subota)
+- [Greek comparison](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone4Sat.htm)
+- [Ukrainian comparison source](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-4-subota-2/)
+
+Checked on 2026-12-30. Slavonic 171–350 and 243–425, Ukrainian 42–223, Greek 106–702. Greek numbers identify corresponding passages even where the text or order differs.
+
+Saturday Matins, the canon of Joseph for the saints and the conditional canon for the departed, interleaved by ode. Both acrostics follow the Slavonic headings. Neither Slavonic heading nor the Ukrainian or Greek heading names the author of the second canon. No Magnificat cue occurs between odes 8 and 9 in these weekday witnesses.
+
+- The first canon gives Theotokion after Glory in the Slavonic witnesses. Ukrainian 54, 81, 103, 126, 148, 170, 193 and 213 explicitly support Both now in all eight positions. The Slavonic here speaks of adoption through the Virgin, while Greek 149 has through Him.
+- The second canon is conditional at Slavonic 183 and 255, Ukrainian 56. The two Slavonic refrains in ode 1 agree with Tone 1. Greek 164, 172 and 177 give different verses. Greek 168 has eternal life where Slavonic 190 speaks of undying pasture.
+- The traditional expression for paradise of delight is supported by Greek 254. Ukrainian 90 interprets the second noun as food.
+- The Slavonic hymn leads the flock to knowledge. Greek 283 has light.
+- The Slavonic books and Ukrainian 121 call the hierarchs saviours of the faithful. Greek 356 calls them lights.
+- Both Slavonic witnesses describe life that cannot be dissolved. Ukrainian 132 has eternal life. Greek 396 has life without sorrow.
+- The Slavonic prayer places the departed in light with the saints. Greek 443 specifies the light of the Lord’s face.
+- Obedience describes how the women cast down the one who wounded Eve, as in Greek 511. Ukrainian 167 explains Eve’s wound by disobedience.
+- Greek 540 clarifies the language of ransom and reconciliation.
+- Greek 610 and Slavonic 323 speak of the martyrs’ compassion for their own kind.
+- The reading of reconciliation follows both Slavonic texts and Ukrainian 201. Greek 623 speaks of receiving the departed.
+- Ukrainian 221 explicitly gives Both now where the second canon has Theotokion at Slavonic 348. The closing direction at 350, 425 and Ukrainian 223 specifies a bow.
+
+### Звірка між днями · Cross-day collation
+
+В обох мовах ірмос сьомої пісні канону Предтечі у вівторок (299) тепер має той самий переклад, що й на повечір’ї на суботу (122). На суботній вечірні богородичний (50–51) займає два рядки першоджерела. Перевірка резервує обидва за одним піснеспівом.
+
+The seventh irmos shared across Tuesday Matins and Saturday Compline has one translation per language. The Tuesday count of independent records therefore decreases by one. Each service retains its own position, incipit and witnesses. The two-line Theotokion at Friday evening Vespers remains a single text.
+
+## Підсумок буднів · Weekday totals
+
+| День · Day | Інші піснеспіви · Hymns | Повечір’я · Compline | Утреня · Matins | Разом · Total | Позначки «двічі» · Twice |
+|---|---:|---:|---:|---:|---:|
+| Понеділок | 31 | 41 | 81 | 153 | 6 |
+| Вівторок | 31 | 41 | 90 | 162 | 0 |
+| Середа | 31 | 41 | 85 | 157 | 3 |
+| Четвер | 31 | 41 | 83 | 155 | 8 |
+| П’ятниця | 31 | 41 | 88 | 160 | 0 |
+| Субота | 35 | 41 | 90 | 166 | 0 |
+
+953 позицій у буденних добірках та 93 в недільних. Повтор не створює додаткового рядка. The 17 explicit repeats are excluded from the position count.

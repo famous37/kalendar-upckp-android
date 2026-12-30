@@ -968,15 +968,14 @@
         {
           "ode": 7,
           "irmos": {
-            "id": "octoechos.weekday.4.tue.matins.forerunner.7.irmos",
             "kind": "irmos",
             "source_line": 299,
             "source_incipit": "Авраамстии иногда в Вавилоне",
             "parallel_source_line": 724,
             "ukrainian_source_line": 180,
             "greek_source_line": 545,
-            "uk": "Колись у Вавилоні Авраамові отроки потоптали полум’я печі й у піснях взивали «Боже отців наших, благословенний Ти!»",
-            "en": "In Babylon of old the youths of Abraham’s line trampled the flame of the furnace and cried in song, “God of our fathers, blessed are You!”"
+            "ref": "octoechos.weekday.4.sat.compline.theotokos.7.irmos",
+            "status": "existing_text_reference"
           },
           "hymns": [
             {

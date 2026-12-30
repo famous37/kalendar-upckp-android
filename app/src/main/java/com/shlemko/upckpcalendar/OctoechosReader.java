@@ -120,6 +120,8 @@ final class OctoechosReader {
         "4/5/nicholas_thursday/5,5,6,5,5,5,6,6",
         "4/6/cross_friday/6,6,6,6,6,6,6,6/theotokos_friday",
         "4/6/theotokos_friday/5,5,5,5,5,5,5,5",
+        "4/7/saints_saturday/6,6,6,6,6,6,6,6/departed_saturday",
+        "4/7/departed_saturday/7,5,5,5,5,5,5,5",
         "4/2/theotokos_supplicatory/5,5,5,5,5,1,5,5,5",
         "4/3/theotokos_supplicatory_tuesday/5,5,5,5,5,1,5,5,5",
         "4/4/theotokos_supplicatory_wednesday/5,5,5,5,5,1,5,5,5",

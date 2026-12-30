@@ -8,13 +8,13 @@ TONES = {
     1: (6, 6, 6, 216, 1045),
     2: (6, 6, 6, 216, 1040),
     3: (6, 6, 6, 216, 1032),
-    4: (6, 6, 5, 200, 956),
+    4: (6, 6, 6, 216, 1046),
     5: (0, 0, 0, 24, 102),
     6: (0, 0, 0, 24, 102),
     7: (0, 0, 0, 24, 97),
     8: (0, 0, 0, 24, 96),
 }
-BILINGUAL_RECORDS = 3752
+BILINGUAL_RECORDS = 3823
 WEEKDAYS = ('monday','tuesday','wednesday','thursday','friday','saturday')
 SUNDAY = ('first_resurrection','cross_resurrection','theotokos')
 MATINS = (('penitential','angels'), ('penitential_tuesday','forerunner_tuesday'),
@@ -82,11 +82,16 @@ def check_weekday_positions(data, covered=None):
     for row in weekday_positions(data):
         line = row['source_line']
         assert type(line) is int and line>0 and row['source_incipit'].strip(), line
+        # A single hymn can span two source lines (e.g. Tone 4 Saturday,
+        # Vespers, 50–51). Reserve the whole span across all files for this day.
+        end = row.get('source_end_line',line)
+        assert type(end) is int and line<=end, (line,end)
         if previous:
-            assert line>previous['source_line'], (data['source_url'], line)
-        locator=(data['source_url'],line)
-        assert locator not in covered, locator
-        covered.add(locator)
+            assert line>previous.get('source_end_line',previous['source_line']), (data['source_url'],line)
+        for n in range(line,end+1):
+            locator=(data['source_url'],n)
+            assert locator not in covered, locator
+            covered.add(locator)
         cue = row.get('rubric')
         assert cue in (None,'if_no_menaion','if_no_menaion_stichera',
                        'repeat_preceding_sticheron','repeat_preceding_sessional_hymn',

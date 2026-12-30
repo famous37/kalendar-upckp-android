@@ -152,6 +152,11 @@ for lang in ('uk','en'):
         for _,rows in canon['groups']:
             assert rows[-2][0].startswith(('Слава…','Glory…'))
             assert rows[-1][0].startswith(('І нині…','Both now…'))
+    shared_fourth=[next(rows[0][1] for group,rows in b['groups']
+                        if group==('Пісня 7' if lang=='uk' else 'Ode 7'))
+                   for b in pack if b['tone']==4 and b['key'] in
+                   ('forerunner_tuesday','theotokos_supplicatory_saturday')]
+    assert len(shared_fourth)==2 and shared_fourth[0]==shared_fourth[1]
     def third(key,ode,position=0):
         entry=next(b for b in pack if b['tone']==3 and b['key']==key)
         return next(rows[position][1] for label,rows in entry['groups'] if label==('Пісня ' if lang=='uk' else 'Ode ')+str(ode))
@@ -159,6 +164,14 @@ for lang in ('uk','en'):
     assert third('forerunner_tuesday',7)==third('theotokos_supplicatory_friday',7)
     assert third('penitential',7)!=third('forerunner_tuesday',7)
     assert third('theotokos_friday',8,1)==third('theotokos_supplicatory_thursday',8,1)
+    saints4=books['saints_saturday',4][1]['odes']
+    departed4=books['departed_saturday',4][1]['odes']
+    assert [sum(1+len(o['hymns']) for o in group) for group in (saints4,departed4)]==[48,42]
+    assert [o['hymns'][-1]['ukrainian_source_line'] for o in saints4]==[54,81,103,126,148,170,193,213]
+    for ode in saints4+departed4[-1:]:
+        assert ode['hymns'][-1]['doxology_source']=='ukrainian_comparison_source_url'
+    assert departed4[-1]['hymns'][-1]['ukrainian_source_line']==221
+    assert [v['kind'] for v in departed4[0]['hymns']].count('refrain')==2
     first_saturday=books['saints_saturday',3][1]
     assert [o['hymns'][-1]['ukrainian_source_line'] for o in first_saturday['odes']]==[56,88,110,133,156,178,200,221]
     departed3=books['departed_saturday',3][1]['odes']
@@ -331,6 +344,20 @@ for fault in ('omit_condition','wrong_ref','wrong_repeat'):
     if fault=='wrong_ref':echo['ref']=day['sections'][0]['hymns'][2].get('id')
     if fault=='wrong_repeat':echo['repeat']='unknown'
     expect_failure(check_weekday_positions,day)
+# The continuation of a split Theotokion cannot become a separate hymn.
+saturday4=books['saturday',4][1]
+span=saturday4['sections'][0]['hymns'][-1]
+assert (span['source_line'],span['source_end_line'])==(50,51)
+for invalid in (49, True, '51', saturday4['sections'][1]['hymns'][0]['source_line']):
+    bad_span=copy.deepcopy(saturday4)
+    bad_span['sections'][0]['hymns'][-1]['source_end_line']=invalid
+    expect_failure(check_weekday_positions,bad_span)
+witness=set()
+check_weekday_positions(saturday4,witness)
+assert (saturday4['source_url'],51) in witness
+overlap=copy.deepcopy(books['theotokos_supplicatory_saturday',4][1])
+overlap['odes'][0]['irmos']['source_line']=51
+expect_failure(check_weekday_positions,overlap,witness)
 # Detect collisions across separate files from the same day.
 witness=set()
 check_weekday_positions(books['thursday',3][1],witness)
