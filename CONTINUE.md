@@ -104,6 +104,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 36. Окремі повноекранні режими священника, дяка й реґента зі зміною служби та розміру шрифту, переходом до Письма й відновленням позиції. Role views use the edition already in the app. Screen wake lock depends on browser support. A complete service book and accented edition still need source work.
 
+37. Розділено вибір покажчика й фільтр лику в браузерній перевірці. Check the new category selector separately, including result counts, and keep the reading cursor scoped to the original date and language.
+
 ### Повторна перевірка · Reproduce
 
 Run with the extracted web preview as the first directory and the APK as the last argument to the Python checker.

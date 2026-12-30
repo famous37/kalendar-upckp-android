@@ -92,12 +92,16 @@ try {
   await page.locator('.service').waitFor();
   await page.keyboard.press('Escape');
   await page.locator('#settings').click();
-  for(const [action,form] of [['dayLayout','#dayLayout'],['bulletin','#parishBulletin'],['alerts','#alertExport'],['synaxarion','#saintLibrary select']]){
+  for(const [action,form] of [['dayLayout','#dayLayout'],['bulletin','#parishBulletin'],['alerts','#alertExport'],['synaxarion','#saintLibrary > select']]){
     await page.locator('#dialog [data-action='+action+']').click();
     await page.locator(form).waitFor();
     if(action==='synaxarion'){
       await page.locator(form).selectOption({index:1});
       assert.equal(await page.locator('[data-saint-list] summary').count(),12);
+      const filter=page.locator('#saintLibrary [name=saintCategory]');
+      await filter.selectOption('venerable');
+      assert.equal(await page.locator('[data-saint-list] summary').count(),5);
+      await filter.selectOption({index:0});
       await page.locator(form).selectOption({index:2});
       assert.equal(await page.locator('[data-saint-list] summary').count(),7);
     }
