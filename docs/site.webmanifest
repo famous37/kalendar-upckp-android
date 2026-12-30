@@ -1,12 +1,12 @@
 {
-  "name": "Церковний календар УПЦ КП",
-  "short_name": "Календар УПЦ КП",
-  "description": "Церковний календар за юліанським стилем",
-  "start_url": "./index.html",
+  "name": "Церковний календар",
+  "short_name": "Календар",
+  "description": "Православний церковний календар українською та англійською мовами",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f7f6f1",
-  "theme_color": "#14232d",
+  "background_color": "#161416",
+  "theme_color": "#161416",
   "lang": "uk",
   "icons": [
     {
@@ -20,6 +20,13 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
-  ]
+  ],
+  "id": "./"
 }

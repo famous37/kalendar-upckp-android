@@ -1,0 +1,228 @@
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {chromium,webkit,firefox} from 'playwright';
+const server=spawn('python3',['-m','http.server','8765','--bind','127.0.0.1','--directory','docs'],{stdio:'ignore'});
+const base='http://127.0.0.1:8765/';
+let browser;
+try {
+  for(let attempt=0;attempt<40;attempt++){
+    try{if((await fetch(base)).ok)break}catch{}
+    await new Promise(r=>setTimeout(r,150));
+  }
+  browser=await chromium.launch({headless:true});
+  const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',locale:'uk-UA'});
+  const page=await context.newPage();
+  const errors=[];page.on('console',m=>{if(m.type()==='error')console.log(m.text())});page.on('pageerror',e=>console.log(e.message));
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(base+'#date=2027-01-07');
+  await page.locator('.cover-date').waitFor();
+  await page.locator('#mark svg').waitFor();
+  assert.ok((await page.locator('.cover-date').textContent()).includes('25'));
+  const nav=async()=>await page.locator('#mobileNav').isVisible()?'#mobileNav':'#desktopNav';
+  // Check computed opacity after cascade and breakpoint changes, including dialog overlays.
+  async function checkGlass(selector){
+    const result=await page.locator(selector).evaluate(el=>{
+      const style=getComputedStyle(el);
+      const ctx=document.createElement('canvas').getContext('2d');
+      ctx.fillStyle=style.backgroundColor;
+      ctx.fillRect(0,0,1,1);
+      return {alpha:ctx.getImageData(0,0,1,1).data[3]/255,opacity:style.opacity,background:style.backgroundImage};
+    });
+    assert.ok(result.alpha>0&&result.alpha<.6,selector+' alpha '+result.alpha);
+    assert.equal(result.opacity,'1');
+    assert.equal(result.background,'none');
+  }
+  for(const [width,height] of [[320,640],[390,844],[844,390],[768,1024],[1024,768],[1440,900],[1920,1080]]){
+    await page.setViewportSize({width,height});
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'Day overflow '+width);
+    const selector=await nav();
+    await checkGlass('header');
+    if(selector==='#mobileNav')await checkGlass(selector);
+    await page.locator(selector+' [data-view=month]').click();
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'Month overflow '+width);
+    await page.locator('.month-head [data-action=pickMonth]').click();
+    await page.locator('#dateYear').fill('1900');
+    await page.locator('#dateMonth').fill('2');
+    await page.locator('#dateDay').fill('29');
+    await page.locator('#dateStyle').selectOption('gregorian');
+    assert.equal(await page.locator('#applyDate').isDisabled(),true);
+    await page.locator('#dateStyle').selectOption('julian');
+    assert.equal(await page.locator('#applyDate').isEnabled(),true);
+    await page.locator('#applyDate').click();
+    assert.ok((await page.locator('.month-jump').textContent()).includes('1900'));
+    await page.locator(selector+' [data-view=day]').click();
+    await page.locator('[data-action=today]').click();
+    await page.locator(selector+' [data-view=search]').click();
+    await page.locator('#q').fill('Миколай');
+    await checkGlass('header');
+    await page.locator(selector+' [data-view=saved]').click();
+    if(selector==='#mobileNav')await checkGlass(selector);
+    await page.locator(selector+' [data-view=day]').click();
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'Navigation overflow '+width);
+  }
+  for(const [width,height] of [[320,568],[980,2020],[1200,850]]){
+    await page.setViewportSize({width,height});
+    const buttons=page.locator('.day-main .actions button');
+    assert.deepEqual(await buttons.evaluateAll(items=>items.map(el=>el.dataset.action)),['article','pick','calculator','print','share']);
+    assert.equal(await page.locator('.day-main [data-action=print]').count(),1);
+    assert.ok(await buttons.evaluateAll(items=>items.every(el=>{
+      const r=el.getBoundingClientRect();
+      return r.width>=44&&r.height>=44&&r.top===items[0].getBoundingClientRect().top&&el.querySelector('svg')&&el.getAttribute('aria-label');
+    })));
+    assert.equal(await page.locator('.day-grid aside').isVisible(),width===1200);
+    assert.ok(await page.evaluate(()=>Math.abs(document.querySelector('.day-grid').getBoundingClientRect().top-document.querySelector('.cover').getBoundingClientRect().top)<2));
+    await page.locator('#settings').click();
+    await page.locator('#dialog [data-action=print]').click();
+    await page.locator('#pdfForm').waitFor();
+    await page.locator('#dialog [data-action=back]').click();
+    await page.locator('#dialog [data-action=article]').click();
+    await page.locator('#dialog [data-action="article:0"]').click();
+    await page.keyboard.press('Escape');
+    await page.locator('#dialog [data-action="article:0"]').waitFor();
+    await page.keyboard.press('Escape');
+    await page.locator('.preferences').waitFor();
+    await page.keyboard.press('Escape');
+  }
+  await page.locator('[data-action=calculator]').click();
+  await page.locator('#calcYear').fill('2027');
+  await page.locator('#calcStyle').selectOption('julian');
+  assert.equal(await page.locator('.calc-event').count(),22);
+  await page.locator('#calcStyle').selectOption('gregorian');
+  assert.equal(await page.locator('.calc-event').count(),22);
+  await page.locator('#dialog [data-action=close]').first().click();
+  await page.goto(base+'#date=2027-04-18');
+  await page.locator('.related').first().waitFor();
+  assert.ok((await page.locator('.band').first().textContent()).includes('5-та'));
+  await page.locator('.related').first().click();
+  assert.ok((await page.locator('.cover-date').textContent()).includes('1 квітня'));
+  await page.locator('[data-action=rubrics]').click();
+  await page.locator('.rubrics .rubric-heading').first().waitFor();
+  await page.locator('#dialog [data-action=close]').first().click();
+  await page.locator('[data-action=article]').first().click();
+  await page.locator('.rubrics').waitFor();
+  await page.locator('#dialog [data-action=close]').first().click();
+  await page.locator('#language').click();
+  assert.equal(await page.locator('html').getAttribute('lang'),'en');
+  await page.locator('#settings').click();
+  await page.locator('[data-setting=theme]').selectOption('dark');
+  assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+  await page.locator('#dialog [data-action=close]').first().click();
+  // Check all dialog families, reading zoom and the layout at narrow and wide sizes.
+  const checkDialog=async(label)=>{
+    const d=page.locator('#dialog');
+    await d.locator('.dialog-body').waitFor();
+    await checkGlass('#dialog .dialog-head');
+    assert.equal(await d.getAttribute('aria-labelledby'),'dialogTitle');
+    const metrics=await d.evaluate(el=>{
+      const r=el.getBoundingClientRect(),h=el.querySelector('.dialog-head').getBoundingClientRect(),b=el.querySelector('.dialog-body');
+      b.scrollTop=b.scrollHeight;
+      const h2=el.querySelector('.dialog-head').getBoundingClientRect();
+      return {fits:r.left>=-1&&r.top>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1,head:Math.abs(h.top-h2.top)<1,overflow:b.scrollWidth>b.clientWidth+2};
+    });
+    assert.ok(metrics.fits,label+' outside viewport');
+    assert.ok(metrics.head,label+' header scrolls away');
+    assert.equal(metrics.overflow,false,label+' horizontal overflow');
+    await d.locator('[data-action=close]').first().click();
+  };
+  for(const [width,height] of [[320,568],[390,844],[667,375],[768,1024],[1024,768],[1440,900],[2560,1440]]){
+    await page.setViewportSize({width,height});
+    await page.locator('#settings').click();
+    await page.locator('[data-setting=scale]').fill('150');
+    await checkDialog('Settings '+width);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'Large-text day '+width);
+    await page.locator('[data-action=pick]').first().click();
+    await checkDialog('Date '+width);
+    await page.locator('[data-action=calculator]').click();
+    await checkDialog('Calculator '+width);
+    await page.locator('[data-action=rubrics]').click();
+    await checkDialog('Rubrics '+width);
+    await page.locator('[data-action=article]').first().click();
+    await checkDialog('Article '+width);
+    if(await page.locator('[data-action=art]').count()){
+      await page.locator('[data-action=art]').click();
+      await page.locator('#artPlus').click();assert.equal(await page.locator('#artReset').textContent(),'150%');await page.locator('#artReset').click();await checkDialog('Icon '+width);
+    }
+    const selector=await nav();
+    await checkGlass('header');
+    if(selector==='#mobileNav')await checkGlass(selector);
+    await page.locator(selector+' [data-view=month]').click();
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'Large-text month '+width);
+    await page.locator(selector+' [data-view=day]').click();
+  }
+  await page.locator('#settings').click();
+  await page.locator('[data-setting=scale]').fill('100');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#dialog').isVisible(),false);
+  await page.setViewportSize({width:390,height:844});
+  await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);
+  await page.evaluate(async()=>{const files=await (await fetch('./data/print-files.json')).json();for(const file of files)await (await fetch('./data/'+file)).arrayBuffer()});
+  await context.setOffline(true);
+  await page.reload();
+  await page.locator('.cover-date').waitFor();
+  assert.equal(await page.locator('html').getAttribute('lang'),'en');
+  await page.locator('[data-action=rubrics]').click();
+  await page.locator('.rubrics .rubric-heading').first().waitFor();
+  await page.keyboard.press('Escape');
+  await page.locator('.day-main [data-action=print]').click();
+  await page.locator('#py').fill('2027');
+  await page.locator('#pm').selectOption('1');
+  for(const l of ['0','1']){
+    await page.locator('#pl').selectOption(l);
+    await page.locator('#pdfForm button[type=submit]').click();
+    await page.locator('#pdfResult a[download]').waitFor({timeout:60000});
+    assert.ok(await page.evaluate(async()=> (await (await fetch(document.querySelector('#pdfResult a').href)).blob()).size>9000));
+    if(l==='1'){await page.locator('#pdfResult button').click();await page.locator('#pdfPage').filter({hasText:/1 \/ [1-9]/}).waitFor({timeout:30000});await page.locator('#pdfNext').click();await page.locator('#pdfPage').filter({hasText:/2 \/ [1-9]/}).waitFor();}
+  }
+  const fs=await import('node:fs/promises');
+  await fs.mkdir('proof',{recursive:true});
+  for(const [edition,size,month] of [['0','A5','1'],['1','A5','1'],['1','A4 · 2 × A5','0'],['2','A3','0'],['2','A4','4'],['3','A2','0'],['3','A2','4']]){
+    await page.locator('#pe').selectOption(edition);
+    await page.locator('#pm').selectOption(month);
+    await page.locator('#ps').selectOption(size);
+    await page.locator('#pl').selectOption('0');
+    await page.locator('#pdfForm button[type=submit]').click();
+    const dl=page.waitForEvent('download',{timeout:90000});
+    await page.locator('#pdfResult a[download]').click({timeout:90000});
+    await (await dl).saveAs('proof/'+edition+'-'+size.slice(0,2)+'-'+month+'.pdf');
+    const meta=await page.evaluate(async()=>{const lib=await import('./pdf-viewer.mjs');lib.GlobalWorkerOptions.workerSrc=new URL('./pdf.worker.mjs',location.href).href;const data=new Uint8Array(await (await fetch(document.querySelector('#pdfResult a').href)).arrayBuffer());const task=lib.getDocument({data,isEvalSupported:false});const pdf=await task.promise;const view=(await pdf.getPage(1)).view;const meta={pages:pdf.numPages,width:view[2],height:view[3]};await task.destroy();return meta});
+    console.log('PDF',edition,size,month,meta);
+    if(+edition===1&&month!=='0')assert.equal(meta.pages,2,'Month and publication panel');
+    if(+edition>=2)assert.equal(meta.pages,1,'Single-sheet edition '+edition+' '+month);
+    if(+edition===1&&month==='0')assert.equal(meta.pages,7,'Two-up annual');
+    assert.equal(meta.width>meta.height,+edition!==0&&!size.includes('×'),'Paper orientation');
+  }
+  await page.locator('#pa').selectOption('1');
+  await page.locator('#pb').selectOption('1');
+  await page.locator('#pdfForm button[type=submit]').click();
+  await page.locator('#pdfResult a[download]').waitFor({timeout:60000});
+  assert.match(await page.locator('a[download]').getAttribute('download'),/-mono.pdf$/);
+  assert.equal(await page.locator('#pdfResult .credit').count(),0);
+  assert.deepEqual(errors,[]);
+  for (const engine of [webkit,firefox]) {
+    const other=await engine.launch({headless:true});
+    try{
+      const pg=await other.newPage({locale:'uk-UA'});
+      pg.on('pageerror',e=>console.log(engine.name(),e.message));
+      await pg.goto(base+'#date=2027-01-14');
+      await pg.locator('.cover-date').waitFor();
+      await pg.locator('#language').click();
+      for(const [width,height] of [[320,568],[844,390],[768,1024],[1440,900]]){
+        await pg.setViewportSize({width,height});
+        await pg.locator('#settings').click();
+        await pg.locator('#dialog [data-action=print]').click();
+        assert.ok(await pg.locator('#pdfForm').isVisible());
+        assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1 && document.querySelector('.dialog-body').scrollWidth<=document.querySelector('.dialog-body').clientWidth+1),engine.name()+' '+width);
+        await pg.keyboard.press('Escape');
+        await pg.locator('.preferences').waitFor();
+        await pg.locator('#dialog [data-action=close]').click();
+        await pg.locator('#dialog').waitFor({state:'hidden'});
+      }
+      await pg.locator('.day-main [data-action=print]').click();
+      await pg.locator('#pm').selectOption('1');
+      await pg.locator('#pdfForm button[type=submit]').click();
+      await pg.locator('#pdfResult a[download]').waitFor({timeout:60000});
+      console.log('PASS',engine.name(),'responsive print and PDF');
+    }finally{await other.close()}
+  }
+  console.log('PASS: vector calendar icon, seven viewport sizes, date input validation, calendar navigation, language, theme, offline reload');
+} finally {await browser?.close();server.kill();}

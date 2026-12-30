@@ -1,0 +1,95 @@
+import {jdnToGreg} from './calendar-core.mjs';
+const styles=['julian','revised','gregorian'], $=id=>document.getElementById(id);
+let activeURL,viewer;
+export function printForm(state,open,tr){
+ const [year,month]=jdnToGreg(state.j);
+ const option=(a,i)=>a.map((x,n)=>'<option value="'+n+'" '+(i===n?'selected':'')+'>'+x+'</option>').join('');
+ const field=(label,id,html)=>'<label>'+label+'<select id="'+id+'">'+html+'</select></label>';
+ const months=l=>Array.from({length:12},(_,i)=>new Intl.DateTimeFormat(l,{month:'long'}).format(new Date(2024,i,1)));
+ const editions=[tr('Богослужбовий календар','Liturgical book'),tr('Перекидний календар','Flip calendar'),tr('Настінний календар','Wall calendar'),tr('Місяцеслов','Calendar of saints')];
+ const labels=[tr('Юліанський','Julian'),tr('Новоюліанський','Revised Julian'),tr('Григоріанський','Gregorian')];
+ open(tr('Календар для друку','Printable calendar'),'<form id="pdfForm"><label>'+tr('Рік','Year')+'<input id="py" type="number" min="2" max="9998" required value="'+year+'"></label>'+
+ field(tr('Період','Period'),'pm',option([tr('Увесь рік','Entire year'),...months(state.lang)],0))+
+ field(tr('Тип видання','Edition'),'pe',option(editions,0))+field(tr('Формат паперу','Paper size'),'ps','')+
+ field(tr('Календарний стиль','Calendar style'),'pc',option(labels,styles.indexOf(state.style)))+
+ field(tr('Мова видання','Edition language'),'pl',option(['Українська','English'],+(state.lang==='en')))+
+ field(tr('Іконографія','Iconography'),'pa',option([tr('З іконами','With icons'),tr('Без ікон','Without icons')],0))+
+ field(tr('Друк','Printing'),'pb',option([tr('Кольоровий','Color'),tr('Чорно-білий','Black and white')],0))+
+ '<button class="paperBtn" type="submit">'+tr('Створити й переглянути PDF','Create and preview PDF')+'</button><output aria-live="polite" id="pdfResult"></output></form>');
+ const form=$('pdfForm'),out=$('pdfResult'),button=form.querySelector('button');
+ $('pe').onchange=()=>{const k=+$('pe').value;$('pa').parentElement.style.display=k?'':'none';$('ps').innerHTML=[['A5','A4'],['A5','A4','A3','A4 · 2 × A5'],($('pm').value==='0'?['A3','A2','A1']:['A5','A4','A3','A2','A1']),['A2','A1']][k].map(s=>'<option>'+s+'</option>').join('')};
+ $('pm').onchange=()=>{const old=$('ps').value;$('pe').onchange();if([...$('ps').options].some(o=>o.value===old))$('ps').value=old};
+ $('pe').onchange();
+ const reset=()=>{if(activeURL)URL.revokeObjectURL(activeURL);activeURL=null;viewer?.destroy().catch(()=>{});viewer=null;out.replaceChildren()};
+ form.oninput=reset;
+ form.addEventListener('dispose',reset,{once:true});
+ form.onsubmit=async ev=>{
+ ev.preventDefault();reset();const y=+$('py').value,m=+$('pm').value,k=+$('pe').value,size=$('ps').value,style=+$('pc').value,en=+$('pl').value,bw=+$('pb').value;
+ const paper=size.slice(0,2),paperIndex=size.includes('×')?3:['A5','A4','A3','','A2','A1'].indexOf(paper);
+ const controls=[...form.querySelectorAll('input,select,button')];
+ controls.forEach(x=>x.disabled=true);
+ const status=document.createElement('span'),cancel=document.createElement('button');
+ status.textContent=tr('Створення PDF…','Preparing PDF…');
+ cancel.type='button';cancel.className='paperBtn';cancel.textContent=tr('Скасувати','Cancel');
+ out.append(status,cancel);
+ const abort=new AbortController();
+ cancel.onclick=()=>abort.abort();
+ const stop=()=>abort.abort();
+ form.addEventListener('dispose',stop,{once:true});
+ let worker;
+ try{
+ const blob=await new Promise((resolve,reject)=>{
+   worker=new Worker('./print-worker.js');
+   abort.signal.onabort=()=>reject(new DOMException('Cancelled','AbortError'));
+   worker.onerror=e=>reject(Error(e.message));
+   worker.onmessage=async({data})=>{
+    if(data.error)return reject(Error(data.error));
+    if(data.blob)return resolve(data.blob);
+    try{
+     const images=new Map();
+     for(const id of data.ids){
+      if(abort.signal.aborted)return;
+      status.textContent=tr('Підготовка ікон','Preparing icons')+' '+(images.size+1)+' / '+data.ids.length;
+      const img=new Image();img.src='./data/print-art/'+id+'.webp';await img.decode();
+      const c=document.createElement('canvas'),ratio=Math.min(1,(k===1?800:1400)/Math.max(img.width,img.height));
+      c.width=Math.round(img.width*ratio);c.height=Math.round(img.height*ratio);
+      const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);
+      if(bw){const buf=ctx.getImageData(0,0,c.width,c.height),p=buf.data;for(let a=0;a<p.length;a+=4)p[a]=p[a+1]=p[a+2]=Math.round(p[a]*.299+p[a+1]*.587+p[a+2]*.114);ctx.putImageData(buf,0,0)}
+      const jpeg=await new Promise(r=>c.toBlob(r,'image/jpeg',.94));
+      images.set(id,{width:img.width,height:img.height,bytes:await jpeg.arrayBuffer()});
+      c.width=c.height=0;img.removeAttribute('src');
+     }
+     if(abort.signal.aborted)return;
+     status.textContent=tr('Верстка сторінок…','Laying out pages…');
+     worker.postMessage({images},Array.from(images.values(),v=>v.bytes));
+    }catch(e){reject(e)}
+   };
+   worker.postMessage({args:[y,m,k,paperIndex,style,!!en,!bw,$('pa').value==='0']});
+ });
+ if(!form.isConnected||abort.signal.aborted)return;
+ activeURL=URL.createObjectURL(blob);out.replaceChildren();
+ const preview=document.createElement('button');preview.type='button';preview.className='paperBtn';preview.textContent=tr('Попередній перегляд PDF','PDF preview');preview.onclick=()=>showPreview(blob,out,tr,preview);out.append(preview);
+ for(const download of [false,true]){let a=document.createElement('a');a.href=activeURL;a.className='paperBtn';a.textContent=download?tr('Зберегти PDF','Save PDF'):tr('Переглянути й друкувати','Preview and print');if(download)a.download='Calendar-'+y+'-'+(m||'annual')+'-'+['liturgical','flip','wall','classic'][k]+'-'+(paperIndex===3?'A4-2up':paper)+'-'+styles[style]+'-'+(en?'en':'uk')+(bw?'-mono':'')+'.pdf';else{a.target='_blank';a.rel='noopener'}out.append(a)}
+ if(k&&$('pa').value==='0'){const credits=document.createElement('a');credits.className='credit';credits.href='./data/print-art-attribution.md';credits.target='_blank';credits.rel='noopener';credits.textContent=tr('Джерела історичних ікон','Historical icon sources');out.append(credits)}
+ }catch(err){if(abort.signal.aborted){out.replaceChildren();return}console.error(err);out.textContent=tr('Не вдалося створити PDF. Спробуйте коротший період або перевірте підключення.','Could not create PDF. Try a shorter period or check your connection.')}
+ finally{worker?.terminate();form.removeEventListener('dispose',stop);controls.forEach(x=>x.disabled=false)}
+ };
+}
+
+async function showPreview(blob,out,tr,button){
+ button.disabled=true;
+ const view=document.createElement('section');view.className='pdfPreview';view.innerHTML='<div class="previewBar"><button type="button" id="pdfPrev" aria-label="'+tr('Попередня сторінка','Previous page')+'">‹</button><span aria-live="polite" id="pdfPage">…</span><button type="button" id="pdfNext" aria-label="'+tr('Наступна сторінка','Next page')+'">›</button></div><canvas aria-label="'+tr('Сторінка PDF','PDF page')+'"></canvas>';
+ out.append(view);const label=view.querySelector('span'),canvas=view.querySelector('canvas'),prev=view.querySelector('#pdfPrev'),next=view.querySelector('#pdfNext');
+ try{
+ const pdfjs=await import('./pdf-viewer.mjs');pdfjs.GlobalWorkerOptions.workerSrc=new URL('./pdf.worker.mjs',import.meta.url).href;
+ const task=pdfjs.getDocument({data:new Uint8Array(await blob.arrayBuffer()),isEvalSupported:false});
+ viewer=task;const pdf=await task.promise;let n=1,running=false;
+ const render=async()=>{if(running||!view.isConnected)return;running=true;prev.disabled=next.disabled=true;try{
+ const page=await pdf.getPage(n),box=page.getViewport({scale:1}),w=Math.max(100,view.clientWidth),scale=Math.min(3,w/box.width*Math.min(devicePixelRatio||1,2)),vp=page.getViewport({scale});
+ canvas.width=Math.ceil(vp.width);canvas.height=Math.ceil(vp.height);await page.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise;
+ label.textContent=n+' / '+pdf.numPages;prev.disabled=n===1;next.disabled=n===pdf.numPages;
+ }finally{running=false}};
+ prev.onclick=()=>{if(n>1){n--;render().catch(console.error)}};next.onclick=()=>{if(n<pdf.numPages){n++;render().catch(console.error)}};
+ await render();view.scrollIntoView({block:'nearest'});
+ }catch(err){console.error(err);view.remove();button.disabled=false;button.textContent=tr('Відкрити PDF у браузері','Open PDF in browser');button.onclick=()=>window.open(activeURL,'_blank','noopener')}
+}
