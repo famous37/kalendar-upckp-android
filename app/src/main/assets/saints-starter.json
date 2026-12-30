@@ -446,5 +446,744 @@
         "url": "https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CN%5CE%5CNestorthechronicler.htm"
       }
     ]
+  },
+  {
+    "key": "prochorus_caves",
+    "dates": [
+      "02-10",
+      "09-28"
+    ],
+    "years": "† 1107",
+    "category": "venerable",
+    "lifeYears": [
+      null,
+      1107
+    ],
+    "uk": {
+      "name": "Преподобний Прохор Лободник, чудотворець Печерський",
+      "life": "Прохор походив зі Смоленська. За ігумена Іоана він прийшов до Печерського монастиря в Києві. Прізвисько Лободник дістав за те, що готував собі хліб із лободи.",
+      "works": "Києво-Печерський патерик розповідає, як під час голоду Прохор ділився хлібом із нужденними, а коли в Києві забракло солі, безоплатно роздавав її людям."
+    },
+    "en": {
+      "name": "St Prochorus the Wonderworker of the Kyiv Caves",
+      "life": "Prochorus came from Smolensk and joined the Kyiv Caves Monastery under Abbot John. He earned the name Lobodnyk from the orach plant he used to make his bread.",
+      "works": "The Kyiv Caves Paterikon tells how Prochorus shared his bread with those in need during a famine and gave salt away when supplies ran short in Kyiv."
+    },
+    "sources": [
+      {
+        "title": "Orthodox Church in America · St Prochorus the Wonderworker of the Kyiv Caves",
+        "url": "https://www.oca.org/saints/lives/2026/02/10/100495-venerable-prochorus-of-the-kiev-near-caves"
+      },
+      {
+        "title": "Києво-Печерський патерик · Слово 31",
+        "url": "https://litopys.org.ua/paterikon/pat31.htm"
+      }
+    ]
+  },
+  {
+    "key": "isaac_recluse_caves",
+    "dates": [
+      "02-14",
+      "09-28"
+    ],
+    "years": "† ≈1090",
+    "category": "venerable",
+    "lifeYears": [
+      null,
+      1090
+    ],
+    "uk": {
+      "name": "Преподобний Ісакій, затворник Печерський",
+      "life": "Заможний купець із Торопця Ісакій роздав майно бідним і вирушив до Києва. Преподобний Антоній постриг його в ченці. Кілька років Ісакій жив у затворі.",
+      "works": "У літописі під 1074 роком збереглася розповідь про тяжку недугу Ісакія. Спершу Антоній, а згодом Феодосій доглядали його, поки він знову зміг ходити й служити братії."
+    },
+    "en": {
+      "name": "St Isaac the Recluse of the Kyiv Caves",
+      "life": "Isaac was a wealthy merchant from Toropets. He gave his possessions to the poor and travelled to Kyiv, where St Anthony tonsured him. Isaac spent several years in seclusion.",
+      "works": "An account in the chronicle under the year 1074 describes Isaac’s grave illness. First Anthony and then Theodosius cared for him until he could walk again and serve the community."
+    },
+    "sources": [
+      {
+        "title": "Orthodox Church in America · St Isaac the Recluse of the Kyiv Caves",
+        "url": "https://www.oca.org/saints/lives/2026/02/14/100520-venerable-isaac-the-recluse-of-the-kiev-near-caves"
+      },
+      {
+        "title": "Літопис руський · Під 1074 роком",
+        "url": "https://izbornyk.org.ua/litop/lit10.htm"
+      }
+    ]
+  },
+  {
+    "key": "nikon_abbot_caves",
+    "dates": [
+      "03-23",
+      "09-28"
+    ],
+    "years": "† 1088",
+    "category": "venerable",
+    "lifeYears": [
+      null,
+      1088
+    ],
+    "uk": {
+      "name": "Преподобний Никон, ігумен Києво-Печерський",
+      "life": "Священник Никон став одним із перших учнів преподобного Антонія. Він постриг у ченці Варлаама й Феодосія. Після ігумена Стефана братія обрала настоятелем Никона.",
+      "works": "Никон збирав для обителі книги та ікони. За спогадом Нестора, коли Никон оправляв книги, Феодосій сідав поруч і пряв для нього нитки."
+    },
+    "en": {
+      "name": "St Nikon, Abbot of the Kyiv Caves",
+      "life": "Nikon, a priest, was one of St Anthony’s earliest disciples. He tonsured both Barlaam and Theodosius. The monks elected Nikon to succeed Stephen as abbot.",
+      "works": "Nikon gathered books and icons for the monastery. Nestor describes how, as Nikon bound books, Theodosius would sit beside him spinning thread for the bindings."
+    },
+    "sources": [
+      {
+        "title": "Orthodox Church in America · St Nikon, Abbot of the Kyiv Caves",
+        "url": "https://www.oca.org/saints/lives/2026/03/23/100867-venerable-nikon-abbot-of-the-kiev-far-caves"
+      },
+      {
+        "title": "Енциклопедія Сучасної України · Національний Києво-Печерський заповідник",
+        "url": "https://esu.com.ua/article-11899"
+      }
+    ]
+  },
+  {
+    "key": "john_long_suffering_caves",
+    "dates": [
+      "07-18",
+      "09-28"
+    ],
+    "years": "† 1160",
+    "category": "venerable",
+    "lifeYears": [
+      null,
+      1160
+    ],
+    "uk": {
+      "name": "Преподобний Іоан Багатостраждальний, Печерський",
+      "life": "Іоан був ченцем Києво-Печерського монастиря. Від юности він боровся з тілесними пристрастями. У печері, де спочивав преподобний Антоній, Іоан провів багато років у молитві й мовчанні.",
+      "works": "У житії збереглася бесіда Іоана з ченцем, який переживав подібні спокуси. Щоб підтримати брата, Іоан розповів йому про власну тривалу боротьбу."
+    },
+    "en": {
+      "name": "St John the Long-Suffering of the Kyiv Caves",
+      "life": "John was a monk of the Kyiv Caves Monastery. He struggled with bodily passions from his youth and spent many years in silence and prayer in the cave where St Anthony lay buried.",
+      "works": "His Life records a conversation with a monk facing similar temptations. To encourage his brother, John spoke openly about his own long struggle."
+    },
+    "sources": [
+      {
+        "title": "Orthodox Church in America · St John the Long-Suffering of the Kyiv Caves",
+        "url": "https://www.oca.org/saints/lives/2026/07/18/102049-venerable-john-the-long-suffering-of-the-kiev-near-caves"
+      },
+      {
+        "title": "Києво-Печерська лавра · Преподобний Іоанн Багатостраждальний",
+        "url": "https://lavra.ua/uk/svyatie/ioann-bagatostrazhdalnij/"
+      }
+    ]
+  },
+  {
+    "key": "alypius_iconographer_caves",
+    "dates": [
+      "08-17",
+      "09-28"
+    ],
+    "years": "† ≈1114",
+    "category": "venerable",
+    "lifeYears": [
+      null,
+      1114
+    ],
+    "uk": {
+      "name": "Преподобний Аліпій, іконописець Печерський",
+      "life": "Ще юнаком Аліпій навчався іконопису в грецьких майстрів, які оздоблювали Печерську церкву в Києві. Ігумен Никон постриг його в ченці. Згодом Аліпія висвятили на ієромонаха.",
+      "works": "За Патериком, Аліпій безоплатно поновлював пошкоджені ікони з храмів. Частину грошей, які отримував за свою працю, віддавав бідним, а частину витрачав на фарби."
+    },
+    "en": {
+      "name": "St Alypius the Iconographer of the Kyiv Caves",
+      "life": "As a young man, Alypius studied icon painting with Greek artists decorating the monastery church in Kyiv. Abbot Nikon tonsured him, and he was later ordained a hieromonk.",
+      "works": "The Paterikon recounts how Alypius restored damaged church icons free of charge. When people paid him for his work, he gave part of the money to the poor and used some to buy paints."
+    },
+    "sources": [
+      {
+        "title": "Orthodox Church in America · St Alypius the Iconographer of the Kyiv Caves",
+        "url": "https://www.oca.org/saints/lives/2026/08/17/102310-venerable-alypios-iconographer-of-the-kiev-near-caves"
+      },
+      {
+        "title": "Києво-Печерський патерик · Слово 34",
+        "url": "https://litopys.org.ua/paterikon/pat34.htm"
+      },
+      {
+        "title": "Енциклопедія Сучасної України · Національний Києво-Печерський заповідник",
+        "url": "https://esu.com.ua/article-11899"
+      }
+    ]
+  },
+  {
+    "key": "damian_healer_caves",
+    "dates": [
+      "09-28",
+      "10-05"
+    ],
+    "years": "† 1071",
+    "category": "venerable",
+    "lifeYears": [
+      null,
+      1071
+    ],
+    "uk": {
+      "name": "Преподобний Даміан Печерський, пресвітер і цілитель",
+      "life": "Даміан служив священником у Києво-Печерському монастирі за ігумена Феодосія. За прикладом свого настоятеля проводив ночі в молитві й читанні Святого Письма.",
+      "works": "Києво-Печерський патерик згадує, як до монастиря приносили хворих дітей. На прохання Феодосія Даміан молився над ними й помазував їх єлеєм."
+    },
+    "en": {
+      "name": "St Damian the Presbyter and Healer of the Kyiv Caves",
+      "life": "Damian served as a priest at the Kyiv Caves Monastery under Abbot Theodosius. Following his abbot’s example, he spent nights in prayer and reading Scripture.",
+      "works": "The Kyiv Caves Paterikon describes how sick children were brought to the monastery. At the request of Theodosius, Damian prayed over them and anointed them with oil."
+    },
+    "sources": [
+      {
+        "title": "Orthodox Church in America · St Damian the Presbyter and Healer of the Kyiv Caves",
+        "url": "https://www.oca.org/saints/lives/2026/10/05/102876-venerable-damian-the-healer-jeremiah-and-matthew-clairvoyants-of"
+      },
+      {
+        "title": "Києво-Печерський патерик · Слово 12",
+        "url": "https://izbornyk.org.ua/paterikon/pat12.htm"
+      }
+    ]
+  },
+  {
+    "key": "nicholas_sviatosha",
+    "dates": [
+      "09-28",
+      "10-14"
+    ],
+    "years": "† 1143",
+    "category": "venerable",
+    "lifeYears": [
+      null,
+      1143
+    ],
+    "uk": {
+      "name": "Преподобний Микола Святоша, князь Чернігівський",
+      "life": "Святослав Давидович, син чернігівського князя Давида, княжив у Луцьку. У 1106 році прийняв чернечий постриг у Печерському монастирі в Києві з іменем Микола.",
+      "works": "На монастирській кухні Микола рубав дрова й носив воду, а згодом служив воротарем. За одержані кошти купував книги, оздоблював храм і допомагав бідним."
+    },
+    "en": {
+      "name": "St Nicholas Sviatosha, Prince of Chernihiv",
+      "life": "Sviatoslav Davydovych, son of Prince Davyd of Chernihiv, ruled in Lutsk. In 1106 he became a monk at the Kyiv Caves Monastery, taking the name Nicholas.",
+      "works": "Nicholas chopped wood and carried water for the monastery kitchen and later served as gatekeeper. He used the money he received to buy books, adorn the church and help the poor."
+    },
+    "sources": [
+      {
+        "title": "Orthodox Church in America · St Nicholas Sviatosha, Prince of Chernihiv",
+        "url": "https://www.oca.org/saints/lives/2026/10/14/102969-venerable-nicholas-sviatosha-prince-of-chernigov-and-wonderworke"
+      },
+      {
+        "title": "Києво-Печерський патерик · Слово 20",
+        "url": "https://litopys.org.ua/paterikon/pat20.htm"
+      },
+      {
+        "title": "Енциклопедія Сучасної України · Національний Києво-Печерський заповідник",
+        "url": "https://esu.com.ua/article-11899"
+      }
+    ]
+  },
+  {
+    "key": "barlaam_abbot_caves",
+    "dates": [
+      "09-28",
+      "11-19"
+    ],
+    "years": "† 1065",
+    "category": "venerable",
+    "lifeYears": [
+      null,
+      1065
+    ],
+    "uk": {
+      "name": "Преподобний Варлаам, перший ігумен Печерський",
+      "life": "Варлаам походив зі знатної київської родини. З благословення преподобного Антонія його постриг у ченці Никон. Коли братія зросла, Антоній поставив Варлаама першим ігуменом Печерського монастиря.",
+      "works": "За Варлаама братія спорудила дерев’яну церкву Успіння Пресвятої Богородиці. Згодом він очолив монастир святого Димитрія і здійснив паломництва до Єрусалима й Константинополя."
+    },
+    "en": {
+      "name": "St Barlaam, First Abbot of the Kyiv Caves",
+      "life": "Barlaam came from a noble family in Kyiv. With St Anthony’s blessing, Nikon tonsured him. As the community grew, Anthony appointed Barlaam the first abbot of the Kyiv Caves Monastery.",
+      "works": "Under Barlaam the monks built a wooden church dedicated to the Dormition of the Mother of God. He later headed the Monastery of St Demetrius and went on pilgrimage to Jerusalem and Constantinople."
+    },
+    "sources": [
+      {
+        "title": "Orthodox Church in America · St Barlaam, First Abbot of the Kyiv Caves",
+        "url": "https://www.oca.org/saints/lives/2026/11/19/103331-venerable-barlaam-abbot-of-the-kiev-near-caves"
+      },
+      {
+        "title": "Internet Encyclopedia of Ukraine · Varlaam",
+        "url": "https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CV%5CA%5CVarlaam.htm"
+      }
+    ]
+  },
+  {
+    "key": "gregory_nyssa",
+    "dates": [
+      "01-10"
+    ],
+    "years": "≈335–≈395",
+    "category": "hierarch",
+    "lifeYears": [
+      335,
+      395
+    ],
+    "uk": {
+      "name": "Святитель Григорій Ниський",
+      "life": "Григорій викладав риторику. 372 року його старший брат, святитель Василій Великий, висвятив його на єпископа Ниси в Каппадокії. На Другому Вселенському Соборі в Константинополі 381 року Григорій обстоював учення про Божество Святого Духа.",
+      "works": "Про свою сестру Макрину Григорій написав житіє. Братові Василію присвятив похвальне слово."
+    },
+    "en": {
+      "name": "St Gregory of Nyssa",
+      "life": "Gregory taught rhetoric before his elder brother, St Basil the Great, consecrated him bishop of Nyssa in Cappadocia in 372. At the Second Ecumenical Council in Constantinople in 381 he defended the divinity of the Holy Spirit.",
+      "works": "Gregory wrote a life of his sister Macrina and a panegyric in honour of his brother Basil."
+    },
+    "sources": [
+      {
+        "title": "Orthodox Church in America · St Gregory, Bishop of Nyssa",
+        "url": "https://www.oca.org/saints/lives/2026/01/10/100140-saint-gregory-bishop-of-nyssa"
+      },
+      {
+        "title": "Internet Encyclopedia of Philosophy · Gregory of Nyssa",
+        "url": "https://iep.utm.edu/gregoryn/"
+      },
+      {
+        "title": "Anthony Meredith · Gregory of Nyssa, The Cambridge History of Philosophy in Late Antiquity",
+        "url": "https://www.cambridge.org/core/books/abs/cambridge-history-of-philosophy-in-late-antiquity/gregory-of-nyssa/D28052D73C7E6F98C95EB6C2FAC08CA9"
+      }
+    ]
+  },
+  {
+    "key": "athanasius_alexandria",
+    "dates": [
+      "01-18",
+      "05-02"
+    ],
+    "years": "≈297–373",
+    "category": "hierarch",
+    "lifeYears": [
+      297,
+      373
+    ],
+    "uk": {
+      "name": "Святитель Афанасій Великий, архиєпископ Олександрійський",
+      "life": "325 року диякон Афанасій супроводжував Олександра Олександрійського на Перший Вселенський Собор у Нікеї. Згодом став його наступником на Олександрійській катедрі. За оборону нікейської віри не раз зазнавав вигнання.",
+      "works": "У «Словах проти аріян» Афанасій обстоював Божество Сина. Він також написав житіє преподобного Антонія Великого."
+    },
+    "en": {
+      "name": "St Athanasius the Great, Archbishop of Alexandria",
+      "life": "As a deacon, Athanasius accompanied Alexander of Alexandria to the First Ecumenical Council at Nicaea in 325. He later succeeded Alexander as bishop of Alexandria. His defence of the Nicene faith led to repeated exile.",
+      "works": "In his Orations against the Arians, Athanasius defended the divinity of the Son. He also wrote the Life of St Antony the Great."
+    },
+    "sources": [
+      {
+        "title": "Orthodox Church in America · St Athanasius the Great, Patriarch of Alexandria",
+        "url": "https://www.oca.org/saints/lives/2026/05/02/101269-saint-athanasius-the-great-patriarch-of-alexandria"
+      }
+    ]
+  },
+  {
+    "key": "cyril_alexandria",
+    "dates": [
+      "01-18",
+      "06-09"
+    ],
+    "years": "≈375–444",
+    "category": "hierarch",
+    "lifeYears": [
+      375,
+      444
+    ],
+    "uk": {
+      "name": "Святитель Кирило Олександрійський",
+      "life": "412 року Кирило очолив Олександрійську Церкву. На Третьому Вселенському Соборі в Ефесі 431 року він головував на засіданнях, де розглядали вчення Несторія про Христа.",
+      "works": "У листах до Несторія Кирило пояснював, чому Церква називає Діву Марію Богородицею. Йому належать тлумачення Євангелій від Луки та Іоана."
+    },
+    "en": {
+      "name": "St Cyril of Alexandria",
+      "life": "Cyril became bishop of Alexandria in 412. At the Third Ecumenical Council in Ephesus in 431 he presided over the sessions that examined the teaching of Nestorius about Christ.",
+      "works": "In his letters to Nestorius, Cyril explained why the Church calls the Virgin Mary Theotokos, the Mother of God. He also wrote commentaries on the Gospels of Luke and John."
+    },
+    "sources": [
+      {
+        "title": "Orthodox Church in America · St Cyril, Archbishop of Alexandria",
+        "url": "https://www.oca.org/saints/lives/2026/06/09/101595-saint-cyril-archbishop-of-alexandria"
+      },
+      {
+        "title": "Encyclopedia.com · Cyril of Alexandria",
+        "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/cyril-alexandria"
+      }
+    ]
+  },
+  {
+    "key": "leo_great",
+    "dates": [
+      "02-18"
+    ],
+    "years": "† 461",
+    "category": "hierarch",
+    "lifeYears": [
+      null,
+      461
+    ],
+    "uk": {
+      "name": "Святитель Лев Великий, папа Римський",
+      "life": "Лев служив архидияконом у Римі за папи Сикста III. Після смерти Сикста 440 року його обрали єпископом Рима. Лев сприяв скликанню Четвертого Вселенського Собору в Халкідоні.",
+      "works": "На Халкідонському Соборі 451 року прочитали його послання до святителя Флавіана Константинопольського. У ньому Лев виклав учення про дві природи Христа, Божу й людську."
+    },
+    "en": {
+      "name": "St Leo the Great, Pope of Rome",
+      "life": "Leo served as archdeacon in Rome under Pope Sixtus III. When Sixtus died in 440, Leo was elected bishop of Rome. He helped bring about the Fourth Ecumenical Council at Chalcedon.",
+      "works": "At Chalcedon in 451 the bishops heard his letter to St Flavian of Constantinople. In it Leo set out the teaching that Christ has two natures, divine and human."
+    },
+    "sources": [
+      {
+        "title": "Orthodox Church in America · St Leo the Great, Pope of Rome",
+        "url": "https://www.oca.org/saints/lives/2026/02/18/100553-saint-leo-the-great-pope-of-rome"
+      }
+    ]
+  },
+  {
+    "key": "gregory_dialogist",
+    "dates": [
+      "03-12"
+    ],
+    "years": "≈540–604",
+    "category": "hierarch",
+    "lifeYears": [
+      540,
+      604
+    ],
+    "uk": {
+      "name": "Святитель Григорій Двоєслов, папа Римський",
+      "life": "У Римі Григорій заснував монастир апостола Андрія Первозваного і сам прийняв там чернечий постриг. За дорученням папи Пелагія II жив у Константинополі. Після смерти Пелагія його обрали на Римську катедру.",
+      "works": "За «Діалоги» про життя й чудеса італійських отців Григорія прозвали Двоєсловом. У «Пастирському правилі» він розглянув обов’язки пастиря."
+    },
+    "en": {
+      "name": "St Gregory the Dialogist, Pope of Rome",
+      "life": "Gregory founded a monastery dedicated to St Andrew the First-Called in Rome and became a monk there. He spent time in Constantinople on behalf of Pope Pelagius II and was elected bishop of Rome after Pelagius died.",
+      "works": "His Dialogues on the lives and miracles of the Italian Fathers earned him the name Dialogist. His Pastoral Rule examines the responsibilities of a pastor."
+    },
+    "sources": [
+      {
+        "title": "Orthodox Church in America · St Gregory Dialogus, Pope of Rome",
+        "url": "https://www.oca.org/saints/lives/2026/03/12/100789-saint-gregory-dialogus-pope-of-rome"
+      }
+    ]
+  },
+  {
+    "key": "cyril_jerusalem",
+    "dates": [
+      "03-18"
+    ],
+    "years": "≈315–386",
+    "category": "hierarch",
+    "lifeYears": [
+      315,
+      386
+    ],
+    "uk": {
+      "name": "Святитель Кирило Єрусалимський",
+      "life": "Кирило став єпископом Єрусалима близько 350 року. Його тричі відправляли у вигнання. Повернувшись до своєї пастви, він узяв участь у Другому Вселенському Соборі в Константинополі 381 року.",
+      "works": "Кирило виголосив вісімнадцять повчань для оглашенних, які готувалися до хрещення. Значну частину цих бесід присвячено поясненню Символу віри."
+    },
+    "en": {
+      "name": "St Cyril of Jerusalem",
+      "life": "Cyril became bishop of Jerusalem around 350. He endured three periods of exile. After returning to his flock he took part in the Second Ecumenical Council at Constantinople in 381.",
+      "works": "Cyril addressed his eighteen Catechetical Lectures to those preparing for baptism. Much of the series explains the Creed."
+    },
+    "sources": [
+      {
+        "title": "Orthodox Church in America · St Cyril, Archbishop of Jerusalem",
+        "url": "https://www.oca.org/saints/lives/2026/03/18/100829-saint-cyril-archbishop-of-jerusalem"
+      }
+    ]
+  },
+  {
+    "key": "gregory_palamas",
+    "dates": [
+      "11-14"
+    ],
+    "years": "1296–1359",
+    "category": "hierarch",
+    "lifeYears": [
+      1296,
+      1359
+    ],
+    "uk": {
+      "name": "Святитель Григорій Палама, архиєпископ Фессалонікійський",
+      "life": "Григорій виріс у Константинополі. Юнаком пішов на Святу Гору Афон, де навчився ісихастської молитви. 1347 року став архиєпископом Фессалонікійським.",
+      "works": "У «Тріадах» Григорій захищав молитовний досвід афонських ченців. Він учив, що світло, яке апостоли бачили під час Преображення Господнього, є нетварним."
+    },
+    "en": {
+      "name": "St Gregory Palamas, Archbishop of Thessalonica",
+      "life": "Gregory grew up in Constantinople. As a young man he went to Mount Athos, where he learnt the hesychast practice of prayer. In 1347 he became archbishop of Thessalonica.",
+      "works": "Gregory wrote the Triads in defence of the Athonite monks and their practice of prayer. He taught that the light the apostles saw at Christ’s Transfiguration was uncreated."
+    },
+    "sources": [
+      {
+        "title": "Orthodox Church in America · St Gregory Palamas, Archbishop of Thessalonica",
+        "url": "https://www.oca.org/saints/lives/2026/11/14/103303-saint-gregory-palamas-archbishop-of-thessalonica"
+      },
+      {
+        "title": "A History of the Athonite Commonwealth · St Gregory Palamas (1296–1359)",
+        "url": "https://www.cambridge.org/core/books/abs/history-of-the-athonite-commonwealth/st-gregory-palamas-12961359-champion-of-hesychasm-on-athos/956D81F3D4F680A1A97962E07D8D5236"
+      }
+    ]
+  },
+  {
+    "key": "ambrose_milan",
+    "dates": [
+      "12-07"
+    ],
+    "years": "≈340–397",
+    "category": "hierarch",
+    "lifeYears": [
+      340,
+      397
+    ],
+    "uk": {
+      "name": "Святитель Амвросій Медіоланський",
+      "life": "374 року Амвросій як правитель Лігурії та Емілії прийшов до храму в Медіолані, нинішньому Мілані, щоб угамувати суперечку під час виборів єпископа. Громада обрала його самого. Амвросій тоді був оглашенним і перед висвяченням прийняв хрещення.",
+      "works": "У творі «Про обов’язки священнослужителів» Амвросій пояснював, як пастиреві поєднувати знання богослужіння з дотриманням християнських заповідей."
+    },
+    "en": {
+      "name": "St Ambrose of Milan",
+      "life": "In 374 Ambrose, governor of Liguria and Aemilia, went to a church in Milan to settle a dispute over the election of a bishop. The people chose Ambrose himself. Still a catechumen, he received baptism before his consecration.",
+      "works": "His treatise On the Duties of the Clergy explains why ministers should know the Church’s worship and live by its moral teaching."
+    },
+    "sources": [
+      {
+        "title": "Orthodox Church in America · St Ambrose, Bishop of Milan",
+        "url": "https://www.oca.org/saints/lives/2026/12/07/103485-saint-ambrose-bishop-of-milan"
+      },
+      {
+        "title": "Encyclopædia Britannica (1911) · Ambrose, Saint",
+        "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Ambrose%2C_Saint"
+      }
+    ]
+  },
+  {
+    "key": "anthony_great",
+    "dates": [
+      "01-17"
+    ],
+    "years": "≈251–356",
+    "category": "venerable",
+    "lifeYears": [
+      251,
+      356
+    ],
+    "uk": {
+      "name": "Преподобний Антоній Великий",
+      "life": "У храмі Антоній почув, як Христос закликав багатого юнака роздати майно вбогим і піти за Ним (Мф. 19:21). Спершу він жив поблизу рідного села в Єгипті. Заробляв на прожиток працею своїх рук і ділився з нужденними. Згодом відійшов у пустелю, де став наставником ченців.",
+      "works": "У «Житії Антонія» святитель Афанасій Олександрійський передав розлоге повчання преподобного до ченців. Антоній закликав братію не занепадати духом у щоденних трудах."
+    },
+    "en": {
+      "name": "St Anthony the Great",
+      "life": "In church Anthony heard Christ’s call to the rich young man to give his possessions to the poor and follow Him (Mt 19:21). At first he lived near his home village in Egypt, working with his hands to support himself and help those in need. Later he withdrew into the desert, where monks came to him for guidance.",
+      "works": "In his Life of Anthony, St Athanasius of Alexandria records an extended address to the monks. Anthony urges the brothers to take heart and persevere in their daily labours."
+    },
+    "sources": [
+      {
+        "title": "Orthodox Church in America · St Anthony the Great",
+        "url": "https://www.oca.org/saints/lives/2026/01/17/100216-venerable-and-god-bearing-father-anthony-the-great"
+      }
+    ]
+  },
+  {
+    "key": "maximus_confessor",
+    "dates": [
+      "01-21",
+      "08-13"
+    ],
+    "years": "≈580–662",
+    "category": "venerable",
+    "lifeYears": [
+      580,
+      662
+    ],
+    "uk": {
+      "name": "Преподобний Максим Сповідник",
+      "life": "Максим прийняв чернечий постриг у Хрисополі на березі Босфору. У суперечках із монофелітами обстоював учення про дві природні волі в Ісусі Христі, Божественну й людську. За це зазнав переслідувань і помер на засланні.",
+      "works": "У «Містагогії» Максим розкриває духовний зміст церковного богослужіння. Окремий твір присвятив тлумаченню Господньої молитви."
+    },
+    "en": {
+      "name": "St Maximus the Confessor",
+      "life": "Maximus became a monk at Chrysopolis on the Bosphorus. In the controversy over Monothelitism he upheld the teaching that Jesus Christ has two natural wills, divine and human. He suffered persecution for this confession and died in exile.",
+      "works": "The Mystagogy explores the spiritual meaning of the Church’s worship. Maximus devoted a separate commentary to the Lord’s Prayer."
+    },
+    "sources": [
+      {
+        "title": "Orthodox Church in America · St Maximus the Confessor",
+        "url": "https://www.oca.org/saints/lives/2026/01/21/100249-venerable-maximus-the-confessor"
+      },
+      {
+        "title": "Orthodox Church in America · Translation of the relics of St Maximus",
+        "url": "https://www.oca.org/saints/lives/2026/08/13/102285-translation-of-the-relics-of-saint-maximus-the-confessor"
+      },
+      {
+        "title": "Orthodox Church in America · St Maximus and St Martin of Rome",
+        "url": "https://www.oca.org/orthodoxy/the-orthodox-faith/church-history/seventh-century/saint-maximus-the-confessor-and-saint-martin-of-rome"
+      }
+    ]
+  },
+  {
+    "key": "john_climacus",
+    "dates": [
+      "03-30"
+    ],
+    "years": "† ≈649",
+    "category": "venerable",
+    "lifeYears": [
+      null,
+      649
+    ],
+    "uk": {
+      "name": "Преподобний Іоан Ліствичник",
+      "life": "Замолоду Іоан прийшов на Синай і став учнем старця Мартирія. Після смерті наставника багато років жив на самоті. По духовну пораду до нього приходили і ченці, і миряни. Згодом братія обрала його ігуменом Синайського монастиря.",
+      "works": "На прохання ігумена Раїфського монастиря Іоан написав «Ліствицю». Тридцять її щаблів ведуть від зречення світу до любови. Церква вшановує преподобного також у четверту неділю Великого посту."
+    },
+    "en": {
+      "name": "St John Climacus",
+      "life": "John came to Sinai as a young man and became a disciple of the elder Martyrius. After his teacher’s death he spent many years in solitude. Monks and laypeople sought his counsel, and the brothers later elected him abbot of the monastery on Sinai.",
+      "works": "At the request of the abbot of Raithu, John wrote The Ladder of Divine Ascent. Its thirty steps lead from renunciation of the world to love. The Church also commemorates John on the fourth Sunday of Great Lent."
+    },
+    "sources": [
+      {
+        "title": "Orthodox Church in America · St John Climacus of Sinai",
+        "url": "https://www.oca.org/saints/lives/2026/03/30/100943-venerable-john-climacus-of-sinai-author-of-the-ladder"
+      },
+      {
+        "title": "Monastero di Bose · John Climacus",
+        "url": "https://www.monasterodibose.it/en/prayer/ecumenical-martyrology/950-march/1956-march-30"
+      }
+    ]
+  },
+  {
+    "key": "mary_egypt",
+    "dates": [
+      "04-01"
+    ],
+    "years": "† ≈522",
+    "category": "venerable",
+    "lifeYears": [
+      null,
+      522
+    ],
+    "uk": {
+      "name": "Преподобна Марія Єгипетська",
+      "life": "За житієм, Марія прибула з Олександрії до Єрусалима на свято Воздвиження Хреста Господнього. Тут вона покаялася й вирішила змінити життя. Перейшовши Йордан, багато років провела в пустелі. У Великий четвер старець Зосима причастив її на березі ріки.",
+      "works": "У житії, яке передання пов’язує зі святителем Софронієм Єрусалимським, Марія сама розповідає Зосимі про свій шлях покаяння. Її пам’ять звершують також у п’яту неділю Великого посту. Календар подає 522 рік як рік її упокоєння, хоча точна дата невідома."
+    },
+    "en": {
+      "name": "St Mary of Egypt",
+      "life": "According to her Life, Mary travelled from Alexandria to Jerusalem for the feast of the Exaltation of the Cross. There she repented and resolved to change her life. She crossed the Jordan and spent many years in the desert. On Holy Thursday the elder Zosimas brought her Holy Communion by the river.",
+      "works": "In the Life traditionally attributed to St Sophronius of Jerusalem, Mary tells Zosimas in her own words how she came to repentance. The Church also commemorates her on the fifth Sunday of Great Lent. The calendar gives 522 as the year of her death, though the date is uncertain."
+    },
+    "sources": [
+      {
+        "title": "Orthodox Church in America · St Mary of Egypt",
+        "url": "https://www.oca.org/saints/lives/2026/04/01/100963-venerable-mary-of-egypt"
+      },
+      {
+        "title": "Orthodox Church in America · Sundays of Lent",
+        "url": "https://www.oca.org/orthodoxy/the-orthodox-faith/worship/the-church-year/sundays-of-lent"
+      },
+      {
+        "title": "Успенська парафія в Линовиці · Преподобна Марія Єгипетська",
+        "url": "https://uspinnya.cn.ua/kalendar/1-kvitnya-2026"
+      }
+    ]
+  },
+  {
+    "key": "macrina_younger",
+    "dates": [
+      "07-19"
+    ],
+    "years": "† ≈380",
+    "category": "venerable",
+    "lifeYears": [
+      null,
+      380
+    ],
+    "uk": {
+      "name": "Преподобна Макрина, сестра святителя Василія Великого",
+      "life": "Макрина допомагала матері Емілії виховувати молодших братів і сестер. Згодом мати й донька звільнили своїх невільників. Деякі з колишніх служниць приєдналися до них у чернечій громаді, де сестри разом молилися, працювали й мали все спільне.",
+      "works": "Після смерти матері Макрина опікувалася сестрами обителі. Її брат, святитель Григорій Ниський, написав «Житіє Макрини», у якому згадує й про вплив сестри на життя їхньої родини."
+    },
+    "en": {
+      "name": "St Macrina the Younger, sister of St Basil the Great",
+      "life": "Macrina helped her mother Emilia raise her younger brothers and sisters. Later the two women freed the people they held in slavery. Some of the women who had served them joined their monastic community, where the sisters prayed and worked together and shared their possessions.",
+      "works": "Macrina guided the sisters after her mother’s death. Her brother St Gregory of Nyssa wrote the Life of Macrina, recalling the influence she had on their family."
+    },
+    "sources": [
+      {
+        "title": "Orthodox Church in America · St Macrina, sister of St Basil the Great",
+        "url": "https://www.oca.org/saints/lives/2026/07/19/102055-venerable-macrina-sister-of-saint-basil-the-great"
+      },
+      {
+        "title": "Gregory of Nyssa · Life of St Macrina",
+        "url": "https://www.tertullian.org/fathers/gregory_macrina_1_life.htm"
+      }
+    ]
+  },
+  {
+    "key": "sava_sanctified",
+    "dates": [
+      "12-05"
+    ],
+    "years": "† 532",
+    "category": "venerable",
+    "lifeYears": [
+      null,
+      532
+    ],
+    "uk": {
+      "name": "Преподобний Сава Освячений",
+      "life": "Уродженець Каппадокії Сава жив у Палестині під духовним проводом преподобного Євфимія Великого. Після років спільного життя з братією оселився в печері. Щосуботи повертався до монастиря на богослужіння і трапезу з ченцями.",
+      "works": "З учнів, що зібралися довкола Сави, постала лавра. З її богослужбовим переданням пов’язаний Єрусалимський устав, який визначає лад церковних служб."
+    },
+    "en": {
+      "name": "St Sabbas the Sanctified",
+      "life": "A native of Cappadocia, Sabbas lived in Palestine under the spiritual guidance of St Euthymius the Great. After years in a monastic community he settled in a cave. On Saturdays he returned to the monastery to worship and share a meal with the brothers.",
+      "works": "The disciples who gathered around Sabbas formed a lavra. Its liturgical tradition shaped the Jerusalem Typikon, a rule for the ordering of church services."
+    },
+    "sources": [
+      {
+        "title": "Orthodox Church in America · St Savva the Sanctified",
+        "url": "https://www.oca.org/saints/lives/2026/12/05/103477-venerable-savva-the-sanctified"
+      }
+    ]
+  },
+  {
+    "key": "melania_younger",
+    "dates": [
+      "12-31"
+    ],
+    "years": "† 439",
+    "category": "venerable",
+    "lifeYears": [
+      null,
+      439
+    ],
+    "uk": {
+      "name": "Преподобна Меланія Римлянка",
+      "life": "Меланія разом із чоловіком відвідувала в’язнів і допомагала вбогим. Продавши маєтки в Італії та Іспанії, подружжя підтримувало лікарні й монастирі, вдів та сиріт. У Єрусалимі Меланія оселилася в келії на Оливній горі.",
+      "works": "Меланія заснувала жіночу обитель, але відмовилася стати її ігуменею. Сестер навчала пильнувати в молитві й понад усе плекати любов до Бога та одна до одної."
+    },
+    "en": {
+      "name": "St Melania the Roman (the Younger)",
+      "life": "Melania and her husband visited prisoners and cared for the poor. They sold estates in Italy and Spain and used the proceeds to support hospitals, monasteries, widows and orphans. In Jerusalem Melania settled in a cell on the Mount of Olives.",
+      "works": "Melania founded a community of women but declined to become its abbess. She encouraged the sisters to keep watch in prayer and above all to cultivate love for God and for one another."
+    },
+    "sources": [
+      {
+        "title": "Orthodox Church in America · St Melania the Younger of Rome",
+        "url": "https://www.oca.org/saints/lives/2026/12/31/103701-venerable-melania-the-younger-of-rome"
+      }
+    ]
   }
 ]

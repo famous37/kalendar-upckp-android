@@ -128,6 +128,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 48. Пояснення уставу й місцева дата храмового свята. Shared explanations distinguish fixed dates from transfers, mark possible chapters and leave parish dates local. February 29 stays exact.
 
+49. Синаксар розширено до 35 житій, 58 прив’язок до дат і 68 посилань на джерела. Included eight more Kyivan Cave saints, eight hierarchs and seven monastics. Verified both languages and three styles.
+
 ### Повторна перевірка · Reproduce
 
 Run with the extracted web preview as the first directory and the APK as the last argument to the Python checker.

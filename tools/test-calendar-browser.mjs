@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {spawn} from 'node:child_process';
 import {chromium,webkit,firefox} from 'playwright';
+const lives=JSON.parse(readFileSync(new URL('../app/src/main/assets/saints-starter.json',import.meta.url),'utf8'));
 const server=spawn('python3',['-m','http.server','8765','--bind','127.0.0.1','--directory','docs'],{stdio:'ignore'});
 const base='http://127.0.0.1:8765/';
 let browser;
@@ -125,10 +127,10 @@ try {
     }
     if(action==='synaxarion'){
       await page.locator(form).selectOption({index:1});
-      assert.equal(await page.locator('[data-saint-list] summary').count(),12);
+      assert.equal(await page.locator('[data-saint-list] summary').count(),lives.length);
       const filter=page.locator('#saintLibrary [name=saintCategory]');
       await filter.selectOption('venerable');
-      assert.equal(await page.locator('[data-saint-list] summary').count(),5);
+      assert.equal(await page.locator('[data-saint-list] summary').count(),lives.filter(s=>s.category==='venerable').length);
       await filter.selectOption({index:0});
       await page.locator(form).selectOption({index:2});
       assert.equal(await page.locator('[data-saint-list] summary').count(),21);
