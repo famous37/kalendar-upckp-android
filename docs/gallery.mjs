@@ -10,11 +10,12 @@ const legacyTitles = {
   all_saints:'Synaxis of All Saints', john:'St John the Forerunner', george:'St George',
   basil:'St Basil the Great', apostles:'Synaxis of the Twelve Apostles'
 };
-const artistEn = w => w.artist_en || (w.artist || '')
+export const artistEn = w => w.artist_en || (w.artist || '')
+  .replace('Монастир Хора · фото','Chora Monastery · photo')
   .replace('Автор невідомий','Unknown artist')
   .replace('Никола Образописов','Nikola Obrazopisov')
   .replace('Майстерня Даниїла Чорного й Андрія Рубльова','Workshop of Daniil Chorny and Andrei Rublev');
-const titleEn = w => w.title_en || legacyTitles[w.id] || w.title;
+export const titleEn = w => w.title_en || legacyTitles[w.id] || w.title;
 const fold = s => (s || '').toLowerCase().replace(/[’ʼ'‘\u0301\u00ad]/g,'')
   .replace(/[^а-яіїєґa-z0-9]+/g,' ').trim();
 

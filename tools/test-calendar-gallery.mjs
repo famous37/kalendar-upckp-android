@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {galleryEntries,filterGallery,collection} from '../docs/gallery.mjs';
+import {galleryEntries,filterGallery,collection,artistEn,titleEn} from '../docs/gallery.mjs';
 const works=[
   {id:'a',title:'Миколай',title_en:'Nicholas',artist:'Іван'},
   {id:'b',title:'Ікона святого Миколая',title_en:'Icon of St Nicholas',artist:'Невідомий'},
@@ -22,3 +22,7 @@ assert.equal(collection({title:'Kyiv Caves'}),4);
 assert.deepEqual(filterGallery(en,'Missing title'),[]);
 assert.equal(filterGallery(galleryEntries(works,false),'Vatican')[0].title,'Ікона Божої Матері');
 console.log('Bilingual icon titles, sources, grouping, relevance and ID validation passed');
+
+assert.equal(titleEn(works[4]),'Resurrection of Christ · Descent into Hades');
+assert.equal(artistEn(works[4]),'Unknown artist');
+assert.equal(artistEn({artist:'Монастир Хора · фото'}),'Chora Monastery · photo');

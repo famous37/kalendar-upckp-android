@@ -8,7 +8,7 @@ import {showAdvancedSearch} from './advanced-search.mjs';
 import {dayContent,showDayLayout} from './day-layout.mjs';
 import {showCard} from './share-card.mjs';
 import {showBackup} from './backup.mjs';
-import {showGallery} from './gallery.mjs';
+import {showGallery,artistEn,titleEn} from './gallery.mjs';
 import {createOverview} from './overview.mjs';
 import {hasReading, readPassage} from './scripture-reader.mjs';
 import {createPersonal} from './personal.mjs';
@@ -143,7 +143,7 @@ function additionalIcon(e){
  if(!state.icons)return '';
  const ids=new Set([e.fixedArt,...(companionArt[100*e.old[1]+e.old[2]]||[])]);
  ids.delete(e.art);
- return [...ids].map(id=>credits.find(x=>x.id===id)).filter(Boolean).map(w=>'<button class="result related companion" data-action="plate:'+w.id+'"><img loading="lazy" width="58" height="72" alt="" src="./data/art/'+w.id+'.webp"><span class="name">'+esc(state.lang==='en'?w.title_en||w.title:w.title)+'</span>'+ico('right')+'</button>').join('')
+ return [...ids].map(id=>credits.find(x=>x.id===id)).filter(Boolean).map(w=>'<button class="result related companion" data-action="plate:'+w.id+'"><img loading="lazy" width="58" height="72" alt="" src="./data/art/'+w.id+'.webp"><span class="name">'+esc(state.lang==='en'?titleEn(w):w.title)+'</span>'+ico('right')+'</button>').join('')
 }
 
 const btn=(action,icon,label)=>'<button type="button" class="icon-button" data-action="'+action+'" aria-label="'+esc(label)+'" title="'+esc(label)+'">'+ico(icon)+'</button>';
@@ -169,7 +169,7 @@ function dayActions(){
  return '<div class="actions" role="group" aria-label="'+tr('Дії з календарем','Calendar tools')+'">'+actions.map(a=>btn(...a)).join('')+'</div>';
 }
 function day(){let e=rec(state.j),a=state.church?e.old:e.civil,b=state.church?e.civil:e.old,alt=encodeDate(a)!==encodeDate(b)?' · '+fd(b):'',feasts=exactTitles(e),work=credits.find(x=>x.id===e.art);return '<div class="day-grid"><section class="day-main">'+sharedNotice()+'<div class="cover"><div class="cover-mark">'+ico('day_cross')+'</div><div class="cover-row"><button class="small" data-action="pick">'+esc(weekday(e.j)+alt)+'</button>'+btn('bookmark',saved(e)?'bookmark_saved':'bookmark',tr('Вибране','Bookmark'))+'</div><button class="cover-date" data-action="pick" aria-label="'+tr('Перейти до дати','Go to date')+'">'+esc(fd(a,false))+'</button><div class="small">'+esc((state.church?styleLabel():tr('Цивільний','Civil'))+' · '+a[0])+'</div></div><div class="day-switch">'+btn('prev','left',tr('Попередній день','Previous day'))+'<button data-action="today">'+tr('Сьогодні','Today')+'</button>'+btn('next','right',tr('Наступний день','Next day'))+'</div>'+ ([e.moving?[e.movingCategory,e.moving]:null,(e.feast||e.fixedSaint)&&e.moving!==(e.feast||e.fixedSaint)?[e.fixedCategory,e.feast||e.fixedSaint]:null].filter(Boolean).map(([label,name])=>'<div class="band">'+esc(label)+'</div><h1 class="feast">'+esc(name)+'</h1>').join(''))+(e.note?'<p class="art-caption">'+esc(e.note)+'</p>':'')+dayContent({state,today,tr,esc,fd,ico,jdnToGreg},{
- icons:()=>(state.icons?(work?'<button class="art" style="--art-ratio:'+(work.width/work.height)+'" data-action="art" aria-label="'+tr('Відкрити ікону','Open icon')+'"><img src="./data/art/'+work.id+'.webp" alt="'+esc(state.lang==='uk'?work.title:work.title_en||feasts[0]||e.saints[0]||'Icon')+'" width="'+work.width+'" height="'+work.height+'" decoding="async"></button>':''):'')+(state.icons&&work&&!feasts.length?'<p class="art-caption">'+esc(state.lang==='en'?work.title_en||work.title:work.title)+'</p>':'')+e.related.map(r=>'<button class="result related" data-j="'+r.j+'"><span class="name">'+esc(r.label)+'<small>'+esc(fd(styleDate(r.j,state.style))+(state.style==='gregorian'?'':' · '+fd(jdnToGreg(r.j))))+'</small></span>'+ico('right')+'</button>').join('') +additionalIcon(e),
+ icons:()=>(state.icons?(work?'<button class="art" style="--art-ratio:'+(work.width/work.height)+'" data-action="art" aria-label="'+tr('Відкрити ікону','Open icon')+'"><img src="./data/art/'+work.id+'.webp" alt="'+esc(state.lang==='uk'?work.title:titleEn(work))+'" width="'+work.width+'" height="'+work.height+'" decoding="async"></button>':''):'')+(state.icons&&work&&!feasts.length?'<p class="art-caption">'+esc(state.lang==='en'?titleEn(work):work.title)+'</p>':'')+e.related.map(r=>'<button class="result related" data-j="'+r.j+'"><span class="name">'+esc(r.label)+'<small>'+esc(fd(styleDate(r.j,state.style))+(state.style==='gregorian'?'':' · '+fd(jdnToGreg(r.j))))+'</small></span>'+ico('right')+'</button>').join('') +additionalIcon(e),
  readings:()=>'<button class="result rubric-link" data-action="rubrics"><span class="name">'+tr('Читання та устав','Readings and rubrics')+'</span>'+ico('right')+'</button>',
  service:()=>'<button class="result rubric-link" data-action="service:'+e.j+'"><span class="name">'+tr('До богослужіння','Service preparation')+'</span>'+ico('right')+'</button>',
  fasting:()=>(e.fasting?'<p class="fast-note">'+esc(e.fasting)+'</p>':''),
@@ -188,7 +188,7 @@ function quickWeek(){
    return '<h3>'+title+'</h3>'+rows.map(t=>i===3&&hasReading(t)?
     '<button type="button" class="scripture-ref" data-action="passage">'+esc(t)+'</button>':'<p>'+esc(t)+'</p>').join('');
  }).join('');
- const art=!w||!state.icons?'':'<h3>'+tr('Ікона дня','Icon of the day')+'</h3><button data-action="art" class="art"><img loading="lazy" style="max-height:38vh;object-fit:contain" src="./data/art/'+esc(w.id)+'.webp" alt="'+esc(state.lang==='en'?w.title_en||w.title:w.title)+'"></button>';
+ const art=!w||!state.icons?'':'<h3>'+tr('Ікона дня','Icon of the day')+'</h3><button data-action="art" class="art"><img loading="lazy" style="max-height:38vh;object-fit:contain" src="./data/art/'+esc(w.id)+'.webp" alt="'+esc(state.lang==='en'?titleEn(w):w.title)+'"></button>';
  open(tr('Огляд тижня','Week at a glance'),'<article class="rubrics"><p>'+esc(weekday(j)+' · '+fd(e.civil))+'</p>'+html+art+'</article>','week');
 }
 function upcoming(){
@@ -351,8 +351,8 @@ dlg.addEventListener('close',()=>{
 init();
 
 function openArtwork(w,e){
- const title=state.lang==='uk'?w.title:w.title_en||e.moving||e.feast||e.saints[0]||'Icon';
- open(title,'<div class="artViewport"><img class="full-art" src="./data/art/'+esc(w.id)+'.webp" alt="'+esc(title)+'" width="'+w.width+'" height="'+w.height+'"></div><div class="artZoom"><button id="artMinus" type="button" aria-label="'+tr('Зменшити','Zoom out')+'">−</button><button id="artReset" type="button" aria-label="'+tr('Початковий розмір','Actual size')+'">100%</button><button id="artPlus" type="button" aria-label="'+tr('Збільшити','Zoom in')+'">+</button></div><p class="credit">'+esc(w.artist+' · '+w.license)+(typeof w.source==='string'&&/^https:\/\/commons\.wikimedia\.org\//.test(w.source)?' · <a href="'+esc(w.source)+'" target="_blank" rel="noopener noreferrer">'+tr('Джерело','Source')+'</a>':'')+'</p>','art');
+ const title=state.lang==='uk'?w.title:titleEn(w);
+ open(title,'<div class="artViewport"><img class="full-art" src="./data/art/'+esc(w.id)+'.webp" alt="'+esc(title)+'" width="'+w.width+'" height="'+w.height+'"></div><div class="artZoom"><button id="artMinus" type="button" aria-label="'+tr('Зменшити','Zoom out')+'">−</button><button id="artReset" type="button" aria-label="'+tr('Початковий розмір','Actual size')+'">100%</button><button id="artPlus" type="button" aria-label="'+tr('Збільшити','Zoom in')+'">+</button></div><p class="credit">'+esc((state.lang==='en'?artistEn(w):w.artist)+' · '+w.license)+(typeof w.source==='string'&&/^https:\/\/commons\.wikimedia\.org\//.test(w.source)?' · <a href="'+esc(w.source)+'" target="_blank" rel="noopener noreferrer">'+tr('Джерело','Source')+'</a>':'')+'</p>','art');
  const view=document.querySelector('.artViewport'),img=view.querySelector('img'),minus=document.getElementById('artMinus'),plus=document.getElementById('artPlus'),reset=document.getElementById('artReset');
  let zoom=1,base=0;
  const set=value=>{zoom=Math.max(1,Math.min(4,value));if(!base)base=img.clientWidth||view.clientWidth;img.style.maxWidth=zoom===1?'':'none';img.style.maxHeight=zoom===1?'':'none';img.style.width=zoom===1?'':base*zoom+'px';reset.textContent=Math.round(zoom*100)+'%';minus.disabled=zoom===1;plus.disabled=zoom===4;};

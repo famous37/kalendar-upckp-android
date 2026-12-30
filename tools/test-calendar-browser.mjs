@@ -215,6 +215,14 @@ try {
   await page.locator('[data-setting=theme]').selectOption('dark');
   assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
   await page.locator('#dialog [data-action=close]').first().click();
+  const oldDate=page.url();
+  await page.goto(base+'#date=2027-05-02&style=julian');
+  await page.locator('.day-main [data-action=art]').first().click();
+  await page.locator('#dialogTitle').filter({hasText:'Resurrection of Christ'}).waitFor();
+  assert.doesNotMatch(await page.locator('#dialog .credit').innerText(),/[А-Яа-яІіЇїЄєҐґ]/);
+  await page.keyboard.press('Escape');
+  await page.goto(oldDate);
+  await page.locator('.cover-date').waitFor();
   // Check all dialog families, reading zoom and the layout at narrow and wide sizes.
   const checkDialog=async(label)=>{
     const d=page.locator('#dialog');

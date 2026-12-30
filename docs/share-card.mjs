@@ -1,3 +1,4 @@
+import {artistEn} from './gallery.mjs';
 import {encodeDate} from './calendar-core.mjs';
 
 export const cardSizes=[[1080,1080],[1080,1350],[1080,1920],[3840,2160]];
@@ -6,9 +7,7 @@ const serif='CalendarSerif, Georgia, serif';
 
 export function cardCredit(work,en){
   if(!work)return '';
-  const artist=en?(work.artist_en||work.artist||'').replace('Автор невідомий','Unknown artist')
-    .replace('Никола Образописов','Nikola Obrazopisov').replace('Майстерня Даниїла Чорного й Андрія Рубльова','Workshop of Daniil Chorny and Andrei Rublev')
-    .replace('Монастир Хора · фото','Chora Monastery · photo'):work.artist;
+  const artist=en?artistEn(work):work.artist;
   return [artist,work.license,...(/^CC BY/.test(work.license)?
     [work.source,work.licenseUrl,(en?work.changes_en:work.changes)]:[])].filter(Boolean).join(' · ');
 }
