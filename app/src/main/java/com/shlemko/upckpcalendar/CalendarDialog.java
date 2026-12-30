@@ -84,20 +84,28 @@ final class CalendarDialog {
             android.widget.ScrollView scroll=(android.widget.ScrollView)content;
             int originalTop=scroll.getPaddingTop(),originalBottom=scroll.getPaddingBottom();
             root.removeAllViews();
-            android.widget.FrameLayout overlay=new android.widget.FrameLayout(a);
+            int foot=ui.dp(16);
+            GlassFrame overlay=new GlassFrame(a,ui.bg,foot);
             root.addView(overlay,new LinearLayout.LayoutParams(MATCH,0,1));
             overlay.addView(scroll,new android.widget.FrameLayout.LayoutParams(MATCH,MATCH));
             LinearLayout headerPanel=ui.column();
             headerPanel.addView(header,ui.box(MATCH,WRAP));
             headerPanel.addView(headerRule);
-            headerPanel.setBackground(SystemBars.scrim(ui.bg,true));
-            actions.setBackground(SystemBars.scrim(ui.bg,false));
+            overlay.panels(headerPanel,actions);
+            View lip=new View(a);
+            lip.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            lip.setBackground(new android.graphics.drawable.GradientDrawable(
+                    android.graphics.drawable.GradientDrawable.Orientation.BOTTOM_TOP,
+                    new int[]{ui.bg,ui.bg & 0x00ffffff}));
+            overlay.addView(lip,new android.widget.FrameLayout.LayoutParams(MATCH,foot,Gravity.BOTTOM));
             overlay.addView(headerPanel,new android.widget.FrameLayout.LayoutParams(MATCH,WRAP,Gravity.TOP));
             overlay.addView(actions,new android.widget.FrameLayout.LayoutParams(MATCH,WRAP,Gravity.BOTTOM));
             scroll.setClipToPadding(false);
             Runnable update=()->{
                 int top=originalTop+headerPanel.getHeight();
-                int bottom=originalBottom+(actions.getVisibility()==View.VISIBLE?actions.getHeight():0);
+                boolean hasActions=actions.getVisibility()==View.VISIBLE;
+                lip.setVisibility(hasActions?View.GONE:View.VISIBLE);
+                int bottom=originalBottom+(hasActions?actions.getHeight():foot);
                 if(scroll.getPaddingTop()!=top||scroll.getPaddingBottom()!=bottom)
                     scroll.setPadding(scroll.getPaddingLeft(),top,scroll.getPaddingRight(),bottom);
             };

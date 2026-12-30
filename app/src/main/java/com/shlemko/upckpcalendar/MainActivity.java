@@ -147,7 +147,7 @@ public final class MainActivity extends Activity {
         root.setTag("calendar_root");
         root.setBackgroundColor(ui.bg);
         root.setFocusableInTouchMode(true);
-        FrameLayout shell=new FrameLayout(this);
+        GlassFrame shell=new GlassFrame(this,ui.bg,0);
         root.addView(shell,new LinearLayout.LayoutParams(MATCH,0,1));
         stage=new FrameLayout(this);
         stage.setTag("calendar_stage");
@@ -158,8 +158,7 @@ public final class MainActivity extends Activity {
         tabs=ui.row();tabs.setTag("calendar_bottom");
         ui.pad(tabs,6,1,6,1);
         shell.addView(tabs,new FrameLayout.LayoutParams(MATCH,WRAP,Gravity.BOTTOM));
-        bar.setBackground(SystemBars.scrim(ui.bg,true));
-        tabs.setBackground(SystemBars.scrim(ui.bg,false));
+        shell.panels(bar,tabs);
         bar.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->applyPanelInsets());
         tabs.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->applyPanelInsets());
         SystemBars.configure(getWindow(),ui.dark);
