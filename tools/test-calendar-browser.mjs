@@ -6,6 +6,32 @@ const lives=JSON.parse(readFileSync(new URL('../app/src/main/assets/saints-start
 const server=spawn('python3',['-m','http.server','8765','--bind','127.0.0.1','--directory','docs'],{stdio:'ignore'});
 const base='http://127.0.0.1:8765/';
 let browser;
+// A select may have the right box height with its value painted as a thin line.
+// Measure visible glyph rows on the left, excluding the border and dropdown arrow.
+async function readableValue(page,selector){
+  const value=page.locator(selector);
+  const snapshot=await value.screenshot({animations:'disabled',scale:'css'});
+  const rows=await page.evaluate(async encoded=>{
+    const img=new Image();
+    img.src='data:image/png;base64,'+encoded;
+    await img.decode();
+    const c=document.createElement('canvas');
+    c.width=img.width;c.height=img.height;
+    const ctx=c.getContext('2d');ctx.drawImage(img,0,0);
+    let rows=0;
+    for(let y=7;y<c.height-7;y++){
+      const data=ctx.getImageData(7,y,c.width-42,1).data;
+      let lo=255,hi=0;
+      for(let i=0;i<data.length;i+=4){
+        const level=(data[i]+data[i+1]+data[i+2])/3;
+        lo=Math.min(lo,level);hi=Math.max(hi,level);
+      }
+      if(hi-lo>48)rows++;
+    }
+    return rows;
+  },snapshot.toString('base64'));
+  assert(rows>=7,selector+' rendered only '+rows+' rows of text');
+}
 try {
   for(let attempt=0;attempt<40;attempt++){
     try{if((await fetch(base)).ok)break}catch{}
@@ -38,6 +64,7 @@ try {
     const choir=pg.locator('[data-action^="office:"]').nth(2);
     await choir.click();
     await pg.locator('#officeParts section').first().waitFor();
+    for(const selector of ['#officeSelect','#officeScale','#officeJump'])await readableValue(pg,selector);
     const box=pg.locator('#officeAccents'),rows=pg.locator('#officeParts [data-variant]');
     if(locale==='uk-UA'){
       const raw=await rows.allTextContents();

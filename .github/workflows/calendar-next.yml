@@ -241,6 +241,7 @@ jobs:
           node tools/web-engine/test-engine.mjs
           node tools/audit-day-coverage.mjs docs 2027
           node tools/audit-commemorations.mjs docs
+          node tools/audit-liturgical-readers.mjs docs 2026 2030
           node --check docs/sw.js
 
       - name: Test responsive browser and offline navigation

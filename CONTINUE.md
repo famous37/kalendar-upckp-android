@@ -208,6 +208,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 88. Піснеспіви Мінеї в обох версіях враховують перенесення служби. Дата пам’яті у Синаксарі й іконографії не змінюється. The service plan shows the nominal and assigned dates, marks alternatives, and distinguishes Tuesday Matins. Fixed-date links and name days are preserved.
 
+89. Усунуто обрізання тексту у списках вибору в браузері. Додано перевірку видимих рядків пікселів на знімках обома мовами й незалежну перевірку богослужбових добірок за 2026–2030 роки. Preserved native menus, aligned the stress checkbox and added visual assertions for the service, text size and section controls.
+
 ### Повторна перевірка · Reproduce
 
 Use the extracted browser artifact from the verified run as `preview`. A raw repository checkout does not contain the generated engine and Bible packs.
