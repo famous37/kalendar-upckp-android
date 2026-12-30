@@ -28,7 +28,7 @@ final class DayLayout {
     static DaySections read(MainActivity a){
         try{
             return DaySections.restore(a.prefs.getString("day_order_v1",null),
-                    a.prefs.getStringSet("day_hidden_v1",Collections.singleton("fasting")),
+                    a.prefs.getStringSet("day_hidden_v1",Collections.emptySet()),
                     a.prefs.getBoolean("show_icons",true),a.prefs.getBoolean("day_evening",false),
                     a.prefs.getInt("day_evening_minutes",1080));
         }catch(ClassCastException invalid){return new DaySections();}

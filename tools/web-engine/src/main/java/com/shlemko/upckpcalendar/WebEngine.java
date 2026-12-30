@@ -62,7 +62,8 @@ public final class WebEngine {
         a.result=null;a.guidance="";
         LiturgicalDetails.show(a,date(j,style,lang));
         if(a.result==null)throw new IllegalStateException("No liturgical rows");
-        StringBuilder b=new StringBuilder("{\"rows\":[");
+        StringBuilder b=new StringBuilder("{\"rank\":").append(SearchFacets.rank(j,CalendarStyle.of(style)))
+                .append(",\"fast\":").append(SearchFacets.fasting(j,CalendarStyle.of(style))).append(",\"rows\":[");
         boolean first=true;
         for(TextView row:a.result.rows){
             if(row.action!=null)row.action.run();

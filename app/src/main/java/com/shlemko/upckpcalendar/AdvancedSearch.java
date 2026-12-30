@@ -178,7 +178,7 @@ final class AdvancedSearch {
     private final CalendarDialog dialog;
     private final LinearLayout results;
     private final EditText year,scripture;
-    private final Spinner month,kind;
+    private final Spinner month,kind,rank,fast;
     private final CalendarToggle wedding;
     private final TextView button,status;
     private Future<?> work;
@@ -211,6 +211,25 @@ final class AdvancedSearch {
         field(body,tr("Біблійне покликання","Scripture reference"),scripture);
         kind=ui.selector(labels,0,tr("Літургія","Liturgy"));
         field(body,tr("Літургія","Liturgy"),kind);
+        rank=ui.selector(new String[]{tr("Усі ранґи","All ranks"),
+                tr("Велике свято","Great feast"),
+                tr("Бдінна служба","Vigil service"),
+                tr("Полієлейна служба","Polyeleos service"),
+                tr("Славословна служба","Doxology service"),
+                tr("Шестерична служба","Six-stichera service")},0,tr("Ранґ служби Мінеї","Menaion rank"));
+        fast=ui.selector(new String[]{tr("Усі дні","All days"),
+                tr("Без обмежень","No restriction"),
+                tr("Без м’яса","Meatless, dairy permitted"),
+                tr("Дозволено рибу","Fish permitted"),
+                tr("З олією","Oil permitted"),
+                tr("Рибна ікра","Fish roe"),
+                tr("Сухоїдіння","Dry eating"),
+                tr("Варена їжа без олії","Cooked food without oil"),
+                tr("Суворий піст","Strict fast")},0,tr("Ступінь посту","Fasting degree"));
+        if(style!=CalendarStyle.GREGORIAN){
+            field(body,tr("Ранґ служби Мінеї","Menaion rank"),rank);
+            field(body,tr("Ступінь посту","Fasting degree"),fast);
+        }
         wedding=ui.toggle(tr("Лише можливі дні вінчання","Possible wedding dates only"),"",false);
         ui.above(body,wedding,12);
         String hint=tr("Лише прямо зазначені служби. Можливі дні вінчання звірте зі своєю парафією.",
@@ -236,6 +255,7 @@ final class AdvancedSearch {
             public void onNothingSelected(AdapterView<?> p){}
         };
         month.setOnItemSelectedListener(listener);kind.setOnItemSelectedListener(listener);
+        rank.setOnItemSelectedListener(listener);fast.setOnItemSelectedListener(listener);
     }
     private void field(LinearLayout body,String title,View input){
         TextView label=ui.metadata(title,ui.muted);
@@ -262,13 +282,14 @@ final class AdvancedSearch {
         Reference ref=query.isEmpty()?null:Reference.parse(query);
         int k=kind.getSelectedItemPosition(),m=month.getSelectedItemPosition();
         boolean wed=wedding.isChecked();
+        int r=rank.getSelectedItemPosition(),f=fast.getSelectedItemPosition();
         if(!query.isEmpty()&&ref==null){
             status.setText(tr("Перевірте покликання. Наприклад, Ін. 3:16 або 1 Кор. 13.",
                     "Check the reference. For example, Jn 3:16 or 1 Cor 13."));return;
         }
-        if(ref==null&&k==0&&!wed){
-            status.setText(tr("Виберіть літургію, вінчання або введіть покликання.",
-                    "Choose a liturgy or weddings, or enter a reference."));return;
+        if(ref==null&&k==0&&r==0&&f==0&&!wed){
+            status.setText(tr("Виберіть фільтр або введіть покликання.",
+                    "Choose a filter or enter a reference."));return;
         }
         ((InputMethodManager)a.getSystemService(Context.INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(button.getWindowToken(),0);
         int first=Math.max(CalendarMath.MIN_SUPPORTED,CalendarMath.gregorianToJdn(y,m==0?1:m,1));
@@ -284,9 +305,10 @@ final class AdvancedSearch {
             for(int j=first;j<end;j++){
                 if(Thread.currentThread().isInterrupted())return;
                 try {
+                    if(r!=0&&SearchFacets.rank(j,style)!=r||f!=0&&SearchFacets.fasting(j,style)!=f)continue;
                     ChurchDate date=new ChurchDate(j,style,locale);
                     Criteria criteria=new Criteria(ref,k,wed,style==CalendarStyle.GREGORIAN);
-                    LiturgicalDetails.collect(context,date,criteria);
+                    if(ref!=null||k!=0||wed)LiturgicalDetails.collect(context,date,criteria);
                     if(criteria.unavailable())unavailable++;
                     else if(criteria.matches()){
                         String detail=criteria.verse.isEmpty()?criteria.liturgy:criteria.verse;

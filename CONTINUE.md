@@ -39,6 +39,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 16. Матеріяли офлайн · Check installed Android assets or the current PWA cache by category. The browser can save missing packs of icons, print assets and commentaries on demand. No user data in the inventory.
 
+17. Ранґ і ступінь посту · Filters use the Android calendar engine on both clients. Missing rank or uncertain fasting never matches an explicit choice. Unverified Gregorian rubrics are excluded. Show the fasting section by default on both clients.
+
 ## План · Scope
 - 24, 16. Спільна логіка і пошук · Parity, rank coverage, reading and service filters.
 - 10, 11, 22. Пом’яник, іменини та дні пам’яті · Private prayer lists, name days, commemorations, backup.

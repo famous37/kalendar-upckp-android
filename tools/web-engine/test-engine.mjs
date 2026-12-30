@@ -36,3 +36,10 @@ for(const lang of ['uk','en']){
   assert.match(JSON.parse(highlights(gJdn(2027,5,2),0,lang,1))[0],/Pascha today|Сьогодні Пасха/);
   assert.match(JSON.parse(highlights(gJdn(2027,5,1),0,lang,1))[0],/· 1$/);
 }
+for(const lang of ['uk','en']){
+  assert.equal(JSON.parse(details(gJdn(2027,1,7),0,lang)).rank,1);
+  assert.equal(JSON.parse(details(gJdn(2027,12,25),1,lang)).rank,1);
+  assert.equal(JSON.parse(details(gJdn(2027,5,2),0,lang)).fast,1);
+  assert.equal(JSON.parse(details(gJdn(2027,12,25),2,lang)).rank,0);
+  assert.equal(JSON.parse(details(gJdn(2027,12,25),2,lang)).fast,0);
+}

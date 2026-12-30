@@ -125,6 +125,21 @@ export function showAdvancedSearch({state,tr,open,esc,fd,weekday,androidDetails,
   const [initialYear]=jdnToGreg(state.j);
   const months=[tr('Увесь рік','Entire year'),...Array.from({length:12},(_,i)=>
     new Intl.DateTimeFormat(en?'en-GB':'uk-UA',{month:'long'}).format(new Date(2024,i,15)))];
+  const ranks=[tr("Усі ранґи","All ranks"),
+                tr("Велике свято","Great feast"),
+                tr("Бдінна служба","Vigil service"),
+                tr("Полієлейна служба","Polyeleos service"),
+                tr("Славословна служба","Doxology service"),
+                tr("Шестерична служба","Six-stichera service")];
+  const fasts=[tr("Усі дні","All days"),
+                tr("Без обмежень","No restriction"),
+                tr("Без м’яса","Meatless, dairy permitted"),
+                tr("Дозволено рибу","Fish permitted"),
+                tr("З олією","Oil permitted"),
+                tr("Рибна ікра","Fish roe"),
+                tr("Сухоїдіння","Dry eating"),
+                tr("Варена їжа без олії","Cooked food without oil"),
+                tr("Суворий піст","Strict fast")];
   const kinds=[tr('Усі дні','All days'),tr('Свт. Василія Великого','St Basil the Great'),
     tr('Свт. Іоана Золотоустого','St John Chrysostom'),tr('Передосвячених Дарів','Presanctified Gifts'),
     tr('Літургії немає','No Liturgy'),tr('Можлива літургія Передосвячених Дарів','Presanctified Liturgy possible')];
@@ -139,6 +154,8 @@ export function showAdvancedSearch({state,tr,open,esc,fd,weekday,androidDetails,
     '<label>'+tr('Місяць','Month')+'<select name="month">'+options(months)+'</select></label>'+
     '<label>'+tr('Біблійне покликання','Scripture reference')+'<input name="bible" type="text" maxlength="96" autocomplete="off" placeholder="'+esc(prompt)+'"></label>'+
     '<label>'+tr('Літургія','Liturgy')+'<select name="kind">'+options(kinds)+'</select></label>'+
+    (style===2?'':'<label>'+tr('Ранґ служби Мінеї','Menaion rank')+'<select name="rank">'+options(ranks)+'</select></label>'+
+    '<label>'+tr('Ступінь посту','Fasting degree')+'<select name="fast">'+options(fasts)+'</select></label>')+
     '<label style="display:flex;align-items:center;gap:.7rem"><input name="wedding" type="checkbox" style="width:1.4rem;height:1.4rem;min-height:0;flex:none">'+
     tr('Лише можливі дні вінчання','Possible wedding dates only')+'</label>'+
     '<p class="muted">'+hint+(style===2?' '+tr('Григоріянська пасхалія не звірена зі слов’янським уставом.',
@@ -155,10 +172,11 @@ export function showAdvancedSearch({state,tr,open,esc,fd,weekday,androidDetails,
     reset();
     const year=Number(f.lookupYear.value), m=Number(f.month.value);
     const bible=f.bible.value.trim(), ref=bible?parseReference(bible):null;
+    const rank=Number(f.rank?.value||0),fast=Number(f.fast?.value||0);
     const kind=Number(f.kind.value),wedding=f.wedding.checked;
     if(!Number.isInteger(year)||year<1||year>9999){status.textContent=tr('Введіть рік від 1 до 9999.','Enter a year from 1 to 9999.');return}
     if(bible&&!ref){status.textContent=tr('Перевірте покликання. ','Check the reference. ')+prompt;return}
-    if(!ref&&!kind&&!wedding){status.textContent=tr('Виберіть літургію, вінчання або введіть покликання.','Choose a liturgy or weddings, or enter a reference.');return}
+    if(!ref&&!kind&&!wedding&&!rank&&!fast){status.textContent=tr('Виберіть фільтр або введіть покликання.','Choose a filter or enter a reference.');return}
     const first=Math.max(MIN_JDN,gJdn(year,m||1,1));
     const end=Math.min(MAX_JDN+1,!m||m===12?gJdn(year+1,1,1):gJdn(year,m+1,1));
     const turn=job;
@@ -175,7 +193,8 @@ export function showAdvancedSearch({state,tr,open,esc,fd,weekday,androidDetails,
       const started=performance.now();
       do {
         try{
-          const info=matchDetails(JSON.parse(androidDetails(j,style,state.lang)).rows,criterion);
+          const dayDetails=JSON.parse(androidDetails(j,style,state.lang));
+          const info=(rank&&dayDetails.rank!==rank||fast&&dayDetails.fast!==fast)?null:matchDetails(dayDetails.rows,criterion);
           if(info?.failed)unavailable++;
           else if(info){
             const day=rec(j);
