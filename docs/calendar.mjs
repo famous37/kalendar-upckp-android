@@ -1,7 +1,7 @@
 import {dayFasting,visibleRubrics,displayFast} from './fasting.mjs';
 import {attachWeekWidgets} from './week-widgets.mjs';
 import {inlineOffice} from './service-reader.mjs';
-import {targets,localCopy,combine} from './life-copy.mjs';
+import {targets,localCopy,pairedCopy,combine} from './life-copy.mjs';
 import {showOfflinePacks} from './offline-packs.mjs';
 import {showPsalter} from './psalter.mjs';
 import {linkDay,showSaintLibrary} from './saint-library.mjs';
@@ -93,7 +93,7 @@ function personalLink(e){
 }
 let livesByDate={},lives={uk:Object.create(null),en:Object.create(null)},lifeAliases=new Map();
 function restoreLives(){
- open(tr('Житія офлайн','Offline lives'),'<p>'+tr('Виберіть збережену збірку житій українською мовою.','Choose your saved collection of lives in English.')+
+ open(tr('Житія офлайн','Offline lives'),'<p>'+tr('Виберіть двомовну збірку житій або збірку українською.','Choose a bilingual collection of lives or one in English.')+
  '</p><input id="lifeFile" type="file" accept=".json,application/json" hidden><button class="result" id="pickLifeFile">'+tr('Відкрити збірку','Open collection')+
  '</button><p role="status" id="lifeResult"></p>','reader');
  const language=state.lang,file=$('#lifeFile'),pick=$('#pickLifeFile'),result=$('#lifeResult');
@@ -103,7 +103,14 @@ function restoreLives(){
   pick.disabled=true;
   try{
    if(input.size>48*1024*1024)throw Error();
-   const copy=await localCopy(lifeAliases,JSON.parse(await input.text()),language);
+   const parsed=JSON.parse(await input.text());
+   if(parsed?.format==='upckp-pair-1'){
+    const saved=await pairedCopy(lifeAliases,parsed);
+    for(const lang of ['uk','en'])combine(lives[lang],saved[lang],lifeAliases);
+    result.textContent=tr('Збережено обидві мови','Both languages saved');
+    return;
+   }
+   const copy=await localCopy(lifeAliases,parsed,language);
    combine(lives[language],copy,lifeAliases);
    result.textContent=tr('Збережено житій · ','Lives saved · ')+Object.keys(copy).length;
   }catch{result.textContent=tr('Не вдалося відкрити збірку. Попередні тексти збережено.','Could not open this copy. Your previous lives are safe.')}

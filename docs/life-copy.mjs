@@ -23,18 +23,21 @@ export function validate(copy,aliases){
 export function combine(shelf,copy,aliases){
  for(const [key,lines] of Object.entries(copy)){
   for(const id of aliases.get(key)??[]){
-   if(!shelf[id]||shelf[id].join('').length<lines.join('').length)shelf[id]=lines;
+   shelf[id]=lines;
   }
  }
 }
-export async function localCopy(aliases,input=null,language='uk'){
- const slot=language==='en'?'private-en':'private';
- const db=await new Promise((resolve,reject)=>{
+function openShelf(){
+ return new Promise((resolve,reject)=>{
   const r=indexedDB.open('upckp-ukrainian-lives',1);
   r.onupgradeneeded=()=>r.result.createObjectStore('shelf');
   r.onsuccess=()=>resolve(r.result);
   r.onerror=()=>reject(r.error);
  });
+}
+export async function localCopy(aliases,input=null,language='uk'){
+ const slot=language==='en'?'private-en':'private';
+ const db=await openShelf();
  try{
   return await new Promise((resolve,reject)=>{
    const t=db.transaction('shelf',input?'readwrite':'readonly'),store=t.objectStore('shelf');
@@ -60,4 +63,25 @@ export async function localCopy(aliases,input=null,language='uk'){
    };
   });
  }finally{db.close()}
+}
+
+// Both languages are committed in one transaction so an interrupted import
+// can never leave the two shelves at different revisions.
+export async function pairedCopy(aliases,input){
+ const {uk,en}=input;
+ validate(uk,aliases);validate(en,aliases);
+ if(Object.keys(uk).length!==aliases.size||Object.keys(en).length!==aliases.size)throw Error('coverage');
+ for(const key of aliases.keys()){
+  if(uk[key].length!==en[key].length||!/[А-Яа-яІіЇїЄєҐґ]/u.test(uk[key][0])||
+     !/[A-Za-z]/.test(en[key][0])||en[key].some(line=>/[А-Яа-яІіЇїЄєҐґ]/u.test(line)))throw Error('pair');
+ }
+ const db=await openShelf();
+ try{
+  await new Promise((resolve,reject)=>{
+   const t=db.transaction('shelf','readwrite'),store=t.objectStore('shelf');
+   t.oncomplete=resolve;t.onabort=()=>reject(t.error);
+   try{store.put(uk,'private');store.put(en,'private-en')}catch(e){t.abort();reject(e)}
+  });
+ }finally{db.close()}
+ return {uk,en};
 }

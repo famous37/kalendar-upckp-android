@@ -239,3 +239,13 @@ try{
 }finally{
   globalThis.fetch=previousFetch;
 }
+
+const {pairedCopy}=await import('../docs/life-copy.mjs');
+const one=new Map([['test',new Set(['id'])]]);
+const uk={test:['Святий','Житіє']},en={test:['Saint','Life']};
+for(const bad of [{uk,en:uk},{uk,en:{test:['Saint','Житіє']}},{uk,en:{test:['Saint','One','Two']}},{uk,en:{}}]){
+ await assert.rejects(pairedCopy(one,bad),/pair|copy/);
+}
+const updated={id:['Previous longer heading','Previous longer body']};
+combine(updated,en,one);
+assert.deepEqual(updated.id,en.test);
