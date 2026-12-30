@@ -95,6 +95,7 @@ final class MonthPage {
         page.addView(ui.link(R.drawable.ic_info,a.getString(R.string.legend),"",()->CalendarDialog.message(a,a.getString(R.string.legend),a.getString(R.string.legend_text))));
         page.addView(ui.link(R.drawable.ic_calculator,a.getString(R.string.feast_calculator),"",()->InfoPages.pascha(a,year)));
         boolean en=ChurchDate.language.getLanguage().equals("en");
+        page.addView(ui.link(R.drawable.ic_month,en?"Year overview":"Огляд року",en?"Weeks, fasts, styles and ICS":"Тижні, пости, стилі та ICS",()->YearOverview.show(a)));
         page.addView(ui.link(R.drawable.ic_print,en?"Calendar for printing":"Календар для друку",en?"Year or month · PDF":"Рік або місяць · PDF",()->CalendarPrint.show(a,a.monthAnchor)));
         if(!feasts.isEmpty())ui.heading(page,a.getString(R.string.month_feasts));
         for(ChurchDate day:feasts) {

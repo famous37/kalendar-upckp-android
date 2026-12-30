@@ -1,3 +1,4 @@
+import {createOverview} from './overview.mjs';
 import {hasReading, readPassage} from './scripture-reader.mjs';
 import {createPersonal} from './personal.mjs';
 import {dayHash,parseDay,nextFeasts} from './day-links.mjs';
@@ -38,6 +39,7 @@ const styleIndex=()=>['julian','revised','gregorian'].indexOf(state.style);
 const recordCache=new Map();
 let articles={};
 const rec=j=>{const k=[j,state.style,state.lang].join(':');if(recordCache.has(k))return recordCache.get(k);let e=JSON.parse(androidDay(j,styleIndex(),state.lang));e.style=state.style;if(recordCache.size>=1500)recordCache.clear();recordCache.set(k,e);return e};
+const overview=createOverview({state,tr,open,esc,rec,exactTitles,styleLabel,fd,weekday,androidDay,androidDetails,hasReading});
 const personal=createPersonal({state,tr,open,esc,rec,fd,render,
  recForStyle:(j,s)=>JSON.parse(androidDay(j,['julian','revised','gregorian'].indexOf(s),state.lang))});
 function personalLink(e){
@@ -128,7 +130,7 @@ function render(){
  const active=document.activeElement;
  const restore=active?.closest('nav')?.id;
  const control=active?.closest('#app button[data-action]');
- theme();$('#brandText').textContent=tr('Церковний календар','Orthodox Church Calendar');$('#mark').innerHTML=ico('cross_book');$('#settings').innerHTML=ico('settings');$('#settings').setAttribute('aria-label',tr('Налаштування','Settings'));$('#language').textContent=state.lang==='en'?'UA':'EN';$('#language').setAttribute('aria-label',tr('Перемкнути на англійську','Switch to Ukrainian'));$('#desktopNav').innerHTML=nav();$('#mobileNav').innerHTML=nav();let a=$('#app');if(state.view==='day')a.innerHTML=day();else if(state.view==='month')a.innerHTML='<section class="wide panel">'+monthHeader(false)+grid(false)+'</section>';else if(state.view==='search')a.innerHTML='<section class="wide"><h1>'+tr('Пошук святих і свят','Search saints and feasts')+'</h1><label class="search-field">'+ico('search')+'<input type="search" id="q" aria-label="'+tr('Пошук','Search')+'" value="'+esc(state.q)+'" placeholder="'+tr('Ім’я святого або назва свята','Saint or feast')+'"></label><div id="results">'+matches()+'</div></section>';else a.innerHTML='<section class="wide"><h1>'+tr('Вибране','Saved')+'</h1>'+(state.saved.length?state.saved.slice().sort().map(k=>{let j=exactTarget(k);if(j===null)return '';let e=rec(j);return result(e,exactTitles(e).join(' · ')||e.saints[0]||fd(e.old))}).join(''):'<p class="muted">'+tr('Збережених дат немає.','No saved dates.')+'</p>')+'</section>';
+ theme();$('#brandText').textContent=tr('Церковний календар','Orthodox Church Calendar');$('#mark').innerHTML=ico('cross_book');$('#settings').innerHTML=ico('settings');$('#settings').setAttribute('aria-label',tr('Налаштування','Settings'));$('#language').textContent=state.lang==='en'?'UA':'EN';$('#language').setAttribute('aria-label',tr('Перемкнути на англійську','Switch to Ukrainian'));$('#desktopNav').innerHTML=nav();$('#mobileNav').innerHTML=nav();let a=$('#app');if(state.view==='day')a.innerHTML=day();else if(state.view==='month')a.innerHTML='<section class="wide panel">'+monthHeader(false)+grid(false)+'<button class="result" data-action="overview"><span class="name">'+tr('Огляд року','Year overview')+'<small>'+tr('Тижні, пости, стилі та ICS','Weeks, fasts, styles and ICS')+'</small></span>'+ico('right')+'</button></section>';else if(state.view==='search')a.innerHTML='<section class="wide"><h1>'+tr('Пошук святих і свят','Search saints and feasts')+'</h1><label class="search-field">'+ico('search')+'<input type="search" id="q" aria-label="'+tr('Пошук','Search')+'" value="'+esc(state.q)+'" placeholder="'+tr('Ім’я святого або назва свята','Saint or feast')+'"></label><div id="results">'+matches()+'</div></section>';else a.innerHTML='<section class="wide"><h1>'+tr('Вибране','Saved')+'</h1>'+(state.saved.length?state.saved.slice().sort().map(k=>{let j=exactTarget(k);if(j===null)return '';let e=rec(j);return result(e,exactTitles(e).join(' · ')||e.saints[0]||fd(e.old))}).join(''):'<p class="muted">'+tr('Збережених дат немає.','No saved dates.')+'</p>')+'</section>';
  if(restore)$('#'+restore+' .active')?.focus({preventScroll:true});
  else if(control)document.querySelector('#app [data-action="'+control.dataset.action+'"]')?.focus({preventScroll:true});
 }
@@ -146,7 +148,7 @@ function watchHeader(d){
 function open(title,html,panel='form'){
  const d=$('#dialog');
  if(!d.open){dialogOrigin=document.activeElement;parents.length=0}
- else if((d.dataset.panel==='rubrics'&&panel==='passage')||(d.dataset.panel==='settings'&&panel!=='settings')|| (d.dataset.panel==='contents'&&panel==='chapter')){
+ else if((['rubrics','overview'].includes(d.dataset.panel)&&panel==='passage')||(d.dataset.panel==='settings'&&panel!=='settings')|| (d.dataset.panel==='contents'&&panel==='chapter')){
   parents.push({nodes:[...d.childNodes],kind:d.dataset.kind,panel:d.dataset.panel,top:d.querySelector('.dialog-body').scrollTop,focus:document.activeElement});
  }
  d.dataset.panel=panel;
@@ -214,7 +216,9 @@ function settings(){
  const display=field('theme',tr('Тема','Theme'),[['auto',tr('Системна','System')],['light',tr('Світла','Light')],['dark',tr('Темна','Dark')],['black',tr('Чорна','Black')]])+
   field('icons',tr('Ікони','Icons'),[['true',tr('Показувати','Show')],['false',tr('Приховати','Hide')]])+
   '<label class="font-control"><span>'+tr('Розмір шрифту','Text size')+' <output id="scaleValue">'+state.scale+'%</output></span><input type="range" min="85" max="150" step="5" data-setting="scale" value="'+state.scale+'"></label>';
- const tools=tool('print','print',tr('Календар для друку · PDF','Printable calendar · PDF'))+
+ const tools=tool('overview','month',tr('Огляд року','Year overview'))+
+  tool('compareDay','date_jump',tr('Порівняти вибраний день','Compare the selected day'))+
+  tool('print','print',tr('Календар для друку · PDF','Printable calendar · PDF'))+
   tool('reminder','bell',tr('Щоденне нагадування','Daily reminder'))+
   tool('offline','download',tr('Зберегти ілюстрації офлайн','Save illustrations offline'))+
   tool('article','info',tr('Про календар','About the calendar'));
@@ -240,7 +244,7 @@ function updateComparison(){
 }
 function calc(){let y=jdnToGreg(state.j)[0];open(tr('Калькулятор свят','Feast calculator'),'<div class="calc-controls"><label>'+tr('Рік','Year')+'<input id="calcYear" type="number" inputmode="numeric" step="1" min="1" max="9999" value="'+y+'"></label><label>'+tr('Календарний стиль','Calendar style')+'<select id="calcStyle">'+options(['julian','revised','gregorian'].map(s=>[s,styleLabel(s)]),state.style)+'</select></label></div><div id="calcResults" aria-live="polite"></div>');calcResults()}
 function calcResults(){let y=Number($('#calcYear')?.value),s=$('#calcStyle')?.value,out=$('#calcResults');if(!Number.isInteger(y)||y<1||y>9999){out.textContent=tr('Введіть рік від 1 до 9999.','Enter a year from 1 to 9999.');return}out.innerHTML=feastEvents(y,s).map(e=>{const civil=jdnToGreg(e.j),church=styleDate(e.j,s),alt=encodeDate(civil)===encodeDate(church)?'':' · '+fd(church)+' ('+styleLabel(s)+')';return '<button class="result calc-event" data-j="'+e.j+'"><span class="name">'+esc(state.lang==='en'?e.en:e.uk)+'<small>'+esc(fd(civil)+alt)+'</small></span>'+ico('right')+'</button>'}).join('')}
-async function action(a){let e=rec(state.j);if(a==='personal')personal.show();else if(a.startsWith('saint:')){
+async function action(a){let e=rec(state.j);if(a==='overview')overview.show();else if(a==='compareDay')overview.compare();else if(a==='personal')personal.show();else if(a.startsWith('saint:')){
  const name=e.saints[Number(a.slice(6))];if(name)personal.addSaint(name)
 }else if(a==='restoreStyle'){state.style=preferredStyle;updateAddress();render()}else if(a==='print')printForm(state,open,tr);else if(a==='reminder')reminders();else if(a==='offline')offline();else if(a==='rubrics')openRubrics();else if(a==='back'||(a==='article'&&parents[parents.length-1]?.panel==='contents'))back();else if(a==='article')article();else if(a.startsWith('article:'))article(Number(a.slice(8)));else if(a==='close')close();else if(a==='today')setDate(today());else if(a==='prev'||a==='next')setDate(state.j+(a==='prev'?-1:1));else if(a==='monthPrev'||a==='monthNext'){let [y,m]=state.month;m+=a==='monthPrev'?-1:1;if(m<1){m=12;y--}if(m>12){m=1;y++}if(y>=1&&y<=9999){state.month=[y,m];render()}}else if(a==='bookmark'){let k=exactFavorite(e);state.saved=saved(e)?state.saved.filter(x=>x!==k):[...state.saved,k];save('saved',state.saved);render()}else if(a==='pick'||a==='pickMonth')dateDialog(a==='pickMonth');else if(a==='applyDate'){let j=updateComparison();if(j!==null){close();if(dateMonth){state.month=jdnToGreg(j).slice(0,2);render()}else setDate(j)}}else if(a==='art'||a.startsWith('plate:')){let w=credits.find(x=>x.id===(a==='art'?e.art:a.slice(6)));if(w)openArtwork(w,e)}else if(a==='calculator')calc();else if(a==='share'){let text=[fd(e.old)+' · '+styleLabel(),fd(e.civil),...exactTitles(e),e.note,e.fasting,...e.saints].filter(Boolean).join('\n');try{if(navigator.share){await navigator.share({title:tr('Церковний календар','Orthodox Church Calendar'),text,url:shareUrl()});return}await navigator.clipboard.writeText(text+'\n'+shareUrl());toast(tr('Скопійовано','Copied'))}catch(err){if(err.name!=='AbortError')open(tr('Поділитися','Share'),'<textarea readonly style="width:100%;min-height:160px">'+esc(text+'\n'+shareUrl())+'</textarea>')}}}
 function applyHash(){

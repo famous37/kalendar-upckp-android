@@ -22,6 +22,7 @@ final class InfoPages {
         page.addView(ui.link(R.drawable.ic_sun,a.getString(R.string.theme),themes[mode],()->CalendarDialog.choose(a,a.getString(R.string.theme),themes,mode,which->{
                 a.prefs.edit().putInt("theme",which).apply();CalendarWidget.refreshAll(a);a.recreate();
             })));
+        boolean en=CalendarPreferences.language(a).getLanguage().equals("en");
         group(page,R.string.dates);
         String[] styles=a.getResources().getStringArray(R.array.calendar_styles);
         int style=CalendarPreferences.style(a).ordinal();
@@ -31,6 +32,8 @@ final class InfoPages {
         toggle(page,R.drawable.ic_date_jump,R.string.church_first,0,"church_first",true);
         page.addView(ui.link(R.drawable.ic_calculator,a.getString(R.string.feast_calculator),"",()->FeastCalculator.show(a,a.date.civil[0])));
         page.addView(ui.link(R.drawable.ic_compare,CalendarComparison.title(a),"",()->CalendarComparison.show(a,a.date.civil[0])));
+        page.addView(ui.link(R.drawable.ic_month,en?"Year overview":"Огляд року",en?"Feasts, fasts and ICS":"Свята, пости та ICS",()->YearOverview.show(a)));
+        page.addView(ui.link(R.drawable.ic_compare,en?"Compare the selected day":"Порівняти вибраний день",ChurchDate.full(a.date.civil,a.date.locale),()->YearOverview.compare(a)));
         group(page,R.string.readability);
         page.addView(ui.link(R.drawable.ic_text_size,a.getString(R.string.font_size),sizes[size],()->CalendarDialog.choose(a,a.getString(R.string.font_size),sizes,size,which->{
                 a.setFontSize(SP[which]);
@@ -49,7 +52,7 @@ final class InfoPages {
                 })));
         }
         group(page,R.string.language);
-        boolean en=CalendarPreferences.language(a).getLanguage().equals("en");
+
         String[] languages={en?"System default":"За мовою системи","Українська","English"};
         String selectedLanguage=a.prefs.getString("language","system");
         int lang="uk".equals(selectedLanguage)?1:"en".equals(selectedLanguage)?2:0;
