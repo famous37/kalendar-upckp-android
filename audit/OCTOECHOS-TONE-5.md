@@ -101,3 +101,28 @@ Thursday Vespers followed by all three Friday Matins sessional groups, the Matin
 - The Slavonic Friday account says the demonic troops were defeated. Wednesday 176 speaks of flight.
 - The Friday hymn ends with a prayer for the salvation of our souls, unlike the request for great mercy in the related Monday hymn.
 - The Slavonic and Ukrainian texts give a Trinitarian hymn. Greek 774 has a different stanza about the Passion.
+
+## Tone 5 Saturday hymns
+
+All seven groups have 7, 4, 3, 4, 6, 4 and 6 positions. The martyr sticheron at Vespers is sung twice. Eight positions carry doxological cues.
+
+Both languages passed a separate render with the calendar generator. 7 groups, 34 positions, 24 new bilingual texts and 10 references. All references resolved. The translations await editorial review.
+
+- [Greek comparison](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone5Sat.htm)
+- [Source](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/5_7.html)
+- [Parallel source](https://octoechos.org/t5-7-saturday.html)
+- [Ukrainian comparison source](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-5-subota-2/)
+- [Ukrainian vespers source](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-5-pyatnytsya/)
+
+Checked on 2026-12-30. Slavonic 21–56, 145–168 and 356–392. Parallel Slavonic from 482, 604 and 816 through 852. Ukrainian Friday evening 440–476, Saturday morning 22–43 and 240–275. Greek 0–86, 719–804.
+
+Friday Vespers and Saturday Matins and Beatitudes in Slavonic order. The service directions refer to Tone 1 at 23. The weekday canons and fixed psalm verses are separate.
+
+- The Slavonic opening stichera concern martyrs, hierarchs and the venerable. Greek 7–11 differs. Slavonic 34 adds martyr stichera without a Menaion condition.
+- The instruction at Slavonic 41, parallel 500 and Ukrainian 460 explicitly repeats the preceding hymn. Greek 18 prints it once.
+- The Greek order places these two sessional hymns after the first psalm reading at 58 and 62. Greek 58 petitions for remission of sins where the Slavonic books ask for peace.
+- The sessional for the departed is introduced by its own heading at 164 and Ukrainian 40.
+- Unlike Friday 365, this text refers to angelic rank. The Slavonic Praises have four martyr stichera, one for the departed and a Theotokion. Greek 735–736 reverse the two stanzas corresponding to 359–360.
+- Greek 45 places this hymn in the evening aposticha. Greek 740 and 743 are different hymns at the Praises.
+- Greek 757 clarifies the image of voices singing in harmony.
+- The hymn is addressed to the Trinity and asks salvation for the departed. The following Theotokion has its own Both now.

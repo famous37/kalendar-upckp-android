@@ -35,6 +35,14 @@ for lang in ('uk','en'):
     assert saturday4[0][1][0]==saturday4[0][1][1]
     assert saturday4[4][1][-2][0].startswith('Слава…' if lang=='uk' else 'Glory…')
     assert saturday4[4][1][-1][0].startswith('І нині…' if lang=='uk' else 'Both now…')
+    fifth_week=[b for b in pack if b['tone']==5 and b['key'] in module['WEEKDAYS']]
+    assert [b['day'] for b in fifth_week]==list(range(2,8))
+    for b in fifth_week:
+        d=b['day']
+        assert [len(rows) for _,rows in b['groups']]==[7,4,3,4,{2:2,7:6}.get(d,3),4,7 if d==5 else 6]
+        assert not any(conditional in v[0] for v in b['groups'][0][1])
+    assert fifth_week[3]['groups'][3][1][0]==fifth_week[3]['groups'][3][1][1]
+    assert fifth_week[5]['groups'][0][1][3]==fifth_week[5]['groups'][0][1][4]
     assert all(bool(b['evening'])==(b in compline) for b in pack)
     for tone,(_,count,_,_,_) in TONES.items():
         assert [b['ukEdition'].split('/')[-2] for b in compline if b['tone']==tone]==[
