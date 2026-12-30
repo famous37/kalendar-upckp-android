@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {sanitiseLayout,offerTomorrow,dayContent} from '../docs/day-layout.mjs';
+import {inlineEnabled,sanitiseLayout,offerTomorrow,dayContent} from '../docs/day-layout.mjs';
 import {MAX_JDN} from '../docs/calendar-core.mjs';
 const all=['icons','readings','service','fasting','personal','saints'];
 const regular=sanitiseLayout(null);
@@ -19,3 +19,10 @@ globalThis.localStorage={getItem:()=>JSON.stringify({...x,evening:false})};
 assert.equal(dayContent(args,parts),'personalfastingservicereadingsicons');
 delete globalThis.localStorage;
 console.log('Day layout and evening preview tests passed');
+
+const liturgical={order:['service','readings','fasting','saints','icons','personal'],hidden:['personal']};
+assert(inlineEnabled(liturgical));assert(!inlineEnabled({...liturgical,hidden:['service']}));
+globalThis.localStorage={getItem:()=>JSON.stringify(liturgical)};
+const text=dayContent({...args,inline:j=>'<div>week'+j+'</div>'},parts);
+assert(text.includes('week2460000'));assert.equal(args.state.j,2460000);
+delete globalThis.localStorage;

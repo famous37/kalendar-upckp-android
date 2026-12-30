@@ -16,8 +16,8 @@ public class DaySectionsTest {
         d.move("saints",0);assertEquals("saints",d.order.get(0));
         d.preset(1);assertTrue(d.visible("icons"));assertTrue(d.visible("fasting"));
         assertFalse(d.visible("readings"));assertFalse(d.visible("saints"));
-        d.preset(2);assertEquals("service",d.order.get(0));assertFalse(d.visible("personal"));
-        d.preset(0);assertTrue(d.hidden.isEmpty());assertEquals(DaySections.KEYS,d.order);
+        d.preset(2);assertTrue(d.inline());assertEquals("service",d.order.get(0));assertFalse(d.visible("personal"));
+        d.preset(0);assertFalse(d.inline());assertTrue(d.hidden.isEmpty());assertEquals(DaySections.KEYS,d.order);
     }
     @Test public void eveningIsLocalAndOnlyForToday(){
         DaySections d=new DaySections();int today=CalendarMath.gregorianToJdn(2027,12,31);

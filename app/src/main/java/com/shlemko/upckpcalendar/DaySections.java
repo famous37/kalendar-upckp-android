@@ -50,6 +50,7 @@ final class DaySections {
             }
         }
     }
+    boolean inline(){return visible("service")&&"service".equals(order.get(0));}
     boolean offer(int selected,int today,int now){
         return evening&&selected==today&&now>=minutes&&now<1440&&CalendarMath.supported(selected+1);
     }

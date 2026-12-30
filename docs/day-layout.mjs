@@ -25,26 +25,37 @@ export function offerTomorrow(layout,j,today,minutes){
 }
 const clock=now=>now.getHours()*60+now.getMinutes();
 let timer;
-function schedule(layout,j,today){
+export function inlineEnabled(layout){
+  return layout.order[0]==='service'&&!layout.hidden.includes('service');
+}
+function schedule(layout,j,today,inline){
   clearTimeout(timer);
   if(!layout.evening||j!==today()||j>=MAX_JDN)return;
   const refresh=()=>{
     const row=document.getElementById('tomorrowService');
     if(!row||j!==Number(row.dataset.evening))return;
     const now=new Date();
-    row.style.display=offerTomorrow(layout,j,today(),clock(now))?'':'none';
+    const offered=offerTomorrow(layout,j,today(),clock(now));
+    row.style.display=offered?'':'none';
+    const box=document.getElementById('officeSheet'),target=offered?j+1:j;
+    if(inline&&box&&Number(box.dataset.date)!==target){
+      box.innerHTML=inline(target);box.dataset.date=String(target);
+    }
     if(j===today())timer=setTimeout(refresh,60050-now.getSeconds()*1000-now.getMilliseconds());
   };
   queueMicrotask(refresh);
 }
-export function dayContent({state,today,tr,esc,fd,ico,jdnToGreg},parts){
+export function dayContent({state,today,tr,esc,fd,ico,jdnToGreg,inline},parts){
   const layout=current(state.icons),j=state.j;
-  schedule(layout,j,today);
+  const expanded=inlineEnabled(layout)&&inline;
+  schedule(layout,j,today,expanded);
   const offer=layout.evening&&j===today()&&j<MAX_JDN?
     '<button type="button" id="tomorrowService" class="result rubric-link" style="display:none" data-evening="'+j+'" data-action="service:'+(j+1)+'"><span class="name">'+
     tr('Завтрашнє богослужіння','Tomorrow’s service')+'<small>'+esc(fd(jdnToGreg(j+1)))+'</small></span>'+ico('right')+'</button>':'';
   // The original icon block also contains related-day navigation, which stays available.
-  return offer+layout.order.map(k=>k==='icons'||!layout.hidden.includes(k)?parts[k]():'').join('');
+  const date=expanded&&layout.evening&&offerTomorrow(layout,j,today(),clock(new Date()))?j+1:j;
+  const sheet=expanded?'<div id="officeSheet" data-date="'+date+'">'+expanded(date)+'</div>':'';
+  return offer+sheet+layout.order.map(k=>k==='icons'||!layout.hidden.includes(k)?parts[k]():'').join('');
 }
 export function showDayLayout({state,tr,open,render,back}){
   const draft=current(state.icons);
@@ -62,8 +73,8 @@ export function showDayLayout({state,tr,open,render,back}){
       'Choose what to display. Change a number to move a section.')+'</p><div id="layoutRows"></div></section>'+
     '<section class="personal-section"><h3>'+tr('Вечірня підготовка','Evening preparation')+'</h3>'+
     '<label class="layout-check"><input type="checkbox" id="dayEvening" '+(draft.evening?'checked':'')+'>'+tr('Завтрашнє богослужіння','Tomorrow’s service')+'</label>'+
-    '<p class="muted">'+tr('Від вибраної години за місцевим часом додавати посилання на сторінці сьогоднішнього дня. Цивільна дата не змінюється.',
-      'Show a link on today’s page from the selected local time. The civil date stays unchanged.')+'</p>'+
+    '<p class="muted">'+tr('О вибраній годині з’явиться посилання на завтра. Поставте «До богослужіння» на перше місце, щоб читання на сторінці змінилися автоматично. Цивільна дата залишиться.',
+      'At the chosen time, show a link to tomorrow’s service. Place Service preparation first to switch the readings on this page automatically. The civil date stays unchanged.')+'</p>'+
     '<label id="eveningLabel">'+tr('Від','From')+'<input id="eveningTime" type="time" value="'+hhmm+'"></label></section>'+
     '<p class="personal-error" role="alert"></p><div class="personal-controls"><button type="submit" class="text-button">'+tr('Зберегти','Save')+
     '</button><button type="button" class="text-button" id="layoutCancel">'+tr('Скасувати','Cancel')+'</button></div></form>','dayLayout');

@@ -48,8 +48,8 @@ final class DayLayout {
         ui.above(body,rows,8);sections();
         ui.heading(body,en?"Evening preparation":"Вечірня підготовка");
         CalendarToggle evening=ui.toggle(en?"Tomorrow’s service":"Завтрашнє богослужіння",
-                en?"Show a link on today’s page from the selected local time. The civil date stays unchanged.":
-                "Від вибраної години за місцевим часом додавати посилання на сторінці сьогоднішнього дня. Цивільна дата не змінюється.",draft.evening);
+                en?"At the chosen time, show a link to tomorrow’s service. Place Service preparation first to switch the readings on this page automatically. The civil date stays unchanged.":
+                "О вибраній годині з’явиться посилання на завтра. Поставте «До богослужіння» на перше місце, щоб читання на сторінці змінилися автоматично. Цивільна дата залишиться.",draft.evening);
         body.addView(evening);
         TextView time=ui.button(timeLabel(),()->{});
         time.setVisibility(draft.evening?View.VISIBLE:View.GONE);
@@ -96,6 +96,40 @@ final class DayLayout {
         }
         scroll.post(()->scroll.scrollTo(0,offset));
     }
+    // The liturgical preset puts the service first. Build the day sheet only when visible.
+    static LinearLayout sheet(MainActivity a,ChurchDate date){
+        boolean en="en".equals(date.locale.getLanguage());
+        CalendarUi ui=a.ui;
+        LinearLayout block=ui.column();
+        ui.above(block,ui.sectionLabel(ChurchDate.full(date.civil,date.locale)),8);
+        ServicePlan plan=ServicePlan.forDay(a,date);
+        for(ServicePlan.Part part:plan.select(ServicePlan.PRIEST,0)){
+            if(part.type>1)continue;
+            ui.above(block,ui.sectionLabel(part.title),10);
+            for(String row:part.rows){
+                TextView line=ui.reading(row,CalendarUi.READING_SP,ui.ink);
+                ScriptureReader.bind(a,line,row,en);
+                ui.above(block,line,5);
+            }
+        }
+        TextView chants=ui.button(en?"Show hymns and Psalter rule":"Показати піснеспіви й устав Псалтиря",()->{});
+        LinearLayout more=ui.column();more.setVisibility(View.GONE);
+        chants.setOnClickListener(v->{
+            boolean show=more.getVisibility()!=View.VISIBLE;
+            if(show&&more.getChildCount()==0){
+                for(ServicePlan.Part p:plan.select(ServicePlan.CHOIR,0)){
+                    if(p.type<=1)continue;
+                    ui.heading(more,p.title);
+                    for(String row:p.rows)ui.above(more,ui.reading(row,CalendarUi.READING_SP,ui.ink),6);
+                }
+            }
+            more.setVisibility(show?View.VISIBLE:View.GONE);
+            chants.setText(show?(en?"Hide hymns and Psalter rule":"Згорнути піснеспіви й устав Псалтиря"):
+                    (en?"Show hymns and Psalter rule":"Показати піснеспіви й устав Псалтиря"));
+        });
+        if(date.calendarStyle!=CalendarStyle.GREGORIAN){ui.above(block,chants,8);block.addView(more);}
+        return block;
+    }
     static void evening(MainActivity a,LinearLayout page,ChurchDate date,DaySections layout){
         if(!layout.evening||!CalendarMath.supported(date.jdn+1)||date.jdn!=ChurchDate.today())return;
         ChurchDate next=new ChurchDate(date.jdn+1,date.calendarStyle,date.locale);
@@ -103,13 +137,23 @@ final class DayLayout {
         LinearLayout link=a.ui.link(R.drawable.ic_article,en?"Tomorrow’s service":"Завтрашнє богослужіння",
                 ChurchDate.full(next.civil,next.locale),()->ServicePage.show(a,next));
         link.setVisibility(View.GONE);
+        LinearLayout inline=layout.inline()?a.ui.column():null;
         // Bind to the virtualised header. No background timer, alarm or notification.
         link.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener(){
             private final Runnable update=new Runnable(){
+                int showing=-1;
                 @Override public void run(){
                     Calendar now=Calendar.getInstance();
                     int minutes=now.get(Calendar.HOUR_OF_DAY)*60+now.get(Calendar.MINUTE);
-                    link.setVisibility(layout.offer(date.jdn,ChurchDate.today(),minutes)?View.VISIBLE:View.GONE);
+                    boolean offer=layout.offer(date.jdn,ChurchDate.today(),minutes);
+                    link.setVisibility(offer?View.VISIBLE:View.GONE);
+                    ChurchDate target=offer?next:date;
+                    if(inline!=null&&showing!=target.jdn){
+                        showing=target.jdn;inline.removeAllViews();
+                        if(offer)for(String title:CommemorationUi.titles(next,next.record(a.data)))
+                            a.ui.above(inline,a.ui.body(title,a.ui.accent),6);
+                        inline.addView(sheet(a,target));
+                    }
                     link.postDelayed(this,60000L-now.get(Calendar.SECOND)*1000L-now.get(Calendar.MILLISECOND)+50L);
                 }
             };
@@ -117,5 +161,6 @@ final class DayLayout {
             public void onViewDetachedFromWindow(View v){v.removeCallbacks(update);}
         });
         page.addView(link);
+        if(inline!=null)page.addView(inline);
     }
 }

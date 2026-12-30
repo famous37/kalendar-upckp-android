@@ -10,6 +10,24 @@ try {
     await new Promise(r=>setTimeout(r,150));
   }
   browser=await chromium.launch({headless:true});
+  for(const locale of ['uk-UA','en-GB']){
+    const pg=await browser.newPage({locale,timezoneId:'UTC',viewport:{width:320,height:710},serviceWorkers:'block'});
+    await pg.clock.install({time:new Date('2027-01-06T17:59:10Z')});
+    await pg.addInitScript(()=>localStorage.setItem('upckp_day_layout_v1',JSON.stringify({
+      order:['service','readings','fasting','saints','icons','personal'],hidden:['personal'],evening:true,minutes:1080
+    })));
+    await pg.goto(base);
+    await pg.locator('#officeSheet [data-action=passage]').first().waitFor();
+    const before=Number(await pg.getAttribute('#officeSheet','data-date'));
+    const cover=await pg.locator('.cover-date').innerText();
+    assert(!await pg.locator('#tomorrowService').isVisible());
+    await pg.clock.fastForward(56000);
+    assert.equal(Number(await pg.getAttribute('#officeSheet','data-date')),before+1);
+    assert.equal(await pg.locator('.cover-date').innerText(),cover);
+    assert(await pg.locator('#tomorrowService').isVisible());
+    await pg.locator('#officeSheet [data-action=passage]').filter({hasText:'2:1–12'}).first().waitFor();
+    await pg.close();
+  }
   // A running page must cross midnight including year boundaries. A shared date is fixed.
   for(const pinned of [false,true]){
     const pg=await browser.newPage({locale:'uk-UA',timezoneId:'UTC',serviceWorkers:'block'});

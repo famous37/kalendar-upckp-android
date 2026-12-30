@@ -85,6 +85,8 @@ final class DayPage {
                 target.addView(ui.link(R.drawable.ic_book, date.locale.getLanguage().equals("en")?"Readings and rubrics":"Читання та устав","",()->LiturgicalDetails.show(a,date)));
             }else if("service".equals(section)){
                 target.addView(ui.link(R.drawable.ic_article,en?"Service preparation":"До богослужіння","",()->ServicePage.show(a,date)));
+                if(layout.inline()&&!(layout.evening&&date.jdn==ChurchDate.today()&&CalendarMath.supported(date.jdn+1)))
+                    target.addView(DayLayout.sheet(a,date));
             }else if("fasting".equals(section)){
                 if(!LiturgicalCalendar.NO_FAST_MARK.equals(date.fasting())){
                     TextView fast=ui.body(YearOverview.fasting(date,en,true),ui.accent);

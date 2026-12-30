@@ -106,6 +106,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 37. Розділено вибір покажчика й фільтр лику в браузерній перевірці. Check the new category selector separately, including result counts, and keep the reading cursor scoped to the original date and language.
 
+38. Коли розділ «До богослужіння» стоїть першим, читання й устав показано на головній. За ввімкненої вечірньої підготовки вони переходять на завтра без зміни цивільної дати. Test the switch at 18:00 in both languages, keep pinned dates and hidden sections intact.
+
 ### Повторна перевірка · Reproduce
 
 Run with the extracted web preview as the first directory and the APK as the last argument to the Python checker.

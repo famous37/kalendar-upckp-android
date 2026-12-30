@@ -351,3 +351,6 @@ dialog[data-kind=reader] .dialog-body>.rubrics{max-inline-size:var(--reading-wid
 #officeParts section p{white-space:pre-line}
 #officeParts .scripture-ref{font:inherit;text-align:start;overflow-wrap:anywhere;max-width:100%}
 #serviceReader>.text-button{min-height:48px;margin-inline-end:1em}
+.inline-office{text-align:start;margin:1rem auto;font:1.05rem/1.65 var(--serif);max-width:var(--reading-width)}
+.inline-office p{white-space:pre-line}
+.inline-office .scripture-ref{text-align:start;font:inherit;max-width:100%;overflow-wrap:anywhere}
