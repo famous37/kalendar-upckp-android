@@ -159,6 +159,28 @@ public class ReaderSelectionsTest {
         checkDay();
     }
 
+    @Test public void weekdaySelectionSurvivesReadingAndDoesNotHideSundayCanons(){
+        rule.getScenario().onActivity(a->OctoechosReader.show(a,pascha(Locale.ENGLISH)));
+        awaitRow("Wednesday · hymns");
+        choose("Day of service","Wednesday");
+        excludes("Tuesday · hymns");
+        contains("Tuesday evening");
+        openRow("For Wednesday · canon to the Theotokos at Compline");
+        contains("Tone 1 · Tuesday evening");
+        openRow("After ode 6");
+        selectable("With you as our intercessor");
+        pressBack();pressBack();
+        excludes("Tuesday · hymns");
+        choose("Tone","Tone 8");
+        contains("Resurrection canon");
+        excludes("Wednesday · hymns");
+        choose("Tone","Tone 1");
+        contains("Wednesday · hymns");
+        excludes("Tuesday · hymns");
+        pressBack();
+        checkDay();
+    }
+
     @Test public void saturdayPraisesAreSeparateFromTheWeekdayKathismas(){
         rule.getScenario().onActivity(a->OctoechosReader.show(a,pascha(Locale.forLanguageTag("uk-UA"))));
         awaitRow("Субота · піснеспіви");

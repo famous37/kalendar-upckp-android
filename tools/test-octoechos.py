@@ -12,6 +12,10 @@ for lang in ('uk','en'):
     assert sum(len(b['groups']) for b in pack)==304
     compline=[b for b in pack if b['key'].startswith('theotokos_supplicatory')]
     assert len(compline)==6
+    assert [b['day'] for b in compline]==[2,3,4,5,6,7]
+    assert [sum(b['day']==d and b['tone']==1 for b in pack) for d in range(1,8)]==[3,4,2,2,2,2,2]
+    assert all(b['day']==1 for b in pack if b['tone']!=1)
+    assert all(bool(b['evening'])==(b in compline) for b in pack)
     for b in compline:
         assert [len(rows) for _,rows in b['groups']]==[5]*5+[1]+[5]*3
         assert b['groups'][5][0]==('Після пісні 6' if lang=='uk' else 'After ode 6')

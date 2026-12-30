@@ -38,6 +38,9 @@ DOXOLOGY = {
     'glory_both_now': ('Слава… І нині…','Glory… Both now…')
 }
 WEEKDAYS=('monday','tuesday','wednesday','thursday','friday','saturday')
+EVENINGS=(('У неділю ввечері','Sunday evening'),('У понеділок увечері','Monday evening'),
+          ('У вівторок увечері','Tuesday evening'),('У середу ввечері','Wednesday evening'),
+          ('У четвер увечері','Thursday evening'),('У п’ятницю ввечері','Friday evening'))
 SLOTS = {
     'praises': ('На хвалітних','At the Praises'),
     'lord_i_have_cried': ('На «Господи, взиваю»','At “Lord, I have cried”'),
@@ -82,10 +85,10 @@ def load():
         for value in node.values():
             register(value)
 
-    def add(key,tone,url,content):
+    def add(key,tone,url,content,day=1):
         assert url.startswith('https://') and (key,tone) not in books
         assert key in BOOKS and 1<=tone<=8
-        books[key,tone] = (url,content)
+        books[key,tone] = (url,content,day)
 
     for path in sorted((ROOT/'liturgical-corpus/octoechos').glob('*/*.json')):
         data = json.loads(path.read_text())
@@ -102,7 +105,7 @@ def load():
                    'praises' if day=='saturday' else 'kathisma_3','aposticha','beatitudes']
             services=['vespers']*2+['matins']*4+['liturgy']
             assert [(s['service'],s['slot']) for s in data['sections']]==list(zip(services,slots)),day
-            add(day,data['tone'],data['source_url'],data)
+            add(day,data['tone'],data['source_url'],data,weekday+2)
         else:
             if data.get('service')=='compline':
                 day=data['liturgical_day']
@@ -115,7 +118,7 @@ def load():
                 for ode in data['odes']:
                     assert [h.get('doxology') for h in ode['hymns']]==[None,None,'glory','both_now']
             for canon in data.get('canons',[data]):
-                add(canon['canon'],data['tone'],data['source_url'],canon)
+                add(canon['canon'],data['tone'],data['source_url'],canon,WEEKDAYS.index(data['liturgical_day'])+2)
     expected = {(key,n) for key in BOOKS for n in range(1,9 if key in list(BOOKS)[:3] else 2)}
     assert set(books)==expected and len(records)==1067+88
     return records,books
@@ -138,7 +141,8 @@ def render(records,books,lang):
 
     out=[]
     for key,tone in sorted(books,key=lambda pair:(pair[1],list(BOOKS).index(pair[0]))):
-        url,book=books[key,tone]
+        url,book,day=books[key,tone]
+        evening=EVENINGS[day-2][i] if book.get('service')=='compline' else ''
         groups=[]
         if 'odes' in book:
             assert [o['ode'] for o in book['odes']]==ODES
@@ -157,13 +161,13 @@ def render(records,books,lang):
             for section in book['sections']:
                 label=SERVICES[section['service']][i]+' · '+SLOTS[section['slot']][i]
                 groups.append([label,[verse(h) for h in section['hymns']]])
-        out.append(dict(key=key,tone=tone,title=BOOKS[key][i],source=url,groups=groups))
+        out.append(dict(key=key,tone=tone,day=day,evening=evening,title=BOOKS[key][i],source=url,groups=groups))
     return out
 
 
 def inventory(pack):
-    """One entry per selection, its tone, key and stanza counts by section."""
-    return [str(b['tone'])+'/'+b['key']+'/'+','.join(str(len(rows)) for _,rows in b['groups'])
+    """One entry per selection, its tone, day (Sunday = 1), key and stanza counts by section."""
+    return [str(b['tone'])+'/'+str(b['day'])+'/'+b['key']+'/'+','.join(str(len(rows)) for _,rows in b['groups'])
             for b in pack]
 
 

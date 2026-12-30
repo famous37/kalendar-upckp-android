@@ -234,6 +234,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 100. Звірено початки текстів у 519 позиціях буденних служб. Виправлено покажчики й окремі місця перекладу. The 510 direct incipits and nine repeated positions were checked separately. Automated checks cover the two kinds of repetition.
 
+101. Октоїх можна відкрити за днем служби. Біля повечір’я зазначено попередній цивільний вечір. Вибір зберігається, коли повертаєтесь із тексту. The day filter is hidden for Sunday-only tones. Checked all 38 selections offline in each language, including returning from a different tone.
+
 ### Повторна перевірка · Reproduce
 
 Use the extracted browser artifact from the verified run as `preview`. A raw repository checkout does not contain the generated engine and Bible packs.

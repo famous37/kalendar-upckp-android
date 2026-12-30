@@ -16,7 +16,7 @@ for(const lang of ['uk','en']){
  for(const corrupt of [
    b=>b.groups[0][1][0][1]='',b=>b.groups[0][1][0][1]=null,
    b=>b.groups[0][1][0][2]='false',b=>b.groups[0][1].pop(),b=>b.groups.pop(),
-   b=>b.key='unknown',b=>b.tone=2,b=>b.source='https://example.org:123/test',
+   b=>b.key='unknown',b=>b.tone=2,b=>b.day=5,b=>b.evening='Sunday evening',b=>b.source='https://example.org:123/test',
    b=>b.source='https://test@example.org',b=>b.source='https://'
  ]){
    const book=structuredClone(pack[0]);
