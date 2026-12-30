@@ -12,7 +12,7 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 ### Наступний блок · Next work
 
-- Етап 132. Додати обидва канони утрені середи другого гласу. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
+- Етап 133. Додати канони апостолам і святителеві Миколаю на четвер другого гласу. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
 - Check Greek, Slavonic and Ukrainian witnesses. Review both generated indices with `python3 tools/build-octoechos.py --refresh-index`. Keep one commit per block.
 - Для 25 травня при збігу з Вознесінням потрібен окремий місцевий припис. Слово «спасительному» лишено без наголосу до прямого підтвердження. The 25 May coincidence and the unmarked adjective still need direct local evidence.
 
@@ -297,6 +297,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 130. Утреня понеділка другого гласу. 83 позиції. Два різні ряди ірмосів, чотири вказівки на повтор, окремий припис після восьмої пісні. Both languages preserve the shorter ending without adding an appointment for psalms.
 
 131. Утреня вівторка другого гласу, 92 позиції. Останній тропар зберігає звертання до Предтечі. No extra Theotokion heading is supplied where the two base texts give none.
+
+132. Утреня середи другого гласу. Додано 86 позицій. The two canons explicitly reuse the preceding irmos only in odes 4 and 7.
 
 ### Повторна перевірка · Reproduce
 

@@ -295,3 +295,24 @@ The builder rendered Ukrainian and English with an in-memory test inventory exte
 - [Greek](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone2Tue.htm) 112–717 and [Ukrainian](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-2-vivtorok/) 51–237 agree in stanza count and order.
 - The Forerunner’s final stanza addresses John and asks him to pray together with the Mother of God. Both Slavonic texts and the Ukrainian edition omit the Theotokion label. The Greek Marian refrain at line 716 supports the theme. The JSON keeps the stanza as a troparion with a Marian theme.
 - Editorial notes flag the language of condemnation or hopelessness in ode 3, Teman or the south in ode 4, lifting one’s head in ode 5 and the river imagery of the Forerunner ode 5. The translations remain drafts pending editorial review.
+
+## Wednesday Matins · Tone 2
+
+Compared on 2026-12-30. Both reading translations follow the [Church Slavonic Octoechos](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/2_4.html) at lines 187–355. The [parallel Slavonic](https://blagovist.info/oktoikh-hlas-2-sereda) at lines 258–430 supplies the same 86 positions after normalisation of rubrics, stress marks, spacing, punctuation and case. All 86 have [Ukrainian](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-2-sereda/) locators at lines 51–222. The first two troparia of the second canon are in one paragraph at line 68.
+
+| Canon | Counts by ode, including irmos | Troparia | New irmoi | Shared irmoi |
+| --- | --- | ---: | ---: | ---: |
+| cross_wednesday | 6,6,6,6,6,6,6,6 | 40 | 1 | 7 |
+| theotokos_wednesday | 5,5,5,5,5,4,5,4 | 30 | 1 | 7 |
+
+The first canon bears Joseph’s name and the Slavonic acrostic at 187. Each ode gives two Cross troparia, two martyr hymns and a Theotokion. The second canon has four troparia in each ode except 7 and 9, which have three. No double repetition is marked. At 245 and 309 the irmos of the preceding canon is prescribed. There is no separate Magnificat direction between 334 and 335 in the witness. At 355 the order is “It is truly meet”, bow, litany, exapostilarion, usual psalms. The litany has no further qualification.
+
+### Greek comparison
+
+The [Greek Wednesday](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone2Wed.htm) at 103–608 has parallels for all 48 positions in the first canon. Its second canon is a different reverse alphabetical sequence. The JSON marks the matching troparia at 280, 285, 293, 472, 480 and 485, as well as the corresponding irmos or repeat cues at 274, 403 and 469. Greek line 428 repeats the preceding ode number, while 429 and both Slavonic witnesses identify Ode 7. The [Greek Heirmologion](https://azbyka.ru/otechnik/greek/irmologij-i-samoglasny-na-grecheskom-jazyke/) confirms the two new irmoi at 2638–2649 and 3166–3178 and supplies the indicated additional irmos parallels. In the [Greek Theotokarion](https://www.ponomar.net/files/eustratiades_theotokarion.pdf#page=95), a related sequence can be recognised in Ode 1 at 8173–8203, but it diverges from Ode 3. No author was assigned to the composite second sequence.
+
+Greek 463 confirms the new wine that dispels intoxication by the passions. At 565 the Greek speaks of two wills, while the Slavonic and Ukrainian give two natures in one hypostasis. The middle wood is pine, compare the [lexical note on the tree](https://www.typikon.info/reading/nikifor-pevg). Further variant readings are recorded in the JSON. The texts remain drafts for editorial review.
+
+### Tests
+
+Both repository language renderers passed in memory with 16 added groups, 86 added positions, 72 new bilingual texts and 14 resolved references. The first selection points to the second. The two new irmos identifiers are octoechos.weekday.2.wed.matins.cross.6.irmos and octoechos.weekday.2.wed.matins.theotokos.8.irmos.

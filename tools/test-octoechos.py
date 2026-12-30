@@ -108,6 +108,9 @@ for lang in ('uk','en'):
     john=next(b for b in pack if b['tone']==2 and b['key']=='forerunner_tuesday')
     assert [len(r) for _,r in john['groups']]==[5,5,6,6,5,5,6,6]
     assert john['groups'][-1][1][-1][0]==('Тропар' if lang=='uk' else 'Troparion')
+    wed_mary=books['theotokos_wednesday',2][1]['odes']
+    assert [o['ode'] for o in wed_mary if o['irmos'].get('rubric')=='same_irmos_as_preceding_canon']==[4,7]
+    assert not any('explicit_repeat' in h for o in wed_mary for h in o['hymns'])
     first_tone=[b['paired'] for b in pairs if b['tone']==1]
     assert [bool(p[1]) for p in first_tone]==[False,False,True,True,True,True]
     assert ('поклін' if lang=='uk' else 'a bow') in first_tone[1][2]
