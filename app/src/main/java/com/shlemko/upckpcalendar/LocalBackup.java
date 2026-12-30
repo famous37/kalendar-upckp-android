@@ -271,7 +271,7 @@ public final class LocalBackup {
                         edit.putStringSet(SAVED,keys);
                     }
                     if(settings)BackupPreferences.writeSettings(edit,options);
-                    if(ics)BackupPreferences.saveAlerts(edit,options.alertTime,options.lead,options.mask);
+                    if(ics)BackupPreferences.saveAlerts(edit,options.alertTime,options.lead,options.exportMask(),options.parish);
                     if(alarm){
                         edit.putInt("reminder_minutes",options.dailyTime);
                         if(options.enabled!=null)edit.putBoolean("daily_reminder",options.enabled);

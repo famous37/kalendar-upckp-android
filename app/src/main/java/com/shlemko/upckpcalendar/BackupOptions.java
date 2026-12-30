@@ -26,7 +26,7 @@ final class BackupOptions {
     final List<String> order,hidden;
     final int theme,style,scale,eveningTime,dailyTime,alertTime,lead,mask;
     final boolean church,evening;
-    final String language;
+    final String language,parish;
     final Boolean enabled; // absent in a browser backup without an Android schedule
     private static void check(boolean valid){if(!valid)throw new IllegalArgumentException();}
     private static boolean flag(Map<String,Object> map,String key){
@@ -62,9 +62,19 @@ final class BackupOptions {
         check(order.size()==DaySections.KEYS.size());
         check(d.size()==1||d.size()==2);dailyTime=time(d);
         enabled=d.size()==2?Boolean.valueOf(flag(d,"enabled")):null;
-        check(a.size()==6);alertTime=time(a);lead=number(a,"lead");check(LEADS.contains(lead));
-        mask=(flag(a,"great")?1:0)|(flag(a,"fasts")?2:0)|(flag(a,"bookmarks")?4:0)|(flag(a,"personal")?8:0);
-        check(mask!=0);
+        check(a.size()==6||a.size()==10);alertTime=time(a);lead=number(a,"lead");check(LEADS.contains(lead));
+        int selected=(flag(a,"great")?1:0)|(flag(a,"fasts")?2:0)|(flag(a,"bookmarks")?4:0)|(flag(a,"personal")?8:0);
+        if(a.size()==10){
+            check(a.get("parish") instanceof String);
+            parish=(String)a.get("parish");
+            check(parish.isEmpty()||ReminderIcs.validParish(parish));
+            selected|=(flag(a,"namedays")?16:0)|(flag(a,"memorial")?32:0)|(flag(a,"gospel")?64:0)|(parish.isEmpty()?0:128);
+        }else parish="";
+        mask=selected;check(mask!=0);
+    }
+    // Early version 2 files used one checkbox for all private commemorations.
+    int exportMask(){
+        return alerts.size()==6&&(mask&ReminderIcs.REPOSE)!=0?mask|ReminderIcs.NAMES:mask;
     }
     static String clock(int minutes){
         return String.format(Locale.ROOT,"%02d:%02d",minutes/60,minutes%60);
@@ -84,10 +94,11 @@ final class BackupOptions {
                 (en?"Turn off daily notifications":"Вимкнути щоденні сповіщення"));
     }
     String alertLabel(boolean en){
-        String[] labels=en?new String[]{"Great feasts","Fasts","Saved dates","Personal dates"}:
-                new String[]{"Великі свята","Пости","Вибране","Особисті дати"};
+        String[] labels=en?new String[]{"Great feasts","Fasts","Saved dates","For repose","Name days","Memorial Saturdays","Gospel","Parish feast"}:
+                new String[]{"Великі свята","Пости","Вибране","За упокій","Іменини","Поминальні суботи","Євангеліє","Храмове свято"};
         StringBuilder result=new StringBuilder(clock(alertTime)).append(en?" · Days before ":" · Днів до події ").append(lead);
-        for(int i=0;i<labels.length;i++)if((mask&(1<<i))!=0)result.append(" · ").append(labels[i]);
+        for(int i=0;i<labels.length;i++)if((exportMask()&(1<<i))!=0)result.append(" · ").append(labels[i]);
+        if(!parish.isEmpty())result.append(" ").append(parish.substring(3)).append(".").append(parish.substring(0,2));
         return result.toString();
     }
 }

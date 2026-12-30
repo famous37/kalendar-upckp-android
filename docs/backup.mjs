@@ -173,7 +173,9 @@ function previewOptions(plan,tr,esc){
   const lang={uk:'Українська',en:'English',system:tr('Системна','System')};
   const style={julian:tr('Юліанський','Julian'),revised:tr('Новоюліанський','Revised Julian'),gregorian:tr('Григоріанський','Gregorian')};
   const theme={auto:lang.system,light:tr('Світла','Light'),dark:tr('Темна','Dark'),black:tr('Чорна','Black')};
-  const cats=[a.great&&tr('Великі свята','Great feasts'),a.fasts&&tr('Пости','Fasts'),a.bookmarks&&tr('Вибране','Saved dates'),a.personal&&tr('Особисті дати','Personal dates')].filter(Boolean);
+  const cats=[a.great&&tr('Великі свята','Great feasts'),a.fasts&&tr('Пости','Fasts'),a.bookmarks&&tr('Вибране','Saved dates'),a.personal&&tr('За упокій','For repose'),
+    (a.namedays??a.personal)&&tr('Іменини','Name days'),a.memorial&&tr('Поминальні суботи','Memorial Saturdays'),
+    a.gospel&&tr('Євангеліє','Gospel'),a.parish&&tr('Храмове свято ','Parish feast ')+a.parish.slice(3)+'.'+a.parish.slice(0,2)].filter(Boolean);
   return '<h3>'+tr('Що відновити','Choose what to restore')+'</h3>'+
     (plan.added+plan.bookmarks?opt('records',tr('Додати нові записи та вибране','Add new entries and favourites'),'',true):'')+
     opt('settings',tr('Замінити оформлення, мову й вигляд дня','Replace display, language and day layout'),

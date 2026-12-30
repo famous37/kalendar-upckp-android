@@ -24,6 +24,10 @@ public final class BackupFileTest {
         BackupData web=parse(WEB);
         assertNull(web.options.enabled);assertEquals(510,web.options.dailyTime);
         assertEquals(13,web.options.mask);assertEquals(7,web.options.lead);
+        assertEquals(29,web.options.exportMask());
+        BackupData expanded=parse(WEB.replace("\"personal\":true","\"personal\":false,\"namedays\":true,\"gospel\":true,\"memorial\":true,\"parish\":\"12-25\""));
+        assertEquals(245,expanded.options.exportMask());
+        assertEquals(expanded.options.alerts,LocalBackup.decode(LocalBackup.encode(expanded)).options.alerts);
         BackupData android=parse(WEB.replace("\"minutes\":510","\"minutes\":510,\"enabled\":true")
                 .replace("\"scale\":100","\"scale\":100,\"decor\":false,\"seasonal\":true"));
         BackupData copy=LocalBackup.decode(LocalBackup.encode(android));

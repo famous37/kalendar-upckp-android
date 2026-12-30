@@ -112,6 +112,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 40. Спільні для обох платформ межі тижня, місяця, Чотиридесятниці та Страсної седмиці. Generate QR codes locally using only the public date and style. Unit coverage includes leap days and calendar endpoints.
 
+41. Об’єднано вісім категорій нагадувань в одному ICS. Власні записи не розкривають імен. Choose Gospel days, memorial Saturdays, parish feasts, name days and anniversaries separately. Overlaps yield a single alert. A 29 February parish date uses 28 February in non-leap years.
+
 ### Повторна перевірка · Reproduce
 
 Run with the extracted web preview as the first directory and the APK as the last argument to the Python checker.

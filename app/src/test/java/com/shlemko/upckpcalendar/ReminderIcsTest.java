@@ -34,4 +34,28 @@ public class ReminderIcsTest {
         assertThrows(IllegalArgumentException.class,()->ReminderIcs.build(j,new String[]{"x"},new boolean[1],CalendarStyle.JULIAN,1440,0,0));
         assertThrows(IllegalArgumentException.class,()->ReminderIcs.build(j,new String[]{"x"},new boolean[1],CalendarStyle.JULIAN,0,-1,0));
     }
+    @Test public void parishMemorialAndGospelUseOnePrivateEvent(){
+        for(String bad:new String[]{"02-30","04-31","00-01","12-00","1-07","13-01","pascha:0"})
+            assertFalse(ReminderIcs.validParish(bad));
+        assertTrue(ReminderIcs.validParish("02-29"));
+        String gospel=ReminderIcs.gospelLabel(java.util.Arrays.asList("Matins: Mk 1:1–11"),true);
+        assertEquals("Gospel · Matins: Mk 1:1–11",gospel);
+        assertEquals("",ReminderIcs.gospelLabel(java.util.Arrays.asList("Див. читання та устав дня"),false));
+        assertEquals("Євангеліє: Ін. 1:1–17",ReminderIcs.gospelLabel(java.util.Arrays.asList("Євангеліє: Ін. 1:1–17"),false));
+        String title=ReminderIcs.label("","","Memorial Saturday",gospel,true,true,true,true);
+        assertEquals("Memorial Saturday · Gospel · Matins: Mk 1:1–11 · Parish feast · Personal commemoration",title);
+        String file=ReminderIcs.build(CalendarMath.gregorianToJdn(2027,1,7),new String[]{title},new boolean[]{true},
+                CalendarStyle.JULIAN,600,1,0);
+        assertFalse(file.contains("URL:"));
+        assertEquals(1,file.split("BEGIN:VALARM",-1).length-1);
+        assertTrue(file.contains("CLASS:PRIVATE"));
+    }
+    @Test public void nameDaysAndReposeAreSeparate(){
+        assertTrue(ReminderIcs.includePersonal(ReminderIcs.NAMES,"nameday"));
+        assertFalse(ReminderIcs.includePersonal(ReminderIcs.NAMES,"repose"));
+        assertTrue(ReminderIcs.includePersonal(ReminderIcs.REPOSE,"repose"));
+        assertFalse(ReminderIcs.includePersonal(ReminderIcs.REPOSE,"nameday"));
+        assertFalse(ReminderIcs.includePersonal(255,"health"));
+        assertFalse(ReminderIcs.includePersonal(ReminderIcs.PARISH,"nameday"));
+    }
 }

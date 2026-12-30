@@ -50,6 +50,13 @@ public class BackupDataTest {
         s.put("evening",true);s.put("minutes",1170);d.put("minutes",540);
         a.put("minutes",510);a.put("lead",3);a.put("great",true);a.put("fasts",false);a.put("bookmarks",false);a.put("personal",true);
         BackupOptions web=new BackupOptions(s,d,a);
+        assertEquals(25,web.exportMask());
+        Map<String,Object> extended=new HashMap<>(a);
+        extended.put("namedays",false);extended.put("gospel",true);extended.put("memorial",true);extended.put("parish","02-29");
+        BackupOptions expanded=new BackupOptions(s,d,extended);
+        assertEquals(233,expanded.exportMask());
+        assertTrue(expanded.alertLabel(true).contains("Parish feast 29.02"));
+        extended.put("parish","02-30");assertThrows(IllegalArgumentException.class,()->new BackupOptions(s,d,extended));
         assertTrue(web.enabled==null);assertEquals(9,web.mask);assertEquals(540,web.dailyTime);
         assertEquals(24,BackupOptions.font(web.scale));assertEquals(3,web.theme);assertEquals(1,web.style);
         for(int size:new int[]{16,18,20,24,28})assertEquals(size,BackupOptions.font(BackupOptions.scale(size)));

@@ -50,6 +50,9 @@ const v2={...source,version:2,
     order:[...old.settings.order].reverse(),hidden:['icons','personal'],evening:true,minutes:1170,decor:false,seasonal:true},
   daily:{enabled:true,minutes:540},alerts:{minutes:510,lead:3,great:true,fasts:false,bookmarks:false,personal:true}};
 assert.deepEqual(parseBackup(encodeBackup(v2)),v2);
+const extended={...v2,alerts:{...v2.alerts,memorial:true,gospel:true,namedays:true,parish:'02-29'}};
+assert.deepEqual(parseBackup(encodeBackup(extended)),extended);
+assert.throws(()=>parseBackup(bytes({...extended,alerts:{...extended.alerts,parish:'02-30'}})));
 assert.throws(()=>parseBackup(textBytes(JSON.stringify(v2).replace('"lead":3','"lead":1,"lead":3'))));
 for(const bad of [{version:1},{version:3},{settings:null},{alerts:null},{daily:null},
   ...[{style:'bad'},{church:'true'},{scale:82},{minutes:-1},{hidden:['icons','icons']},{order:[]},{language:'ua'},{widget:5}]

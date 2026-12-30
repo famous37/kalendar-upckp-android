@@ -3,11 +3,35 @@ package com.shlemko.upckpcalendar;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
+import java.util.List;
+import java.util.regex.Pattern;
 import java.util.TimeZone;
 
 /** Floating local times follow the recipient's calendar. No exact alarm permission needed. */
 final class ReminderIcs {
     private ReminderIcs(){}
+    static final int GREAT=1,FAST=2,SAVED=4,REPOSE=8,NAMES=16,MEMORIAL=32,GOSPEL=64,PARISH=128;
+    static final int PRIVATE=SAVED|REPOSE|NAMES|PARISH;
+    private static final Pattern READING=Pattern.compile("(?:Mt|Mk|Lk|Jn|Мф[.]|Мк[.]|Лк[.]|Ін[.]) [0-9]+:");
+    static String gospelLabel(List<String> lines,boolean en){
+        String reading=String.join(" · ",lines);
+        // The widget can return a generic link to the rubrics when no passage is appointed.
+        if(!READING.matcher(reading).find())return "";
+        if(reading.startsWith("Gospel: ")||reading.startsWith("Євангеліє: "))return reading;
+        return (en?"Gospel · ":"Євангеліє · ")+reading;
+    }
+    static boolean validParish(String date){
+        if(date==null||!date.matches("[0-9]{2}-[0-9]{2}"))return false;
+        int month=Integer.parseInt(date.substring(0,2)),day=Integer.parseInt(date.substring(3));
+        return month>=1&&month<=12&&day>=1&&day<=CalendarStyle.GREGORIAN.daysInMonth(2000,month);
+    }
+    static String add(String title,String extra){
+        return extra.isEmpty()||title.contains(extra)?title:title.isEmpty()?extra:title+" · "+extra;
+    }
+    static boolean includePersonal(int mask,String type){
+        return PersonalEntry.NAME_DAY.equals(type)?(mask&NAMES)!=0:
+                PersonalEntry.REPOSE.equals(type)&&(mask&REPOSE)!=0;
+    }
     static String fastStart(String current,String previous,boolean en){
         if(current.equals(previous))return "";
         switch(current){
@@ -19,8 +43,11 @@ final class ReminderIcs {
         }
     }
     static String label(String feast,String fast,boolean saved,boolean personal,boolean en){
-        String title=feast;
-        if(!fast.isEmpty())title+=(title.isEmpty()?"":" · ")+fast;
+        return label(feast,fast,"","",false,saved,personal,en);
+    }
+    static String label(String feast,String fast,String memorial,String gospel,boolean parish,boolean saved,boolean personal,boolean en){
+        String title=add(add(add(feast,fast),memorial),gospel);
+        if(parish)title=add(title,en?"Parish feast":"Храмове свято");
         if(saved&&title.isEmpty())title=en?"Saved calendar date":"Дата з вибраного";
         if(personal)title+=(title.isEmpty()?"":" · ")+(en?"Personal commemoration":"Особистий день пам’яті");
         return title;

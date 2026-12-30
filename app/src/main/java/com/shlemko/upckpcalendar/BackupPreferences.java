@@ -10,9 +10,9 @@ import java.util.Map;
 /** Bridge portable settings to known Android keys. Excludes permissions, history and widget IDs. */
 final class BackupPreferences {
     private BackupPreferences(){}
-    private static final String ALERT_TIME="ics_minutes_v2",ALERT_LEAD="ics_lead_v2",ALERT_MASK="ics_mask_v2";
-    static void saveAlerts(SharedPreferences.Editor edit,int minutes,int lead,int mask){
-        edit.putInt(ALERT_TIME,minutes).putInt(ALERT_LEAD,lead).putInt(ALERT_MASK,mask);
+    private static final String ALERT_TIME="ics_minutes_v2",ALERT_LEAD="ics_lead_v2",ALERT_MASK="ics_mask_v2",ALERT_PARISH="ics_parish_v2";
+    static void saveAlerts(SharedPreferences.Editor edit,int minutes,int lead,int mask,String parish){
+        edit.putInt(ALERT_TIME,minutes).putInt(ALERT_LEAD,lead).putInt(ALERT_MASK,mask).putString(ALERT_PARISH,parish);
     }
     static BackupOptions read(MainActivity a){
         SharedPreferences p=a.prefs;
@@ -33,11 +33,17 @@ final class BackupPreferences {
         int daily=DailyReminder.minutes(p);
         d.put("minutes",daily);d.put("enabled",DailyReminder.enabled(p));
         Object time=existing.get(ALERT_TIME),lead=existing.get(ALERT_LEAD),choice=existing.get(ALERT_MASK);
-        int mask=choice instanceof Integer&&(int)choice>0&&(int)choice<=15?(int)choice:3;
+        int mask=choice instanceof Integer&&(int)choice>0&&(int)choice<=255?(int)choice:3;
+        if(!existing.containsKey(ALERT_PARISH)&&(mask&ReminderIcs.REPOSE)!=0)mask|=ReminderIcs.NAMES;
+        String parish=existing.get(ALERT_PARISH) instanceof String?(String)existing.get(ALERT_PARISH):"";
+        if(!ReminderIcs.validParish(parish))mask&=~ReminderIcs.PARISH;
+        if(mask==0)mask=3;
         alerts.put("minutes",time instanceof Integer&&(int)time>=0&&(int)time<1440?(int)time:daily);
         alerts.put("lead",BackupOptions.LEADS.contains(lead)?lead:0);
         alerts.put("great",(mask&1)!=0);alerts.put("fasts",(mask&2)!=0);
         alerts.put("bookmarks",(mask&4)!=0);alerts.put("personal",(mask&8)!=0);
+        alerts.put("namedays",(mask&ReminderIcs.NAMES)!=0);alerts.put("memorial",(mask&ReminderIcs.MEMORIAL)!=0);
+        alerts.put("gospel",(mask&ReminderIcs.GOSPEL)!=0);alerts.put("parish",(mask&ReminderIcs.PARISH)!=0?parish:"");
         return new BackupOptions(s,d,alerts);
     }
     static void writeSettings(SharedPreferences.Editor edit,BackupOptions o){

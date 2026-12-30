@@ -1,4 +1,4 @@
-import {gJdn,jdnToGreg,encodeDate,styleDate,MIN_JDN,MAX_JDN} from './calendar-core.mjs';
+import {gJdn,jdnToGreg,encodeDate,styleDate,mdays,MIN_JDN,MAX_JDN} from './calendar-core.mjs';
 import {validPersonalList,personalDates} from './personal.mjs';
 import {dayHash} from './day-links.mjs';
 
@@ -6,9 +6,19 @@ import {dayHash} from './day-links.mjs';
 // labels are passed from the prayer list to the file writer.
 const leads=[0,1,3,7];
 export const ALERT_KEY='upckp_alerts_v2';
+export function parishKey(month,day){
+  if(!Number.isInteger(month)||month<1||month>12||!Number.isInteger(day)||day<1||day>mdays(2000,'gregorian')[month-1])return '';
+  return two(month)+'-'+two(day);
+}
 export function validAlerts(a){
-  return a&&Object.keys(a).length===6&&Number.isInteger(a.minutes)&&a.minutes>=0&&a.minutes<1440&&leads.includes(a.lead)&&
-    ['great','fasts','bookmarks','personal'].every(k=>typeof a[k]==='boolean')&&(a.great||a.fasts||a.bookmarks||a.personal);
+  if(!a||!Number.isInteger(a.minutes)||a.minutes<0||a.minutes>=1440||!leads.includes(a.lead))return false;
+  const flags=['great','fasts','bookmarks','personal'];
+  // Earlier v2 files used one combined personal category.
+  if(Object.keys(a).length===10){
+    flags.push('namedays','memorial','gospel');
+    if(typeof a.parish!=='string'||(a.parish&&(!/^\d{2}-\d{2}$/.test(a.parish)||parishKey(...a.parish.split('-').map(Number))!==a.parish)))return false;
+  }else if(Object.keys(a).length!==6)return false;
+  return flags.every(k=>typeof a[k]==='boolean')&&(flags.some(k=>a[k])||!!a.parish);
 }
 export function lastAlerts(storage){
   try{
@@ -28,10 +38,11 @@ const fastNames=[
   ['Початок Різдвяного посту','Nativity Fast begins']
 ];
 
-export function personalReminderDays(entries,first,last){
+export function personalReminderDays(entries,first,last,includeNames=true,includeRepose=true){
   if(!validPersonalList(entries))throw new Error('Invalid prayer list');
   const dates=new Set();
   for(const row of entries){
+    if(row.type==='health'||(row.type==='nameday'?!includeNames:!includeRepose))continue;
     let cursor=first;
     while(cursor<=last){
       const events=personalDates(row,cursor);
@@ -44,11 +55,20 @@ export function personalReminderDays(entries,first,last){
   return dates;
 }
 
-export async function alertDays({year,style,lang,great,fasts,bookmarks,personal},
-  {rec,exactTitles,saved,favoriteDate,readPersonal,yieldToUi}){
+// Use the same references as the Gospel widget. Some days provide only a
+// link to the rubrics. Never treat a fallback message as a Gospel reading.
+export function gospelLabel(lines,en){
+  if(!lines.some(line=>/(?:Mt|Mk|Lk|Jn|Мф\.|Мк\.|Лк\.|Ін\.) [0-9]+:/u.test(line)))return '';
+  const label=lines.join(' · ');
+  return /^(?:Gospel|Євангеліє): /u.test(label)?label:(en?'Gospel · ':'Євангеліє · ')+label;
+}
+export async function alertDays({year,style,lang,great,fasts,bookmarks,personal,namedays=personal,memorial,gospel,parish=''},
+  {rec,exactTitles,saved,favoriteDate,readPersonal,gospelRows,yieldToUi}){
   if(!Number.isInteger(year)||year<1||year>9999)throw new RangeError('Invalid year');
   const first=Math.max(gJdn(year,1,1),MIN_JDN),last=Math.min(gJdn(year,12,31),MAX_JDN);
-  const privateDates=personal?personalReminderDays(readPersonal(),first,last):new Set();
+  const privateDates=personal||namedays?personalReminderDays(readPersonal(),first,last,!!namedays,!!personal):new Set();
+  const [month,day]=parish.split('-').map(Number);
+  if(parish&&(!['julian','revised','gregorian'].includes(style)||parishKey(month,day)!==parish))throw new RangeError('Invalid parish date');
   const savedDates=bookmarks?new Set(saved.map(k=>favoriteDate(k,first))):new Set();
   // The engine returns the first match. A fixed date can occur twice only
   // 365 days apart at opposite ends of a leap year, e.g. Revised Julian 2800.
@@ -60,8 +80,8 @@ export async function alertDays({year,style,lang,great,fasts,bookmarks,personal}
   let previous=fasts&&first>MIN_JDN?multiDay.get(rec(first-1).fasting):undefined;
   const rows=[];
   for(let j=first;j<=last;j++){
-    if(yieldToUi&&(j-first)%24===0)await yieldToUi();
-    const e=great||fasts?rec(j):null;
+    if(yieldToUi&&(j-first)%(gospel?8:24)===0)await yieldToUi();
+    const e=great||fasts||(memorial&&j%7===5)?rec(j):null;
     const labels=[];
     if(great&&e.great)labels.push(exactTitles(e).join(' · ')||(en?'Great feast':'Велике свято'));
     if(fasts){
@@ -69,9 +89,23 @@ export async function alertDays({year,style,lang,great,fasts,bookmarks,personal}
       if(current!=null&&current!==previous&&j>MIN_JDN)labels.push(fastNames[current][en?1:0]);
       previous=current;
     }
+    if(memorial&&j%7===5){
+      const name=[e.moving,...(e.saints||[])].find(v=>v&&/поминальна субота|memorial saturday/iu.test(v));
+      if(name&&!labels.some(t=>t.includes(name)))labels.push(name);
+    }
+    if(gospel){
+      const reading=gospelLabel(gospelRows(j),en);
+      if(reading)labels.push(reading);
+    }
+    let parishDay=false;
+    if(parish){
+      const [y,m,d]=styleDate(j,style);
+      parishDay=m===month&&d===Math.min(day,mdays(y,style)[m-1]);
+      if(parishDay)labels.push(en?'Parish feast':'Храмове свято');
+    }
     if(savedDates.has(j)&&!labels.length)labels.push(en?'Saved calendar date':'Дата з вибраного');
-    const privateDay=privateDates.has(j);
-    if(privateDay)labels.push(en?'Personal commemoration':'Особистий день пам’яті');
+    const privateDay=privateDates.has(j)||savedDates.has(j)||parishDay;
+    if(privateDates.has(j))labels.push(en?'Personal commemoration':'Особистий день пам’яті');
     if(labels.length)rows.push({j,title:labels.join(' · '),privateDay});
   }
   return rows;
@@ -110,7 +144,7 @@ export function alertIcs(rows,style,minutes,lead,now=new Date()){
   return [...lines,'END:VCALENDAR',''].map(fold).join('\r\n');
 }
 
-export function showAlerts({state,tr,open,esc,rec,exactTitles,styleLabel,androidFavoriteDate,styleIndex}){
+export function showAlerts({state,tr,open,esc,rec,exactTitles,styleLabel,androidFavoriteDate,styleIndex,highlights}){
   const year=jdnToGreg(state.j)[0],style=state.style,index=styleIndex(),lang=state.lang;
   const names=[tr('Того ж дня','Same day'),tr('Напередодні','One day before'),tr('За три дні','Three days before'),tr('За тиждень','One week before')];
   const option=(name,label,checked=false)=>'<label><input type="checkbox" name="'+name+'" '+(checked?'checked':'')+'>'+esc(label)+'</label>';
@@ -121,10 +155,20 @@ export function showAlerts({state,tr,open,esc,rec,exactTitles,styleLabel,android
       '<option value="'+n+'">'+names[i]+'</option>').join('')+'</select></label>'+
     '<section class="ov-export">'+option('great',tr('Великі свята','Great feasts'),true)+
     option('fasts',tr('Початок багатоденних постів','Start of multi-day fasts'),true)+
+    option('memorial',tr('Поминальні суботи','Memorial Saturdays'))+
+    option('gospel',tr('Євангеліє дня за календарем','Gospel readings in the calendar'))+
     option('bookmarks',tr('Дати з вибраного','Saved dates'))+
-    option('personal',tr('Іменини та дні пам’яті без імен','Name days and commemorations without names'))+'</section>'+
-    '<p class="muted">'+tr('Особисті дати потраплять до файлу лише за вашим вибором. У календарі з синхронізацією ці дати можуть зберігатися у хмарі.',
-      'Private dates are included only if selected. A synced calendar may store the dates in the cloud.')+'</p>'+
+    option('namedays',tr('Іменини з пом’яника','Name days from the prayer list'))+
+    option('personal',tr('За упокій · 3-й, 9-й, 40-й дні та роковини','For repose · 3rd, 9th, 40th days and anniversaries'))+
+    option('parish',tr('Храмове свято за церковною датою','Parish feast by church date'))+'</section>'+
+    '<section data-parish hidden><label>'+tr('День','Day')+'<select name="parishDay"></select></label>'+
+    '<label>'+tr('Місяць','Month')+'<select name="parishMonth"></select></label>'+
+    '<p class="muted">'+esc(styleLabel())+' · '+tr('У невисокосні роки 29 лютого переноситься на 28 лютого.',
+      'In common years, 29 February is observed on 28 February.')+'</p></section>'+
+    '<p class="muted">'+tr('Євангельські читання додаються лише за наявності посилання на уривок.',
+      'Gospel reminders are added only when a reading reference is available.')+'</p>'+
+    '<p class="muted">'+tr('Дати з вибраного, пом’яника й храмове свято додаються лише за вашою згодою, без імен із пом’яника та вебпосилань. Файл не зашифровано. Синхронізація може передати ці дати у хмару.',
+      'Saved dates, prayer list dates and parish feasts require your consent. Prayer list names and web links are omitted for these days. The file is unencrypted and a synced calendar may store dates in the cloud.')+'</p>'+
     '<p class="muted">'+tr('Імпортуйте файл один раз у свій календар. Перевірте сповіщення після імпорту. Деякі календарі ігнорують нагадування з файлу.',
       'Import the file into your calendar once. Check your notifications after import. Some calendars ignore imported alarms.')+'</p>'+
     '<button class="text-button" type="submit">'+tr('Зберегти нагадування · ICS','Save reminders · ICS')+'</button>'+
@@ -137,21 +181,33 @@ export function showAlerts({state,tr,open,esc,rec,exactTitles,styleLabel,android
   fields.lead.value=String(last.lead);
   fields.great.checked=last.great;
   fields.fasts.checked=last.fasts;
+  fields.memorial.checked=!!last.memorial;fields.gospel.checked=!!last.gospel;
+  const [month,day]=last.parish?last.parish.split('-').map(Number):styleDate(state.j,style).slice(1);
+  const monthLabel=new Intl.DateTimeFormat(lang==='en'?'en-GB':'uk-UA',{month:'long'});
+  for(let d=1;d<=31;d++)fields.parishDay.add(new Option(String(d),String(d),false,d===day));
+  for(let m=1;m<=12;m++)fields.parishMonth.add(new Option(monthLabel.format(new Date(2000,m-1,1)),String(m),false,m===month));
+  fields.parish.onchange=()=>{form.querySelector('[data-parish]').hidden=!fields.parish.checked};
   // Require fresh consent before exporting dates linked to this person.
-  if(last.bookmarks||last.personal){
+  if(last.bookmarks||last.personal||last.namedays||last.parish){
     const note=document.createElement('p');
     note.className='muted';
     note.textContent=tr('Виберіть знову для цього файлу · ','Select again for this file · ')+
-      [last.bookmarks&&tr('Вибране','Saved dates'),last.personal&&tr('Іменини та дні пам’яті','Name days and commemorations')].filter(Boolean).join(' · ');
+      [last.bookmarks&&tr('Вибране','Saved dates'),(last.namedays??last.personal)&&tr('Іменини','Name days'),
+       last.personal&&tr('За упокій','For repose'),last.parish&&tr('Храмове свято','Parish feast')].filter(Boolean).join(' · ');
     form.querySelector('.ov-export').after(note);
   }
   let busy=false;
   form.onsubmit=async event=>{
     event.preventDefault();
     if(busy)return;
-    const options={year:fields.year.valueAsNumber,style,lang,great:fields.great.checked,fasts:fields.fasts.checked,
-      bookmarks:fields.bookmarks.checked,personal:fields.personal.checked};
-    if(!(options.great||options.fasts||options.bookmarks||options.personal)){
+    const parish=fields.parish.checked?parishKey(Number(fields.parishMonth.value),Number(fields.parishDay.value)):'';
+    if(fields.parish.checked&&!parish){
+      status.textContent=tr('Перевірте дату храмового свята.','Check the parish feast date.');fields.parishDay.focus();return;
+    }
+    const choices={great:fields.great.checked,fasts:fields.fasts.checked,memorial:fields.memorial.checked,
+      gospel:fields.gospel.checked,bookmarks:fields.bookmarks.checked,personal:fields.personal.checked,namedays:fields.namedays.checked,parish};
+    const options={year:fields.year.valueAsNumber,style,lang,...choices};
+    if(!Object.values(choices).some(Boolean)){
       status.textContent=tr('Виберіть принаймні одну категорію.','Choose at least one category.');return;
     }
     const [h,m]=fields.time.value.split(':').map(Number),lead=Number(fields.lead.value);
@@ -159,7 +215,9 @@ export function showAlerts({state,tr,open,esc,rec,exactTitles,styleLabel,android
     for(const field of fields)field.disabled=true;
     status.textContent=tr('Готуємо нагадування…','Preparing reminders…');
     try{
+      const getHighlights=choices.gospel?(highlights||(await import('./android-engine.mjs')).highlights):null;
       const rows=await alertDays(options,{
+        gospelRows:j=>JSON.parse(getHighlights(j,index,lang,4)),
         rec,exactTitles,saved:state.saved,favoriteDate:(key,j)=>androidFavoriteDate(key,j,index,lang),
         readPersonal:()=>JSON.parse(localStorage.getItem('upckp_personal_v1')??'[]'),
         yieldToUi:async()=>{await new Promise(resolve=>requestAnimationFrame(resolve));if(!form.isConnected)throw new Error('Closed')}
@@ -171,8 +229,7 @@ export function showAlerts({state,tr,open,esc,rec,exactTitles,styleLabel,android
       link.href=url;link.download='reminders-'+options.year+'-'+style+'-'+lang+'.ics';
       form.append(link);link.click();link.remove();
       setTimeout(()=>URL.revokeObjectURL(url),60000);
-      const {great,fasts,bookmarks,personal}=options;
-      try{localStorage.setItem(ALERT_KEY,JSON.stringify({minutes:h*60+m,lead,great,fasts,bookmarks,personal}))}catch{}
+      try{localStorage.setItem(ALERT_KEY,JSON.stringify({minutes:h*60+m,lead,...choices}))}catch{}
       status.textContent=tr('Нагадувань у файлі','Reminders in the file')+' · '+rows.length;
     }catch{status.textContent=tr('Не вдалося створити нагадування. Перевірте вибрані дати й записи.','Reminders unavailable. Check selected dates and entries.')}
     finally{busy=false;for(const field of fields)field.disabled=false}
