@@ -19,6 +19,9 @@ def report(folder,output):
     arethas=[line.split("\t")[1:] for line in (here/"arethas-271.tsv").read_text().splitlines()]
     if list(map(list,zip(*arethas)))==[json.loads(files["lives-uk/"+p+"0216.json"]) for p in ("","en-")]:
         whole["0216"]=271
+    from editorial import revisions,article
+    for code,(stage,u,e) in revisions().items():
+        if article(files,code)==[u,e]:whole[code]=stage
     partial=codes(255)|codes(260)|{'1562','1600','1610'}
     rows=[]
     for n,days in dates.items():
