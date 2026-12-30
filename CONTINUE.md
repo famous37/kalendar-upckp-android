@@ -92,6 +92,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 30. Перевіряти код без проміжного тестового APK. Окремо перевіряти нумерацію в шести біблійних книгах. Android compilation, tests and lint run on every code change. Packaging requires a separate device run.
 
+31. У річному огляді розрізнено суцільні седмиці й поминальні суботи. Added an accessible legend, explicit dates and regression cases covering all three styles in 2027.
+
 ### Повторна перевірка · Reproduce
 
 Run with the extracted web preview as the first directory and the APK as the last argument to the Python checker.

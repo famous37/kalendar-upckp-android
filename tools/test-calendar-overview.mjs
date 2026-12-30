@@ -27,6 +27,23 @@ for(const fasting of ['Fast-free period','Fast-free week','Святки','Суц
   assert.equal(s.feast,'Feast');
   assert.equal(s.fast,'');
 }
+for(const [moving,local,free] of [
+  ['Троїцька поминальна субота','Димитрівська поминальна субота','Святки · суцільний період'],
+  ['Trinity Memorial Saturday','Demetrius Memorial Saturday','Fast-free period']]){
+  const saturday=gJdn(2027,6,19);
+  const summary=summaryOf({...fake(saturday),moving,fasting:free},titles);
+  assert.equal(summary.memorial,moving);
+  assert.equal(summary.free,free);
+  assert.equal(summary.fast,'');
+  const additional=summaryOf({...fake(saturday),saints:['ordinary',local],fasting:'Great Lent'},titles);
+  assert.equal(additional.memorial,local);
+  assert.equal(additional.fast,'Great Lent');
+  assert.equal(additional.free,'');
+  assert.equal(summaryOf({...fake(saturday+1),moving},titles).memorial,'');
+  assert.equal(summaryOf({...fake(saturday),moving:'Lazarus Saturday'},titles).memorial,'');
+  assert.equal(summaryOf({...fake(saturday),fastDegree:'FREE',fasting:'No fast marked'},titles).free,'');
+  assert.deepEqual(overviewEvents([summary],{feasts:true,fasts:true}),[]);
+}
 const j=gJdn(2028,2,28);
 const noisy='Свято, неділя; ☦ '+('Воскресіння Христове '.repeat(9))+'\nBEGIN:VEVENT\\test';
 const rows=[{j,feast:noisy,fast:'A'},{j:j+1,fast:'A'},{j:j+2,fast:'B'},{j:j+3},{j:j+4,fast:'B'}];
@@ -72,7 +89,8 @@ if(process.argv.includes('--browser')){
         const {createOverview}=await import('/overview.mjs');
         const {gJdn,jdnToGreg,styleDate}=await import('/calendar-core.mjs');
         const d=document.querySelector('dialog');
-        const rec=j=>({j,titles:['День пам’яті святителя'],fasting:j%3===0?'Great Lent':'',saints:[]});
+        const rec=j=>({j,titles:['День пам’яті святителя'],fasting:j%3===0?'Great Lent':(lang==='en'?'Fast-free period':'Суцільний тиждень'),
+          saints:j%7===5?[lang==='en'?'Demetrius Memorial Saturday':'Димитрівська поминальна субота']:[]});
         const state=window.state={j:gJdn(2026,12,30),lang,style:'julian'};
         window.api=createOverview({state,tr:(uk,en)=>lang==='uk'?uk:en,
           open:(title,html,panel)=>{d.dataset.panel=panel;d.innerHTML='<div class="dialog-head"><h2>'+title+'</h2></div><div class="dialog-body">'+html+'</div>';if(!d.open)d.showModal()},
@@ -87,6 +105,10 @@ if(process.argv.includes('--browser')){
       await page.waitForSelector('.ov-month:nth-child(12)');
       await checkWidth();
       assert.equal(await page.locator('.ov-month').count(),12);
+      assert.equal(await page.locator('.ov-key li').count(),4);
+      assert(await page.locator('.ov-bands .is-free').count()>0);
+      assert(await page.locator('.ov-bands .is-memorial').count()>0);
+      assert((await page.locator('.ov-month>summary').first().innerText()).includes(lang==='en'?'Memorial Saturdays':'Поминальні суботи'));
       await page.locator('.ov-month>summary').first().click();
       await page.locator('.ov-week>summary').first().click();
       await page.locator('.ov-week [data-compare]').first().click();

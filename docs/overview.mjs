@@ -4,14 +4,25 @@ import {dayHash} from './day-links.mjs';
 const styles=['julian','revised','gregorian'];
 const supported=j=>Number.isInteger(j)&&j>=MIN_JDN&&j<=MAX_JDN;
 const dateCode=j=>encodeDate(jdnToGreg(j)).replaceAll('-','');
-const fastFree=/^(?:Святки|Суцільн|Посту немає|Fast[- ]free|No fast|Christmastide)/iu;
+const fastFreePeriod=/^(?:Святки|Суцільн|Fast[- ]free|Christmastide)/iu;
+const ordinaryDay=/^(?:Посту немає|Пісний період не позначено|No fast)/iu;
+const memorialTitle=/поминальна субота|memorial saturday/iu;
+
+// LiturgicalCalendar supplies the movable names. Demetrius Saturday is an
+// additional Menologion2019 commemoration and need not be the day's headline.
+function memorialOf(e){
+  if(e.j%7!==5)return '';
+  return [e.moving,...(e.saints||[])].find(name=>name&&memorialTitle.test(name))||'';
+}
 const brightWeek=/^(Світлий тиждень|Світла седмиця|Bright Week)$/iu;
 
 // Use the same liturgical records as Day. Distinguish a fast-free period from a fast.
 export function summaryOf(e,exactTitles){
   const titles=exactTitles(e).filter(t=>t&&!brightWeek.test(t.trim()));
   const fast=e.fasting?.trim()||'';
-  return {j:e.j,feast:titles.join(' · '),fast:fastFree.test(fast)?'':fast,
+  const free=fastFreePeriod.test(fast)?fast:'';
+  return {j:e.j,feast:titles.join(' · '),fast:free||ordinaryDay.test(fast)?'':fast,
+    free,memorial:memorialOf(e),
     great:!!e.great&&titles.length>0,saint:e.saints?.[0]||''};
 }
 
@@ -88,6 +99,13 @@ export function createOverview({state,tr,open,esc,rec,exactTitles,styleLabel,fd,
     ['January','February','March','April','May','June','July','August','September','October','November','December']:
     ['Січень','Лютий','Березень','Квітень','Травень','Червень','Липень','Серпень','Вересень','Жовтень','Листопад','Грудень'])[m-1];
   const civil=(j,year=false)=>fd(jdnToGreg(j),year);
+  function marks(days){
+    const free=days.filter(d=>d.free).length;
+    const dates=days.filter(d=>d.memorial).map(d=>civil(d.j));
+    return [free?tr('Днів у суцільних періодах','Days in fast-free periods')+' · '+free:'',
+      dates.length?tr('Поминальні суботи','Memorial Saturdays')+' · '+dates.join(', '):''].filter(Boolean).join(' · ');
+  }
+  const memorialLine=(name,title)=>name&&!title.includes(name)?'<p class="ov-memorial">'+esc(name)+'</p>':'';
   const calendarButton=j=>'<button type="button" class="text-button" data-j="'+j+'">'+tr('Відкрити день','Open day')+'</button>';
   const compareButton=j=>'<button type="button" class="text-button" data-compare="'+j+'">'+compareLabel()+'</button>';
   const failed=()=>tr('Бракує даних для цієї дати.','Data is unavailable for this date.');
@@ -99,7 +117,7 @@ export function createOverview({state,tr,open,esc,rec,exactTitles,styleLabel,fd,
         const names=exactTitles(e).join(' · ')||e.saints[0]||tr('Без окремого свята','No special feast');
         const fast=e.fasting||tr('Піст не зазначено','No fast marked');
         return '<section class="ov-card">'+heading+'<p class="ov-date">'+esc(fd(e.old))+'</p>'+
-          '<p>'+esc(names)+'</p><p class="muted">'+esc(fast)+'</p>'+
+          '<p>'+esc(names)+'</p>'+memorialLine(memorialOf(e),names)+'<p class="muted">'+esc(fast)+'</p>'+
           (style==='gregorian'?'<p class="muted">'+tr('Західна пасхалія. Читання подано в межах наявних календарних даних.',
             'Western Paschalion. Readings follow the limits of the available calendar.')+'</p>':'')+
           '<details data-rubrics="'+i+'"><summary>'+tr('Читання та устав','Readings and rubrics')+'</summary><div></div></details></section>';
@@ -122,19 +140,24 @@ export function createOverview({state,tr,open,esc,rec,exactTitles,styleLabel,fd,
     }catch{target.textContent=failed()}
   }
   function weekRows(days){
-    return days.map(({j,feast,fast,saint,great})=>
+    return days.map(({j,feast,fast,free,memorial,saint,great})=>
       '<article'+(j===state.j?' class="ov-current"':'')+'><strong>'+esc(weekday(j))+' · '+civil(j)+'</strong>'+
       (feast||saint?'<p'+(great?' class="ov-major"':'')+'>'+esc(feast||saint)+'</p>':'')+
+      memorialLine(memorial,feast||saint)+
       (fast?'<p class="ov-fast">'+esc(fast)+'</p>':'')+
+      (free?'<p class="ov-free">'+esc(free)+'</p>':'')+
       '<div class="ov-actions">'+calendarButton(j)+compareButton(j)+'</div></article>').join('');
   }
   function monthCard(m,days){
     const card=document.createElement('details');
     card.className='ov-month';
     const count=days.filter(d=>d.feast).length,fast=days.filter(d=>d.fast).length;
-    const bands=days.map(d=>'<i class="'+(d.feast?'is-feast ':'')+(d.great?'is-major ':'')+(d.fast?'is-fast':'')+'"></i>').join('');
+    const extra=marks(days);
+    const bands=days.map(d=>'<i class="'+(d.feast?'is-feast ':'')+(d.great?'is-major ':'')+
+      (d.fast?'is-fast ':'')+(d.free?'is-free ':'')+(d.memorial?'is-memorial':'')+'"></i>').join('');
     card.innerHTML='<summary><strong>'+monthLabel(m)+'</strong>'+
       '<span class="ov-count">'+tr('Днів зі святами','Feast days')+' '+count+' · '+tr('Пісних днів','Fasting days')+' '+fast+'</span>'+
+      (extra?'<span class="ov-count">'+esc(extra)+'</span>':'')+
       '<span class="ov-bands" aria-hidden="true">'+bands+'</span></summary>';
     card.addEventListener('toggle',()=>{
       if(!card.open||card.childElementCount>1)return;
@@ -144,7 +167,9 @@ export function createOverview({state,tr,open,esc,rec,exactTitles,styleLabel,fd,
         const range=civil(week[0].j)+(week.length>1?' – '+civil(end):'');
         const major=week.find(d=>d.great&&d.feast)||week.find(d=>d.feast);
         row.className='ov-week';
-        row.innerHTML='<summary>'+range+(major?'<span>'+esc(major.feast)+'</span>':'')+'</summary>';
+        const labels=marks(week);
+        row.innerHTML='<summary>'+range+(major?'<span>'+esc(major.feast)+'</span>':'')+
+          (labels?'<span>'+esc(labels)+'</span>':'')+'</summary>';
         row.addEventListener('toggle',()=>{
           if(row.open&&row.childElementCount===1)row.insertAdjacentHTML('beforeend',weekRows(week));
         });
@@ -167,6 +192,10 @@ export function createOverview({state,tr,open,esc,rec,exactTitles,styleLabel,fd,
       '<div class="ov-actions">'+field('feasts',labelFeasts())+field('fasts',labelFasts())+'</div>'+
       '<p class="muted">'+tr('Події за цивільний рік. Імпортуйте файл у свій календар один раз.','Events for the civil year. Import the file into your calendar once.')+'</p>'+
       '<button type="button" class="text-button" data-ics disabled>'+tr('Зберегти файл ICS','Save ICS file')+'</button></details>'+
+      '<ul class="ov-key">'+[['feast',labelFeasts()],['fast',labelFasts()],
+        ['free',tr('Суцільні тижні та Святки','Fast-free weeks and Christmastide')],
+        ['memorial',tr('Поминальні суботи','Memorial Saturdays')]].map(([k,label])=>
+          '<li><i aria-hidden="true" class="is-'+k+'"></i>'+esc(label)+'</li>').join('')+'</ul>'+
       '<p class="ov-status" role="status"></p><div class="ov-months"></div></section>'+
       '<section class="ov-compare" hidden></section></div>';
     open(tr('Огляд року','Year overview')+' · '+styleLabel(),html,'overview');
@@ -198,7 +227,8 @@ export function createOverview({state,tr,open,esc,rec,exactTitles,styleLabel,fd,
           all.push(...days);
           grid.append(monthCard(m,days));
           if(++m<=12){requestAnimationFrame(next);return}
-          status.textContent=tr('Свята позначено вгорі, пости внизу.','Feasts are marked above, fasts below.');
+          status.textContent=tr('Кожна смужка позначає один день. Розгорніть місяць, щоб побачити дати.',
+            'Each bar represents one day. Expand a month to see the dates.');
           ready=true;enableSave();
         }catch{status.textContent=failed()}
         grid.removeAttribute('aria-busy');

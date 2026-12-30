@@ -41,6 +41,7 @@ public final class YearOverview {
     private final String[] styles,months;
     private final List<CalendarDialog> stack=new ArrayList<>();
     private List<CalendarIcs.Day> days;
+    private java.util.Map<Integer,Marks> marks;
     private LinearLayout content;
     private ScrollView scroll;
     private EditText field;
@@ -74,7 +75,33 @@ public final class YearOverview {
         if(s.startsWith("П’ятниця"))return "Friday fast";
         return "One-day fast";
     }
-    private static List<CalendarIcs.Day> collect(CalendarData data,int year,CalendarStyle s,Locale lang){
+    // Display-only marks. The food permissions of an ordinary day do not mean
+    // it is part of a fast-free week. Leave ICS categories unchanged.
+    static final class Marks {
+        final boolean free;
+        final String memorial;
+        Marks(ChurchDate date,List<String> commemorations){
+            String fast=date.fasting();
+            free=fast.startsWith("Суцільний")||fast.startsWith("Святки");
+            String label="";
+            if(Math.floorMod(date.jdn,7)==5){
+                String movable=date.movable();
+                if(isMemorial(movable)){
+                    label="en".equals(date.locale.getLanguage())?FeastNames.english(movable):movable;
+                }else{
+                    // Menologion2019 appends Demetrius Saturday to the list of saints.
+                    for(String name:commemorations)if(isMemorial(name)){label=name;break;}
+                }
+            }
+            memorial=label;
+        }
+        private static boolean isMemorial(String text){
+            String s=text.toLowerCase(Locale.ROOT);
+            return s.contains("поминальна субота")||s.contains("memorial saturday");
+        }
+    }
+    private static List<CalendarIcs.Day> collect(CalendarData data,int year,CalendarStyle s,Locale lang,
+            java.util.Map<Integer,Marks> marks){
         int start=Math.max(CalendarMath.MIN_SUPPORTED,CalendarMath.gregorianToJdn(year,1,1));
         int end=Math.min(CalendarMath.MAX_SUPPORTED+1,CalendarMath.gregorianToJdn(year+1,1,1));
         ArrayList<CalendarIcs.Day> result=new ArrayList<>(366);
@@ -82,6 +109,7 @@ public final class YearOverview {
             if(Thread.currentThread().isInterrupted())break;
             ChurchDate d=new ChurchDate(j,s,lang);
             CalendarData.Day record=d.record(data);
+            if(marks!=null)marks.put(j,new Marks(d,record.saints));
             String feast="";
             if(!d.movable().isEmpty()||!record.feast.isEmpty()||CommemorationUi.pairedFixed(d)){
                 List<String> titles=CommemorationUi.titles(d,record);
@@ -153,10 +181,12 @@ public final class YearOverview {
         int token=++generation;
         loading=worker.submit(()->{
             try{
-                List<CalendarIcs.Day> result=collect(a.data,y,style,locale);
+                java.util.Map<Integer,Marks> indicators=new java.util.HashMap<>();
+                List<CalendarIcs.Day> result=collect(a.data,y,style,locale,indicators);
                 a.runOnUiThread(()->{
                     if(token!=generation||a.isDestroyed()||a.isFinishing())return;
                     days=result;
+                    marks=indicators;
                     render();
                     export.setEnabled(true);export.setAlpha(1f);
                 });
@@ -176,20 +206,26 @@ public final class YearOverview {
         return i<0||i>=days.size()?null:days.get(i);
     }
     private String summary(int start,int stop){
-        int feasts=0,fasts=0;
+        int feasts=0,fasts=0,free=0;
+        List<String> saturdays=new ArrayList<>();
         for(int j=start;j<stop;j++){
             CalendarIcs.Day d=day(j);
             if(d==null)continue;
             if(!d.feast.isEmpty())feasts++;
             if(!d.fast.isEmpty())fasts++;
+            Marks mark=marks.get(j);
+            if(mark.free)free++;
+            if(!mark.memorial.isEmpty())saturdays.add(civil(j));
         }
-        return (en?"Feast days · ":"Днів зі святами · ")+feasts+"\n"+(en?"Fasting days · ":"Пісних днів · ")+fasts;
+        return (en?"Feast days · ":"Днів зі святами · ")+feasts+"\n"+(en?"Fasting days · ":"Пісних днів · ")+fasts
+                +(free==0?"":"\n"+(en?"Days in fast-free periods · ":"Днів у суцільних періодах · ")+free)
+                +(saturdays.isEmpty()?"":"\n"+(en?"Memorial Saturdays · ":"Поминальні суботи · ")+String.join(", ",saturdays));
     }
     private void render(){
         content.removeAllViews();
         ui.heading(content,year+" · "+styles[style.ordinal()]);
-        ui.above(content,ui.metadata(en?"Civil dates. Bold numbers mark feasts. A dot marks fasting days.":
-            "Цивільні дати. Грубим шрифтом позначено свята, крапкою — пісні дні.",ui.muted),4);
+        ui.above(content,ui.metadata(en?"Civil dates. Bold numbers mark feasts.\n● Fasting day    ◆ Memorial Saturday\n═ Fast-free weeks and Christmastide":
+            "Цивільні дати. Жирним шрифтом позначено свята.\n● Пісний день    ◆ Поминальна субота\n═ Суцільні тижні та Святки",ui.muted),4);
         int available=Math.min(640,a.getResources().getConfiguration().screenWidthDp-32);
         int columns=available>=530?3:available>=280?2:1;
         float scale=a.getResources().getConfiguration().fontScale;
@@ -258,8 +294,21 @@ public final class YearOverview {
                 p.setColor(feast?ui.accent:ui.ink);p.setFakeBoldText(feast);
                 canvas.drawText(numbers[j-start],x,y+dy*.18f,p);
                 p.setFakeBoldText(false);
+                Marks mark=marks.get(j);
                 if(!d.fast.isEmpty()){
                     p.setColor(ui.accent);canvas.drawCircle(x,y+dy*.39f,dy*.068f,p);
+                }
+                p.setColor(ui.ink);
+                if(mark.free){
+                    float half=dx*.27f;
+                    canvas.drawRect(x-half,y+dy*.29f,x+half,y+dy*.35f,p);
+                    canvas.drawRect(x-half,y+dy*.40f,x+half,y+dy*.46f,p);
+                }
+                if(!mark.memorial.isEmpty()){
+                    float h=dy*.075f,top=y-dy*.39f;
+                    canvas.save();canvas.rotate(45,x,top);
+                    canvas.drawRect(x-h,top-h,x+h,top+h,p);
+                    canvas.restore();
                 }
             }
         }
@@ -294,6 +343,8 @@ public final class YearOverview {
             if(d==null)continue;
             ChurchDate cd=new ChurchDate(j,style,locale);
             String detail=d.feast.isEmpty()?cd.record(a.data).headline():d.feast;
+            String memorial=marks.get(j).memorial;
+            if(!memorial.isEmpty()&&!detail.contains(memorial))detail+="\n"+memorial;
             box.addView(ui.link(0,cd.weekday()+" · "+civil(j),detail+"\n"+fasting(cd,en,true),()->compare(d.jdn)));
             ui.rule(box);
         }
@@ -306,7 +357,10 @@ public final class YearOverview {
         for(CalendarStyle s:CalendarStyle.values()){
             ChurchDate cd=new ChurchDate(j,s,locale);
             ui.heading(box,styles[s.ordinal()]+" · "+ChurchDate.full(cd.old,locale));
-            List<String> titles=CommemorationUi.titles(cd,cd.record(a.data));
+            CalendarData.Day record=cd.record(a.data);
+            List<String> titles=CommemorationUi.titles(cd,record);
+            String memorial=new Marks(cd,record.saints).memorial;
+            if(!memorial.isEmpty()&&!titles.contains(memorial))titles.add(memorial);
             for(String title:titles)ui.above(box,ui.reading(title,CalendarUi.READING_SP,ui.ink),6);
             ui.above(box,ui.body(fasting(cd,en,true),ui.muted),6);
             if(s==CalendarStyle.GREGORIAN)ui.above(box,ui.metadata(
@@ -387,7 +441,7 @@ public final class YearOverview {
                 try{
                     CalendarStyle style=CalendarStyle.of(args.getInt("style"));
                     Locale locale=en?Locale.ENGLISH:Locale.forLanguageTag("uk-UA");
-                    List<CalendarIcs.Day> data=collect(CalendarData.load(context),args.getInt("year"),style,locale);
+                    List<CalendarIcs.Day> data=collect(CalendarData.load(context),args.getInt("year"),style,locale,null);
                     byte[] bytes=CalendarIcs.build(data,style,en,args.getBoolean("feasts"),args.getBoolean("fasts"),
                             System.currentTimeMillis()).getBytes(StandardCharsets.UTF_8);
                     try(OutputStream out=context.getContentResolver().openOutputStream(uri,"wt")){
