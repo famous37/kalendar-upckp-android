@@ -51,14 +51,17 @@ final class DayPage {
         DayLayout.evening(a,page,date,layout);
         // Keep saints virtualised. Place any following sections in the existing footer.
         LinearLayout below=ui.column(),target=page;
-        java.util.List<String> saints=layout.visible("saints")?record.saints:java.util.Collections.emptyList();
+        java.util.LinkedHashSet<String> distinct=new java.util.LinkedHashSet<>();
+        if(layout.visible("saints"))distinct.addAll(record.saints);
+        distinct.remove(record.feast);
+        distinct.remove(movable);
+        distinct.remove(record.note);
+        java.util.List<String> saints=new java.util.ArrayList<>(distinct);
         for(String section:layout.order){
             // Keep the related-date links even when icons are disabled.
             if("icons".equals(section)){
                 if(work!=null){
                     illustration(target,work);
-                    TextView caption=ui.metadata(Artwork.title(work),ui.muted);
-                    caption.setGravity(Gravity.CENTER);ui.above(target,caption,2);
                 }
                 java.util.List<Artwork.Work> additionalWorks=a.prefs.getBoolean("show_icons",true)?Artwork.additionalWorksForDate(a,date):java.util.Collections.emptyList();
                 for(Artwork.Work additional:additionalWorks){
@@ -202,7 +205,8 @@ final class DayPage {
     }
     private void feast(LinearLayout page,String name) {
         TextView title=ui.editorialTitle(DayAppearance.title(name),FEAST_TITLE_SP,ui.ink);
-        title.setGravity(Gravity.CENTER); title.setTextIsSelectable(true);
+        title.setGravity(Gravity.CENTER);
+        LifeLinks.bind(a,date,title,name,true);
         ui.above(page,title,3);
     }
 }

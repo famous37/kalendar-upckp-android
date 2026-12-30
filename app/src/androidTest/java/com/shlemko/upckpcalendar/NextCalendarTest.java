@@ -52,17 +52,29 @@ public class NextCalendarTest {
         title("Матеріяли офлайн");pressBack();
         rule.getScenario().onActivity(a->assertEquals(5,a.date.civil[1]));
     }
-    @Test public void januaryEighthKeepsItsCalendarWhenThereIsNoSeparateLife(){
+    @Test public void januaryEighthUsesThePreviousChurchYearAndOpensOneLife(){
         int selected=CalendarMath.gregorianToJdn(2027,1,8);
         rule.getScenario().onActivity(a->{
             a.selectDay(selected);
             assertEquals("",SaintLibrary.dayLink(a,a.date));
-            assertEquals("Житія дня",SaintLibrary.dayLink(a,new ChurchDate(selected+6,CalendarStyle.JULIAN,a.date.locale)));
+            assertEquals("@euthymius_sardis",LifeLinks.find(a,a.date,a.date.record(a.data).saints.get(0)));
+            assertEquals("@evaristus_studite",LifeLinks.find(a,a.date,a.date.record(a.data).saints.get(2)));
+            ChurchDate nicholas=new ChurchDate(CalendarMath.gregorianToJdn(2026,12,19),CalendarStyle.JULIAN,a.date.locale);
+            String name=nicholas.record(a.data).saints.get(0);
+            assertEquals("@nicholas_myra",LifeLinks.find(a,nicholas,name));
+            assertEquals(null,LifeLinks.find(a,a.date,name));
             SaintLibrary.show(a);
         });
-        for(String s:new String[]{"26 грудня 2026","8 січня 2027","Собор Пресвятої Богородиці","Євареста"})
+        for(String s:new String[]{"26 грудня 2026","8 січня 2027","Собор Пресвятої Богородиці","Преподобний Єварест Студит"})
             onView(withText(containsString(s))).inRoot(isDialog()).perform(ReaderTestActions.safeScrollTo()).check(matches(isDisplayed()));
         onView(withText("Апостол Андрій Первозваний")).inRoot(isDialog()).check(androidx.test.espresso.assertion.ViewAssertions.doesNotExist());
+        pressBack();
+        rule.getScenario().onActivity(a->{
+            android.widget.TextView row=new android.widget.TextView(a);
+            LifeLinks.bind(a,a.date,row,a.date.record(a.data).saints.get(2),false);
+            assertTrue(row.performClick());
+        });
+        title("Житіє");
         pressBack();
         rule.getScenario().onActivity(a->assertEquals(selected,a.date.jdn));
     }

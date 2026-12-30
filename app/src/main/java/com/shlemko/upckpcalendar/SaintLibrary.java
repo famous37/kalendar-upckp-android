@@ -13,7 +13,6 @@ import java.text.Collator;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Locale;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -62,13 +61,9 @@ final class SaintLibrary {
         boolean english="en".equals(d.locale.getLanguage());
         try{
             JSONArray entries=records(a,false);
-            String mmdd=String.format(Locale.ROOT,"%02d-%02d",d.old[1],d.old[2]);
             boolean history=false;
             for(int i=0;i<entries.length();i++){
                 JSONObject item=entries.getJSONObject(i);
-                JSONArray dates=item.getJSONArray("dates");
-                for(int k=0;k<dates.length();k++)if(mmdd.equals(dates.getString(k)))
-                    return english?"Lives for this day":"Житія дня";
                 history|=anyEvent(item.optJSONArray("history"),d);
             }
             if(history||anyEvent(records(a,true),d))return english?"On this day in Church history":"Цього дня в історії Церкви";
@@ -76,9 +71,10 @@ final class SaintLibrary {
         return "";
     }
 
-    static void show(MainActivity a){ new SaintLibrary(a).dialog.show(); }
+    static void show(MainActivity a){ new SaintLibrary(a,null).dialog.show(); }
+    static void openLife(MainActivity a,String key){new SaintLibrary(a,key);}
 
-    private SaintLibrary(MainActivity a){
+    private SaintLibrary(MainActivity a,String requested){
         this.a=a;
         ui=a.ui;
         day=a.date;
@@ -92,7 +88,16 @@ final class SaintLibrary {
         page.addView(context);
         try{
             JSONArray data=records(a,false);
-            for(int i=0;i<data.length();i++)saints.add(new Saint(data.getJSONObject(i)));
+            for(int i=0;i<data.length();i++){
+                JSONObject entry=data.getJSONObject(i);
+                if(requested!=null){
+                    if(requested.equals(entry.getString("key"))){
+                        profile(new Saint(entry));
+                        return;
+                    }
+                }else saints.add(new Saint(entry));
+            }
+            if(requested!=null)throw new JSONException("Unknown saint");
             JSONArray milestones=records(a,true);
             for(int i=0;i<milestones.length();i++){
                 Event entry=new Event(null,milestones.getJSONObject(i),"");
@@ -104,10 +109,11 @@ final class SaintLibrary {
         }catch(JSONException|IllegalArgumentException e){
             for(String name:day.record(a.data).saints)ui.above(page,ui.body(name,ui.ink),8);
             page.addView(ui.metadata(tr("Житія недоступні.","Lives unavailable."),ui.muted));
+            if(requested!=null)dialog.show();
             return;
         }
 
-        mode=ui.selector(new String[]{tr("На вибраний день","Selected day"),tr("Покажчик святих","Index of saints"),
+        mode=ui.selector(new String[]{tr("На вибраний день","Selected day"),tr("Житія офлайн","Offline lives"),
                 tr("Історія Церкви","Church history")},0,title);
         ui.above(page,mode,12);
         query=ui.field();
@@ -292,10 +298,14 @@ final class SaintLibrary {
         if(byDay){
             CalendarData.Day record=day.record(a.data);
             if(!record.saints.isEmpty()){
-                ui.heading(results,tr("Пам’яті дня","Calendar commemorations"));
-                for(String name:record.saints){
+                boolean headed=false;
+                for(String name:new java.util.LinkedHashSet<>(record.saints)){
+                    Object target=LifeLinks.find(a,day,name);
+                    if(target instanceof String&&((String)target).startsWith("@"))continue;
+                    if(!headed)ui.heading(results,tr("Пам’яті дня","Calendar commemorations"));
+                    headed=true;
                     TextView row=ui.reading(name,CalendarUi.READING_SP,ui.ink);
-                    row.setTextIsSelectable(true);
+                    LifeLinks.bind(a,day,row,name,false);
                     ui.above(results,row,8);
                 }
             }

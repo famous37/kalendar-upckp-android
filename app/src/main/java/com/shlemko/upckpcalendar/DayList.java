@@ -40,24 +40,17 @@ final class DayList extends RecyclerView {
                 LinearLayout row=ui.column();
                 row.setLayoutParams(new RecyclerView.LayoutParams(-1,-2));
                 TextView text=ui.reading("",CalendarUi.READING_SP,ui.ink);
-                text.setTextIsSelectable(true);
-                ui.pad(text,0,8,0,8);
-                LinearLayout line=ui.row();
-                line.setGravity(android.view.Gravity.CENTER_VERTICAL);
-                line.addView(text,ui.flex());
-                line.addView(ui.icon(R.drawable.ic_date_jump,ui.accent,"",()->{}),ui.box(48,48));
-                row.addView(line,ui.box(-1,-2));
+                text.setMinimumHeight(ui.dp(48));
+                text.setGravity(android.view.Gravity.CENTER_VERTICAL);
+                ui.pad(text,0,10,0,10);
+                row.addView(text,ui.box(-1,-2));
                 ui.rule(row);
                 return new Holder(row,text);
             }
             @Override public void onBindViewHolder(Holder holder,int position){
                 if(holder.text!=null){
                     String saint=saints.get(position-1);
-                    holder.text.setText(saint);
-                    View add=((ViewGroup)holder.text.getParent()).getChildAt(1);
-                    add.setContentDescription(("en".equals(viewedDate.locale.getLanguage())?
-                            "Add name day · ":"Додати іменини · ")+saint);
-                    add.setOnClickListener(v->PersonalCalendar.addSaint(a,viewedDate,saint));
+                    LifeLinks.bind(a,viewedDate,holder.text,saint,false);
                 }
             }
         });
