@@ -48,6 +48,8 @@ const inventory=[
   "2/5/nicholas_thursday/5,5,5,5,5,5,6,6",
   "2/6/cross_friday/6,6,6,6,6,6,6,6/theotokos_friday",
   "2/6/theotokos_friday/5,5,5,5,5,5,5,5",
+  "2/7/saints_saturday/6,6,7,6,6,6,6,6/departed_saturday",
+  "2/7/departed_saturday/7,5,5,5,4,5,5,5",
   "2/2/theotokos_supplicatory/5,5,5,5,5,1,5,5,5",
   "2/3/theotokos_supplicatory_tuesday/5,5,5,5,5,1,5,5,5",
   "2/4/theotokos_supplicatory_wednesday/5,5,5,5,5,1,5,5,5",
@@ -99,6 +101,8 @@ export function validBookList(list){
     for(const key of ['beforeSessional','closing']){
       if(b.evening?!text(b[key]):key in b)return false;
     }
+    if(b.key==='departed_saturday'?(!text(b.condition)||!b.title.endsWith(
+       b.condition[0].toLowerCase()+b.condition.slice(1))):'condition' in b)return false;
     if('paired' in b){
       const next=list[i+1];
       if(!Array.isArray(b.paired)||b.paired.length!==3||!text(b.paired[0])||
@@ -181,8 +185,7 @@ export async function showOctoechos(tone,{lang,open,tr,esc}){
       area.innerHTML=selected.map((b,i)=>'<button type="button" class="result" data-canon="'+i+'"><span class="name">'+esc(bookLabel(b.title))+(b.evening?'<small>'+esc(b.evening)+'</small>':'')+'</span></button>').join('');
       if(day.value!=='0'&&day.value!=='1'&&hasWeekdays&&selected[0]?.paired){
         const caption=tr('Утреня · обидва канони за піснями','Matins · both canons by ode');
-        const condition=day.value==='7'?'<small>'+tr('Коли немає Мінеї або під час поминання над кутею',
-          'When there is no Menaion or at a memorial over kollyva')+'</small>':'';
+        const condition=selected[1].condition?'<small>'+esc(selected[1].condition)+'</small>':'';
         area.insertAdjacentHTML('afterbegin','<button type="button" class="result" data-paired><span class="name">'+
           caption+condition+'</span></button>');
       }

@@ -206,7 +206,7 @@ public class ReaderSelectionsTest {
         pressBack();
         openRow("Ode 9");
         contains("Saturday · canon to the saints at Matins");
-        contains("Saturday · canon for the departed when there is no Menaion or at the memorial over kollyva");
+        contains("Saturday · canon for the departed when there is no Menaion or at a memorial over kollyva");
         selectable("With joy let us honour the sacred contests");
         selectable("As the merciful God who loves mankind");
         pressBack();pressBack();

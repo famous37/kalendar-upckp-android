@@ -90,7 +90,12 @@ for lang in ('uk','en'):
     departed=one('departed_saturday')
     assert departed['day']==7 and ('Мінеї' if lang=='uk' else 'Menaion') in departed['title']
     assert [i for i,row in enumerate(departed['groups'][0][1]) if row[0] in ('Приспів','Refrain')]==[1,3]
-    for canon in (one('saints_saturday'),departed):
+    departed2=next(b for b in pack if b['key']=='departed_saturday' and b['tone']==2)
+    assert departed2['condition']==('Коли немає Мінеї' if lang=='uk' else 'When there is no Menaion')
+    kollyva='кутею' if lang=='uk' else 'kollyva'
+    assert kollyva in departed['condition'] and kollyva not in departed2['title']
+    for j in (1,3):assert departed2['groups'][0][1][j]==departed['groups'][0][1][j]
+    for canon in [b for b in pack if b['key'] in ('saints_saturday','departed_saturday')]:
         for _,rows in canon['groups']:
             assert rows[-2][0].startswith(('Слава…','Glory…'))
             assert rows[-1][0].startswith(('І нині…','Both now…'))

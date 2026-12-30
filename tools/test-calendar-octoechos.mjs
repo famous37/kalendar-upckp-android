@@ -29,6 +29,13 @@ for(const lang of ['uk','en']){
    assert(!validBookList(invalid));
    assert(!validBookList([{...pack[0],[field]:'wrong service'},...pack.slice(1)]));
  }
+ const mislabelled=structuredClone(pack);
+ const memorials=mislabelled.filter(b=>b.key==='departed_saturday');
+ assert.notEqual(memorials[0].condition,memorials[1].condition);
+ memorials[1].condition=memorials[0].condition;
+ assert(!validBookList(mislabelled));
+ delete memorials[1].condition;
+ assert(!validBookList(mislabelled));
  const missing=structuredClone(pack);
  delete missing.find(b=>b.paired).paired;
  assert(!validBookList(missing));

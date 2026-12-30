@@ -358,3 +358,25 @@ The first canon uses the Sunday cross-resurrection irmoi 1, 5, 6 and 8, Monday C
 - [Ukrainian Friday](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-2-pyatnytsya/) 51–226 confirms the same full order including repeated irmoi 89 and 176.
 - [Greek Friday](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone2Fri.htm) 107–711 and [second Greek witness](https://azbyka.ru/otechnik/greek/oktoih-na-grecheskom-jazyke/2) 1339–1456 have the same Cross canon with textual variants but a different Marian canon. The latter includes an extra stanza in ode 7. Its additional stanzas and acrostic do not belong to the Slavonic recension. Direct Greek locators are limited to the Cross canon and the shared Marian irmoi 1, 6 and 8.
 - The editorial notes record variants in the forms of martyrdom in ode 4 and the wording about weakness in ode 5. The reading of Isaac’s release in ode 9 follows the Greek construction. The unusual Marian invocations in odes 1 and 9 remain provisional. Both languages are independent reading drafts.
+
+## Субота, глас 2 · Saturday Matins
+
+У першому каноні 41 тропар, у другому 31 тропар і два приспіви. Разом з 16 ірмосами це 90 позицій. Введено 74 нові двомовні тексти, повторно використано 14 ірмосів і обидва приспіви. Всі 16 пар «Слава…» й «І нині…» звірено з українським порядком.
+
+**Умова другого канону.** Слов’янський текст, рядок 190, паралельний рядок 224 і друкована сторінка PDF 171 вказують на відсутність Мінеї. Український рядок 60 уточнює, що немає канону в Мінеї. Для цього гласу використано позначку `if_no_menaion`. Згадки про кутю тут немає. Заголовок і правила добору першого гласу не слід переносити на другий. Приспіви в першій пісні другого канону, рядки 195 і 199, відповідають рядкам 65 і 69 української версії. Одразу після восьмої пісні йде дев’ята. Закінчення в рядку 351 містить «Достойно є…», єктенію, світильний дня і звичайні псалми. Окрема вказівка на поклін відсутня.
+
+| Canon | Counts including the irmos | New texts | References |
+| --- | --- | ---: | ---: |
+| saints_saturday | 6,6,7,6,6,6,6,6 | 42 | 7 |
+| departed_saturday | 7,5,5,5,4,5,5,5 | 32 | 9 |
+
+### Witnesses compared 2026-12-30
+
+- [Slavonic](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/2_7.html) 177–351 and [parallel Slavonic](https://blagovist.info/oktoikh-hlas-2-subota) 211–391. After normalising accents, punctuation, case and spacing, 89 of 90 match verbatim. The parallel includes a parenthetical variant in the fifth hymn position after the irmos for the departed, Ode 1. The primary reading is supported by Greek 171.
+- [Printed Slavonic](https://myrrh-bearers.org/publications/Octoechos-Slavonic.pdf#page=171), PDF 171–176. The conditional rubric and both refrains are on page 171. Page 175 confirms the difficult reading of the first troparion of the departed in Ode 8. Page 176 confirms the closing order.
+- [Ukrainian](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-2-subota-2/) 45–230. All 90 placements have corresponding source lines. In the first canon’s fourth ode the departed precede the holy women, and Glory belongs to the latter.
+- [Greek Saturday](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone2Sat.htm) 104–669. The 86 corresponding stanzas or incipits are marked individually. The two refrains differ and there are no counterparts here for Slavonic 295 and 315. The fourth ode of the first canon reverses the order of the two stanzas at 233 and 235. [Greek Heirmologion](https://azbyka.ru/otechnik/greek/irmologij-i-samoglasny-na-grecheskom-jazyke/) 3250–3265 gives the full initial irmos for the departed.
+
+The first seven irmoi of the saints canon are shared with Tuesday’s penitential canon. Ode 9 is new. The second canon has one new irmos at Ode 1 and uses Monday and Wednesday Compline and the resurrection cycle for the others. Its two refrains reference the identical Tone 1 Saturday texts, keeping the source lines and positions for Tone 2.
+
+The translation checker and both language renderers passed in memory. The tests cover counts, distinct doxologies, references, source locators and the order of the two refrains. The book title must reflect this tone’s conditional rubric in the integrating reader. These are independent reading drafts for ecclesiastical review.

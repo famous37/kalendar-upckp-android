@@ -66,6 +66,8 @@ final class OctoechosReader {
         "2/5/nicholas_thursday/5,5,5,5,5,5,6,6",
         "2/6/cross_friday/6,6,6,6,6,6,6,6/theotokos_friday",
         "2/6/theotokos_friday/5,5,5,5,5,5,5,5",
+        "2/7/saints_saturday/6,6,7,6,6,6,6,6/departed_saturday",
+        "2/7/departed_saturday/7,5,5,5,4,5,5,5",
         "2/2/theotokos_supplicatory/5,5,5,5,5,1,5,5,5",
         "2/3/theotokos_supplicatory_tuesday/5,5,5,5,5,1,5,5,5",
         "2/4/theotokos_supplicatory_wednesday/5,5,5,5,5,1,5,5,5",
@@ -112,6 +114,12 @@ final class OctoechosReader {
             if(!(b.get("day") instanceof Integer)||!(b.get("evening") instanceof String)
                     ||text(b.get("evening"))!=b.getString("key").startsWith("theotokos_supplicatory"))
                 throw new IllegalArgumentException();
+            if(b.getString("key").equals("departed_saturday")){
+                if(!text(b.opt("condition")))throw new IllegalArgumentException();
+                String cue=b.getString("condition");
+                if(!b.getString("title").endsWith(Character.toLowerCase(cue.charAt(0))+cue.substring(1)))
+                    throw new IllegalArgumentException();
+            }else if(b.has("condition"))throw new IllegalArgumentException();
             boolean compline=text(b.get("evening"));
             for(String field:new String[]{"beforeSessional","closing"}){
                 if(compline?!text(b.opt(field)):b.has(field))throw new IllegalArgumentException();
@@ -227,8 +235,7 @@ final class OctoechosReader {
                                     JSONObject second=data.optJSONObject(i+1);
                                     String label=en?"Matins · both canons by ode":"Утреня · обидва канони за піснями";
                                     String title=names[filter]+(en?" · Matins canons":" · Канони утрені");
-                                    String condition=filter==7?(en?"When there is no Menaion or at a memorial over kollyva":
-                                            "Коли немає Мінеї або під час поминання над кутею"):"";
+                                    String condition=second.optString("condition");
                                     entries.addView(ui.link(R.drawable.ic_book,label,condition,
                                             ()->read(a,first,en,second,title)));
                                 }

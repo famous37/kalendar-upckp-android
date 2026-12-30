@@ -23,7 +23,7 @@ BOOKS = {
     'cross_friday': ('П’ятниця · канон Чесному й Животворчому Хресту на утрені', 'Friday · canon to the Precious and Life-giving Cross at Matins'),
     'theotokos_friday': ('П’ятниця · канон Пресвятій Богородиці на утрені', 'Friday · canon to the Most Holy Theotokos at Matins'),
     'saints_saturday': ('Субота · канон святим на утрені', 'Saturday · canon to the saints at Matins'),
-    'departed_saturday': ('Субота · канон за спочилих, коли немає Мінеї або над кутею', 'Saturday · canon for the departed when there is no Menaion or at the memorial over kollyva'),
+    'departed_saturday': ('Субота · канон за спочилих', 'Saturday · canon for the departed'),
     'theotokos_supplicatory': ('На понеділок · молебний канон Богородиці на повечір’ї','For Monday · supplicatory canon to the Theotokos at Compline'),
     'theotokos_supplicatory_tuesday': ('На вівторок · канон Богородиці на повечір’ї','For Tuesday · canon to the Theotokos at Compline'),
     'theotokos_supplicatory_wednesday': ('На середу · канон Богородиці на повечір’ї','For Wednesday · canon to the Theotokos at Compline'),
@@ -203,6 +203,15 @@ def render(records,books,lang):
             title=('На понеділок · похвальний канон Богородиці на повечір’ї',
                    'For Monday · canon of praise to the Theotokos at Compline')[i]
         out.append(dict(key=key,tone=tone,day=day,evening=evening,title=title,source=url,groups=groups))
+        if key=='departed_saturday':
+            condition={
+                'when_no_menaion_or_at_memorial_over_koliva':(
+                    'Коли немає Мінеї або під час поминання над кутею',
+                    'When there is no Menaion or at a memorial over kollyva'),
+                'if_no_menaion':('Коли немає Мінеї','When there is no Menaion')
+            }[book['rubric']][i]
+            out[-1]['condition']=condition
+            out[-1]['title']+=(', ' if not i else ' ')+condition[0].lower()+condition[1:]
         if book.get('paired_key'):
             partner=books[book['paired_key'],tone]
             assert partner[2]==day and partner[0]==url

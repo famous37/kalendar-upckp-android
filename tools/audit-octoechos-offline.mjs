@@ -46,6 +46,7 @@ export async function auditOctoechos(browser,base,lang,width){
            const pair=q('[data-paired]');
            check(pair.scrollWidth<=pair.clientWidth+1,'paired width '+d);
            check(!!pair.querySelector('small')===(d===7),'Saturday condition '+d);
+           if(d===7)check(pair.querySelector('small').textContent===choices[1].condition,'condition '+t);
            pair.click();
            const parts=all('#octoechosText details');
            check(parts.length===8,'paired odes');

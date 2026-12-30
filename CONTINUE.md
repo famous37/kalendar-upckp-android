@@ -12,7 +12,7 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 ### Наступний блок · Next work
 
-- Етап 135. Додати обидва канони суботи з окремим приписом для другого гласу. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
+- Етап 136. Звірити редакцію з чистої копії, перевірити Android, браузер і перелік відкритих завдань. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
 - Check Greek, Slavonic and Ukrainian witnesses. Review both generated indices with `python3 tools/build-octoechos.py --refresh-index`. Keep one commit per block.
 - Для 25 травня при збігу з Вознесінням потрібен окремий місцевий припис. Слово «спасительному» лишено без наголосу до прямого підтвердження. The 25 May coincidence and the unmarked adjective still need direct local evidence.
 
@@ -303,6 +303,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 133. Четвер другого гласу, 82 позиції. Збережено по п’ять тропарів у двох останніх піснях канону святителеві Миколаю. The complete Ukrainian ninth ode is compared once. The Greek edition contains a different Nicholas canon.
 
 134. П’ятниця другого гласу. Додано 88 позицій. Канон Хресту використовує дев’ятий ірмос Богоявлення. Friday Matins links all sixteen irmoi to the shared sources.
+
+135. Субота другого гласу. 90 позицій. Умова заупокійного канону береться з його власного припису. Both readers now include 12 weekday Matins pairs across Tones 1 and 2, with 2,659 placements in each language across the edition.
 
 ### Повторна перевірка · Reproduce
 
