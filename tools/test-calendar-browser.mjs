@@ -514,7 +514,7 @@ try {
   assert.equal(await page.inputValue('#octoechosTone'),'8');
   await page.selectOption('#octoechosTone','1');
   const dayFilter=page.locator('#octoechosDay');
-  for(const [index,expected] of [19,3,4,4,2,2,2,2].entries()){
+  for(const [index,expected] of [21,3,4,4,4,2,2,2].entries()){
     await dayFilter.selectOption(String(index));
     assert.equal(await page.locator('[data-canon]').count(),expected);
   }

@@ -64,3 +64,13 @@ The independent bilingual reading remains distinct from the linked Ukrainian edi
 Покаянний канон має 40 тропарів, канон Предтечі — 34. Збережено по вісім ірмосів у кожному. Сім ірмосів збігаються з каноном повечір’я на вівторок, п’ятий — з повечір’ям на четвер. У Богородичному п’ятої пісні покаянного канону йдеться про дві волі й одну Іпостась. У сьомій пісні другого канону перед Богородичним є Троїчний.
 
 The Greek heading of each canon names Joseph. The Greek Forerunner Ode 8 supplies its own irmos (601) and an additional troparion (627). Neither belongs to the Slavonic sequence. The Ukrainian text (201–208) likewise calls for the same irmos and gives four stanzas. The shared reference follows those two witnesses. Both readers now show explicit repeat instructions without doubling the selectable text.
+
+### Середа, глас 1 · Wednesday, Tone 1
+
+[Слов’янська утреня](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/1_4.html) · [Другий слов’янський текст](https://blagovist.info/oktoikh-hlas-1-sereda) · [Грецький Октоїх](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone1Wed.htm).
+
+Тексти 81 позиції обох канонів збіглися у двох слов’янських джерелах після усунення відмінностей у наголосах, пробілах, розділових знаках і регістрі. Канон Чесному й Животворчому Хресту має 40 тропарів, Богородичний — 25. У кожному по вісім ірмосів. 11 ірмосів узято з уже наявних записів. Перший тропар другого канону позначено до повтору в піснях 3, 4, 6, 7, 8, 9. У п’ятій пісні такого припису немає. У третій пісні Ісус Навин провіщає затьмарення світил. У шостій розрізнено дві ріки прощення і дві волі Христа.
+
+The Greek witness confirms the Cross canon’s structure. Its alphabetical Theotokos canon differs from the Slavonic one. The latter supplies the entire second sequence. Editorial notes record variant readings in Odes 4, 5, 6 and 9. Both translations await local edition review. The Magnificat and bows after Ode 8 and the closing rubrics are source metadata. No automatic liturgical appointment follows from them.
+
+[Українська утреня](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-1-sereda/) підтверджує шість позначок повтору в рядках 92, 111, 148, 165, 184, 205.

@@ -1,0 +1,870 @@
+{
+  "schema_version": 1,
+  "corpus": "octoechos",
+  "cycle": "weekday",
+  "tone": 1,
+  "liturgical_day": "wednesday",
+  "service": "matins",
+  "status": "draft_translations_for_editorial_review",
+  "source_language": "cu",
+  "translation_languages": [
+    "uk",
+    "en"
+  ],
+  "source_url": "https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/1_4.html",
+  "parallel_source_url": "https://blagovist.info/oktoikh-hlas-1-sereda",
+  "greek_comparison_url": "https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone1Wed.htm",
+  "source_locator_note": "Church Slavonic text, lines 181–337 on 2026-12-30. All 81 stanzas including irmoi matched the parallel Slavonic text with punctuation, accents, case and spacing normalised. Incipits identify the stanzas when line breaks change.",
+  "scope_note": "Wednesday Matins. The two canons are read ode by ode. The Slavonic witness supplies the troparia of the second canon and the six repeat cues. No repeat is inferred in Ode 5. The fixed parts and the variable choice of exapostilarion are outside these two canons.",
+  "canon_order": "interleave_by_ode",
+  "canons": [
+    {
+      "canon": "cross_wednesday",
+      "attributed_author": "Joseph the Hymnographer",
+      "acrostic_source": "Крестом спасаемь есмь, пострадавшаго Владыки",
+      "odes": [
+        {
+          "ode": 1,
+          "irmos": {
+            "status": "existing_text_reference",
+            "ref": "octoechos.weekday.1.fri.compline.theotokos.1.irmos",
+            "source_line": 184,
+            "source_incipit": "Горькия работы избавлься"
+          },
+          "hymns": [
+            {
+              "id": "octoechos.weekday.1.wed.matins.cross.1.1",
+              "kind": "troparion",
+              "theme": "cross",
+              "source_line": 186,
+              "source_incipit": "На Кресте воздвизаемь",
+              "uk": "Коли Тебе, Христе, підносили на Хрест, Ти підніс із Собою впалу людину й скинув усю ворожу силу, Слове. Тому оспівую Твої страсті, бо Ти постраждав і визволив мене від пристрастей.",
+              "en": "When You were lifted up on the Cross, O Christ, You raised fallen man with You and overthrew all the power of the enemy, O Word. So I sing of Your Passion, for You suffered and delivered me from the passions."
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.cross.1.2",
+              "kind": "troparion",
+              "theme": "cross",
+              "source_line": 187,
+              "source_incipit": "Славы Господь",
+              "uk": "Ти, Господь слави, що славою увінчав людину, увінчався терням, щоб природа наша, яка родила терня, стала плодоносною, Насадителю божественних діл.",
+              "en": "You are the Lord of glory who crowned man with glory. You were crowned with thorns that our nature, which bore thorns, might bear fruit, O Planter of divine deeds."
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.cross.1.3",
+              "kind": "troparion",
+              "theme": "martyrion",
+              "source_line": 189,
+              "source_incipit": "Святых собор",
+              "uk": "Пресвятий собор святих, що за законом звершили свій подвиг, потоками святої крови освятив усе творіння й силою Бога Отця поклав край нечистим жертвам, що їх приносили бісам.",
+              "en": "The most holy assembly of the saints, having striven lawfully, hallowed all creation with streams of holy blood and by the power of God the Father put an end to the foul sacrifices offered to demons."
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.cross.1.4",
+              "kind": "troparion",
+              "theme": "martyrion",
+              "source_line": 190,
+              "source_incipit": "Ваша всесвятии",
+              "uk": "Всесвяті мученики, хмари мук не сховали ваших витривалих подвигів. Тому, славні, ви сяєте ясніше від соняшного проміння, осяваючи всіх світлом спасіння.",
+              "en": "All-holy martyrs, the clouds of torment could not hide your steadfast struggles. So you shine more brightly than the rays of the sun, O glorious ones, flashing forth the light of salvation."
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.cross.1.5",
+              "kind": "troparion",
+              "theme": "theotokion",
+              "source_line": 192,
+              "source_incipit": "Оружием снедашеся",
+              "uk": "Меч страждань Твого Сина пронизував Тебе, Пречиста, коли Ти бачила, як Його проколюють списом, а Він відвертає меч, що в раю заступав вірним вхід до Божої оселі.",
+              "en": "The sword of Your Son’s Passion pierced You, O Most Pure One, as You saw Him pierced by a spear and turning aside the sword in Paradise that barred the faithful from entering the dwelling of God."
+            }
+          ]
+        },
+        {
+          "ode": 3,
+          "irmos": {
+            "id": "octoechos.weekday.1.wed.matins.cross.3.irmos",
+            "kind": "irmos",
+            "source_line": 206,
+            "source_incipit": "Не мудростию",
+            "uk": "Нехай смертний хвалиться не своєю мудрістю й багатством, а вірою в Господа, православно взиваючи до Христа Бога й повсякчас співаючи: «На камені Твоїх заповідей утверди мене, Владико!»",
+            "en": "Let no mortal boast of his wisdom or wealth, but of his faith in the Lord, crying out in the true faith to Christ our God and ever singing, “Establish me, O Master, on the rock of Your commandments!”"
+          },
+          "hymns": [
+            {
+              "id": "octoechos.weekday.1.wed.matins.cross.3.1",
+              "kind": "troparion",
+              "theme": "cross",
+              "source_line": 208,
+              "source_incipit": "Ископаша Ти беззаконнии",
+              "uk": "Беззаконні пробили Тобі руки й ноги, Ісусе мій, Христе Боже, а Ти ж ще на початку невимовно створив людину Своєю долонею і Своїми страстями визволив усіх від пристрастей і тління.",
+              "en": "The lawless pierced Your hands and feet, my Jesus, Christ my God, who in the beginning formed man in an ineffable manner with Your hand and by Your Passion freed all from passions and corruption."
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.cross.3.2",
+              "kind": "troparion",
+              "theme": "cross",
+              "source_line": 209,
+              "source_incipit": "Да станет вопияше",
+              "uk": "«Нехай спиняться місяць і сонце!» — вигукнув Ісус Навин, провіщаючи, як померкнуть світила, коли Владика постраждає тілом на Хресті. Ним осоромлено лукаві начала темряви.",
+              "en": "“Let the moon and the sun stand still!” cried Joshua, foreshadowing the darkening of the heavenly lights when the Master suffered in the flesh upon the Cross. By Him the evil rulers of darkness were put to shame."
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.cross.3.3",
+              "kind": "troparion",
+              "theme": "martyrion",
+              "source_line": 211,
+              "source_incipit": "Терпяху усердно",
+              "uk": "Славні мученики охоче терпіли рани і, самі зранені, тяжко вразили змія Веліяра. Тому з Божого веління вони повсякчас зціляють рани наших душ.",
+              "en": "The glorious martyrs willingly endured wounds, and as they were wounded they struck a grievous blow at the serpent Belial. So at God’s bidding they ever heal the wounds of our souls."
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.cross.3.4",
+              "kind": "troparion",
+              "theme": "martyrion",
+              "source_line": 212,
+              "source_incipit": "Капища бесовская",
+              "uk": "Мученики, ви зруйнували бісівські капища й храми, а стражданням і мужністю, за благодаттю, дивно воздвигли самих себе як храми, що вміщають Отця, і Сина, і Святого Духа.",
+              "en": "Martyrs, you laid waste the shrines and temples of demons. By grace, through suffering and courage, you wondrously raised yourselves up as temples to receive the Father and the Son and the Holy Spirit."
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.cross.3.5",
+              "kind": "troparion",
+              "theme": "theotokion",
+              "source_line": 214,
+              "source_incipit": "В час страстей",
+              "uk": "У годину страстей Ти, Діво Чиста, побачила, як Той, Хто сяє красою, утратив і вигляд, і вроду, і гірко заголосила: «Горе мені! Як же Ти страждаєш, Сину, бажаючи всіх визволити від пристрастей?»",
+              "en": "At the hour of the Passion, O Pure Virgin, You saw the One resplendent in beauty bereft of form and comeliness, and bitterly You cried, “Woe is me! How can You suffer, my Son, who wish to deliver all from the passions?”"
+            }
+          ]
+        },
+        {
+          "ode": 4,
+          "irmos": {
+            "id": "octoechos.weekday.1.wed.matins.cross.4.irmos",
+            "kind": "irmos",
+            "source_line": 225,
+            "source_incipit": "Слыша древле",
+            "uk": "Почувши колись, Христе, дивну звістку про Тебе, Авакум зі страхом узивав: «Бог прийде з півдня, і Святий — з гори, осіненої густим лісом, щоб спасти помазанців. Слава силі Твоїй, Господи!»",
+            "en": "When Habakkuk of old heard the wondrous tidings of You, O Christ, he cried in awe, “God shall come from the south, and the Holy One from the mountain shaded by dense woods, to save the anointed. Glory to Your power, O Lord!”"
+          },
+          "hymns": [
+            {
+              "id": "octoechos.weekday.1.wed.matins.cross.4.1",
+              "kind": "troparion",
+              "theme": "cross",
+              "source_line": 227,
+              "source_incipit": "Раны и язвы",
+              "uk": "Ти, Христе, витерпів удари й рани, зціляючи рани мого серця. Скуштувавши гіркої жовчі, Ти усунув шкоду від згубної солодкости плоду, а пригвождений до Древа, скасував давнє прокляття.",
+              "en": "You endured blows and wounds, O Christ, healing the wounds of my heart. Tasting bitter gall, You undid the harm of that sweet but deadly fruit. Nailed to the Tree, You abolished the ancient curse."
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.cross.4.2",
+              "kind": "troparion",
+              "theme": "cross",
+              "source_line": 228,
+              "source_incipit": "Далече отриновенныя",
+              "uk": "Піднесений на Хрест, Ти притягнув до Себе народи, що далеко від Тебе відпали, і примирив нас з Отцем, Довготерпеливий. Ти Сам став поміж нами як Посередник і посеред землі перетерпів ганебні страсті.",
+              "en": "Lifted up on the Cross, You drew near to Yourself the nations that had been cast far from You and reconciled us to the Father, O Long-suffering One. You stood between us as Mediator and endured a shameful Passion in the midst of the earth."
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.cross.4.3",
+              "kind": "troparion",
+              "theme": "martyrion",
+              "source_line": 230,
+              "source_incipit": "В море кровей",
+              "uk": "У таїнственному морі вашої крови, богоблаженні, потонув духовний фараон з усім своїм військом. Ви ж, урятувавшись, із радістю прийшли до обіцяної землі й стали громадянами неба.",
+              "en": "In the mystical sea of your blood, O blessed of God, the spiritual Pharaoh sank with all his armies. Delivered from him, you came with joy to the promised land and became citizens of heaven."
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.cross.4.4",
+              "kind": "troparion",
+              "theme": "martyrion",
+              "source_line": 231,
+              "source_incipit": "Возмогоша вжиляеми",
+              "uk": "Скріплені Христовими страстями, блаженні змогли прийняти на свої чесні тіла всілякі страждання. Тому вони вгамовують пристрасті душ і тіл тих, що повсякчас їх хвалять і величають.",
+              "en": "Strengthened by the Passion of Christ, the blessed ones were able to bear all manner of suffering in their venerable flesh. So they still the passions of soul and body in those who ever praise them and call them blessed."
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.cross.4.5",
+              "kind": "troparion",
+              "theme": "theotokion",
+              "source_line": 233,
+              "source_incipit": "Неправедно зрящи",
+              "uk": "Бачачи, Христе, як Тебе несправедливо віддають на заколення, Та, що народила Тебе, з риданням узивала: «Сину, праведний Судде, як же Тебе неправедно засудили, коли Ти хочеш виправдати тих, кого здавна засуджено за переступ і хто впав у тління?»",
+              "en": "Seeing You unjustly slain, O Christ, She who bore You cried to You with tears, “My Son, righteous Judge, how have You been judged unjustly, when You wish to justify those condemned of old for their transgression, who fell into corruption?”"
+            }
+          ]
+        },
+        {
+          "ode": 5,
+          "irmos": {
+            "id": "octoechos.weekday.1.wed.matins.cross.5.irmos",
+            "kind": "irmos",
+            "source_line": 244,
+            "source_incipit": "Свет Твой",
+            "uk": "Засвіти, Христе, незахідне світло Твоє в серцях тих, що з вірою Тебе оспівують, бо Ти даруєш нам мир, вищий від усякого розуму. І ми, при Твоїм світлі поспішаючи з ночі незнання до дня, славословимо Тебе, Чоловіколюбче.",
+            "en": "Shine Your unfading light, O Christ, in the hearts of those who sing to You in faith, for You give us peace beyond all understanding. So we hasten by Your light from the night of ignorance into day and glorify You, O Lover of mankind."
+          },
+          "hymns": [
+            {
+              "id": "octoechos.weekday.1.wed.matins.cross.5.1",
+              "kind": "troparion",
+              "theme": "cross",
+              "source_line": 246,
+              "source_incipit": "Солнце Спасе",
+              "uk": "Сонце, Спасе, скинуло з себе світло, побачивши, як Ти, що повісив землю на водах, нагий висиш на Древі. Скелі, відчувши, що Тебе піднесено на скелі, розкололися зі страху, і захиталися основи землі.",
+              "en": "The sun stripped itself of light, O Saviour, seeing You hang naked on the Tree, You who suspended the earth upon the waters. The rocks, sensing that You were lifted up on a rock, split in fear, and the foundations of the earth shook."
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.cross.5.2",
+              "kind": "troparion",
+              "theme": "cross",
+              "source_line": 247,
+              "source_incipit": "Воздвижен на древо",
+              "uk": "Коли Тебе, Довготерпеливий, піднесли на Древо й прибили цвяхами, Твої пальці закривавилися. Проколотий списом у бік, Ти зцілив рану Адама, що послухав тієї, яку створено з його ребра, і не послухав свого Творця.",
+              "en": "Lifted up on the Tree and fastened with nails, O Long-suffering One, Your fingers were stained with blood. Pierced in the side by a spear, You healed the wound Adam suffered when he obeyed her who came from his side and disobeyed his Maker."
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.cross.5.3",
+              "kind": "troparion",
+              "theme": "martyrion",
+              "source_line": 249,
+              "source_incipit": "Рай явися",
+              "uk": "Сонм мучеників явився раєм, посеред якого Христос — Древо життя. Задля Нього вони мужньо витерпіли ганебну смерть і Божою силою умертвили змія, що через їжу заподіяв смерть прародичам.",
+              "en": "The host of martyrs became a paradise with Christ, the Tree of life, in its midst. For His sake they courageously endured a shameful death and by divine power put to death the serpent who through food brought death upon our first parents."
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.cross.5.4",
+              "kind": "troparion",
+              "theme": "martyrion",
+              "source_line": 250,
+              "source_incipit": "Кровными каплями",
+              "uk": "Страстотерпці Христові, краплями крови ви висушили безодню безбожности, а божественними потоками святих чудес спиняєте течії пристрастей душі й тіла. Тому по праву вас величаємо.",
+              "en": "Sufferers for Christ, with drops of blood you dried up the abyss of godlessness, and with the divine streams of holy miracles you stem the tide of passions in soul and body. So we rightly call you blessed."
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.cross.5.5",
+              "kind": "troparion",
+              "theme": "theotokion",
+              "source_line": 252,
+              "source_incipit": "Удивляшеся непорочная",
+              "uk": "Непорочна дивувалася, бачачи, як Христос із власної волі підноситься на Древо, і з плачем узивала: «Сину мій і Боже! Я не знала болю, народжуючи Тебе, а нині терплю муки, коли беззаконні несправедливо Тебе розпинають».",
+              "en": "The Immaculate One marvelled to see Christ lifted up of His own will upon the Tree and cried out weeping, “My Son and my God! I was spared the pangs of childbirth, yet now I suffer pain as the lawless unjustly crucify You.”"
+            }
+          ]
+        },
+        {
+          "ode": 6,
+          "irmos": {
+            "id": "octoechos.weekday.1.wed.matins.cross.6.irmos",
+            "kind": "irmos",
+            "source_line": 263,
+            "source_incipit": "Весь от страстей",
+            "uk": "Безмірні пристрасті геть опанували мене, і поглинув мене кит лихоліть. Але Ти, Боже, виведи мене з тління, як колись Йону, і за вірою даруй мені безпристрасність, щоб я голосом хвали й духом спасіння приніс Тобі жертву.",
+            "en": "Measureless passions have taken hold of me entirely, and the sea monster of evils has swallowed me. Yet bring me up from corruption, O God, as once You brought up Jonah, and grant me dispassion through faith, that with a voice of praise and in the spirit of salvation I may offer You sacrifice."
+          },
+          "hymns": [
+            {
+              "id": "octoechos.weekday.1.wed.matins.cross.6.1",
+              "kind": "troparion",
+              "theme": "cross",
+              "source_line": 265,
+              "source_incipit": "Егда Моисей",
+              "uk": "Коли Мойсей підніс руки догори, він прообразував страсті Твої, бо Ти простягнув долоні на Древі й знищив згубну владу лукавого. Тому, знаючи Тебе як Визволителя і Спаса, оспівуємо Тебе, Чоловіколюбче.",
+              "en": "When Moses lifted his hands on high, he prefigured Your Passion, for You stretched out Your hands upon the Tree and destroyed the deadly dominion of the evil one. Knowing You as our Deliverer and Saviour, we sing to You, O Lover of mankind."
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.cross.6.2",
+              "kind": "troparion",
+              "theme": "cross",
+              "source_line": 266,
+              "source_incipit": "Мертвость претерпел",
+              "uk": "Піднесений на Древо, Ти зазнав смерти й умертвив того, хто нас умертвив. Ти оживив, Христе, творіння Своїх рук, і з Твого боку, проколотого списом, потекли дві ріки прощення. Тебе оспівуємо як Того, Хто має дві волі.",
+              "en": "Raised upon the Tree, You suffered death and put to death the one who slew us. You gave life, O Christ, to the work of Your hands, and from Your side, pierced by a spear, You poured forth two rivers of forgiveness. We praise You as the One who has two wills."
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.cross.6.3",
+              "kind": "troparion",
+              "theme": "martyrion",
+              "source_line": 268,
+              "source_incipit": "Честна ваша",
+              "uk": "Дорога нині, святі, ваша смерть перед Господом, що Своїми чесними страстями вшанував усіх і осоромив безчесного Веліяра, який усякими муками хитрував зламати всіх вас.",
+              "en": "Precious now in the sight of the Lord is your death, O saints. By His precious Passion He honoured all and put to shame the dishonourable Belial who plotted to break you all by every kind of torment."
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.cross.6.4",
+              "kind": "troparion",
+              "theme": "martyrion",
+              "source_line": 269,
+              "source_incipit": "Всею душею",
+              "uk": "Усією душею ви, премудрі, пішли назустріч усім видам мук і здобули повноту допомоги від Того, Хто прийняв усю людську природу. Тому ви раділи, коли вас розтинали на частини й підводили до вогню.",
+              "en": "With all your soul, O wise ones, you faced every kind of torment and found the full help of Him who clothed Himself in the fullness of human nature. So you rejoiced as you were hewn limb from limb and led to the fire."
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.cross.6.5",
+              "kind": "troparion",
+              "theme": "theotokion",
+              "source_line": 271,
+              "source_incipit": "Распятие Твое",
+              "uk": "Бачачи Твоє розп’яття, Пречиста взивала: «Сину, що це за дивне видовище? Як же Ти, Христе, що зціляєш страждання недужих, терпиш нечувані муки? Чим відплатили Тобі вороги, Благодійнику, за одержані від Тебе добродійства?»",
+              "en": "Seeing Your crucifixion, the Most Pure One cried, “My Son, what strange sight is this? How can You, O Christ, who heal the sufferings of the sick, endure such unheard-of suffering? O Benefactor, how have Your enemies repaid You for the good You did them?”"
+            }
+          ]
+        },
+        {
+          "ode": 7,
+          "irmos": {
+            "id": "octoechos.weekday.1.wed.matins.cross.7.irmos",
+            "kind": "irmos",
+            "source_line": 282,
+            "source_incipit": "Проидоша яко чертог",
+            "uk": "Святі отроки, що колись прославилися благочестям, пройшли нестерпним полум’ям печі, наче весільним чертогом, і однодушно співали пісню хвали: «Боже отців, благословенний єси!»",
+            "en": "The holy youths, once renowned for their piety, passed through the unbearable flame of the furnace as through a bridal chamber, singing together a hymn of praise, “O God of our fathers, blessed are You!”"
+          },
+          "hymns": [
+            {
+              "id": "octoechos.weekday.1.wed.matins.cross.7.1",
+              "kind": "troparion",
+              "theme": "cross",
+              "source_line": 284,
+              "source_incipit": "Владыка Сый",
+              "uk": "Владикою бувши, Ісусе мій, Ти прийняв удар від раба, бажаючи визволити мене, поневоленого ворогом. Пригвождений до Хреста, Ти спасаєш мене, що співаю: «Боже отців, благословенний єси!»",
+              "en": "Though You are the Master, my Jesus, You accepted a blow from a slave, wishing to free me from slavery to the enemy. Nailed to the Cross, You save me as I sing, “O God of our fathers, blessed are You!”"
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.cross.7.2",
+              "kind": "troparion",
+              "theme": "cross",
+              "source_line": 285,
+              "source_incipit": "Потрясеся вся",
+              "uk": "Усе творіння здригнулося, коли Тебе розпинали, милосердний Господи. Коли Тебе прокололи списом, ворог увесь став суцільною раною, а зранений Адам зцілився, узиваючи: «Благословенний Бог отців наших!»",
+              "en": "All creation shook when You were crucified, O compassionate Lord. When You were pierced by the spear, the enemy was wounded from head to foot, and wounded Adam was healed and cried, “Blessed is the God of our fathers!”"
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.cross.7.3",
+              "kind": "troparion",
+              "theme": "martyrion",
+              "source_line": 287,
+              "source_incipit": "Крестом огражденное",
+              "uk": "Славне воїнство страстотерпців, огороджене Хрестом, благодаттю знищило ворожі полки й прийняло вінці перемоги, узиваючи: «Благословенний Бог отців наших!»",
+              "en": "The glorious army of the passion-bearers, shielded by the Cross, routed the ranks of the enemy by grace and received the crowns of victory, crying, “Blessed is the God of our fathers!”"
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.cross.7.4",
+              "kind": "troparion",
+              "theme": "martyrion",
+              "source_line": 288,
+              "source_incipit": "Огня сильнейше",
+              "uk": "Страстотерпці, ваша воля була сильніша за вогонь. Увійшовши у вогонь, ви не обпалилися, а спалили все, чим живилося злочестя, узиваючи: «Боже отців наших, благословенний єси!»",
+              "en": "O passion-bearers, your resolve was stronger than fire. Entering the flames, you were not scorched, but burned up the very substance of impiety, crying, “O God of our fathers, blessed are You!”"
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.cross.7.5",
+              "kind": "troparion",
+              "theme": "theotokion",
+              "source_line": 290,
+              "source_incipit": "Рождество Твое",
+              "uk": "Народжений від Тебе, Діво, предивно породив віки. Піднесений на Хрест, Він підніс із Собою впалих і вчинив громадянами неба тих, що взивають: «Боже отців, благословенний єси!»",
+              "en": "He who was born of You, O Virgin, wondrously brought the ages into being. Raised upon the Cross, He raised the fallen with Himself and made citizens of heaven of those who cry, “O God of our fathers, blessed are You!”"
+            }
+          ]
+        },
+        {
+          "ode": 8,
+          "irmos": {
+            "status": "existing_text_reference",
+            "ref": "octoechos.weekday.1.fri.compline.theotokos.8.irmos",
+            "source_line": 301,
+            "source_incipit": "Чуда преестественнаго"
+          },
+          "hymns": [
+            {
+              "id": "octoechos.weekday.1.wed.matins.cross.8.1",
+              "kind": "troparion",
+              "theme": "cross",
+              "source_line": 302,
+              "source_incipit": "Распят был",
+              "uk": "Ти, що одним велінням простер небо, добровільно простерся на Хресті. Ти дав прибити Себе цвяхами, щоб загладити падіння первозданного Адама, який піддався пристрасті. Тому співаємо хвалу: «Нехай усе творіння благословляє Господа й превозносить Його повіки!»",
+              "en": "You who spread out the heavens at a word were willingly stretched out upon the Cross. You let Yourself be nailed there to undo the fall of Adam, the first-formed, who yielded to passion. So we sing in praise, “Let all creation bless the Lord and exalt Him above all for ever!”"
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.cross.8.2",
+              "kind": "troparion",
+              "theme": "cross",
+              "source_line": 303,
+              "source_incipit": "Егда Тя каменя",
+              "uk": "Коли кам’яносердий натовп підніс Тебе, Каменя, на камені, гори захиталися, земля здригнулася, Слове Боже, а захитані душі утвердилися в божественному житті, повсякчас узиваючи: «Нехай усе творіння благословляє Господа й превозносить Його повіки!»",
+              "en": "When the stony-hearted crowd raised You, the Rock, upon a rock, the mountains swayed and the earth shook, O Word of God. Souls that had wavered were made steadfast in the life of God, ever crying, “Let all creation bless the Lord and exalt Him above all for ever!”"
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.cross.8.3",
+              "kind": "troparion",
+              "theme": "martyrion",
+              "source_line": 304,
+              "source_incipit": "Исткаша одежду",
+              "uk": "Святі страстотерпці виткали собі ризу спасіння, терпеливо страждаючи нагими під градом ударів. Тому співають хвалу: «Нехай усе творіння благословляє Господа й превозносить Його повіки!»",
+              "en": "The holy passion-bearers wove for themselves a robe of salvation as they stood naked and patiently endured a hail of blows. So they sing in praise, “Let all creation bless the Lord and exalt Him above all for ever!”"
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.cross.8.4",
+              "kind": "troparion",
+              "theme": "martyrion",
+              "source_line": 305,
+              "source_incipit": "Ноготьми немилостивно",
+              "uk": "Страстотерпців немилосердно дерли кігтями, безжально розтинали на частини й завдавали їм усіляких ран. Але вони не принесли жертви ідолам і стали для вірних стовпами мужности, узиваючи: «Усі творіння, благословляйте Христа й превозносьте Його повіки!»",
+              "en": "Mercilessly torn with claws, ruthlessly hewn limb from limb and subjected to every kind of injury, the passion-bearers offered no sacrifice to idols. They became pillars of courage for the faithful, crying, “All you works, bless Christ and exalt Him above all for ever!”"
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.cross.8.5",
+              "kind": "troparion",
+              "theme": "theotokion",
+              "source_line": 306,
+              "source_incipit": "Да Тя преогорчеваяй",
+              "uk": "«Нерозумний натовп, що засмутив Тебе, задумав вигубити Тебе з землі. А я зосталася без Дитини, тремчу, і серце моє по-материнському болить», — так колись узивала Та, що не пізнала мужа, бачачи Тебе піднесеним на Хрест. З Нею все творіння славить Тебе, Ісусе, Визволителю всіх, повіки.",
+              "en": "“The senseless crowd that grieved You thought to sweep You from the earth. I am left childless and I tremble, and my mother’s heart is in anguish.” So cried She who knew no man when She saw You lifted up on the Cross. With Her all creation glorifies You, O Jesus, Redeemer of all, for ever."
+            }
+          ]
+        },
+        {
+          "ode": 9,
+          "irmos": {
+            "status": "existing_text_reference",
+            "ref": "octoechos.weekday.1.fri.compline.theotokos.9.irmos",
+            "source_line": 319,
+            "source_incipit": "Неизглаголанное Девы"
+          },
+          "hymns": [
+            {
+              "id": "octoechos.weekday.1.wed.matins.cross.9.1",
+              "kind": "troparion",
+              "theme": "cross",
+              "source_line": 321,
+              "source_incipit": "Якоже виде",
+              "uk": "Побачивши колись Тебе, Спасе, повішеним на Древі, Тебе, що повісив землю на безмірних водах, розсудливий розбійник з вірою взивав до Тебе: «Пом’яни мене!» З ним і ми побожно прославляємо Твої страждання.",
+              "en": "When the wise thief saw You hanging on the Tree, O Saviour, You who suspended the earth upon the boundless waters, he cried to You in faith, “Remember me!” With him we reverently glorify Your sufferings."
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.cross.9.2",
+              "kind": "troparion",
+              "theme": "cross",
+              "source_line": 322,
+              "source_incipit": "Распинаемь поколебал",
+              "uk": "Розп’ятий, Ти захитав основи землі, а проколотий списом, точиш краплі безсмертя — кров і воду, якими Ти, Ісусе, очистив людство від пристрастей. Тому ми Тебе оспівуємо й величаємо.",
+              "en": "Crucified, You shook the foundations of the earth. Pierced by a spear, You pour forth drops of immortality, blood and water, with which You cleansed mankind of the passions, O Jesus. So we sing to You and magnify You."
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.cross.9.3",
+              "kind": "troparion",
+              "theme": "martyrion",
+              "source_line": 324,
+              "source_incipit": "Веселяхуся в мучениих",
+              "uk": "Святі раділи серед мук. Ці мужні подвижники підбадьорювали один одного, наче йшли на бенкет, і взивали: «Станьмо твердо! Ось Христос відкрив поприще й нині подає вінці тим, кого полюбив».",
+              "en": "The saints rejoiced amid their torments. Those valiant men encouraged one another as if going to a feast, crying, “Let us stand firm! See, Christ has opened the arena and now holds out crowns to those He has loved.”"
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.cross.9.4",
+              "kind": "troparion",
+              "theme": "martyrion",
+              "source_line": 325,
+              "source_incipit": "Просвещается всяко",
+              "uk": "Кожне зібрання вірних сяє радістю, вшановуючи подвиги всіх непереможних мучеників і незліченні страждання, за які вони сподобилися життя й радости без болю та вічної насолоди.",
+              "en": "Every gathering of the faithful is radiant with joy as it honours the struggles of all the invincible martyrs and their countless pains, through which they were deemed worthy of life and joy free from pain and of everlasting delight."
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.cross.9.5",
+              "kind": "troparion",
+              "theme": "theotokion",
+              "source_line": 327,
+              "source_incipit": "Человеколюбца слова",
+              "uk": "Ти, Діво, невимовно народила Чоловіколюбне Слово. Бачачи, як Він добровільно страждає від людей, Ти взивала: «Що це? Безстрасний Бог приймає страсті, щоб визволити від пристрастей тих, що з вірою Йому поклоняються!»",
+              "en": "O Maiden, You bore beyond all telling the Word who loves mankind. Seeing Him willingly suffer at the hands of men, You cried, “What is this? The impassible God undergoes the Passion to deliver from the passions those who worship Him in faith!”"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "canon": "theotokos_wednesday",
+      "odes": [
+        {
+          "ode": 1,
+          "irmos": {
+            "status": "existing_text_reference",
+            "ref": "HymnCycle.resurrectionIrmos(1,1)",
+            "source_line": 196,
+            "source_incipit": "Твоя победительная десница"
+          },
+          "hymns": [
+            {
+              "id": "octoechos.weekday.1.wed.matins.theotokos.1.1",
+              "kind": "troparion",
+              "theme": "theotokos",
+              "source_line": 198,
+              "source_incipit": "Струи мне",
+              "uk": "Даруй мені, Всенепорочна, потоки сліз із глибини душі, бо Ти народила Джерело прощення, що змиває скверну гріха й провадить моє життя у смиренні.",
+              "en": "Grant me streams of tears from the depths of my soul, O All-blameless One, for You bore the Fountain of forgiveness who washes away the stain of sin and guides my life in humility."
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.theotokos.1.2",
+              "kind": "troparion",
+              "theme": "theotokos",
+              "source_line": 200,
+              "source_incipit": "Превышши бысть",
+              "uk": "Ти стала вищою від усього творіння, Чиста, бо від Тебе Бог прийняв плоть. Тож молю Тебе, підведи мене з гною пристрастей і возведи на божественну висоту безпристрасности.",
+              "en": "You rose above all creation, O Pure One, for God took flesh from You. I pray You, raise me from the dungheap of the passions to the divine height of dispassion."
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.theotokos.1.3",
+              "kind": "troparion",
+              "theme": "theotokos",
+              "source_line": 201,
+              "source_incipit": "Милостива ми явися",
+              "uk": "Я прибігаю під Твій покров, Пречиста Владичице. Молю Тебе, Чиста, будь милостива до мене в день суду, визволи мене від жаху стояти на суді й від лютої муки.",
+              "en": "I take refuge beneath Your protection, O Most Pure Lady. Be merciful to me on the day of judgement, I pray You, O Pure One, and deliver me from all the dread of standing trial and from grievous torment."
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.theotokos.1.4",
+              "kind": "troparion",
+              "theme": "theotokos",
+              "source_line": 203,
+              "source_incipit": "Мраком греховным",
+              "uk": "Мене, що впав, оповитий мороком гріха, підведи, Пречиста. Дай мені рясний дощ сліз, щоб я обмив свої скверні вчинки, бо в Тобі єдиній, Богородице, маємо Заступницю.",
+              "en": "Raise me up, O Most Pure One, for I have fallen and the darkness of sin encloses me. Give me a shower of tears to wash away my foul deeds, for You alone, O Mother of God, are our Advocate."
+            }
+          ]
+        },
+        {
+          "ode": 3,
+          "irmos": {
+            "status": "existing_text_reference",
+            "ref": "HymnCycle.resurrectionIrmos(1,3)",
+            "source_line": 217,
+            "source_incipit": "Едине ведый"
+          },
+          "hymns": [
+            {
+              "id": "octoechos.weekday.1.wed.matins.theotokos.3.1",
+              "kind": "troparion",
+              "theme": "theotokos",
+              "source_line": 219,
+              "source_incipit": "Храм была еси",
+              "uk": "Ти була храмом Царя всіх, Пречиста. Мене ж, що став печерою душогубних розбійників, вирви з-під їхнього гніту і вчини чистою оселею Божественного Духа.",
+              "en": "You were the temple of Him who reigns over all, O Most Pure One. I have become a den of robbers who destroy the soul. Rescue me from their cruelty and make me a pure dwelling of the divine Spirit.",
+              "explicit_repeat": 2
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.theotokos.3.2",
+              "kind": "troparion",
+              "theme": "theotokos",
+              "source_line": 220,
+              "source_incipit": "Слез ми посли",
+              "uk": "Пошли мені, молю Тебе, зливу сліз, щоб висохли потоки моїх лукавих діл, Всеоспівана Діво Богородице, що народила тихе море милосердя, Христа Бога нашого.",
+              "en": "Send me a shower of tears, I pray You, to dry up the streams of my evil deeds, O All-praised Virgin Mother of God, who bore the tranquil ocean of compassion, Christ our God."
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.theotokos.3.3",
+              "kind": "troparion",
+              "theme": "theotokos",
+              "source_line": 222,
+              "source_incipit": "Крепость нам",
+              "uk": "Богородице Пречиста, Богом Обрадувана, будь нам твердинею і непохитним стовпом, щитом і непереможною зброєю. Відбий полки невидимих ворогів від нас, що вірою й любов’ю Тебе шануємо.",
+              "en": "Most Pure Mother of God, made glad by God, be our stronghold and unshaken pillar, our shield and invincible weapon. Repel the hosts of spiritual enemies from us who honour You with faith and love."
+            }
+          ]
+        },
+        {
+          "ode": 4,
+          "irmos": {
+            "status": "existing_text_reference",
+            "ref": "HymnCycle.resurrectionIrmos(1,4)",
+            "source_line": 236,
+            "source_incipit": "Гору Тя благодатию"
+          },
+          "hymns": [
+            {
+              "id": "octoechos.weekday.1.wed.matins.theotokos.4.1",
+              "kind": "troparion",
+              "theme": "theotokos",
+              "source_line": 238,
+              "source_incipit": "Бесовскими лестьми",
+              "uk": "Блага Владичице, не погордуй мною, бо бісівські хитрощі силоміць відтягають мене від Божих заповідей. Змилосердься, молю Тебе, Пречиста, і дай мені, що прибігаю до Твого милосердя, здолати підступи ворога.",
+              "en": "O Good One, do not disdain me, for the wiles of demons drag me cruelly away from God’s commandments. Have pity on me, I pray You, O Most Pure One, and lift me above the enemy’s deceit as I take refuge in Your mercy.",
+              "explicit_repeat": 2
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.theotokos.4.2",
+              "kind": "troparion",
+              "theme": "theotokos",
+              "source_line": 239,
+              "source_incipit": "Едине Сый",
+              "uk": "Христе Боже, єдиний Милосердний, молитвами Тієї, що народила Тебе, помилуй і ущедри тих, що на Тебе надіються. Спрямуй їх до світла Твоїх заповідей і сподоби вічного життя.",
+              "en": "O Christ our God, You alone are merciful. Through the prayers of Her who bore You, have mercy and compassion on those who hope in You. Guide them to the light of Your commandments and count them worthy of eternal life."
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.theotokos.4.3",
+              "kind": "troparion",
+              "theme": "theotokos",
+              "source_line": 241,
+              "source_incipit": "Уснувша в смерть",
+              "uk": "Пречиста, я заснув смертним сном і лежу в гробі розпачу, закутий у кайдани моїх провин. Невсипущою молитвою Твоєю підведи мене і спрямуй до покаяння, молю Тебе.",
+              "en": "I have fallen asleep in death and lie in the tomb of despair, fettered by the irons of my transgressions. Raise me by Your watchful prayer, O Most Pure One, and lead me to repentance, I beseech You."
+            }
+          ]
+        },
+        {
+          "ode": 5,
+          "irmos": {
+            "status": "existing_text_reference",
+            "ref": "HymnCycle.resurrectionIrmos(1,5)",
+            "source_line": 255,
+            "source_incipit": "Просветивый сиянием"
+          },
+          "hymns": [
+            {
+              "id": "octoechos.weekday.1.wed.matins.theotokos.5.1",
+              "kind": "troparion",
+              "theme": "theotokos",
+              "source_line": 257,
+              "source_incipit": "Потоцы многих",
+              "uk": "Потоки моїх численних гріхів ринули й повалили храм моєї душі, Пречиста. Але Ти, Богородице, що підвела праотців з упадку, підведи й мене, раба Твого.",
+              "en": "The torrents of my many sins burst upon me and brought down the temple of my soul, O Most Pure One. But You, O Mother of God, who raised our forefathers from their fall, raise me too, Your servant."
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.theotokos.5.2",
+              "kind": "troparion",
+              "theme": "theotokos",
+              "source_line": 258,
+              "source_incipit": "В тимении",
+              "uk": "Я, окаянний, загруз у багні пристрастей і потопаю в бурі численних гріхів. Простягни мені руку, Владичице, витягни мене й спрямуй до пристановища покаяння.",
+              "en": "Wretched as I am, I have sunk in the mire of the passions and am drowning in the storm of my many sins. Stretch out Your hand, O Lady, draw me up and guide me to the harbour of repentance."
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.theotokos.5.3",
+              "kind": "troparion",
+              "theme": "theotokos",
+              "source_line": 260,
+              "source_incipit": "Душевных ми скверн",
+              "uk": "Очисти мою душу від скверни, зціли мої тілесні недуги, молю Тебе, і молитвами Твоїми визволи мене з тяжкої зневіри, що мене опанувала.",
+              "en": "Grant me cleansing from the defilements of my soul, heal the ailments of my body, I pray You, and by Your prayers free me from the grievous despondency that grips me."
+            }
+          ]
+        },
+        {
+          "ode": 6,
+          "irmos": {
+            "status": "existing_text_reference",
+            "ref": "HymnCycle.resurrectionIrmos(1,6)",
+            "source_line": 274,
+            "source_incipit": "Обыде нас последняя"
+          },
+          "hymns": [
+            {
+              "id": "octoechos.weekday.1.wed.matins.theotokos.6.1",
+              "kind": "troparion",
+              "theme": "theotokos",
+              "source_line": 276,
+              "source_incipit": "Рукописание Пречистая",
+              "uk": "Пречиста, роздери рукопис моїх гріхів списом, що проколов Того, Хто без сімені народився з Твого лона. Мене, що прибігаю під Твій божественний покров, сподоби бути вписаним до книги вибраних.",
+              "en": "O Most Pure One, tear up the record of my sins with the spear that pierced Him who was born without seed from Your womb. As I seek refuge beneath Your divine protection, count me worthy to be inscribed in the book of the elect.",
+              "explicit_repeat": 2
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.theotokos.6.2",
+              "kind": "troparion",
+              "theme": "theotokos",
+              "source_line": 277,
+              "source_incipit": "Очисти Христе",
+              "uk": "Христе, молитвами Тієї, що народила Тебе, очисти рабів Твоїх і, як єдиний Благий, пошли їм прощення гріхів. Ти бо Спас і Визволитель усіх, що надіються на Тебе.",
+              "en": "O Christ, cleanse Your servants through the prayers of Her who bore You and, as You alone are good, send down forgiveness of sins. For You are the Saviour and Deliverer of all who hope in You."
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.theotokos.6.3",
+              "kind": "troparion",
+              "theme": "theotokos",
+              "source_line": 279,
+              "source_incipit": "Умерщвлена мя страстьми",
+              "uk": "Пречиста Діво, що народила Життєдавця, мене, умертвленого пристрастями, нині оживи Твоїми молитвами й дай мені перемогти злого ворога. Тебе бо єдину маємо за Помічницю перед Богом.",
+              "en": "O Most Pure Virgin who bore the Giver of life, give life now by Your prayers to me whom the passions have slain, and grant me victory over the evil enemy. For You alone are our Helper before God."
+            }
+          ]
+        },
+        {
+          "ode": 7,
+          "irmos": {
+            "status": "existing_text_reference",
+            "ref": "HymnCycle.resurrectionIrmos(1,7)",
+            "source_line": 293,
+            "source_incipit": "Тебе умную"
+          },
+          "hymns": [
+            {
+              "id": "octoechos.weekday.1.wed.matins.theotokos.7.1",
+              "kind": "troparion",
+              "theme": "theotokos",
+              "source_line": 295,
+              "source_incipit": "Яко источника",
+              "uk": "Пречиста, що народила Джерело життя, воскреси Своєю животворчою правицею мою померлу душу й сподоби мене зі зворушеним серцем узивати: «Прехвальний Боже отців, благословенний єси!»",
+              "en": "O Most Pure One who bore the Fountain of life, raise my dead soul by Your life-giving right hand and grant me to cry in compunction of heart, “O All-praised God of our fathers, blessed are You!”",
+              "explicit_repeat": 2
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.theotokos.7.2",
+              "kind": "troparion",
+              "theme": "theotokos",
+              "source_line": 296,
+              "source_incipit": "Нов Адам",
+              "uk": "Предвічний Бог зволив стати новим Адамом від Твоєї чистої крови. Моли Його нині оновити мене, що постарів і взиваю: «Прехвальний Боже отців наших, благословенний єси!»",
+              "en": "God, who is before all ages, willed to become the new Adam from Your pure blood. Pray to Him now to renew me, worn with age, as I cry, “O All-praised God of our fathers, blessed are You!”"
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.theotokos.7.3",
+              "kind": "troparion",
+              "theme": "theotokion",
+              "source_line": 298,
+              "source_incipit": "Гнева путем",
+              "uk": "Стежкою гніву підступає ворог, бажаючи безжально схопити мою смиренну душу. Зруйнуй його задуми, Пречиста, і змилосердься наді мною, що співаю: «Прославлюваний Боже отців, благословенний єси!»",
+              "en": "The enemy comes by the path of anger, seeking mercilessly to snatch away my lowly soul. Thwart his designs, O Most Pure One, and have pity on me as I sing, “O God of our fathers, whom all praise, blessed are You!”"
+            }
+          ]
+        },
+        {
+          "ode": 8,
+          "irmos": {
+            "status": "existing_text_reference",
+            "ref": "HymnCycle.resurrectionIrmos(1,8)",
+            "source_line": 309,
+            "source_incipit": "В пещи отроцы"
+          },
+          "hymns": [
+            {
+              "id": "octoechos.weekday.1.wed.matins.theotokos.8.1",
+              "kind": "troparion",
+              "theme": "theotokos",
+              "source_line": 311,
+              "source_incipit": "Просвети ми очи",
+              "uk": "Просвіти очі мого серця, Чиста, Брамо світла, розжени хмару пристрастей і глибоку темряву, щоб я співав: «Усі діла Господні, співайте Господеві й превозносьте Його повіки!»",
+              "en": "Enlighten the eyes of my heart, O Pure One, Gate of light. Dispel the cloud of passions and the deep darkness that I may sing, “All you works of the Lord, sing to the Lord and exalt Him above all for ever!”",
+              "explicit_repeat": 2
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.theotokos.8.2",
+              "kind": "troparion",
+              "theme": "theotokos",
+              "source_line": 312,
+              "source_incipit": "О всех Владычице",
+              "uk": "Владичице Чиста, Всенепорочна Діво, не переставай молитися за всіх, що кличуть Тебе як Матір Божу і взивають: «Усі діла Господні, благословляйте Господа, співайте й превозносьте Його повіки!»",
+              "en": "O Pure Lady, All-blameless Virgin, never cease to pray for all who call upon You as the Mother of God and cry, “All you works of the Lord, bless the Lord, sing and exalt Him above all for ever!”"
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.theotokos.8.3",
+              "kind": "troparion",
+              "theme": "theotokos",
+              "source_line": 314,
+              "source_incipit": "Спасения вину",
+              "uk": "Всеоспівана Діво, що невимовно народила Христа, Причину спасіння, моли Його за всіх, що ревно взивають: «Усі діла Господні, благословляйте Господа, співайте й превозносьте Його повіки!»",
+              "en": "O All-praised Virgin who in a manner beyond words bore Christ, the Author of salvation, pray to Him for all who fervently cry, “All you works of the Lord, bless the Lord, sing and exalt Him above all for ever!”"
+            }
+          ]
+        },
+        {
+          "ode": 9,
+          "irmos": {
+            "status": "existing_text_reference",
+            "ref": "HymnCycle.resurrectionIrmos(1,9)",
+            "source_line": 330,
+            "source_incipit": "Образ чистаго рождества"
+          },
+          "hymns": [
+            {
+              "id": "octoechos.weekday.1.wed.matins.theotokos.9.1",
+              "kind": "troparion",
+              "theme": "theotokos",
+              "source_line": 332,
+              "source_incipit": "Возми тяжкое",
+              "uk": "Зніми з мене важкий тягар моїх гріхів, Всеоспівана Богородице. Сподоби мене носити легке ярмо Твого Сина й Бога та йти стежкою, що веде до небесної досконалости.",
+              "en": "Take from me the heavy burden of my sins, O All-praised Mother of God. Count me worthy to bear the light yoke of Your Son and God and walk the path that leads to heavenly perfection.",
+              "explicit_repeat": 2
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.theotokos.9.2",
+              "kind": "troparion",
+              "theme": "theotokos",
+              "source_line": 333,
+              "source_incipit": "Трепещу помышляя",
+              "uk": "Всенепорочна, я тремчу, згадуючи страшний день Христового пришестя. Усе бо моє життя минуло у гріхах, і душа моя сповнилася пристрастей. Але змилосердься наді мною й визволи мене тоді від усякого осуду.",
+              "en": "O All-blameless One, I tremble to think of the dread day of Christ’s coming. For my whole life has passed in sins, and my soul is filled with passions. Yet have compassion on me and deliver me on that day from all condemnation."
+            },
+            {
+              "id": "octoechos.weekday.1.wed.matins.theotokos.9.3",
+              "kind": "troparion",
+              "theme": "theotokos",
+              "source_line": 335,
+              "source_incipit": "Приими Пречистая",
+              "uk": "Прийми, Пречиста Владичице, благання негідного раба Твого. Оберни сум’яття моєї душі й тіла на глибоку тишу, щоб я, одержавши спасіння, величав Тебе.",
+              "en": "Accept the supplications of Your unworthy servant, O Most Pure Lady. Turn the turmoil of my soul and body into a deep calm, that I may be saved and magnify You."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "between_odes_rubrics": [
+    {
+      "after_ode": 8,
+      "ref": "magnificat",
+      "source_line": 316,
+      "bows": true
+    }
+  ],
+  "closing_rubrics": [
+    {
+      "ref": "axion_estin",
+      "source_line": 337,
+      "bow": true
+    },
+    {
+      "ref": "little_litany",
+      "source_line": 337
+    },
+    {
+      "ref": "exapostilarion",
+      "selection": "calendar_dependent_not_implemented",
+      "source_line": 337
+    },
+    {
+      "ref": "usual_psalms",
+      "source_line": 337
+    }
+  ],
+  "editorial_notes": [
+    {
+      "id": "octoechos.weekday.1.wed.matins.cross.3.2",
+      "note": "Joshua son of Nun is the speaker in Joshua 10:12–13. The hymn relates the standing still of the heavenly bodies to their darkening at the Crucifixion. Compare Greek line 207."
+    },
+    {
+      "id": "octoechos.weekday.1.wed.matins.cross.4.irmos",
+      "note": "The Slavonic witness uses the south. The Greek has Teman, compare Habakkuk 3:3."
+    },
+    {
+      "id": "octoechos.weekday.1.wed.matins.cross.5.irmos",
+      "note": "The Slavonic close refers to walking by divine light. Greek line 332 instead refers to the day of the commandments."
+    },
+    {
+      "id": "octoechos.weekday.1.wed.matins.cross.6.irmos",
+      "note": "The Slavonic ending retains the spirit of salvation, where Greek line 401 gives the spirit of truth."
+    },
+    {
+      "id": "octoechos.weekday.1.wed.matins.cross.6.2",
+      "note": "The two streams of forgiveness and the two wills of Christ are distinct images. Compare Greek line 414."
+    },
+    {
+      "id": "octoechos.weekday.1.wed.matins.cross.9.4",
+      "note": "Greek line 620 clarifies the plural subject of the concluding clause. Both Slavonic web witnesses have a singular verb."
+    },
+    {
+      "id": "octoechos.weekday.1.wed.matins.theotokos.1.1",
+      "note": "The Greek alphabetical canon to the Mother of God begins with different troparia. Only the Slavonic sequence is used for this canon."
+    }
+  ],
+  "ukrainian_comparison_source_url": "https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-1-sereda/"
+}
