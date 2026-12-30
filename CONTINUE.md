@@ -4,11 +4,11 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 ## Звідки продовжити · Resume here
 
-[Поточний огляд 24 пунктів · Current coverage](STATUS-NEXT.md) · [Відновлення · Recovery](RESTORE.md) · [Код · Source](https://github.com/famous37/kalendar-upckp-android/commit/dc96ff554df20bd9dc50ebaa3295d725feae74c1) · [Тести · Actions](https://github.com/famous37/kalendar-upckp-android/actions/runs/52749027206)
+[Поточний огляд 24 пунктів · Current coverage](STATUS-NEXT.md) · [Відновлення · Recovery](RESTORE.md) · [Код · Source](https://github.com/famous37/kalendar-upckp-android/commit/a99426935d12f72bb9b5b06822bf585bbb99dfb5) · [Тести · Actions](https://github.com/famous37/kalendar-upckp-android/actions/runs/52754220788)
 
-Актуальна тестова версія **4.3.0-alpha.4** з етапу 201. [Встановлення, можливості й обмеження](STATUS-NEXT.md). Попередні тестові версії мають інший підпис. Збережіть і перевірте копію записів перед переходом. Стабільну програму залиште на пристрої.
+Актуальна тестова версія **4.3.0-alpha.5** з етапу 205. [Встановлення, можливості й обмеження](STATUS-NEXT.md). Попередні тестові версії мають інший підпис. Збережіть і перевірте копію записів перед переходом. Стабільну програму залиште на пристрої.
 
-Use the branch tip for development. The tested package comes from stage 201. Do not use an older test build for installation. Back up personal records outside the app before switching test certificates.
+Use the branch tip for development. The tested package comes from stage 205. Do not use an older test build for installation. Back up personal records outside the app before switching test certificates.
 
 ### Подальші перевірки · Follow-up
 

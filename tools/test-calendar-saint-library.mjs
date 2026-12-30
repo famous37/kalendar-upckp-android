@@ -3,7 +3,7 @@ import {existsSync,readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {gJdn,styleDate,MIN_JDN,MAX_JDN} from '../docs/calendar-core.mjs';
-import {eventTarget,fixedTarget,saintIndex,lifePeriod,profileArtId} from '../docs/saint-library.mjs';
+import {eventTarget,fixedTarget,saintIndex,lifePeriod,profileArtId,linkDay} from '../docs/saint-library.mjs';
 
 const data=JSON.parse(readFileSync(new URL('../app/src/main/assets/saints-starter.json',import.meta.url),'utf8'));
 assert.ok(data.length>=62);
@@ -125,4 +125,37 @@ for(const style of ['julian','revised','gregorian'])for(const lang of ['uk','en'
     const target=eventTarget(event);
     assert(target&&index(target).anniversaries.some(e=>e.event===event));
  }
+}
+
+// Compare the shortcut on the main screen with the actual library contents.
+// Exercise both sides of New Year and a leap year without fetching outside data.
+const previousFetch=globalThis.fetch;
+try{
+  globalThis.fetch=async url=>{
+    const file=url.pathname.split('/').pop();
+    if(!['saints-starter.json','church-history.json'].includes(file))throw Error(file);
+    return {ok:true,json:async()=>file==='saints-starter.json'?data:milestones};
+  };
+  let checked=0;
+  for(const style of ['julian','revised','gregorian'])for(const lang of ['uk','en']){
+    const tr=(uk,en)=>lang==='uk'?uk:en;
+    for(let j=gJdn(2026,1,1);j<gJdn(2031,1,1);j++){
+      const root={isConnected:true,parentElement:{hidden:true},innerHTML:''};
+      await linkDay(root,{j,style,lang},tr,String,date=>date.join('-'));
+      const {fixed,anniversaries}=saintIndex(data,{j,style,lang,milestones});
+      const expected=fixed.length?tr('Житія дня','Lives for this day'):
+        anniversaries.length?tr('Цього дня в історії Церкви','On this day in Church history'):'';
+      const dayId=[j,style,lang].join(' ');
+      assert.equal(root.innerHTML.includes('data-action="synaxarion"'),!!expected,dayId);
+      if(expected){
+        assert(root.innerHTML.includes(expected),dayId);
+        assert(root.innerHTML.includes(styleDate(j,'gregorian').join('-')),dayId);
+        assert.equal(root.parentElement.hidden,false,dayId);
+      }
+      checked++;
+    }
+  }
+  console.log(checked+' dated links and omissions verified');
+}finally{
+  globalThis.fetch=previousFetch;
 }
