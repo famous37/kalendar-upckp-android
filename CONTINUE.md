@@ -13,6 +13,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 5. До богослужіння · Existing reading editions of the Octoechos, Menaion, Common Menaion, katavasias, preceding evening, liturgy and Psalter are now available through the shared engine. These selections do not determine local combinations or replace an official service book.
 
+6. Галерея ікон · Settings opens the existing historical catalogue with title and author search, collection filters and source details. Originals are unchanged.
+
 ## План · Scope
 - 24, 16. Спільна логіка і пошук · Parity, rank coverage, reading and service filters.
 - 10, 11, 22. Пом’яник, іменини та дні пам’яті · Private prayer lists, name days, commemorations, backup.
