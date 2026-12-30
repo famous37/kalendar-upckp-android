@@ -1,0 +1,29 @@
+package com.shlemko.upckpcalendar;
+
+import java.util.Collections;
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+public class DaySectionsTest {
+    @Test public void invalidStateFallsBackToCompleteOrder(){
+        DaySections d=DaySections.restore("icons,icons,icons,icons,icons,icons",Collections.singleton("other"),false,false,1440);
+        assertEquals(DaySections.KEYS,d.order);assertEquals(1080,d.minutes);
+        assertFalse(d.visible("icons"));assertTrue(d.visible("readings"));
+        d.move("missing",1);d.move("saints",-1);assertEquals(DaySections.KEYS,d.order);
+    }
+    @Test public void moveSaintsAndRestorePresets(){
+        DaySections d=new DaySections();
+        d.move("saints",0);assertEquals("saints",d.order.get(0));
+        d.preset(1);assertTrue(d.visible("icons"));assertTrue(d.visible("fasting"));
+        assertFalse(d.visible("readings"));assertFalse(d.visible("saints"));
+        d.preset(2);assertEquals("service",d.order.get(0));assertFalse(d.visible("personal"));
+        d.preset(0);assertTrue(d.hidden.isEmpty());assertEquals(DaySections.KEYS,d.order);
+    }
+    @Test public void eveningIsLocalAndOnlyForToday(){
+        DaySections d=new DaySections();int today=CalendarMath.gregorianToJdn(2027,12,31);
+        assertFalse(d.offer(today,today,1081));d.evening=true;
+        assertFalse(d.offer(today,today,1079));assertTrue(d.offer(today,today,1080));
+        assertFalse(d.offer(today+1,today,1380));assertFalse(d.offer(today,today+1,1380));
+        assertFalse(d.offer(CalendarMath.MAX_SUPPORTED,CalendarMath.MAX_SUPPORTED,1080));
+    }
+}

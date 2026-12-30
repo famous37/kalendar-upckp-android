@@ -44,38 +44,62 @@ final class DayPage {
             note.setGravity(Gravity.CENTER);note.setTextIsSelectable(true);
             ui.above(page,note,5);
         }
-        if(work!=null){
-            illustration(page,work);
-            TextView caption=ui.metadata(Artwork.title(work),ui.muted);
-            caption.setGravity(Gravity.CENTER);ui.above(page,caption,2);
-        }
-        java.util.List<Artwork.Work> additionalWorks=a.prefs.getBoolean("show_icons",true)?Artwork.additionalWorksForDate(a,date):java.util.Collections.emptyList();
-        for(Artwork.Work additional:additionalWorks){
-            LinearLayout link=ui.row();link.setGravity(Gravity.CENTER);link.setMinimumHeight(ui.dp(48));
-            link.setBackground(ui.pressed(0,RADIUS_SM,0));link.setFocusable(true);
-            ImageView thumbnail=new ImageView(a);
-            thumbnail.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            thumbnail.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-            link.addView(thumbnail,ui.box(64,80));
-            Artwork.load(thumbnail,additional,false);
-            TextView label=ui.text(Artwork.title(additional),Math.max(14,CalendarUi.READING_SP-2),ui.accent);
-            ui.pad(label,12,0,8,0);link.addView(label,ui.flex());
-            link.addView(ui.image(R.drawable.ic_right,ui.muted),ui.box(18,18));
-            link.setContentDescription(a.getString(R.string.open_icon,Artwork.title(additional)));
-            link.setOnClickListener(v->IconViewer.open(a,additional));ui.above(page,link,4);
-        }
-        for(CommemorationUi.Related related:CommemorationUi.related(date)){
-            ChurchDate other=new ChurchDate(related.jdn,date.calendarStyle,date.locale);
-            String detail=CalendarPreferences.datePair(a,other,false);
-            page.addView(ui.link(R.drawable.ic_date_jump,related.label,detail,()->a.openRelatedDay(related.jdn)));
-        }
-        page.addView(ui.link(R.drawable.ic_book, date.locale.getLanguage().equals("en")?"Readings and rubrics":"Читання та устав","",()->LiturgicalDetails.show(a,date)));
         boolean en=date.locale.getLanguage().equals("en");
-        page.addView(ui.link(R.drawable.ic_article,en?"Service preparation":"До богослужіння","",()->ServicePage.show(a,date)));
-        java.util.List<String> events=PersonalCalendar.onDay(a,date);
-        page.addView(ui.link(R.drawable.ic_cross_book,en?"Prayer list and name days":"Пом’яник та іменини",
-                events.isEmpty()?"":String.join("\n",events),()->PersonalCalendar.show(a)));
-        if (!record.saints.isEmpty()) ui.heading(page,a.getString(R.string.saints));
+        DaySections layout=DayLayout.read(a);
+        DayLayout.evening(a,page,date,layout);
+        // Keep saints virtualised. Place any following sections in the existing footer.
+        LinearLayout below=ui.column(),target=page;
+        java.util.List<String> saints=layout.visible("saints")?record.saints:java.util.Collections.emptyList();
+        for(String section:layout.order){
+            // Keep the related-date links even when icons are disabled.
+            if("icons".equals(section)){
+                if(work!=null){
+                    illustration(target,work);
+                    TextView caption=ui.metadata(Artwork.title(work),ui.muted);
+                    caption.setGravity(Gravity.CENTER);ui.above(target,caption,2);
+                }
+                java.util.List<Artwork.Work> additionalWorks=a.prefs.getBoolean("show_icons",true)?Artwork.additionalWorksForDate(a,date):java.util.Collections.emptyList();
+                for(Artwork.Work additional:additionalWorks){
+                    LinearLayout link=ui.row();link.setGravity(Gravity.CENTER);link.setMinimumHeight(ui.dp(48));
+                    link.setBackground(ui.pressed(0,RADIUS_SM,0));link.setFocusable(true);
+                    ImageView thumbnail=new ImageView(a);
+                    thumbnail.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                    thumbnail.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+                    link.addView(thumbnail,ui.box(64,80));
+                    Artwork.load(thumbnail,additional,false);
+                    TextView label=ui.text(Artwork.title(additional),Math.max(14,CalendarUi.READING_SP-2),ui.accent);
+                    ui.pad(label,12,0,8,0);link.addView(label,ui.flex());
+                    link.addView(ui.image(R.drawable.ic_right,ui.muted),ui.box(18,18));
+                    link.setContentDescription(a.getString(R.string.open_icon,Artwork.title(additional)));
+                    link.setOnClickListener(v->IconViewer.open(a,additional));ui.above(target,link,4);
+                }
+                for(CommemorationUi.Related related:CommemorationUi.related(date)){
+                    ChurchDate other=new ChurchDate(related.jdn,date.calendarStyle,date.locale);
+                    String detail=CalendarPreferences.datePair(a,other,false);
+                    target.addView(ui.link(R.drawable.ic_date_jump,related.label,detail,()->a.openRelatedDay(related.jdn)));
+                }
+                continue;
+            }
+            if(!layout.visible(section))continue;
+            if("readings".equals(section)){
+                target.addView(ui.link(R.drawable.ic_book, date.locale.getLanguage().equals("en")?"Readings and rubrics":"Читання та устав","",()->LiturgicalDetails.show(a,date)));
+            }else if("service".equals(section)){
+                target.addView(ui.link(R.drawable.ic_article,en?"Service preparation":"До богослужіння","",()->ServicePage.show(a,date)));
+            }else if("fasting".equals(section)){
+                if(!LiturgicalCalendar.NO_FAST_MARK.equals(date.fasting())){
+                    TextView fast=ui.body(YearOverview.fasting(date,en,true),ui.accent);
+                    fast.setGravity(Gravity.CENTER);
+                    ui.above(target,fast,8);
+                }
+            }else if("personal".equals(section)){
+                java.util.List<String> events=PersonalCalendar.onDay(a,date);
+                target.addView(ui.link(R.drawable.ic_cross_book,en?"Prayer list and name days":"Пом’яник та іменини",
+                        events.isEmpty()?"":String.join("\n",events),()->PersonalCalendar.show(a)));
+            }else if("saints".equals(section)&&!saints.isEmpty()){
+                ui.heading(target,a.getString(R.string.saints));
+                target=below;
+            }
+        }
         LinearLayout footer=ui.row();
         ui.pad(footer,0,0,0,12);
         ImageButton article=ui.icon(R.drawable.ic_article,ui.accent,CalendarArticle.title(a),a::openArticle);
@@ -87,7 +111,9 @@ final class DayPage {
         actions.addView(ui.icon(R.drawable.ic_calculator,ui.accent,a.getString(R.string.feast_calculator),()->FeastCalculator.show(a,date.civil[0])),ui.box(48,48));
         actions.addView(ui.icon(R.drawable.ic_share,ui.accent,a.getString(R.string.share_day),a::share),ui.box(48,48));
         footer.addView(actions,ui.box(WRAP,WRAP));
-        return new DayList(a,page,record.saints,footer);
+        if(below.getChildCount()==0)return new DayList(a,page,saints,footer);
+        below.addView(footer,ui.box(MATCH,WRAP));
+        return new DayList(a,page,saints,below);
     }
     private FrameLayout cover() {
         FrameLayout frame=new FrameLayout(a);

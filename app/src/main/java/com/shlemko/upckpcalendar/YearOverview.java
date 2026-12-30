@@ -57,7 +57,7 @@ public final class YearOverview {
     static void show(MainActivity a){new YearOverview(a).open();}
     static void compare(MainActivity a){new YearOverview(a).compare(a.date.jdn);}
 
-    private static String fasting(ChurchDate d,boolean en,boolean includeFree){
+    static String fasting(ChurchDate d,boolean en,boolean includeFree){
         String s=d.fasting();
         if(s.equals(LiturgicalCalendar.NO_FAST_MARK))
             return includeFree?(en?"No fast marked":s):"";

@@ -23,6 +23,8 @@ final class InfoPages {
                 a.prefs.edit().putInt("theme",which).apply();CalendarWidget.refreshAll(a);a.recreate();
             })));
         boolean en=CalendarPreferences.language(a).getLanguage().equals("en");
+        page.addView(ui.link(R.drawable.ic_preview,en?"Day layout":"Вигляд дня",
+                en?"Sections and evening preparation":"Розділи й вечірня підготовка",()->DayLayout.show(a)));
         group(page,R.string.dates);
         String[] styles=a.getResources().getStringArray(R.array.calendar_styles);
         int style=CalendarPreferences.style(a).ordinal();
