@@ -24,3 +24,11 @@ The six non-canon selections follow the Slavonic order. Each source record retai
 | Четвер · Thursday | 7, 4, 3, 4, 3, 4, 6 | [1_5](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/1_5.html) |
 | П’ятниця · Friday | 7, 4, 3, 4, 3, 4, 6 | [1_6](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/1_6.html) |
 | Субота · Saturday | 7, 4, 4, 4, 6, 5, 6 | [1_7](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/1_7.html) |
+
+## Повечір’я · Compline
+
+Канон на понеділок читають у неділю ввечері. За цим самим принципом названі наступні добірки. Дату цивільного вечора, день служби, джерело й місце сідального після шостої пісні перевіряє укладач пакета. Вказівки «Слава…» та «І нині…» подано лише в місцях, позначених у джерелі. Їх не переносять разом із повторюваним тропарем до іншої служби.
+
+The title names the day for which the canon is sung. Its civil evening is one day earlier. Doxology cues belong to a position in the office and are kept separate from selectable text. The Wednesday sessional hymn also appears at Matins with a different cue. Thursday shares five irmoi with Tuesday. See the source records for variants and comparisons.
+
+[Грецький Октоїх · Greek Octoechos](https://azbyka.ru/otechnik/greek/oktoih-na-grecheskom-jazyke/1) · Глас 1. У понеділок звірено образ світильників і прохання про визволення від пристрастей. У вівторок звірено закінчення стихири Предтечі. These three comparisons concern Vespers and Matins. They do not establish the Compline texts.

@@ -8,8 +8,21 @@ for lang in ('uk','en'):
     pack=render(records,books,lang)
     if len(sys.argv)>1:
         assert json.loads((Path(sys.argv[1])/f'octoechos-{lang}.json').read_text())==pack
-    assert [sum(b['tone']==t for b in pack) for t in range(1,9)]==[12]+[3]*7
-    assert sum(len(b['groups']) for b in pack)==259
+    assert [sum(b['tone']==t for b in pack) for t in range(1,9)]==[15]+[3]*7
+    assert sum(len(b['groups']) for b in pack)==286
+    compline=[b for b in pack if b['key'].startswith('theotokos_supplicatory')]
+    assert len(compline)==4
+    for b in compline:
+        assert [len(rows) for _,rows in b['groups']]==[5]*5+[1]+[5]*3
+        assert b['groups'][5][0]==('Після пісні 6' if lang=='uk' else 'After ode 6')
+        for _,rows in b['groups']:
+            if len(rows)==1:continue
+            assert rows[3][0].startswith('Слава…' if lang=='uk' else 'Glory…')
+            assert rows[4][0].startswith('І нині…' if lang=='uk' else 'Both now…')
+    wed=next(b for b in pack if b['key']=='wednesday')
+    sessional=compline[2]['groups'][5][1][0]
+    shared_hymn=wed['groups'][3][1][3]
+    assert sessional[1]==shared_hymn[1] and sessional[0]!=shared_hymn[0]
     flagged = [s for b in pack for _,v in b['groups'] for s in v if s[2]]
     assert not flagged
     shared='octoechos.cross-resurrection.8.4.irmos'

@@ -228,6 +228,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 97. Обидві читальні перевіряють склад кожної добірки, глас, послідовність і кількість текстів у розділах. Додано тести на пошкоджені пакети. Both readers validate the same reviewed inventory. When deliberately changing the edition, run python3 tools/build-octoechos.py --refresh-index and inspect both diffs.
 
+98. Додано канони повечір’я на вівторок, середу й четвер та позначки славослов’я. Для повторів вказівка належить місцю в службі. Three Tone 1 Compline canons, 123 placements and 109 new bilingual texts. The edition checks preceding civil evenings and the sessional after Ode 6.
+
 ### Повторна перевірка · Reproduce
 
 Use the extracted browser artifact from the verified run as `preview`. A raw repository checkout does not contain the generated engine and Bible packs.

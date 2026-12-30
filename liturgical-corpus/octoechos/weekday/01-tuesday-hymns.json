@@ -10,6 +10,7 @@
     "uk",
     "en"
   ],
+  "greek_comparison_url": "https://azbyka.ru/otechnik/greek/oktoih-na-grecheskom-jazyke/1",
   "source_url": "https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/1_3.html",
   "parallel_source_url": "https://blagovist.info/oktoikh-hlas-1-vivtorok",
   "scope_note": "Tuesday non-canon sections, Monday evening Vespers through Tuesday Liturgy. Exact shared hymns use existing identifiers; variants independently translated. Fixed psalm verses omitted.",
@@ -348,7 +349,7 @@
   "editorial_notes": [
     {
       "id": "octoechos.weekday.1.tue.vespers.lord_i_have_cried.4",
-      "note": "Verify final verb возвеличившаго against Greek; interpreted as Christ who magnified John."
+      "note": "The Greek closing phrase confirms the parallel between magnifying and having been magnified."
     },
     {
       "id": "octoechos.weekday.1.tue.matins.kathisma_2.4",

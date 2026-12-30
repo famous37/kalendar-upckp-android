@@ -14,6 +14,9 @@ BOOKS = {
     'penitential': ('Понеділок · покаянний канон утрені','Monday · penitential canon at Matins'),
     'angels': ('Понеділок · канон ангелам на утрені','Monday · canon to the angels at Matins'),
     'theotokos_supplicatory': ('На понеділок · молебний канон Богородиці на повечір’ї','For Monday · supplicatory canon to the Theotokos at Compline'),
+    'theotokos_supplicatory_tuesday': ('На вівторок · канон Богородиці на повечір’ї','For Tuesday · canon to the Theotokos at Compline'),
+    'theotokos_supplicatory_wednesday': ('На середу · канон Богородиці на повечір’ї','For Wednesday · canon to the Theotokos at Compline'),
+    'theotokos_supplicatory_thursday': ('На четвер · канон Богородиці на повечір’ї','For Thursday · canon to the Theotokos at Compline'),
     'monday': ('Понеділок · піснеспіви','Monday · hymns'),
     'tuesday': ('Вівторок · піснеспіви','Tuesday · hymns'),
     'wednesday': ('Середа · піснеспіви','Wednesday · hymns'),
@@ -28,6 +31,11 @@ KINDS = {
     'beatitude_troparion': ('Тропар блаженних','Troparion at the Beatitudes'),
     'cross_theotokion': ('Хрестобогородичний','Cross-Theotokion')
 }
+DOXOLOGY = {
+    'glory': ('Слава…','Glory…'), 'both_now': ('І нині…','Both now…'),
+    'glory_both_now': ('Слава… І нині…','Glory… Both now…')
+}
+WEEKDAYS=('monday','tuesday','wednesday','thursday','friday','saturday')
 SLOTS = {
     'praises': ('На хвалітних','At the Praises'),
     'lord_i_have_cried': ('На «Господи, взиваю»','At “Lord, I have cried”'),
@@ -86,7 +94,7 @@ def load():
                 add(data['canon'],t['tone'],t['source_url'],t)
         elif 'sections' in data:
             day=data['liturgical_day']
-            weekday=('monday','tuesday','wednesday','thursday','friday','saturday').index(day)
+            weekday=WEEKDAYS.index(day)
             assert data['source_url'].endswith(f"/{data['tone']}_{weekday+2}.html"),day
             slots=['lord_i_have_cried','aposticha','kathisma_1','kathisma_2',
                    'praises' if day=='saturday' else 'kathisma_3','aposticha','beatitudes']
@@ -94,10 +102,20 @@ def load():
             assert [(s['service'],s['slot']) for s in data['sections']]==list(zip(services,slots)),day
             add(day,data['tone'],data['source_url'],data)
         else:
+            if data.get('service')=='compline':
+                day=data['liturgical_day']
+                weekday=WEEKDAYS.index(day)
+                previous='sunday' if not weekday else WEEKDAYS[weekday-1]
+                assert data['civil_day']==previous+'_evening'
+                assert data['source_url'].endswith(f"/{data['tone']}_{weekday+2}.html"),day
+                assert data['canon']=='theotokos_supplicatory'+('_'+day if weekday else '')
+                assert [a['after_ode'] for a in data['interludes']]==[6]
+                for ode in data['odes']:
+                    assert [h.get('doxology') for h in ode['hymns']]==[None,None,'glory','both_now']
             for canon in data.get('canons',[data]):
                 add(canon['canon'],data['tone'],data['source_url'],canon)
     expected = {(key,n) for key in BOOKS for n in range(1,9 if key in list(BOOKS)[:3] else 2)}
-    assert set(books)==expected and len(records)==888+88
+    assert set(books)==expected and len(records)==997+88
     return records,books
 
 
@@ -109,7 +127,12 @@ def render(records,books,lang):
         assert row['kind']==entry.get('kind','irmos')
         flag=row.get('status')
         assert flag in (None,'provisional_variant_needs_witness_verification')
-        return [KINDS[row['kind']][i],row[lang],bool(flag)]
+        # The cue belongs to this position. Reusing the same stanza elsewhere
+        # must never carry over the original position's doxology.
+        label=KINDS[row['kind']][i]
+        if entry.get('doxology'):
+            label=DOXOLOGY[entry['doxology']][i]+' · '+label
+        return [label,row[lang],bool(flag)]
 
     out=[]
     for key,tone in sorted(books,key=lambda pair:(pair[1],list(BOOKS).index(pair[0]))):
@@ -169,7 +192,7 @@ if __name__=='__main__':
     for lang,pack in zip(('uk','en'),packs):
         lines=[entry for book in pack for _,group in book['groups'] for entry in group]
         print(lang,len(pack),'selections',len(lines),'texts',sum(v[2] for v in lines),'provisional placements')
-        assert len(lines)==1067 and len({v[1] for v in lines})>650
+        assert len(lines)==1190 and len({v[1] for v in lines})>650
         assert all(any(x[lang]==line[1] for line in lines) for x in records.values() if 'id' in x)
         for target in targets:
             folder=Path(target)

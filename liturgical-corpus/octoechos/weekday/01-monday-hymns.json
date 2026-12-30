@@ -10,6 +10,7 @@
     "uk",
     "en"
   ],
+  "greek_comparison_url": "https://azbyka.ru/otechnik/greek/oktoih-na-grecheskom-jazyke/1",
   "source_url": "https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/1_2.html",
   "parallel_source_url": "https://blagovist.info/oktoikh-hlas-1-ponedilok",
   "source_locator_note": "Line numbers of primary web text accessed 2026-12-07.",
@@ -17,11 +18,11 @@
   "editorial_notes": [
     {
       "id": "octoechos.weekday.1.mon.vespers.lord_i_have_cried.5",
-      "note": "Check Greek of свещы сообращаеми and precise angelic imagery."
+      "note": "The Greek parallel confirms the image of lamps turning together in due order."
     },
     {
       "id": "octoechos.weekday.1.mon.matins.kathisma_3.2",
-      "note": "Check Greek of Еди́ному осужде́нному."
+      "note": "The Greek parallel places the emphasis on the speaker alone standing condemned."
     }
   ],
   "sections": [
@@ -72,7 +73,7 @@
           "source_line": 43,
           "source_incipit": "Безсмертнии ангели",
           "uk": "Безсмертні ангели, прийнявши від Першого Життя воістину непогибельне життя, ви стали багатими на присносущну славу й святими споглядачами вічної премудрості, сповнювані світлом і являючись світильниками, що співмірно обертаються разом.",
-          "en": "Immortal angels, having received truly imperishable life from the First Life, you became rich in everlasting glory and holy contemplators of eternal wisdom, filled with light and revealed as lamps moving together in due order."
+          "en": "Immortal angels, having received truly imperishable life from the First Life, you became rich in everlasting glory and holy contemplators of eternal wisdom, filled with light and revealed as lamps turning together in due order."
         },
         {
           "id": "octoechos.weekday.1.mon.vespers.lord_i_have_cried.6",
@@ -235,8 +236,8 @@
           "theme": "theotokion",
           "source_line": 178,
           "source_incipit": "Невещественных воинств",
-          "uk": "Отроковице, що маєш першість над нематеріальними воїнствами і єдина перевершуєш небесні чини, Ти приймаєш від них достойну похвалу, Всечиста. Але моли з ангелами Сина Твого, щоб я, засуджений, визволився від мучительства пристрастей.",
-          "en": "Maiden, preeminent over the immaterial hosts and alone surpassing the heavenly ranks, you receive worthy praise from them, All-pure One. But pray with the angels to your Son that I, the condemned, may be delivered from the tyranny of passions.",
+          "uk": "Отроковице, що маєш першість над нематеріальними воїнствами і єдина перевершуєш небесні чини, Ти приймаєш від них достойну похвалу, Всечиста. Але моли з ангелами Сина Твого, щоб я, єдиний засуджений, визволився від мучительства пристрастей.",
+          "en": "Maiden, preeminent over the immaterial hosts and alone surpassing the heavenly ranks, you receive worthy praise from them, All-pure One. But pray with the angels to your Son that I, who alone stand condemned, may be delivered from the tyranny of passions.",
           "doxology": "glory_both_now"
         }
       ]
