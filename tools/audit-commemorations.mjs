@@ -1,0 +1,64 @@
+// Run against the extracted calendar-web-preview from the same revision.
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+const dir=resolve(process.argv[2]||'docs');
+const load=name=>import(pathToFileURL(resolve(dir,name+'.mjs')));
+const data=name=>readFileSync(resolve(dir,'data',name+'.json'),'utf8');
+const {initialize,day,serviceTexts}=await load('android-engine');
+const {fixedTarget,saintIndex,eventTarget}=await load('saint-library');
+const {personalDates,validPersonalList}=await load('personal');
+const {styleDate}=await load('calendar-core');
+initialize(data('calendar'),data('calendar_en_2027'),data('lectionary_cycle'));
+const records=JSON.parse(data('saints-starter')),milestones=JSON.parse(data('church-history'));
+const events=milestones.concat(records.flatMap(s=>s.history||[]));
+const tones={'04-25':[3,2],'04-30':[3,2],'06-19':[1,2],'06-30':[4,2],'10-06':[2,4],
+             '10-09':[3,2],'10-18':[5,2],'11-14':[3,8],'11-16':[3,4]};
+const years=[2027,2099,2100,2799,2800];
+const results={lives:records.length,dates:records.reduce((n,s)=>n+s.dates.length,0),
+  sources:records.reduce((n,s)=>n+s.sources.length,0),portraits:records.filter(s=>s.artId).length,
+  events:events.length,years,nameDayCases:0,historyCases:0,hymnCases:0,restrictedCases:0};
+for(const [index,style] of ['julian','revised','gregorian'].entries())for(const lang of ['uk','en']){
+  const en=lang==='en';
+  for(const event of events){
+    const j=eventTarget(event);
+    const {anniversaries}=saintIndex(records,{j,style,lang,milestones});
+    assert(anniversaries.some(x=>x.event===event),event.date);
+    results.historyCases++;
+  }
+  for(const year of years){
+    for(const saint of records)for(const date of saint.dates){
+      const j=fixedTarget(year,date,style);
+      const expected=[year,...date.split('-').map(Number)];
+      assert.deepEqual(JSON.parse(day(j,index,lang)).old,expected);
+      const list=saintIndex(records,{j,style,lang});
+      assert(list.fixed.includes(saint),saint.key);
+      const item={id:saint.key,type:'nameday',name:'Test',saint:saint[lang].name,style,jdn:j};
+      assert(validPersonalList([item]));
+      assert.equal(personalDates(item,j)[0]?.j,j);
+      const next=personalDates(item,j+1)[0].j;
+      assert.deepEqual(styleDate(next,style),[year+1,...expected.slice(1)]);
+      results.nameDayCases++;
+    }
+    for(const [date,[troparion,kontakion]] of Object.entries(tones)){
+      const j=fixedTarget(year,date,style);
+      const sections=JSON.parse(serviceTexts(j,index,lang));
+      const proper=sections.filter(s=>s.title===(en?'Menaion · proper hymns':'Мінея · окремі піснеспіви'));
+      assert(!sections.some(s=>s.title===(en?'Common Menaion':'Загальна Мінея')));
+      if(style==='gregorian'){
+        assert.equal(proper.length,0);
+        results.restrictedCases++;
+        continue;
+      }
+      assert.equal(proper.length,1);
+      const rows=proper[0].rows;
+      assert.equal(rows.length,5);
+      assert.equal(rows[1],(en?'Troparion · tone ':'Тропар · глас ')+troparion);
+      assert.equal(rows[3],(en?'Kontakion · tone ':'Кондак · глас ')+kontakion);
+      for(const line of [rows[2],rows[4]])assert(line.length>40 && /[А-Яа-яІіЇїЄєҐґ]/.test(line)===!en);
+      results.hymnCases++;
+    }
+  }
+}
+console.log(JSON.stringify(results));

@@ -405,7 +405,7 @@ public final class MainActivity extends Activity {
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT,backHandler);
         }
     }
-    @android.annotation.TargetApi(34)
+    @androidx.annotation.RequiresApi(34)
     private android.window.OnBackInvokedCallback animatedBack() {
         return new android.window.OnBackAnimationCallback() {
             public void onBackProgressed(android.window.BackEvent event) {

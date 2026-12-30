@@ -129,6 +129,7 @@ jobs:
           python3 -B tools/test-patristic-boundaries.py docs/data
           python3 tools/test-calendar-version.py
           python3 -B tools/test-calendar-launchers.py
+          python3 tools/test-calendar-languages.py
           node tools/test-patristic-reader.mjs
           node tools/test-calendar-psalter.mjs docs/data
           for t in tools/test-calendar-*.mjs; do
@@ -242,6 +243,7 @@ jobs:
           node docs/calendar.test.mjs
           node tools/web-engine/test-engine.mjs
           node tools/audit-day-coverage.mjs docs 2027
+          node tools/audit-commemorations.mjs docs
           node --check docs/sw.js
 
       - name: Test responsive browser and offline navigation
