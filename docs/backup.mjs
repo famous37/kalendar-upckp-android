@@ -1,4 +1,5 @@
-import {ALERT_KEY,lastAlerts,validAlerts} from './alerts.mjs';
+import {dietKey} from './fasting.mjs';
+import {ALERT_KEY,lastAlerts,validAlerts,parishKey} from './alerts.mjs';
 import {sanitiseLayout} from './day-layout.mjs';
 import {validPersonalList} from './personal.mjs';
 
@@ -47,9 +48,20 @@ export function rememberDaily(value){
   if(minutes(value))try{localStorage.setItem(DAILY,JSON.stringify({...daily(),minutes:value}))}catch{}
 }
 const settingsKeys=['language','style','church','theme','scale','order','hidden','evening','minutes'];
+// This is the selected church date, independent of the ICS reminder.
+const PARISH='upckp_parish_date';
+const parishLabel=n=>parishKey(Math.floor(n/100),n%100);
+const validParishDate=n=>Number.isInteger(n)&&(n===0||!!parishLabel(n));
 function validateOptions({settings:s,daily:d,alerts:a}){
   requireValid(validDaily(d)&&validAlerts(a));
-  requireValid(exactKeys(s,settingsKeys)||exactKeys(s,[...settingsKeys,'decor','seasonal'])&&bool(s.decor)&&bool(s.seasonal));
+  requireValid(s&&typeof s==='object'&&!Array.isArray(s));
+  const keys=[...settingsKeys];
+  if(Object.hasOwn(s,'decor')||Object.hasOwn(s,'seasonal')){
+    requireValid(bool(s.decor)&&bool(s.seasonal));keys.push('decor','seasonal');
+  }
+  if(Object.hasOwn(s,'hideDiet')){requireValid(bool(s.hideDiet));keys.push('hideDiet')}
+  if(Object.hasOwn(s,'parish_date')){requireValid(validParishDate(s.parish_date));keys.push('parish_date')}
+  requireValid(exactKeys(s,keys));
   requireValid(['system','uk','en'].includes(s.language)&&['julian','revised','gregorian'].includes(s.style)&&
     ['auto','light','dark','black'].includes(s.theme)&&bool(s.church)&&bool(s.evening)&&minutes(s.minutes)&&
     Number.isInteger(s.scale)&&s.scale>=85&&s.scale<=150&&s.scale%5===0);
@@ -64,6 +76,11 @@ export function fullBackup(storage){
   const settings={language:read('lang','system'),style:read('style','julian'),church:read('church',true),
     theme:read('theme','auto'),scale:read('scale',100),
     ...sanitiseLayout(JSON.parse(storage.getItem(LAYOUT)),read('icons',true))};
+  // Omit absent preferences so an older or unset device cannot erase a choice.
+  const localValue=k=>{try{return JSON.parse(storage.getItem(k))}catch{return null}};
+  const diet=localValue(dietKey),feast=localValue(PARISH);
+  if(bool(diet))settings.hideDiet=diet;
+  if(validParishDate(feast))settings.parish_date=feast;
   const android=JSON.parse(storage.getItem(ANDROID));
   if(android)Object.assign(settings,{decor:android.decor,seasonal:android.seasonal});
   return {...snapshot(storage).data,version:2,...validateOptions({settings,daily:daily(storage),alerts:lastAlerts(storage)})};
@@ -128,7 +145,7 @@ export function snapshot(storage){
   const names=storage.getItem(PERSONAL),saved=storage.getItem(SAVED);
   const data=portable(names===null?[]:JSON.parse(names),saved===null?[]:JSON.parse(saved));
   const previous=new Map([[PERSONAL,names],[SAVED,saved]]);
-  for(const k of ['lang','style','church','theme','scale','icons'].map(n=>'upckp_'+n).concat([LAYOUT,DAILY,ALERT_KEY,ANDROID]))
+  for(const k of ['lang','style','church','theme','scale','icons'].map(n=>'upckp_'+n).concat([LAYOUT,DAILY,ALERT_KEY,ANDROID,dietKey,PARISH]))
     previous.set(k,storage.getItem(k));
   return {names,saved,data,previous};
 }
@@ -145,6 +162,8 @@ export function applyBackup(storage,before,plan,choice={}){
       for(const k of ['style','church','theme','scale'])put('upckp_'+k,s[k]);
       put('upckp_icons',!s.hidden.includes('icons'));
       put(LAYOUT,{order:s.order,hidden:s.hidden,evening:s.evening,minutes:s.minutes});
+      if(Object.hasOwn(s,'hideDiet'))put(dietKey,s.hideDiet);
+      if(Object.hasOwn(s,'parish_date'))put(PARISH,s.parish_date);
       if(bool(s.decor))put(ANDROID,{decor:s.decor,seasonal:s.seasonal});
     }
     if(choice.daily===true)put(DAILY,daily);
@@ -180,7 +199,10 @@ function previewOptions(plan,tr,esc){
     (plan.added+plan.bookmarks?opt('records',tr('Додати нові записи та вибране','Add new entries and favourites'),'',true):'')+
     opt('settings',tr('Замінити оформлення, мову й вигляд дня','Replace display, language and day layout'),
       [lang[s.language],style[s.style],s.church?tr('Церковна дата','Church date'):tr('Цивільна дата','Civil date'),theme[s.theme],s.scale+'%',
-        tr('Видимих розділів ','Visible sections ')+(6-s.hidden.length)+'/6',tr('Вечірній перегляд ','Evening preview ')+(s.evening?clock(s.minutes):on(false))].join(' · '))+
+        tr('Видимих розділів ','Visible sections ')+(6-s.hidden.length)+'/6',tr('Вечірній перегляд ','Evening preview ')+(s.evening?clock(s.minutes):on(false)),
+        bool(s.hideDiet)?(s.hideDiet?tr('Відомості про їжу приховано','Dietary details hidden'):tr('Відомості про їжу показано','Dietary details shown')):'',
+        validParishDate(s.parish_date)?tr('Храмове свято (церковна дата) · ','Parish feast (church date) · ')+
+          (s.parish_date?parishLabel(s.parish_date).split('-').reverse().join('.'):tr('скасувати вибір','clear date')):''].filter(Boolean).join(' · '))+
     opt('daily',tr('Замінити час щоденного нагадування','Replace daily reminder time'),clock(d.minutes)+
       (bool(d.enabled)?' · Android '+on(d.enabled):'')+' · '+tr('Для сповіщень імпортуйте ICS окремо.','Import an ICS file separately to receive alerts.'))+
     opt('alerts',tr('Замінити параметри експорту ICS','Replace ICS export choices'),[clock(a.minutes),tr('Днів до події ','Days before ')+a.lead,...cats].join(' · '))+

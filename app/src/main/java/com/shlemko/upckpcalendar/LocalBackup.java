@@ -85,7 +85,7 @@ public final class LocalBackup {
         in.beginObject();
         while(in.hasNext()){
             String k=in.nextName();
-            if(values.size()>=11||values.containsKey(k))throw new IOException();
+            if(values.size()>=13||values.containsKey(k))throw new IOException();
             switch(in.peek()){
                 case BOOLEAN:values.put(k,in.nextBoolean());break;
                 case NUMBER:values.put(k,integer(in));break;

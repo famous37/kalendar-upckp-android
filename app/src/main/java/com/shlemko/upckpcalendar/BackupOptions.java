@@ -27,6 +27,9 @@ final class BackupOptions {
     final int theme,style,scale,eveningTime,dailyTime,alertTime,lead,mask;
     final boolean church,evening;
     final String language,parish;
+    // Absent settings leave the target unchanged. Zero explicitly clears a feast.
+    final Boolean hideDiet;
+    final Integer parishDate; // Church month * 100 + day, independent of ICS alerts
     final Boolean enabled; // absent in a browser backup without an Android schedule
     private static void check(boolean valid){if(!valid)throw new IllegalArgumentException();}
     private static boolean flag(Map<String,Object> map,String key){
@@ -34,6 +37,11 @@ final class BackupOptions {
     }
     private static int number(Map<String,Object> map,String key){
         check(map.get(key) instanceof Integer);return (Integer)map.get(key);
+    }
+    static boolean validParishDate(int value){
+        if(value==0)return true;
+        int month=value/100,day=value%100;
+        return month>=1&&month<=12&&day>=1&&day<=CalendarStyle.GREGORIAN.daysInMonth(2000,month);
     }
     private static int time(Map<String,Object> map){
         int value=number(map,"minutes");check(value>=0&&value<1440);return value;
@@ -50,8 +58,12 @@ final class BackupOptions {
     BackupOptions(Map<String,Object> s,Map<String,Object> d,Map<String,Object> a){
         check(s!=null&&d!=null&&a!=null);
         settings=s;daily=d;alerts=a;
-        check(s.size()==9||s.size()==11);
-        if(s.size()==11){flag(s,"seasonal");flag(s,"decor");}
+        boolean ornaments=s.containsKey("seasonal")||s.containsKey("decor");
+        if(ornaments){flag(s,"seasonal");flag(s,"decor");}
+        hideDiet=s.containsKey("hideDiet")?Boolean.valueOf(flag(s,"hideDiet")):null;
+        parishDate=s.containsKey("parish_date")?Integer.valueOf(number(s,"parish_date")):null;
+        check(parishDate==null||validParishDate(parishDate));
+        check(s.size()==9+(ornaments?2:0)+(hideDiet==null?0:1)+(parishDate==null?0:1));
         check(Arrays.asList("uk","en","system").contains(s.get("language")));
         language=(String)s.get("language");
         theme=THEMES.indexOf(s.get("theme"));style=Arrays.asList(BackupData.STYLES).indexOf(s.get("style"));
@@ -86,6 +98,11 @@ final class BackupOptions {
         return lang+" · "+styles[style]+" · "+(church?(en?"Church date":"Церковна дата"):(en?"Civil date":"Цивільна дата"))
             +" · "+themes[theme]+" · "+font(scale)+" sp"+(en?" · Visible sections ":" · Видимих розділів ")+(6-hidden.size())+"/6"
             +(en?" · Evening preview ":" · Вечірній перегляд ")+(evening?clock(eveningTime):(en?"off":"вимкнено"))
+            +(hideDiet==null?"":hideDiet?(en?" · Dietary details hidden":" · Відомості про їжу приховано"):
+                    (en?" · Dietary details shown":" · Відомості про їжу показано"))
+            +(parishDate==null?"":(en?" · Parish feast (church date) · ":" · Храмове свято (церковна дата) · ")+
+                    (parishDate==0?(en?"clear date":"скасувати вибір"):
+                    String.format(Locale.ROOT,"%02d.%02d",parishDate%100,parishDate/100)))
             +(settings.containsKey("seasonal")?(en?" · Includes seasonal colours and ornaments":" · Також сезонні кольори й оздоби"):"");
     }
     String dailyLabel(boolean en){

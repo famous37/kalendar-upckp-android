@@ -51,6 +51,30 @@ public class BackupDataTest {
         a.put("minutes",510);a.put("lead",3);a.put("great",true);a.put("fasts",false);a.put("bookmarks",false);a.put("personal",true);
         BackupOptions web=new BackupOptions(s,d,a);
         assertEquals(25,web.exportMask());
+        assertNull(web.hideDiet);assertNull(web.parishDate);
+        Map<String,Object> extendedSettings=new HashMap<>(s);
+        extendedSettings.put("hideDiet",true);
+        assertEquals(Boolean.TRUE,new BackupOptions(extendedSettings,d,a).hideDiet);
+        extendedSettings.remove("hideDiet");
+        extendedSettings.put("parish_date",229);
+        assertEquals(Integer.valueOf(229),new BackupOptions(extendedSettings,d,a).parishDate);
+        extendedSettings.put("hideDiet",false);extendedSettings.put("decor",true);extendedSettings.put("seasonal",false);
+        BackupOptions all=new BackupOptions(extendedSettings,d,a);
+        assertEquals(13,all.settings.size());assertEquals(Boolean.FALSE,all.hideDiet);
+        assertTrue(all.displayLabel(true).contains("29.02"));assertTrue(all.displayLabel(false).contains("29.02"));
+        extendedSettings.put("parish_date",0);
+        assertEquals(Integer.valueOf(0),new BackupOptions(extendedSettings,d,a).parishDate);
+        for(Object value:new Object[]{null,"229",false,229.0,1,100,-101,132,200,230,431,631,931,1131,1232,1301,20270228}){
+            extendedSettings.put("parish_date",value);
+            assertThrows(IllegalArgumentException.class,()->new BackupOptions(extendedSettings,d,a));
+        }
+        extendedSettings.put("parish_date",1231);
+        for(Object value:new Object[]{null,"false",0,1}){
+            extendedSettings.put("hideDiet",value);
+            assertThrows(IllegalArgumentException.class,()->new BackupOptions(extendedSettings,d,a));
+        }
+        extendedSettings.put("hideDiet",true);extendedSettings.remove("seasonal");
+        assertThrows(IllegalArgumentException.class,()->new BackupOptions(extendedSettings,d,a));
         Map<String,Object> extended=new HashMap<>(a);
         extended.put("namedays",false);extended.put("gospel",true);extended.put("memorial",true);extended.put("parish","02-29");
         BackupOptions expanded=new BackupOptions(s,d,extended);

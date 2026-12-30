@@ -26,6 +26,9 @@ final class BackupPreferences {
         s.put("church",CalendarPreferences.churchFirst(a));
         s.put("seasonal",Boolean.TRUE.equals(existing.get("seasonal")));
         s.put("decor",!Boolean.FALSE.equals(existing.get("decor")));
+        Object diet=existing.get("hide_diet"),feast=existing.get("parish_date");
+        if(diet instanceof Boolean)s.put("hideDiet",diet);
+        if(feast instanceof Integer&&BackupOptions.validParishDate((int)feast))s.put("parish_date",feast);
         DaySections layout=DayLayout.read(a);
         s.put("order",new ArrayList<>(layout.order));
         ArrayList<String> hidden=new ArrayList<>(DaySections.KEYS);hidden.retainAll(layout.hidden);
@@ -52,6 +55,8 @@ final class BackupPreferences {
             .putString("day_order_v1",android.text.TextUtils.join(",",o.order))
             .putStringSet("day_hidden_v1",new HashSet<>(o.hidden)).putBoolean("show_icons",!o.hidden.contains("icons"))
             .putBoolean("day_evening",o.evening).putInt("day_evening_minutes",o.eveningTime);
+        if(o.hideDiet!=null)edit.putBoolean("hide_diet",o.hideDiet);
+        if(o.parishDate!=null)edit.putInt("parish_date",o.parishDate);
         if(o.settings.containsKey("decor"))
             edit.putBoolean("decor",(Boolean)o.settings.get("decor")).putBoolean("seasonal",(Boolean)o.settings.get("seasonal"));
     }

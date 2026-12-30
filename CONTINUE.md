@@ -132,6 +132,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 50. Виправлено пошкоджену транслітерацію у тлумаченні на Гал. 1 за NPNF I.13. A digest limits the correction to one verified paragraph. Device suite includes backups, reminders and sharing for the next authorised run.
 
+51. У резервній копії v2 зберігаються також дата храмового свята й вибір харчових настанов. Missing optional fields preserve current settings. Dates are checked independently of ICS reminders.
+
 ### Повторна перевірка · Reproduce
 
 Run with the extracted web preview as the first directory and the APK as the last argument to the Python checker.

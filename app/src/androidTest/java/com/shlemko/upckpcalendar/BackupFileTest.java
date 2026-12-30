@@ -1,6 +1,10 @@
 package com.shlemko.upckpcalendar;
 
+import android.content.SharedPreferences;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
+import java.lang.reflect.Proxy;
+import java.util.HashMap;
+import java.util.Map;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import org.junit.Test;
@@ -35,6 +39,43 @@ public final class BackupFileTest {
         assertEquals(android.options.alerts,copy.options.alerts);
         assertEquals(android.options.daily,copy.options.daily);
         assertEquals(android.favourites,copy.favourites);
+    }
+    @Test public void allThirteenSettingsRoundTrip()throws Exception{
+        String extended=WEB.replace("\"scale\":100","\"scale\":100,\"decor\":true,\"seasonal\":false,\"hideDiet\":true,\"parish_date\":229");
+        BackupData source=parse(extended);
+        BackupData copy=LocalBackup.decode(LocalBackup.encode(source));
+        assertEquals(13,copy.options.settings.size());
+        assertEquals(Boolean.TRUE,copy.options.hideDiet);
+        assertEquals(Integer.valueOf(229),copy.options.parishDate);
+        assertEquals(source.options.settings,copy.options.settings);
+        assertNull(parse(WEB).options.parishDate);
+        assertNull(parse(WEB).options.hideDiet);
+        for(String bad:new String[]{"230","false","\"229\"","229.0","229,\"parish_date\":0"}){
+            try{parse(extended.replace("\"parish_date\":229","\"parish_date\":"+bad));fail("Invalid parish date");}
+            catch(IOException|IllegalArgumentException expected){/* rejected */}
+        }
+    }
+    @Test public void selectedSettingsOnlyWriteExplicitFields()throws Exception{
+        // Observe the editor commands without writing anything on the device.
+        Map<String,Object> writes=new HashMap<>();
+        SharedPreferences.Editor editor=(SharedPreferences.Editor)Proxy.newProxyInstance(
+            BackupFileTest.class.getClassLoader(),new Class<?>[]{SharedPreferences.Editor.class},
+            (proxy,method,args)->{
+                assertTrue(method.getName().startsWith("put"));
+                writes.put((String)args[0],args[1]);return proxy;
+            });
+        BackupPreferences.writeSettings(editor,parse(WEB).options);
+        assertFalse(writes.containsKey("hide_diet"));
+        assertFalse(writes.containsKey("parish_date"));
+        String active=WEB.replace("\"scale\":100","\"scale\":100,\"hideDiet\":true,\"parish_date\":229");
+        BackupPreferences.writeSettings(editor,parse(active).options);
+        assertEquals(Boolean.TRUE,writes.get("hide_diet"));
+        assertEquals(Integer.valueOf(229),writes.get("parish_date"));
+        String clear=active.replace("\"hideDiet\":true","\"hideDiet\":false").replace("\"parish_date\":229","\"parish_date\":0");
+        BackupPreferences.writeSettings(editor,parse(clear).options);
+        assertEquals(Boolean.FALSE,writes.get("hide_diet"));
+        assertEquals(Integer.valueOf(0),writes.get("parish_date"));
+        assertFalse(writes.containsKey("ics_parish_v2"));
     }
     @Test public void strictTypesAndVersions()throws Exception{
         for(String bad:new String[]{V1.replace("\"version\":1","\"version\":2"),
