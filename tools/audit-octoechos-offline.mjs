@@ -25,6 +25,14 @@ export async function auditOctoechos(browser,base,lang,width){
    let count=0,sections=0,positions=0,comparisons=0;
    for(let t=1;t<=8;t++){
      set('#octoechosTone',t);
+     const references=q('[data-editions]');
+     references.open=true;
+     const links=all('[data-edition-links] a');
+     check(links.length===16&&links.every(a=>a.getBoundingClientRect().height>=47), 'edition links '+t);
+     check(links.filter(a=>a.href.includes('/hlas-'+t+'-')).length===8,'Ukrainian index '+t);
+     check(links.filter(a=>a.href.endsWith('.pdf')).length===8,'English index '+t);
+     check(links[0].href.includes('st-sergius.org')===(document.documentElement.lang==='en'),'language order');
+     references.open=false;
      const group=books.filter(b=>b.tone===t),days=[...new Set(group.map(b=>b.day))].sort();
      check(!!q('#octoechosDay').getClientRects().length===(days.length>1),'day visibility '+t);
      if(days.length>1){

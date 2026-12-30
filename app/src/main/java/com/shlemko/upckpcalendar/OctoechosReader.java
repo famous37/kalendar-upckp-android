@@ -130,6 +130,28 @@ final class OctoechosReader {
         for(int i=1,j=1;i<=7;i++)if(has[i])result[j++]=i;
         return result;
     }
+    static String editionLink(int tone,int slot,boolean english){
+        if(tone<1||tone>8||slot<0||slot>7)throw new IllegalArgumentException();
+        if(english)return "https://st-sergius.org/services/oktiochos/"+(slot==0?"Tone"+tone:tone+"-"+slot)+".pdf";
+        String[] page={"subota","nedilya","ponedilok","vivtorok","sereda","chetver","pyatnytsya","subota-2"};
+        return "https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-"+tone+"-"+page[slot]+"/";
+    }
+    private static void editions(MainActivity a,int selected,boolean en,String[] names){
+        CalendarUi ui=a.ui;
+        LinearLayout list=ui.column();
+        for(boolean english:new boolean[]{en,!en}){
+            ui.heading(list,english?"English · PDF":"Українською · Наша Парафія");
+            for(int i=0;i<8;i++){
+                String label=names[i];
+                if(i==0)label=english?(en?"Sunday · Resurrection":"Неділя · воскресні піснеспіви"):
+                        (en?"Saturday evening":"Субота ввечері");
+                if(i==7&&!english)label=en?"Saturday · Matins and Liturgy":"Субота · утреня й літургія";
+                String url=editionLink(selected,i,english);
+                list.addView(ui.link(0,label,"",()->ExternalLinks.open(a,url)));
+            }
+        }
+        CalendarDialog.read(a,(en?"Online editions":"Видання в мережі")+" · "+tone(en,selected),ui.scroll(list));
+    }
     static void show(MainActivity a,ChurchDate date){
         boolean en="en".equals(date.locale.getLanguage());
         CalendarUi ui=a.ui;
@@ -160,6 +182,8 @@ final class OctoechosReader {
                             new String[]{"Усі дні","Неділя","Понеділок","Вівторок","Середа","Четвер","П’ятниця","Субота"};
                     LinearLayout dayBox=ui.column();
                     page.addView(dayBox);
+                    page.addView(ui.link(R.drawable.ic_book,en?"Online editions":"Видання в мережі","",
+                            ()->editions(a,selector.getSelectedItemPosition()+1,en,names)));
                     page.addView(entries);
                     int[] lastPosition=new int[9];
                     class Selection {

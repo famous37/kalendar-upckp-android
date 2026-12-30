@@ -96,6 +96,16 @@ export function validBookList(list){
   return true;
 }
 
+// The Ukrainian book has two separate Saturdays. The English index adds
+// a Resurrection PDF alongside the full Sunday order.
+export function editionLinks(tone,english){
+  if(!Number.isInteger(tone)||tone<1||tone>8)throw new RangeError('tone');
+  const slugs=['subota','nedilya','ponedilok','vivtorok','sereda','chetver','pyatnytsya','subota-2'];
+  return slugs.map((slug,i)=>english?
+    'https://st-sergius.org/services/oktiochos/'+(i===0?'Tone'+tone:tone+'-'+i)+'.pdf':
+    'https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-'+tone+'-'+slug+'/');
+}
+
 export async function showOctoechos(tone,{lang,open,tr,esc}){
   const title=tr('Октоїх','Octoechos');
   const toneLabel=tr('Глас','Tone');
@@ -116,12 +126,24 @@ export async function showOctoechos(tone,{lang,open,tr,esc}){
       '<select id="octoechosTone">'+Array.from({length:8},(_,i)=>'<option value="'+(i+1)+'">'+toneLabel+' '+(i+1)+'</option>').join('')+
       '</select></label><label data-day-filter>'+tr('День служби','Day of service')+
       '<select id="octoechosDay">'+
-      '</select></label><section data-texts></section>';
+      '</select></label><details class="rubric-guidance" data-editions><summary>'+
+      tr('Видання в мережі','Online editions')+'</summary><div data-edition-links></div></details><section data-texts></section>';
     const selector=host.querySelector('select'),area=host.querySelector('[data-texts]');
     const day=host.querySelector('#octoechosDay'),filter=host.querySelector('[data-day-filter]');
     selector.value=String(tone||1);
     const lastDay=new Map();
     const switchTone=()=>{
+      const selectedTone=Number(selector.value);
+      host.querySelector('[data-edition-links]').innerHTML=[lang==='en',lang!=='en'].map(english=>{
+        const header=english?'English · PDF':'Українською · Наша Парафія';
+        const caption=english?tr('Неділя · воскресні піснеспіви','Sunday · Resurrection'):
+          tr('Субота ввечері','Saturday evening');
+        return '<h4>'+esc(header)+' · '+toneLabel+' '+selectedTone+'</h4>'+
+          editionLinks(selectedTone,english).map((url,i)=>{
+            const label=i===0?caption:(!english&&i===7?tr('Субота · утреня й літургія','Saturday · Matins and Liturgy'):dayNames[i]);
+            return '<a class="edition-link" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>';
+          }).join('');
+      }).join('');
       const days=[...new Set(list.filter(b=>b.tone===Number(selector.value)).map(b=>b.day))].sort((a,b)=>a-b);
       day.replaceChildren(...[0,...days].map(i=>new Option(dayNames[i],String(i))));
       day.value=lastDay.get(selector.value)||'0';

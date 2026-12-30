@@ -167,3 +167,9 @@ Both languages render all 35 positions, with 26 new pairs, seven references to e
 У [суботньому тексті, рядки 182–184](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/1_7.html) і [паралельному виданні, рядок 214](https://blagovist.info/oktoikh-hlas-1-subota) умова стосується другого канону за спочилих. Її вже подано в каноні як `when_no_menaion_or_at_memorial_over_koliva`.
 
 No additional Tone 1 hymn IDs qualify for `if_no_menaion` or `if_no_menaion_stichera` in the witnesses checked. This audit covers explicit textual cues. Service selection still depends on the applicable order and calendar.
+
+## Покажчик видань · Online edition index
+
+30 грудня 2026 року перевірено назви й адреси 64 сторінок з [українського змісту](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/) та 64 файлів з [англійського покажчика](https://www.st-sergius.org/services2.html). У кожному гласі українська субота ввечері відкриває цикл, а суботня утреня завершує його. У виданні англійською окремо подано воскресні піснеспіви й недільну службу. Усі адреси відкриваються тільки на вимогу читача.
+
+These are external references. They are excluded from the offline text count. The link check verifies destination, tone, day and document type. It does not certify agreement between the editions. The automated offline browser audit checks the destinations rendered for each tone and verifies that the app makes no request to an external host.

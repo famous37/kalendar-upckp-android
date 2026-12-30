@@ -1,6 +1,17 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {validBookList,bookLabel} from '../docs/octoechos.mjs';
+import {validBookList,bookLabel,editionLinks} from '../docs/octoechos.mjs';
+const destinations=new Set();
+for(let tone=1;tone<=8;tone++){
+ const uk=editionLinks(tone,false),en=editionLinks(tone,true);
+ assert(uk[0].endsWith('/hlas-'+tone+'-subota/'));
+ assert(uk[7].endsWith('/hlas-'+tone+'-subota-2/'));
+ assert(en[0].endsWith('/Tone'+tone+'.pdf'));
+ for(let i=1;i<=7;i++)assert(en[i].endsWith('/'+tone+'-'+i+'.pdf'));
+ for(const url of [...uk,...en])destinations.add(url);
+}
+assert.equal(destinations.size,128);
+for(const bad of [NaN,0,1.5,9,'2'])assert.throws(()=>editionLinks(bad,false),RangeError);
 for(const lang of ['uk','en']){
  const pack=JSON.parse(readFileSync((process.argv[2]||'docs/data')+'/octoechos-'+lang+'.json','utf8'));
  assert(validBookList(pack));
