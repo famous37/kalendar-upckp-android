@@ -304,3 +304,17 @@ Tuesday Matins. Interleave both canons by ode. Each ode contains five stanzas af
 - Greek 668 helps construe the final phrase about transformation by God. The signs and transformation in the Slavonic have been preserved.
 - Spiritual Zion follows the Slavonic and Ukrainian 213. Greek 673 has spiritual glory.
 - Ukrainian 218 and 220 are two parts of the same irmos. Its shared text is the ninth irmos of the Meeting of the Lord.
+
+## Глас 3. Утреня середи
+
+Перевірено 82 позиції у 16 групах в обох мовах. У каноні Хресту 40 тропарів, у Богородичному 26. Один новий ірмос у пісні 9 і 15 посилань на спільні ірмоси. Разом 67 нових двомовних записів. У піснях 1, 3 і 4 другий канон має той самий ірмос. У піснях 1, 6 і 7 його перший тропар співають двічі. Після пісні 8 вказана Пісня Богородиці. Наприкінці «Достойно є», єктенія і звичайне продовження.
+
+У рядку 248 заголовок виправлено за слов’янською паралеллю 667, українським 124 та грецьким 358–364. У грецькому тексті після пісні 7 першого канону є додатковий Богородичний (508), відсутній у слов’янському й українському послідуванні. У 327 читання заперечення підтверджує паралель 746. Переклад подано на редакторську перевірку.
+
+Slavonic lines 175–338, parallel Slavonic 592–757, Ukrainian 49–217, Greek 121–675. Greek source lines are in the weekday office, Greek irmos lines point to entry headings in the separate Heirmologion. The Slavonic sequence determines placement and rubrics.
+
+- [Слов’янський Октоїх](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/3_4.html)
+- [Слов’янська паралель](https://octoechos.org/t3-4-wednesday.html)
+- [Українське видання](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-3-sereda/)
+- [Грецький Октоїх](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone3Wed.htm)
+- [Грецький Ірмологій](https://azbyka.ru/otechnik/greek/irmologij-i-samoglasny-na-grecheskom-jazyke/)

@@ -255,6 +255,28 @@ public class ReaderSelectionsTest {
         checkDay();
     }
 
+    @Test public void thirdToneWednesdayKeepsComplineAndMatinsEndingsSeparate(){
+        rule.getScenario().onActivity(a->OctoechosReader.show(a,pascha(Locale.forLanguageTag("uk-UA"))));
+        awaitRow("Середа · піснеспіви");
+        choose("Глас","Глас 3");
+        choose("День служби","Середа");
+        openRow("На середу · канон Богородиці на повечір’ї");
+        contains("Англійське видання для порівняння · PDF");
+        openRow("Пісня 9");
+        String compline="Після канону — «Достойно є…» і земний поклін. Трисвяте. Після «Отче наш» — тропар. Далі за звичаєм і відпуст.";
+        contains(compline);
+        pressBack();pressBack();
+        openRow("Утреня · обидва канони за піснями");
+        openRow("Пісня 9");
+        contains("«Достойно є…». Єктенія. Далі за звичаєм.");
+        excludes(compline);
+        pressBack();pressBack();
+        contains("Середа · піснеспіви");
+        excludes("Понеділок · піснеспіви");
+        pressBack();
+        checkDay();
+    }
+
     @Test public void saturdayPraisesAreSeparateFromTheWeekdayKathismas(){
         rule.getScenario().onActivity(a->OctoechosReader.show(a,pascha(Locale.forLanguageTag("uk-UA"))));
         awaitRow("Субота · піснеспіви");

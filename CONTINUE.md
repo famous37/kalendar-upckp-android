@@ -12,7 +12,7 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 ### Наступний блок · Next work
 
-- Етап 153. Додати середу третього гласу, звірити скорочені вказівки й завершення утрені. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
+- Етап 154. Звірити обидва канони четверга третього гласу, поклони й повтори. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
 - Check Greek, Slavonic and Ukrainian witnesses. Keep the independent counts in `tools/octoechos_edition.py` aligned with the checked sources, including first lines, explicit repetitions and any variants in the Saturday condition. Review both generated indices with `python3 tools/build-octoechos.py --refresh-index`. Keep one commit per block.
 - Для 25 травня при збігу з Вознесінням потрібен окремий місцевий припис. Слово «спасительному» лишено без наголосу до прямого підтвердження. The 25 May coincidence and the unmarked adjective still need direct local evidence.
 
@@ -339,6 +339,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 151. Понеділок третього гласу. Два канони утрені, 85 позицій. У каноні ангелам окремо позначено повтори в шостій, сьомій та дев’ятій піснях. Після восьмої вказано пісню Богородиці.
 
 152. Вівторок третього гласу. Додано 88 позицій покаянного канону та канону Предтечі, з них вісім уже наявних ірмосів. Після восьмої пісні немає окремої вказівки на пісню Богородиці.
+
+153. Середа третього гласу. Звірено 82 позиції канонів Хресту й Богородиці. Після «Достойно є» подано єктенію і звичайне продовження. Додано перевірку переходу з повечір’я на утреню для Android.
 
 ### Повторна перевірка · Reproduce
 
