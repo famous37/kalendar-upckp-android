@@ -340,3 +340,28 @@ Slavonic 181–342, parallel Slavonic 591–753, Ukrainian 51–225, Greek 111�
 Після богородичного дев’ятої пісні у слов’янському тексті (342) відразу починаються стихири на стиховні (344). У читанні за піснями не додано завершення із сусідніх днів. Пропуск одного припису в тексті не свідчить про скасування відповідної молитви.
 
 The day has no printed closing cue in this sequence. The shared index records the exception. Both readers reject an ending borrowed from another day and reject missing endings elsewhere.
+
+## Tone 4 Friday matins canons
+
+All 16 irmos positions resolve to existing bilingual texts. Friday Compline supplies the first canon’s sixth irmos. The second canon and the earlier Compline text were compared stanza by stanza.
+
+Both languages passed a separate render with the calendar generator. 16 groups, 88 positions, 68 new bilingual texts and 20 references. All references resolved. The translations await editorial review.
+
+- [Source](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/4_6.html)
+- [Parallel source](https://octoechos.org/t4-6-friday.html)
+- [Greek comparison](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone4Fri.htm)
+- [Ukrainian comparison source](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-4-pyatnytsya/)
+
+Checked on 2026-12-30. Slavonic 182–356 and 595–770, Ukrainian 50–223, Greek 119–687. Greek numbers identify corresponding passages even where the text or order differs.
+
+The Cross and Theotokos canons alternate by ode. Both retain the source count, two martyr hymns and a Theotokion in every Cross ode. The six same-irmos instructions are explicit. The second canon has its own irmoi in odes 6 and 7. The Magnificat cue follows ode 8. The closing order includes the usual psalms.
+
+- The Slavonic title identifies Joseph. The Greek acrostic and signature at 121 support this attribution.
+- Greek 164–187 begins a different canon attributed at 166 to Theophanes. Neither the attribution nor its stanzas have been transferred to the Slavonic second canon. Only corresponding Greek irmoi of odes 6 and 7 are marked there.
+- The prayers at 222, 223, 246 and 329 share the wording in translation with Thursday Compline 88, 90, 98 and 141. The other related stanzas retain differences of person, epithets or petitions.
+- The Slavonic copies add the wounding of the evil one to the end of the stanza corresponding to Greek 292.
+- The Slavonic books have the splendour of the temple here and at 340, as in Greek 429 and 641. Ukrainian 144 and 208 interpret the image as the temple veil.
+- Both Slavonic copies and Ukrainian 168 ask the martyrs for healing. The third troparion in the Greek sequence at 504 has a different theme and has not been matched.
+- Greek 563 supports the contrast between long-standing bonds and the Timeless One entering time.
+- Ukrainian 189 and 190 place the two martyr hymns in reverse order. Slavonic 319 and 320 agree with Greek 578 and 586. The individual Ukrainian locators follow the content.
+- Greek 661 has a further political petition absent from both Slavonic witnesses and Ukrainian 213. The text follows the Slavonic ending.
