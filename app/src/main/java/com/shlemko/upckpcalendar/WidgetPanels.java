@@ -42,6 +42,14 @@ final class WidgetPanels {
     static int firstColumn(int firstJdn,boolean sundayFirst){
         return Math.floorMod(firstJdn+(sundayFirst?1:0),7);
     }
+    static int monthCells(int offset,int days){
+        return ((offset+days+6)/7)*7;
+    }
+    static String fastingRow(String row,boolean hide){
+        int split=row.indexOf(" · ");
+        if(!hide||split<0)return row;
+        return row.substring(0,split+3)+FastingPeriod.display(row.substring(split+3),true);
+    }
     private static void span(SpannableStringBuilder text,Object style,int from){
         text.setSpan(style,from,text.length(),Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
     }
@@ -58,9 +66,11 @@ final class WidgetPanels {
         }
         span(text,new ForegroundColorSpan(accent),0);
         int length=CalendarStyle.GREGORIAN.daysInMonth(year,month);
-        for(int cell=0;cell<offset+length;cell++){
+        int cells=monthCells(offset,length);
+        for(int cell=0;cell<cells;cell++){
             text.append(cell%7==0?'\n':' ');
-            if(cell<offset){text.append("  ");continue;}
+            // Keep a centred last row aligned even when the launcher trims ordinary spaces.
+            if(cell<offset||cell>=offset+length){text.append("\u00a0\u00a0");continue;}
             int n=cell-offset+1,j=first+n-1;
             if(n<10)text.append(' ');
             int start=text.length();

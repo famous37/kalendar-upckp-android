@@ -35,7 +35,10 @@ final class Artwork {
         }
     }
     static String title(Work work) {
-        if(!ChurchDate.language.getLanguage().equals("en")) return work.title;
+        return title(work,ChurchDate.language);
+    }
+    static String title(Work work,java.util.Locale locale) {
+        if(!locale.getLanguage().equals("en")) return work.title;
         if(!work.titleEn.isEmpty())return work.titleEn;
         switch(work.id) {
             case "nativity": return "Nativity of Christ";

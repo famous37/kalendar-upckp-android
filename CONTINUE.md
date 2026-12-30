@@ -136,6 +136,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 52. Рим. 14:19–23, 16:25–27 і Йоіл 3:12–21. Parallel source text is shown with its own numbering after chapter shape, verse boundaries and text checks. Exact reference counts remain separate. See tools/build-calendar-readings.py for witnesses.
 
+53. Уточнено вирівнювання останнього тижня у віджеті, мову підпису ікони та показ харчових настанов. Keep the parish credit with preceding text. Checked 96 Chromium PDF layouts with 2,016 readable QR links.
+
 ### Повторна перевірка · Reproduce
 
 Run with the extracted web preview as the first directory and the APK as the last argument to the Python checker.

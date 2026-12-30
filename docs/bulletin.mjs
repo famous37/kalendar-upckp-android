@@ -35,7 +35,7 @@ small{display:block;font-size:.81em;color:#494447;line-height:1.35;margin-top:.2
 .note p{white-space:pre-wrap;font-size:.96em;line-height:1.32}
 footer{margin-top:1.3em;padding-top:.8em;border-top:1px solid #692438;font:9pt Arial,"DejaVu Sans",sans-serif;color:#494447;break-inside:avoid}
 @media screen and (max-width:720px){main{padding:20px 16px}.row{grid-template-columns:1fr;gap:.3em}.date small{display:inline;margin-left:.6em}}
-@media print{header{display:none}body{background:white}main{padding:0;margin:0;width:100%;max-width:none}aside{break-after:avoid}}
+@media print{header{display:none}body{background:white}main{padding:0;margin:0;width:100%;max-width:none}aside{break-after:avoid}footer{break-before:avoid-page;page-break-before:avoid}}
 `;
 
 export function drawDateCode(bits){

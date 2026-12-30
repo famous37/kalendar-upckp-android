@@ -194,7 +194,9 @@ public class CalendarWidget extends AppWidgetProvider {
                 List<String> rows=Highlights.rows(context,CalendarData.load(context),day,kind);
                 if(kind==5){
                     Artwork.Work work=Artwork.forDate(context,day);
-                    if(work!=null)rows.add(Artwork.title(work));
+                    if(work!=null)rows.add(Artwork.title(work,day.locale));
+                }else if(kind==2&&CalendarPreferences.hideDiet(context)){
+                    for(int i=0;i<rows.size();i++)rows.set(i,WidgetPanels.fastingRow(rows.get(i),true));
                 }
                 if(!rows.isEmpty()){names.clear();names.addAll(rows);}
                 int[] headings={0,R.string.next_pascha,R.string.next_fasting,R.string.next_upcoming,R.string.next_gospel,R.string.next_icon};
