@@ -7,6 +7,16 @@ import java.util.HashSet;
 import java.util.Set;
 
 public class KatavasiaCycleTest {
+    @Test public void nativityOdeFourAddressesChrist(){
+        for(boolean en:new boolean[]{false,true}){
+            String first=KatavasiaCycle.text(KatavasiaCycle.Cycle.NATIVITY,4,en);
+            String both=KatavasiaCycle.text(KatavasiaCycle.Cycle.NATIVITY_BOTH,4,en);
+            assertTrue(first.contains(en?"you came, O Praised One":"Ти прийшов, Всехвальний"));
+            assertTrue(first.contains(en?"mountain shaded by thick woods":"гори, осіненої густим лісом"));
+            assertTrue(first.contains(en?"you sprang from the Virgin":"Ти проріс від Діви"));
+            assertTrue(both.startsWith(first+"\n\n"));
+        }
+    }
     @Test public void textSets(){
         int[] odes={1,3,4,5,6,7,8,9};
         for(boolean en:new boolean[]{false,true}){

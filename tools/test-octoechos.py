@@ -8,10 +8,10 @@ for lang in ('uk','en'):
     pack=render(records,books,lang)
     if len(sys.argv)>1:
         assert json.loads((Path(sys.argv[1])/f'octoechos-{lang}.json').read_text())==pack
-    assert [sum(b['tone']==t for b in pack) for t in range(1,9)]==[15]+[3]*7
-    assert sum(len(b['groups']) for b in pack)==286
+    assert [sum(b['tone']==t for b in pack) for t in range(1,9)]==[17]+[3]*7
+    assert sum(len(b['groups']) for b in pack)==304
     compline=[b for b in pack if b['key'].startswith('theotokos_supplicatory')]
-    assert len(compline)==4
+    assert len(compline)==6
     for b in compline:
         assert [len(rows) for _,rows in b['groups']]==[5]*5+[1]+[5]*3
         assert b['groups'][5][0]==('Після пісні 6' if lang=='uk' else 'After ode 6')
@@ -19,6 +19,9 @@ for lang in ('uk','en'):
             if len(rows)==1:continue
             assert rows[3][0].startswith('Слава…' if lang=='uk' else 'Glory…')
             assert rows[4][0].startswith('І нині…' if lang=='uk' else 'Both now…')
+    friday=compline[4]['groups'][2][1][0]
+    assert friday[1]==records['KatavasiaCycle.text(Cycle.NATIVITY,4,en)'][lang]
+    assert ('Ти прийшов, Всехвальний' if lang=='uk' else 'you came, O Praised One') in friday[1]
     wed=next(b for b in pack if b['key']=='wednesday')
     sessional=compline[2]['groups'][5][1][0]
     shared_hymn=wed['groups'][3][1][3]

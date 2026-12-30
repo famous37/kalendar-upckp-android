@@ -17,6 +17,8 @@ BOOKS = {
     'theotokos_supplicatory_tuesday': ('На вівторок · канон Богородиці на повечір’ї','For Tuesday · canon to the Theotokos at Compline'),
     'theotokos_supplicatory_wednesday': ('На середу · канон Богородиці на повечір’ї','For Wednesday · canon to the Theotokos at Compline'),
     'theotokos_supplicatory_thursday': ('На четвер · канон Богородиці на повечір’ї','For Thursday · canon to the Theotokos at Compline'),
+    'theotokos_supplicatory_friday': ('На п’ятницю · канон Богородиці на повечір’ї','For Friday · canon to the Theotokos at Compline'),
+    'theotokos_supplicatory_saturday': ('На суботу · канон Богородиці на повечір’ї','For Saturday · canon to the Theotokos at Compline'),
     'monday': ('Понеділок · піснеспіви','Monday · hymns'),
     'tuesday': ('Вівторок · піснеспіви','Tuesday · hymns'),
     'wednesday': ('Середа · піснеспіви','Wednesday · hymns'),
@@ -115,7 +117,7 @@ def load():
             for canon in data.get('canons',[data]):
                 add(canon['canon'],data['tone'],data['source_url'],canon)
     expected = {(key,n) for key in BOOKS for n in range(1,9 if key in list(BOOKS)[:3] else 2)}
-    assert set(books)==expected and len(records)==997+88
+    assert set(books)==expected and len(records)==1067+88
     return records,books
 
 
@@ -192,7 +194,7 @@ if __name__=='__main__':
     for lang,pack in zip(('uk','en'),packs):
         lines=[entry for book in pack for _,group in book['groups'] for entry in group]
         print(lang,len(pack),'selections',len(lines),'texts',sum(v[2] for v in lines),'provisional placements')
-        assert len(lines)==1190 and len({v[1] for v in lines})>650
+        assert len(lines)==1272 and len({v[1] for v in lines})>650
         assert all(any(x[lang]==line[1] for line in lines) for x in records.values() if 'id' in x)
         for target in targets:
             folder=Path(target)

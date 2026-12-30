@@ -32,3 +32,9 @@ The six non-canon selections follow the Slavonic order. Each source record retai
 The title names the day for which the canon is sung. Its civil evening is one day earlier. Doxology cues belong to a position in the office and are kept separate from selectable text. The Wednesday sessional hymn also appears at Matins with a different cue. Thursday shares five irmoi with Tuesday. See the source records for variants and comparisons.
 
 [Грецький Октоїх · Greek Octoechos](https://azbyka.ru/otechnik/greek/oktoih-na-grecheskom-jazyke/1) · Глас 1. У понеділок звірено образ світильників і прохання про визволення від пристрастей. У вівторок звірено закінчення стихири Предтечі. These three comparisons concern Vespers and Matins. They do not establish the Compline texts.
+
+## Різдвяний ірмос · Nativity irmos
+
+[Грецький Ірмологій](https://azbyka.ru/otechnik/greek/irmologij-i-samoglasny-na-grecheskom-jazyke/) · [Слов’янський канон Різдва](https://azbyka.ru/bogosluzhenie/kanony-na-rozhdestvo-hristovo/). У четвертій пісні першого різдвяного канону «Всехвальний» стосується Христа. Означення гори описують густу тінь від лісу. Чоловічий рід збережено в звертанні до Христа. Те саме виправлення діє в катавасії, у поєднаній добірці обох канонів і на повечір’ї перед п’ятницею.
+
+The Friday Compline canon refers to the first Nativity irmos in Odes 3 to 6. In Ode 4 the Greek masculine nominative identifies the One praised. The two genitive adjectives describe the mountain. The Slavonic witnesses differ in the spelling of Jesse. Both use the same reading translation. Saturday’s canon shares seven irmoi with Tuesday and one with Thursday.

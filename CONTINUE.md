@@ -230,6 +230,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 98. Додано канони повечір’я на вівторок, середу й четвер та позначки славослов’я. Для повторів вказівка належить місцю в службі. Three Tone 1 Compline canons, 123 placements and 109 new bilingual texts. The edition checks preceding civil evenings and the sessional after Ode 6.
 
+99. Додано канони повечір’я на п’ятницю й суботу. Спільний різдвяний ірмос четвертої пісні виправлено за грецьким і слов’янським текстами. All six weekday Compline canons of Tone 1 now have eight odes and the sessional hymn. The corrected Nativity irmos is reused across readers.
+
 ### Повторна перевірка · Reproduce
 
 Use the extracted browser artifact from the verified run as `preview`. A raw repository checkout does not contain the generated engine and Bible packs.
