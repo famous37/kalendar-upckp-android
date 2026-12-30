@@ -19,6 +19,18 @@ class CenturyReview(unittest.TestCase):
             ('XXI ст.','twenty-first century'),
             ('Василій II (Х ст.)','Basil II (tenth century)'),
         ]:self.assertEqual(tokens(a),tokens(b))
+    def test_calendar_ordinals(self):
+        for a,b in [
+            ('Двадцять сьомого серпня','27 August'),
+            ("П'ятого березня","5 March"),
+            ('Тридцять першого грудня 897 року','31 December 897'),
+            ('Третього липня','3 July'),
+            ('у третьому столітті','in the third century'),
+            ('кінця дванадцятого або початку тринадцятого століття','late twelfth or early thirteenth century'),
+            ('двадцять перше століття','twenty-first century'),
+        ]: self.assertEqual(tokens(a),tokens(b))
+        self.assertNotEqual(tokens('двадцять другого січня'),tokens('2 January'))
+        self.assertFalse(tokens('на початку другого дня'))
     def test_unrelated(self):
         self.assertNotEqual(tokens('IX ст.'),tokens('eleventh century'))
         self.assertFalse(tokens('the first and second disciples'))

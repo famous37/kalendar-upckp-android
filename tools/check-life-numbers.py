@@ -8,9 +8,25 @@ ordinal='(?:'+'|'.join(ordinals)+')'
 century_words=re.compile(r'\b'+ordinal+r'(?=(?:,? (?:and |or |to (?:the )?|through )?(?:early |late )?'+ordinal+r'){0,2}(?:[ -]centur(?:y|ies)| Ecumenical Council)\b)',re.I)
 councils=['перш','друг','трет','четверт','п’ят','шост','сьом']
 uk_council=re.compile(r"\b("+'|'.join(councils)+r")(?:ий|ій|ого|ього|ому|ьому|им|ім)(?= Вселенськ)",re.I)
+# Match ordinals only with an explicit month or century, never a personal name.
+stems="перш друг трет четверт п’ят шост сьом восьм дев’ят десят одинадцят дванадцят тринадцят чотирнадцят п’ятнадцят шістнадцят сімнадцят вісімнадцят дев’ятнадцят двадцят".split()
+uk_days={stem+('ього' if n==3 else 'ого'):str(n) for n,stem in enumerate(stems,1)}
+uk_days.update({'двадцять '+w:str(20+int(v)) for w,v in list(uk_days.items())[:9]})
+uk_days.update({'тридцятого':'30','тридцять першого':'31'})
+months='січня лютого березня квітня травня червня липня серпня вересня жовтня листопада грудня'.split()
+uk_date=re.compile(r'\b('+'|'.join(uk_days)+r')(?= (?:'+'|'.join(months)+r')\b)',re.I)
+uk_centuries={stem+end:str(i) for i,stem in enumerate(stems,1)
+              for end in (('ього','ьому','є') if i==3 else ('ого','ому','е'))}
+for ending in ('ого','ому','е'):
+    uk_centuries['двадцять перш'+ending]='21'
+units=r'століт(?:тя|ті|тях|ь)\b'
+uk_ord='(?:'+'|'.join(uk_centuries)+')'
+uk_century=re.compile(r'\b'+uk_ord+r'(?=(?: (?:або|чи|і|й|та) (?:початку |кінця )?'+uk_ord+r')? '+units+r')',re.I)
 def tokens(s):
     s=uk_council.sub(lambda m:str(1+councils.index(m[1].lower())),s.replace("'",'’'))
     s=re.sub(r'\b[IІ](?= Вселенськ)','1',s)
+    s=uk_date.sub(lambda m:uk_days[m[0].lower()],s)
+    s=uk_century.sub(lambda m:uk_centuries[m[0].lower()],s)
     s=century_words.sub(lambda m:ordinals[m[0].lower()],s)
     s=re.sub(r'(?<=\d)[,   ](?=\d\d\d\b)','',s)
     s=s.translate(str.maketrans('ІХ','IX'))
