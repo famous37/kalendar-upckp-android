@@ -13,7 +13,7 @@ export function serviceChoices(j,tr,esc,ico){
     '<button type="button" class="result" data-action="office:'+j+':'+i+'"><span class="name">'+esc(t)+
     '<small>'+esc(notes[i])+'</small></span>'+ico('right')+'</button>').join('');
 }
-export function openOffice(j,role,{state,open,read,save,tr,esc,weekday,fd,rec,exactTitles,servicePlan,styleIndex,hasReading}){
+export function openOffice(j,role,{bookShelf,state,open,read,save,tr,esc,weekday,fd,rec,exactTitles,servicePlan,styleIndex,hasReading}){
   if(!Number.isInteger(j)||!Number.isInteger(role)||role<0||role>2)return;
   const style=styleIndex(),lang=state.lang,key='office_'+role,context=[j,style,lang].join('/');
   const date=rec(j);
@@ -30,7 +30,7 @@ export function openOffice(j,role,{state,open,read,save,tr,esc,weekday,fd,rec,ex
       'Check combinations and transfers with your parish.')+'</p>'+
     '<div id="officeParts"></div><button type="button" class="text-button" data-action="serviceRead:'+j+'">'+
     tr('Читання та устав','Readings and rubrics')+'</button><button type="button" class="text-button" data-action="psalter:'+j+'">'+
-    tr('Псалтир','Psalter')+'</button></article>','office');
+    tr('Псалтир','Psalter')+'</button>'+bookShelf(j)+'</article>','office');
   const root=document.getElementById('serviceReader'),body=root.closest('.dialog-body'),parts=root.querySelector('#officeParts');
   const paint=()=>{
     const specific=plan.sections.some(p=>!cursor.office||p.office===cursor.office||cursor.office===5&&p.type===0);

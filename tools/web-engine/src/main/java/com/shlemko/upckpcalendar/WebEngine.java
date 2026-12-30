@@ -76,6 +76,15 @@ public final class WebEngine {
         return strings(Highlights.rows(activity,activity.data,date(j,style,lang),kind));
     }
     @JSExport public static String parishQr(int j,int style){return ParishDates.qr(j,CalendarStyle.of(style));}
+    @JSExport public static String serviceBooks(int j,int style,String lang){
+        boolean en="en".equals(lang);
+        java.util.List<String> fields=new java.util.ArrayList<>();
+        fields.add(ServiceBooks.title(en));fields.add(ServiceBooks.note(en));
+        for(ServiceBooks.Book b:ServiceBooks.list(j,CalendarStyle.of(style),en)){
+            fields.add(b.name);fields.add(b.url);
+        }
+        return strings(fields);
+    }
     @JSExport public static String explainDay(int j,int style,String lang,int parish){
         return strings(RubricGuide.explain(j,CalendarStyle.of(style),"en".equals(lang),parish));
     }

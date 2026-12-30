@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import {initialize,day,details,favoriteDate,highlights,serviceTexts,servicePlan,explainDay,parishQr,parishRange} from '../../docs/android-engine.mjs';
+import {initialize,day,details,favoriteDate,highlights,serviceTexts,servicePlan,serviceBooks,explainDay,parishQr,parishRange} from '../../docs/android-engine.mjs';
 import {gJdn,easter,styleDate,styleJdn} from '../../docs/calendar-core.mjs';
 const read=n=>fs.readFileSync(new URL('../../docs/data/'+n,import.meta.url),'utf8');
 initialize(read('calendar.json'),read('calendar_en_2027.json'),read('lectionary_cycle.json'));
@@ -70,6 +70,15 @@ for(const lang of ['uk','en']){
   assert.match(big[0],/Nativity|Різдво/);
 }
 for(const lang of ['uk','en']){
+  for(let i=0;i<3;i++)for(const [m,d] of [[4,30],[5,2],[11,20]]){
+    const [title,note,...items]=JSON.parse(serviceBooks(gJdn(2027,m,d),i,lang));
+    assert(title&&note);
+    const links=items.filter((v,k)=>k%2);
+    assert.equal(new Set(links).size,lang==='en'?6:7);
+    for(const link of links)assert.match(link,/^https:\/\/(?:www\.st-sergius\.org|www\.oca\.org|parafia\.org\.ua)\//);
+    if(i!==2&&m===5)assert.match(items[0],/Pentecostarion|Квітна/);
+    if(i!==2&&m===4)assert.match(items[0],/Lenten Triodion|Постова/);
+  }
   const explain=(d,style=0,parish=1225)=>JSON.parse(explainDay(d,style,lang,parish)).join(' ');
   assert.match(explain(gJdn(2027,1,7)),/Храмове свято|Parish feast/);
   assert.match(explain(gJdn(2027,1,7)),/Велике свято|Great feast/);

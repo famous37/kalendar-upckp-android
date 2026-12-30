@@ -29,6 +29,7 @@ final class ServicePage {
                 })));
         body.addView(ui.link(R.drawable.ic_book,en?"Readings and rubrics":"Читання та устав","",()->LiturgicalDetails.show(a,date)));
         body.addView(ui.link(R.drawable.ic_book,en?"Psalter":"Псалтир",en?"20 kathismas":"20 кафизм",()->PsalterReader.show(a,date)));
+        bookLink(a,body,date,en);
         ui.heading(body,en?"Service reader":"Читання за службами");
         String[] labels=ServicePlan.roles(en);
         String[] descriptions=en?new String[]{"Rubrics and special orders","Readings and kathismas","Tones and chants"}:
@@ -66,6 +67,17 @@ final class ServicePage {
             a.ui.above(text,t,12);
         }
         CalendarDialog.read(a,s.title,a.ui.scroll(text));
+    }
+    static void bookLink(MainActivity a,LinearLayout parent,ChurchDate date,boolean en){
+        parent.addView(a.ui.link(R.drawable.ic_book,ServiceBooks.title(en),"",()->{
+            LinearLayout body=a.ui.page();
+            body.addView(a.ui.metadata(ServiceBooks.note(en),a.ui.muted));
+            for(ServiceBooks.Book book:ServiceBooks.list(date.jdn,date.calendarStyle,en)){
+                a.ui.above(body,a.ui.link(0,book.name,android.net.Uri.parse(book.url).getHost(),
+                        ()->ExternalLinks.open(a,book.url)),6);
+            }
+            CalendarDialog.read(a,ServiceBooks.title(en),a.ui.scroll(body));
+        }));
     }
     private ServicePage(){}
 }

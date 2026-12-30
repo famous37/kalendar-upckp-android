@@ -152,6 +152,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 60. Перевірка всіх режимів та фільтрів служб протягом 2027 року. All 39,420 role, office, date, style and language combinations inspected. When no selection exists show a direct return to the whole day.
 
+61. Із підготовки та кожного режиму читача можна відкрити покажчики богослужбових книг. Seven UOC-KP indexes in Ukrainian and six separate English resources. Online only, no automatic download and no inferred appointments.
+
 ### Повторна перевірка · Reproduce
 
 Run with the extracted web preview as the first directory and the APK as the last argument to the Python checker.
