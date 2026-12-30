@@ -39,3 +39,26 @@ The ZIP contains one source revision. Git retains the history. Rebuilding the ge
 The development workflow builds a temporary preview. Its source checkout alone lacks generated files. In this revision, Pages can run only on main and uses the same run’s validated preview after both Android and browser checks pass. Restoring a preview requires no deployment.
 
 Архівні читанки в `archive/services` не входять до APK або вебверсії. Для незалежної перевірки історичного корпусу використовуйте `python3 tools/build-octoechos.py /tmp/archived-octoechos`. Не розміщуйте результат у теках застосунку.
+
+## Особиста збірка з житіями в APK
+
+Код і власні українські статті зберігаються в цій гілці. Особиста копія бібліотеки для читання залишається у власника всередині встановного файла. Не додавайте приватні тексти та ключ підпису до відкритого репозиторію. Пакет GitHub Actions із вибраними статтями призначено для випробувань.
+
+Для повторного складання на комп’ютері збережіть повний APK попередньої версії. Звірте його контрольну суму із записом у STATUS-NEXT.md. Відновлюйте збірку на тому самому етапі коду, де її створено. Якщо змінився покажчик, перенесіть відновлений файл до нового складання й перевірте наявність усіх нових статей.
+
+```sh
+python3 tools/test-calendar-lives.py
+python3 tools/personal_reading.py --apk "$PERSONAL_APK" --output "$HOME/Lives-UA.json"
+python3 tools/calendar_lives.py --archive "$HOME/Lives-UA.json" --verify "$PERSONAL_APK"
+```
+
+Підготуйте спільні ресурси календаря згідно з calendar-next.yml. Параметр personalLives вказує на читацьку копію за межами робочого каталогу.
+
+```sh
+gradle -PpersonalTest -PpersonalLives="$HOME/Lives-UA.json" :app:assembleDebug
+python3 tools/calendar_lives.py --archive "$HOME/Lives-UA.json" --verify app/build/outputs/apk/debug/app-debug.apk
+```
+
+Для контрольного APK цього самого етапу можна скористатися tools/package_personal_calendar.py. Програма перевіряє контрольну суму, підпис, ідентифікатор, відсутність дозволу INTERNET та всі вихідні тексти контрольної вибірки. Після пакування вона перевіряє кожен ресурс і незмінність файлів поза збіркою. Для оновлення поверх попередньої версії потрібен той самий сертифікат. Ключ ніколи не кладуть в APK.
+
+У телефоні додаткових дій для читання житій немає. Особисті записи пом’яника зберігаються окремо.

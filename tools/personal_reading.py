@@ -46,20 +46,26 @@ def collect(folder):
     for slug in sorted(targets):
         file = folder / slug.replace('/', '+')
         entry = file.read_text(encoding='utf-8').splitlines() if file.is_file() else []
-        if slug in revisions and len(''.join(entry[1:])) < len(''.join(revisions[slug][1:])):
+        if slug in revisions and (slug == 'muchenyk-vlasiy-kesariyskyy' or
+                                  len(''.join(entry[1:])) < len(''.join(revisions[slug][1:]))):
             entry = revisions[slug]
         require(entry, 'missing ' + slug)
         entries[slug] = polish(slug, entry)
     # These particular duplicate titles were checked as two commemorations of one life.
     # Different prophets named Micah, or other namesakes, must never be merged by name.
-    for prefix in ('Преподобні Іоанн і Лонгин Ярензькі', 'Преподобний Анін Халкідонський',
+    for prefix in ('Мучениця Агнія (Анна) Римська', 'Преподобні Іоанн і Лонгин Ярензькі', 'Преподобний Анін Халкідонський',
                    'Священномученик Фока, єпископ Синопійський',
                    'Священномученик Олександр, єпископ Єрусалимський'):
         same = [key for key, rows in entries.items() if rows[0].startswith(prefix)]
         if len(same) == 2 and entries[same[0]][0] == entries[same[1]][0]:
-            longer = max((entries[key] for key in same), key=lambda rows: len(''.join(rows)))
+            longer = max((entries[key] for key in same), key=lambda rows: (len(''.join(rows)), tuple(rows)))
             for key in same:
                 entries[key] = longer
+    originals = load(Path(__file__).resolve().parents[1] / 'app/src/main/assets/saint-lives-uk.json')
+    for key, source in originals.items():
+        slug = aliases.get(key, key)
+        if slug and len(''.join(entries[slug][1:])) < 250 and len(''.join(source[1:])) > len(''.join(entries[slug][1:])):
+            entries[slug] = source
     return entries
 
 
