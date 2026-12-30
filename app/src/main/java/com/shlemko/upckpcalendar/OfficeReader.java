@@ -1,6 +1,8 @@
 package com.shlemko.upckpcalendar;
 
 import android.content.SharedPreferences;
+import android.view.View;
+import android.view.accessibility.AccessibilityEvent;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -91,8 +93,24 @@ final class OfficeReader {
                 office=0;render(0);
             }));
         }
-        for(ServicePlan.Part part:parts){
+        View[] headings=new View[parts.size()];
+        String[] titles=new String[parts.size()];
+        String jump=en?"Go to section":"Перейти до розділу";
+        Runnable contents=()->CalendarDialog.choose(activity,jump,titles,-1,i->{
+            View target=headings[i];
+            scroll.post(()->{
+                if(update!=generation||!dialog.dialog.isShowing()||target==null)return;
+                scroll.scrollTo(0,Math.max(0,target.getTop()-ui.dp(8)));
+                target.sendAccessibilityEvent(AccessibilityEvent.TYPE_VIEW_FOCUSED);
+                remember();
+            });
+        });
+        if(parts.size()>1)page.addView(ui.link(R.drawable.ic_book,jump,"",contents));
+        for(int i=0;i<parts.size();i++){
+            ServicePlan.Part part=parts.get(i);
+            titles[i]=(i+1)+". "+part.title;
             ui.heading(page,part.title);
+            headings[i]=page.getChildAt(page.getChildCount()-1);
             for(String row:part.rows){
                 TextView t=ui.reading(row,CalendarUi.READING_SP*SIZE[zoom],ui.ink);
                 t.setTextIsSelectable(true);
@@ -100,6 +118,7 @@ final class OfficeReader {
                 ui.above(page,t,8);
             }
         }
+        if(parts.size()>1)page.addView(ui.link(R.drawable.ic_book,en?"Service contents":"Зміст служби","",contents));
         page.addView(ui.link(R.drawable.ic_book,en?"Readings and rubrics":"Читання та устав","",()->LiturgicalDetails.show(activity,date)));
         page.addView(ui.link(R.drawable.ic_book,en?"Psalter":"Псалтир","",()->PsalterReader.show(activity,date)));
         ServicePage.bookLink(activity,page,date,en);

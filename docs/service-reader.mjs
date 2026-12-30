@@ -37,11 +37,31 @@ export function openOffice(j,role,{bookShelf,state,open,read,save,tr,esc,weekday
     const note=plan.sections.length?tr('Окремої добірки для цієї служби немає. Нижче подано матеріяли дня.',
       'No separate selection for this service. See the daily material below.'):
       tr('У цьому виданні немає окремої добірки для вибраної служби.','This edition has no separate selection for the chosen service.');
-    parts.innerHTML=(specific?'':'<p class="rubric-meta">'+note+'</p>'+
+    const jumpTitle=tr('Перейти до розділу','Go to section');
+    const contents=plan.sections.length>1?'<div class="office-controls"><label>'+jumpTitle+
+      '<select id="officeJump"><option value="">'+tr('Зміст служби','Service contents')+'</option>'+
+      options(plan.sections.map((p,i)=>(i+1)+'. '+p.title),-1)+'</select></label></div>':'';
+    parts.innerHTML=contents+(specific?'':'<p class="rubric-meta">'+note+'</p>'+
       (cursor.office?'<button type="button" class="text-button" data-show-day>'+tr('Показати весь день','Show whole day')+'</button>':''))+
-      plan.sections.map(p=>'<section data-office="'+p.office+'"><h3>'+esc(p.title)+'</h3>'+p.rows.map(t=>
+      plan.sections.map(p=>'<section data-office="'+p.office+'"><h3 tabindex="-1">'+esc(p.title)+'</h3>'+p.rows.map(t=>
         p.type<=1&&hasReading(t)?'<button type="button" class="rubric-text scripture-ref" data-action="passage">'+esc(t)+'</button>':
-        '<p>'+esc(t)+'</p>').join('')+'</section>').join('');
+        '<p>'+esc(t)+'</p>').join('')+'</section>').join('')+
+      (contents?'<button type="button" class="text-button" data-contents>'+tr('До змісту служби','Back to contents')+'</button>':'');
+    const jump=parts.querySelector('#officeJump');
+    if(jump){
+      const focus=element=>{
+        element.focus({preventScroll:true});
+        body.scrollTop+=element.getBoundingClientRect().top-body.getBoundingClientRect().top-8;
+        remember();
+      };
+      jump.onchange=()=>{
+        if(jump.value==='')return;
+        const section=parts.querySelectorAll('section[data-office] h3')[Number(jump.value)];
+        jump.value='';
+        if(section)focus(section);
+      };
+      parts.querySelector('[data-contents]').onclick=()=>focus(jump);
+    }
     const all=parts.querySelector('[data-show-day]');
     if(all)all.onclick=()=>{
       const select=root.querySelector('#officeSelect');select.value='0';

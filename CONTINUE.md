@@ -192,6 +192,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 80. Додано п’ять сценаріїв для Android і перевірку 26 дат Мінеї обома мовами. Five new Android device scenarios and 26 fixed hymn dates in the compiled web audit. The emulator suite requires a separate device build.
 
+81. Зміст служби на Android та у браузері веде до розділів у порядку вибраної ролі. Після зміни служби список формується наново. Both readers rebuild the contents for the current office and role, preserve the selected day and offer a return from the end of the text.
+
 ### Повторна перевірка · Reproduce
 
 Use the extracted browser artifact from the verified run as `preview`. A raw repository checkout does not contain the generated engine and Bible packs.

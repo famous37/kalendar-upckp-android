@@ -89,7 +89,16 @@ try {
   assert((await explanation.innerText()).includes('Храмове свято'));
   for(let r=0;r<3;r++){
     await page.locator('[data-action^="office:"]').nth(r).click();
+    const list=page.locator('#officeParts section[data-office] h3');
+    assert((await list.count())>1);
+    assert.equal(await page.locator('#officeJump option').count(),1+await list.count());
+    await page.selectOption('#officeJump',String(await list.count()-1));
+    assert(await list.last().evaluate(e=>e===document.activeElement));
+    assert.equal(await page.inputValue('#officeJump'),'');
+    await page.locator('[data-contents]').click();
+    assert(await page.locator('#officeJump').evaluate(e=>e===document.activeElement));
     await page.selectOption('#officeSelect','4');
+    assert.equal(await page.locator('#officeJump option').count(),1+await list.count());
     await page.selectOption('#officeScale','2');
     await page.locator('#officeParts .scripture-ref').filter({hasText:'1:1–17'}).first().click();
     await page.locator('#verses .verse-label').first().waitFor();
