@@ -215,8 +215,10 @@ export function showBackup({state,tr,open,esc,render,toast,applySettings}){
   const title=tr('Резервна копія','Local backup');
   open(title,'<section class="personal" id="localBackup">'+
     '<h3>'+tr('Пом’яник, іменини, вибране, налаштування й нагадування','Prayer list, name days, favourites, settings and reminders')+'</h3>'+
-    '<p>'+tr('Файл JSON містить імена й дати у відкритому вигляді. Збережіть його у приватній теці на пристрої. Кожен, хто має файл, зможе його прочитати.',
-      'This JSON file contains names and dates in plain text. Save it to a private folder on your device. Anyone with the file can read it.')+'</p>'+
+    '<p>'+tr('Календар зберігає записи в цьому браузері. Перш ніж очистити дані сайту, змінити браузер чи пристрій, збережіть копію.',
+      'The calendar stores these records in this browser. Save a copy before clearing site data, switching browsers or changing devices.')+'</p>'+
+    '<p>'+tr('Файл JSON не зашифровано. Кожен, хто має доступ до файлу, може прочитати імена й дати. Виберіть приватну теку без хмарної синхронізації.',
+      'The JSON file is not encrypted. Anyone with the file can read the names and dates. Choose a private folder with cloud sync turned off.')+'</p>'+
     button('export',tr('Зберегти копію','Save a copy'))+
     '<div class="personal-section"><p class="muted">'+tr('Перед відновленням перегляньте доповнення. Наявні записи збережуться. Розмір файлу до 2 МіБ.',
       'Review the additions before restoring. Existing entries are kept. Maximum file size 2 MiB.')+'</p>'+

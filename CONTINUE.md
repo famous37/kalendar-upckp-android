@@ -170,6 +170,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 69. В іконах додано керування з клавіятури, позначення масштабу й повернення до початкового розміру. Chromium checked in both languages on portrait and landscape screens. The Android viewer now routes activation through performClick. TalkBack on a device is pending.
 
+70. Особисті записи виключено із системного резервування Android і перенесення налаштувань. Застосунок і браузер пояснюють ручне перенесення. Existing JSON v1/v2 export, selective restore and rollback tests passed. Files remain unencrypted. System behaviour still needs a device check.
+
 ### Повторна перевірка · Reproduce
 
 Use the extracted browser artifact from the verified run as `preview`. A raw repository checkout does not contain the generated engine and Bible packs.

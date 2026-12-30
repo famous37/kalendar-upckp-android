@@ -199,8 +199,10 @@ public final class LocalBackup {
         LinearLayout body=ui.page();
         CalendarDialog dialog=new CalendarDialog(a,en?"Local backup":"Резервна копія",ui.scroll(body));
         ui.heading(body,en?"Prayer list, name days, favourites, settings and reminders":"Пом’яник, іменини, вибране, налаштування й нагадування");
-        ui.above(body,ui.body(en?"This JSON file contains names and dates in plain text. Save it to a private folder on your device. Anyone with the file can read it.":
-                "Файл JSON містить імена й дати у відкритому вигляді. Збережіть його у приватній теці на пристрої. Кожен, хто має файл, зможе його прочитати.",ui.ink),10);
+        ui.above(body,ui.body(en?"The calendar stores these records on this device. Save a copy before changing devices, clearing app data or uninstalling the app.":
+                "Календар зберігає записи на цьому пристрої. Перш ніж змінити пристрій, очистити дані чи видалити застосунок, збережіть копію.",ui.ink),10);
+        ui.above(body,ui.body(en?"The JSON file is not encrypted. Anyone with the file can read the names and dates. Choose a private folder with cloud sync turned off.":
+                "Файл JSON не зашифровано. Кожен, хто має доступ до файлу, може прочитати імена й дати. Виберіть приватну теку без хмарної синхронізації.",ui.ink),10);
         ui.above(body,ui.button(en?"Save a copy":"Зберегти копію",()->{
             if(Picker.launch(a,true))dialog.dismiss();
         }),16);
