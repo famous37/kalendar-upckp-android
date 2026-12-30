@@ -4,17 +4,17 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 ## Звідки продовжити · Resume here
 
-[Поточний огляд 24 пунктів · Current coverage](STATUS-NEXT.md) · [Відновлення · Recovery](RESTORE.md) · [Код · Source](https://github.com/famous37/kalendar-upckp-android/commit/dc777358b948af73403ef6c422a49b9aae5901ec) · [Тести · Actions](https://github.com/famous37/kalendar-upckp-android/actions/runs/52741981165)
+[Поточний огляд 24 пунктів · Current coverage](STATUS-NEXT.md) · [Відновлення · Recovery](RESTORE.md) · [Код · Source](https://github.com/famous37/kalendar-upckp-android/commit/c73d36b81db47f7afd374b29951570b3e64114a6) · [Тести · Actions](https://github.com/famous37/kalendar-upckp-android/actions/runs/52745491700)
 
-Починайте з вершини `dev/calendar-next`. Після етапів 30–175 нового APK ще немає. Звичайна перевірка компілює Android і тести та будує тимчасову браузерну версію. Стабільна гілка й GitHub Pages без змін. Іменини та дні пам’яті вибирає людина. Зберігайте обмеження щодо невстановлених зображень і липневого фраґмента КП-215.
+Починайте з вершини `dev/calendar-next`. На етапі 192 зібрано та перевірено 4.3.0-alpha.3. Перед переходом з alpha.2 див. [інструкцію](TESTING-ALPHA3.md). Звичайна перевірка компілює Android і тести та будує тимчасову браузерну версію. Стабільна гілка й GitHub Pages без змін. Іменини та дні пам’яті вибирає людина. Зберігайте обмеження щодо невстановлених зображень і липневого фраґмента КП-215.
 
-Start at the branch tip, including the latest review. Preserve one commit per stage and validate both languages. Avoid the device packaging marker during source work. Version 4.3.0-alpha.3 (43003) is reserved for testing. Verify signing compatibility before packaging. See the current review for the remaining source and hardware checks.
+Start at the branch tip, including the latest review. Preserve one commit per stage and validate both languages. Avoid the device packaging marker during source work. Version 4.3.0-alpha.3 (43003) was tested on API 35 at stage 192. Verify signing compatibility before packaging. See the current review for the remaining source and hardware checks.
 
 ### Наступний блок · Next work
 
-- Етап 193. Перевірити результати складання, роботу APK без мережі й тести браузера для 192. Стабільний застосунок не оновлювати.
+- Етап 194. Перевірити наявні сценарії сповіщень, віджетів, доступности, друку та імпорту календарів. Результати емулятора відрізняти від перевірок на фізичному телефоні. Не публікувати стабільну версію.
 
-- Звірити потрібні уставні приписи й повні тексти з виданнями УПЦ КП. Десять груп Маркових глав описано в [реєстрі](audit/MARK_CHAPTERS.md). Do not silently transfer unverified services.
+- Не відновлювати розгорнуті служби. Короткі уставні відомості звіряти з місцевими джерелами, не переносити правила на інший стиль без підтвердження.
 - Перевірено 23 прив’язки у [17 англійських уривках](audit/JEROME-BOUNDARIES.md). Далі доповнювати Синаксар, святоотцівські тлумачення та Мінею за джерелами обома мовами. Keep edition labels and comparison translations separate.
 - Переглянути [6 попереджень Android](audit/ANDROID-NEXT.md) і постачання додаткових файлів. Run device checks only when ready for a new test build. Earlier certificates and emulator results apply to the historical build below.
 
@@ -417,6 +417,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 191. Вихідний код старих читанок винесено до archive/services. Перевірено, що попередній кеш не повертає їх до меню. Архівне складання окремо від застосунку відтворює по 130 добірок і 4 915 позицій обома мовами. Відновлене дерево етапу 190 збігається з GitHub.
 
 192. Вечірній перегляд використовує скорочений план без обчислення піснеспівів. Псалтир отримує власний розклад без завантаження решти служб. Додано порівняння з попереднім складом читань для трьох стилів обома мовами. На етапі 190 обидві перевірки GitHub Actions успішні.
+
+193. Перевірено [тестову збірку alpha.3](TESTING-ALPHA3.md). 209 модульних і 26 емуляторних тестів пройшли. 997 спільних файлів збігаються. У 10 956 поєднаннях дат, стилів і мов немає розбіжностей у щоденних читаннях. Сертифікати alpha.2 і alpha.3 різні.
 
 ### Повторна перевірка · Reproduce
 

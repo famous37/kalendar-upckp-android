@@ -1,0 +1,61 @@
+{
+  "candidate": "c73d36b81db47f7afd374b29951570b3e64114a6",
+  "reference": "b3901f3f6eff61b0e6d83475e433f67d406e9a90",
+  "command": "node tools/audit-daily-plan.mjs web192 web190 2026 2030",
+  "styles": [
+    "julian",
+    "revised",
+    "gregorian"
+  ],
+  "dailyPlanDifferences": 0,
+  "unresolvedKeys": 0,
+  "webWorkerFilesVerified": 60,
+  "readingPacks": {
+    "uk": "b27929957d6a2eb53dd419b4554c7c8b33f0ff3f00e9c70dfd9aa977fd34d445",
+    "en": "4b79a00e13057dc1256a9196703843e94c49f426fe9c3f632036d5d964b1249a"
+  },
+  "results": [
+    {
+      "lang": "uk",
+      "style": 0,
+      "days": 1826,
+      "refs": 6227,
+      "distinct": 899
+    },
+    {
+      "lang": "uk",
+      "style": 1,
+      "days": 1826,
+      "refs": 6252,
+      "distinct": 898
+    },
+    {
+      "lang": "uk",
+      "style": 2,
+      "days": 1826,
+      "refs": 246,
+      "distinct": 11
+    },
+    {
+      "lang": "en",
+      "style": 0,
+      "days": 1826,
+      "refs": 6227,
+      "distinct": 899
+    },
+    {
+      "lang": "en",
+      "style": 1,
+      "days": 1826,
+      "refs": 6252,
+      "distinct": 898
+    },
+    {
+      "lang": "en",
+      "style": 2,
+      "days": 1826,
+      "refs": 246,
+      "distinct": 11
+    }
+  ]
+}
