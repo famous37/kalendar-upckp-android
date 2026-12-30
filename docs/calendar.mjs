@@ -3,7 +3,7 @@ import {attachWeekWidgets} from './week-widgets.mjs';
 import {inlineOffice} from './service-reader.mjs';
 import {showOfflinePacks} from './offline-packs.mjs';
 import {showPsalter} from './psalter.mjs';
-import {showSaintLibrary} from './saint-library.mjs';
+import {linkDay,showSaintLibrary} from './saint-library.mjs';
 import {appendPatristic} from './patristic-reader.mjs';
 import {showBulletin} from './bulletin.mjs';
 import {showAlerts} from './alerts.mjs';
@@ -107,6 +107,14 @@ function saintRow(n,i){
 function exactTitles(e){return e.moving||e.feast||e.fixedSaint?(e.titles||feastTitles(e)):[]}
 function exactFavorite(e){return e.favorite||favoriteKey(e)}
 function exactTarget(k){const j=androidFavoriteDate(k,state.j,styleIndex(),state.lang);return j>=MIN_JDN&&j<=MAX_JDN?j:null}
+function dayHeader(j){
+ const e=rec(j),same=encodeDate(e.civil)===encodeDate(e.old);
+ const civil=tr('Цивільна дата','Civil date'),church=styleLabel();
+ const primary=state.church?e.old:e.civil,secondary=state.church?e.civil:e.old;
+ return '<header class="selected-day"><h3>'+esc(weekday(j)+' · '+fd(primary)+(same?'':' · '+(state.church?church:civil)))+'</h3>'+
+   '<div class="muted">'+esc(same?church:(state.church?civil:church)+' · '+fd(secondary))+'</div>'+
+   exactTitles(e).map(t=>'<p>'+esc(t)+'</p>').join('')+'</header>';
+}
 function service(j){
  const e=rec(j);
  const parish=read('parish_date',0),key=e.old[1]*100+e.old[2];
@@ -196,7 +204,7 @@ function day(){let e=rec(state.j),a=state.church?e.old:e.civil,b=state.church?e.
  service:()=>serviceLink(e),extras:()=>dailyExtras(e),
  fasting:()=>dayFasting(e,{state,tr,esc,fd,androidDetails}),
  personal:()=>personalLink(e),
- saints:()=>(e.saints.length?'<section class="saints"><h2>'+tr('Святі та пам’яті дня','Saints and commemorations')+'</h2><button type="button" class="text-button" data-action="synaxarion">'+tr('Синаксар','Synaxarion')+'</button>'+e.saints.map(saintRow).join('')+'</section>':'')
+ saints:()=>'<section class="saints"'+(e.saints.length?'':' hidden')+'><h2>'+tr('Святі та пам’яті дня','Saints and commemorations')+'</h2><div id="dailyLives"></div>'+e.saints.map(saintRow).join('')+'</section>'
 })+dayActions()+'</section><aside><section class="panel">'+monthHeader(true)+grid(true)+'</section><section class="panel upcoming"><h2>'+tr('Найближчі свята','Upcoming feasts')+'</h2>'+upcoming()+'</section></aside></div>'}
 function monthHeader(mini){let [y,m]=state.month;return '<div class="month-head"><'+(mini?'h2':'h1')+'>'+'<button class="month-jump" data-action="pickMonth">'+esc(monthNom()[m-1]+' '+y)+'</button></'+(mini?'h2':'h1')+'><div>'+btn('monthPrev','left',tr('Попередній місяць','Previous month'))+btn('monthNext','right',tr('Наступний місяць','Next month'))+'</div></div>'}
 function grid(mini){let [y,m]=state.month,first=gJdn(y,m,1),offset=mod(first,7),count=Math.ceil((offset+mdays(y,'gregorian')[m-1])/7)*7,week=state.lang==='en'?['Mo','Tu','We','Th','Fr','Sa','Su']:['Пн','Вт','Ср','Чт','Пт','Сб','Нд'];return '<div class="grid '+(mini?'mini':'')+'">'+week.map(w=>'<span class="week">'+w+'</span>').join('')+Array.from({length:count},(_,i)=>{let j=first-offset+i;if(j<MIN_JDN||j>MAX_JDN)return '<span class="cell out" aria-hidden="true"></span>';let e=rec(j),f=exactTitles(e).join(' · ');return '<button class="cell '+(e.civil[1]!==m?'out ':'')+(e.j===today()?'today ':'')+(e.j===state.j?'selected ':'')+(f?'holiday':'')+'" data-j="'+e.j+'" aria-label="'+esc(fd(e.civil)+' '+f)+'"><span class="number">'+e.civil[2]+'</span>'+ (encodeDate(e.old)!==encodeDate(e.civil)?'<span class="old">'+e.old[2]+'.'+e.old[1]+'</span>':'')+(f?'<span class="event">'+esc(f)+'</span>':'')+'</button>'}).join('')+'</div>'}
@@ -229,6 +237,7 @@ function render(){
  const restore=active?.closest('nav')?.id;
  const control=active?.closest('#app button[data-action]');
  theme();$('#brandText').textContent=tr('Церковний календар','Orthodox Church Calendar');$('#mark').innerHTML=ico('cross_book');$('#settings').innerHTML=ico('settings');$('#settings').setAttribute('aria-label',tr('Налаштування','Settings'));$('#language').textContent=state.lang==='en'?'UA':'EN';$('#language').setAttribute('aria-label',tr('Перемкнути на англійську','Switch to Ukrainian'));$('#desktopNav').innerHTML=nav();$('#mobileNav').innerHTML=nav();let a=$('#app');if(state.view==='day')a.innerHTML=day();else if(state.view==='month')a.innerHTML='<section class="wide panel">'+monthHeader(false)+grid(false)+'<button class="result" data-action="overview"><span class="name">'+tr('Огляд року','Year overview')+'<small>'+tr('Тижні, пости, стилі та ICS','Weeks, fasts, styles and ICS')+'</small></span>'+ico('right')+'</button></section>';else if(state.view==='search')a.innerHTML='<section class="wide"><h1>'+tr('Пошук святих і свят','Search saints and feasts')+'</h1><label class="search-field">'+ico('search')+'<input type="search" id="q" aria-label="'+tr('Пошук','Search')+'" value="'+esc(state.q)+'" placeholder="'+tr('Ім’я святого або назва свята','Saint or feast')+'"></label><button type="button" data-action="advanced" class="text-button">'+tr('Розширений пошук','Advanced search')+'</button><div id="results">'+matches()+'</div></section>';else a.innerHTML='<section class="wide"><h1>'+tr('Вибране','Saved')+'</h1>'+(state.saved.length?state.saved.slice().sort().map(k=>{let j=exactTarget(k);if(j===null)return '';let e=rec(j);return result(e,exactTitles(e).join(' · ')||e.saints[0]||fd(e.old))}).join(''):'<p class="muted">'+tr('Збережених дат немає.','No saved dates.')+'</p>')+'</section>';
+ linkDay(document.getElementById('dailyLives'),state,tr,esc,fd);
  if(restore)$('#'+restore+' .active')?.focus({preventScroll:true});
  else if(control)document.querySelector('#app [data-action="'+control.dataset.action+'"]')?.focus({preventScroll:true});
 }
@@ -352,7 +361,7 @@ async function action(a){let e=rec(state.j);if(a.startsWith('parishDate:')||a.st
  const value=clear?0:date[1]*100+date[2];save('parish_date',value);
  if(read('parish_date',0)!==value)alert(tr('Не вдалося зберегти дату.','Could not save the date.'));
  service(j)
-}else if(a.startsWith('psalter:'))showPsalter(+a.slice(8),{state,open,esc,tr,fd,weekday,rec,styleIndex,psalterNotes,psalmSets,psalterReadings});else if(a==='synaxarion')showSaintLibrary({state,tr,open,esc,fd,styleLabel,credits,addSaint:personal.addSaint,back});else if(a==='bulletin')showBulletin({state,tr,open,esc,fd,rec,exactTitles,styleLabel,weekday,toast,parishRange,parishQr,styleIndex});else if(a==='alerts')showAlerts({state,tr,open,esc,toast,rec,exactTitles,styleLabel,fd,androidFavoriteDate,styleIndex});else if(a==='advanced')showAdvancedSearch({state,tr,open,esc,fd,weekday,androidDetails,rec,styleLabel,exactTitles});else if(a==='dayLayout')showDayLayout({state,tr,open,render,back});else if(a==='week')quickWeek();else if(a==='postcard')showCard({state,tr,open,esc,credits,rec,exactTitles,styleLabel,fd,weekday,toast,serviceTexts,styleIndex});else if(a==='backup')showBackup({state,tr,open,esc,render,toast,applySettings:s=>{
+}else if(a.startsWith('psalter:'))showPsalter(+a.slice(8),{state,open,esc,tr,fd,weekday,rec,styleIndex,psalterNotes,psalmSets,psalterReadings});else if(a==='synaxarion')showSaintLibrary({state,tr,open,esc,fd,styleLabel,credits,rec,dayHeader,addSaint:personal.addSaint,back});else if(a==='bulletin')showBulletin({state,tr,open,esc,fd,rec,exactTitles,styleLabel,weekday,toast,parishRange,parishQr,styleIndex});else if(a==='alerts')showAlerts({state,tr,open,esc,toast,rec,exactTitles,styleLabel,fd,androidFavoriteDate,styleIndex});else if(a==='advanced')showAdvancedSearch({state,tr,open,esc,fd,weekday,androidDetails,rec,styleLabel,exactTitles});else if(a==='dayLayout')showDayLayout({state,tr,open,render,back});else if(a==='week')quickWeek();else if(a==='postcard')showCard({state,tr,open,esc,credits,rec,exactTitles,styleLabel,fd,weekday,toast,serviceTexts,styleIndex});else if(a==='backup')showBackup({state,tr,open,esc,render,toast,applySettings:s=>{
   state.langPref=s.language;state.lang=s.language==='system'?systemLanguage(navigator.language):s.language;
   preferredStyle=state.style=s.style;state.church=s.church;state.theme=s.theme;state.scale=s.scale;
   state.icons=!s.hidden.includes('icons');

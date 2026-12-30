@@ -70,27 +70,55 @@ export function profileArtId(saint,credits) {
     Array.isArray(credits) && credits.some(w=>w?.id===id) ? id : null;
 }
 
-export async function showSaintLibrary({state,tr,open,esc,fd,styleLabel,credits,addSaint,back}) {
+let catalogue;
+function loadRecords(){
+  if(!catalogue){
+    const read=async file=>{
+      const response=await fetch(new URL('./data/'+file+'.json',import.meta.url));
+      if(!response.ok)throw Error(file);
+      return response.json();
+    };
+    catalogue=Promise.all([read('saints-starter'),read('church-history').catch(()=>[])])
+      .catch(e=>{catalogue=null;throw e});
+  }
+  return catalogue;
+}
+
+// No empty daily links. The full catalogue is always available in Settings.
+export async function linkDay(root,{j,style,lang},tr,esc,fd){
+  if(!root)return;
+  try{
+    const [records,milestones]=await loadRecords();
+    if(!root.isConnected)return;
+    const old=styleDate(j,style);
+    const fixed=records.some(s=>s.dates.some(date=>occurs(old,date)));
+    const anniversary=e=>{
+      const target=eventTarget(e);
+      return target!==null&&j>=target&&occurs(styleDate(j,e.calendar),e.date.slice(5));
+    };
+    if(!fixed&&!milestones.some(anniversary)&&!records.some(s=>s.history?.some(anniversary)))return;
+    const title=fixed?tr('Житія дня','Lives for this day'):tr('Цього дня в історії Церкви','On this day in Church history');
+    root.innerHTML='<button class="result" data-action="synaxarion"><span class="name">'+title+
+      '<small>'+esc(fd(jdnToGreg(j)))+'</small></span></button>';
+    root.parentElement.hidden=false;
+  }catch{/* Optional lives must never block the main calendar. */}
+}
+
+export async function showSaintLibrary({state,tr,open,esc,fd,styleLabel,credits,rec,dayHeader,addSaint,back}) {
   const {lang,style,j}=state;
   const title=tr('Синаксар','Synaxarion');
-  open(title,'<section id="saintLibrary" class="rubrics" style="overflow-wrap:anywhere">'+tr('Завантаження…','Loading…')+'</section>','reader');
+  open(title,'<section id="saintLibrary" class="rubrics" style="overflow-wrap:anywhere">'+dayHeader(j)+
+    tr('Завантаження…','Loading…')+'</section>','reader');
   const root=document.getElementById('saintLibrary');
+  const calendar=rec(j);
   try {
-    const response=await fetch(new URL('./data/saints-starter.json',import.meta.url));
-    if(!response.ok) throw Error('synaxarion');
-    const records=await response.json();
-    let milestones=[];
-    try{
-      const extra=await fetch(new URL('./data/church-history.json',import.meta.url));
-      if(extra.ok){const items=await extra.json();if(Array.isArray(items))milestones=items}
-    }catch{/* Older offline installations still carry the lives. */}
-    if(!root.isConnected) return;
-    const today=saintIndex(records,{...state,milestones});
-    const hasDay=today.fixed.length || today.anniversaries.length;
+    const [records,milestones]=await loadRecords();
+    if(!root.isConnected)return;
+    const today=saintIndex(records,{lang,style,j,milestones});
     const day=tr('На вибраний день','Selected day');
     const history=tr('Історія Церкви','Church history');
     const index=tr('Покажчик святих','Index of saints');
-    const none=tr('У добірці немає записів на цей день.','No entries for this day in this selection.');
+    const lives=tr('Житія дня','Lives for this day');
     const search=tr('Пошук у житіях і творах','Search lives and works');
     const eventSearch=tr('Пошук за подією, роком або іменем','Search by event, year or name');
     const categories={
@@ -107,7 +135,7 @@ export async function showSaintLibrary({state,tr,open,esc,fd,styleLabel,credits,
     const targetLink=(target,label)=>target===null?line(label):
       '<button type="button" class="result" data-j="'+target+'"><span class="name">'+esc(label)+'<small>'+
       tr('Цивільна дата','Civil date')+' · '+esc(fd(jdnToGreg(target)))+'</small></span></button>';
-    const profile=(s,event=null)=>{
+    const profile=(s,event=null,byDay=false)=>{
       if(!s&&event){
         const when=fd(parts(event.date))+' · '+styleLabel(event.calendar);
         return '<details class="rubric-guidance"><summary>'+esc(when)+'<br>'+esc(event[lang])+
@@ -120,15 +148,15 @@ export async function showSaintLibrary({state,tr,open,esc,fd,styleLabel,credits,
         '<img alt="" loading="lazy" width="48" height="60" style="object-fit:contain" src="./data/art/'+id+'.webp">'+
         '<span class="name">'+tr('Відкрити зображення','View artwork')+'<small>'+esc(t.name)+'</small></span></button>':'';
       const years=(lang==='en'&&s.yearsEn)||s.years;
+      const civilDates=byDay?[]:s.dates.map(mmdd=>fixedTarget(today.church[0],mmdd,style))
+        .filter(t=>t!==null).map(t=>fd(jdnToGreg(t)));
       const summary=event ? dateLabel(parts(event.date),event.calendar)+'<br>'+esc(event[lang]) :
-        esc(t.name)+' · '+esc(years);
+        esc(t.name)+' · '+esc(years)+(civilDates.length?'<br><small>'+esc(civilDates.join(' · '))+'</small>':'');
       const dates=s.dates.map(mmdd=>{
         const date=[today.church[0],...parts(mmdd)];
         const target=fixedTarget(date[0],mmdd,style);
         const link=targetLink(target,fd(date)+' · '+styleLabel(style));
-        return target===null?link:link+'<button type="button" class="result" data-action="service:'+target+'">'+
-          '<span class="name">'+tr('Богослужіння цього дня','Service on this date')+
-          '<small>'+esc(fd(jdnToGreg(target)))+'</small></span></button>'+
+        return target===null?link:link+
           '<button type="button" class="result" data-nameday="'+esc(s.key)+'" data-fixed="'+esc(mmdd)+'">'+
           '<span class="name">'+tr('Додати іменини','Add name day')+
           '<small>'+esc(fd(jdnToGreg(target)))+'</small></span></button>';
@@ -143,7 +171,7 @@ export async function showSaintLibrary({state,tr,open,esc,fd,styleLabel,credits,
         heading(fixed)+dates+(events?heading(history)+events:'')+
         heading(tr('Джерела','Sources'))+s.sources.map(r=>sourceLink(r,esc)).join('')+'</details>';
     };
-    root.innerHTML='<p>'+dateLabel(today.church,style)+'</p>'+(hasDay?'':line(none))+
+    root.innerHTML=dayHeader(j)+
       '<select aria-label="'+esc(title)+'">'+[day,index,history].map(t=>'<option>'+esc(t)+'</option>').join('')+
       '</select><input type="search" maxlength="100" aria-label="'+esc(search)+'" placeholder="'+esc(search)+'">'+
       '<div data-saint-filters>'+
@@ -158,9 +186,10 @@ export async function showSaintLibrary({state,tr,open,esc,fd,styleLabel,credits,
     const select=root.querySelector('select'),input=root.querySelector('input'),list=root.querySelector('[data-saint-list]');
     const filters=root.querySelector('[data-saint-filters]'),category=filters.querySelector('select');
     const years=filters.querySelector('input'),status=root.querySelector('[role=status]');
-    select.selectedIndex=hasDay?0:1;
+    select.selectedIndex=0;
     function render(){
       const mode=select.selectedIndex;
+      root.querySelector('.selected-day').hidden=mode!==0;
       input.hidden=mode===0;
       filters.hidden=mode!==1;
       input.placeholder=mode===2?eventSearch:search;
@@ -179,11 +208,15 @@ export async function showSaintLibrary({state,tr,open,esc,fd,styleLabel,credits,
       let content='';
       if(mode!==2){
         const people=mode===0?rows.fixed:rows.saints;
-        if(people.length) content+=(mode===0?heading(fixed):'')+people.map(s=>profile(s)).join('');
+        if(people.length) content+=(mode===0?heading(lives):'')+people.map(s=>profile(s,null,mode===0)).join('');
       }
       if(mode!==1){
         const entries=mode===0?rows.anniversaries:rows.events;
         if(entries.length)content+=(mode===0?heading(history):'')+entries.map(({saint,event})=>profile(saint,event)).join('');
+      }
+      if(mode===0&&calendar.saints.length){
+        content+=heading(tr('За календарем','Calendar commemorations'))+
+          calendar.saints.map(name=>'<p>'+esc(name)+'</p>').join('');
       }
       list.innerHTML=content || (mode===0?'':line(tr('Нічого не знайдено.','No matches.')));
     }
@@ -202,6 +235,7 @@ export async function showSaintLibrary({state,tr,open,esc,fd,styleLabel,credits,
     years.oninput=render;
     render();
   } catch {
-    if(root.isConnected)root.textContent=tr('Не вдалося відкрити Синаксар.','Could not open the Synaxarion.');
+    if(root.isConnected)root.innerHTML=dayHeader(j)+calendar.saints.map(name=>'<p>'+esc(name)+'</p>').join('')+
+      '<p class="muted">'+tr('Житія недоступні.','Lives unavailable.')+'</p>';
   }
 }

@@ -115,6 +115,31 @@ try {
     assert.equal(await pg.locator('#dialog .rubrics').innerText(),text);
     await pg.close();
   }
+  for(const locale of ['uk-UA','en-GB']){
+    const pg=await browser.newPage({locale,viewport:{width:360,height:780},serviceWorkers:'block',reducedMotion:'reduce'});
+    const uk=locale==='uk-UA';
+    await pg.goto(base+'#date=2027-01-08&style=julian');
+    await pg.locator('.saint').first().waitFor();
+    await pg.locator('#settings').click();
+    await revealSetting(pg,'[data-action=synaxarion]');
+    await pg.locator('#dialog [data-action=synaxarion]').click();
+    const root=pg.locator('#saintLibrary');
+    await root.locator('select').first().waitFor();
+    assert.equal(await root.locator('select').first().evaluate(el=>el.selectedIndex),0);
+    assert.equal(await root.locator('input:visible').count(),0);
+    const text=await root.innerText();
+    for(const value of (uk?['8 січня 2027','26 грудня 2026','Собор Пресвятої Богородиці','Євареста']:
+        ['8 January 2027','26 December 2026','Synaxis of the Most Holy Theotokos','Evaristus']))assert(text.includes(value),value);
+    assert.equal(await root.locator('details').count(),0);
+    await pg.screenshot({path:'proof/ui/'+locale+'-jan8.png'});
+    await pg.locator('#dialog [data-action=close]').first().click();
+    assert.equal(await pg.locator('.day-main [data-action=synaxarion]').count(),0);
+    await pg.goto(base+'#date=2027-01-14&style=julian');
+    await pg.locator('#dailyLives button').click();
+    await pg.waitForFunction(()=>document.querySelectorAll('#saintLibrary [data-saint-list] details').length===2);
+    assert.equal(await pg.locator('#saintLibrary [data-nameday=basil]').count(),2);
+    await pg.close();
+  }
   // A running page must cross midnight including year boundaries. A shared date is fixed.
   for(const pinned of [false,true]){
     const pg=await browser.newPage({locale:'uk-UA',timezoneId:'UTC',serviceWorkers:'block'});
@@ -235,10 +260,8 @@ try {
       await filter.selectOption({index:0});
       const life=page.locator('[data-saint-list] details').filter({has:page.locator('[data-action^="plate:"]')}).first();
       await life.locator('summary').first().click();
-      await life.locator('[data-action^="service:"]').first().click();
-      await page.locator('.service').waitFor();
-      await page.keyboard.press('Escape');
-      assert(await life.evaluate(x=>x.open));
+      assert(await life.locator('button[data-j]').count()>0);
+      assert.equal(await life.locator('[data-action^="service:"]').count(),0);
       await life.locator('[data-action^="plate:"]').first().click();
       await page.locator('.full-art').waitFor();
       await page.keyboard.press('Escape');

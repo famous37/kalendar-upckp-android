@@ -60,6 +60,22 @@ final class CalendarUi {
     }
     TextView metadata(String label,int color){return text(label,META_SP,color);}
     TextView body(CharSequence label,int color){return text(label,BODY_SP,color);}
+    // Use the selected absolute day, including its own style and both years at New Year.
+    static void dayHeader(MainActivity a,LinearLayout page,ChurchDate day){
+        CalendarUi ui=a.ui;
+        boolean same=java.util.Arrays.equals(day.civil,day.old);
+        boolean churchFirst=CalendarPreferences.churchFirst(a);
+        page.addView(ui.sectionLabel(day.weekday()+" · "+ChurchDate.full(day.primaryDate(churchFirst),day.locale)+
+                (same?"":" · "+CalendarPreferences.dateLabel(a,day,churchFirst))));
+        String label=CalendarPreferences.dateLabel(a,day,true);
+        if(!same)label=CalendarPreferences.dateLabel(a,day,!churchFirst)+" · "+
+                ChurchDate.full(day.secondaryDate(churchFirst),day.locale);
+        ui.above(page,ui.metadata(label,ui.muted),3);
+        CalendarData.Day record=day.record(a.data);
+        if(!day.movable().isEmpty()||!record.feast.isEmpty()||CommemorationUi.pairedFixed(day))
+            for(String title:CommemorationUi.titles(day,record))ui.above(page,ui.body(title,ui.ink),6);
+    }
+
     TextView sectionLabel(String label){TextView v=text(label,BODY_SP,accent);v.setTypeface(MEDIUM);return v;}
     void card(View v){v.setBackground(shape(surface,CARD_RADIUS,border));}
     void rowMetrics(LinearLayout row){pad(row,0,SM,0,SM);row.setMinimumHeight(dp(ROW_HEIGHT));}

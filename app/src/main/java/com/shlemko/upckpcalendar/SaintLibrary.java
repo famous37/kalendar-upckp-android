@@ -31,8 +31,50 @@ final class SaintLibrary {
     private static final String[] CATEGORIES={"","hierarch","venerable","equal_apostles","apostle"};
     private EditText query,lifeYears;
     private Spinner mode,category;
-    private LinearLayout filters;
+    private LinearLayout filters,context;
     private TextView status;
+
+    // Read the optional catalogue once. A matching fixed date always uses the
+    // church calendar, while anniversaries keep the style of their source.
+    private static JSONArray profiles,milestones;
+    private static synchronized JSONArray records(MainActivity a,boolean history)throws JSONException{
+        if(history){
+            if(milestones==null)milestones=new JSONArray(Artwork.assetText(a,"church-history.json"));
+            return milestones;
+        }
+        if(profiles==null)profiles=new JSONArray(Artwork.assetText(a,"saints-starter.json"));
+        return profiles;
+    }
+    private static boolean anniversary(JSONObject item,ChurchDate d)throws JSONException{
+        String calendar=item.getString("calendar");
+        if(!"julian".equals(calendar)&&!"gregorian".equals(calendar))return false;
+        CalendarStyle style="julian".equals(calendar)?CalendarStyle.JULIAN:CalendarStyle.GREGORIAN;
+        int[] date=parse(item.getString("date")),current=style.date(d.jdn);
+        int j=target(date,style);
+        return j>=0&&d.jdn>=j&&current[1]==date[1]&&current[2]==date[2];
+    }
+    private static boolean anyEvent(JSONArray events,ChurchDate d)throws JSONException{
+        if(events!=null)for(int k=0;k<events.length();k++)
+            if(anniversary(events.getJSONObject(k),d))return true;
+        return false;
+    }
+    static String dayLink(MainActivity a,ChurchDate d){
+        boolean english="en".equals(d.locale.getLanguage());
+        try{
+            JSONArray entries=records(a,false);
+            String mmdd=String.format(Locale.ROOT,"%02d-%02d",d.old[1],d.old[2]);
+            boolean history=false;
+            for(int i=0;i<entries.length();i++){
+                JSONObject item=entries.getJSONObject(i);
+                JSONArray dates=item.getJSONArray("dates");
+                for(int k=0;k<dates.length();k++)if(mmdd.equals(dates.getString(k)))
+                    return english?"Lives for this day":"Житія дня";
+                history|=anyEvent(item.optJSONArray("history"),d);
+            }
+            if(history||anyEvent(records(a,true),d))return english?"On this day in Church history":"Цього дня в історії Церкви";
+        }catch(JSONException|IllegalArgumentException ignored){ /* The daily calendar remains available. */ }
+        return "";
+    }
 
     static void show(MainActivity a){ new SaintLibrary(a).dialog.show(); }
 
@@ -45,10 +87,13 @@ final class SaintLibrary {
         results=ui.column();
         String title=tr("Синаксар","Synaxarion");
         dialog=new CalendarDialog(a,title,ui.scroll(page));
+        context=ui.column();
+        CalendarUi.dayHeader(a,context,day);
+        page.addView(context);
         try{
-            JSONArray data=new JSONArray(Artwork.assetText(a,"saints-starter.json"));
+            JSONArray data=records(a,false);
             for(int i=0;i<data.length();i++)saints.add(new Saint(data.getJSONObject(i)));
-            JSONArray milestones=new JSONArray(Artwork.assetText(a,"church-history.json"));
+            JSONArray milestones=records(a,true);
             for(int i=0;i<milestones.length();i++){
                 Event entry=new Event(null,milestones.getJSONObject(i),"");
                 if(entry.target>=0)events.add(entry);
@@ -57,17 +102,13 @@ final class SaintLibrary {
             saints.sort((s,t)->order.compare(s.name,t.name));
             events.sort((s,t)->Integer.compare(s.target,t.target));
         }catch(JSONException|IllegalArgumentException e){
-            page.addView(ui.metadata(tr("Не вдалося відкрити Синаксар.","Could not open the Synaxarion."),ui.muted));
+            for(String name:day.record(a.data).saints)ui.above(page,ui.body(name,ui.ink),8);
+            page.addView(ui.metadata(tr("Житія недоступні.","Lives unavailable."),ui.muted));
             return;
         }
-        boolean hasDay=false;
-        for(Saint saint:saints)hasDay|=saint.today;
-        for(Event event:events)hasDay|=event.today;
-        page.addView(ui.sectionLabel(label(day.old,day.calendarStyle)));
-        if(!hasDay)ui.above(page,ui.metadata(tr("У добірці немає записів на цей день.",
-                "No entries for this day in this selection."),ui.muted),8);
+
         mode=ui.selector(new String[]{tr("На вибраний день","Selected day"),tr("Покажчик святих","Index of saints"),
-                tr("Історія Церкви","Church history")},hasDay?0:1,title);
+                tr("Історія Церкви","Church history")},0,title);
         ui.above(page,mode,12);
         query=ui.field();
         query.setFilters(new InputFilter[]{new InputFilter.LengthFilter(100)});
@@ -154,8 +195,7 @@ final class SaintLibrary {
             CalendarStyle style="julian".equals(calendar)?CalendarStyle.JULIAN:CalendarStyle.GREGORIAN;
             int[] date=parse(event.getString("date"));
             target=SaintLibrary.target(date,style);
-            int[] current=style.date(day.jdn);
-            today=target>=0&&day.jdn>=target&&current[1]==date[1]&&current[2]==date[2];
+            today=anniversary(event,day);
             text=event.getString(en?"en":"uk");
             dateLabel=target<0?"":label(date,style);
         }
@@ -212,6 +252,7 @@ final class SaintLibrary {
     private void render(){
         int selected=mode.getSelectedItemPosition();
         boolean byDay=selected==0;
+        context.setVisibility(byDay?View.VISIBLE:View.GONE);
         query.setVisibility(byDay?View.GONE:View.VISIBLE);
         query.setHint(selected==2?tr("Пошук за подією, роком або іменем","Search by event, year or name"):
                 tr("Пошук у житіях і творах","Search lives and works"));
@@ -231,15 +272,32 @@ final class SaintLibrary {
         if(selected!=2)for(Saint s:saints){
             if(byDay?!s.today:!CalendarIndex.containsAll(s.search,terms))continue;
             if(selected==1&&((group>0&&!CATEGORIES[group].equals(s.category))||(filterYears&&!overlaps(s.born,s.died,period))))continue;
-            if(byDay&&!people)ui.heading(results,tr("Дні пам’яті","Commemorations"));
+            if(byDay&&!people)ui.heading(results,tr("Житія дня","Lives for this day"));
             people=true;
-            results.addView(ui.link(0,s.name,s.years,()->profile(s)));
+            List<String> commemorations=new ArrayList<>();
+            if(!byDay)for(int[] date:s.dates){
+                int j=target(date,day.calendarStyle);
+                if(j>=0)commemorations.add(ChurchDate.full(CalendarMath.fromJulianDayGregorian(j),day.locale));
+            }
+            String detail=commemorations.isEmpty()?s.years:android.text.TextUtils.join(" · ",commemorations);
+            results.addView(ui.link(0,s.name,detail,()->profile(s)));
         }
         if(selected!=1)for(Event e:events){
             if(byDay?!e.today:!CalendarIndex.containsAll(e.search,terms))continue;
             if(byDay&&!history)ui.heading(results,tr("Історія Церкви","Church history"));
             history=true;
             results.addView(ui.link(0,e.dateLabel,e.text,()->eventDetails(e)));
+        }
+        if(byDay){
+            CalendarData.Day record=day.record(a.data);
+            if(!record.saints.isEmpty()){
+                ui.heading(results,tr("За календарем","Calendar commemorations"));
+                for(String name:record.saints){
+                    TextView row=ui.reading(name,CalendarUi.READING_SP,ui.ink);
+                    row.setTextIsSelectable(true);
+                    ui.above(results,row,8);
+                }
+            }
         }
         if(selected==1)status.setText(a.getString(R.string.saints_found,results.getChildCount()));
         if(!byDay&&!people&&!history)results.addView(ui.metadata(tr("Нічого не знайдено.","No matches."),ui.muted));
@@ -286,10 +344,6 @@ final class SaintLibrary {
         for(int[] date:s.dates){
             int j=target(date,day.calendarStyle);
             link(page,reader,label(date,day.calendarStyle),j);
-            if(j>=0)page.addView(ui.link(R.drawable.ic_article,
-                    tr("Богослужіння цього дня","Service on this date"),
-                    ChurchDate.full(CalendarMath.fromJulianDayGregorian(j),day.locale),
-                    ()->ServicePage.show(a,new ChurchDate(j,day.calendarStyle,day.locale))));
             if(j>=0)page.addView(ui.link(R.drawable.ic_date_jump,
                     tr("Додати іменини","Add name day"),
                     ChurchDate.full(CalendarMath.fromJulianDayGregorian(j),day.locale),

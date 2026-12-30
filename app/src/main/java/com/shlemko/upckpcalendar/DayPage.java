@@ -130,10 +130,12 @@ final class DayPage {
                         target.addView(extra);
                     }
                 }
-            }else if("saints".equals(section)&&!saints.isEmpty()){
-                ui.heading(target,a.getString(R.string.saints));
-                target.addView(ui.link(R.drawable.ic_book,en?"Synaxarion":"Синаксар","",()->SaintLibrary.show(a)));
-                target=below;
+            }else if("saints".equals(section)){
+                String dayLink=SaintLibrary.dayLink(a,date);
+                if(!saints.isEmpty()||!dayLink.isEmpty())ui.heading(target,a.getString(R.string.saints));
+                if(!dayLink.isEmpty())target.addView(ui.link(R.drawable.ic_book,dayLink,
+                        ChurchDate.full(date.civil,date.locale),()->SaintLibrary.show(a)));
+                if(!saints.isEmpty())target=below;
             }
         }
         LinearLayout footer=ui.row();

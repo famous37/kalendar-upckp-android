@@ -52,6 +52,20 @@ public class NextCalendarTest {
         title("Матеріяли офлайн");pressBack();
         rule.getScenario().onActivity(a->assertEquals(5,a.date.civil[1]));
     }
+    @Test public void januaryEighthKeepsItsCalendarWhenThereIsNoSeparateLife(){
+        int selected=CalendarMath.gregorianToJdn(2027,1,8);
+        rule.getScenario().onActivity(a->{
+            a.selectDay(selected);
+            assertEquals("",SaintLibrary.dayLink(a,a.date));
+            assertEquals("Житія дня",SaintLibrary.dayLink(a,new ChurchDate(selected+6,CalendarStyle.JULIAN,a.date.locale)));
+            SaintLibrary.show(a);
+        });
+        for(String s:new String[]{"26 грудня 2026","8 січня 2027","Собор Пресвятої Богородиці","Євареста"})
+            onView(withText(containsString(s))).inRoot(isDialog()).perform(ReaderTestActions.safeScrollTo()).check(matches(isDisplayed()));
+        onView(withText("Апостол Андрій Первозваний")).inRoot(isDialog()).check(androidx.test.espresso.assertion.ViewAssertions.doesNotExist());
+        pressBack();
+        rule.getScenario().onActivity(a->assertEquals(selected,a.date.jdn));
+    }
     @Test public void nameDayFromLifeUsesTheChosenCommemoration(){
         int selected=CalendarMath.gregorianToJdn(2027,1,14);
         rule.getScenario().onActivity(a->{a.selectDay(selected);SaintLibrary.show(a);});
