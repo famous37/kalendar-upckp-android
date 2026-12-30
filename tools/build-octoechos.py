@@ -82,6 +82,7 @@ def existing_irmoi():
 def load():
     records = existing_irmoi()
     books = {}
+    covered = set()
     def register(node):
         if isinstance(node,list):
             for row in node:
@@ -107,7 +108,7 @@ def load():
         assert data['status']=='draft_translations_for_editorial_review'
         register(data)
         if 'tones' not in data:
-            check_weekday_positions(data)
+            check_weekday_positions(data,covered)
         if 'tones' in data:
             for t in data['tones']:
                 add(data['canon'],t['tone'],t['source_url'],t)

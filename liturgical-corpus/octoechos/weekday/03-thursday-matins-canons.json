@@ -1,0 +1,1143 @@
+{
+  "schema_version": 1,
+  "corpus": "octoechos",
+  "cycle": "weekday",
+  "tone": 3,
+  "liturgical_day": "thursday",
+  "status": "draft_translations_for_editorial_review",
+  "source_language": "cu",
+  "translation_languages": [
+    "uk",
+    "en"
+  ],
+  "source_url": "https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/3_5.html",
+  "parallel_source_url": "https://octoechos.org/t3-5-thursday.html",
+  "greek_comparison_url": "https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone3Thu.htm",
+  "ukrainian_comparison_source_url": "https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-3-chetver/",
+  "service": "matins",
+  "irmos_comparison_source_url": "https://azbyka.ru/otechnik/greek/irmologij-i-samoglasny-na-grecheskom-jazyke/",
+  "source_locator_note": "Slavonic lines 176–334, parallel Slavonic 585–743, Ukrainian 49–215, Greek 120–662. Greek source lines are in the weekday office, Greek irmos lines point to entry headings in the separate Heirmologion. The Slavonic sequence determines placement and rubrics.",
+  "scope_note": "Tone 3, Thursday Matins. Interleave both canons by ode. Each canon has 32 troparia. The first troparion of each ode in the Apostles canon is sung twice. After Ode 8 sing the Magnificat with bows.",
+  "canon_order": "interleave_by_ode",
+  "canons": [
+    {
+      "canon": "apostles_thursday",
+      "attributed_author": "Theophanes",
+      "odes": [
+        {
+          "ode": 1,
+          "irmos": {
+            "status": "existing_text_reference",
+            "ref": "HymnCycle.resurrectionIrmos(3,1)",
+            "source_line": 179,
+            "source_incipit": "Воды древле",
+            "parallel_source_line": 588,
+            "ukrainian_source_line": 53,
+            "greek_source_line": 126,
+            "greek_irmos_source_line": 4126
+          },
+          "hymns": [
+            {
+              "id": "octoechos.weekday.3.thu.matins.apostles.1.1",
+              "kind": "troparion",
+              "theme": "apostles",
+              "source_line": 181,
+              "source_incipit": "Церковныя столпы",
+              "parallel_source_line": 590,
+              "ukrainian_source_line": 55,
+              "greek_source_line": 133,
+              "uk": "Прийдіть, ублажімо святих апостолів, стовпів Церкви, підвалини віри, опору благочестя. Вони утверджують усіх вірних. Нехай їхніми молитвами ми спасемося!",
+              "en": "Come, let us call the holy apostles blessed, the pillars of the Church, foundations of faith and bulwarks of devotion. They strengthen all the faithful. May we be saved through their prayers!",
+              "explicit_repeat": 2
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.apostles.1.2",
+              "kind": "troparion",
+              "theme": "apostles",
+              "source_line": 182,
+              "source_incipit": "Сам себе",
+              "parallel_source_line": 591,
+              "ukrainian_source_line": 57,
+              "greek_source_line": 146,
+              "uk": "Я, блудний, зі страху сам себе засуджую ще до суду, бо нагромадив незліченні злі діла. Тому благаю Тебе, праведний Судде, святими молитвами Твоїх апостолів спаси мене, що впав у відчай.",
+              "en": "Prodigal that I am, I condemn myself in fear even before the judgment, for I have amassed countless evil deeds. Therefore I beg You, righteous Judge, save me in my despair through the holy entreaties of Your apostles."
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.apostles.1.3",
+              "kind": "troparion",
+              "theme": "apostles",
+              "source_line": 184,
+              "source_incipit": "Непревратнии столпы",
+              "parallel_source_line": 593,
+              "ukrainian_source_line": 58,
+              "greek_source_line": 141,
+              "uk": "Непохитні стовпи благочестя, ворожа омана збила мене з ніг. Лежу на землі в біді й не знаю, що чинити. Підведіть мене, щоб я знайшов прощення своїх гріхів.",
+              "en": "Unshakable pillars of devotion, the enemy’s deceit has tripped me and I lie on the ground in danger, at a loss what to do. Set me upright again, that I may find forgiveness for my sins."
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.apostles.1.4",
+              "kind": "troparion",
+              "theme": "theotokion",
+              "source_line": 185,
+              "source_incipit": "Со святыми",
+              "parallel_source_line": 594,
+              "ukrainian_source_line": 60,
+              "greek_source_line": 154,
+              "uk": "Разом зі святими пророками, апостолами й мучениками ревно благай, Чиста, Господа, Який від Тебе воплотився, умертвити всі наші тілесні пристрасті й дарувати нам життя вічне.",
+              "en": "Together with the holy prophets, apostles and martyrs, O pure Virgin, fervently entreat the Lord who took flesh from you to put all our fleshly passions to death and grant us eternal life."
+            }
+          ]
+        },
+        {
+          "ode": 3,
+          "irmos": {
+            "status": "existing_text_reference",
+            "ref": "HymnCycle.resurrectionIrmos(3,3)",
+            "source_line": 198,
+            "source_incipit": "Иже от",
+            "parallel_source_line": 607,
+            "ukrainian_source_line": 77,
+            "greek_source_line": 196,
+            "greek_irmos_source_line": 4100
+          },
+          "hymns": [
+            {
+              "id": "octoechos.weekday.3.thu.matins.apostles.3.1",
+              "kind": "troparion",
+              "theme": "apostles",
+              "source_line": 200,
+              "source_incipit": "Иже мира",
+              "parallel_source_line": 609,
+              "ukrainian_source_line": 79,
+              "greek_source_line": 204,
+              "uk": "Ви, що на власні очі бачили Христа й наповнили кінці світу божественним ученням, наповніть душу мою доброчесними ділами та благими помислами.",
+              "en": "You who saw Christ with your own eyes and filled the ends of the earth with divine teaching, fill my soul with virtuous deeds and good thoughts.",
+              "explicit_repeat": 2
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.apostles.3.2",
+              "kind": "troparion",
+              "theme": "apostles",
+              "source_line": 202,
+              "source_incipit": "От соблазн",
+              "parallel_source_line": 611,
+              "ukrainian_source_line": 80,
+              "greek_source_line": 209,
+              "uk": "Визволіть мене, учні Христові, від численних спокус лукавого, від усякої скорботи, усякого утиску й усякої біди.",
+              "en": "O disciples of Christ, deliver me from the many snares of the evil one, from every sorrow, every distress and every peril."
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.apostles.3.3",
+              "kind": "troparion",
+              "theme": "apostles",
+              "source_line": 203,
+              "source_incipit": "Увы душе",
+              "parallel_source_line": 612,
+              "ukrainian_source_line": 82,
+              "greek_source_line": 217,
+              "uk": "Горе тобі, душе моя, нещасна й убога! Так часто грішиш і гнівиш Бога. Як випросиш прощення за зло, яке не перестаєш чинити?",
+              "en": "Alas, my wretched and lowly soul! So often you sin and anger God. How will you beg forgiveness for the evils you never cease to do?"
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.apostles.3.4",
+              "kind": "troparion",
+              "theme": "theotokion",
+              "source_line": 205,
+              "source_incipit": "Божественная лествице",
+              "parallel_source_line": 614,
+              "ukrainian_source_line": 84,
+              "greek_source_line": 225,
+              "uk": "Божественна ліствице, що її бачив Яків і якою зійшов Бог, щоб піднести нас, разом з апостолами ревно благай Його змилуватися над нами.",
+              "en": "Divine ladder seen by Jacob, by which God descended to raise us up, join the apostles in fervently imploring Him to take pity on us."
+            }
+          ]
+        },
+        {
+          "ode": 4,
+          "irmos": {
+            "status": "existing_text_reference",
+            "ref": "HymnCycle.resurrectionIrmos(3,4)",
+            "source_line": 218,
+            "source_incipit": "Положил еси",
+            "parallel_source_line": 627,
+            "ukrainian_source_line": 98,
+            "greek_source_line": 264,
+            "greek_irmos_source_line": 3717
+          },
+          "hymns": [
+            {
+              "id": "octoechos.weekday.3.thu.matins.apostles.4.1",
+              "kind": "troparion",
+              "theme": "apostles",
+              "source_line": 220,
+              "source_incipit": "Якоже молнии",
+              "parallel_source_line": 629,
+              "ukrainian_source_line": 99,
+              "greek_source_line": 269,
+              "uk": "Мов блискавки й проміння незахідного сонця, Ти, Слове, послав апостолів до кінців світу. Ти просвітив усіх і прогнав морок безбожности.",
+              "en": "Like flashes of lightning and rays of the sun that never sets, O Word, You sent the apostles to the ends of the earth. You enlightened all and drove away the gloom of godlessness.",
+              "explicit_repeat": 2
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.apostles.4.2",
+              "kind": "troparion",
+              "theme": "apostles",
+              "source_line": 221,
+              "source_incipit": "Море лютаго",
+              "parallel_source_line": 630,
+              "ukrainian_source_line": 101,
+              "greek_source_line": 277,
+              "uk": "Люте море гріха кидає мною, Слове, і хвилі безладних думок бентежать мою убогу душу. Господи, мій Керманичу, молитвами Твоїх учнів спаси мене!",
+              "en": "The fierce sea of sin tosses me about, O Word, and waves of unruly thoughts trouble my poor soul. O Lord my Helmsman, save me through the prayers of Your disciples."
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.apostles.4.3",
+              "kind": "troparion",
+              "theme": "apostles",
+              "source_line": 223,
+              "source_incipit": "Ужасаюся помышляя",
+              "parallel_source_line": 632,
+              "ukrainian_source_line": 103,
+              "greek_source_line": 282,
+              "uk": "Жахаюся, думкою сягаючи Твого страшного пришестя, Владико, бо ще до суду совість мене осуджує в глибині серця й раніше від мук уже мучить мене за мою нечулість.",
+              "en": "I shudder to think of Your dread coming, O Master. For even before the judgment my conscience condemns me within, and before the torments it already torments me for my insensibility."
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.apostles.4.4",
+              "kind": "troparion",
+              "theme": "theotokion",
+              "source_line": 224,
+              "source_incipit": "Слове Божий",
+              "parallel_source_line": 633,
+              "ukrainian_source_line": 104,
+              "greek_source_line": 290,
+              "uk": "Слове Боже, що народився від Діви Богоотроковиці, за Її святим заступництвом і благаннями Твоїх премудрих апостолів визволи, Спасителю, наші душі від усякої біди й нужди.",
+              "en": "O Word of God, born of the Virgin Maiden, through her holy intercession and that of Your wise apostles deliver our souls, O Saviour, from every peril and need."
+            }
+          ]
+        },
+        {
+          "ode": 5,
+          "irmos": {
+            "status": "existing_text_reference",
+            "ref": "octoechos.cross-resurrection.3.5.irmos",
+            "source_line": 237,
+            "source_incipit": "На земли",
+            "parallel_source_line": 646,
+            "ukrainian_source_line": 118,
+            "greek_source_line": 331,
+            "greek_irmos_source_line": 3858
+          },
+          "hymns": [
+            {
+              "id": "octoechos.weekday.3.thu.matins.apostles.5.1",
+              "kind": "troparion",
+              "theme": "apostles",
+              "source_line": 239,
+              "source_incipit": "На земли",
+              "parallel_source_line": 648,
+              "ukrainian_source_line": 120,
+              "greek_source_line": 336,
+              "uk": "Воплотившись на землі, Христе, Ти зробив Своїх учнів небесами, що звіщають Твою славу. Заради них, Господи, помилуй душі наші.",
+              "en": "Taking flesh on earth, O Christ, You made Your disciples heavens that declare Your glory. For their sake, O Lord, have mercy on our souls.",
+              "explicit_repeat": 2
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.apostles.5.2",
+              "kind": "troparion",
+              "theme": "apostles",
+              "source_line": 241,
+              "source_incipit": "От страстей",
+              "parallel_source_line": 650,
+              "ukrainian_source_line": 122,
+              "greek_source_line": 344,
+              "uk": "Молитвами Твоїх апостолів, що любі Тобі, визволи, Слове, рабів Твоїх від пристрастей, від усякої нужди й тяжкої біди.",
+              "en": "Through the prayers of Your apostles, so pleasing to You, O Word, deliver Your servants from the passions, from every need and from grievous peril."
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.apostles.5.3",
+              "kind": "troparion",
+              "theme": "apostles",
+              "source_line": 242,
+              "source_incipit": "Увы мне",
+              "parallel_source_line": 651,
+              "ukrainian_source_line": 123,
+              "greek_source_line": 349,
+              "uk": "Горе мені, душе моя, повна пристрастей! Як же ти, безплідна, станеш на Страшному суді? Поспіши, покайся, зрощуючи плоди чеснот.",
+              "en": "Woe is me, my soul full of passions! How can you stand before the dread judgment while still barren? Make haste, repent and bring forth the fruits of virtue."
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.apostles.5.4",
+              "kind": "troparion",
+              "theme": "theotokion",
+              "source_line": 244,
+              "source_incipit": "Иже на",
+              "parallel_source_line": 653,
+              "ukrainian_source_line": 125,
+              "greek_source_line": 357,
+              "uk": "Чиста, невпинно благай Свого Сина дарувати нам очищення. Він невимовно явився на землі в плоті, яку прийняв від пречистої крови Твоєї.",
+              "en": "Pure Virgin, ever entreat your Son to grant us cleansing. In a manner beyond words He appeared on earth clothed in flesh from your pure blood."
+            }
+          ]
+        },
+        {
+          "ode": 6,
+          "irmos": {
+            "status": "existing_text_reference",
+            "ref": "HymnCycle.resurrectionIrmos(3,6)",
+            "source_line": 257,
+            "source_incipit": "Бездна последняя",
+            "parallel_source_line": 666,
+            "ukrainian_source_line": 139,
+            "greek_source_line": 399,
+            "greek_irmos_source_line": 3499
+          },
+          "hymns": [
+            {
+              "id": "octoechos.weekday.3.thu.matins.apostles.6.1",
+              "kind": "troparion",
+              "theme": "apostles",
+              "source_line": 259,
+              "source_incipit": "Бездну премудрости",
+              "parallel_source_line": 668,
+              "ukrainian_source_line": 141,
+              "greek_source_line": 404,
+              "uk": "Соборе апостолів, ти вилив безодню духовної премудрости. Висуши потік мирського мудрування й напій зібрання благочестивих.",
+              "en": "O company of apostles, you have poured forth an ocean of spiritual wisdom. Dry up the stream of worldly reasoning and give drink to the assemblies of the devout.",
+              "explicit_repeat": 2
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.apostles.6.2",
+              "kind": "troparion",
+              "theme": "apostles",
+              "source_line": 261,
+              "source_incipit": "Воздохни и",
+              "parallel_source_line": 670,
+              "ukrainian_source_line": 143,
+              "greek_source_line": 412,
+              "uk": "Зітхни й пролий сльози, смиренна душе моя, та заклич до Господа «Згрішила я перед Тобою, Владико. Очисти мене, Милосердний, за молитвами Твоїх премудрих апостолів!»",
+              "en": "Sigh and shed tears, my lowly soul, and cry out to the Lord, “I have sinned against You, O Master. Cleanse me, compassionate Lord, through the prayers of Your wise apostles!”"
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.apostles.6.3",
+              "kind": "troparion",
+              "theme": "apostles",
+              "source_line": 262,
+              "source_incipit": "Потекоша потоцы",
+              "parallel_source_line": 671,
+              "ukrainian_source_line": 144,
+              "greek_source_line": 417,
+              "uk": "Ринули потоки пристрастей і затопили оселю моєї душі. Апостоли, ви стали ріками Духа, тож оновіть мене, скрушеного, для життя.",
+              "en": "Torrents of passions have rushed down and flooded the dwelling of my soul. O apostles, you have become rivers of the Spirit. Restore me, broken as I am, to new life."
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.apostles.6.4",
+              "kind": "troparion",
+              "theme": "theotokion",
+              "source_line": 264,
+              "source_incipit": "Собор Тя",
+              "parallel_source_line": 673,
+              "ukrainian_source_line": 146,
+              "greek_source_line": 425,
+              "uk": "Собор апостолів разом із Тією, що Тебе породила, благає Тебе, Христе, зіслати рабам Твоїм очищення і мир, бо Ти Чоловіколюбець і Бог, схильний до милости.",
+              "en": "The assembly of apostles, together with her who bore You, entreats You, O Christ, to send down cleansing and peace upon Your servants, for You are the Lover of mankind and a God ready to show mercy."
+            }
+          ]
+        },
+        {
+          "ode": 7,
+          "irmos": {
+            "status": "existing_text_reference",
+            "ref": "octoechos.weekday.3.tue.compline.theotokos.7.irmos",
+            "source_line": 277,
+            "source_incipit": "Прежде образу",
+            "parallel_source_line": 686,
+            "ukrainian_source_line": 158,
+            "greek_source_line": 466,
+            "greek_irmos_source_line": 4407
+          },
+          "hymns": [
+            {
+              "id": "octoechos.weekday.3.thu.matins.apostles.7.1",
+              "kind": "troparion",
+              "theme": "apostles",
+              "source_line": 279,
+              "source_incipit": "Иже свет",
+              "parallel_source_line": 688,
+              "ukrainian_source_line": 160,
+              "greek_source_line": 474,
+              "uk": "Христос, Світло світу, і вас явив світлом, осяйні апостоли. Ви розганяєте пітьму омани й просвічуєте думки вірних.",
+              "en": "Christ, the Light of the world, has shown you too to be light, O light-bearing apostles. You dispel the darkness of deceit and illumine the minds of the faithful.",
+              "explicit_repeat": 2
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.apostles.7.2",
+              "kind": "troparion",
+              "theme": "apostles",
+              "source_line": 281,
+              "source_incipit": "Яже на",
+              "parallel_source_line": 690,
+              "ukrainian_source_line": 161,
+              "greek_source_line": 479,
+              "uk": "Богогласні апостоли, розірвіть сіті, розставлені проти нас ворогом, і вирівняйте стежки покаяння для нас, що до вас прибігаємо.",
+              "en": "O apostles whose voices proclaim God, break the snares the enemy sets against us and make straight the paths of repentance for us who flee to you."
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.apostles.7.3",
+              "kind": "troparion",
+              "theme": "apostles",
+              "source_line": 282,
+              "source_incipit": "Объюродевшую душу",
+              "parallel_source_line": 691,
+              "ukrainian_source_line": 163,
+              "greek_source_line": 487,
+              "uk": "Господні апостоли, що говорите від Бога, ви божественна сіль. Очистіть душу мою, що втратила розум через тілесні пристрасті, і оживіть її у вірі.",
+              "en": "Apostles of the Lord who speak the words of God, you are divine salt. Purify my soul, grown foolish through the passions of the flesh, and restore it to life in faith."
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.apostles.7.4",
+              "kind": "troparion",
+              "theme": "theotokion",
+              "source_line": 284,
+              "source_incipit": "Доброто Иаковля",
+              "parallel_source_line": 693,
+              "ukrainian_source_line": 165,
+              "greek_source_line": 492,
+              "uk": "Красо Якова, благаю Тебе, осяй мене образами добра, нині молячись разом з апостолами до Народженого від Твоєї пречистої крови.",
+              "en": "Beauty of Jacob, I beseech you, illumine me with images of goodness as you pray now with the apostles to Him who was born of your pure blood."
+            }
+          ]
+        },
+        {
+          "ode": 8,
+          "irmos": {
+            "status": "existing_text_reference",
+            "ref": "HymnCycle.resurrectionIrmos(3,8)",
+            "source_line": 297,
+            "source_incipit": "Нестерпимому огню",
+            "parallel_source_line": 706,
+            "ukrainian_source_line": 176,
+            "greek_source_line": 533,
+            "greek_irmos_source_line": 3587
+          },
+          "hymns": [
+            {
+              "id": "octoechos.weekday.3.thu.matins.apostles.8.1",
+              "kind": "troparion",
+              "theme": "apostles",
+              "source_line": 299,
+              "source_incipit": "Уязвихся страстей",
+              "parallel_source_line": 708,
+              "ukrainian_source_line": 178,
+              "greek_source_line": 541,
+              "uk": "Мене поранила зброя пристрастей, і безумство винуватця зла вкрило виразками моє серце. Славні апостоли, лікарі душ і тіл, зціліть мене, зовсім розгубленого.",
+              "en": "I have been wounded by the weapon of the passions, and the folly of the author of evil has covered my heart with sores. Glorious apostles, physicians of souls and bodies, heal me in my utter bewilderment.",
+              "explicit_repeat": 2
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.apostles.8.2",
+              "kind": "troparion",
+              "theme": "apostles",
+              "source_line": 300,
+              "source_incipit": "Во всю",
+              "parallel_source_line": 709,
+              "ukrainian_source_line": 179,
+              "greek_source_line": 546,
+              "uk": "По всій землі розійшовся божественний голос проповідників, навчаючи правовірно шанувати в єдиній сутності Святу Тройцю, єдине Її єство, воістину єдине володарювання і єдине Царство на всі віки.",
+              "en": "The divine voice of the heralds has gone out into all the earth, teaching us in the true faith to honour the Holy Trinity in one essence, one nature, truly one dominion and one Kingdom for all ages."
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.apostles.8.3",
+              "kind": "troparion",
+              "theme": "apostles",
+              "source_line": 302,
+              "source_incipit": "Мене многосогрешившаго",
+              "parallel_source_line": 711,
+              "ukrainian_source_line": 181,
+              "greek_source_line": 554,
+              "uk": "Я безмірно нагрішив і, вперто перебуваючи у гріхах, вичерпав Твоє божественне довготерпіння. Поверни мене, Владико, Слове, бо Ти знаєш мою неміч, лінивство й лихі задуми.",
+              "en": "I have sinned greatly and by persisting in my sins have exhausted Your divine forbearance. Bring me back, O Master and Word, for You know my weakness, my sloth and my evil thoughts."
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.apostles.8.4",
+              "kind": "troparion",
+              "theme": "theotokion",
+              "source_line": 303,
+              "source_incipit": "Божественная клеще",
+              "parallel_source_line": 712,
+              "ukrainian_source_line": 182,
+              "greek_source_line": 559,
+              "uk": "Богородице, Ти божественні кліщі, що невимовно прийняли божественну вуглину. Пречиста, погаси розжарене вугілля моїх пристрастей росою молитов Твоїх і преславних Божих апостолів.",
+              "en": "O Theotokos, divine tongs that in a manner beyond words received the divine coal, quench the glowing coals of my passions, most pure Virgin, with the dew of your prayers and those of the all-glorious apostles of God."
+            }
+          ]
+        },
+        {
+          "ode": 9,
+          "irmos": {
+            "status": "existing_text_reference",
+            "ref": "KatavasiaCycle.text(Cycle.MEETING,9,en)",
+            "source_line": 317,
+            "source_incipit": "В законе",
+            "parallel_source_line": 726,
+            "ukrainian_source_line": 198,
+            "greek_source_line": 600,
+            "greek_irmos_source_line": 3754
+          },
+          "hymns": [
+            {
+              "id": "octoechos.weekday.3.thu.matins.apostles.9.1",
+              "kind": "troparion",
+              "theme": "apostles",
+              "source_line": 319,
+              "source_incipit": "Иже словесы",
+              "parallel_source_line": 728,
+              "ukrainian_source_line": 199,
+              "greek_source_line": 608,
+              "uk": "Слове безначального Отця, Ти словами Твоїх учнів утвердив кінці землі. За їхніми молитвами зглянься і на мене, бо я впав у нерозумні пристрасті й потопаю в бісівській омані.",
+              "en": "O Word of the Father without beginning, You made the ends of the earth firm by the words of Your disciples. At their prayers take pity on me too, for I have slipped into irrational passions and am drowning in the deceit of demons.",
+              "explicit_repeat": 2
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.apostles.9.2",
+              "kind": "troparion",
+              "theme": "apostles",
+              "source_line": 320,
+              "source_incipit": "Душе моя",
+              "parallel_source_line": 729,
+              "ukrainian_source_line": 201,
+              "greek_source_line": 615,
+              "uk": "Душе моя, поневолена поривами пристрастей, принеси благання Тому, Хто постраждав за нас, щоб Він визволив тебе від лиха. За тебе явно заступаються святі учні, що й самі тілом наслідували Його страждання.",
+              "en": "My soul, enslaved to the impulses of the passions, offer prayers to Him who suffered for us, that He may deliver you from evils. His holy disciples openly intercede for you, having imitated His sufferings in their own flesh."
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.apostles.9.3",
+              "kind": "troparion",
+              "theme": "apostles",
+              "source_line": 322,
+              "source_incipit": "Христовы ученицы",
+              "parallel_source_line": 731,
+              "ukrainian_source_line": 202,
+              "greek_source_line": 623,
+              "uk": "Учні Христові, коли сядете з Ним судити тих, хто підлягає суду, збережіть від осуду душу мою, осквернену негідними ділами, бо ви мої добрі заступники й оборонці світу.",
+              "en": "Disciples of Christ, when you sit with Him to judge those who must answer at the judgment, keep my soul, stained by shameful deeds, free from condemnation, for you are my good defenders and the protectors of the world."
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.apostles.9.4",
+              "kind": "troparion",
+              "theme": "theotokion",
+              "source_line": 323,
+              "source_incipit": "Дево Чистая",
+              "parallel_source_line": 732,
+              "ukrainian_source_line": 204,
+              "greek_source_line": 628,
+              "uk": "Діво Чиста, Діво Пречиста, палато Христова, Діво Пресвята, Ти понад усяке пояснення і слово породила Бога, Святого святих. Зі святими апостолами молися за всіх.",
+              "en": "Pure Virgin, most pure Virgin, palace of Christ, all-holy Virgin, you bore God, the Holy of Holies, beyond all explanation and speech. With the holy apostles pray for us all."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "canon": "nicholas_thursday",
+      "attributed_author": "Joseph the Hymnographer",
+      "odes": [
+        {
+          "ode": 1,
+          "irmos": {
+            "id": "octoechos.weekday.3.thu.matins.nicholas.1.irmos",
+            "kind": "irmos",
+            "source_line": 189,
+            "source_incipit": "Поим Господеви",
+            "parallel_source_line": 598,
+            "ukrainian_source_line": 67,
+            "greek_source_line": 163,
+            "greek_irmos_source_line": 3603,
+            "uk": "Співаймо Господеві, що дивні чудеса вчинив у Червоному морі. Він морською глибиною покрив супостатів і спас Ізраїля. Йому єдиному співаймо, бо Він прославився.",
+            "en": "Let us sing to the Lord who worked marvellous wonders in the Red Sea. He covered the adversaries with the deep and saved Israel. To Him alone let us sing, for He is glorified."
+          },
+          "hymns": [
+            {
+              "id": "octoechos.weekday.3.thu.matins.nicholas.1.1",
+              "kind": "troparion",
+              "theme": "nicholas",
+              "source_line": 191,
+              "source_incipit": "Пресветлаго светильника",
+              "parallel_source_line": 600,
+              "ukrainian_source_line": 69,
+              "greek_source_line": 168,
+              "uk": "Усі ми, що раз у раз потопаємо в житейських хвилях, вшануймо й з любов’ю ублажімо Миколая, пресвітлого невгасимого світильника, стовпа на землі, що кличе нас до Божої пристані.",
+              "en": "All of us who are ever sinking beneath the waves of life, let us honour Nicholas and with love call him blessed. He is a radiant, unquenchable lamp, a pillar on earth calling us to the haven of God."
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.nicholas.1.2",
+              "kind": "troparion",
+              "theme": "nicholas",
+              "source_line": 192,
+              "source_incipit": "Силою Божиею",
+              "parallel_source_line": 601,
+              "ukrainian_source_line": 70,
+              "greek_source_line": 176,
+              "uk": "Укріплений силою Божою, всеблаженний, ти здобув розважливу ревність у благочесті й визволив тих, кому загрожувала несправедлива смерть. Тому благаємо тебе, Миколаю, визволи нас від усякої неправедної кривди.",
+              "en": "Strengthened by the power of God, all-blessed one, you gained zeal for true devotion guided by knowledge and rescued those about to die unjustly. We therefore beg you, Nicholas, deliver us from every unjust affliction."
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.nicholas.1.3",
+              "kind": "troparion",
+              "theme": "nicholas",
+              "source_line": 194,
+              "source_incipit": "Моления Господеви",
+              "parallel_source_line": 603,
+              "ukrainian_source_line": 72,
+              "greek_source_line": 181,
+              "uk": "Безнастанно принось, отче, благання Господеві, щоб Він, єдиний Благий, визволив нас від гріхів і полум’я вічної муки, від напастей і скорбот.",
+              "en": "Offer prayers to the Lord without ceasing, O father, that He who alone is good may deliver us from sins and the flame of eternal torment, from trials and sorrows."
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.nicholas.1.4",
+              "kind": "troparion",
+              "theme": "theotokion",
+              "source_line": 195,
+              "source_incipit": "Ковчег Божественный",
+              "parallel_source_line": 604,
+              "ukrainian_source_line": 73,
+              "greek_source_line": 189,
+              "uk": "Одностайно оспіваймо Пречисту Марію, божественний кивот, що вмістив Законодавця. З невимовної безодні божественного милосердя Він знімає з нас усі наші беззаконня.",
+              "en": "With one voice let us sing of Mary most pure, the divine ark that held the Giver of the Law. From the ineffable depths of His divine compassion He takes away all our lawlessness."
+            }
+          ]
+        },
+        {
+          "ode": 3,
+          "irmos": {
+            "status": "existing_text_reference",
+            "ref": "octoechos.weekday.3.tue.matins.penitential.3.irmos",
+            "source_line": 208,
+            "source_incipit": "Неплодная душе",
+            "parallel_source_line": 617,
+            "ukrainian_source_line": 87,
+            "greek_source_line": 230,
+            "greek_irmos_source_line": 4283
+          },
+          "hymns": [
+            {
+              "id": "octoechos.weekday.3.thu.matins.nicholas.3.1",
+              "kind": "troparion",
+              "theme": "nicholas",
+              "source_line": 210,
+              "source_incipit": "Изощрен мечь",
+              "parallel_source_line": 619,
+              "ukrainian_source_line": 89,
+              "greek_source_line": 238,
+              "uk": "Гострим мечем Духа явився ти, премудрий отче Миколаю, бо стинаєш злий кукіль єретиків і вирівнюєш для вірних спасенні стежки чеснот.",
+              "en": "You were revealed as a whetted sword of the Spirit, wise father Nicholas, cutting down the evil tares of heretics and smoothing the saving paths of virtue for the faithful."
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.nicholas.3.2",
+              "kind": "troparion",
+              "theme": "nicholas",
+              "source_line": 212,
+              "source_incipit": "Тебе источнику",
+              "parallel_source_line": 621,
+              "ukrainian_source_line": 91,
+              "greek_source_line": 243,
+              "uk": "Тебе, джерело, що виливає потоки зцілень, благаємо, святий, обмий усіх нас твоїми молитвами від скверни пристрастей і визволи від бід і скорбот.",
+              "en": "We beseech you, O holy one, fountain pouring forth streams of healing. By your prayers wash us all clean of the stain of the passions, delivering us from troubles and sorrows."
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.nicholas.3.3",
+              "kind": "troparion",
+              "theme": "nicholas",
+              "source_line": 213,
+              "source_incipit": "Крепкими твоими",
+              "parallel_source_line": 622,
+              "ukrainian_source_line": 92,
+              "greek_source_line": 251,
+              "uk": "Могутніми молитвами ти скидаєш ворога, отче Миколаю. І нині, коли прикликаємо твої святі молитви, зміцни проти нього наші думки, ослаблені спокусливими нашіптуваннями пристрастей.",
+              "en": "With your mighty prayers you overthrow the enemy, father Nicholas. Now as we invoke your holy prayers, strengthen against him our thoughts grown weak through the promptings of the passions."
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.nicholas.3.4",
+              "kind": "troparion",
+              "theme": "theotokion",
+              "source_line": 215,
+              "source_incipit": "Ум разумети",
+              "parallel_source_line": 624,
+              "ukrainian_source_line": 94,
+              "greek_source_line": 256,
+              "uk": "Ум не може збагнути, як Ти чудесно народила понад усяке розуміння, Всенепорочна Мати Божа. Тому благаю Тебе, подай моєму уму благодать повсякчас славити Тебе.",
+              "en": "The mind cannot comprehend the wonder of your childbearing, which surpasses all understanding, most spotless Mother of God. Therefore I pray you, give my mind grace always to glorify you."
+            }
+          ]
+        },
+        {
+          "ode": 4,
+          "irmos": {
+            "status": "existing_text_reference",
+            "ref": "octoechos.weekday.3.tue.matins.penitential.4.irmos",
+            "source_line": 227,
+            "source_incipit": "Приосененную гору",
+            "parallel_source_line": 636,
+            "ukrainian_source_line": 108,
+            "greek_source_line": 297,
+            "greek_irmos_source_line": 4386
+          },
+          "hymns": [
+            {
+              "id": "octoechos.weekday.3.thu.matins.nicholas.4.1",
+              "kind": "troparion",
+              "theme": "nicholas",
+              "source_line": 229,
+              "source_incipit": "К Богу",
+              "parallel_source_line": 638,
+              "ukrainian_source_line": 110,
+              "greek_source_line": 305,
+              "uk": "Кожен вірний завжди має тебе, Миколаю, за свого заступника перед Богом. Тому просимо тебе, отче, визволи нас від тяжких випробувань та гріховних падінь.",
+              "en": "Every believer constantly seeks you as an intercessor before God, O Nicholas. We therefore beg you, father, rescue us from grievous trials and falls into sin."
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.nicholas.4.2",
+              "kind": "troparion",
+              "theme": "nicholas",
+              "source_line": 231,
+              "source_incipit": "Воду живу",
+              "parallel_source_line": 640,
+              "ukrainian_source_line": 111,
+              "greek_source_line": 310,
+              "uk": "Маючи в серці живу воду Господньої благодаті, ти, премудрий і всеблаженний, повсякчас зрошуєш тих, хто від спеки скорбот і посухи гріхів ось-ось жалюгідно загине.",
+              "en": "With the Lord’s grace as living water in your heart, wise and all-blessed father, you continually refresh those in danger of perishing miserably from the heat of afflictions and the drought of sins."
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.nicholas.4.3",
+              "kind": "troparion",
+              "theme": "nicholas",
+              "source_line": 232,
+              "source_incipit": "Иже избавил",
+              "parallel_source_line": 641,
+              "ukrainian_source_line": 113,
+              "greek_source_line": 318,
+              "uk": "Всеблаженний, ти колись урятував тих, кого несправедливо вели на смерть. І нині рятуй нас від утисків згубних людей та від усякої бісівської омани.",
+              "en": "All-blessed father, you once rescued those unjustly led to their death. Now save us too from the harassment of wicked men and from every deception of the demons."
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.nicholas.4.4",
+              "kind": "troparion",
+              "theme": "theotokion",
+              "source_line": 234,
+              "source_incipit": "Воплощшеся Слово",
+              "parallel_source_line": 643,
+              "ukrainian_source_line": 115,
+              "greek_source_line": 323,
+              "uk": "Ти невимовно породила Слово, що з великого милосердя прийняло плоть. Благай Його, Пречиста, визволити всіх від тілесних пристрастей, від скверни й усіх житейських злигоднів.",
+              "en": "In a manner beyond words you bore the Word who took flesh in His great compassion. Implore Him, most pure Virgin, to free all people from carnal passions, defilement and every hardship of life."
+            }
+          ]
+        },
+        {
+          "ode": 5,
+          "irmos": {
+            "status": "existing_text_reference",
+            "ref": "octoechos.weekday.3.mon.matins.penitential.5.irmos",
+            "source_line": 247,
+            "source_incipit": "Светом Твоим",
+            "parallel_source_line": 656,
+            "ukrainian_source_line": 129,
+            "greek_source_line": 365,
+            "greek_irmos_source_line": 4430
+          },
+          "hymns": [
+            {
+              "id": "octoechos.weekday.3.thu.matins.nicholas.5.1",
+              "kind": "troparion",
+              "theme": "nicholas",
+              "source_line": 249,
+              "source_incipit": "Свету чистому",
+              "parallel_source_line": 658,
+              "ukrainian_source_line": 130,
+              "greek_source_line": 370,
+              "uk": "Стоячи перед чистим Світлом і просвічаючись промінням, що повсякчас від Нього виходить, випроси, отче, для всіх очищення і мир.",
+              "en": "Standing before the pure Light and illumined by the rays that ever flow from it, O father, ask for cleansing and peace for all."
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.nicholas.5.2",
+              "kind": "troparion",
+              "theme": "nicholas",
+              "source_line": 251,
+              "source_incipit": "Мене паче",
+              "parallel_source_line": 660,
+              "ukrainian_source_line": 132,
+              "greek_source_line": 378,
+              "uk": "Преблагий, гарячими молитвами Миколая зглянься на мене, що своїм нерозумним умом прогнівив Тебе більше за всіх людей.",
+              "en": "O Lord supremely good, through the fervent prayers of Nicholas have mercy on me, for in my foolishness I have angered You more than anyone."
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.nicholas.5.3",
+              "kind": "troparion",
+              "theme": "nicholas",
+              "source_line": 253,
+              "source_incipit": "Во унынии",
+              "parallel_source_line": 662,
+              "ukrainian_source_line": 134,
+              "greek_source_line": 383,
+              "uk": "У зневірі я змарнував життя своє. Благаю тебе, отче Миколаю, пробуди до покаяння мою осквернену думку.",
+              "en": "I have squandered my life in despondency. I beg you, father Nicholas, rouse my defiled mind to repentance."
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.nicholas.5.4",
+              "kind": "troparion",
+              "theme": "theotokion",
+              "source_line": 254,
+              "source_incipit": "Яко едина",
+              "parallel_source_line": 663,
+              "ukrainian_source_line": 136,
+              "greek_source_line": 391,
+              "uk": "Богообрадувана, єдина радосте ангелів, наповни радістю мій засмучений ум, що потопає в лінощах.",
+              "en": "O Maiden gladdened by God, sole joy of the angels, fill my grieving mind with joy as it sinks in sloth."
+            }
+          ]
+        },
+        {
+          "ode": 6,
+          "irmos": {
+            "status": "existing_text_reference",
+            "ref": "octoechos.weekday.3.tue.matins.penitential.6.irmos",
+            "source_line": 267,
+            "source_incipit": "Глубина страстей",
+            "parallel_source_line": 676,
+            "ukrainian_source_line": 148,
+            "greek_source_line": 432,
+            "greek_irmos_source_line": 3634
+          },
+          "hymns": [
+            {
+              "id": "octoechos.weekday.3.thu.matins.nicholas.6.1",
+              "kind": "troparion",
+              "theme": "nicholas",
+              "source_line": 269,
+              "source_incipit": "Умертвив воздержанием",
+              "parallel_source_line": 678,
+              "ukrainian_source_line": 149,
+              "greek_source_line": 440,
+              "uk": "Стриманістю умертвивши члени тіла, ти здобув життя, що не старіє. Молитвами твоїми, премудрий, учини й нас його причасниками, щоб ми уникали згубного гріха.",
+              "en": "By putting your members to death through self-restraint you gained a life that never grows old. Through your prayers, wise father, let us too share in it by fleeing deadly sin."
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.nicholas.6.2",
+              "kind": "troparion",
+              "theme": "nicholas",
+              "source_line": 271,
+              "source_incipit": "Ветрилом священных",
+              "parallel_source_line": 680,
+              "ukrainian_source_line": 151,
+              "greek_source_line": 445,
+              "uk": "Вітрилом святих твоїх молитов виведи нас, премудрий святителю, з моря всіляких випробувань і з глибини гріха та приведи до пристані життя.",
+              "en": "With the sail of your holy prayers, wise hierarch, bring us safely out of the sea of manifold trials and the depths of sin and guide us to the haven of life."
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.nicholas.6.3",
+              "kind": "troparion",
+              "theme": "nicholas",
+              "source_line": 272,
+              "source_incipit": "Украсив мирликийский",
+              "parallel_source_line": 681,
+              "ukrainian_source_line": 153,
+              "greek_source_line": 453,
+              "uk": "Прикрасивши престол у Мирах Лікійських, ти став окрасою архиєреїв. Святителю, молитвами твоїми збережи нас неушкодженими серед випробувань цього світу.",
+              "en": "Having adorned the see of Myra in Lycia, you became the adornment of bishops. O hierarch, by your prayers preserve us unharmed amid the trials of this world."
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.nicholas.6.4",
+              "kind": "troparion",
+              "theme": "theotokion",
+              "source_line": 274,
+              "source_incipit": "Вселившееся во",
+              "parallel_source_line": 683,
+              "ukrainian_source_line": 154,
+              "greek_source_line": 458,
+              "uk": "Слово, що оселилося у Твоєму лоні, Чиста Мати, з ніжного милосердя Свого, як єдиний Бог, вигнало тління, що через переступ колись оселилося в людях.",
+              "en": "The Word who dwelt in your womb, O pure Mother, in His tender compassion as the one God drove out the corruption that had long dwelt in mankind through transgression."
+            }
+          ]
+        },
+        {
+          "ode": 7,
+          "irmos": {
+            "status": "existing_text_reference",
+            "ref": "octoechos.weekday.3.fri.compline.theotokos.7.irmos",
+            "source_line": 287,
+            "source_incipit": "Трие отроцы",
+            "parallel_source_line": 696,
+            "ukrainian_source_line": 168,
+            "greek_source_line": 500,
+            "greek_irmos_source_line": 4550
+          },
+          "hymns": [
+            {
+              "id": "octoechos.weekday.3.thu.matins.nicholas.7.1",
+              "kind": "troparion",
+              "theme": "nicholas",
+              "source_line": 289,
+              "source_incipit": "Губящаго древле",
+              "parallel_source_line": 698,
+              "ukrainian_source_line": 170,
+              "greek_source_line": 505,
+              "uk": "Як істинний провідник пастирів, отче Миколаю, ти зашморгом своїх слів задушив безумного Арія, що колись губив Господній народ.",
+              "en": "As a true chief shepherd, father Nicholas, you strangled with the cords of your words the senseless Arius, who once laid waste the people of the Lord."
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.nicholas.7.2",
+              "kind": "troparion",
+              "theme": "nicholas",
+              "source_line": 291,
+              "source_incipit": "Свято прешед",
+              "parallel_source_line": 700,
+              "ukrainian_source_line": 170,
+              "greek_source_line": 513,
+              "uk": "У святості звершивши своє пресвяте життя, ти живеш зі святими, отче Миколаю, посилаючи освячення і просвічення тим, хто побожно тебе ублажає.",
+              "en": "Having lived your most holy life in holiness, you dwell with the saints, father Nicholas, sending sanctification and enlightenment to those who devoutly call you blessed."
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.nicholas.7.3",
+              "kind": "troparion",
+              "theme": "nicholas",
+              "source_line": 292,
+              "source_incipit": "Яко готова",
+              "parallel_source_line": 701,
+              "ukrainian_source_line": 171,
+              "greek_source_line": 518,
+              "uk": "Завжди прикликаємо тебе, отче Миколаю, як скорого визволителя й гарячого заступника. Визволи нас від пристрастей і несподіваних напастей, що спадають на нас.",
+              "en": "We ever call upon you, father Nicholas, as a ready deliverer and fervent protector. Free us from the passions and from the sudden trials that befall us."
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.nicholas.7.4",
+              "kind": "troparion",
+              "theme": "theotokion",
+              "source_line": 294,
+              "source_incipit": "Мене небрежением",
+              "parallel_source_line": 703,
+              "ukrainian_source_line": 173,
+              "greek_source_line": 526,
+              "uk": "Чиста, Ти породила Світло. Просвіти мене, що недбальством затьмарив свою душу, і запали світильник мого серця, щоб я з доброю ревністю славив Тебе.",
+              "en": "O pure Virgin who bore the Light, illumine me, for I have darkened my soul through neglect. Kindle the lamp of my heart, that I may glorify you with holy zeal."
+            }
+          ]
+        },
+        {
+          "ode": 8,
+          "irmos": {
+            "status": "existing_text_reference",
+            "ref": "octoechos.weekday.3.tue.matins.penitential.8.irmos",
+            "source_line": 306,
+            "source_incipit": "Ангельми немолчно",
+            "parallel_source_line": 715,
+            "ukrainian_source_line": 186,
+            "greek_source_line": 567,
+            "greek_irmos_source_line": 4508
+          },
+          "hymns": [
+            {
+              "id": "octoechos.weekday.3.thu.matins.nicholas.8.1",
+              "kind": "troparion",
+              "theme": "nicholas",
+              "source_line": 308,
+              "source_incipit": "Землю кротких",
+              "parallel_source_line": 717,
+              "ukrainian_source_line": 187,
+              "greek_source_line": 572,
+              "uk": "Лагідний вдачею, ти успадкував землю лагідних, преподобний. Тому з вірою прошу тебе, втихомир молитвами твоїми вали, які лукавий раз у раз здіймає проти мене.",
+              "en": "Being meek, O holy father, you inherited the land of the meek. In faith I beg you, calm by your prayers the surging waves that the evil one constantly raises against me."
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.nicholas.8.2",
+              "kind": "troparion",
+              "theme": "nicholas",
+              "source_line": 309,
+              "source_incipit": "Якоже избавил",
+              "parallel_source_line": 718,
+              "ukrainian_source_line": 189,
+              "greek_source_line": 580,
+              "uk": "Як ти визволив воєвод, яким загрожувала несправедлива смерть, так, Миколаю, благаючи Спасителя, визволи нас від кривди злих людей і від усіляких бісівських підступів.",
+              "en": "As you delivered the generals who were about to die unjustly, so by entreating the Saviour, O Nicholas, deliver us from the malice of evil men and every plot of the demons."
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.nicholas.8.3",
+              "kind": "troparion",
+              "theme": "nicholas",
+              "source_line": 311,
+              "source_incipit": "Путь показал",
+              "parallel_source_line": 720,
+              "ukrainian_source_line": 191,
+              "greek_source_line": 585,
+              "uk": "Ти показав людям пряму й спасенну дорогу. Молитвами твоїми, Миколаю, скеруй на неї нас, що проходимо це життя, щоб разом увійти нам у ворота життя.",
+              "en": "You showed mankind the straight path of salvation. By your prayers, O Nicholas, guide us upon it as we journey through this life, that together we may enter the gates of life."
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.nicholas.8.4",
+              "kind": "troparion",
+              "theme": "theotokion",
+              "source_line": 312,
+              "source_incipit": "Крепость и",
+              "parallel_source_line": 721,
+              "ukrainian_source_line": 192,
+              "greek_source_line": 593,
+              "uk": "Моя сила й моя пісня — Народжений від Тебе, Пречиста. Ревно благай Його, Діво, зміцнити мене, розслабленого пристрастями, щоб я виконував Його спасенні заповіді.",
+              "en": "He who was born of you, most pure Virgin, is my strength and my song. Fervently implore Him to strengthen me, weakened by the passions, that I may keep His saving commandments."
+            }
+          ]
+        },
+        {
+          "ode": 9,
+          "irmos": {
+            "status": "existing_text_reference",
+            "ref": "octoechos.weekday.3.mon.compline.theotokos.9.irmos",
+            "source_line": 326,
+            "source_incipit": "На Синайстей",
+            "parallel_source_line": 735,
+            "ukrainian_source_line": 207,
+            "greek_source_line": 636,
+            "greek_irmos_source_line": 3793
+          },
+          "hymns": [
+            {
+              "id": "octoechos.weekday.3.thu.matins.nicholas.9.1",
+              "kind": "troparion",
+              "theme": "nicholas",
+              "source_line": 328,
+              "source_incipit": "Яко ограждение",
+              "parallel_source_line": 737,
+              "ukrainian_source_line": 209,
+              "greek_source_line": 641,
+              "uk": "Земний світ здобув у тобі божественну огорожу, опору й добре пристановище, отче Миколаю. Твоїм заступництвом ми повсякчас визволяємося від усякої спокуси й утиску, тому з вірою ублажаємо тебе у хвалі.",
+              "en": "The world has gained in you a divine rampart, a firm support and a good refuge, father Nicholas. Through your intercessions we are ever delivered from every trial and distress. Therefore in faith we sing your praise and call you blessed."
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.nicholas.9.2",
+              "kind": "troparion",
+              "theme": "nicholas",
+              "source_line": 329,
+              "source_incipit": "Утесняемь быв",
+              "parallel_source_line": 738,
+              "ukrainian_source_line": 210,
+              "greek_source_line": 649,
+              "uk": "Зусібіч тіснять мене численні біди, і я вдаюся до простору твоїх гарячих молитов, всеблаженний. Благаю тебе, полегши болі моєї душі, утихомир хвилі відчаю і дай мир моєму збентеженому уму.",
+              "en": "Hemmed in by many troubles, I flee to the wide shelter of your fervent prayers, all-blessed father. I cry to you, ease the pains of my soul, calm the waves of despair and give peace to my troubled mind."
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.nicholas.9.3",
+              "kind": "troparion",
+              "theme": "nicholas",
+              "source_line": 331,
+              "source_incipit": "Творца настоит",
+              "parallel_source_line": 740,
+              "ukrainian_source_line": 212,
+              "greek_source_line": 654,
+              "uk": "Уже близьке пришестя Творця судити всю землю. А я, нещасний, не готовий і весь тремчу, думаючи про безліч моїх злих діл. Господи Довготерпеливий, зглянься на мене і спаси святими молитвами преподобного Твого Миколая!",
+              "en": "The coming of the Creator to judge all the earth is at hand. Wretched and unprepared, I tremble all over at the thought of my many evil deeds. O long-suffering Lord, have mercy on me and save me through the holy prayers of Your faithful servant Nicholas."
+            },
+            {
+              "id": "octoechos.weekday.3.thu.matins.nicholas.9.4",
+              "kind": "troparion",
+              "theme": "theotokion",
+              "source_line": 332,
+              "source_incipit": "Просвещение мое",
+              "parallel_source_line": 741,
+              "ukrainian_source_line": 213,
+              "greek_source_line": 662,
+              "uk": "Ти, що породила Світло, стала моїм спасенним просвіченням. Розганяєш темні й грізні хмари моєї душі, щоб за молитвами Твоїми я став сином дня, чинив святі діла й побожно ублажав Тебе в піснях.",
+              "en": "You who bore the Light have become my saving illumination, scattering the dark and threatening clouds over my soul, that through your prayers I may become a son of the day, do holy deeds and devoutly call you blessed in song."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "between_odes_rubrics": [
+    {
+      "after_ode": 8,
+      "ref": "magnificat",
+      "source_line": 314,
+      "parallel_source_line": 723,
+      "ukrainian_comparison_line": 194,
+      "bows": true
+    }
+  ],
+  "closing_rubrics": [
+    {
+      "ref": "axion_estin",
+      "source_line": 334,
+      "parallel_source_line": 743,
+      "ukrainian_comparison_line": 215
+    },
+    {
+      "ref": "litany",
+      "source_line": 334,
+      "parallel_source_line": 743,
+      "ukrainian_comparison_line": 215
+    },
+    {
+      "ref": "exapostilarion",
+      "selection": "calendar_dependent_not_implemented",
+      "source_line": 334,
+      "parallel_source_line": 743,
+      "ukrainian_comparison_line": 215
+    }
+  ],
+  "editorial_notes": [
+    {
+      "id": "octoechos.weekday.3.thu.matins.apostles.1.1",
+      "note": "The two Slavonic witnesses and Ukrainian 55, 79, 99, 120, 141, 160, 178 and 199 call for the first troparion of each ode to be sung twice."
+    },
+    {
+      "id": "octoechos.weekday.3.thu.matins.apostles.1.2",
+      "note": "Greek lines 141 and 146 place the apostolic and penitential troparia in the reverse order to Slavonic 182 and 184. The Ukrainian order agrees with both Slavonic texts."
+    },
+    {
+      "id": "octoechos.weekday.3.thu.matins.nicholas.1.irmos",
+      "note": "The full Greek irmos is at line 163 after the short cue at 161. The Greek heading at 157 supplies an acrostic for Joseph. The Slavonic heading at 186 names the author alone."
+    },
+    {
+      "id": "octoechos.weekday.3.thu.matins.nicholas.3.3",
+      "note": "Both Slavonic texts have prayers in the opening clause. Greek line 251 speaks of labours."
+    },
+    {
+      "id": "octoechos.weekday.3.thu.matins.apostles.4.1",
+      "note": "The closing words of Greek 269 refer to ignorance. The Slavonic and Ukrainian at 99 speak of godlessness."
+    },
+    {
+      "id": "octoechos.weekday.3.thu.matins.apostles.4.3",
+      "note": "Greek 282 clarifies that the conscience already torments the petitioner for his insensibility."
+    },
+    {
+      "id": "octoechos.weekday.3.thu.matins.apostles.5.1",
+      "note": "The disciples themselves are made heavens declaring Christ’s glory in Slavonic 239 and Greek 336. The Ukrainian version at 120 separates the disciples from the heavens."
+    },
+    {
+      "id": "octoechos.weekday.3.thu.matins.nicholas.5.1",
+      "note": "Cleansing follows Slavonic 249 and 658. Greek line 370 reads illumination."
+    },
+    {
+      "id": "octoechos.weekday.3.thu.matins.apostles.6.3",
+      "note": "Both Slavonic texts have the dwelling of the soul. Greek line 417 has the heart."
+    },
+    {
+      "id": "octoechos.weekday.3.thu.matins.nicholas.7.1",
+      "note": "The image of cords made of words occurs also in Greek 505. This figurative language of the hymn is retained. The next troparion at 291 shares Ukrainian paragraph 170 with this one. Greek 505 and 513 give separate stanzas."
+    },
+    {
+      "id": "octoechos.weekday.3.thu.matins.apostles.8.1",
+      "note": "The possessor of the folly is identified as the author of evil in light of Greek 541 and Ukrainian 178. The compressed Slavonic construction merits review."
+    },
+    {
+      "id": "octoechos.weekday.3.thu.matins.nicholas.8.1",
+      "note": "The preceding irmos in Slavonic 306 adds the closing exaltation. The reading Creator and Redeemer agrees with the Greek Heirmologion at 4508–4521. The Greek office at 567 has Creator and Maker."
+    },
+    {
+      "id": "octoechos.weekday.3.thu.matins.apostles.9.2",
+      "note": "Greek line 615 clarifies the disciples’ imitation in their own flesh of the sufferings of Christ."
+    },
+    {
+      "id": "octoechos.weekday.3.thu.matins.nicholas.9.4",
+      "note": "The opening statement follows the two Slavonic readings at 332 and 741. The Greek parallel at 662 has the form of a petition."
+    }
+  ]
+}

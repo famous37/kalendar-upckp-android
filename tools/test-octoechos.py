@@ -264,6 +264,12 @@ for fault in ('reorder','duplicate','missing','condition'):
     if fault=='missing':rows[1]['source_incipit']=' '
     if fault=='condition':rows[3]['rubric']='unknown'
     expect_failure(check_weekday_positions,day)
+# Detect collisions across separate files from the same day.
+witness=set()
+check_weekday_positions(books['thursday',3][1],witness)
+other=copy.deepcopy(books['theotokos_supplicatory_thursday',3][1])
+other['odes'][0]['irmos']['source_line']=books['thursday',3][1]['sections'][1]['hymns'][-1]['source_line']
+expect_failure(check_weekday_positions,other,witness)
 broken=copy.deepcopy(pack)
 broken[0]['day'],broken[3]['day']=broken[3]['day'],broken[0]['day']
 expect_failure(verify_shape,broken)

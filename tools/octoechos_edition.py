@@ -7,14 +7,14 @@ import re
 TONES = {
     1: (6, 6, 6, 216, 1045),
     2: (6, 6, 6, 216, 1040),
-    3: (6, 6, 3, 168, 774),
+    3: (6, 6, 4, 184, 854),
     4: (0, 0, 0, 24, 93),
     5: (0, 0, 0, 24, 102),
     6: (0, 0, 0, 24, 102),
     7: (0, 0, 0, 24, 97),
     8: (0, 0, 0, 24, 96),
 }
-BILINGUAL_RECORDS = 2823
+BILINGUAL_RECORDS = 2888
 WEEKDAYS = ('monday','tuesday','wednesday','thursday','friday','saturday')
 SUNDAY = ('first_resurrection','cross_resurrection','theotokos')
 MATINS = (('penitential','angels'), ('penitential_tuesday','forerunner_tuesday'),
@@ -73,13 +73,20 @@ def weekday_positions(data):
             yield from data['interludes'][0]['hymns']
 
 
-def check_weekday_positions(data):
+def check_weekday_positions(data, covered=None):
+    # The hymn file spans both sides of the two canon files. Distinct entries
+    # can share a translation but must never occupy the same witness line.
+    if covered is None:
+        covered=set()
     previous = None
     for row in weekday_positions(data):
         line = row['source_line']
         assert type(line) is int and line>0 and row['source_incipit'].strip(), line
         if previous:
             assert line>previous['source_line'], (data['source_url'], line)
+        locator=(data['source_url'],line)
+        assert locator not in covered, locator
+        covered.add(locator)
         cue = row.get('rubric')
         assert cue in (None,'if_no_menaion','if_no_menaion_stichera',
                        'repeat_preceding_sticheron','repeat_preceding_sessional_hymn',

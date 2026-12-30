@@ -318,3 +318,17 @@ Slavonic lines 175–338, parallel Slavonic 592–757, Ukrainian 49–217, Greek
 - [Українське видання](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-3-sereda/)
 - [Грецький Октоїх](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone3Wed.htm)
 - [Грецький Ірмологій](https://azbyka.ru/otechnik/greek/irmologij-i-samoglasny-na-grecheskom-jazyke/)
+
+## Глас 3. Утреня четверга
+
+Канон апостолам Феофана й канон святителю Миколаю Йосифа подано в порядку співу за піснями. По 32 тропарі в кожному. Усі вісім початкових тропарів апостольського канону мають вказівку «двічі». Для канону Миколаю окремо перекладено ірмос пісні 1. Решта 15 ірмосів відсилають до перевірених спільних текстів. Обидві мовні версії пройшли окрему збірку, по 80 позицій у 16 групах. Разом 65 нових двомовних записів.
+
+У грецькому виданні початкові строфи апостольського канону 141 та 146 ідуть в іншій послідовності. Український абзац 170 містить два тропарі, розділені за слов’янськими 289 та 291 і грецькими 505 та 513. Після пісні 8 подано Пісню Богородиці з поклонами. Після пісні 9 вказано «Достойно є», єктенію і світильний. Переклади потребують редакторської перевірки.
+
+Slavonic lines 176–334, parallel Slavonic 585–743, Ukrainian 49–215, Greek 120–662. Greek source lines are in the weekday office, Greek irmos lines point to entry headings in the separate Heirmologion. The Slavonic sequence determines placement and rubrics.
+
+- [Слов’янський Октоїх](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/3_5.html)
+- [Слов’янська паралель](https://octoechos.org/t3-5-thursday.html)
+- [Українське видання](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-3-chetver/)
+- [Грецький Октоїх](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone3Thu.htm)
+- [Грецький Ірмологій](https://azbyka.ru/otechnik/greek/irmologij-i-samoglasny-na-grecheskom-jazyke/)
