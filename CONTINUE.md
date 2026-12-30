@@ -12,9 +12,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 ### Наступний блок · Next work
 
-- Етап 188. Додати канон повечір’я на п’ятницю п’ятого гласу. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
-- Check Greek, Slavonic and Ukrainian witnesses. Keep the independent counts in `tools/octoechos_edition.py` aligned with the checked sources, including first lines, explicit repetitions and any variants in the Saturday condition. Review both generated indices with `python3 tools/build-octoechos.py --refresh-index`. Keep one commit per block.
-- Для 25 травня при збігу з Вознесінням потрібен окремий місцевий припис. Слово «спасительному» лишено без наголосу до прямого підтвердження. The 25 May coincidence and the unmarked adjective still need direct local evidence.
+- Етап 189. Спростити сторінку дня і підготовку до служби в Android та браузері. Зберегти щоденні біблійні читання з повним текстом і навігацією, короткі уставні відомості, храмове свято та самостійний Псалтир.
+- Прибрати Октоїх і розгорнуті служби з інтерфейсу й офлайн-постачання. Перевірити обидві мови, вечірній перегляд, відновлення даних та попередні налаштування. Наповнення книг служб не продовжувати.
 
 - Звірити потрібні уставні приписи й повні тексти з виданнями УПЦ КП. Десять груп Маркових глав описано в [реєстрі](audit/MARK_CHAPTERS.md). Do not silently transfer unverified services.
 - Перевірено 23 прив’язки у [17 англійських уривках](audit/JEROME-BOUNDARIES.md). Далі доповнювати Синаксар, святоотцівські тлумачення та Мінею за джерелами обома мовами. Keep edition labels and comparison translations separate.
@@ -409,6 +408,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 186. Повечір’я на середу п’ятого гласу. 41 позиція, по чотири тропарі в кожній пісні. Після «Отче наш» вказано тропар в однині.
 
 187. Повечір’я на четвер п’ятого гласу. 42 позиції. Приспів першої пісні має спільний переклад із повечір’ям на вівторок. Збережено окремі посилання на обидва місця.
+
+188. Змінено обсяг за вибором власника. Апостол та Євангеліє залишаються доступними повністю. Октоїх і розгорнуті служби вилучаємо з обох застосунків. Етап 187 зберігає попередній стан.
 
 ### Повторна перевірка · Reproduce
 
