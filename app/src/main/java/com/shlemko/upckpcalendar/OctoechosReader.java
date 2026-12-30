@@ -113,6 +113,7 @@ final class OctoechosReader {
         "4/2/monday/7,4,3,4,3,4,6",
         "4/3/tuesday/7,4,3,4,3,4,6",
         "4/4/wednesday/7,4,3,4,3,4,6",
+        "4/5/thursday/7,4,3,4,3,4,6",
         "5/1/first_resurrection/4,4,4,4,4,4,4,4",
         "5/1/cross_resurrection/4,4,4,5,4,5,4,4",
         "5/1/theotokos/4,4,5,4,4,5,5,5",

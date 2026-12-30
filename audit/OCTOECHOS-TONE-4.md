@@ -67,3 +67,15 @@ Compared on 2026-12-30. Slavonic 23–67, 153–177, 349–378. The numbering fo
 - [Слов’янська паралель](https://octoechos.org/t4-4-wednesday.html)
 - [Українське видання](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-4-sereda/)
 - [Грецький Октоїх](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone4Wed.htm)
+
+## Глас 4. Піснеспіви четверга
+
+Перевірено 31 позицію в семи групах українською та англійською. 29 нових текстів і два посилання. Друга стихира на стиховні утрені спільна з вечірнею. Перша розрізняє «через них» і «заради них». У рядку 35 збережено повний перелік імен зі слов’янського Октоїха, включно з Матфієм. Стихири Миколаю без умови відсутности Мінеї. Мученичий у слов’янському й українському виданнях стоїть після другої кафизми, у грецькому після третьої. Переклади потребують редакторської перевірки.
+
+Compared on 2026-12-30. Slavonic 21–62, 151–180 and 344–367. Parallel Slavonic 437–476, 565–590 and 755–780. Ukrainian Wednesday evening 246–288 and Thursday 22–49, 226–251. Greek 2–107 and 675–723.
+
+- [Українська вечірня](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-4-sereda/)
+- [Слов’янський Октоїх](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/4_5.html)
+- [Слов’янська паралель](https://octoechos.org/t4-5-thursday.html)
+- [Українське видання](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-4-chetver/)
+- [Грецький Октоїх](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone4Thu.htm)
