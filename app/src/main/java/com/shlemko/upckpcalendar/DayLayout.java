@@ -21,8 +21,8 @@ final class DayLayout {
     private final ScrollView scroll;
     private DayLayout(MainActivity activity){
         a=activity;ui=a.ui;draft=read(a);en="en".equals(a.date.locale.getLanguage());
-        labels=en?new String[]{"Icons","Readings and rubrics","Service preparation","Fasting","Prayer list and name days","Saints and commemorations"}:
-            new String[]{"Ікони","Читання та устав","До богослужіння","Піст","Пом’яник та іменини","Святі та пам’яті дня"};
+        labels=en?new String[]{"Icons","Daily readings","Psalter and parish feast","Fasting","Prayer list and name days","Saints and commemorations"}:
+            new String[]{"Ікони","Читання дня","Псалтир і храмове свято","Піст","Пом’яник та іменини","Святі та пам’яті дня"};
         rows=ui.column();scroll=ui.scroll(ui.page());
     }
     static DaySections read(MainActivity a){
@@ -37,8 +37,8 @@ final class DayLayout {
     private void open(){
         LinearLayout body=(LinearLayout)scroll.getChildAt(0);
         CalendarDialog dialog=new CalendarDialog(a,en?"Day layout":"Вигляд дня",scroll);
-        String[] presets=en?new String[]{"Full","Compact","Liturgical"}:
-                new String[]{"Повний","Стислий","Богослужбовий"};
+        String[] presets=en?new String[]{"Standard","Compact","With readings"}:
+                new String[]{"Звичайний","Стислий","З читаннями"};
         String title=en?"Choose a preset":"Вибрати готовий вигляд";
         body.addView(ui.link(R.drawable.ic_preview,title,android.text.TextUtils.join(" · ",presets),
                 ()->CalendarDialog.choose(a,title,presets,-1,which->{draft.preset(which);sections();})));
@@ -51,9 +51,9 @@ final class DayLayout {
                 "У календарі й уставі залишаться назви та дати постів.",CalendarPreferences.hideDiet(a));
         ui.above(body,hideDiet,12);
         ui.heading(body,en?"Evening preparation":"Вечірня підготовка");
-        CalendarToggle evening=ui.toggle(en?"Tomorrow’s service":"Завтрашнє богослужіння",
-                en?"At the chosen time, show a link to tomorrow’s service. Place Service preparation first to switch the readings on this page automatically. The civil date stays unchanged.":
-                "О вибраній годині з’явиться посилання на завтра. Поставте «До богослужіння» на перше місце, щоб читання на сторінці змінилися автоматично. Цивільна дата залишиться.",draft.evening);
+        CalendarToggle evening=ui.toggle(en?"Tomorrow’s readings":"Читання на завтра",
+                en?"At the chosen time, show a link to tomorrow’s readings. Choose With readings to switch the readings automatically. The civil date stays unchanged.":
+                "О вибраній годині з’явиться посилання на завтра. У вигляді «З читаннями» текст на головній сторінці зміниться автоматично. Цивільна дата залишиться.",draft.evening);
         body.addView(evening);
         TextView time=ui.button(timeLabel(),()->{});
         time.setVisibility(draft.evening?View.VISIBLE:View.GONE);
@@ -123,8 +123,8 @@ final class DayLayout {
         if(!layout.evening||!CalendarMath.supported(date.jdn+1)||date.jdn!=ChurchDate.today())return;
         ChurchDate next=new ChurchDate(date.jdn+1,date.calendarStyle,date.locale);
         boolean en="en".equals(date.locale.getLanguage());
-        LinearLayout link=a.ui.link(R.drawable.ic_article,en?"Tomorrow’s service":"Завтрашнє богослужіння",
-                ChurchDate.full(next.civil,next.locale),()->ServicePage.show(a,next));
+        LinearLayout link=a.ui.link(R.drawable.ic_article,en?"Tomorrow’s readings":"Читання на завтра",
+                ChurchDate.full(next.civil,next.locale),()->LiturgicalDetails.show(a,next));
         link.setVisibility(View.GONE);
         LinearLayout inline=layout.inline()?a.ui.column():null;
         // Bind to the virtualised header. No background timer, alarm or notification.

@@ -51,8 +51,8 @@ export function dayContent({state,today,tr,esc,fd,ico,jdnToGreg,inline},parts){
   const expanded=inlineEnabled(layout)&&inline;
   schedule(layout,j,today,expanded);
   const offer=layout.evening&&j===today()&&j<MAX_JDN?
-    '<button type="button" id="tomorrowService" class="result rubric-link" style="display:none" data-evening="'+j+'" data-action="service:'+(j+1)+'"><span class="name">'+
-    tr('Завтрашнє богослужіння','Tomorrow’s service')+'<small>'+esc(fd(jdnToGreg(j+1)))+'</small></span>'+ico('right')+'</button>':'';
+    '<button type="button" id="tomorrowService" class="result rubric-link" style="display:none" data-evening="'+j+'" data-action="serviceRead:'+(j+1)+'"><span class="name">'+
+    tr('Читання на завтра','Tomorrow’s readings')+'<small>'+esc(fd(jdnToGreg(j+1)))+'</small></span>'+ico('right')+'</button>':'';
   // The original icon block also contains related-day navigation, which stays available.
   const date=expanded&&layout.evening&&offerTomorrow(layout,j,today(),clock(new Date()))?j+1:j;
   const sheet=expanded?'<div id="officeSheet" data-date="'+date+'">'+expanded(date)+'</div>':'';
@@ -65,14 +65,14 @@ export function dayContent({state,today,tr,esc,fd,ico,jdnToGreg,inline},parts){
 export function showDayLayout({state,tr,open,render,back}){
   const draft=current(state.icons);
   const labels={
-    icons:tr('Ікони','Icons'),readings:tr('Читання та устав','Readings and rubrics'),
-    service:tr('До богослужіння','Service preparation'),fasting:tr('Піст','Fasting'),
+    icons:tr('Ікони','Icons'),readings:tr('Читання дня','Daily readings'),
+    service:tr('Псалтир і храмове свято','Psalter and parish feast'),fasting:tr('Піст','Fasting'),
     personal:tr('Пом’яник та іменини','Prayer list and name days'),saints:tr('Святі та пам’яті дня','Saints and commemorations')
   };
   const hhmm=[Math.floor(draft.minutes/60),draft.minutes%60].map(n=>String(n).padStart(2,'0')).join(':');
   open(tr('Вигляд дня','Day layout'),'<form class="personal" id="dayLayout">'+
     '<h3>'+tr('Вибрати готовий вигляд','Choose a preset')+'</h3><div class="personal-controls">'+
-    Object.entries({full:tr('Повний','Full'),compact:tr('Стислий','Compact'),liturgical:tr('Богослужбовий','Liturgical')})
+    Object.entries({full:tr('Звичайний','Standard'),compact:tr('Стислий','Compact'),liturgical:tr('З читаннями','With readings')})
       .map(([name,label])=>'<button class="text-button" type="button" data-preset="'+name+'">'+label+'</button>').join('')+'</div>'+
     '<section class="personal-section"><h3>'+tr('Розділи','Sections')+'</h3><p>'+tr('Виберіть, що показувати. Змініть число, щоб пересунути розділ.',
       'Choose what to display. Change a number to move a section.')+'</p><div id="layoutRows"></div></section>'+
@@ -81,9 +81,9 @@ export function showDayLayout({state,tr,open,render,back}){
     '<p class="muted">'+tr('У календарі й уставі залишаться назви та дати постів.',
       'Keep fasting dates and periods in the calendar and rubrics.')+'</p>'+
     '<section class="personal-section"><h3>'+tr('Вечірня підготовка','Evening preparation')+'</h3>'+
-    '<label class="layout-check"><input type="checkbox" id="dayEvening" '+(draft.evening?'checked':'')+'>'+tr('Завтрашнє богослужіння','Tomorrow’s service')+'</label>'+
-    '<p class="muted">'+tr('О вибраній годині з’явиться посилання на завтра. Поставте «До богослужіння» на перше місце, щоб читання на сторінці змінилися автоматично. Цивільна дата залишиться.',
-      'At the chosen time, show a link to tomorrow’s service. Place Service preparation first to switch the readings on this page automatically. The civil date stays unchanged.')+'</p>'+
+    '<label class="layout-check"><input type="checkbox" id="dayEvening" '+(draft.evening?'checked':'')+'>'+tr('Читання на завтра','Tomorrow’s readings')+'</label>'+
+    '<p class="muted">'+tr('О вибраній годині з’явиться посилання на завтра. У вигляді «З читаннями» текст на головній сторінці зміниться автоматично. Цивільна дата залишиться.',
+      'At the chosen time, show a link to tomorrow’s readings. Choose With readings to switch the readings automatically. The civil date stays unchanged.')+'</p>'+
     '<label id="eveningLabel">'+tr('Від','From')+'<input id="eveningTime" type="time" value="'+hhmm+'"></label></section>'+
     '<p class="personal-error" role="alert"></p><div class="personal-controls"><button type="submit" class="text-button">'+tr('Зберегти','Save')+
     '</button><button type="button" class="text-button" id="layoutCancel">'+tr('Скасувати','Cancel')+'</button></div></form>','dayLayout');

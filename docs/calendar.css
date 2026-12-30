@@ -240,6 +240,7 @@ dialog[data-kind=reader] .dialog-body>.rubrics{max-inline-size:var(--reading-wid
   .pref-group{min-width:0;border-bottom:1px solid var(--border)}
   .pref-group>summary{list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;min-height:56px;padding:10px 2px;cursor:pointer;text-align:start;font-weight:600}
   .pref-group>summary::-webkit-details-marker{display:none}
+  .pref-group>summary span{min-width:0;overflow-wrap:anywhere}
   .pref-group>summary svg{width:21px;height:21px;color:var(--accent)}
   .pref-group>summary svg:last-child{height:17px;width:17px;color:var(--muted)}
   .pref-group[open]>summary svg:last-child{transform:rotate(90deg)}

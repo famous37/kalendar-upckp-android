@@ -155,7 +155,7 @@ final class LiturgicalDetails {
         if(showDiet)a.ui.above(body,a.ui.link(R.drawable.ic_leaf,en?"Fasting guidance":"Настанови щодо посту","",()->
             CalendarDialog.message(a,en?"Fasting guidance":"Настанови щодо посту",
                 TypikonRules.fastingGuidance(guidance,en))),12);
-        CalendarDialog.read(a,en?"Readings and rubrics":"Читання та устав",a.ui.scroll(body));
+        CalendarDialog.read(a,en?"Daily readings":"Читання дня",a.ui.scroll(body));
     }
 
     /** Shared text source for the screen and offline printed calendar. */

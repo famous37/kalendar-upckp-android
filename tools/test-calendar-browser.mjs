@@ -44,6 +44,28 @@ try {
     await new Promise(r=>setTimeout(r,150));
   }
   browser=await chromium.launch({headless:true});
+  await fs.mkdir('proof/ui',{recursive:true});
+  for(const locale of ['uk-UA','en-GB']){
+    const pg=await browser.newPage({locale,viewport:{width:390,height:840},serviceWorkers:'block',reducedMotion:'reduce'});
+    await pg.goto(base+'#date=2027-04-07&style=julian');
+    await pg.locator('.day-extras > summary').waitFor();
+    assert.equal(await pg.locator('.day-extras[open]').count(),0);
+    await pg.evaluate(()=>document.fonts.ready);
+    await pg.screenshot({path:'proof/ui/'+locale+'-day.png'});
+    await pg.locator('#settings').click();
+    assert.equal(await pg.locator('.pref-group > summary').count(),6);
+    await pg.screenshot({path:'proof/ui/'+locale+'-settings.png'});
+    await revealSetting(pg,'[data-setting=lang]');
+    await pg.locator('[data-setting=lang]').selectOption(locale==='uk-UA'?'en':'uk');
+    assert(await pg.locator('[data-setting=lang]').isVisible());
+    await pg.setViewportSize({width:320,height:740});
+    await revealSetting(pg,'[data-setting=scale]');
+    await pg.locator('[data-setting=scale]').fill('150');
+    for(const header of await pg.locator('.pref-group > summary').all()){
+      assert(await header.evaluate(el=>el.scrollWidth<=el.clientWidth+2&&el.getBoundingClientRect().height>=44));
+    }
+    await pg.close();
+  }
   for(const locale of ['uk-UA','en-GB']){
     const pg=await browser.newPage({locale,timezoneId:'UTC',viewport:{width:320,height:710},serviceWorkers:'block'});
     await pg.clock.install({time:new Date('2027-01-06T17:59:10Z')});

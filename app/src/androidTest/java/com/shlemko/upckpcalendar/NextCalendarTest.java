@@ -93,7 +93,7 @@ public class NextCalendarTest {
     @Test public void compactServiceKeepsTheSelectedDay(){
         pascha();
         rule.getScenario().onActivity(a->ServicePage.show(a,a.date));
-        title("До богослужіння");
+        title("Псалтир і храмове свято");
         for(String removed:new String[]{"Октоїх","Піснеспіви дня","Читання за службами","Для читця й хору"})
             onView(withText(removed)).inRoot(isDialog()).check(androidx.test.espresso.assertion.ViewAssertions.doesNotExist());
         pressBack();
@@ -128,8 +128,8 @@ public class NextCalendarTest {
     @Test public void offlineScriptureAndService(){
         pascha();
         rule.getScenario().onActivity(a->ServicePage.show(a,a.date));
-        title("До богослужіння");
-        onView(withText("Читання та устав")).inRoot(isDialog()).perform(ReaderTestActions.safeScrollTo(),click());
+        title("Псалтир і храмове свято");
+        onView(withText("Читання дня")).inRoot(isDialog()).perform(ReaderTestActions.safeScrollTo(),click());
         onView(withText(allOf(containsString("Ін."),containsString("1:1–17")))).inRoot(isDialog())
             .perform(ReaderTestActions.safeScrollTo(),click());
         title("Святе Письмо");

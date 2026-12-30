@@ -118,10 +118,10 @@ function service(j){
   '<details><summary>'+tr('Храмове свято · ','Parish feast · ')+esc(current)+'</summary>'+
   (parish===key?'':'<button type="button" class="text-button" data-action="parishDate:'+j+'">'+tr('Вибрати церковну дату · ','Use the church date · ')+esc(fd(e.old,false))+'</button>')+
   (parish?'<button type="button" class="text-button" data-action="parishClear:'+j+'">'+tr('Скасувати вибір','Clear date')+'</button>':'')+'</details>'+
-  '<button type="button" class="result" data-action="serviceRead:'+j+'">'+ico('book')+'<span class="name">'+tr('Читання та устав','Readings and rubrics')+'</span>'+ico('right')+'</button>'+
+  '<button type="button" class="result" data-action="serviceRead:'+j+'">'+ico('book')+'<span class="name">'+tr('Читання дня','Daily readings')+'</span>'+ico('right')+'</button>'+
   '<button type="button" class="result" data-action="psalter:'+j+'">'+ico('book')+'<span class="name">'+tr('Псалтир · 20 кафизм','Psalter · 20 kathismas')+'</span>'+ico('right')+'</button>'+
   (j<MAX_JDN?'<button class="text-button" data-action="service:'+(j+1)+'">'+tr('Наступний день · ','Next day · ')+esc(fd(jdnToGreg(j+1),false))+'</button>':'')+'</article>';
- open(tr('До богослужіння','Service preparation'),html,'service');
+ open(tr('Псалтир і храмове свято','Psalter and parish feast'),html,'service');
 }
 function openRubrics(j=state.j){
  const r=JSON.parse(androidDetails(j,styleIndex(),state.lang));
@@ -132,7 +132,7 @@ function openRubrics(j=state.j){
    if(x.kind!=='meta'&&hasReading(x.text))return '<button type="button" class="rubric-text scripture-ref" data-action="passage">'+esc(x.text)+'</button>';
    return '<p class="rubric-'+(x.kind==='meta'?'meta':'text')+'">'+esc(x.text)+'</p>';
  }).join('');
- open(tr('Читання та устав','Readings and rubrics'),'<article class="rubrics"><h3>'+esc(weekday(j)+' · '+fd(jdnToGreg(j)))+'</h3>'+content+'</article>','rubrics');
+ open(tr('Читання дня','Daily readings'),'<article class="rubrics"><h3>'+esc(weekday(j)+' · '+fd(jdnToGreg(j)))+'</h3>'+content+'</article>','rubrics');
 }
 async function passage(text){
  const lang=state.lang;

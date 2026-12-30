@@ -7,7 +7,7 @@ final class ServicePage {
         CalendarUi ui=a.ui;
         boolean en=date.locale.getLanguage().equals("en");
         LinearLayout body=ui.page();
-        CalendarDialog panel=new CalendarDialog(a,en?"Service preparation":"До богослужіння",ui.scroll(body));
+        CalendarDialog panel=new CalendarDialog(a,en?"Psalter and parish feast":"Псалтир і храмове свято",ui.scroll(body));
         body.addView(ui.sectionLabel(date.weekday()+" · "+ChurchDate.full(date.civil,date.locale)));
         for(String title:CommemorationUi.titles(date,date.record(a.data)))ui.above(body,ui.body(title,ui.ink),6);
         String why=en?"Why this order?":"Чому саме так?";
@@ -25,7 +25,7 @@ final class ServicePage {
                     a.prefs.edit().putInt("parish_date",choice==0?key:0).apply();
                     panel.dismiss();show(a,date);
                 })));
-        body.addView(ui.link(R.drawable.ic_book,en?"Readings and rubrics":"Читання та устав","",()->LiturgicalDetails.show(a,date)));
+        body.addView(ui.link(R.drawable.ic_book,en?"Daily readings":"Читання дня","",()->LiturgicalDetails.show(a,date)));
         body.addView(ui.link(R.drawable.ic_book,en?"Psalter":"Псалтир",en?"20 kathismas":"20 кафизм",()->PsalterReader.show(a,date)));
         if(CalendarMath.supported(date.jdn+1)){
             ChurchDate next=new ChurchDate(date.jdn+1,date.calendarStyle,date.locale);
