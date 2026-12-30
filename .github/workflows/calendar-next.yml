@@ -28,6 +28,7 @@ jobs:
           python3 tools/build-calendar-readings.py "$dir/Bibliia-UPCKP-3.2.0.apk" "$dir/SHA256SUMS.txt" app/src/main/assets docs/data
           node tools/test-scripture-reader.mjs docs/data
           python3 tools/build-patristic.py "$dir/Bibliia-UPCKP-3.2.0.apk" app/src/main/assets docs/data --texts
+          python3 tools/build-psalter.py "$dir/Bibliia-UPCKP-3.2.0.apk" app/src/main/assets docs/data
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: '17'}
       - uses: gradle/actions/setup-gradle@v4
@@ -86,6 +87,7 @@ jobs:
           python3 tools/build-calendar-readings.py "$dir/Bibliia-UPCKP-3.2.0.apk" "$dir/SHA256SUMS.txt" app/src/main/assets docs/data
           node tools/test-scripture-reader.mjs docs/data
           python3 tools/build-patristic.py "$dir/Bibliia-UPCKP-3.2.0.apk" app/src/main/assets docs/data --texts
+          python3 tools/build-psalter.py "$dir/Bibliia-UPCKP-3.2.0.apk" app/src/main/assets docs/data
       - name: Run independent feature tests
         run: |
           for t in tools/test-calendar-*.mjs; do

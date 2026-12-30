@@ -31,6 +31,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 14a. Джерела · First bilingual Synaxarion selection, historical dates and a build-time patristic index. Only precise verse links in the public Bible edition are eligible. UI and complete coverage pending.
 
+15a. Псалтир · Check source book, chapter inventory and Septuagint numbering before grouping Psalms 1–150 into 20 kathismas. Psalm 151 is outside the cycle.
+
 ## План · Scope
 - 24, 16. Спільна логіка і пошук · Parity, rank coverage, reading and service filters.
 - 10, 11, 22. Пом’яник, іменини та дні пам’яті · Private prayer lists, name days, commemorations, backup.
