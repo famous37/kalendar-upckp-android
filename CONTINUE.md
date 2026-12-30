@@ -12,7 +12,7 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 ### Наступний блок · Next work
 
-- Етап 113. Усунути втрату параметрів віджетів під час перенесення. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
+- Етап 114. Звірити повечір’я першого гласу та показати підтверджені рубрики. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
 - Check Greek, Slavonic and Ukrainian witnesses. Review both generated indices with `python3 tools/build-octoechos.py --refresh-index`. Keep one commit per block.
 - Для 25 травня при збігу з Вознесінням потрібен окремий місцевий припис. Слово «спасительному» лишено без наголосу до прямого підтвердження. The 25 May coincidence and the unmarked adjective still need direct local evidence.
 
@@ -259,6 +259,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 111. Перевірка обох мов у Chromium після вимкнення мережі, 320 px. The browser test now compares every heading, text, service day and source against each generated book.
 
 112. Змінено три макети для Android 7 і додано монохромний шар адаптивного значка. Checked layout variants and launcher language resources. Added two device tests.
+
+113. Під час відновлення віджетів усі початкові значення читаються до зміни номерів. Added tests for swaps, overlapping IDs and damaged input.
 
 ### Повторна перевірка · Reproduce
 

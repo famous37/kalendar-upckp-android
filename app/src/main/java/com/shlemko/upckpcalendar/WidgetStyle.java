@@ -6,6 +6,10 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.widget.LinearLayout;
 import android.widget.Spinner;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
 
 /** Launcher instance preferences stay on the device. */
 final class WidgetStyle {
@@ -22,7 +26,7 @@ final class WidgetStyle {
         return palette(CalendarPreferences.prefs(c).getInt("theme",0))==3?R.drawable.widget_background_black:
             dark?R.drawable.widget_background:R.drawable.widget_background_light;
     }
-    private static SharedPreferences prefs(Context c){return c.getSharedPreferences("widget_panels",0);}
+    static SharedPreferences prefs(Context c){return c.getSharedPreferences("widget_panels",0);}
     private static String key(int id){return "style_"+id;}
     static WidgetStyle load(Context c,int id){
         try{return decode(prefs(c).getInt(key(id),0));}catch(ClassCastException e){return decode(0);}
@@ -33,11 +37,43 @@ final class WidgetStyle {
         return new WidgetStyle(value/10,value%10);
     }
     static void remove(Context c,int id){prefs(c).edit().remove(key(id)).apply();}
-    static void restore(Context c,int[] oldIds,int[] newIds){
-        SharedPreferences.Editor edit=prefs(c).edit();
-        int count=Math.min(oldIds.length,newIds.length);
-        for(int i=0;i<count;i++)edit.remove(key(oldIds[i]));
-        for(int i=0;i<count;i++)edit.putInt(key(newIds[i]),load(c,oldIds[i]).encode());
+    // Compute moves against one snapshot. Android may reuse an old ID as
+    // a destination in this same batch, including a swap between two widgets.
+    // Null marks a deletion. Never clear unrelated launcher preferences.
+    static Map<String,Object> restoreChanges(Map<String,?> original,int[] oldIds,int[] newIds,boolean panels){
+        Map<String,Object> changes=new HashMap<>();
+        if(oldIds==null || newIds==null || oldIds.length!=newIds.length)return changes;
+        Set<Integer> from=new HashSet<>(),to=new HashSet<>();
+        for(int i=0;i<oldIds.length;i++){
+            if(oldIds[i]<=0 || newIds[i]<=0 || !from.add(oldIds[i]) || !to.add(newIds[i]))return changes;
+        }
+        for(int old:oldIds){
+            changes.put(key(old),null);
+            if(panels)changes.put(WidgetPanels.key(old),null);
+        }
+        for(int i=0;i<oldIds.length;i++){
+            Object raw=original.get(key(oldIds[i]));
+            int style=raw instanceof Integer?decode((Integer)raw).encode():0;
+            changes.put(key(newIds[i]),style==0?null:Integer.valueOf(style));
+            if(panels){
+                Object alternate=original.get(WidgetPanels.key(oldIds[i]));
+                changes.put(WidgetPanels.key(newIds[i]),alternate instanceof Boolean?alternate:null);
+            }
+        }
+        return changes;
+    }
+    static void restore(Context c,int[] oldIds,int[] newIds,boolean panels){
+        SharedPreferences preferences=prefs(c);
+        Map<String,Object> changes=restoreChanges(preferences.getAll(),oldIds,newIds,panels);
+        if(changes.isEmpty())return;
+        SharedPreferences.Editor edit=preferences.edit();
+        for(Map.Entry<String,Object> entry:changes.entrySet()){
+            String key=entry.getKey();
+            Object value=entry.getValue();
+            if(value instanceof Integer)edit.putInt(key,(Integer)value);
+            else if(value instanceof Boolean)edit.putBoolean(key,(Boolean)value);
+            else edit.remove(key);
+        }
         edit.apply();
     }
     static void show(MainActivity a){

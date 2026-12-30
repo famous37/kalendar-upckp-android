@@ -26,17 +26,16 @@ import org.json.JSONObject;
 /** Public calendar only. A launcher instance stores just its own display switch. */
 final class WidgetPanels {
     static final String TOGGLE="com.shlemko.upckpcalendar.WIDGET_PANEL_TOGGLE";
-    private static SharedPreferences prefs(Context c){return c.getSharedPreferences("widget_panels",0);}
-    private static String key(int id){return "alternate_"+id;}
+    private static SharedPreferences prefs(Context c){return WidgetStyle.prefs(c);}
+    static String key(int id){return "alternate_"+id;}
     static void remove(Context c,int id){prefs(c).edit().remove(key(id)).apply();}
-    static void restore(Context c,int oldId,int newId){
-        if(oldId==newId)return;
-        SharedPreferences p=prefs(c);
-        p.edit().putBoolean(key(newId),p.getBoolean(key(oldId),false)).remove(key(oldId)).apply();
+    private static boolean alternate(SharedPreferences p,int id){
+        try{return p.getBoolean(key(id),false);}
+        catch(ClassCastException invalid){return false;}
     }
     static void toggle(Context c,int id){
         SharedPreferences p=prefs(c);
-        p.edit().putBoolean(key(id),!p.getBoolean(key(id),false)).apply();
+        p.edit().putBoolean(key(id),!alternate(p,id)).apply();
     }
 
     static int firstColumn(int firstJdn,boolean sundayFirst){
@@ -134,7 +133,7 @@ final class WidgetPanels {
 
     static void render(Context c,AppWidgetManager manager,int id,int width,int height,boolean month){
         ChurchDate day=CalendarPreferences.date(c,ChurchDate.today());
-        boolean en="en".equals(day.locale.getLanguage()),alternate=prefs(c).getBoolean(key(id),false);
+        boolean en="en".equals(day.locale.getLanguage()),alternate=alternate(prefs(c),id);
         WidgetStyle style=WidgetStyle.load(c,id);
         boolean dark=style.dark(c);
         int ink=Color.parseColor(ThemeTokens.ink(dark)),accent=Color.parseColor(ThemeTokens.accent(dark));

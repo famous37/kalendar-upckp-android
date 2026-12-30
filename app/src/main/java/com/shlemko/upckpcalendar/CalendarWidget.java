@@ -43,9 +43,7 @@ public class CalendarWidget extends AppWidgetProvider {
         if(kind(getClass())>=6&&ids!=null)for(int id:ids)WidgetPanels.remove(context,id);
     }
     @Override public void onRestored(Context context,int[] oldIds,int[] newIds){
-        if(oldIds!=null&&newIds!=null)WidgetStyle.restore(context,oldIds,newIds);
-        if(kind(getClass())>=6&&oldIds!=null&&newIds!=null)
-            for(int i=0;i<Math.min(oldIds.length,newIds.length);i++)WidgetPanels.restore(context,oldIds[i],newIds[i]);
+        WidgetStyle.restore(context,oldIds,newIds,kind(getClass())>=6);
     }
     @Override public void onDisabled(Context context){scheduleRollover(context);}
     protected int layoutResource(){return R.layout.widget_calendar;}

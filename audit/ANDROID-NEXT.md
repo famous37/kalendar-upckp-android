@@ -35,3 +35,9 @@ The reserved test version is 4.3.0-alpha.3 (43003). Before an update, compare th
 - Two API 33 manifest attributes stay enabled. Older devices retain `MainActivity.onBackPressed()` and in-app language selection. Android 13 system app-language changes still need a check against manual choices.
 - The Russian resource directory contains only Ukrainian launcher and widget labels. Keeping the two offered interface languages and the stable label for the production build is deliberate.
 - WorkManager remains at 2.10.1 pending compatibility testing. Both custom views require runtime data. Keep their existing constructors until a real XML use case is tested. No warnings were suppressed.
+
+### Перенесення параметрів віджетів · Widget remapping
+
+Під час відновлення два віджети можуть обмінятися номерами. Попередній запис параметрів по одному міг затерти значення другого віджета. Тепер програма зчитує оформлення й перемикачі з однієї копії параметрів і записує зміни разом. Якщо списки номерів неповні, містять дублікати або недійсні номери, збережені значення не змінюються.
+
+Five tests in `WidgetRestoreTest` cover swaps, overlapping IDs, regular widgets, invalid batches and damaged values. An isolated Java check also exercised all 720 permutations of six IDs with all 64 combinations of panel flags. A real launcher restore remains a device check.
