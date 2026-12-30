@@ -25,6 +25,21 @@ class OfflineReading(unittest.TestCase):
                 for name, content in files.items():
                     z.writestr('assets/' + name, content)
             self.assertEqual(data, recover(apk))
+        texts = {lives.sha256(body).hexdigest(): ['Saint', *['A paragraph.']*(len(lives.json.loads(body))-1)]
+                 for name, body in files.items() if not name.endswith('index.json')}
+        both, _ = lives.build(data, texts)
+        with TemporaryDirectory() as tmp:
+            apk = Path(tmp) / 'both.apk'
+            with ZipFile(apk, 'w') as z:
+                for name in lives.SHARED:
+                    z.write(lives.ROOT / name, 'assets/' + name)
+                for name, content in both.items():
+                    z.writestr('assets/' + name, content)
+            restored = {}
+            self.assertEqual(data, recover(apk, restored))
+            self.assertEqual(texts, restored)
+        texts.pop(next(iter(texts)))
+        self.assertRaises(ValueError, lives.build, data, texts)
         revisions = lives.load(Path(__file__).with_name('reading-revisions-uk.json'))
         for key, article in revisions.items():
             self.assertIn(key, data)
@@ -39,6 +54,21 @@ class OfflineReading(unittest.TestCase):
         self.assertEqual(' '.join(rows[1:]), body)
         self.assertNotEqual(polish('prorok-mykhey', ['Михей'])[0],
                             polish('prorok_mykhey', ['Михей'])[0])
+
+    def test_bilingual_round_trip(self):
+        uk = lives.load(lives.ROOT / 'saint-lives-uk.json')
+        en = lives.load(lives.ROOT / 'saint-lives-en.json')
+        files, report = lives.build(None)
+        index = lives.json.loads(files['lives-uk/index.json'])
+        self.assertEqual(uk.keys(), en.keys())
+        self.assertEqual(len(index), len(uk))
+        for key, (code, title, dates, translated) in index.items():
+            self.assertEqual(uk[key][0], title)
+            self.assertEqual(en[key][0], translated)
+            self.assertEqual(len(uk[key]), len(en[key]))
+            self.assertEqual(en[key], lives.json.loads(files['lives-uk/en-' + code + '.json']))
+            self.assertRaises(ValueError, lives.validate_pair, uk[key], en[key][:-1], key)
+            self.assertRaises(ValueError, lives.validate_pair, uk[key], uk[key], key)
 
     def test_bad_article(self):
         for value in ([], ['Святитель', '…'], ['Святитель', '<script>' * 20],

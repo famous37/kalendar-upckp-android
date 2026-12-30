@@ -7,6 +7,7 @@ The alternative input is the owner's already installed complete APK.
 import argparse
 from pathlib import Path
 from zipfile import ZipFile
+from hashlib import sha256
 from calendar_lives import SHELF, build, calendar, encode, load, require, unique, verify
 import json
 import re
@@ -69,20 +70,30 @@ def collect(folder):
     return entries
 
 
-def recover(apk):
+def recover(apk, translations=None):
     keys, aliases, _ = calendar()
     entries = {}
     with ZipFile(apk) as z:
         directory = 'assets/' + SHELF
         index = json.loads(z.read(directory + 'index.json'), object_pairs_hook=unique)
         require(keys.keys() == index.keys(), 'different or incomplete calendar')
-        for key, (code, title, _) in index.items():
+        bilingual = any(len(row) == 4 for row in index.values())
+        english = {} if bilingual else None
+        require(bilingual or translations is None, 'no English copy in this APK')
+        for key, row in index.items():
+            code, title, _ = row[:3]
+            require(len(row) == (4 if bilingual else 3), key)
+            article = json.loads(z.read(directory + code + '.json'))
+            if bilingual:
+                en = json.loads(z.read(directory + 'en-' + code + '.json'))
+                english[sha256(encode(article)).hexdigest()] = en
             slug = aliases.get(key, key)
             if slug:
-                article = json.loads(z.read(directory + code + '.json'))
                 require(article[0] == title and entries.setdefault(slug, article) == article, key)
-    files, _ = build(entries)
+    files, _ = build(entries, english)
     verify(apk, files)
+    if translations is not None:
+        translations.update(english)
     return entries
 
 
@@ -92,9 +103,15 @@ if __name__ == '__main__':
     source.add_argument('--folder', type=Path)
     source.add_argument('--apk', type=Path)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--english-output', type=Path)
     args = parser.parse_args()
-    data = collect(args.folder) if args.folder else recover(args.apk)
-    _, report = build(data)
+    require(not args.english_output or args.apk, 'English recovery needs an APK')
+    translations = {} if args.english_output else None
+    data = collect(args.folder) if args.folder else recover(args.apk, translations)
+    if translations is not None:
+        with args.english_output.open('xb') as out:
+            out.write(encode(translations))
+    _, report = build(data, translations)
     with args.output.open('xb') as out:
         out.write(encode(data))
     print(json.dumps(report))

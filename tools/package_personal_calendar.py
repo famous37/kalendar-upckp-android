@@ -44,7 +44,7 @@ def package(args):
     run([tools / 'apksigner', 'verify', args.sample], check=True)
     package_name = manifest(tools, args.sample)
     verify(args.sample, build(None)[0])
-    full, report = build(load(args.archive))
+    full, report = build(load(args.archive), load(args.english))
     with TemporaryDirectory(dir=args.output.parent) as temp:
         unsigned, aligned, signed = [Path(temp) / (name + '.apk') for name in ['offline', 'aligned', 'signed']]
         with ZipFile(args.sample) as original, ZipFile(unsigned, 'w') as out:
@@ -72,7 +72,7 @@ def package(args):
 
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
-    for arg in ['sample', 'archive', 'tools', 'keystore', 'output']:
+    for arg in ['sample', 'archive', 'english', 'tools', 'keystore', 'output']:
         cli.add_argument('--' + arg, type=Path, required=True)
     cli.add_argument('--sha256', required=True)
     cli.add_argument('--alias', required=True)

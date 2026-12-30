@@ -69,13 +69,27 @@ def calendar():
     return keys, editions, original
 
 
-def build(archive):
+def validate_pair(uk, en, key):
+    require(isinstance(en, list) and len(en) == len(uk), 'paragraphs: ' + key)
+    for line in en:
+        require(isinstance(line, str) and line.strip() == line and line and not UNWANTED.search(line)
+                and not re.search('[А-Яа-яІіЇїЄєҐґ]', line), 'English text: ' + key)
+    require(len(en[0]) <= 600 and re.search('[A-Za-z]', en[0]), 'English title: ' + key)
+    require(re.search('[a-zA-Z]', ' '.join(en[1:])) and len(encode(en)) <= 2_000_000, key)
+
+
+def build(archive, english=None):
     keys, editions, original = calendar()
     targets = {editions.get(key, key) for key in keys} - {''}
     if archive is not None:
         require(isinstance(archive, dict), 'personal reading copy must be an object')
         require(targets == archive.keys(),
                 f'{len(targets - archive.keys())} missing, {len(archive.keys() - targets)} unknown')
+    if archive is None:
+        require(english is None, 'custom translations require the full source')
+        sample = load(ROOT / 'saint-lives-en.json')
+        require(sample.keys() == original.keys(), 'unpaired stories')
+        english = {sha256(encode(v)).hexdigest(): sample[k] for k, v in original.items()}
     files, index, codes = {}, {}, {}
     for key in sorted(keys):
         slug = editions.get(key, key)
@@ -84,12 +98,21 @@ def build(archive):
         article = archive[slug] if archive is not None and slug else original[key]
         validate(article, key)
         content = encode(article)
-        digest = sha256(content).digest()
+        # Bind translations to the actual source, not to an ordinal that changes with sorting.
+        digest = sha256(content).hexdigest()
+        if english is not None:
+            require(digest in english, 'missing or stale translation: ' + key)
+            validate_pair(article, english[digest], key)
         if digest not in codes:
             code = f'{len(codes):04d}'
             codes[digest] = code
             files[SHELF + code + '.json'] = content
+            if english is not None:
+                files[SHELF + 'en-' + code + '.json'] = encode(english[digest])
         index[key] = [codes[digest], article[0], sorted(keys[key])]
+        if english is not None:
+            index[key].append(english[digest][0])
+    require(english is None or codes.keys() == english.keys(), 'unexpected translations')
     require(archive is None or index.keys() == keys.keys(), 'incomplete reading shelf')
     files[SHELF + 'index.json'] = encode(index)
     full_dates = sum(all(k in index for k, days in keys.items() if d in days)
@@ -115,12 +138,13 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument('--archive', type=Path)
+    parser.add_argument('--english', type=Path)
     source.add_argument('--ci-sample', action='store_true', help='exercise asset reading with local stories only')
     destination = parser.add_mutually_exclusive_group(required=True)
     destination.add_argument('--output', type=Path)
     destination.add_argument('--verify', type=Path)
     args = parser.parse_args()
-    files, report = build(load(args.archive) if args.archive else None)
+    files, report = build(load(args.archive) if args.archive else None, load(args.english) if args.english else None)
     if args.verify:
         verify(args.verify, files)
     else:

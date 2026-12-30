@@ -73,16 +73,18 @@ dependencies {
 if (project.hasProperty('personalTest')) {
     def shelf = layout.buildDirectory.dir('generated/readingShelf')
     def copyFile = project.findProperty('personalLives')?.toString()
-    def pack = tasks.register('buildUkrainianShelf', Exec) {
+    def englishFile = project.findProperty('personalLivesEn')?.toString()
+    if (!!copyFile != !!englishFile) throw new GradleException('Supply both languages of the personal edition')
+    def pack = tasks.register('buildBilingualShelf', Exec) {
         def script = rootProject.file('tools/calendar_lives.py')
         inputs.file script
         inputs.files fileTree('src/main/assets') { include 'saint*.json' }
-        if (copyFile) inputs.file rootProject.file(copyFile)
+        if (copyFile) inputs.files rootProject.file(copyFile), rootProject.file(englishFile)
         inputs.property 'sample', !copyFile
         outputs.dir shelf
         doFirst { project.delete(shelf.get().asFile) }
         commandLine 'python3', script, '--output', shelf.get().asFile
-        if (copyFile) args '--archive', rootProject.file(copyFile)
+        if (copyFile) args '--archive', rootProject.file(copyFile), '--english', rootProject.file(englishFile)
         else args '--ci-sample'
     }
     tasks.named('preBuild').configure { dependsOn pack }
