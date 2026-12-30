@@ -178,6 +178,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 73. Звіт, обсяг перевірок і відновлення етапу 72. The tested source ZIP restores 883 files and the original Git tree. Documentation changes only.
 
+74. Зібрано двомовний Октоїх із 18 джерельних файлів. У 231 розділі є 938 позицій кожною мовою, включно з повторними посиланнями. The build verifies 29 selections, all source references, two placements of a single provisional irmos and matching language structure. Both clients retain the files offline. Reader integration follows.
+
 ### Повторна перевірка · Reproduce
 
 Use the extracted browser artifact from the verified run as `preview`. A raw repository checkout does not contain the generated engine and Bible packs.

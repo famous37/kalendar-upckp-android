@@ -1,0 +1,138 @@
+"""Resolve reviewed source references for offline reading, without appointing services."""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+JAVA = ROOT / 'app/src/main/java/com/shlemko/upckpcalendar'
+ODES = [1,3,4,5,6,7,8,9]
+BOOKS = {
+    'first_resurrection': ('Воскресний канон','Resurrection canon'),
+    'cross_resurrection': ('Хрестовоскресний канон','Cross and Resurrection canon'),
+    'theotokos': ('Богородичний канон','Canon to the Theotokos'),
+    'penitential': ('Понеділок · покаянний канон утрені','Monday · penitential canon at Matins'),
+    'angels': ('Понеділок · канон ангелам на утрені','Monday · canon to the angels at Matins'),
+    'theotokos_supplicatory': ('На понеділок · молебний канон Богородиці на повечір’ї','For Monday · supplicatory canon to the Theotokos at Compline'),
+    'monday': ('Понеділок · піснеспіви','Monday · hymns'),
+    'tuesday': ('Вівторок · піснеспіви','Tuesday · hymns')
+}
+KINDS = {
+    'irmos': ('Ірмос','Irmos'), 'troparion': ('Тропар','Troparion'),
+    'theotokion': ('Богородичний','Theotokion'), 'sticheron': ('Стихира','Sticheron'),
+    'sessional_hymn': ('Сідальний','Sessional hymn'), 'triadikon': ('Троїчний','Triadikon'),
+    'beatitude_troparion': ('Тропар блаженних','Troparion at the Beatitudes'),
+    'cross_theotokion': ('Хрестобогородичний','Cross-Theotokion')
+}
+SLOTS = {
+    'lord_i_have_cried': ('На «Господи, взиваю»','At “Lord, I have cried”'),
+    'aposticha': ('На стиховні','Aposticha'), 'beatitudes': ('Блаженні','Beatitudes'),
+    **{'kathisma_'+str(n): ('Після кафизми '+str(n),'After kathisma '+str(n)) for n in (1,2,3)}
+}
+SERVICES = {'vespers':('Вечірня напередодні','Vespers on the eve'),
+            'matins':('Утреня','Matins'),'liturgy':('Літургія','Divine Liturgy')}
+
+
+def existing_irmoi():
+    # Only accept the explicit bilingual arrays. Do not run a source expression.
+    result = {}
+    for label in ['RESURRECTION_IRMOI','BLIND_ASCENSION_TEXT','NATIVITY_TEXT','HOLY_SATURDAY_TEXT']:
+        resurrection = label == 'RESURRECTION_IRMOI'
+        java = (JAVA / ('HymnCycle.java' if resurrection else 'KatavasiaCycle.java')).read_text()
+        body = java.split(' '+label+'=')[1].split('};')[0]
+        words = [json.loads(x) for x in re.findall(r'"(?:[^"\\]|\\.)*"',body)]
+        assert len(words) == (128 if resurrection else 16), label
+        for i in range(0,len(words),2):
+            ode = ODES[(i//2)%8]
+            key = (f'HymnCycle.resurrectionIrmos({i//16+1},{ode})' if resurrection else
+                   f'KatavasiaCycle.text(Cycle.{label[:-5]},{ode},en)')
+            result[key] = dict(kind='irmos',uk=words[i],en=words[i+1])
+    return result
+
+
+def load():
+    records = existing_irmoi()
+    books = {}
+    def register(node):
+        if isinstance(node,list):
+            for row in node:
+                register(row)
+        if not isinstance(node,dict):
+            return
+        if 'uk' in node or 'en' in node:
+            assert node['id'] not in records and node['kind'] in KINDS
+            for lang in ('uk','en'):
+                assert node[lang].strip() and '\ufffd' not in node[lang],node['id']
+            records[node['id']] = node
+        for value in node.values():
+            register(value)
+
+    def add(key,tone,url,content):
+        assert url.startswith('https://') and (key,tone) not in books
+        assert key in BOOKS and 1<=tone<=8
+        books[key,tone] = (url,content)
+
+    for path in sorted((ROOT/'liturgical-corpus/octoechos').glob('*/*.json')):
+        data = json.loads(path.read_text())
+        assert data['status']=='draft_translations_for_editorial_review'
+        register(data)
+        if 'tones' in data:
+            for t in data['tones']:
+                add(data['canon'],t['tone'],t['source_url'],t)
+        elif 'sections' in data:
+            add(data['liturgical_day'],data['tone'],data['source_url'],data)
+        else:
+            for canon in data.get('canons',[data]):
+                add(canon['canon'],data['tone'],data['source_url'],canon)
+    expected = {(key,n) for key in BOOKS for n in range(1,9 if key in list(BOOKS)[:3] else 2)}
+    assert set(books)==expected and len(records)==772+88
+    return records,books
+
+
+def render(records,books,lang):
+    i = int(lang=='en')
+    def verse(entry):
+        ref=entry.get('ref')
+        row=records[ref] if ref else entry
+        assert row['kind']==entry.get('kind','irmos')
+        flag=row.get('status')
+        assert flag in (None,'provisional_variant_needs_witness_verification')
+        return [KINDS[row['kind']][i],row[lang],bool(flag)]
+
+    out=[]
+    for key,tone in sorted(books,key=lambda pair:(pair[1],list(BOOKS).index(pair[0]))):
+        url,book=books[key,tone]
+        groups=[]
+        if 'odes' in book:
+            assert [o['ode'] for o in book['odes']]==ODES
+            for ode in book['odes']:
+                n=ode['ode']
+                entry=ode.get('irmos') or {'ref':ode['irmos_ref']}
+                if 'ref' in entry:
+                    assert int(re.findall(r'\d+',entry['ref'])[-1])==n,entry
+                verses=[verse(entry)]+[verse(h) for h in ode['hymns']]
+                assert len(verses)>1
+                groups.append([('Пісня ','Ode ')[i]+str(n),verses])
+                for part in book.get('interludes',[]):
+                    if part['after_ode']==n:
+                        groups.append([('Після пісні ','After ode ')[i]+str(n),[verse(h) for h in part['hymns']]])
+        else:
+            for section in book['sections']:
+                label=SERVICES[section['service']][i]+' · '+SLOTS[section['slot']][i]
+                groups.append([label,[verse(h) for h in section['hymns']]])
+        out.append(dict(key=key,tone=tone,title=BOOKS[key][i],source=url,groups=groups))
+    return out
+
+
+if __name__=='__main__':
+    records,books=load()
+    packs=[render(records,books,lang) for lang in ('uk','en')]
+    for lang,pack in zip(('uk','en'),packs):
+        lines=[entry for book in pack for _,group in book['groups'] for entry in group]
+        print(lang,len(pack),'selections',len(lines),'texts',sum(v[2] for v in lines),'provisional placements')
+        assert len(lines)==938 and len({v[1] for v in lines})>650
+        assert all(any(x[lang]==line[1] for line in lines) for x in records.values() if 'id' in x)
+        for target in sys.argv[1:]:
+            folder=Path(target)
+            folder.mkdir(exist_ok=True,parents=True)
+            (folder/f'octoechos-{lang}.json').write_text(json.dumps(pack,ensure_ascii=False,separators=(',',':')))

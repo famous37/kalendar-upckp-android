@@ -29,6 +29,8 @@ jobs:
           node tools/test-scripture-reader.mjs docs/data
           python3 tools/build-patristic.py "$dir/Bibliia-UPCKP-3.2.0.apk" app/src/main/assets docs/data --texts
           python3 tools/build-psalter.py "$dir/Bibliia-UPCKP-3.2.0.apk" app/src/main/assets docs/data
+          python3 tools/build-octoechos.py app/src/main/assets docs/data
+          python3 tools/test-octoechos.py docs/data
           python3 tools/audit-verse-labels.py "$dir/Bibliia-UPCKP-3.2.0.apk" "$RUNNER_TEMP/verses.json"
       - uses: actions/upload-artifact@v4
         with:
@@ -124,6 +126,8 @@ jobs:
           node tools/test-scripture-reader.mjs docs/data
           python3 tools/build-patristic.py "$dir/Bibliia-UPCKP-3.2.0.apk" app/src/main/assets docs/data --texts
           python3 tools/build-psalter.py "$dir/Bibliia-UPCKP-3.2.0.apk" app/src/main/assets docs/data
+          python3 tools/build-octoechos.py app/src/main/assets docs/data
+          python3 tools/test-octoechos.py docs/data
       - name: Run independent feature tests
         run: |
           python3 -B tools/test-patristic-boundaries.py docs/data

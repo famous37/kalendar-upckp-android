@@ -108,6 +108,7 @@ final class OfflinePacks {
                 "articles/calendar-uk.json","articles/calendar-en.json","art/credits.json"));
         list.add(new Pack(en?"Readings in Ukrainian":"Читання українською",2,"readings-uk.json","psalter-uk.json"));
         list.add(new Pack(en?"Readings in English":"Читання англійською",2,"readings-en.json","psalter-en.json"));
+        list.add(new Pack(en?"Octoechos":"Октоїх",2,"octoechos-uk.json","octoechos-en.json"));
         list.add(new Pack(en?"Typefaces":"Шрифти",2,"fonts/NotoSerif-Regular.ttf","fonts/NotoSerif-Bold.ttf"));
         for(String lang:new String[]{"uk","en"}){
             String title="uk".equals(lang)?(en?"Commentaries in Ukrainian":"Тлумачення українською"):

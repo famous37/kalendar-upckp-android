@@ -10,7 +10,15 @@ def check(root):
     assert len(history)>=14 and all(e['uk'] and e['en'] and e['source']['url'].startswith('https://') for e in history)
     records=json.loads((root/paths[0]).read_bytes())
     assert records and all(s['uk']['name'] and s['en']['name'] and s['sources'] for s in records)
+    structure=None
     for lang in ('uk','en'):
+        filename=f'octoechos-{lang}.json'
+        book=json.loads((root/filename).read_bytes())
+        shape=[(b['key'],b['tone'],[len(group[1]) for group in b['groups']]) for b in book]
+        assert len(shape)==29 and sum(sum(row[2]) for row in shape)==938
+        assert structure is None or structure==shape
+        structure=shape
+        paths.append(filename)
         groups=json.loads((root/f'psalter-{lang}.json').read_bytes())
         readings=json.loads((root/f'readings-{lang}.json').read_bytes())
         contexts=readings.pop('$chapters')
