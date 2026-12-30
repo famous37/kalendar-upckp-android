@@ -35,6 +35,10 @@ final class ScriptureReader {
     static void bind(MainActivity a, TextView view, String text, boolean en) {
         List<String> refs=readingKeys(text);
         if(refs.isEmpty())return;
+        // On touch screens a selectable label consumes the first tap to focus.
+        // The complete passage is selectable inside the reader.
+        view.setTextIsSelectable(false);
+        view.setFocusableInTouchMode(false);
         view.setTextColor(a.ui.accent);
         view.setPaintFlags(view.getPaintFlags() | android.graphics.Paint.UNDERLINE_TEXT_FLAG);
         view.setMinHeight(a.ui.dp(48));

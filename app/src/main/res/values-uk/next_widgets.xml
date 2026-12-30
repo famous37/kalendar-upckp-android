@@ -1,0 +1,7 @@
+<resources>
+    <string name="next_pascha">До Пасхи</string>
+    <string name="next_fasting">Пости на сім днів</string>
+    <string name="next_upcoming">Найближчі свята</string>
+    <string name="next_gospel">Євангеліє дня</string>
+    <string name="next_icon">Ікона дня</string>
+</resources>
