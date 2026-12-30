@@ -138,3 +138,24 @@ The complete Sunday evening canon with 32 troparia, a sessional after ode six an
 - The model is the cue given at 119. The Greek Monday Matins parallel is at line 95.
 - The cloth and the garment of flesh retain the weaving metaphor. The role of the Spirit in this compressed clause needs checking against a full Greek Compline witness.
 - The pasture of corruption is a difficult image. The relation between corruption and human nature remains an editorial reading.
+
+## Tone 3 Tuesday compline canon
+
+The order is 5,5,5,5,5,1,5,5,5. The seventh irmos is new. The ending has a single troparion. The ninth irmos reuses the Meeting of the Lord, MEETING_TEXT[7] in KatavasiaCycle.java. The offline builder reads the shared array directly and checks both translations against the source record. No Greek comparison of the complete Compline troparia was available.
+
+The repository renderer checked the isolated 41-position selection in Ukrainian and English. The 9 groups contain 34 new bilingual records and 7 references. All references resolved. Translations are working drafts for editorial review.
+
+- [Source](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/3_3.html)
+- [Parallel source](https://octoechos.org/t3-3-tuesday.html)
+- [Ukrainian comparison source](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-3-ponedilok/)
+- [Irmos comparison source](https://azbyka.ru/otechnik/greek/irmologij-i-samoglasny-na-grecheskom-jazyke/)
+
+Checked 2026-12-30. Slavonic 62–147, parallel 477–562 and Ukrainian Monday evening 305–396. Greek Heirmologion line locators apply only to the irmoi. The shared third irmos is indexed as ode four in the Greek list at 4100, but the Slavonic and Ukrainian orders place it at ode three.
+
+The complete Monday evening canon with 32 troparia, a sessional after ode six and the closing cue. The two doxology positions per ode and the threefold Kyrie before the sessional are preserved. The closing order directs a bow after It is truly meet.
+
+- The account to be given for the dignity of the divine image is a working interpretation of the Slavonic construction.
+- Waters of rest reflects the Psalm image of the water of refreshment.
+- The model is named at line 115. Tone 3 follows the enclosing canon. The rubric at 114 precedes the sessional.
+- The reference to Persian worship is in the Slavonic and Greek irmoi. It is retained here as given.
+- The first refrain does not include the verb bless. The remaining three stanzas add it.
