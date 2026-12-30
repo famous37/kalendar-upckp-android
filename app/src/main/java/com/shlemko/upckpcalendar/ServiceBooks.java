@@ -7,6 +7,9 @@ import java.util.List;
 final class ServiceBooks {
     private static final String UK="https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/";
     private static final String EN="https://www.st-sergius.org/services";
+    static int suggestedTone(int j,CalendarStyle style){
+        return CalendarMath.supported(j)&&HymnCycle.ordinaryMatinsProkeimenon(j,style)?SundayCycle.tone(j,style):0;
+    }
     static String title(boolean en){return en?"Liturgical books online":"Богослужбові книги онлайн";}
     static String note(boolean en){
         return en?"All-Saints and the Orthodox Church in America publish separate English editions. Check the date, calendar style and local order before use.":

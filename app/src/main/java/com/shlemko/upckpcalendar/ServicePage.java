@@ -69,6 +69,8 @@ final class ServicePage {
         CalendarDialog.read(a,s.title,a.ui.scroll(text));
     }
     static void bookLink(MainActivity a,LinearLayout parent,ChurchDate date,boolean en){
+        parent.addView(a.ui.link(R.drawable.ic_book,en?"Octoechos":"Октоїх",
+                en?"Eight tones · offline":"Вісім гласів · офлайн",()->OctoechosReader.show(a,date)));
         parent.addView(a.ui.link(R.drawable.ic_book,ServiceBooks.title(en),"",()->{
             LinearLayout body=a.ui.page();
             body.addView(a.ui.metadata(ServiceBooks.note(en),a.ui.muted));

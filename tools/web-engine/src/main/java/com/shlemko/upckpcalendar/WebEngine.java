@@ -76,6 +76,9 @@ public final class WebEngine {
         return strings(Highlights.rows(activity,activity.data,date(j,style,lang),kind));
     }
     @JSExport public static String parishQr(int j,int style){return ParishDates.qr(j,CalendarStyle.of(style));}
+    @JSExport public static int bookTone(int j,int style){
+        return ServiceBooks.suggestedTone(j,CalendarStyle.of(style));
+    }
     @JSExport public static String serviceBooks(int j,int style,String lang){
         boolean en="en".equals(lang);
         java.util.List<String> fields=new java.util.ArrayList<>();
