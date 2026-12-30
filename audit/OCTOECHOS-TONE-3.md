@@ -25,3 +25,27 @@ Sunday Vespers and Monday Matins and Beatitudes, in the order of the two Slavoni
 - The parallel martyrikon is at the third recitation in Greek and the second in both Slavonic witnesses and in Ukrainian.
 - Greek line 706 describes a heart that has become barren, like uncultivated land.
 - The parallel Theotokion occurs at Vespers in Greek.
+
+## Tone 3 Tuesday hymns
+
+Monday supplies two shared sessional translations and the opening Beatitude. Keep the changed wording of both Vespers aposticha and of the third recitation. The 7, 4, 3, 4, 3, 4, 6 positions include eight doxology cues.
+
+The repository renderer checked the isolated 31-position selection in Ukrainian and English. The 7 groups contain 28 new bilingual records and 3 references. All references resolved. Translations are working drafts for editorial review.
+
+- [Source](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/3_3.html)
+- [Parallel source](https://octoechos.org/t3-3-tuesday.html)
+- [Greek comparison](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone3Tue.htm)
+- [Ukrainian comparison source](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-3-vivtorok/)
+- [Ukrainian vespers source](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-3-ponedilok/)
+
+Checked 2026-12-30. Slavonic 23–61, 150–176 and 348–374. Ukrainian Monday evening 262–304 and Tuesday 22–49, 230–257. Greek line numbers are given for matching passages only.
+
+Monday Vespers and Tuesday Matins and Beatitudes. Both Slavonic witnesses preserve the seven hymn selections. The three stichera of John the Forerunner are conditional. Fixed prayers and psalm verses belong to the ordinary order.
+
+- The image of the serpent changing his guise follows the verb in both Slavonic witnesses.
+- Slavonic line 36 specifies the absence of the Menaion. The parallel at 454 capitalises Mind and Word in the account of eternal generation. The Ukrainian comparison renders the clause differently.
+- The designation first martyr of the New Covenant is explicit in the Slavonic and Ukrainian witnesses.
+- The Tuesday petition names the light of repentance. Greek line 57 and Monday Vespers have compunction.
+- The grammatical case in the phrase about postponing repentance differs from Monday. The translation is unchanged.
+- The Slavonic comparison particle is shorter here than on Monday. Both witnesses retain the comparison with Peter.
+- The Slavonic petition concludes with mercy, as distinct from the petition for salvation on Monday and in Greek line 725.

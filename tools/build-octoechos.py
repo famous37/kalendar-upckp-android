@@ -3,7 +3,7 @@ import json
 import re
 import sys
 from pathlib import Path
-from octoechos_edition import WEEKDAYS, BILINGUAL_RECORDS, check_translation, expected_books, verify_shape
+from octoechos_edition import WEEKDAYS, BILINGUAL_RECORDS, check_translation, check_weekday_positions, expected_books, verify_shape
 
 ROOT = Path(__file__).resolve().parents[1]
 JAVA = ROOT / 'app/src/main/java/com/shlemko/upckpcalendar'
@@ -104,6 +104,8 @@ def load():
         data = json.loads(path.read_text())
         assert data['status']=='draft_translations_for_editorial_review'
         register(data)
+        if 'tones' not in data:
+            check_weekday_positions(data)
         if 'tones' in data:
             for t in data['tones']:
                 add(data['canon'],t['tone'],t['source_url'],t)

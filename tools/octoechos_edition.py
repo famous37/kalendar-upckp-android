@@ -7,14 +7,14 @@ import re
 TONES = {
     1: (6, 6, 6, 216, 1045),
     2: (6, 6, 6, 216, 1040),
-    3: (1, 0, 0, 31, 115),
+    3: (2, 0, 0, 38, 146),
     4: (0, 0, 0, 24, 93),
     5: (0, 0, 0, 24, 102),
     6: (0, 0, 0, 24, 102),
     7: (0, 0, 0, 24, 97),
     8: (0, 0, 0, 24, 96),
 }
-BILINGUAL_RECORDS = 2262
+BILINGUAL_RECORDS = 2290
 WEEKDAYS = ('monday','tuesday','wednesday','thursday','friday','saturday')
 SUNDAY = ('first_resurrection','cross_resurrection','theotokos')
 MATINS = (('penitential','angels'), ('penitential_tuesday','forerunner_tuesday'),
@@ -57,3 +57,34 @@ def check_translation(row):
         assert isinstance(text,str) and text.strip() == text and re.search(required,text),row['id']
         assert not re.search(other,text),row['id']
         assert not re.search(r'[\x00-\x1f\u00ad\u200b\ufffd]',text),row['id']
+
+
+def weekday_positions(data):
+    # Read the two Matins canons ode by ode, as in the source.
+    if 'sections' in data:
+        for section in data['sections']:
+            yield from section['hymns']
+        return
+    for group in zip(*(c['odes'] for c in data.get('canons',[data])), strict=True):
+        for ode in group:
+            yield ode['irmos']
+            yield from ode['hymns']
+        if data['service']=='compline' and group[0]['ode']==6:
+            yield from data['interludes'][0]['hymns']
+
+
+def check_weekday_positions(data):
+    previous = None
+    for row in weekday_positions(data):
+        line = row['source_line']
+        assert type(line) is int and line>0 and row['source_incipit'].strip(), line
+        if previous:
+            assert line>previous['source_line'], (data['source_url'], line)
+        cue = row.get('rubric')
+        assert cue in (None,'if_no_menaion','if_no_menaion_stichera',
+                       'repeat_preceding_sticheron','repeat_preceding_sessional_hymn',
+                       'same_irmos_as_preceding_canon'), (line,cue)
+        if cue in ('repeat_preceding_sticheron','repeat_preceding_sessional_hymn'):
+            assert previous and row['ref']==previous.get('id',previous.get('ref')), line
+            assert row['kind']==previous['kind'], line
+        previous = row

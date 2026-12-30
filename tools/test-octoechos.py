@@ -1,6 +1,6 @@
 """Check pack structure, source resolution and rejection of broken references."""
 import copy, json, runpy, sys
-from octoechos_edition import TONES, check_translation, verify_shape
+from octoechos_edition import TONES, check_translation, check_weekday_positions, verify_shape
 from pathlib import Path
 module = runpy.run_path(str(Path(__file__).with_name('build-octoechos.py')))
 records,books = module['load']()
@@ -217,6 +217,16 @@ def expect_failure(fn,*args):
 for bad in ('', 'Lord Бог', 'Слово\u200b','Бoг',' слова','Слово\n'):
     expect_failure(check_translation,dict(id='test',uk=bad,en='Word'))
 expect_failure(check_translation,dict(id='test',uk='Слово',en='Wоrd'))
+# Misordered positions, missing incipits and unrecognised conditions must be
+# rejected even when both languages and all section lengths still agree.
+for fault in ('reorder','duplicate','missing','condition'):
+    day=copy.deepcopy(books['monday',3][1])
+    rows=day['sections'][0]['hymns']
+    if fault=='reorder':rows[1],rows[2]=rows[2],rows[1]
+    if fault=='duplicate':rows[1]['source_line']=rows[0]['source_line']
+    if fault=='missing':rows[1]['source_incipit']=' '
+    if fault=='condition':rows[3]['rubric']='unknown'
+    expect_failure(check_weekday_positions,day)
 broken=copy.deepcopy(pack)
 broken[0]['day'],broken[3]['day']=broken[3]['day'],broken[0]['day']
 expect_failure(verify_shape,broken)
