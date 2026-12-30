@@ -12,7 +12,7 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 ### Наступний блок · Next work
 
-- Етап 177. Розпочати п’ятий глас із піснеспівів понеділка. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
+- Етап 178. Додати піснеспіви вівторка п’ятого гласу. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
 - Check Greek, Slavonic and Ukrainian witnesses. Keep the independent counts in `tools/octoechos_edition.py` aligned with the checked sources, including first lines, explicit repetitions and any variants in the Saturday condition. Review both generated indices with `python3 tools/build-octoechos.py --refresh-index`. Keep one commit per block.
 - Для 25 травня при збігу з Вознесінням потрібен окремий місцевий припис. Слово «спасительному» лишено без наголосу до прямого підтвердження. The 25 May coincidence and the unmarked adjective still need direct local evidence.
 
@@ -387,6 +387,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 175. Завершено буденні добірки четвертого гласу. На суботній утрені 48 позицій канону святим і 42 умовного канону за спочилих. Підтверджено дев’ять позначок «І нині» за українським виданням. Звірено спільний ірмос і додано контроль меж багаторядкових піснеспівів. Разом по 4 560 позицій і 120 добірок у кожній мові.
 
 176. Перевірено наявність Пісні Богородиці після восьмої пісні у відповідних службах. Android і браузер відхиляють підміну порожніми знаками, пропуск та перенесення на інший день. Додано негативні тести для обох мов.
+
+177. Понеділок п’ятого гласу. Сім розділів від вечірні до Літургії, 30 позицій. У третій групі сідальних збережено два піснеспіви.
 
 ### Повторна перевірка · Reproduce
 

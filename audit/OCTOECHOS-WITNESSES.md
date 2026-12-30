@@ -1,5 +1,7 @@
 # Октоїх · Octoechos
 
+[Глас 5 · Tone 5](OCTOECHOS-TONE-5.md)
+
 [Глас 4 · Tone 4](OCTOECHOS-TONE-4.md)
 
 [Глас 3 · Tone 3](OCTOECHOS-TONE-3.md)
