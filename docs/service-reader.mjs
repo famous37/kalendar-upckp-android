@@ -13,7 +13,7 @@ export function serviceChoices(j,tr,esc,ico){
     '<button type="button" class="result" data-action="office:'+j+':'+i+'"><span class="name">'+esc(t)+
     '<small>'+esc(notes[i])+'</small></span>'+ico('right')+'</button>').join('');
 }
-export function openOffice(j,role,{bookShelf,state,open,read,save,tr,esc,weekday,fd,rec,exactTitles,servicePlan,styleIndex,hasReading}){
+export function openOffice(j,role,{bookShelf,state,open,read,save,tr,esc,weekday,fd,rec,exactTitles,servicePlan,accentHymn,styleIndex,hasReading}){
   if(!Number.isInteger(j)||!Number.isInteger(role)||role<0||role>2)return;
   const style=styleIndex(),lang=state.lang,key='office_'+role,context=[j,style,lang].join('/');
   const date=rec(j);
@@ -37,6 +37,13 @@ export function openOffice(j,role,{bookShelf,state,open,read,save,tr,esc,weekday
     const note=plan.sections.length?tr('Окремої добірки для цієї служби немає. Нижче подано матеріяли дня.',
       'No separate selection for this service. See the daily material below.'):
       tr('У цьому виданні немає окремої добірки для вибраної служби.','This edition has no separate selection for the chosen service.');
+    const variants=[];
+    const reading=t=>{
+      const marked=lang==='uk'?accentHymn(t):t;
+      if(marked===t)return '<p>'+esc(t)+'</p>';
+      const id=variants.push([t,marked])-1;
+      return '<p data-variant="'+id+'">'+esc(t)+'</p>';
+    };
     const jumpTitle=tr('Перейти до розділу','Go to section');
     const contents=plan.sections.length>1?'<div class="office-controls"><label>'+jumpTitle+
       '<select id="officeJump"><option value="">'+tr('Зміст служби','Service contents')+'</option>'+
@@ -45,8 +52,18 @@ export function openOffice(j,role,{bookShelf,state,open,read,save,tr,esc,weekday
       (cursor.office?'<button type="button" class="text-button" data-show-day>'+tr('Показати весь день','Show whole day')+'</button>':''))+
       plan.sections.map(p=>'<section data-office="'+p.office+'"><h3 tabindex="-1">'+esc(p.title)+'</h3>'+p.rows.map(t=>
         p.type<=1&&hasReading(t)?'<button type="button" class="rubric-text scripture-ref" data-action="passage">'+esc(t)+'</button>':
-        '<p>'+esc(t)+'</p>').join('')+'</section>').join('')+
+        reading(t)).join('')+'</section>').join('')+
       (contents?'<button type="button" class="text-button" data-contents>'+tr('До змісту служби','Back to contents')+'</button>':'');
+    if(variants.length){
+      parts.insertAdjacentHTML('afterbegin','<label class="accent-choice"><input type="checkbox" id="officeAccents">Наголоси для читання у воскресних тропарях і кондаках</label>');
+      const box=parts.querySelector('#officeAccents');
+      const update=()=>parts.querySelectorAll('[data-variant]').forEach(p=>{
+        p.textContent=variants[Number(p.dataset.variant)][box.checked?1:0];
+      });
+      box.checked=read('office_accents',false)===true;
+      box.onchange=()=>{save('office_accents',box.checked);update();remember()};
+      update();
+    }
     const jump=parts.querySelector('#officeJump');
     if(jump){
       const focus=element=>{

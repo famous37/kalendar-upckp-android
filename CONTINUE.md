@@ -196,6 +196,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 82. Уніфіковано застосування відступів вікна й показ нижньої панелі зі збереженням трьох гілок сумісности Android. A local comparison of the old and new callback bodies matched across 18,816 combinations. A physical keyboard and system bars still need device checks.
 
+83. Додано [332 наголоси для читання](audit/HYMN-ACCENTS.md) у 16 українських текстах за вибором. Optional, reversible Ukrainian stress marks in Sunday troparia and kontakia of all eight tones. English text and printed or shared content stay unchanged.
+
 ### Повторна перевірка · Reproduce
 
 Use the extracted browser artifact from the verified run as `preview`. A raw repository checkout does not contain the generated engine and Bible packs.

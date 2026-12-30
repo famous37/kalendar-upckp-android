@@ -30,6 +30,32 @@ try {
     await pg.locator('#officeSheet [data-action=passage]').filter({hasText:'2:1–12'}).first().waitFor();
     await pg.close();
   }
+  // An optional, reversible aid for the Ukrainian reading edition.
+  for(const locale of ['uk-UA','en-GB']){
+    const pg=await browser.newPage({locale,viewport:{width:320,height:710},serviceWorkers:'block'});
+    await pg.goto(base+'#date=2027-08-01&style=julian');
+    await pg.locator('[data-action^="service:"]').first().click();
+    const choir=pg.locator('[data-action^="office:"]').nth(2);
+    await choir.click();
+    await pg.locator('#officeParts section').first().waitFor();
+    const box=pg.locator('#officeAccents'),rows=pg.locator('#officeParts [data-variant]');
+    if(locale==='uk-UA'){
+      const raw=await rows.allTextContents();
+      assert(raw.length>0);
+      assert(!await box.isChecked());
+      await box.check();
+      const marked=await rows.allTextContents();
+      assert(marked.every(t=>t.includes('́')));
+      assert.deepEqual(marked.map(t=>t.replaceAll('́','')),raw);
+      await pg.keyboard.press('Escape');
+      await choir.click();
+      assert(await box.isChecked());
+      await box.uncheck();
+      assert.deepEqual(await rows.allTextContents(),raw);
+    }else assert.equal(await box.count(),0);
+    assert(await pg.locator('#officeParts').evaluate(el=>el.scrollWidth<=el.clientWidth+2));
+    await pg.close();
+  }
   // A running page must cross midnight including year boundaries. A shared date is fixed.
   for(const pinned of [false,true]){
     const pg=await browser.newPage({locale:'uk-UA',timezoneId:'UTC',serviceWorkers:'block'});

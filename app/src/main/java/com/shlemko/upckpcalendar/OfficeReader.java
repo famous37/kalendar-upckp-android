@@ -93,6 +93,10 @@ final class OfficeReader {
                 office=0;render(0);
             }));
         }
+        java.util.Map<TextView,String> variants=new java.util.LinkedHashMap<>();
+        boolean accents=!en&&bounded("stress",2)==1;
+        CalendarToggle switcher=en?null:ui.toggle("Наголоси для читання","Воскресні тропарі та кондаки",accents);
+        int controlsAt=page.getChildCount();
         View[] headings=new View[parts.size()];
         String[] titles=new String[parts.size()];
         String jump=en?"Go to section":"Перейти до розділу";
@@ -112,11 +116,23 @@ final class OfficeReader {
             ui.heading(page,part.title);
             headings[i]=page.getChildAt(page.getChildCount()-1);
             for(String row:part.rows){
-                TextView t=ui.reading(row,CalendarUi.READING_SP*SIZE[zoom],ui.ink);
+                String marked=en?row:HymnAccents.display(row);
+                TextView t=ui.reading(accents?marked:row,CalendarUi.READING_SP*SIZE[zoom],ui.ink);
+                if(!marked.equals(row))variants.put(t,row);
                 t.setTextIsSelectable(true);
                 if(part.type<=1)ScriptureReader.bind(activity,t,row,en);
                 ui.above(page,t,8);
             }
+        }
+        if(switcher!=null&&!variants.isEmpty()){
+            page.addView(switcher,controlsAt);
+            switcher.setOnCheckedChangeListener((button,checked)->{
+                prefs.edit().putInt("stress",checked?1:0).apply();
+                for(java.util.Map.Entry<TextView,String> row:variants.entrySet()){
+                    String value=row.getValue();
+                    row.getKey().setText(checked?HymnAccents.display(value):value);
+                }
+            });
         }
         if(parts.size()>1)page.addView(ui.link(R.drawable.ic_book,en?"Service contents":"Зміст служби","",contents));
         page.addView(ui.link(R.drawable.ic_book,en?"Readings and rubrics":"Читання та устав","",()->LiturgicalDetails.show(activity,date)));

@@ -92,6 +92,9 @@ public final class WebEngine {
         }
         return out.append(']').toString();
     }
+    @JSExport public static String accentHymn(String text){
+        return HymnAccents.display(text);
+    }
     @JSExport public static int bookTone(int j,int style){
         return ServiceBooks.suggestedTone(j,CalendarStyle.of(style));
     }
