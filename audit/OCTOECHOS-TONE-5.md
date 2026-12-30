@@ -27,3 +27,28 @@ Sunday Vespers, Monday Matins and Beatitudes. The third recitation has a single 
 - Greek 62 has this Theotokion at the first recitation.
 - The opening Matins aposticha appear in reverse order in Greek.
 - The conclusion retains the Trisagion of the Slavonic text. Greek 702 is a different triadikon.
+
+## Tone 5 Tuesday hymns
+
+The seven groups contain 7, 4, 3, 4, 3, 4 and 6 positions and eight doxology cues. Seven positions share translations with Monday. Additional comparison in [Greek Monday](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone5Mon.htm).
+
+The repository renderer checked the isolated 31-position selection in Ukrainian and English. The 7 groups contain 24 new bilingual records and 7 references. All references resolved. Translations are working drafts for editorial review.
+
+- [Source](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/5_3.html)
+- [Parallel source](https://octoechos.org/t5-3-tuesday.html)
+- [Greek comparison](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone5Tue.htm)
+- [Ukrainian comparison source](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-5-vivtorok/)
+- [Ukrainian vespers source](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-5-ponedilok/)
+
+Checked 2026-12-30. Slavonic 23–58, 149–177 and 358–386. Ukrainian Monday evening 253–290 and Tuesday 22–51, 243–271. The first three stichera have a separate Greek Monday comparison URL on their records.
+
+Monday Vespers, Tuesday Matins and Beatitudes. Psalm verses and fixed prayers belong to the ordinary order.
+
+- The first three penitential stichera appear in the Greek Monday book at 5, 7 and 12. Greek 5 supports the sense of the second vow and the habit of mourning.
+- Slavonic 34 names the other stichera of the Forerunner with no condition regarding the Menaion.
+- The first two Vespers aposticha have only grammatical and synonymous variants from Monday and share those translations.
+- The final clause concerns a person who arrives outside the doors. The translation distinguishes it from the formulation on Monday.
+- Greek 84 confirms that the Forerunner leaps in the womb.
+- Ukrainian 49 and 51 are one Theotokion. Greek 61 places it at the first recitation.
+- The first Matins apostichon names lawlessness, where Monday has sins. The Greek order is reversed.
+- The Slavonic rubric explicitly identifies the Triadikon.
