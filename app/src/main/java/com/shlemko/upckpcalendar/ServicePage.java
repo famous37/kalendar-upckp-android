@@ -13,6 +13,7 @@ final class ServicePage {
         body.addView(ui.sectionLabel(date.weekday()+" · "+ChurchDate.full(date.civil,date.locale)));
         for(String title:CommemorationUi.titles(date,date.record(a.data)))ui.above(body,ui.body(title,ui.ink),6);
         body.addView(ui.link(R.drawable.ic_book,en?"Readings and rubrics":"Читання та устав","",()->LiturgicalDetails.show(a,date)));
+        body.addView(ui.link(R.drawable.ic_book,en?"Psalter":"Псалтир",en?"20 kathismas":"20 кафизм",()->PsalterReader.show(a,date)));
         List<ServiceTexts.Section> sections=ServiceTexts.forDay(date.jdn,date.calendarStyle,en);
         if(!sections.isEmpty()){
             ui.heading(body,en?"For the reader and choir":"Для читця й хору");

@@ -35,6 +35,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 14b. Синаксар і тлумачення · 12 bilingual lives, 24 date links, 7 historical events. Existing editorial commentary links match 171 Ukrainian and 536 English readings. Different source corpora. No association of saints with professions or requests.
 
+15b. Псалтир · Open Service preparation → Psalter for the daily rule, 20 kathismas and source text in the selected language.
+
 ## План · Scope
 - 24, 16. Спільна логіка і пошук · Parity, rank coverage, reading and service filters.
 - 10, 11, 22. Пом’яник, іменини та дні пам’яті · Private prayer lists, name days, commemorations, backup.
