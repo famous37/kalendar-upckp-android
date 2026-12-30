@@ -1,3 +1,4 @@
+import {showOfflinePacks} from './offline-packs.mjs';
 import {showPsalter} from './psalter.mjs';
 import {showSaintLibrary} from './saint-library.mjs';
 import {appendPatristic} from './patristic-reader.mjs';
@@ -239,16 +240,7 @@ function reminders(){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/calendar;charset=utf-8'}));a.download='calendar-reminder.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
  }
 }
-async function offline(){
- const button=$('#offlineArt'),label=button.querySelector('span');button.disabled=true;
- try{
- if(!navigator.serviceWorker?.controller)throw Error('worker');
- const files=[...credits.map(x=>'art/'+x.id+'.webp'),...(await (await fetch('./data/print-files.json')).json())];
- let done=0;
- async function load(){while(files.length){let name=files.pop();const r=await fetch('./data/'+name);if(!r.ok)throw Error(name);await r.arrayBuffer();label.textContent=++done+' / '+(done+files.length)}}
- await Promise.all([load(),load(),load()]);label.textContent=tr('Ілюстрації збережено','Images saved');
- }catch{label.textContent=tr('Перезавантажте сторінку й повторіть','Reload and retry');button.disabled=false}
-}
+function offline(){showOfflinePacks({tr,open,credits})}
 function settings(){
  const field=(key,label,choices,value=state[key])=>
   '<label>'+label+'<select data-setting="'+key+'">'+options(choices,String(value))+'</select></label>';
@@ -274,7 +266,7 @@ function settings(){
   tool('postcard','share',tr('Створити листівку','Create a card'))+
   tool('synaxarion','book',tr('Синаксар','Synaxarion'))+
   tool('gallery','book',tr('Галерея ікон','Icon gallery'))+
-  tool('offline','download',tr('Зберегти ілюстрації офлайн','Save illustrations offline'))+
+  tool('offline','download',tr('Матеріяли офлайн','Offline content'))+
   tool('article','info',tr('Про календар','About the calendar'));
  open(tr('Налаштування','Settings'),'<div class="preferences">'+
   group(tr('Календар','Calendar'),calendar)+group(tr('Оформлення','Appearance'),display)+
