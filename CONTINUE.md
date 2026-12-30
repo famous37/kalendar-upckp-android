@@ -212,6 +212,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 90. Для довгих українських заголовків Октоїха додано місця можливого перенесення в обох версіях. Вихідний текст піснеспівів залишено без змін. Both readers use discretionary breaks for Ukrainian compound labels only. Tested the reading view at 150% interface scale and 165% service text.
 
+91. За першого відкриття браузер чекає на готовність офлайн-сховища й дає скасувати перевірку. First-run storage waits for this tab’s service worker, with cancellation, retry and a bounded timeout. Verified both languages with a deliberately delayed installation and all nine inventory groups.
+
 ### Повторна перевірка · Reproduce
 
 Use the extracted browser artifact from the verified run as `preview`. A raw repository checkout does not contain the generated engine and Bible packs.

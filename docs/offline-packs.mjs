@@ -1,3 +1,25 @@
+// On a first visit the page can render before the offline worker finishes installing.
+// Wait only for this tab to be controlled. A registration on its own cannot answer.
+export async function waitForCalendarWorker(service,signal,timeout=15000){
+  if(!service||signal.aborted)throw Error('Offline worker unavailable');
+  if(service.controller)return service.controller;
+  return new Promise((resolve,reject)=>{
+    const finish=worker=>{
+      clearTimeout(timer);
+      service.removeEventListener('controllerchange',changed);
+      signal.removeEventListener('abort',cancel);
+      if(worker)resolve(worker);
+      else reject(Error('Offline worker unavailable'));
+    };
+    const changed=()=>{if(service.controller)finish(service.controller)};
+    const cancel=()=>finish(null);
+    const timer=setTimeout(cancel,timeout);
+    signal.addEventListener('abort',cancel,{once:true});
+    service.addEventListener('controllerchange',changed);
+    changed();
+  });
+}
+
 // Ask the controlling worker for its exact cache and precache list. Never scan
 // unrelated sites under the same origin or report a stale release as available.
 function activeInventory(worker){
@@ -178,9 +200,13 @@ export function showOfflinePacks({tr,open,credits}){
     rows.replaceChildren();
     status.textContent=tr('Скасовано. Уже внесені зміни збережено. Перевірте стан ще раз.','Cancelled. Completed changes remain. Check the files again.');
   };
-  async function connect(){
-    const worker=navigator.serviceWorker?.controller;
-    if(!worker||!globalThis.caches)throw Error('No active offline worker');
+  async function connect(signal){
+    if(!globalThis.caches)throw Error('Storage unavailable');
+    const service=navigator.serviceWorker;
+    if(service&&!service.controller)status.textContent=tr('Готуємо календар для роботи без мережі…','Preparing the calendar for offline use…');
+    const worker=await waitForCalendarWorker(service,signal);
+    if(!active(signal))throw Error('Cancelled');
+    status.textContent=tr('Перевіряємо файли…','Checking files…');
     const {name,files,packRefresh,integrity={}}=await activeInventory(worker);
     if(worker!==navigator.serviceWorker.controller||!await caches.has(name))throw Error('Cache changed');
     const cache=await caches.open(name),base=worker.scriptURL;
@@ -231,7 +257,7 @@ export function showOfflinePacks({tr,open,credits}){
     rows.replaceChildren();
     status.textContent=tr('Перевіряємо файли…','Checking files…');
     try{
-      const connection=await connect();
+      const connection=await connect(signal);
       const {worker,cache,base,files,packRefresh,integrity}=connection;
       const hashes=new Map(files.map(file=>[new URL(file,base).href,integrity[file]]));
       if(!active(signal))return;

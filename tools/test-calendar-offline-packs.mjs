@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {groupFiles,cachedBytes,auditFiles,optionalPaths,updateOptional} from '../docs/offline-packs.mjs';
+import {waitForCalendarWorker,groupFiles,cachedBytes,auditFiles,optionalPaths,updateOptional} from '../docs/offline-packs.mjs';
 const files=['./index.html','./data/print-files.json','./data/readings-uk.json','./data/readings-en.json','./data/fonts/NotoSerif-Bold.ttf','./data/print-art/pascha.webp','./pdfkit.js'];
 const credits=[{id:'nativity'},{id:'john_1'}];
 const prints=['print-art/pascha.webp','print-art/nativity.webp'];
@@ -73,3 +73,19 @@ assert.equal(audited.count,1);
 assert.deepEqual(audited.missing,[new URL(bookFiles[0],base).href]);
 assert.equal(audited.bytes,11);
 console.log('Detected a same-size, valid JSON substitution in a protected offline book');
+
+const service=new EventTarget(),firstRun=new AbortController();
+const startup=waitForCalendarWorker(service,firstRun.signal);
+service.dispatchEvent(new Event('controllerchange'));
+service.controller={scriptURL:base};
+service.dispatchEvent(new Event('controllerchange'));
+assert.equal(await startup,service.controller);
+assert.equal(await waitForCalendarWorker(service,signal),service.controller);
+service.controller=null;
+const waiting=waitForCalendarWorker(service,firstRun.signal);
+firstRun.abort();
+await assert.rejects(waiting);
+await assert.rejects(waitForCalendarWorker(service,firstRun.signal));
+await assert.rejects(waitForCalendarWorker(service,signal,2));
+await assert.rejects(waitForCalendarWorker(undefined,signal));
+console.log('First visit, existing controller, cancellation, timeout and unavailable storage verified');
