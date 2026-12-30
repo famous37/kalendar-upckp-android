@@ -64,3 +64,15 @@ Compared on 2026-12-30. Slavonic 21–60, 149–177, 356–382. Parallel Slavoni
 - [Слов’янська паралель](https://octoechos.org/t5-4-wednesday.html)
 - [Українське видання](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-5-sereda/)
 - [Грецький Октоїх](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone5Wed.htm)
+
+## Глас 5. Піснеспіви четверга
+
+Перевірено 32 позиції в семи групах обома мовами. 29 нових перекладів і три посилання. Стихири святителю Миколаю не мають умови відсутности Мінеї. Після другої кафизми окремий повтор сідального за віршем. Першу стихиру на стиховні утрені взято з вечірні, у другій збережено окреме читання «всеоружие». У блаженних сім позицій. Строфа про драхму стоїть перед Троїчним, тоді як у грецькому виданні вона вже після «Слава». Тексти подано на редакторську перевірку.
+
+Compared on 2026-12-30. Slavonic 21–58, 155–182, 349–380. Parallel Slavonic 437–472, 567–592 and 760–793. Ukrainian Wednesday evening 250–287 and Thursday 22–49, 214–245. Greek 2–98 and 645–700.
+
+- [Українська вечірня](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-5-sereda/)
+- [Слов’янський Октоїх](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/5_5.html)
+- [Слов’янська паралель](https://octoechos.org/t5-5-thursday.html)
+- [Українське видання](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-5-chetver/)
+- [Грецький Октоїх](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone5Thu.htm)

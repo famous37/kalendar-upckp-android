@@ -12,7 +12,7 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 ### Наступний блок · Next work
 
-- Етап 180. Додати піснеспіви четверга п’ятого гласу. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
+- Етап 181. Додати піснеспіви п’ятниці п’ятого гласу. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
 - Check Greek, Slavonic and Ukrainian witnesses. Keep the independent counts in `tools/octoechos_edition.py` aligned with the checked sources, including first lines, explicit repetitions and any variants in the Saturday condition. Review both generated indices with `python3 tools/build-octoechos.py --refresh-index`. Keep one commit per block.
 - Для 25 травня при збігу з Вознесінням потрібен окремий місцевий припис. Слово «спасительному» лишено без наголосу до прямого підтвердження. The 25 May coincidence and the unmarked adjective still need direct local evidence.
 
@@ -393,6 +393,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 178. Вівторок п’ятого гласу. 31 позиція в сімох розділах, сім спільних текстів із понеділком. Перевірено обидві мови.
 
 179. Середа п’ятого гласу. 31 позиція, спільний перший тропар блаженних із понеділком. Перевірено прив’язку вечірні до вівторка.
+
+180. Четвер п’ятого гласу. 32 позиції. Другий сідальний містить повтор за вказівкою першоджерела в рядку 170. В обох мовах використано той самий переклад.
 
 ### Повторна перевірка · Reproduce
 
