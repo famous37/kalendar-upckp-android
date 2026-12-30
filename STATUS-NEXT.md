@@ -1,30 +1,30 @@
 # Календар УПЦ КП · 30 грудня 2026
 ## Android and browser · 30 December 2026
 
-**Робоча гілка, без нового APK.** Вихідний код обох версій збережено в `dev/calendar-next`. Перевірки засвідчують поведінку програми в описаних випадках. Вони не засвідчують повноти богослужбових книг. Стабільний випуск і публічний сайт без змін.
+**Робоча гілка, без нового APK.** Вихідний код обох версій збережено в `dev/calendar-next`. Перевірки засвідчують поведінку програми в описаних випадках. Вони не засвідчують повноти богослужбових книг. Стабільний випуск і публічний сайт без змін. Показники нижче зафіксовано на етапі 175. Подальші зміни наведено в [журналі](CONTINUE.md).
 
-**Development branch, no new APK.** This review supersedes the [alpha.2 inventory](AUDIT-4.3.0-alpha.2.md) for current development. Earlier emulator evidence and package checksums apply only to alpha.2. No production deployment.
+**Development branch, no new APK.** This review supersedes the [alpha.2 inventory](AUDIT-4.3.0-alpha.2.md) for current development. Earlier emulator evidence and package checksums apply only to alpha.2. No production deployment. This snapshot covers stage 175. Later changes are recorded in [the progress log](CONTINUE.md).
 
-[Код етапу 136 · Stage 136 source](https://github.com/famous37/kalendar-upckp-android/commit/fd9007ce113c81c9125b985adbd2e3fda7a9eb1b) · [Перевірки · Actions](https://github.com/famous37/kalendar-upckp-android/actions/runs/52733831394) · [Як відновити · Recovery](RESTORE.md) · [Хід роботи · Progress](CONTINUE.md)
+[Код етапу 175 · Stage 175 source](https://github.com/famous37/kalendar-upckp-android/commit/dc777358b948af73403ef6c422a49b9aae5901ec) · [Перевірки · Actions](https://github.com/famous37/kalendar-upckp-android/actions/runs/52741981165) · [Як відновити · Recovery](RESTORE.md) · [Хід роботи · Progress](CONTINUE.md)
 
 ## Відновлення · Recovery
 
-Останню копію розпаковано в новій теці. Дерево Git відновлено повністю. Архів містить 937 файлів. Ідентифікатор збігся з GitHub. Номер 4.3.0-alpha.3 (43003) зарезервовано в коді. APK для цієї версії ще немає.
+Останню копію розпаковано в новій теці. Дерево Git відновлено повністю. Архів містить 975 файлів. Ідентифікатор збігся з GitHub. Номер 4.3.0-alpha.3 (43003) зарезервовано в коді. APK для цієї версії ще немає.
 
-The Git tree rebuilt from 937 files matched the source commit. The portable archive contains source code only. The repository retains the history once the seven-day workflow artifact expires. Rebuilding requires the external dependencies described in [RESTORE.md](RESTORE.md). Never include personal records in a source archive.
+The Git tree rebuilt from 975 files matched the source commit. The portable archive contains source code only. The repository retains the history once the seven-day workflow artifact expires. Rebuilding requires the external dependencies described in [RESTORE.md](RESTORE.md). Never include personal records in a source archive.
 
 | Перевірка · Check | Значення · Value |
 |---|---|
-| Commit | `fd9007ce113c81c9125b985adbd2e3fda7a9eb1b` |
-| Git tree | `ee5cb8d590e65e27876cce2729e2ac5a0ad94f45` |
-| SHA-256 · fd9007ce113c source ZIP inside the artifact | `fa26648b23979551219a935cd841fd359354a3632808a137a3f64895afb89bd5` |
+| Commit | `dc777358b948af73403ef6c422a49b9aae5901ec` |
+| Git tree | `4541666ad572dfaaa45fbcb2a18b3f2d15b43e9e` |
+| SHA-256 · dc777358b948 source ZIP inside the artifact | `9186a32fcb156c10d956f0dc7080b06062fa1fb0a83ca06702440142f606a5f6` |
 
 ## 24 пункти · Current scope
 
 | № | Українською | English |
 |---|---|---|
 | 1 | Писання. Для кожного з 901 покликання доступні відповідні глави. Відмінності нумерації та окремого перекладу показано явно. | Scripture. All 901 references link to chapters. See edition breakdown below. |
-| 2 | [Октоїх офлайн](audit/OCTOECHOS-WITNESSES.md). По 72 добірки, 576 розділів, 2 659 позицій із повторами кожною мовою. Буденні канони утрені першого й другого гласів можна читати за піснями або окремо. Мінея охоплює [17 дат](audit/FIXED_HYMNS.md). | 24 Sunday canons across all tones. Tones 1 and 2 include 24 weekday Matins canons, 12 Compline canons and 12 selections of other hymns. The Ukrainian comparison links distinguish the civil evening from the service day. Editorial review is pending. |
+| 2 | [Октоїх офлайн](audit/OCTOECHOS-WITNESSES.md). На етапі 175 — по 120 добірок, 960 розділів і 4 560 позицій кожною мовою. У перших чотирьох гласах канони утрені доступні окремо й за піснями. Мінея охоплює [17 дат](audit/FIXED_HYMNS.md). | 24 Sunday canons across eight tones. Tones 1–4 have 48 weekday Matins canons, 24 Compline canons and 24 other selections. Each reading links to the corresponding English PDF and Ukrainian chapter or chapters. Editorial review is pending. |
 | 3 | Священник, дяк, реґент. Шість доборів служб, чотири розміри тексту, зміст і повернення до місця. [332 наголоси](audit/HYMN-ACCENTS.md) у 16 українських текстах. | All three roles have section navigation. Optional Ukrainian stress marks cover Sunday troparia and kontakia only. One adjective is deliberately left unmarked. |
 | 4 | [Десять груп Маркових глав](audit/MARK_CHAPTERS.md). Враховано перенесення передсвята Благовіщення та травневі збіги. Для Мінеї розрізнено нерухому пам’ять і перенесену службу. | The ordinary afterfeast pair is omitted for three May coincidences with the Sunday of the Fathers. Both evenings of Ascension are distinguished. The Third Finding on Ascension remains conditional in each role and office. The parish feast setting does not determine an order. |
 | 5 | За ввімкненого вечірнього перегляду й першого розділу «До богослужіння» читання перемикаються автоматично. | Evening preview switches the readings when service preparation is first. The civil date is retained. |
@@ -54,12 +54,14 @@ The Git tree rebuilt from 937 files matched the source commit. The portable arch
 |---|---:|---:|---:|---:|---:|
 | 1 | 3 | 12 | 6 | 6 | 1 045 |
 | 2 | 3 | 12 | 6 | 6 | 1 040 |
-| 3–8 | 18 | 0 | 0 | 0 | 574 |
-| Разом · Total | 24 | 24 | 12 | 12 | 2 659 |
+| [3](audit/OCTOECHOS-TONE-3.md) | 3 | 12 | 6 | 6 | 1 032 |
+| [4](audit/OCTOECHOS-TONE-4.md) | 3 | 12 | 6 | 6 | 1 046 |
+| 5–8 | 12 | 0 | 0 | 0 | 397 |
+| Разом · Total | 24 | 48 | 24 | 24 | 4 560 |
 
-На етапі 101 було 1 272 позиції. Додано 1 387 кожною мовою. Нині маємо 2 320 різних текстових рядків у кожній мові. Окрема позначка «двічі» не створює нового рядка. У суботу перший і другий гласи мають різні умови заупокійного канону. Наявність тексту не визначає призначення служби.
+На етапі 136 було 2 659 позицій. Додано 1 901 кожною мовою. Нині маємо по 3 919 різних текстових рядків. Позначка «двічі» не створює нового рядка. У суботу першого гласу є окрема вказівка на поминання над кутею. Для другого, третього й четвертого гласів залишено лише умову відсутности Мінеї. Сам календар не призначає заупокійної служби за цією ознакою.
 
-The reader offers 12 optional Matins pairs. Each ode contains the first canon followed by the second. Both remain accessible separately. The 64 Ukrainian chapters and 64 English PDFs in the online menu are external references and excluded from the offline totals. The working translations still require editorial review. Weekday material for Tones 3–8 remains open.
+The reader offers 24 Matins pairs and the individual canons. Each ode in the paired view retains the order of the two canons and the day’s own closing directions. The 64 Ukrainian chapters and 64 English PDFs in the online menu are external references. They are excluded from the offline totals. The working translations require editorial review. Weekday material for Tones 5–8 remains open.
 
 ## Писання · Scripture
 
@@ -76,13 +78,13 @@ The [source checks](tools/build-calendar-readings.py) keep four things distinct 
 
 ## Перевірки · Evidence
 
-Усі 34 етапи від 103 до 136 мають окремі коміти й успішні перевірки Android та браузера. Їхні ідентифікатори збережено в [журналі перевірок](audit/NEXT-COVERAGE.json). Етап 137 оновлює огляд і журнал. Вміст застосунків відповідає етапові 136.
+Усі етапи від 138 до 175 мають окремі збереження на GitHub. Для кожного перевірено Android і браузер. Номери запусків наведено в [журналі перевірок](audit/NEXT-COVERAGE.json). Під час першої перевірки етапу 141 затяглося отримання пакетів Ubuntu. Повторний запуск пройшов успішно. Починаючи з етапу 168, встановлення браузерів і самі тести мають окремі часові межі.
 
-- [Відтворення читання без мережі](tools/audit-octoechos-offline.mjs). У Chromium на екрані завширшки 320 пікселів перевірено 5 318 позицій українською й англійською разом. Після перезавантаження без мережі звірено тексти, заголовки, покликання, парні канони та збереження вибраного дня. No external request was made by either reader during this browser check.
-- У чистій теці зібрано мовні пакети із 937 файлів відновленого архіву. Обидва пакети збіглися з файлами вебзбірки побайтно. All 63 required web assets were independently checked against the hashes in the service worker.
-- [Android](https://github.com/famous37/kalendar-upckp-android/actions/runs/52733831394/job/163209783518) · 212/212 модульних тестів. Lint · 0 помилок, 6 попереджень. Перевірено 124 пари ресурсів двома мовами й позначення параметрів. Android tests compiled. No APK packaging, installation or device tests in this run.
-- [Web](https://github.com/famous37/kalendar-upckp-android/actions/runs/52733831394/job/163209783947) · Chromium, Firefox, WebKit. Перемикання мов, навігація, друк, адаптивна верстка. Chromium also verified offline reload and the English installation manifest.
-- [Виміри · Machine-readable evidence](audit/NEXT-COVERAGE.json) · [Вебверсія етапу 136](https://github.com/famous37/kalendar-upckp-android/actions/runs/52733831394). Перевірено 10 956 поєднань дати, стилю й мови за 2026–2030 роки. For each language, 12,635 rows have recognised references. Exact labels resolve 12,625 Ukrainian and 12,495 English rows. Alternate numbering raises these counts to 12,635 and 12,515. Including separate comparison passages, all 12,635 rows per language have an available source. This does not establish liturgical completeness.
+- [Відтворення читання без мережі](tools/audit-octoechos-offline.mjs). У Chromium на екрані завширшки 320 пікселів перевірено 9 120 позицій українською й англійською разом. Після перезавантаження без мережі звірено тексти, заголовки, покликання, парні канони та збереження вибраного дня. No external request was made by either reader during this browser check.
+- У чистій теці зібрано мовні пакети із 975 файлів відновленого архіву. Обидва пакети збіглися з файлами вебзбірки побайтно. All 63 required web assets were independently checked against the hashes in the service worker.
+- [Android](https://github.com/famous37/kalendar-upckp-android/actions/runs/52741981165/job/163237210994) · 212/212 модульних тестів. Lint · 0 помилок, 6 попереджень. Перевірено 124 пари ресурсів двома мовами й позначення параметрів. Android tests compiled. No APK packaging, installation or device tests in this run.
+- [Web](https://github.com/famous37/kalendar-upckp-android/actions/runs/52741981165/job/163237211448) · Chromium, Firefox, WebKit. Перемикання мов, навігація, друк, адаптивна верстка. Chromium also verified offline reload and the English installation manifest.
+- [Виміри · Machine-readable evidence](audit/NEXT-COVERAGE.json) · [Вебверсія етапу 175](https://github.com/famous37/kalendar-upckp-android/actions/runs/52741981165). Перевірено 10 956 поєднань дати, стилю й мови за 2026–2030 роки. For each language, 12,635 rows have recognised references. Exact labels resolve 12,625 Ukrainian and 12,495 English rows. Alternate numbering raises these counts to 12,635 and 12,515. Including separate comparison passages, all 12,635 rows per language have an available source. This does not establish liturgical completeness.
 - 39 420 поєднань ролей і фільтрів за 2027 рік. У 2 022 поєднаннях немає окремих текстів для вибраної служби. Загальний огляд дня має записи в усіх 2 190 поєднаннях мови, стилю та дати. Role-specific ordering retains all available sections. A special office may be empty even where the whole day has content.
 - 3 390 перевірок іменин, 180 перевірок історичних дат. У браузері перевірено обидві дати Василія Великого з поверненням до відкритого житія. [Compiled engine check](tools/audit-commemorations.mjs) includes 520 checks on 26 hymn dates, eight additional checks of assigned dates and 260 checks of the Gregorian restrictions. The years tested are 2027, 2099, 2100, 2799 and 2800.
 
@@ -114,7 +116,7 @@ The comparison of English reference keys found three civil dates with changed as
 
 ## До тестового APK · Before the next test APK
 
-1. Звірити потрібні уставні призначення, піснеспіви та наголоси з конкретним виданням для парафій УПЦ КП. Для продовження потрібні буденні служби гласів 3–8, подальша звірка перекладів та джерела для решти збігів. Немає прямого свідчення для наголосу «спасительному». Confirm the ecclesiastical edition, text reuse permissions, calendar styles and transfer rules. Do not automatically apply Julian combinations to Gregorian Pascha.
+1. Звірити потрібні уставні призначення, піснеспіви та наголоси з конкретним виданням для парафій УПЦ КП. Для продовження потрібні буденні служби гласів 5–8, подальша звірка перекладів та джерела для решти збігів. Немає прямого свідчення для наголосу «спасительному». Confirm the ecclesiastical edition, text reuse permissions, calendar styles and transfer rules. Do not automatically apply Julian combinations to Gregorian Pascha.
 2. Для решти житій, проповідей і тлумачень потрібні тексти й точні атрибуції обома мовами. Зберегти виключення образів. Continue bilingual source review and keep the artwork exclusion list.
 3. Розглянути [решту попереджень Android Lint](audit/ANDROID-NEXT.md) і постачання додаткових файлів. Звірити підпис до спроби оновити попередню тестову інсталяцію. Перед перенесенням даних зберегти особисту копію. Verify signing compatibility and migration before installing over a test build. Keep the stable version separate.
 4. Коли зміст узгоджено, провести окремий тест зі збиранням APK, звіренням файлів і запуском на емуляторі. Далі перевірити сповіщення, віджети, перезапуск, TalkBack, друк та імпорт календарів на фізичному телефоні. Real Android launcher, accessibility, alarm, printing and external calendar checks require the next device build.

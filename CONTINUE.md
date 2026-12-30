@@ -4,15 +4,15 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 ## Звідки продовжити · Resume here
 
-[Поточний огляд 24 пунктів · Current coverage](STATUS-NEXT.md) · [Відновлення · Recovery](RESTORE.md) · [Код · Source](https://github.com/famous37/kalendar-upckp-android/commit/fd9007ce113c81c9125b985adbd2e3fda7a9eb1b) · [Тести · Actions](https://github.com/famous37/kalendar-upckp-android/actions/runs/52733831394)
+[Поточний огляд 24 пунктів · Current coverage](STATUS-NEXT.md) · [Відновлення · Recovery](RESTORE.md) · [Код · Source](https://github.com/famous37/kalendar-upckp-android/commit/dc777358b948af73403ef6c422a49b9aae5901ec) · [Тести · Actions](https://github.com/famous37/kalendar-upckp-android/actions/runs/52741981165)
 
-Починайте з вершини `dev/calendar-next`. Після етапів 30–136 нового APK ще немає. Звичайна перевірка компілює Android і тести та будує тимчасову браузерну версію. Стабільна гілка й GitHub Pages без змін. Іменини та дні пам’яті вибирає людина. Зберігайте обмеження щодо невстановлених зображень і липневого фраґмента КП-215.
+Починайте з вершини `dev/calendar-next`. Після етапів 30–175 нового APK ще немає. Звичайна перевірка компілює Android і тести та будує тимчасову браузерну версію. Стабільна гілка й GitHub Pages без змін. Іменини та дні пам’яті вибирає людина. Зберігайте обмеження щодо невстановлених зображень і липневого фраґмента КП-215.
 
 Start at the branch tip, including the latest review. Preserve one commit per stage and validate both languages. Avoid the device packaging marker during source work. Version 4.3.0-alpha.3 (43003) is reserved for testing. Verify signing compatibility before packaging. See the current review for the remaining source and hardware checks.
 
 ### Наступний блок · Next work
 
-- Етап 182. Звірити повний тиждень піснеспівів і додати суботу п’ятого гласу. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
+- Етап 183. Звірити повний тиждень піснеспівів і додати суботу п’ятого гласу. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
 - Check Greek, Slavonic and Ukrainian witnesses. Keep the independent counts in `tools/octoechos_edition.py` aligned with the checked sources, including first lines, explicit repetitions and any variants in the Saturday condition. Review both generated indices with `python3 tools/build-octoechos.py --refresh-index`. Keep one commit per block.
 - Для 25 травня при збігу з Вознесінням потрібен окремий місцевий припис. Слово «спасительному» лишено без наголосу до прямого підтвердження. The 25 May coincidence and the unmarked adjective still need direct local evidence.
 
@@ -397,6 +397,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 180. Четвер п’ятого гласу. 32 позиції. Другий сідальний містить повтор за вказівкою першоджерела в рядку 170. В обох мовах використано той самий переклад.
 
 181. П’ятниця п’ятого гласу. Перевірено 31 позицію в сімох розділах. Одинадцять текстів використано повторно зі збереженням власних позначок славослів’я.
+
+182. Відновлено копії 156 і 175. Перевірено 38 запусків GitHub Actions для етапів 138–175. Для 175 збігаються всі 975 файлів дерева Git і обидва пакети Октоїха. У браузері звірено 9 120 позицій офлайн. Окремо перевірено 10 956 поєднань дати, стилю та мови. Дані огляду зафіксовано на етапі 175.
 
 ### Повторна перевірка · Reproduce
 

@@ -1,6 +1,6 @@
-# Android · Перевірка етапу 136 / Stage 136 verification
+# Android · Перевірка етапу 175 / Stage 175 verification
 
-[Звіт Android / Android job](https://github.com/famous37/kalendar-upckp-android/actions/runs/52733831394/job/163209783518) · 212/212 · Android Lint 0 errors, 6 warnings.
+[Звіт Android / Android job](https://github.com/famous37/kalendar-upckp-android/actions/runs/52741981165/job/163237210994) · 212/212 · Android Lint 0 errors, 6 warnings.
 
 Перевірено код і компіляцію тестів для пристрою. Тестового пакета не створено. Попередження залишено видимими. Перед випуском кожну групу можна перевірити окремо.
 
@@ -13,7 +13,7 @@ Unit tests ran and instrumentation tests compiled. The device suite was not exec
 | UnusedTranslation | 1 | Для системної російської мови ярлики українські. Validate the launcher fallback and the two choices in the language picker. |
 | ViewConstructor | 2 | CalendarToggle і DayList створюються в коді. Review custom constructors before introducing XML inflation. |
 
-У класі ReaderSelectionsTest є десять сценаріїв. Додано спільне читання обох канонів за піснями й перевірку цивільного вечора в другому гласі. Перевіряються зміна гласу й дня служби, повернення до списку, вечір напередодні, суботні хвалітні, ірмос восьмого гласу, пошкоджений Октоїх, добірки псалмів, граничні номери та пошук апостолів. Ці тести скомпільовано. Запуск на пристрої ще попереду.
+У класі ReaderSelectionsTest є одинадцять сценаріїв. Для середи третього гласу перевіряється перехід з повечір’я на обидва канони утрені й зміна прикінцевих молитов. Додано спільне читання обох канонів за піснями й перевірку цивільного вечора в другому гласі. Перевіряються зміна гласу й дня служби, повернення до списку, вечір напередодні, суботні хвалітні, ірмос восьмого гласу, пошкоджений Октоїх, добірки псалмів, граничні номери та пошук апостолів. Ці тести скомпільовано. Запуск на пристрої ще попереду.
 
 ReaderSelectionsTest is included in the explicit device suite. Android compilation and unit results do not demonstrate touch handling, TalkBack operation, or successful execution on an emulator. Check the keyboard on narrow screens and repeat with a large system font.
 

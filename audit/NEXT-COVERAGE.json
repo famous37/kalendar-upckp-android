@@ -1,5 +1,5 @@
 {
-  "preview": "fd9007ce113c81c9125b985adbd2e3fda7a9eb1b",
+  "preview": "dc777358b948af73403ef6c422a49b9aae5901ec",
   "dateRange": [
     {
       "lang": "uk",
@@ -878,7 +878,7 @@
   },
   "assets": {
     "count": 999,
-    "combinedDigest": "1cd687cc700d3d63bbe7bdbd5510729dc78ea9d95f3f5012d116f4358f3dd76a",
+    "combinedDigest": "70e7e5667169b9386e3da9bae605afb1640cb3fc4a9fed007d578c915d3699c9",
     "uk": {
       "inventory": 901,
       "exact": 900,
@@ -919,7 +919,7 @@
     "context": 9,
     "totalEnglishLinks": 1397
   },
-  "webRun": 52733831394,
+  "webRun": 52741981165,
   "recovery": [
     {
       "stage": 63,
@@ -1016,11 +1016,27 @@
       "files": 937,
       "archiveSHA256": "fa26648b23979551219a935cd841fd359354a3632808a137a3f64895afb89bd5",
       "gitWriteTreeChecked": true
+    },
+    {
+      "stage": 156,
+      "commit": "a767cc6763621fceced097b6f3ed2d4b75341683",
+      "tree": "21054e64a070990c90bf5d9e3354068789e65386",
+      "files": 956,
+      "archiveSHA256": "077545289982ec62c3bfa5a58092c629598c6784ca7e69e4beba895810e93ff6",
+      "gitWriteTreeChecked": true
+    },
+    {
+      "stage": 175,
+      "commit": "dc777358b948af73403ef6c422a49b9aae5901ec",
+      "tree": "4541666ad572dfaaa45fbcb2a18b3f2d15b43e9e",
+      "files": 975,
+      "archiveSHA256": "9186a32fcb156c10d956f0dc7080b06062fa1fb0a83ca06702440142f606a5f6",
+      "gitWriteTreeChecked": true
     }
   ],
   "validation": {
-    "source": "fd9007ce113c81c9125b985adbd2e3fda7a9eb1b",
-    "workflow": 52733831394,
+    "source": "dc777358b948af73403ef6c422a49b9aae5901ec",
+    "workflow": 52741981165,
     "tests": 212,
     "failed": 0,
     "skipped": 0,
@@ -1036,8 +1052,8 @@
     "apkBuilt": false,
     "deviceTestsRun": false,
     "deviceTestsCompiled": true,
-    "androidJob": 163209783518,
-    "webJob": 163209783947
+    "androidJob": 163237210994,
+    "webJob": 163237211448
   },
   "stageRuns": [
     {
@@ -1465,6 +1481,234 @@
       "commit": "fd9007ce113c81c9125b985adbd2e3fda7a9eb1b",
       "run": 52733831394,
       "result": "success"
+    },
+    {
+      "stage": 138,
+      "commit": "44ffe9aaad39d73f95ef192a4a0745e631dcc5a1",
+      "run": 52735689950,
+      "result": "success"
+    },
+    {
+      "stage": 139,
+      "commit": "ce2f0fe3d0356676fb8698d1389634a1cb3bf29d",
+      "run": 52735876328,
+      "result": "success"
+    },
+    {
+      "stage": 140,
+      "commit": "c7c22061cf681d0e8672c2b35902c52e0687564d",
+      "run": 52735900340,
+      "result": "success"
+    },
+    {
+      "stage": 141,
+      "commit": "55b60ba1b3a49c433bf827f7b557b759d844b24a",
+      "run": 52736106191,
+      "result": "success"
+    },
+    {
+      "stage": 142,
+      "commit": "bd318267d2e5aaf7e94ec4b8fba6c23fd542b135",
+      "run": 52736130780,
+      "result": "success"
+    },
+    {
+      "stage": 143,
+      "commit": "3aeff105221dc0759d6368cc3b767c4dc4d22189",
+      "run": 52736481223,
+      "result": "success"
+    },
+    {
+      "stage": 144,
+      "commit": "95db15d4b6d22489597d043cd0c8e58f548158b0",
+      "run": 52736609515,
+      "result": "success"
+    },
+    {
+      "stage": 145,
+      "commit": "a48b8ab7665f16e8890169f26f5616a47377dfb8",
+      "run": 52736638040,
+      "result": "success"
+    },
+    {
+      "stage": 146,
+      "commit": "89e7b9d64dc5dedaf2e436e597c76c30b58d251a",
+      "run": 52736745747,
+      "result": "success"
+    },
+    {
+      "stage": 147,
+      "commit": "391b93516065a7f97b7383ef50876a94e4e9ca1f",
+      "run": 52737022596,
+      "result": "success"
+    },
+    {
+      "stage": 148,
+      "commit": "0da4718190816ec8c8461e91071c7d70361d0635",
+      "run": 52737057660,
+      "result": "success"
+    },
+    {
+      "stage": 149,
+      "commit": "5ff235b8d74413732e3e34655ecddfd4636e8c86",
+      "run": 52737334160,
+      "result": "success"
+    },
+    {
+      "stage": 150,
+      "commit": "d71b3b33a6ce6eceded49903425ccdb29d17fe34",
+      "run": 52737359538,
+      "result": "success"
+    },
+    {
+      "stage": 151,
+      "commit": "db1e276f258f534342ed429154d1dc04ed378cb0",
+      "run": 52737394786,
+      "result": "success"
+    },
+    {
+      "stage": 152,
+      "commit": "70c76ddb90b1b3ee1d3dc83ec932ff881ebdfc63",
+      "run": 52737912953,
+      "result": "success"
+    },
+    {
+      "stage": 153,
+      "commit": "0cfef84a4c933c32f62007730d57fd8144769ce4",
+      "run": 52737935006,
+      "result": "success"
+    },
+    {
+      "stage": 154,
+      "commit": "12201143934e5a5621d8a773167acaad53f8989a",
+      "run": 52738327769,
+      "result": "success"
+    },
+    {
+      "stage": 155,
+      "commit": "620f77ab8c1de00bb8ce868e8cb24429ac8608ab",
+      "run": 52738352781,
+      "result": "success"
+    },
+    {
+      "stage": 156,
+      "commit": "a767cc6763621fceced097b6f3ed2d4b75341683",
+      "run": 52738861664,
+      "result": "success"
+    },
+    {
+      "stage": 157,
+      "commit": "c9759f7b139195a9f1610205c61b70b91cdcfdd0",
+      "run": 52739117370,
+      "result": "success"
+    },
+    {
+      "stage": 158,
+      "commit": "e1abbb39d82a11cf2c2d358ea443318337ea84de",
+      "run": 52739146421,
+      "result": "success"
+    },
+    {
+      "stage": 159,
+      "commit": "b782f448235f18aa5b4fef1b263220ab40457735",
+      "run": 52739173757,
+      "result": "success"
+    },
+    {
+      "stage": 160,
+      "commit": "d8b053e1988353313484441717c96ad7ca0f48dc",
+      "run": 52739241091,
+      "result": "success"
+    },
+    {
+      "stage": 161,
+      "commit": "005a2973f59b8e1b697ecb44a3c96dda860b4712",
+      "run": 52739520145,
+      "result": "success"
+    },
+    {
+      "stage": 162,
+      "commit": "96875be4c3d39bc4a5c2fdb95b203560307eaa3d",
+      "run": 52739777792,
+      "result": "success"
+    },
+    {
+      "stage": 163,
+      "commit": "b10a5057d4c72ca9c0f0e492301c4c525c319647",
+      "run": 52739804487,
+      "result": "success"
+    },
+    {
+      "stage": 164,
+      "commit": "c899a50efc2daf4f51a82f5cc02511dac296c4c0",
+      "run": 52739830456,
+      "result": "success"
+    },
+    {
+      "stage": 165,
+      "commit": "24bef557d81efe808b569a41320f5a881f491e51",
+      "run": 52739854294,
+      "result": "success"
+    },
+    {
+      "stage": 166,
+      "commit": "5f14786010b058a90164f4057f9e13da72100717",
+      "run": 52739911658,
+      "result": "success"
+    },
+    {
+      "stage": 167,
+      "commit": "53742acef6be20d32dde634eaea9bd8e8f402259",
+      "run": 52740460643,
+      "result": "success"
+    },
+    {
+      "stage": 168,
+      "commit": "6c963d427f9bb19aa537abb2affa9dec58a21676",
+      "run": 52740483163,
+      "result": "success"
+    },
+    {
+      "stage": 169,
+      "commit": "552a59d5b74408a9343a881eb81ea219e431bd8d",
+      "run": 52740716062,
+      "result": "success"
+    },
+    {
+      "stage": 170,
+      "commit": "880d11436058e13d30b360df4a50b56ff500d1ee",
+      "run": 52740734874,
+      "result": "success"
+    },
+    {
+      "stage": 171,
+      "commit": "7dc8e874346cc670f2f821a0eeee971e1b67758e",
+      "run": 52740759448,
+      "result": "success"
+    },
+    {
+      "stage": 172,
+      "commit": "01a5869d8cbdb4c2c78d48c1e13533cc889063b6",
+      "run": 52741037839,
+      "result": "success"
+    },
+    {
+      "stage": 173,
+      "commit": "33ca68f314618bce6e01fcf4001355454177e422",
+      "run": 52741109526,
+      "result": "success"
+    },
+    {
+      "stage": 174,
+      "commit": "757629e39905ea7ffc711937569ae5da3553013a",
+      "run": 52741464596,
+      "result": "success"
+    },
+    {
+      "stage": 175,
+      "commit": "dc777358b948af73403ef6c422a49b9aae5901ec",
+      "run": 52741981165,
+      "result": "success"
     }
   ],
   "independentChecks": {
@@ -1488,39 +1732,41 @@
       "uk",
       "en"
     ],
-    "selectionsPerLanguage": 72,
-    "sectionsPerLanguage": 576,
-    "rowsPerLanguage": 2659,
+    "selectionsPerLanguage": 120,
+    "sectionsPerLanguage": 960,
+    "rowsPerLanguage": 4560,
     "provisionalIrmosPlacementsPerLanguage": 0,
     "sundayCanons": 24,
-    "weekdayHymnSelections": 12,
-    "weekdayCompline": 12,
-    "weekdayMatinsCanons": 24,
-    "weekdayIncipits": 1906,
-    "weekdayRepeats": 28,
-    "offlineRenderedPerLanguage": 2659,
+    "weekdayHymnSelections": 24,
+    "weekdayCompline": 24,
+    "weekdayMatinsCanons": 48,
+    "weekdayIncipits": 3807,
+    "weekdayRepeats": 59,
+    "offlineRenderedPerLanguage": 4560,
     "translationReview": "pending",
-    "source": "fd9007ce113c81c9125b985adbd2e3fda7a9eb1b",
-    "distinctTextStringsPerLanguage": 2320,
+    "source": "dc777358b948af73403ef6c422a49b9aae5901ec",
+    "distinctTextStringsPerLanguage": 3919,
     "weekdayTones": [
       1,
-      2
+      2,
+      3,
+      4
     ],
     "weekdayRepeatMeaning": "Explicit twice cues on troparia",
-    "pairedMatinsPerLanguage": 12,
-    "comparisonLinksPerLanguage": 84,
+    "pairedMatinsPerLanguage": 24,
+    "comparisonLinksPerLanguage": 264,
     "externalEditionDestinations": 128,
     "sha256": {
-      "uk": "c583752425e084370b2f5ee21f737f533d4cdb2b8d757703bb32e5b5e94e277c",
-      "en": "98b3d30eb36151a551d861dc2e21506783ba59c390043d6030f13caa4d30c308"
+      "uk": "92490753cc21c073e00d20cf74adda490d2bddcb0ddd310c672dfda92659647c",
+      "en": "4a61360c36c27e20bf953aef20d1f89025ef9e0e710fb641d66be572e7c2bf52"
     },
     "reviewedVariantPlacements": {
       "workingTranslations": true,
       "editorialSignoff": false
     },
     "offlineBrowserWidth": 320,
-    "weekdayPositions": 1906,
-    "registeredBilingualEntriesExcludingJava": 2231
+    "weekdayPositions": 3807,
+    "registeredBilingualEntriesExcludingJava": 3823
   },
   "stressMarks": {
     "language": "uk",
