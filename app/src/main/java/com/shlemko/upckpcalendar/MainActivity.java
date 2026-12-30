@@ -632,6 +632,7 @@ public final class MainActivity extends Activity {
             if (!line.isEmpty()) lines.add(CommemorationUi.label(date,line));
         lines.addAll(item.saints);
         for(String line:lines)msg.append("\n\n").append(line);
+        msg.append("\n\n").append(CalendarLink.day(date.civil,date.calendarStyle));
         Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, msg.toString());
         startActivity(Intent.createChooser(send, getString(R.string.share_day)));
     }

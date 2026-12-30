@@ -1,0 +1,16 @@
+# Церковний календар · Orthodox Church Calendar
+Робоча гілка dev/calendar-next. Збірка Android має суфікс .personaltest. Стабільні APK, Google Play і Pages не оновлюються.
+Development starts at Android 98f801e and web 0d3d553. Check both jobs for each exact SHA in Calendar · Android and web validation. Use one commit per stage, both languages and both clients. Never use the July KP-215 crop.
+
+## Хід роботи · Progress
+1. Пошук і поширення · Bilingual search, civil year, style-aware date links, upcoming dates. Legacy website ignores style until updated.
+
+## План · Scope
+- 24, 16. Спільна логіка і пошук · Parity, rank coverage, reading and service filters.
+- 10, 11, 22. Пом’яник, іменини та дні пам’яті · Private prayer lists, name days, commemorations, backup.
+- 14, 15, 12. Рік, тиждень, порівняння стилів, пости · Year, week, calendar comparison and fasting.
+- 5, 13, 17, 18, 23. Вечірній перегляд, сповіщення, віджети, вигляд дня, ICS · Evening preview, alerts, widgets, day layouts and ICS.
+- 1, 7. Святе Письмо й тлумачення · Lectionary readings and authenticated patristic commentary tied to verses.
+- 6, 8, 9. Синаксар, іконографія, історія · Synaxarion, icon gallery, historical dates and verified sources.
+- 19, 20, 21. Друк, листівки, автономні пакети · Parish printing, shareable cards and offline packs.
+- 2, 3, 4. Піснеспіви й богослужіння · Verified liturgical texts, service order and rubrics.
