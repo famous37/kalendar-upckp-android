@@ -1,4 +1,3 @@
-import {auditOctoechos} from './audit-octoechos-offline.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {spawn} from 'node:child_process';
@@ -39,7 +38,6 @@ try {
     await new Promise(r=>setTimeout(r,150));
   }
   browser=await chromium.launch({headless:true});
-  for(const language of ['uk','en'])await auditOctoechos(browser,base,language,320);
   for(const locale of ['uk-UA','en-GB']){
     const pg=await browser.newPage({locale,timezoneId:'UTC',viewport:{width:320,height:710},serviceWorkers:'block'});
     await pg.clock.install({time:new Date('2027-01-06T17:59:10Z')});
@@ -58,31 +56,14 @@ try {
     await pg.locator('#officeSheet [data-action=passage]').filter({hasText:'2:1–12'}).first().waitFor();
     await pg.close();
   }
-  // An optional, reversible aid for the Ukrainian reading edition.
   for(const locale of ['uk-UA','en-GB']){
     const pg=await browser.newPage({locale,viewport:{width:320,height:710},serviceWorkers:'block'});
     await pg.goto(base+'#date=2027-08-01&style=julian');
     await pg.locator('[data-action^="service:"]').first().click();
-    const choir=pg.locator('[data-action^="office:"]').nth(2);
-    await choir.click();
-    await pg.locator('#officeParts section').first().waitFor();
-    for(const selector of ['#officeSelect','#officeScale','#officeJump'])await readableValue(pg,selector);
-    const box=pg.locator('#officeAccents'),rows=pg.locator('#officeParts [data-variant]');
-    if(locale==='uk-UA'){
-      const raw=await rows.allTextContents();
-      assert(raw.length>0);
-      assert(!await box.isChecked());
-      await box.check();
-      const marked=await rows.allTextContents();
-      assert(marked.every(t=>t.includes('́')));
-      assert.deepEqual(marked.map(t=>t.replaceAll('́','')),raw);
-      await pg.keyboard.press('Escape');
-      await choir.click();
-      assert(await box.isChecked());
-      await box.uncheck();
-      assert.deepEqual(await rows.allTextContents(),raw);
-    }else assert.equal(await box.count(),0);
-    assert(await pg.locator('#officeParts').evaluate(el=>el.scrollWidth<=el.clientWidth+2));
+    await pg.locator('[data-action^="serviceRead:"]').waitFor();
+    assert.equal(await pg.locator('[data-action^="office:"],[data-action^="octoechos:"],[data-books]').count(),0);
+    assert.equal(await pg.locator('.service .rubric-meta').count(),0);
+    assert(await pg.locator('.service').evaluate(el=>el.scrollWidth<=el.clientWidth+2));
     await pg.close();
   }
   for(const locale of ['uk-UA','en-GB']){
@@ -158,29 +139,6 @@ try {
   const explanation=page.locator('.service details').first();
   await explanation.locator('summary').click();
   assert((await explanation.innerText()).includes('Храмове свято'));
-  for(let r=0;r<3;r++){
-    await page.locator('[data-action^="office:"]').nth(r).click();
-    const list=page.locator('#officeParts section[data-office] h3');
-    assert((await list.count())>1);
-    assert.equal(await page.locator('#officeJump option').count(),1+await list.count());
-    await page.selectOption('#officeJump',String(await list.count()-1));
-    assert(await list.last().evaluate(e=>e===document.activeElement));
-    assert.equal(await page.inputValue('#officeJump'),'');
-    await page.locator('[data-contents]').click();
-    assert(await page.locator('#officeJump').evaluate(e=>e===document.activeElement));
-    await page.selectOption('#officeSelect','4');
-    assert.equal(await page.locator('#officeJump option').count(),1+await list.count());
-    await page.selectOption('#officeScale','2');
-    await page.locator('#officeParts .scripture-ref').filter({hasText:'1:1–17'}).first().click();
-    await page.locator('#verses .verse-label').first().waitFor();
-    await page.keyboard.press('Escape');
-    assert.equal(await page.inputValue('#officeSelect'),'4');
-    await page.keyboard.press('Escape');
-    await page.locator('[data-action^="office:"]').nth(r).click();
-    assert.equal(await page.inputValue('#officeSelect'),'4');
-    assert.equal(await page.inputValue('#officeScale'),'2');
-    await page.keyboard.press('Escape');
-  }
 
   await page.locator('[data-action^="psalter:"]').click();
   await page.locator('[data-psalm-set="0"]').click();
@@ -496,70 +454,7 @@ try {
   await page.locator('#packRows > *').first().waitFor();
   await page.locator('#dialog [data-action=close]').click();
   await page.locator('[data-action^="service:"]').first().click();
-  await page.locator('[data-action^="psalter:"]').click();
-  await page.keyboard.press('Escape');
-  await page.locator('[data-action^="octoechos:"]').click();
-  await page.selectOption('#octoechosTone','8');
-  assert.equal(await page.locator('[data-canon]').count(),3);
-  await page.locator('[data-canon="1"]').click();
-  assert.equal(await page.locator('#octoechosText summary').count(),8);
-  const fourth=page.locator('#octoechosText details').filter({hasText:'Ode 4'});
-  await fourth.locator('summary').click();
-  assert.match(await fourth.innerText(),/mystery of your dispensation/);
-  assert.doesNotMatch(await fourth.innerText(),/awaits verification/);
-  await page.keyboard.press('Escape');
-  await page.locator('[data-canon="2"]').click();
-  await fourth.locator('summary').click();
-  assert.match(await fourth.innerText(),/mystery of your dispensation/);
-  assert.doesNotMatch(await fourth.innerText(),/awaits verification/);
-  await page.keyboard.press('Escape');
-  assert.equal(await page.inputValue('#octoechosTone'),'8');
-  await page.selectOption('#octoechosTone','1');
-  const dayFilter=page.locator('#octoechosDay');
-  for(const [index,expected] of [27,3,4,4,4,4,4,4].entries()){
-    await dayFilter.selectOption(String(index));
-    assert.equal(await page.locator('[data-canon]').count(),expected);
-  }
-  await page.locator('[data-canon]').filter({hasText:'Friday evening'}).click();
-  assert.match(await page.locator('#octoechosText h3').innerText(),/Friday evening/);
-  assert.equal(await page.locator('#octoechosText summary').count(),9);
-  await page.keyboard.press('Escape');
-  assert.equal(await dayFilter.inputValue(),'7');
-  await page.selectOption('#octoechosTone','8');
-  assert(!(await dayFilter.isVisible()));
-  assert.equal(await page.locator('[data-canon]').count(),3);
-  await page.selectOption('#octoechosTone','1');
-  assert.equal(await dayFilter.inputValue(),'7');
-  await page.selectOption('#octoechosTone','2');
-  assert.equal(await dayFilter.inputValue(),'0');
-  await dayFilter.selectOption('2');
-  await page.locator('[data-canon]').filter({hasText:'Monday · hymns'}).click();
-  await page.locator('#octoechosText summary').first().click();
-  assert.equal(await page.locator('#octoechosText details[open] h4').filter({hasText:'if there is no Menaion'}).count(),3);
-  await page.keyboard.press('Escape');
-  await page.selectOption('#octoechosTone','1');
-  assert.equal(await dayFilter.inputValue(),'7');
-  await page.selectOption('#octoechosTone','2');
-  assert.equal(await dayFilter.inputValue(),'2');
-  await page.selectOption('#octoechosTone','1');
-  await dayFilter.selectOption('0');
-  await page.locator('[data-canon]').filter({hasText:'Tuesday · canon to St John'}).click();
-  assert.equal(await page.locator('#octoechosText summary').count(),8);
-  assert.match(await page.locator('#octoechosText a').last().getAttribute('href'),/hlas-1-vivtorok/);
-  await page.locator('#octoechosText summary').nth(6).click();
-  assert.equal(await page.locator('#octoechosText details[open] h4').count(),5);
-  await page.keyboard.press('Escape');
-  for(const weekday of ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']){
-    await page.locator('[data-canon]').filter({hasText:weekday+' · hymns'}).click();
-    const headings=page.locator('#octoechosText summary');
-    assert.equal(await headings.count(),7);
-    assert.equal(await headings.nth(4).textContent(),weekday==='Saturday'?'Matins · At the Praises':'Matins · After kathisma 3');
-    await headings.nth(4).click();
-    assert.equal(await page.locator('#octoechosText details[open] h4').count(),weekday==='Saturday'?6:weekday==='Monday'?2:3);
-    await page.keyboard.press('Escape');
-    assert.equal(await page.inputValue('#octoechosTone'),'1');
-  }
-  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('[data-action^="octoechos:"],[data-action^="office:"]').count(),0);
   await page.locator('[data-action^="psalter:"]').click();
   await page.locator('[data-psalm-set="4"]').click();
   assert.deepEqual(await page.locator('#dialog .rubrics h3').allTextContents(),['Psalm 83','Psalm 84','Psalm 85']);

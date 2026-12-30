@@ -137,7 +137,6 @@ final class OfficeReader {
         if(parts.size()>1)page.addView(ui.link(R.drawable.ic_book,en?"Service contents":"Зміст служби","",contents));
         page.addView(ui.link(R.drawable.ic_book,en?"Readings and rubrics":"Читання та устав","",()->LiturgicalDetails.show(activity,date)));
         page.addView(ui.link(R.drawable.ic_book,en?"Psalter":"Псалтир","",()->PsalterReader.show(activity,date)));
-        ServicePage.bookLink(activity,page,date,en);
         page.postOnAnimation(()->page.post(()->{
             if(generation!=update||!dialog.dialog.isShowing())return;
             int span=page.getHeight()+scroll.getPaddingTop()+scroll.getPaddingBottom()-scroll.getHeight();

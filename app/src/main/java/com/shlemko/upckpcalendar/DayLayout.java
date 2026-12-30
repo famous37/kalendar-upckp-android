@@ -117,22 +117,6 @@ final class DayLayout {
                 ui.above(block,line,5);
             }
         }
-        TextView chants=ui.button(en?"Show hymns and Psalter rule":"Показати піснеспіви й устав Псалтиря",()->{});
-        LinearLayout more=ui.column();more.setVisibility(View.GONE);
-        chants.setOnClickListener(v->{
-            boolean show=more.getVisibility()!=View.VISIBLE;
-            if(show&&more.getChildCount()==0){
-                for(ServicePlan.Part p:plan.select(ServicePlan.CHOIR,0)){
-                    if(p.type<=1)continue;
-                    ui.heading(more,p.title);
-                    for(String row:p.rows)ui.above(more,ui.reading(row,CalendarUi.READING_SP,ui.ink),6);
-                }
-            }
-            more.setVisibility(show?View.VISIBLE:View.GONE);
-            chants.setText(show?(en?"Hide hymns and Psalter rule":"Згорнути піснеспіви й устав Псалтиря"):
-                    (en?"Show hymns and Psalter rule":"Показати піснеспіви й устав Псалтиря"));
-        });
-        if(date.calendarStyle!=CalendarStyle.GREGORIAN){ui.above(block,chants,8);block.addView(more);}
         return block;
     }
     static void evening(MainActivity a,LinearLayout page,ChurchDate date,DaySections layout){

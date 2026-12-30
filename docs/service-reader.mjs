@@ -136,8 +136,6 @@ export function inlineOffice(j,{tr,esc,servicePlan,styleIndex,state,fd,rec,exact
   const title=j===state.j?'':exactTitles(date).map(t=>'<p>'+esc(t)+'</p>').join('');
   const section=p=>'<section><h4>'+esc(p.title)+'</h4>'+p.rows.map(t=>p.type<=1&&hasReading(t)?
     '<button class="scripture-ref" data-action="passage">'+esc(t)+'</button>':'<p>'+esc(t)+'</p>').join('')+'</section>';
-  const more=sections.filter(p=>p.type>1).map(section).join('');
   return '<article class="rubrics inline-office"><h3>'+esc(fd(date.civil))+'</h3>'+title+
-    sections.filter(p=>p.type<=1).map(section).join('')+(more?
-      '<details class="rubric-guidance"><summary>'+tr('Піснеспіви й устав Псалтиря','Hymns and Psalter rule')+'</summary>'+more+'</details>':'')+'</article>';
+    sections.filter(p=>p.type<=1).map(section).join('')+'</article>';
 }
