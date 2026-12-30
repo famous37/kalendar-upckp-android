@@ -76,3 +76,28 @@ Compared on 2026-12-30. Slavonic 21–58, 155–182, 349–380. Parallel Slavoni
 - [Слов’янська паралель](https://octoechos.org/t5-5-thursday.html)
 - [Українське видання](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-5-chetver/)
 - [Грецький Октоїх](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone5Thu.htm)
+
+## Tone 5 Friday hymns
+
+All seven groups follow the Slavonic order with 7, 4, 3, 4, 3, 4 and 6 positions. Eight doxological introductions are marked. No conditional sticheron occurs at Vespers.
+
+Both languages passed a separate render with the calendar generator. 7 groups, 31 positions, 20 new bilingual texts and 11 references. All references resolved. The translations await editorial review.
+
+- [Source](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/5_6.html)
+- [Parallel source](https://octoechos.org/t5-6-friday.html)
+- [Greek comparison](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone5Fri.htm)
+- [Ukrainian comparison source](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-5-pyatnytsya/)
+- [Ukrainian vespers source](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-5-chetver/)
+
+Checked on 2026-12-30. Slavonic 21–58, 147–173 and 358–384. Parallel Slavonic from 452, 576 and 786. Ukrainian Thursday evening 246–283, Friday morning 23–50 and 230–257. Greek 0–105 and 721–778 provide parallels where indicated.
+
+Thursday Vespers followed by all three Friday Matins sessional groups, the Matins aposticha and the Beatitudes. The fixed psalm verses and the canons are separate.
+
+- The Greek Friday sequence begins with different stichera at 7–30. Both Slavonic witnesses and Ukrainian 252–269 support the opening two sets here.
+- The direction at 35 changes the dedication to the Theotokos and retains the model. There is no condition concerning the Menaion.
+- The heading at 43 provides both the model and Glory and Both now. This Cross Theotokion recurs from Wednesday.
+- The after-ode-6 sessional hymn at Compline also begins with the Mother seeing Christ on the Cross. This occurrence belongs at parallel 584. It ends with an appeal to His goodness.
+- Friday has all glorifying Christ where Wednesday 161 speaks of fear. Greek 77 places the hymn after the second psalm reading.
+- The Slavonic Friday account says the demonic troops were defeated. Wednesday 176 speaks of flight.
+- The Friday hymn ends with a prayer for the salvation of our souls, unlike the request for great mercy in the related Monday hymn.
+- The Slavonic and Ukrainian texts give a Trinitarian hymn. Greek 774 has a different stanza about the Passion.
