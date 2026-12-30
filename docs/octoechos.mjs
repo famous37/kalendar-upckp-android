@@ -15,13 +15,13 @@ const inventory=[
   "1/2/angels/4,4,4,4,4,5,5,5",
   "1/3/penitential_tuesday/6,6,6,6,6,6,6,6/forerunner_tuesday",
   "1/3/forerunner_tuesday/5,5,5,5,5,6,5,6",
-  "1/4/cross_wednesday/6,6,6,6,6,6,6,6/theotokos_wednesday",
+  "1/4/cross_wednesday/6,6,6,6,6,6,6,6/theotokos_wednesday/magnificat",
   "1/4/theotokos_wednesday/5,4,4,4,4,4,4,4",
-  "1/5/apostles_thursday/5,5,5,5,5,5,5,5/nicholas_thursday",
+  "1/5/apostles_thursday/5,5,5,5,5,5,5,5/nicholas_thursday/magnificat",
   "1/5/nicholas_thursday/5,5,5,5,5,5,5,5",
-  "1/6/cross_friday/6,6,6,6,6,6,6,6/theotokos_friday",
+  "1/6/cross_friday/6,6,6,6,6,6,6,6/theotokos_friday/magnificat",
   "1/6/theotokos_friday/5,5,5,5,5,5,5,5",
-  "1/7/saints_saturday/6,6,6,6,6,6,6,6/departed_saturday",
+  "1/7/saints_saturday/6,6,6,6,6,6,6,6/departed_saturday/magnificat",
   "1/7/departed_saturday/7,5,5,5,6,5,5,5",
   "1/2/theotokos_supplicatory/5,5,5,5,5,1,5,5,5",
   "1/3/theotokos_supplicatory_tuesday/5,5,5,5,5,1,5,5,5",
@@ -38,7 +38,7 @@ const inventory=[
   "2/1/first_resurrection/4,4,4,4,4,4,4,4",
   "2/1/cross_resurrection/3,3,3,3,3,4,3,3",
   "2/1/theotokos/4,3,3,3,3,4,3,3",
-  "2/2/penitential/6,6,6,6,6,6,6,6/angels",
+  "2/2/penitential/6,6,6,6,6,6,6,6/angels/magnificat",
   "2/2/angels/5,4,5,4,4,4,5,4",
   "2/3/penitential_tuesday/6,6,6,6,6,6,6,6/forerunner_tuesday",
   "2/3/forerunner_tuesday/5,5,6,6,5,5,6,6",
@@ -65,17 +65,17 @@ const inventory=[
   "3/1/first_resurrection/4,4,4,4,4,4,4,4",
   "3/1/cross_resurrection/3,3,4,3,3,4,4,3",
   "3/1/theotokos/3,3,3,3,3,4,3,3",
-  "3/2/penitential/6,6,6,6,6,6,6,6/angels",
+  "3/2/penitential/6,6,6,6,6,6,6,6/angels/magnificat",
   "3/2/angels/5,5,5,5,4,4,5,4",
   "3/3/penitential_tuesday/6,6,6,6,6,6,6,6/forerunner_tuesday",
   "3/3/forerunner_tuesday/5,5,5,5,5,5,5,5",
-  "3/4/cross_wednesday/6,6,6,6,6,6,6,6/theotokos_wednesday",
+  "3/4/cross_wednesday/6,6,6,6,6,6,6,6/theotokos_wednesday/magnificat",
   "3/4/theotokos_wednesday/4,4,5,4,4,4,4,5",
-  "3/5/apostles_thursday/5,5,5,5,5,5,5,5/nicholas_thursday",
+  "3/5/apostles_thursday/5,5,5,5,5,5,5,5/nicholas_thursday/magnificat",
   "3/5/nicholas_thursday/5,5,5,5,5,5,5,5",
-  "3/6/cross_friday/6,6,6,6,6,6,6,6/theotokos_friday",
+  "3/6/cross_friday/6,6,6,6,6,6,6,6/theotokos_friday/magnificat",
   "3/6/theotokos_friday/5,5,5,5,5,5,5,5",
-  "3/7/saints_saturday/6,6,6,6,6,6,6,6/departed_saturday",
+  "3/7/saints_saturday/6,6,6,6,6,6,6,6/departed_saturday/magnificat",
   "3/7/departed_saturday/7,5,5,5,5,5,5,5",
   "3/2/theotokos_supplicatory/5,5,5,5,5,1,5,5,5",
   "3/3/theotokos_supplicatory_tuesday/5,5,5,5,5,1,5,5,5",
@@ -92,15 +92,15 @@ const inventory=[
   "4/1/first_resurrection/4,4,4,4,4,4,4,4",
   "4/1/cross_resurrection/4,4,4,4,4,4,4,4",
   "4/1/theotokos/3,3,4,4,3,4,4,4",
-  "4/2/penitential/6,6,6,6,6,6,6,6/angels",
+  "4/2/penitential/6,6,6,6,6,6,6,6/angels/magnificat",
   "4/2/angels/4,4,5,4,4,4,4,4",
-  "4/3/penitential_tuesday/6,6,6,6,6,6,6,6/forerunner_tuesday",
+  "4/3/penitential_tuesday/6,6,6,6,6,6,6,6/forerunner_tuesday/magnificat",
   "4/3/forerunner_tuesday/5,5,5,5,5,5,6,6",
   "4/4/cross_wednesday/6,6,6,6,6,6,6,6/theotokos_wednesday",
   "4/4/theotokos_wednesday/4,4,4,5,5,5,5,5",
   "4/5/apostles_thursday/5,5,5,5,5,5,5,5/nicholas_thursday/no-ending",
   "4/5/nicholas_thursday/5,5,6,5,5,5,6,6",
-  "4/6/cross_friday/6,6,6,6,6,6,6,6/theotokos_friday",
+  "4/6/cross_friday/6,6,6,6,6,6,6,6/theotokos_friday/magnificat",
   "4/6/theotokos_friday/5,5,5,5,5,5,5,5",
   "4/7/saints_saturday/6,6,6,6,6,6,6,6/departed_saturday",
   "4/7/departed_saturday/7,5,5,5,5,5,5,5",
@@ -143,7 +143,7 @@ export function validBookList(list){
     const b=list[i];
     if(!b||!Number.isInteger(b.tone)||!text(b.key)||!text(b.title)||!validSource(b.source)||
        !Array.isArray(b.groups))return false;
-    if(!Number.isInteger(b.day)||typeof b.evening!=='string'||
+    if(!Number.isInteger(b.day)||(b.evening!==''&&!text(b.evening))||
        text(b.evening)!==b.key.startsWith('theotokos_supplicatory'))return false;
     if(b.tone<1||b.tone>8||b.day<1||b.day>7)return false;
     const reference=b.day===1?'https://azbyka.ru/bogosluzhenie/oktoih-voskresnyj-glas-'+b.tone+'/':
@@ -161,7 +161,7 @@ export function validBookList(list){
     if('paired' in b){
       const next=list[i+1];
       if(!Array.isArray(b.paired)||b.paired.length!==3||!text(b.paired[0])||
-         typeof b.paired[1]!=='string'||(b.paired[2]!==''&&!text(b.paired[2]))||!next||b.evening||b.day===1||
+         (b.paired[1]!==''&&!text(b.paired[1]))||(b.paired[2]!==''&&!text(b.paired[2]))||!next||b.evening||b.day===1||
          b.paired[0]!==next.key||b.tone!==next.tone||b.day!==next.day||b.source!==next.source||
          b.groups.length!==8||!Array.isArray(next.groups)||next.groups.length!==8||
          b.groups.some((g,j)=>g?.[0]!==next.groups[j]?.[0]))return false;
@@ -175,7 +175,7 @@ export function validBookList(list){
       sizes.push(g[1].length);
     }
     if(b.tone+'/'+b.day+'/'+b.key+'/'+sizes.join(',')+(b.paired?'/'+b.paired[0]:'')+
-       (b.paired?.[2]===''?'/no-ending':'')!==inventory[i])return false;
+       (b.paired?.[1]?'/magnificat':'')+(b.paired?.[2]===''?'/no-ending':'')!==inventory[i])return false;
   }
   return true;
 }

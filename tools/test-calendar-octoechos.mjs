@@ -61,6 +61,22 @@ for(const lang of ['uk','en']){
  assert(!validBookList(absent));
  pair4.paired[2]=' ';
  assert(!validBookList(absent));
+ pair4.paired[2]='';
+ const song=absent.find(b=>b.tone===4&&b.key==='penitential').paired;
+ const afterEight=song[1];
+ assert(afterEight&&pair4.paired[1]==='');
+ for(const invalid of ['', ' ', true, null]){
+   song[1]=invalid;
+   assert(!validBookList(absent));
+ }
+ song[1]=afterEight;
+ pair4.paired[1]=afterEight;
+ assert(!validBookList(absent));
+ pair4.paired[1]='';
+ absent[0].evening=' ';
+ assert(!validBookList(absent));
+ absent[0].evening='';
+ assert(validBookList(absent));
  const missing=structuredClone(pack);
  delete missing.find(b=>b.paired).paired;
  assert(!validBookList(missing));

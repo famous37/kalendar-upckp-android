@@ -33,13 +33,13 @@ final class OctoechosReader {
         "1/2/angels/4,4,4,4,4,5,5,5",
         "1/3/penitential_tuesday/6,6,6,6,6,6,6,6/forerunner_tuesday",
         "1/3/forerunner_tuesday/5,5,5,5,5,6,5,6",
-        "1/4/cross_wednesday/6,6,6,6,6,6,6,6/theotokos_wednesday",
+        "1/4/cross_wednesday/6,6,6,6,6,6,6,6/theotokos_wednesday/magnificat",
         "1/4/theotokos_wednesday/5,4,4,4,4,4,4,4",
-        "1/5/apostles_thursday/5,5,5,5,5,5,5,5/nicholas_thursday",
+        "1/5/apostles_thursday/5,5,5,5,5,5,5,5/nicholas_thursday/magnificat",
         "1/5/nicholas_thursday/5,5,5,5,5,5,5,5",
-        "1/6/cross_friday/6,6,6,6,6,6,6,6/theotokos_friday",
+        "1/6/cross_friday/6,6,6,6,6,6,6,6/theotokos_friday/magnificat",
         "1/6/theotokos_friday/5,5,5,5,5,5,5,5",
-        "1/7/saints_saturday/6,6,6,6,6,6,6,6/departed_saturday",
+        "1/7/saints_saturday/6,6,6,6,6,6,6,6/departed_saturday/magnificat",
         "1/7/departed_saturday/7,5,5,5,6,5,5,5",
         "1/2/theotokos_supplicatory/5,5,5,5,5,1,5,5,5",
         "1/3/theotokos_supplicatory_tuesday/5,5,5,5,5,1,5,5,5",
@@ -56,7 +56,7 @@ final class OctoechosReader {
         "2/1/first_resurrection/4,4,4,4,4,4,4,4",
         "2/1/cross_resurrection/3,3,3,3,3,4,3,3",
         "2/1/theotokos/4,3,3,3,3,4,3,3",
-        "2/2/penitential/6,6,6,6,6,6,6,6/angels",
+        "2/2/penitential/6,6,6,6,6,6,6,6/angels/magnificat",
         "2/2/angels/5,4,5,4,4,4,5,4",
         "2/3/penitential_tuesday/6,6,6,6,6,6,6,6/forerunner_tuesday",
         "2/3/forerunner_tuesday/5,5,6,6,5,5,6,6",
@@ -83,17 +83,17 @@ final class OctoechosReader {
         "3/1/first_resurrection/4,4,4,4,4,4,4,4",
         "3/1/cross_resurrection/3,3,4,3,3,4,4,3",
         "3/1/theotokos/3,3,3,3,3,4,3,3",
-        "3/2/penitential/6,6,6,6,6,6,6,6/angels",
+        "3/2/penitential/6,6,6,6,6,6,6,6/angels/magnificat",
         "3/2/angels/5,5,5,5,4,4,5,4",
         "3/3/penitential_tuesday/6,6,6,6,6,6,6,6/forerunner_tuesday",
         "3/3/forerunner_tuesday/5,5,5,5,5,5,5,5",
-        "3/4/cross_wednesday/6,6,6,6,6,6,6,6/theotokos_wednesday",
+        "3/4/cross_wednesday/6,6,6,6,6,6,6,6/theotokos_wednesday/magnificat",
         "3/4/theotokos_wednesday/4,4,5,4,4,4,4,5",
-        "3/5/apostles_thursday/5,5,5,5,5,5,5,5/nicholas_thursday",
+        "3/5/apostles_thursday/5,5,5,5,5,5,5,5/nicholas_thursday/magnificat",
         "3/5/nicholas_thursday/5,5,5,5,5,5,5,5",
-        "3/6/cross_friday/6,6,6,6,6,6,6,6/theotokos_friday",
+        "3/6/cross_friday/6,6,6,6,6,6,6,6/theotokos_friday/magnificat",
         "3/6/theotokos_friday/5,5,5,5,5,5,5,5",
-        "3/7/saints_saturday/6,6,6,6,6,6,6,6/departed_saturday",
+        "3/7/saints_saturday/6,6,6,6,6,6,6,6/departed_saturday/magnificat",
         "3/7/departed_saturday/7,5,5,5,5,5,5,5",
         "3/2/theotokos_supplicatory/5,5,5,5,5,1,5,5,5",
         "3/3/theotokos_supplicatory_tuesday/5,5,5,5,5,1,5,5,5",
@@ -110,15 +110,15 @@ final class OctoechosReader {
         "4/1/first_resurrection/4,4,4,4,4,4,4,4",
         "4/1/cross_resurrection/4,4,4,4,4,4,4,4",
         "4/1/theotokos/3,3,4,4,3,4,4,4",
-        "4/2/penitential/6,6,6,6,6,6,6,6/angels",
+        "4/2/penitential/6,6,6,6,6,6,6,6/angels/magnificat",
         "4/2/angels/4,4,5,4,4,4,4,4",
-        "4/3/penitential_tuesday/6,6,6,6,6,6,6,6/forerunner_tuesday",
+        "4/3/penitential_tuesday/6,6,6,6,6,6,6,6/forerunner_tuesday/magnificat",
         "4/3/forerunner_tuesday/5,5,5,5,5,5,6,6",
         "4/4/cross_wednesday/6,6,6,6,6,6,6,6/theotokos_wednesday",
         "4/4/theotokos_wednesday/4,4,4,5,5,5,5,5",
         "4/5/apostles_thursday/5,5,5,5,5,5,5,5/nicholas_thursday/no-ending",
         "4/5/nicholas_thursday/5,5,6,5,5,5,6,6",
-        "4/6/cross_friday/6,6,6,6,6,6,6,6/theotokos_friday",
+        "4/6/cross_friday/6,6,6,6,6,6,6,6/theotokos_friday/magnificat",
         "4/6/theotokos_friday/5,5,5,5,5,5,5,5",
         "4/7/saints_saturday/6,6,6,6,6,6,6,6/departed_saturday",
         "4/7/departed_saturday/7,5,5,5,5,5,5,5",
@@ -157,7 +157,7 @@ final class OctoechosReader {
             JSONObject b=data.getJSONObject(i);
             if(!(b.get("tone") instanceof Integer)||!text(b.get("key"))||!text(b.get("title"))
                     ||!ExternalLinks.valid(b.getString("source")))throw new IllegalArgumentException();
-            if(!(b.get("day") instanceof Integer)||!(b.get("evening") instanceof String)
+            if(!(b.get("day") instanceof Integer)||(!"".equals(b.get("evening"))&&!text(b.get("evening")))
                     ||text(b.get("evening"))!=b.getString("key").startsWith("theotokos_supplicatory"))
                 throw new IllegalArgumentException();
             if(b.getString("key").equals("departed_saturday")){
@@ -203,6 +203,10 @@ final class OctoechosReader {
                         ||!b.getString("source").equals(next.optString("source")))
                     throw new IllegalArgumentException();
                 shape.append('/').append(pair.getString(0));
+                if(!pair.getString(1).isEmpty()){
+                    if(!text(pair.get(1)))throw new IllegalArgumentException();
+                    shape.append("/magnificat");
+                }
                 if(pair.getString(2).isEmpty())shape.append("/no-ending");
                 JSONArray other=next.getJSONArray("groups");
                 if(groups.length()!=8||other.length()!=8)throw new IllegalArgumentException();

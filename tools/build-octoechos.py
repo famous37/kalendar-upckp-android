@@ -304,6 +304,7 @@ def inventory(pack):
     """One entry per selection, its tone, day (Sunday = 1), key and stanza counts by section."""
     return [str(b['tone'])+'/'+str(b['day'])+'/'+b['key']+'/'+','.join(str(len(rows)) for _,rows in b['groups'])
             + ('/'+b['paired'][0] if 'paired' in b else '')
+            + ('/magnificat' if 'paired' in b and b['paired'][1] else '')
             + ('/no-ending' if 'paired' in b and b['paired'][2]=='' else '') for b in pack]
 
 
