@@ -35,6 +35,18 @@ SOURCES={
 def encode(value):
     return json.dumps(value,ensure_ascii=False,separators=(',',':')).encode('utf8')
 
+def correct_transcription(body):
+    # NPNF I.13, Galatians I, on vv. 1–3. The source transliteration lost
+    # the verb and ends in escaped markup. Restrict this to the checked paragraph.
+    # https://whdl.org/sites/default/files/resource/7387091/The%20Commentary%20and%20Homilies%20of%20St%20John%20Chrysostom%20on%20Galatians%20and%20Ephesians.pdf#page=8
+    if len(body)<=18 or hashlib.sha256(body[18].encode()).hexdigest()!='8c942f0ed8f4822e6f0630ab264a1f048faa378cb5cedd01e0cc9374163f3d73':
+        return body
+    result=body.copy()
+    result[18]=body[18].replace('because the word Qeoj without','because the word Θεὸς is without').replace(
+        'the word Qeoj without','the word Θεὸς without').replace(
+        r'apo Qeou Patroj, and not apo tou Qeou>\/', 'ἀπὸ Θεοῦ Πατρός, and not ἀπὸ τοῦ Θεοῦ?')
+    return result
+
 def load(apk,path):
     return json.loads(apk.read(BASE+path))
 
@@ -152,7 +164,7 @@ def build(apk,lang,readings,texts=False):
                 identifier=len(works)
                 asset=''
                 if texts:
-                    data=encode(body)
+                    data=encode(correct_transcription(body) if lang=="en" and author=="chrysostom" else body)
                     asset=f'patristic-{lang}/'+hashlib.sha256(data).hexdigest()[:24]+'.json'
                     assets[asset]=data
                 works.append(dict(author=display,title=title,edition=edition,source=str(e.get('source') or ''),

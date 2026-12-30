@@ -130,6 +130,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 49. Синаксар розширено до 35 житій, 58 прив’язок до дат і 68 посилань на джерела. Included eight more Kyivan Cave saints, eight hierarchs and seven monastics. Verified both languages and three styles.
 
+50. Виправлено пошкоджену транслітерацію у тлумаченні на Гал. 1 за NPNF I.13. A digest limits the correction to one verified paragraph. Device suite includes backups, reminders and sharing for the next authorised run.
+
 ### Повторна перевірка · Reproduce
 
 Run with the extracted web preview as the first directory and the APK as the last argument to the Python checker.

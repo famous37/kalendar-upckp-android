@@ -38,6 +38,11 @@ def check(root):
                 assert label and link.startswith('https://') and work['author'] and work['title'] and work['license']
                 assert work['asset'].startswith(f'patristic-{lang}/') and '..' not in work['asset']
                 paths.append(work['asset'])
+        if lang=='en':
+            galatians=[w for w in annotations['works'] if w['title']=='Commentary on Galatians · Chapter I.']
+            assert galatians
+            paragraph=json.loads((root/galatians[0]['asset']).read_bytes())[18]
+            assert 'ἀπὸ τοῦ Θεοῦ?' in paragraph and 'Qeou' not in paragraph
         print(lang,len(readings),'references',len(annotations['readings']),'commented')
     digest=hashlib.sha256()
     for name in sorted(set(paths)):
