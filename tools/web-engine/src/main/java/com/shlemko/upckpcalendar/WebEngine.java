@@ -75,6 +75,21 @@ public final class WebEngine {
     @JSExport public static String highlights(int j,int style,String lang,int kind){
         return strings(Highlights.rows(activity,activity.data,date(j,style,lang),kind));
     }
+    @JSExport public static String servicePlan(int j,int style,String lang,int role,int office){
+        ServicePlan p=ServicePlan.forDay(activity,date(j,style,lang));
+        boolean en="en".equals(lang);
+        StringBuilder b=new StringBuilder("{\"roles\":").append(strings(java.util.Arrays.asList(ServicePlan.roles(en))))
+            .append(",\"offices\":").append(strings(java.util.Arrays.asList(ServicePlan.offices(en))))
+            .append(",\"sections\":[");
+        boolean first=true;
+        for(ServicePlan.Part x:p.select(role,office)){
+            if(!first)b.append(',');
+            first=false;
+            b.append("{\"office\":").append(x.office).append(",\"type\":").append(x.type)
+             .append(",\"title\":").append(q(x.title)).append(",\"rows\":").append(strings(x.rows)).append('}');
+        }
+        return b.append("]}").toString();
+    }
     @JSExport public static String serviceTexts(int j,int style,String lang){
         StringBuilder b=new StringBuilder("[");
         for(ServiceTexts.Section s:ServiceTexts.forDay(j,CalendarStyle.of(style),"en".equals(lang))){

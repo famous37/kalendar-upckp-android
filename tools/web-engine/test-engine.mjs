@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import {initialize,day,details,favoriteDate,highlights,serviceTexts} from '../../docs/android-engine.mjs';
+import {initialize,day,details,favoriteDate,highlights,serviceTexts,servicePlan} from '../../docs/android-engine.mjs';
 import {gJdn,easter,styleDate,styleJdn} from '../../docs/calendar-core.mjs';
 const read=n=>fs.readFileSync(new URL('../../docs/data/'+n,import.meta.url),'utf8');
 initialize(read('calendar.json'),read('calendar_en_2027.json'),read('lectionary_cycle.json'));
@@ -56,4 +56,24 @@ for(const lang of ['uk','en']){
   const big=JSON.parse(highlights(gJdn(2027,1,1),0,lang,3));
   assert.equal(big.length,4);
   assert.match(big[0],/Nativity|Різдво/);
+}
+for(const lang of ['uk','en']){
+  const plan=(month,day,role,office,style=0)=>JSON.parse(servicePlan(gJdn(2027,month,day),style,lang,role,office));
+  const sections=(...args)=>plan(...args).sections;
+  const lines=(...args)=>sections(...args).flatMap(x=>x.rows);
+  const same=lines(1,7,0,0).sort();
+  for(let role=0;role<3;role++){
+    assert.deepEqual(lines(1,7,role,0).sort(),same);
+    assert(lines(1,7,role,2).some(x=>x.includes('1:18–25')));
+    assert(!lines(1,7,role,2).some(x=>x.includes('2:1–12')));
+    assert(lines(1,7,role,4).some(x=>x.includes('2:1–12')));
+    assert(lines(1,6,role,3).some(x=>x.includes('2:13–23')));
+    assert(lines(1,6,role,1).some(x=>x.includes('1:1–13')));
+    assert.equal(lines(4,30,role,2).filter(x=>/^\d+\. /.test(x)&&/\d+:/.test(x)).length,12);
+    assert(lines(5,2,role,4).some(x=>x.includes('1:1–17')));
+    assert(!sections(1,24,role,0,2).some(x=>x.type>=2));
+  }
+  assert.equal(sections(1,7,0,0)[0].type,0);
+  assert.equal(sections(1,7,1,0)[0].type,1);
+  assert.equal(sections(1,7,2,0)[0].type,3);
 }

@@ -1051,13 +1051,14 @@ final class HymnCycle {
         }
     }
     static List<String> notes(int j,CalendarStyle s,boolean en){
-        List<String> out=ordinaryHymnNotes(j,s,en);
+        List<String> out=ordinaryHymnNotes(j,s,en,null,null,null);
         appendFestalMagnification(out,j,s,en);
         out.addAll(KatavasiaCycle.notes(j,s,en));
         appendFestalZadostoynik(out,j,s,en);
         return out;
     }
-    private static List<String> ordinaryHymnNotes(int j,CalendarStyle s,boolean en){
+    static List<String> ordinaryHymnNotes(int j,CalendarStyle s,boolean en,
+            List<String> vespers,List<String> matins,List<String> liturgy){
         List<String> out=new ArrayList<>();
         if(s==CalendarStyle.GREGORIAN)return out;
         int elapsed=LectionaryCycle.elapsed(j,s),delta=LectionaryCycle.deltaToUpcoming(j,s);
@@ -1103,22 +1104,26 @@ final class HymnCycle {
                 appendResurrectionTheotokion(out,tone,en);
             if(!special)append(out,resurrection(tone),en,false,true);
         }
-        SundayStichera.appendLordICall(out,j,s,en);
-        appendVespersStichera(out,j,s,en);
-        appendDogmatikon(out,j,s,en);
-        appendApostichaStichera(out,j,s,en);
-        appendApostichaTheotokion(out,j,s,en);
-        appendFirstKathismaSedalens(out,j,s,en);
-        appendSecondKathismaSedalens(out,j,s,en);
-        appendEvlogitaria(out,j,s,en);
-        appendHypakoe(out,j,s,en);
-        appendAnabathmoi(out,j,s,en);
-        appendMatinsProkeimenon(out,j,s,en);
-        appendResurrectionCanonSummary(out,j,s,en);
-        appendExaposteilarion(out,j,s,en);
-        appendPraisesStichera(out,j,s,en);
-        appendGospelSticheron(out,j,s,en);
-        appendBeatitudeTroparia(out,j,s,en);
+        // A null destination keeps the original flat edition in its original order.
+        if(vespers==null)vespers=out;
+        if(matins==null)matins=out;
+        if(liturgy==null)liturgy=out;
+        SundayStichera.appendLordICall(vespers,j,s,en);
+        appendVespersStichera(vespers,j,s,en);
+        appendDogmatikon(vespers,j,s,en);
+        appendApostichaStichera(vespers,j,s,en);
+        appendApostichaTheotokion(vespers,j,s,en);
+        appendFirstKathismaSedalens(matins,j,s,en);
+        appendSecondKathismaSedalens(matins,j,s,en);
+        appendEvlogitaria(matins,j,s,en);
+        appendHypakoe(matins,j,s,en);
+        appendAnabathmoi(matins,j,s,en);
+        appendMatinsProkeimenon(matins,j,s,en);
+        appendResurrectionCanonSummary(matins,j,s,en);
+        appendExaposteilarion(matins,j,s,en);
+        appendPraisesStichera(matins,j,s,en);
+        appendGospelSticheron(matins,j,s,en);
+        appendBeatitudeTroparia(liturgy,j,s,en);
         if(delta==-28)append(out,CROSS,en,true,false);
         if(elapsed==14){
             append(out,MYRRH,en,true,false);

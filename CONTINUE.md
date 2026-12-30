@@ -94,6 +94,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 31. У річному огляді розрізнено суцільні седмиці й поминальні суботи. Added an accessible legend, explicit dates and regression cases covering all three styles in 2027.
 
+32. Розподіл читань і піснеспівів за службами для священника, дяка й реґента. One Android and TeaVM service plan groups material at its source. Roles change reading priority, keeping feast combinations and parish caveats visible. The complete edition remains available.
+
 ### Повторна перевірка · Reproduce
 
 Run with the extracted web preview as the first directory and the APK as the last argument to the Python checker.
