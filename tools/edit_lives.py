@@ -6,6 +6,7 @@ def edit(ua,en):
     _,editions,original=calendar()
     updates={k:(ut,et,u,e) for k,date,ut,et,u,e in (line.split('\t') for line in (here/'commemorations.tsv').read_text().splitlines())}
     assert len(updates)==12 and updates.keys()<=ua.keys()
+    paragraphs=load(here/'life-paragraphs.json')
     uk,eng={},{}
     def pair(key,article):
         a=list(article)
@@ -13,6 +14,36 @@ def edit(ua,en):
         if key in updates:
             ut,et,u,e=updates[key]
             a,b=[ut,u],[et,e]
+        import re
+        for i,(u,e) in enumerate(zip(a,b)):
+            e=paragraphs.get(sha256(u.encode()).hexdigest(),e)
+            for old,new in [
+                ('Gregory of Nissa','Gregory of Nyssa'),('Gregory the Nissky','Gregory of Nyssa'),
+                ('Bishop of Nissa','Bishop of Nyssa'),('Joseph the Songwriter','Joseph the Hymnographer'),
+                ('Small Asia','Asia Minor'),('John the Ladder','John Climacus'),
+                ('John the Baptist Baptist','John the Baptist'),('the feat of silence','the discipline of silence'),
+                ('the Cathedral of the 70 Apostles','the Synaxis of the Seventy Apostles'),
+                ('the Cathedral of the Saints of the 70th Apostles','the Synaxis of the Seventy Apostles'),
+                ('Kievological schools','theological schools of Kyiv'),
+                ('Kievites','people of Kyiv'),('Kievans','people of Kyiv'),('Chernigovians','people of Chernihiv'),
+                ('the Reverend fathers','the venerable fathers'),('The Reverend brothers','The venerable brothers'),
+                ('the Cathedral of Saints: Vassian','the council of bishops: Vassian'),
+                ('the Cathedral of the Saints to the Patriarchal throne','the council of bishops to the patriarchal throne'),
+                ('the Cathedral of the Saints. Pointing','the assembly of saints. Pointing'),
+                ('the Cathedral of the Saints and the whole army','the council of bishops and the whole army'),
+                ('The beggar, who was trembling from the cold, gave his syndon, remaining half naked.',
+                 'He gave his linen garment to a beggar shivering in the cold and was left half naked.'),
+                ('In summer and winter, Maxim walked almost naked, carrying with prayer and heat, and cold.',
+                 'In summer and winter Maximus went almost naked, enduring heat and cold with prayer.')]:
+                e=e.replace(old,new)
+            e=re.sub(r'\bKiev\b','Kyiv',e)
+            e=re.sub(r'\bChernigov\b','Chernihiv',e)
+            e=re.sub(r'\bPechersk(?:y|iy) Monastery\b','Kyiv Caves Monastery',e)
+            e=re.sub(r'\bSt\. (?=[A-Z])','St ',e)
+            u=u.replace('Іісус','Ісус').replace('Іїсус','Ісус').replace('Iсус','Ісус')
+            u=re.sub(r"(?<=[А-Яа-яІіЇїЄєҐґ])['ʼ](?=[яюєїЯЮЄЇ])",'’',u)
+            for lang,line in ((a,u),(b,e)):
+                lang[i]=re.sub(r' +([,!?])',r'\1',re.sub('  +',' ',line))
         digest=sha256(encode(a)).hexdigest()
         assert eng.setdefault(digest,b)==b
         return a
