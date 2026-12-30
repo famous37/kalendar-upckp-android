@@ -32,6 +32,11 @@ assert.deepEqual(keys(day(1,1,'revised','могила Peter').saints),['petro_mo
 assert.deepEqual(keys(day(1,1,'julian',"СЛОВ'ЯНСЬКИЙ Кирило").saints),['cyril_slavs']);
 assert.ok(day(9,27,'gregorian').anniversaries.some(r=>r.event.date==='0407-09-14'));
 assert.equal(day(9,14,'gregorian').anniversaries.length,0);
+for(const query of ['438','мощі Золотоустий','Chrysostom relics']){
+  const events=day(1,1,'julian',query).events;
+  assert.deepEqual(events.map(r=>r.event.date),['0438-01-27']);
+}
+assert.equal(day(1,1,'julian','Chrysostom').events.length,2);
 assert.equal(saintIndex(data,{j:fixedTarget(406,'09-14','julian'),style:'julian',lang:'uk'}).anniversaries.length,0);
 assert.equal(fixedTarget(2027,'02-29','revised'),null);
 assert.equal(fixedTarget(2027,'01-30','other'),null);

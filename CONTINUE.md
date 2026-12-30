@@ -73,6 +73,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 22. Пом’яник і експорт · Browser skips future repose dates on entry, rejects ambiguous JSON backups, trims names before comparing, and includes both occurrences of bookmarked fixed feasts in a civil year such as Revised Julian 2800.
 
+23. Пошук і навігація · Added Ukrainian name inflection cases on both platforms, limited Synaxarion history matches to the event requested, and kept the year loader alive while opening readings from comparison.
+
 ### Повторна перевірка · Reproduce
 
 Run with the extracted web preview as the first directory and the APK as the last argument to the Python checker.

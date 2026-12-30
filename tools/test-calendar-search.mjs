@@ -50,6 +50,13 @@ assert.deepEqual(results('John',2028),[1,60]);
 assert.deepEqual(results('John',2027,{...api,MIN_JDN:gJdn(2027,1,2),MAX_JDN:gJdn(2027,1,10)}),[2,4]);
 assert.equal(searchDays({j:gJdn(2027,1,1),q:'chrysostom'},api)[0].label,'Свт. Іоана Золотоустого');
 
+set(2027,3,1,{saints:['Свт. Петра Могили, митрополита Київського','Прп. Агапита Печерського']});
+set(2027,3,2,{saints:['St Peter Mohyla, Metropolitan of Kyiv','Venerable Agapitus of the Kyiv Caves']});
+set(2027,3,3,{saints:['Прп. Нестора Літописця','Рівноап. Кирила, учителя слов’янського']});
+for(const q of ['Петро Могила','Peter Mohyla','Агапіт Печерський','Agapitus Caves'])
+  assert.deepEqual(results(q),[60,61],q);
+for(const q of ['Нестор Літописець','Кирило','Nestor Chronicler'])assert.deepEqual(results(q),[62],q);
+
 // The website build may check out Android in a separate directory.
 const android=process.argv[2] || 'app/src/main/java/com/shlemko/upckpcalendar/CalendarIndex.java';
 if (process.argv[2] || existsSync(android)) {

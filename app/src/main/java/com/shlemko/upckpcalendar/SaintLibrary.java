@@ -61,7 +61,6 @@ final class SaintLibrary {
                 tr("Історія Церкви","Church history")},hasDay?0:1,title);
         ui.above(page,mode,12);
         query=ui.field();
-        query.setHint(tr("Пошук у житіях і творах","Search lives and works"));
         query.setFilters(new InputFilter[]{new InputFilter.LengthFilter(100)});
         ui.above(page,query,8);
         ui.above(page,results,8);
@@ -95,11 +94,12 @@ final class SaintLibrary {
     }
     private final class Event {
         final Saint saint;
-        final String text,dateLabel;
+        final String text,dateLabel,search;
         final int target;
         final boolean today;
-        Event(Saint saint,JSONObject event)throws JSONException{
+        Event(Saint saint,JSONObject event,String names)throws JSONException{
             this.saint=saint;
+            search=CalendarIndex.fold(names+" "+event.getString("date")+" "+event.getString("uk")+" "+event.getString("en"));
             String calendar=event.getString("calendar");
             if(!"julian".equals(calendar)&&!"gregorian".equals(calendar))throw new JSONException("calendar");
             CalendarStyle style="julian".equals(calendar)?CalendarStyle.JULIAN:CalendarStyle.GREGORIAN;
@@ -136,10 +136,11 @@ final class SaintLibrary {
                 today|=Arrays.equals(day.old,date);
                 full.append(' ').append(mmdd);
             }
+            String names=item.getJSONObject("uk").getString("name")+" "+item.getJSONObject("en").getString("name");
             JSONArray history=item.optJSONArray("history");
             if(history!=null)for(int i=0;i<history.length();i++){
                 JSONObject event=history.getJSONObject(i);
-                Event e=new Event(this,event);
+                Event e=new Event(this,event,names);
                 if(e.target>=0)events.add(e);
                 full.append(' ').append(event.getString("date")).append(' ').append(event.getString("uk")).append(' ').append(event.getString("en"));
             }
@@ -156,6 +157,8 @@ final class SaintLibrary {
         int selected=mode.getSelectedItemPosition();
         boolean byDay=selected==0;
         query.setVisibility(byDay?View.GONE:View.VISIBLE);
+        query.setHint(selected==2?tr("Пошук за подією, роком або іменем","Search by event, year or name"):
+                tr("Пошук у житіях і творах","Search lives and works"));
         String[] terms=byDay?new String[0]:CalendarIndex.fold(query.getText().toString()).split("\\s+");
         results.removeAllViews();
         boolean people=false,history=false;
@@ -166,7 +169,7 @@ final class SaintLibrary {
             results.addView(ui.link(0,s.name,s.years,()->profile(s)));
         }
         if(selected!=1)for(Event e:events){
-            if(byDay?!e.today:!CalendarIndex.containsAll(e.saint.search,terms))continue;
+            if(byDay?!e.today:!CalendarIndex.containsAll(e.search,terms))continue;
             if(byDay&&!history)ui.heading(results,tr("Історія Церкви","Church history"));
             history=true;
             results.addView(ui.link(0,e.dateLabel,e.text,()->profile(e.saint)));

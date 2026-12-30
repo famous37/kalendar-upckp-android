@@ -15,6 +15,13 @@ public class CalendarSearchTest {
         assertFalse(match("Прп. Іоаникія", "John"));
         assertFalse(match("Ап. Іоана Богослова", "Іван Золотоустий"));
     }
+    @Test public void calendarNamesMatchInflectedForms(){
+        assertTrue(match("Свт. Петра Могили, митрополита Київського", "Петро Могила"));
+        assertTrue(match("Прп. Агапита Печерського", "Агапіт Печерський"));
+        assertTrue(match("Venerable Agapitus of the Kyiv Caves", "Агапіт Печерський"));
+        assertTrue(match("Прп. Нестора Літописця", "Nestor Chronicler"));
+        assertTrue(match("Рівноап. Кирила, учителя слов’янського", "Кирило"));
+    }
     @Test public void feastsAndUkrainianVariants() {
         assertTrue(match("П’я́тидесятниця", "П'ятидесятниця"));
         assertTrue(match("День святої Тройці", "Пʼятидесятниця"));

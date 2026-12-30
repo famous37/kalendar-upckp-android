@@ -110,6 +110,18 @@ if(process.argv.includes('--browser')){
       const ics=readFileSync(await file.path(),'utf8');
       assert.equal(ics.split('BEGIN:VEVENT').length-1,365);
       assert(!ics.includes('UID:fast-'));
+      // The passage reader parks the parent panel outside the document.
+      await page.evaluate(async()=>{
+        window.api.compare();
+        const body=document.querySelector('.dialog-body');
+        const parent=body.parentElement;
+        body.remove();
+        await new Promise(requestAnimationFrame);
+        parent.append(body);
+        body.querySelector('[data-overview-back]').click();
+      });
+      await page.waitForSelector('.ov-month:nth-child(12)');
+      assert.equal(await page.locator('.ov-month').count(),12);
       await page.close();
     }
     console.log('Overview browser checks passed (UK, EN)');

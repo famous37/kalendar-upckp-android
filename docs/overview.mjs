@@ -100,6 +100,8 @@ export function createOverview({state,tr,open,esc,rec,exactTitles,styleLabel,fd,
         const fast=e.fasting||tr('Піст не зазначено','No fast marked');
         return '<section class="ov-card">'+heading+'<p class="ov-date">'+esc(fd(e.old))+'</p>'+
           '<p>'+esc(names)+'</p><p class="muted">'+esc(fast)+'</p>'+
+          (style==='gregorian'?'<p class="muted">'+tr('Західна пасхалія. Читання подано в межах наявних календарних даних.',
+            'Western Paschalion. Readings follow the limits of the available calendar.')+'</p>':'')+
           '<details data-rubrics="'+i+'"><summary>'+tr('Читання та устав','Readings and rubrics')+'</summary><div></div></details></section>';
       }catch{return '<section class="ov-card">'+heading+'<p>'+failed()+'</p></section>'}
     });
@@ -173,12 +175,12 @@ export function createOverview({state,tr,open,esc,rec,exactTitles,styleLabel,fd,
     const input=root.querySelector('[name=year]'),grid=root.querySelector('.ov-months');
     const status=root.querySelector('.ov-status'),save=root.querySelector('[data-ics]');
     const feasts=root.querySelector('[name=feasts]'),fasts=root.querySelector('[name=fasts]');
-    let version=0,all=[],ready=false,position=0,invoker=null;
+    let version=0,all=[],ready=false,position=0,invoker=null,resume=null;
     const enableSave=()=>{save.disabled=!ready||(!feasts.checked&&!fasts.checked)||input.valueAsNumber!==year};
     function load(y){
       if(!Number.isInteger(y)||y<1||y>9999)return;
       const token=++version;
-      year=y;input.value=y;all=[];ready=false;enableSave();
+      year=y;input.value=y;all=[];ready=false;resume=null;enableSave();
       root.querySelector('[data-shift="-1"]').disabled=y===1;
       root.querySelector('[data-shift="1"]').disabled=y===9999;
       status.textContent=tr('Завантаження…','Loading…');
@@ -186,7 +188,11 @@ export function createOverview({state,tr,open,esc,rec,exactTitles,styleLabel,fd,
       grid.setAttribute('aria-busy','true');
       let m=1;
       function next(){
-        if(!root.isConnected||token!==version)return;
+        if(token!==version)return;
+        // Opening a passage temporarily detaches the comparison panel.
+        // Resume the remaining months when the reader returns to the year.
+        if(home.hidden){resume=next;return}
+        if(!root.isConnected)return;
         try{
           const days=monthDays(y,m,rec,exactTitles);
           all.push(...days);
@@ -237,6 +243,7 @@ export function createOverview({state,tr,open,esc,rec,exactTitles,styleLabel,fd,
       }
       if(b.hasAttribute('data-overview-back')){
         panel.hidden=true;home.hidden=false;panel.replaceChildren();
+        if(resume){requestAnimationFrame(resume);resume=null}
         body.scrollTop=position;
         invoker?.focus({preventScroll:true});
       }

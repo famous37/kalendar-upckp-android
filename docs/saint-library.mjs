@@ -26,7 +26,12 @@ export function saintIndex(records,{j,style,lang},query='') {
     return terms.every(term=>text.includes(term));
   }).sort((a,b)=>a[lang].name.localeCompare(b[lang].name,lang));
   const events = saints.flatMap(saint=>(saint.history||[]).map(event=>({saint,event,target:eventTarget(event)})))
-    .filter(row=>row.target!==null).sort((a,b)=>a.target-b.target);
+    .filter(({target,event,saint})=>{
+      if(target===null)return false;
+      // A match in one event must not return every event in the saint's life.
+      const line=fold([saint.uk.name,saint.en.name,event.date,event.uk,event.en].join(' '));
+      return terms.every(term=>line.includes(term));
+    }).sort((a,b)=>a.target-b.target);
   return {church,saints,events,
     fixed: saints.filter(s=>s.dates.some(date=>occurs(church,date))),
     anniversaries: events.filter(({target,event})=>j>=target && occurs(styleDate(j,event.calendar),event.date.slice(5)))};
@@ -58,6 +63,7 @@ export async function showSaintLibrary({state,tr,open,esc,fd,styleLabel}) {
     const index=tr('Покажчик святих','Index of saints');
     const none=tr('У добірці немає записів на цей день.','No entries for this day in this selection.');
     const search=tr('Пошук у житіях і творах','Search lives and works');
+    const eventSearch=tr('Пошук за подією, роком або іменем','Search by event, year or name');
     const fixed=tr('Дні пам’яті','Commemorations');
     const dateLabel=(date,calendar)=>esc(fd(date)+' · '+styleLabel(calendar));
     const heading=text=>'<h3 class="rubric-heading">'+esc(text)+'</h3>';
@@ -92,6 +98,8 @@ export async function showSaintLibrary({state,tr,open,esc,fd,styleLabel}) {
     function render(){
       const mode=select.selectedIndex;
       input.hidden=mode===0;
+      input.placeholder=mode===2?eventSearch:search;
+      input.setAttribute('aria-label',input.placeholder);
       const rows=mode!==0 && input.value ? saintIndex(records,{lang,style,j},input.value) : today;
       let content='';
       if(mode!==2){
