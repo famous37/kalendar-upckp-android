@@ -1,0 +1,224 @@
+package com.shlemko.upckpcalendar;
+
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Typeface;
+import android.graphics.pdf.PdfDocument;
+import android.os.Bundle;
+import android.os.CancellationSignal;
+import android.os.ParcelFileDescriptor;
+import android.print.PageRange;
+import android.print.PrintAttributes;
+import android.print.PrintDocumentAdapter;
+import android.print.PrintDocumentInfo;
+import android.print.PrintManager;
+import android.print.pdf.PrintedPdfDocument;
+import android.text.InputFilter;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.Gravity;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.Toast;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.util.ArrayList;
+import java.util.List;
+
+/** Public calendar data and text typed into this form only. No saved personal lists. */
+final class ParishBulletin extends PrintDocumentAdapter {
+    private final Context app;
+    private final boolean en;
+    private final String title,period,style;
+    private final List<String[]> week=new ArrayList<>();
+    private final String[] fields;
+    private PrintAttributes attributes;
+    private List<List<Block>> pages;
+
+    private ParishBulletin(MainActivity a,ChurchDate anchor,String[] fields){
+        app=a.getApplicationContext();en="en".equals(anchor.locale.getLanguage());
+        title=en?"Parish bulletin":"Парафіяльний вісник";
+        this.fields=fields;
+        style=a.getResources().getStringArray(R.array.calendar_styles)[anchor.calendarStyle.ordinal()]
+                +(en?" · Civil dates":" · Цивільні дати");
+        int monday=anchor.jdn-Math.floorMod(anchor.jdn,7);
+        int first=Math.max(monday,CalendarMath.MIN_SUPPORTED),last=Math.min(monday+6,CalendarMath.MAX_SUPPORTED);
+        period=ChurchDate.full(CalendarMath.fromJulianDayGregorian(first),anchor.locale)+" – "+
+                ChurchDate.full(CalendarMath.fromJulianDayGregorian(last),anchor.locale);
+        for(int j=first;j<=last;j++){
+            ChurchDate d=new ChurchDate(j,anchor.calendarStyle,anchor.locale);
+            String name=TextUtils.join(" · ",CommemorationUi.titles(d,d.record(a.data)));
+            String fast=LiturgicalCalendar.NO_FAST_MARK.equals(d.fasting())?"":YearOverview.fasting(d,en,true);
+            week.add(new String[]{d.weekday(),ChurchDate.format(d.civil,d.locale),name,fast});
+        }
+    }
+    static void show(MainActivity a){
+        ChurchDate anchor=a.date;
+        String[] values={"","",""};
+        ParishBulletin draft=new ParishBulletin(a,anchor,values);
+        boolean en=draft.en;
+        CalendarUi ui=a.ui;
+        LinearLayout body=ui.page();
+        CalendarDialog dialog=new CalendarDialog(a,draft.title,ui.scroll(body));
+        ui.heading(body,draft.period);
+        ui.above(body,ui.metadata(draft.style,ui.muted),6);
+        ui.above(body,ui.body(en?"All fields are optional. The text you enter appears only in the bulletin.":
+                "Усі поля можна залишити порожніми. Заповнені поля з’являться тільки у віснику.",ui.ink),10);
+        String[] labels=en?new String[]{"Parish name","Service times","Announcements"}:
+                new String[]{"Назва парафії","Розклад богослужінь","Оголошення"};
+        int[] max={90,260,400},lines={1,4,6};
+        EditText[] edits=new EditText[3];
+        for(int i=0;i<3;i++){
+            ui.above(body,ui.body(labels[i],ui.muted),14);
+            EditText edit=edits[i]=ui.field();
+            edit.setSaveEnabled(false);edit.setContentDescription(labels[i]);
+            edit.setFilters(new InputFilter[]{new InputFilter.LengthFilter(max[i])});
+            if(i>0){
+                edit.setSingleLine(false);edit.setMinLines(3);edit.setMaxLines(lines[i]+2);
+                edit.setGravity(Gravity.START|Gravity.TOP);
+            }
+            ui.above(body,edit,6);
+        }
+        dialog.action(en?"Print or save PDF · A4":"Друк або PDF · A4",()->{
+            String[] text=new String[3];
+            for(int i=0;i<3;i++){
+                text[i]=edits[i].getText().toString().trim();
+                if(text[i].split("\\r\\n?|\\n",-1).length>lines[i]){
+                    edits[i].setError((en?"Maximum lines · ":"Допустима кількість рядків · ")+lines[i]);
+                    edits[i].requestFocus();return;
+                }
+            }
+            try{
+                PrintManager printer=(PrintManager)a.getSystemService(Context.PRINT_SERVICE);
+                if(printer!=null){
+                    printer.print(draft.title,new ParishBulletin(a,anchor,text),
+                            new PrintAttributes.Builder().setMediaSize(PrintAttributes.MediaSize.ISO_A4).build());
+                    return;
+                }
+            }catch(RuntimeException unavailable){/* No compatible print service. */}
+            Toast.makeText(a,en?"Printing unavailable.":"Друк недоступний.",Toast.LENGTH_LONG).show();
+        });
+        dialog.show();
+    }
+    private static final int WINE=0xff692438, INK=0xff222124, MUTED=0xff494447;
+    private static final class Block {
+        final List<StaticLayout> texts=new ArrayList<>();
+        final List<Integer> x=new ArrayList<>(),y=new ArrayList<>();
+        final boolean rule;
+        int height;
+        Block(boolean rule){this.rule=rule;}
+        int add(String s,int left,int top,int width,float size,int color,boolean bold,boolean serif){
+            if(s.isEmpty())return top;
+            TextPaint paint=new TextPaint(Paint.ANTI_ALIAS_FLAG);
+            paint.setTextSize(size);paint.setColor(color);
+            paint.setTypeface(Typeface.create(serif?Typeface.SERIF:Typeface.SANS_SERIF,bold?Typeface.BOLD:Typeface.NORMAL));
+            StaticLayout layout=StaticLayout.Builder.obtain(s,0,s.length(),paint,width)
+                    .setAlignment(Layout.Alignment.ALIGN_NORMAL).setIncludePad(true).setLineSpacing(0,1.05f).build();
+            texts.add(layout);x.add(left);y.add(top);
+            int end=top+layout.getHeight();
+            height=Math.max(height,end);return end;
+        }
+        void draw(Canvas c,int left,int top,int w,Paint stroke){
+            if(rule)c.drawLine(left,top,left+w,top,stroke);
+            for(int n=0;n<texts.size();n++){
+                c.save();c.translate(left+x.get(n),top+y.get(n));
+                texts.get(n).draw(c);c.restore();
+            }
+        }
+    }
+    private List<Block> blocks(int w,float size){
+        List<Block> list=new ArrayList<>();
+        Block head=new Block(false);
+        int y=head.add(fields[0].isEmpty()?(en?"Orthodox Church Calendar":"Церковний календар"):title,
+                0,0,w,size*.86f,WINE,true,false);
+        y=head.add(fields[0].isEmpty()?title:fields[0],0,y+4,w,size*1.65f,INK,true,true);
+        head.add(period+"\n"+style,0,y+5,w,size*.9f,MUTED,false,false);list.add(head);
+        int col=w/4;
+        for(String[] day:week){
+            Block row=new Block(true);
+            int date=row.add(day[0],0,6,col-6,size*.94f,WINE,true,false);
+            row.add(day[1],0,date+1,col-6,size*.86f,MUTED,false,false);
+            int end=row.add(day[2],col,6,w-col,size,INK,true,true);
+            row.add(day[3],col,end+2,w-col,size*.86f,MUTED,false,false);
+            list.add(row);
+        }
+        for(int i=1;i<=2;i++){
+            if(fields[i].isEmpty())continue;
+            Block note=new Block(true);
+            int end=note.add(i==1?(en?"Service times":"Розклад богослужінь"):(en?"Announcements":"Оголошення"),
+                    0,7,w,size*1.08f,WINE,true,true);
+            note.add(fields[i],0,end+3,w,size,INK,false,true);list.add(note);
+        }
+        Block credit=new Block(true);
+        credit.add(en?"Orthodox Church Calendar · Vasyl Shlemko":"Церковний календар · Василь Шлемко",0,6,w,9,MUTED,false,false);
+        list.add(credit);return list;
+    }
+    @Override public void onLayout(PrintAttributes old,PrintAttributes next,CancellationSignal cancel,
+            LayoutResultCallback result,Bundle extras){
+        PrintedPdfDocument doc=null;
+        try{
+            doc=new PrintedPdfDocument(app,next);
+            int w=doc.getPageContentRect().width()-48,h=doc.getPageContentRect().height()-48;
+            List<List<Block>> sheets=new ArrayList<>();
+            if(w<360||h<410)throw new IllegalArgumentException();
+            for(float size:new float[]{12,11.5f,11,10.5f,10,9.5f}){
+                if(cancel.isCanceled()){result.onLayoutCancelled();return;}
+                sheets.clear();
+                List<Block> sheet=new ArrayList<>();sheets.add(sheet);int used=0;
+                for(Block row:blocks(w,size)){
+                    if(row.height>h)throw new IllegalArgumentException();
+                    if(used+row.height>h){
+                        sheet=new ArrayList<>();sheets.add(sheet);used=0;
+                    }
+                    sheet.add(row);used+=row.height+7;
+                }
+                if(sheets.size()==1)break;
+            }
+            pages=sheets;attributes=next;
+            result.onLayoutFinished(new PrintDocumentInfo.Builder(en?"Parish-bulletin.pdf":"Парафіяльний-вісник.pdf")
+                    .setContentType(PrintDocumentInfo.CONTENT_TYPE_DOCUMENT).setPageCount(sheets.size()).build(),!next.equals(old));
+        }catch(RuntimeException err){result.onLayoutFailed(en?"Select A4 portrait paper.":"Виберіть книжковий формат А4.");}
+        finally{if(doc!=null)doc.close();}
+    }
+    private static boolean requested(PageRange[] ranges,int n){
+        for(PageRange r:ranges)if(r.getStart()<=n&&n<=r.getEnd())return true;
+        return false;
+    }
+    @Override public void onWrite(PageRange[] ranges,ParcelFileDescriptor target,CancellationSignal cancel,
+            WriteResultCallback result){
+        PrintAttributes options=attributes;
+        List<List<Block>> snapshot=pages;
+        new Thread(()->{
+            List<PageRange> written=new ArrayList<>();
+            try(OutputStream out=new ParcelFileDescriptor.AutoCloseOutputStream(target)){
+                PrintedPdfDocument doc=new PrintedPdfDocument(app,options);
+                try{
+                    int w=doc.getPageContentRect().width()-48;
+                    Paint stroke=new Paint(Paint.ANTI_ALIAS_FLAG);
+                    stroke.setColor(0xffb9aaa2);stroke.setStrokeWidth(.6f);
+                    for(int i=0;i<snapshot.size()&&!cancel.isCanceled();i++){
+                        if(!requested(ranges,i))continue;
+                        PdfDocument.Page page=doc.startPage(i);
+                        try{
+                            int top=24;
+                            for(Block block:snapshot.get(i)){
+                                block.draw(page.getCanvas(),24,top,w,stroke);top+=block.height+7;
+                            }
+                        }finally{doc.finishPage(page);}
+                        written.add(new PageRange(i,i));
+                    }
+                    if(!cancel.isCanceled())doc.writeTo(out);
+                }finally{doc.close();}
+            }catch(IOException|RuntimeException err){
+                if(cancel.isCanceled())result.onWriteCancelled();
+                else result.onWriteFailed(en?"Could not print the bulletin.":"Не вдалося надрукувати вісник.");
+                return;
+            }
+            if(cancel.isCanceled())result.onWriteCancelled();
+            else result.onWriteFinished(written.toArray(new PageRange[0]));
+        },"calendar-parish-print").start();
+    }
+}

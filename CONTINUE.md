@@ -27,6 +27,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 12. Вибрані нагадування · Opt-in annual ICS with reminders the same day or 1, 3 or 7 days before. Delivery depends on calendar import and alarm settings. Private reminders omit names.
 
+13. Парафіяльний вісник · Week from Monday through Sunday, optional parish, service times and notices in an A4 print preview. No personal list is used.
+
 ## План · Scope
 - 24, 16. Спільна логіка і пошук · Parity, rank coverage, reading and service filters.
 - 10, 11, 22. Пом’яник, іменини та дні пам’яті · Private prayer lists, name days, commemorations, backup.

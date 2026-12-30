@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {bulletinWeek} from '../docs/bulletin.mjs';
+import {MIN_JDN,MAX_JDN,gJdn,jdnToGreg} from '../docs/calendar-core.mjs';
+const rec=j=>({j,titles:j%7===6?['Feast','Second']:[],saints:['Saint'],fasting:'Fast',personal:'kept out'});
+const week=j=>bulletinWeek(j,rec,e=>e.titles);
+const a=week(gJdn(2026,12,31));
+assert.equal(a.length,7);assert.deepEqual(jdnToGreg(a[0].j),[2026,12,28]);
+assert.deepEqual(jdnToGreg(a[6].j),[2027,1,3]);assert.equal(a[6].title,'Feast · Second');
+assert.equal(a[0].title,'Saint');assert.equal(a[1].fast,'Fast');
+assert.deepEqual(week(gJdn(2027,1,3)),a);
+assert.equal(week(MIN_JDN)[0].j,MIN_JDN);assert.equal(week(MAX_JDN).at(-1).j,MAX_JDN);
+assert.throws(()=>week(MIN_JDN-1));assert.throws(()=>week(NaN));
+assert(!JSON.stringify(a).includes('kept out'));
+console.log('Weekly parish bulletin checks passed');

@@ -70,6 +70,7 @@ final class InfoPages {
         ui.rule(page);
         page.addView(ui.link(R.drawable.ic_cross_book,en?"Prayer list and name days":"Пом’яник та іменини","",()->PersonalCalendar.show(a)));
         page.addView(ui.link(R.drawable.ic_bookmark,en?"Local backup":"Резервна копія",en?"Prayer list, name days and favourites":"Пом’яник, іменини та вибране",()->LocalBackup.show(a)));
+        page.addView(ui.link(R.drawable.ic_month,en?"Parish bulletin":"Парафіяльний вісник","",()->ParishBulletin.show(a)));
         group(page,R.string.updates);
         page.addView(ui.link(R.drawable.ic_update,a.getString(R.string.updates),BuildConfig.VERSION_NAME,()->UpdateSettings.show(a)));
         ui.rule(page);
