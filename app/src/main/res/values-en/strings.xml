@@ -5,7 +5,7 @@
     <string name="previous_day">Previous day</string>
     <string name="day_secondary_date">%1$s · %2$s</string>
     <string name="pdf_preview_position">Page %1$d of %2$d</string>
-    <string name="dates_checked">Checked %1$d of %2$d days</string>
+    <string name="dates_checked">Days checked · %1$d of %2$d</string>
     <string name="next_day">Next day</string>
     <string name="today">Today</string>
     <string name="previous_month">Previous month</string>

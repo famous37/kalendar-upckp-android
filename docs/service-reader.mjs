@@ -34,11 +34,19 @@ export function openOffice(j,role,{state,open,read,save,tr,esc,weekday,fd,rec,ex
   const root=document.getElementById('serviceReader'),body=root.closest('.dialog-body'),parts=root.querySelector('#officeParts');
   const paint=()=>{
     const specific=plan.sections.some(p=>!cursor.office||p.office===cursor.office||cursor.office===5&&p.type===0);
-    parts.innerHTML=(specific?'':'<p class="rubric-meta">'+tr('Окремої добірки для цієї служби немає. Нижче подано матеріяли дня.',
-      'No separate selection for this service. See the daily material below.')+'</p>')+
+    const note=plan.sections.length?tr('Окремої добірки для цієї служби немає. Нижче подано матеріяли дня.',
+      'No separate selection for this service. See the daily material below.'):
+      tr('У цьому виданні немає окремої добірки для вибраної служби.','This edition has no separate selection for the chosen service.');
+    parts.innerHTML=(specific?'':'<p class="rubric-meta">'+note+'</p>'+
+      (cursor.office?'<button type="button" class="text-button" data-show-day>'+tr('Показати весь день','Show whole day')+'</button>':''))+
       plan.sections.map(p=>'<section data-office="'+p.office+'"><h3>'+esc(p.title)+'</h3>'+p.rows.map(t=>
         p.type<=1&&hasReading(t)?'<button type="button" class="rubric-text scripture-ref" data-action="passage">'+esc(t)+'</button>':
         '<p>'+esc(t)+'</p>').join('')+'</section>').join('');
+    const all=parts.querySelector('[data-show-day]');
+    if(all)all.onclick=()=>{
+      const select=root.querySelector('#officeSelect');select.value='0';
+      select.dispatchEvent(new Event('change'));select.focus({preventScroll:true});
+    };
     resize();
   };
   const resize=()=>{

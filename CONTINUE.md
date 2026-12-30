@@ -150,6 +150,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 59. Нагадування підставляють збережену церковну дату, але людина завжди сама вмикає її експорт. Added real browser checks for the parish date and a fresh opt-in. Localised the remaining three Android label formats.
 
+60. Перевірка всіх режимів та фільтрів служб протягом 2027 року. All 39,420 role, office, date, style and language combinations inspected. When no selection exists show a direct return to the whole day.
+
 ### Повторна перевірка · Reproduce
 
 Run with the extracted web preview as the first directory and the APK as the last argument to the Python checker.

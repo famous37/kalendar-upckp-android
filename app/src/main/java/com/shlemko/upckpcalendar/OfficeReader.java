@@ -81,9 +81,16 @@ final class OfficeReader {
         List<ServicePlan.Part> parts=plan.select(role,office);
         boolean specific=false;
         for(ServicePlan.Part p:parts)if(office==0||p.office==office||(office==5&&p.type==0))specific=true;
-        if(!specific)ui.above(page,ui.metadata(en?
+        if(!specific){
+            String message=parts.isEmpty()?(en?"This edition has no separate selection for the chosen service.":
+                "У цьому виданні немає окремої добірки для вибраної служби."):(en?
                 "No separate selection for this service. See the daily material below.":
-                "Окремої добірки для цієї служби немає. Нижче подано матеріяли дня.",ui.muted),10);
+                "Окремої добірки для цієї служби немає. Нижче подано матеріяли дня.");
+            ui.above(page,ui.metadata(message,ui.muted),10);
+            if(office!=0)page.addView(ui.link(R.drawable.ic_book,en?"Show whole day":"Показати весь день","",()->{
+                office=0;render(0);
+            }));
+        }
         for(ServicePlan.Part part:parts){
             ui.heading(page,part.title);
             for(String row:part.rows){
