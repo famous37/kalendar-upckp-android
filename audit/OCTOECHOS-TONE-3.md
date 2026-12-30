@@ -332,3 +332,29 @@ Slavonic lines 176–334, parallel Slavonic 585–743, Ukrainian 49–215, Greek
 - [Українське видання](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-3-chetver/)
 - [Грецький Октоїх](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone3Thu.htm)
 - [Грецький Ірмологій](https://azbyka.ru/otechnik/greek/irmologij-i-samoglasny-na-grecheskom-jazyke/)
+
+## Tone 3 Friday matins canons
+
+The two canons provide 48 and 40 positions, respectively. The second irmos in ode 5 explicitly repeats the first. The Magnificat follows ode 8. The final direction gives It is truly meet, the litany and the exapostilarion.
+
+Both languages passed a separate render with the calendar generator. 16 groups, 88 positions, 71 new bilingual texts and 17 references. All references resolved. The translations await editorial review.
+
+- [Source](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/3_6.html)
+- [Parallel source](https://octoechos.org/t3-6-friday.html)
+- [Greek comparison](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone3Fri.htm)
+- [Ukrainian comparison source](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-3-pyatnytsya/)
+
+Checked on 2026-12-30. Slavonic 170–343 and 586–760, Ukrainian 50–225, Greek 120–647. Greek numbers identify corresponding passages even where the text or order differs.
+
+Friday Matins. The Cross canon attributed to Joseph and the Marian canon are read together by ode. The heading preserves the Slavonic acrostic. The Cross canon has five troparia per ode, the Marian four.
+
+- The Greek Friday Marian canon has a different set of troparia. The petition differs slightly from Friday Compline 71 in its address and closing verbs.
+- Greek 206 confirms the reference to the single composite hypostasis of the Word. The Slavonic book ends with a petition for true honour.
+- The second martyrikon is missing between Ukrainian 104 and 105. Both Slavonic witnesses and Greek 299 preserve it.
+- The first troparion in this ode conveys the same petition as Saturday Compline 87 with minor word-order differences. The second continues with a distinct petition.
+- Both Slavonic books and Ukrainian 128 explicitly repeat the preceding irmos in ode 5. The Greek Marian canon appoints a different one.
+- Ukrainian line 140 combines the first two troparia. The Slavonic witnesses and Greek 404 and 412 distinguish them.
+- The second martyrikon of ode 7 is in both Slavonic witnesses and Ukrainian 166. Greek 482–490 proceeds from the first martyrikon directly to the Theotokion.
+- Both Slavonic witnesses and Ukrainian 185 use rays to dry up streams of impiety. Greek 538 has showers.
+- The Magnificat follows the second canon of ode 8. No bows or refrains are specified.
+- The closing direction ends at the exapostilarion. No extra psalm directive is supplied.

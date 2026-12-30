@@ -167,6 +167,10 @@ for lang in ('uk','en'):
     fri_cross=next(b for b in pack if b['tone']==2 and b['key']=='cross_friday')
     assert fri_cross['groups'][-1][1][0][1]==records['KatavasiaCycle.text(Cycle.THEOPHANY,9,en)'][lang]
     assert not fri_cross['paired'][1]
+    for day,odes in ((4,[1,3,4]),(6,[5])):
+        first=next(b for b in pairs if b['tone']==3 and b['day']==day)
+        second=books[first['paired'][0],3][1]
+        assert [o['ode'] for o in second['odes'] if o['irmos'].get('rubric')=='same_irmos_as_preceding_canon']==odes
     first_tone=[b['paired'] for b in pairs if b['tone']==1]
     assert [bool(p[1]) for p in first_tone]==[False,False,True,True,True,True]
     assert ('поклін' if lang=='uk' else 'a bow') in first_tone[1][2]
