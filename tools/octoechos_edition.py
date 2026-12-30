@@ -8,13 +8,13 @@ TONES = {
     1: (6, 6, 6, 216, 1045),
     2: (6, 6, 6, 216, 1040),
     3: (6, 6, 6, 216, 1032),
-    4: (4, 0, 0, 52, 217),
+    4: (5, 0, 0, 59, 248),
     5: (0, 0, 0, 24, 102),
     6: (0, 0, 0, 24, 102),
     7: (0, 0, 0, 24, 97),
     8: (0, 0, 0, 24, 96),
 }
-BILINGUAL_RECORDS = 3149
+BILINGUAL_RECORDS = 3169
 WEEKDAYS = ('monday','tuesday','wednesday','thursday','friday','saturday')
 SUNDAY = ('first_resurrection','cross_resurrection','theotokos')
 MATINS = (('penitential','angels'), ('penitential_tuesday','forerunner_tuesday'),
@@ -91,7 +91,13 @@ def check_weekday_positions(data, covered=None):
         assert cue in (None,'if_no_menaion','if_no_menaion_stichera',
                        'repeat_preceding_sticheron','repeat_preceding_sessional_hymn',
                        'same_irmos_as_preceding_canon'), (line,cue)
-        if cue in ('repeat_preceding_sticheron','repeat_preceding_sessional_hymn'):
-            assert previous and row['ref']==previous.get('id',previous.get('ref')), line
+        # A repeat may itself be inside a conditional set (Tone 4, Friday).
+        repeated=('repeat_preceding_sticheron','repeat_preceding_sessional_hymn')
+        if 'repeat' in row:
+            assert row['repeat'] in repeated and cue not in repeated, line
+            assert previous and previous.get('rubric')==cue, line
+        if cue in repeated or 'repeat' in row:
+            assert previous and row['ref']==previous.get('ref',previous.get('id')), line
             assert row['kind']==previous['kind'], line
+            assert row['source_incipit']==previous['source_incipit'], line
         previous = row

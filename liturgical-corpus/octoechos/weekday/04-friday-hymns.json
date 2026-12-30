@@ -1,0 +1,497 @@
+{
+  "schema_version": 1,
+  "corpus": "octoechos",
+  "cycle": "weekday",
+  "tone": 4,
+  "liturgical_day": "friday",
+  "status": "draft_translations_for_editorial_review",
+  "source_language": "cu",
+  "translation_languages": [
+    "uk",
+    "en"
+  ],
+  "source_url": "https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/4_6.html",
+  "parallel_source_url": "https://octoechos.org/t4-6-friday.html",
+  "source_locator_note": "Checked on 2026-12-30. Slavonic 23–69, 156–181 and 358–385. Ukrainian Thursday evening 252–295, Friday 22–48 and 224–251. Greek 0–115 and 691–740 include the parallels cited here.",
+  "scope_note": "Thursday Vespers through Friday Matins and the Beatitudes. The first of the additional stichera to the Theotokos is repeated within the conditional group. Fixed psalm verses and canons are separate.",
+  "sections": [
+    {
+      "service": "vespers",
+      "slot": "lord_i_have_cried",
+      "hymns": [
+        {
+          "id": "octoechos.weekday.4.fri.vespers.lord_i_have_cried.1",
+          "kind": "sticheron",
+          "theme": "cross",
+          "source_line": 29,
+          "source_incipit": "Егда тя распинаема тварь",
+          "parallel_source_line": 444,
+          "ukrainian_source_line": 258,
+          "greek_source_line": 10,
+          "uk": "Коли все творіння побачило Тебе розіп’ятим, воно змінилося й затремтіло. Вся земля здригалася і хиталася, довготерпеливе Слово. Коли Тебе зневажали, храмова завіса роздиралася з жаху, скелі тріскалися зі страху, а сонце сховало проміння, бо впізнало в Тобі свого Творця.",
+          "en": "When all creation saw You crucified it was changed and trembled. The whole earth quaked and shook, O long-suffering Word. As You endured insults, the temple veil was rent in terror, rocks split with fear and the sun hid its rays, knowing You to be its Creator."
+        },
+        {
+          "id": "octoechos.weekday.4.fri.vespers.lord_i_have_cried.2",
+          "kind": "sticheron",
+          "theme": "cross",
+          "source_line": 32,
+          "source_incipit": "Како беззаконнейший собор дерзну",
+          "parallel_source_line": 447,
+          "ukrainian_source_line": 261,
+          "greek_source_line": 20,
+          "uk": "Як наважилося беззаконне зборище засудити Тебе, безсмертного Суддю, що колись у пустелі дав Закон боговидцеві Мойсею? Як вони, побачивши на Древі мертвим Життя всіх, анітрохи не злякалися й навіть не подумали, що Ти один Господь і Владика творіння?",
+          "en": "How did that utterly lawless assembly dare to condemn You, the immortal Judge, who of old gave the Law in the wilderness to Moses who saw God? How could they see the Life of all lying dead upon the Tree without fear, without even considering that You alone are Lord and Master of creation?"
+        },
+        {
+          "id": "octoechos.weekday.4.fri.vespers.lord_i_have_cried.3",
+          "kind": "sticheron",
+          "theme": "cross",
+          "source_line": 35,
+          "source_incipit": "Растерзается рукописание еже",
+          "parallel_source_line": 450,
+          "ukrainian_source_line": 264,
+          "greek_source_line": 15,
+          "uk": "Коли пробито Твій бік, Многомилостивий, розірвано давній борговий запис праотця Адама. Відкинуте людське єство освятилося окропленням Твоєї крови й взиває: «Слава милосердю Твоєму! Слава Божественному розп’яттю Твоєму, всесильний Ісусе, Спасе душ наших!»",
+          "en": "When Your side was pierced, O most merciful One, the ancient record of our forefather Adam’s debt was torn apart. Rejected human nature was sanctified by the sprinkling of Your blood and cries, “Glory to Your compassion! Glory to Your divine crucifixion, almighty Jesus, Saviour of our souls!”"
+        },
+        {
+          "id": "octoechos.weekday.4.fri.vespers.lord_i_have_cried.4",
+          "kind": "sticheron",
+          "theme": "cross_theotokion",
+          "source_line": 44,
+          "source_incipit": "На Кресте яко узре",
+          "parallel_source_line": 457,
+          "ukrainian_source_line": 269,
+          "rubric": "if_no_menaion",
+          "rubric_source_line": 37,
+          "parallel_rubric_line": 452,
+          "ukrainian_rubric_line": 266,
+          "model_incipit": "Яко добля",
+          "uk": "Коли побачила Тебе, Господи, прибитим до Хреста, Агниця й Мати Твоя здивувалася і взивала: «Що це за видовище, Сину мій жаданий? Невже так відплатило Тобі непокірне беззаконне зібрання, що втішалося стількома Твоїми чудесами? Та слава невимовному Твоєму сходженню, Владико!»",
+          "en": "When the Ewe, Your Mother, saw You nailed to the Cross, O Lord, she marvelled and cried out, “What is this sight, my longed-for Son? Is this how the disobedient and lawless assembly has repaid You after enjoying so many of Your wonders? Yet glory to Your ineffable condescension, O Master!”"
+        },
+        {
+          "id": "octoechos.weekday.4.fri.vespers.lord_i_have_cried.5",
+          "kind": "sticheron",
+          "theme": "cross_theotokion",
+          "source_line": 48,
+          "source_incipit": "На Кресте яко узре",
+          "parallel_source_line": 461,
+          "ukrainian_source_line": 273,
+          "rubric": "if_no_menaion",
+          "rubric_source_line": 37,
+          "parallel_rubric_line": 452,
+          "ukrainian_rubric_line": 266,
+          "model_incipit": "Яко добля",
+          "repeat": "repeat_preceding_sticheron",
+          "ref": "octoechos.weekday.4.fri.vespers.lord_i_have_cried.4",
+          "status": "existing_text_reference"
+        },
+        {
+          "id": "octoechos.weekday.4.fri.vespers.lord_i_have_cried.6",
+          "kind": "sticheron",
+          "theme": "cross_theotokion",
+          "source_line": 51,
+          "source_incipit": "Агнца и Пастыря Тя",
+          "parallel_source_line": 464,
+          "ukrainian_source_line": 276,
+          "greek_source_line": 707,
+          "rubric": "if_no_menaion",
+          "rubric_source_line": 37,
+          "parallel_rubric_line": 452,
+          "ukrainian_rubric_line": 266,
+          "model_incipit": "Яко добля",
+          "uk": "Побачивши Тебе, Агнця й Пастиря, на Древі, Агниця, що Тебе породила, по-материнському ридала й промовляла до Тебе: «Сину найдорожчий, як же Ти, Довготерпеливий, висиш на Хресному Древі? Як беззаконні прибили цвяхами руки й ноги Твої, Слове? І кров Твою пролив Ти, Владико!»",
+          "en": "Seeing You, the Lamb and Shepherd, upon the Tree, the Ewe who bore You wept as a mother and said to You, “Dearest Son, how is it that You hang upon the Tree of the Cross, O long-suffering One? How did lawless men nail Your hands and feet, O Word? And You have shed Your blood, O Master!”"
+        },
+        {
+          "id": "octoechos.weekday.4.fri.vespers.lord_i_have_cried.7",
+          "kind": "sticheron",
+          "theme": "cross_theotokion",
+          "source_line": 52,
+          "source_incipit": "Яко узре Тя Господи",
+          "parallel_source_line": 465,
+          "ukrainian_source_line": 278,
+          "ukrainian_source_end_line": 279,
+          "doxology": "glory_both_now",
+          "ref": "octoechos.weekday.4.wed.vespers.lord_i_have_cried.6",
+          "status": "existing_text_reference"
+        }
+      ]
+    },
+    {
+      "service": "vespers",
+      "slot": "aposticha",
+      "hymns": [
+        {
+          "id": "octoechos.weekday.4.fri.vespers.aposticha.1",
+          "kind": "sticheron",
+          "theme": "cross",
+          "source_line": 57,
+          "source_incipit": "Оружие непобедимое Христе Крест",
+          "parallel_source_line": 470,
+          "ukrainian_source_line": 285,
+          "greek_source_line": 46,
+          "ref": "octoechos.weekday.4.wed.vespers.aposticha.1",
+          "status": "existing_text_reference"
+        },
+        {
+          "id": "octoechos.weekday.4.fri.vespers.aposticha.2",
+          "kind": "sticheron",
+          "theme": "cross",
+          "source_line": 61,
+          "source_incipit": "Всегда имуще Христе Крест",
+          "parallel_source_line": 474,
+          "ukrainian_source_line": 288,
+          "greek_source_line": 51,
+          "ref": "octoechos.weekday.4.wed.vespers.aposticha.2",
+          "status": "existing_text_reference"
+        },
+        {
+          "id": "octoechos.weekday.4.fri.vespers.aposticha.3",
+          "kind": "sticheron",
+          "theme": "martyrion",
+          "source_line": 64,
+          "source_incipit": "Прославляяйся в памятех святых",
+          "parallel_source_line": 477,
+          "ukrainian_source_line": 292,
+          "greek_source_line": 58,
+          "ref": "octoechos.weekday.4.mon.vespers.aposticha.3",
+          "status": "existing_text_reference"
+        },
+        {
+          "id": "octoechos.weekday.4.fri.vespers.aposticha.4",
+          "kind": "sticheron",
+          "theme": "cross_theotokion",
+          "source_line": 67,
+          "source_incipit": "Не рыдай Мене Мати",
+          "parallel_source_line": 480,
+          "ukrainian_source_line": 293,
+          "greek_source_line": 63,
+          "doxology": "glory_both_now",
+          "model_incipit": "Званный свыше",
+          "doxology_source_line": 66,
+          "uk": "Не ридай за Мною, Мати, бачачи на Древі Мене, Сина Твого і Бога. Я підвісив над водами землю без опори й створив усе. Я воскресну й прославлюся, силою розіб’ю царство аду, знищу всю його міць і з милосердя визволю в’язнів від його люті. У Своїй любові до людей приведу їх до Мого Отця.",
+          "en": "Do not weep for Me, Mother, as you see Me, your Son and God, hanging upon the Tree. I suspended the earth upon the waters without support and made all creation. I shall rise and be glorified, shatter the kingdom of Hades by My might and destroy all its power. In mercy I shall free its captives from its cruelty and in My love for mankind bring them to My Father."
+        }
+      ]
+    },
+    {
+      "service": "matins",
+      "slot": "kathisma_1",
+      "hymns": [
+        {
+          "id": "octoechos.weekday.4.fri.matins.kathisma_1.1",
+          "kind": "sessional_hymn",
+          "theme": "cross",
+          "source_line": 160,
+          "source_incipit": "Искупил ны еси",
+          "parallel_source_line": 573,
+          "ukrainian_source_line": 26,
+          "greek_source_line": 72,
+          "ref": "octoechos.weekday.4.wed.matins.kathisma_1.1",
+          "status": "existing_text_reference"
+        },
+        {
+          "id": "octoechos.weekday.4.fri.matins.kathisma_1.2",
+          "kind": "sessional_hymn",
+          "theme": "cross",
+          "source_line": 163,
+          "source_incipit": "На кресте Тя пригвоздиша",
+          "parallel_source_line": 576,
+          "ukrainian_source_line": 29,
+          "greek_source_line": 92,
+          "uk": "Спасе, юдеї прибили Тебе до Хреста, яким Ти колись покликав нас із-поміж народів. Христе Боже наш, Ти добровільно простягнув на ньому долоні й з великої щедрости Твоєї зволив, щоб спис пробив Твій бік, Чоловіколюбче.",
+          "en": "O Saviour, the Jews nailed You to the Cross by which You once called us from among the nations. O Christ our God, You freely stretched out Your hands upon it and in Your abundant compassion willed that a spear should pierce Your side, O Lover of mankind."
+        },
+        {
+          "id": "octoechos.weekday.4.fri.matins.kathisma_1.3",
+          "kind": "sessional_hymn",
+          "theme": "cross_theotokion",
+          "source_line": 164,
+          "source_incipit": "Дево пренепорочная Мати Христа",
+          "parallel_source_line": 577,
+          "ukrainian_source_line": 31,
+          "greek_source_line": 97,
+          "doxology": "glory_both_now",
+          "uk": "Діво Всенепорочна, Мати Христа Бога, меч пройняв Твою пресвяту душу, коли Ти побачила добровільне розп’яття Сина й Бога Твого. Благословенна, невпинно моли Його дарувати нам прощення гріхів.",
+          "en": "O all-blameless Virgin, Mother of Christ our God, a sword pierced your most holy soul when you saw your Son and God willingly crucified. O blessed one, never cease to ask Him to grant us forgiveness of sins."
+        }
+      ]
+    },
+    {
+      "service": "matins",
+      "slot": "kathisma_2",
+      "hymns": [
+        {
+          "id": "octoechos.weekday.4.fri.matins.kathisma_2.1",
+          "kind": "sessional_hymn",
+          "theme": "cross",
+          "source_line": 167,
+          "source_incipit": "Скоро предвари прежде",
+          "parallel_source_line": 580,
+          "ukrainian_source_line": 34,
+          "greek_source_line": 88,
+          "ref": "octoechos.weekday.4.wed.matins.kathisma_2.1",
+          "status": "existing_text_reference"
+        },
+        {
+          "id": "octoechos.weekday.4.fri.matins.kathisma_2.2",
+          "kind": "sessional_hymn",
+          "theme": "cross",
+          "source_line": 170,
+          "source_incipit": "Уязвену Ти Владыко копием",
+          "parallel_source_line": 583,
+          "ukrainian_source_line": 37,
+          "uk": "Коли спис поранив Твій Божественний бік, Владико, невидимий ворог позбувся всієї своєї зброї й скінчилося його лихе насильство. Тому поклоняємося Твоїм спасенним страстям, славлячи Твоє Божественне домобудівництво.",
+          "en": "When a spear wounded Your divine side, O Master, the unseen enemy lost all his weapons and his cruel violence came to an end. Therefore we venerate Your saving Passion and glorify Your divine dispensation."
+        },
+        {
+          "id": "octoechos.weekday.4.fri.matins.kathisma_2.3",
+          "kind": "sessional_hymn",
+          "theme": "martyrion",
+          "source_line": 174,
+          "source_incipit": "Днесь ангельская воинства",
+          "parallel_source_line": 587,
+          "ukrainian_source_line": 41,
+          "greek_source_line": 110,
+          "ref": "octoechos.weekday.4.mon.matins.kathisma_2.3",
+          "status": "existing_text_reference"
+        },
+        {
+          "id": "octoechos.weekday.4.fri.matins.kathisma_2.4",
+          "kind": "sessional_hymn",
+          "theme": "cross_theotokion",
+          "source_line": 175,
+          "source_incipit": "На Кресте Тя возвышаема",
+          "parallel_source_line": 588,
+          "ukrainian_source_line": 42,
+          "greek_source_line": 115,
+          "doxology": "glory_both_now",
+          "uk": "Слове Боже, коли Пречиста Мати Твоя побачила Тебе піднесеним на Хрест, то з материнським риданням промовляла: «Що це за нове й дивне чудо, Сину мій? Як Ти, Життя всіх, куштуєш смерть, бажаючи з милосердя Свого оживити померлих?»",
+          "en": "O Word of God, when Your all-pure Mother saw You lifted upon the Cross, she wept as a mother and said, “What is this new and wondrous marvel, my Son? How do You, the Life of all, taste death, desiring in Your mercy to give life to the dead?”"
+        }
+      ]
+    },
+    {
+      "service": "matins",
+      "slot": "kathisma_3",
+      "condition": "third_kathisma_is_read",
+      "hymns": [
+        {
+          "id": "octoechos.weekday.4.fri.matins.kathisma_3.1",
+          "kind": "sessional_hymn",
+          "theme": "cross",
+          "source_line": 178,
+          "source_incipit": "Крест и смерть",
+          "parallel_source_line": 591,
+          "ukrainian_source_line": 45,
+          "greek_source_line": 106,
+          "uk": "З безмірної милости Ти, Благий, добровільно витерпів за нас Хрест, смерть і несправедливий суд, щоб визволити від засуду й давнього прокляття всіх, хто через оману впав у тління. Тому, Слове, поклоняємося Твоєму розп’яттю.",
+          "en": "In Your boundless mercy, O gracious One, You willingly endured the Cross, death and unjust judgement for our sake, to free from condemnation and the ancient curse all who through deceit fell into corruption. Therefore, O Word, we venerate Your crucifixion."
+        },
+        {
+          "id": "octoechos.weekday.4.fri.matins.kathisma_3.2",
+          "kind": "sessional_hymn",
+          "theme": "cross",
+          "source_line": 180,
+          "source_incipit": "На Древе повешена усмотрившее",
+          "parallel_source_line": 593,
+          "ukrainian_source_line": 47,
+          "uk": "Сонце затьмарило своє світло, побачивши Тебе, Христа, Сонце правди, повішеним на Древі. Творіння захиталося, а мертві, немов від сну, враз підвелися з гробів, оспівуючи, Слове, Божественну могутність Твоєї слави.",
+          "en": "The sun darkened its light when it saw You, O Christ, the Sun of righteousness, hanging upon the Tree. Creation shook and the dead rose swiftly from the tombs as from sleep, hymning the divine might of Your glory, O Word."
+        },
+        {
+          "id": "octoechos.weekday.4.fri.matins.kathisma_3.3",
+          "kind": "sessional_hymn",
+          "theme": "cross_theotokion",
+          "source_line": 181,
+          "source_incipit": "Непорочная Мати Твоя Христе",
+          "parallel_source_line": 594,
+          "ukrainian_source_line": 48,
+          "doxology": "glory_both_now",
+          "uk": "Непорочна Мати Твоя, Христе, побачивши, як Тебе підносять на Хрест, з материнським плачем промовляла: «Що це за нове й дивне чудо, Сину мій? Як беззаконне зборище прибиває до Хреста Тебе, Життя всіх, Світло моє найсолодше?»",
+          "en": "When Your spotless Mother saw You raised upon the Cross, O Christ, she lamented as a mother, saying, “What is this new and wondrous marvel, my Son? How can the lawless throng nail You to the Cross, O Life of all, my sweetest Light?”"
+        }
+      ]
+    },
+    {
+      "service": "matins",
+      "slot": "aposticha",
+      "hymns": [
+        {
+          "id": "octoechos.weekday.4.fri.matins.aposticha.1",
+          "kind": "sticheron",
+          "theme": "cross",
+          "source_line": 360,
+          "source_incipit": "Стена буди нам Крест",
+          "parallel_source_line": 774,
+          "ukrainian_source_line": 226,
+          "greek_source_line": 692,
+          "ref": "octoechos.weekday.4.wed.matins.aposticha.1",
+          "status": "existing_text_reference"
+        },
+        {
+          "id": "octoechos.weekday.4.fri.matins.aposticha.2",
+          "kind": "sticheron",
+          "theme": "cross",
+          "source_line": 363,
+          "source_incipit": "Дал еси знамение боящымся",
+          "parallel_source_line": 777,
+          "ukrainian_source_line": 229,
+          "greek_source_line": 697,
+          "ref": "octoechos.weekday.4.wed.matins.aposticha.2",
+          "status": "existing_text_reference"
+        },
+        {
+          "id": "octoechos.weekday.4.fri.matins.aposticha.3",
+          "kind": "sticheron",
+          "theme": "martyrion",
+          "source_line": 366,
+          "source_incipit": "Кто не ужасается зря",
+          "parallel_source_line": 780,
+          "ukrainian_source_line": 232,
+          "greek_source_line": 702,
+          "uk": "Хто не сповниться трепету, святі мученики, споглядаючи ваш добрий подвиг? Як ви, перебуваючи в тілі, перемогли безтілесного ворога, сповідуючи Христа й озброївшись Хрестом? Тому ви гідно стали тими, хто проганяє бісів і перемагає варварів, невпинно молячись за спасіння душ наших.",
+          "en": "Who can behold the good fight you fought, O holy martyrs, without awe? How did you, while still in the flesh, overcome the bodiless enemy, confessing Christ and armed with the Cross? Thus you worthily became expellers of demons and victors over barbarians, praying unceasingly for the salvation of our souls."
+        },
+        {
+          "id": "octoechos.weekday.4.fri.matins.aposticha.4",
+          "kind": "sticheron",
+          "theme": "cross_theotokion",
+          "source_line": 369,
+          "source_incipit": "На Кресте Тя яко",
+          "parallel_source_line": 783,
+          "ukrainian_source_line": 233,
+          "doxology": "glory_both_now",
+          "model_incipit": "Яко добля",
+          "doxology_source_line": 368,
+          "uk": "Побачивши Тебе, Господи, прибитим до Хреста, Агниця й Мати Твоя здивувалася і взивала: «Що це за видовище, Сину мій жаданий? Невже так відплатило Тобі невірне й беззаконне зібрання, що втішалося стількома Твоїми чудесами? Та слава невимовному Твоєму сходженню, Владико!»",
+          "en": "Seeing You nailed to the Cross, O Lord, the Ewe, Your Mother, marvelled and cried, “What is this sight, my longed-for Son? Is this how the unbelieving and lawless assembly has repaid You after enjoying so many of Your wonders? Yet glory to Your ineffable condescension, O Master!”"
+        }
+      ]
+    },
+    {
+      "service": "liturgy",
+      "slot": "beatitudes",
+      "hymns": [
+        {
+          "id": "octoechos.weekday.4.fri.liturgy.beatitudes.1",
+          "kind": "beatitude_troparion",
+          "theme": "cross",
+          "source_line": 374,
+          "source_incipit": "Древом Адам рая бысть",
+          "parallel_source_line": 790,
+          "ukrainian_source_line": 238,
+          "greek_source_line": 716,
+          "ref": "octoechos.weekday.4.mon.liturgy.beatitudes.1",
+          "status": "existing_text_reference"
+        },
+        {
+          "id": "octoechos.weekday.4.fri.liturgy.beatitudes.2",
+          "kind": "beatitude_troparion",
+          "theme": "cross",
+          "source_line": 377,
+          "source_incipit": "Зряще Тя на Кресте",
+          "parallel_source_line": 793,
+          "ukrainian_source_line": 241,
+          "greek_source_line": 721,
+          "uk": "Побачивши Тебе розпростертим на Хресті, Єдиний Довготерпеливий, небесні сили дивувалися у трепеті й збентеженні. Земля хиталася, краса світил згасала. Коли ж Тебе, Чоловіколюбче, несправедливо судили, засуджений Адам дістав виправдання. Славлю милосердя Твоє!",
+          "en": "Seeing You stretched upon the Cross, O only long-suffering One, the heavenly powers marvelled in trembling bewilderment. The earth shook and the splendour of the heavenly lights faded. When You were unjustly condemned, O Lover of mankind, condemned Adam was justified. I glorify Your compassion!"
+        },
+        {
+          "id": "octoechos.weekday.4.fri.liturgy.beatitudes.3",
+          "kind": "beatitude_troparion",
+          "theme": "cross",
+          "source_line": 380,
+          "source_incipit": "На лобнем вознесся вражию",
+          "parallel_source_line": 796,
+          "ukrainian_source_line": 244,
+          "greek_source_line": 726,
+          "uk": "Піднесений на Голгофі, Ти розтрощив голову ворога. Померши на Древі, Ти, Владико, оживив тих, що в давнину померли від плоду, й оселив у раю тих, що невпинно славлять Твою доброту і взивають: «Пом’яни нас у Царстві Твоїм!»",
+          "en": "Raised on the Place of the Skull, You crushed the enemy’s head. Dying on the Tree, O Master, You gave life to those who of old died through the fruit and made them dwellers in Paradise, ever glorifying Your goodness and crying, “Remember us in Your Kingdom!”"
+        },
+        {
+          "id": "octoechos.weekday.4.fri.liturgy.beatitudes.4",
+          "kind": "beatitude_troparion",
+          "theme": "martyrion",
+          "source_line": 383,
+          "source_incipit": "Якоже оружие Крест восприемше",
+          "parallel_source_line": 799,
+          "ukrainian_source_line": 248,
+          "greek_source_line": 731,
+          "uk": "Святі мученики, взявши Хрест за зброю, ви з мужнім серцем вийшли проти ворожих полків. Здолавши їх, ви, всеблаженні, з радістю увінчалися нетлінним вінцем і здобули небесну славу. Тому з вірою ублажаємо вас.",
+          "en": "O holy martyrs, taking the Cross as your weapon you marched with brave hearts against the ranks of the enemy. Having destroyed them, you rejoiced to receive the incorruptible crown and the glory on high, O most blessed ones. Therefore in faith we call you blessed."
+        },
+        {
+          "id": "octoechos.weekday.4.fri.liturgy.beatitudes.5",
+          "kind": "beatitude_troparion",
+          "theme": "triadikon",
+          "source_line": 384,
+          "source_incipit": "Да покажеши явственно еже",
+          "parallel_source_line": 800,
+          "ukrainian_source_line": 249,
+          "greek_source_line": 735,
+          "doxology": "glory",
+          "uk": "Щоб наочно явити нам Своє милосердя, Спасе, Ти, з’єднаний з Отцем і Духом, дав прибити Себе до Хреста. Ти витерпів губку й тростину, глузування і рани, бажаючи визволити від вічного вогню тих, що взивають: «Пом’яни нас, Спасе, у Царстві Твоїм!»",
+          "en": "To show us plainly Your compassion, O Saviour, You who are united with the Father and the Spirit were nailed to the Cross. You endured the sponge and the reed, mockery and wounds, desiring to save from eternal fire those who cry, “Remember us, O Saviour, in Your Kingdom!”"
+        },
+        {
+          "id": "octoechos.weekday.4.fri.liturgy.beatitudes.6",
+          "kind": "beatitude_troparion",
+          "theme": "cross_theotokion",
+          "source_line": 385,
+          "source_incipit": "Невместимый везде нестесняем местом",
+          "parallel_source_line": 801,
+          "ukrainian_source_line": 251,
+          "greek_source_line": 740,
+          "doxology": "both_now",
+          "uk": "Той, Кого ніщо не вміщує і жодне місце не обмежує, оселився у Твоїм святому лоні, Пречиста Владичице Богородице. Повішений на Древі, Він явно виточив світові життя. Ублагай Його умертвити наші тілесні помисли й з любови до людей спасти всіх.",
+          "en": "He whom nothing can contain and no place confine made His dwelling in your holy womb, O all-pure Lady, Mother of God. Hanging upon the Tree, He poured forth life for the world in the sight of all. Entreat Him to put to death the thoughts of our flesh and in His love for mankind to save us all."
+        }
+      ]
+    }
+  ],
+  "editorial_notes": [
+    {
+      "id": "octoechos.weekday.4.fri.vespers.lord_i_have_cried.2",
+      "note": "Greek 15 and 20 reverse these two stichera. Both Slavonic sources and Ukrainian 261 and 264 give the order used here."
+    },
+    {
+      "id": "octoechos.weekday.4.fri.vespers.lord_i_have_cried.4",
+      "note": "The Slavonic direction at 37 and 452 introduces the supplementary stichera in the absence of a Menaion. Ukrainian 266 refers to missing stichera for the saint. The Slavonic cue applies to all three positions, including the repeat at 48."
+    },
+    {
+      "id": "octoechos.weekday.4.fri.vespers.lord_i_have_cried.5",
+      "note": "The primary text at 48, parallel 461 and Ukrainian 273 direct a second singing of the preceding sticheron. This position has the same text and the same Menaion condition."
+    },
+    {
+      "id": "octoechos.weekday.4.fri.vespers.lord_i_have_cried.6",
+      "note": "The Greek sticheron at 707 is a partial parallel at Matins and has a different opening."
+    },
+    {
+      "id": "octoechos.weekday.4.fri.vespers.lord_i_have_cried.7",
+      "note": "The hymn itself recurs from Wednesday. The doxology belongs to this Friday position. Ukrainian 278 continues at 279."
+    },
+    {
+      "id": "octoechos.weekday.4.fri.matins.kathisma_1.2",
+      "note": "Greek 92 and 97 place these two sessional hymns at the second recitation. Friday names the blessed Mother at 164 while Wednesday names the most blessed Mother."
+    },
+    {
+      "id": "octoechos.weekday.4.fri.matins.aposticha.3",
+      "note": "Both Slavonic copies have victors over barbarians here, in contrast to the defenders in the related Monday sticheron."
+    },
+    {
+      "id": "octoechos.weekday.4.fri.matins.aposticha.4",
+      "note": "The Slavonic Vespers hymn at 44 has a disobedient assembly. Here it is an unbelieving assembly."
+    },
+    {
+      "id": "octoechos.weekday.4.fri.liturgy.beatitudes.5",
+      "note": "Greek 735 concludes on the following line. This stanza speaks of the Son united with the Father and the Spirit."
+    }
+  ],
+  "greek_comparison_url": "https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone4Fri.htm",
+  "ukrainian_comparison_source_url": "https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-4-pyatnytsya/",
+  "ukrainian_vespers_source_url": "https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-4-chetver/"
+}

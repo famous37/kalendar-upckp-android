@@ -12,7 +12,7 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 ### Наступний блок · Next work
 
-- Етап 161. Додати п’ятничні піснеспіви четвертого гласу. Перевірити умову відсутности Мінеї та повтор стихири. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
+- Етап 162. Звірити суботу четвертого гласу, повтор стихири й порядок хвалітних. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
 - Check Greek, Slavonic and Ukrainian witnesses. Keep the independent counts in `tools/octoechos_edition.py` aligned with the checked sources, including first lines, explicit repetitions and any variants in the Saturday condition. Review both generated indices with `python3 tools/build-octoechos.py --refresh-index`. Keep one commit per block.
 - Для 25 травня при збігу з Вознесінням потрібен окремий місцевий припис. Слово «спасительному» лишено без наголосу до прямого підтвердження. The 25 May coincidence and the unmarked adjective still need direct local evidence.
 
@@ -355,6 +355,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 159. Середа четвертого гласу. До семи розділів додано 31 позицію. Враховано умову для богородичних стихир і розбіжність нумерації у відтвореннях джерела.
 
 160. Четвер четвертого гласу. У семи розділах 29 власних текстів і дві спільні позиції. Для першої стихири на стиховні збережено відмінність між вечірнею й утренею.
+
+161. П’ятниця четвертого гласу. Усі три місця, включно з повтором стихири, мають ту саму умову щодо Мінеї. Додано тести на втрату цієї умови та на помилкову заміну повтору.
 
 ### Повторна перевірка · Reproduce
 

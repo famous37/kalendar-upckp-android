@@ -79,3 +79,29 @@ Compared on 2026-12-30. Slavonic 21–62, 151–180 and 344–367. Parallel Slav
 - [Слов’янська паралель](https://octoechos.org/t4-5-thursday.html)
 - [Українське видання](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-4-chetver/)
 - [Грецький Октоїх](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone4Thu.htm)
+
+## Tone 4 Friday hymns
+
+The seven sections have 7, 4, 3, 4, 3, 4 and 6 positions. Three positions carry the condition concerning the Menaion. All eight doxological introductions are accounted for, including the two separately printed headings.
+
+Both languages passed a separate render with the calendar generator. 7 groups, 31 positions, 20 new bilingual texts and 11 references. All references resolved. The translations await editorial review.
+
+- [Source](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/4_6.html)
+- [Parallel source](https://octoechos.org/t4-6-friday.html)
+- [Greek comparison](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone4Fri.htm)
+- [Ukrainian comparison source](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-4-pyatnytsya/)
+- [Ukrainian vespers source](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-4-chetver/)
+
+Checked on 2026-12-30. Slavonic 23–69, 156–181 and 358–385. Ukrainian Thursday evening 252–295, Friday 22–48 and 224–251. Greek 0–115 and 691–740 include the parallels cited here.
+
+Thursday Vespers through Friday Matins and the Beatitudes. The first of the additional stichera to the Theotokos is repeated within the conditional group. Fixed psalm verses and canons are separate.
+
+- Greek 15 and 20 reverse these two stichera. Both Slavonic sources and Ukrainian 261 and 264 give the order used here.
+- The Slavonic direction at 37 and 452 introduces the supplementary stichera in the absence of a Menaion. Ukrainian 266 refers to missing stichera for the saint. The Slavonic cue applies to all three positions, including the repeat at 48.
+- The primary text at 48, parallel 461 and Ukrainian 273 direct a second singing of the preceding sticheron. This position has the same text and the same Menaion condition.
+- The Greek sticheron at 707 is a partial parallel at Matins and has a different opening.
+- The hymn itself recurs from Wednesday. The doxology belongs to this Friday position. Ukrainian 278 continues at 279.
+- Greek 92 and 97 place these two sessional hymns at the second recitation. Friday names the blessed Mother at 164 while Wednesday names the most blessed Mother.
+- Both Slavonic copies have victors over barbarians here, in contrast to the defenders in the related Monday sticheron.
+- The Slavonic Vespers hymn at 44 has a disobedient assembly. Here it is an unbelieving assembly.
+- Greek 735 concludes on the following line. This stanza speaks of the Son united with the Father and the Spirit.

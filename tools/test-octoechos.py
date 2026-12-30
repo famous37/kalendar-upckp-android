@@ -28,6 +28,8 @@ for lang in ('uk','en'):
     for b in fourth_week:
         conditional_rows=[i for i,v in enumerate(b['groups'][0][1]) if conditional in v[0]]
         assert conditional_rows==([3,4,5] if b['day'] in (2,4,6) else []), b['key']
+    opening=fourth_week[4]['groups'][0][1]
+    assert opening[3]==opening[4] and opening[3]!=opening[5]
     assert all(bool(b['evening'])==(b in compline) for b in pack)
     for tone,(_,count,_,_,_) in TONES.items():
         assert [b['ukEdition'].split('/')[-2] for b in compline if b['tone']==tone]==[
@@ -283,6 +285,13 @@ for fault in ('reorder','duplicate','missing','condition'):
     if fault=='duplicate':rows[1]['source_line']=rows[0]['source_line']
     if fault=='missing':rows[1]['source_incipit']=' '
     if fault=='condition':rows[3]['rubric']='unknown'
+    expect_failure(check_weekday_positions,day)
+for fault in ('omit_condition','wrong_ref','wrong_repeat'):
+    day=copy.deepcopy(books['friday',4][1])
+    echo=day['sections'][0]['hymns'][4]
+    if fault=='omit_condition':del echo['rubric']
+    if fault=='wrong_ref':echo['ref']=day['sections'][0]['hymns'][2].get('id')
+    if fault=='wrong_repeat':echo['repeat']='unknown'
     expect_failure(check_weekday_positions,day)
 # Detect collisions across separate files from the same day.
 witness=set()
