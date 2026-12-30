@@ -21,6 +21,8 @@ BOOKS = {
     'nicholas_thursday': ('Четвер · канон святителеві Миколаю на утрені', 'Thursday · canon to St Nicholas at Matins'),
     'cross_friday': ('П’ятниця · канон Чесному й Животворчому Хресту на утрені', 'Friday · canon to the Precious and Life-giving Cross at Matins'),
     'theotokos_friday': ('П’ятниця · канон Пресвятій Богородиці на утрені', 'Friday · canon to the Most Holy Theotokos at Matins'),
+    'saints_saturday': ('Субота · канон святим на утрені', 'Saturday · canon to the saints at Matins'),
+    'departed_saturday': ('Субота · канон за спочилих, коли немає Мінеї або над кутею', 'Saturday · canon for the departed when there is no Menaion or at the memorial over kollyva'),
     'theotokos_supplicatory': ('На понеділок · молебний канон Богородиці на повечір’ї','For Monday · supplicatory canon to the Theotokos at Compline'),
     'theotokos_supplicatory_tuesday': ('На вівторок · канон Богородиці на повечір’ї','For Tuesday · canon to the Theotokos at Compline'),
     'theotokos_supplicatory_wednesday': ('На середу · канон Богородиці на повечір’ї','For Wednesday · canon to the Theotokos at Compline'),
@@ -35,6 +37,7 @@ BOOKS = {
     'saturday': ('Субота · піснеспіви','Saturday · hymns')
 }
 KINDS = {
+    'refrain': ('Приспів','Refrain'),
     'irmos': ('Ірмос','Irmos'), 'troparion': ('Тропар','Troparion'),
     'theotokion': ('Богородичний','Theotokion'), 'sticheron': ('Стихира','Sticheron'),
     'sessional_hymn': ('Сідальний','Sessional hymn'), 'triadikon': ('Троїчний','Triadikon'),
@@ -140,7 +143,7 @@ def load():
             for canon in data.get('canons',[data]):
                 add(canon['canon'],data['tone'],data['source_url'],canon,WEEKDAYS.index(data['liturgical_day'])+2)
     expected = {(key,n) for key in BOOKS for n in range(1,9 if key in list(BOOKS)[:3] else 2)}
-    assert set(books)==expected and len(records)==1354+88
+    assert set(books)==expected and len(records)==1431+88
     return records,books
 
 
@@ -189,7 +192,7 @@ def render(records,books,lang):
         out.append(dict(key=key,tone=tone,day=day,evening=evening,title=BOOKS[key][i],source=url,groups=groups))
         if 'ukrainian_comparison_source_url' in book:
             comparison=book['ukrainian_comparison_source_url']
-            assert re.fullmatch(r'https://parafia[.]org[.]ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-[1-8]-[a-z-]+/',comparison)
+            assert re.fullmatch(r'https://parafia[.]org[.]ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-[1-8]-[a-z-]+(?:-2)?/',comparison)
             out[-1]['ukEdition']=comparison
     return out
 
@@ -227,7 +230,7 @@ if __name__=='__main__':
     for lang,pack in zip(('uk','en'),packs):
         lines=[entry for book in pack for _,group in book['groups'] for entry in group]
         print(lang,len(pack),'selections',len(lines),'texts',sum(v[2] for v in lines),'provisional placements')
-        assert len(lines)==1611 and len({v[1] for v in lines})>650
+        assert len(lines)==1702 and len({v[1] for v in lines})>650
         assert all(any(x[lang]==line[1] for line in lines) for x in records.values() if 'id' in x)
         for target in targets:
             folder=Path(target)

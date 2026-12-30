@@ -8,12 +8,12 @@ for lang in ('uk','en'):
     pack=render(records,books,lang)
     if len(sys.argv)>1:
         assert json.loads((Path(sys.argv[1])/f'octoechos-{lang}.json').read_text())==pack
-    assert [sum(b['tone']==t for b in pack) for t in range(1,9)]==[25]+[3]*7
-    assert sum(len(b['groups']) for b in pack)==368
+    assert [sum(b['tone']==t for b in pack) for t in range(1,9)]==[27]+[3]*7
+    assert sum(len(b['groups']) for b in pack)==384
     compline=[b for b in pack if b['key'].startswith('theotokos_supplicatory')]
     assert len(compline)==6
     assert [b['day'] for b in compline]==[2,3,4,5,6,7]
-    assert [sum(b['day']==d and b['tone']==1 for b in pack) for d in range(1,8)]==[3,4,4,4,4,4,2]
+    assert [sum(b['day']==d and b['tone']==1 for b in pack) for d in range(1,8)]==[3,4,4,4,4,4,4]
     assert all(b['day']==1 for b in pack if b['tone']!=1)
     assert all(bool(b['evening'])==(b in compline) for b in pack)
     for b in compline:
@@ -54,6 +54,13 @@ for lang in ('uk','en'):
     assert all(a[0]==b[0] for (_,a),(_,b) in zip(one('apostles_thursday')['groups'],one('first_resurrection')['groups']))
     assert one('cross_friday')['groups'][3][1][0]==one('nicholas_thursday')['groups'][3][1][0]
     assert one('theotokos_friday')['groups'][1][1][0]==one('cross_friday')['groups'][1][1][0]
+    departed=one('departed_saturday')
+    assert departed['day']==7 and ('Мінеї' if lang=='uk' else 'Menaion') in departed['title']
+    assert [i for i,row in enumerate(departed['groups'][0][1]) if row[0] in ('Приспів','Refrain')]==[1,3]
+    for canon in (one('saints_saturday'),departed):
+        for _,rows in canon['groups']:
+            assert rows[-2][0].startswith(('Слава…','Glory…'))
+            assert rows[-1][0].startswith(('І нині…','Both now…'))
     flagged = [s for b in pack for _,v in b['groups'] for s in v if s[2]]
     assert not flagged
     shared='octoechos.cross-resurrection.8.4.irmos'
