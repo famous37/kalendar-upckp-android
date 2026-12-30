@@ -1,6 +1,6 @@
-# Android · Перевірка етапу 91 / Stage 91 verification
+# Android · Перевірка етапу 101 / Stage 101 verification
 
-[Звіт Android / Android job](https://github.com/famous37/kalendar-upckp-android/actions/runs/52712158380/job/163136842630) · 202/202 · Android Lint 0 errors, 11 warnings.
+[Звіт Android / Android job](https://github.com/famous37/kalendar-upckp-android/actions/runs/52716339577/job/163150821233) · 204/204 · Android Lint 0 errors, 11 warnings.
 
 Перевірено код і компіляцію тестів для пристрою. Тестового пакета не створено. Попередження залишено видимими. Перед випуском кожну групу можна перевірити окремо.
 
@@ -16,7 +16,7 @@ Unit tests ran and instrumentation tests compiled. The device suite was not exec
 | MonochromeLauncherIcon | 1 | Окремий ресурс є в mipmap-anydpi-v33. Verify both the themed icon and the older v26 foreground on a launcher. |
 | ViewConstructor | 2 | CalendarToggle і DayList створюються в коді. Review custom constructors before introducing XML inflation. |
 
-У тестах для емулятора додано п’ять сценаріїв читання. Клас ReaderSelectionsTest охоплює зміну гласу, позначення непевного ірмосу, добірки псалмів, граничні номери та пошук апостолів. Зміни відступів залишають три режими для API 24–25, 26–29 і 30+.
+У класі ReaderSelectionsTest є вісім сценаріїв. Перевіряються зміна гласу й дня служби, повернення до списку, вечір напередодні, суботні хвалітні, ірмос восьмого гласу, пошкоджений Октоїх, добірки псалмів, граничні номери та пошук апостолів. Ці тести скомпільовано. Запуск на пристрої ще попереду.
 
 ReaderSelectionsTest is included in the explicit device suite. Android compilation and unit results do not demonstrate touch handling, TalkBack operation, or successful execution on an emulator. Check the keyboard on narrow screens and repeat with a large system font.
 

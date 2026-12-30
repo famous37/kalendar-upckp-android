@@ -1,12 +1,12 @@
 {
-  "preview": "9288caa3afd21b2934ee74c77c302682b7fbe152",
+  "preview": "f45b4c1f49c5a14380e1aa20c40c0baad6f7c5f9",
   "dateRange": [
     {
       "lang": "uk",
       "from": 2026,
       "to": 2030,
       "days": 5478,
-      "groups": 12803,
+      "groups": 12802,
       "resolvedRows": 12625,
       "withEditionNumbering": 12635,
       "includingComparison": 12635,
@@ -22,7 +22,7 @@
       "from": 2026,
       "to": 2030,
       "days": 5478,
-      "groups": 12803,
+      "groups": 12802,
       "resolvedRows": 12495,
       "withEditionNumbering": 12515,
       "includingComparison": 12635,
@@ -134,7 +134,7 @@
       "lang": "uk",
       "dates": 365,
       "total": 6570,
-      "sections": 2251,
+      "sections": 2249,
       "withReadings": 361,
       "empty": 513
     },
@@ -144,7 +144,7 @@
       "lang": "en",
       "dates": 365,
       "total": 6570,
-      "sections": 2251,
+      "sections": 2249,
       "withReadings": 361,
       "empty": 513
     },
@@ -154,7 +154,7 @@
       "lang": "uk",
       "dates": 365,
       "total": 6570,
-      "sections": 2248,
+      "sections": 2246,
       "withReadings": 362,
       "empty": 498
     },
@@ -164,7 +164,7 @@
       "lang": "en",
       "dates": 365,
       "total": 6570,
-      "sections": 2248,
+      "sections": 2246,
       "withReadings": 362,
       "empty": 498
     },
@@ -200,90 +200,6 @@
     "pages": 438,
     "linksDecoded": 2016,
     "results": [
-      {
-        "case": "empty-uk-A4-0",
-        "pages": 1,
-        "rows": 7,
-        "read": 7,
-        "problems": []
-      },
-      {
-        "case": "empty-uk-A4-1",
-        "pages": 4,
-        "rows": 31,
-        "read": 31,
-        "problems": []
-      },
-      {
-        "case": "empty-uk-A4-2",
-        "pages": 5,
-        "rows": 40,
-        "read": 40,
-        "problems": []
-      },
-      {
-        "case": "empty-uk-A4-3",
-        "pages": 1,
-        "rows": 6,
-        "read": 6,
-        "problems": []
-      },
-      {
-        "case": "empty-uk-A5-0",
-        "pages": 2,
-        "rows": 7,
-        "read": 7,
-        "problems": []
-      },
-      {
-        "case": "empty-uk-A5-1",
-        "pages": 5,
-        "rows": 31,
-        "read": 31,
-        "problems": []
-      },
-      {
-        "case": "empty-uk-A5-2",
-        "pages": 7,
-        "rows": 40,
-        "read": 40,
-        "problems": []
-      },
-      {
-        "case": "empty-uk-A5-3",
-        "pages": 1,
-        "rows": 6,
-        "read": 6,
-        "problems": []
-      },
-      {
-        "case": "empty-uk-A6-0",
-        "pages": 2,
-        "rows": 7,
-        "read": 7,
-        "problems": []
-      },
-      {
-        "case": "empty-uk-A6-1",
-        "pages": 8,
-        "rows": 31,
-        "read": 31,
-        "problems": []
-      },
-      {
-        "case": "empty-uk-A6-2",
-        "pages": 11,
-        "rows": 40,
-        "read": 40,
-        "problems": []
-      },
-      {
-        "case": "empty-uk-A6-3",
-        "pages": 2,
-        "rows": 6,
-        "read": 6,
-        "problems": []
-      },
       {
         "case": "empty-en-A4-0",
         "pages": 1,
@@ -369,85 +285,169 @@
         "problems": []
       },
       {
-        "case": "long-uk-A4-0",
-        "pages": 2,
+        "case": "empty-uk-A4-0",
+        "pages": 1,
         "rows": 7,
         "read": 7,
         "problems": []
       },
       {
-        "case": "long-uk-A4-1",
+        "case": "empty-uk-A4-1",
         "pages": 4,
         "rows": 31,
         "read": 31,
         "problems": []
       },
       {
-        "case": "long-uk-A4-2",
+        "case": "empty-uk-A4-2",
         "pages": 5,
         "rows": 40,
         "read": 40,
         "problems": []
       },
       {
-        "case": "long-uk-A4-3",
-        "pages": 2,
+        "case": "empty-uk-A4-3",
+        "pages": 1,
         "rows": 6,
         "read": 6,
         "problems": []
       },
       {
-        "case": "long-uk-A5-0",
+        "case": "empty-uk-A5-0",
         "pages": 2,
         "rows": 7,
         "read": 7,
         "problems": []
       },
       {
-        "case": "long-uk-A5-1",
-        "pages": 6,
+        "case": "empty-uk-A5-1",
+        "pages": 5,
         "rows": 31,
         "read": 31,
         "problems": []
       },
       {
-        "case": "long-uk-A5-2",
+        "case": "empty-uk-A5-2",
+        "pages": 7,
+        "rows": 40,
+        "read": 40,
+        "problems": []
+      },
+      {
+        "case": "empty-uk-A5-3",
+        "pages": 1,
+        "rows": 6,
+        "read": 6,
+        "problems": []
+      },
+      {
+        "case": "empty-uk-A6-0",
+        "pages": 2,
+        "rows": 7,
+        "read": 7,
+        "problems": []
+      },
+      {
+        "case": "empty-uk-A6-1",
         "pages": 8,
+        "rows": 31,
+        "read": 31,
+        "problems": []
+      },
+      {
+        "case": "empty-uk-A6-2",
+        "pages": 11,
         "rows": 40,
         "read": 40,
         "problems": []
       },
       {
-        "case": "long-uk-A5-3",
+        "case": "empty-uk-A6-3",
         "pages": 2,
         "rows": 6,
         "read": 6,
         "problems": []
       },
       {
-        "case": "long-uk-A6-0",
-        "pages": 4,
+        "case": "en-A4-0",
+        "pages": 1,
         "rows": 7,
         "read": 7,
         "problems": []
       },
       {
-        "case": "long-uk-A6-1",
-        "pages": 10,
+        "case": "en-A4-1",
+        "pages": 4,
         "rows": 31,
         "read": 31,
         "problems": []
       },
       {
-        "case": "long-uk-A6-2",
-        "pages": 13,
+        "case": "en-A4-2",
+        "pages": 5,
         "rows": 40,
         "read": 40,
         "problems": []
       },
       {
-        "case": "long-uk-A6-3",
-        "pages": 4,
+        "case": "en-A4-3",
+        "pages": 1,
+        "rows": 6,
+        "read": 6,
+        "problems": []
+      },
+      {
+        "case": "en-A5-0",
+        "pages": 2,
+        "rows": 7,
+        "read": 7,
+        "problems": []
+      },
+      {
+        "case": "en-A5-1",
+        "pages": 5,
+        "rows": 31,
+        "read": 31,
+        "problems": []
+      },
+      {
+        "case": "en-A5-2",
+        "pages": 7,
+        "rows": 40,
+        "read": 40,
+        "problems": []
+      },
+      {
+        "case": "en-A5-3",
+        "pages": 2,
+        "rows": 6,
+        "read": 6,
+        "problems": []
+      },
+      {
+        "case": "en-A6-0",
+        "pages": 3,
+        "rows": 7,
+        "read": 7,
+        "problems": []
+      },
+      {
+        "case": "en-A6-1",
+        "pages": 9,
+        "rows": 31,
+        "read": 31,
+        "problems": []
+      },
+      {
+        "case": "en-A6-2",
+        "pages": 12,
+        "rows": 40,
+        "read": 40,
+        "problems": []
+      },
+      {
+        "case": "en-A6-3",
+        "pages": 2,
         "rows": 6,
         "read": 6,
         "problems": []
@@ -537,85 +537,85 @@
         "problems": []
       },
       {
-        "case": "stress-uk-A4-0",
-        "pages": 1,
+        "case": "long-uk-A4-0",
+        "pages": 2,
         "rows": 7,
         "read": 7,
         "problems": []
       },
       {
-        "case": "stress-uk-A4-1",
+        "case": "long-uk-A4-1",
         "pages": 4,
         "rows": 31,
         "read": 31,
         "problems": []
       },
       {
-        "case": "stress-uk-A4-2",
+        "case": "long-uk-A4-2",
         "pages": 5,
         "rows": 40,
         "read": 40,
         "problems": []
       },
       {
-        "case": "stress-uk-A4-3",
-        "pages": 1,
+        "case": "long-uk-A4-3",
+        "pages": 2,
         "rows": 6,
         "read": 6,
         "problems": []
       },
       {
-        "case": "stress-uk-A5-0",
+        "case": "long-uk-A5-0",
         "pages": 2,
         "rows": 7,
         "read": 7,
         "problems": []
       },
       {
-        "case": "stress-uk-A5-1",
+        "case": "long-uk-A5-1",
         "pages": 6,
         "rows": 31,
         "read": 31,
         "problems": []
       },
       {
-        "case": "stress-uk-A5-2",
-        "pages": 7,
+        "case": "long-uk-A5-2",
+        "pages": 8,
         "rows": 40,
         "read": 40,
         "problems": []
       },
       {
-        "case": "stress-uk-A5-3",
+        "case": "long-uk-A5-3",
         "pages": 2,
         "rows": 6,
         "read": 6,
         "problems": []
       },
       {
-        "case": "stress-uk-A6-0",
-        "pages": 3,
+        "case": "long-uk-A6-0",
+        "pages": 4,
         "rows": 7,
         "read": 7,
         "problems": []
       },
       {
-        "case": "stress-uk-A6-1",
-        "pages": 9,
+        "case": "long-uk-A6-1",
+        "pages": 10,
         "rows": 31,
         "read": 31,
         "problems": []
       },
       {
-        "case": "stress-uk-A6-2",
-        "pages": 12,
+        "case": "long-uk-A6-2",
+        "pages": 13,
         "rows": 40,
         "read": 40,
         "problems": []
       },
       {
-        "case": "stress-uk-A6-3",
-        "pages": 3,
+        "case": "long-uk-A6-3",
+        "pages": 4,
         "rows": 6,
         "read": 6,
         "problems": []
@@ -705,6 +705,90 @@
         "problems": []
       },
       {
+        "case": "stress-uk-A4-0",
+        "pages": 1,
+        "rows": 7,
+        "read": 7,
+        "problems": []
+      },
+      {
+        "case": "stress-uk-A4-1",
+        "pages": 4,
+        "rows": 31,
+        "read": 31,
+        "problems": []
+      },
+      {
+        "case": "stress-uk-A4-2",
+        "pages": 5,
+        "rows": 40,
+        "read": 40,
+        "problems": []
+      },
+      {
+        "case": "stress-uk-A4-3",
+        "pages": 1,
+        "rows": 6,
+        "read": 6,
+        "problems": []
+      },
+      {
+        "case": "stress-uk-A5-0",
+        "pages": 2,
+        "rows": 7,
+        "read": 7,
+        "problems": []
+      },
+      {
+        "case": "stress-uk-A5-1",
+        "pages": 6,
+        "rows": 31,
+        "read": 31,
+        "problems": []
+      },
+      {
+        "case": "stress-uk-A5-2",
+        "pages": 7,
+        "rows": 40,
+        "read": 40,
+        "problems": []
+      },
+      {
+        "case": "stress-uk-A5-3",
+        "pages": 2,
+        "rows": 6,
+        "read": 6,
+        "problems": []
+      },
+      {
+        "case": "stress-uk-A6-0",
+        "pages": 3,
+        "rows": 7,
+        "read": 7,
+        "problems": []
+      },
+      {
+        "case": "stress-uk-A6-1",
+        "pages": 9,
+        "rows": 31,
+        "read": 31,
+        "problems": []
+      },
+      {
+        "case": "stress-uk-A6-2",
+        "pages": 12,
+        "rows": 40,
+        "read": 40,
+        "problems": []
+      },
+      {
+        "case": "stress-uk-A6-3",
+        "pages": 3,
+        "rows": 6,
+        "read": 6,
+        "problems": []
+      },
+      {
         "case": "uk-A4-0",
         "pages": 1,
         "rows": 7,
@@ -787,97 +871,13 @@
         "rows": 6,
         "read": 6,
         "problems": []
-      },
-      {
-        "case": "en-A4-0",
-        "pages": 1,
-        "rows": 7,
-        "read": 7,
-        "problems": []
-      },
-      {
-        "case": "en-A4-1",
-        "pages": 4,
-        "rows": 31,
-        "read": 31,
-        "problems": []
-      },
-      {
-        "case": "en-A4-2",
-        "pages": 5,
-        "rows": 40,
-        "read": 40,
-        "problems": []
-      },
-      {
-        "case": "en-A4-3",
-        "pages": 1,
-        "rows": 6,
-        "read": 6,
-        "problems": []
-      },
-      {
-        "case": "en-A5-0",
-        "pages": 2,
-        "rows": 7,
-        "read": 7,
-        "problems": []
-      },
-      {
-        "case": "en-A5-1",
-        "pages": 5,
-        "rows": 31,
-        "read": 31,
-        "problems": []
-      },
-      {
-        "case": "en-A5-2",
-        "pages": 7,
-        "rows": 40,
-        "read": 40,
-        "problems": []
-      },
-      {
-        "case": "en-A5-3",
-        "pages": 2,
-        "rows": 6,
-        "read": 6,
-        "problems": []
-      },
-      {
-        "case": "en-A6-0",
-        "pages": 3,
-        "rows": 7,
-        "read": 7,
-        "problems": []
-      },
-      {
-        "case": "en-A6-1",
-        "pages": 9,
-        "rows": 31,
-        "read": 31,
-        "problems": []
-      },
-      {
-        "case": "en-A6-2",
-        "pages": 12,
-        "rows": 40,
-        "read": 40,
-        "problems": []
-      },
-      {
-        "case": "en-A6-3",
-        "pages": 2,
-        "rows": 6,
-        "read": 6,
-        "problems": []
       }
     ],
     "testedSource": "e42ed059a2e32e19d773c31bd287462ccd555d09"
   },
   "assets": {
     "count": 999,
-    "combinedDigest": "13710161b0425dac78eab739e3b8e34f1434569cf3ca529ac8ca11f7acff07d7",
+    "combinedDigest": "f76d3ff1feae21a41abda76caa7f5bed4af23a82af34cc19a6906b35e2fa0a26",
     "uk": {
       "inventory": 901,
       "exact": 900,
@@ -918,7 +918,7 @@
     "context": 9,
     "totalEnglishLinks": 1397
   },
-  "webRun": 52712158380,
+  "webRun": 52716339577,
   "recovery": [
     {
       "stage": 63,
@@ -983,12 +983,20 @@
       "files": 901,
       "archiveSHA256": "a0b5d320458e550812769fa9128b073312bae7fd0b0850bd46b403782d8c4328",
       "gitWriteTreeChecked": true
+    },
+    {
+      "stage": 101,
+      "commit": "f45b4c1f49c5a14380e1aa20c40c0baad6f7c5f9",
+      "tree": "2a45ac0a97e586904f24dd8fe968cdce4e5ca486",
+      "files": 911,
+      "archiveSHA256": "f0d71a011678d84ae49c003a75d09e11f52497a3add1c26b4b3da71b3200ab44",
+      "gitWriteTreeChecked": true
     }
   ],
   "validation": {
-    "source": "9288caa3afd21b2934ee74c77c302682b7fbe152",
-    "workflow": 52712158380,
-    "tests": 202,
+    "source": "f45b4c1f49c5a14380e1aa20c40c0baad6f7c5f9",
+    "workflow": 52716339577,
+    "tests": 204,
     "failed": 0,
     "skipped": 0,
     "lintErrors": 0,
@@ -1006,8 +1014,8 @@
     "apkBuilt": false,
     "deviceTestsRun": false,
     "deviceTestsCompiled": true,
-    "androidJob": 163136842630,
-    "webJob": 163136843100
+    "androidJob": 163150821233,
+    "webJob": 163150820851
   },
   "stageRuns": [
     {
@@ -1177,6 +1185,60 @@
       "commit": "9288caa3afd21b2934ee74c77c302682b7fbe152",
       "run": 52712158380,
       "result": "success"
+    },
+    {
+      "stage": 93,
+      "commit": "8224bbb7f5f3719ac8df8109318525abe4c1d19b",
+      "run": 52713729583,
+      "result": "success"
+    },
+    {
+      "stage": 94,
+      "commit": "f18686a8481530c1164fd58644b66272d79cc66f",
+      "run": 52714246587,
+      "result": "success"
+    },
+    {
+      "stage": 95,
+      "commit": "83330c806816cd41d652aaf47e4d7de09d08308a",
+      "run": 52714424383,
+      "result": "success"
+    },
+    {
+      "stage": 96,
+      "commit": "e8be46b5f84068c2e5d0737dcbcc587056298fa3",
+      "run": 52714933081,
+      "result": "success"
+    },
+    {
+      "stage": 97,
+      "commit": "849c25e5c55184bd840538dc58030e3fcbd673a3",
+      "run": 52715150541,
+      "result": "success"
+    },
+    {
+      "stage": 98,
+      "commit": "76bc68bd781a404ff64a0af105189965b569dfdc",
+      "run": 52715452125,
+      "result": "success"
+    },
+    {
+      "stage": 99,
+      "commit": "5ad426b9e4a9b4223cbff36f879be40a2703521c",
+      "run": 52715720206,
+      "result": "success"
+    },
+    {
+      "stage": 100,
+      "commit": "f3e538426d0227663716f4db6560a16dc88b12de",
+      "run": 52716042146,
+      "result": "success"
+    },
+    {
+      "stage": 101,
+      "commit": "f45b4c1f49c5a14380e1aa20c40c0baad6f7c5f9",
+      "run": 52716339577,
+      "result": "success"
     }
   ],
   "independentChecks": {
@@ -1199,11 +1261,19 @@
       "uk",
       "en"
     ],
-    "selectionsPerLanguage": 29,
-    "sectionsPerLanguage": 231,
-    "rowsPerLanguage": 938,
-    "provisionalIrmosPlacementsPerLanguage": 2,
-    "sundayCanons": 24
+    "selectionsPerLanguage": 38,
+    "sectionsPerLanguage": 304,
+    "rowsPerLanguage": 1272,
+    "provisionalIrmosPlacementsPerLanguage": 0,
+    "sundayCanons": 24,
+    "weekdayTone": 1,
+    "weekdayHymnSelections": 6,
+    "weekdayCompline": 6,
+    "weekdayMatinsCanons": 2,
+    "weekdayIncipits": 510,
+    "weekdayRepeats": 9,
+    "offlineRenderedPerLanguage": 1272,
+    "translationReview": "pending"
   },
   "stressMarks": {
     "language": "uk",
@@ -1215,7 +1285,7 @@
     "start": 2026,
     "end": 2030,
     "views": 10956,
-    "links": 24898,
+    "links": 24874,
     "properSections": 990,
     "stressedRows": 645,
     "uniqueStressedHymns": 16
@@ -1232,9 +1302,158 @@
       "groups": 9
     }
   },
-  "extendedAuditBase": "e42ed059a2e32e19d773c31bd287462ccd555d09",
-  "webFilesChangedSinceExtendedAudit": [
-    "offline-packs.mjs",
-    "sw.js"
-  ]
+  "extendedAuditBase": "f45b4c1f49c5a14380e1aa20c40c0baad6f7c5f9",
+  "webFilesChangedSinceExtendedAudit": [],
+  "psalterDiffFrom91": {
+    "days": 10956,
+    "changed": 24,
+    "removed": 24,
+    "added": 0,
+    "details": [
+      {
+        "date": [
+          2027,
+          6,
+          9
+        ],
+        "style": 0,
+        "removed": [
+          "Vespers that evening#12"
+        ],
+        "added": []
+      },
+      {
+        "date": [
+          2027,
+          6,
+          9
+        ],
+        "style": 1,
+        "removed": [
+          "Vespers that evening#12"
+        ],
+        "added": []
+      },
+      {
+        "date": [
+          2027,
+          6,
+          10
+        ],
+        "style": 0,
+        "removed": [
+          "Vespers that evening#15"
+        ],
+        "added": []
+      },
+      {
+        "date": [
+          2027,
+          6,
+          10
+        ],
+        "style": 1,
+        "removed": [
+          "Vespers that evening#15"
+        ],
+        "added": []
+      },
+      {
+        "date": [
+          2028,
+          5,
+          25
+        ],
+        "style": 0,
+        "removed": [
+          "Vespers that evening#15"
+        ],
+        "added": []
+      },
+      {
+        "date": [
+          2029,
+          5,
+          16
+        ],
+        "style": 0,
+        "removed": [
+          "Vespers that evening#12"
+        ],
+        "added": []
+      },
+      {
+        "date": [
+          2029,
+          5,
+          16
+        ],
+        "style": 1,
+        "removed": [
+          "Vespers that evening#12"
+        ],
+        "added": []
+      },
+      {
+        "date": [
+          2029,
+          5,
+          17
+        ],
+        "style": 0,
+        "removed": [
+          "Vespers that evening#15"
+        ],
+        "added": []
+      },
+      {
+        "date": [
+          2029,
+          5,
+          17
+        ],
+        "style": 1,
+        "removed": [
+          "Vespers that evening#15"
+        ],
+        "added": []
+      },
+      {
+        "date": [
+          2030,
+          6,
+          5
+        ],
+        "style": 0,
+        "removed": [
+          "Vespers that evening#12"
+        ],
+        "added": []
+      },
+      {
+        "date": [
+          2030,
+          6,
+          5
+        ],
+        "style": 1,
+        "removed": [
+          "Vespers that evening#12"
+        ],
+        "added": []
+      },
+      {
+        "date": [
+          2030,
+          6,
+          6
+        ],
+        "style": 1,
+        "removed": [
+          "Vespers that evening#15"
+        ],
+        "added": []
+      }
+    ]
+  }
 }

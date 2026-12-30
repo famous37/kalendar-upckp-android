@@ -4,15 +4,17 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 ## Звідки продовжити · Resume here
 
-[Поточний огляд 24 пунктів · Current coverage](STATUS-NEXT.md) · [Відновлення · Recovery](RESTORE.md) · [Код · Source](https://github.com/famous37/kalendar-upckp-android/commit/9288caa3afd21b2934ee74c77c302682b7fbe152) · [Тести · Actions](https://github.com/famous37/kalendar-upckp-android/actions/runs/52712158380)
+[Поточний огляд 24 пунктів · Current coverage](STATUS-NEXT.md) · [Відновлення · Recovery](RESTORE.md) · [Код · Source](https://github.com/famous37/kalendar-upckp-android/commit/f45b4c1f49c5a14380e1aa20c40c0baad6f7c5f9) · [Тести · Actions](https://github.com/famous37/kalendar-upckp-android/actions/runs/52716339577)
 
-Починайте з вершини `dev/calendar-next`. Після етапів 30–91 нового APK ще немає. Звичайна перевірка компілює Android і тести та будує тимчасову браузерну версію. Стабільна гілка й GitHub Pages без змін. Іменини та дні пам’яті вибирає людина. Зберігайте обмеження щодо невстановлених зображень і липневого фраґмента КП-215.
+Починайте з вершини `dev/calendar-next`. Після етапів 30–101 нового APK ще немає. Звичайна перевірка компілює Android і тести та будує тимчасову браузерну версію. Стабільна гілка й GitHub Pages без змін. Іменини та дні пам’яті вибирає людина. Зберігайте обмеження щодо невстановлених зображень і липневого фраґмента КП-215.
 
 Start at the branch tip, including the latest review. Preserve one commit per stage and validate both languages. Avoid the device packaging marker during source work. Version 4.3.0-alpha.3 (43003) is reserved for testing. Verify signing compatibility before packaging. See the current review for the remaining source and hardware checks.
 
 ### Наступний блок · Next work
 
-- Ірмос у восьмому гласі звірено. Далі доповнювати буденні служби Октоїха. Для 25 травня при збігу з Вознесінням потрібен окремий припис. Слово «спасительному» збережено без наголосу до прямого підтвердження. Continue with primary text witnesses for the remaining weekday offices and the Ascension coincidence.
+- Етап 103. Додати порівняння з українським виданням для повечір’я на четвер. Далі продовжити [Октоїх](audit/OCTOECHOS-WITNESSES.md) з канонів утрені на вівторок першого гласу. У перших шести буденних добірках уже є піснеспіви поза канонами й окремі канони повечір’я. Утреня понеділка має два канони. Далі лишаються інші утрені й буденні служби решти гласів. У звіреному ірмосі восьмого гласу збережіть посилання на спільний текст.
+- For the next source block, start with Tuesday Matins in Tone 1. Check the Greek and Slavonic witnesses, preceding civil evening and actual service day. Keep the bilingual editorial status. On deliberate changes to the selection inventory, run `python3 tools/build-octoechos.py --refresh-index`, inspect both reader diffs and run the checks below. Keep one commit per block.
+- Для 25 травня при збігу з Вознесінням потрібен окремий місцевий припис. Слово «спасительному» лишено без наголосу до прямого підтвердження. The 25 May coincidence and the unmarked adjective still need direct local evidence.
 
 - Звірити потрібні уставні приписи й повні тексти з виданнями УПЦ КП. Десять груп Маркових глав описано в [реєстрі](audit/MARK_CHAPTERS.md). Do not silently transfer unverified services.
 - Перевірено 23 прив’язки у [17 англійських уривках](audit/JEROME-BOUNDARIES.md). Далі доповнювати Синаксар, святоотцівські тлумачення та Мінею за джерелами обома мовами. Keep edition labels and comparison translations separate.
@@ -235,6 +237,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 100. Звірено початки текстів у 519 позиціях буденних служб. Виправлено покажчики й окремі місця перекладу. The 510 direct incipits and nine repeated positions were checked separately. Automated checks cover the two kinds of repetition.
 
 101. Октоїх можна відкрити за днем служби. Біля повечір’я зазначено попередній цивільний вечір. Вибір зберігається, коли повертаєтесь із тексту. The day filter is hidden for Sunday-only tones. Checked all 38 selections offline in each language, including returning from a different tone.
+
+102. Відновлено 911 файлів етапу 101. Збіглися дерево Git і обидва пакети Октоїха. Звірено 10 956 поєднань дати, стилю й мови, 39 420 поєднань ролей і фільтрів, 96 PDF. The extended audit found only the expected 24 changes in Psalter shortcuts. Android 204/204. No package or deployment.
 
 ### Повторна перевірка · Reproduce
 
