@@ -52,3 +52,15 @@ Monday Vespers, Tuesday Matins and Beatitudes. Psalm verses and fixed prayers be
 - Ukrainian 49 and 51 are one Theotokion. Greek 61 places it at the first recitation.
 - The first Matins apostichon names lawlessness, where Monday has sins. The Greek order is reversed.
 - The Slavonic rubric explicitly identifies the Triadikon.
+
+## Глас 5. Піснеспіви середи
+
+Перевірено 31 позицію в семи групах українською й англійською. 30 нових текстів і перший тропар блаженних із понеділка. Вечірня у вівторок. Для Богородичних немає умови про відсутність Мінеї. У рядку 30 читання про поклоніння підтверджують слов’янська паралель 451 й український рядок 280. Третя і четверта стихири в паралельному виданні переставлені, порядок основного тексту збігається з українським. У греків інший добір стихир і порядок сідальних та блаженних. Переклади потребують редакторської перевірки.
+
+Compared on 2026-12-30. Slavonic 21–60, 149–177, 356–382. Parallel Slavonic 444–479, 569–595 and 775–803. Ukrainian Tuesday evening 272–310 and Wednesday 22–49, 222–249. Greek 2–97 and 675–732.
+
+- [Українська вечірня](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-5-vivtorok/)
+- [Слов’янський Октоїх](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/5_4.html)
+- [Слов’янська паралель](https://octoechos.org/t5-4-wednesday.html)
+- [Українське видання](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-5-sereda/)
+- [Грецький Октоїх](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone5Wed.htm)
