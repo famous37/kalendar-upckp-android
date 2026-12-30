@@ -1,3 +1,4 @@
+import {auditOctoechos} from './audit-octoechos-offline.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {spawn} from 'node:child_process';
@@ -38,6 +39,7 @@ try {
     await new Promise(r=>setTimeout(r,150));
   }
   browser=await chromium.launch({headless:true});
+  for(const language of ['uk','en'])await auditOctoechos(browser,base,language,320);
   for(const locale of ['uk-UA','en-GB']){
     const pg=await browser.newPage({locale,timezoneId:'UTC',viewport:{width:320,height:710},serviceWorkers:'block'});
     await pg.clock.install({time:new Date('2027-01-06T17:59:10Z')});

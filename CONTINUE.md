@@ -12,7 +12,7 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 ### Наступний блок · Next work
 
-- Етап 111. Перевірити всі добірки Октоїха без мережі. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
+- Етап 112. Перевірити віджети та ярлики Android. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
 - Check Greek, Slavonic and Ukrainian witnesses. Review both generated indices with `python3 tools/build-octoechos.py --refresh-index`. Keep one commit per block.
 - Для 25 травня при збігу з Вознесінням потрібен окремий місцевий припис. Слово «спасительному» лишено без наголосу до прямого підтвердження. The 25 May coincidence and the unmarked adjective still need direct local evidence.
 
@@ -255,6 +255,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 109. Обидві читальні показують лише доступні дні й пам’ятають вибір окремо для кожного гласу. Filters use service days, including when a tone has only some weekdays.
 
 110. Другий глас, понеділок. Сім розділів, 31 позиція. Three alternative stichera display the Menaion condition in both languages.
+
+111. Перевірка обох мов у Chromium після вимкнення мережі, 320 px. The browser test now compares every heading, text, service day and source against each generated book.
 
 ### Повторна перевірка · Reproduce
 
