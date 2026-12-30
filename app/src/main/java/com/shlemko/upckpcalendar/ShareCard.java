@@ -10,13 +10,15 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.View;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.widget.*;
 import java.io.*;
 import java.util.*;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/** Generates a postcard from public calendar fields only. The picker fragment
+/** Only public calendar data and explicitly typed card content enter the PNG. The picker fragment
  * carries a small immutable render specification, not a bitmap or a file path. */
 @SuppressWarnings("deprecation")
 public final class ShareCard extends Fragment {
@@ -49,7 +51,55 @@ public final class ShareCard extends Fragment {
             if(!art.licenseUrl.isEmpty())credit+=" · "+art.source+" · "+art.licenseUrl+" · "+(en?art.changesEn:art.changes);
             spec.putString("credit",credit);
         }
-        new Preview(a,spec).show();
+        List<String[]> hymns;
+        try{hymns=troparia(ServiceTexts.forDay(date.jdn,date.calendarStyle,en),en);}
+        catch(RuntimeException unavailable){hymns=Collections.emptyList();}
+        new Preview(a,spec,hymns).show();
+    }
+
+    // Match HymnCycle.append's exact heading. Plural rubrics, kontakia and
+    // unlabelled material must never be substituted for a day troparion.
+    static List<String[]> troparia(List<ServiceTexts.Section> groups,boolean en){
+        List<String[]> out=new ArrayList<>();
+        Set<String> seen=new HashSet<>();
+        String marker=en?"Troparion · tone [1-8]":"Тропар · глас [1-8]";
+        for(ServiceTexts.Section group:groups){
+            List<String> rows=group.rows;
+            for(int i=0;i+1<rows.size();i++){
+                String caption=rows.get(i),title=rows.get(i+1);
+                if(caption.matches(marker)&&!title.trim().isEmpty()&&seen.add(caption+"\n"+title))
+                    out.add(new String[]{caption,title});
+            }
+        }
+        return out;
+    }
+    private static String clean(String text){
+        return text.replaceAll("[\\x00-\\x1f\\x7f\\u200b\\u202a-\\u202e\\u2066-\\u2069]"," ")
+                .replaceAll("[\\s\\p{Z}]+"," ").trim();
+    }
+    // Only the active mode contributes user-entered text. No lookup in saved names.
+    static String message(Bundle data,int mode,String quotation,String source,String name,List<String[]> hymns){
+        boolean en=data.getBoolean("en");
+        if(mode==0)return "";
+        if(mode==1){
+            quotation=clean(quotation);source=clean(source);
+            if(quotation.isEmpty()||quotation.length()>240||source.isEmpty()||source.length()>90)
+                return en?"Enter a quotation (up to 240 characters) and its source (up to 90).":
+                        "Введіть цитату (до 240 знаків) і її джерело (до 90).";
+            data.putString("title",en?"“"+quotation+"”":"«"+quotation+"»");
+            data.putString("caption","— "+source);
+        }else if(mode==2){
+            name=clean(name);
+            if(name.isEmpty()||name.length()>40)return en?"Enter a name (up to 40 characters).":"Введіть ім’я (до 40 знаків).";
+            data.putString("title",(en?"Happy name day, ":"З іменинами, ")+name+"!");
+            data.putString("caption",en?"May God grant you many years!":"Нехай Господь дарує Вам многії літа!");
+        }else{
+            if(mode<3||mode-3>=hymns.size())return en?"Troparion unavailable.":"Тропар недоступний.";
+            String[] hymn=hymns.get(mode-3);
+            data.putString("title",hymn[1]);
+            data.putString("caption",hymn[0]);
+        }
+        return "";
     }
 
     private static String failure(boolean en){
@@ -62,13 +112,18 @@ public final class ShareCard extends Fragment {
         private final boolean en;
         private final CalendarUi ui;
         private final CalendarDialog panel;
-        private final Spinner format;
+        private final Spinner format,mode;
+        private final List<String[]> hymns;
+        private final EditText quotation,source,name;
+        private final LinearLayout quoteFields,nameFields;
+        private final Runnable delayed=this::refresh;
         private final CheckBox icon;
         private final TextView save,status;
         private final ImageView image;
         private volatile int generation;
         private Bundle rendered;
-        Preview(MainActivity a,Bundle spec){
+        Preview(MainActivity a,Bundle spec,List<String[]> hymns){
+            this.hymns=hymns;
             this.a=a;this.spec=spec;en=spec.getBoolean("en");ui=a.ui;
             LinearLayout body=ui.page();
             String[] options=en?new String[]{"Square","Portrait","Story","Landscape 4K"}:
@@ -76,6 +131,22 @@ public final class ShareCard extends Fragment {
             for(int i=0;i<options.length;i++)options[i]+=" · "+SIZES[i][0]+" × "+SIZES[i][1];
             String label=en?"Format":"Формат";
             ui.heading(body,label);format=ui.selector(options,0,label);body.addView(format);
+            String content=en?"Content":"Зміст";
+            String[] modes=new String[3+hymns.size()];
+            modes[0]=en?"Calendar day":"Подія дня";
+            modes[1]=en?"Quotation with source":"Цитата з джерелом";
+            modes[2]=en?"Name day greeting":"Привітання з іменинами";
+            for(int i=0;i<hymns.size();i++)
+                modes[i+3]=hymns.get(i)[0]+(hymns.size()>1?" · "+(i+1)+"/"+hymns.size():"");
+            ui.heading(body,content);mode=ui.selector(modes,0,content);body.addView(mode);
+            quoteFields=ui.column();nameFields=ui.column();
+            quoteFields.setVisibility(View.GONE);nameFields.setVisibility(View.GONE);
+            body.addView(quoteFields);body.addView(nameFields);
+            quotation=field(quoteFields,en?"Quotation · up to 240 characters":"Цитата · до 240 знаків",true);
+            source=field(quoteFields,en?"Source · up to 90 characters":"Джерело · до 90 знаків",false);
+            name=field(nameFields,en?"Name · up to 40 characters":"Ім’я у кличному відмінку · до 40 знаків",false);
+            ui.above(nameFields,ui.metadata(en?"Only the name you type will appear on this card.":
+                    "Ім’я вводиться вручну й буде видиме на листівці.",ui.muted),6);
             icon=new CheckBox(a);
             icon.setText(en?"Include icon":"З іконою");icon.setTextColor(ui.ink);
             icon.setChecked(spec.containsKey("art")&&a.prefs.getBoolean("show_icons",true));
@@ -90,21 +161,57 @@ public final class ShareCard extends Fragment {
             panel=new CalendarDialog(a,en?"Card of the day":"Листівка дня",ui.scroll(body));
             save=panel.action(en?"Save PNG":"Зберегти PNG",this::request);
             save.setEnabled(false);
-            panel.dialog.setOnDismissListener(d->{generation++;image.setImageDrawable(null);});
-            format.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener(){
+            panel.dialog.setOnDismissListener(d->{MAIN.removeCallbacks(delayed);generation++;image.setImageDrawable(null);});
+            AdapterView.OnItemSelectedListener listener=new AdapterView.OnItemSelectedListener(){
                 public void onNothingSelected(AdapterView<?> parent){}
                 public void onItemSelected(AdapterView<?> parent,View view,int i,long id){refresh();}
-            });
+            };
+            format.setOnItemSelectedListener(listener);mode.setOnItemSelectedListener(listener);
+            TextWatcher edits=new TextWatcher(){
+                public void beforeTextChanged(CharSequence s,int start,int count,int after){}
+                public void onTextChanged(CharSequence s,int start,int before,int count){}
+                public void afterTextChanged(Editable text){
+                    generation++;rendered=null;save.setEnabled(false);
+                    MAIN.removeCallbacks(delayed);MAIN.postDelayed(delayed,180);
+                }
+            };
+            quotation.addTextChangedListener(edits);source.addTextChangedListener(edits);name.addTextChangedListener(edits);
             icon.setOnCheckedChangeListener((b,checked)->refresh());
+        }
+        private EditText field(LinearLayout parent,String label,boolean multiline){
+            ui.heading(parent,label);
+            EditText input=ui.field();
+            input.setContentDescription(label);
+            input.setSaveEnabled(false);
+            if(android.os.Build.VERSION.SDK_INT>=26)input.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
+            if(multiline){
+                input.setSingleLine(false);input.setHorizontallyScrolling(false);
+                input.setMinLines(2);input.setMaxLines(5);
+            }
+            parent.addView(input);
+            return input;
         }
         void show(){panel.show();refresh();}
         void refresh(){
+            MAIN.removeCallbacks(delayed);
             int token=++generation;
             Context app=a.getApplicationContext();
             Bundle data=new Bundle(spec);
             data.putInt("size",Math.max(0,format.getSelectedItemPosition()));
             if(!icon.isChecked())data.remove("art");
             rendered=null;save.setEnabled(false);status.setText(en?"Preparing…":"Підготовка…");
+            int selected=Math.max(0,mode.getSelectedItemPosition());
+            data.putInt("contentMode",selected);
+            quoteFields.setVisibility(selected==1?View.VISIBLE:View.GONE);
+            nameFields.setVisibility(selected==2?View.VISIBLE:View.GONE);
+            String warning=message(data,selected,quotation.getText().toString(),source.getText().toString(),
+                    name.getText().toString(),hymns);
+            if(!warning.isEmpty()){
+                status.setText(warning);image.setVisibility(View.GONE);
+                image.setImageDrawable(null);image.setContentDescription(null);
+                return;
+            }
+            image.setVisibility(View.VISIBLE);
             WORK.execute(()->{
                 if(generation!=token)return;
                 Bitmap b=null;
@@ -120,6 +227,8 @@ public final class ShareCard extends Fragment {
                         status.setText(en?"Preview unavailable. Try a smaller size or turn off the icon.":
                                 "Попередній перегляд недоступний. Виберіть менший формат або вимкніть ікону.");
                     }else{
+                        image.setContentDescription(data.getString("date")+" · "+data.getString("title")+
+                                (data.containsKey("caption")?" · "+data.getString("caption"):""));
                         rendered=data;status.setText("");save.setEnabled(true);
                     }
                 });
@@ -127,6 +236,9 @@ public final class ShareCard extends Fragment {
         }
         private void request(){
             if(rendered==null||a.isFinishing()||a.isDestroyed()||a.getFragmentManager().findFragmentByTag(TAG)!=null)return;
+            if(rendered.getInt("contentMode")!=mode.getSelectedItemPosition()||
+                    rendered.getInt("size")!=format.getSelectedItemPosition()||
+                    rendered.containsKey("art")!=icon.isChecked()){refresh();return;}
             ShareCard picker=new ShareCard();
             picker.setArguments(new Bundle(rendered));
             try{
@@ -250,6 +362,7 @@ public final class ShareCard extends Fragment {
                 if(!line.isEmpty())rows.add(line);
                 if(rows.size()*size*1.30f<=height)break;
             }
+            if(size<4)throw new IllegalArgumentException("Text does not fit");
             float offset=(p.ascent()+p.descent())/2;
             for(int i=0;i<rows.size();i++)c.drawText(rows.get(i),x,y-offset+(i-(rows.size()-1)/2f)*size*1.3f,p);
         }
@@ -264,9 +377,10 @@ public final class ShareCard extends Fragment {
                 c.save();c.translate(x,y);c.rotate(45);c.drawRect(-6,-6,6,6,p);c.restore();
             }
             float cx=wide?.705f*w:w/2,tw=wide?.46f*w:.82f*w;
-            text(data.getString("brand"),cx,h*(wide?.162f:story?.107f:.093f),tw,54,wide?29:25,GOLD,true);
-            float ax=wide?.255f*w:w/2,ay=h*(wide?.473f:story?.361f:.34f);
-            float aw=w*(wide?.368f:.79f),ah=h*(wide?.727f:story?.406f:.392f);
+            boolean custom=data.containsKey("caption"),longText=custom&&data.getString("title").length()>110;
+            text(data.getString("brand"),cx,h*(wide?(custom?.119f:.162f):story?.107f:.093f),tw,54,wide?29:25,GOLD,true);
+            float ax=wide?.255f*w:w/2,ay=h*(wide?.473f:custom?(story?.301f:longText?.266f:.289f):story?.361f:.34f);
+            float aw=w*(wide?.368f:.79f),ah=h*(wide?.727f:custom?(story?.301f:longText?.234f:.285f):story?.406f:.392f);
             Bitmap art=decode(app,data.getString("art"),aw*scale,ah*scale);
             if(art!=null){
                 try{
@@ -281,13 +395,17 @@ public final class ShareCard extends Fragment {
                 stroke(2,GOLD);c.drawCircle(ax,ay,r,p);c.drawCircle(ax,ay,r*.92f,p);
                 cross(ax,ay,.61f*r);
             }
-            float mid=h*(wide?.265f:story?.612f:.59f);
+            float mid=h*(custom?(wide?.214f:story?.491f:longText?.43f:.481f):wide?.265f:story?.612f:.59f);
             stroke(2,GOLD);
             c.drawLine(cx-155,mid,cx-42,mid,p);c.drawLine(cx+42,mid,cx+155,mid,p);
             cross(cx,mid,wide?33:23);
-            text(data.getString("title"),cx,h*(wide?.456f:story?.70f:.694f),tw,h*(wide?.268f:story?.129f:.145f),wide?68:58,IVORY,false);
-            text(data.getString("date"),cx,h*(wide?.681f:story?.805f:.816f),tw,.061f*h,wide?45:37,GOLD,false);
-            text(data.getString("church"),cx,h*(wide?.771f:story?.849f:.869f),tw,.045f*h,wide?32:27,IVORY,false);
+            if(custom){
+                float start=wide?.26f:story?.514f:longText?.462f:.512f,end=wide?.58f:.697f;
+                text(data.getString("title"),cx,(start+end)*h/2,tw,(end-start)*h,wide?54:46,IVORY,false);
+                text(data.getString("caption"),cx,h*(wide?.629f:.745f),tw,.067f*h,wide?29:25,GOLD,true);
+            }else text(data.getString("title"),cx,h*(wide?.456f:story?.70f:.694f),tw,h*(wide?.268f:story?.129f:.145f),wide?68:58,IVORY,false);
+            text(data.getString("date"),cx,h*(wide?(custom?.728f:.681f):story?.805f:.816f),tw,.061f*h,wide?45:37,GOLD,false);
+            text(data.getString("church"),cx,h*(wide?(custom?.81f:.771f):story?.849f:.869f),tw,.045f*h,wide?32:27,IVORY,false);
             if(art!=null)text(data.getString("credit"),w/2,h*.925f,w*.855f,h*.056f,wide?20:18,0xffdec8ad,true);
         }
     }

@@ -5,3 +5,8 @@
 dialog .share-card label { margin:0 }
 dialog .share-card .share-card-option { display:flex; flex-direction:row; align-items:center; min-height:44px; gap:.7rem }
 dialog .share-card input[type=checkbox] { width:1.3rem; height:1.3rem; min-height:0; margin:0; accent-color:var(--accent) }
+.share-card [hidden] { display:none }
+.share-card [data-quotation] { display:grid; gap:.85rem }
+.share-card [data-quotation][hidden] { display:none }
+.share-card small { display:block; margin-top:.4rem; color:var(--muted); line-height:1.45 }
+.share-card textarea { resize:vertical }

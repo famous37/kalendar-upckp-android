@@ -114,6 +114,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 41. Об’єднано вісім категорій нагадувань в одному ICS. Власні записи не розкривають імен. Choose Gospel days, memorial Saturdays, parish feasts, name days and anniversaries separately. Overlaps yield a single alert. A 29 February parish date uses 28 February in non-leap years.
 
+42. Чотири формати й чотири види листівки. Ім’я вводиться вручну, для цитати обов’язкове джерело, тропарі доступні лише за наявности тексту. Test the 4K, square, portrait and story layouts with the selected language.
+
 ### Повторна перевірка · Reproduce
 
 Run with the extracted web preview as the first directory and the APK as the last argument to the Python checker.
