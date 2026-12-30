@@ -124,6 +124,7 @@ jobs:
           python3 tools/build-psalter.py "$dir/Bibliia-UPCKP-3.2.0.apk" app/src/main/assets docs/data
       - name: Run independent feature tests
         run: |
+          python3 -B tools/test-patristic-boundaries.py docs/data
           node tools/test-patristic-reader.mjs
           node tools/test-calendar-psalter.mjs docs/data
           for t in tools/test-calendar-*.mjs; do

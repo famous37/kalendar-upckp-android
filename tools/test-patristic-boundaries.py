@@ -1,0 +1,75 @@
+"""Repeat the Jerome review on a generated pack or a previous unlabelled preview."""
+from collections import Counter
+from copy import deepcopy
+import hashlib
+import json
+from pathlib import Path
+import re
+import runpy
+import sys
+
+builder=runpy.run_path(str(Path(__file__).with_name('build-patristic.py')))
+review=builder['review_jerome']
+outside=builder['beyond_heading']
+root=Path(sys.argv[1]) if len(sys.argv)>1 else Path('docs/data')
+pack=json.loads((root/'patristic-en.json').read_bytes())
+readings=json.loads((root/'readings-en.json').read_bytes())
+approved=json.loads(builder['BOUNDARIES'].read_bytes())
+raw=deepcopy(pack)
+digests={}
+totals=Counter()
+keys=set()
+for i,w in enumerate(raw['works']):
+    if w['author']!=builder['JEROME']:
+        continue
+    title=w['title']=w.pop('sourceTitle',w['title'])
+    content=(root/w['asset']).read_bytes()
+    digests[i]=hashlib.sha256(content).hexdigest()
+    assert digests[i][:24]==Path(w['asset']).stem
+    if title not in approved:
+        continue
+    item=approved[title]
+    assert item['paragraphs'] and all(1<=p<=len(json.loads(content)) for p in item['paragraphs'])
+    totals[item['kind']]+=len(item['links'])
+    for key,(label,path) in item['links'].items():
+        keys.add(key)
+        book,chapter,offset=map(int,path.split('/'))
+        assert readings['$chapters'][key][0]==book
+        assert outside(title,label)
+        verses={v for v,text in readings[key][1] if text}
+        c,a,b=re.fullmatch(r'(\d+):(\d+)(?:–(\d+))?',label).groups()
+        assert chapter==int(c) and offset>=0
+        assert all(f'{c}:{v}' in verses for v in range(int(a),int(b or a)+1))
+assert totals=={'quotation':14,'discussion':9} and len(keys)==18
+assert not outside('Commentary on Galatians · 4:29-5:1a','4:29–30, 5:1')
+assert outside('Commentary on Galatians · 4:29-5:1a','5:2')
+checked=deepcopy(raw)
+assert review(checked,digests)==(17,23)
+assert checked['readings']==raw['readings']
+assert (len(checked['works']),len(checked['readings']),sum(map(len,checked['readings'].values())))==(795,536,1397)
+for src,dst in zip(raw['works'],checked['works']):
+    if src['title'] in approved:
+        assert dst==dict(src,sourceTitle=src['title'],title=src['title']+' ('+approved[src['title']]['note']+')')
+    else:
+        assert src==dst
+if pack!=raw:
+    assert checked==pack
+else:
+    print('Checking a previous preview in memory')
+idx=next(i for i,w in enumerate(raw['works']) if w['title']=='Commentary on Galatians · 5:18')
+for change in ('text','edition','title','range','locator','missing'):
+    case=deepcopy(raw)
+    hashes=digests.copy()
+    rows=case['readings']['Gal4:4-7']
+    row=next(r for r in rows if r[0]==idx)
+    if change=='text':hashes[idx]='0'*64
+    if change=='edition':case['works'][idx]['edition']='Other edition'
+    if change=='title':case['works'][idx]['title']='Commentary on Galatians · 4:4-5'
+    if change=='range':row[1]='4:4–6'
+    if change=='locator':row[2]=row[2].replace('/4/3?', '/4/4?')
+    if change=='missing':rows.remove(row)
+    try:review(case,hashes)
+    except ValueError:pass
+    else:raise AssertionError('Accepted an unreviewed change to '+change)
+    assert all('sourceTitle' not in w for w in case['works'])
+print('Jerome verified · 17 excerpts · 23 wider links · 18 readings · all 1,397 English links preserved')

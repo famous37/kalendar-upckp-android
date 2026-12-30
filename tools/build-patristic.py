@@ -11,6 +11,8 @@ once as a separate UTF-8 JSON array of paragraphs for lazy offline display.
 An editorial lemma identifies a work, not a specific paragraph. For Tertullian
 only the separately indexed, reviewed commentary context is included.
 No arbitrary chapter matches, inferred spans, or provisional links.
+Reviewed Jerome excerpts also retain sourceTitle verbatim. Their display title
+explains why the passage quoted or discussed extends beyond the heading.
 """
 import argparse
 from collections import Counter, defaultdict
@@ -145,11 +147,66 @@ def eligible(e,author,lang):
         return e.get('language')=='English' and e.get('license')=='Public domain'
     return author=='tertullian' and e.get('language')=='Українська'
 
+JEROME='St Jerome of Stridon'
+JEROME_URL=('https://github.com/HistoricalChristianFaith/Writings-Database/blob/'
+            '5f4e75335fa5068c76a62834afbf91bd329166a4/Jerome/')
+BOUNDARIES=Path(__file__).with_name('data')/'jerome-boundaries.json'
+
+def beyond_heading(title,label):
+    """Compare numeric source headings only. A prologue has no verse boundary."""
+    heading=re.fullmatch(r'.+ · (?:Matthew )?(\d+):(\d+)[ab]?(?:-(?:(\d+):)?(\d+)[ab]?)?',title)
+    if not heading:
+        return False
+    start=(int(heading[1]),int(heading[2]))
+    end=(int(heading[3] or heading[1]),int(heading[4] or heading[2]))
+    for span in label.split(', '):
+        match=re.fullmatch(r'(\d+):(\d+)(?:–(\d+))?',span)
+        if not match:
+            raise ValueError('Invalid commentary citation: '+label)
+        chapter,first,last=match.groups()
+        if (int(chapter),int(first))<start or (int(chapter),int(last or first))>end:
+            return True
+    return False
+
+def review_jerome(pack,digests):
+    """Verify the 3.2.0 exceptions after the exact APK join. Never create a link."""
+    reviews=json.loads(BOUNDARIES.read_bytes())
+    found=defaultdict(dict)
+    for key,rows in pack['readings'].items():
+        for i,label,url in rows:
+            work=pack['works'][i]
+            if work['author']!=JEROME or not beyond_heading(work['title'],label):
+                continue
+            if key in found[i]:
+                raise ValueError('Duplicate Jerome link: '+key)
+            found[i][key]=(label,url)
+    updates=[]
+    for i,links in found.items():
+        work=pack['works'][i]
+        title=work['title']
+        review=reviews.pop(title,None)
+        expected_url=JEROME_URL+title.split(' · ')[0].replace(' ','%20')+'.html'
+        if (not review or work['url']!=expected_url or work['source']!='Historical Christian Faith'
+                or work['edition']!='English translation, Historical Christian Faith'
+                or work['license']!='Public domain' or digests.get(i)!=review['sha256']):
+            raise ValueError('Unreviewed Jerome source or heading: '+title)
+        approved={k:(label,READER+location+'?lang=en') for k,(label,location) in review['links'].items()}
+        if links!=approved:
+            raise ValueError('Recheck Jerome citation boundaries: '+title)
+        updates.append((work,title,review['note']))
+    if reviews:
+        raise ValueError('Missing reviewed Jerome citations: '+', '.join(reviews))
+    for work,title,note in updates:
+        work['sourceTitle']=title
+        work['title']=f'{title} ({note})'
+    return len(updates),sum(map(len,found.values()))
+
 def build(apk,lang,readings,texts=False):
     prefix='en/' if lang=='en' else ''
     index=locator(apk,prefix,readings)
     targets=load(apk,prefix+'reference-targets.json')['books']
     works,links,assets=[],defaultdict(list),{}
+    jerome_digests={}
     for filename,author,display in SOURCES[lang]:
         pack=load(apk,prefix+filename)
         if pack.get('schema')!=1 or pack.get('authorId')!=author:
@@ -163,9 +220,13 @@ def build(apk,lang,readings,texts=False):
                 edition=' · '.join(str(x) for x in (e.get('volume'),e.get('edition'),e.get('translator')) if x)
                 identifier=len(works)
                 asset=''
-                if texts:
+                if texts or author=='jerome':
                     data=encode(correct_transcription(body) if lang=="en" and author=="chrysostom" else body)
-                    asset=f'patristic-{lang}/'+hashlib.sha256(data).hexdigest()[:24]+'.json'
+                    digest=hashlib.sha256(data).hexdigest()
+                    if author=='jerome':
+                        jerome_digests[identifier]=digest
+                if texts:
+                    asset=f'patristic-{lang}/'+digest[:24]+'.json'
                     assets[asset]=data
                 works.append(dict(author=display,title=title,edition=edition,source=str(e.get('source') or ''),
                                   license=e['license'],url=source_url(e.get('url')),asset=asset))
@@ -173,7 +234,11 @@ def build(apk,lang,readings,texts=False):
                     c,v=min(points)
                     book,row=points[c,v]
                     links[key].append([identifier,labels(points),f'{READER}{book}/{c}/{row}?lang={lang}'])
-    return {'version':1,'works':works,'readings':dict(links)},assets
+    pack={'version':1,'works':works,'readings':dict(links)}
+    if lang=='en':
+        excerpts,count=review_jerome(pack,jerome_digests)
+        print('Jerome · verified wider citations',count,'in',excerpts,'excerpts')
+    return pack,assets
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
