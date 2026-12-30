@@ -17,3 +17,15 @@ adb exec-out screencap -p > "$out/day.png"
 timeout 480s adb shell am instrument -w -r -e class "$ns.NextCalendarTest,$ns.EnglishCalendarTest,$ns.LiturgicalSurfaceTest,$ns.BackupFileTest,$ns.ReminderCategoriesTest,$ns.ShareCardContentTest,$ns.ReaderSelectionsTest" "$app.test/$ns.CalendarTestRunner" | tee "$out/tests.txt"
 grep -Eq 'OK \([1-9][0-9]* tests?\)' "$out/tests.txt"
 ! grep -Eq 'INSTRUMENTATION_STATUS_CODE: -[1-4]' "$out/tests.txt"
+
+# Run the system checks separately so the original offline smoke report is retained.
+run_calendar_checks() {
+    local label=$1 suite=$2 report="$out/$1.txt"
+    timeout 480s adb shell am instrument -w -r -e offlineAudit true -e class "$suite" "$app.test/$ns.CalendarTestRunner" | tee "$report"
+    grep -Eq 'OK \([1-9][0-9]* tests?\)' "$report"
+    if grep -Eq 'INSTRUMENTATION_STATUS_CODE: -[1-4]' "$report"; then return 1; fi
+}
+run_calendar_checks delivery "$ns.CalendarDeliveryTest,$ns.ReminderRecoveryTest,$ns.WidgetHostRolloverTest"
+run_calendar_checks controls "$ns.CalendarDialogTest,$ns.PreferenceCompatibilityTest,$ns.DayScrollTest"
+run_calendar_checks print "$ns.CalendarPrintTest,$ns.PrintFormTest#realPrintEntryKeepsActionsVisibleAndSettingsAcrossRecreation,$ns.PrintFormTest#tallFormAndNumericKeyboardDoNotHideFooter"
+test "$(adb shell settings get global airplane_mode_on | tr -d '\r')" = 1
