@@ -1,5 +1,6 @@
 """Apply bilingual revisions to the verified r4 dictionaries. No Android build."""
 from pathlib import Path
+from life_centuries import style
 from calendar_lives import build, encode, load, sha256, validate, validate_pair
 import csv,json,sys
 root=Path(__file__).resolve().parent
@@ -43,6 +44,15 @@ def apply(source,target):
         e=patches[n][2]
         if e[i].count(before)!=1 or before==after:raise ValueError((n,i))
         e[i]=e[i].replace(before,after)
+    styled={}
+    for i in range(stats['texts']):
+        n=f'{i:04}'
+        if n in whole:continue
+        u,e=patches[n][1:] if n in patches else article(files,n)
+        new=[style(p) for p in e]
+        if e!=new:
+            styled[n]=[j for j,(a,b) in enumerate(zip(e,new)) if a!=b]
+            patches[n]=(None,u,new)
     change={}
     for n,(_,u,e) in patches.items():
         a,b=article(files,n)
@@ -60,5 +70,6 @@ def apply(source,target):
     target.mkdir(exist_ok=True,parents=True)
     for name,obj in [('UA',ua),('EN',en)]:
         (target/(name+'.json')).write_bytes(encode(obj))
-    print(len(patches),summary)
+    (target/'centuries.json').write_bytes(encode(styled))
+    print(len(styled),sum(map(len,styled.values())),len(patches),summary)
 if __name__=='__main__':apply(*map(Path,sys.argv[1:]))
