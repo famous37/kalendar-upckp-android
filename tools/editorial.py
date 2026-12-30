@@ -24,12 +24,25 @@ def revisions():
 def article(files,n):
     return [json.loads(files['lives-uk/'+p+n+'.json']) for p in ('','en-')]
 
+def passages():
+    for path in sorted(root.glob('passages-*.tsv')):
+        for row in path.read_text().splitlines():
+            n,i,before,after=row.split('\t')
+            yield n,int(i),before,after
+
 def apply(source,target):
     ua,en=[load(source/(x+'.json')) for x in ('UA','EN')]
     files,stats=build(ua,en)
     if stats['sha256']!='240f1eb8648f3d9a492dc096ecb3b2e34ecebb20d5270dd65d31acb088278304':
         raise ValueError('Expected r4 as input')
     patches=revisions()
+    whole=set(patches)
+    for n,i,before,after in passages():
+        if n in whole:continue
+        if n not in patches:patches[n]=(None,*article(files,n))
+        e=patches[n][2]
+        if e[i].count(before)!=1 or before==after:raise ValueError((n,i))
+        e[i]=e[i].replace(before,after)
     change={}
     for n,(_,u,e) in patches.items():
         a,b=article(files,n)
