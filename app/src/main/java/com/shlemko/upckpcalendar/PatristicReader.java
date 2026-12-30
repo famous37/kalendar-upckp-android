@@ -61,9 +61,11 @@ final class PatristicReader {
     }
     private static final class Work {
         final String author,title,edition,credit,url,asset;
+        String displayTitle;
         final LinkedHashMap<String,String> citations=new LinkedHashMap<>();
         Work(JSONObject e,String lang){
             author=e.optString("author").trim();title=e.optString("title").trim();
+            displayTitle=title;
             edition=e.optString("edition").trim();
             Set<String> lines=new LinkedHashSet<>();
             lines.add(edition);lines.add(e.optString("source").trim());lines.add(e.optString("license").trim());
@@ -109,11 +111,23 @@ final class PatristicReader {
                 }
             }catch(Exception absent){return;}
             if(found.isEmpty())return;
+            LinkedHashMap<String,List<Work>> groups=new LinkedHashMap<>();
+            for(Work w:found.values()){
+                String key=w.author+"\n"+w.title;
+                groups.computeIfAbsent(key,k->new ArrayList<>()).add(w);
+            }
+            for(List<Work> group:groups.values()){
+                if(group.size()<2)continue;
+                for(int i=0;i<group.size();i++){
+                    Work w=group.get(i);
+                    w.displayTitle=w.title+" · "+(en?"Excerpt "+(i+1)+" of ":"Уривок "+(i+1)+" із ")+group.size();
+                }
+            }
             a.runOnUiThread(()->{
                 if(a.isFinishing()||a.isDestroyed()||!body.isAttachedToWindow())return;
                 a.ui.heading(body,en?"Patristic commentaries":"Святоотцівські тлумачення");
                 for(Work w:found.values()){
-                    body.addView(a.ui.link(0,w.author+" · "+w.title,String.join("\n",w.citations.keySet()),()->open(a,w,en)));
+                    body.addView(a.ui.link(0,w.author+" · "+w.displayTitle,String.join("\n",w.citations.keySet()),()->open(a,w,en)));
                     a.ui.rule(body);
                 }
             });
@@ -155,7 +169,7 @@ final class PatristicReader {
         CalendarUi ui=a.ui;
         LinearLayout body=ui.page();
         CalendarDialog reader=new CalendarDialog(a,w.author,ui.scroll(body));
-        ui.heading(body,w.title);
+        ui.heading(body,w.displayTitle);
         ui.above(body,ui.metadata(w.edition,ui.muted),6);
         for(String key:w.citations.keySet()){
             String uri=w.citations.get(key);

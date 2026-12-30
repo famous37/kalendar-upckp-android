@@ -33,6 +33,18 @@ for(const lang of ['uk','en']){
   assert.deepEqual(resolveCommentaries(null,queries,lang),[]);
   assert.deepEqual(resolveCommentaries({...data,version:2},queries,lang),[]);
   assert.equal(resolveCommentaries(data,queries,lang==='uk'?'en':'uk')[0].asset,'');
+  assert.equal(result[0].excerpt,undefined);
+  const duplicate={...data.works[0],asset:data.works[0].asset.replace('c'.repeat(24),'b'.repeat(24))};
+  data.works.push(duplicate,{...duplicate,author:'Other author'});
+  data.readings[queries[0][0]].push([3,'3:16',''],[4,'3:16','']);
+  const grouped=resolveCommentaries(data,queries,lang);
+  assert.equal(grouped.length,4);
+  assert.equal(grouped[0].excerpt,lang==='en'?'Excerpt 1 of 2':'Уривок 1 із 2');
+  assert.equal(grouped[1].excerpt,lang==='en'?'Excerpt 2 of 2':'Уривок 2 із 2');
+  assert.equal(grouped[1].asset,duplicate.asset);
+  assert.equal(grouped[2].excerpt,undefined);
+  assert.equal(grouped[0].title,grouped[1].title);
+  assert.equal(data.works[0].excerpt,undefined);
 }
 console.log('Patristic reader attribution, grouping and validation passed');
 
@@ -44,6 +56,8 @@ if(process.argv.includes('--browser')){
       const page=await browser.newPage({viewport:{width:320,height:710}});
       page.setDefaultTimeout(9000);
       const data=fixture(lang), requests=[];
+      data.works.push({...data.works[0],asset:data.works[0].asset.replace('c'.repeat(24),'b'.repeat(24))});
+      Object.values(data.readings)[0].push([3,'3:16','']);
       const errors=[];
       page.on('pageerror',e=>errors.push(e.message));
       await page.context().route('**/*',route=>{
@@ -66,7 +80,11 @@ if(process.argv.includes('--browser')){
         await appendPatristic(node,query,lang,[{heading:'John'},{heading:'John'}]);
       },lang);
       const panels=page.locator('[data-patristic] > details');
-      assert.equal(await panels.count(),2);
+      assert.equal(await panels.count(),3);
+      const first=await panels.first().locator('summary').first().innerText();
+      assert(first.includes(lang==='en'?'Excerpt 1 of 2':'Уривок 1 із 2'));
+      assert(first.includes('John 3:16 · John 3:17'));
+      assert((await panels.nth(1).locator('summary').first().innerText()).includes(lang==='en'?'Excerpt 2 of 2':'Уривок 2 із 2'));
       assert.equal(await page.locator('img').count(),0);
       assert.equal(requests.filter(f=>f==='data/patristic-'+lang+'.json').length,1);
       assert(!requests.includes('data/'+data.works[0].asset));

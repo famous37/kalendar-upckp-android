@@ -39,6 +39,18 @@ export function resolveCommentaries(data,queries,lang){
       if(!record.citations.some(c=>c.title===title))record.citations.push({title,url:external(bible,true)});
     }
   }
+  const groups=new Map();
+  for(const work of found.values()){
+    const key=JSON.stringify([work.author,work.title]);
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key).push(work);
+  }
+  for(const group of groups.values()){
+    if(group.length<2)continue;
+    group.forEach((work,i)=>{
+      work.excerpt=lang==='en'?'Excerpt '+(i+1)+' of '+group.length:'Уривок '+(i+1)+' із '+group.length;
+    });
+  }
   return [...found.values()];
 }
 
@@ -134,6 +146,8 @@ function workPanel(work,lang){
   const root=element('details','','rubric-guidance');
   const toggle=element('summary');
   toggle.append(element('strong',work.author),element('br'),element('span',work.title));
+  if(work.excerpt)toggle.append(element('br'),element('strong',work.excerpt));
+  toggle.append(element('br'),element('span',work.citations.map(c=>c.title).join(' · '),'rubric-meta'));
   root.append(toggle);
   const refs=element('p');
   refs.append(document.createTextNode(en?'Bible online · ':'Біблія онлайн · '));

@@ -16,6 +16,9 @@ final class PsalterReader {
         LinearLayout body=ui.page();
         CalendarDialog dialog=new CalendarDialog(a,en?"Psalter":"Псалтир",ui.scroll(body));
         body.addView(ui.sectionLabel(date.weekday()+" · "+ChurchDate.full(date.civil,date.locale)));
+        if(date.calendarStyle==CalendarStyle.GREGORIAN)
+            ui.above(body,ui.metadata(en?"The Gregorian calendar has no daily reading schedule here. All 20 kathismas are available.":
+                    "Для григоріанського календаря немає щоденного розкладу читання. Доступні всі 20 кафизм.",ui.muted),8);
         for(String line:PsalterCycle.notes(date.jdn,date.calendarStyle,en))
             ui.above(body,ui.body(line,ui.ink),8);
         ui.heading(body,en?"All kathismas":"Усі кафизми");
@@ -47,6 +50,13 @@ final class PsalterReader {
             }
         });
     }
+    private static void addVerses(CalendarUi ui,LinearLayout body,StringBuilder text){
+        if(text.length()==0)return;
+        TextView block=ui.reading(text.toString(),CalendarUi.READING_SP,ui.ink);
+        block.setTextIsSelectable(true);
+        ui.above(body,block,8);
+        text.setLength(0);
+    }
     private static void read(MainActivity a,JSONArray group,String title,boolean en){
         LinearLayout body=a.ui.page();
         body.setKeepScreenOn(true);
@@ -57,14 +67,22 @@ final class PsalterReader {
                 StringBuilder text=new StringBuilder();
                 for(int k=0;k<rows.length();k++){
                     JSONArray row=rows.getJSONArray(k);
-                    if(k>0)text.append('\n');
                     String number=row.optString(0,"");
-                    if(!number.isEmpty()&&!"0".equals(number))text.append(number).append("  ");
-                    text.append(row.getString(1));
+                    String line=row.getString(1);
+                    if("-1".equals(number)||"0".equals(number)){
+                        addVerses(a.ui,body,text);
+                        boolean note="-1".equals(number);
+                        TextView label=note?a.ui.metadata((en?"Note · ":"Примітка · ")+line,a.ui.muted):a.ui.body(line,a.ui.ink);
+                        if(!note)label.setTypeface(label.getTypeface(),android.graphics.Typeface.ITALIC);
+                        label.setTextIsSelectable(true);
+                        a.ui.above(body,label,8);
+                        continue;
+                    }
+                    if(text.length()>0)text.append('\n');
+                    if(!number.isEmpty())text.append(number).append("  ");
+                    text.append(line);
                 }
-                TextView block=a.ui.reading(text.toString(),CalendarUi.READING_SP,a.ui.ink);
-                block.setTextIsSelectable(true);
-                a.ui.above(body,block,8);
+                addVerses(a.ui,body,text);
             }
             a.ui.above(body,a.ui.metadata(en?"Updated Brenton English Septuagint":"Біблія в перекладі Патріарха Філарета · УПЦ Київського Патріархату",a.ui.muted),14);
         }catch(Exception bad){

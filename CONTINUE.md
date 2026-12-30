@@ -79,6 +79,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 25. Англійські підписи · Reuse the English catalogue titles and credits for the day, companion icons, week, viewer and postcards. The 19 legacy records without a title_en now use the gallery’s English labels on all these pages. Museum inventory numbers remain in their original script.
 
+26. Псалтир і тлумачення. Заголовки та 149 українських приміток відокремлено від номерів віршів. Уривки з однаковими заголовками розрізнено на обох платформах. Preserve alphanumeric verses and clearly label excerpts with the same title in each language.
+
 ### Повторна перевірка · Reproduce
 
 Run with the extracted web preview as the first directory and the APK as the last argument to the Python checker.

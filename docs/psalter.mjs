@@ -1,6 +1,16 @@
+function psalmRow([number,text],esc,tr){
+  const label=String(number??'');
+  if(label==='0')return '<p><em>'+esc(text)+'</em></p>';
+  if(label==='-1')return '<p class="rubric-meta"><strong>'+tr('Примітка','Note')+'</strong> · '+esc(text)+'</p>';
+  return '<p>'+(label?'<span class="verse-label">'+esc(label)+'</span> ':'')+esc(text)+'</p>';
+}
+
 export async function showPsalter(j,{state,open,esc,tr,fd,weekday,rec,styleIndex,serviceTexts}){
-  const item=JSON.parse(serviceTexts(j,styleIndex(),state.lang)).find(g=>g.title.startsWith(tr('Псалтир ·','Psalter ·')));
+  const style=styleIndex();
+  const item=JSON.parse(serviceTexts(j,style,state.lang)).find(g=>g.title.startsWith(tr('Псалтир ·','Psalter ·')));
   open(tr('Псалтир','Psalter'),'<article class="rubrics"><h3>'+esc(weekday(j)+' · '+fd(rec(j).civil))+'</h3>'+
+    (style===2&&!item?'<p class="rubric-meta">'+tr('Для григоріанського календаря немає щоденного розкладу читання. Доступні всі 20 кафизм.',
+      'The Gregorian calendar has no daily reading schedule here. All 20 kathismas are available.')+'</p>':'')+
     (item?.rows||[]).map(line=>'<p>'+esc(line)+'</p>').join('')+
     '<h3>'+tr('Усі кафизми','All kathismas')+'</h3><section id="kathismas" aria-live="polite">'+tr('Завантаження…','Loading…')+'</section></article>','psalter');
   const root=document.querySelector('#kathismas');
@@ -21,7 +31,7 @@ export async function showPsalter(j,{state,open,esc,tr,fd,weekday,rec,styleIndex
       if(!button)return;
       const i=Number(button.dataset.kathisma);
       open(name(i),'<article class="rubrics">'+groups[i].map(([n,rows])=>'<h3>'+tr('Псалом ','Psalm ')+esc(n)+'</h3>'+
-        rows.map(([v,t])=>'<p>'+(v&&String(v)!=='0'?'<span class="verse-label">'+esc(v)+'</span> ':'')+esc(t)+'</p>').join('')).join('')+
+        rows.map(row=>psalmRow(row,esc,tr)).join('')).join('')+
         '<p class="rubric-meta">'+tr('Біблія в перекладі Патріарха Філарета · УПЦ Київського Патріархату','Updated Brenton English Septuagint')+'</p></article>','kathisma');
     };
   }catch{root.textContent=tr('Псалтир недоступний.','Psalter unavailable.')}
