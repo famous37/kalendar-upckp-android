@@ -90,6 +90,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 29. Аудит 24 пунктів, 162 модульні тести, 10 тестів без мережі на емуляторі Android 15, три браузерні рушії. Five-year bilingual check and file comparison on the exact packages. Review remaining limitations in the coverage report before promotion.
 
+30. Перевіряти код без проміжного тестового APK. Окремо перевіряти нумерацію в шести біблійних книгах. Android compilation, tests and lint run on every code change. Packaging requires a separate device run.
+
 ### Повторна перевірка · Reproduce
 
 Run with the extracted web preview as the first directory and the APK as the last argument to the Python checker.
