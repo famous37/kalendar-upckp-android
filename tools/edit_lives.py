@@ -6,6 +6,7 @@ def edit(ua,en):
     _,editions,original=calendar()
     updates={k:(ut,et,u,e) for k,date,ut,et,u,e in (line.split('\t') for line in (here/'commemorations.tsv').read_text().splitlines())}
     assert len(updates)==12 and updates.keys()<=ua.keys()
+    apostles=load(here/"apostle-titles.json")
     paragraphs=load(here/'life-paragraphs.json')
     uk,eng={},{}
     def pair(key,article):
@@ -16,6 +17,21 @@ def edit(ua,en):
             a,b=[ut,u],[et,e]
         import re
         for i,(u,e) in enumerate(zip(a,b)):
+            if i==0:
+                if u in apostles:
+                    e=apostles[u]
+                    u=u.replace('від 70-ти:', 'від сімдесятьох').replace('від 70-ти', 'від сімдесятьох')
+                # Retain the original year in the narrative. Omit appended catalogue dates
+                # from the English title where there is no equivalent in Ukrainian.
+                if not re.search(r'\d{3,4}',u):
+                    e=re.sub(r' \((?:c\. |† ?|after |before )?\d{3,4}(?:[–-]\d{2,4})?(?:, (?:Georgia|Serbia|Bulgaria|Romania))?\)','',e)
+                u=re.sub(r'^C(?=вя)','С',u)
+            for old,new in [('honest relics','precious relics'),('honest body','precious body'),
+                            ('the gift of transparency','the gift of spiritual insight'),
+                            ('the gift of foresight and wondermaking','the gifts of spiritual insight and wonderworking'),
+                            ('the gift of wondermaking','the gift of working miracles'),
+                            ('John the Merciful Merciful','John the Merciful')]:
+                e=e.replace(old,new)
             e=paragraphs.get(sha256(u.encode()).hexdigest(),e)
             for old,new in [
                 ('Gregory of Nissa','Gregory of Nyssa'),('Gregory the Nissky','Gregory of Nyssa'),
