@@ -22,6 +22,8 @@ for lang in ('uk','en'):
         conditional_rows=[i for i,v in enumerate(b['groups'][0][1]) if conditional in v[0]]
         assert conditional_rows==([3,4,5] if b['day'] in (2,3,5) else []),b['key']
         assert len(b['groups'])==7
+    assert [len(rows) for _,rows in third_week[5]['groups']]==[7,4,3,4,6,4,6]
+    assert third_week[2]['groups'][5][1][2][1]!=third_week[3]['groups'][5][1][2][1]
     assert all(bool(b['evening'])==(b in compline) for b in pack)
     for tone,(_,count,_,_,_) in TONES.items():
         assert [b['ukEdition'].split('/')[-2] for b in compline if b['tone']==tone]==[

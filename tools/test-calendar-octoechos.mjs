@@ -34,6 +34,13 @@ for(const lang of ['uk','en']){
    assert.equal(book.ukEdition,path[book.evening?book.day-1:book.day]);
    assert.equal(book.ukVespers,/^(mon|tues|wednes|thurs|fri|satur)day$/.test(book.key)?path[book.day-1]:undefined);
  }
+ // Even a valid HTTPS link to another service is a source error.
+ for(const [tone,day,otherTone,otherDay] of [[1,1,2,1],[3,2,3,3],[3,2,1,2]]){
+   const changed=structuredClone(pack);
+   const book=changed.find(b=>b.tone===tone&&b.day===day&&(day===1||b.ukVespers));
+   book.source=pack.find(b=>b.tone===otherTone&&b.day===otherDay).source;
+   assert(!validBookList(changed));
+ }
  const shifted=structuredClone(pack);
  const weekday=shifted.find(b=>b.ukVespers);
  weekday.ukVespers=weekday.ukEdition;

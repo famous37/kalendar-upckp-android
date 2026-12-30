@@ -85,3 +85,34 @@ Thursday Vespers, Friday Matins and the Beatitudes in Slavonic order. Fixed psal
 - Friday has a petition to the crucified Lord where the corresponding Wednesday text has a declaration of worship.
 - Greek 657 helps clarify the compressed Slavonic wording about Christ assuming our nature. The Slavonic reference to food is retained.
 - The Slavonic address to the upright Spirit, the Comforter, differs from the Greek reference to the Holy Spirit and the unconfused Godhead.
+
+## Tone 3 Saturday hymns
+
+The seven sections contain 7, 4, 3, 4, 6, 4 and 6 positions. Eight have doxology cues. Two sets of sessional hymns, four martyr stichera at the Praises and three funeral stichera at the Matins aposticha are retained.
+
+Both languages passed a separate render with the calendar generator. 7 groups, 34 positions, 23 new bilingual texts and 11 references. All references resolved. The translations await editorial review.
+
+- [Greek comparison](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone3Sat.htm)
+- [Source](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/3_7.html)
+- [Parallel source](https://octoechos.org/t3-7-saturday.html)
+- [Ukrainian comparison source](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-3-subota-2/)
+- [Ukrainian vespers source](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-3-pyatnytsya/)
+
+Checked on 2026-12-30. Slavonic 23–60, 146–167 and 344–383. Ukrainian Friday evening 255–293, Saturday 20–41 and 234–272. Greek locators identify corresponding hymns, even where their positions differ.
+
+The direction at 23 refers to the order of Saturday in Tone 1. Friday evening is followed by Saturday Matins and the Beatitudes. The Praises follow the canons, independently of the third psalm recitation. The aposticha for the departed are attributed to Theophanes at 355.
+
+- The main Slavonic heading at 39 reads Tone 8. Parallel Slavonic 491 says Tone 3 and Ukrainian 270 says the same tone as the preceding set, Tone 3. The three stichera remain in this Saturday sequence. None of the headings makes them conditional on a missing Menaion.
+- Saturday explicitly says taught us, where Wednesday omits the object.
+- Both Slavonic witnesses end with true martyrs. Greek 95 reads witnesses to the truth, like the related Monday text.
+- The Slavonic text ends by addressing Christ as alone sinless. The Greek ending invokes His abundant mercy.
+- Both Slavonic witnesses and Ukrainian 236 have this first martyrikon before the three found in Greek. Saturday names the holy martyrs where Monday and Friday name the passion-bearers.
+- The abbreviated wording in the Praises and the fuller form at Vespers 57 describe the same short course we run. Both resolve to the same translation.
+- The Ukrainian text prints the second sticheron on the same line as the preceding verse, 250. Both Slavonic witnesses and Greek 721 have the full sticheron.
+- Slavonic retains the image of everlasting food where the Greek describes everlasting delight.
+
+### Зіставлення трьох мученичних · Three parallel readings
+
+У середу на стиховні утрені (347) подвиги згадано в множині. У четвер (344) й у суботу на хвалітних (350) — в однині. Уточнено обидва переклади. Після цієї звірки четвер має 27 власних текстів і чотири повторно використані позиції. Перевірка джерела відхиляє покликання на інший день або глас, навіть коли адреса належить тому самому виданню.
+
+The Wednesday aposticha retain the plural. Thursday now uses a separate record in the singular. Saturday also has the singular. The seven Saturday groups contain 7, 4, 3, 4, 6, 4 and 6 positions.

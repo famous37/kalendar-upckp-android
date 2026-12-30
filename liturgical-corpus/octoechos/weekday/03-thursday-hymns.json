@@ -344,15 +344,16 @@
           "en": "O holy apostles, you kept the commandments of Christ without reproach. Freely you received and freely you give, healing the afflictions of our souls and bodies. Since you have boldness before Him, ask Him to have mercy on our souls."
         },
         {
-          "ref": "octoechos.weekday.3.wed.matins.aposticha.3",
-          "status": "existing_text_reference",
           "kind": "sticheron",
           "theme": "martyrion",
           "source_line": 344,
           "source_incipit": "Яко светила в мире",
           "parallel_source_line": 753,
           "ukrainian_source_line": 225,
-          "position_note": "This rendering also serves the Wednesday aposticha. The forms for the good fight differ in number."
+          "position_note": "The singular in the Thursday and Saturday readings differs from the plural on Wednesday.",
+          "id": "octoechos.weekday.3.thu.matins.aposticha.3",
+          "uk": "Ви, святі мученики, і по смерті сяєте у світі, мов світила. Звершивши добрий подвиг і маючи сміливість перед Христом, моліть Його помилувати душі наші.",
+          "en": "O holy martyrs, even after death you shine as lights in the world. Having fought the good fight and having boldness before Christ, ask Him to have mercy on our souls."
         },
         {
           "ref": "octoechos.weekday.3.tue.matins.aposticha.4",

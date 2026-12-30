@@ -88,6 +88,7 @@ final class OctoechosReader {
         "3/4/wednesday/7,4,3,4,3,4,6",
         "3/5/thursday/7,4,3,4,3,4,6",
         "3/6/friday/7,4,3,4,3,4,6",
+        "3/7/saturday/7,4,3,4,6,4,6",
         "4/1/first_resurrection/4,4,4,4,4,4,4,4",
         "4/1/cross_resurrection/4,4,4,4,4,4,4,4",
         "4/1/theotokos/3,3,4,4,3,4,4,4",
@@ -133,6 +134,9 @@ final class OctoechosReader {
             int tone=b.getInt("tone"),day=b.getInt("day");
             if(day<1||day>7||!editionLink(tone,compline?day-1:day,false).equals(b.opt("ukEdition")))
                 throw new IllegalArgumentException();
+            String source=day==1?"https://azbyka.ru/bogosluzhenie/oktoih-voskresnyj-glas-"+tone+"/":
+                    "https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/"+tone+"_"+day+".html";
+            if(!source.equals(b.opt("source")))throw new IllegalArgumentException();
             boolean hymnDay=day>1&&groups.length()==7;
             if(hymnDay?!editionLink(tone,day-1,false).equals(b.opt("ukVespers")):b.has("ukVespers"))
                 throw new IllegalArgumentException();

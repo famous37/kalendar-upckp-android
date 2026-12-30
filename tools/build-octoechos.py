@@ -96,7 +96,9 @@ def load():
             register(value)
 
     def add(key,tone,url,content,day=1):
-        assert url.startswith('https://') and (key,tone) not in books
+        expected=(f'https://azbyka.ru/bogosluzhenie/oktoih-voskresnyj-glas-{tone}/' if day==1 else
+                  f'https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/{tone}_{day}.html')
+        assert url==expected and (key,tone) not in books, (key,tone,day)
         assert key in BOOKS and 1<=tone<=8
         books[key,tone] = (url,content,day)
 

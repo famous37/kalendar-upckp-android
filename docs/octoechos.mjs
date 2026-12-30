@@ -70,6 +70,7 @@ const inventory=[
   "3/4/wednesday/7,4,3,4,3,4,6",
   "3/5/thursday/7,4,3,4,3,4,6",
   "3/6/friday/7,4,3,4,3,4,6",
+  "3/7/saturday/7,4,3,4,6,4,6",
   "4/1/first_resurrection/4,4,4,4,4,4,4,4",
   "4/1/cross_resurrection/4,4,4,4,4,4,4,4",
   "4/1/theotokos/3,3,4,4,3,4,4,4",
@@ -103,6 +104,9 @@ export function validBookList(list){
     if(!Number.isInteger(b.day)||typeof b.evening!=='string'||
        text(b.evening)!==b.key.startsWith('theotokos_supplicatory'))return false;
     if(b.tone<1||b.tone>8||b.day<1||b.day>7)return false;
+    const reference=b.day===1?'https://azbyka.ru/bogosluzhenie/oktoih-voskresnyj-glas-'+b.tone+'/':
+      'https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/'+b.tone+'_'+b.day+'.html';
+    if(b.source!==reference)return false;
     const editions=editionLinks(b.tone,false);
     if(b.ukEdition!==editions[b.evening?b.day-1:b.day])return false;
     const hymnDay=b.day>1&&b.groups.length===7;
