@@ -650,7 +650,6 @@ public final class MainActivity extends Activity {
     @Override protected void onActivityResult(int request,int result,Intent intent){
         super.onActivityResult(request,result,intent);
         if(request==CalendarPrint.REQUEST)CalendarPrint.result(this,result,intent);
-        else if(request==LifeArchive.SAVE||request==LifeArchive.LOAD)LifeArchive.result(this,request,result,intent);
     }
     @Override public void onRequestPermissionsResult(int code,String[] names,int[] results) {
         super.onRequestPermissionsResult(code,names,results);

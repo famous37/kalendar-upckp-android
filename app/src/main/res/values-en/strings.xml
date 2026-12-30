@@ -108,5 +108,4 @@
     <string name="external_link_invalid">Unable to open the link.</string>
     <string name="external_link_no_browser">No browser available.</string>
     <string name="external_link_blocked">This link is unavailable in the Google Play edition.</string>
-    <string name="life_shelf_count">Saved on this phone · %1$d / %2$d</string>
 </resources>

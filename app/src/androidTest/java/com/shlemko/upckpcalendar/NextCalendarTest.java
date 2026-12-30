@@ -86,8 +86,7 @@ public class NextCalendarTest {
             String key=(String)LifeLinks.find(a,a.date,label);
             assertTrue(key.contains("zatvornyk"));
             assertTrue(LifeReader.local(a,key).length()>=3);
-            try{assertEquals(1667,LifeDownloadWorker.books(a).size());}
-            catch(org.json.JSONException bad){throw new AssertionError(bad);}
+            assertNotNull(LifeBooks.article(a,key));
             android.widget.TextView row=new android.widget.TextView(a);
             LifeLinks.bind(a,a.date,row,label,false);
             assertTrue(row.performClick());
@@ -96,6 +95,23 @@ public class NextCalendarTest {
         title("Преподобний Григорій Затворник, у Дальніх печерах");
         pressBack();
         rule.getScenario().onActivity(a->assertEquals(selected,a.date.jdn));
+    }
+    @Test public void readPackagedLivesWithoutInternetPermission()throws Exception{
+        android.content.Context context=InstrumentationRegistry.getInstrumentation().getTargetContext();
+        if(context.getPackageName().endsWith(".personaltest")){
+            assertEquals(android.content.pm.PackageManager.PERMISSION_DENIED,
+                    context.checkSelfPermission(android.Manifest.permission.INTERNET));
+        }
+        org.json.JSONObject index=LifeBooks.index(context);
+        assertTrue(index.length()==37||index.length()==1686);
+        for(java.util.Iterator<String> it=index.keys();it.hasNext();){
+            String key=it.next();
+            org.json.JSONArray article=LifeBooks.article(context,key);
+            assertNotNull(key,article);
+            assertEquals(index.getJSONArray(key).getString(1),article.getString(0));
+            for(int i=1;i<article.length();i++)assertFalse(article.getString(i).trim().isEmpty());
+        }
+        assertNull(LifeBooks.article(context,"../"));
     }
     @Test public void twelveApostlesAndRecycledDayRows(){
         rule.getScenario().onActivity(a->{
