@@ -1,0 +1,10 @@
+# 293 · Александрія, Кесарія, Кизик, Персія та Сербія
+
+| ID | Звірка | Джерела |
+|---|---|---|
+| 0425 | Усього чотирнадцять мучеників. Усунено помилку про одинадцятьох ченців та спотворений переклад страти. | [www.oca.org](<https://www.oca.org/saints/lives/0213/09/06/102524-martyrs-cyriacus-faustus-the-presbyter-abibas-the-deacon-and-11>) |
+| 0452 | Євсевій, Про палестинських мучеників VIII, 6–12. Назви за календарем. Сестринство у вірі, без непевного кровного споріднення і спільного єгипетського походження. Дату пам’яті не змінено. | [catholiclibrary.org](<https://catholiclibrary.org/library/view?chunk.id=00000017&docId=%2FFathers-Synchronized-EN%2FEusebius_Caesariensis__De_martyribus_Palaestinae_Recensio_brevior.en.html>) · [www.oca.org](<https://www.oca.org/saints/lives/2019/07/16/102035-martyrs-paul-and-two-sisters-chionia-thea-and-alevtina-valentina>) |
+| 1394 | Не зведено в одну подію несумісні версії кончини. У заголовку спільний сан. | [azbyka.org](<https://azbyka.org/days/sv-sisinij-kizicheskij>) · [www.oca.org](<https://www.oca.org/saints/lives/2015/11/23/103379-sisinius-the-confessor-bishop-of-cyzicus>) · [pravoslavie.press](<https://pravoslavie.press/entsiklopediya/sisiniy-kizicheskiy/>) |
+| 0773 | Збережено обидва імені. Ототожнення двох пам’ятей є традиційним, однак не безсумнівним. Чисельність полонених за Мучеництвом BHG 761. | [www.oca.org](<https://www.oca.org/saints/lives/1002/08/04/102203-martyr-eudokia-of-persia>) · [pravenc.ru](<https://pravenc.ru/text/1237985.html>) · [azbyka.org](<https://azbyka.org/days/sv-evdokija-ija-rimljanynja>) |
+| 0212 | Відновлено зміст звернення до присутніх. Рік не встановлено. | [www.oca.org](<https://www.oca.org/saints/lives/2024/08/09/102244-martyr-anthony-of-alexandria>) |
+| 0180 | Виправлено королівський титул, додано Белград, Манасію та літературну спадщину. | [www.srpskozaduzbinarstvo.rs](<https://www.srpskozaduzbinarstvo.rs/en/zaduzbinari/despot-stefan-lazarevic.html>) · [manastirmanasija.rs](<https://manastirmanasija.rs/en/literature/ktitor-manastira-manasija-sveti-despota-stefan-lazarevic>) |
