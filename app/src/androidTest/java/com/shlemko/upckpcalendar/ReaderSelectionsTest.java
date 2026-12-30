@@ -178,6 +178,7 @@ public class ReaderSelectionsTest {
         choose("Tone","Tone 8");
         excludes("Monday · hymns");
         openRow("Cross and Resurrection canon");
+        contains("Compare the English edition · PDF");
         openRow("Ode 4");
         contains("Cross and Resurrection canon · Tone 8");
         excludes("This variant of the irmos awaits verification.");
@@ -198,6 +199,7 @@ public class ReaderSelectionsTest {
         contains("Tuesday evening");
         openRow("For Wednesday · canon to the Theotokos at Compline");
         contains("Tone 1 · Tuesday evening");
+        contains("Compare the English edition · PDF");
         openRow("After ode 6");
         selectable("With you as our intercessor");
         pressBack();pressBack();

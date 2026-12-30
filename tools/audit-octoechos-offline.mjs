@@ -50,6 +50,8 @@ export async function auditOctoechos(browser,base,lang,width){
            pair.click();
            const parts=all('#octoechosText details');
            check(parts.length===8,'paired odes');
+           const pdfLinks=all('#octoechosText a[href$=".pdf"]');
+           check(pdfLinks.length===1&&pdfLinks[0].href.endsWith('/'+t+'-'+d+'.pdf'),'paired PDF');
            for(const [i,part] of parts.entries()){
              part.open=true;
              const actual=Array.from(part.querySelectorAll('h4'),h=>h.nextElementSibling.textContent);
@@ -71,7 +73,9 @@ export async function auditOctoechos(browser,base,lang,width){
        const body=q('#octoechosText');
        check(body&&body.querySelector('h3').textContent.includes(b.evening),key+' context');
        const links=Array.from(body.querySelectorAll('a'),a=>a.getAttribute('href'));
-       const expectedLinks=[b.source,...(b.ukVespers?[b.ukVespers]:[]),b.ukEdition];
+       const pdf='https://st-sergius.org/services/oktiochos/'+t+'-'+b.day+'.pdf';
+       const uk=[...(b.ukVespers?[b.ukVespers]:[]),b.ukEdition];
+       const expectedLinks=document.documentElement.lang==='en'?[b.source,pdf,...uk]:[b.source,...uk,pdf];
        check(JSON.stringify(links)===JSON.stringify(expectedLinks),key+' sources');
        comparisons+=links.length-1;
        const nodes=all('#octoechosText details');

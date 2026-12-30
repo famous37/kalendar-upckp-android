@@ -340,6 +340,10 @@ final class OctoechosReader {
         }
         String source=book.optString("source");
         if(ExternalLinks.valid(source))page.addView(ui.link(R.drawable.ic_book,en?"Source":"Джерело","",()->ExternalLinks.open(a,source)));
+        String pdf=editionLink(book.optInt("tone"),book.optInt("day"),true);
+        android.view.View english=ui.link(R.drawable.ic_book,
+                en?"Compare the English edition · PDF":"Англійське видання для порівняння · PDF","",()->ExternalLinks.open(a,pdf));
+        if(en)page.addView(english);
         String comparison=book.optString("ukEdition");
         String vespers=book.optString("ukVespers");
         String description=en?"Compare the Ukrainian edition":"Українське видання для порівняння";
@@ -349,6 +353,7 @@ final class OctoechosReader {
             description=en?"Matins and Liturgy in Ukrainian":"Утреня й літургія українською";
         }
         if(ExternalLinks.valid(comparison))page.addView(ui.link(R.drawable.ic_book,description,"",()->ExternalLinks.open(a,comparison)));
+        if(!en)page.addView(english);
         CalendarDialog.read(a,title,ui.scroll(page));
     }
     private static void addStanzas(CalendarUi ui,LinearLayout text,JSONArray rows,boolean en){

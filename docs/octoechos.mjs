@@ -230,13 +230,16 @@ export async function showOctoechos(tone,{lang,open,tr,esc}){
         const link=source.protocol==='https:'&&!source.username&&!source.password&&!source.port?
           '<p><a href="'+esc(source.href)+'" rel="noopener noreferrer" target="_blank">'+tr('Джерело','Source')+'</a></p>':'';
         const compare=(url,label)=>'<p><a href="'+esc(url)+'" rel="noopener noreferrer" target="_blank">'+label+'</a></p>';
+        // The English PDF includes the eve with the service day.
+        const pdf=compare(editionLinks(b.tone,true)[b.day],
+          tr('Англійське видання для порівняння · PDF','Compare the English edition · PDF'));
         const comparison=b.ukVespers?
           compare(b.ukVespers,tr('Вечірня напередодні українською','Previous Vespers in Ukrainian'))+
           compare(b.ukEdition,tr('Утреня й літургія українською','Matins and Liturgy in Ukrainian')):
           compare(b.ukEdition,tr('Українське видання для порівняння','Compare the Ukrainian edition'));
         const title=both?dayNames[b.day]+' · '+tr('Канони утрені','Matins canons'):bookLabel(b.title);
         open(title,'<article class="rubrics" id="octoechosText"><h3>'+toneLabel+' '+b.tone+(b.evening?' · '+esc(b.evening):'')+
-          '</h3><p class="rubric-meta">'+hint+'</p>'+content+link+comparison+'</article>','canon');
+          '</h3><p class="rubric-meta">'+hint+'</p>'+content+link+(lang==='en'?pdf+comparison:comparison+pdf)+'</article>','canon');
       };
     };
     day.onchange=()=>{lastDay.set(selector.value,day.value);paint();};

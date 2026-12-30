@@ -234,3 +234,20 @@ Friday Compline for Saturday. The eight odes each contain an irmos and four trop
 - The Slavonic irmos and Heirmologion 370 conclude with a prayer for guidance towards the light. Greek 1697 ends in an offering of vocal praise. Greek 1682 and 1711 give incipits only.
 - The Slavonic singular is read as an agent of corruption aiming many illnesses at the speaker. Ukrainian 343 instead makes the illnesses the subject.
 - The sessional hymn after ode 6 preserves both statements about the incarnation and perpetual virginity. No model or bow is specified here.
+
+## Англійське видання для порівняння · English PDF comparison
+
+Вечірня напередодні й повечір’я містяться в англійському виданні наступного богослужбового дня. Номер сторінки рахується від першого аркуша PDF. У неділю читач відкриває файл із повним порядком дня. Збірка воскресних піснеспівів лишається окремо в загальному переліку видань. Зовнішні видання відкриваються за вибором читача й потребують мережі.
+
+| День · Day | Вечірня · Vespers | Повечір’я · Compline | Утреня · Matins | Блаженні · Beatitudes |
+|---|---:|---:|---:|---:|
+| [Понеділок](https://st-sergius.org/services/oktiochos/3-2.pdf) | 1 | [3](https://st-sergius.org/services/oktiochos/3-2.pdf#page=3) | [7](https://st-sergius.org/services/oktiochos/3-2.pdf#page=7) | [17](https://st-sergius.org/services/oktiochos/3-2.pdf#page=17) |
+| [Вівторок](https://st-sergius.org/services/oktiochos/3-3.pdf) | 1 | [4](https://st-sergius.org/services/oktiochos/3-3.pdf#page=4) | [9](https://st-sergius.org/services/oktiochos/3-3.pdf#page=9) | [20](https://st-sergius.org/services/oktiochos/3-3.pdf#page=20) |
+| [Середа](https://st-sergius.org/services/oktiochos/3-4.pdf) | 1 | [3](https://st-sergius.org/services/oktiochos/3-4.pdf#page=3) | [7](https://st-sergius.org/services/oktiochos/3-4.pdf#page=7) | [18](https://st-sergius.org/services/oktiochos/3-4.pdf#page=18) |
+| [Четвер](https://st-sergius.org/services/oktiochos/3-5.pdf) | 1 | [4](https://st-sergius.org/services/oktiochos/3-5.pdf#page=4) | [8](https://st-sergius.org/services/oktiochos/3-5.pdf#page=8) | [18](https://st-sergius.org/services/oktiochos/3-5.pdf#page=18) |
+| [П’ятниця](https://st-sergius.org/services/oktiochos/3-6.pdf) | 1 | [4](https://st-sergius.org/services/oktiochos/3-6.pdf#page=4) | [9](https://st-sergius.org/services/oktiochos/3-6.pdf#page=9) | [20](https://st-sergius.org/services/oktiochos/3-6.pdf#page=20) |
+| [Субота](https://st-sergius.org/services/oktiochos/3-7.pdf) | 1 | [3](https://st-sergius.org/services/oktiochos/3-7.pdf#page=3) | [8](https://st-sergius.org/services/oktiochos/3-7.pdf#page=8) | [20](https://st-sergius.org/services/oktiochos/3-7.pdf#page=20) |
+
+The English edition is a separate comparison. For example, its Compline conclusions use a prostration throughout. In the Slavonic witness only Wednesday specifies a bow to the ground. Saturday gives no bow instruction. Monday has a plural direction for the troparia, and Friday names the priest’s exclamation. Both reading languages follow the same Slavonic order and preserve these distinctions. The external documents have not been copied into either offline pack.
+
+On 30 December 2026 the opening headings of the eight Sunday files and the eighteen weekday files in use were checked against the service day. In the day menu, slot zero is reserved for the separate Resurrection collection. Single and paired readings use the service day, numbered 1–7.
