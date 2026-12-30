@@ -54,7 +54,7 @@ function read(){
   }catch{return null} // Never overwrite unreadable entries.
 }
 
-export function createPersonal({state,tr,open,esc,rec,recForStyle,fd,render}){
+export function createPersonal({state,tr,open,esc,rec,recForStyle,fd,render,dayHeader=()=>''}){
   const section=type=>({
     nameday:tr('Іменини та дні пам’яті','Name days and commemorations'),
     health:tr('За здоров’я','For health'),repose:tr('За упокій','For repose')
@@ -113,7 +113,8 @@ export function createPersonal({state,tr,open,esc,rec,recForStyle,fd,render}){
         items.map(({r,i})=>row(r,i,today)).join('')+'</section>';
     }).join('');
     const print=list.some(r=>r.type!=='nameday')?button('print',tr('Друк записок · A4','Print prayer slips · A4')):'';
-    open(title,wrap('<p class="muted">'+privacy+'</p>'+print+groups),'personal');
+    const selected=onDay(state.j).map(name=>'<p>'+esc(name)+'</p>').join('');
+    open(title,wrap(dayHeader(state.j)+selected+'<p class="muted">'+privacy+'</p>'+print+groups),'personal');
     root().onclick=event=>{
       const b=event.target.closest('[data-personal]');
       if(!b)return;

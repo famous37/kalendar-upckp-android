@@ -141,6 +141,11 @@ final class PersonalCalendar {
     private void render(){
         int offset=scroll.getScrollY();
         body.removeAllViews();
+        CalendarUi.dayHeader(a,body,a.date);
+        for(PersonalEntry entry:entries){
+            int kind=entry.event(a.date.jdn);
+            if(kind!=0)ui.above(body,ui.body(eventLabel(kind,en)+" · "+entry.name,ui.accent),8);
+        }
         ui.above(body,ui.metadata(en?"Saved only on this device. Names are not included when sharing a calendar day.":
             "Імена зберігаються лише на цьому пристрої. Коли ви ділитеся днем календаря, імена не поширюються.",ui.muted),8);
         if(entries.isEmpty()){

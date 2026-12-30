@@ -9,8 +9,8 @@ const base='http://127.0.0.1:8765/';
 let browser;
 async function revealSetting(page,selector){
   const section=page.locator('#dialog .pref-group').filter({has:page.locator(selector)});
-  await section.locator('summary').waitFor();
-  if(!await section.evaluate(el=>el.open))await section.locator('summary').click();
+  await section.locator(':scope > summary').waitFor();
+  if(!await section.evaluate(el=>el.open))await section.locator(':scope > summary').click();
   await section.locator(selector).waitFor();
 }
 // A select may have the right box height with its value painted as a thin line.
@@ -123,6 +123,19 @@ try {
     assert.deepEqual(await pg.locator('[data-daily-kathisma]').evaluateAll(nodes=>nodes.map(n=>n.dataset.dailyKathisma)),['17','19','20','18']);
     assert((await pg.locator('.selected-day').innerText()).includes(uk?'8 січня 2027':'8 January 2027'));
     await pg.screenshot({path:'proof/ui/'+locale+'-psalter.png'});
+    await pg.keyboard.press('Escape');
+    await pg.locator('.day-main [data-action=rubrics]').click();
+    assert.equal(await pg.locator('#dialog .scripture-ref:visible').count(),4);
+    assert.equal(await pg.locator('#dialog .day-more[open]').count(),0);
+    const context=await pg.locator('#dialog .selected-day').innerText();
+    assert(context.includes(uk?'26 грудня 2026':'26 December 2026'));
+    assert(context.includes(uk?'8 січня 2027':'8 January 2027'));
+    await pg.screenshot({path:'proof/ui/'+locale+'-readings.png'});
+    await pg.locator('.day-more summary').first().click();
+    assert((await pg.locator('#dialog .day-more').innerText()).includes(uk?'Вінчання':'Marriage'));
+    await pg.keyboard.press('Escape');
+    await pg.locator('.day-main [data-action=personal]').click();
+    assert.equal(await pg.locator('#dialog .selected-day').innerText(),context);
     await pg.keyboard.press('Escape');
     await pg.locator('#settings').click();
     await revealSetting(pg,'[data-action=synaxarion]');

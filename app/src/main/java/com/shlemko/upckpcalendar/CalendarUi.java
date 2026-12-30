@@ -65,17 +65,30 @@ final class CalendarUi {
         CalendarUi ui=a.ui;
         boolean same=java.util.Arrays.equals(day.civil,day.old);
         boolean churchFirst=CalendarPreferences.churchFirst(a);
-        page.addView(ui.sectionLabel(day.weekday()+" · "+ChurchDate.full(day.primaryDate(churchFirst),day.locale)+
-                (same?"":" · "+CalendarPreferences.dateLabel(a,day,churchFirst))));
-        String label=CalendarPreferences.dateLabel(a,day,true);
-        if(!same)label=CalendarPreferences.dateLabel(a,day,!churchFirst)+" · "+
-                ChurchDate.full(day.secondaryDate(churchFirst),day.locale);
-        ui.above(page,ui.metadata(label,ui.muted),3);
+        page.addView(ui.sectionLabel(day.weekday()));
+        String main=CalendarPreferences.dateLabel(a,day,same||churchFirst);
+        ui.above(page,ui.body(main+" · "+ChurchDate.full(day.primaryDate(churchFirst),day.locale),ui.ink),4);
+        if(!same)ui.above(page,ui.metadata(CalendarPreferences.dateLabel(a,day,!churchFirst)+" · "+
+                ChurchDate.full(day.secondaryDate(churchFirst),day.locale),ui.muted),3);
         CalendarData.Day record=day.record(a.data);
         if(!day.movable().isEmpty()||!record.feast.isEmpty()||CommemorationUi.pairedFixed(day))
             for(String title:CommemorationUi.titles(day,record))ui.above(page,ui.body(title,ui.ink),6);
     }
 
+    LinearLayout supplement(LinearLayout page,boolean en){
+        LinearLayout more=column();
+        more.setVisibility(View.GONE);
+        String label=en?"More about this day":"Докладніше про день";
+        TextView toggle=button(label,()->{});
+        toggle.setOnClickListener(v->{
+            boolean expand=more.getVisibility()!=View.VISIBLE;
+            more.setVisibility(expand?View.VISIBLE:View.GONE);
+            toggle.setText(expand?(en?"Show less":"Згорнути"):label);
+        });
+        above(page,toggle,12);
+        page.addView(more);
+        return more;
+    }
     TextView sectionLabel(String label){TextView v=text(label,BODY_SP,accent);v.setTypeface(MEDIUM);return v;}
     void card(View v){v.setBackground(shape(surface,CARD_RADIUS,border));}
     void rowMetrics(LinearLayout row){pad(row,0,SM,0,SM);row.setMinimumHeight(dp(ROW_HEIGHT));}

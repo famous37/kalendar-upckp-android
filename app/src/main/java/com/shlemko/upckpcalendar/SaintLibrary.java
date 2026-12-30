@@ -291,7 +291,7 @@ final class SaintLibrary {
         if(byDay){
             CalendarData.Day record=day.record(a.data);
             if(!record.saints.isEmpty()){
-                ui.heading(results,tr("За календарем","Calendar commemorations"));
+                ui.heading(results,tr("Пам’яті дня","Calendar commemorations"));
                 for(String name:record.saints){
                     TextView row=ui.reading(name,CalendarUi.READING_SP,ui.ink);
                     row.setTextIsSelectable(true);

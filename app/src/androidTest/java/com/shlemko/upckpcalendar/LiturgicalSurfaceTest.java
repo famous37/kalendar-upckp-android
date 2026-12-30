@@ -24,8 +24,8 @@ public class LiturgicalSurfaceTest {
     }
     private void rubrics(){
         onView(withText("Читання дня")).perform(ReaderTestActions.safeScrollTo(),click());
-        onView(withText("Часи — назви богослужінь. Час початку уточнюйте в парафії."))
-            .inRoot(isDialog()).check(matches(isDisplayed()));
+        onView(withText("Читання дня")).inRoot(isDialog()).check(matches(isDisplayed()));
+        onView(withText("Вінчання")).inRoot(isDialog()).check(matches(org.hamcrest.Matchers.not(isDisplayed())));
     }
     @Test public void uocKp2018HolySaturdayThenPaschaReadingsHaveTheirOwnDates() {
         // Kyiv Patriarchate calendar 2018, printed folios 92–93.

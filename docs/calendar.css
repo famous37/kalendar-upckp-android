@@ -375,3 +375,9 @@ dialog[data-kind=reader] .dialog-body>.rubrics{max-inline-size:var(--reading-wid
 .parish-setting button{max-width:100%;white-space:normal}
 #saintLibrary [hidden],.saints[hidden]{display:none}
 .day-extras button:focus-visible{outline:2px solid currentColor}
+
+.selected-day{font:500 1rem/1.5 var(--ui-font);overflow-wrap:anywhere;padding:.25rem 0 .7rem;border-bottom:1px solid var(--border);margin-bottom:.65rem}
+.selected-day strong{display:block;color:var(--accent);margin-bottom:.2rem}
+.selected-day .muted{font-size:.93em}
+.selected-day p,.rubrics .selected-day p{font:600 1.07rem/1.45 var(--serif);margin:.5em 0 0}
+.day-more>summary{min-height:48px;padding:.8rem 0}

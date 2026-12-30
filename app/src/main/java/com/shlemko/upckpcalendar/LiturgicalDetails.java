@@ -110,21 +110,12 @@ final class LiturgicalDetails {
     }
     static void show(MainActivity a,ChurchDate date) {
         boolean en=date.locale.getLanguage().equals("en");
-        LinearLayout body=a.ui.page();
-        boolean churchFirst=CalendarPreferences.churchFirst(a);
-        int[] primary=date.primaryDate(churchFirst),secondary=date.secondaryDate(churchFirst);
-        TextView dateLabel=a.ui.text(date.weekday()+" · "+ChurchDate.full(primary,date.locale),CalendarUi.BODY_SP,a.ui.accent);
-        body.addView(dateLabel);
-        if(!java.util.Arrays.equals(primary,secondary))
-            a.ui.above(body,a.ui.metadata(ChurchDate.full(secondary,date.locale)+" · "+
-                CalendarPreferences.dateLabel(a,date,!churchFirst),a.ui.muted),4);
-        CalendarData.Day commemorations=date.record(a.data);
-        for(String title:CommemorationUi.titles(date,commemorations))
-            a.ui.above(body,a.ui.metadata(title,a.ui.ink),4);
-        a.ui.above(body,a.ui.metadata(en?"The Hours are names of services. Check start times with your parish.":
-            "Часи — назви богослужінь. Час початку уточнюйте в парафії.",a.ui.muted),8);
-        boolean showDiet=CalendarPreferences.showDietaryDetails(a,date);
-        TypikonRules.FastDegree guidance=collect(a,date,new Sink(){
+        LinearLayout page=a.ui.page();
+        CalendarUi.dayHeader(a,page,date);
+        class Sections implements Sink{
+            LinearLayout body=page;
+            public void finishServices(){body=a.ui.supplement(page,en);}
+            final boolean showDiet=CalendarPreferences.showDietaryDetails(a,date);
             boolean suppressFood;
             public void heading(String label){
                 suppressFood=!showDiet&&label.equals(en?"Fasting":"Піст");
@@ -151,11 +142,13 @@ final class LiturgicalDetails {
                 a.ui.above(body,h,16);
             }
             public void note(String text){a.ui.above(body,a.ui.metadata(text,a.ui.muted),6);}
-        });
-        if(showDiet)a.ui.above(body,a.ui.link(R.drawable.ic_leaf,en?"Fasting guidance":"Настанови щодо посту","",()->
+        }
+        Sections sections=new Sections();
+        TypikonRules.FastDegree guidance=collect(a,date,sections);
+        if(sections.showDiet)a.ui.above(sections.body,a.ui.link(R.drawable.ic_leaf,en?"Fasting guidance":"Настанови щодо посту","",()->
             CalendarDialog.message(a,en?"Fasting guidance":"Настанови щодо посту",
                 TypikonRules.fastingGuidance(guidance,en))),12);
-        CalendarDialog.read(a,en?"Daily readings":"Читання дня",a.ui.scroll(body));
+        CalendarDialog.read(a,en?"Daily readings":"Читання дня",a.ui.scroll(page));
     }
 
     /** Shared text source for the screen and offline printed calendar. */

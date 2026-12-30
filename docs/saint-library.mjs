@@ -215,7 +215,7 @@ export async function showSaintLibrary({state,tr,open,esc,fd,styleLabel,credits,
         if(entries.length)content+=(mode===0?heading(history):'')+entries.map(({saint,event})=>profile(saint,event)).join('');
       }
       if(mode===0&&calendar.saints.length){
-        content+=heading(tr('За календарем','Calendar commemorations'))+
+        content+=heading(tr('Пам’яті дня','Calendar commemorations'))+
           calendar.saints.map(name=>'<p>'+esc(name)+'</p>').join('');
       }
       list.innerHTML=content || (mode===0?'':line(tr('Нічого не знайдено.','No matches.')));
