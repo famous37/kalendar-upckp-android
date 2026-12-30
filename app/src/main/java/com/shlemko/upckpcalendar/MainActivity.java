@@ -42,6 +42,7 @@ public final class MainActivity extends Activity {
     ChurchDate date;
     int monthAnchor, dayScroll, browseFirst, browseTop;
     private int dayFirst;
+    int settingsGroups;
     private int monthScroll, monthHorizontal, settingsScroll, searchFirst, searchTop, savedFirst, savedTop;
     private int searchYear, favoritesYear;
     private static final int MAX_RELATED_HISTORY=16;
@@ -118,6 +119,7 @@ public final class MainActivity extends Activity {
             browseFirst = saved.getInt("browseFirst");
             browseTop = saved.getInt("browseTop");
             monthScroll=saved.getInt("monthScroll"); monthHorizontal=saved.getInt("monthHorizontal");
+            settingsGroups=saved.getInt("settingsGroups",0);
             settingsScroll=saved.getInt("settingsScroll");
             searchYear=saved.getInt("searchYear");favoritesYear=saved.getInt("favoritesYear");
             int[] related=saved.getIntArray("relatedHistory");
@@ -675,6 +677,7 @@ public final class MainActivity extends Activity {
             out.putBundle("calendarPrintForm",calendarPrintForm.get());
         if (date == null) return;
         remember();
+        out.putInt("settingsGroups",settingsGroups);
         out.putInt("lastMonthDay",lastMonthDay);out.putInt("monthScroll",monthScroll);out.putInt("settingsScroll",settingsScroll);
         out.putInt("monthHorizontal",monthHorizontal);out.putInt("searchYear",searchYear);out.putInt("favoritesYear",favoritesYear);
         int[] related=new int[relatedHistory.size()*3];int entry=0;

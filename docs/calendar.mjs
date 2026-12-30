@@ -299,7 +299,8 @@ function offline(){showOfflinePacks({tr,open,credits})}
 function settings(){
  const field=(key,label,choices,value=state[key])=>
   '<label>'+label+'<select data-setting="'+key+'">'+options(choices,String(value))+'</select></label>';
- const group=(name,body)=>'<section class="pref-group"><h3>'+name+'</h3>'+body+'</section>';
+ const expanded=new Set([...document.querySelectorAll('#dialog .pref-group[open]')].map(el=>el.dataset.group));
+ const group=(id,icon,name,body)=>'<details data-group="'+id+'" class="pref-group"'+(expanded.has(id)?' open':'')+'><summary>'+ico(icon)+'<span>'+name+'</span>'+ico('right')+'</summary>'+body+'</details>';
  const tool=(action,icon,label)=>'<button type="button" class="pref-tool" data-action="'+action+'"'+
   (action==='offline'?' id="offlineArt"':'')+'>'+ico(icon)+'<span>'+label+'</span>'+ico('right')+'</button>';
  const calendar=field('style',tr('Календарний стиль','Calendar style'),['julian','revised','gregorian'].map(k=>[k,styleLabel(k)]))+
@@ -309,23 +310,23 @@ function settings(){
   field('theme',tr('Тема','Theme'),[['auto',tr('Системна','System')],['light',tr('Світла','Light')],['dark',tr('Темна','Dark')],['black',tr('Чорна','Black')]])+
   field('icons',tr('Ікони','Icons'),[['true',tr('Показувати','Show')],['false',tr('Приховати','Hide')]])+
   '<label class="font-control"><span>'+tr('Розмір шрифту','Text size')+' <output id="scaleValue">'+state.scale+'%</output></span><input type="range" min="85" max="150" step="5" data-setting="scale" value="'+state.scale+'"></label>';
- const tools=tool('overview','month',tr('Огляд року','Year overview'))+
-  tool('week','month',tr('Огляд тижня','Week at a glance'))+
-  tool('compareDay','date_jump',tr('Порівняти вибраний день','Compare the selected day'))+
-  tool('bulletin','print',tr('Парафіяльний вісник','Parish bulletin'))+
-  tool('print','print',tr('Календар для друку · PDF','Printable calendar · PDF'))+
-  tool('alerts','bell',tr('Вибрані нагадування','Selected reminders'))+
-  tool('reminder','bell',tr('Щоденне нагадування','Daily reminder'))+
-  tool('personal','cross_book',tr('Пом’яник та іменини','Prayer list and name days'))+
-  tool('backup','bookmark',tr('Резервна копія','Local backup'))+
-  tool('postcard','share',tr('Створити листівку','Create a card'))+
-  tool('synaxarion','book',tr('Синаксар','Synaxarion'))+
-  tool('gallery','book',tr('Галерея ікон','Icon gallery'))+
-  tool('offline','download',tr('Матеріяли офлайн','Offline content'))+
-  tool('article','info',tr('Про календар','About the calendar'));
  open(tr('Налаштування','Settings'),'<div class="preferences">'+
-  group(tr('Календар','Calendar'),calendar)+group(tr('Оформлення','Appearance'),display)+
-  group(tr('Додатково','More'),tools)+
+  group('calendar','month',tr('Календар і мова','Calendar and language'),calendar)+
+  group('appearance','book',tr('Вигляд','Appearance'),display)+
+  group('reminders','bell',tr('Пом’яник і нагадування','Prayer list and reminders'),tool('personal','cross_book',tr('Пом’яник та іменини','Prayer list and name days'))+
+    tool('reminder','bell',tr('Щоденне нагадування','Daily reminder'))+
+    tool('alerts','bell',tr('Вибрані нагадування','Selected reminders')))+
+  group('overview','month',tr('Огляди й дати','Overviews and dates'),tool('week','month',tr('Огляд тижня','Week at a glance'))+
+    tool('overview','month',tr('Огляд року','Year overview'))+
+    tool('compareDay','date_jump',tr('Порівняти вибраний день','Compare the selected day')))+
+  group('library','book',tr('Житія, ікони та друк','Saints, icons and printing'),tool('synaxarion','book',tr('Синаксар','Synaxarion'))+
+    tool('gallery','book',tr('Галерея ікон','Icon gallery'))+
+    tool('postcard','share',tr('Створити листівку','Create a card'))+
+    tool('bulletin','print',tr('Парафіяльний вісник','Parish bulletin'))+
+    tool('print','print',tr('Календар для друку · PDF','Printable calendar · PDF')))+
+  group('files','bookmark',tr('Дані й довідка','Data and help'),tool('backup','bookmark',tr('Резервна копія','Local backup'))+
+    tool('offline','download',tr('Матеріяли офлайн','Offline content'))+
+    tool('article','info',tr('Про календар','About the calendar')))+
   '<footer class="muted">'+tr('Юліанський календар присвячено пам’яті Патріарха Філарета. Розробник: Василь Шлемко.','The Julian calendar is dedicated to the memory of Patriarch Filaret. Developer: Vasyl Shlemko.')+' · ' + PREVIEW_VERSION + '<br><a href="./privacy-calendar.html">'+tr('Політика конфіденційності','Privacy policy')+'</a></footer></div>','settings');
 }
 function toast(s){let t=$('#toast');t.textContent=s;t.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display='none',2300)}

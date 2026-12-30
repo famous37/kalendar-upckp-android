@@ -64,6 +64,32 @@ public class NextCalendarTest {
                 .check(matches(isAssignableFrom(android.widget.EditText.class)));
         rule.getScenario().onActivity(a->assertEquals(selected,a.date.jdn));
     }
+    @Test public void groupedSettingsKeepTheOpenSectionAfterRefresh(){
+        rule.getScenario().onActivity(a->{
+            int original=a.settingsGroups;
+            try{
+                a.settingsGroups=0;
+                View page=new InfoPages(a).settings();
+                for(int id=0;id<6;id++){
+                    View header=page.findViewWithTag("settings_group_"+id);
+                    assertNotNull(header);
+                    assertTrue(header.isFocusable());
+                    assertNotNull(header.getContentDescription());
+                    android.view.ViewGroup parent=(android.view.ViewGroup)header.getParent();
+                    View body=parent.getChildAt(parent.indexOfChild(header)+1);
+                    assertEquals(View.GONE,body.getVisibility());
+                    header.performClick();
+                    assertEquals(View.VISIBLE,body.getVisibility());
+                    assertEquals(1<<id,a.settingsGroups);
+                    View restored=new InfoPages(a).settings().findViewWithTag("settings_group_"+id);
+                    android.view.ViewGroup container=(android.view.ViewGroup)restored.getParent();
+                    assertEquals(View.VISIBLE,container.getChildAt(container.indexOfChild(restored)+1).getVisibility());
+                    header.performClick();
+                    assertEquals(View.GONE,body.getVisibility());
+                }
+            }finally{a.settingsGroups=original;}
+        });
+    }
     @Test public void compactServiceKeepsTheSelectedDay(){
         pascha();
         rule.getScenario().onActivity(a->ServicePage.show(a,a.date));

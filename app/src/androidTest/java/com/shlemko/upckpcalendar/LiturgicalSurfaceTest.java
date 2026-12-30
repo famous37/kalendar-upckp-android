@@ -23,7 +23,7 @@ public class LiturgicalSurfaceTest {
         rule.getScenario().onActivity(a->a.selectDay(ReaderTestActions.civilJdn(year,month,day)));
     }
     private void rubrics(){
-        onView(withText("Читання та устав")).perform(ReaderTestActions.safeScrollTo(),click());
+        onView(withText("Читання дня")).perform(ReaderTestActions.safeScrollTo(),click());
         onView(withText("Часи — назви богослужінь. Час початку уточнюйте в парафії."))
             .inRoot(isDialog()).check(matches(isDisplayed()));
     }

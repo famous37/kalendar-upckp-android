@@ -13,43 +13,43 @@ final class InfoPages {
     private final CalendarUi ui;
     InfoPages(MainActivity a){this.a=a;ui=a.ui;}
     View settings() {
-        LinearLayout page=ui.page();
+        LinearLayout root=ui.page(),page;
         String[] themes=a.getResources().getStringArray(R.array.themes),sizes=a.getResources().getStringArray(R.array.font_sizes);
         int mode=Math.max(0,Math.min(3,a.prefs.getInt("theme",0))),index=1;
         for(int i=0;i<SP.length;i++)if(a.fontSize()==SP[i])index=i;
         final int size=index;
-        group(page,R.string.appearance);
-        page.addView(ui.link(R.drawable.ic_sun,a.getString(R.string.theme),themes[mode],()->CalendarDialog.choose(a,a.getString(R.string.theme),themes,mode,which->{
-                a.prefs.edit().putInt("theme",which).apply();CalendarWidget.refreshAll(a);a.recreate();
-            })));
         boolean en=CalendarPreferences.language(a).getLanguage().equals("en");
-        page.addView(ui.link(R.drawable.ic_preview,en?"Day layout":"Вигляд дня",
-                en?"Sections and evening preparation":"Розділи й вечірня підготовка",()->DayLayout.show(a)));
-        page.addView(ui.link(R.drawable.ic_preview,en?"Home screen widgets":"Віджети головного екрана",
-                en?"Theme and text size for each widget":"Тема й розмір тексту кожного віджета",()->WidgetStyle.show(a)));
-        group(page,R.string.dates);
+        page=section(root,0,R.drawable.ic_month,en?"Calendar and language":"Календар і мова",en);
         String[] styles=a.getResources().getStringArray(R.array.calendar_styles);
         int style=CalendarPreferences.style(a).ordinal();
         page.addView(ui.link(R.drawable.ic_month,a.getString(R.string.calendar_style),styles[style],()->CalendarDialog.choose(a,a.getString(R.string.calendar_style),styles,style,which->{
                 a.prefs.edit().putInt("calendar_style",which).apply();CalendarWidget.refreshAll(a);a.recreate();
             })));
         toggle(page,R.drawable.ic_date_jump,R.string.church_first,0,"church_first",true);
-        page.addView(ui.link(R.drawable.ic_calculator,a.getString(R.string.feast_calculator),"",()->FeastCalculator.show(a,a.date.civil[0])));
-        page.addView(ui.link(R.drawable.ic_compare,CalendarComparison.title(a),"",()->CalendarComparison.show(a,a.date.civil[0])));
-        page.addView(ui.link(R.drawable.ic_month,en?"Year overview":"Огляд року",en?"Feasts, fasts and ICS":"Свята, пости та ICS",()->YearOverview.show(a)));
-        page.addView(ui.link(R.drawable.ic_compare,en?"Compare the selected day":"Порівняти вибраний день",ChurchDate.full(a.date.civil,a.date.locale),()->YearOverview.compare(a)));
-        group(page,R.string.readability);
+        String[] languages={en?"System default":"За мовою системи","Українська","English"};
+        String selectedLanguage=a.prefs.getString("language","system");
+        int lang="uk".equals(selectedLanguage)?1:"en".equals(selectedLanguage)?2:0;
+        page.addView(ui.link(R.drawable.ic_settings,a.getString(R.string.language),languages[lang],()->CalendarDialog.choose(a,a.getString(R.string.language),languages,lang,which->{
+                if(which==0)a.prefs.edit().remove("language").apply();
+                else a.prefs.edit().putString("language",which==1?"uk":"en").apply();
+                CalendarWidget.refreshAll(a);a.recreate();
+            })));
+        page=section(root,1,R.drawable.ic_preview,en?"Appearance and widgets":"Вигляд і віджети",en);
+        page.addView(ui.link(R.drawable.ic_preview,en?"Day layout":"Вигляд дня",
+                en?"Sections and evening preparation":"Розділи й вечірня підготовка",()->DayLayout.show(a)));
+        page.addView(ui.link(R.drawable.ic_sun,a.getString(R.string.theme),themes[mode],()->CalendarDialog.choose(a,a.getString(R.string.theme),themes,mode,which->{
+                a.prefs.edit().putInt("theme",which).apply();CalendarWidget.refreshAll(a);a.recreate();
+            })));
         page.addView(ui.link(R.drawable.ic_text_size,a.getString(R.string.font_size),sizes[size],()->CalendarDialog.choose(a,a.getString(R.string.font_size),sizes,size,which->{
                 a.setFontSize(SP[which]);
             })));
-        group(page,R.string.colors);toggle(page,R.drawable.ic_leaf,R.string.seasonal,0,"seasonal",false);
-        group(page,R.string.artwork);toggle(page,R.drawable.ic_preview,R.string.feast_icons,0,"show_icons",true);
-        page.addView(ui.link(R.drawable.ic_book,en?"Synaxarion":"Синаксар","",()->SaintLibrary.show(a)));
-        page.addView(ui.link(R.drawable.ic_preview,en?"Icon gallery":"Галерея ікон","",()->IconGallery.show(a)));
-        page.addView(ui.link(R.drawable.ic_share,en?"Create a card":"Створити листівку",ChurchDate.full(a.date.civil,a.date.locale),()->ShareCard.show(a)));
+        toggle(page,R.drawable.ic_leaf,R.string.seasonal,0,"seasonal",false);
+        toggle(page,R.drawable.ic_preview,R.string.feast_icons,0,"show_icons",true);
         toggle(page,R.drawable.ic_day_cross,R.string.ornaments,0,"decor",true);
-        group(page,R.string.notifications);
-        page.addView(ui.link(R.drawable.ic_bell,en?"Selected reminders":"Вибрані нагадування","",()->ReminderExport.show(a)));
+        page.addView(ui.link(R.drawable.ic_preview,en?"Home screen widgets":"Віджети головного екрана",
+                en?"Theme and text size for each widget":"Тема й розмір тексту кожного віджета",()->WidgetStyle.show(a)));
+        page=section(root,2,R.drawable.ic_bell,en?"Prayer list and reminders":"Пом’яник і нагадування",en);
+        page.addView(ui.link(R.drawable.ic_cross_book,en?"Prayer list and name days":"Пом’яник та іменини","",()->PersonalCalendar.show(a)));
         boolean reminder=DailyReminder.enabled(a.prefs)&&DailyReminder.allowed(a);
         switchRow(page,R.drawable.ic_bell,R.string.daily_reminder,0,reminder,()->a.setReminder(!reminder));
         if(reminder) {
@@ -59,33 +59,45 @@ final class InfoPages {
                     a.prefs.edit().putInt("reminder_minutes",value).apply();DailyReminder.schedule(a);a.refreshSettings();
                 })));
         }
-        group(page,R.string.language);
-
-        String[] languages={en?"System default":"За мовою системи","Українська","English"};
-        String selectedLanguage=a.prefs.getString("language","system");
-        int lang="uk".equals(selectedLanguage)?1:"en".equals(selectedLanguage)?2:0;
-        page.addView(ui.link(R.drawable.ic_settings,a.getString(R.string.language),languages[lang],()->CalendarDialog.choose(a,a.getString(R.string.language),languages,lang,which->{
-                if(which==0)a.prefs.edit().remove("language").apply();
-                else a.prefs.edit().putString("language",which==1?"uk":"en").apply();
-                CalendarWidget.refreshAll(a);a.recreate();
-            })));
-
-        ui.rule(page);
-        page.addView(ui.link(R.drawable.ic_cross_book,en?"Prayer list and name days":"Пом’яник та іменини","",()->PersonalCalendar.show(a)));
-        page.addView(ui.link(R.drawable.ic_bookmark,en?"Local backup":"Резервна копія",en?"Prayer list, name days and favourites":"Пом’яник, іменини та вибране",()->LocalBackup.show(a)));
+        page.addView(ui.link(R.drawable.ic_bell,en?"Selected reminders":"Вибрані нагадування","",()->ReminderExport.show(a)));
+        page=section(root,3,R.drawable.ic_calculator,en?"Overviews and dates":"Огляди й обчислення",en);
+        page.addView(ui.link(R.drawable.ic_month,en?"Year overview":"Огляд року",en?"Feasts, fasts and ICS":"Свята, пости та ICS",()->YearOverview.show(a)));
+        page.addView(ui.link(R.drawable.ic_calculator,a.getString(R.string.feast_calculator),"",()->FeastCalculator.show(a,a.date.civil[0])));
+        page.addView(ui.link(R.drawable.ic_compare,CalendarComparison.title(a),"",()->CalendarComparison.show(a,a.date.civil[0])));
+        page.addView(ui.link(R.drawable.ic_compare,en?"Compare the selected day":"Порівняти вибраний день",ChurchDate.full(a.date.civil,a.date.locale),()->YearOverview.compare(a)));
+        page=section(root,4,R.drawable.ic_book,en?"Saints, icons and printing":"Житія, ікони та друк",en);
+        page.addView(ui.link(R.drawable.ic_book,en?"Synaxarion":"Синаксар","",()->SaintLibrary.show(a)));
+        page.addView(ui.link(R.drawable.ic_preview,en?"Icon gallery":"Галерея ікон","",()->IconGallery.show(a)));
+        page.addView(ui.link(R.drawable.ic_share,en?"Create a card":"Створити листівку",ChurchDate.full(a.date.civil,a.date.locale),()->ShareCard.show(a)));
         page.addView(ui.link(R.drawable.ic_month,en?"Parish bulletin":"Парафіяльний вісник","",()->ParishBulletin.show(a)));
+        page.addView(ui.link(R.drawable.ic_print,en?"Printable calendar · PDF":"Календар для друку · PDF","",()->CalendarPrint.show(a,a.date.jdn)));
+        page=section(root,5,R.drawable.ic_bookmark,en?"Data and updates":"Дані й оновлення",en);
+        page.addView(ui.link(R.drawable.ic_bookmark,en?"Local backup":"Резервна копія",en?"Prayer list, name days and favourites":"Пом’яник, іменини та вибране",()->LocalBackup.show(a)));
         page.addView(ui.link(R.drawable.ic_book,en?"Offline content":"Матеріяли офлайн","",()->OfflinePacks.show(a)));
-        group(page,R.string.updates);
         page.addView(ui.link(R.drawable.ic_update,a.getString(R.string.updates),BuildConfig.VERSION_NAME,()->UpdateSettings.show(a)));
         ui.rule(page);
         page.addView(ui.link(R.drawable.ic_info,a.getString(R.string.about),"",a::about));
-        return ui.scroll(page);
+        return ui.scroll(root);
     }
-    private void group(LinearLayout page,int title) {
-        if(page.getChildCount()>0) ui.rule(page);
-        TextView label=ui.sectionLabel(a.getString(title));
-        if(android.os.Build.VERSION.SDK_INT>=28)label.setAccessibilityHeading(true);
-        ui.above(page,label,page.getChildCount()==0?1:12);
+    private LinearLayout section(LinearLayout root,int id,int icon,String label,boolean en){
+        if(root.getChildCount()>0)ui.rule(root);
+        LinearLayout content=ui.column();
+        ui.pad(content,12,0,0,8);
+        LinearLayout header=ui.link(icon,label,"",()->{});
+        int mask=1<<id;
+        Runnable update=()->{
+            boolean expanded=(a.settingsGroups&mask)!=0;
+            content.setVisibility(expanded?View.VISIBLE:View.GONE);
+            header.getChildAt(header.getChildCount()-1).setRotation(expanded?90f:0f);
+            header.setContentDescription(label+", "+(expanded?(en?"expanded":"розгорнуто"):(en?"collapsed":"згорнуто")));
+        };
+        header.setTag("settings_group_"+id);
+        if(android.os.Build.VERSION.SDK_INT>=28)header.setAccessibilityHeading(true);
+        header.setOnClickListener(v->{a.settingsGroups^=mask;update.run();});
+        update.run();
+        root.addView(header);
+        root.addView(content);
+        return content;
     }
     private void toggle(LinearLayout page,int symbol,int title,int hint,String key,boolean defaultValue) {
         boolean value=a.prefs.getBoolean(key,defaultValue);

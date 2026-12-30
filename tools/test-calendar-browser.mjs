@@ -6,6 +6,12 @@ const lives=JSON.parse(readFileSync(new URL('../app/src/main/assets/saints-start
 const server=spawn('python3',['-m','http.server','8765','--bind','127.0.0.1','--directory','docs'],{stdio:'ignore'});
 const base='http://127.0.0.1:8765/';
 let browser;
+async function revealSetting(page,selector){
+  const section=page.locator('#dialog .pref-group').filter({has:page.locator(selector)});
+  await section.locator('summary').waitFor();
+  if(!await section.evaluate(el=>el.open))await section.locator('summary').click();
+  await section.locator(selector).waitFor();
+}
 // A select may have the right box height with its value painted as a thin line.
 // Measure visible glyph rows on the left, excluding the border and dropdown arrow.
 async function readableValue(page,selector){
@@ -94,6 +100,7 @@ try {
     await pg.locator('.cover-date').filter({hasText:'18 грудня'}).waitFor();
     if(!pinned){
       await pg.locator('#settings').click();
+      await revealSetting(pg,'[data-action=bulletin]');
       await pg.locator('#dialog [data-action=bulletin]').click();
       await pg.locator('#parishBulletin textarea[name=times]').fill('09:30');
     }
@@ -175,7 +182,10 @@ try {
   await page.locator('.service').waitFor();
   await page.keyboard.press('Escape');
   await page.locator('#settings').click();
+  assert.equal(await page.locator('#dialog .pref-group').count(),6);
+  assert.equal(await page.locator('#dialog .pref-group[open]').count(),0);
   for(const [action,form] of [['dayLayout','#dayLayout'],['bulletin','#parishBulletin'],['alerts','#alertExport'],['synaxarion','#saintLibrary > select']]){
+    await revealSetting(page,'[data-action='+action+']');
     await page.locator('#dialog [data-action='+action+']').click();
     await page.locator(form).waitFor();
     if(action==='bulletin'){
@@ -238,19 +248,23 @@ try {
     await page.keyboard.press('Escape');
     await page.locator('.preferences').waitFor();
   }
+  await revealSetting(page,'[data-action=gallery]');
   await page.locator('#dialog [data-action=gallery]').click();
   await page.locator('.gallery-icon').first().click();
   await page.locator('.full-art').waitFor();
   await page.keyboard.press('Escape');
   await page.locator('#iconGallery').waitFor();
   await page.keyboard.press('Escape');
+  await revealSetting(page,'[data-action=backup]');
   await page.locator('#dialog [data-action=backup]').click();
   await page.locator('#localBackup').waitFor();
   await page.keyboard.press('Escape');
+  await revealSetting(page,'[data-action=postcard]');
   await page.locator('#dialog [data-action=postcard]').click();
   await page.locator('.share-card button:enabled').waitFor();
   assert.ok(await page.locator('.share-card canvas').evaluate(c=>c.width>0&&c.height>0));
   await page.keyboard.press('Escape');
+  await revealSetting(page,'[data-action=overview]');
   await page.locator('#dialog [data-action=overview]').click();
   await page.locator('.ov-selected [data-compare]').click();
   assert.equal(await page.locator('.ov-styles .ov-card').count(),3);
@@ -328,9 +342,11 @@ try {
     assert.equal(await page.locator('.day-grid aside').isVisible(),width===1200);
     assert.ok(await page.evaluate(()=>Math.abs(document.querySelector('.day-grid').getBoundingClientRect().top-document.querySelector('.cover').getBoundingClientRect().top)<2));
     await page.locator('#settings').click();
+    await revealSetting(page,'[data-action=print]');
     await page.locator('#dialog [data-action=print]').click();
     await page.locator('#pdfForm').waitFor();
     await page.locator('#dialog [data-action=back]').click();
+    await revealSetting(page,'[data-action=article]');
     await page.locator('#dialog [data-action=article]').click();
     await page.locator('#dialog [data-action="article:0"]').click();
     await page.keyboard.press('Escape');
@@ -365,6 +381,7 @@ try {
   assert.equal(await page.locator('link[rel=manifest]').getAttribute('href'),'./site-en.webmanifest');
   assert.equal(await page.evaluate(async()=> (await (await fetch(document.querySelector('link[rel=manifest]').href)).json()).lang),'en');
   await page.locator('#settings').click();
+  await revealSetting(page,'[data-setting=theme]');
   await page.locator('[data-setting=theme]').selectOption('dark');
   assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
   await page.locator('#dialog [data-action=close]').first().click();
@@ -396,6 +413,7 @@ try {
   for(const [width,height] of [[320,568],[390,844],[667,375],[768,1024],[1024,768],[1440,900],[2560,1440]]){
     await page.setViewportSize({width,height});
     await page.locator('#settings').click();
+    await revealSetting(page,'[data-setting=scale]');
     await page.locator('[data-setting=scale]').fill('150');
     await checkDialog('Settings '+width);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'Large-text day '+width);
@@ -429,6 +447,7 @@ try {
     await page.locator(selector+' [data-view=day]').click();
   }
   await page.locator('#settings').click();
+  await revealSetting(page,'[data-setting=scale]');
   await page.locator('[data-setting=scale]').fill('100');
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('#dialog').isVisible(),false);
@@ -443,6 +462,7 @@ try {
     await cache.put('./data/readings-en.json',new Response('[]',{headers:{'Content-Type':'application/json'}}));
   });
   await page.locator('#settings').click();
+  await revealSetting(page,'[data-action=offline]');
   await page.locator('#dialog [data-action=offline]').click();
   const repair=page.locator('[data-pack="en"]');
   await repair.click();
@@ -459,6 +479,7 @@ try {
   assert.equal(await page.locator('link[rel=manifest]').getAttribute('href'),'./site-en.webmanifest');
   assert.equal(await page.evaluate(async()=> (await (await fetch(document.querySelector('link[rel=manifest]').href)).json()).lang),'en');
   await page.locator('#settings').click();
+  await revealSetting(page,'[data-action=offline]');
   await page.locator('#dialog [data-action=offline]').click();
   await page.locator('#packRows > *').first().waitFor();
   await page.locator('#dialog [data-action=close]').click();
@@ -522,6 +543,7 @@ try {
       for(const [width,height] of [[320,568],[844,390],[768,1024],[1440,900]]){
         await pg.setViewportSize({width,height});
         await pg.locator('#settings').click();
+        await revealSetting(pg,'[data-action=print]');
         await pg.locator('#dialog [data-action=print]').click();
         assert.ok(await pg.locator('#pdfForm').isVisible());
         assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1 && document.querySelector('.dialog-body').scrollWidth<=document.querySelector('.dialog-body').clientWidth+1),engine.name()+' '+width);
