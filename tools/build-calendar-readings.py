@@ -3,6 +3,9 @@
 Usage: python3 tools/build-calendar-readings.py APK SHA256SUMS.txt app/src/main/assets docs/data
 Use --calendar <Android checkout> when run from a separate website checkout.
 This only reads the existing publication's book JSONs. No executable APK code is run.
+The reserved $chapters index maps a reference to [book ID, book title, chapter
+numbers, absent labels, verified doxology note, optional complete source chapters].
+Only exact passages are exposed at top level as [title, verses].
 """
 import argparse
 import hashlib
@@ -64,49 +67,90 @@ def chapters(rows):
         result[int(chapter['n'])]=current
     return result
 
-def extract(data,numbers):
-    # Never widen a cut through a merged source verse or silently skip a gap.
+def requested_spans(data,numbers):
+    """Produce the exact requested chapter, first and last labels, in order."""
     if numbers=='1-4':
-        if any(not data.get(n) for n in range(1,5)): return []
+        if any(not data.get(n) for n in range(1,5)):return []
         numbers=f'1:1-4:{data[4][-1][1]}'
     chapter=None
-    out=[]
+    spans=[]
     for piece in re.split('[,;]',numbers):
         m=re.fullmatch(SPAN,piece)
-        if not m: return []
+        if not m:return []
         first=int(m[1]) if m[1] else chapter
-        if not first: return []
+        if not first:return []
         chapter=int(m[3] or first)
-        if chapter<first: return []
+        if chapter<first:return []
         for ch in range(first,chapter+1):
             rows=data.get(ch)
             if not rows:return []
             start=int(m[2]) if ch==first else 1
             last=int(m[4] or m[2]) if ch==chapter else rows[-1][1]
-            if last<start:return []
-            next_verse=start
-            for low,high,label,text in rows:
-                if low>last or high<start:continue
-                if low!=next_verse or high>last:return []
-                out.append([str(ch)+':'+label,text])
-                next_verse=high+1
-            if next_verse!=last+1:return []
+            if start<1 or last<start:return []
+            spans.append((ch,start,last))
+    return spans
+
+def extract(data,numbers):
+    # Never widen a cut through a merged source verse or silently skip a gap.
+    out=[]
+    for ch,start,last in requested_spans(data,numbers):
+        next_verse=start
+        for low,high,label,text in data[ch]:
+            if low>last or high<start:continue
+            if low!=next_verse or high>last:return []
+            out.append([str(ch)+':'+label,text])
+            next_verse=high+1
+        if next_verse!=last+1:return []
     return out
+
+def chapter_context(data,numbers,book,title,lang):
+    # Links remain available even when no exact reading can be rendered.
+    # A cut through a merged row is not an absent number.
+    spans=requested_spans(data,numbers)
+    if not spans:raise ValueError('Invalid source chapters: '+title+' '+numbers)
+    chapters=list(dict.fromkeys(c for c,_,_ in spans))
+    gaps=[]
+    for ch,start,last in spans:
+        labels={v for lo,hi,_,_ in data[ch] for v in range(lo,hi+1)}
+        for n in range(start,last+1):
+            if n in labels:continue
+            if gaps and gaps[-1][0]==ch and gaps[-1][2]==n-1:
+                gaps[-1][2]=n
+            else:
+                gaps.append([ch,n,n])
+    absent=[f'{c}:{x}'+(f'–{z}' if z>x else '') for c,x,z in gaps]
+    entry=[book,title,chapters,absent,False]
+    # Both pinned editions print the doxology here. Confirm the source before
+    # displaying a note. Never change the lectionary citation or substitute rows.
+    if book==73 and numbers=='14:19-23,16:25-27' and absent==['16:25–27']:
+        incipits=(('Now to him that is','but now is manifested','to the only wise God') if lang=='en' else
+                  ('Тому ж, Хто може вас','але яка нині явлена і','Єдиному премудрому Богові'))
+        rows=extract(data,'14:24-26')
+        if len(rows)==3 and all(' '.join(t.split()).startswith(prefix) for (_,t),prefix in zip(rows,incipits)):
+            entry[4]=True
+    return entry
 
 def compile_pack(apk,refs,local,lang):
     prefix='assets/reader/data/'+('en/' if lang=='en' else '')
     catalog={b['id']:b for b in json.loads(apk.read(prefix+'catalog.json'))}
-    index,missing={},[]
+    index,missing,contexts={},[],{}
     for book,id_ in BOOKS.items():
         meta=catalog[id_]
-        data=chapters(json.loads(apk.read(prefix+str(id_)+'.json')))
+        source=json.loads(apk.read(prefix+str(id_)+'.json'))
+        complete={int(c['n']):c['rows'] for c in source}
+        data=chapters(source)
         if len(data)!=meta['count']:raise ValueError('Book length mismatch: '+book)
         alias=book if lang=='en' else re.sub(r'[. ]','',local[book])
         for name,numbers in refs:
             if name!=book:continue
+            contexts[alias+numbers]=chapter_context(data,numbers,id_,meta['title'],lang)
             verses=extract(data,numbers)
             if not verses:
                 missing.append(name+' '+numbers)
+                # Full source chapters are available separately, only on demand.
+                # They are context, never a partial passage or a commentary key.
+                entry=contexts[alias+numbers]
+                entry.append([complete[n] for n in entry[2]])
                 continue
             # Each asset contains the same source labels and original order.
             index[alias+numbers]=[meta['title'],verses]
@@ -115,6 +159,8 @@ def compile_pack(apk,refs,local,lang):
         if key not in index:raise ValueError('Failed mandatory passage '+key)
     print(lang, len(index), 'exact book references out of',len(refs),'source numbering exceptions',missing)
     if len(index)<len(refs)*0.85: raise ValueError('Unexpected source verse coverage')
+    if len(contexts)!=len(refs):raise ValueError('Ambiguous chapter index')
+    index['$chapters']=contexts
     return json.dumps(index,ensure_ascii=False,separators=(',',':')).encode()
 
 def main():

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {readingKeys, resolveReading, hasReading} from '../docs/scripture-reader.mjs';
+import {readingKeys, resolveReading, hasReading, chapterContext} from '../docs/scripture-reader.mjs';
 assert.deepEqual(readingKeys('Апостол: 1 Кор. 5:6–8, Гал. 3:13–14'),['1Кор5:6-8','Гал3:13-14']);
 assert.deepEqual(readingKeys('1 Cor 5:6–8, Gal 3:13–14'),['1Cor5:6-8','Gal3:13-14']);
 assert.deepEqual(readingKeys('Євангеліє свята: Лк. 1:39–49, 56'),['Лк1:39-49,56']);
@@ -11,10 +11,53 @@ assert.deepEqual(readingKeys('Gospel: Mt 26:1–20, Jn 13:3–17, Mt 26:21–39,
 assert.equal(hasReading('Tone 3 · 7th Sunday'),false);
 assert.deepEqual(resolveReading('Mt 1:1; Jn 1:1',{'Mt1:1':['Matthew',[['1:1','x']]]}),[]);
 assert.deepEqual(resolveReading('Jn 1:1',{'Jn1:1':['John',[['1:1','x']]]}),[{heading:'John',verses:[['1:1','x']]}]);
+const contextPack={$chapters:{
+  'Jn1:1':[60,'John',[1],[],false],
+  'Jn1:2':[60,'John',[1],[],false],
+  'Acts8:26-39':[87,'Acts',[8],['8:37'],false,[[[36,'one'],[38,'two']]]],
+  'Rom14:19-23,16:25-27':[73,'Romans',[14,16],['16:25–27'],true],
+  'Lk1:1':['../../', 'Luke',[1],[],false]
+}};
+assert.equal(chapterContext('Jn 1:1, Jn 1:2',contextPack,'en').links.length,1);
+assert.equal(chapterContext('Lk 1:1',contextPack,'en').links.length,0);
+assert.equal(chapterContext('Jn 1:1',{},'en').links.length,0);
+assert.equal(chapterContext('Rom 14:19–23, 16:25–27',contextPack,'en').issues.length,2);
+const missing=chapterContext('Acts 8:26–39',contextPack,'en');
+assert(missing.issues[0].includes('8:37'));
+assert.deepEqual(missing.links[0].rows.map(([v])=>v),[36,38]);
+assert.equal(missing.links[0].href,'https://famous37.github.io/bibliia-upckp-android/#read/87/8?lang=en');
+assert.deepEqual(resolveReading('Acts 8:26–39',contextPack),[]);
 if(process.argv[2]){
   for(const lang of ['uk','en']){
     const pack=JSON.parse(readFileSync(process.argv[2]+'/readings-'+lang+'.json'));
     assert.ok(Object.keys(pack).length>750);
+    const contexts=pack.$chapters;
+    const roman=lang==='en'?'Rom':'Рим';
+    const gaps={[roman+'14:19-23,16:25-27']:['16:25–27']};
+    if(lang==='en')Object.assign(gaps,{
+      'Joel3:12-21':['3:12–21'],'Prov1:1-20':['1:16'],'Prov3:34-4:22':['4:7'],'Prov8:32-9:11':['8:33'],
+      'Prov10:31-11:12':['11:4'],'Prov12:23-13:9':['13:6'],'Prov15:20-16:9':['15:31','16:1','16:3–4','16:6'],
+      'Prov21:3-21':['21:5'],'Prov23:15-24:5':['23:23'],'Ezek1:1-20':['1:14'],
+      'Acts8:26-39':['8:37'],'Acts15:5-34':['15:34'],'Lk17:26-37':['17:36']
+    });
+    assert.deepEqual(Object.keys(contexts).filter(k=>!pack[k]).sort(),Object.keys(gaps).sort());
+    for(const [key,[book,title,chapters,absent,note,rows]] of Object.entries(contexts)){
+      const reference=key.replace(/^(\d*[^0-9]+)/u,'$1 ');
+      const {links,issues}=chapterContext(reference,pack,lang);
+      assert.equal(links.length,chapters.length,key);
+      assert.equal(links[0].href,'https://famous37.github.io/bibliia-upckp-android/#read/'+book+'/'+chapters[0]+'?lang='+lang);
+      if(!pack[key]){
+        assert.deepEqual(absent,gaps[key],key);
+        assert.equal(note,book===73);
+        assert.equal(issues.length,note?2:1);
+        assert.equal(links.length,rows.length);
+        assert(links.every(link=>link.rows?.length));
+        assert.deepEqual(resolveReading(reference,pack),[]);
+      }else{
+        assert.equal(issues.length,0);
+        assert.equal(links[0].label,pack[key][0]+' '+chapters[0]);
+      }
+    }
     const john=resolveReading(lang==='en'?'Jn 1:1–17':'Ін. 1:1–17',pack);
     assert.ok(john[0].verses[0][1].length>10);
     assert.equal(john[0].verses.at(-1)[0],'1:17');

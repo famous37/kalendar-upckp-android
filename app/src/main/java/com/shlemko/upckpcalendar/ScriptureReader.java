@@ -8,6 +8,8 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.regex.Matcher;
@@ -56,6 +58,77 @@ final class ScriptureReader {
             return data;
         }
     }
+    /** Source chapter navigation is independent of exact passage extraction. */
+    private static final class Chapters {
+        final LinkedHashMap<String,String> links=new LinkedHashMap<>();
+        final LinkedHashMap<String,String> local=new LinkedHashMap<>();
+        final LinkedHashSet<String> issues=new LinkedHashSet<>();
+        void load(JSONObject pack,List<String> refs,boolean en){
+            JSONObject index=pack.optJSONObject("$chapters");
+            if(index==null)return;
+            for(String key:refs){
+                JSONArray entry=index.optJSONArray(key);
+                if(entry==null)continue;
+                int book=entry.optInt(0,-1);
+                String title=entry.optString(1,"").trim();
+                JSONArray numbers=entry.optJSONArray(2),gaps=entry.optJSONArray(3);
+                if(book<0||book>999||title.isEmpty()||numbers==null||gaps==null)continue;
+                for(int i=0;i<numbers.length();i++){
+                    int n=numbers.optInt(i,-1);
+                    if(n<1||n>999)continue;
+                    String url="https://famous37.github.io/bibliia-upckp-android/#read/"+book+"/"+n+"?lang="+(en?"en":"uk");
+                    links.put(url,title+" "+n);
+                    JSONArray context=entry.optJSONArray(5);
+                    if(!pack.has(key)&&context!=null){
+                        String chapter=chapterText(context.optJSONArray(i),en);
+                        if(!chapter.isEmpty())local.put(url,chapter);
+                    }
+                }
+                if(pack.has(key)||gaps.length()==0)continue;
+                List<String> missing=new ArrayList<>();
+                for(int i=0;i<gaps.length();i++){
+                    String gap=gaps.optString(i,"");
+                    if(gap.matches("[0-9]+:[0-9]+(?:–[0-9]+)?"))missing.add(gap);
+                }
+                if(missing.size()!=gaps.length())continue;
+                issues.add((en?"Verse numbers absent from this edition · ":"У цьому виданні немає віршів із номерами · ")+
+                        title+" "+String.join(", ",missing));
+                if(book==73&&entry.optBoolean(4,false))issues.add(en?"In this edition the doxology is at Romans 14:24–26.":
+                        "У цьому виданні славослов’я вміщено в Рим. 14:24–26.");
+            }
+        }
+        String chapterText(JSONArray rows,boolean en){
+            if(rows==null)return "";
+            StringBuilder text=new StringBuilder();
+            for(int i=0;i<rows.length();i++){
+                JSONArray row=rows.optJSONArray(i);
+                if(row==null||!(row.opt(1) instanceof String))return "";
+                if(i>0)text.append('\n');
+                String number=row.optString(0,"");
+                if("-1".equals(number))text.append(en?"Note · ":"Примітка · ");
+                else if(!"0".equals(number))text.append(number).append("  ");
+                text.append(row.optString(1));
+            }
+            return text.toString();
+        }
+        void append(MainActivity a,LinearLayout body,boolean en){
+            for(String issue:issues)a.ui.above(body,a.ui.metadata(issue,a.ui.muted),8);
+            for(String url:links.keySet()){
+                String label=links.get(url);
+                String chapter=local.get(url);
+                if(chapter!=null){
+                    body.addView(a.ui.link(0,label,en?"Full chapter for context":"Повна глава для довідки",()->{
+                        LinearLayout page=a.ui.page();
+                        TextView text=a.ui.reading(chapter,CalendarUi.READING_SP,a.ui.ink);
+                        text.setTextIsSelectable(true);page.addView(text);
+                        CalendarDialog.read(a,label,a.ui.scroll(page));
+                    }));
+                }
+                body.addView(a.ui.link(0,label,en?"Open chapter in the Bible online":"Відкрити главу в Біблії онлайн",
+                        ()->ExternalLinks.open(a,url)));
+            }
+        }
+    }
     private static void open(MainActivity a,String title,List<String> refs,boolean en) {
         LinearLayout body=a.ui.page();
         TextView loading=a.ui.metadata(en?"Opening reading…":"Відкриваємо читання…",a.ui.muted);
@@ -65,10 +138,14 @@ final class ScriptureReader {
         Context context=a.getApplicationContext();
         IO.execute(()->{
             List<String[]> blocks=new ArrayList<>();
+            Chapters chapters=new Chapters();
             try {
                 JSONObject pack=load(context,en?"readings-en.json":"readings-uk.json");
+                chapters.load(pack,refs,en);
                 for(String key:refs){
-                    JSONArray section=pack.getJSONArray(key), verses=section.getJSONArray(1);
+                    JSONArray section=pack.optJSONArray(key);
+                    if(section==null){blocks.clear();break;}
+                    JSONArray verses=section.getJSONArray(1);
                     if(verses.length()==0){blocks.clear();break;}
                     StringBuilder passage=new StringBuilder();
                     for(int i=0;i<verses.length();i++){
@@ -86,6 +163,7 @@ final class ScriptureReader {
                 if(blocks.isEmpty()) {
                     a.ui.above(body,a.ui.metadata(en?"This reading could not be matched exactly in the selected edition. The original reference is shown above.":
                         "Це читання не вдалося точно зіставити з вибраним виданням. Вище подано первісне покликання.",a.ui.muted),12);
+                    chapters.append(a,body,en);
                     return;
                 }
                 body.setKeepScreenOn(true);
@@ -97,6 +175,7 @@ final class ScriptureReader {
                 }
                 a.ui.above(body,a.ui.metadata(en?"Updated Brenton English Septuagint · American Standard Version Byzantine Text":
                     "Біблія в перекладі Патріарха Філарета · УПЦ Київського Патріархату",a.ui.muted),18);
+                chapters.append(a,body,en);
                 PatristicReader.append(a,body,refs,blocks,en);
             });
         });

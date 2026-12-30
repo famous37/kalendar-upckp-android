@@ -11,6 +11,19 @@ def check(root):
     for lang in ('uk','en'):
         groups=json.loads((root/f'psalter-{lang}.json').read_bytes())
         readings=json.loads((root/f'readings-{lang}.json').read_bytes())
+        contexts=readings.pop('$chapters')
+        assert set(readings)<=set(contexts)
+        for key,entry in contexts.items():
+            book,title,chapters,gaps,note=entry[:5]
+            assert type(book) is int and 0<=book<1000 and title and chapters
+            assert all(type(n) is int and 0<n<1000 for n in chapters)
+            if key in readings:
+                assert not gaps and not note and len(entry)==5
+                assert title==readings[key][0]
+                assert chapters==list(dict.fromkeys(int(v.split(':')[0]) for v,t in readings[key][1]))
+            else:
+                assert len(entry)==6 and len(entry[5])==len(chapters)
+                assert all(rows and all(len(r)==2 and isinstance(r[1],str) for r in rows) for rows in entry[5])
         annotations=json.loads((root/f'patristic-{lang}.json').read_bytes())
         assert len(groups)==20 and [n for group in groups for n,lines in group if lines]==list(range(1,151))
         assert all(len(row)==2 for group in groups for n,lines in group for row in lines)

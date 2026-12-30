@@ -50,6 +50,11 @@ for(let s=0;s<styles.length;s++){
         if(keys.every(k=>Object.hasOwn(pack,k)))bag.ok++;
         for(const k of keys){
           codes.add(k);
+          if(pack.$chapters){
+            const entry=pack.$chapters[k];
+            assert(entry?.[2]?.length,'No source chapter navigation for '+k);
+            if(!pack[k])assert.equal(entry[5]?.length,entry[2].length,'Missing offline context for '+k);
+          }
           if(notes[k])mapped.add(k);
           if(!pack[k])missing.set(k,(missing.get(k)||0)+1);
         }

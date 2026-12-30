@@ -10,7 +10,7 @@ import {showCard} from './share-card.mjs';
 import {showBackup,dailyTime,rememberDaily} from './backup.mjs';
 import {showGallery,artistEn,titleEn} from './gallery.mjs';
 import {createOverview} from './overview.mjs';
-import {hasReading, readPassage} from './scripture-reader.mjs';
+import {hasReading, readPassageDetails, appendChapterLinks} from './scripture-reader.mjs';
 import {createPersonal} from './personal.mjs';
 import {dayHash,parseDay,nextFeasts} from './day-links.mjs';
 import {searchDays} from './calendar-search.mjs';
@@ -125,15 +125,18 @@ async function passage(text){
  const lang=state.lang;
  open(tr('Святе Письмо','Holy Scripture'),'<article class="rubrics"><h3>'+esc(text)+'</h3><section aria-live="polite" id="verses">'+tr('Відкриваємо читання…','Opening reading…')+'</section></article>','passage');
  const node=$('#verses');
- const sections=await readPassage(text,lang);
+ const context=await readPassageDetails(text,lang);
+ const {sections}=context;
  if(!node.isConnected)return;
  if(!sections.length){
    node.textContent=tr('Це читання не вдалося точно зіставити з вибраним виданням.','This reading could not be matched exactly in the selected edition.');
+   appendChapterLinks(node,context,lang);
    return;
  }
  node.innerHTML=sections.map(s=>'<h4>'+esc(s.heading)+'</h4>'+s.verses.map(([v,t])=>
   '<p><span class="verse-label">'+esc(v)+'</span> '+esc(t)+'</p>').join('')).join('')+
   '<p class="rubric-meta">'+tr('Біблія в перекладі Патріарха Філарета · УПЦ Київського Патріархату','Updated Brenton English Septuagint · American Standard Version Byzantine Text')+'</p>';
+ appendChapterLinks(node,context,lang);
  void appendPatristic(node,text,lang,sections);
 }
 function articleBlock(b){if(b.kind==='h3')return '<h3>'+esc(b.text)+'</h3>';if(b.kind==='p'||b.kind==='aside')return '<p class="'+(b.kind==='aside'?'article-quote':'')+'">'+esc(b.text)+'</p>';if(b.kind==='table')return '<div class="article-table"><table><thead><tr>'+b.headers.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+b.rows.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';if(b.kind==='sources')return b.links.filter(x=>/^https?:\/\//.test(x.url)).map(x=>'<p><a target="_blank" rel="noopener noreferrer" href="'+esc(x.url)+'">'+esc(x.text)+'</a></p>').join('');return b.text?'<p>'+esc(b.text)+'</p>':''}

@@ -181,7 +181,9 @@ def main():
             for root in args.outputs[1:]:
                 if (root/f'readings-{lang}.json').read_bytes()!=data:
                     raise ValueError('Different Android and browser reading packs')
-            pack,assets=build(apk,lang,json.loads(data),args.texts)
+            readings=json.loads(data)
+            readings.pop('$chapters',None)  # navigation metadata has no verses
+            pack,assets=build(apk,lang,readings,args.texts)
             if not pack['readings']:
                 raise ValueError('No eligible commentary matches for '+lang)
             print(lang,'matched readings',len(pack['readings']),'attributed works',
