@@ -4,17 +4,17 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 ## Звідки продовжити · Resume here
 
-[Поточний огляд 24 пунктів · Current coverage](STATUS-NEXT.md) · [Код · Source](https://github.com/famous37/kalendar-upckp-android/commit/1ba89a149a54a4d48d6636c4c1681a180c010913) · [Тести · Actions](https://github.com/famous37/kalendar-upckp-android/actions/runs/52701869590)
+[Поточний огляд 24 пунктів · Current coverage](STATUS-NEXT.md) · [Відновлення · Recovery](RESTORE.md) · [Код · Source](https://github.com/famous37/kalendar-upckp-android/commit/c2c3f4aa6fdb09f8dd350fb01c2e99ebc1f2ef58) · [Тести · Actions](https://github.com/famous37/kalendar-upckp-android/actions/runs/52705377809)
 
-Починайте з вершини `dev/calendar-next`. Після етапів 30–61 нового APK ще немає. Звичайна перевірка компілює Android і тести та будує тимчасову браузерну версію. Стабільна гілка й GitHub Pages без змін. Іменини та дні пам’яті вибирає людина. Зберігайте обмеження щодо невстановлених зображень і липневого фраґмента КП-215.
+Починайте з вершини `dev/calendar-next`. Після етапів 30–72 нового APK ще немає. Звичайна перевірка компілює Android і тести та будує тимчасову браузерну версію. Стабільна гілка й GitHub Pages без змін. Іменини та дні пам’яті вибирає людина. Зберігайте обмеження щодо невстановлених зображень і липневого фраґмента КП-215.
 
-Start at the branch tip, including the latest review. Preserve one commit per stage and validate both languages. Avoid the device packaging marker during source work. Reserve the next distinct test version and its signing strategy before packaging. See the current review for the remaining source and hardware checks.
+Start at the branch tip, including the latest review. Preserve one commit per stage and validate both languages. Avoid the device packaging marker during source work. Version 4.3.0-alpha.3 (43003) is reserved for testing. Verify signing compatibility before packaging. See the current review for the remaining source and hardware checks.
 
 ### Наступний блок · Next work
 
 - Звірити потрібні уставні приписи й повні тексти з виданнями УПЦ КП. Сім груп Маркових глав описано в [реєстрі](audit/MARK_CHAPTERS.md). Do not silently transfer unverified services.
-- Опрацювати відсутні двомовні житія, піснеспіви, святоотцівські пояснення та 23 спірні прив’язки у 17 англійських уривках. Keep edition labels and comparison translations separate.
-- Перевірити попередження Lint та можливість окремого постачання додаткових файлів Android. Check packaging only once the content is ready. Earlier certificates and tests belong to the historical build below.
+- Перевірено 23 прив’язки у [17 англійських уривках](audit/JEROME-BOUNDARIES.md). Далі доповнювати Синаксар, святоотцівські тлумачення та Мінею за джерелами обома мовами. Keep edition labels and comparison translations separate.
+- Переглянути [12 попереджень Android](audit/ANDROID-NEXT.md) і постачання додаткових файлів. Run device checks only when ready for a new test build. Earlier certificates and emulator results apply to the historical build below.
 
 ### Попередні пакети · Historical 4.3.0-alpha.2 only
 
@@ -176,11 +176,19 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 72. Вилучено 23 невживані ключі ресурсів, збережено назву для стабільної версії. Перевірка 124 пар рядків і параметрів формату, обох назв та мовних налаштувань. The new cross-check runs 2,400 name day cases, 180 historical date checks and 270 hymn and calendar restriction checks against the compiled browser engine.
 
+73. Звіт, обсяг перевірок і відновлення етапу 72. The tested source ZIP restores 883 files and the original Git tree. Documentation changes only.
+
 ### Повторна перевірка · Reproduce
 
 Use the extracted browser artifact from the verified run as `preview`. A raw repository checkout does not contain the generated engine and Bible packs.
 
 ```sh
+python3 tools/test-calendar-version.py
+python3 tools/test-calendar-launchers.py
+python3 tools/test-calendar-languages.py
+python3 -B tools/test-patristic-boundaries.py preview/data
+node tools/test-calendar-backup-privacy.mjs
+node tools/audit-commemorations.mjs preview
 python3 tools/check-bilingual-packs.py preview/data
 python3 tools/check-ylt.py
 node tools/test-scripture-reader.mjs preview/data
