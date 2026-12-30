@@ -5,6 +5,11 @@ on:
     branches: [main]
     paths:
       - 'docs/**'
+      - 'app/src/main/**'
+      - 'liturgical-corpus/**'
+      - 'tools/**'
+      - 'calendar-next.properties'
+      - '.github/workflows/calendar-next.yml'
       - '.github/workflows/deploy-calendar-pages.yml'
   workflow_dispatch:
 
@@ -18,51 +23,32 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  validate:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/calendar-next.yml
+
   deploy:
+    needs: validate
     if: github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-      - name: Check out website
-        uses: actions/checkout@v5
-
-      - name: Prepare installable PWA icons
+      # Deploy only the tested artifact from the same workflow run.
+      - uses: actions/download-artifact@v4
+        with:
+          name: calendar-web-preview
+          path: docs
+      - name: Check generated engine and reading packs
         run: |
-          python -m pip install --quiet Pillow==11.3.0
-          python - <<'PY'
-          from PIL import Image
-          original = Image.open('docs/icon.png').convert('RGBA')
-          for size in (192, 512):
-              original.resize((size, size), Image.Resampling.LANCZOS).save(f'docs/icon-{size}.png', optimize=True)
-          PY
-
-      - name: Refresh PWA cache version for every deployment
-        env:
-          DEPLOY_REVISION: ${{ github.sha }}
-        run: |
-          python - <<'PY'
-          import os
-          from pathlib import Path
-          p = Path('docs/sw.js')
-          data = p.read_text(encoding='utf-8')
-          assert '__DEPLOY_REVISION__' in data
-          p.write_text(data.replace('__DEPLOY_REVISION__', os.environ['DEPLOY_REVISION'][:12]), encoding='utf-8')
-          PY
-
-      - name: Verify files
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-          for name in ('index.html', 'sw.js', 'site.webmanifest', 'icon.png', 'icon-192.png', 'icon-512.png'):
-              path = Path('docs') / name
-              assert path.is_file() and path.stat().st_size > 0, f'Missing: {path}'
-          html = Path('docs/index.html').read_text(encoding='utf-8')
-          assert 'Церковний календар УПЦ КП' in html
-          assert '</html>' in html
-          print('Website files verified')
-          PY
+          set -eu
+          test -s docs/android-engine.mjs
+          test -s docs/index.html
+          grep -q "upckp-site-${GITHUB_SHA:0:12}" docs/sw.js
+          for f in docs/data/{readings,psalter,octoechos,patristic}-{uk,en}.json; do test -s "$f"; done
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

@@ -200,6 +200,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 84. Повні кафизми відкриваються одразу з розкладу Псалтиря. Для непевного призначення або лише одного антифону посилання на повну кафизму немає. The daily schedule and its direct links share one source. Compared 15,342 combinations and checked 35,002 direct links without a change to existing rubric text.
 
+85. Відновлення вебверсії описано в RESTORE.md. Майбутня публікація з main використовує перевірену збірку того самого коміту після обох перевірок. Pages remains restricted to main. This branch runs validation only and cannot publish to the site.
+
 ### Повторна перевірка · Reproduce
 
 Use the extracted browser artifact from the verified run as `preview`. A raw repository checkout does not contain the generated engine and Bible packs.

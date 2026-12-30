@@ -28,6 +28,12 @@ sha256sum --check SHA256SUMS.txt && mkdir restored && unzip -q 'Calendar-UPCKP-*
 python3 tools/calendar-checkpoint.py ../calendar-source-copy
 ```
 
-ZIP містить стан вихідних файлів одного коміту. Історія зберігається в Git. Пакети Писання, Псалтиря, тлумачень і вебрушій створюються під час [перевірки](.github/workflows/calendar-next.yml) із зовнішніми залежностями. Особисті записи з телефона чи браузера слід окремо експортувати в застосунку.
+ZIP містить стан вихідних файлів одного коміту. Історія зберігається в Git. Пакети Писання, Псалтиря, Октоїха, тлумачень і вебрушій створюються під час [перевірки](.github/workflows/calendar-next.yml) із зовнішніми залежностями. Особисті записи з телефона чи браузера слід окремо експортувати в застосунку.
 
-The ZIP contains one source revision. Git retains the history. Rebuilding the generated Scripture, Psalter, commentary and browser engine requires external dependencies listed in the [workflow](.github/workflows/calendar-next.yml). Export personal data separately from the app.
+The ZIP contains one source revision. Git retains the history. Rebuilding the generated Scripture, Psalter, Octoechos, commentary and browser engine requires external dependencies listed in the [workflow](.github/workflows/calendar-next.yml). Export personal data separately from the app.
+
+## Браузерна версія · Web build
+
+Відновлюйте браузерну версію з артефакту `calendar-web-preview` потрібного коміту. Перевірте, що назва кешу в sw.js закінчується першими 12 знаками SHA. Для відкриття з комп’ютера розпакуйте архів і запустіть `python3 -m http.server 8000 --bind 127.0.0.1` у теці з index.html. Відкрийте http://127.0.0.1:8000/ у браузері.
+
+The development workflow builds a temporary preview. Its source checkout alone lacks generated files. In this revision, Pages can run only on main and uses the same run’s validated preview after both Android and browser checks pass. Restoring a preview requires no deployment.
