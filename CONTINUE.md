@@ -69,6 +69,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 20. Контроль якости · 159 Android unit tests, 10 emulator checks in airplane mode, zero lint errors. Browser tests include Chromium, WebKit and Firefox. Separately checked JSON restore, A4 bulletin, ICS reminders, 4K PNG and attributed commentary on both language interfaces. Physical printing and device-specific background behaviour remain unverified.
 
+21. Зміна дати · Reproduced the unchanging day in an open browser across 31 December and 1 January. Recheck local time on resume, at midnight and after closing a form. Explicitly opened links stay on the requested date.
+
 ### Повторна перевірка · Reproduce
 
 Run with the extracted web preview as the first directory and the APK as the last argument to the Python checker.

@@ -10,6 +10,26 @@ try {
     await new Promise(r=>setTimeout(r,150));
   }
   browser=await chromium.launch({headless:true});
+  // A running page must cross midnight including year boundaries. A shared date is fixed.
+  for(const pinned of [false,true]){
+    const pg=await browser.newPage({locale:'uk-UA',timezoneId:'UTC',serviceWorkers:'block'});
+    await pg.clock.install({time:new Date('2026-12-31T23:59:20Z')});
+    await pg.goto(base+(pinned?'#date=2026-12-31&style=julian':''));
+    await pg.locator('.cover-date').filter({hasText:'18 грудня'}).waitFor();
+    if(!pinned){
+      await pg.locator('#settings').click();
+      await pg.locator('#dialog [data-action=bulletin]').click();
+      await pg.locator('#parishBulletin textarea[name=times]').fill('09:30');
+    }
+    await pg.clock.fastForward(46000);
+    if(!pinned){
+      assert.equal(await pg.locator('#parishBulletin textarea[name=times]').inputValue(),'09:30');
+      await pg.locator('#dialog [data-action=close]').click();
+    }
+    await pg.locator('.cover-date').filter({hasText:pinned?'18 грудня':'19 грудня'}).waitFor();
+    await pg.close();
+  }
+  console.log('PASS midnight rollover, form preservation and fixed shared dates');
   const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',locale:'uk-UA'});
   const page=await context.newPage();
   const errors=[];page.on('console',m=>{if(m.type()==='error')console.log(m.text())});page.on('pageerror',e=>console.log(e.message));
