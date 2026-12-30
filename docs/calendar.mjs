@@ -1,6 +1,7 @@
 import {dayFasting,visibleRubrics,displayFast} from './fasting.mjs';
 import {attachWeekWidgets} from './week-widgets.mjs';
 import {inlineOffice} from './service-reader.mjs';
+import {targets,localCopy,combine} from './life-copy.mjs';
 import {showOfflinePacks} from './offline-packs.mjs';
 import {showPsalter} from './psalter.mjs';
 import {linkDay,showSaintLibrary} from './saint-library.mjs';
@@ -90,14 +91,32 @@ function personalLink(e){
  const events=[...new Set(personal.onDay(e.j))];
  return events.length?'<p class="personal-day">'+events.map(esc).join('<br>')+'</p>':'';
 }
-let livesByDate={},ukLives=Object.create(null);
+let livesByDate={},ukLives=Object.create(null),lifeAliases=new Map();
+function restoreLives(){
+ open(tr('Житія офлайн','Offline lives'),'<p>'+tr('Виберіть копію житій, збережену в календарі на Android.','Choose a copy of the lives saved in the Android calendar.')+
+ '</p><input id="lifeFile" type="file" accept=".json,application/json" hidden><button class="result" id="pickLifeFile">'+tr('Відкрити збірку','Open collection')+
+ '</button><p role="status" id="lifeResult"></p>','reader');
+ const file=$('#lifeFile'),pick=$('#pickLifeFile'),result=$('#lifeResult');
+ pick.onclick=()=>file.click();
+ file.onchange=async()=>{
+  const input=file.files[0];if(!input)return;
+  pick.disabled=true;
+  try{
+   if(input.size>48*1024*1024)throw Error();
+   const copy=await localCopy(lifeAliases,JSON.parse(await input.text()));
+   combine(ukLives,copy,lifeAliases);
+   result.textContent=tr('Збережено житій · ','Lives saved · ')+Object.keys(copy).length;
+  }catch{result.textContent=tr('Не вдалося відкрити збірку. Попередні тексти збережено.','Could not open this copy. Your previous lives are safe.')}
+  finally{pick.disabled=false;file.value=''}
+ };
+}
 function openLife(key){
  const [title,...paragraphs]=ukLives[key],e=rec(state.j);
  const primary=state.church?e.old:e.civil,other=state.church?e.civil:e.old;
- const date=esc(weekday(e.j)+' · '+fd(primary));
+ const date=esc(weekday(e.j)+' · '+fd(primary)+(state.church?' · '+styleLabel():''));
  const second=encodeDate(primary)===encodeDate(other)?'':
   '<div class="muted">'+esc((state.church?tr('Цивільна дата','Civil date'):styleLabel())+' · '+fd(other))+'</div>';
- open(tr('Житіє','Life of the saint'),'<article class="day-life"><header>'+date+second+'</header><div lang="uk"><h3>'+
+ open(tr('Житіє','Life of the saint'),'<article class="day-life"><div class="life-date">'+date+second+'</div><div lang="uk"><h3>'+
   esc(title)+'</h3>'+paragraphs.map(t=>'<p>'+esc(t)+'</p>').join('')+'</div></article>','life');
 }
 function lifeTarget(e,name){
@@ -112,11 +131,7 @@ function lifeText(e,name){
   const label=esc(name.slice(offset,parts[i+1]?.[0])
    .replace('СВЯТИТЕЛЯ МИКОЛАЯ, АРХИЄПИСКОПА МИР ЛIКIЙСЬКИХ, ЧУДОТВОРЦЯ','Святителя Миколая, архиєпископа Мир Лікійських, чудотворця')
    .replace('ПЕРЕНЕСЕННЯ МОЩЕЙ СВЯТИТЕЛЯ I ЧУДОТВОРЦЯ МИКОЛАЯ З МИР ЛIКIЙСЬКИХ У М. БАР','Перенесення мощей святителя і чудотворця Миколая з Мир Лікійських до Барі'));
-  if(ukLives[id])return '<button type="button" class="life" data-action="life:'+esc(id.replace(/^@/,''))+'">'+label+'</button>';
-  const href=/^[a-z0-9_-]+(?:\/[a-z0-9_-]+)*$/.test(id)?'https://blagovist.info/zhytiia-sviatykh/'+id:id;
-  if(!/^https:\/\/(?:blagovist\.info\/zhytiia-sviatykh|www\.keuapc\.org|parafia\.org\.ua|www\.oca\.org|bogoslov\.kharkov\.ua)\//.test(href))return label;
-  return '<a class="life" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer" title="'+
-   tr('Відкрити на сайті видання','Open on the publisher’s website')+'">'+label+'</a>';
+  return '<button type="button" class="life" data-action="life:'+esc(id.replace(/^@/,''))+'">'+label+'</button>';
  }).join('');
 }
 function saintRow(e,name){
@@ -187,7 +202,7 @@ async function passage(text){
  void appendPatristic(node,text,lang,sections);
 }
 function articleBlock(b){if(b.kind==='h3')return '<h3>'+esc(b.text)+'</h3>';if(b.kind==='p'||b.kind==='aside')return '<p class="'+(b.kind==='aside'?'article-quote':'')+'">'+esc(b.text)+'</p>';if(b.kind==='table')return '<div class="article-table"><table><thead><tr>'+b.headers.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+b.rows.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';if(b.kind==='sources')return b.links.filter(x=>/^https?:\/\//.test(x.url)).map(x=>'<p><a target="_blank" rel="noopener noreferrer" href="'+esc(x.url)+'">'+esc(x.text)+'</a></p>').join('');return b.text?'<p>'+esc(b.text)+'</p>':''}
-function article(index=-1){const a=articles[state.lang];if(!a)return;let body=index<0?'<p class="muted">'+esc(a.edition)+'</p><h3>'+esc(a.title)+'</h3><p>'+esc(a.subtitle)+'</p><p>'+esc(a.author)+'</p>'+a.sections.map((s,i)=>'<button class="result" data-action="article:'+i+'"><span class="name">'+esc(s.toc)+'</span>'+ico('right')+'</button>').join(''):'<button class="text-button" data-action="article">'+tr('Зміст','Contents')+'</button><h3>'+esc(a.sections[index].title)+'</h3>'+a.sections[index].blocks.map(articleBlock).join('')+(index+1<a.sections.length?'<button class="text-button" data-action="article:'+(index+1)+'">'+tr('Наступний розділ','Next section')+'</button>':'');open(a.title,'<article class="rubrics">'+body+'</article>',index<0?'contents':'chapter')}
+function article(index=-1){const a=articles[state.lang];if(!a)return;let body=index<0?'<p class="muted">'+esc(a.edition)+'</p><h3>'+esc(a.title)+'</h3><p>'+esc(a.subtitle)+'</p><p>'+esc(a.author)+'</p>'+a.sections.map((s,i)=>'<button class="result" data-action="article:'+i+'"><span class="name">'+esc(s.toc)+'</span>'+ico('right')+'</button>').join(''):'<button class="text-button" data-action="article">'+tr('Зміст','Contents')+'</button><h3>'+esc(a.sections[index].title)+'</h3>'+a.sections[index].blocks.map(articleBlock).join('')+(index+1<a.sections.length?'<button class="text-button" data-action="article:'+(index+1)+'">'+tr('Наступний розділ','Next section')+'</button>':'');if(index<0)body+='<button class="result" data-action="lifeSources"><span class="name">'+tr('Джерела житій','Sources for the lives')+'</span>'+ico('right')+'</button>';open(a.title,'<article class="rubrics">'+body+'</article>',index<0?'contents':'chapter')}
 const companionArt={"101":["basil"],"104":["seventy_apostles","mark_evangelist","luke_evangelist","stephen","nicanor_deacon","timothy_apostle","onesimus_apostle","andronicus_apostle","jason_sosipater","carpus_apostle","aristarchus_pudens_trophimus"],"108":["gregory_wonderworker_kyiv_caves"],"130":["gregory_theologian","chrysostom"],"205":["theodosius_chernihiv"],"214":["michael_chernihiv_theodore"],"227":["titus_presbyter_kyiv_caves"],"313":["sabinus_martyr"],"503":["timothy_mavra","anthony_theodosius_chernihiv"],"506":["job_pochaiv"],"524":["nicetas_stolpnik"],"525":["third_finding_john"],"601":["agapitus_kyiv_caves"],"624":["nativity_john_baptist"],"630":["andrew","james_zebedee","john_theologian","thomas_apostle","matthew_evangelist","jude_apostle"],"710":["anthony_theodosius_chernihiv","anthony_kyiv_caves_svensk"],"723":["pochaiv_theotokos_vetka"],"728":["nicanor_deacon"],"730":["andronicus_apostle"],"801":["maccabees_seven"],"814":["theodosius_caves"],"816":["mandylion_translation"],"826":["vyshhorod_icon_meeting"],"828":["job_pochaiv","theodosius_caves","ignatius_kyiv_caves"],"902":["theodosius_caves","anthony_theodosius_chernihiv","anthony_kyiv_caves_svensk"],"908":["kursk_root","pochaiv_theotokos_vetka"],"909":["theodosius_chernihiv"],"920":["michael_chernihiv_theodore"],"928":["nikon_kyiv_caves","eustratius_kyiv_caves","agapitus_kyiv_caves","anthony_theodosius_chernihiv","nestor_chronicler","damian_kyiv_caves","jeremiah_kyiv_caves","matthew_kyiv_caves","anthony_kyiv_caves_svensk","gregory_wonderworker_kyiv_caves","titus_presbyter_kyiv_caves","nikon_dry_kyiv_caves","mark_theophilus_john_caves","spyridon_nicodemus_caves"],"1005":["damian_kyiv_caves","jeremiah_kyiv_caves","matthew_kyiv_caves"],"1014":["nazarius_companions"],"1027":["nestor_chronicler"],"1028":["terence_neonilla","job_pochaiv"],"1031":["spyridon_nicodemus_caves"],"1124":["catherine"],"1126":["alypius_stylite"],"1127":["kursk_root"],"1204":["john_damascus"],"1211":["nikon_dry_kyiv_caves"],"1220":["ignatius_kyiv_caves"],"1229":["mark_theophilus_john_caves"]};
 function additionalIcon(e){
  if(!state.icons)return '';
@@ -287,7 +302,7 @@ function watchHeader(d){
 function open(title,html,panel='form'){
  const d=$('#dialog');
  if(!d.open){dialogOrigin=document.activeElement;parents.length=0}
- else if((d.dataset.panel==='reader'&&d.querySelector('#saintLibrary')&&['art','personal','life'].includes(panel))||(['gallery','week'].includes(d.dataset.panel)&&panel==='art')||(d.dataset.panel==='rubrics'&&panel==='psalter')||(d.dataset.panel==='psalter'&&panel==='kathisma')||(['rubrics','overview','week'].includes(d.dataset.panel)&&panel==='passage')||(d.dataset.panel==='settings'&&panel!=='settings')|| (d.dataset.panel==='contents'&&panel==='chapter')){
+ else if((d.dataset.panel==='reader'&&d.querySelector('#saintLibrary')&&['art','personal','life'].includes(panel))||(['gallery','week'].includes(d.dataset.panel)&&panel==='art')||(d.dataset.panel==='rubrics'&&panel==='psalter')||(d.dataset.panel==='psalter'&&panel==='kathisma')||(['rubrics','overview','week'].includes(d.dataset.panel)&&panel==='passage')||(d.dataset.panel==='settings'&&panel!=='settings')|| (d.dataset.panel==='contents'&&['chapter','reader'].includes(panel))){
   d.querySelector('#serviceReader')?.dispatchEvent(new Event('pause'));
   parents.push({nodes:[...d.childNodes],kind:d.dataset.kind,panel:d.dataset.panel,top:d.querySelector('.dialog-body').scrollTop,focus:document.activeElement});
  }
@@ -368,7 +383,7 @@ function settings(){
   group('files','bookmark',tr('Дані й довідка','Data and help'),tool('backup','bookmark',tr('Резервна копія','Local backup'))+
     tool('offline','download',tr('Матеріяли офлайн','Offline content'))+
     tool('article','info',tr('Про календар','About the calendar'))+
-    tool('lifeSources','book',tr('Джерела житій','Sources for the lives')))+
+    tool('restoreLives','book',tr('Житія офлайн','Offline lives')))+
   '<footer class="muted">'+tr('Юліанський календар присвячено пам’яті Патріарха Філарета. Розробник: Василь Шлемко.','The Julian calendar is dedicated to the memory of Patriarch Filaret. Developer: Vasyl Shlemko.')+' · ' + PREVIEW_VERSION + '<br><a href="./privacy-calendar.html">'+tr('Політика конфіденційності','Privacy policy')+'</a></footer></div>','settings');
 }
 function toast(s){let t=$('#toast');t.textContent=s;t.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display='none',2300)}
@@ -388,7 +403,8 @@ function updateComparison(){
 }
 function calc(){let y=jdnToGreg(state.j)[0];open(tr('Калькулятор свят','Feast calculator'),'<div class="calc-controls"><label>'+tr('Рік','Year')+'<input id="calcYear" type="number" inputmode="numeric" step="1" min="1" max="9999" value="'+y+'"></label><label>'+tr('Календарний стиль','Calendar style')+'<select id="calcStyle">'+options(['julian','revised','gregorian'].map(s=>[s,styleLabel(s)]),state.style)+'</select></label></div><div id="calcResults" aria-live="polite"></div>');calcResults()}
 function calcResults(){let y=Number($('#calcYear')?.value),s=$('#calcStyle')?.value,out=$('#calcResults');if(!Number.isInteger(y)||y<1||y>9999){out.textContent=tr('Введіть рік від 1 до 9999.','Enter a year from 1 to 9999.');return}out.innerHTML=feastEvents(y,s).map(e=>{const civil=jdnToGreg(e.j),church=styleDate(e.j,s),alt=encodeDate(civil)===encodeDate(church)?'':' · '+fd(church)+' ('+styleLabel(s)+')';return '<button class="result calc-event" data-j="'+e.j+'"><span class="name">'+esc(state.lang==='en'?e.en:e.uk)+'<small>'+esc(fd(civil)+alt)+'</small></span>'+ico('right')+'</button>'}).join('')}
-async function action(a){let e=rec(state.j);if(a==='lifeSources')return open(tr('Джерела житій','Sources for the lives'),
+async function action(a){let e=rec(state.j);if(a==='restoreLives')return restoreLives();
+ if(a==='lifeSources')return open(tr('Джерела житій','Sources for the lives'),
  '<p>'+tr('«Благовіст», «Наша Парафія», Православна Церква в Америці, Харківська духовна семінарія, Києво-Печерський патерик.','Blahovist, Nasha Parafiia, Orthodox Church in America, Kharkiv Theological Seminary, Kyiv-Pechersk Patericon.')+'</p>','reader');
  if(a.startsWith('parishDate:')||a.startsWith('parishClear:')){
  const j=+a.split(':')[1],date=rec(j).old,clear=a.startsWith('parishClear:');
@@ -398,7 +414,7 @@ async function action(a){let e=rec(state.j);if(a==='lifeSources')return open(tr(
  render();settings()
 }else if(a.startsWith('psalter:'))showPsalter(+a.slice(8),{state,open,esc,tr,dayHeader,styleIndex,psalterNotes,psalmSets,psalterReadings});else if(a.startsWith('life:')){
  const id=a.slice(5),key=ukLives['@'+id]?'@'+id:id;
- if(ukLives[key])openLife(key);
+ if(ukLives[key])openLife(key);else restoreLives();
 }else if(a==='synaxarion')showSaintLibrary({profileKey:'',lifeTarget,saintRow,state,tr,open,esc,fd,styleLabel,credits,rec,dayHeader,addSaint:personal.addSaint,back});else if(a==='bulletin')showBulletin({state,tr,open,esc,fd,rec,exactTitles,styleLabel,weekday,toast,parishRange,parishQr,styleIndex});else if(a==='alerts')showAlerts({state,tr,open,esc,toast,rec,exactTitles,styleLabel,fd,androidFavoriteDate,styleIndex});else if(a==='advanced')showAdvancedSearch({state,tr,open,esc,fd,weekday,androidDetails,rec,styleLabel,exactTitles});else if(a==='dayLayout')showDayLayout({state,tr,open,render,back});else if(a==='week')quickWeek();else if(a==='postcard')showCard({state,tr,open,esc,credits,rec,exactTitles,styleLabel,fd,weekday,toast,serviceTexts,styleIndex});else if(a==='backup')showBackup({state,tr,open,esc,render,toast,applySettings:s=>{
   state.langPref=s.language;state.lang=s.language==='system'?systemLanguage(navigator.language):s.language;
   preferredStyle=state.style=s.style;state.church=s.church;state.theme=s.theme;state.scale=s.scale;
@@ -417,11 +433,13 @@ async function init(){theme();$('#brandText').textContent=tr('Церковний
 try{
  const response=await fetch('./data/saint-links.json');
  if(response.ok)livesByDate=await response.json();
- const [stories,profiles]=await Promise.all(['saint-lives-uk','saints-starter'].map(async file=>{
+ const [stories,profiles,editions]=await Promise.all(['saint-lives-uk','saints-starter','saint-editions'].map(async file=>{
   const r=await fetch('./data/'+file+'.json');if(!r.ok)throw Error(file);return r.json();
  }));
  for(const {key,uk} of profiles)ukLives['@'+key]=[uk.name,uk.life,uk.works];
  Object.assign(ukLives,stories);
+ lifeAliases=targets(livesByDate,editions);
+ try{combine(ukLives,await localCopy(lifeAliases),lifeAliases)}catch{/* An installed reader also works with browser storage disabled. */}
 }catch{/* The rest of the calendar can still be read without the index. */}
 applyHash();render();watchToday();$('#brand').onclick=e=>{e.preventDefault();view('day')};$('#settings').onclick=settings;$('#language').onclick=()=>{state.lang=state.lang==='en'?'uk':'en';state.langPref=state.lang;save('lang',state.langPref);render()};document.addEventListener('click',e=>{let b=e.target.closest('[data-view],[data-action],[data-j]');if(!b)return;if(b.dataset.view)view(b.dataset.view);else if(b.dataset.j){close();setDate(+b.dataset.j)}else if(b.dataset.action==='passage')passage(b.textContent);else action(b.dataset.action)});document.addEventListener('input',e=>{if(e.target.id==='q'){state.q=e.target.value;$('#results').innerHTML=matches()}else if(e.target.dataset.setting==='scale'){state.scale=+e.target.value;save('scale',state.scale);$('#scaleValue').textContent=state.scale+'%';theme()}else if(e.target.id==='calcYear')calcResults();else if(['dateYear','dateMonth','dateDay'].includes(e.target.id))updateComparison()});document.addEventListener('change',e=>{if(e.target.id==='calcStyle'){calcResults();return}if(e.target.id==='dateStyle'){updateComparison();return}let k=e.target.dataset.setting;if(k&&k!=='scale'){let v=e.target.value;if(k==='lang'){state.langPref=v;state.lang=v==='system'?systemLanguage(navigator.language):v;save('lang',v)}else{state[k]=['church','icons'].includes(k)?v==='true':v;save(k,state[k]);if(k==='style'){preferredStyle=v;updateAddress()}}render();if(k==='lang'){
  const top=$('.dialog-body').scrollTop;settings();$('.dialog-body').scrollTop=top;

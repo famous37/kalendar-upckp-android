@@ -402,7 +402,7 @@ dialog[data-kind=reader] .dialog-body>.rubrics{max-inline-size:var(--reading-wid
 @media (prefers-reduced-motion:reduce){.nav-button:active .glyph{transform:none}}
 
 .day-life{max-width:38em;margin-inline:auto;padding:4px 0 2em;overflow-wrap:anywhere}
-.day-life header{font:500 1rem/1.5 var(--ui-font);color:var(--accent)}
-.day-life header .muted{font-size:.9em}
+.day-life .life-date{font:500 1rem/1.5 var(--ui-font);color:var(--accent)}
+.day-life .life-date .muted{font-size:.9em}
 .day-life h3{font:700 1.36rem/1.38 var(--serif);margin:1em 0 .7em;text-wrap:balance}
 .day-life p{font:400 1.125rem/1.67 var(--serif);text-wrap:pretty;margin:.85em 0;user-select:text}

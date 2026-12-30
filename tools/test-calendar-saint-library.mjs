@@ -11,6 +11,14 @@ const links=JSON.parse(readFileSync(new URL('../app/src/main/assets/saint-links.
 const stories=JSON.parse(readFileSync(new URL('../app/src/main/assets/saint-lives-uk.json',import.meta.url),'utf8'));
 const editions=JSON.parse(readFileSync(new URL('../app/src/main/assets/saint-editions.json',import.meta.url),'utf8'));
 const targets=new Set(), shelf=new Set();
+const {targets:aliasesFor,combine,validate}=await import('../docs/life-copy.mjs');
+const aliases=aliasesFor(links,editions);
+assert.equal(aliases.size,1641);
+const copy={[editions['@basil']]:['Василій','Житіє святителя']};
+const restored=Object.create(null);
+combine(restored,validate(copy,aliases),aliases);
+assert.equal(restored['@basil'][0],'Василій');
+for(const bad of [null,{},[],{'bad':['A','B']},{[editions['@basil']]:['A','<script>']}])assert.throws(()=>validate(bad,aliases));
 for(const [id,entry] of Object.entries(stories)){
   assert(entry.length>=3&&entry.every(line=>typeof line==='string'&&line.trim()&&!/<|https?:|редагувати|ще в розробці/i.test(line)),id);
   assert.equal(new Set(entry).size,entry.length,id);

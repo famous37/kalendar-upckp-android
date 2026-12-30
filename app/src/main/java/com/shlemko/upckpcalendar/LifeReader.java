@@ -75,6 +75,14 @@ final class LifeReader {
         ui.above(page,ui.body(en?"Save the Ukrainian texts from Blahovist over unmetered Wi-Fi. Reading then works offline.":
                 "Збережіть українські тексти «Благовіста» через безлімітний Wi-Fi. Потім їх можна читати без інтернету.",ui.ink),8);
         android.content.SharedPreferences prefs=LifeDownloadWorker.state(a);
+        android.widget.LinearLayout exportCopy=ui.link(R.drawable.ic_bookmark,en?"Save a copy":"Зберегти копію","",()->{
+            dialog.dialog.dismiss();LifeArchive.choose(a,true);
+        });
+        exportCopy.setVisibility(android.view.View.GONE);
+        page.addView(exportCopy);
+        page.addView(ui.link(R.drawable.ic_book,en?"Restore a copy":"Відновити з копії","",()->{
+            dialog.dialog.dismiss();LifeArchive.choose(a,false);
+        }));
         TextView action=dialog.action(en?"Save all":"Зберегти на весь рік",()->{
             if(prefs.getBoolean("running",false))LifeDownloadWorker.stop(a);
             else LifeDownloadWorker.start(a);
@@ -95,6 +103,7 @@ final class LifeReader {
                     final int present=count,all=total;
                     a.runOnUiThread(()->{
                         if(!dialog.dialog.isShowing())return;
+                        exportCopy.setVisibility(present>0?android.view.View.VISIBLE:android.view.View.GONE);
                         boolean running=prefs.getBoolean("running",false);
                         status.setText((en?"Saved on this phone · ":"Збережено на телефоні · ")+present+" / "+all);
                         if(present==all&&all>0){
@@ -114,9 +123,10 @@ final class LifeReader {
     }
     private static void paint(MainActivity a,ChurchDate date,LinearLayout page,JSONArray article){
         CalendarUi ui=a.ui;
-        int size=a.fontSize();
+        int size=CalendarUi.READING_SP; // activityContext already applies the reader’s font scale
         boolean church=CalendarPreferences.churchFirst(a);
-        TextView when=ui.sectionLabel(date.weekday()+" · "+ChurchDate.full(date.primaryDate(church),date.locale));
+        TextView when=ui.sectionLabel(date.weekday()+" · "+ChurchDate.full(date.primaryDate(church),date.locale)+
+                (church?" · "+CalendarPreferences.dateLabel(a,date,true):""));
         page.addView(when);
         if(!java.util.Arrays.equals(date.civil,date.old)){
             ui.above(page,ui.metadata(CalendarPreferences.dateLabel(a,date,!church)+" · "+

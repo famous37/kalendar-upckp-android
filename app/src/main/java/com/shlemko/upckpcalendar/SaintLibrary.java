@@ -367,11 +367,6 @@ final class SaintLibrary {
             link(page,reader,e.dateLabel,e.target);
             ui.above(page,ui.reading(e.text,CalendarUi.READING_SP,ui.ink),4);
         }
-        ui.heading(page,tr("Джерела","Sources"));
-        for(String[] ref:s.sources){
-            if(ExternalLinks.valid(ref[1]))page.addView(ui.link(0,ref[0],"",()->ExternalLinks.open(a,ref[1])));
-            else page.addView(ui.metadata(ref[0],ui.muted));
-        }
         reader.show();
     }
 }

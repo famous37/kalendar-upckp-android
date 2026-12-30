@@ -167,8 +167,7 @@ export async function showSaintLibrary({profileKey,lifeTarget,saintRow,state,tr,
       const content=
         (event?heading(t.name+' · '+years):'')+art+'<p>'+esc(t.life)+'</p>'+
         heading(tr('Твори та спадщина','Works and legacy'))+'<p>'+esc(t.works)+'</p>'+
-        heading(fixed)+dates+(events?heading(history)+events:'')+
-        heading(tr('Джерела','Sources'))+s.sources.map(r=>sourceLink(r,esc)).join('');
+        heading(fixed)+dates+(events?heading(history)+events:'');
       return profileKey?heading(t.name)+line(esc(years))+content:
         '<details class="rubric-guidance"><summary>'+summary+'</summary>'+content+'</details>';
     };

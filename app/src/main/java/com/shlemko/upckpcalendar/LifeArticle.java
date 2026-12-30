@@ -32,7 +32,7 @@ final class LifeArticle {
             if(lower.matches("^(тропар.*|кондак.*|молитв[аи] .*|інші святі.*|джерел[оа][: ].*|акафіст.*|також читайте.*|читайте також.*)$"))break;
             if(!element.tagName().equals("p")&&!element.tagName().equals("li"))continue;
             if(element.tagName().equals("li")&&element.selectFirst("p")!=null)continue;
-            if(line.isEmpty()||line.equals(result.get(result.size()-1))||line.matches("(?i).*https?://.*")||
+            if(line.isEmpty()||line.equals(result.get(result.size()-1))||line.contains("://")||line.contains("<")||
                     lower.matches("^(ще в розробці|місяця |день пам’яті|пам[’']ять[: ]|календар на |за матеріалами |фото[: ]).*"))continue;
             result.add(line);chars+=line.length();
         }
