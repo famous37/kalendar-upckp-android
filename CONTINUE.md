@@ -12,7 +12,7 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 ### Наступний блок · Next work
 
-- Етап 146. Додати повечір’я на середу з окремою вказівкою на земний поклін. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
+- Етап 147. Додати молебний канон на четвер третього гласу. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
 - Check Greek, Slavonic and Ukrainian witnesses. Keep the independent counts in `tools/octoechos_edition.py` aligned with the checked sources, including first lines, explicit repetitions and any variants in the Saturday condition. Review both generated indices with `python3 tools/build-octoechos.py --refresh-index`. Keep one commit per block.
 - Для 25 травня при збігу з Вознесінням потрібен окремий місцевий припис. Слово «спасительному» лишено без наголосу до прямого підтвердження. The 25 May coincidence and the unmarked adjective still need direct local evidence.
 
@@ -325,6 +325,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 144. Повечір’я на понеділок третього гласу. Вісім пісень, окремий сідальний після шостої та завершення з поклоном і тропарями. Зіставлено дев’ятий ірмос.
 
 145. Повечір’я на вівторок третього гласу. Для дев’ятої пісні використано спільний ірмос Стрітення, для сьомої подано окремий текст. Перевірено згадку про один тропар у кінці.
+
+146. Повечір’я на середу третього гласу. Додано 32 тропарі. Сідальний використовує текст хрестобогородичного середи з власним заголовком. Обома мовами вказано земний поклін і один тропар.
 
 ### Повторна перевірка · Reproduce
 

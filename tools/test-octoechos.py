@@ -68,6 +68,9 @@ for lang in ('uk','en'):
         assert (singular if d in (3,4) else plural) in closing
     assert evenings3[0]['groups'][-1][1][0][1]==records['octoechos.weekday.3.mon.compline.theotokos.9.irmos'][lang]
     assert evenings3[1]['groups'][-1][1][0][1]==records['KatavasiaCycle.text(Cycle.MEETING,9,en)'][lang]
+    wed_sessional=evenings3[2]['groups'][5][1][0]
+    assert wed_sessional[1]==third_week[2]['groups'][2][1][2][1]
+    assert wed_sessional[0]!=third_week[2]['groups'][2][1][2][0]
     shared_opening=records['HymnCycle.resurrectionIrmos(2,1)'][lang]
     for b in pack:
         if b['tone']==2 and b['key'] in ['first_resurrection','theotokos_supplicatory',

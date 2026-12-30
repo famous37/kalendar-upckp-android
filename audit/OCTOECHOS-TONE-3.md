@@ -159,3 +159,16 @@ The complete Monday evening canon with 32 troparia, a sessional after ode six an
 - The model is named at line 115. Tone 3 follows the enclosing canon. The rubric at 114 precedes the sessional.
 - The reference to Persian worship is in the Slavonic and Greek irmoi. It is retained here as given.
 - The first refrain does not include the verb bless. The remaining three stanzas add it.
+
+## Глас 3. Повечір’я на середу
+
+Вівторок увечері. У восьми піснях 32 нові двомовні тропарі. Вісім ірмосів і сідальний мають перевірені посилання. Сідальний тотожний хрестобогородичному після першої кафизми утрені середи. Для пісень 5 та 9 використано ірмоси Стрітення. У пісні 9 позначки славослів’я підтверджує слов’янська паралель 556–557. Основне й українське видання тут їх опускають.
+
+Після пісні 6 вказано триразове «Господи, помилуй» і славослів’я. У кінці земний поклін і один тропар після «Отче наш». В обох мовах перевірено добірку із 41 позиції в дев’яти групах, включно з масивом MEETING_TEXT. Переклади потребують редакторської звірки.
+
+Church Slavonic 56–140, parallel Slavonic 474–559, Ukrainian Tuesday Compline 288–379. Greek irmos lines indicate entry headings in the Heirmologion, checked by text. Its labels at lines 4100 and 4640 differ from the Slavonic ode numbers 3 and 5. The Greek witness covers irmoi only.
+
+- [Слов’янський Октоїх](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/3_4.html)
+- [Слов’янська паралель](https://octoechos.org/t3-4-wednesday.html)
+- [Українське видання](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-3-vivtorok/)
+- [Грецький Ірмологій](https://azbyka.ru/otechnik/greek/irmologij-i-samoglasny-na-grecheskom-jazyke/)

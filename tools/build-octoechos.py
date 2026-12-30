@@ -249,7 +249,10 @@ def render(records,books,lang):
             out[-1]['beforeSessional']=('«Господи, помилуй» тричі. Слава… І нині…',
                                          '“Lord, have mercy” three times. Glory… Both now…')[i]
             out[-1]['closing']=('Після канону — «Достойно є…»','After the canon, “It is truly meet…”')[i]
-            if book['closing_rubric'].get('bow'):
+            rubric=book['closing_rubric']
+            if rubric.get('prostration'):
+                out[-1]['closing']+=(' і земний поклін',' and a prostration')[i]
+            elif rubric.get('bow'):
                 out[-1]['closing']+=(' і поклін',' and a bow')[i]
             continuation=book['closing_rubric']['continuation']
             assert continuation in ('usual','trisagion','troparia','troparion')
