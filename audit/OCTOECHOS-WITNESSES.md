@@ -316,3 +316,23 @@ Greek 463 confirms the new wine that dispels intoxication by the passions. At 56
 ### Tests
 
 Both repository language renderers passed in memory with 16 added groups, 86 added positions, 72 new bilingual texts and 14 resolved references. The first selection points to the second. The two new irmos identifiers are octoechos.weekday.2.wed.matins.cross.6.irmos and octoechos.weekday.2.wed.matins.theotokos.8.irmos.
+
+## Четвер, глас 2 · Незалежна перевірка
+
+30 грудня 2026 року. Звірено [слов’янську послідовність](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/2_5.html) 178–335. Усі 66 тропарів наявні по одному разу, ще 16 позицій становлять ірмоси. Перший канон має 32 тропарі, другий 34. У піснях 8 і 9 свт. Миколая по п’ять тропарів. Двічі співають перший тропар апостолам пісень 1, 4, 5, 7, 8, 9 (183, 222, 241, 281, 299, 319). Після 8-ї пісні окремої рубрики у слов’янському тексті немає. У 335 — «Достойно є», поклін, мала єктенія, світильний, звичайні псалми. Пор. [паралельне видання](https://octoechos.org/t2-5-thursday.html), 758.
+
+### Істотне для джерельної розмітки
+
+[Українське видання](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-2-chetver/) двічі друкує 9-ту пісню. У першому проході рядок 217 починається потрібним текстом, потім переходить до повтору 8-ї пісні. Рядок 222 відповідає слов’янському 314. Для всієї дев’ятої пісні варто використовувати другий, повний прохід.
+
+| 2_5 | 317 | 319 | 320 | 322 | 323 | 326 | 328 | 329 | 331 | 332 | 334 | 335 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Українське | 225 | 227 | 228 | 230 | 231 | 235 | 236 | 238 | 239 | 241 | 242 | 244 |
+
+#### Чому відрізняється канон Миколаю
+
+М. Желтов у [дослідженні візантійської гімнографії свт. Миколая](https://azbyka.ru/otechnik/Zhitija_svjatykh/dobryj-kormchij-pochitanie-svjatitelja-nikolaja-v-hristianskom-mire/19_2) в рядках 166, 170 і примітці 708 (619–621) **прямо пояснює заміну канону Йосифа другого гласу в сучасних грецьких виданнях**. Для Йосифа наведено акростих «Δέησιν οἰκτράν, Νικόλαε, προσδέχου. Ἰωσήφ» і точне місце грецького тексту в *Analecta Hymnica Graeca e codicibus eruta Italiae inferioris*, т. IV, *Canones Decembris*, ред. A. Kominis, Рим, 1976, № VI, с. 76–84. Повного скану цих сторінок не вдалося прочитати, тому посилатися на цей опис можна для ідентифікації канону. Повного зіставлення кожного тропаря Миколаю з грецьким оригіналом немає.
+
+У [грецькому Октоїху](https://azbyka.ru/otechnik/greek/oktoih-na-grecheskom-jazyke/2), 1154, 1159, та в [Tone2Thu](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone2Thu.htm), 149, надруковано іншу композицію. Її акростих збігається з циклом Фотія в названому дослідженні, рядок 186. Не приписувати цим строфам порядкові відповідники Йосифового канону. У слов’янських метаданих зберегти власну форму акростиха і авторство Йосифа за 188.
+
+The 82 positions include 66 new texts. The Apostles follow the eight Resurrection irmoi, Nicholas the eight irmoi of Wednesday Compline. Only the sixth explicitly refers back to the preceding canon. The Greek apostolic canon lacks the opening troparion in Ode 4 and reverses the first two stanzas in Ode 9. The Slavonic and Ukrainian order is retained. Lines 271 and 329 refer to the see of Myra. The second line also uses the image of fragrant myrrh. Line 331 preserves the ambiguity of the Slavonic reference to hidden afflictions. Full Greek verification of the Joseph canon remains pending.
