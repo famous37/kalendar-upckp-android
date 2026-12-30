@@ -133,6 +133,23 @@ for lang in ('uk','en'):
         assert all(first[k]==other[k] for k in ('day','tone','source','ukEdition'))
         assert len(first['groups'])==len(other['groups'])==8
         assert [g[0] for g in first['groups']]==[g[0] for g in other['groups']]
+    for b in (b for b in pairs if b['tone']==3):
+        d=b['day']
+        partner,magnificat,ending=b['paired']
+        assert bool(magnificat)==(d!=3)
+        assert (('з поклонами' if lang=='uk' else 'with bows') in magnificat)==(d==5)
+        assert ('Єктенія.' if lang=='uk' else 'Litany.') in ending
+        assert (('Світильний' if lang=='uk' else 'Exapostilarion') in ending)==(d!=4)
+        assert (('псалми' if lang=='uk' else 'psalms') in ending)==(d in (2,3,7))
+        assert (('за звичаєм' if lang=='uk' else 'as usual') in ending)==(d==4)
+        assert ('поклін' if lang=='uk' else 'a bow') not in ending
+        # Exact position of each repeat in the Slavonic day, not just its total.
+        double=[row['source_line'] for k in [b['key'],partner] for ode in books[k,3][1]['odes']
+                for row in ode['hymns'] if row.get('explicit_repeat')==2]
+        assert double=={2:[285,305,347],4:[191,272,292],5:[181,200,220,239,259,279,299,319]}.get(d,[])
+        if d==7:
+            second=next(p for p in pack if p['tone']==3 and p['key']==partner)
+            assert second['condition']==departed2['condition']
     monday_pair=next(b['paired'] for b in pairs if b['tone']==2 and b['day']==2)
     assert monday_pair[1]==('Пісня Богородиці' if lang=='uk' else 'The Magnificat')
     assert monday_pair[2].endswith('Далі за звичаєм.' if lang=='uk' else 'Continue as usual.')

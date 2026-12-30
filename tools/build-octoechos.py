@@ -224,8 +224,9 @@ def render(records,books,lang):
             assert partner[2]==day and partner[0]==url
             order=book['closing_order']
             assert order[0]['ref']=='axion_estin' and order[1]['ref'] in ('litany','little_litany')
-            assert len(order)==4 and order[2]['ref']=='exapostilarion'
-            assert order[3]['ref'] in ('usual_psalms','usual_continuation')
+            tail=[cue['ref'] for cue in order[2:]]
+            assert tail in (['exapostilarion','usual_psalms'],['exapostilarion','usual_continuation'],
+                            ['usual_continuation'],['exapostilarion']), (tone,day,tail)
             ending=['«Достойно є…»','“It is truly meet…”'][i]
             if order[0].get('prostration'):
                 ending+=(' і земний поклін',' and a prostration')[i]
@@ -234,9 +235,12 @@ def render(records,books,lang):
             small=order[1]['ref']=='little_litany'
             ending+=('. Мала єктенія.' if small else '. Єктенія.',
                      '. Little litany.' if small else '. Litany.')[i]
-            ending+=(' Світильний за уставом.',' Exapostilarion according to the order of the day.')[i]
-            ending+=((' Звичайні псалми.',' The usual psalms.') if order[3]['ref']=='usual_psalms'
-                     else (' Далі за звичаєм.',' Continue as usual.'))[i]
+            for cue in tail:
+                ending+={
+                    'exapostilarion':(' Світильний за уставом.',' Exapostilarion according to the order of the day.'),
+                    'usual_psalms':(' Звичайні псалми.',' The usual psalms.'),
+                    'usual_continuation':(' Далі за звичаєм.',' Continue as usual.')
+                }[cue][i]
             afterEight=''
             if book['between_odes']:
                 rubric,=book['between_odes']

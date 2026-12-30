@@ -12,7 +12,7 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 ### Наступний блок · Next work
 
-- Етап 151. Перевірити покаянний канон і канон ангелам на утрені понеділка третього гласу. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
+- Етап 152. Перевірити обидва канони утрені на вівторок третього гласу. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
 - Check Greek, Slavonic and Ukrainian witnesses. Keep the independent counts in `tools/octoechos_edition.py` aligned with the checked sources, including first lines, explicit repetitions and any variants in the Saturday condition. Review both generated indices with `python3 tools/build-octoechos.py --refresh-index`. Keep one commit per block.
 - Для 25 травня при збігу з Вознесінням потрібен окремий місцевий припис. Слово «спасительному» лишено без наголосу до прямого підтвердження. The 25 May coincidence and the unmarked adjective still need direct local evidence.
 
@@ -335,6 +335,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 149. Повечір’я на суботу третього гласу. У шостій і восьмій піснях окремі ірмоси. Після «Достойно є» немає додаткової вказівки на поклін. У шести повечір’ях разом 246 позицій.
 
 150. До кожної добірки обома мовами додано покликання на англійський PDF відповідного дня. Вечірня та повечір’я тут належать до наступної служби. На суботу збережено п’ятничний вечір. Перевірено початки 26 документів. У розділі третього гласу подано сторінки й розбіжності.
+
+151. Понеділок третього гласу. Два канони утрені, 85 позицій. У каноні ангелам окремо позначено повтори в шостій, сьомій та дев’ятій піснях. Після восьмої вказано пісню Богородиці.
 
 ### Повторна перевірка · Reproduce
 

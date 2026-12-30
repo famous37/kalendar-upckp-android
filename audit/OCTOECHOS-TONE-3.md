@@ -251,3 +251,27 @@ Friday Compline for Saturday. The eight odes each contain an irmos and four trop
 The English edition is a separate comparison. For example, its Compline conclusions use a prostration throughout. In the Slavonic witness only Wednesday specifies a bow to the ground. Saturday gives no bow instruction. Monday has a plural direction for the troparia, and Friday names the priest’s exclamation. Both reading languages follow the same Slavonic order and preserve these distinctions. The external documents have not been copied into either offline pack.
 
 On 30 December 2026 the opening headings of the eight Sunday files and the eighteen weekday files in use were checked against the service day. In the day menu, slot zero is reserved for the separate Resurrection collection. Single and paired readings use the service day, numbered 1–7.
+
+## Tone 3 Monday matins canons
+
+The two groups by ode contain 6,6,6,6,6,6,6,6 and 5,5,5,5,4,4,5,4 positions. There are 85 written positions and 88 when three repeats are sung. The first canon shares its ninth irmos with Monday Compline. The second shares the eight Sunday Cross and Resurrection irmoi.
+
+The repository renderer checked the isolated 85-position selection in Ukrainian and English. The 16 groups contain 76 new bilingual records and 9 references. All references resolved. Translations are working drafts for editorial review.
+
+- [Source](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/3_2.html)
+- [Parallel source](https://octoechos.org/t3-2-monday.html)
+- [Greek comparison](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone3Mon.htm)
+- [Ukrainian comparison source](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-3-ponedilok/)
+
+Compared on 2026-12-30. Slavonic 180–352, parallel Slavonic 601–775, Ukrainian 50–231 and Greek 116–701. The Greek locators identify corresponding passages, including short irmos cues and displaced stanzas.
+
+Monday Matins. Interleave both canons by ode. The second canon contains three explicit repetitions in odes 6, 7 and 9. Sing the Magnificat after ode 8. The closing instructions specify a litany without further qualification.
+
+- The Slavonic uses the plural bows. The Ukrainian and Greek witnesses and the shared Sunday irmos translation use the generic singular bow.
+- The third angelic stanza at this position is in both Slavonic editions and Ukrainian 99. The Greek sequence goes directly to the Theotokion.
+- Greek 315 preserves the opening cue. The expansion at 316 has a different continuation. The full Slavonic irmos agrees with the Sunday Cross and Resurrection text.
+- The Slavonic order of the two angelic stanzas at 244–245 is reversed in Greek 329 and 337.
+- The lamps revolving together occur in Greek ode 4 at line 342. The Slavonic and Ukrainian books put this stanza in ode 5.
+- The first angelic stanzas in odes 6, 7 and 9 are marked twice in both Slavonic texts and Ukrainian 164, 185 and 226.
+- The allusion to Ham follows the hymn text in both languages, including Greek 571. The stanza is not a quotation of Genesis.
+- Both Slavonic witnesses specify a dissolute way of life. Greek 599 uses the image of the sickness of sin.

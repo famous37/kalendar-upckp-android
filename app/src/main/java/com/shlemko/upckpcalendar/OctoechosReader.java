@@ -83,6 +83,8 @@ final class OctoechosReader {
         "3/1/first_resurrection/4,4,4,4,4,4,4,4",
         "3/1/cross_resurrection/3,3,4,3,3,4,4,3",
         "3/1/theotokos/3,3,3,3,3,4,3,3",
+        "3/2/penitential/6,6,6,6,6,6,6,6/angels",
+        "3/2/angels/5,5,5,5,4,4,5,4",
         "3/2/theotokos_supplicatory/5,5,5,5,5,1,5,5,5",
         "3/3/theotokos_supplicatory_tuesday/5,5,5,5,5,1,5,5,5",
         "3/4/theotokos_supplicatory_wednesday/5,5,5,5,5,1,5,5,5",

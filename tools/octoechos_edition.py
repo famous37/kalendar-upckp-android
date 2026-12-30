@@ -7,14 +7,14 @@ import re
 TONES = {
     1: (6, 6, 6, 216, 1045),
     2: (6, 6, 6, 216, 1040),
-    3: (6, 6, 0, 120, 519),
+    3: (6, 6, 1, 136, 604),
     4: (0, 0, 0, 24, 93),
     5: (0, 0, 0, 24, 102),
     6: (0, 0, 0, 24, 102),
     7: (0, 0, 0, 24, 97),
     8: (0, 0, 0, 24, 96),
 }
-BILINGUAL_RECORDS = 2600
+BILINGUAL_RECORDS = 2676
 WEEKDAYS = ('monday','tuesday','wednesday','thursday','friday','saturday')
 SUNDAY = ('first_resurrection','cross_resurrection','theotokos')
 MATINS = (('penitential','angels'), ('penitential_tuesday','forerunner_tuesday'),
