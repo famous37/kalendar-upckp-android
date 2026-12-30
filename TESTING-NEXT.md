@@ -1,10 +1,16 @@
 # Церковний календар УПЦ КП · 4.3.0-alpha.2
 
+## Перехід з alpha.1 · Moving from alpha.1
+
+У цих двох тестових APK різні сертифікати. Перед вилученням **лише попередньої тестової версії** експортуйте JSON, збережіть його поза текою застосунку та перевірте вміст. Налаштування й нагадування запишіть окремо. Після встановлення alpha.2 імпортуйте записи. Стабільний календар залиште на телефоні.
+
+The two test APKs have different signing certificates. Export the JSON to a separate folder and check it before uninstalling **only the older test app**. Record preferences and reminders separately. Install alpha.2 and import the saved entries. Leave the stable app installed.
+
 ## Як перевірити
 
 Тестовий випуск працює окремо від основного календаря. Дані на телефоні й у браузері зберігаються окремо. Для перевірки пом’яника використовуйте вигадані імена.
 
-- **Android.** Встановіть APK з успішної збірки. Відкрийте «Церковний календар (тест)». Стабільна версія залишається на пристрої. Якщо попередня тестова версія підписана іншим тимчасовим ключем, Android може відхилити оновлення. Перед вилученням попередньої тестової версії збережіть потрібні записи.
+- **Android.** Встановіть APK з успішної збірки. Відкрийте «Церковний календар (тест)». Стабільна версія залишається на пристрої. Для переходу з alpha.1 дивіться інструкцію вище.
 - **Браузер.** Розпакуйте вебархів. У теці з файлом index.html виконайте `python3 -m http.server 8743 --bind 127.0.0.1`. На Windows можна скористатися `py -m http.server 8743 --bind 127.0.0.1`. Відкрийте [локальний календар](http://127.0.0.1:8743/). Звичайне відкриття HTML з диска не підтримує всіх функцій вебзастосунку.
 - **Без інтернету.** У браузері спершу відкрийте «Налаштування» → «Матеріяли офлайн». Дозавантажте за потреби ілюстрації й тлумачення. Дочекайтеся завершення та перевірте наявність. На Android матеріяли входять до APK.
 
@@ -19,7 +25,7 @@
 
 ## English test notes
 
-The test APK is installed separately from the regular calendar. Open **Church Calendar (Test)**. Android may reject an update signed with a different temporary test key. Back up any entries you need before removing an earlier test installation.
+The test APK is installed separately from the regular calendar. Open **Church Calendar (Test)**. For alpha.1, see the migration instructions above.
 
 Extract the web archive. In the directory containing index.html, run `python3 -m http.server 8743 --bind 127.0.0.1` or, on Windows, `py -m http.server 8743 --bind 127.0.0.1`. Open [the local calendar](http://127.0.0.1:8743/). In **Settings → Offline content**, download any desired artwork and commentaries before disconnecting. The Android app bundles the texts and artwork.
 
