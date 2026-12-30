@@ -146,3 +146,24 @@ There are 21 Greek parallels. The [printed Slavonic comparison](https://myrrh-be
 The [Greek book](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone2Sat.htm) has parallels for 28 positions, including one hymn for the departed that occurs twice in the Slavonic order. At Vespers the second apostichon is for the departed in both Slavonic witnesses, despite the Ukrainian heading at line 298. The sessional hymns follow the Slavonic and Ukrainian order. The Greek book places the last Theotokion of the Matins aposticha at Vespers.
 
 Both languages render all 35 positions, with 26 new pairs, seven references to earlier weekdays and two references within Saturday. The reading order is preserved without an automatic appointment. The translations are drafts for editorial review.
+
+### Глас 1 · Перевірка умов про відсутність Мінеї
+
+Станом на 30 грудня 2026 року в шести буденних службах гласу 1 не виявлено пропущеної прямої вказівки про відсутність Мінеї або стихир святому в Мінеї. Перевірено 190 позицій поза канонами. У 189 випадках початок піснеспіву збігається з указаним рядком церковнослов’янського тексту після нормалізації літер і розділових знаків. У п’ятницю рядок 44 наказує повторити попередню стихиру. Цей повтор уже враховано.
+
+Номери рядків у таблиці вказують на заголовки другої групи стихир на «Господи, взиваю». Вечірню в українському виданні подано за попереднім цивільним днем.
+
+| Літургійний день | Позицій | Стихири | Слов’янський текст | Благовіст | Наша Парафія |
+|---|---:|---|---|---|---|---|
+| Понеділок | 30 | Безплотним силам | [36](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/1_2.html) | [103](https://blagovist.info/oktoikh-hlas-1-ponedilok) | [494](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-1-nedilya/) |
+| Вівторок | 31 | Предтечі | [37](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/1_3.html) | [65](https://blagovist.info/oktoikh-hlas-1-vivtorok) | [257](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-1-ponedilok/) |
+| Середа | 31 | Богородиці | [37](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/1_4.html) | [65](https://blagovist.info/oktoikh-hlas-1-sereda) | [278](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-1-vivtorok/) |
+| Четвер | 31 | Святителю Миколаю | [37](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/1_5.html) | [65](https://blagovist.info/oktoikh-hlas-1-chetver) | [256](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-1-sereda/) |
+| П’ятниця | 31 | Хрестобогородичні | [37](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/1_6.html) | [65](https://blagovist.info/oktoikh-hlas-1-pyatniza) | [262](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-1-chetver/) |
+| Субота | 36 | Мученичі | [37](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/1_7.html) | [65](https://blagovist.info/oktoikh-hlas-1-subota) | [456](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-1-pyatnytsya/) |
+
+Заголовки називають наступну групу стихир. Переносити на них умову з [понеділка гласу 2, рядки 37–39](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/2_2.html) немає текстової підстави. [Додатки до Октоїха](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/dodatky-do-oktojiha/) у рядках 408–410 окремо регулюють поєднання стихир Октоїха та Мінеї залежно від служби. На суботу порядок може змінюватися. Див. рядки 439–441 та [п’ятничну вечірню, рядки 263 і 278](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-1-pyatnytsya/), де мученичі стихири можуть співатися разом зі стихирами Мінеї або переноситися на стиховну.
+
+У [суботньому тексті, рядки 182–184](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/1_7.html) і [паралельному виданні, рядок 214](https://blagovist.info/oktoikh-hlas-1-subota) умова стосується другого канону за спочилих. Її вже подано в каноні як `when_no_menaion_or_at_memorial_over_koliva`.
+
+No additional Tone 1 hymn IDs qualify for `if_no_menaion` or `if_no_menaion_stichera` in the witnesses checked. This audit covers explicit textual cues. Service selection still depends on the applicable order and calendar.

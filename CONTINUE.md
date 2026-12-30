@@ -12,7 +12,7 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 ### Наступний блок · Next work
 
-- Етап 120. Звірити рубрики Мінеї в першому гласі. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
+- Етап 121. Додати покажчик зовнішніх видань для всіх восьми гласів. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
 - Check Greek, Slavonic and Ukrainian witnesses. Review both generated indices with `python3 tools/build-octoechos.py --refresh-index`. Keep one commit per block.
 - Для 25 травня при збігу з Вознесінням потрібен окремий місцевий припис. Слово «спасительному» лишено без наголосу до прямого підтвердження. The 25 May coincidence and the unmarked adjective still need direct local evidence.
 
@@ -273,6 +273,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 118. Другий глас, п’ятниця. 21 новий запис і десять покликань. Three distinct stichera, unlike the repeat in Tone 1.
 
 119. Другий глас, субота. 35 позицій у семи розділах. The Praises follow the second kathisma.
+
+120. Звірено 190 позицій першого гласу щодо вказівок Мінеї. Added independent rubric tests across the twelve weekday selections.
 
 ### Повторна перевірка · Reproduce
 

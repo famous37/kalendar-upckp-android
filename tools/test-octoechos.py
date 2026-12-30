@@ -118,3 +118,19 @@ assert sessional[1]['ref']==sessional[0]['id']
 friday_two=books['friday',2][1]['sections'][0]['hymns'][3:6]
 assert all(h.get('rubric')=='if_no_menaion' for h in friday_two)
 assert len({h['id'] for h in friday_two})==3
+
+# The Menaion condition belongs to specific stichera. An absent service
+# and an absent set of stichera for the saint are distinct rubrics.
+for day in module['WEEKDAYS']:
+    for tone in (1,2):
+        hymns=books[day,tone][1]['sections'][0]['hymns']
+        conditional=[(i,h['rubric']) for i,h in enumerate(hymns) if h.get('rubric','').startswith('if_no_menaion')]
+        expected=[]
+        if tone==2 and day in ('monday','wednesday','thursday','friday'):
+            cue='if_no_menaion_stichera' if day=='thursday' else 'if_no_menaion'
+            expected=[(i,cue) for i in (3,4,5)]
+        assert conditional==expected,(day,tone,conditional)
+saturday_two=books['saturday',2][1]['sections']
+assert [len(section['hymns']) for section in saturday_two]==[7,4,4,4,5,5,6]
+opening=saturday_two[0]['hymns']
+assert opening[1]['rubric']=='repeat_preceding_sticheron' and opening[1]['ref']==opening[0]['id']
