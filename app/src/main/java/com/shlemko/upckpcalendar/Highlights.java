@@ -19,6 +19,12 @@ final class Highlights {
                 &&part.indexOf(':',book.length()+1)>book.length())return true;
         return false;
     }
+    static boolean ordinaryMatins(String line){
+        if(!(line.startsWith("Resurrection Matins Gospel (ordinary cycle): ")||
+                line.startsWith("Воскресне Євангеліє утрені (рядовий цикл): ")))return false;
+        int sep=line.indexOf(" · ");
+        return sep>0&&gospelLine(line.substring(sep+3));
+    }
     static List<String> rows(Context c,CalendarData data,ChurchDate d,int kind){
         boolean en="en".equals(d.locale.getLanguage());
         List<String> out=new ArrayList<>();
@@ -50,16 +56,20 @@ final class Highlights {
                 out.add(ChurchDate.format(next.civil,d.locale)+" · "+title);
             }
         }else if(kind==4){
-            List<String> other=new ArrayList<>();
+            List<String> other=new ArrayList<>(),matins=new ArrayList<>();
             LiturgicalDetails.collect(c,d,new LiturgicalDetails.Sink(){
                 public void heading(String title){}
                 public void add(String line){
                     if(line.startsWith(en?"Gospel: ":"Євангеліє: ")){
                         if(!out.contains(line))out.add(line);
                     }else if(gospelLine(line)&&!other.contains(line))other.add(line);
+                    else if(ordinaryMatins(line)&&!matins.contains(line))matins.add(line);
+                    else if(line.startsWith(en?"The Gregorian Paschalion is not verified":"Григоріанська пасхалія не звірена")&&!matins.isEmpty())matins.add(line);
                 }
             });
             if(out.isEmpty())out.addAll(other);
+            // Preserve the service, ordinary-cycle qualification and any Paschalion warning.
+            if(out.isEmpty())out.addAll(matins);
             if(out.isEmpty())out.add(en?"See readings and rubrics for this day":"Див. читання та устав дня");
         }
         return out;

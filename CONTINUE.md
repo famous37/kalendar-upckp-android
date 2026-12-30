@@ -83,6 +83,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 27. Збірка 4.3.0-alpha.2 для окремого встановлення. Перевірка Псалтиря на зібраних файлах і запуск тестів без мережі на емуляторі Android. Build the isolated APK and browser preview from the same revision and run offline device checks.
 
+28. Додаткова річна перевірка виявила пропуски недільного Євангелія утрені в огляді тижня та віджеті. Показувати його, коли немає іншого євангельського читання, разом із назвою служби та застереженням щодо пасхалії. Scan every day, language and style in 2027 for missing Gospel highlights. Rebuild the test candidate before distribution.
+
 ### Повторна перевірка · Reproduce
 
 Run with the extracted web preview as the first directory and the APK as the last argument to the Python checker.

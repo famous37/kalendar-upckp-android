@@ -48,6 +48,11 @@ for(const lang of ['uk','en']){
     const row=JSON.parse(highlights(gJdn(2027,m,d),0,lang,4));
     assert(row.some(t=>/(?:Mt|Mk|Lk|Jn|Мф[.]|Мк[.]|Лк[.]|Ін[.]) [0-9]+:/.test(t)),[lang,m,d,row]);
   }
+  for(const style of [1,2]){
+    const lines=JSON.parse(highlights(gJdn(2027,1,24),style,lang,4));
+    assert.match(lines[0],/Matins Gospel .* · Mt 28:|утрені .* · Мф. 28:|Matins Gospel .* · Mk 16:|утрені .* · Мк. 16:/);
+    if(style===2)assert.match(lines[1],/Gregorian Paschalion|Григоріанська пасхалія/);
+  }
   const big=JSON.parse(highlights(gJdn(2027,1,1),0,lang,3));
   assert.equal(big.length,4);
   assert.match(big[0],/Nativity|Різдво/);

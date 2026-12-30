@@ -212,6 +212,7 @@ jobs:
           node --check docs/print.mjs
           node docs/calendar.test.mjs
           node tools/web-engine/test-engine.mjs
+          node tools/audit-day-coverage.mjs docs 2027
           node --check docs/sw.js
 
       - name: Test responsive browser and offline navigation
