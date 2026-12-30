@@ -11,6 +11,10 @@ public class HymnCycleTest {
         assertTrue(p.troparionUk.isEmpty()?p.troparionTone==0:p.troparionTone>=1&&p.troparionTone<=8);
         assertTrue(p.kontakionUk.isEmpty()?p.kontakionTone==0:p.kontakionTone>=1&&p.kontakionTone<=8);
     }
+    @Test public void secondToneFirstIrmosDescribesPowerBeyondArms(){
+        assertTrue(HymnCycle.resurrectionIrmos(2,1,false).contains("могутніша за всяку зброю"));
+        assertTrue(HymnCycle.resurrectionIrmos(2,1,true).contains("power greater than arms"));
+    }
     @Test public void baseTables(){
         for(int t=1;t<=8;t++){
             HymnCycle.Pair p=HymnCycle.resurrection(t);valid(p);

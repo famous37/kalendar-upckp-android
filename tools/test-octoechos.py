@@ -45,6 +45,11 @@ for lang in ('uk','en'):
     for word,active in [(('Трисвяте','Trisagion'),[1,2,3,4]),(('Отче наш','Lord’s Prayer'),[2,3,4])]:
         assert [i for i,line in enumerate(closing) if word[int(lang=='en')] in line]==active
     assert all(('відпуст' if lang=='uk' else 'dismissal') in b['closing'] for b in compline)
+    shared_opening=records['HymnCycle.resurrectionIrmos(2,1)'][lang]
+    for b in pack:
+        if b['tone']==2 and b['key'] in ['first_resurrection','theotokos_supplicatory',
+                'theotokos_supplicatory_tuesday','theotokos_supplicatory_friday']:
+            assert b['groups'][0][1][0][1]==shared_opening
     fri2,sat2=[b for b in compline if b['tone']==2][4:6]
     assert ('тропарі.' if lang=='uk' else 'the troparia.') in fri2['closing']
     assert ('тропар.' if lang=='uk' else 'the troparion.') in sat2['closing']

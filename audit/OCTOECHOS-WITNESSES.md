@@ -252,3 +252,9 @@ The Saturday irmoi follow Thursday Compline in order. All 16 irmoi were compared
 The Ukrainian Friday evening edition omits the second troparion of Ode 4 between lines 334 and 336. The translation retains it from Slavonic at 94, with parallels at 572, 55 and [Blahovist](https://blagovist.info/oktoikh-hlas-2-subota) 161. At Ode 9, troparion 3 the reading “Mother of the Light” follows the parallel at 628, the Bogorodichnik at 110 and Ukrainian at 390. Both Slavonic readings are documented. Review Friday 103 and Saturday 127 for the interpretation of difficult adjectives and nouns. Both language versions remain drafts.
 
 The two selections add 65 translated pairs and 17 references, 82 positions in 18 groups. Each selection renders in both languages with counts 5,5,5,5,5,1,5,5,5. The complete inventory after this addition is 1,796 corpus pairs, excluding Java irmoi. Tone 2 has 120 groups and 519 positions.
+
+## Перший ірмос другого гласу · Resurrection, Tone 2, Ode 1
+
+У [грецькому тексті](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone2Thu.htm) на початку першої пісні маємо ἡ ὑπέροπλος δύναμις. Звірено [грецький текст і англійський переклад](https://digitalchantstand.goarch.org/goa/dcs/p/s/2026/09/26/ma3/gr-en/se.m09.d26.ma3.pdf#page=18), [слов’янську форму](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/2_5.html) та [українське видання](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-2-chetver/). Вислів «переозброєна сила» помилково наводив на думку про заміну зброї. Власний переклад для читання тепер передає перевагу Божої сили над усякою зброєю.
+
+The shared Java text supplies the Sunday canon and the Compline selections for Monday, Tuesday and Friday. The English wording is unchanged. A source test compares each rendered copy against the single shared entry.
