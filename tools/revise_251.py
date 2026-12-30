@@ -11,7 +11,7 @@ def revise(source,target):
     if info['sha256']!='b5c5ad80f0b04f4e8a1e12ebdfc04d88119753599962cf859727c1ef8ebb7a40':
         raise ValueError('Expected the unmodified second edition of alpha.10')
     updates={}
-    for row in (here/'lives-253.tsv').read_text().splitlines():
+    for row in (here/'lives-253.tsv').read_text().splitlines() + (here/'lives-259.tsv').read_text().splitlines():
         n,u,e=row.split('\t')
         a,b=updates.setdefault(n,([],[]))
         a.append(u);b.append(e)
