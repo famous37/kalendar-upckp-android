@@ -1,0 +1,425 @@
+{
+  "schema_version": 1,
+  "corpus": "octoechos",
+  "cycle": "weekday",
+  "tone": 1,
+  "liturgical_day": "saturday",
+  "status": "draft_translations_for_editorial_review",
+  "source_language": "cu",
+  "translation_languages": [
+    "uk",
+    "en"
+  ],
+  "source_url": "https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/1_7.html",
+  "parallel_source_url": "https://blagovist.info/oktoikh-hlas-1-subota",
+  "scope_note": "Seven non-canon sections from Friday evening Vespers through Saturday Liturgy. Includes the Praises at Matins. The Church Slavonic witness determines the contents and their sequence. Psalm verses, rubrics, canons and the separate memorial office after the end of Tone 1 are outside this selection.",
+  "sections": [
+    {
+      "service": "vespers",
+      "slot": "lord_i_have_cried",
+      "hymns": [
+        {
+          "id": "octoechos.weekday.1.sat.vespers.lord_i_have_cried.1",
+          "kind": "sticheron",
+          "theme": "martyrion",
+          "source_line": 29,
+          "source_incipit": "Мучеников единственное торжество",
+          "uk": "Єдиний сонм мучеників потоками своєї крови потопив безліч бісів. Стерпівши муки, мученики поклали край усім ганебним жертвоприношенням і зруйнували ідольську оману. Нині вони молять Христа дарувати душам нашим мир і велику милість.",
+          "en": "The united company of martyrs drowned a multitude of demons in the streams of their blood. By patiently enduring torment they put an end to every shameful sacrifice and overthrew the delusion of idols. Now they entreat Christ to grant our souls peace and great mercy."
+        },
+        {
+          "id": "octoechos.weekday.1.sat.vespers.lord_i_have_cried.2",
+          "kind": "sticheron",
+          "theme": "hierarchs",
+          "source_line": 32,
+          "source_incipit": "Пастырие всесвященнии",
+          "uk": "Пресвяті пастирі мудрими словами й повчаннями навчили всіх славити Троїчне Божество в Єдності, з Божої мудрости уникаючи як змішання, так і розділення Осіб. Нині вони просять дарувати душам нашим мир і велику милість.",
+          "en": "By their wise words and teaching the most holy shepherds instructed all to glorify the Godhead of the Trinity in unity, in godly wisdom neither confusing nor dividing the Persons. Now they pray that our souls may be granted peace and great mercy."
+        },
+        {
+          "id": "octoechos.weekday.1.sat.vespers.lord_i_have_cried.3",
+          "kind": "sticheron",
+          "theme": "venerable",
+          "source_line": 35,
+          "source_incipit": "Преподобных сословие",
+          "uk": "Собор преподобних утишив тілесні бажання й приборкав поривання плоті, явивши життя, рівне ангельському. Тому й нині вони радіють у небесних оселях, молячи Христа дарувати душам нашим мир і велику милість.",
+          "en": "The company of the holy ascetics stilled the desires of the flesh and bridled its impulses, showing us a life equal to that of the angels. Now they rejoice in the heavenly dwellings, asking Christ to grant our souls peace and great mercy."
+        },
+        {
+          "id": "octoechos.weekday.1.sat.vespers.lord_i_have_cried.4",
+          "kind": "sticheron",
+          "theme": "saints",
+          "source_line": 41,
+          "source_incipit": "Молитвами Господи",
+          "ref": "octoechos.weekday.1.fri.vespers.aposticha.3",
+          "status": "existing_text_reference"
+        },
+        {
+          "id": "octoechos.weekday.1.sat.vespers.lord_i_have_cried.5",
+          "kind": "sticheron",
+          "theme": "martyrion",
+          "source_line": 44,
+          "source_incipit": "Еже на судищи",
+          "ref": "octoechos.weekday.1.tue.vespers.aposticha.3",
+          "status": "existing_text_reference"
+        },
+        {
+          "id": "octoechos.weekday.1.sat.vespers.lord_i_have_cried.6",
+          "kind": "sticheron",
+          "theme": "martyrion",
+          "source_line": 47,
+          "source_incipit": "О добрыя вашея купли",
+          "uk": "Який добрий обмін ваш, святі! Ви віддали кров і успадкували небеса. Зазнавши короткочасних випробувань, радієте вічно. Справді добрий обмін ваш, бо, залишивши тлінне, ви прийняли нетлінне і, радіючи з ангелами, безнастанно оспівуєте Єдиносущну Тройцю.",
+          "en": "What a blessed exchange you made, holy ones! You gave your blood and inherited heaven. Tried for a little while, you rejoice for ever. Blessed indeed was your exchange, for you left behind what perishes and received what cannot perish. Rejoicing with the angels, you sing without ceasing of the consubstantial Trinity."
+        },
+        {
+          "id": "octoechos.weekday.1.sat.vespers.lord_i_have_cried.7",
+          "kind": "sticheron",
+          "theme": "theotokion",
+          "source_line": 48,
+          "source_incipit": "Всемирную славу",
+          "doxology": "glory_both_now",
+          "uk": "Оспіваймо Діву Марію, славу всього світу, що від людей походить і Владику народила, небесні двері, пісню безтілесних сил і окрасу вірних. Вона явилася небом і храмом Божества. Зруйнувавши стіну ворожнечі, Вона принесла мир і відчинила Царство. Маючи в Ній утвердження віри, за Оборонця маємо Господа, що від Неї народився. Тож кріпися, кріпися, народе Божий, бо Він, як Всесильний, переможе ворогів!",
+          "en": "Let us sing of the Virgin Mary, the glory of the whole world, sprung from humankind and Mother of the Master, the gate of heaven, the song of the bodiless powers and the adornment of the faithful. She has become heaven and the temple of the Godhead. Breaking down the wall of enmity, she brought in peace and opened the Kingdom. With her to uphold our faith, we have as our defender the Lord who was born of her. Take courage, take courage, people of God, for He is almighty and will overcome His enemies!"
+        }
+      ]
+    },
+    {
+      "service": "vespers",
+      "slot": "aposticha",
+      "hymns": [
+        {
+          "id": "octoechos.weekday.1.sat.vespers.aposticha.1",
+          "kind": "sticheron",
+          "theme": "martyrion",
+          "source_line": 53,
+          "source_incipit": "Прехвальнии мученицы",
+          "ref": "octoechos.weekday.1.thu.vespers.aposticha.3",
+          "status": "existing_text_reference"
+        },
+        {
+          "id": "octoechos.weekday.1.sat.vespers.aposticha.2",
+          "kind": "sticheron",
+          "theme": "departed",
+          "source_line": 54,
+          "source_incipit": "Кая житейская сладость",
+          "uk": "Яка насолода в житті не знає смутку? Яка слава на землі зостається незмінною? Усе нетривкіше за тінь, усе оманливіше за сни. За одну мить смерть забирає все. Але Ти, Христе, як Чоловіколюбець, упокой тих, кого Ти обрав, у світлі лиця Твого й у насолоді від краси Твоєї.",
+          "en": "What joy in this life remains untouched by sorrow? What glory on earth endures unchanged? All is frailer than a shadow, more deceptive than dreams. In a moment death takes it all away. Yet in the light of Your countenance, O Christ, and in the delight of Your beauty, give rest to those You have chosen, for You love humankind."
+        },
+        {
+          "id": "octoechos.weekday.1.sat.vespers.aposticha.3",
+          "kind": "sticheron",
+          "theme": "departed",
+          "source_line": 55,
+          "source_incipit": "Никтоже безгрешен",
+          "uk": "Ніхто з людей ніколи не був без гріха, крім Тебе єдиного, Безсмертний. Тому, милосердний Боже, осели рабів Твоїх у світлі разом із хорами Твоїх ангелів. Зі співчуття Твого не зважай на їхні беззаконня й даруй їм прощення.",
+          "en": "No one, no one among mortals has ever been without sin except You alone, O Immortal One. Merciful God, give Your servants a place in the light with the choirs of Your angels. In Your compassion overlook their transgressions and grant them forgiveness."
+        },
+        {
+          "id": "octoechos.weekday.1.sat.vespers.aposticha.4",
+          "kind": "sticheron",
+          "theme": "theotokion",
+          "source_line": 56,
+          "source_incipit": "Воистинну паче ума",
+          "doxology": "glory_both_now",
+          "uk": "Богоневісто, дивна і воістину незбагненна велич народження Тобою Сина, про яку так славно звістили всі пророки. Незбагненні й невимовні, Всеоспівана, зачаття й народження, якими Він, Милосердний, спас світ.",
+          "en": "Bride of God, the wonders of your childbearing, foretold in all their glory by the prophets, are truly beyond understanding. O Virgin praised by all, beyond thought and speech are the conception and the birth through which the Merciful One saved the world."
+        }
+      ]
+    },
+    {
+      "service": "matins",
+      "slot": "kathisma_1",
+      "hymns": [
+        {
+          "id": "octoechos.weekday.1.sat.matins.kathisma_1.1",
+          "kind": "sessional_hymn",
+          "theme": "martyrion",
+          "source_line": 149,
+          "source_incipit": "Страдания похвалою",
+          "ref": "octoechos.weekday.1.fri.matins.kathisma_2.3",
+          "status": "existing_text_reference"
+        },
+        {
+          "id": "octoechos.weekday.1.sat.matins.kathisma_1.2",
+          "kind": "sessional_hymn",
+          "theme": "martyrion",
+          "source_line": 152,
+          "source_incipit": "Яко добрии воини",
+          "ref": "octoechos.weekday.1.tue.matins.kathisma_2.3",
+          "status": "existing_text_reference"
+        },
+        {
+          "id": "octoechos.weekday.1.sat.matins.kathisma_1.3",
+          "kind": "sessional_hymn",
+          "theme": "departed",
+          "source_line": 157,
+          "source_incipit": "В месте светле",
+          "uk": "У місці світлому, серед праведних упокой, Спасе, тих, що відійшли до Тебе, бо на Тебе, Чоловіколюбче, вони поклали надію. Прийми моління за батьків і дітей, пам’ять яких ми звершуємо, й виправдай їх, Многомилостивий.",
+          "en": "In a place of light among the righteous give rest, O Saviour, to those who have departed to You, for they have put their hope in You, Lover of humankind. Accept our prayer for the parents and children whom we commemorate and justify them, O Lord of abundant mercy."
+        },
+        {
+          "id": "octoechos.weekday.1.sat.matins.kathisma_1.4",
+          "kind": "sessional_hymn",
+          "theme": "theotokion",
+          "source_line": 158,
+          "source_incipit": "Гавриилу вещавшу Тебе",
+          "doxology": "glory_both_now",
+          "uk": "Діво, щойно Гавриїл промовив до Тебе «Радуйся», як із його словом у Тобі, святому кивоті, воплотився Владика всіх. Як сказав праведний Давид, Ти стала просторішою за небеса, вмістивши Творця Твого. Слава Тому, Хто оселився в Тобі! Слава Тому, Хто вийшов із Тебе! Слава Тому, Хто визволив нас через народження від Тебе!",
+          "en": "O Virgin, as Gabriel greeted you with the word “Rejoice”, at the sound of his voice the Master of all took flesh in you, the holy ark. As righteous David said, you became more spacious than the heavens, for you carried your Creator. Glory to Him who dwelt in you! Glory to Him who came forth from you! Glory to Him who set us free by His birth from you!"
+        }
+      ]
+    },
+    {
+      "service": "matins",
+      "slot": "kathisma_2",
+      "hymns": [
+        {
+          "id": "octoechos.weekday.1.sat.matins.kathisma_2.1",
+          "kind": "sessional_hymn",
+          "theme": "martyrion",
+          "source_line": 162,
+          "source_incipit": "Ранами святых",
+          "uk": "Нехай ублагають Тебе, Господи, рани святих, що постраждали за Тебе. Молимо, Чоловіколюбче, зціли всі наші недуги й пристрасті.",
+          "en": "Lord, be moved by the wounds of the saints who suffered for You. Lover of humankind, we pray You, heal all our infirmities and passions."
+        },
+        {
+          "id": "octoechos.weekday.1.sat.matins.kathisma_2.2",
+          "kind": "sessional_hymn",
+          "theme": "martyrion",
+          "source_line": 165,
+          "source_incipit": "Мученики Христовы молим",
+          "uk": "Благаймо всі Христових мучеників і з любов’ю та вірою приступімо до них. Вони просять за наше спасіння, усі вони виливають благодать зцілень і відганяють бісівські полки як охоронці віри.",
+          "en": "Let us all entreat the martyrs of Christ and approach them with love and faith. They pray for our salvation, they all pour forth the grace of healing, they drive away the hosts of demons as guardians of the faith."
+        },
+        {
+          "id": "octoechos.weekday.1.sat.matins.kathisma_2.3",
+          "kind": "sessional_hymn",
+          "theme": "departed",
+          "source_line": 168,
+          "source_incipit": "Смертную державу",
+          "uk": "Знищивши владу смерти, Христе, Ти відкрив земнородним джерело нетління. Ті, що вірують у Тебе, не вмирають, а повсякчас живуть у Тобі. Тож упокой, Господи, душі рабів Твоїх і осели їх зі святими Твоїми, молитвами Богородиці даруючи їм прощення й воскресіння.",
+          "en": "Christ, You abolished the dominion of death and opened a spring of incorruption for those on earth. Those who believe in You do not die but live in You for ever. Therefore, Lord, give rest to the souls of Your servants and a place among Your saints, granting them forgiveness and resurrection through the prayers of the Mother of God."
+        },
+        {
+          "id": "octoechos.weekday.1.sat.matins.kathisma_2.4",
+          "kind": "sessional_hymn",
+          "theme": "theotokion",
+          "source_line": 169,
+          "source_incipit": "Едина крепкая",
+          "doxology": "glory_both_now",
+          "uk": "Єдина сильна й ревна Заступнице людського роду, Богородице Діво! Разом із пророками й мучениками, святителями, посниками та преподобними невпинно моли Бога Слово, Якого Ти надприродно народила, щоб Він спас усіх.",
+          "en": "Virgin Theotokos, our one strong and fervent intercessor for humankind, pray without ceasing with the prophets and martyrs, the holy bishops, those who fast and the venerable ascetics. Implore God the Word, whom you bore beyond the laws of nature, to save us all."
+        }
+      ]
+    },
+    {
+      "service": "matins",
+      "slot": "praises",
+      "condition": "third_kathisma_is_read",
+      "hymns": [
+        {
+          "id": "octoechos.weekday.1.sat.matins.praises.1",
+          "kind": "sticheron",
+          "theme": "martyrion",
+          "source_line": 351,
+          "source_incipit": "Страстотерпцы Христовы",
+          "uk": "Прийдіть, усі люди, вшануймо піснями й духовними співами Христових страстотерпців, просвітителів світу та проповідників віри, невичерпні джерела, з яких витікають зцілення для вірних. Їхніми молитвами, Христе Боже наш, даруй світові Твоєму мир, а душам нашим велику милість.",
+          "en": "Come, all people, let us honour the martyrs of Christ with hymns and spiritual songs. They have enlightened the world and preached the faith. They are ever-flowing springs from which healing pours forth for the faithful. Through their prayers, Christ our God, grant peace to Your world and great mercy to our souls."
+        },
+        {
+          "id": "octoechos.weekday.1.sat.matins.praises.2",
+          "kind": "sticheron",
+          "theme": "martyrion",
+          "source_line": 353,
+          "source_incipit": "Сии воини Царя",
+          "uk": "Ці воїни великого Царя стали супроти наказів мучителів, мужньо знехтували муками і, потоптавши всяку оману, гідно прийняли вінці. Вони просять у Спаса миру й великої милости для душ наших.",
+          "en": "These soldiers of the great King defied their tormentors’ commands. They bravely scorned torture, trampled down all deceit and were worthily crowned. They ask the Saviour for peace and great mercy for our souls."
+        },
+        {
+          "id": "octoechos.weekday.1.sat.matins.praises.3",
+          "kind": "sticheron",
+          "theme": "martyrion",
+          "source_line": 354,
+          "source_incipit": "Вас прехвальнии мученицы",
+          "uk": "Прехвальні мученики, ні скорбота, ні утиски, ні голод, ні гоніння, ні рани, ні лють звірів, ні меч, ні загроза вогню не змогли відлучити вас від Бога. З любови до Нього ви подвизалися наче в чужих тілах, забули власну природу і знехтували смертю. Тож ви прийняли нагороду, гідну ваших трудів, ставши спадкоємцями Небесного Царства. Моліть Христа за душі наші.",
+          "en": "All-praised martyrs, neither affliction nor distress, hunger nor persecution, wounds nor the fury of beasts, the sword nor the threat of fire could separate you from God. For love of Him you strove as if in bodies other than your own, forgot the limits of nature and scorned death. You received a reward worthy of your labours and became heirs of the Kingdom of heaven. Pray to Christ for our souls."
+        },
+        {
+          "id": "octoechos.weekday.1.sat.matins.praises.4",
+          "kind": "sticheron",
+          "theme": "martyrion",
+          "source_line": 355,
+          "source_incipit": "Веселитеся мученицы",
+          "uk": "Радійте в Господі, мученики, бо ви подвизалися добрим подвигом, протистояли царям і перемогли мучителів. Не злякалися ні вогню, ні меча, ні диких звірів, що пожирали тіла ваші. Разом з ангелами підносячи пісню Христові, ви прийняли вінці з неба. Випросіть для світу мир, а для душ наших велику милість.",
+          "en": "Rejoice in the Lord, martyrs, for you fought the good fight, withstood kings and overcame your tormentors. You feared neither fire nor sword nor the wild beasts that devoured your bodies. Singing to Christ with the angels, you received crowns from heaven. Obtain by your prayers peace for the world and great mercy for our souls."
+        },
+        {
+          "id": "octoechos.weekday.1.sat.matins.praises.5",
+          "kind": "sticheron",
+          "theme": "departed",
+          "source_line": 356,
+          "source_incipit": "Делом Спасе мой",
+          "uk": "Спасе мій, Ти ділом показав, що Ти воскресіння всіх. Ти, Слово, одним словом воскресив Лазаря з мертвих. Коли мертві встали з гробів і захиталася брама аду, тоді виявилося, що для людей смерть — сон. Ти, що прийшов спасти Своє творіння, а не засудити, упокой тих, кого Ти обрав, Чоловіколюбче.",
+          "en": "My Saviour, You showed by deed that You are the resurrection of all. O Word, with a word You raised Lazarus from the dead. When the dead rose from their tombs and the gates of Hades shook, death was shown to be but sleep for humankind. You came to save Your creation and not to condemn it. Give rest to those You have chosen, O Lover of humankind."
+        },
+        {
+          "id": "octoechos.weekday.1.sat.matins.praises.6",
+          "kind": "sticheron",
+          "theme": "theotokion",
+          "source_line": 357,
+          "source_incipit": "Радуйся от нас",
+          "doxology": "glory_both_now",
+          "uk": "Прийми від нас привітання «Радуйся», свята Богородице Діво, чиста посудино всієї вселенної, невгасимий світильнику, вмістилище Невмістимого, нездоланний храме! Радуйся, бо від Тебе народився Агнець Божий, що бере на Себе гріхи всього світу.",
+          "en": "Receive our greeting of joy, holy Virgin Theotokos, pure vessel of the whole world, lamp that never goes out, dwelling of Him whom nothing can contain, invincible temple! Rejoice, for from you was born the Lamb of God who takes away the sins of the whole world."
+        }
+      ]
+    },
+    {
+      "service": "matins",
+      "slot": "aposticha",
+      "hymns": [
+        {
+          "id": "octoechos.weekday.1.sat.matins.aposticha.1",
+          "kind": "sticheron",
+          "theme": "departed",
+          "source_line": 362,
+          "source_incipit": "Тебе Спасе молимся",
+          "uk": "Молимо Тебе, Спасе, сподоби спочилих солодкого єднання з Тобою й осели їх зі святими Твоїми в обителях преподобних, у небесних оселях. З милосердя Твого не зважай на їхні беззаконня й даруй їм спокій.",
+          "en": "We pray to You, O Saviour, grant the departed the joy of sweet communion with You. Give them a home with Your saints in the abodes of the righteous, in the dwellings of heaven. In Your compassion overlook their transgressions and grant them rest."
+        },
+        {
+          "id": "octoechos.weekday.1.sat.matins.aposticha.2",
+          "kind": "sticheron",
+          "theme": "departed",
+          "source_line": 365,
+          "source_incipit": "Паче видимых",
+          "uk": "Вищі від усього видимого обітниці Твої, Спасе. Око не бачило, вухо не чуло й на серце людині ніколи не спадало те, що Ти обіцяв. Молимо Тебе, Владико, сподоби тих, що відійшли до Тебе, солодкого єднання з Тобою і даруй їм вічне життя.",
+          "en": "Your promises, O Saviour, surpass all that can be seen. No eye has seen, no ear has heard, nor has the human heart ever conceived what You have promised. We implore You, Master, grant those who have departed to You the sweetness of communion with You and give them eternal life."
+        },
+        {
+          "id": "octoechos.weekday.1.sat.matins.aposticha.3",
+          "kind": "sticheron",
+          "theme": "departed",
+          "source_line": 368,
+          "source_incipit": "О Кресте Твоем веселящеся",
+          "uk": "Радіючи Хрестом Твоїм і на Хрест Твій надіючись, раби Твої відійшли до Тебе, Чоловіколюбче. Даруй їм нині на викуп за їхні провини Хрест Твій і Кров, пролиту за життя світу. З доброти Твоєї прости їм гріхи й осяй їх світлом лиця Твого.",
+          "en": "Rejoicing in Your Cross and placing their hope in Your Cross, Your servants have departed to You, O Lover of humankind. Grant them now, as a ransom for their transgressions, Your Cross and Your blood shed for the life of the world. In Your goodness forgive their sins and illumine them with the light of Your countenance."
+        },
+        {
+          "id": "octoechos.weekday.1.sat.matins.aposticha.4",
+          "kind": "sticheron",
+          "theme": "departed",
+          "source_line": 371,
+          "source_incipit": "Никтоже безгрешен",
+          "ref": "octoechos.weekday.1.sat.vespers.aposticha.3",
+          "status": "existing_text_reference"
+        },
+        {
+          "id": "octoechos.weekday.1.sat.matins.aposticha.5",
+          "kind": "sticheron",
+          "theme": "theotokion",
+          "source_line": 372,
+          "source_incipit": "Христа умоли",
+          "doxology": "glory_both_now",
+          "uk": "Мати Діво, ублагай Христа, Якого Ти народила, дарувати прощення гріхів рабам Твоїм, що воістину сповідували Тебе Богородицею і благословляли побожним словом. Сподоби їх сяйва та радости святих у Царстві Твоїм.",
+          "en": "Virgin Mother, implore Christ, your Son, to forgive the sins of your servants who truly proclaimed you to be the Mother of God and blessed you with devout words. Grant them the radiance and joy of the saints in your kingdom."
+        }
+      ]
+    },
+    {
+      "service": "liturgy",
+      "slot": "beatitudes",
+      "hymns": [
+        {
+          "id": "octoechos.weekday.1.sat.liturgy.beatitudes.1",
+          "kind": "beatitude_troparion",
+          "theme": "penitential",
+          "source_line": 375,
+          "source_incipit": "Снедию изведе",
+          "ref": "octoechos.weekday.1.mon.liturgy.beatitudes.1",
+          "status": "existing_text_reference"
+        },
+        {
+          "id": "octoechos.weekday.1.sat.liturgy.beatitudes.2",
+          "kind": "beatitude_troparion",
+          "theme": "saints",
+          "source_line": 379,
+          "source_incipit": "Страдалец множество безчисленное",
+          "uk": "Незліченний сонм страстотерпців, святителів, премудрих жінок і преславних пророків молить Тебе, Ісусе Боже, дарувати нам прощення гріхів і велику милість.",
+          "en": "An innumerable throng of martyrs, holy bishops, wise women and glorious prophets entreats You, O Jesus our God, to grant us forgiveness of sins and great mercy."
+        },
+        {
+          "id": "octoechos.weekday.1.sat.liturgy.beatitudes.3",
+          "kind": "beatitude_troparion",
+          "theme": "martyrion",
+          "source_line": 382,
+          "source_incipit": "Иже течение совершивше",
+          "uk": "Пресвяті страстотерпці Христові, ви завершили свій біг і разом зі святителями й пророками сподобилися жити в небесному граді, радіючи з ангелами.",
+          "en": "Most holy martyrs of Christ, you have finished the race and together with the holy bishops and prophets have been counted worthy to dwell in the heavenly city, rejoicing with the angels."
+        },
+        {
+          "id": "octoechos.weekday.1.sat.liturgy.beatitudes.4",
+          "kind": "beatitude_troparion",
+          "theme": "departed",
+          "source_line": 386,
+          "source_incipit": "Во свете Христе",
+          "uk": "Христе, осели в невечірньому світлі тих, кого Ти покликав до Себе. Як щедрий Бог, не зважай на їхні гріхи, щоб ми, Благодійнику, славили безмірну милість Твою.",
+          "en": "Christ, give a place in the light that never fades to those You have called to Yourself. In Your compassion, O God, overlook their transgressions that we may glorify Your boundless mercy, O Giver of all good."
+        },
+        {
+          "id": "octoechos.weekday.1.sat.liturgy.beatitudes.5",
+          "kind": "beatitude_troparion",
+          "theme": "triadikon",
+          "source_line": 387,
+          "source_incipit": "Отцу поклонимся",
+          "doxology": "glory",
+          "uk": "Усі вірні, поклонімося Отцю, прославмо Сина й оспіваймо Пресвятого Духа, взиваючи до Тебе. Пом’яни нас, Єдиносущна Тройце, Єдинице, Боже наш!",
+          "en": "Let all the faithful worship the Father, glorify the Son and sing to the most holy Spirit, crying out to You. Remember us, O consubstantial Trinity, Unity, our one God!"
+        },
+        {
+          "id": "octoechos.weekday.1.sat.liturgy.beatitudes.6",
+          "kind": "beatitude_troparion",
+          "theme": "theotokion",
+          "source_line": 389,
+          "source_incipit": "яко палату пространную",
+          "doxology": "both_now",
+          "uk": "Пречиста, оспівуємо Тебе як простору світлицю, престол слави й осяйну хмару. Молимо Тебе, божественними молитвами Твоїми розвій темну хмару над нашими душами.",
+          "en": "Most pure Virgin, we sing of you as a spacious chamber, a throne of glory and a radiant cloud. We beseech you, by your holy prayers dispel the dark cloud that hangs over our souls."
+        }
+      ]
+    }
+  ],
+  "editorial_notes": [
+    {
+      "id": "octoechos.weekday.1.sat.vespers.lord_i_have_cried.4",
+      "note": "The second group under this heading begins at line 37 of the Church Slavonic witness. The Greek edition presents a different selection before the Theotokion at line 1541."
+    },
+    {
+      "id": "octoechos.weekday.1.sat.vespers.aposticha.1",
+      "note": "The alternative dative endings of the name of Christ in the Thursday and Saturday Slavonic witnesses make no difference in either translation."
+    },
+    {
+      "id": "octoechos.weekday.1.sat.matins.kathisma_1.2",
+      "note": "The alternative accusative forms of the second-person pronoun in the Tuesday and Saturday Slavonic witnesses yield identical translations."
+    },
+    {
+      "id": "octoechos.weekday.1.sat.matins.praises.1",
+      "note": "The plural image of springs and the epithet referring to enlightenment distinguish this text from the Monday sticheron."
+    },
+    {
+      "id": "octoechos.weekday.1.sat.matins.praises.5",
+      "note": "The Slavonic witness describes the dead rising from their tombs. The Greek parallel at line 1720 speaks of the bars being shattered."
+    },
+    {
+      "id": "octoechos.weekday.1.sat.matins.aposticha.5",
+      "note": "Both Slavonic witnesses address the Mother of God in the second person in the last clause. Greek line 1739 uses the third person for the kingdom of Christ. The Slavonic wording is retained for editorial review."
+    },
+    {
+      "id": "octoechos.weekday.1.sat.liturgy.beatitudes.6",
+      "note": "The second-person possessive at the end, misprinted in the primary text, is clear at line 423 of the parallel Slavonic witness."
+    }
+  ],
+  "greek_source_url": "https://azbyka.ru/otechnik/greek/oktoih-na-grecheskom-jazyke/1",
+  "source_locator_note": "Lines in the Church Slavonic reading viewed on 2026-12-30. Use the incipits to locate hymns if the layout changes."
+}

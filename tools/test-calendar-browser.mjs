@@ -512,6 +512,17 @@ try {
   assert.doesNotMatch(await fourth.innerText(),/awaits verification/);
   await page.keyboard.press('Escape');
   assert.equal(await page.inputValue('#octoechosTone'),'8');
+  await page.selectOption('#octoechosTone','1');
+  for(const weekday of ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']){
+    await page.locator('[data-canon]').filter({hasText:weekday+' · hymns'}).click();
+    const headings=page.locator('#octoechosText summary');
+    assert.equal(await headings.count(),7);
+    assert.equal(await headings.nth(4).textContent(),weekday==='Saturday'?'Matins · At the Praises':'Matins · After kathisma 3');
+    await headings.nth(4).click();
+    assert.equal(await page.locator('#octoechosText details[open] h4').count(),weekday==='Saturday'?6:weekday==='Monday'?2:3);
+    await page.keyboard.press('Escape');
+    assert.equal(await page.inputValue('#octoechosTone'),'1');
+  }
   await page.keyboard.press('Escape');
   await page.locator('[data-action^="psalter:"]').click();
   await page.locator('[data-psalm-set="4"]').click();

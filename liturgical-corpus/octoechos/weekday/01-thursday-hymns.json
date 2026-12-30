@@ -1,0 +1,368 @@
+{
+  "schema_version": 1,
+  "corpus": "octoechos",
+  "cycle": "weekday",
+  "tone": 1,
+  "liturgical_day": "thursday",
+  "status": "draft_translations_for_editorial_review",
+  "source_language": "cu",
+  "translation_languages": [
+    "uk",
+    "en"
+  ],
+  "source_url": "https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/1_5.html",
+  "parallel_source_url": "https://blagovist.info/oktoikh-hlas-1-chetver",
+  "scope_note": "Seven non-canon sections from Wednesday evening Vespers through Thursday Liturgy. The Church Slavonic witness determines the order and selection. The Greek parallel supplies context for particular images. Fixed psalm verses and rubrics are omitted.",
+  "sections": [
+    {
+      "service": "vespers",
+      "slot": "lord_i_have_cried",
+      "hymns": [
+        {
+          "id": "octoechos.weekday.1.thu.vespers.lord_i_have_cried.1",
+          "kind": "sticheron",
+          "theme": "apostles",
+          "source_line": 29,
+          "source_incipit": "Апостоли славнии",
+          "uk": "Славні апостоли, богопокликані учні Христові, учителі вселенної! Знайшовши Господа, Посередника між Богом і людьми, ви пристали до Нього з належною Богові відданістю і ясно проповідували світові, що Він Бог і досконала Людина.",
+          "en": "Glorious apostles, disciples of Christ called by God, teachers of the whole world! When you found the Lord, the Mediator between God and humankind, you held fast to Him with the devotion due to God and proclaimed Him clearly to the world as God and perfect man."
+        },
+        {
+          "id": "octoechos.weekday.1.thu.vespers.lord_i_have_cried.2",
+          "kind": "sticheron",
+          "theme": "apostles",
+          "source_line": 32,
+          "source_incipit": "Апостоли всемудрии",
+          "uk": "Премудрі апостоли, богопокликані учні Христові, учителі вселенної! Молитвами вашими зміцніть мене, щоб я зважав на божественні повчання, і завжди допомагайте мені йти вузькою стежкою, щоб я дістався до просторої райської оселі.",
+          "en": "All-wise apostles, disciples of Christ called by God, teachers of the whole world! By your prayers strengthen me to heed the divine teachings. Help me always to walk the narrow path that I may reach the spacious dwelling of Paradise."
+        },
+        {
+          "id": "octoechos.weekday.1.thu.vespers.lord_i_have_cried.3",
+          "kind": "sticheron",
+          "theme": "apostles",
+          "source_line": 35,
+          "source_incipit": "Петра первопрестольнаго",
+          "uk": "Оспівую Петра, першого між апостолами, Павла, Якова, Андрія й Филипа, Симона, Варфоломія й Фому, а також Матфея, Іоана, Марка й Луку, що записали Євангелія. Оспівую цей богообраний собор з іншими сімдесятьма як очевидців і проповідників Слова.",
+          "en": "I sing of Peter, first among the apostles, of Paul, James, Andrew and Philip, Simon, Bartholomew and Thomas, and of Matthew, John, Mark and Luke, who wrote the Gospels. I sing of this company chosen by God and of the other seventy as eyewitnesses and heralds of the Word."
+        },
+        {
+          "id": "octoechos.weekday.1.thu.vespers.lord_i_have_cried.4",
+          "kind": "sticheron",
+          "theme": "nicholas",
+          "source_line": 42,
+          "source_incipit": "Церковныя цветы",
+          "uk": "Триблаженний Миколаю, мов пташеня з небесного гнізда ангелів, ти літаєш поміж квітами Церкви. Ти повсякчас взиваєш до Бога за всіх, хто серед тяжких бід і спокус, і визволяєш їх твоїми молитвами.",
+          "en": "Thrice-blessed Nicholas, like a young bird from the nest of the angels on high, you fly among the flowers of the Church. You cry out continually to God for all who suffer grievous distress and temptation, and by your prayers you deliver them."
+        },
+        {
+          "id": "octoechos.weekday.1.thu.vespers.lord_i_have_cried.5",
+          "kind": "sticheron",
+          "theme": "nicholas",
+          "source_line": 46,
+          "source_incipit": "Небесныя доброты",
+          "uk": "Споглядаючи небесну красу, ти пізнав ту грізну славу у Святому Святих. Тому й нам, пресвятий отче, відкриваєш небесні слова тих повік живих видінь.",
+          "en": "As you passed through the beauties of heaven, you beheld that awesome glory in the Holy of Holies. Thus, most holy father, you reveal to us the heavenly words of those ever-living visions."
+        },
+        {
+          "id": "octoechos.weekday.1.thu.vespers.lord_i_have_cried.6",
+          "kind": "sticheron",
+          "theme": "nicholas",
+          "source_line": 49,
+          "source_incipit": "Священныя одежды",
+          "uk": "Богоносний отче, чеснотами, виявленими в ділах, ти примножив сяйво твоїх священних риз. Тому й задля нас звершуєш дивні й славні чудеса, заради Христа визволяючи нас від лиха.",
+          "en": "God-bearing father, by practising the virtues you made the beauty of your sacred vestments shine more brightly. Thus you work wondrous and glorious miracles for us, delivering us from affliction for the sake of Christ."
+        },
+        {
+          "id": "octoechos.weekday.1.thu.vespers.lord_i_have_cried.7",
+          "kind": "sticheron",
+          "theme": "theotokion",
+          "source_line": 50,
+          "source_incipit": "Прегрешений пучиною",
+          "doxology": "glory_both_now",
+          "uk": "Богородице, серед розбурханої безодні гріхів я вдався до тихої пристані Твоєї пречистої молитви й взиваю до Тебе. Всенепорочна, простягни могутню Твою правицю рабові Твоєму і спаси мене.",
+          "en": "Mother of God, tossed about on the sea of my transgressions, I have fled to the quiet haven of your most pure prayer and cry out to you. All-blameless Virgin, stretch out your mighty right hand to your servant and save me."
+        }
+      ]
+    },
+    {
+      "service": "vespers",
+      "slot": "aposticha",
+      "hymns": [
+        {
+          "id": "octoechos.weekday.1.thu.vespers.aposticha.1",
+          "kind": "sticheron",
+          "theme": "apostles",
+          "source_line": 55,
+          "source_incipit": "Апостольская всесличная цевница",
+          "uk": "Милозвучна сопілка апостолів, що на ній заграв Святий Дух, скасувала огидні жертвоприношення бісам. Проповідуючи єдиного Господа, вона визволила народи від ідольської омани й навчила поклонятися Тройці Єдиносущній.",
+          "en": "The apostles’ tuneful pipe, played by the Holy Spirit, put an end to the loathsome sacrifices offered to demons. Proclaiming the one Lord, it freed the nations from the delusion of idols and taught them to worship the consubstantial Trinity."
+        },
+        {
+          "id": "octoechos.weekday.1.thu.vespers.aposticha.2",
+          "kind": "sticheron",
+          "theme": "apostles",
+          "source_line": 58,
+          "source_incipit": "Петра и Павла",
+          "uk": "Одностайно прославмо Петра й Павла, Луку, Матфея, Марка, Іоана, Андрія, Фому, Варфоломія, Симона Кананіта, Якова й Филипа. Гідно прославмо весь собор учнів.",
+          "en": "With one voice let us praise Peter and Paul, Luke, Matthew, Mark, John, Andrew, Thomas, Bartholomew, Simon the Cananaean, James and Philip. Let us offer fitting praise to the whole company of the disciples."
+        },
+        {
+          "id": "octoechos.weekday.1.thu.vespers.aposticha.3",
+          "kind": "sticheron",
+          "theme": "martyrion",
+          "source_line": 61,
+          "source_incipit": "Прехвальнии мученицы",
+          "uk": "Всехвальні мученики, земля вас не сховала, бо небо прийняло вас. Відчинилися вам райські двері, і, ввійшовши, ви втішаєтеся плодами дерева життя. Моліть Христа дарувати душам нашим мир і велику милість.",
+          "en": "All-praised martyrs, the earth did not conceal you, for heaven received you. The gates of Paradise opened to you, and now, having entered, you enjoy the fruit of the tree of life. Entreat Christ to grant our souls peace and great mercy."
+        },
+        {
+          "id": "octoechos.weekday.1.thu.vespers.aposticha.4",
+          "kind": "sticheron",
+          "theme": "theotokion",
+          "source_line": 63,
+          "source_incipit": "Радуйся радосте прадедов",
+          "doxology": "glory_both_now",
+          "uk": "Радуйся, Діво, радосте праотців, утіхо апостолів і мучеників та покрове наш, рабів Твоїх.",
+          "en": "Rejoice, O Virgin, joy of our forefathers, gladness of the apostles and martyrs, and shelter of us your servants."
+        }
+      ]
+    },
+    {
+      "service": "matins",
+      "slot": "kathisma_1",
+      "hymns": [
+        {
+          "id": "octoechos.weekday.1.thu.matins.kathisma_1.1",
+          "kind": "sessional_hymn",
+          "theme": "apostles",
+          "source_line": 157,
+          "source_incipit": "Премудрии вселенныя ловцы",
+          "uk": "Премудрі ловці вселенної, ви прийняли від Бога дар милосердя. Моліться й нині за нас, що взиваємо до Нього. Господи, спаси місто Твоє і заради апостолів визволи душі наші від лих, що нас обступили.",
+          "en": "Wise fishers of the world, you have received the gift of compassion from God. Intercede even now for us as we cry to Him. Lord, save Your city and for the sake of the apostles free our souls from the evils that beset us."
+        },
+        {
+          "id": "octoechos.weekday.1.thu.matins.kathisma_1.2",
+          "kind": "sessional_hymn",
+          "theme": "apostles",
+          "source_line": 160,
+          "source_incipit": "Трубы Христовы благогласныя",
+          "uk": "Вірні, вшануймо піснями премудрих апостолів, милозвучні сурми Христові. Мов коні, вони сколотили море безбожности й благодаттю Духа витягли людей наче з безодні до божественної пристані спасіння.",
+          "en": "Let us, the faithful, honour the wise apostles in hymns, those clear-sounding trumpets of Christ. Like steeds they stirred up the sea of godlessness and by the grace of the Spirit drew humanity as from the depths to the divine haven of salvation."
+        },
+        {
+          "id": "octoechos.weekday.1.thu.matins.kathisma_1.3",
+          "kind": "sessional_hymn",
+          "theme": "theotokion",
+          "source_line": 162,
+          "source_incipit": "Необоримую стену",
+          "doxology": "glory_both_now",
+          "uk": "Вірні, маючи в Богородиці Марії нездоланну стіну, прийдіть, поклонімось і припадімо до Неї. Бо Вона має сміливість перед Тим, Хто від Неї народився, молиться й рятує душі наші від гніву та смерти.",
+          "en": "Come, faithful people, let us bow down and fall before Mary the Mother of God, for in her we have an impregnable wall. She speaks with boldness to Him who was born of her, intercedes for us and saves our souls from wrath and death."
+        }
+      ]
+    },
+    {
+      "service": "matins",
+      "slot": "kathisma_2",
+      "hymns": [
+        {
+          "id": "octoechos.weekday.1.thu.matins.kathisma_2.1",
+          "kind": "sessional_hymn",
+          "theme": "apostles",
+          "source_line": 165,
+          "source_incipit": "Мрежею словесною",
+          "uk": "Сіттю слова й вудкою Хреста рибалки зруйнували хитросплетіння риторів і просвітили народи, щоб побожно славили Тебе, істинного Бога. Тож до Тебе, що зміцнив їх, піснею взиваємо. Слава Отцю і Сину, слава Єдиносущному Духові, слава Тому, Хто через них просвітив світ.",
+          "en": "With the net of the word and the fishing rod of the Cross, the fishermen unravelled the orators’ intricate arguments and enlightened the nations to glorify You devoutly as the true God. So we cry out in song to You who gave them strength. Glory to the Father and the Son, glory to the consubstantial Spirit, glory to Him who enlightened the world through them."
+        },
+        {
+          "id": "octoechos.weekday.1.thu.matins.kathisma_2.2",
+          "kind": "sessional_hymn",
+          "theme": "apostles",
+          "source_line": 168,
+          "source_incipit": "Свет от света",
+          "uk": "Світло від Світла, що засяяло перед усіма віками, у часі з’явилося в плоті на землі й через вас, всеблаженні, просвітило світ. Тому всі ми, просвічені вашими божественними повчаннями, шануємо вашу священну пам’ять, апостоли.",
+          "en": "Light from Light, shining forth before all ages, appeared in the flesh on earth in time and through you, most blessed ones, enlightened the world. And so, apostles, we who have been enlightened by your divine teachings honour your sacred memory."
+        },
+        {
+          "id": "octoechos.weekday.1.thu.matins.kathisma_2.3",
+          "kind": "sessional_hymn",
+          "theme": "martyrion",
+          "source_line": 172,
+          "source_incipit": "Мученики Христовы молим",
+          "uk": "Наблизьмося з любов’ю і вірою до Христових мучеників і всі благаймо їх. Вони просять за наше спасіння, вони щедро виливають благодать зцілень, вони проганяють бісівські полки, бо стоять на сторожі віри.",
+          "en": "Let us all draw near with love and faith and entreat the martyrs of Christ. They pray for our salvation, they pour forth the grace of healing, they drive away the hosts of demons, for they are guardians of the faith."
+        },
+        {
+          "id": "octoechos.weekday.1.thu.matins.kathisma_2.4",
+          "kind": "sessional_hymn",
+          "theme": "theotokion",
+          "source_line": 173,
+          "source_incipit": "Упование христиан",
+          "doxology": "glory_both_now",
+          "uk": "Надіє християн, Пресвята Діво, невпинно моли Бога, Якого Ти народила понад усяке розуміння й слово, щоб нам, що оспівуємо й завжди з вірою та любов’ю славимо Тебе, Він дарував прощення всіх гріхів наших і виправлення життя.",
+          "en": "Hope of Christians, most holy Virgin, pray unceasingly to God, whom you bore in a way beyond thought and speech. Ask Him to grant us who sing your praises and ever glorify you with faith and love the forgiveness of all our sins and the amendment of our lives."
+        }
+      ]
+    },
+    {
+      "service": "matins",
+      "slot": "kathisma_3",
+      "condition": "third_kathisma_is_read",
+      "hymns": [
+        {
+          "id": "octoechos.weekday.1.thu.matins.kathisma_3.1",
+          "kind": "sessional_hymn",
+          "theme": "apostles",
+          "source_line": 176,
+          "source_incipit": "Светила мысленная",
+          "uk": "Духовні світила, осяйні учні Спасителя, наче вогнем, ви освітили всю землю і все, що її наповнює, божественними повчаннями. Благаю вас, всеблаженні, світлими вашими променями просвітіть мою душу, що перебуває в темряві.",
+          "en": "Spiritual luminaries, radiant disciples of the Saviour, by your divine teachings you lit up the earth and all that fills it as with fire. I entreat you, most blessed ones, shed your brilliant rays upon my soul which lies in darkness."
+        },
+        {
+          "id": "octoechos.weekday.1.thu.matins.kathisma_3.2",
+          "kind": "sessional_hymn",
+          "theme": "nicholas",
+          "source_line": 178,
+          "source_incipit": "В Мирех живый",
+          "uk": "Святителю, отче Миколаю, тілом ти жив у Мирах і був духовно помазаний миром Святого Духа. Виливаючи невичерпне миро чудес твоїх, ти сповнив пахощами нас, що піснями вшановуємо твою пам’ять.",
+          "en": "Holy bishop, Father Nicholas, in the body you dwelt in Myra, and in spirit you were anointed with the myrrh of the Holy Spirit. As you pour out the ever-flowing myrrh of your miracles, you fill with fragrance those of us who honour your memory in hymns."
+        },
+        {
+          "id": "octoechos.weekday.1.thu.matins.kathisma_3.3",
+          "kind": "sessional_hymn",
+          "theme": "theotokion",
+          "source_line": 179,
+          "source_incipit": "Пророцы Тя ясно",
+          "doxology": "glory_both_now",
+          "uk": "Отроковице, пророки виразно провістили, що Ти Мати Божа, божественні апостоли проповідували це світові, і ми увірували. Тому всі ми з побожною шаною оспівуємо Тебе й повсякчас визнаємо істинною Богородицею.",
+          "en": "O Maiden, the prophets plainly foretold that you would be the Mother of God, the holy apostles proclaimed it to the world, and we believed. Therefore we all sing of you with reverence and ever confess you to be truly the Theotokos."
+        }
+      ]
+    },
+    {
+      "service": "matins",
+      "slot": "aposticha",
+      "hymns": [
+        {
+          "id": "octoechos.weekday.1.thu.matins.aposticha.1",
+          "kind": "sticheron",
+          "theme": "apostles",
+          "source_line": 340,
+          "source_incipit": "Апостоли славнии",
+          "uk": "Славні апостоли, ви просвітили вселенну. Повсякчас моліть Бога за спасіння душ наших.",
+          "en": "Glorious apostles, you have enlightened the world. Pray to God at all times for the salvation of our souls."
+        },
+        {
+          "id": "octoechos.weekday.1.thu.matins.aposticha.2",
+          "kind": "sticheron",
+          "theme": "apostles",
+          "source_line": 343,
+          "source_incipit": "Петра и Павла",
+          "ref": "octoechos.weekday.1.thu.vespers.aposticha.2",
+          "status": "existing_text_reference"
+        },
+        {
+          "id": "octoechos.weekday.1.thu.matins.aposticha.3",
+          "kind": "sticheron",
+          "theme": "martyrion",
+          "source_line": 346,
+          "source_incipit": "Веселитеся мученицы",
+          "uk": "Веселіться в Господі, мученики, бо ви подвизалися добрим подвигом. Ви протистояли царям і перемогли мучителів. Не злякалися ні вогню, ні меча, ні диких звірів, що пожирали тіла ваші. Підносячи разом з ангелами пісню Христові, ви прийняли вінці з неба. Просіть Його дарувати світові мир, а душам нашим велику милість.",
+          "en": "Rejoice in the Lord, martyrs, for you have fought the good fight. You stood against kings and overcame your tormentors. You feared neither fire nor sword nor the wild beasts that devoured your bodies. As you raised a hymn to Christ with the angels, you received crowns from heaven. Ask Him to grant peace to the world and great mercy to our souls."
+        },
+        {
+          "id": "octoechos.weekday.1.thu.matins.aposticha.4",
+          "kind": "sticheron",
+          "theme": "theotokion",
+          "source_line": 347,
+          "source_incipit": "Радуйся Богородице Дево",
+          "doxology": "glory_both_now",
+          "uk": "Радуйся, Богородице Діво! Радуйся, похвало всієї вселенної! Радуйся, Пречиста Мати Божа благословенна!",
+          "en": "Rejoice, O Virgin Theotokos! Rejoice, glory of the whole world! Rejoice, most pure and blessed Mother of God!"
+        }
+      ]
+    },
+    {
+      "service": "liturgy",
+      "slot": "beatitudes",
+      "hymns": [
+        {
+          "id": "octoechos.weekday.1.thu.liturgy.beatitudes.1",
+          "kind": "beatitude_troparion",
+          "theme": "penitential",
+          "source_line": 352,
+          "source_incipit": "Снедию изведе",
+          "ref": "octoechos.weekday.1.mon.liturgy.beatitudes.1",
+          "status": "existing_text_reference"
+        },
+        {
+          "id": "octoechos.weekday.1.thu.liturgy.beatitudes.2",
+          "kind": "beatitude_troparion",
+          "theme": "apostles",
+          "source_line": 356,
+          "source_incipit": "Концы просветивше",
+          "uk": "Божественним промінням ваших повчань ви просвітили кінці землі й розвіяли темряву лютого безбожництва. Перейшовши до невечірнього Світла, ви повік прославляєтесь як блаженні.",
+          "en": "With the divine rays of your teaching you illumined the ends of the earth and dispelled the darkness of cruel godlessness. Having passed into the light that never sets, you are for ever called blessed."
+        },
+        {
+          "id": "octoechos.weekday.1.thu.liturgy.beatitudes.3",
+          "kind": "beatitude_troparion",
+          "theme": "apostles",
+          "source_line": 359,
+          "source_incipit": "Отческую ипостасную",
+          "uk": "Учні Христові, вас усіх умудрила Іпостасна Премудрість Отця, що була з вами. І ви безумством проповіді умудрили світ і привели його до богопізнання.",
+          "en": "Disciples of Christ, you had with you the very Wisdom of the Father in person, who made you all wise. Through the foolishness of preaching you made the world wise and brought it to the knowledge of God."
+        },
+        {
+          "id": "octoechos.weekday.1.thu.liturgy.beatitudes.4",
+          "kind": "beatitude_troparion",
+          "theme": "martyrion",
+          "source_line": 362,
+          "source_incipit": "Муки претерпевше",
+          "uk": "Страстотерпці Христові, ви витерпіли муки, немов безтілесні, й могутньо перемогли всіх безтілесних ворогів. Тому, всехвальні, вас по праву повіки називають блаженними.",
+          "en": "Martyrs of Christ, you endured torments as though you had no bodies and won a mighty victory over all the bodiless foes. Therefore, all-praised ones, you are rightly called blessed for ever."
+        },
+        {
+          "id": "octoechos.weekday.1.thu.liturgy.beatitudes.5",
+          "kind": "beatitude_troparion",
+          "theme": "triadikon",
+          "source_line": 364,
+          "source_incipit": "Троице поклонимся",
+          "doxology": "glory",
+          "uk": "Вірні, поклонімося Тройці — разом з Отцем Синові й Духові Правому, Єдиниці нероздільній, нерозлучній і єдинопрестольній. Взиваймо до Неї. Свята, свята, свята Ти, Тройце Всечесна!",
+          "en": "Let us, the faithful, worship the Trinity, the Son and the upright Spirit together with the Father, the undivided and inseparable Unity sharing one throne. Let us cry aloud to You, most honoured Trinity, holy, holy, holy are You!"
+        },
+        {
+          "id": "octoechos.weekday.1.thu.liturgy.beatitudes.6",
+          "kind": "beatitude_troparion",
+          "theme": "theotokion",
+          "source_line": 365,
+          "source_incipit": "Блажим Тя",
+          "doxology": "both_now",
+          "uk": "Ублажаємо Тебе, Пречиста, як Ти й провістила, бо Ти народила в плоті Бога, Якого проповідував собор апостолів. Разом з ними випроси нам, Всеоспівана, відпущення гріхів.",
+          "en": "We call you blessed, most pure Virgin, as you foretold, for you bore in the flesh the God whom the company of the apostles proclaimed. Together with them, O Virgin praised by all, obtain for us the forgiveness of our sins."
+        }
+      ]
+    }
+  ],
+  "editorial_notes": [
+    {
+      "id": "octoechos.weekday.1.thu.vespers.lord_i_have_cried.1",
+      "note": "The Greek parallel at line 1131 supports the reading of the Lord as Mediator between God and humanity. The next two stichera differ in that edition."
+    },
+    {
+      "id": "octoechos.weekday.1.thu.matins.kathisma_1.2",
+      "note": "The image of the horses stirring the sea is also present in Greek, line 1174, in a different position."
+    },
+    {
+      "id": "octoechos.weekday.1.thu.matins.kathisma_3.2",
+      "note": "The wording about Myra and myrrh draws on the Greek parallel at line 1181 to clarify the final clause."
+    },
+    {
+      "id": "octoechos.weekday.1.thu.liturgy.beatitudes.5",
+      "note": "Retains the Slavonic expression for the Spirit and the threefold acclamation. The Greek parallel at line 1323 differs."
+    }
+  ],
+  "greek_source_url": "https://azbyka.ru/otechnik/greek/oktoih-na-grecheskom-jazyke/1",
+  "source_locator_note": "Lines in the Church Slavonic reading viewed on 2026-12-30. Use the incipits to locate hymns if the layout changes."
+}

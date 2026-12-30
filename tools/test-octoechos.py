@@ -8,8 +8,8 @@ for lang in ('uk','en'):
     pack=render(records,books,lang)
     if len(sys.argv)>1:
         assert json.loads((Path(sys.argv[1])/f'octoechos-{lang}.json').read_text())==pack
-    assert [sum(b['tone']==t for b in pack) for t in range(1,9)]==[8]+[3]*7
-    assert sum(len(b['groups']) for b in pack)==231
+    assert [sum(b['tone']==t for b in pack) for t in range(1,9)]==[12]+[3]*7
+    assert sum(len(b['groups']) for b in pack)==259
     flagged = [s for b in pack for _,v in b['groups'] for s in v if s[2]]
     assert not flagged
     shared='octoechos.cross-resurrection.8.4.irmos'

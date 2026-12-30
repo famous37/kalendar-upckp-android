@@ -127,6 +127,17 @@ public class ReaderSelectionsTest {
         checkDay();
     }
 
+    @Test public void saturdayPraisesAreSeparateFromTheWeekdayKathismas(){
+        rule.getScenario().onActivity(a->OctoechosReader.show(a,pascha(Locale.forLanguageTag("uk-UA"))));
+        awaitRow("Субота · піснеспіви");
+        openRow("Субота · піснеспіви");
+        excludes("Утреня · Після кафизми 3");
+        openRow("Утреня · На хвалітних");
+        selectable("Прийдіть, усі люди, вшануймо піснями");
+        pressBack();pressBack();pressBack();
+        checkDay();
+    }
+
     @Test public void ukrainianWeekdayHymnsOpenFromTheFirstTone(){
         rule.getScenario().onActivity(a->OctoechosReader.show(a,pascha(Locale.forLanguageTag("uk-UA"))));
         awaitRow("Вівторок · піснеспіви");

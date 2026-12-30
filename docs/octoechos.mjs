@@ -6,7 +6,7 @@ export function bookLabel(title){
 }
 const text=x=>typeof x==='string' && x.trim().length>0;
 export function validBookList(list){
-  if(!Array.isArray(list)||list.length!==29)return false;
+  if(!Array.isArray(list)||list.length!==33)return false;
   const keys=new Set(),tones=new Array(9).fill(0);
   for(const b of list){
     if(!b||!Number.isInteger(b.tone)||b.tone<1||b.tone>8||!text(b.key)||!text(b.title)||
@@ -17,7 +17,7 @@ export function validBookList(list){
     if(!b.groups.every(g=>Array.isArray(g)&&text(g[0])&&Array.isArray(g[1])&&g[1].length&&
       g[1].every(v=>Array.isArray(v)&&text(v[0])&&text(v[1])&&typeof v[2]==='boolean')))return false;
   }
-  return tones.slice(1).every((n,i)=>n===(i===0?8:3));
+  return tones.slice(1).every((n,i)=>n===(i===0?12:3));
 }
 
 export async function showOctoechos(tone,{lang,open,tr,esc}){

@@ -15,7 +15,11 @@ BOOKS = {
     'angels': ('Понеділок · канон ангелам на утрені','Monday · canon to the angels at Matins'),
     'theotokos_supplicatory': ('На понеділок · молебний канон Богородиці на повечір’ї','For Monday · supplicatory canon to the Theotokos at Compline'),
     'monday': ('Понеділок · піснеспіви','Monday · hymns'),
-    'tuesday': ('Вівторок · піснеспіви','Tuesday · hymns')
+    'tuesday': ('Вівторок · піснеспіви','Tuesday · hymns'),
+    'wednesday': ('Середа · піснеспіви','Wednesday · hymns'),
+    'thursday': ('Четвер · піснеспіви','Thursday · hymns'),
+    'friday': ('П’ятниця · піснеспіви','Friday · hymns'),
+    'saturday': ('Субота · піснеспіви','Saturday · hymns')
 }
 KINDS = {
     'irmos': ('Ірмос','Irmos'), 'troparion': ('Тропар','Troparion'),
@@ -25,6 +29,7 @@ KINDS = {
     'cross_theotokion': ('Хрестобогородичний','Cross-Theotokion')
 }
 SLOTS = {
+    'praises': ('На хвалітних','At the Praises'),
     'lord_i_have_cried': ('На «Господи, взиваю»','At “Lord, I have cried”'),
     'aposticha': ('На стиховні','Aposticha'), 'beatitudes': ('Блаженні','Beatitudes'),
     **{'kathisma_'+str(n): ('Після кафизми '+str(n),'After kathisma '+str(n)) for n in (1,2,3)}
@@ -80,12 +85,19 @@ def load():
             for t in data['tones']:
                 add(data['canon'],t['tone'],t['source_url'],t)
         elif 'sections' in data:
-            add(data['liturgical_day'],data['tone'],data['source_url'],data)
+            day=data['liturgical_day']
+            weekday=('monday','tuesday','wednesday','thursday','friday','saturday').index(day)
+            assert data['source_url'].endswith(f"/{data['tone']}_{weekday+2}.html"),day
+            slots=['lord_i_have_cried','aposticha','kathisma_1','kathisma_2',
+                   'praises' if day=='saturday' else 'kathisma_3','aposticha','beatitudes']
+            services=['vespers']*2+['matins']*4+['liturgy']
+            assert [(s['service'],s['slot']) for s in data['sections']]==list(zip(services,slots)),day
+            add(day,data['tone'],data['source_url'],data)
         else:
             for canon in data.get('canons',[data]):
                 add(canon['canon'],data['tone'],data['source_url'],canon)
     expected = {(key,n) for key in BOOKS for n in range(1,9 if key in list(BOOKS)[:3] else 2)}
-    assert set(books)==expected and len(records)==772+88
+    assert set(books)==expected and len(records)==888+88
     return records,books
 
 
@@ -130,7 +142,7 @@ if __name__=='__main__':
     for lang,pack in zip(('uk','en'),packs):
         lines=[entry for book in pack for _,group in book['groups'] for entry in group]
         print(lang,len(pack),'selections',len(lines),'texts',sum(v[2] for v in lines),'provisional placements')
-        assert len(lines)==938 and len({v[1] for v in lines})>650
+        assert len(lines)==1067 and len({v[1] for v in lines})>650
         assert all(any(x[lang]==line[1] for line in lines) for x in records.values() if 'id' in x)
         for target in sys.argv[1:]:
             folder=Path(target)

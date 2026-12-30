@@ -224,6 +224,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 95. Умову парафіяльного призначення збережено біля відповідних читань для кожної ролі. Окремо враховано перенесену утреню після Дня Святого Духа. The qualification stays with the affected office when filtered or reordered. The Tuesday Matins exception is tested independently.
 
+96. Перший глас від середи до суботи. Додано 116 пар перекладів і 13 повторів, включно з суботніми хвалітними. У Chromium після вимкнення мережі звірено весь текст обома мовами. All six weekday selections open offline, with the Saturday Praises in their own section. Editorial review continues.
+
 ### Повторна перевірка · Reproduce
 
 Use the extracted browser artifact from the verified run as `preview`. A raw repository checkout does not contain the generated engine and Bible packs.

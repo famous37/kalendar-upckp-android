@@ -41,7 +41,7 @@ final class OctoechosReader {
             try{
                 JSONArray data=new JSONArray(Artwork.assetText(context,en?"octoechos-en.json":"octoechos-uk.json"));
                 int[] counts=new int[9];
-                if(data.length()!=29)throw new IllegalArgumentException();
+                if(data.length()!=33)throw new IllegalArgumentException();
                 for(int i=0;i<data.length();i++){
                     JSONObject b=data.getJSONObject(i);
                     int n=b.getInt("tone");
@@ -59,7 +59,7 @@ final class OctoechosReader {
                         }
                     }
                 }
-                for(int i=1;i<=8;i++)if(counts[i]!=(i==1?8:3))throw new IllegalArgumentException();
+                for(int i=1;i<=8;i++)if(counts[i]!=(i==1?12:3))throw new IllegalArgumentException();
                 a.runOnUiThread(()->{
                     if(a.isFinishing()||a.isDestroyed()||!dialog.dialog.isShowing())return;
                     page.removeView(loading);
