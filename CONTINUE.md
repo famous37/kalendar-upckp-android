@@ -206,6 +206,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 87. Для 63 основних файлів вебверсії перевіряємо SHA-256 перед встановленням та відновленням. Випробувано підміну файлу Октоїха, відхилення хибної копії, відновлення й читання без мережі. The worker pins a consistent build. Offline storage lists both Octoechos volumes together and verifies integrity before replacing a damaged file.
 
+88. Піснеспіви Мінеї в обох версіях враховують перенесення служби. Дата пам’яті у Синаксарі й іконографії не змінюється. The service plan shows the nominal and assigned dates, marks alternatives, and distinguishes Tuesday Matins. Fixed-date links and name days are preserved.
+
 ### Повторна перевірка · Reproduce
 
 Use the extracted browser artifact from the verified run as `preview`. A raw repository checkout does not contain the generated engine and Bible packs.

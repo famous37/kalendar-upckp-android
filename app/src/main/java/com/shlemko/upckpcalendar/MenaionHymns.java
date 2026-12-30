@@ -211,17 +211,59 @@ final class MenaionHymns {
                 "У твоєму славному народженні творіння знайшло радість, а в день твоєї святої пам’яті, преподобний, отримало розраду від багатьох твоїх чудес. Щедро наділи ними й наші душі та очисти їх від скверни гріхів, щоб ми співали: «Алилуя!»",
                 "Creation found joy at your honoured birth, holy father, and comfort in your many miracles on the day of your sacred memory. Bestow them generously upon our souls and cleanse us of the stain of sin, that we may sing, ‘Alleluia!’")),
     };
+    // Resolve the small set of transferable offices once, including in the web engine.
+    private static final java.util.Map<Integer,FixedLectionary.Entry> TRANSFERS=new java.util.HashMap<>();
+    static {
+        for(FixedLectionary.Entry reading:FixedLectionary.ENTRIES)
+            if(!reading.transfer.isEmpty())TRANSFERS.put(reading.key,reading);
+    }
     static boolean matches(Entry e,int key){
         return e.key==key || (e.key==508&&key==926) || (e.key==1113&&key==127) || (e.key==102&&key==719);
     }
     static List<String> notes(int j,CalendarStyle s,boolean en){
+        return notes(j,s,en,false);
+    }
+    /** Both service readers follow the lectionary. The devotional index remains fixed. */
+    static List<String> serviceNotes(int j,CalendarStyle s,boolean en){
+        return notes(j,s,en,true);
+    }
+    private static List<String> notes(int j,CalendarStyle s,boolean en,boolean service){
         List<String> out=new ArrayList<>();
         if(s==CalendarStyle.GREGORIAN)return out;
         int key=LectionaryCycle.fixedKey(j,s);
-        for(Entry e:ENTRIES)if(matches(e,key)){
-            if(key==926)out.add(en?"Repose of Apostle John the Theologian":"Переставлення апостола Іоана Богослова");
-            else if(key==127)out.add(en?"Translation of the relics of St John Chrysostom":"Перенесення мощей святителя Іоана Золотоустого");
-            else if(key==719)out.add(en?"Uncovering of relics of Venerable Seraphim":"Знайдення мощей преподобного Серафима Саровського");
+        int year=service?s.date(j)[0]:0;
+        for(Entry e:ENTRIES){
+            boolean visible=matches(e,key);
+            // An alias such as 26 September is independent of the main 8 May office.
+            if(service&&(!visible||key==e.key)){
+                FixedLectionary.Entry f=TRANSFERS.get(e.key);
+                if(f!=null){
+                    int[] days=FixedLectionary.serviceDates(f,year,s);
+                    boolean appointed=SaintCoincidences.contains(days,j);
+                    if(visible||appointed){
+                        int fixed=s.jdn(year,e.key/100,e.key%100);
+                        if(days.length>1||days[0]!=fixed){
+                            if(!appointed)out.add(en?e.en:e.uk);
+                            String when=SaintCoincidences.date(days[0],en);
+                            if(days.length>1)when+=(en?" or ":" або ")+SaintCoincidences.date(days[1],en);
+                            boolean matins=e.key==525&&fixed-s.pascha(year)==50;
+                            out.add((en?"Typikon, ch. 48 · Fixed commemoration ":"Типікон, гл. 48 · Нерухома пам’ять ")+
+                                SaintCoincidences.date(fixed,en)+(days.length>1?
+                                    (en?" · Possible services ":" · Можливі дати служби "):
+                                    matins?(en?" · Tuesday Matins ":" · Утреня у вівторок "):
+                                    (en?" · Transferred service ":" · Перенесена служба "))+when+
+                                (en?" (civil dates)":" (цивільні дати)"));
+                        }
+                        if(appointed&&FixedLectionary.conditional(f,j,s))
+                            out.add(en?"Check the local order for these hymns.":"Вживання цих піснеспівів звірте в парафії.");
+                    }
+                    visible=appointed;
+                }
+            }
+            if(!visible)continue;
+            if(e.key==508&&key==926)out.add(en?"Repose of Apostle John the Theologian":"Переставлення апостола Іоана Богослова");
+            else if(e.key==1113&&key==127)out.add(en?"Translation of the relics of St John Chrysostom":"Перенесення мощей святителя Іоана Золотоустого");
+            else if(e.key==102&&key==719)out.add(en?"Uncovering of relics of Venerable Seraphim":"Знайдення мощей преподобного Серафима Саровського");
             else out.add(en?e.en:e.uk);
             Joint pair=e.joint;
             HymnCycle.append(out,e.hymn,en,true,pair==null);

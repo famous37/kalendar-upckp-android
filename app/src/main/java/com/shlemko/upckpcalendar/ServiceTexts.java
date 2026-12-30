@@ -28,7 +28,7 @@ final class ServiceTexts {
         if(CalendarMath.supported(j-1))add(out,en?"Vespers on the preceding evening":"Вечірня напередодні",
                 LiturgyChants.eveningNotes(j-1,style,en));
         add(out,en?"Hymns of the day":"Піснеспіви дня",HymnCycle.notes(j,style,en));
-        add(out,en?"Menaion · proper hymns":"Мінея · окремі піснеспіви",MenaionHymns.notes(j,style,en));
+        add(out,en?"Menaion · proper hymns":"Мінея · окремі піснеспіви",MenaionHymns.serviceNotes(j,style,en));
         add(out,en?"Common Menaion":"Загальна Мінея",CommonMenaion.notes(j,style,en));
         add(out,en?"Psalter · ordinary rule":"Псалтир · рядовий устав",PsalterCycle.notes(j,style,en));
         add(out,en?"Divine Liturgy · chants":"Літургія · піснеспіви",LiturgyChants.notes(j,style,en));

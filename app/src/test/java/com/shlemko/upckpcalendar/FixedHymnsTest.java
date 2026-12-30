@@ -17,6 +17,39 @@ public class FixedHymnsTest {
         return MenaionHymns.notes(style.jdn(2027,key/100,key%100),style,en);
     }
 
+    @Test public void transferredOfficeAndFixedReadingEditionStayDistinct(){
+        CalendarStyle s=CalendarStyle.JULIAN;
+        for(int[] d:new int[][]{{2026,6,7,5},{2025,6,7,5},{2020,6,7,4},{1983,5,6,9}}){
+            int fixed=CalendarMath.gregorianToJdn(d[0],d[1],d[2]);
+            int actual=CalendarMath.gregorianToJdn(d[0],d[1],d[3]);
+            for(boolean en:new boolean[]{true,false}){
+                List<String> original=MenaionHymns.notes(fixed,s,en);
+                assertEquals(5,original.size());
+                for(int day:new int[]{fixed,actual}){
+                    List<String> rows=MenaionHymns.serviceNotes(day,s,en);
+                    assertTrue(rows.contains(original.get(0)));
+                    String reference=String.join(" ",rows);
+                    assertTrue(reference.contains(SaintCoincidences.date(fixed,en)));
+                    assertTrue(reference.contains(SaintCoincidences.date(actual,en)));
+                    assertTrue(reference.contains(en?"Typikon, ch. 48":"Типікон, гл. 48"));
+                    for(int i:new int[]{2,4})
+                        assertEquals(day==actual?1:0,Collections.frequency(rows,original.get(i)));
+                    int count=0;
+                    for(ServiceTexts.Section part:ServiceTexts.forDay(day,s,en))
+                        if(part.title.equals(en?"Menaion · proper hymns":"Мінея · окремі піснеспіви")){
+                            assertEquals(rows,part.rows);
+                            count++;
+                        }
+                    assertEquals(1,count);
+                }
+                assertTrue(MenaionHymns.serviceNotes(actual,CalendarStyle.GREGORIAN,en).isEmpty());
+            }
+        }
+        for(int key:new int[]{127,719,926,611,825}){
+            int j=s.jdn(2026,key/100,key%100);
+            assertEquals(MenaionHymns.notes(j,s,true),MenaionHymns.serviceNotes(j,s,true));
+        }
+    }
     @Test public void dateTitleAndToneAgreement(){
         for(int[] expected:DATES){
             int key=expected[0];

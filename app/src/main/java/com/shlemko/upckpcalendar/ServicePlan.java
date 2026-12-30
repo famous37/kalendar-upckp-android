@@ -70,7 +70,7 @@ final class ServicePlan implements LiturgicalDetails.Sink {
         section(CHANTS,MATINS,en?"Matins · hymns":"Утреня · піснеспіви",morning);
         section(CHANTS,LITURGY,en?"Divine Liturgy · chants":"Літургія · піснеспіви",liturgy);
         section(COMMON,GENERAL,en?"Hymns of the day":"Піснеспіви дня",shared);
-        section(COMMON,GENERAL,en?"Menaion · proper hymns":"Мінея · окремі піснеспіви",MenaionHymns.notes(j,s,en));
+        section(COMMON,GENERAL,en?"Menaion · proper hymns":"Мінея · окремі піснеспіви",MenaionHymns.serviceNotes(j,s,en));
         section(COMMON,GENERAL,en?"Common Menaion":"Загальна Мінея",CommonMenaion.notes(j,s,en));
         section(PSALMS,GENERAL,en?"Psalter · ordinary rule for the day":"Псалтир · рядовий устав дня",PsalterCycle.notes(j,s,en));
     }

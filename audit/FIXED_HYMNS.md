@@ -35,3 +35,9 @@ The source texts are traditional public-domain hymns. The Menaion links locate t
 Зафіксовані дати не визначають ранг чи перенесення служби. Окремі тексти замінили загальні зразки 17, 20 й 25 січня, 11 червня та 23 жовтня. У червневому кондаку Варфоломію вжито образ сонця вселенної, у серпневому — сонця Церкви. Пам’яті Матфія та Матфея, трьох апостолів на ім’я Яків і двох окремих днів знайдення глави Предтечі мають самостійні записи.
 
 No ranks or service transfers are inferred. The fixed propers replace five common entries. The two kontakia for Bartholomew retain the distinct images of the sun of the world in June and the sun of the Church in August. `FixedHymnsTest` checks the fixed lectionary keys and titles, language, tone, the two joint offices, and the shared service text output. It checks for duplicate weekday texts on matching Mondays and Thursdays in both calendar styles over 1900–2299. `ApostleHymnsTest` preserves the earlier nine dates and distinguishes James of Jerusalem from the sons of Zebedee and Alphaeus. The Gregorian-mode exclusion is unchanged.
+
+## Дата пам’яті й дата служби · Fixed and transferred dates
+
+У покажчику пам’ятей, житіях та іконографії збережено нерухому дату. Розділ богослужіння й добірки для священника, дяка та реґента враховують засвідчене перенесення. Обидві дати показано за цивільним календарем. Для кількох можливих дат наведено варіянти. Окрему вказівку щодо утрені не поширено на всю службу.
+
+The service reader uses the same assignments as the fixed lectionary. On a transferred commemoration it keeps the title and shows a cross-reference at the nominal date. The proper hymn pair appears at the assigned service. Alternative dates carry a local-order note. See [the source review](MARK_CHAPTERS.md). The web audit tests both language variants, including 2099 and 2799, with independent offsets.

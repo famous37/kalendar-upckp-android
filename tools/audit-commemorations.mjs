@@ -19,7 +19,9 @@ const tones={'01-04':[3,2],'01-16':[4,2],'01-17':[4,2],'01-20':[4,8],'01-25':[1,
              '12-06':[4,3],'12-12':[1,2],'04-25':[3,2],'04-30':[3,2],'06-19':[1,2],'06-30':[4,2],'10-06':[2,4],
              '10-09':[3,2],'10-18':[5,2],'11-14':[3,8],'11-16':[3,4]};
 const years=[2027,2099,2100,2799,2800];
-const results={lives:records.length,dates:records.reduce((n,s)=>n+s.dates.length,0),
+// Independent transfer fixtures, offsets from the fixed commemoration in this sample.
+const transfers={'2099/julian/05-25':[-2],'2799/julian/05-25':[-3],'2099/revised/02-24':[-2,4]};
+const results={transferDates:0,lives:records.length,dates:records.reduce((n,s)=>n+s.dates.length,0),
   sources:records.reduce((n,s)=>n+s.sources.length,0),portraits:records.filter(s=>s.artId).length,
   events:events.length,years,nameDayCases:0,historyCases:0,hymnCases:0,restrictedCases:0};
 for(const [index,style] of ['julian','revised','gregorian'].entries())for(const lang of ['uk','en']){
@@ -55,16 +57,32 @@ for(const [index,style] of ['julian','revised','gregorian'].entries())for(const 
         continue;
       }
       assert.equal(proper.length,1);
-      const rows=proper[0].rows;
-      assert.equal(rows.length,second?9:5,date);
-      assert.equal(rows[1],(en?'Troparion · tone ':'Тропар · глас ')+troparion);
-      assert.equal(rows[second?4:3],(en?'Kontakion · tone ':'Кондак · глас ')+kontakion);
-      if(second){
-        assert.equal(rows[7],(en?'Kontakion · tone ':'Кондак · глас ')+second);
-        assert.equal(rows[3],date==='06-11'?(en?'Apostle Barnabas':'Апостол Варнава'):(en?'Apostle Titus':'Апостол Тит'));
-        assert.equal(rows[6],en?'Apostle Bartholomew':'Апостол Варфоломій');
+      const offsets=transfers[[year,style,date].join('/')];
+      const reference=en?'Typikon, ch. 48':'Типікон, гл. 48';
+      if(offsets){
+        assert.equal(proper[0].rows.length,2);
+        assert(proper[0].rows.some(x=>x.includes(reference)));
       }
-      for(const line of second?[rows[2],rows[5],rows[8]]:[rows[2],rows[4]])assert(line.length>40 && /[А-Яа-яІіЇїЄєҐґ]/.test(line)===!en);
+      for(const offset of offsets||[0]){
+        const rows=offset?JSON.parse(serviceTexts(j+offset,index,lang)).find(s=>s.title===proper[0].title).rows:proper[0].rows;
+        if(offset){
+          assert(rows.some(x=>x.includes(reference)));
+          assert(rows.includes(proper[0].rows[0]));
+          const start=rows.indexOf(proper[0].rows[0]);
+          assert.equal(start,offsets.length===2?2:1);
+          rows.splice(0,start);
+          results.transferDates++;
+        }
+        assert.equal(rows.length,second?9:5,year+'/'+style+'/'+date);
+        assert.equal(rows[1],(en?'Troparion · tone ':'Тропар · глас ')+troparion);
+        assert.equal(rows[second?4:3],(en?'Kontakion · tone ':'Кондак · глас ')+kontakion);
+        if(second){
+          assert.equal(rows[7],(en?'Kontakion · tone ':'Кондак · глас ')+second);
+          assert.equal(rows[3],date==='06-11'?(en?'Apostle Barnabas':'Апостол Варнава'):(en?'Apostle Titus':'Апостол Тит'));
+          assert.equal(rows[6],en?'Apostle Bartholomew':'Апостол Варфоломій');
+        }
+        for(const line of second?[rows[2],rows[5],rows[8]]:[rows[2],rows[4]])assert(line.length>40 && /[А-Яа-яІіЇїЄєҐґ]/.test(line)===!en);
+      }
       results.hymnCases++;
     }
   }
