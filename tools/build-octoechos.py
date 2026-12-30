@@ -204,6 +204,9 @@ def render(records,books,lang):
                 label=SERVICES[section['service']][i]+' · '+SLOTS[section['slot']][i]
                 groups.append([label,[verse(h) for h in section['hymns']]])
         title=BOOKS[key][i]
+        if key=='theotokos_supplicatory' and tone==4:
+            title=('На понеділок · канон Богородиці на повечір’ї',
+                   'For Monday · canon to the Theotokos at Compline')[i]
         if key=='theotokos_supplicatory_thursday' and tone==3:
             title=('На четвер · молебний канон Богородиці на повечір’ї',
                    'For Thursday · supplicatory canon to the Theotokos at Compline')[i]

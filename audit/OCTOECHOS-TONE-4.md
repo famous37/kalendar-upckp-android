@@ -130,3 +130,25 @@ Friday Vespers, two sets of Saturday sessional hymns, the Praises, the Matins ap
 - At the Praises the doxology is divided between the funeral sticheron at 360 and the Theotokion at 361.
 - Ukrainian 245 continues at 247. The Greek aposticha add a separate funeral hymn at 762 before the Theotokion. Neither Slavonic witness has it here.
 - The two operations and the two wills in Christ are expressly affirmed in the Slavonic and the Greek.
+
+## Tone 4 Monday compline canon
+
+Order by group is 5,5,5,5,5,1,5,5,5. The first, third, eighth and ninth irmoi are shared with the Sunday Resurrection canon. No full Greek comparison of the Compline troparia was available.
+
+The repository renderer checked the isolated 41-position selection in Ukrainian and English. The 9 groups contain 37 new bilingual records and 4 references. All references resolved. Translations are working drafts for editorial review.
+
+- [Source](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/4_2.html)
+- [Parallel source](https://octoechos.org/t4-2-monday.html)
+- [Ukrainian comparison source](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-4-nedilya/)
+- [Irmos comparison source](https://azbyka.ru/otechnik/greek/irmologij-i-samoglasny-na-grecheskom-jazyke/)
+
+Checked 2026-12-30. Slavonic 63–148, parallel 469–554 and Ukrainian Sunday evening 514–604. Greek Heirmologion line locators apply to the irmoi only.
+
+The Sunday evening heading names a canon to the Theotokos without a further qualification. The legacy selection key is retained. There are eight odes with 32 troparia and the two doxology cues per ode. After ode six sing the Kyrie three times and the combined doxology before the sessional in Tone 4. The end specifies a prostration after It is truly meet and plural troparia after the Lord’s Prayer.
+
+- Ukrainian 532 runs the first two troparia of ode three together. Both are distinct in the Slavonic.
+- Greek 4960–4964 parallels the shorter Slavonic text. The phrase at Greek 4966 about the earth being full of praise is absent here.
+- Simon the sorcerer is explicitly named in both Slavonic versions and Ukrainian 564.
+- The sessional heading gives the tone and no model.
+- The object of veneration is understood as the One born of Mary. The Ukrainian witness uses the noun for nativity.
+- Both Slavonic endings specify several troparia after the Lord’s Prayer, while Ukrainian 604 uses the singular. All three specify a prostration.

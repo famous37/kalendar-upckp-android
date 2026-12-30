@@ -82,6 +82,22 @@ for lang in ('uk','en'):
     wed_sessional=evenings3[2]['groups'][5][1][0]
     assert wed_sessional[1]==third_week[2]['groups'][2][1][2][1]
     assert wed_sessional[0]!=third_week[2]['groups'][2][1][2][0]
+    evenings4=[b for b in compline if b['tone']==4]
+    for b in evenings4:
+        d=b['day']
+        assert ('молебний' if lang=='uk' else 'supplicatory') not in b['title']
+        closing=b['closing']
+        assert ('Трисвяте' if lang=='uk' else 'Trisagion') in closing
+        assert ('Отче наш' if lang=='uk' else 'Lord’s Prayer') in closing
+        prostration=('земний поклін' if lang=='uk' else 'a prostration') in closing
+        assert prostration==(d in (2,4,5,7)),d
+        assert (bow in closing or prostration)==(d!=3)
+        assert ('виголос' if lang=='uk' else 'exclamation') not in closing
+        plural='тропарі.' if lang=='uk' else 'the troparia.'
+        singular='тропар.' if lang=='uk' else 'the troparion.'
+        assert (singular if d in (6,7) else plural) in closing
+    for i,o in ((0,1),(1,3),(7,8),(8,9)):
+        assert evenings4[0]['groups'][i][1][0][1]==records[f'HymnCycle.resurrectionIrmos(4,{o})'][lang]
     shared_opening=records['HymnCycle.resurrectionIrmos(2,1)'][lang]
     for b in pack:
         if b['tone']==2 and b['key'] in ['first_resurrection','theotokos_supplicatory',
