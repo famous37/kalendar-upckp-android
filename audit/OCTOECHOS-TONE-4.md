@@ -202,3 +202,27 @@ Church Slavonic 63–150, parallel Slavonic 477–564, Ukrainian Wednesday Compl
 - [Слов’янська паралель](https://octoechos.org/t4-5-thursday.html)
 - [Українське видання](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-4-sereda/)
 - [Грецький Ірмологій](https://azbyka.ru/otechnik/greek/irmologij-i-samoglasny-na-grecheskom-jazyke/)
+
+## Tone 4 Friday compline canon
+
+The canon includes eight irmoi, four troparia per ode and the sessional hymn after ode 6. Six irmoi are shared with Sunday, one with Wednesday, and one supplied here. The last troparion of ode 5 and the sessional hymn portray the Mother at the Cross.
+
+Both languages passed a separate render with the calendar generator. 9 groups, 41 positions, 33 new bilingual texts and 8 references. All references resolved. The translations await editorial review.
+
+- [Source](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/4_6.html)
+- [Parallel source](https://octoechos.org/t4-6-friday.html)
+- [Slavonic comparison](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/01_bogorodichnik_kniga/bogorodichnik/4-5.html)
+- [Irmos comparison source](https://blagovist.info/irmolohiy/irmosy-hlas-4)
+- [Greek irmos source](https://azbyka.ru/otechnik/greek/irmologij-i-samoglasny-na-grecheskom-jazyke/)
+- [Ukrainian comparison source](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-4-chetver/)
+
+Consulted 2026-12-30. Slavonic 70–155, parallel 483–568, Bogorodichnik 30–110, Ukrainian Thursday evening 296–386. Greek comparisons refer to corresponding irmoi in the Heirmologion, not to the full Compline text.
+
+Thursday Compline for liturgical Friday. The Bogorodichnik adds a refrain at 32 and separate prayers from 111 onwards. They are outside the Slavonic Octoechos order.
+
+- The final participle is feminine in both weekday witnesses. The irmos is shared with Wednesday Compline, where the Mother grants peace.
+- Bogorodichnik 67 clarifies the rare word for new wine and reads the verb as dripping. Ukrainian 340 confirms the wine image. The enemies are forgiven their drunkenness.
+- The ode 6 irmos celebrates the Mother of God. It differs from the sea imagery of the Sunday Cross and Resurrection canon. The calendar also has a comparable Common katavasia, outside the supported Octoechos references.
+- The text is shared with Friday Matins 175. The Slavonic participles vary between lifted and being lifted. The rubric before this hymn includes Lord, have mercy three times, Glory and Both now.
+- Both Slavonic versions and Ukrainian 380 retain pasture as the image for the place where sin feeds.
+- The Slavonic closing direction specifies a bow. Ukrainian 386 specifies a bow to the ground. Both have a single troparion.
