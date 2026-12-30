@@ -312,8 +312,8 @@ dialog[data-kind=reader] .dialog-body>.rubrics{max-inline-size:var(--reading-wid
   }
   header,#mobileNav,dialog[open] .dialog-head {
     background:rgba(var(--bar-rgb),var(--bar-alpha));
-    -webkit-backdrop-filter:blur(3px) saturate(120%);
-    backdrop-filter:blur(3px) saturate(120%);
+    -webkit-backdrop-filter:blur(14px) saturate(135%);
+    backdrop-filter:blur(14px) saturate(135%);
     text-shadow:0 1px 3px var(--bar-shadow),0 0 7px var(--bar-shadow)
   }
   header,dialog[open] .dialog-head{box-shadow:inset 0 -1px var(--bar-edge);border:0}
@@ -326,7 +326,12 @@ dialog[data-kind=reader] .dialog-body>.rubrics{max-inline-size:var(--reading-wid
   .nav-button.active .glyph{box-shadow:inset 0 0 0 1px var(--bar-edge)}
   .panel,.actions,.search-field,.pdfPreview{background:rgba(var(--sheet-rgb),.62)}
   .cover{background:color-mix(in srgb,var(--cover) 78%,transparent)}
-  dialog[open],#toast{background:rgba(var(--sheet-rgb),.84)}
+  dialog[open],#toast{background:rgba(var(--sheet-rgb),.86)}
+  dialog[open]:not(.art-dialog){
+    box-shadow:inset 0 0 0 1px var(--bar-edge),0 12px 48px rgba(20,10,12,.2);
+    -webkit-backdrop-filter:blur(18px) saturate(120%);
+    backdrop-filter:blur(18px) saturate(120%)
+  }
   #toast{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
   dialog[open] :is(input,textarea,select),#pdfForm :is(input,select),#remForm input{
     background-color:rgba(var(--bar-rgb),.52)
@@ -335,11 +340,12 @@ dialog[data-kind=reader] .dialog-body>.rubrics{max-inline-size:var(--reading-wid
   #pdfForm button,#remForm button{background:rgba(118,40,58,.92)}
   #pdfResult .previewBar button{background:var(--tint)}
   @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-    header,#mobileNav,dialog[open] .dialog-head{--bar-alpha:.76}
+    header,#mobileNav,dialog[open] .dialog-head{--bar-alpha:.94}
   }
 }
 @media (prefers-reduced-transparency:reduce), (forced-colors:active) {
-  header,#mobileNav,dialog[open],dialog[open] .dialog-head,#toast{
+  dialog[open]::backdrop{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .panel,.actions,.search-field,.pdfPreview,header,#mobileNav,dialog[open],dialog[open]:not(.art-dialog),dialog[open] .dialog-head,#toast{
     background:rgb(var(--bar-rgb));backdrop-filter:none;-webkit-backdrop-filter:none;text-shadow:none
   }
 }

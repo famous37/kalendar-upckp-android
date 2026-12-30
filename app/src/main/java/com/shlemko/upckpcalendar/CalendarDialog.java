@@ -55,7 +55,10 @@ final class CalendarDialog {
             }
         };
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackground(compact?ui.shape(ui.surface,SHEET_RADIUS,ui.border):new ColorDrawable(ui.bg));
+        boolean frosted = compact && android.os.Build.VERSION.SDK_INT >= 31
+                && a.getWindowManager().isCrossWindowBlurEnabled();
+        int glass=(ui.surface & 0x00ffffff) | (frosted ? 0xd6000000 : 0xf2000000);
+        root.setBackground(compact?ui.shape(glass,SHEET_RADIUS,ui.border):new ColorDrawable(ui.bg));
         if(compact)root.setClipToOutline(true);
         root.setFocusableInTouchMode(true);
         root.setDescendantFocusability(android.view.ViewGroup.FOCUS_BEFORE_DESCENDANTS);
@@ -109,7 +112,13 @@ final class CalendarDialog {
         w.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE|WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN);
         if(compact){
             w.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
-            w.setDimAmount(.48f);
+            w.setDimAmount(frosted ? .28f : .44f);
+            if (android.os.Build.VERSION.SDK_INT >= 31 && frosted) {
+                w.addFlags(WindowManager.LayoutParams.FLAG_BLUR_BEHIND);
+                WindowManager.LayoutParams params=w.getAttributes();
+                params.setBlurBehindRadius(ui.dp(12));
+                w.setAttributes(params);
+            }
             w.setGravity(Gravity.CENTER);
             dialog.setCanceledOnTouchOutside(true);
         }else{

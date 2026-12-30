@@ -65,6 +65,6 @@ final class SystemBars {
     static GradientDrawable scrim(int color,boolean top){
         int rgb=color&0x00ffffff;
         return new GradientDrawable(top?GradientDrawable.Orientation.TOP_BOTTOM:GradientDrawable.Orientation.BOTTOM_TOP,
-            new int[]{rgb|0xf2000000,rgb|0xd9000000});
+            new int[]{rgb|0xed000000,rgb|0xde000000,rgb|0xc5000000});
     }
 }
