@@ -1,3 +1,4 @@
+import {dietKey,hideDiet} from './fasting.mjs';
 import {MAX_JDN} from './calendar-core.mjs';
 
 const key='upckp_day_layout_v1',iconKey='upckp_icons';
@@ -71,6 +72,10 @@ export function showDayLayout({state,tr,open,render,back}){
       .map(([name,label])=>'<button class="text-button" type="button" data-preset="'+name+'">'+label+'</button>').join('')+'</div>'+
     '<section class="personal-section"><h3>'+tr('Розділи','Sections')+'</h3><p>'+tr('Виберіть, що показувати. Змініть число, щоб пересунути розділ.',
       'Choose what to display. Change a number to move a section.')+'</p><div id="layoutRows"></div></section>'+
+    '<label class="layout-check"><input type="checkbox" id="hideDiet" '+(hideDiet()?'checked':'')+'>'+
+    tr('Приховати відомості про їжу','Hide dietary details')+'</label>'+
+    '<p class="muted">'+tr('У календарі й уставі залишаться назви та дати постів.',
+      'Keep fasting dates and periods in the calendar and rubrics.')+'</p>'+
     '<section class="personal-section"><h3>'+tr('Вечірня підготовка','Evening preparation')+'</h3>'+
     '<label class="layout-check"><input type="checkbox" id="dayEvening" '+(draft.evening?'checked':'')+'>'+tr('Завтрашнє богослужіння','Tomorrow’s service')+'</label>'+
     '<p class="muted">'+tr('О вибраній годині з’явиться посилання на завтра. Поставте «До богослужіння» на перше місце, щоб читання на сторінці змінилися автоматично. Цивільна дата залишиться.',
@@ -113,11 +118,14 @@ export function showDayLayout({state,tr,open,render,back}){
     if(time.value){const [h,m]=time.value.split(':').map(Number);draft.minutes=h*60+m}
     const icons=!draft.hidden.includes('icons');
     try{
-      const old=localStorage.getItem(iconKey);
+      const old=localStorage.getItem(iconKey),before=localStorage.getItem(dietKey);
       localStorage.setItem(iconKey,JSON.stringify(icons));
-      try{localStorage.setItem(key,JSON.stringify(draft))}
-      catch(error){
+      try{
+        localStorage.setItem(dietKey,JSON.stringify(form.querySelector('#hideDiet').checked));
+        localStorage.setItem(key,JSON.stringify(draft));
+      }catch(error){
         if(old===null)localStorage.removeItem(iconKey);else localStorage.setItem(iconKey,old);
+        if(before===null)localStorage.removeItem(dietKey);else localStorage.setItem(dietKey,before);
         throw error;
       }
     }catch{

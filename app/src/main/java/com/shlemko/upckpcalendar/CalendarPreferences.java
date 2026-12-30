@@ -17,6 +17,13 @@ final class CalendarPreferences {
         try { return p.getString(key,fallback); }
         catch(ClassCastException e) { return fallback; }
     }
+    static boolean hideDiet(Context c){
+        try{return prefs(c).getBoolean("hide_diet",false);}
+        catch(ClassCastException e){return false;}
+    }
+    static boolean showDietaryDetails(Context c,ChurchDate day){
+        return !hideDiet(c)&&day.calendarStyle!=CalendarStyle.GREGORIAN;
+    }
     static boolean churchFirst(Context c) {
         try{return prefs(c).getBoolean("church_first",true);}
         catch(ClassCastException ignored){return true;}

@@ -81,7 +81,7 @@ if(process.argv.includes('--browser')){
       await page.route('**/*',route=>{
         const file=new URL(route.request().url()).pathname.slice(1);
         if(!file)return route.fulfill({contentType:'text/html',body:'<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/calendar.css"><link rel="stylesheet" href="/overview.css"><dialog id="dialog"></dialog>'});
-        if(!['calendar.css','overview.css','calendar-core.mjs','day-links.mjs','overview.mjs'].includes(file))return route.abort();
+        if(!['calendar.css','overview.css','calendar-core.mjs','day-links.mjs','fasting.mjs','overview.mjs'].includes(file))return route.abort();
         return route.fulfill({contentType:file.endsWith('css')?'text/css':'text/javascript',body:readFileSync(new URL('../docs/'+file,import.meta.url))});
       });
       await page.goto('http://calendar.test/');

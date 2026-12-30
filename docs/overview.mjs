@@ -1,3 +1,4 @@
+import {countdown,displayFast,visibleRubrics} from './fasting.mjs';
 import {gJdn,jdnToGreg,mdays,encodeDate,MIN_JDN,MAX_JDN} from './calendar-core.mjs';
 import {dayHash} from './day-links.mjs';
 
@@ -115,9 +116,11 @@ export function createOverview({state,tr,open,esc,rec,exactTitles,styleLabel,fd,
       try{
         const e=JSON.parse(androidDay(j,i,state.lang));
         const names=exactTitles(e).join(' · ')||e.saints[0]||tr('Без окремого свята','No special feast');
-        const fast=e.fasting||tr('Піст не зазначено','No fast marked');
+        const fast=displayFast(e.fasting||tr('Піст не зазначено','No fast marked'));
+        const status=countdown(j,style,tr,fd);
         return '<section class="ov-card">'+heading+'<p class="ov-date">'+esc(fd(e.old))+'</p>'+
-          '<p>'+esc(names)+'</p>'+memorialLine(memorialOf(e),names)+'<p class="muted">'+esc(fast)+'</p>'+
+          '<p>'+esc(names)+'</p>'+memorialLine(memorialOf(e),names)+'<p class="muted">'+tr('За календарем · ','Calendar · ')+esc(fast)+'</p>'+
+          (status?'<p class="muted" style="white-space:pre-line">'+esc(status)+'</p>':'')+
           (style==='gregorian'?'<p class="muted">'+tr('Західна пасхалія. Читання подано в межах наявних календарних даних.',
             'Western Paschalion. Readings follow the limits of the available calendar.')+'</p>':'')+
           '<details data-rubrics="'+i+'"><summary>'+tr('Читання та устав','Readings and rubrics')+'</summary><div></div></details></section>';
@@ -131,7 +134,8 @@ export function createOverview({state,tr,open,esc,rec,exactTitles,styleLabel,fd,
     if(target.childElementCount)return;
     try{
       const r=JSON.parse(androidDetails(j,+slot.dataset.rubrics,state.lang));
-      target.innerHTML=r.rows.map(row=>{
+      const style=styles[+slot.dataset.rubrics],day=JSON.parse(androidDay(j,+slot.dataset.rubrics,state.lang));
+      target.innerHTML=visibleRubrics(r.rows,day,style,tr).map(row=>{
         if(row.kind==='link')return '<details><summary>'+esc(row.text)+'</summary><p>'+esc(r.guidance)+'</p></details>';
         if(['heading','subheading'].includes(row.kind))return '<h4>'+esc(row.text)+'</h4>';
         if(row.kind!=='meta'&&hasReading?.(row.text))return '<button type="button" class="rubric-text scripture-ref" data-action="passage">'+esc(row.text)+'</button>';
@@ -144,7 +148,7 @@ export function createOverview({state,tr,open,esc,rec,exactTitles,styleLabel,fd,
       '<article'+(j===state.j?' class="ov-current"':'')+'><strong>'+esc(weekday(j))+' · '+civil(j)+'</strong>'+
       (feast||saint?'<p'+(great?' class="ov-major"':'')+'>'+esc(feast||saint)+'</p>':'')+
       memorialLine(memorial,feast||saint)+
-      (fast?'<p class="ov-fast">'+esc(fast)+'</p>':'')+
+      (fast?'<p class="ov-fast">'+esc(displayFast(fast))+'</p>':'')+
       (free?'<p class="ov-free">'+esc(free)+'</p>':'')+
       '<div class="ov-actions">'+calendarButton(j)+compareButton(j)+'</div></article>').join('');
   }

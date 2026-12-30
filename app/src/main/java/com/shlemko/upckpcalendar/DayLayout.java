@@ -46,6 +46,10 @@ final class DayLayout {
         ui.above(body,ui.metadata(en?"Choose what to display. Tap a number to move a section.":
                 "Виберіть, що показувати. Торкніться числа, щоб пересунути розділ.",ui.muted),6);
         ui.above(body,rows,8);sections();
+        CalendarToggle hideDiet=ui.toggle(en?"Hide dietary details":"Приховати відомості про їжу",
+                en?"Keep fasting dates and periods in the calendar and rubrics.":
+                "У календарі й уставі залишаться назви та дати постів.",CalendarPreferences.hideDiet(a));
+        ui.above(body,hideDiet,12);
         ui.heading(body,en?"Evening preparation":"Вечірня підготовка");
         CalendarToggle evening=ui.toggle(en?"Tomorrow’s service":"Завтрашнє богослужіння",
                 en?"At the chosen time, show a link to tomorrow’s service. Place Service preparation first to switch the readings on this page automatically. The civil date stays unchanged.":
@@ -62,6 +66,7 @@ final class DayLayout {
             a.prefs.edit().putString("day_order_v1",android.text.TextUtils.join(",",draft.order))
                     .putStringSet("day_hidden_v1",new HashSet<>(draft.hidden))
                     .putBoolean("show_icons",draft.visible("icons"))
+                    .putBoolean("hide_diet",hideDiet.isChecked())
                     .putBoolean("day_evening",draft.evening)
                     .putInt("day_evening_minutes",draft.minutes).apply();
             dialog.dismiss();a.refreshSettings();CalendarWidget.refreshAll(a);

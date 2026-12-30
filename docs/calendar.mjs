@@ -1,3 +1,4 @@
+import {dayFasting,visibleRubrics,displayFast} from './fasting.mjs';
 import {attachWeekWidgets} from './week-widgets.mjs';
 import {serviceChoices,openOffice,inlineOffice} from './service-reader.mjs';
 import {showOfflinePacks} from './offline-packs.mjs';
@@ -115,7 +116,7 @@ function service(j){
 }
 function openRubrics(j=state.j){
  const r=JSON.parse(androidDetails(j,styleIndex(),state.lang));
- const content=r.rows.map(x=>{
+ const content=visibleRubrics(r.rows,rec(j),state.style,tr).map(x=>{
    if(x.kind==='heading')return '<h3 class="rubric-heading">'+esc(x.text)+'</h3>';
    if(x.kind==='subheading')return '<h4 class="rubric-heading">'+esc(x.text)+'</h4>';
    if(x.kind==='link')return '<details class="rubric-guidance"><summary>'+esc(x.text)+'</summary><p>'+esc(r.guidance)+'</p></details>';
@@ -178,7 +179,7 @@ function day(){let e=rec(state.j),a=state.church?e.old:e.civil,b=state.church?e.
  icons:()=>(state.icons?(work?'<button class="art" style="--art-ratio:'+(work.width/work.height)+'" data-action="art" aria-label="'+tr('Відкрити ікону','Open icon')+'"><img src="./data/art/'+work.id+'.webp" alt="'+esc(state.lang==='uk'?work.title:titleEn(work))+'" width="'+work.width+'" height="'+work.height+'" decoding="async"></button>':''):'')+(state.icons&&work&&!feasts.length?'<p class="art-caption">'+esc(state.lang==='en'?titleEn(work):work.title)+'</p>':'')+e.related.map(r=>'<button class="result related" data-j="'+r.j+'"><span class="name">'+esc(r.label)+'<small>'+esc(fd(styleDate(r.j,state.style))+(state.style==='gregorian'?'':' · '+fd(jdnToGreg(r.j))))+'</small></span>'+ico('right')+'</button>').join('') +additionalIcon(e),
  readings:()=>'<button class="result rubric-link" data-action="rubrics"><span class="name">'+tr('Читання та устав','Readings and rubrics')+'</span>'+ico('right')+'</button>',
  service:()=>'<button class="result rubric-link" data-action="service:'+e.j+'"><span class="name">'+tr('До богослужіння','Service preparation')+'</span>'+ico('right')+'</button>',
- fasting:()=>(e.fasting?'<p class="fast-note">'+esc(e.fasting)+'</p>':''),
+ fasting:()=>dayFasting(e,{state,tr,esc,fd,androidDetails}),
  personal:()=>personalLink(e),
  saints:()=>(e.saints.length?'<section class="saints"><h2>'+tr('Святі та пам’яті дня','Saints and commemorations')+'</h2><button type="button" class="text-button" data-action="synaxarion">'+tr('Синаксар','Synaxarion')+'</button>'+e.saints.map(saintRow).join('')+'</section>':'')
 })+dayActions()+'</section><aside><section class="panel">'+monthHeader(true)+grid(true)+'</section><section class="panel upcoming"><h2>'+tr('Найближчі свята','Upcoming feasts')+'</h2>'+upcoming()+'</section></aside></div>'}
@@ -189,7 +190,7 @@ function quickWeek(){
  const j=state.j,e=rec(j),w=credits.find(x=>x.id===e.art);
  const groups=[tr('До Пасхи','Pascha countdown'),tr('Пости на сім днів','Fasting · seven days'),tr('Найближчі великі свята','Upcoming great feasts'),tr('Євангеліє дня','Gospel of the day')];
  const html=groups.map((title,i)=>{
-   const rows=JSON.parse(highlights(j,styleIndex(),state.lang,i+1));
+   const rows=JSON.parse(highlights(j,styleIndex(),state.lang,i+1)).map(text=>i===1?displayFast(text):text);
    if(!rows.length)return '';
    return '<h3>'+title+'</h3>'+rows.map(t=>i===3&&hasReading(t)?
     '<button type="button" class="scripture-ref" data-action="passage">'+esc(t)+'</button>':'<p>'+esc(t)+'</p>').join('');

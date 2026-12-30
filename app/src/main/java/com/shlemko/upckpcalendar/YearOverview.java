@@ -345,7 +345,8 @@ public final class YearOverview {
             String detail=d.feast.isEmpty()?cd.record(a.data).headline():d.feast;
             String memorial=marks.get(j).memorial;
             if(!memorial.isEmpty()&&!detail.contains(memorial))detail+="\n"+memorial;
-            box.addView(ui.link(0,cd.weekday()+" · "+civil(j),detail+"\n"+fasting(cd,en,true),()->compare(d.jdn)));
+            String fast=FastingPeriod.display(fasting(cd,en,true),CalendarPreferences.hideDiet(a));
+            box.addView(ui.link(0,cd.weekday()+" · "+civil(j),detail+"\n"+fast,()->compare(d.jdn)));
             ui.rule(box);
         }
         sheet.show();
@@ -362,7 +363,10 @@ public final class YearOverview {
             String memorial=new Marks(cd,record.saints).memorial;
             if(!memorial.isEmpty()&&!titles.contains(memorial))titles.add(memorial);
             for(String title:titles)ui.above(box,ui.reading(title,CalendarUi.READING_SP,ui.ink),6);
-            ui.above(box,ui.body(fasting(cd,en,true),ui.muted),6);
+            String general=FastingPeriod.display(fasting(cd,en,true),CalendarPreferences.hideDiet(a));
+            ui.above(box,ui.body((en?"Calendar · ":"За календарем · ")+general,ui.muted),6);
+            String countdown=FastingPeriod.countdown(cd);
+            if(!countdown.isEmpty())ui.above(box,ui.metadata(countdown,ui.muted),4);
             if(s==CalendarStyle.GREGORIAN)ui.above(box,ui.metadata(
                 en?"Western Paschalion. Readings follow the limits of the available calendar.":
                         "Західна пасхалія. Читання подано в межах наявних календарних даних.",ui.muted),4);

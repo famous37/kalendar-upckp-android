@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import {MAX_JDN,MIN_JDN,gJdn} from '../docs/calendar-core.mjs';
+import {fastingPeriod,countdown,dayFasting,displayFast,visibleRubrics} from '../docs/fasting.mjs';
+const value=(y,m,d,style='julian')=>fastingPeriod(gJdn(y,m,d),style);
+assert.deepEqual(value(2027,3,14),{active:false,days:1,boundary:gJdn(2027,3,15),name:'Великий піст'});
+assert.deepEqual(value(2027,3,15),{active:true,days:48,boundary:gJdn(2027,5,1),name:'Великий піст'});
+assert.equal(value(2027,5,1).days,1);
+assert.equal(value(2027,5,2).active,false);
+assert.equal(value(2027,11,28).boundary,gJdn(2028,1,6));
+assert.equal(value(2027,12,30).days,8);
+assert.equal(value(2027,1,1,'revised').days,73);
+assert.equal(value(2027,1,1,'gregorian').days,38);
+assert.equal(value(2024,5,5,'revised').boundary,gJdn(2024,8,1)); // No Apostles’ Fast this year.
+assert.equal(value(2027,8,14).days,14);
+assert.equal(fastingPeriod(MAX_JDN,'julian'),null);
+assert.equal(fastingPeriod(MIN_JDN-1,'julian'),null);
+assert.equal(fastingPeriod(MAX_JDN,'bogus'),null);
+const e={j:gJdn(2027,3,14),fasting:'Cheesefare · no meat'};
+const tr=(u,v)=>v,fd=arr=>arr.join('-');
+assert.match(countdown(e.j,'julian',tr,fd),/2027-3-15/);
+assert.equal(displayFast(e.fasting,true),'Cheesefare');
+assert.equal(displayFast('Сирний тиждень · без м’яса',true),'Сирний тиждень');
+const rows=[['heading','Fasting'],['text',e.fasting],['text','Food detail'],['heading','Marriage'],['text','Church rule'],['link','Fasting guidance']]
+  .map(([kind,text])=>({kind,text}));
+const hidden=visibleRubrics(rows,e,'julian',tr,true);
+assert.deepEqual(hidden.map(r=>r.text),['Fasting','Cheesefare','Marriage','Church rule']);
+assert.equal(visibleRubrics(rows,e,'julian',tr,false),rows);
+assert(!visibleRubrics(rows,e,'gregorian',tr,false).some(r=>r.text==='Food detail'));
+const api={tr,fd,esc:String,state:{lang:'en',style:'julian'},androidDetails:()=>JSON.stringify({rows,guidance:'Pastoral care'})};
+assert.match(dayFasting(e,api),/Food detail/);
+assert.match(dayFasting(e,api),/Pastoral care/);
+globalThis.localStorage={getItem:()=>'true'};
+assert.doesNotMatch(dayFasting(e,api),/Food detail|no meat|Pastoral care/);
+delete globalThis.localStorage;
+console.log('Seasonal countdown, inclusive boundaries and dietary privacy passed.');

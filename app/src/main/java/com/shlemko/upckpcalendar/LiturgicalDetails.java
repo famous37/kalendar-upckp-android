@@ -103,10 +103,23 @@ final class LiturgicalDetails {
             a.ui.above(body,a.ui.metadata(title,a.ui.ink),4);
         a.ui.above(body,a.ui.metadata(en?"The Hours are names of services. Check start times with your parish.":
             "Часи — назви богослужінь. Час початку уточнюйте в парафії.",a.ui.muted),8);
+        boolean showDiet=CalendarPreferences.showDietaryDetails(a,date);
         TypikonRules.FastDegree guidance=collect(a,date,new Sink(){
-            public void heading(String label){a.ui.heading(body,label);}
+            boolean suppressFood;
+            public void heading(String label){
+                suppressFood=!showDiet&&label.equals(en?"Fasting":"Піст");
+                a.ui.heading(body,label);
+                if(suppressFood){
+                    String summary=en?fastEnglish(date.fasting()):date.fasting();
+                    if(summary.startsWith(en?"Cheesefare":"Сирний"))summary=summary.split(" · ")[0];
+                    a.ui.above(body,a.ui.metadata(summary,a.ui.muted),6);
+                    if(date.calendarStyle==CalendarStyle.GREGORIAN)
+                        a.ui.above(body,a.ui.metadata(en?"The fasting degree has not been verified for the Western Paschalion.":
+                                "Для західної пасхалії ступінь посту не звірено.",a.ui.muted),6);
+                }
+            }
             public void add(String text){
-                if(text.isEmpty())return;
+                if(suppressFood||text.isEmpty())return;
                 TextView t=a.ui.reading(text,CalendarUi.READING_SP,a.ui.ink);
                 t.setTextIsSelectable(true);
                 ScriptureReader.bind(a,t,text,en);
@@ -119,7 +132,7 @@ final class LiturgicalDetails {
             }
             public void note(String text){a.ui.above(body,a.ui.metadata(text,a.ui.muted),6);}
         });
-        a.ui.above(body,a.ui.link(R.drawable.ic_leaf,en?"Fasting guidance":"Настанови щодо посту","",()->
+        if(showDiet)a.ui.above(body,a.ui.link(R.drawable.ic_leaf,en?"Fasting guidance":"Настанови щодо посту","",()->
             CalendarDialog.message(a,en?"Fasting guidance":"Настанови щодо посту",
                 TypikonRules.fastingGuidance(guidance,en))),12);
         CalendarDialog.read(a,en?"Readings and rubrics":"Читання та устав",a.ui.scroll(body));
