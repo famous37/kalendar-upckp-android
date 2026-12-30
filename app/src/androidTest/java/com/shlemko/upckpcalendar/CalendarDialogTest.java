@@ -87,6 +87,7 @@ public class CalendarDialogTest {
         try{
             rule.getScenario().recreate();
             onView(withContentDescription("Налаштування")).perform(click());
+            onView(withText("Календар і мова")).perform(click());
             int[] centers={0,0};
             for(int i=0;i<2;i++){
                 final int index=i;boolean enabled=i==0;
