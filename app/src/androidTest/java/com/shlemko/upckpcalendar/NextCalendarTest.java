@@ -104,14 +104,17 @@ public class NextCalendarTest {
             }finally{a.settingsGroups=original;}
         });
     }
-    @Test public void compactServiceKeepsTheSelectedDay(){
-        pascha();
-        rule.getScenario().onActivity(a->ServicePage.show(a,a.date));
-        title("Псалтир і храмове свято");
-        for(String removed:new String[]{"Октоїх","Піснеспіви дня","Читання за службами","Для читця й хору"})
+    @Test public void psalterOpensForJanuaryEighthWithoutIntermediateScreens(){
+        int selected=CalendarMath.gregorianToJdn(2027,1,8);
+        rule.getScenario().onActivity(a->a.selectDay(selected));
+        onView(withText("Псалтир")).perform(ReaderTestActions.safeScrollTo(),click());
+        title("Псалтир");
+        for(String s:new String[]{"26 грудня 2026","8 січня 2027","Собор Пресвятої Богородиці"})
+            onView(withText(containsString(s))).inRoot(isDialog()).check(matches(isDisplayed()));
+        for(String removed:new String[]{"Октоїх","Піснеспіви дня","Читання за службами","Для читця й хору","Чому саме так?","Храмове свято"})
             onView(withText(removed)).inRoot(isDialog()).check(androidx.test.espresso.assertion.ViewAssertions.doesNotExist());
         pressBack();
-        rule.getScenario().onActivity(a->assertEquals(CalendarMath.gregorianToJdn(2027,5,2),a.date.jdn));
+        rule.getScenario().onActivity(a->assertEquals(selected,a.date.jdn));
     }
     @Test public void printAndAlerts(){
         pascha();
@@ -141,9 +144,7 @@ public class NextCalendarTest {
     }
     @Test public void offlineScriptureAndService(){
         pascha();
-        rule.getScenario().onActivity(a->ServicePage.show(a,a.date));
-        title("Псалтир і храмове свято");
-        onView(withText("Читання дня")).inRoot(isDialog()).perform(ReaderTestActions.safeScrollTo(),click());
+        onView(withText("Читання дня")).perform(ReaderTestActions.safeScrollTo(),click());
         onView(withText(allOf(containsString("Ін."),containsString("1:1–17")))).inRoot(isDialog())
             .perform(ReaderTestActions.safeScrollTo(),click());
         title("Святе Письмо");
@@ -157,7 +158,7 @@ public class NextCalendarTest {
                 SystemClock.sleep(200);
             }
         }
-        pressBack();pressBack();pressBack();
+        pressBack();pressBack();
     }
     @Test public void launcherLabelsAndAdaptiveLayers(){
         rule.getScenario().onActivity(a->{

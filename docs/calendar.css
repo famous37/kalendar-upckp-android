@@ -369,6 +369,9 @@ dialog[data-kind=reader] .dialog-body>.rubrics{max-inline-size:var(--reading-wid
 .inline-office p{white-space:pre-line}
 .inline-office .scripture-ref{text-align:start;font:inherit;max-width:100%;overflow-wrap:anywhere}
 
-.day-extras{margin:.6rem 0;text-align:start}
-.day-extras>summary{padding:.7rem .8rem;min-height:48px;color:var(--accent);cursor:pointer;font-weight:600;border-radius:12px;background:var(--blush,transparent)}
-.day-extras>summary:focus-visible{outline:2px solid currentColor}
+.day-extras{margin:.6rem 0;display:flex;flex-wrap:wrap;gap:8px}
+.day-extras button{min-height:48px;flex:1 1 7em;overflow-wrap:anywhere}
+.parish-setting summary,.psalm-catalogue summary{min-height:48px;padding:.7rem .25rem;color:var(--accent);cursor:pointer;font:600 1rem/1.5 var(--ui-font)}
+.parish-setting button{max-width:100%;white-space:normal}
+#saintLibrary [hidden],.saints[hidden]{display:none}
+.day-extras button:focus-visible{outline:2px solid currentColor}

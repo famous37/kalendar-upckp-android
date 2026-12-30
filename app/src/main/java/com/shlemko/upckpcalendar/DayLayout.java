@@ -21,8 +21,8 @@ final class DayLayout {
     private final ScrollView scroll;
     private DayLayout(MainActivity activity){
         a=activity;ui=a.ui;draft=read(a);en="en".equals(a.date.locale.getLanguage());
-        labels=en?new String[]{"Icons","Daily readings","Psalter and parish feast","Fasting","Prayer list and name days","Saints and commemorations"}:
-            new String[]{"Ікони","Читання дня","Псалтир і храмове свято","Піст","Пом’яник та іменини","Святі та пам’яті дня"};
+        labels=en?new String[]{"Icons","Daily readings","Psalter","Fasting","Prayer list and name days","Saints and commemorations"}:
+            new String[]{"Ікони","Читання дня","Псалтир","Піст","Пом’яник та іменини","Святі та пам’яті дня"};
         rows=ui.column();scroll=ui.scroll(ui.page());
     }
     static DaySections read(MainActivity a){

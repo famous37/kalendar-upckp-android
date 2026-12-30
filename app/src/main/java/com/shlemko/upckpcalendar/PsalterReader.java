@@ -15,12 +15,16 @@ final class PsalterReader {
         CalendarUi ui=a.ui;
         LinearLayout body=ui.page();
         CalendarDialog dialog=new CalendarDialog(a,en?"Psalter":"Псалтир",ui.scroll(body));
-        body.addView(ui.sectionLabel(date.weekday()+" · "+ChurchDate.full(date.civil,date.locale)));
+        CalendarUi.dayHeader(a,body,date);
         if(date.calendarStyle==CalendarStyle.GREGORIAN)
             ui.above(body,ui.metadata(en?"The Gregorian calendar has no daily reading schedule here. All 20 kathismas are available.":
                     "Для григоріанського календаря немає щоденного розкладу читання. Доступні всі 20 кафизм.",ui.muted),8);
         PsalterCycle.Schedule schedule=PsalterCycle.schedule(date.jdn,date.calendarStyle,en);
-        for(String line:schedule.notes)
+        // A scheduled kathisma is already represented by a button. Preserve
+        // qualified notes, partial psalms and exceptions in their original wording.
+        java.util.Set<String> linked=new java.util.HashSet<>();
+        for(PsalterCycle.Reading r:schedule.readings)linked.add(r.office+": "+PsalterCycle.numbers(r.kathismas));
+        for(String line:schedule.notes)if(!linked.contains(line))
             ui.above(body,ui.body(line,ui.ink),8);
 
         TextView status=ui.metadata(en?"Loading…":"Завантаження…",ui.muted);
@@ -49,7 +53,7 @@ final class PsalterReader {
                     if(a.isDestroyed()||a.isFinishing()||!dialog.dialog.isShowing())return;
                     body.removeView(status);
                     if(!schedule.readings.isEmpty()){
-                        ui.heading(body,en?"Kathismas in the ordinary order":"Кафизми за рядовим уставом");
+                        ui.heading(body,en?"Kathismas for the day":"Кафизми дня");
                         for(PsalterCycle.Reading reading:schedule.readings){
                             for(int number:reading.kathismas){
                                 String title=(en?"Kathisma ":"Кафизма ")+number;
@@ -58,12 +62,26 @@ final class PsalterReader {
                             }
                         }
                     }
-                    selections(a,body,psalms,en);
-                    ui.heading(body,en?"All kathismas":"Усі кафизми");
+                    LinearLayout all=ui.column();
+                    if(schedule.readings.isEmpty())body.addView(all);
+                    else{
+                        String label=en?"All psalms and kathismas":"Усі псалми й кафизми";
+                        TextView toggle=ui.button(label,()->{});
+                        all.setVisibility(android.view.View.GONE);
+                        toggle.setOnClickListener(v->{
+                            boolean expand=all.getVisibility()!=android.view.View.VISIBLE;
+                            all.setVisibility(expand?android.view.View.VISIBLE:android.view.View.GONE);
+                            toggle.setText(expand?(en?"Hide list":"Згорнути перелік"):label);
+                        });
+                        ui.above(body,toggle,12);
+                        body.addView(all);
+                    }
+                    selections(a,all,psalms,en);
+                    ui.heading(all,en?"All kathismas":"Усі кафизми");
                     for(int i=0;i<20;i++){
                         final int which=i;
                         String title=(en?"Kathisma ":"Кафизма ")+(i+1);
-                        body.addView(ui.link(0,title,ranges[i],()->read(a,pack.optJSONArray(which),title,en)));
+                        all.addView(ui.link(0,title,ranges[i],()->read(a,pack.optJSONArray(which),title,en)));
                     }
                 });
             }catch(Exception bad){

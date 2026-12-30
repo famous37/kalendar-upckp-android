@@ -66,7 +66,7 @@ export function showDayLayout({state,tr,open,render,back}){
   const draft=current(state.icons);
   const labels={
     icons:tr('Ікони','Icons'),readings:tr('Читання дня','Daily readings'),
-    service:tr('Псалтир і храмове свято','Psalter and parish feast'),fasting:tr('Піст','Fasting'),
+    service:tr('Псалтир','Psalter'),fasting:tr('Піст','Fasting'),
     personal:tr('Пом’яник та іменини','Prayer list and name days'),saints:tr('Святі та пам’яті дня','Saints and commemorations')
   };
   const hhmm=[Math.floor(draft.minutes/60),draft.minutes%60].map(n=>String(n).padStart(2,'0')).join(':');

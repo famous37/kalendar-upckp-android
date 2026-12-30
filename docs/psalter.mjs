@@ -18,16 +18,18 @@ function readingLinks(readings,name,range,tr,esc){
         esc(office+' · '+name(i))+'<small>'+esc(range(i))+'</small></span></button>');
     }
   }
-  return '<h3>'+tr('Кафизми за рядовим уставом','Kathismas in the ordinary order')+'</h3>'+links.join('');
+  return '<h3>'+tr('Кафизми дня','Kathismas for the day')+'</h3>'+links.join('');
 }
 
-export async function showPsalter(j,{state,open,esc,tr,fd,weekday,rec,styleIndex,psalterNotes,psalmSets,psalterReadings}){
+export async function showPsalter(j,{state,open,esc,tr,dayHeader,styleIndex,psalterNotes,psalmSets,psalterReadings}){
   const style=styleIndex();
   const notes=JSON.parse(psalterNotes(j,style,state.lang));
-  open(tr('Псалтир','Psalter'),'<article class="rubrics"><h3>'+esc(weekday(j)+' · '+fd(rec(j).civil))+'</h3>'+
+  const readings=style!==2&&notes.length&&psalterReadings?JSON.parse(psalterReadings(j,style,state.lang)):[];
+  const linked=new Set(readings.map(([office,nums])=>office+': '+nums.join(', ')));
+  open(tr('Псалтир','Psalter'),'<article class="rubrics">'+dayHeader(j)+
     (style===2&&!notes.length?'<p class="rubric-meta">'+tr('Для григоріанського календаря немає щоденного розкладу читання. Доступні всі 20 кафизм.',
       'The Gregorian calendar has no daily reading schedule here. All 20 kathismas are available.')+'</p>':'')+
-    notes.map(line=>'<p>'+esc(line)+'</p>').join('')+
+    notes.filter(line=>!linked.has(line)).map(line=>'<p>'+esc(line)+'</p>').join('')+
     '<section id="kathismas" aria-live="polite">'+tr('Завантаження…','Loading…')+'</section></article>','psalter');
   const root=document.querySelector('#kathismas');
   try{
@@ -44,8 +46,9 @@ export async function showPsalter(j,{state,open,esc,tr,fd,weekday,rec,styleIndex
     const psalms=groups.flat();
     const sets=psalmSets?JSON.parse(psalmSets(state.lang)):[];
     if(psalmSets&&(psalms.length!==150||psalms.some(([n,rows],i)=>n!==i+1||!rows.length)))throw Error();
-    const readings=style!==2&&notes.length&&psalterReadings?JSON.parse(psalterReadings(j,style,state.lang)):[];
-    root.innerHTML=readingLinks(readings,name,range,tr,esc)+
+    const links=readingLinks(readings,name,range,tr,esc);
+    root.innerHTML=links+(links?'<details class="psalm-catalogue"><summary>'+
+      tr('Усі псалми й кафизми','All psalms and kathismas')+'</summary>':'')+
       '<form id="openPsalm" novalidate><label>'+tr('Номер псалма · 1–150','Psalm number · 1–150')+
       '<input name="psalm" type="text" inputmode="numeric" autocomplete="off" required></label>'+
       '<button type="submit" class="text-button">'+tr('Відкрити псалом','Open psalm')+'</button><p role="alert"></p></form>'+
@@ -56,7 +59,7 @@ export async function showPsalter(j,{state,open,esc,tr,fd,weekday,rec,styleIndex
         '<small>'+nums.join(', ')+'</small></span></button>').join('')+
       '<h3>'+tr('Усі кафизми','All kathismas')+'</h3>'+groups.map((_,i)=>
         '<button type="button" class="result" data-kathisma="'+i+'"><span class="name">'+esc(name(i)+' · '+range(i))+'</span></button>'
-      ).join('');
+      ).join('')+(links?'</details>':'');
     const read=(title,group)=>{
       open(title,'<article class="rubrics">'+group.map(([n,rows])=>'<h3>'+tr('Псалом ','Psalm ')+esc(n)+'</h3>'+
         rows.map(row=>psalmRow(row,esc,tr)).join('')).join('')+
@@ -83,5 +86,7 @@ export async function showPsalter(j,{state,open,esc,tr,fd,weekday,rec,styleIndex
         if(Number.isInteger(i)&&groups[i])read(name(i),groups[i]);
       }
     };
-  }catch{root.textContent=tr('Псалтир недоступний.','Psalter unavailable.')}
+  }catch{
+    root.textContent=[...linked,tr('Псалтир недоступний.','Psalter unavailable.')].join(' · ');
+  }
 }
