@@ -17,6 +17,8 @@ BOOKS = {
     'forerunner_tuesday': ('Вівторок · канон Іоанові Предтечі на утрені', 'Tuesday · canon to St John the Forerunner at Matins'),
     'cross_wednesday': ('Середа · канон Чесному й Животворчому Хресту на утрені', 'Wednesday · canon to the Precious and Life-giving Cross at Matins'),
     'theotokos_wednesday': ('Середа · канон Пресвятій Богородиці на утрені', 'Wednesday · canon to the Most Holy Theotokos at Matins'),
+    'apostles_thursday': ('Четвер · канон апостолам на утрені', 'Thursday · canon to the Apostles at Matins'),
+    'nicholas_thursday': ('Четвер · канон святителеві Миколаю на утрені', 'Thursday · canon to St Nicholas at Matins'),
     'theotokos_supplicatory': ('На понеділок · молебний канон Богородиці на повечір’ї','For Monday · supplicatory canon to the Theotokos at Compline'),
     'theotokos_supplicatory_tuesday': ('На вівторок · канон Богородиці на повечір’ї','For Tuesday · canon to the Theotokos at Compline'),
     'theotokos_supplicatory_wednesday': ('На середу · канон Богородиці на повечір’ї','For Wednesday · canon to the Theotokos at Compline'),
@@ -136,7 +138,7 @@ def load():
             for canon in data.get('canons',[data]):
                 add(canon['canon'],data['tone'],data['source_url'],canon,WEEKDAYS.index(data['liturgical_day'])+2)
     expected = {(key,n) for key in BOOKS for n in range(1,9 if key in list(BOOKS)[:3] else 2)}
-    assert set(books)==expected and len(records)==1211+88
+    assert set(books)==expected and len(records)==1276+88
     return records,books
 
 
@@ -223,7 +225,7 @@ if __name__=='__main__':
     for lang,pack in zip(('uk','en'),packs):
         lines=[entry for book in pack for _,group in book['groups'] for entry in group]
         print(lang,len(pack),'selections',len(lines),'texts',sum(v[2] for v in lines),'provisional placements')
-        assert len(lines)==1443 and len({v[1] for v in lines})>650
+        assert len(lines)==1523 and len({v[1] for v in lines})>650
         assert all(any(x[lang]==line[1] for line in lines) for x in records.values() if 'id' in x)
         for target in targets:
             folder=Path(target)

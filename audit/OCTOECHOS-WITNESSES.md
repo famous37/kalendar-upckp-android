@@ -74,3 +74,11 @@ The Greek heading of each canon names Joseph. The Greek Forerunner Ode 8 supplie
 The Greek witness confirms the Cross canon’s structure. Its alphabetical Theotokos canon differs from the Slavonic one. The latter supplies the entire second sequence. Editorial notes record variant readings in Odes 4, 5, 6 and 9. Both translations await local edition review. The Magnificat and bows after Ode 8 and the closing rubrics are source metadata. No automatic liturgical appointment follows from them.
 
 [Українська утреня](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-1-sereda/) підтверджує шість позначок повтору в рядках 92, 111, 148, 165, 184, 205.
+
+### Утреня четверга, глас 1 · Thursday Matins, Tone 1
+
+[Слов’янський текст](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/1_5.html), рядки 180–336, і [грецький текст](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone1Thu.htm), рядки 120–652. Порівняно всі 80 позицій. У двох канонах по вісім пісень. У кожній пісні канону апостолам перший тропар за слов’янським виданням співають двічі. Після восьмої пісні обох канонів у джерелі вказано пісню Богородиці з поклонами. Друга пісня в обох джерелах відсутня.
+
+In the canon to St Nicholas, the fifth irmos follows the Slavonic reading “everlasting” where the Greek has “unapproachable”. In Ode 6 the Greek confirms the place name Myra. Fifteen irmoi point to shared records, including the eight Resurrection irmoi of Tone 1. The one new irmos and all 64 troparia are independent draft translations. The source dates are retrieval dates. No local appointment or ecclesiastical approval is inferred.
+
+[Українське видання](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-1-chetver/), рядки 51–217. Усі вісім повторів підтверджено. У першій пісні канону апостолам два тропарі з’єднано в одному абзаці. За грецьким і слов’янським текстами їх розділено. У шостій пісні канону Миколаєві грецьке Μύρων вказує на місто Мири Лікійські.
