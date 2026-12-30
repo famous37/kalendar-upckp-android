@@ -182,7 +182,11 @@ export function showAlerts({state,tr,open,esc,rec,exactTitles,styleLabel,android
   fields.great.checked=last.great;
   fields.fasts.checked=last.fasts;
   fields.memorial.checked=!!last.memorial;fields.gospel.checked=!!last.gospel;
-  const [month,day]=last.parish?last.parish.split('-').map(Number):styleDate(state.j,style).slice(1);
+  let parishDate;
+  try{parishDate=JSON.parse(localStorage.getItem('upckp_parish_date'))}catch{}
+  const preferred=Number.isInteger(parishDate)?parishKey(Math.floor(parishDate/100),parishDate%100):'';
+  const prefill=preferred||last.parish;
+  const [month,day]=prefill?prefill.split('-').map(Number):styleDate(state.j,style).slice(1);
   const monthLabel=new Intl.DateTimeFormat(lang==='en'?'en-GB':'uk-UA',{month:'long'});
   for(let d=1;d<=31;d++)fields.parishDay.add(new Option(String(d),String(d),false,d===day));
   for(let m=1;m<=12;m++)fields.parishMonth.add(new Option(monthLabel.format(new Date(2000,m-1,1)),String(m),false,m===month));

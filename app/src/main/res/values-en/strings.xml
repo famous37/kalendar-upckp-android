@@ -1,4 +1,7 @@
 <resources>
+    <string name="compare_selection">Compare · %1$d/2</string>
+    <string name="saints_found">Saints found · %1$d</string>
+    <string name="pack_result">%1$s · %2$s</string>
     <string name="previous_day">Previous day</string>
     <string name="day_secondary_date">%1$s · %2$s</string>
     <string name="pdf_preview_position">Page %1$d of %2$d</string>

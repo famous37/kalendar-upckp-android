@@ -240,7 +240,7 @@ final class SaintLibrary {
             history=true;
             results.addView(ui.link(0,e.dateLabel,e.text,()->eventDetails(e)));
         }
-        if(selected==1)status.setText(tr("Знайдено святих","Saints found")+" · "+results.getChildCount());
+        if(selected==1)status.setText(a.getString(R.string.saints_found,results.getChildCount()));
         if(!byDay&&!people&&!history)results.addView(ui.metadata(tr("Нічого не знайдено.","No matches."),ui.muted));
     }
 

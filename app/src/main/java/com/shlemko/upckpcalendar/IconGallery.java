@@ -225,7 +225,7 @@ final class IconGallery {
         list.setSelection(0);
     }
     private void selectionChanged(){
-        compare.setText((en?"Compare":"Порівняти")+" · "+chosen.size()+"/2");
+        compare.setText(a.getString(R.string.compare_selection,chosen.size()));
         compare.setEnabled(chosen.size()==2);
         reset.setEnabled(!chosen.isEmpty());
         adapter.notifyDataSetChanged();

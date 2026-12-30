@@ -148,6 +148,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 58. Для 12 англійських покликань додано окрему можливість порівняння з виданням Р. Янґа 1898 року. All 233 labels checked. The main text and patristic index are unchanged. See tools/data/README.md.
 
+59. Нагадування підставляють збережену церковну дату, але людина завжди сама вмикає її експорт. Added real browser checks for the parish date and a fresh opt-in. Localised the remaining three Android label formats.
+
 ### Повторна перевірка · Reproduce
 
 Run with the extracted web preview as the first directory and the APK as the last argument to the Python checker.

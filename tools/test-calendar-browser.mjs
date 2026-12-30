@@ -80,6 +80,13 @@ try {
   await page.locator('.cover-date').filter({hasText:'19'}).waitFor();
   await page.locator('[data-action^="service:"]').first().click();
   await page.locator('.service details summary').first().waitFor();
+  const parishButton=page.locator('.service [data-action^="parishDate:"]');
+  await parishButton.locator('..').locator('summary').click();
+  await parishButton.click();
+  assert.equal(await page.evaluate(()=>localStorage.getItem('upckp_parish_date')),'419');
+  const explanation=page.locator('.service details').first();
+  await explanation.locator('summary').click();
+  assert((await explanation.innerText()).includes('Храмове свято'));
   for(let r=0;r<3;r++){
     await page.locator('[data-action^="office:"]').nth(r).click();
     await page.selectOption('#officeSelect','4');
@@ -149,7 +156,12 @@ try {
       await page.locator('[data-saint-list] summary').first().click();
       assert((await page.locator('[data-saint-list] details[open] a').getAttribute('href')).startsWith('https://risu.ua/'));
     }
-    if(action==='alerts')assert.equal(await page.locator('#alertExport input[name="personal"]').isChecked(),false);
+    if(action==='alerts'){
+      assert.equal(await page.locator('#alertExport input[name="personal"]').isChecked(),false);
+      assert.equal(await page.locator('#alertExport input[name="parish"]').isChecked(),false);
+      assert.equal(await page.inputValue('#alertExport [name=parishMonth]'),'4');
+      assert.equal(await page.inputValue('#alertExport [name=parishDay]'),'19');
+    }
     await page.keyboard.press('Escape');
     await page.locator('.preferences').waitFor();
   }

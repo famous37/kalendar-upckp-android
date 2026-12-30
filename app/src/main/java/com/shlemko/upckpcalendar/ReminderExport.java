@@ -89,6 +89,9 @@ public final class ReminderExport extends Fragment {
             }
             int month=last.parish.isEmpty()?a.date.old[1]:Integer.parseInt(last.parish.substring(0,2));
             int day=last.parish.isEmpty()?a.date.old[2]:Integer.parseInt(last.parish.substring(3));
+            if(last.parishDate!=null&&last.parishDate>0){
+                month=last.parishDate/100;day=last.parishDate%100;
+            }
             String[] days=new String[31];for(int i=0;i<days.length;i++)days[i]=Integer.toString(i+1);
             String[] months=en?java.util.Arrays.copyOf(new java.text.DateFormatSymbols(Locale.ENGLISH).getMonths(),12):ChurchDate.MONTH_NAMES;
             String dayTitle=en?"Day":"День",monthTitle=en?"Month":"Місяць";

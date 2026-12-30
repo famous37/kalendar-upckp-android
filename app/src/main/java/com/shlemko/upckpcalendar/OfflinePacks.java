@@ -193,8 +193,8 @@ final class OfflinePacks {
                     (en?"Check the collection index.":"Перевірте перелік файлів збірки."):
                     (en?"First failed file · ":"Перший проблемний файл · ")+item.firstProblem,ui.accent),4);
         }
-        status.setText((!ready?(en?"Check failed. Try again.":"Виявлено помилки. Перевірте ще раз."):
+        status.setText(a.getString(R.string.pack_result,!ready?(en?"Check failed. Try again.":"Виявлено помилки. Перевірте ще раз."):
                 complete?(en?"Verified offline":"Перевірено офлайн"):
-                (en?"Readable files · some checksums unavailable":"Файли читаються · не всі контрольні суми доступні"))+" · "+size(total));
+                (en?"Readable files · some checksums unavailable":"Файли читаються · не всі контрольні суми доступні"),size(total)));
     }
 }
