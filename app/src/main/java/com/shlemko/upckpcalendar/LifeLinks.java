@@ -28,6 +28,48 @@ final class LifeLinks {
         JSONObject movable=index.optJSONObject("*");
         return movable==null?null:movable.opt(label);
     }
+    static java.util.Map<String,StringBuilder> labels(MainActivity a){
+        if(index==null)find(a,a.date,"");
+        java.util.Map<String,StringBuilder> aliases=new java.util.HashMap<>();
+        if(index==null)return aliases;
+        for(java.util.Iterator<String> d=index.keys();d.hasNext();){
+            JSONObject group=index.optJSONObject(d.next());
+            if(group==null)continue;
+            for(java.util.Iterator<String> k=group.keys();k.hasNext();){
+                String label=k.next();
+                Object link=group.opt(label);
+                if(link instanceof String){
+                    aliases.computeIfAbsent((String)link,id->new StringBuilder()).append(' ').append(label);
+                }else if(link instanceof JSONArray){
+                    JSONArray parts=(JSONArray)link;
+                    for(int i=0;i<parts.length();i++){
+                        JSONArray part=parts.optJSONArray(i);
+                        int start=part.optInt(0),end=i+1<parts.length()?parts.optJSONArray(i+1).optInt(0):label.length();
+                        if(start>=0&&end>start&&end<=label.length())
+                            aliases.computeIfAbsent(part.optString(1),id->new StringBuilder()).append(' ').append(label,start,end);
+                    }
+                }
+            }
+        }
+        return aliases;
+    }
+    static java.util.Set<String> forDay(MainActivity a,ChurchDate date){
+        CalendarData.Day record=date.record(a.data);
+        java.util.Set<String> names=new java.util.LinkedHashSet<>(record.saints);
+        names.add(CommemorationUi.movingTitle(date));
+        names.add(record.feast.isEmpty()?CommemorationUi.fixedSaint(date):record.feast);
+        java.util.Set<String> ids=new java.util.LinkedHashSet<>();
+        for(String label:names){
+            if(label.isEmpty())continue;
+            Object value=find(a,date,label);
+            if(value instanceof String)ids.add((String)value);
+            if(value instanceof JSONArray){
+                JSONArray parts=(JSONArray)value;
+                for(int i=0;i<parts.length();i++)ids.add(parts.optJSONArray(i).optString(1));
+            }
+        }
+        return ids;
+    }
     static boolean same(MainActivity a,ChurchDate date,String first,String second){
         if(first.isEmpty()||second.isEmpty())return false;
         if(first.equals(second))return true;

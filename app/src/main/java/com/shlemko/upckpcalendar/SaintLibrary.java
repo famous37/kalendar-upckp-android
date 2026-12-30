@@ -17,7 +17,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/** Short lives with fixed commemorations and independently dated historical events. */
+/** Daily lives, the offline title index and independently dated historical events. */
 final class SaintLibrary {
     private final MainActivity a;
     private final CalendarUi ui;
@@ -32,6 +32,7 @@ final class SaintLibrary {
     private Spinner mode,category;
     private LinearLayout filters,context;
     private TextView status;
+    private List<LifeDirectory.Entry> directory;
 
     // Read the optional catalogue once. A matching fixed date always uses the
     // church calendar, while anniversaries keep the style of their source.
@@ -84,7 +85,7 @@ final class SaintLibrary {
         String title=tr("Синаксар","Synaxarion");
         dialog=new CalendarDialog(a,title,ui.scroll(page));
         context=ui.column();
-        CalendarUi.dayHeader(a,context,day);
+        CalendarUi.dayHeader(a,context,day,true);
         page.addView(context);
         try{
             JSONArray data=records(a,false);
@@ -208,12 +209,13 @@ final class SaintLibrary {
         }
     }
     private final class Saint {
-        final String name,years,life,works,search,category,artId;
+        final String id,name,years,life,works,search,category,artId;
         final int born,died;
         final List<int[]> dates=new ArrayList<>();
         final List<String[]> sources=new ArrayList<>();
         boolean today;
         Saint(JSONObject item)throws JSONException{
+            id="@"+item.getString("key");
             JSONObject local=item.getJSONObject(en?"en":"uk");
             name=local.getString("name");
             artId=item.optString("artId","");
@@ -276,11 +278,13 @@ final class SaintLibrary {
         boolean filterYears=selected==1&&!lifeYears.getText().toString().trim().isEmpty();
         int group=category.getSelectedItemPosition();
         boolean people=false,history=false;
+        java.util.Set<String> displayed=new java.util.HashSet<>();
         if(selected!=2)for(Saint s:saints){
             if(byDay?!s.today:!CalendarIndex.containsAll(s.search,terms))continue;
             if(selected==1&&((group>0&&!CATEGORIES[group].equals(s.category))||(filterYears&&!overlaps(s.born,s.died,period))))continue;
             if(byDay&&!people)ui.heading(results,tr("Житія дня","Lives for this day"));
             people=true;
+            displayed.add(s.id);
             List<String> commemorations=new ArrayList<>();
             if(!byDay)for(int[] date:s.dates){
                 int j=target(date,day.calendarStyle);
@@ -297,21 +301,52 @@ final class SaintLibrary {
         }
         if(byDay){
             CalendarData.Day record=day.record(a.data);
-            if(!record.saints.isEmpty()){
-                boolean headed=false;
-                for(String name:new java.util.LinkedHashSet<>(record.saints)){
-                    Object target=LifeLinks.find(a,day,name);
-                    if(target instanceof String&&((String)target).startsWith("@"))continue;
-                    if(!headed)ui.heading(results,tr("Пам’яті дня","Calendar commemorations"));
-                    headed=true;
-                    TextView row=ui.reading(name,CalendarUi.READING_SP,ui.ink);
-                    LifeLinks.bind(a,day,row,name,false);
-                    ui.above(results,row,8);
-                }
+            java.util.Set<String> names=new java.util.LinkedHashSet<>();
+            names.add(CommemorationUi.movingTitle(day));
+            names.add(record.feast.isEmpty()?CommemorationUi.fixedSaint(day):record.feast);
+            names.addAll(record.saints);
+            for(String name:names){
+                if(name.isEmpty())continue;
+                Object key=LifeLinks.find(a,day,name);
+                if(key==null||key instanceof String&&!displayed.add((String)key))continue;
+                if(!people)ui.heading(results,tr("Житія дня","Lives for this day"));
+                people=true;
+                TextView row=ui.reading(name,CalendarUi.READING_SP,ui.ink);
+                LifeLinks.bind(a,day,row,name,false);
+                ui.above(results,row,8);
             }
         }
-        if(selected==1)status.setText(a.getString(R.string.saints_found,results.getChildCount()));
+        if(selected==1){
+            int count=results.getChildCount();
+            if(group==0&&!filterYears){
+                if(directory==null)directory=LifeDirectory.list(a);
+                List<LifeDirectory.Entry> matches=new ArrayList<>();
+                for(LifeDirectory.Entry entry:directory)
+                    if(CalendarIndex.containsAll(entry.search,terms))matches.add(entry);
+                count+=matches.size();
+                if(!matches.isEmpty()){
+                    people=true;
+                    more(matches,0);
+                }
+            }
+            status.setText(a.getString(R.string.saints_found,count));
+        }
         if(!byDay&&!people&&!history)results.addView(ui.metadata(tr("Нічого не знайдено.","No matches."),ui.muted));
+    }
+
+    private void more(List<LifeDirectory.Entry> entries,int start){
+        int end=Math.min(entries.size(),start+32);
+        for(int i=start;i<end;i++){
+            LifeDirectory.Entry entry=entries.get(i);
+            int j=entry.fixed(day);
+            String detail=j<0?"":ChurchDate.full(CalendarMath.fromJulianDayGregorian(j),day.locale);
+            results.addView(ui.link(0,entry.title,detail,()->LifeReader.open(a,entry.occurrence(a,day),entry.id)));
+        }
+        if(end<entries.size()){
+            TextView next=ui.button(tr("Показати ще","Show more"),()->{});
+            next.setOnClickListener(v->{results.removeView(next);more(entries,end);});
+            results.addView(next);
+        }
     }
 
     private void eventDetails(Event event){
@@ -348,7 +383,9 @@ final class SaintLibrary {
                 break;
             }
         }
-        ui.above(page,ui.reading(s.life,CalendarUi.READING_SP,ui.ink),12);
+        JSONArray full=LifeBooks.article(a,s.id);
+        if(full==null)ui.above(page,ui.reading(s.life,CalendarUi.READING_SP,ui.ink),12);
+        else LifeReader.paragraphs(a,page,full);
         ui.heading(page,tr("Твори та спадщина","Works and legacy"));
         ui.above(page,ui.reading(s.works,CalendarUi.READING_SP,ui.ink),6);
         ui.heading(page,tr("Дні пам’яті","Commemorations"));

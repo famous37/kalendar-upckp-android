@@ -121,6 +121,23 @@ public class NextCalendarTest {
             assertFalse(LifeLinks.same(a,d,"Преподобної Марії Єгипетської","Святителя Григорія Палами"));
         });
     }
+    @Test public void directoryFindsTheRealDayAndUsesBundledText(){
+        rule.getScenario().onActivity(a->{
+            a.selectDay(CalendarMath.gregorianToJdn(2027,1,8));
+            java.util.List<LifeDirectory.Entry> directory=LifeDirectory.list(a);
+            java.util.Set<String> found=new java.util.HashSet<>();
+            for(LifeDirectory.Entry entry:directory){
+                if(entry.id.equals("sobor-presviatoi-bohorodytsi")||entry.id.equals("zakhei-yerykhonskyi")){
+                    ChurchDate occurrence=entry.occurrence(a,a.date);
+                    assertNotNull(entry.id,occurrence);
+                    assertTrue(LifeLinks.forDay(a,occurrence).contains(entry.id));
+                    assertNotNull(LifeBooks.article(a,entry.id));
+                    found.add(entry.id);
+                }
+            }
+            assertEquals(2,found.size());
+        });
+    }
     @Test public void twelveApostlesAndRecycledDayRows(){
         rule.getScenario().onActivity(a->{
             ChurchDate date=new ChurchDate(CalendarMath.gregorianToJdn(2027,7,13),CalendarStyle.JULIAN,a.date.locale);

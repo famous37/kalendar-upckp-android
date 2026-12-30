@@ -62,6 +62,9 @@ final class CalendarUi {
     TextView body(CharSequence label,int color){return text(label,BODY_SP,color);}
     // Use the selected absolute day, including its own style and both years at New Year.
     static void dayHeader(MainActivity a,LinearLayout page,ChurchDate day){
+        dayHeader(a,page,day,false);
+    }
+    static void dayHeader(MainActivity a,LinearLayout page,ChurchDate day,boolean livesBelow){
         CalendarUi ui=a.ui;
         boolean same=java.util.Arrays.equals(day.civil,day.old);
         boolean churchFirst=CalendarPreferences.churchFirst(a);
@@ -72,7 +75,14 @@ final class CalendarUi {
                 ChurchDate.full(day.secondaryDate(churchFirst),day.locale),ui.muted),3);
         CalendarData.Day record=day.record(a.data);
         if(!day.movable().isEmpty()||!record.feast.isEmpty()||CommemorationUi.pairedFixed(day))
-            for(String title:CommemorationUi.titles(day,record))ui.above(page,ui.body(title,ui.ink),6);
+            for(String title:CommemorationUi.titles(day,record)){
+                if(livesBelow){
+                    String raw=title.equals(CommemorationUi.qualifiedMoving(day))?CommemorationUi.movingTitle(day):
+                            (record.feast.isEmpty()?CommemorationUi.fixedSaint(day):record.feast);
+                    if(LifeLinks.find(a,day,raw)!=null)continue;
+                }
+                ui.above(page,ui.body(title,ui.ink),6);
+            }
     }
 
     boolean psalterLink(MainActivity a,LinearLayout page,ChurchDate date,boolean en){

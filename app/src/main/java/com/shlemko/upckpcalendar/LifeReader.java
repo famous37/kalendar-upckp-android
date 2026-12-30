@@ -33,7 +33,7 @@ final class LifeReader {
         if(article==null)return;
         CalendarUi ui=a.ui;
         LinearLayout page=ui.page();
-        boolean en="en".equals(date.locale.getLanguage());
+        boolean en="en".equals(a.date.locale.getLanguage());
         CalendarDialog reader=new CalendarDialog(a,en?"Life of the saint":"Житіє",ui.scroll(page));
         paint(a,date,page,article);
         reader.show();
@@ -41,6 +41,11 @@ final class LifeReader {
     private static void paint(MainActivity a,ChurchDate date,LinearLayout page,JSONArray article){
         CalendarUi ui=a.ui;
         int size=CalendarUi.READING_SP; // activityContext already applies the reader’s font scale
+        if(date==null){
+            page.addView(ui.editorialTitle(article.optString(0),size+3,ui.ink));
+            paragraphs(a,page,article);
+            return;
+        }
         boolean church=CalendarPreferences.churchFirst(a);
         TextView when=ui.sectionLabel(date.weekday()+" · "+ChurchDate.full(date.primaryDate(church),date.locale)+
                 (church?" · "+CalendarPreferences.dateLabel(a,date,true):""));
