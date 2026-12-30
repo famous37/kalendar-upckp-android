@@ -9,7 +9,7 @@ const data=name=>readFileSync(resolve(dir,'data',name+'.json'),'utf8');
 const {initialize,day,serviceTexts}=await load('android-engine');
 const {fixedTarget,saintIndex,eventTarget}=await load('saint-library');
 const {personalDates,validPersonalList}=await load('personal');
-const {styleDate}=await load('calendar-core');
+const {styleDate,gJdn}=await load('calendar-core');
 initialize(data('calendar'),data('calendar_en_2027'),data('lectionary_cycle'));
 const records=JSON.parse(data('saints-starter')),milestones=JSON.parse(data('church-history'));
 const events=milestones.concat(records.flatMap(s=>s.history||[]));
@@ -85,6 +85,25 @@ for(const [index,style] of ['julian','revised','gregorian'].entries())for(const 
       }
       results.hymnCases++;
     }
+  }
+}
+// Run against the actual Android engine, including names that move with Pascha.
+// A day may consist solely of a feast. Icon and anniversary notices need no biography.
+const livesByDate=JSON.parse(data('saint-links'));
+const personalName=/^(?:Апп?\.|Апостол|Мчч?\.|Мцц?\.|Прпп?\.|Вм[чц]|Сщмч|Прм[чц]|Свтт?\.|Рівноап|Блгв\.|Блж\.|Прав\.|Прор\.|Новомученик|СВЯТИТЕЛЯ |Apostles? |Martyrs? |Hieromartyrs? |(?:Great |Venerable )?Martyrs? |Venerable |Sts? |Prophet |New Martyrs )/u;
+results.linkedDays=0;
+for(let j=gJdn(2026,1,1);j<gJdn(2031,1,1);j++){
+  for(const index of [0,1,2])for(const lang of ['uk','en']){
+    const record=JSON.parse(day(j,index,lang));
+    const key=record.old.slice(1).map(n=>String(n).padStart(2,'0')).join('-');
+    let hasArticle=false;
+    for(const name of [record.feast,...record.saints].filter(Boolean)){
+      const target=livesByDate[key]?.[name]??livesByDate['*']?.[name];
+      if(target)hasArticle=true;
+      else assert(!personalName.test(name),[key,lang,index,name].join(' '));
+    }
+    assert(hasArticle,[j,key,lang,index].join(' '));
+    results.linkedDays++;
   }
 }
 console.log(JSON.stringify(results));
