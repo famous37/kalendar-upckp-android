@@ -176,3 +176,16 @@ The Monday evening heading names a canon to the Theotokos without a further qual
 - The Slavonic epithet of the tabernacle implies equal splendour without naming a second term of comparison.
 - The second stanza of ode eight does not contain the refrain found in the other three.
 - The singular historical designation in both Slavonic sources and Ukrainian 364 is retained. The figure is the adversary in this particular prayer.
+
+## Глас 4. Повечір’я на середу
+
+Вівторок увечері. Перевірено 41 позицію у дев’яти групах обома мовами. 32 тропарі й окремий ірмос пісні 5, сім спільних ірмосів і сідальний з утрені середи. У пісні 5 слов’янський дієприкметник жіночого роду відносить дарування миру до Діви, грецька паралель говорить про дарування спасіння Сином. У рядку 96 перевагу віддано спільному прочитанню слов’янських видань.
+
+Після пісні 6 тричі «Господи, помилуй» і славослів’я. У кінці земний поклін, Трисвяте, після «Отче наш» тропарі, звичайне продовження й відпуст. Нумерація за примірником із заголовком дня в рядку 22. Деякі відображення зміщені на два рядки. Переклади потребують редакторської перевірки.
+
+Church Slavonic 68–152, parallel Slavonic 481–565, Ukrainian Tuesday Compline 303–394. Greek irmos lines indicate entry headings in the Heirmologion, checked by text. The Greek witness covers irmoi only.
+
+- [Слов’янський Октоїх](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/4_4.html)
+- [Слов’янська паралель](https://octoechos.org/t4-4-wednesday.html)
+- [Українське видання](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-4-vivtorok/)
+- [Грецький Ірмологій](https://azbyka.ru/otechnik/greek/irmologij-i-samoglasny-na-grecheskom-jazyke/)
