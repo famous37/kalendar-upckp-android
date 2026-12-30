@@ -184,6 +184,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 76. Перехід до кожного з 150 псалмів, Шестипсалміє та чотири звичайні часи. Порядок кафизм не змінено. [Selections and numbering](audit/PSALM-SELECTIONS.md) use the same text packs and shared Java definitions, with checks for invalid input and all six Matins psalms.
 
+77. Звірено [17 додаткових нерухомих пам’ятей](audit/FIXED_HYMNS.md). Для 15 дат додано переклади, для двох використано наявні тексти. Both languages now give individual kontakia on 11 June and 25 August. Calendar ranks and transfer rules are unchanged by this patch.
+
 ### Повторна перевірка · Reproduce
 
 Use the extracted browser artifact from the verified run as `preview`. A raw repository checkout does not contain the generated engine and Bible packs.

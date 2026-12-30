@@ -26,4 +26,6 @@ Each Menaion link identifies the dated Slavonic service in a digital library. It
 
 У семи випадках власні піснеспіви замінили загальний зразок. Для Фоми та Якова Алфеєвого додано нові пари. Пам’яті Якова Зеведеєвого, Якова Алфеєвого і Якова, брата Господнього, залишаються окремими.
 
-The shared Android and TeaVM code uses the nine fixed keys in `FixedLectionary`. Seven superseded common entries were removed. Thomas and James son of Alphaeus had no previous common entry. `ApostleHymnsTest` checks the titles, tones, languages, calendar styles, the shared June troparion, distinct kontakia and the unaffected common entries for 11 June and 23 October. The existing Gregorian-mode exclusion is preserved.
+The shared Android and TeaVM code uses the nine fixed keys in `FixedLectionary`. Seven superseded common entries were removed. Thomas and James son of Alphaeus had no previous common entry. `ApostleHymnsTest` checks the titles, tones, languages, calendar styles, the shared June troparion and distinct kontakia. The existing Gregorian-mode exclusion is preserved.
+
+Власні тексти для 11 червня та 23 жовтня додано в [наступній добірці](FIXED_HYMNS.md). The [subsequent collection](FIXED_HYMNS.md) adds the proper texts for 11 June and 23 October.

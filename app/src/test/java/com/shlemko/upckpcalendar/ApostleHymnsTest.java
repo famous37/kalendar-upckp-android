@@ -65,9 +65,16 @@ public class ApostleHymnsTest {
                 List<String> twelve=MenaionHymns.notes(style.jdn(2027,6,30),style,en);
                 assertEquals(peter.get(2),twelve.get(2));
                 assertNotEquals(peter.get(4),twelve.get(4));
-                assertFalse(CommonMenaion.notes(style.jdn(2027,6,11),style,en).isEmpty());
-                assertFalse(CommonMenaion.notes(style.jdn(2027,10,23),style,en).isEmpty());
-                assertTrue(MenaionHymns.notes(style.jdn(2027,10,23),style,en).isEmpty());
+                // Further dated offices now replace the remaining apostolic templates.
+                assertTrue(CommonMenaion.notes(style.jdn(2027,6,11),style,en).isEmpty());
+                assertTrue(CommonMenaion.notes(style.jdn(2027,10,23),style,en).isEmpty());
+                List<String> james=MenaionHymns.notes(style.jdn(2027,10,23),style,en);
+                assertTrue(james.get(4).contains(en?"Jerusalem":"єрусалимлян"));
+                for(int key:new int[]{430,1009}){
+                    List<String> other=MenaionHymns.notes(style.jdn(2027,key/100,key%100),style,en);
+                    assertNotEquals(james.get(2),other.get(2));
+                    assertNotEquals(james.get(4),other.get(4));
+                }
                 int mark=style.jdn(2027,4,25);
                 assertTrue(MenaionHymns.notes(mark,style,en).get(2).contains(en?"Alexandria":"Александрії"));
                 assertFalse(MenaionHymns.notes(mark+1,style,en).contains(en?"Apostle and Evangelist Mark":"Апостол і євангеліст Марко"));

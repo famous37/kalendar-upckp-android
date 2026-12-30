@@ -3,21 +3,36 @@ import java.util.ArrayList;
 import java.util.List;
 
 /** Selected Menaion hymns for devotional reading on the fixed commemoration.
- * These are independent translations of traditional Slavonic texts, not an
- * official jurisdictional service edition or an assertion of liturgical order.
+ * Independent translations of traditional Slavonic and Greek texts for reading.
  * Fixed commemorations are deliberately independent of conditional service transfers.
  */
 final class MenaionHymns {
     private MenaionHymns(){}
+    // A joint office may have a single troparion but two separately addressed kontakia.
+    private static final class Joint {
+        final String firstUk,firstEn,secondUk,secondEn;
+        final HymnCycle.Pair extra;
+        Joint(String firstUk,String firstEn,String secondUk,String secondEn,HymnCycle.Pair extra){
+            this.firstUk=firstUk;this.firstEn=firstEn;this.secondUk=secondUk;this.secondEn=secondEn;
+            this.extra=extra;
+        }
+    }
     static final class Entry {
         final int key; final String uk,en; final HymnCycle.Pair hymn;
+        private final Joint joint;
         Entry(int key,String uk,String en,HymnCycle.Pair hymn){
-            this.key=key;this.uk=uk;this.en=en;this.hymn=hymn;
+            this(key,uk,en,hymn,null);
+        }
+        private Entry(int key,String uk,String en,HymnCycle.Pair hymn,Joint joint){
+            this.key=key;this.uk=uk;this.en=en;this.hymn=hymn;this.joint=joint;
         }
     }
     // The same troparion is printed for 29 and 30 June.
     private static final String CHIEF_APOSTLES_UK="Апостолів первопрестольні й вселенної учителі, Владику всіх моліть, щоб дарував світові мир, а душам нашим велику милість.";
     private static final String CHIEF_APOSTLES_EN="Chief among the apostles and teachers of the universe, entreat the Master of all to grant peace to the world and great mercy to our souls.";
+    // Shared by the offices of 4 January and 25 August.
+    private static final String HOLY_APOSTLES_UK="Святі апостоли, моліть милостивого Бога дарувати душам нашим прощення провин.";
+    private static final String HOLY_APOSTLES_EN="Holy apostles, ask God in his mercy to forgive the offences of our souls.";
     static final Entry[] ENTRIES={
         new Entry(101,"Обрізання Господнє","Circumcision of the Lord",new HymnCycle.Pair("circumcision",1,3,"На вогнеподібному престолі на висотах сидячи з безначальним Отцем і божественним Твоїм Духом, Ти зволив народитися на землі від Діви, що не пізнала мужа, Твоєї Матері, Ісусе; тому й був обрізаний як восьмиденна людина. Слава всеблагому Твоєму задуму, слава Твоєму промислу, слава Твоєму зішестю, єдиний Чоловіколюбче.","Seated on the fiery throne on high with your Father without beginning and your divine Spirit, you willed to be born on earth of the Virgin who knew not man, your Mother, O Jesus; therefore you were circumcised as a man eight days old. Glory to your all-good purpose, glory to your providence, glory to your descent, only Lover of mankind.","Господь усіх терпить обрізання і як Благий відсікає людські гріхи, нині дарує спасіння світові. Радіє ж на висотах і святитель Творця, світлоносний божественний таїнник Христовий Василій.","The Lord of all undergoes circumcision and, as the Good One, cuts away human sins, giving salvation to the world today. The Creator's hierarch rejoices on high, Basil, the radiant divine initiate of Christ.")),
         new Entry(101,"Святитель Василій Великий","St Basil the Great",new HymnCycle.Pair("basil",1,4,"По всій землі пройшло віщання твоє, бо вона прийняла слово твоє, яким ти боголіпно навчав, пояснив природу сущого й прикрасив людські звичаї. Царське священство, преподобний отче, моли Христа Бога за спасіння наших душ.","Your proclamation went forth into all the earth, for it received your word, by which you taught worthily of God, explained the nature of things and adorned human conduct. Royal priesthood, holy father, pray to Christ God for the salvation of our souls.","Ти явився непохитною основою Церкви, подаючи всім людям непорушне господство, запечатуючи його своїми настановами, преподобний Василію, небоявлений.","You appeared as the unshaken foundation of the Church, granting all people steadfast dominion, sealing it with your precepts, holy Basil, revealer of heaven.")),
@@ -93,6 +108,108 @@ final class MenaionHymns {
                 "Christ the Master, who in his goodness appeared among us on earth, called you away from the tax booth. You eagerly followed him and became a chosen apostle, proclaiming the Gospel in a voice heard throughout the world. So we honour your sacred memory, Matthew, herald of God. Ask the merciful God to grant our souls forgiveness of sins.",
                 "Скинувши ярмо митарства, ти взяв на себе ярмо праведності й став найвправнішим купцем, принісши скарб премудрості з висоти. Звідти ти звістив слово істини й підніс зневірені душі, описавши годину Суду.",
                 "You cast off the yoke of collecting taxes and took upon yourself the yoke of righteousness. A merchant of surpassing skill, you brought the treasure of wisdom from above. From there you proclaimed the word of truth and lifted up downcast souls by writing of the hour of judgement.")),
+        // Witnesses and alternative texts for the following entries: audit/FIXED_HYMNS.md.
+        new Entry(104,"Собор сімдесятьох апостолів","Synaxis of the Seventy Apostles",
+            new HymnCycle.Pair("seventy_apostles",3,2,
+                HOLY_APOSTLES_UK,HOLY_APOSTLES_EN,
+                "Вірні, побожно прославмо піснями собор сімдесятьох учнів Христових. Від них усі ми навчилися шанувати нероздільну Тройцю, і вони й далі сяють як світильники божественної віри.",
+                "Let us, the faithful, sing with reverence of the company of Christ’s seventy disciples. From them we all learnt to worship the undivided Trinity, and they still shine as lamps of divine faith.")),
+        new Entry(116,"Поклоніння оковам апостола Петра","Veneration of the Chains of Apostle Peter",
+            new HymnCycle.Pair("chains_peter",4,2,
+                "Не залишаючи Рима, ти прийшов до нас у чесних оковах, які носив, первоверховний апостоле. З вірою вклоняючись їм, благаємо тебе своїми молитвами до Бога випросити нам велику милість.",
+                "Without leaving Rome you have come to us, foremost of the apostles, in the precious chains you once wore. As we venerate them in faith, we beg you to obtain great mercy for us by your prayers to God.",
+                "Прославмо великого Петра, першого серед апостолів, учня божественної істини, і з вірою цілуймо його окови, приймаючи відпущення провин.",
+                "Let us praise the great Peter, first among the apostles and disciple of divine truth. Let us kiss his chains in faith and receive pardon for our offences.")),
+        new Entry(125,"Святитель Григорій Богослов","St Gregory the Theologian",
+            new HymnCycle.Pair("gregory_theologian",1,3,
+                "Пастуша сопілка твого богослов’я перемогла сурми красномовців. Бо ти дослідив глибини Духа й одержав ще й дар прекрасного слова. Отче Григорію, моли Христа Бога про спасіння душ наших.",
+                "The shepherd’s pipe of your theology outplayed the trumpets of the orators. You searched the depths of the Spirit and were granted the beauty of eloquence as well. Father Gregory, pray to Christ our God for the salvation of our souls.",
+                "Славний Григорію, своїм богословським словом ти розплутав хитросплетіння красномовців і прикрасив Церкву витканою на небесах ризою православ’я. Зодягнена в неї, Церква разом із нами, твоїми дітьми, виголошує: «Радуйся, отче, найвидатніший розуме богослов’я!»",
+                "Glorious Gregory, your words of theology unravelled the arguments of the orators. You adorned the Church with the robe of Orthodoxy woven in heaven. Clothed in it, she cries out with us, your children, ‘Rejoice, Father, foremost among the great minds of theology!’")),
+        new Entry(224,"Перше і друге знайдення глави Предтечі","First and Second Finding of the Baptist’s Head",
+            new HymnCycle.Pair("forerunner_first_second",4,2,
+                "Засяявши із землі, глава Предтечі випромінює для вірних цілюще світло нетління. На небі вона збирає безліч ангелів, а на землі скликає рід людський, щоб одностайно піднести славу Христу Богові.",
+                "Shining forth from the earth, the head of the Forerunner sheds rays of incorruption and healing upon the faithful. It gathers a multitude of angels above and summons the human race below to glorify Christ our God with one voice.",
+                "Пророче Божий і Предтече благодаті, ми знайшли в землі твою главу, немов найсвятішу троянду, і повсякчас одержуємо зцілення. Бо й нині, як колись, ти проповідуєш світові покаяння.",
+                "Prophet of God and Forerunner of grace, we have found your head in the earth like a most sacred rose. We continually receive healing, for once again, as of old, you preach repentance to the world.")),
+        new Entry(509,"Перенесення мощей святителя Миколая","Translation of the relics of St Nicholas",
+            new HymnCycle.Pair("nicholas_translation",4,3,
+                "Не залишаючи духом своєї батьківщини, Мир Лікійських, ти, архиєрею Миколаю, тілом був славно перенесений до міста Барі. Своїм прибуттям ти звеселив безліч людей і зцілив недужих. Тому просимо тебе, святителю Миколаю, моли Христа Бога спасти наші душі.",
+                "Bishop Nicholas, in spirit you never left your home, Myra in Lycia, while your body was borne in glory to the city of Bari. Your arrival brought joy to multitudes and healing to the sick. So we ask you, holy Nicholas, to pray to Christ our God to save our souls.",
+                "Немов зоря, засяяли зі сходу до заходу твої мощі, святителю Миколаю. Освятилося море твоїм переходом, і місто Барі через тебе приймає благодать. Заради нас ти явився надзвичайним чудотворцем, дивовижним і милостивим.",
+                "Like a star your relics rose and shone from east to west, holy Nicholas. Your passage sanctified the sea, and through you the city of Bari receives grace. For our sake you have shown yourself a wondrous worker of miracles, marvellous and merciful.")),
+        new Entry(525,"Третє знайдення глави Предтечі","Third Finding of the Baptist’s Head",
+            new HymnCycle.Pair("forerunner_third",4,6,
+                "Як божественний скарб, захований у землі, Христос відкрив нам твою главу, пророче й Предтече. Зібравшись усі на свято її знайдення, богонатхненними піснями оспіваймо Спаса, Який твоїми молитвами визволяє нас від тління.",
+                "Prophet and Forerunner, Christ revealed your head to us like a divine treasure hidden in the earth. Gathered to celebrate its discovery, let us all sing inspired hymns to the Saviour who delivers us from corruption through your prayers.",
+                "Предтеча, божественний стовп світла у світі, світильник Сонця, явив на краях землі свою світлоносну й святу главу. Він освячує тих, хто з вірою вклоняється їй і взиває: «Премудрий Хрестителю Христів, спаси всіх нас!»",
+                "The Forerunner, a divine pillar of light in the world and the lamp of the Sun, has revealed his radiant and holy head to the ends of the earth. He sanctifies those who venerate it in faith and cry, ‘Most wise Baptist of Christ, save us all!’")),
+        new Entry(611,"Апостоли Варфоломій і Варнава","Apostles Bartholomew and Barnabas",
+            new HymnCycle.Pair("bartholomew_barnabas",3,3,
+                "Прийнявши в силі Духа вогненний дар слова, ви всюди проповідували Слово, Яке прийшло у плоті. Заради Нього одному з вас відтяли голову, а другого побили камінням. Варфоломію й Варнаво, ви окраса апостольського собору. Тому шануємо вашу пам’ять і просимо вас молити Христа Бога дарувати нам прощення гріхів.",
+                "By the power of the Spirit you received a tongue of fire and everywhere proclaimed the Word who came in the flesh. For his sake one of you was beheaded and the other stoned. Bartholomew and Barnabas, you adorn the company of the apostles. We honour your memory and ask you to pray to Christ our God to grant us forgiveness of sins.",
+                "Ти був воістину вірним слугою Господа і став першим серед сімдесятьох апостолів. Разом із Павлом ти осяяв світ проповіддю, звіщаючи всім Христа Спасителя. Тому, Варнаво, ми піснями вшановуємо твою святу пам’ять.",
+                "You served the Lord in all truth and stood foremost among the seventy apostles. Together with Paul you made your preaching shine, announcing Christ the Saviour to all. So we keep your holy memory in hymns, Barnabas."),
+            new Joint("Апостол Варнава","Apostle Barnabas","Апостол Варфоломій","Apostle Bartholomew",
+                new HymnCycle.Pair("bartholomew_june",0,4,"","",
+                    "Ти засяяв над уселенною, немов велике сонце, скеровуючи до світла тих, хто шанує тебе, променями вчення й дивовижних чудес, Варфоломію, апостоле Господній.",
+                    "Bartholomew, apostle of the Lord, you rose like a great sun over the world. The rays of your teaching and awe-inspiring miracles guide those who honour you towards the light."))),
+        new Entry(711,"Рівноапостольна княгиня Ольга","Equal-to-the-Apostles Princess Olha",
+            new HymnCycle.Pair("olha",1,4,
+                "Окриливши свій розум богопізнанням, ти піднеслася над усім видимим творінням, шукаючи Бога, Творця всього. Знайшовши Його, ти прийняла нове народження у Хрещенні й, куштуючи від дерева життя, перебуваєш нетлінною повіки, приснославна Ольго.",
+                "Knowledge of God gave wings to your mind. You soared above all visible creation in search of God, the Maker of all. Having found him, you were born anew in baptism. Tasting the fruit of the tree of life, you abide for ever beyond corruption, ever-glorious Olha.",
+                "Сьогодні явилася благодать Бога всіх, прославивши на Русі богомудру Ольгу. Її молитвами, Господи, даруй людям прощення гріхів.",
+                "Today the grace of the God of all has appeared, glorifying Olha, wise in God, in the land of Rus’. Through her prayers, Lord, grant your people forgiveness of sins.")),
+        new Entry(722,"Рівноапостольна Марія Магдалина","Equal-to-the-Apostles Mary Magdalene",
+            new HymnCycle.Pair("mary_magdalene",1,3,
+                "Достойна шани Маріє Магдалино, ти пішла за Христом, Який заради нас народився від Діви, і берегла Його заповіді та закони. Тому сьогодні, святкуючи твою пресвяту пам’ять, твоїми молитвами одержуємо відпущення гріхів.",
+                "Worthy of honour, Mary Magdalene, you followed Christ, born of the Virgin for our sake, and kept his commandments and laws. As we celebrate your most holy memory today, we receive pardon for our sins through your prayers.",
+                "Стоячи з багатьма іншими біля Хреста Спасителя, ти, преславна, поділяла скорботу Матері Господньої і, проливаючи сльози, підносила таку хвалу: «Що це за дивне чудо? Той, Хто тримає все творіння, зволив постраждати. Слава могутності Твоїй!»",
+                "Glorious one, you stood with many others at the Saviour’s Cross and shared the grief of the Lord’s Mother. Through your tears you offered this praise, ‘What strange wonder is this? He who upholds all creation has chosen to suffer. Glory to your power!’")),
+        new Entry(809,"Апостол Матфій","Apostle Matthias",
+            new HymnCycle.Pair("matthias",3,4,
+                "Святий апостоле Матфію, моли милостивого Бога дарувати душам нашим прощення провин.",
+                "Holy apostle Matthias, ask God in his mercy to forgive the offences of our souls.",
+                "Твоє слово, сяючи, немов сонце, обійшло весь світ і благодаттю просвічує Церкву, зібрану з язичників, чудотворче, апостоле Матфію.",
+                "Your proclamation, radiant as the sun, has gone out to all the world. Its grace enlightens the Church gathered from the Gentiles, Matthias, apostle and wonderworker.")),
+        new Entry(825,"Перенесення мощей апостола Варфоломія та апостол Тит",
+            "Translation of the relics of Apostle Bartholomew and Apostle Titus",
+            new HymnCycle.Pair("bartholomew_titus",3,2,
+                HOLY_APOSTLES_UK,HOLY_APOSTLES_EN,
+                "Ти став сподвижником Павла, апостоле, і разом із ним сповістив нам слово божественної благодаті, приснопам’ятний Тите, віснику Божих таїн. Тому взиваємо до тебе: «Не переставай молитися за всіх нас!»",
+                "Apostle, you became Paul’s companion and with him proclaimed to us the word of divine grace. Titus, ever remembered, herald of God’s mysteries, we cry out to you, ‘Never cease to pray for us all!’"),
+            new Joint("Апостол Тит","Apostle Titus","Апостол Варфоломій","Apostle Bartholomew",
+                new HymnCycle.Pair("bartholomew_august",0,4,"","",
+                    "Ти став великим сонцем Церкви, сяйвом учення й дивовижними чудесами просвічуючи тих, хто оспівує тебе, Варфоломію, апостоле Господній.",
+                    "You became a great sun for the Church, Bartholomew, apostle of the Lord. Your radiant teaching and awe-inspiring miracles enlighten those who sing your praises."))),
+        // Both hymns here follow the Greek text, including its tone 4 apolytikion.
+        new Entry(1023,"Апостол Яків, брат Господній","Apostle James, the Brother of the Lord",
+            new HymnCycle.Pair("james_brother_greek",4,4,
+                "Праведний Якове, як учень Господній ти прийняв Євангеліє, як мученик маєш непохитність, як брат Господній — дерзновення, як святитель — дар заступатися за нас. Благай Христа Бога про спасіння душ наших.",
+                "Righteous James, as a disciple of the Lord you welcomed the Gospel. As a martyr you stand firm, as the Lord’s brother you speak with boldness and as a bishop you intercede for us. Plead with Christ our God for the salvation of our souls.",
+                "Бог Слово, Єдинородний Син Отця, прийшов до нас в останні дні й поставив тебе, богонатхненний Якове, першим пастирем і вчителем єрусалимлян та вірним розпорядником духовних таїн. Тому всі ми шануємо тебе, апостоле.",
+                "God the Word, the Only-begotten of the Father, came among us in these last days. He made you, inspired James, the first shepherd and teacher of the people of Jerusalem and a faithful steward of spiritual mysteries. For this we all honour you, Apostle.")),
+        // The printed fixed offices have the same texts as these two weekday pairs.
+        new Entry(1108,"Собор архістратига Михаїла","Synaxis of Archangel Michael",HymnCycle.ANGELS),
+        new Entry(1206,"Святитель Миколай Чудотворець","St Nicholas the Wonderworker",HymnCycle.NICHOLAS),
+        new Entry(1212,"Святитель Спиридон Тримифунтський","St Spyridon of Trimythous",
+            new HymnCycle.Pair("spyridon",1,2,
+                "Захисником Першого Собору й чудотворцем явився ти, богоносний Спиридоне, отче наш. Ти звернувся до померлої у гробі й обернув змію на золото. Коли ж ти підносив святі молитви, ангели співслужили тобі, святителю. Слава Тому, Хто дав тобі силу! Слава Тому, Хто увінчав тебе! Слава Тому, Хто через тебе подає всім зцілення!",
+                "Our God-bearing father Spyridon, you proved a defender of the First Council and a wonderworker. You spoke to a woman lying dead in her tomb and turned a serpent into gold. When you chanted your holy prayers, angels served with you, holy bishop. Glory to him who gave you strength! Glory to him who crowned you! Glory to him who through you brings healing to all!",
+                "Любов Христова пронизала твоє серце, святителю, а сяйво Духа окрилило твій розум. У діяльному спогляданні ти знайшов своє діло, угоднику Божий, і сам став жертовником Божим, випрошуючи для всіх божественне просвічення.",
+                "Holy bishop, the love of Christ pierced your heart and the radiance of the Spirit gave wings to your mind. In active contemplation you found your work, faithful servant of God. You became an altar of God and asked for divine illumination for all.")),
+        new Entry(117,"Преподобний Антоній Великий","Venerable Anthony the Great",
+            new HymnCycle.Pair("anthony_great",4,2,
+                "Наслідуючи в житті ревного Іллю і йдучи правими стежками слідом за Хрестителем, отче Антонію, ти оселився в пустелі й молитвами своїми утвердив уселенну. Тож моли Христа Бога про спасіння душ наших.",
+                "Father Anthony, you took the zealous Elijah as your example and walked the straight paths of the Baptist. You made your home in the desert and sustained the world with your prayers. Pray then to Christ our God for the salvation of our souls.",
+                "Відкинувши житейський гамір, ти провів життя в безмовності, у всьому наслідуючи Хрестителя, преподобний. Тому разом із ним шануємо й тебе, Антонію, наставнику отців.",
+                "Leaving behind the clamour of this life, you passed your days in silence, holy one, following the Baptist’s example in all things. That is why we honour you together with him, Anthony, leader of the fathers.")),
+        new Entry(120,"Преподобний Євфимій Великий","Venerable Euthymius the Great",
+            new HymnCycle.Pair("euthymius_great",4,8,
+                "Веселися, пустеле, що не родила! Радій, ти, що не знала пологових мук! Бо муж духовних прагнень дав тобі численних дітей. Він укорінив їх у благочесті й стриманістю довів до досконалості в чеснотах. Його молитвами, Христе Боже, даруй мир нашому життю.",
+                "Rejoice, desert that bore no children! Take heart, you who knew no birth pangs! A man of spiritual longing has given you children in abundance. He rooted them in devotion to God and nurtured them through self-restraint to the fullness of virtue. By his prayers, Christ our God, grant peace to our lives.",
+                "У твоєму славному народженні творіння знайшло радість, а в день твоєї святої пам’яті, преподобний, отримало розраду від багатьох твоїх чудес. Щедро наділи ними й наші душі та очисти їх від скверни гріхів, щоб ми співали: «Алилуя!»",
+                "Creation found joy at your honoured birth, holy father, and comfort in your many miracles on the day of your sacred memory. Bestow them generously upon our souls and cleanse us of the stain of sin, that we may sing, ‘Alleluia!’")),
     };
     static boolean matches(Entry e,int key){
         return e.key==key || (e.key==508&&key==926) || (e.key==1113&&key==127) || (e.key==102&&key==719);
@@ -106,7 +223,14 @@ final class MenaionHymns {
             else if(key==127)out.add(en?"Translation of the relics of St John Chrysostom":"Перенесення мощей святителя Іоана Золотоустого");
             else if(key==719)out.add(en?"Uncovering of relics of Venerable Seraphim":"Знайдення мощей преподобного Серафима Саровського");
             else out.add(en?e.en:e.uk);
-            HymnCycle.append(out,e.hymn,en,true,true);
+            Joint pair=e.joint;
+            HymnCycle.append(out,e.hymn,en,true,pair==null);
+            if(pair!=null){
+                out.add(en?pair.firstEn:pair.firstUk);
+                HymnCycle.append(out,e.hymn,en,false,true);
+                out.add(en?pair.secondEn:pair.secondUk);
+                HymnCycle.append(out,pair.extra,en,false,true);
+            }
         }
         return out;
     }
