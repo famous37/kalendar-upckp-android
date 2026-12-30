@@ -160,7 +160,7 @@ public class ReaderSelectionsTest {
 
     @Test public void lifeIndexDistinguishesApostlesWithAndWithoutKnownYears(){
         rule.getScenario().onActivity(SaintLibrary::show);
-        choose("Синаксар","Покажчик святих");
+        choose("Синаксар","Житія офлайн");
         choose("Лик святости","Апостоли");
         contains("Апостол Матфій");
         excludes("Святитель Василій Великий");

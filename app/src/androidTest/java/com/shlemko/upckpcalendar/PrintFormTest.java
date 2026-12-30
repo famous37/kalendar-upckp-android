@@ -76,7 +76,7 @@ public class PrintFormTest {
             onView(withContentDescription("Кольоровий друк")).inRoot(isDialog())
                 .perform(ReaderTestActions.safeScrollTo()).check(matches(isChecked())).perform(click()).check(matches(isNotChecked()));
             onView(allOf(withText("Вимкнено"),isDescendantOfA(withTagValue(is((Object)"print_color_toggle")))))
-                .inRoot(isDialog()).check(matches(isDisplayed()));
+                .inRoot(isDialog()).check(doesNotExist());
             assertFooter();
             if(Build.VERSION.SDK_INT>=29)capture("print-dark-footer-"+configuration());
             rule.getScenario().recreate();

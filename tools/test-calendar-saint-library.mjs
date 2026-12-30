@@ -29,6 +29,16 @@ for(const [day,entries] of Object.entries(links))for(const [label,value] of Obje
 }
 assert.equal(linked.size,data.length);
 assert.equal(new Set(Object.values(links['12-26'])).size,4);
+for(const [title,parts] of Object.entries(links['06-30'])){
+  if(!Array.isArray(parts))continue;
+  assert.equal(parts.length,13,title);
+  assert.equal(new Set(parts.slice(1).map(([,id])=>id)).size,12);
+  for(const [offset,id] of parts.slice(1))assert(id.startsWith('@')&&title[offset].trim());
+}
+for(const parts of Object.values(links['10-25']).filter(Array.isArray)){
+  assert(parts[0][1].includes('dyiakon'));
+  assert(parts[1][1].includes('zatvornyk'));
+}
 assert.equal(new Set(data.map(s=>s.key)).size,data.length);
 const artDir=process.env.ART_DIR||fileURLToPath(new URL('../app/src/main/assets/art/',import.meta.url));
 // Explicitly reviewed individual depictions. Exclude shared scenes and namesakes.

@@ -78,6 +78,19 @@ public class NextCalendarTest {
         pressBack();
         rule.getScenario().onActivity(a->assertEquals(selected,a.date.jdn));
     }
+    @Test public void twelveApostlesAndRecycledDayRows(){
+        rule.getScenario().onActivity(a->{
+            ChurchDate date=new ChurchDate(CalendarMath.gregorianToJdn(2027,7,13),CalendarStyle.JULIAN,a.date.locale);
+            android.widget.TextView row=new android.widget.TextView(a);
+            LifeLinks.bind(a,date,row,date.record(a.data).feast,true);
+            android.text.Spanned names=(android.text.Spanned)row.getText();
+            assertEquals(13,names.getSpans(0,names.length(),android.text.style.ClickableSpan.class).length);
+            LifeLinks.bind(a,date,row,"Ікона",false);
+            assertFalse(row.isClickable());
+            assertFalse(row.hasOnClickListeners());
+            assertNull(row.getMovementMethod());
+        });
+    }
     @Test public void nameDayFromLifeUsesTheChosenCommemoration(){
         int selected=CalendarMath.gregorianToJdn(2027,1,14);
         rule.getScenario().onActivity(a->{a.selectDay(selected);SaintLibrary.show(a);});
