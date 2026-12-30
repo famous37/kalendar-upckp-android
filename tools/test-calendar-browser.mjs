@@ -146,6 +146,11 @@ try {
       await page.locator(form).selectOption({index:1});
       assert.equal(await page.locator('[data-saint-list] summary').count(),lives.length);
       const filter=page.locator('#saintLibrary [name=saintCategory]');
+      await filter.selectOption('apostle');
+      assert.equal(await page.locator('[data-saint-list] summary').count(),15);
+      await page.fill('#saintLibrary [name=lifeYears]','44');
+      assert.equal(await page.locator('[data-saint-list] summary').count(),1);
+      await page.fill('#saintLibrary [name=lifeYears]','');
       await filter.selectOption('venerable');
       assert.equal(await page.locator('[data-saint-list] summary').count(),lives.filter(s=>s.category==='venerable').length);
       await filter.selectOption({index:0});

@@ -13,6 +13,7 @@ public class SaintLibraryTest {
             assertTrue(SaintLibrary.overlaps(347,407,range));
             assertFalse(SaintLibrary.overlaps(827,869,range));
         }
+        assertFalse(SaintLibrary.overlaps(0,0,SaintLibrary.lifePeriod("1-100")));
         assertFalse(SaintLibrary.overlaps(0,1095,SaintLibrary.lifePeriod("1094")));
         assertTrue(SaintLibrary.overlaps(0,1095,SaintLibrary.lifePeriod("1095")));
         for(String bad:new String[]{"0","200-100","10000","330-","-12","2027.5"})

@@ -37,7 +37,7 @@ export function saintIndex(records,{j,style,lang,milestones=[]},query='',{catego
       const [born,died]=s.lifeYears||[];
       if(!died || range[1]<(born??died) || range[0]>died)return false;
     }
-    const text = fold([s.years,...s.dates, ...['uk','en'].flatMap(k=>[s[k].name,s[k].life,s[k].works]),
+    const text = fold([s.years,s.yearsEn||'',...s.dates, ...['uk','en'].flatMap(k=>[s[k].name,s[k].life,s[k].works]),
       ...(s.history||[]).flatMap(e=>[e.date,e.uk,e.en])].join(' '));
     return terms.every(term=>text.includes(term));
   }).sort((a,b)=>a[lang].name.localeCompare(b[lang].name,lang));
@@ -97,7 +97,8 @@ export async function showSaintLibrary({state,tr,open,esc,fd,styleLabel,credits,
       '':tr('Усі лики','All categories'),
       hierarch:tr('Святителі','Hierarchs'),
       venerable:tr('Преподобні','Venerable saints'),
-      equal_apostles:tr('Рівноапостольні','Equals of the Apostles')
+      equal_apostles:tr('Рівноапостольні','Equals of the Apostles'),
+      apostle:tr('Апостоли','Apostles')
     };
     const fixed=tr('Дні пам’яті','Commemorations');
     const dateLabel=(date,calendar)=>esc(fd(date)+' · '+styleLabel(calendar));
@@ -118,8 +119,9 @@ export async function showSaintLibrary({state,tr,open,esc,fd,styleLabel,credits,
       const art=id?'<button type="button" class="result" data-action="plate:'+id+'">'+
         '<img alt="" loading="lazy" width="48" height="60" style="object-fit:contain" src="./data/art/'+id+'.webp">'+
         '<span class="name">'+tr('Відкрити зображення','View artwork')+'<small>'+esc(t.name)+'</small></span></button>':'';
+      const years=(lang==='en'&&s.yearsEn)||s.years;
       const summary=event ? dateLabel(parts(event.date),event.calendar)+'<br>'+esc(event[lang]) :
-        esc(t.name)+' · '+esc(s.years);
+        esc(t.name)+' · '+esc(years);
       const dates=s.dates.map(mmdd=>{
         const date=[today.church[0],...parts(mmdd)];
         const target=fixedTarget(date[0],mmdd,style);
@@ -136,7 +138,7 @@ export async function showSaintLibrary({state,tr,open,esc,fd,styleLabel,credits,
         return target===null?'':targetLink(target,fd(parts(e.date))+' · '+styleLabel(e.calendar))+'<p>'+esc(e[lang])+'</p>';
       }).join('');
       return '<details class="rubric-guidance"><summary>'+summary+'</summary>'+
-        (event?heading(t.name+' · '+s.years):'')+art+'<p>'+esc(t.life)+'</p>'+
+        (event?heading(t.name+' · '+years):'')+art+'<p>'+esc(t.life)+'</p>'+
         heading(tr('Твори та спадщина','Works and legacy'))+'<p>'+esc(t.works)+'</p>'+
         heading(fixed)+dates+(events?heading(history)+events:'')+
         heading(tr('Джерела','Sources'))+s.sources.map(r=>sourceLink(r,esc)).join('')+'</details>';
@@ -150,8 +152,8 @@ export async function showSaintLibrary({state,tr,open,esc,fd,styleLabel,credits,
       '</select></label><label>'+tr('Роки життя','Years of life')+
       '<input type="text" name="lifeYears" maxlength="16" aria-describedby="lifeHint" placeholder="'+
       tr('360 або 350–380','360 or 350–380')+'"></label>'+
-      '<small id="lifeHint" class="muted">'+tr('Укажіть рік або період, коли жив святий. Якщо рік народження невідомий, пошук враховує лише рік упокоєння. ≈ позначає приблизну дату.',
-      'Find lives that overlap the selected years. If the birth year is unknown, only the year of death is used. ≈ marks an approximate date.')+'</small></div>'+
+      '<small id="lifeHint" class="muted">'+tr('Якщо відомий лише рік упокоєння, пошук враховує цей рік. Житія без років шукайте за іменем. ≈ позначає приблизну дату.',
+      'If only the year of death is known, the filter uses that year. Search by name when only the century is known. ≈ marks an approximate date.')+'</small></div>'+
       '<div class="muted" role="status"></div><div data-saint-list></div>';
     const select=root.querySelector('select'),input=root.querySelector('input'),list=root.querySelector('[data-saint-list]');
     const filters=root.querySelector('[data-saint-filters]'),category=filters.querySelector('select');

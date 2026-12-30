@@ -6,7 +6,7 @@ import {gJdn,styleDate,MIN_JDN,MAX_JDN} from '../docs/calendar-core.mjs';
 import {eventTarget,fixedTarget,saintIndex,lifePeriod,profileArtId} from '../docs/saint-library.mjs';
 
 const data=JSON.parse(readFileSync(new URL('../app/src/main/assets/saints-starter.json',import.meta.url),'utf8'));
-assert.ok(data.length>=47);
+assert.ok(data.length>=62);
 assert.equal(new Set(data.map(s=>s.key)).size,data.length);
 const artDir=process.env.ART_DIR||fileURLToPath(new URL('../app/src/main/assets/art/',import.meta.url));
 // Explicitly reviewed individual depictions. Exclude shared scenes and namesakes.
@@ -14,7 +14,8 @@ const matches=Object.fromEntries([
   'basil','gregory_theologian','chrysostom','theodosius_caves','agapitus_kyiv_caves',
   'anthony_kyiv_caves_svensk','olga','nestor_chronicler','gregory_nyssa','leo_great',
   'gregory_dialogist','cyril_jerusalem','gregory_palamas','anthony_great',
-  'maximus_confessor','john_climacus','mary_egypt','job_pochaiv','theodosius_chernihiv'
+  'maximus_confessor','john_climacus','mary_egypt','andrew','james_zebedee','john_theologian','jude_apostle','luke_evangelist',
+  'mark_evangelist','matthew_evangelist','thomas_apostle','job_pochaiv','theodosius_chernihiv'
 ].map(key=>[key,key]));
 matches.damian_healer_caves='damian_kyiv_caves';
 matches.sava_sanctified='sabbas_sanctified';
@@ -39,10 +40,14 @@ for(const saint of data){
   }
   assert.match(saint.key,/^[a-z0-9_]+$/);
   assert.ok(saint.years && saint.dates.length && saint.sources.length);
-  const categories={hierarch:'Святитель',venerable:'Преподобн',equal_apostles:'Рівноапостольн'};
+  const categories={hierarch:'Святитель',venerable:'Преподобн',equal_apostles:'Рівноапостольн',apostle:'Апостол'};
   assert.ok(saint.uk.name.startsWith(categories[saint.category]));
-  const years=saint.years.match(/\d+/g).map(Number);
-  assert.deepEqual(saint.lifeYears,[years.length>1?years[0]:null,years.at(-1)]);
+  const years=saint.years.match(/\d+/g)?.map(Number);
+  if(years)assert.deepEqual(saint.lifeYears,[years.length>1?years[0]:null,years.at(-1)]);
+  else{
+    assert.deepEqual(saint.lifeYears,[null,null]);
+    assert.match(saint.yearsEn,/centur/);
+  }
   for(const field of ['name','life','works'])for(const lang of ['uk','en'])assert.ok(saint[lang][field].trim());
   for(const src of saint.sources){
     const url=new URL(src.url);
@@ -63,6 +68,13 @@ const filter=(category,period='',query='')=>keys(saintIndex(data,{j:gJdn(2027,1,
 assert.equal(filter('venerable').length,30);
 assert.equal(filter('hierarch').length,14);
 assert.equal(filter('equal_apostles').length,3);
+assert.equal(filter('apostle').length,15);
+assert.deepEqual(filter('apostle','44'),['james_zebedee']);
+assert.equal(filter('apostle','45').length,0);
+const twelve=keys(day(6,30,'revised').fixed.filter(s=>s.category==='apostle'));
+assert.equal(twelve.length,12);
+assert(twelve.includes('matthias_apostle') && twelve.includes('jude_apostle') && !twelve.includes('paul_apostle'));
+assert.deepEqual(keys(day(6,29,'revised').fixed.filter(s=>s.category==='apostle')),['paul_apostle','peter_apostle']);
 assert.deepEqual(filter('hierarch','360'),['ambrose_milan','athanasius_alexandria','basil','chrysostom','cyril_jerusalem','gregory_nyssa','gregory_theologian']);
 assert.deepEqual(filter('venerable','350 – 380'),['anthony_great','ephrem_syrian','macrina_younger']);
 assert.deepEqual(filter('hierarch','1600-1640','Peter'),['petro_mohyla']);

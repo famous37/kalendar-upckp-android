@@ -188,6 +188,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 78. [Реєстр Маркових глав](audit/MARK_CHAPTERS.md) охоплює десять груп. Для Третього знайдення глави Предтечі розрізнено пам’ять, дату служби й умовні читання. Checked pre-Lenten Sunday Matins and new January and May cases against chapter 48. No automatic Ascension transfer for 25 May.
 
+79. Додано 15 житій апостолів, 33 прив’язки до дат і вісім перевірених зображень. Століття без установлених років не перетворюємо на точні дати. 62 lives, 113 commemoration links, 29 verified images and 151 source links across the Synaxarion. Separate tests cover the Twelve, Peter and Paul, and undated lives.
+
 ### Повторна перевірка · Reproduce
 
 Use the extracted browser artifact from the verified run as `preview`. A raw repository checkout does not contain the generated engine and Bible packs.

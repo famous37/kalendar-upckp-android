@@ -1670,5 +1670,637 @@
         "calendar": "julian"
       }
     ]
+  },
+  {
+    "key": "peter_apostle",
+    "dates": [
+      "01-16",
+      "06-29",
+      "06-30"
+    ],
+    "years": "I ст.",
+    "yearsEn": "1st century",
+    "category": "apostle",
+    "lifeYears": [
+      null,
+      null
+    ],
+    "uk": {
+      "name": "Апостол Петро",
+      "life": "Симон і його брат Андрій ловили рибу на Галилейському морі. Андрій привів брата до Ісуса. Господь дав Симонові ім’я Кифа, грецькою Петро, що означає «камінь».",
+      "works": "На П’ятдесятницю Петро став поруч з одинадцятьма апостолами й звістив у Єрусалимі воскресіння Христа. У день Поклоніння чесним оковам апостола Петра Церква згадує його звільнення з в’язниці."
+    },
+    "en": {
+      "name": "St Peter the Apostle",
+      "life": "Simon and his brother Andrew fished on the Sea of Galilee. Andrew brought Simon to Jesus, who gave him the name Cephas. Its Greek equivalent, Peter, means rock.",
+      "works": "At Pentecost Peter stood with the eleven other apostles in Jerusalem and proclaimed the resurrection of Christ. The feast of the Veneration of his Chains recalls his release from prison."
+    },
+    "sources": [
+      {
+        "title": "Orthodox Church in America · St Peter the Apostle",
+        "url": "https://www.oca.org/saints/lives/2026/06/29/101841-the-holy-glorious-and-all-praised-leader-of-the-apostles-peter"
+      },
+      {
+        "title": "Orthodox Church in America · John 1:35–42",
+        "url": "https://www.oca.org/readings/reference/john/1"
+      },
+      {
+        "title": "Orthodox Church in America · Acts 2:14–41",
+        "url": "https://www.oca.org/readings/reference/acts/2"
+      },
+      {
+        "title": "Orthodox Church in America · Veneration of the Chains of St Peter",
+        "url": "https://www.oca.org/saints/lives/2026/01/16/100202-veneration-of-the-precious-chains-of-the-holy-and-all-glorious-a"
+      }
+    ]
+  },
+  {
+    "key": "andrew",
+    "artId": "andrew",
+    "dates": [
+      "06-30",
+      "11-30"
+    ],
+    "years": "I ст.",
+    "yearsEn": "1st century",
+    "category": "apostle",
+    "lifeYears": [
+      null,
+      null
+    ],
+    "uk": {
+      "name": "Апостол Андрій Первозваний",
+      "life": "Андрій походив із Вифсаїди. Він був учнем Іоана Хрестителя. Почувши від учителя свідчення про Ісуса, пішов за Ним, а тоді розшукав свого брата Симона й привів його до Христа.",
+      "works": "«Повість минулих літ» зберегла переказ про подорож Андрія Дніпром. За літописною оповіддю, апостол благословив гори, на яких згодом постав Київ, і провістив, що тут буде велике місто з багатьма церквами."
+    },
+    "en": {
+      "name": "St Andrew the First-Called",
+      "life": "Andrew came from Bethsaida and was a disciple of John the Baptist. Hearing John’s testimony about Jesus, he followed Him. He then sought out his brother Simon and brought him to Christ.",
+      "works": "The Primary Chronicle preserves a tradition of Andrew’s journey up the Dnipro. In this account he blessed the hills where Kyiv would later stand and foretold that a great city with many churches would rise there."
+    },
+    "sources": [
+      {
+        "title": "Orthodox Church in America · St Andrew the First-Called",
+        "url": "https://www.oca.org/saints/lives/2026/11/30/103450-apostle-andrew-the-holy-and-all-praised-first-called"
+      },
+      {
+        "title": "Orthodox Church in America · John 1:35–44",
+        "url": "https://www.oca.org/readings/reference/john/1"
+      },
+      {
+        "title": "Літопис руський · Повість минулих літ",
+        "url": "https://izbornyk.org.ua/litop/lit01.htm"
+      }
+    ]
+  },
+  {
+    "key": "james_zebedee",
+    "artId": "james_zebedee",
+    "dates": [
+      "04-30",
+      "06-30"
+    ],
+    "years": "† 44",
+    "category": "apostle",
+    "lifeYears": [
+      null,
+      44
+    ],
+    "uk": {
+      "name": "Апостол Яків Зеведеїв",
+      "life": "Яків та Іоан лагодили сіті в човні з батьком Зеведеєм, коли Ісус покликав їх за Собою. Обидва брати разом із Петром були свідками Преображення Господнього.",
+      "works": "Яків був одним із трьох учнів, яких Христос узяв із Собою на молитву в Гетсиманському саду. У Діяннях апостолів Лука розповідає, що цар Ірод звелів стратити Якова мечем."
+    },
+    "en": {
+      "name": "St James, son of Zebedee",
+      "life": "James and John were in a boat mending their nets with their father Zebedee when Jesus called them to follow Him. The two brothers and Peter witnessed the Transfiguration of the Lord.",
+      "works": "James was one of the three disciples whom Christ took with Him when He went to pray in Gethsemane. In the Acts of the Apostles Luke records that King Herod had James put to death by the sword."
+    },
+    "sources": [
+      {
+        "title": "Orthodox Church in America · St James, son of Zebedee",
+        "url": "https://www.oca.org/saints/lives/2026/04/30/101248-apostle-james-the-brother-of-saint-john-the-theologian"
+      },
+      {
+        "title": "Orthodox Church in America · Matthew 4:18–22",
+        "url": "https://www.oca.org/readings/reference/matthew/4"
+      },
+      {
+        "title": "Orthodox Church in America · Mark 9:2–8",
+        "url": "https://www.oca.org/readings/reference/mark/9"
+      },
+      {
+        "title": "Orthodox Church in America · Acts 12:1–2",
+        "url": "https://www.oca.org/readings/reference/acts/12"
+      }
+    ]
+  },
+  {
+    "key": "john_theologian",
+    "artId": "john_theologian",
+    "dates": [
+      "05-08",
+      "06-30",
+      "09-26"
+    ],
+    "years": "I–II ст.",
+    "yearsEn": "1st–2nd centuries",
+    "category": "apostle",
+    "lifeYears": [
+      null,
+      null
+    ],
+    "uk": {
+      "name": "Апостол і євангелист Іоан Богослов",
+      "life": "Іоан, син Зеведея і брат Якова, був одним із найближчих учнів Христа. За церковним переданням, саме йому розп’ятий Господь доручив опікуватися Своєю Матір’ю. Відтоді учень узяв Її до себе.",
+      "works": "З іменем Іоана Церква пов’язує четверте Євангеліє і три послання. У першому з них апостол навчає, що любов до невидимого Бога виявляється в любові до брата, якого бачимо."
+    },
+    "en": {
+      "name": "St John the Theologian, Apostle and Evangelist",
+      "life": "John, the son of Zebedee and brother of James, was one of Christ’s closest disciples. Church tradition identifies him as the disciple to whose care the crucified Lord entrusted His Mother. From that hour the disciple took her into his home.",
+      "works": "The Church associates John with the fourth Gospel and three epistles. In the first epistle the apostle teaches that our love for God, whom we have never seen, is shown in our love for the brother we can see."
+    },
+    "sources": [
+      {
+        "title": "Orthodox Church in America · St John the Theologian, Apostle and Evangelist",
+        "url": "https://www.oca.org/saints/lives/2026/09/26/102731-repose-of-the-holy-apostle-and-evangelist-john-the-theologian"
+      },
+      {
+        "title": "Orthodox Church in America · John 19:25–27",
+        "url": "https://www.oca.org/readings/reference/john/19"
+      },
+      {
+        "title": "Orthodox Church in America · 1 John 4:7–21",
+        "url": "https://www.oca.org/readings/reference/1-john/4"
+      },
+      {
+        "title": "Orthodox Church in America · Commemoration of St John on 8 May",
+        "url": "https://www.oca.org/saints/lives/2026/05/08/101327-apostle-and-evangelist-john-the-theologian"
+      }
+    ]
+  },
+  {
+    "key": "philip_apostle",
+    "dates": [
+      "06-30",
+      "11-14"
+    ],
+    "years": "I ст.",
+    "yearsEn": "1st century",
+    "category": "apostle",
+    "lifeYears": [
+      null,
+      null
+    ],
+    "uk": {
+      "name": "Апостол Филип",
+      "life": "Филип походив із Вифсаїди, як і Андрій та Петро. Коли Ісус покликав його, Филип знайшов Нафанаїла й розповів, що зустрів Того, про Кого писали Мойсей і пророки. Коли Нафанаїл засумнівався, Филип запросив його піти й побачити самому.",
+      "works": "Перед Пасхою в Єрусалимі до Филипа звернулися греки, що прийшли на свято й хотіли побачити Ісуса. Филип розповів про це Андрієві, і вони разом передали Господеві їхнє прохання."
+    },
+    "en": {
+      "name": "St Philip the Apostle",
+      "life": "Philip came from Bethsaida, as did Andrew and Peter. When Jesus called him, Philip found Nathanael and told him he had met the one foretold by Moses and the prophets. When his friend hesitated, Philip invited him to come and see for himself.",
+      "works": "In Jerusalem before Passover, some Greeks who had come to worship at the feast asked Philip if they could see Jesus. He told Andrew, and together they took the visitors’ request to the Lord."
+    },
+    "sources": [
+      {
+        "title": "Orthodox Church in America · St Philip the Apostle",
+        "url": "https://www.oca.org/saints/lives/2026/11/14/103299-holy-all-praised-apostle-philip"
+      },
+      {
+        "title": "Orthodox Church in America · John 1:43–51",
+        "url": "https://www.oca.org/readings/reference/john/1"
+      },
+      {
+        "title": "Orthodox Church in America · John 12:20–22",
+        "url": "https://www.oca.org/readings/reference/john/12"
+      }
+    ]
+  },
+  {
+    "key": "bartholomew_apostle",
+    "dates": [
+      "06-11",
+      "06-30",
+      "08-25"
+    ],
+    "years": "I ст.",
+    "yearsEn": "1st century",
+    "category": "apostle",
+    "lifeYears": [
+      null,
+      null
+    ],
+    "uk": {
+      "name": "Апостол Варфоломій",
+      "life": "Варфоломій був одним із Дванадцятьох. Євангелист Лука називає його поруч із Филипом. У Діяннях апостолів читаємо, що по Вознесінні Господньому він разом з іншими учнями перебував на молитві в Єрусалимі.",
+      "works": "За церковним переданням, Варфоломій проповідував разом із Филипом у Малій Азії, а згодом вирушив до Вірменії. Окремо Церква споминає перенесення його мощей на острів Ліпарі."
+    },
+    "en": {
+      "name": "St Bartholomew the Apostle",
+      "life": "Bartholomew was one of the Twelve. Luke lists him alongside Philip. The Acts of the Apostles names him among the disciples who gathered for prayer in Jerusalem after the Ascension.",
+      "works": "Church tradition tells of Bartholomew preaching alongside Philip in Asia Minor and later travelling to Armenia. The Church keeps a separate feast for the translation of his relics to the island of Lipari."
+    },
+    "sources": [
+      {
+        "title": "Orthodox Church in America · St Bartholomew the Apostle",
+        "url": "https://www.oca.org/saints/lives/2026/06/11/101690-apostle-bartholomew-of-the-twelve"
+      },
+      {
+        "title": "Orthodox Church in America · Luke 6:12–16",
+        "url": "https://www.oca.org/readings/reference/luke/6"
+      },
+      {
+        "title": "Orthodox Church in America · Acts 1:12–17, 21–26",
+        "url": "https://www.oca.org/readings/daily/2014/04/21/7"
+      },
+      {
+        "title": "Orthodox Church in America · Translation of the relics of St Bartholomew",
+        "url": "https://www.oca.org/saints/lives/2026/08/25/102392-return-of-the-relics-of-the-apostle-bartholomew-from-anastasiopo"
+      }
+    ]
+  },
+  {
+    "key": "thomas_apostle",
+    "artId": "thomas_apostle",
+    "dates": [
+      "06-30",
+      "10-06"
+    ],
+    "years": "I ст.",
+    "yearsEn": "1st century",
+    "category": "apostle",
+    "lifeYears": [
+      null,
+      null
+    ],
+    "uk": {
+      "name": "Апостол Фома",
+      "life": "Фоми, прозваного Близнюком, не було з учнями, коли воскреслий Христос уперше явився їм. На восьмий день Господь знову став посеред них і показав Фомі Свої рани. Апостол визнав у Ньому свого Господа й Бога.",
+      "works": "Оповідь про увірування Фоми Церква читає першої неділі після Великодня. Давнє церковне передання пов’язує з його проповіддю початки християнства в Індії."
+    },
+    "en": {
+      "name": "St Thomas the Apostle",
+      "life": "Thomas, known as the Twin, was absent when the risen Christ first appeared to the gathered disciples. On the eighth day the Lord stood among them again and showed Thomas His wounds. The apostle confessed Him as his Lord and God.",
+      "works": "On the first Sunday after Pascha the Church reads the account of how Thomas came to believe. An ancient Christian tradition traces the beginnings of the Church in India to his preaching."
+    },
+    "sources": [
+      {
+        "title": "Orthodox Church in America · St Thomas the Apostle",
+        "url": "https://www.oca.org/saints/lives/2026/10/06/102885-holy-glorious-apostle-thomas"
+      },
+      {
+        "title": "Orthodox Church in America · John 20:19–31 · Thomas Sunday",
+        "url": "https://www.oca.org/readings/daily/2022/05/01/3"
+      },
+      {
+        "title": "Orthodox Church in America · Synaxis of the Twelve Apostles",
+        "url": "https://www.oca.org/saints/lives/2026/06/30/101711-synaxis-of-the-holy-glorious-and-all-praised-twelve-apostles"
+      }
+    ]
+  },
+  {
+    "key": "matthew_evangelist",
+    "artId": "matthew_evangelist",
+    "dates": [
+      "06-30",
+      "11-16"
+    ],
+    "years": "I ст.",
+    "yearsEn": "1st century",
+    "category": "apostle",
+    "lifeYears": [
+      null,
+      null
+    ],
+    "uk": {
+      "name": "Апостол і євангелист Матфей",
+      "life": "Матфей був митарем. Побачивши його на митниці, Ісус покликав його за Собою. Матфей устав і пішов за Ним. Згодом за одним столом з Ісусом та Його учнями зібралося чимало митарів і грішників.",
+      "works": "Церква передає під іменем Матфея перше Євангеліє. У Нагірній проповіді воно зберегло заповіді блаженства, науку про любов до ворогів і Господню молитву «Отче наш»."
+    },
+    "en": {
+      "name": "St Matthew, Apostle and Evangelist",
+      "life": "Matthew was a tax collector. When Jesus called him, Matthew rose from his seat at the tax booth and followed Him. Later, many tax collectors and sinners joined Jesus and His disciples at table.",
+      "works": "The Church has handed down the first Gospel under Matthew’s name. Its account of the Sermon on the Mount preserves the Beatitudes, Christ’s teaching on love for enemies and the Lord’s Prayer."
+    },
+    "sources": [
+      {
+        "title": "Orthodox Church in America · St Matthew, Apostle and Evangelist",
+        "url": "https://www.oca.org/saints/lives/2026/11/16/103313-apostle-and-evangelist-matthew"
+      },
+      {
+        "title": "Orthodox Church in America · Matthew 9:9–13",
+        "url": "https://www.oca.org/readings/reference/matthew/9"
+      },
+      {
+        "title": "Orthodox Church in America · Matthew 5:1–12, 43–48",
+        "url": "https://www.oca.org/readings/reference/matthew/5"
+      },
+      {
+        "title": "Orthodox Church in America · Matthew 6:9–13",
+        "url": "https://www.oca.org/readings/reference/matthew/6"
+      }
+    ]
+  },
+  {
+    "key": "james_alphaeus",
+    "dates": [
+      "06-30",
+      "10-09"
+    ],
+    "years": "I ст.",
+    "yearsEn": "1st century",
+    "category": "apostle",
+    "lifeYears": [
+      null,
+      null
+    ],
+    "uk": {
+      "name": "Апостол Яків Алфеїв",
+      "life": "У Євангелії від Луки серед Дванадцятьох згадано двох Яковів. Одного Лука називає сином Зеведея, другого — сином Алфея. Яків Алфеїв був серед учнів, яких Христос посилав по двоє проповідувати покаяння й зціляти недужих.",
+      "works": "Діяння апостолів згадують його серед тих, хто молився з Матір’ю Господньою в Єрусалимі, очікуючи Зіслання Святого Духа. Церковне передання розповідає про його проповідь в Едесі й Газі."
+    },
+    "en": {
+      "name": "St James, son of Alphaeus",
+      "life": "Luke names two men called James among the Twelve, the son of Zebedee and the son of Alphaeus. James son of Alphaeus was among those whom Christ sent out in pairs to preach repentance and heal the sick.",
+      "works": "The Acts of the Apostles lists James among those who prayed with the Mother of the Lord in Jerusalem as they awaited the descent of the Holy Spirit. Church tradition tells of his preaching in Edessa and Gaza."
+    },
+    "sources": [
+      {
+        "title": "Orthodox Church in America · St James, son of Alphaeus",
+        "url": "https://www.oca.org/saints/lives/2026/10/09/102916-apostle-james-son-of-alphaeus"
+      },
+      {
+        "title": "Orthodox Church in America · Luke 6:12–16",
+        "url": "https://www.oca.org/readings/reference/luke/6"
+      },
+      {
+        "title": "Orthodox Church in America · Mark 6:7–13",
+        "url": "https://www.oca.org/readings/reference/mark/6"
+      },
+      {
+        "title": "Orthodox Church in America · Acts 1:12–17, 21–26",
+        "url": "https://www.oca.org/readings/daily/2014/04/21/7"
+      }
+    ]
+  },
+  {
+    "key": "jude_apostle",
+    "artId": "jude_apostle",
+    "dates": [
+      "06-19",
+      "06-30"
+    ],
+    "years": "I ст.",
+    "yearsEn": "1st century",
+    "category": "apostle",
+    "lifeYears": [
+      null,
+      null
+    ],
+    "uk": {
+      "name": "Апостол Юда, брат Господній, званий Фадеєм",
+      "life": "Серед Дванадцятьох Лука називає Юду Якового. Церква вшановує його також під іменем Фадея. Під час прощальної розмови Ісуса з учнями Юда запитав, чому Господь хоче об’явити Себе саме їм, а не всьому світові.",
+      "works": "У короткому Соборному посланні Юди автор називає себе братом Якова. Він закликає християн триматися віри, молитися Святим Духом і перебувати в Божій любові."
+    },
+    "en": {
+      "name": "St Jude the Apostle, also called Thaddeus",
+      "life": "Luke lists Jude of James among the Twelve. The Church honours him as the brother of the Lord and also calls him Thaddeus. During Jesus’ farewell discourse, Jude asked why He would reveal Himself to the disciples and not to the whole world.",
+      "works": "The writer of the short Epistle of Jude introduces himself as the brother of James. He urges Christians to build one another up in faith, pray in the Holy Spirit and remain in God’s love."
+    },
+    "sources": [
+      {
+        "title": "Orthodox Church in America · St Jude the Apostle, Brother of the Lord, also called Thaddeus",
+        "url": "https://www.oca.org/saints/lives/2026/06/19/101752-apostle-jude-the-brother-of-the-lord"
+      },
+      {
+        "title": "Orthodox Church in America · Synaxis of the Twelve Apostles",
+        "url": "https://www.oca.org/saints/lives/2026/06/30/101711-synaxis-of-the-holy-glorious-and-all-praised-twelve-apostles"
+      },
+      {
+        "title": "Orthodox Church in America · John 14:21–24",
+        "url": "https://www.oca.org/readings/daily/2024/06/19/6"
+      },
+      {
+        "title": "Orthodox Church in America · Jude 1:1, 20–21",
+        "url": "https://www.oca.org/readings/reference/jude/1"
+      }
+    ]
+  },
+  {
+    "key": "simon_zealot",
+    "dates": [
+      "05-10",
+      "06-30"
+    ],
+    "years": "I ст.",
+    "yearsEn": "1st century",
+    "category": "apostle",
+    "lifeYears": [
+      null,
+      null
+    ],
+    "uk": {
+      "name": "Апостол Симон Зилот",
+      "life": "Симон був одним із Дванадцятьох. Лука називає його Зилотом, тобто ревнителем. Церковне передання вбачає в ньому нареченого на весіллі в Кані Галилейській, де Христос перемінив воду на вино.",
+      "works": "По Вознесінні Господньому Симон разом з іншими апостолами повернувся з Елеонської гори до Єрусалима. Діяння апостолів називають його серед учнів, що зібралися на спільну молитву в горниці."
+    },
+    "en": {
+      "name": "St Simon the Zealot",
+      "life": "Simon was one of the Twelve. Luke calls him the Zealot. One Church tradition identifies him as the bridegroom at the wedding in Cana of Galilee, where Christ turned water into wine.",
+      "works": "After the Ascension Simon returned with the other apostles from the Mount of Olives to Jerusalem. The Acts of the Apostles names him among the disciples who met for prayer in the upper room."
+    },
+    "sources": [
+      {
+        "title": "Orthodox Church in America · St Simon the Zealot",
+        "url": "https://www.oca.org/saints/lives/2026/05/10/101337-apostle-simon-the-zealot"
+      },
+      {
+        "title": "Orthodox Church in America · Luke 6:12–16",
+        "url": "https://www.oca.org/readings/reference/luke/6"
+      },
+      {
+        "title": "Orthodox Church in America · John 2:1–11",
+        "url": "https://www.oca.org/readings/reference/john/2"
+      },
+      {
+        "title": "Orthodox Church in America · Acts 1:12–17, 21–26",
+        "url": "https://www.oca.org/readings/daily/2014/04/21/7"
+      }
+    ]
+  },
+  {
+    "key": "matthias_apostle",
+    "dates": [
+      "06-30",
+      "08-09"
+    ],
+    "years": "I ст.",
+    "yearsEn": "1st century",
+    "category": "apostle",
+    "lifeYears": [
+      null,
+      null
+    ],
+    "uk": {
+      "name": "Апостол Матфій",
+      "life": "Матфій належав до учнів, які супроводили Ісуса від Іоанового хрещення до Вознесіння. Щоб обрати апостола на місце Юди Іскаріота, громада висунула двох учнів — Йосифа Варсаву й Матфія.",
+      "works": "Після спільної молитви учні кинули жереб. Він випав Матфієві, і той приєднався до одинадцятьох апостолів, щоб разом із ними свідчити про Христове воскресіння. Церква споминає його в Соборі Дванадцятьох."
+    },
+    "en": {
+      "name": "St Matthias the Apostle",
+      "life": "Matthias had accompanied Jesus from the baptism of John until the Ascension. When the community sought someone to take the place of Judas Iscariot among the apostles, they put forward two disciples, Joseph Barsabbas and Matthias.",
+      "works": "The disciples prayed and cast lots. The lot fell to Matthias, who joined the eleven apostles as a witness to Christ’s resurrection. The Church commemorates him with the Twelve."
+    },
+    "sources": [
+      {
+        "title": "Orthodox Church in America · St Matthias the Apostle",
+        "url": "https://www.oca.org/saints/lives/2026/08/09/102243-apostle-matthias-of-the-seventy"
+      },
+      {
+        "title": "Orthodox Church in America · Acts 1:12–17, 21–26",
+        "url": "https://www.oca.org/readings/daily/2014/04/21/7"
+      },
+      {
+        "title": "Orthodox Church in America · Synaxis of the Twelve Apostles",
+        "url": "https://www.oca.org/saints/lives/2026/06/30/101711-synaxis-of-the-holy-glorious-and-all-praised-twelve-apostles"
+      }
+    ]
+  },
+  {
+    "key": "mark_evangelist",
+    "artId": "mark_evangelist",
+    "dates": [
+      "01-04",
+      "04-25"
+    ],
+    "years": "I ст.",
+    "yearsEn": "1st century",
+    "category": "apostle",
+    "lifeYears": [
+      null,
+      null
+    ],
+    "uk": {
+      "name": "Апостол і євангелист Марк",
+      "life": "За церковним переданням, євангелист Марк — це Іоан, званий Марком, про якого читаємо в Діяннях апостолів. У домі його матері Марії в Єрусалимі християни зібралися на молитву за ув’язненого Петра. Згодом Марк супроводив Павла й Варнаву на Кіпр.",
+      "works": "Давнє церковне передання пов’язує Євангеліє від Марка з проповіддю апостола Петра. Марк починає свою розповідь зі служіння Іоана Хрестителя в пустелі та хрещення Ісуса в Йордані."
+    },
+    "en": {
+      "name": "St Mark, Apostle and Evangelist",
+      "life": "Church tradition identifies the evangelist with John Mark in the Acts of the Apostles. Christians gathered at the home of his mother Mary in Jerusalem to pray for Peter while he was in prison. Mark later accompanied Paul and Barnabas to Cyprus.",
+      "works": "An early Christian tradition connects Mark’s Gospel with the preaching of the Apostle Peter. Mark opens his account with the ministry of John the Baptist in the wilderness and the baptism of Jesus in the Jordan."
+    },
+    "sources": [
+      {
+        "title": "Orthodox Church in America · St Mark, Apostle and Evangelist",
+        "url": "https://www.oca.org/saints/lives/2026/04/25/101204-apostle-and-evangelist-mark"
+      },
+      {
+        "title": "Orthodox Church in America · Acts 12:5–17",
+        "url": "https://www.oca.org/readings/reference/acts/12"
+      },
+      {
+        "title": "Orthodox Church in America · Mark 1:1–11",
+        "url": "https://www.oca.org/readings/reference/mark/1"
+      },
+      {
+        "title": "Orthodox Church in America · Synaxis of the Seventy Apostles",
+        "url": "https://www.oca.org/saints/lives/2026/01/04/100017-synaxis-of-the-seventy-apostles"
+      }
+    ]
+  },
+  {
+    "key": "luke_evangelist",
+    "artId": "luke_evangelist",
+    "dates": [
+      "01-04",
+      "04-22",
+      "10-18"
+    ],
+    "years": "I ст.",
+    "yearsEn": "1st century",
+    "category": "apostle",
+    "lifeYears": [
+      null,
+      null
+    ],
+    "uk": {
+      "name": "Апостол і євангелист Лука",
+      "life": "Лука був лікарем і супутником апостола Павла. У передмові до Євангелія він пояснює Феофілові, як старанно дослідив події від самого початку, спираючись на свідчення очевидців.",
+      "works": "У Євангелії від Луки читаємо притчу про милосердного самарянина. Другу свою книгу, Діяння апостолів, Лука також присвятив Феофілові. В ній він розповідає про життя перших християнських громад."
+    },
+    "en": {
+      "name": "St Luke, Apostle and Evangelist",
+      "life": "Luke was a physician and a travelling companion of the Apostle Paul. In the opening of his Gospel he explains to Theophilus how carefully he traced the course of events from the beginning, drawing on eyewitness accounts.",
+      "works": "Luke’s Gospel gives us the parable of the Good Samaritan. His second book, the Acts of the Apostles, is also addressed to Theophilus. It tells the story of the earliest Christian communities."
+    },
+    "sources": [
+      {
+        "title": "Orthodox Church in America · St Luke, Apostle and Evangelist",
+        "url": "https://www.oca.org/saints/lives/2026/10/18/102993-apostle-and-evangelist-luke"
+      },
+      {
+        "title": "Orthodox Church in America · Luke 1:1–4",
+        "url": "https://www.oca.org/readings/reference/luke/1"
+      },
+      {
+        "title": "Orthodox Church in America · Luke 10:25–37",
+        "url": "https://www.oca.org/readings/reference/luke/10"
+      },
+      {
+        "title": "Orthodox Church in America · Acts 1:1–8",
+        "url": "https://www.oca.org/readings/daily/2024/05/05/1"
+      },
+      {
+        "title": "Orthodox Church in America · Commemoration of St Luke on 22 April",
+        "url": "https://www.oca.org/saints/lives/2026/04/22/101181-apostle-and-evangelist-luke-of-the-seventy"
+      },
+      {
+        "title": "Orthodox Church in America · Synaxis of the Seventy Apostles",
+        "url": "https://www.oca.org/saints/lives/2026/01/04/100017-synaxis-of-the-seventy-apostles"
+      }
+    ]
+  },
+  {
+    "key": "paul_apostle",
+    "dates": [
+      "06-29"
+    ],
+    "years": "I ст.",
+    "yearsEn": "1st century",
+    "category": "apostle",
+    "lifeYears": [
+      null,
+      null
+    ],
+    "uk": {
+      "name": "Апостол Павло",
+      "life": "Савл із Тарса переслідував християн. Дорогою до Дамаска він почув голос воскреслого Ісуса й утратив зір. У Дамаску учень Ананія поклав на нього руки. Савл прозрів, охрестився й почав проповідувати Христа.",
+      "works": "Павло благовістив у Малій Азії, Греції та Римі. У Першому посланні до коринтян він відповідає на запитання громади й пояснює, чому навіть найбільші духовні дари без любови втрачають вартість."
+    },
+    "en": {
+      "name": "St Paul the Apostle",
+      "life": "Saul of Tarsus persecuted Christians. On the road to Damascus he heard the voice of the risen Jesus and lost his sight. In Damascus a disciple named Ananias laid hands on him. Saul regained his sight, was baptised and began to preach Christ.",
+      "works": "Paul preached in Asia Minor, Greece and Rome. In his First Epistle to the Corinthians he answers the community’s questions and explains why even the greatest spiritual gifts are worthless without love."
+    },
+    "sources": [
+      {
+        "title": "Orthodox Church in America · St Paul the Apostle",
+        "url": "https://www.oca.org/saints/lives/2026/06/29/101842-the-holy-glorious-and-all-praised-leader-of-the-apostles-paul"
+      },
+      {
+        "title": "Orthodox Church in America · Acts 9:1–22",
+        "url": "https://www.oca.org/readings/reference/acts/9"
+      },
+      {
+        "title": "Orthodox Church in America · 1 Corinthians 13",
+        "url": "https://www.oca.org/readings/reference/1-corinthians/13"
+      },
+      {
+        "title": "Orthodox Church in America · 1 Corinthians 7:1",
+        "url": "https://www.oca.org/readings/reference/1-corinthians/7"
+      }
+    ]
   }
 ]

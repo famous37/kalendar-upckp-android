@@ -28,7 +28,7 @@ final class SaintLibrary {
     private final List<Event> events=new ArrayList<>();
     private final LinearLayout results;
     private final CalendarDialog dialog;
-    private static final String[] CATEGORIES={"","hierarch","venerable","equal_apostles"};
+    private static final String[] CATEGORIES={"","hierarch","venerable","equal_apostles","apostle"};
     private EditText query,lifeYears;
     private Spinner mode,category;
     private LinearLayout filters;
@@ -76,7 +76,7 @@ final class SaintLibrary {
         String categoryLabel=tr("Лик святости","Category of saints");
         filters.addView(ui.metadata(categoryLabel,ui.muted));
         category=ui.selector(new String[]{tr("Усі лики","All categories"),tr("Святителі","Hierarchs"),
-                tr("Преподобні","Venerable saints"),tr("Рівноапостольні","Equals of the Apostles")},0,categoryLabel);
+                tr("Преподобні","Venerable saints"),tr("Рівноапостольні","Equals of the Apostles"),tr("Апостоли","Apostles")},0,categoryLabel);
         ui.above(filters,category,4);
         lifeYears=ui.field();
         lifeYears.setHint(tr("360 або 350–380","360 or 350–380"));
@@ -86,8 +86,8 @@ final class SaintLibrary {
         yearsLabel.setLabelFor(lifeYears.getId());
         ui.above(filters,yearsLabel,8);
         ui.above(filters,lifeYears,4);
-        ui.above(filters,ui.metadata(tr("Укажіть рік або період, коли жив святий. Якщо рік народження невідомий, пошук враховує лише рік упокоєння. ≈ позначає приблизну дату.",
-                "Find lives that overlap the selected years. If the birth year is unknown, only the year of death is used. ≈ marks an approximate date."),ui.muted),6);
+        ui.above(filters,ui.metadata(tr("Якщо відомий лише рік упокоєння, пошук враховує цей рік. Житія без років шукайте за іменем. ≈ позначає приблизну дату.",
+                "If only the year of death is known, the filter uses that year. Search by name when only the century is known. ≈ marks an approximate date."),ui.muted),6);
         ui.above(page,filters,10);
         status=ui.metadata("",ui.accent);
         status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
@@ -124,7 +124,7 @@ final class SaintLibrary {
     }
     static boolean overlaps(int born,int died,int[] period){
         // For an unknown birth year only the attested year of death is searchable.
-        return period!=null&&period[1]>=(born==0?died:born)&&period[0]<=died;
+        return died>0&&period!=null&&period[1]>=(born==0?died:born)&&period[0]<=died;
     }
     private static int[] parse(String date){
         String[] fields=date.split("-");
@@ -170,15 +170,15 @@ final class SaintLibrary {
             JSONObject local=item.getJSONObject(en?"en":"uk");
             name=local.getString("name");
             artId=item.optString("artId","");
-            years=item.getString("years");
+            years=en&&item.has("yearsEn")?item.getString("yearsEn"):item.getString("years");
             category=item.getString("category");
             JSONArray lifespan=item.getJSONArray("lifeYears");
             born=lifespan.isNull(0)?0:lifespan.getInt(0);
-            died=lifespan.getInt(1);
-            if(born<0||born>died||died<1||died>9999)throw new JSONException("lifeYears");
+            died=lifespan.isNull(1)?0:lifespan.getInt(1);
+            if(lifespan.length()!=2||born<0||born>died||died>9999||(died==0&&(!lifespan.isNull(1)||!item.has("yearsEn"))))throw new JSONException("lifeYears");
             life=local.getString("life");
             works=local.getString("works");
-            StringBuilder full=new StringBuilder(years);
+            StringBuilder full=new StringBuilder(item.getString("years")).append(" ").append(item.optString("yearsEn",""));
             for(String lang:new String[]{"uk","en"}){
                 JSONObject t=item.getJSONObject(lang);
                 full.append(' ').append(t.getString("name")).append(' ').append(t.getString("life")).append(' ').append(t.getString("works"));
@@ -225,11 +225,12 @@ final class SaintLibrary {
                     "Enter a year or range from 1 to 9999, for example 350–380."));
             return;
         }
+        boolean filterYears=selected==1&&!lifeYears.getText().toString().trim().isEmpty();
         int group=category.getSelectedItemPosition();
         boolean people=false,history=false;
         if(selected!=2)for(Saint s:saints){
             if(byDay?!s.today:!CalendarIndex.containsAll(s.search,terms))continue;
-            if(selected==1&&((group>0&&!CATEGORIES[group].equals(s.category))||!overlaps(s.born,s.died,period)))continue;
+            if(selected==1&&((group>0&&!CATEGORIES[group].equals(s.category))||(filterYears&&!overlaps(s.born,s.died,period))))continue;
             if(byDay&&!people)ui.heading(results,tr("Дні пам’яті","Commemorations"));
             people=true;
             results.addView(ui.link(0,s.name,s.years,()->profile(s)));
