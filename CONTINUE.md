@@ -12,7 +12,7 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 ### Наступний блок · Next work
 
-- Продовжити з етапу 93. У восьмому гласі звірити варіянт ірмосу четвертої пісні хрестовоскресного канону, відтак доповнювати буденні служби Октоїха. Для 25 травня при збігу з Вознесінням потрібен окремий припис. Слово «спасительному» збережено без наголосу до прямого підтвердження. Continue with primary text witnesses for the remaining weekday offices, the disputed irmos and the Ascension coincidence.
+- Ірмос у восьмому гласі звірено. Далі доповнювати буденні служби Октоїха. Для 25 травня при збігу з Вознесінням потрібен окремий припис. Слово «спасительному» збережено без наголосу до прямого підтвердження. Continue with primary text witnesses for the remaining weekday offices and the Ascension coincidence.
 
 - Звірити потрібні уставні приписи й повні тексти з виданнями УПЦ КП. Десять груп Маркових глав описано в [реєстрі](audit/MARK_CHAPTERS.md). Do not silently transfer unverified services.
 - Перевірено 23 прив’язки у [17 англійських уривках](audit/JEROME-BOUNDARIES.md). Далі доповнювати Синаксар, святоотцівські тлумачення та Мінею за джерелами обома мовами. Keep edition labels and comparison translations separate.
@@ -217,6 +217,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 91. За першого відкриття браузер чекає на готовність офлайн-сховища й дає скасувати перевірку. First-run storage waits for this tab’s service worker, with cancellation, retry and a bounded timeout. Verified both languages with a deliberately delayed installation and all nine inventory groups.
 
 92. З архіву етапу 91 відновлено 901 файл у чистій теці. Звірено дерево Git, перевірки на Android та у браузері, логіку дат, читання й друк. [Огляд 24 пунктів](STATUS-NEXT.md) · [Виміри](audit/NEXT-COVERAGE.json). Verified the source checkpoint, generated web build and Android reports for the same commit. Device testing remains pending.
+
+93. У двох канонах восьмого гласу виправлено спільний ірмос четвертої пісні за [повними текстами](audit/OCTOECHOS-WITNESSES.md). Обидва переклади залишаються редакційними. The full Greek and Slavonic readings establish the shared irmos. Both readers and a simulated unresolved reading are covered by tests.
 
 ### Повторна перевірка · Reproduce
 

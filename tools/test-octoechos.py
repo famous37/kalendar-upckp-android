@@ -11,8 +11,18 @@ for lang in ('uk','en'):
     assert [sum(b['tone']==t for b in pack) for t in range(1,9)]==[8]+[3]*7
     assert sum(len(b['groups']) for b in pack)==231
     flagged = [s for b in pack for _,v in b['groups'] for s in v if s[2]]
-    assert len(flagged)==2 and flagged[0]==flagged[1]
-    assert flagged[0][1]==records['octoechos.cross-resurrection.8.4.irmos'][lang]
+    assert not flagged
+    shared='octoechos.cross-resurrection.8.4.irmos'
+    def ode_four(data):
+        return [b['groups'][2][1][0] for b in data
+                if b['key'] in ('cross_resurrection','theotokos') and b['tone']==8]
+    actual=ode_four(pack)
+    assert len(actual)==2 and actual[0]==actual[1] and actual[0][1]==records[shared][lang]
+    assert ('тайну Твого домобудівництва' if lang=='uk' else 'mystery of your dispensation') in actual[0][1]
+    # Keep warning propagation covered even when the real edition has no open variants.
+    simulated=copy.deepcopy((records,books))
+    simulated[0][shared]['status']='provisional_variant_needs_witness_verification'
+    assert all(row[2] for row in ode_four(render(*simulated,lang)))
     for fault in ('missing','wrong','mismatched','unreviewed'):
         bad=copy.deepcopy(books)
         section=bad['first_resurrection',1][1]['odes'][0]

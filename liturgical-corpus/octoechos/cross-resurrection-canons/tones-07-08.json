@@ -11,7 +11,7 @@
   ],
   "source_edition": "Traditional Church Slavonic Sunday Octoechos at Azbyka; Slavonic column used as source.",
   "source_locator_note": "Line locators refer to retrieved web text on 2026-12-07; incipit and ode identify the hymn.",
-  "scope_note": "All non-irmos stanzas and sixteen expanded irmoi of tones 7–8. Tone 8 ode 4 is provisionally matched: the abbreviated incipit permits several variants; confirm against an independent full witness. Repetitions and Typikon assignment not represented. No Android integration.",
+  "scope_note": "All non-irmos stanzas and sixteen expanded irmoi of tones 7–8. Repetitions and service appointments are outside the reader.",
   "editorial_notes": [
     {
       "id": "octoechos.cross-resurrection.7.4.2",
@@ -35,7 +35,7 @@
     },
     {
       "id": "octoechos.cross-resurrection.8.4.irmos",
-      "note": "The Octoechos has only Услышах Господи. The Irmologion lists several similar incipits, including lines 510–511. Line 510 is provisionally selected; do not count as definitively established until independent witness verification."
+      "note": "The full Greek Sunday text specifies the mystery of the dispensation and assigns the same irmos to the next canon. The Slavonic Theotokos text and the Tone 8 Irmologion agree. See audit/OCTOECHOS-WITNESSES.md."
     }
   ],
   "tones": [
@@ -442,12 +442,15 @@
           "irmos": {
             "id": "octoechos.cross-resurrection.8.4.irmos",
             "kind": "irmos",
-            "source_incipit": "Услышах Господи",
+            "source_incipit": "Услышах Господи смотрения Твоего таинство",
             "source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-8",
-            "source_line": 510,
-            "uk": "Почув я, Господи, звістку про Тебе й злякався, збагнув діла Твої і прославив могутність Твою, Господи.",
-            "en": "I heard the report of you, Lord, and was afraid; I understood your works and glorified your might, Lord.",
-            "status": "provisional_variant_needs_witness_verification"
+            "source_line": 455,
+            "uk": "Почув я, Господи, про тайну Твого домобудівництва, збагнув діла Твої і прославив Божество Твоє.",
+            "en": "I heard, Lord, of the mystery of your dispensation. I understood your works and glorified your divinity.",
+            "witnesses": [
+              "https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone8Sun.htm",
+              "https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/kanon/bogorodice/voskr_bm8.html"
+            ]
           },
           "hymns": [
             {

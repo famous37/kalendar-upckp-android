@@ -503,7 +503,13 @@ try {
   assert.equal(await page.locator('#octoechosText summary').count(),8);
   const fourth=page.locator('#octoechosText details').filter({hasText:'Ode 4'});
   await fourth.locator('summary').click();
-  assert.match(await fourth.innerText(),/awaits verification/);
+  assert.match(await fourth.innerText(),/mystery of your dispensation/);
+  assert.doesNotMatch(await fourth.innerText(),/awaits verification/);
+  await page.keyboard.press('Escape');
+  await page.locator('[data-canon="2"]').click();
+  await fourth.locator('summary').click();
+  assert.match(await fourth.innerText(),/mystery of your dispensation/);
+  assert.doesNotMatch(await fourth.innerText(),/awaits verification/);
   await page.keyboard.press('Escape');
   assert.equal(await page.inputValue('#octoechosTone'),'8');
   await page.keyboard.press('Escape');

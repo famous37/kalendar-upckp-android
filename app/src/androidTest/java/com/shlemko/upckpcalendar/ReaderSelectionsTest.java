@@ -108,7 +108,7 @@ public class ReaderSelectionsTest {
         });
     }
 
-    @Test public void octoechosChangesToneAndFlagsOnlyTheUncertainIrmos(){
+    @Test public void octoechosChangesToneAndReadsCorrectedIrmos(){
         rule.getScenario().onActivity(a->OctoechosReader.show(a,pascha(Locale.ENGLISH)));
         contains("Choose a tone to browse.");
         awaitRow("Monday · hymns");
@@ -117,8 +117,8 @@ public class ReaderSelectionsTest {
         openRow("Cross and Resurrection canon");
         openRow("Ode 4");
         contains("Cross and Resurrection canon · Tone 8");
-        contains("This variant of the irmos awaits verification.");
-        selectable("I heard the report of you, Lord");
+        excludes("This variant of the irmos awaits verification.");
+        selectable("I heard, Lord, of the mystery of your dispensation");
         pressBack();
         openRow("Ode 1");
         excludes("This variant of the irmos awaits verification.");
