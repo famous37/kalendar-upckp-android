@@ -12,7 +12,7 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 ### Наступний блок · Next work
 
-- Етап 109. Перевірити добір за днями служби для неповних гласів. Потім продовжити буденні служби решти гласів. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
+- Етап 110. Додати піснеспіви другого гласу на понеділок. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
 - Check Greek, Slavonic and Ukrainian witnesses. Review both generated indices with `python3 tools/build-octoechos.py --refresh-index`. Keep one commit per block.
 - Для 25 травня при збігу з Вознесінням потрібен окремий місцевий припис. Слово «спасительному» лишено без наголосу до прямого підтвердження. The 25 May coincidence and the unmarked adjective still need direct local evidence.
 
@@ -251,6 +251,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 107. Глас 1 · П’ятниця. Два канони утрені, 88 позицій кожною мовою. 78 new bilingual texts. See [source comparisons](audit/OCTOECHOS-WITNESSES.md).
 
 108. Глас 1 · Субота. Два канони утрені, 91 позицій кожною мовою. 77 new bilingual texts. See [source comparisons](audit/OCTOECHOS-WITNESSES.md).
+
+109. Обидві читальні показують лише доступні дні й пам’ятають вибір окремо для кожного гласу. Filters use service days, including when a tone has only some weekdays.
 
 ### Повторна перевірка · Reproduce
 

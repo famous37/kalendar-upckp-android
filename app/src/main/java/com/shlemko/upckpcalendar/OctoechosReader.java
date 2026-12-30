@@ -107,6 +107,19 @@ final class OctoechosReader {
             if(!INVENTORY[i].equals(shape.toString()))throw new IllegalArgumentException();
         }
     }
+    // Index zero means all days. The menu position need not be the calendar day.
+    static int[] offeredDays(int tone){
+        boolean[] has=new boolean[8];
+        int count=1;
+        for(String row:INVENTORY){
+            if(!row.startsWith(tone+"/"))continue;
+            int day=row.charAt(2)-'0';
+            if(!has[day]){has[day]=true;count++;}
+        }
+        int[] result=new int[count];
+        for(int i=1,j=1;i<=7;i++)if(has[i])result[j++]=i;
+        return result;
+    }
     static void show(MainActivity a,ChurchDate date){
         boolean en="en".equals(date.locale.getLanguage());
         CalendarUi ui=a.ui;
@@ -135,34 +148,50 @@ final class OctoechosReader {
                     ui.above(page,selector,10);
                     String[] names=en?new String[]{"All days","Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"}:
                             new String[]{"Усі дні","Неділя","Понеділок","Вівторок","Середа","Четвер","П’ятниця","Субота"};
-                    android.widget.Spinner day=ui.selector(names,0,en?"Day of service":"День служби");
-                    ui.above(page,day,8);
+                    LinearLayout dayBox=ui.column();
+                    page.addView(dayBox);
                     page.addView(entries);
-                    Runnable paint=()->{
-                        int current=selector.getSelectedItemPosition()+1;
-                        int filter=day.getSelectedItemPosition();
-                        boolean hasWeekdays=false;
-                        for(int i=0;i<data.length();i++){
-                            JSONObject book=data.optJSONObject(i);
-                            if(book.optInt("tone")==current&&book.optInt("day")!=1)hasWeekdays=true;
+                    int[] lastPosition=new int[9];
+                    class Selection {
+                        int tone;
+                        void paint(int filter){
+                            entries.removeAllViews();
+                            for(int i=0;i<data.length();i++){
+                                JSONObject book=data.optJSONObject(i);
+                                if(book.optInt("tone")==tone&&(filter==0||filter==book.optInt("day")))
+                                    entries.addView(ui.link(0,bookLabel(book.optString("title")),book.optString("evening"),()->read(a,book,en)));
+                            }
                         }
-                        day.setVisibility(hasWeekdays?android.view.View.VISIBLE:android.view.View.GONE);
-                        entries.removeAllViews();
-                        for(int i=0;i<data.length();i++){
-                            JSONObject book=data.optJSONObject(i);
-                            if(book.optInt("tone")==current&&(!hasWeekdays||filter<=0||filter==book.optInt("day")))
-                                entries.addView(ui.link(0,bookLabel(book.optString("title")),book.optString("evening"),()->read(a,book,en)));
+                        void changeTone(int current){
+                            if(current==tone)return;
+                            tone=current;
+                            dayBox.removeAllViews();
+                            int[] days=offeredDays(current);
+                            if(days.length>2){
+                                String[] choices=new String[days.length];
+                                for(int i=0;i<days.length;i++)choices[i]=names[days[i]];
+                                android.widget.Spinner day=ui.selector(choices,lastPosition[current],en?"Day of service":"День служби");
+                                ui.above(dayBox,day,8);
+                                day.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener(){
+                                    public void onNothingSelected(android.widget.AdapterView<?> p){}
+                                    public void onItemSelected(android.widget.AdapterView<?> p,android.view.View v,int index,long id){
+                                        if(day.getParent()!=dayBox||current!=tone||lastPosition[current]==index)return;
+                                        lastPosition[current]=index;
+                                        paint(days[index]);
+                                    }
+                                });
+                            }
+                            paint(days[lastPosition[current]]);
                         }
-                    };
-                    android.widget.AdapterView.OnItemSelectedListener listener=new android.widget.AdapterView.OnItemSelectedListener(){
+                    }
+                    Selection selection=new Selection();
+                    selector.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener(){
                         public void onNothingSelected(android.widget.AdapterView<?> p){}
                         public void onItemSelected(android.widget.AdapterView<?> p,android.view.View v,int index,long id){
-                            paint.run();
+                            selection.changeTone(index+1);
                         }
-                    };
-                    selector.setOnItemSelectedListener(listener);
-                    day.setOnItemSelectedListener(listener);
-                    paint.run();
+                    });
+                    selection.changeTone(selector.getSelectedItemPosition()+1);
                 });
             }catch(Exception error){
                 a.runOnUiThread(()->{

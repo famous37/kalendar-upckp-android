@@ -106,11 +106,18 @@ export async function showOctoechos(tone,{lang,open,tr,esc}){
     host.innerHTML='<p class="rubric-meta">'+hint+'</p><p>'+lead+'</p><label>'+toneLabel+
       '<select id="octoechosTone">'+Array.from({length:8},(_,i)=>'<option value="'+(i+1)+'">'+toneLabel+' '+(i+1)+'</option>').join('')+
       '</select></label><label data-day-filter>'+tr('День служби','Day of service')+
-      '<select id="octoechosDay">'+dayNames.map((name,i)=>'<option value="'+i+'">'+esc(name)+'</option>').join('')+
+      '<select id="octoechosDay">'+
       '</select></label><section data-texts></section>';
     const selector=host.querySelector('select'),area=host.querySelector('[data-texts]');
     const day=host.querySelector('#octoechosDay'),filter=host.querySelector('[data-day-filter]');
     selector.value=String(tone||1);
+    const lastDay=new Map();
+    const switchTone=()=>{
+      const days=[...new Set(list.filter(b=>b.tone===Number(selector.value)).map(b=>b.day))].sort((a,b)=>a-b);
+      day.replaceChildren(...[0,...days].map(i=>new Option(dayNames[i],String(i))));
+      day.value=lastDay.get(selector.value)||'0';
+      paint();
+    };
     const paint=()=>{
       const books=list.filter(b=>b.tone===Number(selector.value));
       const hasWeekdays=books.some(b=>b.day!==1);
@@ -134,8 +141,9 @@ export async function showOctoechos(tone,{lang,open,tr,esc}){
           '</h3><p class="rubric-meta">'+hint+'</p>'+content+link+comparison+'</article>','canon');
       };
     };
-    day.onchange=selector.onchange=paint;
-    paint();
+    day.onchange=()=>{lastDay.set(selector.value,day.value);paint();};
+    selector.onchange=switchTone;
+    switchTone();
   }catch{
     if(host.isConnected)host.textContent=tr('Октоїх недоступний. Перевірте офлайн-пакети.','Octoechos unavailable. Check the offline packs.');
   }
