@@ -6,6 +6,7 @@ def edit(ua,en):
     _,editions,original=calendar()
     updates={k:(ut,et,u,e) for k,date,ut,et,u,e in (line.split('\t') for line in (here/'commemorations.tsv').read_text().splitlines())}
     assert len(updates)==12 and updates.keys()<=ua.keys()
+    titles=load(here/"paired-headings.json")
     apostles=load(here/"apostle-titles.json")
     paragraphs=load(here/'life-paragraphs.json')
     uk,eng={},{}
@@ -60,6 +61,7 @@ def edit(ua,en):
             u=re.sub(r"(?<=[А-Яа-яІіЇїЄєҐґ])['ʼ](?=[яюєїЯЮЄЇ])",'’',u)
             for lang,line in ((a,u),(b,e)):
                 lang[i]=re.sub(r' +([,!?])',r'\1',re.sub('  +',' ',line))
+        if a[0] in titles:a[0],b[0]=titles[a[0]]
         digest=sha256(encode(a)).hexdigest()
         assert eng.setdefault(digest,b)==b
         return a
