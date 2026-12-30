@@ -189,3 +189,16 @@ Church Slavonic 68–152, parallel Slavonic 481–565, Ukrainian Tuesday Complin
 - [Слов’янська паралель](https://octoechos.org/t4-4-wednesday.html)
 - [Українське видання](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-4-vivtorok/)
 - [Грецький Ірмологій](https://azbyka.ru/otechnik/greek/irmologij-i-samoglasny-na-grecheskom-jazyke/)
+
+## Глас 4. Повечір’я на четвер
+
+Середа ввечері. В обох мовах перевірено 41 позицію у дев’яти групах. 34 нові записи охоплюють 32 тропарі, сідальний і окремий ірмос пісні 3. Є сім посилань на спільні ірмоси, зокрема на пісню 9 повечір’я на вівторок. Подібний за початком ірмос першого гласу має інше продовження.
+
+Після пісні 6 вказано триразове «Господи, помилуй» і славослів’я. Наприкінці земний поклін, Трисвяте, тропарі після «Отче наш», звичайне продовження й відпуст. Переклади подано на редакторську перевірку.
+
+Church Slavonic 63–150, parallel Slavonic 477–564, Ukrainian Wednesday Compline 289–381. Greek irmos lines indicate entry headings in the Heirmologion, checked by text. The Greek witness covers irmoi only.
+
+- [Слов’янський Октоїх](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/4_5.html)
+- [Слов’янська паралель](https://octoechos.org/t4-5-thursday.html)
+- [Українське видання](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-4-sereda/)
+- [Грецький Ірмологій](https://azbyka.ru/otechnik/greek/irmologij-i-samoglasny-na-grecheskom-jazyke/)
