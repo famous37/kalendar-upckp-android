@@ -126,6 +126,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 47. До семи подій у житіях додано 14 окремих історичних дат із джерелами. Search the councils and Ukrainian Church chronology without assigning historical events to unrelated saints. Retain original Julian or Gregorian dates and compare both clients.
 
+48. Пояснення уставу й місцева дата храмового свята. Shared explanations distinguish fixed dates from transfers, mark possible chapters and leave parish dates local. February 29 stays exact.
+
 ### Повторна перевірка · Reproduce
 
 Run with the extracted web preview as the first directory and the APK as the last argument to the Python checker.

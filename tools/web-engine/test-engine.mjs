@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import {initialize,day,details,favoriteDate,highlights,serviceTexts,servicePlan,parishQr,parishRange} from '../../docs/android-engine.mjs';
+import {initialize,day,details,favoriteDate,highlights,serviceTexts,servicePlan,explainDay,parishQr,parishRange} from '../../docs/android-engine.mjs';
 import {gJdn,easter,styleDate,styleJdn} from '../../docs/calendar-core.mjs';
 const read=n=>fs.readFileSync(new URL('../../docs/data/'+n,import.meta.url),'utf8');
 initialize(read('calendar.json'),read('calendar_en_2027.json'),read('lectionary_cycle.json'));
@@ -58,6 +58,15 @@ for(const lang of ['uk','en']){
   assert.match(big[0],/Nativity|Різдво/);
 }
 for(const lang of ['uk','en']){
+  const explain=(d,style=0,parish=1225)=>JSON.parse(explainDay(d,style,lang,parish)).join(' ');
+  assert.match(explain(gJdn(2027,1,7)),/Храмове свято|Parish feast/);
+  assert.match(explain(gJdn(2027,1,7)),/Велике свято|Great feast/);
+  assert.doesNotMatch(explain(gJdn(2027,1,7),1),/Храмове свято|Parish feast/);
+  assert.match(explain(gJdn(2027,12,25),1),/Храмове свято|Parish feast/);
+  assert.doesNotMatch(explain(gJdn(2027,12,25),2),/47|48/);
+  assert.doesNotMatch(explain(gJdn(2027,2,28),1,229),/Храмове свято|Parish feast/);
+  assert.match(explain(gJdn(2028,2,29),1,229),/Храмове свято|Parish feast/);
+  assert.match(explain(gJdn(2027,4,7)),/48/);
   const plan=(month,day,role,office,style=0)=>JSON.parse(servicePlan(gJdn(2027,month,day),style,lang,role,office));
   const sections=(...args)=>plan(...args).sections;
   const lines=(...args)=>sections(...args).flatMap(x=>x.rows);

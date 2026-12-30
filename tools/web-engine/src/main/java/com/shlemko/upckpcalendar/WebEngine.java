@@ -76,6 +76,9 @@ public final class WebEngine {
         return strings(Highlights.rows(activity,activity.data,date(j,style,lang),kind));
     }
     @JSExport public static String parishQr(int j,int style){return ParishDates.qr(j,CalendarStyle.of(style));}
+    @JSExport public static String explainDay(int j,int style,String lang,int parish){
+        return strings(RubricGuide.explain(j,CalendarStyle.of(style),"en".equals(lang),parish));
+    }
     @JSExport public static String parishRange(int j,int style,int mode){
         int[] dates=ParishDates.range(j,CalendarStyle.of(style),mode);
         return "["+dates[0]+","+dates[1]+"]";

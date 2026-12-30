@@ -12,6 +12,21 @@ final class ServicePage {
         CalendarDialog panel=new CalendarDialog(a,en?"Service preparation":"До богослужіння",ui.scroll(body));
         body.addView(ui.sectionLabel(date.weekday()+" · "+ChurchDate.full(date.civil,date.locale)));
         for(String title:CommemorationUi.titles(date,date.record(a.data)))ui.above(body,ui.body(title,ui.ink),6);
+        String why=en?"Why this order?":"Чому саме так?";
+        int parish=a.prefs.getInt("parish_date",0);
+        int key=RubricGuide.key(date.old);
+        String name=en?"Parish feast":"Храмове свято";
+        String current=parish==0?(en?"Not set":"Не вибрано"):
+                ChurchDate.format(new int[]{2000,parish/100,parish%100},date.locale);
+        body.addView(ui.link(R.drawable.ic_book,why,"",()->CalendarDialog.message(a,why,
+                android.text.TextUtils.join("\n\n",RubricGuide.explain(date.jdn,date.calendarStyle,en,parish)))));
+        body.addView(ui.link(0,name,current+(en?" · Church date":" · церковна дата"),
+                ()->CalendarDialog.choose(a,name,new String[]{
+                        (en?"Use the church date · ":"Вибрати церковну дату · ")+ChurchDate.format(date.old,date.locale),
+                        en?"Clear date":"Скасувати вибір"},parish==key?0:parish==0?1:-1,choice->{
+                    a.prefs.edit().putInt("parish_date",choice==0?key:0).apply();
+                    panel.dismiss();show(a,date);
+                })));
         body.addView(ui.link(R.drawable.ic_book,en?"Readings and rubrics":"Читання та устав","",()->LiturgicalDetails.show(a,date)));
         body.addView(ui.link(R.drawable.ic_book,en?"Psalter":"Псалтир",en?"20 kathismas":"20 кафизм",()->PsalterReader.show(a,date)));
         ui.heading(body,en?"Service reader":"Читання за службами");
