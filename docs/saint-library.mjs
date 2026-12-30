@@ -17,10 +17,26 @@ export function eventTarget(event) {
   if (!['julian','gregorian'].includes(event.calendar) || !/^\d{4}-\d{2}-\d{2}$/.test(event.date)) return null;
   return convertDate(...parts(event.date),event.calendar);
 }
-export function saintIndex(records,{j,style,lang},query='') {
+export function lifePeriod(input){
+  const value=input.trim();
+  if(!value)return [1,9999];
+  const match=value.match(/^(\d{1,4})(?:\s*[-–—]\s*(\d{1,4}))?$/);
+  if(!match)return null;
+  const start=Number(match[1]),end=Number(match[2]||match[1]);
+  return start>0 && end>=start?[start,end]:null;
+}
+
+export function saintIndex(records,{j,style,lang},query='',{category='',period=''}={}) {
+  const range=lifePeriod(period);
   const church = styleDate(j,style);
   const terms = fold(query).split(/\s+/).filter(Boolean);
   const saints = records.filter(s=>{
+    if(!range || category && s.category!==category)return false;
+    if(period.trim()){
+      // Unknown birth dates do not imply that every earlier year is a match.
+      const [born,died]=s.lifeYears||[];
+      if(!died || range[1]<(born??died) || range[0]>died)return false;
+    }
     const text = fold([s.years,...s.dates, ...['uk','en'].flatMap(k=>[s[k].name,s[k].life,s[k].works]),
       ...(s.history||[]).flatMap(e=>[e.date,e.uk,e.en])].join(' '));
     return terms.every(term=>text.includes(term));
@@ -32,7 +48,7 @@ export function saintIndex(records,{j,style,lang},query='') {
       const line=fold([saint.uk.name,saint.en.name,event.date,event.uk,event.en].join(' '));
       return terms.every(term=>line.includes(term));
     }).sort((a,b)=>a.target-b.target);
-  return {church,saints,events,
+  return {church,saints,events,invalidPeriod:!range,
     fixed: saints.filter(s=>s.dates.some(date=>occurs(church,date))),
     anniversaries: events.filter(({target,event})=>j>=target && occurs(styleDate(j,event.calendar),event.date.slice(5)))};
 }
@@ -64,6 +80,12 @@ export async function showSaintLibrary({state,tr,open,esc,fd,styleLabel}) {
     const none=tr('У добірці немає записів на цей день.','No entries for this day in this selection.');
     const search=tr('Пошук у житіях і творах','Search lives and works');
     const eventSearch=tr('Пошук за подією, роком або іменем','Search by event, year or name');
+    const categories={
+      '':tr('Усі лики','All categories'),
+      hierarch:tr('Святителі','Hierarchs'),
+      venerable:tr('Преподобні','Venerable saints'),
+      equal_apostles:tr('Рівноапостольні','Equals of the Apostles')
+    };
     const fixed=tr('Дні пам’яті','Commemorations');
     const dateLabel=(date,calendar)=>esc(fd(date)+' · '+styleLabel(calendar));
     const heading=text=>'<h3 class="rubric-heading">'+esc(text)+'</h3>';
@@ -92,15 +114,36 @@ export async function showSaintLibrary({state,tr,open,esc,fd,styleLabel}) {
     root.innerHTML='<p>'+dateLabel(today.church,style)+'</p>'+(hasDay?'':line(none))+
       '<select aria-label="'+esc(title)+'">'+[day,index,history].map(t=>'<option>'+esc(t)+'</option>').join('')+
       '</select><input type="search" maxlength="100" aria-label="'+esc(search)+'" placeholder="'+esc(search)+'">'+
-      '<div data-saint-list></div>';
+      '<div data-saint-filters>'+
+      '<label>'+tr('Лик святости','Category of saints')+'<select name="saintCategory">'+
+      Object.entries(categories).map(([key,text])=>'<option value="'+key+'">'+esc(text)+'</option>').join('')+
+      '</select></label><label>'+tr('Роки життя','Years of life')+
+      '<input type="text" name="lifeYears" maxlength="16" aria-describedby="lifeHint" placeholder="'+
+      tr('360 або 350–380','360 or 350–380')+'"></label>'+
+      '<small id="lifeHint" class="muted">'+tr('Укажіть рік або період, коли жив святий. Якщо рік народження невідомий, пошук враховує лише рік упокоєння. ≈ позначає приблизну дату.',
+      'Find lives that overlap the selected years. If the birth year is unknown, only the year of death is used. ≈ marks an approximate date.')+'</small></div>'+
+      '<div class="muted" role="status"></div><div data-saint-list></div>';
     const select=root.querySelector('select'),input=root.querySelector('input'),list=root.querySelector('[data-saint-list]');
+    const filters=root.querySelector('[data-saint-filters]'),category=filters.querySelector('select');
+    const years=filters.querySelector('input'),status=root.querySelector('[role=status]');
     select.selectedIndex=hasDay?0:1;
     function render(){
       const mode=select.selectedIndex;
       input.hidden=mode===0;
+      filters.hidden=mode!==1;
       input.placeholder=mode===2?eventSearch:search;
       input.setAttribute('aria-label',input.placeholder);
-      const rows=mode!==0 && input.value ? saintIndex(records,{lang,style,j},input.value) : today;
+      const options=mode===1?{category:category.value,period:years.value}:{};
+      const rows=mode===0?today:saintIndex(records,{lang,style,j},input.value,options);
+      years.setAttribute('aria-invalid',String(rows.invalidPeriod));
+      status.textContent='';
+      if(rows.invalidPeriod){
+        status.textContent=tr('Уведіть рік або проміжок від 1 до 9999, наприклад 350–380.',
+          'Enter a year or range from 1 to 9999, for example 350–380.');
+        list.replaceChildren();
+        return;
+      }
+      if(mode===1)status.textContent=tr('Знайдено святих','Saints found')+' · '+rows.saints.length;
       let content='';
       if(mode!==2){
         const people=mode===0?rows.fixed:rows.saints;
@@ -114,6 +157,8 @@ export async function showSaintLibrary({state,tr,open,esc,fd,styleLabel}) {
     }
     select.onchange=render;
     input.oninput=render;
+    category.onchange=render;
+    years.oninput=render;
     render();
   } catch {
     if(root.isConnected)root.textContent=tr('Не вдалося відкрити Синаксар.','Could not open the Synaxarion.');

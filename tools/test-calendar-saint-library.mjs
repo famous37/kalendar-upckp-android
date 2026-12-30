@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {gJdn,styleDate,MIN_JDN,MAX_JDN} from '../docs/calendar-core.mjs';
-import {eventTarget,fixedTarget,saintIndex} from '../docs/saint-library.mjs';
+import {eventTarget,fixedTarget,saintIndex,lifePeriod} from '../docs/saint-library.mjs';
 
 const data=JSON.parse(readFileSync(new URL('../app/src/main/assets/saints-starter.json',import.meta.url),'utf8'));
 assert.ok(data.length>=12);
@@ -9,6 +9,10 @@ assert.equal(new Set(data.map(s=>s.key)).size,data.length);
 for(const saint of data){
   assert.match(saint.key,/^[a-z0-9_]+$/);
   assert.ok(saint.years && saint.dates.length && saint.sources.length);
+  const categories={hierarch:'Святитель',venerable:'Преподобний',equal_apostles:'Рівноапостольн'};
+  assert.ok(saint.uk.name.startsWith(categories[saint.category]));
+  const years=saint.years.match(/\d+/g).map(Number);
+  assert.deepEqual(saint.lifeYears,[years.length>1?years[0]:null,years.at(-1)]);
   for(const field of ['name','life','works'])for(const lang of ['uk','en'])assert.ok(saint[lang][field].trim());
   for(const src of saint.sources){
     const url=new URL(src.url);
@@ -25,6 +29,18 @@ for(const saint of data){
 }
 const day=(m,d,style='julian',q='')=>saintIndex(data,{j:gJdn(2027,m,d),style,lang:'en'},q);
 const keys=items=>items.map(s=>s.key).sort();
+const filter=(category,period='',query='')=>keys(saintIndex(data,{j:gJdn(2027,1,1),style:'julian',lang:'uk'},query,{category,period}).saints);
+assert.equal(filter('venerable').length,5);
+assert.equal(filter('hierarch').length,4);
+assert.equal(filter('equal_apostles').length,3);
+assert.deepEqual(filter('hierarch','360'),['basil','chrysostom','gregory_theologian']);
+assert.deepEqual(filter('venerable','350 – 380'),['ephrem_syrian']);
+assert.deepEqual(filter('hierarch','1600-1640','Peter'),['petro_mohyla']);
+assert.deepEqual(filter('equal_apostles','960'),['olga','volodymyr']);
+assert.deepEqual(filter('venerable','1094','Agapitus'),[]);
+assert.deepEqual(filter('venerable','1095','Agapitus'),['agapitus_kyiv_caves']);
+assert.deepEqual(filter('hierarch','438'),[]);
+for(const bad of ['0','200-100','10000','330-','-12','2027.5'])assert.equal(lifePeriod(bad),null);
 assert.deepEqual(keys(day(1,14).fixed),['basil','petro_mohyla']);
 assert.deepEqual(keys(day(1,1,'revised').fixed),['basil','petro_mohyla']);
 assert.deepEqual(keys(day(1,30,'gregorian').fixed),['basil','chrysostom','gregory_theologian']);

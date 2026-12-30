@@ -96,6 +96,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 32. Розподіл читань і піснеспівів за службами для священника, дяка й реґента. One Android and TeaVM service plan groups material at its source. Roles change reading priority, keeping feast combinations and parish caveats visible. The complete edition remains available.
 
+33. У синаксарі поєднано пошук імені, лику святости та років життя. The filters work on the verified twelve lives only. The app distinguishes approximate years and unknown birth dates.
+
 ### Повторна перевірка · Reproduce
 
 Run with the extracted web preview as the first directory and the APK as the last argument to the Python checker.

@@ -8,6 +8,7 @@ import android.widget.AdapterView;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.Spinner;
+import android.widget.TextView;
 import java.text.Collator;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -27,8 +28,11 @@ final class SaintLibrary {
     private final List<Event> events=new ArrayList<>();
     private final LinearLayout results;
     private final CalendarDialog dialog;
-    private EditText query;
-    private Spinner mode;
+    private static final String[] CATEGORIES={"","hierarch","venerable","equal_apostles"};
+    private EditText query,lifeYears;
+    private Spinner mode,category;
+    private LinearLayout filters;
+    private TextView status;
 
     static void show(MainActivity a){ new SaintLibrary(a).dialog.show(); }
 
@@ -63,22 +67,59 @@ final class SaintLibrary {
         query=ui.field();
         query.setFilters(new InputFilter[]{new InputFilter.LengthFilter(100)});
         ui.above(page,query,8);
+        filters=ui.column();
+        String categoryLabel=tr("Лик святости","Category of saints");
+        filters.addView(ui.metadata(categoryLabel,ui.muted));
+        category=ui.selector(new String[]{tr("Усі лики","All categories"),tr("Святителі","Hierarchs"),
+                tr("Преподобні","Venerable saints"),tr("Рівноапостольні","Equals of the Apostles")},0,categoryLabel);
+        ui.above(filters,category,4);
+        lifeYears=ui.field();
+        lifeYears.setHint(tr("360 або 350–380","360 or 350–380"));
+        lifeYears.setFilters(new InputFilter[]{new InputFilter.LengthFilter(16)});
+        lifeYears.setId(View.generateViewId());
+        TextView yearsLabel=ui.metadata(tr("Роки життя","Years of life"),ui.muted);
+        yearsLabel.setLabelFor(lifeYears.getId());
+        ui.above(filters,yearsLabel,8);
+        ui.above(filters,lifeYears,4);
+        ui.above(filters,ui.metadata(tr("Укажіть рік або період, коли жив святий. Якщо рік народження невідомий, пошук враховує лише рік упокоєння. ≈ позначає приблизну дату.",
+                "Find lives that overlap the selected years. If the birth year is unknown, only the year of death is used. ≈ marks an approximate date."),ui.muted),6);
+        ui.above(page,filters,10);
+        status=ui.metadata("",ui.accent);
+        status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        ui.above(page,status,8);
         ui.above(page,results,8);
-        query.addTextChangedListener(new TextWatcher(){
+        TextWatcher edited=new TextWatcher(){
             public void beforeTextChanged(CharSequence s,int start,int count,int after){}
             public void onTextChanged(CharSequence s,int start,int before,int count){}
             public void afterTextChanged(Editable s){render();}
-        });
-        mode.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener(){
+        };
+        query.addTextChangedListener(edited);
+        lifeYears.addTextChangedListener(edited);
+        AdapterView.OnItemSelectedListener changed=new AdapterView.OnItemSelectedListener(){
             public void onItemSelected(AdapterView<?> p,View view,int position,long id){render();}
             public void onNothingSelected(AdapterView<?> p){}
-        });
+        };
+        mode.setOnItemSelectedListener(changed);
+        category.setOnItemSelectedListener(changed);
         render();
     }
 
     private String tr(String uk,String english){return en?english:uk;}
     private String label(int[] date,CalendarStyle style){
         return ChurchDate.full(date,day.locale)+" · "+a.getResources().getStringArray(R.array.calendar_styles)[style.ordinal()];
+    }
+    static int[] lifePeriod(String input){
+        String value=input.trim();
+        if(value.isEmpty())return new int[]{1,9999};
+        java.util.regex.Matcher m=java.util.regex.Pattern.compile(
+                "([0-9]{1,4})(?:[\\s\\u00a0\\u202f]*[-–—][\\s\\u00a0\\u202f]*([0-9]{1,4}))?").matcher(value);
+        if(!m.matches())return null;
+        int start=Integer.parseInt(m.group(1)),end=m.group(2)==null?start:Integer.parseInt(m.group(2));
+        return start>0&&end>=start?new int[]{start,end}:null;
+    }
+    static boolean overlaps(int born,int died,int[] period){
+        // For an unknown birth year only the attested year of death is searchable.
+        return period!=null&&period[1]>=(born==0?died:born)&&period[0]<=died;
     }
     private static int[] parse(String date){
         String[] fields=date.split("-");
@@ -112,7 +153,8 @@ final class SaintLibrary {
         }
     }
     private final class Saint {
-        final String name,years,life,works,search;
+        final String name,years,life,works,search,category;
+        final int born,died;
         final List<int[]> dates=new ArrayList<>();
         final List<String[]> sources=new ArrayList<>();
         boolean today;
@@ -120,6 +162,11 @@ final class SaintLibrary {
             JSONObject local=item.getJSONObject(en?"en":"uk");
             name=local.getString("name");
             years=item.getString("years");
+            category=item.getString("category");
+            JSONArray lifespan=item.getJSONArray("lifeYears");
+            born=lifespan.isNull(0)?0:lifespan.getInt(0);
+            died=lifespan.getInt(1);
+            if(born<0||born>died||died<1||died>9999)throw new JSONException("lifeYears");
             life=local.getString("life");
             works=local.getString("works");
             StringBuilder full=new StringBuilder(years);
@@ -161,9 +208,19 @@ final class SaintLibrary {
                 tr("Пошук у житіях і творах","Search lives and works"));
         String[] terms=byDay?new String[0]:CalendarIndex.fold(query.getText().toString()).split("\\s+");
         results.removeAllViews();
+        filters.setVisibility(selected==1?View.VISIBLE:View.GONE);
+        status.setVisibility(selected==1?View.VISIBLE:View.GONE);
+        int[] period=selected==1?lifePeriod(lifeYears.getText().toString()):null;
+        if(selected==1&&period==null){
+            status.setText(tr("Уведіть рік або проміжок від 1 до 9999, наприклад 350–380.",
+                    "Enter a year or range from 1 to 9999, for example 350–380."));
+            return;
+        }
+        int group=category.getSelectedItemPosition();
         boolean people=false,history=false;
         if(selected!=2)for(Saint s:saints){
             if(byDay?!s.today:!CalendarIndex.containsAll(s.search,terms))continue;
+            if(selected==1&&((group>0&&!CATEGORIES[group].equals(s.category))||!overlaps(s.born,s.died,period)))continue;
             if(byDay&&!people)ui.heading(results,tr("Дні пам’яті","Commemorations"));
             people=true;
             results.addView(ui.link(0,s.name,s.years,()->profile(s)));
@@ -174,6 +231,7 @@ final class SaintLibrary {
             history=true;
             results.addView(ui.link(0,e.dateLabel,e.text,()->profile(e.saint)));
         }
+        if(selected==1)status.setText(tr("Знайдено святих","Saints found")+" · "+results.getChildCount());
         if(!byDay&&!people&&!history)results.addView(ui.metadata(tr("Нічого не знайдено.","No matches."),ui.muted));
     }
 
