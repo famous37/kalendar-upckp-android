@@ -146,7 +146,14 @@ def load():
                 assert data['canon']=='theotokos_supplicatory'+('_'+day if weekday else '')
                 assert [a['after_ode'] for a in data['interludes']]==[6]
                 for ode in data['odes']:
-                    assert [h.get('doxology') for h in ode['hymns']]==[None,None,'glory','both_now']
+                    stanzas=ode['hymns']
+                    # A printed refrain belongs to its particular ode. Never expand
+                    # it by inference to the other odes or confuse it with a troparion.
+                    if stanzas[0]['kind']=='refrain':
+                        assert ode['ode']==1 and not stanzas[0].get('doxology')
+                        stanzas=stanzas[1:]
+                    assert all(h['kind']=='troparion' for h in stanzas)
+                    assert [h.get('doxology') for h in stanzas]==[None,None,'glory','both_now']
             for canon in data.get('canons',[data]):
                 add(canon['canon'],data['tone'],data['source_url'],canon,WEEKDAYS.index(data['liturgical_day'])+2)
     assert {key:item[2] for key,item in books.items()}==expected_books()

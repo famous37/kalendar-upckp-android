@@ -148,3 +148,25 @@ The Sunday evening heading explicitly names a supplicatory canon. Eight odes con
 - The sessional heading gives no model.
 - Sunday Theotokos 5.9.4 has a related text at current web line 312. Its final invocation says Virgin where both Compline witnesses refer to her who gave birth. The Compline wording is retained separately.
 - Neither Slavonic text nor Ukrainian 627 adds a specific bow, Trisagion or troparion to the abbreviated ending.
+
+## Tone 5 Tuesday compline canon
+
+Order by group is 6,5,5,5,5,1,5,5,5. All eight irmoi are shared with the Sunday Resurrection canon. No full Greek comparison of the Compline troparia was available.
+
+The repository renderer checked the isolated 42-position selection in Ukrainian and English. The 9 groups contain 34 new bilingual records and 8 references. All references resolved. Translations are working drafts for editorial review.
+
+- [Source](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/5_3.html)
+- [Parallel source](https://octoechos.org/t5-3-tuesday.html)
+- [Ukrainian comparison source](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-5-ponedilok/)
+- [Irmos comparison source](https://azbyka.ru/otechnik/greek/irmologij-i-samoglasny-na-grecheskom-jazyke/)
+
+Checked 2026-12-30. Slavonic 59–148, parallel 485–574 and Ukrainian Monday evening 291–386. Greek Heirmologion locators are for the irmoi only.
+
+The Monday evening heading names a canon to the Theotokos. Ode one has a separate refrain at line 66. Eight odes contain 32 troparia and the two doxology cues per ode. After ode six sing the Kyrie three times and the combined doxology before the sessional in Tone 5. After It is truly meet the order specifies a bow, Trisagion, the Lord’s Prayer, a single troparion, the usual continuation and dismissal.
+
+- The explicit refrain is a separate position after the first irmos in Slavonic 66, parallel 492 and Ukrainian 299. It occurs once only. Compline doxology validation must apply to the four troparia and exclude this refrain.
+- The self-emptying of Christ follows the Slavonic and Greek 7236. Ukrainian 320 refers to suffering on the Cross.
+- The Slavonic image of stains and wrinkles is retained. Ukrainian 337 has vices.
+- The final adverb is rendered as a plea when all hope is gone, in light of Ukrainian 348.
+- The model is printed in the Slavonic heading at 115 and parallel 542. Ukrainian 352 gives only the tone.
+- Both Slavonic witnesses specify a bow and one troparion after the Lord’s Prayer.

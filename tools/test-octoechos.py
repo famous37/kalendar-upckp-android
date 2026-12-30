@@ -50,12 +50,18 @@ for lang in ('uk','en'):
     for b in compline:
         assert ('тричі' if lang=='uk' else 'three times') in b['beforeSessional']
         assert ('Достойно' if lang=='uk' else 'truly meet') in b['closing']
-        assert [len(rows) for _,rows in b['groups']]==[5]*5+[1]+[5]*3
+        lead=b['tone']==5 and b['day'] in (3,5)
+        assert [len(rows) for _,rows in b['groups']]==[6 if lead else 5]+[5]*4+[1]+[5]*3
+        first_rows=b['groups'][0][1]
+        refrain='Приспів' if lang=='uk' else 'Refrain'
+        assert [j for j,row in enumerate(first_rows) if row[0]==refrain]==([1] if lead else [])
+        if lead:
+            assert books[b['key'],5][1]['odes'][0]['hymns'][0]['source_line']==66
         assert b['groups'][5][0]==('Після пісні 6' if lang=='uk' else 'After ode 6')
         for _,rows in b['groups']:
             if len(rows)==1:continue
-            assert rows[3][0].startswith('Слава…' if lang=='uk' else 'Glory…')
-            assert rows[4][0].startswith('І нині…' if lang=='uk' else 'Both now…')
+            assert rows[-2][0].startswith('Слава…' if lang=='uk' else 'Glory…')
+            assert rows[-1][0].startswith('І нині…' if lang=='uk' else 'Both now…')
     monday2,tuesday2=[b for b in compline if b['tone']==2][:2]
     assert ('похвальний' if lang=='uk' else 'of praise') in monday2['title']
     assert monday2['groups'][0][1][0]==tuesday2['groups'][0][1][0]
