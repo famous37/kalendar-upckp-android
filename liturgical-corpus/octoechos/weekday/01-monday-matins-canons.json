@@ -825,14 +825,21 @@
   ],
   "closing_rubrics": [
     {
-      "ref": "axion_estin"
+      "ref": "axion_estin",
+      "ukrainian_comparison_line": 213
     },
     {
-      "ref": "little_litany"
+      "ref": "little_litany",
+      "ukrainian_comparison_line": 213
     },
     {
       "ref": "exapostilarion",
-      "selection": "calendar_dependent_not_implemented"
+      "selection": "calendar_dependent_not_implemented",
+      "ukrainian_comparison_line": 213
+    },
+    {
+      "ref": "usual_psalms",
+      "ukrainian_comparison_line": 213
     }
   ],
   "editorial_notes": [

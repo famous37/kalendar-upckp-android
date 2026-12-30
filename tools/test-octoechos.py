@@ -67,6 +67,19 @@ for lang in ('uk','en'):
         for _,rows in canon['groups']:
             assert rows[-2][0].startswith(('Слава…','Glory…'))
             assert rows[-1][0].startswith(('І нині…','Both now…'))
+    pairs=[b for b in pack if 'paired' in b]
+    assert len(pairs)==sum(morning for _,_,morning,_,_ in TONES.values())
+    for first in pairs:
+        other=pack[pack.index(first)+1]
+        assert first['paired'][0]==other['key']
+        assert all(first[k]==other[k] for k in ('day','tone','source','ukEdition'))
+        assert len(first['groups'])==len(other['groups'])==8
+        assert [g[0] for g in first['groups']]==[g[0] for g in other['groups']]
+    first_tone=[b['paired'] for b in pairs if b['tone']==1]
+    assert [bool(p[1]) for p in first_tone]==[False,False,True,True,True,True]
+    assert ('поклін' if lang=='uk' else 'a bow') in first_tone[1][2]
+    assert ('земний поклін' if lang=='uk' else 'a prostration') in first_tone[4][2]
+    assert ('приспівами' if lang=='uk' else 'refrains') in first_tone[5][1]
     flagged = [s for b in pack for _,v in b['groups'] for s in v if s[2]]
     assert not flagged
     shared='octoechos.cross-resurrection.8.4.irmos'

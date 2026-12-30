@@ -126,6 +126,9 @@ def load():
                     ir=b['irmos']
                     if ir.get('rubric')=='same_irmos_as_preceding_canon':
                         assert ir['ref']==(a['irmos'].get('ref') or a['irmos']['id'])
+                first['paired_key']=second['canon']
+                first['between_odes']=data.get('between_odes_rubrics',[])
+                first['closing_order']=data.get('closing_rubrics',[])
                 for item in data['canons']:
                     if 'ukrainian_comparison_source_url' in data:
                         item['ukrainian_comparison_source_url']=data['ukrainian_comparison_source_url']
@@ -196,6 +199,30 @@ def render(records,books,lang):
                 label=SERVICES[section['service']][i]+' · '+SLOTS[section['slot']][i]
                 groups.append([label,[verse(h) for h in section['hymns']]])
         out.append(dict(key=key,tone=tone,day=day,evening=evening,title=BOOKS[key][i],source=url,groups=groups))
+        if book.get('paired_key'):
+            partner=books[book['paired_key'],tone]
+            assert partner[2]==day and partner[0]==url
+            order=book['closing_order']
+            assert order[0]['ref']=='axion_estin' and order[1]['ref'] in ('litany','little_litany')
+            assert [r['ref'] for r in order[2:]]==['exapostilarion','usual_psalms']
+            ending=['«Достойно є…»','“It is truly meet…”'][i]
+            if order[0].get('prostration'):
+                ending+=(' і земний поклін',' and a prostration')[i]
+            elif order[0].get('bow'):
+                ending+=(' і поклін',' and a bow')[i]
+            small=order[1]['ref']=='little_litany'
+            ending+=('. Мала єктенія.' if small else '. Єктенія.',
+                     '. Little litany.' if small else '. Litany.')[i]
+            ending+=(' Світильний за уставом. Звичайні псалми.',
+                     ' Exapostilarion according to the order of the day. The usual psalms.')[i]
+            afterEight=''
+            if book['between_odes']:
+                rubric,=book['between_odes']
+                assert rubric['after_ode']==8 and rubric['ref']=='magnificat'
+                afterEight=('Пісня Богородиці','The Magnificat')[i]
+                if rubric.get('bows'):afterEight+=(' з поклонами',' with bows')[i]
+                if rubric.get('verses_with_refrains'):afterEight+=(' з приспівами',' with refrains')[i]
+            out[-1]['paired']=[book['paired_key'],afterEight,ending]
         if evening:
             assert book['interludes'][0]['preceding_rubrics']==[
                 {'ref':'kyrie_eleison','repeat':3},{'ref':'glory_both_now'}]
@@ -216,7 +243,7 @@ def render(records,books,lang):
 def inventory(pack):
     """One entry per selection, its tone, day (Sunday = 1), key and stanza counts by section."""
     return [str(b['tone'])+'/'+str(b['day'])+'/'+b['key']+'/'+','.join(str(len(rows)) for _,rows in b['groups'])
-            for b in pack]
+            + ('/'+b['paired'][0] if 'paired' in b else '') for b in pack]
 
 
 def verify_readers(pack, refresh=False):

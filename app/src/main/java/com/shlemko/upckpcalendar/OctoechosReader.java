@@ -29,17 +29,17 @@ final class OctoechosReader {
         "1/1/first_resurrection/4,4,4,4,4,4,4,4",
         "1/1/cross_resurrection/4,4,4,4,4,4,4,4",
         "1/1/theotokos/4,4,4,4,4,4,4,4",
-        "1/2/penitential/6,6,6,6,6,6,6,6",
+        "1/2/penitential/6,6,6,6,6,6,6,6/angels",
         "1/2/angels/4,4,4,4,4,5,5,5",
-        "1/3/penitential_tuesday/6,6,6,6,6,6,6,6",
+        "1/3/penitential_tuesday/6,6,6,6,6,6,6,6/forerunner_tuesday",
         "1/3/forerunner_tuesday/5,5,5,5,5,6,5,6",
-        "1/4/cross_wednesday/6,6,6,6,6,6,6,6",
+        "1/4/cross_wednesday/6,6,6,6,6,6,6,6/theotokos_wednesday",
         "1/4/theotokos_wednesday/5,4,4,4,4,4,4,4",
-        "1/5/apostles_thursday/5,5,5,5,5,5,5,5",
+        "1/5/apostles_thursday/5,5,5,5,5,5,5,5/nicholas_thursday",
         "1/5/nicholas_thursday/5,5,5,5,5,5,5,5",
-        "1/6/cross_friday/6,6,6,6,6,6,6,6",
+        "1/6/cross_friday/6,6,6,6,6,6,6,6/theotokos_friday",
         "1/6/theotokos_friday/5,5,5,5,5,5,5,5",
-        "1/7/saints_saturday/6,6,6,6,6,6,6,6",
+        "1/7/saints_saturday/6,6,6,6,6,6,6,6/departed_saturday",
         "1/7/departed_saturday/7,5,5,5,6,5,5,5",
         "1/2/theotokos_supplicatory/5,5,5,5,5,1,5,5,5",
         "1/3/theotokos_supplicatory_tuesday/5,5,5,5,5,1,5,5,5",
@@ -113,6 +113,21 @@ final class OctoechosReader {
                     if(v.length()!=3||!text(v.get(0))||!text(v.get(1))||!(v.get(2) instanceof Boolean))
                         throw new IllegalArgumentException();
                 }
+            }
+            if(b.has("paired")){
+                JSONArray pair=b.optJSONArray("paired");
+                JSONObject next=data.optJSONObject(i+1);
+                if(pair==null||pair.length()!=3||!text(pair.opt(0))||!(pair.opt(1) instanceof String)
+                        ||!text(pair.opt(2))||next==null||compline||b.getInt("day")==1
+                        ||!pair.getString(0).equals(next.optString("key"))
+                        ||b.getInt("tone")!=next.optInt("tone")||b.getInt("day")!=next.optInt("day")
+                        ||!b.getString("source").equals(next.optString("source")))
+                    throw new IllegalArgumentException();
+                shape.append('/').append(pair.getString(0));
+                JSONArray other=next.getJSONArray("groups");
+                if(groups.length()!=8||other.length()!=8)throw new IllegalArgumentException();
+                for(int g=0;g<8;g++)if(!groups.getJSONArray(g).get(0).equals(other.getJSONArray(g).get(0)))
+                    throw new IllegalArgumentException();
             }
             if(!INVENTORY[i].equals(shape.toString()))throw new IllegalArgumentException();
         }
@@ -191,6 +206,18 @@ final class OctoechosReader {
                         void paint(int filter){
                             entries.removeAllViews();
                             for(int i=0;i<data.length();i++){
+                                JSONObject first=data.optJSONObject(i);
+                                if(filter>1&&first.optInt("tone")==tone&&first.optInt("day")==filter&&first.has("paired")){
+                                    JSONObject second=data.optJSONObject(i+1);
+                                    String label=en?"Matins · both canons by ode":"Утреня · обидва канони за піснями";
+                                    String title=names[filter]+(en?" · Matins canons":" · Канони утрені");
+                                    String condition=filter==7?(en?"When there is no Menaion or at a memorial over kollyva":
+                                            "Коли немає Мінеї або під час поминання над кутею"):"";
+                                    entries.addView(ui.link(R.drawable.ic_book,label,condition,
+                                            ()->read(a,first,en,second,title)));
+                                }
+                            }
+                            for(int i=0;i<data.length();i++){
                                 JSONObject book=data.optJSONObject(i);
                                 if(book.optInt("tone")==tone&&(filter==0||filter==book.optInt("day")))
                                     entries.addView(ui.link(0,bookLabel(book.optString("title")),book.optString("evening"),()->read(a,book,en)));
@@ -236,9 +263,11 @@ final class OctoechosReader {
         });
     }
     private static void read(MainActivity a,JSONObject book,boolean en){
+        read(a,book,en,null,bookLabel(book.optString("title")));
+    }
+    private static void read(MainActivity a,JSONObject book,boolean en,JSONObject other,String title){
         CalendarUi ui=a.ui;
         LinearLayout page=ui.page();
-        String title=bookLabel(book.optString("title"));
         String evening=book.optString("evening");
         String context=tone(en,book.optInt("tone"))+(evening.isEmpty()?"":" · "+evening);
         page.addView(ui.sectionLabel(context));
@@ -248,21 +277,20 @@ final class OctoechosReader {
             JSONArray group=groups.optJSONArray(g);
             String label=group.optString(0);
             String before=g==5?book.optString("beforeSessional"):"";
-            String after=g==groups.length()-1?book.optString("closing"):"";
+            JSONArray pair=other==null?null:book.optJSONArray("paired");
+            String after=pair==null?(g==groups.length()-1?book.optString("closing"):""):
+                    (g==6?pair.optString(1):g==7?pair.optString(2):"");
+            JSONArray secondRows=other==null?null:other.optJSONArray("groups").optJSONArray(g).optJSONArray(1);
             page.addView(ui.link(0,label,"",()->{
                 LinearLayout text=ui.page();
                 text.setKeepScreenOn(true);
                 text.addView(ui.metadata(title+" · "+context,ui.muted));
                 if(!before.isEmpty())ui.above(text,ui.metadata(before,ui.muted),8);
-                JSONArray rows=group.optJSONArray(1);
-                for(int i=0;i<rows.length();i++){
-                    JSONArray v=rows.optJSONArray(i);
-                    ui.heading(text,bookLabel(v.optString(0)));
-                    if(v.optBoolean(2))text.addView(ui.metadata(en?"This variant of the irmos awaits verification.":
-                            "Варіянт ірмосу потребує звірення.",ui.muted));
-                    TextView line=ui.reading(v.optString(1),CalendarUi.READING_SP,ui.ink);
-                    line.setTextIsSelectable(true);
-                    ui.above(text,line,8);
+                if(other!=null)ui.heading(text,bookLabel(book.optString("title")));
+                addStanzas(ui,text,group.optJSONArray(1),en);
+                if(other!=null){
+                    ui.heading(text,bookLabel(other.optString("title")));
+                    addStanzas(ui,text,secondRows,en);
                 }
                 if(!after.isEmpty())ui.above(text,ui.metadata(after,ui.muted),12);
                 CalendarDialog.read(a,label,ui.scroll(text));
@@ -274,5 +302,16 @@ final class OctoechosReader {
         if(ExternalLinks.valid(comparison))page.addView(ui.link(R.drawable.ic_book,
                 en?"Compare the Ukrainian edition":"Українське видання для порівняння","",()->ExternalLinks.open(a,comparison)));
         CalendarDialog.read(a,title,ui.scroll(page));
+    }
+    private static void addStanzas(CalendarUi ui,LinearLayout text,JSONArray rows,boolean en){
+        for(int i=0;i<rows.length();i++){
+            JSONArray v=rows.optJSONArray(i);
+            ui.heading(text,bookLabel(v.optString(0)));
+            if(v.optBoolean(2))text.addView(ui.metadata(en?"This variant of the irmos awaits verification.":
+                    "Варіянт ірмосу потребує звірення.",ui.muted));
+            TextView line=ui.reading(v.optString(1),CalendarUi.READING_SP,ui.ink);
+            line.setTextIsSelectable(true);
+            ui.above(text,line,8);
+        }
     }
 }

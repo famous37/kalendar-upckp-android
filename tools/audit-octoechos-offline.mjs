@@ -39,7 +39,26 @@ export async function auditOctoechos(browser,base,lang,width){
        check(all('#octoechosDay option').map(x=>x.value).join()===[0,...days].join(),'day choices '+t);
        for(const d of days){
          set('#octoechosDay',d);
-         check(all('[data-canon]').length===group.filter(b=>b.day===d).length,'days '+d);
+         const choices=group.filter(b=>b.day===d);
+         check(all('[data-canon]').length===choices.length,'days '+d);
+         check(!!q('[data-paired]')===!!choices[0].paired,'pair button '+d);
+         if(choices[0].paired){
+           const pair=q('[data-paired]');
+           check(pair.scrollWidth<=pair.clientWidth+1,'paired width '+d);
+           check(!!pair.querySelector('small')===(d===7),'Saturday condition '+d);
+           pair.click();
+           const parts=all('#octoechosText details');
+           check(parts.length===8,'paired odes');
+           for(const [i,part] of parts.entries()){
+             part.open=true;
+             const actual=Array.from(part.querySelectorAll('h4'),h=>h.nextElementSibling.textContent);
+             const expected=choices.slice(0,2).flatMap(b=>b.groups[i][1].map(v=>v[1]));
+             check(JSON.stringify(actual)===JSON.stringify(expected),'paired stanzas '+d+'/'+i);
+             if(i>=6&&choices[0].paired[i-5])check(part.lastElementChild.textContent===choices[0].paired[i-5],'paired cue');
+           }
+           q('#dialog').dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}));
+           check(q('#octoechosDay').value===String(d),'paired return '+d);
+         }
        }
      }
      set('#octoechosDay',0);

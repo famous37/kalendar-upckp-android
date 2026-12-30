@@ -884,14 +884,22 @@
   ],
   "closing_rubrics": [
     {
-      "ref": "axion_estin"
+      "ref": "axion_estin",
+      "bow": true,
+      "ukrainian_comparison_line": 230
     },
     {
-      "ref": "little_litany"
+      "ref": "little_litany",
+      "ukrainian_comparison_line": 230
     },
     {
       "ref": "exapostilarion",
-      "selection": "calendar_dependent_not_implemented"
+      "selection": "calendar_dependent_not_implemented",
+      "ukrainian_comparison_line": 230
+    },
+    {
+      "ref": "usual_psalms",
+      "ukrainian_comparison_line": 230
     }
   ],
   "greek_comparison_url": "https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone1Tue.htm",

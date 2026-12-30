@@ -11,17 +11,17 @@ const inventory=[
   "1/1/first_resurrection/4,4,4,4,4,4,4,4",
   "1/1/cross_resurrection/4,4,4,4,4,4,4,4",
   "1/1/theotokos/4,4,4,4,4,4,4,4",
-  "1/2/penitential/6,6,6,6,6,6,6,6",
+  "1/2/penitential/6,6,6,6,6,6,6,6/angels",
   "1/2/angels/4,4,4,4,4,5,5,5",
-  "1/3/penitential_tuesday/6,6,6,6,6,6,6,6",
+  "1/3/penitential_tuesday/6,6,6,6,6,6,6,6/forerunner_tuesday",
   "1/3/forerunner_tuesday/5,5,5,5,5,6,5,6",
-  "1/4/cross_wednesday/6,6,6,6,6,6,6,6",
+  "1/4/cross_wednesday/6,6,6,6,6,6,6,6/theotokos_wednesday",
   "1/4/theotokos_wednesday/5,4,4,4,4,4,4,4",
-  "1/5/apostles_thursday/5,5,5,5,5,5,5,5",
+  "1/5/apostles_thursday/5,5,5,5,5,5,5,5/nicholas_thursday",
   "1/5/nicholas_thursday/5,5,5,5,5,5,5,5",
-  "1/6/cross_friday/6,6,6,6,6,6,6,6",
+  "1/6/cross_friday/6,6,6,6,6,6,6,6/theotokos_friday",
   "1/6/theotokos_friday/5,5,5,5,5,5,5,5",
-  "1/7/saints_saturday/6,6,6,6,6,6,6,6",
+  "1/7/saints_saturday/6,6,6,6,6,6,6,6/departed_saturday",
   "1/7/departed_saturday/7,5,5,5,6,5,5,5",
   "1/2/theotokos_supplicatory/5,5,5,5,5,1,5,5,5",
   "1/3/theotokos_supplicatory_tuesday/5,5,5,5,5,1,5,5,5",
@@ -83,6 +83,14 @@ export function validBookList(list){
     for(const key of ['beforeSessional','closing']){
       if(b.evening?!text(b[key]):key in b)return false;
     }
+    if('paired' in b){
+      const next=list[i+1];
+      if(!Array.isArray(b.paired)||b.paired.length!==3||!text(b.paired[0])||
+         typeof b.paired[1]!=='string'||!text(b.paired[2])||!next||b.evening||b.day===1||
+         b.paired[0]!==next.key||b.tone!==next.tone||b.day!==next.day||b.source!==next.source||
+         b.groups.length!==8||!Array.isArray(next.groups)||next.groups.length!==8||
+         b.groups.some((g,j)=>g?.[0]!==next.groups[j]?.[0]))return false;
+    }
     const sizes=[];
     for(const g of b.groups){
       if(!Array.isArray(g)||g.length!==2||!text(g[0])||!Array.isArray(g[1]))return false;
@@ -91,7 +99,7 @@ export function validBookList(list){
       }
       sizes.push(g[1].length);
     }
-    if(b.tone+'/'+b.day+'/'+b.key+'/'+sizes.join(',')!==inventory[i])return false;
+    if(b.tone+'/'+b.day+'/'+b.key+'/'+sizes.join(',')+(b.paired?'/'+b.paired[0]:'')!==inventory[i])return false;
   }
   return true;
 }
@@ -155,22 +163,38 @@ export async function showOctoechos(tone,{lang,open,tr,esc}){
       filter.style.display=hasWeekdays?'':'none';
       const selected=hasWeekdays&&day.value!=='0'?books.filter(b=>b.day===Number(day.value)):books;
       area.innerHTML=selected.map((b,i)=>'<button type="button" class="result" data-canon="'+i+'"><span class="name">'+esc(bookLabel(b.title))+(b.evening?'<small>'+esc(b.evening)+'</small>':'')+'</span></button>').join('');
+      if(day.value!=='0'&&day.value!=='1'&&hasWeekdays&&selected[0]?.paired){
+        const caption=tr('Утреня · обидва канони за піснями','Matins · both canons by ode');
+        const condition=day.value==='7'?'<small>'+tr('Коли немає Мінеї або під час поминання над кутею',
+          'When there is no Menaion or at a memorial over kollyva')+'</small>':'';
+        area.insertAdjacentHTML('afterbegin','<button type="button" class="result" data-paired><span class="name">'+
+          caption+condition+'</span></button>');
+      }
       area.onclick=e=>{
-        const button=e.target.closest('[data-canon]');
+        const button=e.target.closest('[data-canon],[data-paired]');
         if(!button)return;
-        const b=selected[Number(button.dataset.canon)];
+        const both=button.hasAttribute('data-paired');
+        const b=selected[both?0:Number(button.dataset.canon)];
+        const other=both?selected[1]:null;
         const source=new URL(b.source);
         const mark=tr('Варіянт ірмосу потребує звірення.','This variant of the irmos awaits verification.');
-        const content=b.groups.map(([section,rows],index)=>'<details class="rubric-guidance"><summary>'+esc(section)+'</summary>'+
-          (b.beforeSessional&&index===5?'<p class="rubric-meta">'+esc(b.beforeSessional)+'</p>':'')+
-          rows.map(([label,line,provisional])=>'<h4>'+esc(bookLabel(label))+'</h4>'+
-          (provisional?'<p class="rubric-meta">'+mark+'</p>':'')+'<p>'+esc(line)+'</p>').join('')+
-          (b.closing&&index===b.groups.length-1?'<p class="rubric-meta">'+esc(b.closing)+'</p>':'')+'</details>').join('');
+        const stanzas=rows=>rows.map(([label,line,provisional])=>'<h4>'+esc(bookLabel(label))+'</h4>'+
+          (provisional?'<p class="rubric-meta">'+mark+'</p>':'')+'<p>'+esc(line)+'</p>').join('');
+        const cue=label=>label?'<p class="rubric-meta">'+esc(label)+'</p>':'';
+        const content=b.groups.map(([section,rows],index)=>{
+          const first=both?'<h3>'+esc(b.title)+'</h3>':'';
+          const second=both?'<h3>'+esc(other.title)+'</h3>'+stanzas(other.groups[index][1]):'';
+          const after=both?(index===6?b.paired[1]:index===7?b.paired[2]:''):
+            (index===b.groups.length-1?b.closing:'');
+          return '<details class="rubric-guidance"><summary>'+esc(section)+'</summary>'+
+            (index===5?cue(b.beforeSessional):'')+first+stanzas(rows)+second+cue(after)+'</details>';
+        }).join('');
         const link=source.protocol==='https:'&&!source.username&&!source.password&&!source.port?
           '<p><a href="'+esc(source.href)+'" rel="noopener noreferrer" target="_blank">'+tr('Джерело','Source')+'</a></p>':'';
         const comparison=b.ukEdition?'<p><a href="'+esc(b.ukEdition)+'" rel="noopener noreferrer" target="_blank">'+
           tr('Українське видання для порівняння','Compare the Ukrainian edition')+'</a></p>':'';
-        open(bookLabel(b.title),'<article class="rubrics" id="octoechosText"><h3>'+toneLabel+' '+b.tone+(b.evening?' · '+esc(b.evening):'')+
+        const title=both?dayNames[b.day]+' · '+tr('Канони утрені','Matins canons'):bookLabel(b.title);
+        open(title,'<article class="rubrics" id="octoechosText"><h3>'+toneLabel+' '+b.tone+(b.evening?' · '+esc(b.evening):'')+
           '</h3><p class="rubric-meta">'+hint+'</p>'+content+link+comparison+'</article>','canon');
       };
     };
