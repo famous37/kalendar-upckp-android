@@ -87,7 +87,7 @@ const overview=createOverview({state,tr,open,esc,rec,exactTitles,styleLabel,fd,w
 const personal=createPersonal({state,tr,open,esc,rec,fd,render,dayHeader,
  recForStyle:(j,s)=>JSON.parse(androidDay(j,['julian','revised','gregorian'].indexOf(s),state.lang))});
 function personalLink(e){
- const events=personal.onDay(e.j);
+ const events=[...new Set(personal.onDay(e.j))];
  return events.length?'<p class="personal-day">'+events.map(esc).join('<br>')+'</p>':'';
 }
 let livesByDate={};
@@ -103,7 +103,7 @@ function lifeText(e,name){
   const label=esc(name.slice(offset,parts[i+1]?.[0]));
   if(/^@[a-z0-9_]+$/.test(id))return '<button type="button" class="life" data-action="life:'+id.slice(1)+'">'+label+'</button>';
   const href=/^[a-z0-9_-]+(?:\/[a-z0-9_-]+)*$/.test(id)?'https://blagovist.info/zhytiia-sviatykh/'+id:id;
-  if(!/^https:\/\/(?:blagovist\.info\/zhytiia-sviatykh|parafia\.org\.ua|www\.oca\.org|bogoslov\.kharkov\.ua)\//.test(href))return label;
+  if(!/^https:\/\/(?:blagovist\.info\/zhytiia-sviatykh|www\.keuapc\.org|parafia\.org\.ua|www\.oca\.org|bogoslov\.kharkov\.ua)\//.test(href))return label;
   return '<a class="life" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer" title="'+
    tr('Відкрити на сайті видання','Open on the publisher’s website')+'">'+label+'</a>';
  }).join('');

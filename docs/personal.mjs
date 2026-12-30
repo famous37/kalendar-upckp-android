@@ -85,10 +85,10 @@ export function createPersonal({state,tr,open,esc,rec,recForStyle,fd,render,dayH
     render();
     show();
   }
-  function row(r,i,today){
+  function row(r,i,anchor){
     const detail=r.type==='nameday'?esc(r.saint)+' · '+styleLabel(r.style)+' · '+fd(styleDate(r.jdn,r.style),false)
       :r.jdn?tr('Дата упокоєння','Date of repose')+' · '+fd(jdnToGreg(r.jdn)):'';
-    const dates=personalDates(r,today).map(e=>
+    const dates=personalDates(r,anchor).map(e=>
       '<button type="button" data-j="'+e.j+'"><span>'+label(e.kind)+'</span><span>'+fd(jdnToGreg(e.j))+' ›</span></button>'
     ).join('');
     return '<article class="personal-entry"><div class="personal-line"><h4>'+esc(r.name)+'</h4>'+
@@ -101,20 +101,21 @@ export function createPersonal({state,tr,open,esc,rec,recForStyle,fd,render,dayH
     const title=tr('Пом’яник та іменини','Prayer list and name days');
     if(!snapshot)return open(title,wrap('<p>'+tr('Не вдалося прочитати записи. Перевірте доступ до сховища браузера. Дані збережено без змін.',
       'Local entries could not be read. Check browser storage permissions. Nothing has been changed.')+'</p>'),'personal');
-    const {list}=snapshot,t=new Date(),today=gJdn(t.getFullYear(),t.getMonth()+1,t.getDate());
+    const {list}=snapshot,anchor=state.j;
     const privacy=tr('Імена зберігаються лише в цьому браузері. Їх бачать інші користувачі цього профілю. Очищення даних сайту вилучить усі записи.',
       'Names stay in this browser. Anyone using this browser profile can see them. Clearing site data removes them.');
     const groups=TYPES.map(type=>{
       const items=list.map((r,i)=>({r,i})).filter(x=>x.r.type===type);
       if(type==='nameday')items.sort((a,b)=>
-        (personalDates(a.r,today)[0]?.j??Infinity)-(personalDates(b.r,today)[0]?.j??Infinity));
+        (personalDates(a.r,anchor)[0]?.j??Infinity)-(personalDates(b.r,anchor)[0]?.j??Infinity));
       const add=button('add',tr('Додати','Add'),'data-type="'+type+'" aria-label="'+esc(tr('Додати','Add')+' · '+section(type))+'"');
       return '<section class="personal-section"><div class="personal-line"><h3>'+section(type)+'</h3>'+add+'</div>'+
-        items.map(({r,i})=>row(r,i,today)).join('')+'</section>';
+        items.map(({r,i})=>row(r,i,anchor)).join('')+'</section>';
     }).join('');
     const print=list.some(r=>r.type!=='nameday')?button('print',tr('Друк записок · A4','Print prayer slips · A4')):'';
-    const selected=onDay(state.j).map(name=>'<p>'+esc(name)+'</p>').join('');
-    open(title,wrap(dayHeader(state.j)+selected+'<p class="muted">'+privacy+'</p>'+print+groups),'personal');
+    const help=list.length?'':'<p>'+tr('Тут можна записати імена для молитви за здоров’я й за упокій або зберегти дату іменин.',
+      'Save names for prayers for the living and the departed, or add a name day.')+'</p>';
+    open(title,wrap(dayHeader(state.j)+help+'<p class="muted">'+privacy+'</p>'+print+groups),'personal');
     root().onclick=event=>{
       const b=event.target.closest('[data-personal]');
       if(!b)return;

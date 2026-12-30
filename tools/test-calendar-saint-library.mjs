@@ -23,7 +23,7 @@ for(const [day,entries] of Object.entries(links))for(const [label,value] of Obje
       assert(item?.dates.includes(day),day+' '+id);
       linked.add(item.key);
     }else if(id.startsWith('https://')){
-      assert(['parafia.org.ua','bogoslov.kharkov.ua','www.oca.org'].includes(new URL(id).hostname));
+      assert(['parafia.org.ua','bogoslov.kharkov.ua','www.oca.org','www.keuapc.org'].includes(new URL(id).hostname));
     }else assert.match(id,/^[a-z0-9_-]+(?:\/[a-z0-9_-]+)*$/);
   }
 }

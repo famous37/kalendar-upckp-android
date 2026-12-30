@@ -111,7 +111,7 @@ final class PersonalCalendar {
             int kind=entry.event(date.jdn);
             if(kind!=0)rows.add(eventLabel(kind,en)+" · "+entry.name);
         }
-        return rows;
+        return new ArrayList<>(new java.util.LinkedHashSet<>(rows));
     }
     private static String eventLabel(int kind,boolean en){
         switch(kind){
@@ -142,10 +142,6 @@ final class PersonalCalendar {
         int offset=scroll.getScrollY();
         body.removeAllViews();
         CalendarUi.dayHeader(a,body,a.date);
-        for(PersonalEntry entry:entries){
-            int kind=entry.event(a.date.jdn);
-            if(kind!=0)ui.above(body,ui.body(eventLabel(kind,en)+" · "+entry.name,ui.accent),8);
-        }
         ui.above(body,ui.metadata(en?"Saved only on this device. Names are not included when sharing a calendar day.":
             "Імена зберігаються лише на цьому пристрої. Коли ви ділитеся днем календаря, імена не поширюються.",ui.muted),8);
         if(entries.isEmpty()){
@@ -153,14 +149,14 @@ final class PersonalCalendar {
                 "Тут можна записати імена для молитви за здоров’я та за упокій. Щоб пам’ятати про іменини, виберіть день пам’яті святого.",ui.ink),16);
             return;
         }
-        int now=ChurchDate.today();
+        int anchor=a.date.jdn;
         boolean printable=false;
         for(String type:TYPES){
             boolean first=true;
             List<PersonalEntry> group=new ArrayList<>();
             for(PersonalEntry item:entries)if(item.type.equals(type))group.add(item);
             if(type.equals(NAME_DAY))group.sort(java.util.Comparator.comparingInt(item->{
-                int date=item.nextAnnual(now);
+                int date=item.nextAnnual(anchor);
                 return date==0?Integer.MAX_VALUE:date;
             }));
             for(PersonalEntry e:group){
@@ -170,7 +166,8 @@ final class PersonalCalendar {
                 if(type.equals(NAME_DAY))detail+=" · "+a.getResources().getStringArray(R.array.calendar_styles)[e.style.ordinal()]
                         +" · "+ChurchDate.format(e.style.date(e.jdn),a.date.locale);
                 if(type.equals(REPOSE)&&e.jdn!=0)detail=(en?"Date of repose":"Дата упокоєння")+" · "+civil(e.jdn);
-                int next=e.nextAnnual(now);
+                int kind=e.event(anchor);
+                int next=kind!=0?anchor:e.nextAnnual(anchor);
                 if(next!=0)detail+=(detail.isEmpty()?"":"\n")+eventLabel(e.event(next),en)+" · "+civil(next);
                 body.addView(ui.link(0,e.name,detail,()->edit(e,e.type,a.date,e.saint)));
                 ui.rule(body);
@@ -236,7 +233,7 @@ final class PersonalCalendar {
             if(old.jdn>0){
                 ui.heading(form,en?"Saved dates":"Збережені дати");
                 if(repose)for(int day:new int[]{3,9,40})link(form,sheet,old,old.jdn+day-1);
-                link(form,sheet,old,old.nextAnnual(ChurchDate.today()));
+                link(form,sheet,old,old.nextAnnual(a.date.jdn));
             }
             ui.above(form,ui.button(en?"Remove entry":"Вилучити запис",()->confirm(old,sheet)),18);
         }
