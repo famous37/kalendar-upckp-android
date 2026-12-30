@@ -91,6 +91,10 @@ final class OctoechosReader {
             if(!(b.get("day") instanceof Integer)||!(b.get("evening") instanceof String)
                     ||text(b.get("evening"))!=b.getString("key").startsWith("theotokos_supplicatory"))
                 throw new IllegalArgumentException();
+            boolean compline=text(b.get("evening"));
+            for(String field:new String[]{"beforeSessional","closing"}){
+                if(compline?!text(b.opt(field)):b.has(field))throw new IllegalArgumentException();
+            }
             StringBuilder shape=new StringBuilder().append(b.getInt("tone")).append('/')
                     .append(b.getInt("day")).append('/').append(b.getString("key")).append('/');
             JSONArray groups=b.getJSONArray("groups");
@@ -214,10 +218,13 @@ final class OctoechosReader {
         for(int g=0;g<groups.length();g++){
             JSONArray group=groups.optJSONArray(g);
             String label=group.optString(0);
+            String before=g==5?book.optString("beforeSessional"):"";
+            String after=g==groups.length()-1?book.optString("closing"):"";
             page.addView(ui.link(0,label,"",()->{
                 LinearLayout text=ui.page();
                 text.setKeepScreenOn(true);
                 text.addView(ui.metadata(title+" · "+context,ui.muted));
+                if(!before.isEmpty())ui.above(text,ui.metadata(before,ui.muted),8);
                 JSONArray rows=group.optJSONArray(1);
                 for(int i=0;i<rows.length();i++){
                     JSONArray v=rows.optJSONArray(i);
@@ -228,6 +235,7 @@ final class OctoechosReader {
                     line.setTextIsSelectable(true);
                     ui.above(text,line,8);
                 }
+                if(!after.isEmpty())ui.above(text,ui.metadata(after,ui.muted),12);
                 CalendarDialog.read(a,label,ui.scroll(text));
             }));
         }

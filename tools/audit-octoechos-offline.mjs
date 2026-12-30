@@ -46,6 +46,10 @@ export async function auditOctoechos(browser,base,lang,width){
        check(links[0]===b.source&&links[1]===b.ukEdition,key+' sources');
        if(b.ukEdition)comparisons++;
        const nodes=all('#octoechosText details');
+       if(b.evening){
+         check(nodes[5].querySelector('summary + p')?.textContent===b.beforeSessional,key+' before sessional');
+         check(nodes.at(-1).lastElementChild.textContent===b.closing,key+' closing');
+       }
        check(nodes.length===b.groups.length,key+' groups');
        for(const [j,node] of nodes.entries()){
          const [title,rows]=b.groups[j];

@@ -12,7 +12,7 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 ### Наступний блок · Next work
 
-- Етап 114. Звірити повечір’я першого гласу та показати підтверджені рубрики. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
+- Етап 115. Продовжити другий глас із вівторка. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
 - Check Greek, Slavonic and Ukrainian witnesses. Review both generated indices with `python3 tools/build-octoechos.py --refresh-index`. Keep one commit per block.
 - Для 25 травня при збігу з Вознесінням потрібен окремий місцевий припис. Слово «спасительному» лишено без наголосу до прямого підтвердження. The 25 May coincidence and the unmarked adjective still need direct local evidence.
 
@@ -261,6 +261,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 112. Змінено три макети для Android 7 і додано монохромний шар адаптивного значка. Checked layout variants and launcher language resources. Added two device tests.
 
 113. Під час відновлення віджетів усі початкові значення читаються до зміни номерів. Added tests for swaps, overlapping IDs and damaged input.
+
+114. На кожному з шести повечір’їв першого гласу показано вказівки перед сідальним і після канону. All 18 weekday canons link to the corresponding Ukrainian witness.
 
 ### Повторна перевірка · Reproduce
 

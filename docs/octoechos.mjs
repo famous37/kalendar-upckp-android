@@ -75,6 +75,9 @@ export function validBookList(list){
     if(!Number.isInteger(b.day)||typeof b.evening!=='string'||
        text(b.evening)!==b.key.startsWith('theotokos_supplicatory'))return false;
     if('ukEdition' in b && !validSource(b.ukEdition))return false;
+    for(const key of ['beforeSessional','closing']){
+      if(b.evening?!text(b[key]):key in b)return false;
+    }
     const sizes=[];
     for(const g of b.groups){
       if(!Array.isArray(g)||g.length!==2||!text(g[0])||!Array.isArray(g[1]))return false;
@@ -131,9 +134,11 @@ export async function showOctoechos(tone,{lang,open,tr,esc}){
         const b=selected[Number(button.dataset.canon)];
         const source=new URL(b.source);
         const mark=tr('Варіянт ірмосу потребує звірення.','This variant of the irmos awaits verification.');
-        const content=b.groups.map(([section,rows])=>'<details class="rubric-guidance"><summary>'+esc(section)+'</summary>'+
+        const content=b.groups.map(([section,rows],index)=>'<details class="rubric-guidance"><summary>'+esc(section)+'</summary>'+
+          (b.beforeSessional&&index===5?'<p class="rubric-meta">'+esc(b.beforeSessional)+'</p>':'')+
           rows.map(([label,line,provisional])=>'<h4>'+esc(bookLabel(label))+'</h4>'+
-          (provisional?'<p class="rubric-meta">'+mark+'</p>':'')+'<p>'+esc(line)+'</p>').join('')+'</details>').join('');
+          (provisional?'<p class="rubric-meta">'+mark+'</p>':'')+'<p>'+esc(line)+'</p>').join('')+
+          (b.closing&&index===b.groups.length-1?'<p class="rubric-meta">'+esc(b.closing)+'</p>':'')+'</details>').join('');
         const link=source.protocol==='https:'&&!source.username&&!source.password&&!source.port?
           '<p><a href="'+esc(source.href)+'" rel="noopener noreferrer" target="_blank">'+tr('Джерело','Source')+'</a></p>':'';
         const comparison=b.ukEdition?'<p><a href="'+esc(b.ukEdition)+'" rel="noopener noreferrer" target="_blank">'+

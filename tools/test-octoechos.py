@@ -20,7 +20,11 @@ for lang in ('uk','en'):
     conditional='коли немає Мінеї' if lang=='uk' else 'if there is no Menaion'
     assert [i for i,v in enumerate(second_monday['groups'][0][1]) if conditional in v[0]]==[3,4,5]
     assert all(bool(b['evening'])==(b in compline) for b in pack)
+    assert [b['ukEdition'].split('/')[-2] for b in compline]==[
+        'hlas-1-'+d for d in ['nedilya','ponedilok','vivtorok','sereda','chetver','pyatnytsya']]
     for b in compline:
+        assert ('тричі' if lang=='uk' else 'three times') in b['beforeSessional']
+        assert ('Достойно' if lang=='uk' else 'truly meet') in b['closing']
         assert [len(rows) for _,rows in b['groups']]==[5]*5+[1]+[5]*3
         assert b['groups'][5][0]==('Після пісні 6' if lang=='uk' else 'After ode 6')
         for _,rows in b['groups']:

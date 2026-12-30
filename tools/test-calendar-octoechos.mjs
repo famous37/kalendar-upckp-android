@@ -12,6 +12,12 @@ for(const lang of ['uk','en']){
    for(const [,group] of book.groups)for(const [label] of group)
      assert.equal(bookLabel(label).replaceAll('\u00ad',''),label);
  }
+ for(const field of ['beforeSessional','closing']){
+   const invalid=structuredClone(pack);
+   delete invalid.find(b=>b.evening)[field];
+   assert(!validBookList(invalid));
+   assert(!validBookList([{...pack[0],[field]:'wrong service'},...pack.slice(1)]));
+ }
  assert(!validBookList(pack.slice(1)));
  for(const corrupt of [
    b=>b.groups[0][1][0][1]='',b=>b.groups[0][1][0][1]=null,

@@ -193,6 +193,13 @@ def render(records,books,lang):
                 label=SERVICES[section['service']][i]+' · '+SLOTS[section['slot']][i]
                 groups.append([label,[verse(h) for h in section['hymns']]])
         out.append(dict(key=key,tone=tone,day=day,evening=evening,title=BOOKS[key][i],source=url,groups=groups))
+        if evening:
+            assert book['interludes'][0]['preceding_rubrics']==[
+                {'ref':'kyrie_eleison','repeat':3},{'ref':'glory_both_now'}]
+            assert book['closing_rubric']['ref']=='axion_estin'
+            out[-1]['beforeSessional']=('«Господи, помилуй» тричі. Слава… І нині…',
+                                         '“Lord, have mercy” three times. Glory… Both now…')[i]
+            out[-1]['closing']=('Після канону — «Достойно є…»','After the canon, “It is truly meet…”')[i]
         if 'ukrainian_comparison_source_url' in book:
             comparison=book['ukrainian_comparison_source_url']
             assert re.fullmatch(r'https://parafia[.]org[.]ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-[1-8]-[a-z-]+(?:-2)?/',comparison)
