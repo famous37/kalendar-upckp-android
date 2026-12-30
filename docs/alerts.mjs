@@ -1,4 +1,4 @@
-import {gJdn,jdnToGreg,encodeDate,MIN_JDN,MAX_JDN} from './calendar-core.mjs';
+import {gJdn,jdnToGreg,encodeDate,styleDate,MIN_JDN,MAX_JDN} from './calendar-core.mjs';
 import {validPersonalList,personalDates} from './personal.mjs';
 import {dayHash} from './day-links.mjs';
 
@@ -32,12 +32,18 @@ export function personalReminderDays(entries,first,last){
   return dates;
 }
 
-export async function alertDays({year,lang,great,fasts,bookmarks,personal},
+export async function alertDays({year,style,lang,great,fasts,bookmarks,personal},
   {rec,exactTitles,saved,favoriteDate,readPersonal,yieldToUi}){
   if(!Number.isInteger(year)||year<1||year>9999)throw new RangeError('Invalid year');
   const first=Math.max(gJdn(year,1,1),MIN_JDN),last=Math.min(gJdn(year,12,31),MAX_JDN);
   const privateDates=personal?personalReminderDays(readPersonal(),first,last):new Set();
   const savedDates=bookmarks?new Set(saved.map(k=>favoriteDate(k,first))):new Set();
+  // The engine returns the first match. A fixed date can occur twice only
+  // 365 days apart at opposite ends of a leap year, e.g. Revised Julian 2800.
+  if(style==='revised'&&last-first===365&&savedDates.has(first)){
+    const [,m,d]=styleDate(first,style),[,endMonth,endDay]=styleDate(last,style);
+    if(m===endMonth&&d===endDay)savedDates.add(last);
+  }
   const en=lang==='en';
   let previous=fasts&&first>MIN_JDN?multiDay.get(rec(first-1).fasting):undefined;
   const rows=[];
@@ -118,7 +124,7 @@ export function showAlerts({state,tr,open,esc,rec,exactTitles,styleLabel,android
   form.onsubmit=async event=>{
     event.preventDefault();
     if(busy)return;
-    const options={year:fields.year.valueAsNumber,lang,great:fields.great.checked,fasts:fields.fasts.checked,
+    const options={year:fields.year.valueAsNumber,style,lang,great:fields.great.checked,fasts:fields.fasts.checked,
       bookmarks:fields.bookmarks.checked,personal:fields.personal.checked};
     if(!(options.great||options.fasts||options.bookmarks||options.personal)){
       status.textContent=tr('Виберіть принаймні одну категорію.','Choose at least one category.');return;

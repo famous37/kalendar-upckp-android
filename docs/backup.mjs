@@ -31,9 +31,29 @@ export function portable(entries,favourites){
 
 export function parseBackup(bytes){
   requireValid(bytes.byteLength>0&&bytes.byteLength<=BACKUP_LIMIT);
-  const data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+  const text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+  const data=JSON.parse(text);
   requireValid(exactKeys(data,['format','version','entries','favourites'])&&data.format===format&&data.version===1);
-  return portable(data.entries,data.favourites);
+  const result=portable(data.entries,data.favourites);
+  // JSON.parse silently overwrites duplicate keys. The validated schema has
+  // four root fields and six per entry, with no other objects. Count actual
+  // key delimiters, skipping string contents (including escaped quotes).
+  let fields=0,quoted=false;
+  for(let i=0;i<text.length;i++){
+    if(quoted&&text[i]==='\\')i++;
+    else if(text[i]==='"')quoted=!quoted;
+    else if(!quoted&&text[i]===':')fields++;
+    // Android reads decimal integers. Reject fractional and exponential
+    // notation before a rounded version or day can pass as a valid integer.
+    else if(!quoted&&(text[i]==='.'||text[i]==='e'||text[i]==='E'))requireValid(false);
+  }
+  requireValid(fields===4+6*result.entries.length);
+  // Match Android's PersonalEntry constructor before comparing imported rows.
+  for(const row of result.entries){
+    row.name=row.name.trim();
+    row.saint=row.saint.trim();
+  }
+  return result;
 }
 export function encodeBackup(data){
   const bytes=new TextEncoder().encode(JSON.stringify(portable(data.entries,data.favourites)));

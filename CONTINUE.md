@@ -71,6 +71,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 21. Зміна дати · Reproduced the unchanging day in an open browser across 31 December and 1 January. Recheck local time on resume, at midnight and after closing a form. Explicitly opened links stay on the requested date.
 
+22. Пом’яник і експорт · Browser skips future repose dates on entry, rejects ambiguous JSON backups, trims names before comparing, and includes both occurrences of bookmarked fixed feasts in a civil year such as Revised Julian 2800.
+
 ### Повторна перевірка · Reproduce
 
 Run with the extracted web preview as the first directory and the APK as the last argument to the Python checker.

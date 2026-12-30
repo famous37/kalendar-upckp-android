@@ -21,6 +21,12 @@ const engine={
 const options={year:2028,lang:'uk',great:true,fasts:true,bookmarks:true,personal:false};
 const publicOnly=await alertDays(options,engine);
 assert.deepEqual(publicOnly.map(e=>e.j),[first+50,gJdn(2028,2,29),first+100,last]);
+// Both ends of civil 2800 fall on 1 January in the Revised Julian calendar.
+const bookmarksOnly={year:2800,style:'revised',lang:'en',bookmarks:true};
+const savedJanuary={saved:['01-01'],favoriteDate:()=>gJdn(2800,1,1)};
+assert.deepEqual((await alertDays(bookmarksOnly,savedJanuary)).map(e=>e.j),
+  [gJdn(2800,1,1),gJdn(2800,12,31)]);
+assert.equal((await alertDays({...bookmarksOnly,style:'gregorian'},savedJanuary)).length,1);
 const rows=await alertDays({...options,personal:true},{...engine,readPersonal:()=>names});
 assert.equal(rows.length,9);
 for(const lead of [0,1,3,7]){

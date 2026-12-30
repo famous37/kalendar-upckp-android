@@ -184,6 +184,13 @@ export function createPersonal({state,tr,open,esc,rec,recForStyle,fd,render}){
         type,name:get('name').value.trim(),saint:get('saint')?.value.trim()||'',jdn:readCivil(dateText),style:get('style')?.value||'gregorian'};
       if(!record.name||(nameday&&!record.saint))return error(tr('Заповніть обов’язкові поля.','Complete the required fields.'));
       if((nameday||dateText)&&!record.jdn)return error(tr('Перевірте дату.','Check the date.'));
+      if(repose&&record.jdn){
+        const now=new Date();
+        if(record.jdn>gJdn(now.getFullYear(),now.getMonth()+1,now.getDate())){
+          get('date').focus();
+          return error(tr('Виберіть сьогоднішню або ранішу дату.','Please choose today or an earlier date.'));
+        }
+      }
       const list=current?snapshot.list.map(r=>r.id===current.id?record:r):[...snapshot.list,record];
       commit(snapshot,list);
     };

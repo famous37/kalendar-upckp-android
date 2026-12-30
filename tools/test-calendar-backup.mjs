@@ -12,6 +12,16 @@ assert.equal(mergeBackup(plan.data,source).added,0);
 for(const key of ['0-7','04-31','pascha:64','pascha:-78','not-a-date','pascha:canon '])
   assert.throws(()=>portable([],[key]));
 const bytes=data=>new TextEncoder().encode(JSON.stringify(data));
+const textBytes=text=>new TextEncoder().encode(text);
+const raw=JSON.stringify(local);
+assert.throws(()=>parseBackup(textBytes(raw.replace('"version":1','"version":1.00000000000000001'))));
+assert.throws(()=>parseBackup(textBytes(raw.replace('"jdn":0','"jdn":1e-999'))));
+assert.throws(()=>parseBackup(textBytes(raw.replace('"version":1','"version":2,"version":1'))));
+assert.throws(()=>parseBackup(textBytes(raw.replace('"name":','"name":"Other","name":'))));
+const quoted=portable([person('q','Name "a": "б" \\ :')],[]);
+assert.deepEqual(parseBackup(encodeBackup(quoted)),quoted);
+const spaced=parseBackup(bytes({...local,entries:[person('spaced',' Богдан ')]}));
+assert.equal(mergeBackup(local,spaced).duplicates,1);
 for(const bad of [{...source,version:2},{...source,unknown:1},{...local,entries:[person('!','A')]},
   {...local,entries:[person('x','A'),person('x','B')]},{...local,entries:[{...person('x','A'),extra:1}]},
   {...local,entries:[{...person('x','A'),jdn:2450000}]},{...source,favourites:Array(513).fill('01-01')}])

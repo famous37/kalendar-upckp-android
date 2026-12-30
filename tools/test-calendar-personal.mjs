@@ -66,6 +66,10 @@ if(process.argv.includes('--browser')){
       assert.equal(await page.locator('img').count(),0);
       await click('edit');await name('Василь');await save();
       await page.locator('[data-type=repose]').click();
+      await name('Марія');await page.locator('#personal-date').fill('9998-12-30');await save();
+      assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('upckp_personal_v1')).length),1);
+      assert.equal(await page.locator('[role=alert]').innerText(),lang==='uk'?
+        'Виберіть сьогоднішню або ранішу дату.':'Please choose today or an earlier date.');
       await name('Марія');await page.locator('#personal-date').fill('2024-12-30');await save();
       await page.locator('[data-type=health]').click();await name('Дмитро');await save();
       assert.equal(await page.locator('[data-j]').count(),5);
