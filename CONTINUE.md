@@ -194,6 +194,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 81. Зміст служби на Android та у браузері веде до розділів у порядку вибраної ролі. Після зміни служби список формується наново. Both readers rebuild the contents for the current office and role, preserve the selected day and offer a return from the end of the text.
 
+82. Уніфіковано застосування відступів вікна й показ нижньої панелі зі збереженням трьох гілок сумісности Android. A local comparison of the old and new callback bodies matched across 18,816 combinations. A physical keyboard and system bars still need device checks.
+
 ### Повторна перевірка · Reproduce
 
 Use the extracted browser artifact from the verified run as `preview`. A raw repository checkout does not contain the generated engine and Bible packs.

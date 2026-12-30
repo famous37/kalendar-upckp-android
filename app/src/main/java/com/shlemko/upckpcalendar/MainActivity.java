@@ -15,7 +15,6 @@ import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.HapticFeedbackConstants;
 import android.view.View;
-import android.view.WindowInsets;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
@@ -162,28 +161,26 @@ public final class MainActivity extends Activity {
         bar.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->applyPanelInsets());
         tabs.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->applyPanelInsets());
         SystemBars.configure(getWindow(),ui.dark);
-        SystemBars.listen(root,(left,top,right,bottom,ime)->{
-            safeTop=top;safeBottom=bottom;keyboardVisible=ime>bottom;
-            if(Build.VERSION.SDK_INT<30){
-                // Android 7 uses framework navigation-bar fitting to keep all tab hit targets visible.
-                root.setPadding(left,top,right,Build.VERSION.SDK_INT<26?0:Math.max(bottom,ime));
-                safeTop=0;safeBottom=0;
-                bar.setPadding(ui.dp(12),0,ui.dp(6),0);
-                tabs.setPadding(ui.dp(6),ui.dp(1),ui.dp(6),ui.dp(1));
-                tabs.setVisibility(keyboardVisible?View.GONE:View.VISIBLE);
-                applyPanelInsets();root.post(this::applyPanelInsets);return;
-            }
-            // Keep the entire stage behind the transparent status/navigation bars.
-            // Only the side cutouts and the keyboard shrink the root.
-            root.setPadding(left,0,right,keyboardVisible?ime:0);
-            bar.setPadding(ui.dp(12),safeTop,ui.dp(6),0);
-            tabs.setPadding(ui.dp(6),ui.dp(1),ui.dp(6),safeBottom+ui.dp(1));
-            tabs.setVisibility(keyboardVisible?View.GONE:View.VISIBLE);
-            applyPanelInsets();
-            root.post(this::applyPanelInsets);
-        });
+        SystemBars.listen(root,this::applySystemInsets);
         setContentView(root);
         root.requestApplyInsets();
+    }
+    private void applySystemInsets(int left,int top,int right,int bottom,int ime) {
+        safeTop=top;safeBottom=bottom;keyboardVisible=ime>bottom;
+        if(Build.VERSION.SDK_INT>=Build.VERSION_CODES.R){
+            // Only side cutouts and the keyboard shrink the edge-to-edge stage.
+            root.setPadding(left,0,right,keyboardVisible?ime:0);
+        }else{
+            // Android 7 already fits the navigation bar. Android 8–10 need bottom padding.
+            int bottomPadding=Build.VERSION.SDK_INT>=Build.VERSION_CODES.O?Math.max(bottom,ime):0;
+            root.setPadding(left,top,right,bottomPadding);
+            safeTop=0;safeBottom=0;
+        }
+        bar.setPadding(ui.dp(12),safeTop,ui.dp(6),0);
+        tabs.setPadding(ui.dp(6),ui.dp(1),ui.dp(6),safeBottom+ui.dp(1));
+        tabs.setVisibility(keyboardVisible?View.GONE:View.VISIBLE);
+        applyPanelInsets();
+        root.post(this::applyPanelInsets);
     }
     private void applyPanelInsets() {
         if(pageView==null||stage==null||bar==null||tabs==null)return;
