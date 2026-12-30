@@ -90,23 +90,21 @@ export async function linkDay(root,{j,style,lang},tr,esc,fd){
   try{
     const [records,milestones]=await loadRecords();
     if(!root.isConnected)return;
-    const old=styleDate(j,style);
-    const fixed=records.some(s=>s.dates.some(date=>occurs(old,date)));
     const anniversary=e=>{
       const target=eventTarget(e);
       return target!==null&&j>=target&&occurs(styleDate(j,e.calendar),e.date.slice(5));
     };
-    if(!fixed&&!milestones.some(anniversary)&&!records.some(s=>s.history?.some(anniversary)))return;
-    const title=fixed?tr('Житія дня','Lives for this day'):tr('Цього дня в історії Церкви','On this day in Church history');
+    if(!milestones.some(anniversary)&&!records.some(s=>s.history?.some(anniversary)))return;
+    const title=tr('Цього дня в історії Церкви','On this day in Church history');
     root.innerHTML='<button class="result" data-action="synaxarion"><span class="name">'+title+
       '<small>'+esc(fd(jdnToGreg(j)))+'</small></span></button>';
     root.parentElement.hidden=false;
   }catch{/* Optional lives must never block the main calendar. */}
 }
 
-export async function showSaintLibrary({state,tr,open,esc,fd,styleLabel,credits,rec,dayHeader,addSaint,back}) {
+export async function showSaintLibrary({profileKey,lifeTarget,saintRow,state,tr,open,esc,fd,styleLabel,credits,rec,dayHeader,addSaint,back}) {
   const {lang,style,j}=state;
-  const title=tr('Синаксар','Synaxarion');
+  const title=profileKey?tr('Житіє','Life of the saint'):tr('Синаксар','Synaxarion');
   open(title,'<section id="saintLibrary" class="rubrics" style="overflow-wrap:anywhere">'+dayHeader(j)+
     tr('Завантаження…','Loading…')+'</section>','reader');
   const root=document.getElementById('saintLibrary');
@@ -117,7 +115,7 @@ export async function showSaintLibrary({state,tr,open,esc,fd,styleLabel,credits,
     const today=saintIndex(records,{lang,style,j,milestones});
     const day=tr('На вибраний день','Selected day');
     const history=tr('Історія Церкви','Church history');
-    const index=tr('Покажчик святих','Index of saints');
+    const index=tr('Житія офлайн','Offline lives');
     const lives=tr('Житія дня','Lives for this day');
     const search=tr('Пошук у житіях і творах','Search lives and works');
     const eventSearch=tr('Пошук за подією, роком або іменем','Search by event, year or name');
@@ -166,12 +164,29 @@ export async function showSaintLibrary({state,tr,open,esc,fd,styleLabel,credits,
         const target=eventTarget(e);
         return target===null?'':targetLink(target,fd(parts(e.date))+' · '+styleLabel(e.calendar))+'<p>'+esc(e[lang])+'</p>';
       }).join('');
-      return '<details class="rubric-guidance"><summary>'+summary+'</summary>'+
+      const content=
         (event?heading(t.name+' · '+years):'')+art+'<p>'+esc(t.life)+'</p>'+
         heading(tr('Твори та спадщина','Works and legacy'))+'<p>'+esc(t.works)+'</p>'+
         heading(fixed)+dates+(events?heading(history)+events:'')+
-        heading(tr('Джерела','Sources'))+s.sources.map(r=>sourceLink(r,esc)).join('')+'</details>';
+        heading(tr('Джерела','Sources'))+s.sources.map(r=>sourceLink(r,esc)).join('');
+      return profileKey?heading(t.name)+line(esc(years))+content:
+        '<details class="rubric-guidance"><summary>'+summary+'</summary>'+content+'</details>';
     };
+    root.addEventListener('click',event=>{
+      const button=event.target.closest('button[data-nameday]');
+      if(!button)return;
+      const {nameday,fixed}=button.dataset;
+      const saint=records.find(item=>item.key===nameday);
+      if(!saint?.dates.includes(fixed))return;
+      const target=fixedTarget(today.church[0],fixed,style);
+      if(target!==null)addSaint(saint[lang].name,target,style,back);
+    });
+    if(profileKey){
+      const item=records.find(s=>s.key===profileKey);
+      if(!item)throw Error('profile');
+      root.innerHTML=profile(item);
+      return;
+    }
     root.innerHTML=dayHeader(j)+
       '<select aria-label="'+esc(title)+'">'+[day,index,history].map(t=>'<option>'+esc(t)+'</option>').join('')+
       '</select><input type="search" maxlength="100" aria-label="'+esc(search)+'" placeholder="'+esc(search)+'">'+
@@ -215,21 +230,13 @@ export async function showSaintLibrary({state,tr,open,esc,fd,styleLabel,credits,
         const entries=mode===0?rows.anniversaries:rows.events;
         if(entries.length)content+=(mode===0?heading(history):'')+entries.map(({saint,event})=>profile(saint,event)).join('');
       }
-      if(mode===0&&calendar.saints.length){
-        content+=heading(tr('Пам’яті дня','Calendar commemorations'))+
-          calendar.saints.map(name=>'<p>'+esc(name)+'</p>').join('');
+      if(mode===0){
+        const other=[...new Set(calendar.saints)].filter(n=>!String(lifeTarget(calendar,n)).startsWith('@'));
+        if(other.length)content+=heading(tr('Пам’яті дня','Calendar commemorations'))+
+          other.map(n=>saintRow(calendar,n)).join('');
       }
       list.innerHTML=content || (mode===0?'':line(tr('Нічого не знайдено.','No matches.')));
     }
-    list.addEventListener('click',event=>{
-      const button=event.target.closest('button[data-nameday]');
-      if(!button)return;
-      const {nameday,fixed}=button.dataset;
-      const saint=records.find(item=>item.key===nameday);
-      if(!saint?.dates.includes(fixed))return;
-      const target=fixedTarget(today.church[0],fixed,style);
-      if(target!==null)addSaint(saint[lang].name,target,style,back);
-    });
     select.onchange=render;
     input.oninput=render;
     category.onchange=render;

@@ -148,16 +148,27 @@ try {
     assert.equal(await root.locator('select').first().evaluate(el=>el.selectedIndex),0);
     assert.equal(await root.locator('input:visible').count(),0);
     const text=await root.innerText();
-    for(const value of (uk?['8 січня 2027','26 грудня 2026','Собор Пресвятої Богородиці','Євареста']:
+    for(const value of (uk?['8 січня 2027','26 грудня 2026','Собор Пресвятої Богородиці','Єварест']:
         ['8 January 2027','26 December 2026','Synaxis of the Most Holy Theotokos','Evaristus']))assert(text.includes(value),value);
-    assert.equal(await root.locator('details').count(),0);
+    assert.equal(await root.locator('details').count(),3);
     await pg.screenshot({path:'proof/ui/'+locale+'-jan8.png'});
     await pg.locator('#dialog [data-action=close]').first().click();
     assert.equal(await pg.locator('.day-main [data-action=synaxarion]').count(),0);
     await pg.goto(base+'#date=2027-01-14&style=julian');
-    await pg.locator('#dailyLives button').click();
-    await pg.waitForFunction(()=>document.querySelectorAll('#saintLibrary [data-saint-list] details').length===2);
+    await pg.locator('.saint [data-action="life:basil"]').click();
+    await pg.locator('#saintLibrary [data-nameday=basil]').first().waitFor();
+    assert.equal(await pg.locator('#saintLibrary select,#saintLibrary details').count(),0);
     assert.equal(await pg.locator('#saintLibrary [data-nameday=basil]').count(),2);
+    await pg.keyboard.press('Escape');
+    await pg.goto(base+'#date=2026-12-19&style=julian');
+    await pg.locator('.saint [data-action="life:nicholas_myra"]').click();
+    await pg.locator('#saintLibrary [data-nameday=nicholas_myra]').first().waitFor();
+    assert.equal(await pg.locator('#saintLibrary [data-nameday=nicholas_myra]').count(),2);
+    await pg.keyboard.press('Escape');
+    await pg.goto(base+'#date=2027-01-21&style=julian');
+    await pg.locator('.saint [data-action="life:gregory_wonderworker_caves"]').waitFor();
+    assert.equal(await pg.locator('.saint a[href*="hryhoriy-zatvornyk-pecherskyy"]').count(),1);
+    assert.equal(await pg.locator('.saint [data-action^="saint:"]').count(),0);
     await pg.close();
   }
   // A running page must cross midnight including year boundaries. A shared date is fixed.

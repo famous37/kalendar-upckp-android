@@ -165,8 +165,7 @@ try{
       const root={isConnected:true,parentElement:{hidden:true},innerHTML:''};
       await linkDay(root,{j,style,lang},tr,String,date=>date.join('-'));
       const {fixed,anniversaries}=saintIndex(data,{j,style,lang,milestones});
-      const expected=fixed.length?tr('Житія дня','Lives for this day'):
-        anniversaries.length?tr('Цього дня в історії Церкви','On this day in Church history'):'';
+      const expected=anniversaries.length?tr('Цього дня в історії Церкви','On this day in Church history'):'';
       const dayId=[j,style,lang].join(' ');
       assert.equal(root.innerHTML.includes('data-action="synaxarion"'),!!expected,dayId);
       if(expected){

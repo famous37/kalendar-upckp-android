@@ -342,7 +342,11 @@ dialog[data-kind=reader] .dialog-body>.rubrics{max-inline-size:var(--reading-wid
 
 .saint{display:flex;align-items:center;gap:8px}
 .saint>span{flex:1;min-width:0}
-.saint button{flex:none;color:var(--accent);min-width:44px;min-height:44px}
+.saint .life,.feast .life{
+  display:inline;font:inherit;line-height:inherit;text-align:inherit;white-space:normal;overflow-wrap:anywhere;
+  min-height:0;min-width:0;max-width:100%;margin:0;padding:0;border:0;background:none;color:var(--accent);
+  cursor:pointer;text-decoration:none
+}
 .personal-day .name small{display:block;overflow-wrap:anywhere}
 .personal-day>svg:first-child{width:24px;height:24px;flex:none;color:var(--accent)}
 
@@ -379,3 +383,7 @@ dialog[data-kind=reader] .dialog-body>.rubrics{max-inline-size:var(--reading-wid
 .selected-day .muted{font-size:.93em}
 .selected-day p,.rubrics .selected-day p{font:600 1.07rem/1.45 var(--serif);margin:.5em 0 0}
 .day-more>summary{min-height:48px;padding:.8rem 0}
+
+.saint .life:only-child{display:block;min-height:44px;align-content:center;width:100%;text-align:start}
+.saint .life:not(:only-child),.life:hover,.life:focus-visible{text-decoration:underline;text-underline-offset:.18em}
+@media print{.saint .life,.feast .life{display:inline!important;color:inherit;text-decoration:none}}
