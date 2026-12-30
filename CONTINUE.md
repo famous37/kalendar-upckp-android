@@ -190,6 +190,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 79. Додано 15 житій апостолів, 33 прив’язки до дат і вісім перевірених зображень. Століття без установлених років не перетворюємо на точні дати. 62 lives, 113 commemoration links, 29 verified images and 151 source links across the Synaxarion. Separate tests cover the Twelve, Peter and Paul, and undated lives.
 
+80. Додано п’ять сценаріїв для Android і перевірку 26 дат Мінеї обома мовами. Five new Android device scenarios and 26 fixed hymn dates in the compiled web audit. The emulator suite requires a separate device build.
+
 ### Повторна перевірка · Reproduce
 
 Use the extracted browser artifact from the verified run as `preview`. A raw repository checkout does not contain the generated engine and Bible packs.

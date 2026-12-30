@@ -1,0 +1,200 @@
+package com.shlemko.upckpcalendar;
+
+import android.os.SystemClock;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.EditText;
+import android.widget.ScrollView;
+import android.widget.Spinner;
+import android.widget.TextView;
+import androidx.test.espresso.UiController;
+import androidx.test.espresso.ViewAction;
+import androidx.test.ext.junit.rules.ActivityScenarioRule;
+import androidx.test.ext.junit.runners.AndroidJUnit4;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Locale;
+import org.hamcrest.Matcher;
+import org.junit.Before;
+import org.junit.Rule;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+
+import static androidx.test.espresso.Espresso.onData;
+import static androidx.test.espresso.Espresso.onView;
+import static androidx.test.espresso.Espresso.pressBack;
+import static androidx.test.espresso.action.ViewActions.*;
+import static androidx.test.espresso.assertion.ViewAssertions.matches;
+import static androidx.test.espresso.matcher.RootMatchers.isDialog;
+import static androidx.test.espresso.matcher.RootMatchers.isPlatformPopup;
+import static androidx.test.espresso.matcher.ViewMatchers.*;
+import static org.hamcrest.Matchers.allOf;
+import static org.hamcrest.Matchers.is;
+import static org.hamcrest.Matchers.not;
+import static org.hamcrest.Matchers.startsWith;
+import static org.junit.Assert.*;
+
+/** Use explicit reading dates without moving the calendar or writing personal entries. */
+@RunWith(AndroidJUnit4.class)
+public class ReaderSelectionsTest {
+    @Rule public ActivityScenarioRule<MainActivity> rule=new ActivityScenarioRule<>(MainActivity.class);
+    private int originalDay;
+
+    @Before public void rememberDay(){
+        rule.getScenario().onActivity(a->originalDay=a.date.jdn);
+    }
+    private void checkDay(){
+        rule.getScenario().onActivity(a->assertEquals(originalDay,a.date.jdn));
+    }
+    private static ChurchDate pascha(Locale locale){
+        return new ChurchDate(ReaderTestActions.civilJdn(2027,5,2),CalendarStyle.JULIAN,locale);
+    }
+
+    // The book loaders use private executors. Poll the active dialog's hierarchy
+    // without sleeping on the UI thread or retrying a click that already succeeded.
+    private static void awaitRow(String label){
+        onView(isRoot()).inRoot(isDialog()).perform(new ViewAction(){
+            public Matcher<View> getConstraints(){return isRoot();}
+            public String getDescription(){return "Wait for the offline reader to show "+label;}
+            public void perform(UiController ui,View root){
+                Matcher<View> loaded=hasDescendant(withText(label));
+                long limit=SystemClock.elapsedRealtime()+15000;
+                while(!loaded.matches(root)){
+                    if(SystemClock.elapsedRealtime()>=limit)fail("Offline reader did not show "+label);
+                    ui.loopMainThreadForAtLeast(75);
+                }
+                ui.loopMainThreadUntilIdle();
+            }
+        });
+    }
+    private static void openRow(String label){
+        onView(withText(label)).inRoot(isDialog()).perform(ReaderTestActions.safeScrollTo(),click());
+    }
+    private static void choose(String description,String option){
+        onView(allOf(isAssignableFrom(Spinner.class),withContentDescription(description)))
+                .inRoot(isDialog()).perform(ReaderTestActions.safeScrollTo(),click());
+        onData(is(option)).inRoot(isPlatformPopup()).perform(click());
+    }
+    private static void contains(String label){
+        onView(isRoot()).inRoot(isDialog()).check(matches(hasDescendant(withText(label))));
+    }
+    private static void excludes(String label){
+        onView(isRoot()).inRoot(isDialog()).check(matches(not(hasDescendant(withText(label)))));
+    }
+    private static void selectable(String beginning){
+        onView(withText(startsWith(beginning))).inRoot(isDialog()).check((view,missing)->{
+            if(missing!=null)throw missing;
+            assertTrue("Reader text must support selection",((TextView)view).isTextSelectable());
+        });
+    }
+    private static void collectHeadings(View v,String prefix,List<Integer> found){
+        if(v instanceof TextView){
+            String text=((TextView)v).getText().toString();
+            if(text.startsWith(prefix)&&text.substring(prefix.length()).matches("[0-9]+"))
+                found.add(Integer.valueOf(text.substring(prefix.length())));
+        }else if(v instanceof ViewGroup){
+            ViewGroup group=(ViewGroup)v;
+            for(int i=0;i<group.getChildCount();i++)collectHeadings(group.getChildAt(i),prefix,found);
+        }
+    }
+    private static void psalms(String prefix,Integer... expected){
+        // A single psalm has the same title in the fixed header and in the body.
+        onView(isAssignableFrom(ScrollView.class)).inRoot(isDialog()).check((scroll,missing)->{
+            if(missing!=null)throw missing;
+            List<Integer> actual=new ArrayList<>();
+            collectHeadings(scroll,prefix,actual);
+            assertEquals(Arrays.asList(expected),actual);
+        });
+    }
+
+    @Test public void octoechosChangesToneAndFlagsOnlyTheUncertainIrmos(){
+        rule.getScenario().onActivity(a->OctoechosReader.show(a,pascha(Locale.ENGLISH)));
+        contains("Choose a tone to browse.");
+        awaitRow("Monday · hymns");
+        choose("Tone","Tone 8");
+        excludes("Monday · hymns");
+        openRow("Cross and Resurrection canon");
+        openRow("Ode 4");
+        contains("Cross and Resurrection canon · Tone 8");
+        contains("This variant of the irmos awaits verification.");
+        selectable("I heard the report of you, Lord");
+        pressBack();
+        openRow("Ode 1");
+        excludes("This variant of the irmos awaits verification.");
+        selectable("Having passed through water");
+        pressBack();pressBack();pressBack();
+        checkDay();
+    }
+
+    @Test public void ukrainianWeekdayHymnsOpenFromTheFirstTone(){
+        rule.getScenario().onActivity(a->OctoechosReader.show(a,pascha(Locale.forLanguageTag("uk-UA"))));
+        awaitRow("Вівторок · піснеспіви");
+        openRow("Вівторок · піснеспіви");
+        openRow("Вечірня напередодні · На «Господи, взиваю»");
+        contains("Вівторок · піснеспіви · Глас 1");
+        selectable("Усе життя моє, Господи");
+        pressBack();pressBack();pressBack();
+        checkDay();
+    }
+
+    @Test public void psalmNumberRejectsOutOfRangeAndOpensOnlyTheRequestedPsalm(){
+        rule.getScenario().onActivity(a->PsalterReader.show(a,pascha(Locale.forLanguageTag("uk-UA"))));
+        awaitRow("Відкрити псалом");
+        Matcher<View> number=isAssignableFrom(EditText.class);
+        onView(number).inRoot(isDialog()).perform(ReaderTestActions.safeScrollTo(),replaceText("151"),closeSoftKeyboard());
+        openRow("Відкрити псалом");
+        onView(number).inRoot(isDialog()).check(matches(hasErrorText("Уведіть число від 1 до 150.")));
+        onView(number).inRoot(isDialog()).perform(ReaderTestActions.safeScrollTo(),replaceText("150"),
+                closeSoftKeyboard(),pressImeActionButton());
+        psalms("Псалом ",150);
+        selectable("1  Хваліть Бога в святих Його");
+        pressBack();
+        onView(number).inRoot(isDialog()).perform(ReaderTestActions.safeScrollTo(),replaceText("1"),closeSoftKeyboard());
+        openRow("Відкрити псалом");
+        psalms("Псалом ",1);
+        selectable("1  Блажен муж");
+        pressBack();pressBack();
+        checkDay();
+    }
+
+    @Test public void englishReferenceSelectionsRetainSeptuagintOrderWithoutADailySchedule(){
+        rule.getScenario().onActivity(a->PsalterReader.show(a,new ChurchDate(
+                ReaderTestActions.civilJdn(2027,5,2),CalendarStyle.GREGORIAN,Locale.ENGLISH)));
+        awaitRow("Six Psalms");
+        contains("The Gregorian calendar has no daily reading schedule here. All 20 kathismas are available.");
+        String[] names={"Six Psalms","First Hour","Third Hour","Sixth Hour","Ninth Hour"};
+        Integer[][] selections={{3,37,62,87,102,142},{5,89,100},{16,24,50},{53,54,90},{83,84,85}};
+        for(int i=0;i<names.length;i++){
+            openRow(names[i]);
+            psalms("Psalm ",selections[i]);
+            contains("Updated Brenton English Septuagint");
+            pressBack();
+        }
+        pressBack();
+        checkDay();
+    }
+
+    @Test public void lifeIndexDistinguishesApostlesWithAndWithoutKnownYears(){
+        rule.getScenario().onActivity(SaintLibrary::show);
+        choose("Синаксар","Покажчик святих");
+        choose("Лик святости","Апостоли");
+        contains("Апостол Матфій");
+        excludes("Святитель Василій Великий");
+        Matcher<View> period=withHint("360 або 350–380");
+        onView(period).inRoot(isDialog()).perform(ReaderTestActions.safeScrollTo(),replaceText("44"),closeSoftKeyboard());
+        contains("Апостол Яків Зеведеїв");
+        excludes("Апостол Матфій");
+        onView(period).inRoot(isDialog()).perform(ReaderTestActions.safeScrollTo(),replaceText(""),closeSoftKeyboard());
+        onView(withHint("Пошук у житіях і творах")).inRoot(isDialog())
+                .perform(ReaderTestActions.safeScrollTo(),replaceText("Matthias"),closeSoftKeyboard());
+        excludes("Апостол Яків Зеведеїв");
+        openRow("Апостол Матфій");
+        contains("I ст.");
+        contains("Дні пам’яті");
+        contains("Джерела");
+        excludes("Відкрити зображення");
+        pressBack();pressBack();
+        checkDay();
+    }
+}

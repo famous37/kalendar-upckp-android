@@ -13,7 +13,10 @@ const {styleDate}=await load('calendar-core');
 initialize(data('calendar'),data('calendar_en_2027'),data('lectionary_cycle'));
 const records=JSON.parse(data('saints-starter')),milestones=JSON.parse(data('church-history'));
 const events=milestones.concat(records.flatMap(s=>s.history||[]));
-const tones={'04-25':[3,2],'04-30':[3,2],'06-19':[1,2],'06-30':[4,2],'10-06':[2,4],
+const tones={'01-04':[3,2],'01-16':[4,2],'01-17':[4,2],'01-20':[4,8],'01-25':[1,3],
+             '02-24':[4,2],'05-09':[4,3],'05-25':[4,6],'06-11':[3,3,4],'07-11':[1,4],
+             '07-22':[1,3],'08-09':[3,4],'08-25':[3,2,4],'10-23':[4,4],'11-08':[4,2],
+             '12-06':[4,3],'12-12':[1,2],'04-25':[3,2],'04-30':[3,2],'06-19':[1,2],'06-30':[4,2],'10-06':[2,4],
              '10-09':[3,2],'10-18':[5,2],'11-14':[3,8],'11-16':[3,4]};
 const years=[2027,2099,2100,2799,2800];
 const results={lives:records.length,dates:records.reduce((n,s)=>n+s.dates.length,0),
@@ -41,7 +44,7 @@ for(const [index,style] of ['julian','revised','gregorian'].entries())for(const 
       assert.deepEqual(styleDate(next,style),[year+1,...expected.slice(1)]);
       results.nameDayCases++;
     }
-    for(const [date,[troparion,kontakion]] of Object.entries(tones)){
+    for(const [date,[troparion,kontakion,second]] of Object.entries(tones)){
       const j=fixedTarget(year,date,style);
       const sections=JSON.parse(serviceTexts(j,index,lang));
       const proper=sections.filter(s=>s.title===(en?'Menaion · proper hymns':'Мінея · окремі піснеспіви'));
@@ -53,10 +56,15 @@ for(const [index,style] of ['julian','revised','gregorian'].entries())for(const 
       }
       assert.equal(proper.length,1);
       const rows=proper[0].rows;
-      assert.equal(rows.length,5);
+      assert.equal(rows.length,second?9:5,date);
       assert.equal(rows[1],(en?'Troparion · tone ':'Тропар · глас ')+troparion);
-      assert.equal(rows[3],(en?'Kontakion · tone ':'Кондак · глас ')+kontakion);
-      for(const line of [rows[2],rows[4]])assert(line.length>40 && /[А-Яа-яІіЇїЄєҐґ]/.test(line)===!en);
+      assert.equal(rows[second?4:3],(en?'Kontakion · tone ':'Кондак · глас ')+kontakion);
+      if(second){
+        assert.equal(rows[7],(en?'Kontakion · tone ':'Кондак · глас ')+second);
+        assert.equal(rows[3],date==='06-11'?(en?'Apostle Barnabas':'Апостол Варнава'):(en?'Apostle Titus':'Апостол Тит'));
+        assert.equal(rows[6],en?'Apostle Bartholomew':'Апостол Варфоломій');
+      }
+      for(const line of second?[rows[2],rows[5],rows[8]]:[rows[2],rows[4]])assert(line.length>40 && /[А-Яа-яІіЇїЄєҐґ]/.test(line)===!en);
       results.hymnCases++;
     }
   }
