@@ -528,6 +528,18 @@ try {
   assert.equal(await page.locator('[data-canon]').count(),3);
   await page.selectOption('#octoechosTone','1');
   assert.equal(await dayFilter.inputValue(),'7');
+  await page.selectOption('#octoechosTone','2');
+  assert.equal(await dayFilter.inputValue(),'0');
+  await dayFilter.selectOption('2');
+  await page.locator('[data-canon]').filter({hasText:'Monday · hymns'}).click();
+  await page.locator('#octoechosText summary').first().click();
+  assert.equal(await page.locator('#octoechosText details[open] h4').filter({hasText:'if there is no Menaion'}).count(),3);
+  await page.keyboard.press('Escape');
+  await page.selectOption('#octoechosTone','1');
+  assert.equal(await dayFilter.inputValue(),'7');
+  await page.selectOption('#octoechosTone','2');
+  assert.equal(await dayFilter.inputValue(),'2');
+  await page.selectOption('#octoechosTone','1');
   await dayFilter.selectOption('0');
   await page.locator('[data-canon]').filter({hasText:'Tuesday · canon to St John'}).click();
   assert.equal(await page.locator('#octoechosText summary').count(),8);
