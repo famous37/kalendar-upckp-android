@@ -102,7 +102,9 @@ final class LiturgicalDetails {
             public void add(String text){
                 if(text.isEmpty())return;
                 TextView t=a.ui.reading(text,CalendarUi.READING_SP,a.ui.ink);
-                t.setTextIsSelectable(true);a.ui.above(body,t,5);
+                t.setTextIsSelectable(true);
+                ScriptureReader.bind(a,t,text,en);
+                a.ui.above(body,t,5);
             }
             public void rubric(String label){
                 TextView h=a.ui.sectionLabel(label);

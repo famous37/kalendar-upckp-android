@@ -7,6 +7,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 2. Пом’яник та іменини · Private local names, inclusive 3rd, 9th and 40th days, anniversaries, saved calendar style, print slips and selected saint from the day. Check the two PDF print paths on devices. No private names in normal calendar exports.
 
+3. Біблійні читання · The workflow verifies Bible 3.2.0 and generates offline passages in both languages. Before a local Gradle or web build run the Scripture preparation step from .github/workflows/calendar-next.yml. Preserve source numbering and never fill gaps with inferred text. Cross-references, the Psalter and patristic links still need work.
+
 ## План · Scope
 - 24, 16. Спільна логіка і пошук · Parity, rank coverage, reading and service filters.
 - 10, 11, 22. Пом’яник, іменини та дні пам’яті · Private prayer lists, name days, commemorations, backup.

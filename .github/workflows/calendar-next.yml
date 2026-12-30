@@ -15,6 +15,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
+      - name: Prepare verified bilingual Scripture passages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/scripture"
+          mkdir -p "$dir"
+          gh release download v3.2.0 -R famous37/bibliia-upckp-android -p 'Bibliia-UPCKP-3.2.0.apk' -p SHA256SUMS.txt -D "$dir"
+          echo "0a9a2bad39c9f6eeb7029f4cb9fd5c07e2a02acb8b5dcc816e89bb7098587d6b  $dir/Bibliia-UPCKP-3.2.0.apk" | sha256sum --check
+          python3 -B tools/test-calendar-readings.py
+          python3 tools/build-calendar-readings.py "$dir/Bibliia-UPCKP-3.2.0.apk" "$dir/SHA256SUMS.txt" app/src/main/assets docs/data
+          node tools/test-scripture-reader.mjs docs/data
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: '17'}
       - uses: gradle/actions/setup-gradle@v4
@@ -38,6 +50,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
+      - name: Prepare verified bilingual Scripture passages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/scripture"
+          mkdir -p "$dir"
+          gh release download v3.2.0 -R famous37/bibliia-upckp-android -p 'Bibliia-UPCKP-3.2.0.apk' -p SHA256SUMS.txt -D "$dir"
+          echo "0a9a2bad39c9f6eeb7029f4cb9fd5c07e2a02acb8b5dcc816e89bb7098587d6b  $dir/Bibliia-UPCKP-3.2.0.apk" | sha256sum --check
+          python3 -B tools/test-calendar-readings.py
+          python3 tools/build-calendar-readings.py "$dir/Bibliia-UPCKP-3.2.0.apk" "$dir/SHA256SUMS.txt" app/src/main/assets docs/data
+          node tools/test-scripture-reader.mjs docs/data
       - name: Run independent feature tests
         run: |
           for t in tools/test-calendar-*.mjs; do
