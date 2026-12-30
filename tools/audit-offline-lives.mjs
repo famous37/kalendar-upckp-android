@@ -39,7 +39,16 @@ for(let j=gJdn(2026,1,1);j<gJdn(2031,1,1);j++)for(let style=0;style<3;style++){
     const entry=JSON.parse(day(j,style,lang));
     const key=entry.old.slice(1).map(n=>String(n).padStart(2,'0')).join('-');
     const labels=new Set([entry.moving,entry.feast||entry.fixedSaint,...entry.saints].filter(Boolean));
-    const values=[...labels].map(label=>links[key]?.[label]??links['*']?.[label]).filter(Boolean).flatMap(expand);
+    // The same saint may appear as both a fixed and a moving title and again in the list.
+    // Match the display rule. Do not collapse individual members of a group.
+    const single=new Set();
+    const values=[...labels].map(label=>links[key]?.[label]??links['*']?.[label]).filter(id=>{
+      if(!id)return false;
+      if(Array.isArray(id))return true;
+      if(single.has(id))return false;
+      single.add(id);
+      return true;
+    }).flatMap(expand);
     assert(values.length>0,key);
     return values;
   }

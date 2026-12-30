@@ -103,7 +103,7 @@ public class NextCalendarTest {
                     context.checkSelfPermission(android.Manifest.permission.INTERNET));
         }
         org.json.JSONObject index=LifeBooks.index(context);
-        assertTrue(index.length()==37||index.length()==1686);
+        assertTrue(index.length()==42||index.length()==1691);
         for(java.util.Iterator<String> it=index.keys();it.hasNext();){
             String key=it.next();
             org.json.JSONArray article=LifeBooks.article(context,key);
@@ -112,6 +112,14 @@ public class NextCalendarTest {
             for(int i=1;i<article.length();i++)assertFalse(article.getString(i).trim().isEmpty());
         }
         assertNull(LifeBooks.article(context,"../"));
+    }
+    @Test public void fixedAndMovingNamesOpenOneText(){
+        rule.getScenario().onActivity(a->{
+            ChurchDate d=new ChurchDate(2462185,CalendarStyle.GREGORIAN,a.date.locale);
+            assertTrue(LifeLinks.same(a,d,"Великомученика Феодора Тирона","Пам’ять великомученика Феодора Тирона"));
+            assertEquals("@mary_egypt",LifeLinks.find(a,d,"Стояння преподобної Марії Єгипетської · перенесено"));
+            assertFalse(LifeLinks.same(a,d,"Преподобної Марії Єгипетської","Святителя Григорія Палами"));
+        });
     }
     @Test public void twelveApostlesAndRecycledDayRows(){
         rule.getScenario().onActivity(a->{

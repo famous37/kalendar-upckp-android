@@ -97,10 +97,10 @@ for(let j=gJdn(2026,1,1);j<gJdn(2031,1,1);j++){
     const record=JSON.parse(day(j,index,lang));
     const key=record.old.slice(1).map(n=>String(n).padStart(2,'0')).join('-');
     let hasArticle=false;
-    for(const name of [record.feast,...record.saints].filter(Boolean)){
+    for(const name of [record.moving,record.feast||record.fixedSaint,...record.saints].filter(Boolean)){
       const target=livesByDate[key]?.[name]??livesByDate['*']?.[name];
       if(target)hasArticle=true;
-      else assert(!personalName.test(name),[key,lang,index,name].join(' '));
+      else assert(!personalName.test(name)&&!/(?:Ліствичника|Іоана Ліствичника|Григорія Палами|Феодора Тирона|Марії Єгипетської|Mary of Egypt|Climacus|Palamas|Theodore the Recruit)/i.test(name),[key,lang,index,name].join(' '));
     }
     assert(hasArticle,[j,key,lang,index].join(' '));
     results.linkedDays++;

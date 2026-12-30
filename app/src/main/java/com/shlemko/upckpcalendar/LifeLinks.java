@@ -28,6 +28,13 @@ final class LifeLinks {
         JSONObject movable=index.optJSONObject("*");
         return movable==null?null:movable.opt(label);
     }
+    static boolean same(MainActivity a,ChurchDate date,String first,String second){
+        if(first.isEmpty()||second.isEmpty())return false;
+        if(first.equals(second))return true;
+        Object id=find(a,date,first);
+        // Never hide a group just because one member is also in the heading.
+        return id instanceof String&&id.equals(find(a,date,second));
+    }
     static void bind(MainActivity a,ChurchDate date,TextView view,String label,boolean heading){
         Object link=find(a,date,label);
         // RecyclerView can reuse a grouped text view for a single name, or for an icon notice.

@@ -44,7 +44,8 @@ for(const [day,entries] of Object.entries(links))for(const [label,value] of Obje
     if(id.startsWith('@')){
       const item=data.find(s=>s.key===id.slice(1));
       const synaxis=day==='08-28'&&Array.isArray(value)&&['@theodosius_caves','@amphilochius_volhynia'].includes(id);
-      assert(item&&(item.dates.includes(day)||synaxis),day+' '+id);
+      assert(item&&(item.dates.includes(day)||synaxis||
+        (day==='*'&&['@gregory_palamas','@john_climacus','@mary_egypt','@thomas_apostle'].includes(id))),day+' '+id);
       linked.add(item.key);
     }else if(id.startsWith('https://')){
       assert(['parafia.org.ua','bogoslov.kharkov.ua','www.oca.org','www.keuapc.org'].includes(new URL(id).hostname));
@@ -59,13 +60,13 @@ for(const [day,people] of [['01-04',72],['08-28',52],['08-30',13]]){
   assert.deepEqual(sequence(true),sequence(false),day);
 }
 const builtIn=new Set([...Object.keys(stories),...data.map(s=>'@'+s.key)]);
-assert.equal(builtIn.size,96);
+assert.equal(builtIn.size,101);
 for(const key of ['01-01','01-08','12-06','12-26']){
  for(const value of Object.values(links[key])){
   for(const [,id] of Array.isArray(value)?value:[[0,value]])assert(builtIn.has(id),key+' '+id);
  }
 }
-assert.equal(targets.size,1686);
+assert.equal(targets.size,1691);
 assert.equal(shelf.size,1667);
 assert(Object.keys(stories).every(id=>targets.has(id)));
 assert(Object.keys(editions).every(id=>targets.has(id)));

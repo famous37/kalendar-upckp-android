@@ -25,16 +25,18 @@ final class DayPage {
         Artwork.Work work=a.prefs.getBoolean("show_icons",true)?Artwork.forDate(a,date):null;
         CalendarData.Day record=date.record(a.data);
         String movable=date.movable();
+        String movingTitle=CommemorationUi.movingTitle(date);
+        String fixedTitle=record.feast.isEmpty()?CommemorationUi.fixedSaint(date):record.feast;
         if(!movable.isEmpty()){
             band(page,CommemorationUi.movingCategory(date));
             feast(page,CommemorationUi.movingTitle(date));
         }
-        if(!record.feast.isEmpty()&&!DayAppearance.title(record.feast,date.locale).equals(CommemorationUi.movingTitle(date))){
+        if(!record.feast.isEmpty()&&!DayAppearance.title(record.feast,date.locale).equals(movingTitle)&&!LifeLinks.same(a,date,record.feast,movingTitle)){
             band(page,CommemorationUi.fixedCategory(date));
             feast(page,record.feast);
         }else if(record.feast.isEmpty()&&CommemorationUi.pairedFixed(date)){
             String saint=CommemorationUi.fixedSaint(date);
-            if(!saint.equals(CommemorationUi.movingTitle(date))){
+            if(!LifeLinks.same(a,date,saint,movingTitle)){
                 band(page,CommemorationUi.fixedCategory(date));
                 feast(page,saint);
             }
@@ -56,6 +58,7 @@ final class DayPage {
         distinct.remove(record.feast);
         distinct.remove(movable);
         distinct.remove(record.note);
+        distinct.removeIf(name->LifeLinks.same(a,date,name,movingTitle)||LifeLinks.same(a,date,name,fixedTitle));
         java.util.List<String> saints=new java.util.ArrayList<>(distinct);
         for(String section:layout.order){
             // Keep the related-date links even when icons are disabled.

@@ -8,13 +8,13 @@ import calendar_lives as lives
 class OfflineReading(unittest.TestCase):
     def test_complete_set_and_leap_day(self):
         keys, aliases, stories = lives.calendar()
-        self.assertEqual(1686, len(keys))
+        self.assertEqual(1691, len(keys))
         # Synthetic input, with the same schema and an authentic paragraph for validation.
         data = {aliases.get(k, k): ["Святий " + k, next(iter(stories.values()))[1]] for k in keys if aliases.get(k, k)}
         self.assertEqual(1667, len(data))
         files, report = lives.build(data)
         self.assertEqual(366, report['completeDates'])
-        self.assertEqual(1686, report['entries'])
+        self.assertEqual(1691, report['entries'])
         self.assertIn(b'02-29', files['lives-uk/index.json'])
         data.pop(next(aliases.get(k, k) for k in keys if '02-29' in keys[k] and aliases.get(k, k)))
         self.assertRaises(ValueError, lives.build, data)
