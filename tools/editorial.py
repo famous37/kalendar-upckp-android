@@ -6,6 +6,8 @@ import csv,json,sys
 root=Path(__file__).resolve().parent
 def revisions():
     prior={r['id']:r for r in csv.DictReader((root.parent/'audit/review-271.tsv').read_text().splitlines(),delimiter='\t')}
+    # Permit a second edition of short notices without counting them twice.
+    short={n for n,r in prior.items() if 'short' in r['review_hints'].split(',')}
     patches={}
     for f in sorted(root.glob('reviewed-*.tsv')):
         stage=int(f.stem.split('-')[1])
@@ -13,7 +15,7 @@ def revisions():
         for line in f.read_text().splitlines():
             n,u,e=line.split('\t')
             k,a,b=patches.setdefault(n,(stage,[],[]))
-            if k!=stage or prior[n]['scope']=='article' or f'| {n} |' not in sources:
+            if k!=stage or (prior[n]['scope']=='article' and not (stage>=295 and n in short)) or f'| {n} |' not in sources:
                 raise ValueError(n)
             a.append(u)
             b.append(e)
