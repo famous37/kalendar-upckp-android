@@ -34,18 +34,19 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: {gradle-version: '8.11.1'}
       - run: gradle -PpersonalTest --no-daemon :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleDebugAndroidTest
+      - name: Verify packaged bilingual assets
+        run: |
+          python3 tools/check-bilingual-packs.py app/src/main/assets app/build/outputs/apk/debug/app-debug.apk
+          python3 tools/check-bilingual-packs.py docs/data
+          cd app/build/outputs/apk/debug
+          cp app-debug.apk Kalendar-UPCKP-4.3.0-alpha.1.apk
+          sha256sum Kalendar-UPCKP-4.3.0-alpha.1.apk > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: android-reports
           path: app/build/reports
           retention-days: 7
-      - uses: actions/upload-artifact@v4
-        with:
-          name: calendar-personal-test
-          path: app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
-          retention-days: 14
       - name: Enable hardware acceleration on the isolated runner
         if: contains(github.event.head_commit.message, '[device]')
         run: |
@@ -68,6 +69,14 @@ jobs:
           name: android-device-evidence
           path: ${{ runner.temp }}/device
           retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: calendar-personal-test
+          path: |
+            app/build/outputs/apk/debug/Kalendar-UPCKP-4.3.0-alpha.1.apk
+            app/build/outputs/apk/debug/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14
   web:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -196,6 +205,7 @@ jobs:
           node-version: '22'
       - name: Verify calendar calculations and JavaScript
         run: |
+          python3 tools/check-bilingual-packs.py docs/data
           node --check docs/calendar.mjs
           node --check docs/print.mjs
           node docs/calendar.test.mjs

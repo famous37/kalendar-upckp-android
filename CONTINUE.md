@@ -43,6 +43,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 18. Перевірка · Android airplane-mode and browser tests now open the new tools, check Psalms 118 and 150 and exercise combined rank and reading searches. Check both CI jobs before selecting an APK.
 
+19. Ізольована збірка 4.3.0-alpha.1 · Separate test package, SHA-256 and 995 shared files validated in APK and web preview. Calendar in the browser requires a local HTTP server or HTTPS. Do not publish this branch to the stable channels. The personal debug key is temporary.
+
 ## План · Scope
 - 24, 16. Спільна логіка і пошук · Parity, rank coverage, reading and service filters.
 - 10, 11, 22. Пом’яник, іменини та дні пам’яті · Private prayer lists, name days, commemorations, backup.

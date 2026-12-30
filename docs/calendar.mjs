@@ -236,7 +236,7 @@ function reminders(){
  ev.preventDefault();const now=new Date(),clock=ev.target.querySelector('input').value.split(':');const start=new Date(now.getFullYear(),now.getMonth(),now.getDate(),+clock[0],+clock[1]);if(start<now)start.setDate(start.getDate()+1);
  const stamp=start.getFullYear()+[start.getMonth()+1,start.getDate()].map(n=>String(n).padStart(2,'0')).join('')+'T'+clock.join('')+'00';
  const name=tr('Церковний календар','Orthodox Church Calendar');
- const body=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Calendar//4.2.4//EN','BEGIN:VEVENT','UID:calendar-daily@famous37.github.io','DTSTAMP:'+now.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z','DTSTART:'+stamp,'DURATION:PT5M','RRULE:FREQ=DAILY','SUMMARY:'+name,'URL:'+location.origin+location.pathname,'DESCRIPTION:'+location.origin+location.pathname,'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:'+name,'END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n');
+ const body=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Calendar//4.3.0-alpha.1//EN','BEGIN:VEVENT','UID:calendar-daily@famous37.github.io','DTSTAMP:'+now.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z','DTSTART:'+stamp,'DURATION:PT5M','RRULE:FREQ=DAILY','SUMMARY:'+name,'URL:'+location.origin+location.pathname,'DESCRIPTION:'+location.origin+location.pathname,'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:'+name,'END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/calendar;charset=utf-8'}));a.download='calendar-reminder.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
  }
 }
@@ -271,7 +271,7 @@ function settings(){
  open(tr('Налаштування','Settings'),'<div class="preferences">'+
   group(tr('Календар','Calendar'),calendar)+group(tr('Оформлення','Appearance'),display)+
   group(tr('Додатково','More'),tools)+
-  '<footer class="muted">'+tr('Юліанський календар присвячено пам’яті Патріарха Філарета. Розробник: Василь Шлемко.','The Julian calendar is dedicated to the memory of Patriarch Filaret. Developer: Vasyl Shlemko.')+' · 4.2.4<br><a href="./privacy-calendar.html">'+tr('Політика конфіденційності','Privacy policy')+'</a></footer></div>','settings');
+  '<footer class="muted">'+tr('Юліанський календар присвячено пам’яті Патріарха Філарета. Розробник: Василь Шлемко.','The Julian calendar is dedicated to the memory of Patriarch Filaret. Developer: Vasyl Shlemko.')+' · 4.3.0-alpha.1<br><a href="./privacy-calendar.html">'+tr('Політика конфіденційності','Privacy policy')+'</a></footer></div>','settings');
 }
 function toast(s){let t=$('#toast');t.textContent=s;t.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display='none',2300)}
 let dateMonth=false;

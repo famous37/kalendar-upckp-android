@@ -8,8 +8,8 @@ android {
         manifestPlaceholders = [calendarLauncherLabel: '@string/launcher_name']
         minSdk 24
         targetSdk 36
-        versionCode 42041
-        versionName '4.2.4'
+        versionCode (project.hasProperty('personalTest') ? 43001 : 42041)
+        versionName (project.hasProperty('personalTest') ? '4.3.0-alpha.1' : '4.2.4')
         buildConfigField 'boolean', 'PLAY_DISTRIBUTION', (project.hasProperty('playDistribution') || project.hasProperty('personalTest')) ? 'true' : 'false'
         testInstrumentationRunner 'com.shlemko.upckpcalendar.CalendarTestRunner'
     }
@@ -38,7 +38,6 @@ android {
             minifyEnabled false
             if (project.hasProperty('personalTest')) {
                 applicationIdSuffix '.personaltest'
-                versionNameSuffix '-personal'
                 manifestPlaceholders = [calendarLauncherLabel: '@string/launcher_personal']
             }
         }
