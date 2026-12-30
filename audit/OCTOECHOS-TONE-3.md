@@ -49,3 +49,9 @@ Monday Vespers and Tuesday Matins and Beatitudes. Both Slavonic witnesses preser
 - The grammatical case in the phrase about postponing repentance differs from Monday. The translation is unchanged.
 - The Slavonic comparison particle is shorter here than on Monday. Both witnesses retain the comparison with Peter.
 - The Slavonic petition concludes with mercy, as distinct from the petition for salvation on Monday and in Greek line 725.
+
+## Середа, глас 3 · Піснеспіви
+
+[Слов’янський текст](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/3_4.html) 23–55, 141–174, 340–365 · [Паралель](https://octoechos.org/t3-4-wednesday.html) 441–473, 560–591, 759–786 · [Грецький Октоїх](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone3Wed.htm) 2–117, 679–726 · [Вечірня](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-3-vivtorok/) 258–287 · [Середа](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-3-sereda/) 22–47, 219–245.
+
+Перевірено обидва переклади, 31 місце у групах 7, 4, 3, 4, 3, 4, 6. Є 30 нових текстів, перший тропар блаженних спільний із понеділком. Додаткові богородичні не мають умови щодо Мінеї. У грецькому виданні мученичий стоїть після третьої кафизми, у слов’янському й українському після другої. Сідальний у рядку 170 засвідчений в українському рядку 45, у грецькому розділі його немає.
