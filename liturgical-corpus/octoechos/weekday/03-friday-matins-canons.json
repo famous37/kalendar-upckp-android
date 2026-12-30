@@ -982,15 +982,14 @@
           },
           "hymns": [
             {
-              "id": "octoechos.weekday.3.fri.matins.theotokos.8.1",
               "kind": "troparion",
               "theme": "theotokos",
               "source_line": 313,
               "source_incipit": "Сластей горесть чувства вся",
               "parallel_source_line": 730,
               "ukrainian_source_line": 194,
-              "uk": "Гіркота насолод пронизала всі мої тілесні чуття, ганебно бруднить душу й тягне її до смерти. Владичице світу, стань моїм спасінням!",
-              "en": "The bitterness of pleasure has passed through all my bodily senses, fouling my soul with shame and dragging it to death. O Lady of the world, be my salvation!"
+              "ref": "octoechos.weekday.3.thu.compline.theotokos.8.1",
+              "status": "existing_text_reference"
             },
             {
               "id": "octoechos.weekday.3.fri.matins.theotokos.8.2",

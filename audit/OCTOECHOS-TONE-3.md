@@ -278,7 +278,7 @@ Monday Matins. Interleave both canons by ode. The second canon contains three ex
 
 ## Tone 3 Tuesday matins canons
 
-The two groups by ode contain 6,6,6,6,6,6,6,6 and 5,5,5,5,5,5,5,5 positions. The second canon uses five resurrection irmoi, the fifth of the Cross and Resurrection, the seventh of Monday Matins and the ninth of the Meeting of the Lord. The ninth irmos is read directly from the shared Meeting text.
+The two groups by ode contain 6,6,6,6,6,6,6,6 and 5,5,5,5,5,5,5,5 positions. The second canon uses five resurrection irmoi, the fifth of the Cross and Resurrection, the seventh of Friday Compline and the ninth of the Meeting of the Lord. The ninth irmos is read directly from the shared Meeting text.
 
 The repository renderer checked the isolated 88-position selection in Ukrainian and English. The 16 groups contain 80 new bilingual records and 8 references. All references resolved. Translations are working drafts for editorial review.
 
@@ -358,3 +358,55 @@ Friday Matins. The Cross canon attributed to Joseph and the Marian canon are rea
 - Both Slavonic witnesses and Ukrainian 185 use rays to dry up streams of impiety. Greek 538 has showers.
 - The Magnificat follows the second canon of ode 8. No bows or refrains are specified.
 - The closing direction ends at the exapostilarion. No extra psalm directive is supplied.
+
+## Tone 3 Saturday matins canons
+
+The first canon has 48 positions and the second 42, including two refrains in ode 1. Each canon has eight Glory and eight Both now cues. The second canon is for use when there is no Menaion. The Magnificat follows ode 8. It is truly meet, the litany, the exapostilarion and the usual psalms follow ode 9.
+
+Both languages passed a separate render with the calendar generator. 16 groups, 90 positions, 74 new bilingual texts and 16 references. All references resolved. The translations await editorial review.
+
+- [Source](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/3_7.html)
+- [Parallel source](https://octoechos.org/t3-7-saturday.html)
+- [Greek comparison](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone3Sat.htm)
+- [Ukrainian comparison source](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-3-subota-2/)
+- [Irmos comparison source](https://azbyka.ru/otechnik/greek/irmologij-i-samoglasny-na-grecheskom-jazyke/)
+
+Checked on 2026-12-30. Slavonic 168–342 and 622–797, Ukrainian 42–232, Greek 108–676. Greek numbers identify corresponding passages even where the text or order differs.
+
+Saturday Matins, the canon to the saints and the conditional canon for the departed, interleaved by ode. Attributions to Joseph and Theophanes follow both Slavonic witnesses. The service is not automatically appointed.
+
+- Both Slavonic witnesses name ministers of the incarnate Word. Greek 129 also names prophets.
+- In all eight odes of the first canon the Slavonic books label the final troparion Theotokion after Glory. The Ukrainian witness explicitly gives Both now at 56, 88, 110, 133, 156, 178, 200 and 221.
+- The canon for the departed is conditional at Slavonic 180 and 635. Ukrainian 58–60 speaks of a saint absent from the Menaion. Greek 157 gives only the incipit. Heirmologion 4325–4333 confirms the image of the Cross opening the way. The two Slavonic refrains at 185 and 188 are shared with Tone 1.
+- The Slavonic text includes the anointing of the hierarchs, absent from Greek 197.
+- Both Slavonic copies and Ukrainian 149 have lamps of the Church. The Greek version at 404 has additional images of lambs and soldiers.
+- The preceding Slavonic irmos ends with a petition to be guided to the light, as at Saturday Compline. Greek 439 and Heirmologion 3535–3548 end with a vocal offering of praise.
+- The Slavonic book speaks of food promised to the martyrs, Greek 514 of delight.
+- The parallel Slavonic at 753 and Greek 532 clarify the grammatical connection across the full stop in the primary text.
+- Both Slavonic witnesses and Ukrainian 210 end with the blessing by all the works of the Lord. Greek 602 has a different refrain. The Magnificat is directed at Slavonic 320 and 775, while Ukrainian moves from 210 to ode 9 at 212.
+- The primary text lacks the Glory cue before this troparion. Parallel Slavonic 794 and Ukrainian 229 give it explicitly. The primary reading of everlasting nourishment is retained.
+
+### Суботні славослів’я · Saturday doxologies
+
+У першому каноні перед прикінцевим богородичним кожної пісні слов’янський текст дає лише назву. «І нині» подано за українським виданням (56, 88, 110, 133, 156, 178, 200, 221). У дев’ятій пісні другого канону «Слава» перед рядком 339 підтверджена паралельним слов’янським текстом (794) й українським (229). У записах вказано походження цих позначок.
+
+The heading of the second canon is conditional. The refrains occur in the first ode. The first canon’s eight final cues and the second canon’s final Glory have explicit comparison sources. This choice does not authorise an automatic appointment of the memorial canon.
+
+## Підсумок буднів · Weekday totals
+
+| День · Day | Інші піснеспіви · Hymns | Повечір’я · Compline | Утреня · Matins | Разом · Total | Позначки «двічі» · Twice |
+|---|---:|---:|---:|---:|---:|
+| Понеділок | 31 | 41 | 85 | 157 | 3 |
+| Вівторок | 31 | 41 | 88 | 160 | 0 |
+| Середа | 31 | 41 | 82 | 154 | 3 |
+| Четвер | 31 | 41 | 80 | 152 | 8 |
+| П’ятниця | 31 | 41 | 88 | 160 | 0 |
+| Субота | 34 | 41 | 90 | 165 | 0 |
+
+948 позицій у буденних добірках та 84 в недільних. Повтор не створює додаткового рядка. The 14 explicit repeats are excluded from the position count.
+
+### Звірка повторюваних місць · Cross-day collation
+
+Збіг у слов’янському тексті підтверджено для ірмосу шостої пісні в понеділок на утрені (272) й на повечір’ї на п’ятницю (102). Спільний тропар восьмої пісні на повечір’ї на четвер (131) і на утрені п’ятниці (313) також має один переклад. Для вівторка (297) вибрано ірмос без доданого «Господи», як на повечір’ї на п’ятницю (116). У понеділок (291) це звертання є в джерелі.
+
+After consolidation, Monday Matins has 75 new records and ten references. Friday Matins has 70 new records and 18 references. The Tuesday substitution changes the target of the reference. The number of positions is unchanged. The distinct Monday invocation remains in both languages.

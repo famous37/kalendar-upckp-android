@@ -334,15 +334,14 @@
         {
           "ode": 6,
           "irmos": {
-            "id": "octoechos.weekday.3.mon.matins.penitential.6.irmos",
             "kind": "irmos",
             "source_line": 272,
             "source_incipit": "Иже в концы веков",
             "parallel_source_line": 695,
             "ukrainian_source_line": 150,
             "greek_source_line": 428,
-            "uk": "Чоловіколюбче, ми дожили до кінця віків, і серед бурі випробувань нам загрожує загибель. Не зневаж нашого благання. Спаси нас, Спасе, як Ти врятував пророка від морського звіра.",
-            "en": "O Lover of mankind, we have come to the end of the ages and are in peril of perishing amid the storms of temptation. Do not disregard our cry. Save us, O Saviour, as You saved the prophet from the sea monster."
+            "ref": "octoechos.weekday.3.fri.compline.theotokos.6.irmos",
+            "status": "existing_text_reference"
           },
           "hymns": [
             {

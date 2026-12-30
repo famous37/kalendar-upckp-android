@@ -12,7 +12,7 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 ### Наступний блок · Next work
 
-- Етап 156. Звірити суботні канони третього гласу та умову заупокійного канону. Відновити збережений код і перевірити обидві збірки. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
+- Етап 157. Звірити відновлення збереження етапу 156 й почати з понеділка четвертого гласу. Далі по черзі пройти по шість буденних добірок, шість повечір’їв і дванадцять канонів у гласах 4–8. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
 - Check Greek, Slavonic and Ukrainian witnesses. Keep the independent counts in `tools/octoechos_edition.py` aligned with the checked sources, including first lines, explicit repetitions and any variants in the Saturday condition. Review both generated indices with `python3 tools/build-octoechos.py --refresh-index`. Keep one commit per block.
 - Для 25 травня при збігу з Вознесінням потрібен окремий місцевий припис. Слово «спасительному» лишено без наголосу до прямого підтвердження. The 25 May coincidence and the unmarked adjective still need direct local evidence.
 
@@ -345,6 +345,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 154. Утреня четверга третього гласу. 80 позицій канонів апостолам та святителю Миколаю. Перевірено вісім позначок повтору й поклони після восьмої пісні. Збірка виявляє повторне зайняття того самого рядка джерела у різних файлах дня.
 
 155. Утреня п’ятниці третього гласу. 48 і 40 позицій, спільний ірмос п’ятої пісні, після восьмої пісня Богородиці. Прикінцеві вказівки завершує світильний.
+
+156. Субота третього гласу. 90 позицій, два приспіви у першій пісні заупокійного канону та умова відсутности Мінеї. Перевірено 14 явних повторів за тиждень, усунуто дві розбіжності перекладу спільних текстів і збережено відмінне звертання понеділка. Перші три гласи разом з недільними канонами інших гласів містять по 96 добірок, 768 розділів та 3 607 позицій.
 
 ### Повторна перевірка · Reproduce
 

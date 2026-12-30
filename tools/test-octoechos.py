@@ -125,6 +125,18 @@ for lang in ('uk','en'):
         for _,rows in canon['groups']:
             assert rows[-2][0].startswith(('Слава…','Glory…'))
             assert rows[-1][0].startswith(('І нині…','Both now…'))
+    def third(key,ode,position=0):
+        entry=next(b for b in pack if b['tone']==3 and b['key']==key)
+        return next(rows[position][1] for label,rows in entry['groups'] if label==('Пісня ' if lang=='uk' else 'Ode ')+str(ode))
+    assert third('penitential',6)==third('theotokos_supplicatory_friday',6)
+    assert third('forerunner_tuesday',7)==third('theotokos_supplicatory_friday',7)
+    assert third('penitential',7)!=third('forerunner_tuesday',7)
+    assert third('theotokos_friday',8,1)==third('theotokos_supplicatory_thursday',8,1)
+    first_saturday=books['saints_saturday',3][1]
+    assert [o['hymns'][-1]['ukrainian_source_line'] for o in first_saturday['odes']]==[56,88,110,133,156,178,200,221]
+    departed3=books['departed_saturday',3][1]['odes']
+    assert [v['kind'] for v in departed3[0]['hymns']].count('refrain')==2
+    assert departed3[-1]['hymns'][-2]['parallel_source_line']==794
     pairs=[b for b in pack if 'paired' in b]
     assert len(pairs)==sum(morning for _,_,morning,_,_ in TONES.values())
     for first in pairs:
