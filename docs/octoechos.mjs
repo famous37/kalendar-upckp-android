@@ -1,3 +1,9 @@
+// Discretionary breaks only in labels. The source and selectable hymns stay unchanged.
+export function bookLabel(title){
+  return title.replace('Хрестовоскресний','Хресто\u00adвоскресний')
+    .replace('Хрестобогородичний','Хресто\u00adбого\u00adродичний')
+    .replace('Богородичний','Бого\u00adродичний');
+}
 const text=x=>typeof x==='string' && x.trim().length>0;
 export function validBookList(list){
   if(!Array.isArray(list)||list.length!==29)return false;
@@ -35,7 +41,7 @@ export async function showOctoechos(tone,{lang,open,tr,esc}){
     selector.value=String(tone||1);
     const paint=()=>{
       const selected=list.filter(b=>b.tone===Number(selector.value));
-      area.innerHTML=selected.map((b,i)=>'<button type="button" class="result" data-canon="'+i+'"><span class="name">'+esc(b.title)+'</span></button>').join('');
+      area.innerHTML=selected.map((b,i)=>'<button type="button" class="result" data-canon="'+i+'"><span class="name">'+esc(bookLabel(b.title))+'</span></button>').join('');
       area.onclick=e=>{
         const button=e.target.closest('[data-canon]');
         if(!button)return;
@@ -43,11 +49,11 @@ export async function showOctoechos(tone,{lang,open,tr,esc}){
         const source=new URL(b.source);
         const mark=tr('Варіянт ірмосу потребує звірення.','This variant of the irmos awaits verification.');
         const content=b.groups.map(([section,rows])=>'<details class="rubric-guidance"><summary>'+esc(section)+'</summary>'+
-          rows.map(([label,line,provisional])=>'<h4>'+esc(label)+'</h4>'+
+          rows.map(([label,line,provisional])=>'<h4>'+esc(bookLabel(label))+'</h4>'+
           (provisional?'<p class="rubric-meta">'+mark+'</p>':'')+'<p>'+esc(line)+'</p>').join('')+'</details>').join('');
         const link=source.protocol==='https:'&&!source.username&&!source.password&&!source.port?
           '<p><a href="'+esc(source.href)+'" rel="noopener noreferrer" target="_blank">'+tr('Джерело','Source')+'</a></p>':'';
-        open(b.title,'<article class="rubrics" id="octoechosText"><h3>'+toneLabel+' '+b.tone+
+        open(bookLabel(b.title),'<article class="rubrics" id="octoechosText"><h3>'+toneLabel+' '+b.tone+
           '</h3><p class="rubric-meta">'+hint+'</p>'+content+link+'</article>','canon');
       };
     };

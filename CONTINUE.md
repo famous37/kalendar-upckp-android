@@ -210,6 +210,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 89. Усунуто обрізання тексту у списках вибору в браузері. Додано перевірку видимих рядків пікселів на знімках обома мовами й незалежну перевірку богослужбових добірок за 2026–2030 роки. Preserved native menus, aligned the stress checkbox and added visual assertions for the service, text size and section controls.
 
+90. Для довгих українських заголовків Октоїха додано місця можливого перенесення в обох версіях. Вихідний текст піснеспівів залишено без змін. Both readers use discretionary breaks for Ukrainian compound labels only. Tested the reading view at 150% interface scale and 165% service text.
+
 ### Повторна перевірка · Reproduce
 
 Use the extracted browser artifact from the verified run as `preview`. A raw repository checkout does not contain the generated engine and Bible packs.

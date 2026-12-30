@@ -12,6 +12,12 @@ import org.json.JSONObject;
 final class OctoechosReader {
     private static final ExecutorService IO=Executors.newSingleThreadExecutor();
     private OctoechosReader(){}
+    // Typography only. Source and selectable hymn texts retain their original spelling.
+    static String bookLabel(String title){
+        return title.replace("Хрестовоскресний","Хресто\u00adвоскресний")
+                .replace("Хрестобогородичний","Хресто\u00adбого\u00adродичний")
+                .replace("Богородичний","Бого\u00adродичний");
+    }
     private static String tone(boolean en,int value){return (en?"Tone ":"Глас ")+value;}
     private static String hint(boolean en){
         return en?"Reading translations under editorial review. Selected texts are given without prescribed repetitions.":
@@ -70,7 +76,7 @@ final class OctoechosReader {
                             for(int i=0;i<data.length();i++){
                                 JSONObject book=data.optJSONObject(i);
                                 if(book.optInt("tone")==index+1)
-                                    entries.addView(ui.link(0,book.optString("title"),"",()->read(a,book,en)));
+                                    entries.addView(ui.link(0,bookLabel(book.optString("title")),"",()->read(a,book,en)));
                             }
                         }
                     });
@@ -86,7 +92,7 @@ final class OctoechosReader {
     private static void read(MainActivity a,JSONObject book,boolean en){
         CalendarUi ui=a.ui;
         LinearLayout page=ui.page();
-        String title=book.optString("title");
+        String title=bookLabel(book.optString("title"));
         page.addView(ui.sectionLabel(tone(en,book.optInt("tone"))));
         ui.above(page,ui.metadata(hint(en),ui.muted),8);
         JSONArray groups=book.optJSONArray("groups");
@@ -100,7 +106,7 @@ final class OctoechosReader {
                 JSONArray rows=group.optJSONArray(1);
                 for(int i=0;i<rows.length();i++){
                     JSONArray v=rows.optJSONArray(i);
-                    ui.heading(text,v.optString(0));
+                    ui.heading(text,bookLabel(v.optString(0)));
                     if(v.optBoolean(2))text.addView(ui.metadata(en?"This variant of the irmos awaits verification.":
                             "Варіянт ірмосу потребує звірення.",ui.muted));
                     TextView line=ui.reading(v.optString(1),CalendarUi.READING_SP,ui.ink);
