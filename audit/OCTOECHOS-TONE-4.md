@@ -55,3 +55,15 @@ Monday Vespers, Tuesday Matins and Beatitudes. Psalm verses and fixed prayers be
 - The additional conjunction is retained. The next stanza has only a punctuation change from Monday.
 - Ukrainian 253 includes the verse and the entire stanza.
 - The Greek doxology at 785 has another incipit. The text here follows the Slavonic and Ukrainian witnesses.
+
+## Глас 4. Піснеспіви середи
+
+Перевірено українську й англійську версії всіх 31 позиції в семи групах. 30 нових записів, один спільний із понеділком. Вечірня припадає на вівторок. Богородичні в рядках 41, 44 та 47 мають умову відсутности Мінеї. У греків інший початковий ряд стихир. У першій стихирі на стиховні утрені заперечення відновлено за слов’янською паралеллю 765, українським 221 і грецьким 655. Двомовний текст подано на редакторську перевірку.
+
+Compared on 2026-12-30. Slavonic 23–67, 153–177, 349–378. The numbering follows the text with the day heading at line 22. Some captures number these lines two earlier. Parallel Slavonic 440–480, 566–590, 764–793. Ukrainian Tuesday evening 263–302 and Wednesday 22–47, 219–245. Greek 2–113 and 651–697.
+
+- [Українська вечірня](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-4-vivtorok/)
+- [Слов’янський Октоїх](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/4_4.html)
+- [Слов’янська паралель](https://octoechos.org/t4-4-wednesday.html)
+- [Українське видання](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-4-sereda/)
+- [Грецький Октоїх](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone4Wed.htm)

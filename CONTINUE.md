@@ -12,7 +12,7 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 ### Наступний блок · Next work
 
-- Етап 159. Додати середу четвертого гласу, перевірити вказівки до богородичних стихир. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
+- Етап 160. Звірити піснеспіви четверга четвертого гласу й окремі стихири святителю Миколаю. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
 - Check Greek, Slavonic and Ukrainian witnesses. Keep the independent counts in `tools/octoechos_edition.py` aligned with the checked sources, including first lines, explicit repetitions and any variants in the Saturday condition. Review both generated indices with `python3 tools/build-octoechos.py --refresh-index`. Keep one commit per block.
 - Для 25 травня при збігу з Вознесінням потрібен окремий місцевий припис. Слово «спасительному» лишено без наголосу до прямого підтвердження. The 25 May coincidence and the unmarked adjective still need direct local evidence.
 
@@ -351,6 +351,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 157. Відновлено 956 файлів етапу 156. Перевірено дерево Git та ідентичність мовних пакетів. Понеділок четвертого гласу містить 31 позицію із трьома умовними стихирами ангелам. [Джерела четвертого гласу](audit/OCTOECHOS-TONE-4.md).
 
 158. Вівторок четвертого гласу. У семи розділах 28 власних текстів і три спільні з понеділком. Стихири Предтечі подано без перенесення умови з попередньої служби.
+
+159. Середа четвертого гласу. До семи розділів додано 31 позицію. Враховано умову для богородичних стихир і розбіжність нумерації у відтвореннях джерела.
 
 ### Повторна перевірка · Reproduce
 
