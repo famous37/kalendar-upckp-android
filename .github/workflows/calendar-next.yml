@@ -241,6 +241,16 @@ jobs:
           node tools/audit-liturgical-readers.mjs docs 2026 2030
           node --check docs/sw.js
 
+      - name: Import and compare synthetic Android and browser calendars
+        run: |
+          set -euo pipefail
+          temp="$RUNNER_TEMP/ics"
+          mkdir -p "$temp"
+          javac -encoding UTF-8 -d "$temp" app/src/main/java/com/shlemko/upckpcalendar/{CalendarMath,CalendarStyle,CalendarLink,CalendarIcs,PersonalEntry,ReminderIcs}.java tools/interop/IcsSamples.java
+          java -cp "$temp" com.shlemko.upckpcalendar.IcsSamples "$temp"
+          npm install --prefix tools/interop --ignore-scripts --no-save --no-package-lock ical.js@2.2.1
+          node tools/interop/check-ics.mjs "$temp"
+
       - name: Install pinned browser test dependencies
         timeout-minutes: 27
         run: |
