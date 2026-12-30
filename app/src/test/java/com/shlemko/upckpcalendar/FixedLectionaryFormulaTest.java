@@ -117,11 +117,14 @@ public final class FixedLectionaryFormulaTest {
                     check(ServiceRank.serviceRank(meet-1,s)==ServiceRank.Rank.GREAT);
                 }
                 for(FixedLectionary.Entry e:FixedLectionary.ENTRIES){
-                    if(e.key!=224&&e.key!=309&&e.key!=423&&e.key!=508)continue;
+                    if(e.key!=130&&e.key!=224&&e.key!=309&&e.key!=423&&e.key!=508&&e.key!=525)continue;
                     for(int day:FixedLectionary.serviceDates(e,y,s)){
                         if(!CalendarMath.supported(day))continue;
                         int tri=LectionaryCycle.triodionDelta(day,s),paschal=LectionaryCycle.elapsed(day,s);
-                        boolean expected=(e.key==224||e.key==309)&&(tri==-42||tri==-35||tri==-28||e.key==309&&(tri==-21||tri==-14))
+                        boolean expected=e.key==130&&(tri==-70||tri==-63||tri==-56)
+                            ||e.key==224&&(tri==-56||tri==-49)
+                            ||e.key==525&&paschal==42
+                            ||(e.key==224||e.key==309)&&(tri==-42||tri==-35||tri==-28||e.key==309&&(tri==-21||tri==-14))
                             ||e.key==423&&(paschal==7||paschal==14||paschal==21||paschal==28)
                             ||e.key==508&&(paschal==14||paschal==21||paschal==28||paschal==35||paschal==39||paschal==42);
                         check(LectionaryCycle.omitSaintMatins(e,day,s)==expected);

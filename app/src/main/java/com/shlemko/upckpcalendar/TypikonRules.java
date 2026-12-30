@@ -7,17 +7,20 @@ final class TypikonRules {
 
     /** Index of special Menaion–Triodion coincidences (Typikon ch. 48).
      * This returns a candidate chapter, not a resolved order of services.
-     * Windows follow K. Nikolsky, glossary, "Mark chapters"; endpoints are
-     * inclusive to avoid missing a possible special rubric.
+     * The original windows follow K. Nikolsky, glossary, "Mark chapters".
+     * Discrete cases follow the actual entries of ch. 48. See audit/MARK_CHAPTERS.md.
      */
     enum MarkChapter {
+        THEOPHANY_LEAVETAKING("Віддання Богоявлення","Leave-taking of Theophany","14 січня","14 January"),
         THREE_HIERARCHS("Три святителі","Three Hierarchs","30 січня","30 January"),
         MEETING("Стрітення Господнє та його святковий цикл","Meeting of the Lord and its festal cycle","1, 2, 9 лютого","1, 2, 9 February"),
         FORERUNNER("Перше і друге знайдення глави Іоана Предтечі","First and second finding of the head of St John the Baptist","24 лютого","24 February"),
         FORTY_MARTYRS("Сорок Севастійських мучеників","Forty Martyrs of Sebaste","9 березня","9 March"),
         ANNUNCIATION("Благовіщення Пресвятої Богородиці та його святковий цикл","Annunciation and its festal cycle","24–26 березня","24–26 March"),
         GEORGE("Великомученик Юрій","Great Martyr George","23 квітня","23 April"),
-        JOHN("Апостол і євангеліст Іоан Богослов","Apostle and Evangelist John","8 травня","8 May");
+        JOHN("Апостол і євангеліст Іоан Богослов","Apostle and Evangelist John","8 травня","8 May"),
+        CONSTANTINE_HELEN("Рівноапостольні Константин і Єлена","Saints Constantine and Helen, Equal to the Apostles","21 травня, за зразком 8 травня","21 May, following 8 May"),
+        THIRD_FINDING("Третє знайдення глави Іоана Предтечі","Third Finding of the Head of St John the Baptist","25 травня","25 May");
         final String uk,en,sourceUk,sourceEn;
         MarkChapter(String uk,String en,String sourceUk,String sourceEn) {
             this.uk=uk;this.en=en;this.sourceUk=sourceUk;this.sourceEn=sourceEn;
@@ -32,14 +35,20 @@ final class TypikonRules {
         return markChapter(d[1]*100+d[2],jdn-s.pascha(civil[0]));
     }
     static MarkChapter markChapter(int k,int delta) {
+        if(k==114&&delta<=-70&&delta%7==0)return MarkChapter.THEOPHANY_LEAVETAKING;
         if(k==130&&delta>=-70&&delta<=-51)return MarkChapter.THREE_HIERARCHS;
         // Afterfeast duration can shorten: this is a candidate window only.
         if(k>=201&&k<=209&&delta>=-70&&delta<=-48)return MarkChapter.MEETING;
-        if(k==224&&delta>=-56&&delta<=-28)return MarkChapter.FORERUNNER;
+        // 24 February: Wednesday before Meatfare Sunday through Tuesday of Lent IV.
+        if(k==224&&delta>=-60&&delta<=-26)return MarkChapter.FORERUNNER;
         if(k==309&&delta>=-43&&delta<=-15)return MarkChapter.FORTY_MARTYRS;
         if(k>=324&&k<=326&&delta>=-29&&delta<=3)return MarkChapter.ANNUNCIATION;
         if(k==423&&delta>=-2&&delta<=32)return MarkChapter.GEORGE;
         if(k==508&&delta>=13&&delta<=42)return MarkChapter.JOHN;
+        if(k==521&&(delta==39||delta==42))return MarkChapter.CONSTANTINE_HELEN;
+        // The 25 May entry has no explicit Ascension Day rule. Do not borrow 21 May.
+        if(k==525&&(delta==42||delta>=47&&delta<=50||delta==55||delta==56))
+            return MarkChapter.THIRD_FINDING;
         return null;
     }
 

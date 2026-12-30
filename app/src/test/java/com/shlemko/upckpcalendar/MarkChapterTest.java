@@ -6,7 +6,7 @@ import static com.shlemko.upckpcalendar.TypikonRules.MarkChapter.*;
 
 public class MarkChapterTest {
     @Test public void windowsIncludeBothBoundaries() {
-        int[][] cases={{130,-70,-51},{202,-70,-48},{224,-56,-28},{309,-43,-15},
+        int[][] cases={{130,-70,-51},{202,-70,-48},{224,-60,-26},{309,-43,-15},
             {325,-29,3},{423,-2,32},{508,13,42}};
         TypikonRules.MarkChapter[] expected={THREE_HIERARCHS,MEETING,FORERUNNER,
             FORTY_MARTYRS,ANNUNCIATION,GEORGE,JOHN};
@@ -26,8 +26,19 @@ public class MarkChapterTest {
     }
     @Test public void westernPaschalionDoesNotClaimSlavonicMarkChapters(){
         for(int year=1900;year<=2200;year++)
-            for(int key:new int[]{130,201,202,209,224,309,324,325,326,423,508})
+            for(int key:new int[]{114,130,201,202,209,224,309,324,325,326,423,508,521,525})
                 assertNull(TypikonRules.markChapter(CalendarStyle.GREGORIAN.jdn(year,key/100,key%100),CalendarStyle.GREGORIAN));
+    }
+    @Test public void namedCoincidencesAreNotBroadWindows(){
+        for(int d=-180;d<=100;d++){
+            assertEquals(d<=-70&&d%7==0?THEOPHANY_LEAVETAKING:null,TypikonRules.markChapter(114,d));
+            assertEquals(d==39||d==42?CONSTANTINE_HELEN:null,TypikonRules.markChapter(521,d));
+            assertEquals(d==42||d==47||d==48||d==49||d==50||d==55||d==56?THIRD_FINDING:null,
+                    TypikonRules.markChapter(525,d));
+        }
+        assertNull(TypikonRules.markChapter(525,39));
+        assertEquals(THIRD_FINDING,TypikonRules.markChapter(CalendarMath.gregorianToJdn(2026,6,7),CalendarStyle.JULIAN));
+        assertNull(TypikonRules.markChapter(CalendarMath.gregorianToJdn(2026,6,7),CalendarStyle.REVISED_JULIAN));
     }
     // Source: Shimansky, Liturgics, section 4; Typikon Annunciation rubrics.
     @Test public void annunciationLiturgySourceMatrix(){

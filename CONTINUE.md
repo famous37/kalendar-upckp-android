@@ -186,6 +186,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 77. Звірено [17 додаткових нерухомих пам’ятей](audit/FIXED_HYMNS.md). Для 15 дат додано переклади, для двох використано наявні тексти. Both languages now give individual kontakia on 11 June and 25 August. Calendar ranks and transfer rules are unchanged by this patch.
 
+78. [Реєстр Маркових глав](audit/MARK_CHAPTERS.md) охоплює десять груп. Для Третього знайдення глави Предтечі розрізнено пам’ять, дату служби й умовні читання. Checked pre-Lenten Sunday Matins and new January and May cases against chapter 48. No automatic Ascension transfer for 25 May.
+
 ### Повторна перевірка · Reproduce
 
 Use the extracted browser artifact from the verified run as `preview`. A raw repository checkout does not contain the generated engine and Bible packs.

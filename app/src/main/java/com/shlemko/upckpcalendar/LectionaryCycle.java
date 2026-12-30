@@ -216,6 +216,12 @@ final class LectionaryCycle {
         int tri=triodionDelta(j,s),paschal=elapsed(j,s);
         // Palm Sunday retains its own Matins Gospel even on Annunciation.
         if(e.key==325&&tri==-7)return true;
+        // Ch. 48, 30 January, 24 February and 25 May (refers back to 8 May).
+        if(s!=CalendarStyle.GREGORIAN){
+            if(e.key==130&&(tri==-70||tri==-63||tri==-56))return true;
+            if(e.key==224&&(tri==-56||tri==-49))return true;
+            if(e.key==525&&paschal==42)return true;
+        }
         if(e.key==224||e.key==309){
             if(tri==-42||tri==-35||tri==-28||e.key==309&&(tri==-21||tri==-14))return true;
         }

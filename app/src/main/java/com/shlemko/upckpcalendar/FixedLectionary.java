@@ -27,7 +27,7 @@ final class FixedLectionary {
         new Entry(423, "Великомученик Юрій", "Great Martyr George", "Lk 12:2-12", "Acts 12:1-11", "Jn 15:17-16:2", "GEORGE"),
         new Entry(508, "Апостол Іоан Богослов", "Apostle John the Theologian", "Jn 21:15-25", "1Jn 1:1-7", "Jn 19:25-27,21:24-25", "JOHN"),
         new Entry(509, "Перенесення мощей святителя Миколая", "Translation of the relics of St Nicholas", "Jn 10:1-9", "Heb 13:17-21", "Lk 6:17-23", ""),
-        new Entry(525, "Третє знайдення глави Предтечі", "Third Finding of the Baptist’s Head", "Lk 7:17-30", "2Cor 4:6-15", "Mt 11:2-15", ""),
+        new Entry(525, "Третє знайдення глави Предтечі", "Third Finding of the Baptist’s Head", "Lk 7:17-30", "2Cor 4:6-15", "Mt 11:2-15", "THIRD_FINDING"),
         new Entry(624, "Різдво Іоана Предтечі", "Nativity of St John the Baptist", "Lk 1:24-25,57-68,76,80", "Rom 13:12-14:4", "Lk 1:5-25,57-68,76,80", ""),
         new Entry(629, "Апостоли Петро і Павло", "Apostles Peter and Paul", "Jn 21:15-25", "2Cor 11:21-12:9", "Mt 16:13-19", ""),
         new Entry(630, "Собор дванадцятьох апостолів", "Synaxis of the Twelve Apostles", "", "1Cor 4:9-16", "Mk 3:13-19", ""),
@@ -157,7 +157,16 @@ final class FixedLectionary {
         }
         return out;
     }
-    static boolean conditional(Entry e,int j,CalendarStyle s){return e.key==710||serviceDates(e,s.date(j)[0],s).length>1;}
+    static boolean conditional(Entry e,int j,CalendarStyle s){
+        int y=s.date(j)[0];
+        if(e.key==525&&s!=CalendarStyle.GREGORIAN){
+            // No explicit Ascension Day combination. For Holy Spirit Monday
+            // the 25 May note identifies Tuesday Matins, not a full lectionary.
+            int f=s.jdn(y,5,25)-s.pascha(y);
+            if(f==39||f==50)return true;
+        }
+        return e.key==710||serviceDates(e,y,s).length>1;
+    }
     static List<Entry> supplementary(int j,CalendarStyle s){
         List<Entry> out=new ArrayList<>();
         if(s==CalendarStyle.GREGORIAN)return out;
