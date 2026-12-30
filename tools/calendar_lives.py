@@ -78,8 +78,13 @@ def validate_pair(uk, en, key):
     require(re.search('[a-zA-Z]', ' '.join(en[1:])) and len(encode(en)) <= 2_000_000, key)
 
 
-def build(archive, english=None):
+def build(archive, english=None, *, baseline=None):
     keys, editions, original = calendar()
+    if baseline is not None:
+        require(archive is not None and english is not None and
+                set(baseline) <= {k for k in original if editions.get(k) == ''},
+                'invalid bundled baseline')
+        original = {**original, **baseline}
     targets = {editions.get(key, key) for key in keys} - {''}
     if archive is not None:
         require(isinstance(archive, dict), 'personal reading copy must be an object')

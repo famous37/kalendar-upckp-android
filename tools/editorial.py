@@ -35,7 +35,9 @@ def passages():
 
 def apply(source,target):
     ua,en=[load(source/(x+'.json')) for x in ('UA','EN')]
-    files,stats=build(ua,en)
+    # r4 predates the revision of locally bundled stories. Only the input
+    # uses their earlier wording. The output must match the installed assets.
+    files,stats=build(ua,en,baseline=load(root/'bundled-r4.json'))
     if stats['sha256']!='240f1eb8648f3d9a492dc096ecb3b2e34ecebb20d5270dd65d31acb088278304':
         raise ValueError('Expected r4 as input')
     patches=revisions()
