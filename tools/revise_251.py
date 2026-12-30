@@ -1,6 +1,7 @@
 """Paired revisions from the complete signed alpha.10-r2 edition."""
 from pathlib import Path
 import sys
+from life_style import apply
 from calendar_lives import build,calendar,load,sha256,encode
 here=Path(__file__).parent
 def revise(source,target):
@@ -14,12 +15,16 @@ def revise(source,target):
         a,b=updates.setdefault(n,([],[]))
         a.append(u);b.append(e)
     result={}
+    _,aliases,base=calendar()
+    calendar_originals=[v for k,v in base.items() if aliases.get(k,k)==""]
     for i in range(info['texts']):
         n=f'{i:04}'
         import json
         u,e=[json.loads(files['lives-uk/'+p+n+'.json']) for p in ('','en-')]
         key=sha256(encode(u)).hexdigest()
         if n in updates:u,e=updates[n]
+        elif u in calendar_originals:pass
+        else:u,e=map(list,zip(*(apply(n,i,a,b) for i,(a,b) in enumerate(zip(u,e)))))
         result[key]=(u,e)
     uk={k:result[sha256(encode(v)).hexdigest()][0] for k,v in ua.items()}
     eng={sha256(encode(u)).hexdigest():e for u,e in result.values()}
