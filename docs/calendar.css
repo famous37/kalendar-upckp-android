@@ -184,9 +184,16 @@ dialog[data-kind=reader] .dialog-body>.rubrics{max-inline-size:var(--reading-wid
 .previewBar,.artZoom{display:flex;align-items:center;justify-content:center;gap:12px;padding:5px;flex-wrap:wrap}
 #pdfResult .previewBar button,.artZoom button{min-width:44px;min-height:44px;border-radius:9px;color:var(--accent);background:var(--badge);font-size:1.12em}
 #pdfResult .previewBar button:disabled,.artZoom button:disabled{opacity:.4}
-.artViewport{overflow:auto;max-height:60dvh;min-width:0;touch-action:pan-x pan-y pinch-zoom;overscroll-behavior:contain}
+.artViewport{--art-height:60vh;overflow:auto;max-height:var(--art-height);min-width:0;touch-action:pan-x pan-y pinch-zoom;overscroll-behavior:contain}
+.artViewport:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#artHelp{font-size:.87em;text-align:center;margin:.25em auto;line-height:1.4}
+#artStatus{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .artViewport .full-art{margin:0 auto;display:block;height:auto}
-@media(max-height:500px){.artViewport{max-height:48dvh}}
+@media(max-height:500px){.artViewport{--art-height:48vh}}
+@supports(height:1dvh){
+  .artViewport{--art-height:60dvh}
+  @media(max-height:500px){.artViewport{--art-height:48dvh}}
+}
 
 /* The scrollable content passes beneath a fixed translucent header. */
 @media screen {

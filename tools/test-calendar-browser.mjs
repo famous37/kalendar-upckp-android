@@ -348,6 +348,16 @@ try {
     await checkDialog('Article '+width);
     if(await page.locator('[data-action=art]').count()){
       await page.locator('[data-action=art]').click();
+      const viewport=page.locator('.artViewport');
+      assert.ok(await viewport.evaluate(el=>el===document.activeElement));
+      await page.keyboard.press('=');
+      await page.keyboard.press('+');
+      assert.match(await page.locator('#artStatus').textContent(),/200%/);
+      await page.keyboard.press('-');
+      assert.equal(await page.locator('#artReset').textContent(),'150%');
+      await page.keyboard.press('0');
+      assert.deepEqual(await viewport.evaluate(el=>[el.scrollLeft,el.scrollTop]),[0,0]);
+      assert.ok(await page.locator('#artMinus').isDisabled());
       await page.locator('#artPlus').click();assert.equal(await page.locator('#artReset').textContent(),'150%');await page.locator('#artReset').click();await checkDialog('Icon '+width);
     }
     const selector=await nav();

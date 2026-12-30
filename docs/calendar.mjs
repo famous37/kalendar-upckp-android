@@ -397,10 +397,41 @@ init();
 
 function openArtwork(w,e){
  const title=state.lang==='uk'?w.title:titleEn(w);
- open(title,'<div class="artViewport"><img class="full-art" src="./data/art/'+esc(w.id)+'.webp" alt="'+esc(title)+'" width="'+w.width+'" height="'+w.height+'"></div><div class="artZoom"><button id="artMinus" type="button" aria-label="'+tr('Зменшити','Zoom out')+'">−</button><button id="artReset" type="button" aria-label="'+tr('Початковий розмір','Actual size')+'">100%</button><button id="artPlus" type="button" aria-label="'+tr('Збільшити','Zoom in')+'">+</button></div><p class="credit">'+esc((state.lang==='en'?artistEn(w):w.artist)+' · '+w.license)+(typeof w.source==='string'&&/^https:\/\/commons\.wikimedia\.org\//.test(w.source)?' · <a href="'+esc(w.source)+'" target="_blank" rel="noopener noreferrer">'+tr('Джерело','Source')+'</a>':'')+'</p>','art');
+ open(title,'<div class="artViewport" tabindex="0" role="region" aria-label="'+esc(title)+'" aria-describedby="artHelp"><img class="full-art" src="./data/art/'+esc(w.id)+'.webp" alt="'+esc(title)+'" width="'+w.width+'" height="'+w.height+'"></div><div class="artZoom" role="group" aria-label="'+tr('Масштаб','Zoom')+'"><button id="artMinus" type="button" aria-label="'+tr('Зменшити','Zoom out')+'">−</button><button id="artReset" type="button" aria-label="'+tr('Вписати в екран','Fit to screen')+'">100%</button><span id="artStatus" role="status"></span><button id="artPlus" type="button" aria-label="'+tr('Збільшити','Zoom in')+'">+</button></div><p id="artHelp">'+tr('Клавіші + і − змінюють масштаб, 0 вписує в екран, стрілки пересувають зображення.','Use + and − to zoom, 0 to fit and the arrow keys to pan.')+'</p><p class="credit">'+esc((state.lang==='en'?artistEn(w):w.artist)+' · '+w.license)+(typeof w.source==='string'&&/^https:\/\/commons\.wikimedia\.org\//.test(w.source)?' · <a href="'+esc(w.source)+'" target="_blank" rel="noopener noreferrer">'+tr('Джерело','Source')+'</a>':'')+'</p>','art');
  const view=document.querySelector('.artViewport'),img=view.querySelector('img'),minus=document.getElementById('artMinus'),plus=document.getElementById('artPlus'),reset=document.getElementById('artReset');
- let zoom=1,base=0;
- const set=value=>{zoom=Math.max(1,Math.min(4,value));if(!base)base=img.clientWidth||view.clientWidth;img.style.maxWidth=zoom===1?'':'none';img.style.maxHeight=zoom===1?'':'none';img.style.width=zoom===1?'':base*zoom+'px';reset.textContent=Math.round(zoom*100)+'%';minus.disabled=zoom===1;plus.disabled=zoom===4;};
- minus.onclick=()=>set(zoom-.5);plus.onclick=()=>set(zoom+.5);reset.onclick=()=>{base=0;set(1)};
- img.addEventListener('dblclick',()=>set(zoom===1?2:1));set(1);
+ const status=document.getElementById('artStatus');
+ let zoom=1;
+ function set(value,point){
+  const old=img.getBoundingClientRect(),box=view.getBoundingClientRect();
+  const x=point?.clientX??(box.left+view.clientWidth/2),y=point?.clientY??(box.top+view.clientHeight/2);
+  const u=(x-old.left)/(old.width||1),v=(y-old.top)/(old.height||1);
+  zoom=Math.max(1,Math.min(4,value));
+  img.style.maxWidth=zoom===1?'':'none';
+  img.style.maxHeight=zoom===1?'':'none';
+  img.style.width=zoom===1?'':'calc(min(100%, '+w.width+'px, var(--art-height) * '+(w.width/w.height)+') * '+zoom+')';
+  const now=img.getBoundingClientRect();
+  if(zoom===1)view.scrollTo(0,0);
+  else view.scrollBy(now.left+u*now.width-x,now.top+v*now.height-y);
+  reset.textContent=Math.round(zoom*100)+'%';
+  status.textContent=tr('Масштаб ','Zoom ')+reset.textContent;
+  if((zoom===1&&document.activeElement===minus)||(zoom===4&&document.activeElement===plus))reset.focus({preventScroll:true});
+  minus.disabled=zoom===1;plus.disabled=zoom===4;
+ }
+ minus.onclick=()=>set(zoom-.5);plus.onclick=()=>set(zoom+.5);reset.onclick=()=>set(1);
+ img.addEventListener('dblclick',event=>set(zoom===1?2:1,event));
+ view.parentElement.addEventListener('keydown',event=>{
+  if(event.altKey||event.ctrlKey||event.metaKey||event.isComposing)return;
+  switch(event.key){
+   case '+':case '=':set(zoom+.5);break;
+   case '-':set(zoom-.5);break;
+   case '0':set(1);break;
+   case 'ArrowLeft':case 'ArrowRight':case 'ArrowUp':case 'ArrowDown':
+    if(zoom===1)return;
+    view.scrollBy(event.key==='ArrowLeft'?-48:event.key==='ArrowRight'?48:0,event.key==='ArrowUp'?-48:event.key==='ArrowDown'?48:0);
+    break;
+   default:return;
+  }
+  event.preventDefault();
+ });
+ set(1);view.focus({preventScroll:true});
 }

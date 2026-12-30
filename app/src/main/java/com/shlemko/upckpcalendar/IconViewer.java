@@ -5,6 +5,7 @@ import android.content.Context;
 import android.graphics.Matrix;
 import android.graphics.drawable.Drawable;
 import android.view.*;
+import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.*;
 import static com.shlemko.upckpcalendar.CalendarUi.*;
 
@@ -30,7 +31,7 @@ final class IconViewer {
         boolean en=ChurchDate.language.getLanguage().equals("en");
         bottom.addView(ui.icon(R.drawable.ic_info,ui.accent,en?"About the icon":"Відомості про ікону",()->showDetails(a,work)),ui.box(48,48));
         bottom.addView(new View(a),new LinearLayout.LayoutParams(0,0,1));
-        bottom.addView(ui.icon(R.drawable.ic_minus,ui.accent,a.getString(R.string.zoom_out),() -> art.zoom(.67f)),ui.box(48,48));
+        bottom.addView(ui.icon(R.drawable.ic_minus,ui.accent,a.getString(R.string.zoom_out),() -> art.zoom(1f/1.5f)),ui.box(48,48));
         bottom.addView(ui.icon(R.drawable.ic_plus,ui.accent,a.getString(R.string.zoom_in),() -> art.zoom(1.5f)),ui.box(48,48));
         bottom.addView(ui.icon(R.drawable.ic_expand,ui.accent,en?"Fit to screen":"Вписати в екран",art::reset),ui.box(TOUCH,TOUCH));
         ui.rule(root);root.addView(bottom);
@@ -74,7 +75,8 @@ final class IconViewer {
         private final ScaleGestureDetector pinch;
         private final GestureDetector drag;
         private float factor=1f, dx, dy;
-        private boolean multiTouch;
+        private boolean multiTouch,tap;
+        private float tapX,tapY;
         ZoomArt(Context context) {
             super(context);
             setClickable(true);
@@ -87,13 +89,10 @@ final class IconViewer {
             });
             drag = new GestureDetector(context,new GestureDetector.SimpleOnGestureListener() {
                 @Override public boolean onDown(MotionEvent e) {return true;}
-                @Override public boolean onSingleTapConfirmed(MotionEvent e) {
-                    return !multiTouch && performClick();
-                }
-                @Override public boolean onDoubleTap(MotionEvent e) {
-                    if(!multiTouch){if(factor>1.01f)reset();else scaleAt(2f,e.getX(),e.getY());}
-                    return true;
-                }
+                @Override public boolean onSingleTapUp(MotionEvent e){tap=true;return true;}
+                // The first tap has already toggled zoom. Consume the second
+                // of a double-tap without immediately undoing the first.
+                @Override public boolean onDoubleTap(MotionEvent e){return true;}
                 @Override public boolean onScroll(MotionEvent e,MotionEvent end,float x,float y) {
                     if (!multiTouch && !pinch.isInProgress()) {dx-=x; dy-=y; place();}
                     return true;
@@ -103,6 +102,7 @@ final class IconViewer {
         void zoom(float by) {scaleAt(by,getWidth()/2f,getHeight()/2f);}
         void reset(){factor=1f;dx=dy=0f;place();}
         private void scaleAt(float by,float x,float y) {
+            if(getDrawable()==null||!Float.isFinite(by)||by<=0)return;
             float next=Math.max(1f,Math.min(6f,factor*by)), ratio=next/factor;
             dx=(dx+getWidth()/2f-x)*ratio+x-getWidth()/2f;
             dy=(dy+getHeight()/2f-y)*ratio+y-getHeight()/2f;
@@ -123,6 +123,7 @@ final class IconViewer {
         @Override public void setImageDrawable(Drawable d) {super.setImageDrawable(d); place();}
         @Override protected void onSizeChanged(int w,int h,int ow,int oh) {super.onSizeChanged(w,h,ow,oh);place();}
         @Override public boolean onTouchEvent(MotionEvent e) {
+            tap=false;
             if(e.getActionMasked()==MotionEvent.ACTION_DOWN) multiTouch=false;
             if(e.getPointerCount()>1) multiTouch=true;
             pinch.onTouchEvent(e);
@@ -131,9 +132,53 @@ final class IconViewer {
                     MotionEvent cancel=MotionEvent.obtain(e);cancel.setAction(MotionEvent.ACTION_CANCEL);
                     drag.onTouchEvent(cancel);cancel.recycle();
                 }
-            }else drag.onTouchEvent(e);
+            }else{
+                drag.onTouchEvent(e);
+                if(e.getActionMasked()==MotionEvent.ACTION_UP&&tap){
+                    tapX=e.getX();tapY=e.getY();
+                    performClick();
+                    tap=false;
+                }
+            }
             return true;
         }
-        @Override public boolean performClick() {super.performClick();return true;}
+        @Override public boolean performClick(){
+            if(getDrawable()==null)return super.performClick();
+            if(factor>1.01f)reset();
+            else scaleAt(2f,tap?tapX:getWidth()/2f,tap?tapY:getHeight()/2f);
+            super.performClick();
+            return true;
+        }
+        @Override public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo node){
+            super.onInitializeAccessibilityNodeInfo(node);
+            node.removeAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_CLICK);
+            if(getDrawable()==null){
+                node.setClickable(false);
+                return;
+            }
+            boolean en=ChurchDate.language.getLanguage().equals("en");
+            String current=(en?"Zoom ":"Масштаб ")+Math.round(factor*100)+"%";
+            if(android.os.Build.VERSION.SDK_INT>=30)node.setStateDescription(current);
+            else node.setContentDescription(getContentDescription()+" · "+current);
+            String action=factor>1.01f?(en?"Fit to screen":"Вписати в екран"):getContext().getString(R.string.zoom_in);
+            node.addAction(new AccessibilityNodeInfo.AccessibilityAction(
+                    AccessibilityNodeInfo.AccessibilityAction.ACTION_CLICK.getId(),action));
+        }
+        @Override public boolean onKeyDown(int code,KeyEvent event){
+            if(getDrawable()==null||event.isCtrlPressed()||event.isAltPressed()||event.isMetaPressed())return super.onKeyDown(code,event);
+            float oldX=dx,oldY=dy;
+            switch(code){
+                case KeyEvent.KEYCODE_PLUS:case KeyEvent.KEYCODE_EQUALS:case KeyEvent.KEYCODE_NUMPAD_ADD:zoom(1.5f);return true;
+                case KeyEvent.KEYCODE_MINUS:case KeyEvent.KEYCODE_NUMPAD_SUBTRACT:zoom(1f/1.5f);return true;
+                case KeyEvent.KEYCODE_0:case KeyEvent.KEYCODE_NUMPAD_0:reset();return true;
+                case KeyEvent.KEYCODE_DPAD_LEFT:dx+=getWidth()/5f;break;
+                case KeyEvent.KEYCODE_DPAD_RIGHT:dx-=getWidth()/5f;break;
+                case KeyEvent.KEYCODE_DPAD_UP:dy+=getHeight()/5f;break;
+                case KeyEvent.KEYCODE_DPAD_DOWN:dy-=getHeight()/5f;break;
+                default:return super.onKeyDown(code,event);
+            }
+            place();
+            return dx!=oldX||dy!=oldY||super.onKeyDown(code,event);
+        }
     }
 }
