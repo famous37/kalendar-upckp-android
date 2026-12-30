@@ -50,3 +50,18 @@ for lang in ('uk','en'):
         except (KeyError,AssertionError):continue
         raise AssertionError(fault)
 print('Octoechos · both languages and eight rejected corruptions verified')
+
+# Retrieval line numbers may shift if a source site changes its navigation.
+# A repeat points to a rubric. It must expand to the preceding text, never a
+# second translation that could silently diverge from the original.
+for tone in range(1,9):
+    if ('angels',tone) in books:
+        for earlier,again in zip(books['penitential',tone][1]['odes'],books['angels',tone][1]['odes']):
+            same=again['irmos']
+            assert same['rubric']=='same_irmos_as_preceding_canon'
+            assert same['ref']==earlier['irmos']['ref']
+            assert same['source_incipit']==earlier['irmos']['source_incipit']
+    if ('friday',tone) in books:
+        friday=books['friday',tone][1]['sections'][0]['hymns']
+        assert friday[4]['rubric']=='repeat_preceding_sticheron'
+        assert friday[4]['ref']==friday[3]['id'] and friday[4]['source_incipit']==friday[3]['source_incipit']

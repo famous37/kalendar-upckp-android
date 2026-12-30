@@ -63,7 +63,8 @@
           "source_line": 44,
           "source_incipit": "Дева нескверная",
           "ref": "octoechos.weekday.1.fri.vespers.lord_i_have_cried.4",
-          "status": "existing_text_reference"
+          "status": "existing_text_reference",
+          "rubric": "repeat_preceding_sticheron"
         },
         {
           "id": "octoechos.weekday.1.fri.vespers.lord_i_have_cried.6",

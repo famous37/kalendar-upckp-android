@@ -232,6 +232,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 99. Додано канони повечір’я на п’ятницю й суботу. Спільний різдвяний ірмос четвертої пісні виправлено за грецьким і слов’янським текстами. All six weekday Compline canons of Tone 1 now have eight odes and the sessional hymn. The corrected Nativity irmos is reused across readers.
 
+100. Звірено початки текстів у 519 позиціях буденних служб. Виправлено покажчики й окремі місця перекладу. The 510 direct incipits and nine repeated positions were checked separately. Automated checks cover the two kinds of repetition.
+
 ### Повторна перевірка · Reproduce
 
 Use the extracted browser artifact from the verified run as `preview`. A raw repository checkout does not contain the generated engine and Bible packs.
