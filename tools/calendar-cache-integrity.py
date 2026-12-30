@@ -12,8 +12,9 @@ paths=json.loads(re.search(r'^const PRECACHE = (\[.*\]);$',src,re.M).group(1))
 assert len(set(paths))==len(paths)
 assert {'./index.html','./android-engine.mjs','./calendar.mjs'}<=set(paths)
 for lang in ('uk','en'):
-    for name in ('octoechos','psalter','readings','patristic'):
+    for name in ('psalter','readings','patristic'):
         assert './data/'+name+'-'+lang+'.json' in paths
+assert not any('octoechos' in path for path in paths)
 manifest={}
 for path in paths:
     file=(root/path).resolve()

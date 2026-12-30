@@ -1,6 +1,5 @@
 """Fail a preview build if a Scripture or patristic file is missing or mismatched."""
 import hashlib
-from octoechos_edition import verify_shape
 import json
 import sys
 import zipfile
@@ -11,15 +10,9 @@ def check(root):
     assert len(history)>=14 and all(e['uk'] and e['en'] and e['source']['url'].startswith('https://') for e in history)
     records=json.loads((root/paths[0]).read_bytes())
     assert records and all(s['uk']['name'] and s['en']['name'] and s['sources'] for s in records)
-    structure=None
     for lang in ('uk','en'):
-        filename=f'octoechos-{lang}.json'
-        book=json.loads((root/filename).read_bytes())
-        shape=[(b['key'],b['tone'],[len(group[1]) for group in b['groups']],b['day'],bool(b['evening'])) for b in book]
-        verify_shape(book)
-        assert structure is None or structure==shape
-        structure=shape
-        paths.append(filename)
+        if (root/f'octoechos-{lang}.json').exists():
+            raise ValueError('Unexpected legacy Octoechos data in '+str(root))
         groups=json.loads((root/f'psalter-{lang}.json').read_bytes())
         readings=json.loads((root/f'readings-{lang}.json').read_bytes())
         contexts=readings.pop('$chapters')
@@ -72,6 +65,7 @@ if __name__=='__main__':
     paths=check(root)
     if len(sys.argv)>2:
         with zipfile.ZipFile(sys.argv[2]) as apk:
+            assert not any(entry.startswith('assets/octoechos-') for entry in apk.namelist())
             for path in paths:
                 if apk.read('assets/'+path)!=(root/path).read_bytes():raise ValueError('APK asset mismatch '+path)
         print('APK entries verified')

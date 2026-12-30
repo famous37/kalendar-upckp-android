@@ -64,14 +64,13 @@ public class NextCalendarTest {
                 .check(matches(isAssignableFrom(android.widget.EditText.class)));
         rule.getScenario().onActivity(a->assertEquals(selected,a.date.jdn));
     }
-    @Test public void serviceRolesKeepTheSelectedDay(){
+    @Test public void compactServiceKeepsTheSelectedDay(){
         pascha();
-        for(int i=0;i<3;i++){
-            int role=i;
-            rule.getScenario().onActivity(a->OfficeReader.show(a,a.date,role));
-            title(ServicePlan.roles(false)[i]);
-            pressBack();
-        }
+        rule.getScenario().onActivity(a->ServicePage.show(a,a.date));
+        title("До богослужіння");
+        for(String removed:new String[]{"Октоїх","Піснеспіви дня","Читання за службами","Для читця й хору"})
+            onView(withText(removed)).inRoot(isDialog()).check(androidx.test.espresso.assertion.ViewAssertions.doesNotExist());
+        pressBack();
         rule.getScenario().onActivity(a->assertEquals(CalendarMath.gregorianToJdn(2027,5,2),a.date.jdn));
     }
     @Test public void printAndAlerts(){
@@ -104,9 +103,7 @@ public class NextCalendarTest {
         pascha();
         rule.getScenario().onActivity(a->ServicePage.show(a,a.date));
         title("До богослужіння");
-        onView(withText("Піснеспіви дня")).inRoot(isDialog()).perform(ReaderTestActions.safeScrollTo(),click());
-        title("Піснеспіви дня");pressBack();pressBack();
-        rule.getScenario().onActivity(a->LiturgicalDetails.show(a,a.date));
+        onView(withText("Читання та устав")).inRoot(isDialog()).perform(ReaderTestActions.safeScrollTo(),click());
         onView(withText(allOf(containsString("Ін."),containsString("1:1–17")))).inRoot(isDialog())
             .perform(ReaderTestActions.safeScrollTo(),click());
         title("Святе Письмо");
@@ -120,7 +117,7 @@ public class NextCalendarTest {
                 SystemClock.sleep(200);
             }
         }
-        pressBack();pressBack();
+        pressBack();pressBack();pressBack();
     }
     @Test public void launcherLabelsAndAdaptiveLayers(){
         rule.getScenario().onActivity(a->{
