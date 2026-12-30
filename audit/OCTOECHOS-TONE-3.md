@@ -61,3 +61,27 @@ Monday Vespers and Tuesday Matins and Beatitudes. Both Slavonic witnesses preser
 [Слов’янський текст](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/3_5.html) 23–62, 149–175, 336–363 · [Паралель](https://octoechos.org/t3-5-thursday.html) 433–471, 558–584, 745–776 · [Грецьке видання](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone3Thu.htm) 2–116, 665–713 · [Вечірня](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-3-sereda/) 246–287 · [Четвер](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-3-chetver/) 22–47, 217–243.
 
 В обох мовах перевірено 31 місце у групах 7, 4, 3, 4, 3, 4, 6. Додано 26 текстів, 5 посилань. Стихири Миколаю 40, 44, 47 подано за відсутности Мінеї. Повтор сідального після другої кафизми підтверджено рядками 164, 573 та 38. В українському тексті рядки 40 і 234 поєднують піснеспіви з попередніми стихами. У грецькому виданні перша стихира містить прохання про мир, у двох слов’янських та українському — про смирення. Прикінцеве перелічення апостолів зберігає слов’янський порядок.
+
+## Tone 3 Friday hymns
+
+Seven sections of 7, 4, 3, 4, 3, 4 and 6 hymns include eight doxology cues. Both martyr stichera and the opening Beatitude also occur on Monday. Two sessional hymns recur from Wednesday.
+
+Both languages passed a separate render with the calendar generator. 7 groups, 31 positions, 26 new bilingual texts and 5 references. All references resolved. The translations await editorial review.
+
+- [Source](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/3_6.html)
+- [Parallel source](https://octoechos.org/t3-6-friday.html)
+- [Greek comparison](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone3Fri.htm)
+- [Ukrainian comparison source](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-3-pyatnytsya/)
+- [Ukrainian vespers source](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-3-chetver/)
+
+Checked on 2026-12-30. Slavonic 23–59, 146–169 and 346–372. Ukrainian Thursday Vespers 246–283, Friday Matins and Beatitudes 22–48 and 226–254. Greek line numbers mark counterparts, sometimes in other sections.
+
+Thursday Vespers, Friday Matins and the Beatitudes in Slavonic order. Fixed psalm verses and the canons are separate. The third set of sessional hymns accompanies the third recitation.
+
+- The Slavonic heading at 37 and its Ukrainian counterpart at 260 introduce three more stichera to the Theotokos without a condition about the Menaion. The Greek opening set differs.
+- The parallel Slavonic text explicitly names this a Cross-Theotokion. The Greek places it at the Vespers aposticha.
+- Friday uses the plural form of the verb of veneration, Wednesday and Greek 55 the singular. The Greek also includes a victory of the king.
+- Friday calls Christ the Benefactor, Wednesday the Giver of life. The order of the first two sets of sessional hymns differs in Greek.
+- Friday has a petition to the crucified Lord where the corresponding Wednesday text has a declaration of worship.
+- Greek 657 helps clarify the compressed Slavonic wording about Christ assuming our nature. The Slavonic reference to food is retained.
+- The Slavonic address to the upright Spirit, the Comforter, differs from the Greek reference to the Holy Spirit and the unconfused Godhead.
