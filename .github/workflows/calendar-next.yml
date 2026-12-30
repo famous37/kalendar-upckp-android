@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: calendar-next-${{ github.ref }}
+  group: calendar-next-${{ github.sha }}
   cancel-in-progress: true
 jobs:
   android:

@@ -70,6 +70,10 @@ final class DayPage {
             page.addView(ui.link(R.drawable.ic_date_jump,related.label,detail,()->a.openRelatedDay(related.jdn)));
         }
         page.addView(ui.link(R.drawable.ic_book, date.locale.getLanguage().equals("en")?"Readings and rubrics":"Читання та устав","",()->LiturgicalDetails.show(a,date)));
+        boolean en=date.locale.getLanguage().equals("en");
+        java.util.List<String> events=PersonalCalendar.onDay(a,date);
+        page.addView(ui.link(R.drawable.ic_cross_book,en?"Prayer list and name days":"Пом’яник та іменини",
+                events.isEmpty()?"":String.join("\n",events),()->PersonalCalendar.show(a)));
         if (!record.saints.isEmpty()) ui.heading(page,a.getString(R.string.saints));
         LinearLayout footer=ui.row();
         ui.pad(footer,0,0,0,12);

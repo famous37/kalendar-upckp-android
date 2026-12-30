@@ -18,6 +18,23 @@ try {
   await page.locator('.cover-date').waitFor();
   await page.locator('#mark svg').waitFor();
   assert.ok((await page.locator('.cover-date').textContent()).includes('25'));
+  // Day sharing must not replace the recipient's preference or leak private entries.
+  await page.goto(base+'#date=2027-01-07&style=revised');
+  await page.locator('[data-action=restoreStyle]').waitFor();
+  assert.equal(await page.evaluate(()=>localStorage.getItem('upckp_style')),null);
+  await page.locator('[data-action=restoreStyle]').click();
+  await page.locator('[data-action=personal]').click();
+  await page.locator('[data-personal=add][data-type=health]').click();
+  await page.locator('#personal-name').fill('PrivateTestEntry');
+  await page.locator('.personal form').evaluate(f=>f.requestSubmit());
+  await page.locator('.personal-entry').waitFor();
+  await page.locator('#dialog [data-action=close]').click();
+  await page.evaluate(()=>Object.defineProperty(navigator,'share',{configurable:true,value:async data=>{window.dayShare=data}}));
+  await page.locator('[data-action=share]').click();
+  const data=await page.evaluate(()=>window.dayShare);
+  assert.equal(data.url,base+'#date=2027-01-07&style=julian');
+  assert.ok(!JSON.stringify(data).includes('PrivateTestEntry'));
+  await page.evaluate(()=>{localStorage.removeItem('upckp_personal_v1');delete navigator.share});
   const nav=async()=>await page.locator('#mobileNav').isVisible()?'#mobileNav':'#desktopNav';
   // Check computed opacity after cascade and breakpoint changes, including dialog overlays.
   async function checkGlass(selector){

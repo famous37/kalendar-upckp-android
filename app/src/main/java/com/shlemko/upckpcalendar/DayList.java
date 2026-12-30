@@ -14,6 +14,7 @@ final class DayList extends RecyclerView {
     DayList(MainActivity a,View header,List<String> saints,View footer){
         super(a);
         CalendarUi ui=a.ui;
+        ChurchDate viewedDate=a.date;
         setTag("day_list");
         int gutter=ui.page().getPaddingLeft();
         setPadding(gutter,0,gutter,0);
@@ -40,11 +41,24 @@ final class DayList extends RecyclerView {
                 row.setLayoutParams(new RecyclerView.LayoutParams(-1,-2));
                 TextView text=ui.reading("",CalendarUi.READING_SP,ui.ink);
                 text.setTextIsSelectable(true);
-                ui.pad(text,0,8,0,8);row.addView(text,ui.box(-1,-2));ui.rule(row);
+                ui.pad(text,0,8,0,8);
+                LinearLayout line=ui.row();
+                line.setGravity(android.view.Gravity.CENTER_VERTICAL);
+                line.addView(text,ui.flex());
+                line.addView(ui.icon(R.drawable.ic_date_jump,ui.accent,"",()->{}),ui.box(48,48));
+                row.addView(line,ui.box(-1,-2));
+                ui.rule(row);
                 return new Holder(row,text);
             }
             @Override public void onBindViewHolder(Holder holder,int position){
-                if(holder.text!=null)holder.text.setText(saints.get(position-1));
+                if(holder.text!=null){
+                    String saint=saints.get(position-1);
+                    holder.text.setText(saint);
+                    View add=((ViewGroup)holder.text.getParent()).getChildAt(1);
+                    add.setContentDescription(("en".equals(viewedDate.locale.getLanguage())?
+                            "Add name day · ":"Додати іменини · ")+saint);
+                    add.setOnClickListener(v->PersonalCalendar.addSaint(a,viewedDate,saint));
+                }
             }
         });
     }

@@ -317,3 +317,9 @@ dialog[data-kind=reader] .dialog-body>.rubrics{max-inline-size:var(--reading-wid
     background:rgb(var(--bar-rgb));backdrop-filter:none;-webkit-backdrop-filter:none;text-shadow:none
   }
 }
+
+.saint{display:flex;align-items:center;gap:8px}
+.saint>span{flex:1;min-width:0}
+.saint button{flex:none;color:var(--accent);min-width:44px;min-height:44px}
+.personal-day .name small{display:block;overflow-wrap:anywhere}
+.personal-day>svg:first-child{width:24px;height:24px;flex:none;color:var(--accent)}
