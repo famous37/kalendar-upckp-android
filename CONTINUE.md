@@ -12,7 +12,7 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 ### Наступний блок · Next work
 
-- Етап 122. Перевірити відновлення та продовжити канони другого гласу. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
+- Етап 123. Додати канони повечір’я другого гласу, починаючи з понеділка. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
 - Check Greek, Slavonic and Ukrainian witnesses. Review both generated indices with `python3 tools/build-octoechos.py --refresh-index`. Keep one commit per block.
 - Для 25 травня при збігу з Вознесінням потрібен окремий місцевий припис. Слово «спасительному» лишено без наголосу до прямого підтвердження. The 25 May coincidence and the unmarked adjective still need direct local evidence.
 
@@ -277,6 +277,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 120. Звірено 190 позицій першого гласу щодо вказівок Мінеї. Added independent rubric tests across the twelve weekday selections.
 
 121. Додано 64 українські сторінки та 64 англійські PDF як зовнішні покликання за гласом. The offline reader still loads only bundled texts.
+
+122. З чистої копії відновлено 924 файли етапу 121. Додано перевірку складу за гласом і днем, писемности обох перекладів та використання кожного запису. Both packs remain byte-identical.
 
 ### Повторна перевірка · Reproduce
 

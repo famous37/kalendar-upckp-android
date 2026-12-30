@@ -1,5 +1,6 @@
 """Check pack structure, source resolution and rejection of broken references."""
 import copy, json, runpy, sys
+from octoechos_edition import TONES, check_translation, verify_shape
 from pathlib import Path
 module = runpy.run_path(str(Path(__file__).with_name('build-octoechos.py')))
 records,books = module['load']()
@@ -8,20 +9,17 @@ for lang in ('uk','en'):
     pack=render(records,books,lang)
     if len(sys.argv)>1:
         assert json.loads((Path(sys.argv[1])/f'octoechos-{lang}.json').read_text())==pack
-    assert [sum(b['tone']==t for b in pack) for t in range(1,9)]==[27,9]+[3]*6
-    assert sum(len(b['groups']) for b in pack)==426
+    verify_shape(pack)
     compline=[b for b in pack if b['key'].startswith('theotokos_supplicatory')]
-    assert len(compline)==6
-    assert [b['day'] for b in compline]==[2,3,4,5,6,7]
+    assert [b['day'] for b in compline if b['tone']==1]==[2,3,4,5,6,7]
     assert [sum(b['day']==d and b['tone']==1 for b in pack) for d in range(1,8)]==[3,4,4,4,4,4,4]
-    assert all(b['day']==1 for b in pack if b['tone']>2)
-    assert [b['day'] for b in pack if b['tone']==2]==[1,1,1]+list(range(2,8))
-    second_monday=next(b for b in pack if b['tone']==2 and b['day']==2)
+    second_monday=next(b for b in pack if b['tone']==2 and b['key']=='monday')
     conditional='коли немає Мінеї' if lang=='uk' else 'if there is no Menaion'
     assert [i for i,v in enumerate(second_monday['groups'][0][1]) if conditional in v[0]]==[3,4,5]
     assert all(bool(b['evening'])==(b in compline) for b in pack)
-    assert [b['ukEdition'].split('/')[-2] for b in compline]==[
-        'hlas-1-'+d for d in ['nedilya','ponedilok','vivtorok','sereda','chetver','pyatnytsya']]
+    for tone,(_,count,_,_,_) in TONES.items():
+        assert [b['ukEdition'].split('/')[-2] for b in compline if b['tone']==tone]==[
+            f'hlas-{tone}-'+d for d in ['nedilya','ponedilok','vivtorok','sereda','chetver','pyatnytsya'][:count]]
     for b in compline:
         assert ('тричі' if lang=='uk' else 'three times') in b['beforeSessional']
         assert ('Достойно' if lang=='uk' else 'truly meet') in b['closing']
@@ -134,3 +132,26 @@ saturday_two=books['saturday',2][1]['sections']
 assert [len(section['hymns']) for section in saturday_two]==[7,4,4,4,5,5,6]
 opening=saturday_two[0]['hymns']
 assert opening[1]['rubric']=='repeat_preceding_sticheron' and opening[1]['ref']==opening[0]['id']
+
+# Swaps and substitutions must fail even when the overall row count is unchanged.
+def expect_failure(fn,*args):
+    try:
+        fn(*args)
+    except AssertionError:
+        return
+    raise AssertionError('accepted a corrupted edition')
+
+for bad in ('', 'Lord Бог', 'Слово\u200b','Бoг',' слова','Слово\n'):
+    expect_failure(check_translation,dict(id='test',uk=bad,en='Word'))
+expect_failure(check_translation,dict(id='test',uk='Слово',en='Wоrd'))
+broken=copy.deepcopy(pack)
+broken[0]['day'],broken[3]['day']=broken[3]['day'],broken[0]['day']
+expect_failure(verify_shape,broken)
+broken=copy.deepcopy(pack)
+broken[-1]['groups'][0][1].append(broken[0]['groups'][0][1].pop())
+expect_failure(verify_shape,broken)
+orphan=copy.deepcopy(records)
+# A duplicated string must never conceal an unreachable record.
+orphan['unreachable']=dict(next(x for x in records.values() if 'id' in x),id='unreachable')
+expect_failure(render,orphan,books,'uk')
+print('Verified source IDs, scripts, section counts and service days by tone')

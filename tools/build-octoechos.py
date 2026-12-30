@@ -3,6 +3,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from octoechos_edition import WEEKDAYS, BILINGUAL_RECORDS, check_translation, expected_books, verify_shape
 
 ROOT = Path(__file__).resolve().parents[1]
 JAVA = ROOT / 'app/src/main/java/com/shlemko/upckpcalendar'
@@ -48,7 +49,6 @@ DOXOLOGY = {
     'glory': ('Слава…','Glory…'), 'both_now': ('І нині…','Both now…'),
     'glory_both_now': ('Слава… І нині…','Glory… Both now…')
 }
-WEEKDAYS=('monday','tuesday','wednesday','thursday','friday','saturday')
 EVENINGS=(('У неділю ввечері','Sunday evening'),('У понеділок увечері','Monday evening'),
           ('У вівторок увечері','Tuesday evening'),('У середу ввечері','Wednesday evening'),
           ('У четвер увечері','Thursday evening'),('У п’ятницю ввечері','Friday evening'))
@@ -90,8 +90,7 @@ def load():
             return
         if 'uk' in node or 'en' in node:
             assert node['id'] not in records and node['kind'] in KINDS
-            for lang in ('uk','en'):
-                assert node[lang].strip() and '\ufffd' not in node[lang],node['id']
+            check_translation(node)
             records[node['id']] = node
         for value in node.values():
             register(value)
@@ -142,17 +141,18 @@ def load():
                     assert [h.get('doxology') for h in ode['hymns']]==[None,None,'glory','both_now']
             for canon in data.get('canons',[data]):
                 add(canon['canon'],data['tone'],data['source_url'],canon,WEEKDAYS.index(data['liturgical_day'])+2)
-    expected = {(key,n) for key in BOOKS for n in range(1,9 if key in list(BOOKS)[:3] else 2)}
-    expected.update((day,2) for day in WEEKDAYS[:6])
-    assert set(books)==expected and len(records)==1591+88
+    assert {key:item[2] for key,item in books.items()}==expected_books()
+    assert sum('id' in item for item in records.values())==BILINGUAL_RECORDS
     return records,books
 
 
 def render(records,books,lang):
     i = int(lang=='en')
+    used=set()
     def verse(entry):
         ref=entry.get('ref')
         row=records[ref] if ref else entry
+        if 'id' in row:used.add(row['id'])
         assert row['kind']==entry.get('kind','irmos')
         flag=row.get('status')
         assert flag in (None,'provisional_variant_needs_witness_verification')
@@ -207,6 +207,9 @@ def render(records,books,lang):
             comparison=book['ukrainian_comparison_source_url']
             assert re.fullmatch(r'https://parafia[.]org[.]ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-[1-8]-[a-z-]+(?:-2)?/',comparison)
             out[-1]['ukEdition']=comparison
+    unused={key for key,row in records.items() if 'id' in row}-used
+    assert not unused,sorted(unused)
+    verify_shape(out)
     return out
 
 
@@ -243,8 +246,7 @@ if __name__=='__main__':
     for lang,pack in zip(('uk','en'),packs):
         lines=[entry for book in pack for _,group in book['groups'] for entry in group]
         print(lang,len(pack),'selections',len(lines),'texts',sum(v[2] for v in lines),'provisional placements')
-        assert len(lines)==1892 and len({v[1] for v in lines})>650
-        assert all(any(x[lang]==line[1] for line in lines) for x in records.values() if 'id' in x)
+        assert len({v[1] for v in lines})>650
         for target in targets:
             folder=Path(target)
             folder.mkdir(exist_ok=True,parents=True)
