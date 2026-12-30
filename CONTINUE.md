@@ -12,7 +12,7 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 ### Наступний блок · Next work
 
-- Етап 129. Перевірити спільне читання канонів на Android і цілість посилань. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
+- Етап 130. Додати обидва канони утрені другого гласу на понеділок і звірити їхні приписи. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
 - Check Greek, Slavonic and Ukrainian witnesses. Review both generated indices with `python3 tools/build-octoechos.py --refresh-index`. Keep one commit per block.
 - Для 25 травня при збігу з Вознесінням потрібен окремий місцевий припис. Слово «спасительному» лишено без наголосу до прямого підтвердження. The 25 May coincidence and the unmarked adjective still need direct local evidence.
 
@@ -291,6 +291,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 127. Усі шість повечір’їв другого гласу. На п’ятницю й суботу додано 82 позиції. У двох мовних пакетах тепер по 60 добірок, 480 розділів і 2 138 позицій. The Saturday fourth ode retains a troparion absent from one comparison edition.
 
 128. Уточнено перший воскресний ірмос другого гласу за грецьким текстом. Shared Java and generated texts agree for the Sunday canon and three Compline selections.
+
+129. Додано два сценарії Android для спільного читання, суботньої умови та цивільного вечора. Ten reader scenarios are ready for device testing. The damaged-pack test rejects a missing or mismatched canon partner. Device execution is pending.
 
 ### Повторна перевірка · Reproduce
 

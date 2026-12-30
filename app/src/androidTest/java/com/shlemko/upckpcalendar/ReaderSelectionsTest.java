@@ -117,6 +117,19 @@ public class ReaderSelectionsTest {
         for(String lang:new String[]{"uk","en"}){
             JSONArray data=new JSONArray(Artwork.assetText(app,"octoechos-"+lang+".json"));
             OctoechosReader.validate(data);
+            JSONObject entry=null;
+            for(int i=0;i<data.length();i++){
+                JSONObject candidate=data.getJSONObject(i);
+                if(candidate.has("paired")){entry=candidate;break;}
+            }
+            assertNotNull(entry);
+            JSONArray links=(JSONArray)entry.remove("paired");
+            rejects(data);
+            String key=links.getString(0);
+            entry.put("paired",links.put(0,"wrong"));
+            rejects(data);
+            links.put(0,key);
+            OctoechosReader.validate(data);
             JSONObject first=data.getJSONObject(0);
             JSONArray group=first.getJSONArray("groups").getJSONArray(0).getJSONArray(1);
             JSONArray verse=group.getJSONArray(0);
@@ -178,6 +191,47 @@ public class ReaderSelectionsTest {
         contains("Wednesday · hymns");
         excludes("Tuesday · hymns");
         pressBack();
+        checkDay();
+    }
+
+    @Test public void pairedReadingKeepsBothCanonsAndTheSaturdayCondition(){
+        rule.getScenario().onActivity(a->OctoechosReader.show(a,pascha(Locale.ENGLISH)));
+        awaitRow("Saturday · hymns");
+        excludes("Matins · both canons by ode");
+        choose("Day of service","Saturday");
+        contains("When there is no Menaion or at a memorial over kollyva");
+        openRow("Matins · both canons by ode");
+        openRow("Ode 8");
+        contains("The Magnificat with refrains");
+        pressBack();
+        openRow("Ode 9");
+        contains("Saturday · canon to the saints at Matins");
+        contains("Saturday · canon for the departed when there is no Menaion or at the memorial over kollyva");
+        selectable("With joy let us honour the sacred contests");
+        selectable("As the merciful God who loves mankind");
+        pressBack();pressBack();
+        contains("Saturday · hymns");
+        excludes("Friday · hymns");
+        pressBack();
+        checkDay();
+    }
+
+    @Test public void secondToneComplineDistinguishesLiturgicalAndCivilDay(){
+        rule.getScenario().onActivity(a->OctoechosReader.show(a,pascha(Locale.forLanguageTag("uk-UA"))));
+        awaitRow("Вівторок · піснеспіви");
+        choose("Глас","Глас 2");
+        choose("День служби","Понеділок");
+        contains("У неділю ввечері");
+        openRow("На понеділок · похвальний канон Богородиці на повечір’ї");
+        contains("Глас 2 · У неділю ввечері");
+        openRow("Пісня 1");
+        selectable("Колись сила, могутніша за всяку зброю");
+        pressBack();pressBack();
+        choose("День служби","Субота");
+        openRow("На суботу · канон Богородиці на повечір’ї");
+        openRow("Пісня 9");
+        contains("Після канону — «Достойно є…» і поклін. Трисвяте. Після «Отче наш» — тропар. Далі за звичаєм і відпуст.");
+        pressBack();pressBack();pressBack();
         checkDay();
     }
 
