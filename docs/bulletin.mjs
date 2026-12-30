@@ -38,10 +38,29 @@ footer{margin-top:1.3em;padding-top:.8em;border-top:1px solid #692438;font:9pt A
 @media print{header{display:none}body{background:white}main{padding:0;margin:0;width:100%;max-width:none}aside{break-after:avoid}}
 `;
 
-export function showBulletin({state,tr,open,esc,fd,rec,exactTitles,styleLabel,weekday,toast}){
-  const week=bulletinWeek(state.j,rec,exactTitles);
+export function drawDateCode(bits){
+  const n=Math.sqrt(bits.length);
+  if(!Number.isInteger(n)||n<21||n>177||/[^01]/.test(bits))throw Error('Invalid date code');
+  let path='';
+  for(let y=0;y<n;y++){
+    let x=0;
+    while(x<n){
+      if(bits[y*n+x]==='0'){x++;continue}
+      const start=x++;
+      while(x<n&&bits[y*n+x]==='1')x++;
+      path+='M'+(start+4)+' '+(y+4)+'h'+(x-start)+'v1H'+(start+4)+'z';
+    }
+  }
+  return {size:n+8,path};
+}
+
+export function showBulletin({state,tr,open,esc,fd,rec,exactTitles,styleLabel,weekday,toast,parishRange,parishQr,styleIndex}){
+  const options=[tr('Тиждень','Week'),tr('Місяць','Month'),tr('Великий піст · Чотиридесятниця','Great Lent · Forty Days'),tr('Страсна седмиця','Holy Week')];
+  const indices=styleIndex(),anchor=state.j;
+  const period=mode=>JSON.parse(parishRange(anchor,indices,mode));
+  const label=mode=>period(mode).map(j=>fd(jdnToGreg(j))).join(' – ');
   const title=tr('Парафіяльний вісник','Parish bulletin');
-  const range=fd(jdnToGreg(week[0].j))+' – '+fd(jdnToGreg(week[week.length-1].j));
+  const range=label(0);
   const heading=styleLabel(state.style)+' · '+tr('Цивільні дати','Civil dates');
   const fields=[
     ['parish',tr('Назва парафії','Parish name'),90,1],
@@ -54,10 +73,24 @@ export function showBulletin({state,tr,open,esc,fd,rec,exactTitles,styleLabel,we
   open(title,'<form id="parishBulletin" class="personal" autocomplete="off"><h3>'+esc(range)+'</h3>'+
     '<p class="muted">'+esc(heading)+'</p><p>'+tr('Усі поля можна залишити порожніми. Заповнені поля з’являться тільки у віснику.',
       'All fields are optional. The text you enter appears only in the bulletin.')+'</p>'+
+    '<label>'+tr('Період','Period')+'<select name="period">'+options.map((text,i)=>'<option value="'+i+'">'+esc(text)+'</option>').join('')+'</select></label>'+
+    '<label>'+tr('Формат паперу','Paper size')+'<select name="paper"><option>A4</option><option>A5</option><option>A6</option></select></label>'+
+    '<label class="layout-check"><input type="checkbox" name="qr">'+tr('QR-код на кожен день','QR code for each day')+'</label>'+
+    '<small>'+tr('Код містить лише посилання на дату й календарний стиль.','Each code links only to the public date and calendar style.')+'</small>'+
     fields.map(input).join('')+'<p class="personal-error" role="alert"></p><button type="submit" class="text-button">'+
-    tr('Попередній перегляд · A4','Preview · A4')+'</button></form>','parishBulletin');
+    tr('Попередній перегляд','Preview')+'</button></form>','parishBulletin');
   const form=document.getElementById('parishBulletin');
+  const choice=form.elements.namedItem('period');
+  choice.onchange=()=>{form.querySelector('h3').textContent=label(choice.selectedIndex)};
   form.onsubmit=event=>{
+    const mode=choice.selectedIndex,[start,end]=period(mode),range=options[mode]+' · '+label(mode);
+    const paper=form.elements.namedItem('paper').selectedIndex,printCode=form.elements.namedItem('qr').checked;
+    const [format,width,height,padding,initial]=[['A4',210,297,13,11.5],['A5',148,210,9,10.5],['A6',105,148,7,10]][paper];
+    const week=[];
+    for(let j=start;j<=end;j++){
+      const e=rec(j);
+      week.push({j,title:exactTitles(e).filter(Boolean).join(' · ')||e.saints?.[0]||e.note||'',fast:e.fasting||''});
+    }
     event.preventDefault();
     const values=fields.map(([id])=>form.elements.namedItem(id).value.trim());
     const error=form.querySelector('.personal-error');
@@ -75,7 +108,12 @@ export function showBulletin({state,tr,open,esc,fd,rec,exactTitles,styleLabel,we
     doc.documentElement.lang=state.lang;
     doc.title=title;
     const viewport=doc.createElement('meta');viewport.name='viewport';viewport.content='width=device-width, initial-scale=1';
-    const css=doc.createElement('style');css.textContent=style;doc.head.append(viewport,css);
+    const css=doc.createElement('style');css.textContent=style+
+      '@page{size:'+width+'mm '+height+'mm;margin:'+padding+'mm}'+
+      'main{width:'+width+'mm;padding:'+padding+'mm}.date-code{width:21mm;height:21mm;float:right;margin-left:2mm}'+
+      '.row>div+div{display:flow-root}.row{break-inside:avoid-page}'+
+      (paper===2?'.row{grid-template-columns:1fr;gap:.3em}.date small{display:inline;margin-left:.6em}':'')+
+      '@media print{main{width:100%;padding:0}}';doc.head.append(viewport,css);
     const node=(parent,tag,text,cls)=>{
       const el=doc.createElement(tag);if(text)el.textContent=text;if(cls)el.className=cls;parent.append(el);return el;
     };
@@ -90,6 +128,15 @@ export function showBulletin({state,tr,open,esc,fd,rec,exactTitles,styleLabel,we
       const row=node(article,'section','','row');
       const date=node(row,'div',weekday(d.j),'date');node(date,'small',fd(jdnToGreg(d.j),false));
       const text=node(row,'div');
+      if(printCode){
+        const {size,path}=drawDateCode(parishQr(d.j,indices));
+        const svg=doc.createElementNS('http://www.w3.org/2000/svg','svg');
+        svg.setAttribute('viewBox','0 0 '+size+' '+size);
+        svg.setAttribute('class','date-code');svg.setAttribute('role','img');
+        svg.setAttribute('aria-label','QR · '+fd(jdnToGreg(d.j)));
+        const ink=doc.createElementNS(svg.namespaceURI,'path');
+        ink.setAttribute('d',path);ink.setAttribute('fill','black');svg.append(ink);text.append(svg);
+      }
       if(d.title)node(text,'h3',d.title);
       if(d.fast)node(text,'small',d.fast);
     }
@@ -99,13 +146,13 @@ export function showBulletin({state,tr,open,esc,fd,rec,exactTitles,styleLabel,we
     node(main,'footer',tr('Церковний календар · Василь Шлемко','Orthodox Church Calendar · Vasyl Shlemko'));
     // Measure using paper dimensions even when the preview is open on a phone.
     const probe=main.cloneNode(true);
-    probe.style.cssText='position:absolute;left:-10000px;top:0;width:182mm;max-width:none;visibility:hidden;padding:0';
-    for(const row of probe.querySelectorAll('.row'))row.style.cssText='grid-template-columns:24% minmax(0,1fr);gap:1em';
-    for(const label of probe.querySelectorAll('.date small'))label.style.cssText='display:block;margin-left:0';
+    probe.style.cssText='position:absolute;left:-10000px;top:0;width:'+(width-2*padding)+'mm;max-width:none;visibility:hidden;padding:0';
+    if(paper!==2)for(const row of probe.querySelectorAll('.row'))row.style.cssText='grid-template-columns:24% minmax(0,1fr);gap:1em';
+    if(paper!==2)for(const label of probe.querySelectorAll('.date small'))label.style.cssText='display:block;margin-left:0';
     doc.body.append(probe);
-    for(const pt of [11.5,11,10.5,10,9.5]){
+    for(let pt=initial;pt>=9.5;pt-=.5){
       doc.body.style.fontSize=pt+'pt';
-      if(probe.offsetHeight<=267*96/25.4)break;
+      if(week.length>7||probe.offsetHeight<=(height-2*padding-3)*96/25.4)break;
     }
     probe.remove();
   };

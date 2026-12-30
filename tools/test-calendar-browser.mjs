@@ -113,6 +113,16 @@ try {
   for(const [action,form] of [['dayLayout','#dayLayout'],['bulletin','#parishBulletin'],['alerts','#alertExport'],['synaxarion','#saintLibrary > select']]){
     await page.locator('#dialog [data-action='+action+']').click();
     await page.locator(form).waitFor();
+    if(action==='bulletin'){
+      await page.selectOption('#parishBulletin [name=period]','3');
+      await page.selectOption('#parishBulletin [name=paper]','A6');
+      await page.check('#parishBulletin [name=qr]');
+      const [preview]=await Promise.all([page.waitForEvent('popup'),page.click('#parishBulletin button[type=submit]')]);
+      await preview.locator('.date-code').first().waitFor();
+      assert.equal(await preview.locator('main article .row').count(),6);
+      assert.equal(await preview.locator('.date-code path').count(),6);
+      await preview.close();
+    }
     if(action==='synaxarion'){
       await page.locator(form).selectOption({index:1});
       assert.equal(await page.locator('[data-saint-list] summary').count(),12);

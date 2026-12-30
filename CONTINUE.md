@@ -116,6 +116,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 42. Чотири формати й чотири види листівки. Ім’я вводиться вручну, для цитати обов’язкове джерело, тропарі доступні лише за наявности тексту. Test the 4K, square, portrait and story layouts with the selected language.
 
+43. Парафіяльний друк A4, A5, A6 на тиждень, місяць, Чотиридесятницю та Страсну седмицю. QR-коди кожної дати за бажанням. Print weekly, monthly, Lenten and Holy Week editions. Round-trip the date and style with an independent QR decoder.
+
 ### Повторна перевірка · Reproduce
 
 Run with the extracted web preview as the first directory and the APK as the last argument to the Python checker.

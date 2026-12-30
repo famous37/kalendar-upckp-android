@@ -2,6 +2,17 @@ package com.shlemko.upckpcalendar;
 import org.junit.Test;
 import static org.junit.Assert.*;
 public class ParishDatesTest {
+    @Test public void independentDecoderRecoversOnlyDateAndStyle() throws Exception {
+        for(CalendarStyle style:CalendarStyle.values()){
+            int j=CalendarMath.gregorianToJdn(2027,5,2);
+            String bits=ParishDates.qr(j,style);
+            int n=(int)Math.sqrt(bits.length());
+            boolean[][] code=new boolean[n][n];
+            for(int y=0;y<n;y++)for(int x=0;x<n;x++)code[y][x]=bits.charAt(y*n+x)=='1';
+            assertEquals(CalendarLink.day(new int[]{2027,5,2},style),
+                    new com.google.zxing.qrcode.decoder.Decoder().decode(code).getText());
+        }
+    }
     @Test public void weeksMonthsAndSeasonalBounds(){
         for(CalendarStyle style:CalendarStyle.values()){
             int j=CalendarMath.gregorianToJdn(2028,2,29);
