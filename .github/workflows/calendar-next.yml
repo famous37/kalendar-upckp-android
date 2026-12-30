@@ -52,7 +52,7 @@ jobs:
         if: github.ref == 'refs/heads/dev/calendar-next' && contains(github.event.head_commit.message, '[device]')
         run: |
           python3 tools/check-bilingual-packs.py app/src/main/assets app/build/outputs/apk/debug/app-debug.apk
-          cp app/src/main/assets/{saints-starter,saint-links,widget-thoughts,church-history}.json docs/data/
+          cp app/src/main/assets/{saints-starter,saint-links,saint-lives-uk,widget-thoughts,church-history}.json docs/data/
           python3 tools/check-bilingual-packs.py docs/data app/build/outputs/apk/debug/app-debug.apk
           version=$(python3 tools/test-calendar-version.py --apk-dir app/build/outputs/apk/debug)
           cd app/build/outputs/apk/debug

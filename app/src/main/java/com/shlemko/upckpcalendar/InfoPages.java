@@ -142,6 +142,9 @@ final class InfoPages {
         ui.above(page,ui.text(a.getString(R.string.developer_credit),BODY_SP,ui.muted),12);
         ui.above(page,ui.sectionLabel(a.getString(R.string.about_sources_heading)),16);
         ui.rule(page);
+        ui.above(page,ui.body(CalendarPreferences.language(a).getLanguage().equals("en")?
+                "Lives of the saints · Blahovist, Nasha Parafiia, Orthodox Church in America, Kharkiv Theological Seminary, Kyiv-Pechersk Patericon.":
+                "Житія святих · «Благовіст», «Наша Парафія», Православна Церква в Америці, Харківська духовна семінарія, Києво-Печерський патерик.",ui.ink),10);
         page.addView(ui.link(R.drawable.ic_book,a.getString(R.string.licenses),"",this::credits));
         page.addView(ui.link(R.drawable.ic_info,a.getString(R.string.about_privacy),"",()->ExternalLinks.open(a,ExternalLinks.PRIVACY)));
         return ui.scroll(page);
