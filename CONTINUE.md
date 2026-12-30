@@ -164,6 +164,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 66. Дванадцять двомовних житій, 22 прив’язки, дев’ять історичних подій та два індивідуальні зображення з каталогу. У тестах окремо перевірено обох Амфілохіїв. The Synaxarion now has 47 lives, 80 fixed links, 93 source links and 21 reviewed depictions. The timeline has 30 entries, including 14 independent events.
 
+67. Окремі тропарі й кондаки на дев’ять апостольських пам’ятей. Сім замінили загальний зразок, дві дати додано. [Texts and sources](audit/APOSTLE_HYMNS.md) document the reading translations and variant choices. Shared Android and browser logic keeps existing style restrictions.
+
 ### Повторна перевірка · Reproduce
 
 Use the extracted browser artifact from the verified run as `preview`. A raw repository checkout does not contain the generated engine and Bible packs.

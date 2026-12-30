@@ -57,19 +57,12 @@ final class CommonMenaion {
         new Entry(117,Kind.MONK,"Преподобний Антоній Великий","Venerable Anthony the Great","Антоній","Антонія","Антонію","Anthony"),
         new Entry(120,Kind.MONK,"Преподобний Євфимій Великий","Venerable Euthymius the Great","Євфимій","Євфимія","Євфимію","Euthymius"),
         new Entry(125,Kind.HIERARCH,"Святитель Григорій Богослов","St Gregory the Theologian","Григорій","Григорія","Григорію","Gregory"),
-        new Entry(425,Kind.APOSTLE,"Апостол і євангеліст Марко","Apostle and Evangelist Mark","Марко","Марка","Марку","Mark"),
-        new Entry(430,Kind.APOSTLE,"Апостол Яків Зеведеїв","Apostle James son of Zebedee","Яків","Якова","Якове","James"),
         new Entry(611,Kind.APOSTLES,"Апостоли Варфоломій і Варнава","Apostles Bartholomew and Barnabas","","","",""),
-        new Entry(619,Kind.APOSTLE,"Апостол Юда, брат Господній","Apostle Jude, brother of the Lord","Юда","Юди","Юдо","Jude"),
-        new Entry(630,Kind.APOSTLES,"Собор дванадцятьох апостолів","Synaxis of the Twelve Apostles","","","",""),
         new Entry(705,Kind.MONK,"Преподобний Афанасій Афонський","Venerable Athanasius of Athos","Афанасій","Афанасія","Афанасію","Athanasius"),
         new Entry(801,Kind.MARTYRS,"Сім мучеників Маккавеїв","Seven Maccabean Martyrs","","","",""),
         new Entry(901,Kind.MONK,"Преподобний Симеон Стовпник","Venerable Simeon the Stylite","Симеон","Симеона","Симеоне","Simeon"),
         new Entry(925,Kind.MONK,"Преподобний Сергій Радонезький","Venerable Sergius of Radonezh","Сергій","Сергія","Сергію","Sergius"),
-        new Entry(1018,Kind.APOSTLE,"Апостол і євангеліст Лука","Apostle and Evangelist Luke","Лука","Луки","Луко","Luke"),
         new Entry(1023,Kind.APOSTLE,"Апостол Яків, брат Господній","Apostle James, brother of the Lord","Яків","Якова","Якове","James"),
-        new Entry(1114,Kind.APOSTLE,"Апостол Филип","Apostle Philip","Филип","Филипа","Филипе","Philip"),
-        new Entry(1116,Kind.APOSTLE,"Апостол і євангеліст Матфей","Apostle and Evangelist Matthew","Матфей","Матфея","Матфею","Matthew"),
         new Entry(1205,Kind.MONK,"Преподобний Сава Освячений","Venerable Sabbas the Sanctified","Сава","Сави","Саво","Sabbas")
     };
     static List<String> notes(int j,CalendarStyle s,boolean en){
