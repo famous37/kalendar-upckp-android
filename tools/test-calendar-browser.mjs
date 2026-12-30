@@ -157,18 +157,27 @@ try {
     await pg.goto(base+'#date=2027-01-14&style=julian');
     await pg.locator('.saint [data-action="life:basil"]').click();
     await pg.locator('.day-life p').first().waitFor();
+    assert.equal(await pg.locator('.day-life [lang]').getAttribute('lang'),uk?'uk':'en');
+    assert.equal(/[А-Яа-яЇїІіЄєҐґ]/u.test(await pg.locator('.day-life p').first().innerText()),!!uk);
     assert.equal(await pg.locator('.day-life a,.day-life details,.day-life button').count(),0);
     await pg.keyboard.press('Escape');
     await pg.goto(base+'#date=2026-12-19&style=julian');
     await pg.locator('.saint [data-action="life:nicholas_myra"]').click();
     await pg.locator('.day-life p').first().waitFor();
+    assert.equal(await pg.locator('.day-life [lang]').getAttribute('lang'),uk?'uk':'en');
+    assert.equal(/[А-Яа-яЇїІіЄєҐґ]/u.test(await pg.locator('.day-life p').first().innerText()),!!uk);
     assert.equal(await pg.locator('.day-life a,.day-life details,.day-life button').count(),0);
     await pg.keyboard.press('Escape');
     await pg.goto(base+'#date=2027-01-21&style=julian');
     await pg.locator('.saint [data-action="life:gregory_wonderworker_caves"]').waitFor();
     await pg.context().setOffline(true);
     await pg.locator('.saint [data-action*="hryhoriy-zatvornyk-pecherskyy"]').click();
-    await pg.locator('.day-life h3').filter({hasText:'Затворник'}).waitFor();
+    await pg.locator('.day-life h3').filter({hasText:uk?'Затворник':'Gregory the Recluse'}).waitFor();
+    assert.equal(await pg.locator('.day-life [lang]').getAttribute('lang'),uk?'uk':'en');
+    const paragraphs=await pg.locator('.day-life p').allTextContents();
+    assert.equal(paragraphs.length,2);
+    assert(paragraphs.every(line=>uk?/[А-Яа-яЇїІіЄєҐґ]/u.test(line):
+      /[a-z]/i.test(line)&&!/[А-Яа-яЇїІіЄєҐґ]/u.test(line)));
     await pg.keyboard.press('Escape');
     assert.equal(await pg.locator('.saint a[href]').count(),0);
     assert.equal(await pg.locator('.saint .life').count(),12);

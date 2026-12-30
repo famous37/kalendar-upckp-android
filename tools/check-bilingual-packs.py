@@ -6,6 +6,11 @@ import zipfile
 from pathlib import Path
 def check(root):
     paths=['saints-starter.json','saint-links.json','saint-lives-uk.json','saint-lives-en.json','saint-editions.json','widget-thoughts.json','church-history.json']
+    stories = [json.loads((root/f'saint-lives-{lang}.json').read_bytes()) for lang in ('uk','en')]
+    assert stories[0].keys() == stories[1].keys()
+    for key, uk in stories[0].items():
+        en = stories[1][key]
+        assert len(uk) == len(en) and all(s.strip() for s in uk + en), key
     history=json.loads((root/'church-history.json').read_bytes())
     assert len(history)>=14 and all(e['uk'] and e['en'] and e['source']['url'].startswith('https://') for e in history)
     records=json.loads((root/paths[0]).read_bytes())

@@ -11,6 +11,12 @@ const {gJdn}=await moduleFor('calendar-core');
 const extract=n=>execFileSync('unzip',['-p',resolve(file),'assets/'+n+'.json'],{encoding:'utf8',maxBuffer:24000000});
 initialize(...['calendar','calendar_en_2027','lectionary_cycle'].map(extract));
 const links=JSON.parse(extract('saint-links')),idx=JSON.parse(extract('lives-uk/index'));
+for(const [key,entry] of Object.entries(idx)){
+ assert.equal(entry.length,4,key);
+ assert.match(entry[1],/[А-Яа-яЇїІіЄєҐґ]/u);
+ assert.match(entry[3],/[a-zA-Z]/u);
+ assert.doesNotMatch(entry[3],/[А-Яа-яЇїІіЄєҐґ]/u);
+}
 const tested=new Set(),unlinked=new Set(),days=new Set(),ids=new Set();
 const person=/^(?:Апп?\.|Апостол|Мчч?\.|Мцц?\.|Прпп?\.|Вм[чц]|Сщмч|Прм[чц]|Свтт?\.|Рівноап|Блгв\.|Блж\.|Прав\.|Прор\.|Новомученик|СВЯТИТЕЛЯ |Apostles? |Martyrs? |Hieromartyrs? |(?:Great |Venerable )?Martyrs? |Venerable |Sts? |Prophet |New Martyrs )/u;
 let total=0,n=0;

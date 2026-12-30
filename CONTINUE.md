@@ -505,6 +505,8 @@ Use the branch tip for development. The executable was verified at stage 228. Ke
 
 235. 4.3.0-alpha.9. Читач і покажчик житій вибирають мову календаря, пошук враховує обидві назви. Окремі локальні збірки, перевірка кожної пари на пристрої та вебсторінки трьох календарних стилів.
 
+236. Перевірки англійських і українських заголовків, мови абзаців, ключів і вмісту на 19 грудня та 14 і 21 січня. Англійський екран більше не перевіряється за українським заголовком.
+
 ### Повторна перевірка · Reproduce
 
 Use the extracted web preview as `preview`. The final comparisons also need previews from stage 190 and alpha.2.
