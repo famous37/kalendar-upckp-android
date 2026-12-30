@@ -24,7 +24,11 @@ def check(root):
                 assert title==readings[key][0]
                 assert chapters==list(dict.fromkeys(int(v.split(':')[0]) for v,t in readings[key][1]))
             else:
-                assert len(entry)==6 and len(entry[5])==len(chapters)
+                assert len(entry) in (6,7) and len(entry[5])==len(chapters)
+                if len(entry)==7:
+                    label,verses=entry[6]
+                    assert (book,label) in [(73,'14:19–26'),(46,'4:12–21')]
+                    assert len(verses)==(8 if book==73 else 10)
                 assert all(rows and all(len(r)==2 and isinstance(r[1],str) for r in rows) for rows in entry[5])
         annotations=json.loads((root/f'patristic-{lang}.json').read_bytes())
         assert len(groups)==20 and [n for group in groups for n,lines in group if lines]==list(range(1,151))

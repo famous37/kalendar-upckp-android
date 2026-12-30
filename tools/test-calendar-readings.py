@@ -38,7 +38,21 @@ class ReadingsTest(unittest.TestCase):
         self.assertEqual(extract(data,numbers),[])
         self.assertEqual(scope['chapter_context'](data,numbers,73,'Romans','en'),
                          [73,'Romans',[14,16],['16:25–27'],True])
-        rows[-1][1]='unverified'
+        parallel=scope['parallel_passage']
+        entry=scope['chapter_context'](data,numbers,73,'Romans','en')
+        self.assertEqual(parallel(data,numbers,entry,'en')[0],'14:19–26')
+        self.assertIsNone(parallel(data,'14:20-23,16:25-27',entry,'en'))
+        rows[-1][1]="unverified"
         self.assertFalse(scope['chapter_context'](scope['chapters'](chapters),numbers,73,'Romans','en')[4])
+
+    def test_joel_chapter_boundary(self):
+        data=scope['chapters']([{'n':n,'rows':[[v,'valley' if v==12 else 'blood' if v==21 else 'row'] for v in range(1,z+1)]}
+                for n,z in enumerate([20,27,5,21],1)])
+        parallel=scope['parallel_passage']
+        entry=scope['chapter_context'](data,'3:12-21',46,'Joel','en')
+        self.assertIsNone(parallel(data,'3:12-21',entry,'uk'))
+        self.assertEqual(parallel(data,'3:12-21',entry,'en')[1][0][0],'4:12')
+        data[4].pop()
+        self.assertIsNone(parallel(data,'3:12-21',entry,'en'))
 
 if __name__=='__main__': unittest.main()

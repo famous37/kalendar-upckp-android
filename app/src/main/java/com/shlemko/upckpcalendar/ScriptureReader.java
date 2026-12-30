@@ -62,6 +62,7 @@ final class ScriptureReader {
     private static final class Chapters {
         final LinkedHashMap<String,String> links=new LinkedHashMap<>();
         final LinkedHashMap<String,String> local=new LinkedHashMap<>();
+        final LinkedHashMap<String,String> parallels=new LinkedHashMap<>();
         final LinkedHashSet<String> issues=new LinkedHashSet<>();
         void load(JSONObject pack,List<String> refs,boolean en){
             JSONObject index=pack.optJSONObject("$chapters");
@@ -85,6 +86,20 @@ final class ScriptureReader {
                     }
                 }
                 if(pack.has(key)||gaps.length()==0)continue;
+                JSONArray alternate=entry.optJSONArray(6);
+                if(alternate!=null){
+                    String label=alternate.optString(0,"");
+                    boolean romans=book==73&&entry.optBoolean(4,false)&&"14:19–26".equals(label);
+                    boolean joel=en&&book==46&&"4:12–21".equals(label);
+                    JSONArray rows=alternate.optJSONArray(1);
+                    boolean valid=(romans||joel)&&rows!=null&&rows.length()==(romans?8:10);
+                    for(int i=0;valid&&i<rows.length();i++){
+                        JSONArray row=rows.optJSONArray(i);
+                        String expected=romans?"14:"+(19+i):"4:"+(12+i);
+                        valid=row!=null&&expected.equals(row.optString(0))&&!row.optString(1,"").trim().isEmpty();
+                    }
+                    if(valid)parallels.put(title+" "+label,chapterText(rows,en));
+                }
                 List<String> missing=new ArrayList<>();
                 for(int i=0;i<gaps.length();i++){
                     String gap=gaps.optString(i,"");
@@ -113,6 +128,13 @@ final class ScriptureReader {
         }
         void append(MainActivity a,LinearLayout body,boolean en){
             for(String issue:issues)a.ui.above(body,a.ui.metadata(issue,a.ui.muted),8);
+            for(String heading:parallels.keySet()){
+                body.setKeepScreenOn(true);
+                a.ui.heading(body,(en?"Numbering in this edition · ":"За нумерацією цього видання · ")+heading);
+                TextView shown=a.ui.reading(parallels.get(heading),CalendarUi.READING_SP,a.ui.ink);
+                shown.setTextIsSelectable(true);
+                a.ui.above(body,shown,6);
+            }
             for(String url:links.keySet()){
                 String label=links.get(url);
                 String chapter=local.get(url);

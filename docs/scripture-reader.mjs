@@ -21,7 +21,7 @@ export function resolveReading(text, pack) {
 }
 // Construct links from verified book and chapter numbers, never asset URLs.
 export function chapterContext(text,pack,lang) {
-  const links=new Map(),issues=new Set();
+  const links=new Map(),issues=new Set(),parallels=[];
   const index=pack?.$chapters;
   if(index)for(const key of readingKeys(text)){
     const entry=index[key];
@@ -29,6 +29,13 @@ export function chapterContext(text,pack,lang) {
     const [book,title,numbers,gaps,doxology]=entry;
     if(!Number.isInteger(book)||book<0||book>999||typeof title!=='string'||!title.trim()||
         !Array.isArray(numbers)||!Array.isArray(gaps))continue;
+    const other=entry[6];
+    if(!Object.hasOwn(pack,key)&&Array.isArray(other)&&
+        ((book===73&&doxology===true&&other[0]==='14:19–26')||
+         (lang==='en'&&book===46&&other[0]==='4:12–21'))&&Array.isArray(other[1])&&
+        other[1].length===(book===73?8:10)&&other[1].every((row,i)=>Array.isArray(row)&&row[0]===(book===73?'14:'+(19+i):'4:'+(12+i))&&typeof row[1]==='string'&&row[1].trim())){
+      parallels.push({heading:title+' '+other[0],verses:other[1]});
+    }
     for(const [i,n] of numbers.entries()){
       if(!Number.isInteger(n)||n<1||n>999)continue;
       const href='https://famous37.github.io/bibliia-upckp-android/#read/'+book+'/'+n+'?lang='+(lang==='en'?'en':'uk');
@@ -43,7 +50,7 @@ export function chapterContext(text,pack,lang) {
       if(doxology===true&&book===73)issues.add(lang==='en'?'In this edition the doxology is at Romans 14:24–26.':'У цьому виданні славослов’я вміщено в Рим. 14:24–26.');
     }
   }
-  return {links:[...links.values()],issues:[...issues]};
+  return {links:[...links.values()],issues:[...issues],parallels};
 }
 
 export function appendChapterLinks(node,context,lang) {
@@ -51,6 +58,16 @@ export function appendChapterLinks(node,context,lang) {
     const reason=document.createElement('p');
     reason.className='rubric-meta';reason.textContent=text;
     node.append(reason);
+  }
+  for(const {heading,verses} of context.parallels||[]){
+    const title=document.createElement('h4');
+    title.textContent=(lang==='en'?'Numbering in this edition · ':'За нумерацією цього видання · ')+heading;
+    node.append(title);
+    for(const [v,t] of verses){
+      const p=document.createElement('p'),number=document.createElement('span');
+      number.className='verse-label';number.textContent=v;
+      p.append(number,' '+t);node.append(p);
+    }
   }
   for(const {href,label,rows} of context.links){
     if(rows){

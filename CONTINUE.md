@@ -134,6 +134,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 51. У резервній копії v2 зберігаються також дата храмового свята й вибір харчових настанов. Missing optional fields preserve current settings. Dates are checked independently of ICS reminders.
 
+52. Рим. 14:19–23, 16:25–27 і Йоіл 3:12–21. Parallel source text is shown with its own numbering after chapter shape, verse boundaries and text checks. Exact reference counts remain separate. See tools/build-calendar-readings.py for witnesses.
+
 ### Повторна перевірка · Reproduce
 
 Run with the extracted web preview as the first directory and the APK as the last argument to the Python checker.

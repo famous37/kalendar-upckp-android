@@ -4,7 +4,8 @@ Usage: python3 tools/build-calendar-readings.py APK SHA256SUMS.txt app/src/main/
 Use --calendar <Android checkout> when run from a separate website checkout.
 This only reads the existing publication's book JSONs. No executable APK code is run.
 The reserved $chapters index maps a reference to [book ID, book title, chapter
-numbers, absent labels, verified doxology note, optional complete source chapters].
+numbers, absent labels, verified doxology note, optional complete source chapters,
+optional [edition numbering, passage with original labels]].
 Only exact passages are exposed at top level as [title, verses].
 """
 import argparse
@@ -130,6 +131,24 @@ def chapter_context(data,numbers,book,title,lang):
             entry[4]=True
     return entry
 
+def parallel_passage(data,numbers,entry,lang):
+    """Verified alternate numbering only. Keep exact matches and annotations separate.
+    Romans 16:25–27, NET textual note on the doxology after 14:23
+    https://classic.net.bible.org/passage.php?passage=Rom+16%3A25-27
+    Joel 3:1, ESV footnote and Brenton 4:12–21
+    https://www.biblegateway.com/passage/?search=Joel+3&version=ESV
+    https://ebible.org/eng-Brenton/JOL04.htm
+    """
+    if entry[0]==73 and numbers=='14:19-23,16:25-27' and entry[4]:
+        rows=extract(data,'14:19-26')
+        if len(rows)==8:return ['14:19–26',rows]
+    if (entry[0]==46 and numbers=='3:12-21' and lang=='en' and entry[3]==['3:12–21']
+            and set(data)=={1,2,3,4} and len(data[3])==5 and len(data[4])==21):
+        rows=extract(data,'4:12-21')
+        if (len(rows)==10 and 'valley' in rows[0][1].lower() and 'blood' in rows[-1][1].lower()):
+            return ['4:12–21',rows]
+    return None
+
 def compile_pack(apk,refs,local,lang):
     prefix='assets/reader/data/'+('en/' if lang=='en' else '')
     catalog={b['id']:b for b in json.loads(apk.read(prefix+'catalog.json'))}
@@ -151,6 +170,8 @@ def compile_pack(apk,refs,local,lang):
                 # They are context, never a partial passage or a commentary key.
                 entry=contexts[alias+numbers]
                 entry.append([complete[n] for n in entry[2]])
+                parallel=parallel_passage(data,numbers,entry,lang)
+                if parallel:entry.append(parallel)
                 continue
             # Each asset contains the same source labels and original order.
             index[alias+numbers]=[meta['title'],verses]
