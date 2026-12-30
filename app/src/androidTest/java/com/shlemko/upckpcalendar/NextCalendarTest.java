@@ -78,6 +78,25 @@ public class NextCalendarTest {
         pressBack();
         rule.getScenario().onActivity(a->assertEquals(selected,a.date.jdn));
     }
+    @Test public void offlineReaderStaysInsideTheSelectedDay(){
+        int selected=CalendarMath.gregorianToJdn(2027,1,21);
+        rule.getScenario().onActivity(a->{
+            a.selectDay(selected);
+            String label=a.date.record(a.data).saints.get(3);
+            String key=(String)LifeLinks.find(a,a.date,label);
+            assertTrue(key.contains("zatvornyk"));
+            assertTrue(LifeReader.local(a,key).length()>=3);
+            try{assertEquals(1641,LifeDownloadWorker.books(a).size());}
+            catch(org.json.JSONException bad){throw new AssertionError(bad);}
+            android.widget.TextView row=new android.widget.TextView(a);
+            LifeLinks.bind(a,a.date,row,label,false);
+            assertTrue(row.performClick());
+        });
+        title("Житіє");
+        title("Преподобний Григорій Затворник, у Дальніх печерах");
+        pressBack();
+        rule.getScenario().onActivity(a->assertEquals(selected,a.date.jdn));
+    }
     @Test public void twelveApostlesAndRecycledDayRows(){
         rule.getScenario().onActivity(a->{
             ChurchDate date=new ChurchDate(CalendarMath.gregorianToJdn(2027,7,13),CalendarStyle.JULIAN,a.date.locale);

@@ -28,11 +28,6 @@ final class LifeLinks {
         JSONObject movable=index.optJSONObject("*");
         return movable==null?null:movable.opt(label);
     }
-    private static void open(MainActivity a,ChurchDate day,String id){
-        JSONArray article=LifeReader.local(a,id);
-        if(article!=null)LifeReader.show(a,day,article);
-        else ExternalLinks.open(a,id.startsWith("https://")?id:"https://blagovist.info/zhytiia-sviatykh/"+id);
-    }
     static void bind(MainActivity a,ChurchDate date,TextView view,String label,boolean heading){
         Object link=find(a,date,label);
         // RecyclerView can reuse a grouped text view for a single name, or for an icon notice.
@@ -48,9 +43,7 @@ final class LifeLinks {
         view.setText(heading?DayAppearance.title(display,date.locale):display);
         if(link instanceof String){
             String id=(String)link;
-            view.setOnClickListener(v->open(a,date,id));
-            if(LifeReader.local(a,id)==null)view.setContentDescription(label+
-                    ("en".equals(date.locale.getLanguage())?", opens in browser":", відкрити у браузері"));
+            view.setOnClickListener(v->LifeReader.open(a,date,id));
         }else if(link instanceof JSONArray){
             JSONArray cuts=(JSONArray)link;
             SpannableString text=new SpannableString(label);
@@ -62,7 +55,7 @@ final class LifeLinks {
                 String id=part.optString(1);
                 if(start<0||start>=end||end>label.length()||id.isEmpty())continue;
                 text.setSpan(new ClickableSpan(){
-                    @Override public void onClick(View v){open(a,date,id);}
+                    @Override public void onClick(View v){LifeReader.open(a,date,id);}
                     @Override public void updateDrawState(TextPaint paint){
                         paint.setColor(a.ui.accent);
                         paint.setUnderlineText(true);

@@ -82,6 +82,7 @@ final class InfoPages {
         page.addView(ui.link(R.drawable.ic_compare,en?"Compare the selected day":"Порівняти вибраний день",ChurchDate.full(a.date.civil,a.date.locale),()->YearOverview.compare(a)));
         page=section(root,4,R.drawable.ic_book,en?"Saints, icons and printing":"Житія, ікони та друк",en);
         page.addView(ui.link(R.drawable.ic_book,en?"Synaxarion":"Синаксар","",()->SaintLibrary.show(a)));
+        page.addView(ui.link(R.drawable.ic_book,en?"Offline lives":"Житія офлайн","",()->LifeReader.collection(a)));
         page.addView(ui.link(R.drawable.ic_preview,en?"Icon gallery":"Галерея ікон","",()->IconGallery.show(a)));
         page.addView(ui.link(R.drawable.ic_share,en?"Create a card":"Створити листівку",ChurchDate.full(a.date.civil,a.date.locale),()->ShareCard.show(a)));
         page.addView(ui.link(R.drawable.ic_month,en?"Parish bulletin":"Парафіяльний вісник","",()->ParishBulletin.show(a)));

@@ -8,6 +8,13 @@ import {eventTarget,fixedTarget,saintIndex,lifePeriod,profileArtId,linkDay} from
 const data=JSON.parse(readFileSync(new URL('../app/src/main/assets/saints-starter.json',import.meta.url),'utf8'));
 assert.ok(data.length>=66);
 const links=JSON.parse(readFileSync(new URL('../app/src/main/assets/saint-links.json',import.meta.url),'utf8'));
+const stories=JSON.parse(readFileSync(new URL('../app/src/main/assets/saint-lives-uk.json',import.meta.url),'utf8'));
+const editions=JSON.parse(readFileSync(new URL('../app/src/main/assets/saint-editions.json',import.meta.url),'utf8'));
+const targets=new Set(), shelf=new Set();
+for(const [id,entry] of Object.entries(stories)){
+  assert(entry.length>=3&&entry.every(line=>typeof line==='string'&&line.trim()&&!/<|https?:|редагувати|ще в розробці/i.test(line)),id);
+  assert.equal(new Set(entry).size,entry.length,id);
+}
 const linked=new Set();
 for(let i=0;i<366;i++){
   const date=new Date(Date.UTC(2024,0,1+i)).toISOString().slice(5,10);
@@ -18,6 +25,14 @@ for(const [day,entries] of Object.entries(links))for(const [label,value] of Obje
   for(const [start,id] of Array.isArray(value)?value:[[0,value]]){
     assert(start>last&&start<label.length&&(last!==-1||start===0),day+' '+label);
     last=start;
+    const slug=editions[id]??id;
+    targets.add(id);
+    assert(stories[id]||slug,id);
+    if(slug){
+      assert.match(slug,/^[a-z0-9_-]+(?:\/[a-z0-9_-]+)*$/);
+      assert(slug.length<=210);
+      shelf.add(slug);
+    }
     if(id.startsWith('@')){
       const item=data.find(s=>s.key===id.slice(1));
       assert(item?.dates.includes(day),day+' '+id);
@@ -27,6 +42,10 @@ for(const [day,entries] of Object.entries(links))for(const [label,value] of Obje
     }else assert.match(id,/^[a-z0-9_-]+(?:\/[a-z0-9_-]+)*$/);
   }
 }
+assert.equal(targets.size,1660);
+assert.equal(shelf.size,1641);
+assert(Object.keys(stories).every(id=>targets.has(id)));
+assert(Object.keys(editions).every(id=>targets.has(id)));
 assert.equal(linked.size,data.length);
 assert.equal(new Set(Object.values(links['12-26'])).size,4);
 for(const [title,parts] of Object.entries(links['06-30'])){
