@@ -63,7 +63,14 @@ function sourceLink(source,esc) {
   return '<p>'+esc(source.title)+'</p>';
 }
 
-export async function showSaintLibrary({state,tr,open,esc,fd,styleLabel}) {
+// Never use the day's artwork as a fallback. Other commemorations can share the day.
+export function profileArtId(saint,credits) {
+  const id=saint.artId;
+  return typeof id==='string' && /^[a-z0-9_]+$/.test(id) &&
+    Array.isArray(credits) && credits.some(w=>w?.id===id) ? id : null;
+}
+
+export async function showSaintLibrary({state,tr,open,esc,fd,styleLabel,credits}) {
   const {lang,style,j}=state;
   const title=tr('Синаксар','Synaxarion');
   open(title,'<section id="saintLibrary" class="rubrics" style="overflow-wrap:anywhere">'+tr('Завантаження…','Loading…')+'</section>','reader');
@@ -107,18 +114,26 @@ export async function showSaintLibrary({state,tr,open,esc,fd,styleLabel}) {
           sourceLink(event.source,esc)+'</details>';
       }
       const t=s[lang];
+      const id=profileArtId(s,credits);
+      const art=id?'<button type="button" class="result" data-action="plate:'+id+'">'+
+        '<img alt="" loading="lazy" width="48" height="60" style="object-fit:contain" src="./data/art/'+id+'.webp">'+
+        '<span class="name">'+tr('Відкрити зображення','View artwork')+'<small>'+esc(t.name)+'</small></span></button>':'';
       const summary=event ? dateLabel(parts(event.date),event.calendar)+'<br>'+esc(event[lang]) :
         esc(t.name)+' · '+esc(s.years);
       const dates=s.dates.map(mmdd=>{
         const date=[today.church[0],...parts(mmdd)];
-        return targetLink(fixedTarget(date[0],mmdd,style),fd(date)+' · '+styleLabel(style));
+        const target=fixedTarget(date[0],mmdd,style);
+        const link=targetLink(target,fd(date)+' · '+styleLabel(style));
+        return target===null?link:link+'<button type="button" class="result" data-action="service:'+target+'">'+
+          '<span class="name">'+tr('Богослужіння цього дня','Service on this date')+
+          '<small>'+esc(fd(jdnToGreg(target)))+'</small></span></button>';
       }).join('');
       const events=(s.history||[]).map(e=>{
         const target=eventTarget(e);
         return target===null?'':targetLink(target,fd(parts(e.date))+' · '+styleLabel(e.calendar))+'<p>'+esc(e[lang])+'</p>';
       }).join('');
       return '<details class="rubric-guidance"><summary>'+summary+'</summary>'+
-        (event?heading(t.name+' · '+s.years):'')+'<p>'+esc(t.life)+'</p>'+
+        (event?heading(t.name+' · '+s.years):'')+art+'<p>'+esc(t.life)+'</p>'+
         heading(tr('Твори та спадщина','Works and legacy'))+'<p>'+esc(t.works)+'</p>'+
         heading(fixed)+dates+(events?heading(history)+events:'')+
         heading(tr('Джерела','Sources'))+s.sources.map(r=>sourceLink(r,esc)).join('')+'</details>';

@@ -144,6 +144,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 56. Доступність вибору дати, стану пошуку й друку. Screen readers receive both dates when they differ and a localised page position. Check TalkBack on the next device run.
 
+57. З 35 житій можна відкрити службу в кожну з 58 дат пам’яті. Nineteen individual artworks matched by catalogue ID. Opening a service or image preserves the selected profile.
+
 ### Повторна перевірка · Reproduce
 
 Run with the extracted web preview as the first directory and the APK as the last argument to the Python checker.

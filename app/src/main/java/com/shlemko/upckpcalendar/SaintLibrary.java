@@ -161,7 +161,7 @@ final class SaintLibrary {
         }
     }
     private final class Saint {
-        final String name,years,life,works,search,category;
+        final String name,years,life,works,search,category,artId;
         final int born,died;
         final List<int[]> dates=new ArrayList<>();
         final List<String[]> sources=new ArrayList<>();
@@ -169,6 +169,7 @@ final class SaintLibrary {
         Saint(JSONObject item)throws JSONException{
             JSONObject local=item.getJSONObject(en?"en":"uk");
             name=local.getString("name");
+            artId=item.optString("artId","");
             years=item.getString("years");
             category=item.getString("category");
             JSONArray lifespan=item.getJSONArray("lifeYears");
@@ -269,11 +270,26 @@ final class SaintLibrary {
         CalendarDialog reader=new CalendarDialog(a,tr("Житіє","Life of the saint"),ui.scroll(page));
         page.addView(ui.sectionLabel(s.name));
         ui.above(page,ui.metadata(s.years,ui.muted),6);
+        // The day's artwork may depict another saint. Use only the reviewed profile link.
+        if(!s.artId.isEmpty()){
+            for(Artwork.Work work:Artwork.catalogue(a))if(work.id.equals(s.artId)){
+                page.addView(ui.link(R.drawable.ic_preview,tr("Відкрити зображення","View artwork"),
+                        Artwork.title(work,day.locale),()->IconViewer.open(a,work)));
+                break;
+            }
+        }
         ui.above(page,ui.reading(s.life,CalendarUi.READING_SP,ui.ink),12);
         ui.heading(page,tr("Твори та спадщина","Works and legacy"));
         ui.above(page,ui.reading(s.works,CalendarUi.READING_SP,ui.ink),6);
         ui.heading(page,tr("Дні пам’яті","Commemorations"));
-        for(int[] date:s.dates)link(page,reader,label(date,day.calendarStyle),target(date,day.calendarStyle));
+        for(int[] date:s.dates){
+            int j=target(date,day.calendarStyle);
+            link(page,reader,label(date,day.calendarStyle),j);
+            if(j>=0)page.addView(ui.link(R.drawable.ic_article,
+                    tr("Богослужіння цього дня","Service on this date"),
+                    ChurchDate.full(CalendarMath.fromJulianDayGregorian(j),day.locale),
+                    ()->ServicePage.show(a,new ChurchDate(j,day.calendarStyle,day.locale))));
+        }
         boolean first=true;
         for(Event e:events)if(e.saint==s){
             if(first)ui.heading(page,tr("Історія Церкви","Church history"));

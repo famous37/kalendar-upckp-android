@@ -1,12 +1,42 @@
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {gJdn,styleDate,MIN_JDN,MAX_JDN} from '../docs/calendar-core.mjs';
-import {eventTarget,fixedTarget,saintIndex,lifePeriod} from '../docs/saint-library.mjs';
+import {eventTarget,fixedTarget,saintIndex,lifePeriod,profileArtId} from '../docs/saint-library.mjs';
 
 const data=JSON.parse(readFileSync(new URL('../app/src/main/assets/saints-starter.json',import.meta.url),'utf8'));
 assert.ok(data.length>=35);
 assert.equal(new Set(data.map(s=>s.key)).size,data.length);
+const artDir=process.env.ART_DIR||fileURLToPath(new URL('../app/src/main/assets/art/',import.meta.url));
+// Explicitly reviewed individual depictions. Exclude shared scenes and namesakes.
+const matches=Object.fromEntries([
+  'basil','gregory_theologian','chrysostom','theodosius_caves','agapitus_kyiv_caves',
+  'anthony_kyiv_caves_svensk','olga','nestor_chronicler','gregory_nyssa','leo_great',
+  'gregory_dialogist','cyril_jerusalem','gregory_palamas','anthony_great',
+  'maximus_confessor','john_climacus','mary_egypt'
+].map(key=>[key,key]));
+matches.damian_healer_caves='damian_kyiv_caves';
+matches.sava_sanctified='sabbas_sanctified';
+const packaged=existsSync(join(artDir,'credits.json'));
+if(process.env.CI||process.env.ART_DIR)assert.ok(packaged,'Expected the packaged artwork catalogue');
+if(!packaged)console.warn('Local catalogue unavailable. Set ART_DIR to verify the packaged images.');
+const credits=packaged?JSON.parse(readFileSync(join(artDir,'credits.json'),'utf8')):
+  Object.values(matches).map(id=>({id}));
+assert.deepEqual(Object.fromEntries(data.filter(s=>s.artId).map(s=>[s.key,s.artId])),matches);
+assert.equal(profileArtId({key:'basil'},credits),null);
+assert.equal(profileArtId({artId:'basil'},undefined),null);
+assert.equal(profileArtId({artId:'../basil'},[{id:'../basil'}]),null);
 for(const saint of data){
+  assert.equal(profileArtId(saint,credits),matches[saint.key]??null);
+  assert.equal(profileArtId(saint,[]),null);
+  if(saint.artId&&packaged){
+    const found=credits.filter(w=>w.id===saint.artId);
+    assert.equal(found.length,1);
+    assert.ok(found[0].title && found[0].source.startsWith('https://'));
+    assert.doesNotMatch(JSON.stringify(found[0]),/KP-215|КП-215/i);
+    assert.equal(readFileSync(join(artDir,saint.artId+'.webp')).toString('ascii',8,12),'WEBP');
+  }
   assert.match(saint.key,/^[a-z0-9_]+$/);
   assert.ok(saint.years && saint.dates.length && saint.sources.length);
   const categories={hierarch:'Святитель',venerable:'Преподобн',equal_apostles:'Рівноапостольн'};

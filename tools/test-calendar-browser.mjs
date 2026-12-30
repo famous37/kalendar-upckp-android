@@ -132,6 +132,16 @@ try {
       await filter.selectOption('venerable');
       assert.equal(await page.locator('[data-saint-list] summary').count(),lives.filter(s=>s.category==='venerable').length);
       await filter.selectOption({index:0});
+      const life=page.locator('[data-saint-list] details').filter({has:page.locator('[data-action^="plate:"]')}).first();
+      await life.locator('summary').first().click();
+      await life.locator('[data-action^="service:"]').first().click();
+      await page.locator('.service').waitFor();
+      await page.keyboard.press('Escape');
+      assert(await life.evaluate(x=>x.open));
+      await life.locator('[data-action^="plate:"]').first().click();
+      await page.locator('.full-art').waitFor();
+      await page.keyboard.press('Escape');
+      assert(await life.evaluate(x=>x.open));
       await page.locator(form).selectOption({index:2});
       assert.equal(await page.locator('[data-saint-list] summary').count(),21);
       await page.fill('#saintLibrary input[type=search]','1995');
