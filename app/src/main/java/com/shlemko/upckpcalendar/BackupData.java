@@ -10,9 +10,10 @@ import java.util.Locale;
 import java.util.Set;
 import java.util.regex.Pattern;
 
-/** Version 1 portable data. No derived dates, language preferences, or URI grants. */
+/** Version 1 records can be merged independently of optional version 2 preferences. */
 final class BackupData {
-    static final String FORMAT="upckp-calendar", VERSION="1";
+    static final String FORMAT="upckp-calendar";
+    static final int VERSION=2;
     static final int MAX_BYTES=2097152, MAX_KEYS=512;
     private static final Pattern DATE=Pattern.compile("[0-9]{1,2}-[0-9]{1,2}");
     private static final Pattern PASCHA=Pattern.compile("pascha:(?:canon|-?(?:0|[1-9][0-9]?))");
@@ -21,7 +22,10 @@ final class BackupData {
 
     final List<PersonalEntry> entries;
     final Set<String> favourites;
-    BackupData(List<PersonalEntry> records,java.util.Collection<String> keys){
+    final BackupOptions options;
+    BackupData(List<PersonalEntry> records,java.util.Collection<String> keys){this(records,keys,null);}
+    BackupData(List<PersonalEntry> records,java.util.Collection<String> keys,BackupOptions options){
+        this.options=options;
         if(records.size()>PersonalEntry.LIMIT||keys.size()>MAX_KEYS)throw new IllegalArgumentException();
         HashSet<String> ids=new HashSet<>();
         for(PersonalEntry p:records){

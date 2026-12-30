@@ -64,20 +64,26 @@ public final class ReminderExport extends Fragment {
             year.setContentDescription(civil);
             year.setFilters(new InputFilter[]{new InputFilter.LengthFilter(4)});
             year.setText(String.valueOf(a.date.civil[0]));year.setSelectAllOnFocus(true);body.addView(year);
-            minutes=DailyReminder.minutes(a.prefs);
+            BackupOptions last=BackupPreferences.read(a);
+            minutes=last.alertTime;
             time=ui.button("",()->CalendarDialog.time(a,minutes,m->{minutes=m;refreshTime();}));
             refreshTime();ui.above(body,time,8);
             String when=en?"When to notify":"Коли нагадувати";
             ui.heading(body,when);
             lead=ui.selector(en?new String[]{"Same day","One day before","Three days before","One week before"}:
-                    new String[]{"Того ж дня","Напередодні","За три дні","За тиждень"},0,when);
+                    new String[]{"Того ж дня","Напередодні","За три дні","За тиждень"},BackupOptions.LEADS.indexOf(last.lead),when);
             body.addView(lead);
-            great=ui.toggle(en?"Great feasts":"Великі свята","",true);
-            fasts=ui.toggle(en?"Start of multi-day fasts":"Початок багатоденних постів","",true);
+            great=ui.toggle(en?"Great feasts":"Великі свята","",(last.mask&1)!=0);
+            fasts=ui.toggle(en?"Start of multi-day fasts":"Початок багатоденних постів","",(last.mask&2)!=0);
             bookmarks=ui.toggle(en?"Saved dates":"Дати з вибраного","",false);
             personal=ui.toggle(en?"Name days and commemorations without names":"Іменини та дні пам’яті без імен",
                     en?"A synced calendar may store these dates in the cloud.":"Синхронізований календар може зберігати ці дати у хмарі.",false);
             for(CalendarToggle t:new CalendarToggle[]{great,fasts,bookmarks,personal}){body.addView(t);ui.rule(body);}
+            if((last.mask&12)!=0){
+                String saved=(last.mask&4)!=0?(en?"Saved dates":"Вибране"):"";
+                if((last.mask&8)!=0)saved+=(saved.isEmpty()?"":" · ")+(en?"Name days and commemorations":"Іменини та дні пам’яті");
+                ui.above(body,ui.metadata((en?"Select again for this file · ":"Виберіть знову для цього файлу · ")+saved,ui.muted),8);
+            }
             ui.above(body,ui.metadata(en?"Import the file into your calendar once. Check your notifications after import. Some calendars ignore imported alarms.":
                     "Імпортуйте файл один раз у свій календар. Перевірте сповіщення після імпорту. Деякі календарі ігнорують нагадування з файлу.",ui.muted),10);
             save=dialog.action(en?"Save reminders · ICS":"Зберегти нагадування · ICS",this::prepare);
@@ -194,7 +200,7 @@ public final class ReminderExport extends Fragment {
         if(count>0){
             // Carry only public titles and anonymous day flags across the system picker.
             output.putStringArray("labels",labels);output.putBooleanArray("privateDays",priv);
-            output.putInt("first",first);output.putInt("minutes",minutes);output.putInt("lead",lead);
+            output.putInt("mask",mask);output.putInt("first",first);output.putInt("minutes",minutes);output.putInt("lead",lead);
             output.putInt("style",style.ordinal());output.putBoolean("en",en);output.putInt("count",count);
         }
         return output;
@@ -223,6 +229,9 @@ public final class ReminderExport extends Fragment {
                     if(stream==null)throw new IOException();
                     stream.write(text.getBytes(StandardCharsets.UTF_8));stream.flush();
                 }
+                android.content.SharedPreferences.Editor edit=CalendarPreferences.prefs(app).edit();
+                BackupPreferences.saveAlerts(edit,data.getInt("minutes"),data.getInt("lead"),data.getInt("mask",3));
+                edit.apply();
                 saved=true;
             }catch(IOException|RuntimeException ignored){}
             String message=saved?(en?"Reminders in the file · ":"Нагадувань у файлі · ")+data.getInt("count"):

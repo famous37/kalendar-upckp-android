@@ -5,6 +5,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
+import java.util.HashMap;
 import static org.junit.Assert.*;
 
 public class BackupDataTest {
@@ -40,5 +42,25 @@ public class BackupDataTest {
         BackupData full=new BackupData(many,Collections.emptySet());
         assertThrows(IllegalArgumentException.class,()->new BackupData.Merge(here,full));
         assertEquals(1,here.entries.size());
+    }
+    @Test public void versionTwoAcceptsWebTimeWithoutEnablingAnAlarm(){
+        Map<String,Object> s=new HashMap<>(),d=new HashMap<>(),a=new HashMap<>();
+        s.put("language","uk");s.put("theme","black");s.put("style","revised");
+        s.put("church",true);s.put("scale",135);s.put("order",DaySections.KEYS);s.put("hidden",Arrays.asList("icons","personal"));
+        s.put("evening",true);s.put("minutes",1170);d.put("minutes",540);
+        a.put("minutes",510);a.put("lead",3);a.put("great",true);a.put("fasts",false);a.put("bookmarks",false);a.put("personal",true);
+        BackupOptions web=new BackupOptions(s,d,a);
+        assertTrue(web.enabled==null);assertEquals(9,web.mask);assertEquals(540,web.dailyTime);
+        assertEquals(24,BackupOptions.font(web.scale));assertEquals(3,web.theme);assertEquals(1,web.style);
+        for(int size:new int[]{16,18,20,24,28})assertEquals(size,BackupOptions.font(BackupOptions.scale(size)));
+        s.put("seasonal",false);s.put("decor",true);d.put("enabled",false);
+        assertFalse(new BackupOptions(s,d,a).enabled);
+        d.put("enabled","true");assertThrows(IllegalArgumentException.class,()->new BackupOptions(s,d,a));
+        d.put("enabled",true);d.put("minutes",1440);assertThrows(IllegalArgumentException.class,()->new BackupOptions(s,d,a));
+        d.put("minutes",0);a.put("lead",2);assertThrows(IllegalArgumentException.class,()->new BackupOptions(s,d,a));
+        a.put("lead",3);s.put("hidden",Arrays.asList("icons","icons"));
+        assertThrows(IllegalArgumentException.class,()->new BackupOptions(s,d,a));
+        s.put("hidden",Collections.emptyList());s.put("daily_reminder",true);
+        assertThrows(IllegalArgumentException.class,()->new BackupOptions(s,d,a));
     }
 }

@@ -87,6 +87,8 @@ if(process.argv.includes('--browser')){
     assert.equal(raw.split('BEGIN:VALARM').length-1,7);
     assert(raw.includes('T221700'));
     assert(raw.includes('TRIGGER:-P3D'));
+    assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('upckp_alerts_v2'))),
+      {minutes:1337,lead:3,great:true,fasts:true,bookmarks:true,personal:true});
     assert(await page.evaluate(()=>{const d=document.querySelector('.dialog-body');return d.scrollWidth<=d.clientWidth+1}));
     await page.close();
   }

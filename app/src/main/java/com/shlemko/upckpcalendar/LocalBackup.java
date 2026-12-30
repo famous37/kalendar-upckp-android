@@ -28,6 +28,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.LinkedHashMap;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -78,9 +80,35 @@ public final class LocalBackup {
         in.endArray();
         return records;
     }
-    private static BackupData decode(byte[] bytes) throws IOException {
+    private static Map<String,Object> group(JsonReader in)throws IOException{
+        Map<String,Object> values=new LinkedHashMap<>();
+        in.beginObject();
+        while(in.hasNext()){
+            String k=in.nextName();
+            if(values.size()>=11||values.containsKey(k))throw new IOException();
+            switch(in.peek()){
+                case BOOLEAN:values.put(k,in.nextBoolean());break;
+                case NUMBER:values.put(k,integer(in));break;
+                case STRING:values.put(k,string(in));break;
+                case BEGIN_ARRAY:
+                    List<String> keys=new ArrayList<>();
+                    in.beginArray();
+                    while(in.hasNext()){
+                        if(keys.size()>=DaySections.KEYS.size())throw new IOException();
+                        keys.add(string(in));
+                    }
+                    in.endArray();values.put(k,keys);break;
+                default:throw new IOException();
+            }
+        }
+        in.endObject();
+        return values;
+    }
+    static BackupData decode(byte[] bytes) throws IOException {
         if(bytes.length==0||bytes.length>BackupData.MAX_BYTES)throw new IOException();
         String json=StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString();
+        int version=0;
+        Map<String,Object> settings=null,daily=null,alerts=null;
         List<PersonalEntry> list=null;
         List<String> keys=new ArrayList<>();
         try(JsonReader in=new JsonReader(new StringReader(json))){
@@ -91,7 +119,10 @@ public final class LocalBackup {
                 if(!fields.add(k))throw new IOException();
                 switch(k){
                     case "format":if(!BackupData.FORMAT.equals(string(in)))throw new IOException();break;
-                    case "version":if(integer(in)!=1)throw new IOException();break;
+                    case "version":version=integer(in);break;
+                    case "settings":settings=group(in);break;
+                    case "daily":daily=group(in);break;
+                    case "alerts":alerts=group(in);break;
                     case "entries":list=entries(in);break;
                     case "favourites":
                         in.beginArray();
@@ -104,8 +135,11 @@ public final class LocalBackup {
                 }
             }
             in.endObject();
-            if(in.peek()!=JsonToken.END_DOCUMENT||fields.size()!=4||list==null)throw new IOException();
-            return new BackupData(list,keys);
+            if(in.peek()!=JsonToken.END_DOCUMENT||list==null||!fields.contains("format")||!fields.contains("favourites"))
+                throw new IOException();
+            if(version==1&&fields.size()==4)return new BackupData(list,keys);
+            if(version!=BackupData.VERSION||fields.size()!=7)throw new IOException();
+            return new BackupData(list,keys,new BackupOptions(settings,daily,alerts));
         }
     }
     private static JSONArray serialise(BackupData data)throws JSONException{
@@ -114,10 +148,13 @@ public final class LocalBackup {
             .put("name",e.name).put("saint",e.saint).put("jdn",e.jdn).put("style",BackupData.STYLES[e.style.ordinal()]));
         return array;
     }
-    private static byte[] encode(BackupData data)throws JSONException,IOException{
-        byte[] bytes=new JSONObject().put("format",BackupData.FORMAT).put("version",1)
-                .put("entries",serialise(data)).put("favourites",new JSONArray(data.favourites))
-                .toString().getBytes(StandardCharsets.UTF_8);
+    static byte[] encode(BackupData data)throws JSONException,IOException{
+        BackupOptions o=data.options;
+        JSONObject root=new JSONObject().put("format",BackupData.FORMAT).put("version",o==null?1:BackupData.VERSION)
+                .put("entries",serialise(data)).put("favourites",new JSONArray(data.favourites));
+        if(o!=null)root.put("settings",new JSONObject(o.settings)).put("daily",new JSONObject(o.daily))
+                .put("alerts",new JSONObject(o.alerts));
+        byte[] bytes=root.toString().getBytes(StandardCharsets.UTF_8);
         if(bytes.length>BackupData.MAX_BYTES)throw new IOException();
         return bytes;
     }
@@ -125,21 +162,25 @@ public final class LocalBackup {
         final SharedPreferences prefs;
         final String raw;
         final Set<String> keys;
+        final BackupOptions options;
         Snapshot(MainActivity a){
             prefs=a.getSharedPreferences("calendar_personal",Context.MODE_PRIVATE);
             raw=prefs.getString(PERSONAL,"[]");
             keys=new HashSet<>(a.favorites());
+            options=BackupPreferences.read(a);
         }
         BackupData read()throws IOException{
             if(raw==null||raw.length()>BackupData.MAX_BYTES)throw new IOException();
             try(JsonReader in=new JsonReader(new StringReader(raw))){
                 List<PersonalEntry> records=entries(in);
                 if(in.peek()!=JsonToken.END_DOCUMENT)throw new IOException();
-                return new BackupData(records,keys);
+                return new BackupData(records,keys,options);
             }
         }
         boolean current(MainActivity a){
-            return raw.equals(prefs.getString(PERSONAL,"[]"))&&keys.equals(a.favorites());
+            BackupOptions now=BackupPreferences.read(a);
+            return raw.equals(prefs.getString(PERSONAL,"[]"))&&keys.equals(a.favorites())
+                    &&options.settings.equals(now.settings)&&options.daily.equals(now.daily)&&options.alerts.equals(now.alerts);
         }
     }
     private static void secure(CalendarDialog d){
@@ -157,7 +198,7 @@ public final class LocalBackup {
         CalendarUi ui=a.ui;
         LinearLayout body=ui.page();
         CalendarDialog dialog=new CalendarDialog(a,en?"Local backup":"Резервна копія",ui.scroll(body));
-        ui.heading(body,en?"Prayer list, name days and favourites":"Пом’яник, іменини та вибране");
+        ui.heading(body,en?"Prayer list, name days, favourites, settings and reminders":"Пом’яник, іменини, вибране, налаштування й нагадування");
         ui.above(body,ui.body(en?"This JSON file contains names and dates in plain text. Save it to a private folder on your device. Anyone with the file can read it.":
                 "Файл JSON містить імена й дати у відкритому вигляді. Збережіть його у приватній теці на пристрої. Кожен, хто має файл, зможе його прочитати.",ui.ink),10);
         ui.above(body,ui.button(en?"Save a copy":"Зберегти копію",()->{
@@ -170,7 +211,7 @@ public final class LocalBackup {
         }),8);
         secure(dialog);
     }
-    private static void preview(MainActivity a,Snapshot local,BackupData.Merge changes,String json){
+    private static void preview(MainActivity a,Snapshot local,BackupData.Merge changes,String json,BackupOptions options){
         if(!active(a))return;
         boolean en=english(a);
         CalendarUi ui=a.ui;
@@ -190,23 +231,59 @@ public final class LocalBackup {
                 (en?"\nConflicting entries · ":"\nРозбіжностей · ")+changes.conflicts,ui.muted),12);
         ui.above(body,ui.body(en?"Existing records take precedence. Only new items will be added.":
                 "Наявні записи мають перевагу. Додамо лише нові записи.",ui.ink),12);
-        if(changes.added+changes.bookmarks>0){
-            sheet.action(en?"Add new items":"Додати нові записи",()->{
+        boolean additions=changes.added+changes.bookmarks>0;
+        CalendarToggle records=ui.toggle(en?"Add new entries and favourites":"Додати нові записи та вибране","",additions);
+        CalendarToggle display=ui.toggle(en?"Replace display, language and day layout":"Замінити оформлення, мову й вигляд дня",
+                options==null?"":options.displayLabel(en),false);
+        CalendarToggle daily=ui.toggle(en?"Restore daily reminder":"Відновити щоденне нагадування",
+                options==null?"":options.dailyLabel(en),false);
+        CalendarToggle alerts=ui.toggle(en?"Replace ICS export choices":"Замінити параметри експорту ICS",
+                options==null?"":options.alertLabel(en),false);
+        if(options!=null){
+            ui.heading(body,en?"Choose what to restore":"Що відновити");
+            if(additions)body.addView(records);
+            body.addView(display);body.addView(daily);body.addView(alerts);
+            ui.above(body,ui.metadata(en?"Only the daily reminder switch can change notifications. Personal dates require consent for each ICS export.":
+                    "Сповіщення зміняться лише за вибору щоденного нагадування. Для особистих дат щоразу потрібна згода на експорт ICS.",ui.muted),8);
+        }
+        if(additions||options!=null){
+            String label=options==null?(en?"Add new items":"Додати нові записи"):(en?"Apply selection":"Застосувати вибране");
+            sheet.action(label,()->{
                 try{
-                    if(!local.current(a)){
-                        Toast.makeText(a,en?"The list has changed. Reopen the file.":"Список змінився. Відкрийте файл знову.",Toast.LENGTH_LONG).show();
-                    }else{
-                        if(changes.added>0)local.prefs.edit().putString(PERSONAL,json).apply();
-                        if(changes.bookmarks>0){
-                            Set<String> keys=new HashSet<>(local.keys);
-                            keys.addAll(changes.combined.favourites);
-                            a.prefs.edit().putStringSet(SAVED,keys).apply();
-                        }
-                        a.refreshSettings();
-                        Toast.makeText(a,en?"New items added":"Нові записи додано",Toast.LENGTH_SHORT).show();
+                    boolean add=records.isChecked(),settings=display.isChecked(),alarm=daily.isChecked(),ics=alerts.isChecked();
+                    if(!add&&!settings&&!alarm&&!ics){
+                        Toast.makeText(a,en?"Choose what to restore.":"Виберіть, що відновити.",Toast.LENGTH_SHORT).show();
+                        return;
                     }
-                }catch(RuntimeException e){failure(a,en);}
-                sheet.dismiss();
+                    if(!local.current(a)){
+                        Toast.makeText(a,en?"Data has changed. Reopen the file.":"Дані змінилися. Відкрийте файл знову.",Toast.LENGTH_LONG).show();
+                        sheet.dismiss();return;
+                    }
+                    if(alarm&&Boolean.TRUE.equals(options.enabled)&&!DailyReminder.allowed(a)){
+                        Toast.makeText(a,en?"Allow notifications in Android settings or deselect the daily reminder.":
+                            "Дозвольте сповіщення в налаштуваннях Android або зніміть вибір щоденного нагадування.",Toast.LENGTH_LONG).show();
+                        return;
+                    }
+                    SharedPreferences.Editor edit=a.prefs.edit();
+                    if(add&&changes.bookmarks>0){
+                        Set<String> keys=new HashSet<>(local.keys);
+                        keys.addAll(changes.combined.favourites);
+                        edit.putStringSet(SAVED,keys);
+                    }
+                    if(settings)BackupPreferences.writeSettings(edit,options);
+                    if(ics)BackupPreferences.saveAlerts(edit,options.alertTime,options.lead,options.mask);
+                    if(alarm){
+                        edit.putInt("reminder_minutes",options.dailyTime);
+                        if(options.enabled!=null)edit.putBoolean("daily_reminder",options.enabled);
+                    }
+                    if(add&&changes.added>0)local.prefs.edit().putString(PERSONAL,json).apply();
+                    edit.apply();
+                    if(alarm)DailyReminder.schedule(a);
+                    sheet.dismiss();
+                    Toast.makeText(a,en?"Selected data restored":"Вибрані дані відновлено",Toast.LENGTH_SHORT).show();
+                    if(settings){CalendarWidget.refreshAll(a);a.recreate();}
+                    else a.refreshSettings();
+                }catch(RuntimeException e){failure(a,en);sheet.dismiss();}
             });
             sheet.secondaryAction(en?"Cancel":"Скасувати",sheet::dismiss);
         }else sheet.action(en?"Close":"Закрити",sheet::dismiss);
@@ -268,9 +345,10 @@ public final class LocalBackup {
                         }
                         MAIN.post(()->Toast.makeText(context,en?"Backup saved":"Копію збережено",Toast.LENGTH_SHORT).show());
                     }else{
-                        BackupData.Merge plan=new BackupData.Merge(local,decode(read(context,uri)));
+                        BackupData incoming=decode(read(context,uri));
+                        BackupData.Merge plan=new BackupData.Merge(local,incoming);
                         String raw=serialise(plan.combined).toString();
-                        MAIN.post(()->preview(a,snapshot,plan,raw));
+                        MAIN.post(()->preview(a,snapshot,plan,raw,incoming.options));
                     }
                 }catch(Exception invalid){MAIN.post(()->failure(a,en));}
             });

@@ -98,6 +98,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 33. У синаксарі поєднано пошук імені, лику святости та років життя. The filters work on the verified twelve lives only. The app distinguishes approximate years and unknown birth dates.
 
+34. Резервна копія v2 із сумісністю v1. Оформлення, година щоденного нагадування та параметри ICS імпортуються окремо за згодою. Validate settings before restoration and require explicit permission before enabling notifications.
+
 ### Повторна перевірка · Reproduce
 
 Run with the extracted web preview as the first directory and the APK as the last argument to the Python checker.

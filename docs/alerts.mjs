@@ -5,6 +5,18 @@ import {dayHash} from './day-links.mjs';
 // One floating local event per civil day. No names, identifiers, notes or private
 // labels are passed from the prayer list to the file writer.
 const leads=[0,1,3,7];
+export const ALERT_KEY='upckp_alerts_v2';
+export function validAlerts(a){
+  return a&&Object.keys(a).length===6&&Number.isInteger(a.minutes)&&a.minutes>=0&&a.minutes<1440&&leads.includes(a.lead)&&
+    ['great','fasts','bookmarks','personal'].every(k=>typeof a[k]==='boolean')&&(a.great||a.fasts||a.bookmarks||a.personal);
+}
+export function lastAlerts(storage){
+  try{
+    const a=JSON.parse((storage||localStorage).getItem(ALERT_KEY));
+    if(validAlerts(a))return a;
+  }catch{}
+  return {minutes:480,lead:0,great:true,fasts:true,bookmarks:false,personal:false};
+}
 const multiDay=new Map([
   ['Великий піст',0],['Great Lent',0],['Петрів піст',1],['Apostles’ Fast',1],
   ['Успенський піст',2],['Dormition Fast',2],['Різдвяний піст',3],['Nativity Fast',3]
@@ -120,6 +132,19 @@ export function showAlerts({state,tr,open,esc,rec,exactTitles,styleLabel,android
   open(tr('Вибрані нагадування','Selected reminders')+' · '+styleLabel(),html,'alerts');
   const form=document.getElementById('alertExport'),status=form.querySelector('[role=status]');
   const fields=form.elements;
+  const last=lastAlerts();
+  fields.time.value=two(Math.floor(last.minutes/60))+':'+two(last.minutes%60);
+  fields.lead.value=String(last.lead);
+  fields.great.checked=last.great;
+  fields.fasts.checked=last.fasts;
+  // Require fresh consent before exporting dates linked to this person.
+  if(last.bookmarks||last.personal){
+    const note=document.createElement('p');
+    note.className='muted';
+    note.textContent=tr('Виберіть знову для цього файлу · ','Select again for this file · ')+
+      [last.bookmarks&&tr('Вибране','Saved dates'),last.personal&&tr('Іменини та дні пам’яті','Name days and commemorations')].filter(Boolean).join(' · ');
+    form.querySelector('.ov-export').after(note);
+  }
   let busy=false;
   form.onsubmit=async event=>{
     event.preventDefault();
@@ -146,6 +171,8 @@ export function showAlerts({state,tr,open,esc,rec,exactTitles,styleLabel,android
       link.href=url;link.download='reminders-'+options.year+'-'+style+'-'+lang+'.ics';
       form.append(link);link.click();link.remove();
       setTimeout(()=>URL.revokeObjectURL(url),60000);
+      const {great,fasts,bookmarks,personal}=options;
+      try{localStorage.setItem(ALERT_KEY,JSON.stringify({minutes:h*60+m,lead,great,fasts,bookmarks,personal}))}catch{}
       status.textContent=tr('Нагадувань у файлі','Reminders in the file')+' · '+rows.length;
     }catch{status.textContent=tr('Не вдалося створити нагадування. Перевірте вибрані дати й записи.','Reminders unavailable. Check selected dates and entries.')}
     finally{busy=false;for(const field of fields)field.disabled=false}

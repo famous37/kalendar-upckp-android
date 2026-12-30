@@ -1,3 +1,5 @@
+import {ALERT_KEY,lastAlerts,validAlerts} from './alerts.mjs';
+import {sanitiseLayout} from './day-layout.mjs';
 import {validPersonalList} from './personal.mjs';
 
 export const BACKUP_LIMIT=2*1024*1024;
@@ -29,14 +31,55 @@ export function portable(entries,favourites){
   return {format,version:1,entries,favourites:[...new Set(favourites.map(normalise))]};
 }
 
+const DAILY='upckp_daily_v2',LAYOUT='upckp_day_layout_v1',ANDROID='upckp_android_display_v2';
+const minutes=n=>Number.isInteger(n)&&n>=0&&n<1440;
+const clock=n=>[Math.floor(n/60),n%60].map(v=>String(v).padStart(2,'0')).join(':');
+const bool=v=>typeof v==='boolean';
+function validDaily(d){
+  return (exactKeys(d,['minutes'])||exactKeys(d,['minutes','enabled'])&&bool(d.enabled))&&minutes(d.minutes);
+}
+function daily(storage){
+  try{const d=JSON.parse((storage||localStorage).getItem(DAILY));if(validDaily(d))return d}catch{}
+  return {minutes:480};
+}
+export function dailyTime(){return clock(daily().minutes)}
+export function rememberDaily(value){
+  if(minutes(value))try{localStorage.setItem(DAILY,JSON.stringify({...daily(),minutes:value}))}catch{}
+}
+const settingsKeys=['language','style','church','theme','scale','order','hidden','evening','minutes'];
+function validateOptions({settings:s,daily:d,alerts:a}){
+  requireValid(validDaily(d)&&validAlerts(a));
+  requireValid(exactKeys(s,settingsKeys)||exactKeys(s,[...settingsKeys,'decor','seasonal'])&&bool(s.decor)&&bool(s.seasonal));
+  requireValid(['system','uk','en'].includes(s.language)&&['julian','revised','gregorian'].includes(s.style)&&
+    ['auto','light','dark','black'].includes(s.theme)&&bool(s.church)&&bool(s.evening)&&minutes(s.minutes)&&
+    Number.isInteger(s.scale)&&s.scale>=85&&s.scale<=150&&s.scale%5===0);
+  const sections=sanitiseLayout(null).order;
+  for(const keys of [s.order,s.hidden])
+    requireValid(Array.isArray(keys)&&keys.length<=sections.length&&new Set(keys).size===keys.length&&keys.every(k=>sections.includes(k)));
+  requireValid(s.order.length===sections.length);
+  return {settings:s,daily:d,alerts:a};
+}
+export function fullBackup(storage){
+  const read=(name,fallback)=>JSON.parse(storage.getItem('upckp_'+name))??fallback;
+  const settings={language:read('lang','system'),style:read('style','julian'),church:read('church',true),
+    theme:read('theme','auto'),scale:read('scale',100),
+    ...sanitiseLayout(JSON.parse(storage.getItem(LAYOUT)),read('icons',true))};
+  const android=JSON.parse(storage.getItem(ANDROID));
+  if(android)Object.assign(settings,{decor:android.decor,seasonal:android.seasonal});
+  return {...snapshot(storage).data,version:2,...validateOptions({settings,daily:daily(storage),alerts:lastAlerts(storage)})};
+}
+
 export function parseBackup(bytes){
   requireValid(bytes.byteLength>0&&bytes.byteLength<=BACKUP_LIMIT);
   const text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
   const data=JSON.parse(text);
-  requireValid(exactKeys(data,['format','version','entries','favourites'])&&data.format===format&&data.version===1);
+  const keys=['format','version','entries','favourites'],v2=data?.version===2;
+  if(v2)keys.push('settings','daily','alerts');
+  requireValid(exactKeys(data,keys)&&data.format===format&&(v2||data.version===1));
   const result=portable(data.entries,data.favourites);
+  if(v2)Object.assign(result,{version:2},validateOptions(data));
   // JSON.parse silently overwrites duplicate keys. The validated schema has
-  // four root fields and six per entry, with no other objects. Count actual
+  // only flat records and primitive arrays inside the root. Count actual
   // key delimiters, skipping string contents (including escaped quotes).
   let fields=0,quoted=false;
   for(let i=0;i<text.length;i++){
@@ -45,9 +88,10 @@ export function parseBackup(bytes){
     else if(!quoted&&text[i]===':')fields++;
     // Android reads decimal integers. Reject fractional and exponential
     // notation before a rounded version or day can pass as a valid integer.
-    else if(!quoted&&(text[i]==='.'||text[i]==='e'||text[i]==='E'))requireValid(false);
+    else if(!quoted&&(text[i]==='.'||(text[i]==='e'||text[i]==='E')&&/[0-9]/.test(text[i-1])))requireValid(false);
   }
-  requireValid(fields===4+6*result.entries.length);
+  const extra=v2?[result.settings,result.daily,result.alerts].reduce((n,o)=>n+Object.keys(o).length,0):0;
+  requireValid(fields===keys.length+6*result.entries.length+extra);
   // Match Android's PersonalEntry constructor before comparing imported rows.
   for(const row of result.entries){
     row.name=row.name.trim();
@@ -56,7 +100,10 @@ export function parseBackup(bytes){
   return result;
 }
 export function encodeBackup(data){
-  const bytes=new TextEncoder().encode(JSON.stringify(portable(data.entries,data.favourites)));
+  const value=portable(data.entries,data.favourites);
+  requireValid(data.version===1||data.version===2);
+  if(data.version===2)Object.assign(value,{version:2},validateOptions(data));
+  const bytes=new TextEncoder().encode(JSON.stringify(value));
   requireValid(bytes.length<=BACKUP_LIMIT);
   return bytes;
 }
@@ -73,37 +120,77 @@ export function mergeBackup(local,incoming){
     entries.push(entry);known.add(value);
   }
   for(const key of incoming.favourites)favourites.add(key);
-  return {data:portable(entries,[...favourites]),added:entries.length-local.entries.length,
+  return {options:incoming.version===2?validateOptions(incoming):null,data:portable(entries,[...favourites]),added:entries.length-local.entries.length,
     bookmarks:favourites.size-local.favourites.length,duplicates,conflicts};
 }
 
 export function snapshot(storage){
   const names=storage.getItem(PERSONAL),saved=storage.getItem(SAVED);
   const data=portable(names===null?[]:JSON.parse(names),saved===null?[]:JSON.parse(saved));
-  return {names,saved,data};
+  const previous=new Map([[PERSONAL,names],[SAVED,saved]]);
+  for(const k of ['lang','style','church','theme','scale','icons'].map(n=>'upckp_'+n).concat([LAYOUT,DAILY,ALERT_KEY,ANDROID]))
+    previous.set(k,storage.getItem(k));
+  return {names,saved,data,previous};
 }
-export function applyBackup(storage,before,plan){
-  const names=JSON.stringify(plan.data.entries),saved=JSON.stringify(plan.data.favourites);
-  if(storage.getItem(PERSONAL)!==before.names||storage.getItem(SAVED)!==before.saved)return false;
-  // Save bookmarks first and undo only our own write if the larger private list exceeds quota.
-  if(plan.bookmarks)storage.setItem(SAVED,saved);
-  try{
-    if(plan.added)storage.setItem(PERSONAL,names);
-  }catch(error){
-    if(plan.bookmarks&&storage.getItem(SAVED)===saved){
-      if(before.saved===null)storage.removeItem(SAVED);
-      else storage.setItem(SAVED,before.saved);
+export function applyBackup(storage,before,plan,choice={}){
+  const writes=new Map(),put=(key,value)=>writes.set(key,JSON.stringify(value));
+  if(choice.records!==false){
+    if(plan.bookmarks)put(SAVED,plan.data.favourites);
+    if(plan.added)put(PERSONAL,plan.data.entries);
+  }
+  if(plan.options){
+    const {settings:s,daily,alerts}=validateOptions(plan.options);
+    if(choice.settings===true){
+      put('upckp_lang',s.language);
+      for(const k of ['style','church','theme','scale'])put('upckp_'+k,s[k]);
+      put('upckp_icons',!s.hidden.includes('icons'));
+      put(LAYOUT,{order:s.order,hidden:s.hidden,evening:s.evening,minutes:s.minutes});
+      if(bool(s.decor))put(ANDROID,{decor:s.decor,seasonal:s.seasonal});
     }
+    if(choice.daily===true)put(DAILY,daily);
+    if(choice.alerts===true)put(ALERT_KEY,alerts);
+  }
+  const old=before.previous;
+  for(const k of new Set([PERSONAL,SAVED,...writes.keys()]))if(storage.getItem(k)!==old.get(k))return false;
+  const applied=[];
+  try{
+    for(const [k,v] of writes){storage.setItem(k,v);applied.push(k)}
+  }catch(error){
+    for(const k of applied.reverse())try{
+      if(storage.getItem(k)===writes.get(k)){
+        if(old.get(k)===null)storage.removeItem(k);else storage.setItem(k,old.get(k));
+      }
+    }catch{}
     throw error;
   }
   return true;
 }
+function previewOptions(plan,tr,esc){
+  if(!plan.options)return '';
+  const {settings:s,daily:d,alerts:a}=plan.options;
+  const opt=(key,label,detail,checked=false)=>'<label style="display:block;margin:.8em 0"><input type="checkbox" style="width:1.25em;min-height:1.25em;vertical-align:middle" data-restore="'+key+'" '+(checked?'checked':'')+'> '+esc(label)+'<br><small>'+esc(detail)+'</small></label>';
+  const on=b=>b?tr('увімкнено','on'):tr('вимкнено','off');
+  const lang={uk:'Українська',en:'English',system:tr('Системна','System')};
+  const style={julian:tr('Юліанський','Julian'),revised:tr('Новоюліанський','Revised Julian'),gregorian:tr('Григоріанський','Gregorian')};
+  const theme={auto:lang.system,light:tr('Світла','Light'),dark:tr('Темна','Dark'),black:tr('Чорна','Black')};
+  const cats=[a.great&&tr('Великі свята','Great feasts'),a.fasts&&tr('Пости','Fasts'),a.bookmarks&&tr('Вибране','Saved dates'),a.personal&&tr('Особисті дати','Personal dates')].filter(Boolean);
+  return '<h3>'+tr('Що відновити','Choose what to restore')+'</h3>'+
+    (plan.added+plan.bookmarks?opt('records',tr('Додати нові записи та вибране','Add new entries and favourites'),'',true):'')+
+    opt('settings',tr('Замінити оформлення, мову й вигляд дня','Replace display, language and day layout'),
+      [lang[s.language],style[s.style],s.church?tr('Церковна дата','Church date'):tr('Цивільна дата','Civil date'),theme[s.theme],s.scale+'%',
+        tr('Видимих розділів ','Visible sections ')+(6-s.hidden.length)+'/6',tr('Вечірній перегляд ','Evening preview ')+(s.evening?clock(s.minutes):on(false))].join(' · '))+
+    opt('daily',tr('Замінити час щоденного нагадування','Replace daily reminder time'),clock(d.minutes)+
+      (bool(d.enabled)?' · Android '+on(d.enabled):'')+' · '+tr('Для сповіщень імпортуйте ICS окремо.','Import an ICS file separately to receive alerts.'))+
+    opt('alerts',tr('Замінити параметри експорту ICS','Replace ICS export choices'),[clock(a.minutes),tr('Днів до події ','Days before ')+a.lead,...cats].join(' · '))+
+    '<p class="muted">'+tr('Сповіщення не вмикаються автоматично. Для особистих дат щоразу потрібна згода.',
+      'Alerts are never activated automatically. Personal dates require consent for each export.')+'</p>';
+}
 
-export function showBackup({state,tr,open,esc,render,toast}){
+export function showBackup({state,tr,open,esc,render,toast,applySettings}){
   const button=(id,title)=>'<button type="button" class="text-button" data-backup="'+id+'">'+esc(title)+'</button>';
   const title=tr('Резервна копія','Local backup');
   open(title,'<section class="personal" id="localBackup">'+
-    '<h3>'+tr('Пом’яник, іменини та вибране','Prayer list, name days and favourites')+'</h3>'+
+    '<h3>'+tr('Пом’яник, іменини, вибране, налаштування й нагадування','Prayer list, name days, favourites, settings and reminders')+'</h3>'+
     '<p>'+tr('Файл JSON містить імена й дати у відкритому вигляді. Збережіть його у приватній теці на пристрої. Кожен, хто має файл, зможе його прочитати.',
       'This JSON file contains names and dates in plain text. Save it to a private folder on your device. Anyone with the file can read it.')+'</p>'+
     button('export',tr('Зберегти копію','Save a copy'))+
@@ -123,7 +210,7 @@ export function showBackup({state,tr,open,esc,render,toast}){
   }
   action('export').onclick=()=>{
     try{
-      const bytes=encodeBackup(snapshot(localStorage).data);
+      const bytes=encodeBackup(fullBackup(localStorage));
       const url=URL.createObjectURL(new Blob([bytes],{type:'application/json'}));
       const link=document.createElement('a');
       link.href=url;link.download='calendar-backup.json';
@@ -153,21 +240,27 @@ export function showBackup({state,tr,open,esc,render,toast}){
         '<p class="muted">'+tr('Повторних записів · ','Duplicate entries · ')+duplicates+'<br>'+
         tr('Розбіжностей · ','Conflicting entries · ')+conflicts+'</p>'+
         '<p>'+tr('Наявні записи мають перевагу. Додамо лише нові записи.','Existing records take precedence. Only new items will be added.')+'</p>'+
-        '<div class="personal-controls">'+(added+bookmarks?button('apply',tr('Додати нові записи','Add new items')):'')+
+        previewOptions(plan,tr,esc)+
+        '<div class="personal-controls">'+(plan.options?button('apply',tr('Застосувати вибране','Apply selection')):added+bookmarks?button('apply',tr('Додати нові записи','Add new items')):'')+
         button('cancel',tr('Скасувати','Cancel'))+'</div></section>';
       action('cancel').onclick=()=>{cancel();action('select').focus()};
-      if(added+bookmarks)action('apply').onclick=()=>{
+      if(plan.options||added+bookmarks)action('apply').onclick=()=>{
         if(generation!==token||!root.isConnected)return;
+        const choice=plan.options?Object.fromEntries([...preview.querySelectorAll('[data-restore]')].map(c=>[c.dataset.restore,c.checked])):{records:true};
+        if(!Object.values(choice).some(Boolean)){
+          status.textContent=tr('Виберіть, що відновити.','Choose what to restore.');return;
+        }
         try{
-          if(!applyBackup(localStorage,before,plan)){
+          if(!applyBackup(localStorage,before,plan,choice)){
             cancel();
-            status.textContent=tr('Список змінився. Відкрийте файл знову.','The list has changed. Reopen the file.');
+            status.textContent=tr('Дані змінилися. Відкрийте файл знову.','Data has changed. Reopen the file.');
             return;
           }
         }catch{failure();return}
-        state.saved=plan.data.favourites;
+        if(choice.records)state.saved=plan.data.favourites;
+        if(choice.settings)applySettings?.(plan.options.settings);
         cancel();render();
-        const success=tr('Нові записи додано','New items added');
+        const success=tr('Вибрані дані відновлено','Selected data restored');
         status.textContent=success;toast(success);
       };
       preview.scrollIntoView({block:'nearest'});

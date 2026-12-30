@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {BACKUP_LIMIT,portable,parseBackup,encodeBackup,mergeBackup,applyBackup,snapshot} from '../docs/backup.mjs';
+import {BACKUP_LIMIT,portable,parseBackup,encodeBackup,mergeBackup,applyBackup,snapshot,fullBackup} from '../docs/backup.mjs';
 const person=(id,name)=>({id,name,type:'health',saint:'',jdn:0,style:'gregorian'});
 const local=portable([person('a','Богдан')],['1-7','02-29','pascha:canon']);
 const source=portable([person('a','Other'),person('b','Богдан'),person('c','Ірина')],['01-07','pascha:0','pascha:0']);
@@ -42,4 +42,90 @@ assert.equal(data.size,0);
 assert.equal(applyBackup(storage,before,initial),true);
 assert.equal(applyBackup(storage,before,initial),false);
 assert.deepEqual(snapshot(storage).data,local);
-console.log('Calendar backup tests passed');
+const old=fullBackup(storage);
+assert.equal(old.version,2);
+assert.deepEqual(old.daily,{minutes:480});
+const v2={...source,version:2,
+  settings:{...old.settings,style:'revised',theme:'black',language:'en',church:false,scale:135,
+    order:[...old.settings.order].reverse(),hidden:['icons','personal'],evening:true,minutes:1170,decor:false,seasonal:true},
+  daily:{enabled:true,minutes:540},alerts:{minutes:510,lead:3,great:true,fasts:false,bookmarks:false,personal:true}};
+assert.deepEqual(parseBackup(encodeBackup(v2)),v2);
+assert.throws(()=>parseBackup(textBytes(JSON.stringify(v2).replace('"lead":3','"lead":1,"lead":3'))));
+for(const bad of [{version:1},{version:3},{settings:null},{alerts:null},{daily:null},
+  ...[{style:'bad'},{church:'true'},{scale:82},{minutes:-1},{hidden:['icons','icons']},{order:[]},{language:'ua'},{widget:5}]
+    .map(p=>({settings:{...v2.settings,...p}})),
+  ...[{minutes:1440},{enabled:'true'},{minutes:0.5},{permission:true}].map(p=>({daily:{...v2.daily,...p}})),
+  ...[{lead:2},{great:false,personal:false},{personal:1},{minutes:1440}].map(p=>({alerts:{...v2.alerts,...p}}))])
+  assert.throws(()=>parseBackup(bytes({...v2,...bad})));
+const next=mergeBackup(local,v2);
+assert(applyBackup(storage,snapshot(storage),next));
+assert.deepEqual(fullBackup(storage).daily,old.daily);
+assert.deepEqual(fullBackup(storage).settings,old.settings);
+assert.deepEqual(fullBackup(storage).alerts,old.alerts);
+const same=mergeBackup(snapshot(storage).data,v2),stale=snapshot(storage);
+assert.equal(same.added+same.bookmarks,0);
+assert(applyBackup(storage,stale,same,{daily:true}));
+assert(!applyBackup(storage,stale,same,{daily:true}));
+assert.deepEqual(fullBackup(storage).daily,v2.daily);
+assert.deepEqual(fullBackup(storage).alerts,old.alerts);
+const failLater={...storage,setItem:(key,val)=>{if(key==='upckp_alerts_v2')throw Error('quota');storage.setItem(key,val)}};
+assert.throws(()=>applyBackup(failLater,snapshot(storage),same,{settings:true,alerts:true}));
+assert.deepEqual(fullBackup(storage).settings,old.settings);
+assert(applyBackup(storage,snapshot(storage),same,{settings:true,alerts:true}));
+assert.deepEqual(fullBackup(storage).settings,v2.settings);
+assert.deepEqual(fullBackup(storage).alerts,v2.alerts);
+assert(!data.has('upckp_daily_reminder'));
+console.log('Calendar backups v1/v2, selective restore, validation and rollback passed');
+
+if(process.argv.includes('--browser')){
+  const {createRequire}=await import('node:module'),{readFileSync}=await import('node:fs');
+  const {chromium}=createRequire(import.meta.url)('playwright');
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
+  try{
+    for(const lang of ['uk','en']){
+      const page=await browser.newPage({viewport:{width:320,height:720}});
+      page.setDefaultTimeout(6000);
+      page.on('pageerror',err=>{throw err});
+      await page.route('**/*',route=>{
+        const file=new URL(route.request().url()).pathname.slice(1);
+        if(!file)return route.fulfill({contentType:'text/html',body:'<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/calendar.css"><link rel="stylesheet" href="/personal.css"><dialog id="dialog"></dialog>'});
+        if(!/^[a-z-]+\.(mjs|css)$/.test(file))return route.abort();
+        return route.fulfill({contentType:file.endsWith('.css')?'text/css':'text/javascript',body:readFileSync(new URL('../docs/'+file,import.meta.url))});
+      });
+      await page.goto('http://calendar.test/');
+      await page.evaluate(async lang=>{
+        const {showBackup}=await import('/backup.mjs'),d=document.querySelector('dialog');
+        const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;');
+        showBackup({state:{},tr:(u,e)=>lang==='uk'?u:e,esc,open:(title,html)=>{
+          d.innerHTML='<div class="dialog-body">'+html+'</div>';d.showModal();
+        },render:()=>{},toast:()=>{},applySettings:s=>{window.display=s}});
+      },lang);
+      const upload=async json=>{
+        await page.locator('#backupFile').setInputFiles({name:'copy.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(json))});
+        await page.waitForSelector('[data-backup=cancel]');
+      };
+      const incoming={...v2,entries:[person('q','<img id=private> Ірина')]};
+      await upload(incoming);
+      assert.equal(await page.locator('#private').count(),0);
+      assert(await page.evaluate(()=>{const box=document.querySelector('.dialog-body');return box.scrollWidth<=box.clientWidth+1}));
+      assert.deepEqual(await page.locator('[data-restore]').evaluateAll(nodes=>nodes.map(n=>n.checked)),[true,false,false,false]);
+      await page.click('[data-backup=cancel]');
+      assert.equal(await page.evaluate(()=>localStorage.length),0);
+      await upload(incoming);await page.click('[data-backup=apply]');
+      assert.equal(await page.evaluate(()=>localStorage.length),2);
+      await upload(incoming);
+      for(const key of ['settings','alerts','daily'])await page.check('[data-restore='+key+']');
+      await page.click('[data-backup=apply]');
+      assert.deepEqual(await page.evaluate(()=>window.display),v2.settings);
+      const download=page.waitForEvent('download');
+      await page.click('[data-backup=export]');
+      assert.deepEqual(parseBackup(readFileSync(await (await download).path())),incoming);
+      await upload(local);
+      assert.equal(await page.locator('[data-restore]').count(),0);
+      await page.click('[data-backup=apply]');
+      assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('upckp_daily_v2'))),incoming.daily);
+      await page.close();
+    }
+    console.log('Backup UI, v1 merge, private data and v2 round trip passed in Chromium (UK, EN)');
+  }finally{await browser.close()}
+}
