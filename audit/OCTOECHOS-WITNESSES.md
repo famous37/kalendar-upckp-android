@@ -195,3 +195,37 @@ The historical heading at Monday line 67 (parallel 487, Ukrainian 494) specifies
 - [Slavonic Tuesday](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/2_3.html) lines 65–150, [parallel](https://octoechos.org/t2-3-tuesday.html) 501–581 and [Ukrainian Monday evening](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-2-ponedilok/) 310–396.
 - [Greek Heirmologion](https://azbyka.ru/otechnik/greek/irmologij-i-samoglasny-na-grecheskom-jazyke/) for 15 irmos positions, [Slavonic Heirmologion](https://blagovist.info/irmolohiy/irmosy-hlas-2) line 530 for Monday ode 7. The first irmos’ inherited wording about a power beyond weapons warrants review against Greek line 2091.
 - All translations are working drafts from the historical Slavonic. Modern Ukrainian comparisons establish order, variants and cues. Greek witnesses for individual troparia remain to be checked. The editorial notes retain difficult readings, notably Monday’s leaven and ark images, Tuesday’s Eve passage and the duplicated Божия in Tuesday line 103, corrected following the parallel Slavonic line 534 and the Ukrainian line 345.
+
+## Tone 2 · Wednesday and Thursday at Compline
+
+Compared 2026-12-30. Reading drafts in Ukrainian and English. Each canon has eight irmoi, 32 troparia and one sessional hymn. The odes are 1 and 3–9. In each ode the third and fourth troparia have the separate Glory and Both now cues. The sessional after Ode 6 follows three repetitions of Lord, have mercy and the combined doxology.
+
+| Liturgical day | Church Slavonic | Parallel Slavonic | Ukrainian order | Position counts | New bilingual texts | References |
+| --- | --- | --- | --- | --- | ---: | ---: |
+| Wednesday | [2_4](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/2_4.html) 68–153 | [Tuesday evening](https://octoechos.org/t2-4-wednesday.html) 494–581 | [Tuesday](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-2-vivtorok/) 310–402 | 5,5,5,5,5,1,5,5,5 | 34 | 7 |
+| Thursday | [2_5](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/2_5.html) 63–149 | [Wednesday evening](https://octoechos.org/t2-5-thursday.html) 486–572 | [Wednesday](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-2-sereda/) 302–393 | 5,5,5,5,5,1,5,5,5 | 33 | 8 |
+
+Each placement includes the Slavonic incipit and three line locators. All 82 primary and parallel placements agree in order. Twelve Slavonic pairs differ after case and punctuation normalisation, with differences in spelling or inflection. The second Thursday troparion of Ode 1 appears in the same Ukrainian paragraph as the first, at line 310. Both remain distinct.
+
+### Irmoi and rubrics
+
+[Greek Heirmologion](https://azbyka.ru/otechnik/greek/irmologij-i-samoglasny-na-grecheskom-jazyke/) line ranges include the headings. The Greek comparison covers all irmoi. The troparia are independent translations of the Slavonic, with the Ukrainian edition consulted for alignment and variants.
+
+| Ode | Greek lines | Shared text |
+| --- | --- | --- |
+| 1 | 1996–2008 | Wednesday introduces the text used again on Thursday. |
+| 3 | 2835–2843 | Tuesday Compline |
+| 4 | Wednesday 3331–3342, Thursday 1812–1818 | Monday Compline on Wednesday, Cross and Resurrection on Thursday |
+| 5 | 2479–2490 | Wednesday introduces the text used again on Thursday. |
+| 6 | 2076–2084 | Resurrection, Tone 2 |
+| 7 | 2010–2024 | Tuesday Compline |
+| 8 | 3106–3116 | Tuesday Compline. The Slavonic prepositions differ, with the same meaning of changing fire into dew. |
+| 9 | 3089–3104 | Cross and Resurrection, Tone 2 |
+
+Wednesday lines 122 and 124 give the introductory prayers and the sessional shared with Tuesday Matins, kathisma 1, hymn 3. The combined cue is placed only once. Thursday lines 117, 118 and 120 give the prayers, the model and an independent sessional. Both closing rubrics prescribe a bow. Wednesday explicitly continues with the Trisagion, the Lord’s Prayer and troparia before the usual conclusion. Thursday has the shorter direction to continue as usual. The Compline reader includes the prescribed bow in both closing cues.
+
+### Checks and editorial review
+
+The repository’s translation checks and both language renderers passed with the current inventory and four new Compline canons in memory, including the Monday and Tuesday references. Each selection has nine groups and 41 positions. The two sessionals carry no duplicate doxology. Both civil evening labels and Ukrainian edition links match their days.
+
+Review the readings for propitiation and attachment to material things on Wednesday, and on Thursday the commandment clause in Ode 6 and the use of birth for the Child in Odes 3 and 8. Specific interpretations and witness differences are recorded in the JSON editorial notes. The Greek Heirmologion supplies no authority for these troparia.

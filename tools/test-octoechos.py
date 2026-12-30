@@ -36,6 +36,10 @@ for lang in ('uk','en'):
         assert monday2['groups'][i][1][0]==tuesday2['groups'][i][1][0]
     bow='поклін' if lang=='uk' else 'a bow'
     assert bow not in monday2['closing'] and bow in tuesday2['closing']
+    wed2,thu2=[b for b in compline if b['tone']==2][2:4]
+    for b in (wed2,thu2):
+        assert bow in b['closing'] and b['groups'][5][1][0][0] in ('Сідальний','Sessional hymn')
+    assert [j for j,(a,b) in enumerate(zip(wed2['groups'],thu2['groups'])) if a[1][0]!=b[1][0]]==[2,5]
     thu=compline[3]
     assert thu['evening']==('У середу ввечері' if lang=='uk' else 'Wednesday evening')
     assert thu['ukEdition'].endswith('/hlas-1-sereda/')

@@ -1,0 +1,575 @@
+{
+  "schema_version": 1,
+  "corpus": "octoechos",
+  "cycle": "weekday",
+  "tone": 2,
+  "liturgical_day": "wednesday",
+  "service": "compline",
+  "civil_day": "tuesday_evening",
+  "canon": "theotokos_supplicatory_wednesday",
+  "status": "draft_translations_for_editorial_review",
+  "source_language": "cu",
+  "translation_languages": [
+    "uk",
+    "en"
+  ],
+  "source_url": "https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/2_4.html",
+  "parallel_source_url": "https://octoechos.org/t2-4-wednesday.html",
+  "irmos_comparison_source_url": "https://azbyka.ru/otechnik/greek/irmologij-i-samoglasny-na-grecheskom-jazyke/",
+  "ukrainian_comparison_source_url": "https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-2-vivtorok/",
+  "source_locator_note": "Consulted on 2026-12-30. Church Slavonic lines 68–153, parallel Slavonic lines 494–581. The Greek Heirmologion locators point to the first text line of each irmos. If numbering changes, locate by heading and incipit.",
+  "ukrainian_locator_note": "Tuesday evening Compline, Tone 2, lines 310–402. All 41 placements are accounted for.",
+  "ukrainian_sessional_rubric_line": 369,
+  "scope_note": "Tone 2, Tuesday evening Compline for Wednesday. The Slavonic heading at line 70 names the Mother of God without a further qualifier. Eight odes with four troparia each, eight irmoi and a sessional hymn after Ode 6. The fixed prayers of the office are outside the canon.",
+  "odes": [
+    {
+      "ode": 1,
+      "irmos": {
+        "id": "octoechos.weekday.2.wed.compline.theotokos.1.irmos",
+        "kind": "irmos",
+        "source_line": 73,
+        "source_incipit": "Грядите людие поим песнь",
+        "parallel_source_line": 499,
+        "ukrainian_source_line": 316,
+        "greek_source_line": 1998,
+        "uk": "Прийдіть, люди, заспіваймо пісню Христові Богові, що розділив море й повів Свій народ, визволивши його з єгипетської неволі, бо Він прославився.",
+        "en": "Come, O peoples, let us sing a hymn to Christ our God. He parted the sea and guided the people He had led out of bondage in Egypt, for He has been glorified."
+      },
+      "hymns": [
+        {
+          "id": "octoechos.weekday.2.wed.compline.theotokos.1.1",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 75,
+          "source_incipit": "Слово моего приобретения отнюд",
+          "parallel_source_line": 501,
+          "ukrainian_source_line": 318,
+          "uk": "Не маю жодного слова, гідного пісні на Твою хвалу, Всечиста, бо мене огортає пітьма моїх гріхів. Та прийми мене у скруті, о Мати Божа!",
+          "en": "I have no word of my own worthy of a hymn in your praise, all-pure Virgin, for the darkness of my sins covers me. Yet receive me in my distress, O Mother of God!"
+        },
+        {
+          "id": "octoechos.weekday.2.wed.compline.theotokos.1.2",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 77,
+          "source_incipit": "Под Твой покров прибегаю",
+          "parallel_source_line": 503,
+          "ukrainian_source_line": 320,
+          "uk": "Від гріхів моїх, яким немає ліку, біжу під Твій покров, Пречиста. Ублагай Бога і Владику, щоб змилувався наді мною, і спаси мене, Чиста.",
+          "en": "I flee from my countless sins to the shelter of your protection, most pure Virgin. Win for me the favour of God our Master and save me, O pure Virgin."
+        },
+        {
+          "id": "octoechos.weekday.2.wed.compline.theotokos.1.3",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 78,
+          "source_incipit": "Ты мне Владычице теплое",
+          "parallel_source_line": 504,
+          "ukrainian_source_line": 321,
+          "uk": "Ти, Владичице, ревно випрошуєш мені очищення. Прибігаючи до Тебе, врятуюся і здобуду спасіння душі, бо Ти все можеш як Мати Бога всіх.",
+          "en": "O Lady, you fervently plead for my cleansing. In fleeing to you I shall find refuge and win salvation for my soul, for you can do all things as Mother of the God of all.",
+          "doxology": "glory"
+        },
+        {
+          "id": "octoechos.weekday.2.wed.compline.theotokos.1.4",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 80,
+          "source_incipit": "Иже душам льстец привлече",
+          "parallel_source_line": 506,
+          "ukrainian_source_line": 323,
+          "uk": "Облесник душ затягнув мене в яму погибелі. Та простягни мені Свою могутню руку, Богородице Діво, і мерщій виведи мене до світла.",
+          "en": "The deceiver of souls has dragged me into the pit of destruction. Stretch out your mighty hand to me, O Virgin Mother of God, and swiftly raise me up into the light.",
+          "doxology": "both_now"
+        }
+      ]
+    },
+    {
+      "ode": 3,
+      "irmos": {
+        "status": "existing_text_reference",
+        "ref": "octoechos.weekday.2.tue.compline.theotokos.3.irmos",
+        "source_line": 83,
+        "source_incipit": "Утверди нас в Тебе",
+        "parallel_source_line": 509,
+        "ukrainian_source_line": 327,
+        "greek_source_line": 2837
+      },
+      "hymns": [
+        {
+          "id": "octoechos.weekday.2.wed.compline.theotokos.3.1",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 85,
+          "source_incipit": "Во многия впад разбойники",
+          "parallel_source_line": 511,
+          "ukrainian_source_line": 329,
+          "uk": "Потрапив я, окаянний, до рук багатьох розбійників. Вони обдерли мене, поранили й покинули. Та Ти, Чиста Богородице, не погордуй мною.",
+          "en": "Wretched as I am, I fell among many robbers. They stripped me, wounded me and left me. Do not disdain me, O pure Mother of God."
+        },
+        {
+          "id": "octoechos.weekday.2.wed.compline.theotokos.3.2",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 87,
+          "source_incipit": "Обнажи Адама прежде змий",
+          "parallel_source_line": 513,
+          "ukrainian_source_line": 330,
+          "uk": "Змій колись спокусив Адама деревом і залишив його нагим, а нині так легко полонив мою душу. Благаю Тебе, Владичице, змилосердься наді мною.",
+          "en": "Once the serpent beguiled Adam by means of the tree and left him naked. Now he has so easily taken my soul captive. I beseech you, O Lady, have compassion on me."
+        },
+        {
+          "id": "octoechos.weekday.2.wed.compline.theotokos.3.3",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 88,
+          "source_incipit": "Ныне Тебе моя приношу",
+          "parallel_source_line": 514,
+          "ukrainian_source_line": 332,
+          "uk": "Нині відкриваю Тобі, моїй правдивій Заступниці й Охороні, усе, що таю, аби за це не викрив мене Син Твій на Своєму праведному суді.",
+          "en": "Now I lay my secrets before you, my true intercessor and my shelter, that your Son may not expose them to my shame at His righteous judgement.",
+          "doxology": "glory"
+        },
+        {
+          "id": "octoechos.weekday.2.wed.compline.theotokos.3.4",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 90,
+          "source_incipit": "Помилуй нас Чистая помилуй",
+          "parallel_source_line": 516,
+          "ukrainian_source_line": 334,
+          "uk": "Помилуй нас, Чиста, помилуй, бо діла наші аж ніяк не можуть нас спасти. Тому з палкою вірою взиваємо до Тебе, помилуй рабів Твоїх!",
+          "en": "Have mercy on us, O pure Virgin, have mercy, for our deeds can in no way save us. With fervent faith, then, we cry to you, have mercy on your servants!",
+          "doxology": "both_now"
+        }
+      ]
+    },
+    {
+      "ode": 4,
+      "irmos": {
+        "status": "existing_text_reference",
+        "ref": "octoechos.weekday.2.mon.compline.theotokos.4.irmos",
+        "source_line": 93,
+        "source_incipit": "Пою Тя слухом бо",
+        "parallel_source_line": 519,
+        "ukrainian_source_line": 337,
+        "greek_source_line": 3333
+      },
+      "hymns": [
+        {
+          "id": "octoechos.weekday.2.wed.compline.theotokos.4.1",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 95,
+          "source_incipit": "Боляща мя неисцельно Владычице",
+          "parallel_source_line": 521,
+          "ukrainian_source_line": 339,
+          "uk": "Не зневаж мене, Владичице, бо недуга моя невиліковна, і я зубожів. Подай мені, Діво, єлей Твоєї доброти і Своїм піклуванням збагати мене нетлінним золотом від Бога.",
+          "en": "Do not despise me, O Lady, sick beyond all cure and reduced to poverty. Give me the oil of your goodness, O Virgin, and in your care for me enrich me with the imperishable gold that comes from God."
+        },
+        {
+          "id": "octoechos.weekday.2.wed.compline.theotokos.4.2",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 96,
+          "source_incipit": "Добрых всех обнажихся и",
+          "parallel_source_line": 522,
+          "ukrainian_source_line": 341,
+          "uk": "Позбувся я всього доброго й лежу у злі, зодягнувшись у нього більше за всіх, що падали переді мною. Нині ж, Богоневісто, прикрась мене добром і визволи від зла.",
+          "en": "Stripped of all that is good, I lie in wickedness, clothed in it more than all who fell before me. Adorn me now with goodness, O Bride of God, and rid me of evil."
+        },
+        {
+          "id": "octoechos.weekday.2.wed.compline.theotokos.4.3",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 98,
+          "source_incipit": "Блудницу превзыдох в блудех",
+          "parallel_source_line": 524,
+          "ukrainian_source_line": 342,
+          "uk": "У розпусті я перевершив блудницю, а в зажерливості митаря, повсякчас і словом, і наміром. Та сподоби мене, Владичице, ще до кончини здобути покаяння їх обох.",
+          "en": "In lust I have surpassed the harlot and in greed the publican, at all times, in word and in intent. Yet before my end, O Lady, grant me the repentance of them both.",
+          "doxology": "glory"
+        },
+        {
+          "id": "octoechos.weekday.2.wed.compline.theotokos.4.4",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 100,
+          "source_incipit": "Водворихся в пустыни печальней",
+          "parallel_source_line": 526,
+          "ukrainian_source_line": 344,
+          "uk": "Оселився я у пустелі смутку, далеко відійшов від Тебе, Мати Божа. Хто дасть мені крила, щоб я полетів і прибув до Тебе, надіє моя, що рятуєш мене, окаянного, від малодушности?",
+          "en": "I have made my dwelling in a desolate wilderness and wandered far from you, O Mother of God. Who will give me wings to fly and come to you, my hope, who save me in my wretchedness when my courage fails?",
+          "doxology": "both_now"
+        }
+      ]
+    },
+    {
+      "ode": 5,
+      "irmos": {
+        "id": "octoechos.weekday.2.wed.compline.theotokos.5.irmos",
+        "kind": "irmos",
+        "source_line": 103,
+        "source_incipit": "Света Подателю и веков",
+        "parallel_source_line": 529,
+        "ukrainian_source_line": 348,
+        "greek_source_line": 2481,
+        "uk": "Господи, Подателю світла і Творче віків, веди нас у світлі Твоїх заповідей, бо іншого Бога, крім Тебе, не знаємо.",
+        "en": "O Lord, Giver of light and Maker of the ages, guide us in the light of Your commandments, for we know no other God besides You."
+      },
+      "hymns": [
+        {
+          "id": "octoechos.weekday.2.wed.compline.theotokos.5.1",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 105,
+          "source_incipit": "Яко невечерний Свет от",
+          "parallel_source_line": 531,
+          "ukrainian_source_line": 349,
+          "uk": "З Твого лона, Владичице, засяяло земнородним Світло, що не знає заходу. Осяй ним мою душу, сповнену смороду, і розвій усякий морок мого серця, Чиста.",
+          "en": "From your womb, O Lady, the Light that knows no setting has shone upon those on earth. With that Light illumine my foul-smelling soul, O pure Virgin, and dispel every shadow from my heart."
+        },
+        {
+          "id": "octoechos.weekday.2.wed.compline.theotokos.5.2",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 107,
+          "source_incipit": "Нощь мя покрывает лютая",
+          "parallel_source_line": 533,
+          "ukrainian_source_line": 351,
+          "uk": "Люта ніч моїх лукавих і злих учинків огортає мене. Та я взиваю до Тебе, Владичице, приведи мене до божественного світла Твого Сина і Владики, Всеоспівана.",
+          "en": "The terrible night of my wicked and deceitful deeds closes over me. Yet I cry to you, O Lady praised by all, guide me to the divine light of your Son and Master."
+        },
+        {
+          "id": "octoechos.weekday.2.wed.compline.theotokos.5.3",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 108,
+          "source_incipit": "И мене прими Чистая",
+          "parallel_source_line": 534,
+          "ukrainian_source_line": 353,
+          "uk": "Як Твій Син, Творець усього, прийняв блудного сина, так і Ти, Чиста, прийми мене, що разом із ним взиваю словами «Воістину згрішив я!» Спаси мене, Владичице!",
+          "en": "As your Son, the Creator of all, received the prodigal son, receive me too, O pure Virgin, as I cry with him, “Truly I have sinned!” And save me, O Lady.",
+          "doxology": "glory"
+        },
+        {
+          "id": "octoechos.weekday.2.wed.compline.theotokos.5.4",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 110,
+          "source_incipit": "Уязвившееся мое сердце прилоги",
+          "parallel_source_line": 536,
+          "ukrainian_source_line": 354,
+          "uk": "Пречиста, Ти невимовно народила Того, Кого тілом поранили на Хресті. Зціли ж милосердно моє серце, поранене нашіптуваннями лукавого.",
+          "en": "Most pure Virgin, beyond all telling you bore Him who was wounded in the flesh upon the Cross. In your mercy heal my heart, wounded by the promptings of the evil one.",
+          "doxology": "both_now"
+        }
+      ]
+    },
+    {
+      "ode": 6,
+      "irmos": {
+        "status": "existing_text_reference",
+        "ref": "HymnCycle.resurrectionIrmos(2,6)",
+        "source_line": 113,
+        "source_incipit": "В бездне греховней валяяся",
+        "parallel_source_line": 539,
+        "ukrainian_source_line": 358,
+        "greek_source_line": 2078
+      },
+      "hymns": [
+        {
+          "id": "octoechos.weekday.2.wed.compline.theotokos.6.1",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 115,
+          "source_incipit": "В ров греховный впадох",
+          "parallel_source_line": 541,
+          "ukrainian_source_line": 360,
+          "uk": "Упав я в яму гріха. Скутий страхом, не зводжу очей до Бога, Який нічого не забуває, та припадаю до Тебе, Богоневісто.",
+          "en": "I have fallen into the pit of sin. Gripped by fear, I dare not look up to God who forgets nothing, but I fall at your feet, O Bride of God."
+        },
+        {
+          "id": "octoechos.weekday.2.wed.compline.theotokos.6.2",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 117,
+          "source_incipit": "Покрывшееся люте сердце мое",
+          "parallel_source_line": 543,
+          "ukrainian_source_line": 362,
+          "uk": "Люта хвиля гріхів, яких і сам я не відаю, захлиснула моє серце. Скеруй його всесильною Твоєю молитвою, Богородице Діво.",
+          "en": "A fierce wave of sins unknown even to me has swept over my heart. Take the helm and guide it by your all-powerful prayer, O Virgin Mother of God."
+        },
+        {
+          "id": "octoechos.weekday.2.wed.compline.theotokos.6.3",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 118,
+          "source_incipit": "Красоту мне видети славы",
+          "parallel_source_line": 544,
+          "ukrainian_source_line": 363,
+          "uk": "Коли настане час мені розлучитися з тілом, сподоби мене побачити красу Твоєї слави, Владичице, бо Ти моя опора. Тоді знатиму, що дістав прощення.",
+          "en": "When I am about to part from my body, grant me a vision of the beauty of your glory, O Lady, for you are my strength. By this I shall know that I am forgiven.",
+          "doxology": "glory"
+        },
+        {
+          "id": "octoechos.weekday.2.wed.compline.theotokos.6.4",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 120,
+          "source_incipit": "Напастей и бед и",
+          "parallel_source_line": 546,
+          "ukrainian_source_line": 365,
+          "uk": "Свята Владичице, молитвами Твоїми до Бога визволи від напастей, небезпек і скорбот рабів Твоїх, що з вірою до Тебе прибігають.",
+          "en": "Holy Lady, by your prayers to God deliver your servants who flee to you in faith from trials, dangers and sorrows.",
+          "doxology": "both_now"
+        }
+      ]
+    },
+    {
+      "ode": 7,
+      "irmos": {
+        "status": "existing_text_reference",
+        "ref": "octoechos.weekday.2.tue.compline.theotokos.7.irmos",
+        "source_line": 127,
+        "source_incipit": "Образу златому на поле",
+        "parallel_source_line": 555,
+        "ukrainian_source_line": 374,
+        "greek_source_line": 2012
+      },
+      "hymns": [
+        {
+          "id": "octoechos.weekday.2.wed.compline.theotokos.7.1",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 129,
+          "source_incipit": "Ныне тщится зияя враг",
+          "parallel_source_line": 557,
+          "ukrainian_source_line": 376,
+          "uk": "Роззявивши пащу, ворог уже силкується поглинути мене. Зусібіч підкидає мені спокуси й розставляє сіті, перепиняючи кожен мій крок. Випереди ж його, Діво Мати, і визволи мене від його лукавих підступів.",
+          "en": "The enemy gapes wide, eager to swallow me whole. On every side he sends temptations and lays snares, hindering my every step. Come before he strikes, O Virgin Mother, and deliver me from his wicked plot."
+        },
+        {
+          "id": "octoechos.weekday.2.wed.compline.theotokos.7.2",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 130,
+          "source_incipit": "Оскверняет и смущает чувствия",
+          "parallel_source_line": 558,
+          "ukrainian_source_line": 377,
+          "uk": "Супротивник опоганює і бентежить мої чуття та розум і силкується скинути мене в яму відчаю. Тому до Тебе єдиної взиваю, пристановище моє, Богоневісто, вирви мене з рук цього облесника.",
+          "en": "The adversary defiles and troubles my senses and my mind, striving to cast me into the pit of despair. So I cry to you alone, my refuge, O Bride of God, deliver me from the hand of this deceiver."
+        },
+        {
+          "id": "octoechos.weekday.2.wed.compline.theotokos.7.3",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 132,
+          "source_incipit": "Иже древле три юношы",
+          "parallel_source_line": 560,
+          "ukrainian_source_line": 379,
+          "uk": "Христе мій, Ти колись визволив трьох юнаків із розпаленої печі. Сам, Слове, молитвами Твоєї Матері, що не знала мужа, і мене визволи з полум’я, яке я розпалив безмірним злом, та освіжи мене росою.",
+          "en": "O my Christ, You once delivered the three youths from the blazing furnace. O Word, by the prayers of Your Mother who knew no man, deliver me too from the flame I have kindled by my boundless wickedness, and refresh me with dew.",
+          "doxology": "glory"
+        },
+        {
+          "id": "octoechos.weekday.2.wed.compline.theotokos.7.4",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 133,
+          "source_incipit": "Вещно обрет сердце мое",
+          "parallel_source_line": 561,
+          "ukrainian_source_line": 380,
+          "uk": "Згубник побачив, що моє серце прикипіло до земного, й умертвив його. Та Ти, Мати, що не знала мужа, зроси мене божественною силою і сподоби перемогти його, щоб я з вірою взивав до Тебе словами «Благословенна Ти, що тілом народила Бога!»",
+          "en": "The destroyer found my heart set on earthly things and put it to death. O Mother who knew no man, rain down divine power upon me and grant me victory over him, that I may cry to you in faith, “Blessed are you who bore God in the flesh!”",
+          "doxology": "both_now"
+        }
+      ]
+    },
+    {
+      "ode": 8,
+      "irmos": {
+        "status": "existing_text_reference",
+        "ref": "octoechos.weekday.2.tue.compline.theotokos.8.irmos",
+        "source_line": 136,
+        "source_incipit": "В пещь огненную ко",
+        "parallel_source_line": 564,
+        "ukrainian_source_line": 384,
+        "greek_source_line": 3108
+      },
+      "hymns": [
+        {
+          "id": "octoechos.weekday.2.wed.compline.theotokos.8.1",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 138,
+          "source_incipit": "Многими злыми моими погорблен",
+          "parallel_source_line": 566,
+          "ukrainian_source_line": 385,
+          "uk": "Численні мої гріхи тяжким тягарем зігнули мене додолу. Не смію й очей звести до неба, та взиваю до Тебе, єдина Богородице, помилуй мене, упалого.",
+          "en": "My many sins weigh so heavily upon me that I am bowed to the ground. I dare not even lift my eyes to heaven, yet I cry to you, the only Mother of God, have mercy on me in my fall."
+        },
+        {
+          "id": "octoechos.weekday.2.wed.compline.theotokos.8.2",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 139,
+          "source_incipit": "Воньже впадох гнев Твоего",
+          "parallel_source_line": 567,
+          "ukrainian_source_line": 387,
+          "uk": "Чиста, визволи мене від гніву Твого Сина і Бога, який я накликав на себе. Коли ж Він вимагатиме відповіді, прийди мені на поміч, Пречиста, і не дай опинитися серед козлів ліворуч.",
+          "en": "O pure Virgin, deliver me from the wrath of your Son and God which I have brought upon myself. When He calls me to account, come to my aid, most pure Virgin, and keep me from the company of the goats on His left."
+        },
+        {
+          "id": "octoechos.weekday.2.wed.compline.theotokos.8.3",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 141,
+          "source_incipit": "Умерщвленнаго мя мысленно от",
+          "parallel_source_line": 569,
+          "ukrainian_source_line": 389,
+          "uk": "Діво Богоневісто, підведи мене, духовно вмертвленого незліченними моїми гріхами. Молитвою Твоєю визволи мене від усякої омани ворога, душогубця і вбивці.",
+          "en": "O Maiden, Bride of God, raise me up, for my countless sins have put me to death in spirit. By your prayer deliver me from every deceit of the enemy, the murderer who brings souls to ruin.",
+          "doxology": "glory"
+        },
+        {
+          "id": "octoechos.weekday.2.wed.compline.theotokos.8.4",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 142,
+          "source_incipit": "Злонеисправленная душе како очернила",
+          "parallel_source_line": 570,
+          "ukrainian_source_line": 390,
+          "uk": "Душе моя, що вперто тримаєшся зла, як же ти затьмарила свою первісну красу! Як відкинула всі обітниці, дані Творцеві, і прийняла зло? Та встань і з благоговінням поспішай до Богородиці.",
+          "en": "O my soul, so stubborn in evil, how you have blackened your first beauty! How could you cast aside all your vows to your Creator and embrace wickedness? Come now and hasten with reverence to the Mother of God.",
+          "doxology": "both_now"
+        }
+      ]
+    },
+    {
+      "ode": 9,
+      "irmos": {
+        "status": "existing_text_reference",
+        "ref": "octoechos.cross-resurrection.2.9.irmos",
+        "source_line": 145,
+        "source_incipit": "От Бога Бога Слова",
+        "parallel_source_line": 573,
+        "ukrainian_source_line": 394,
+        "greek_source_line": 3091
+      },
+      "hymns": [
+        {
+          "id": "octoechos.weekday.2.wed.compline.theotokos.9.1",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 147,
+          "source_incipit": "Делы тяжкими чувства оскверних",
+          "parallel_source_line": 575,
+          "ukrainian_source_line": 395,
+          "uk": "Тяжкими вчинками я справді осквернив свої чуття й увесь сповнився сороміцьких діл. Очисти ж мене, Пречиста, і випроси мені час для щирого сокрушення, щоб я невпинно величав Тебе.",
+          "en": "Truly I have defiled my senses by grievous deeds and am filled with every kind of shameful conduct. Cleanse me, most pure Virgin, and ask that I be given time for true compunction, that I may magnify you without ceasing."
+        },
+        {
+          "id": "octoechos.weekday.2.wed.compline.theotokos.9.2",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 148,
+          "source_incipit": "Ты мя Богородице оправдай",
+          "parallel_source_line": 576,
+          "ukrainian_source_line": 397,
+          "uk": "Богородице, виправдай мене, коли виявляться приховані діла кожного, бо Ти воістину маєш таку силу. Молитвами Твоїми визволи мене від темряви й осели у країні світла, де радість невимовна.",
+          "en": "O Mother of God, vindicate me when the hidden deeds of each are laid bare, for truly you have the power. By your prayers free me from darkness and give me a dwelling in the land of light, where joy is beyond all telling."
+        },
+        {
+          "id": "octoechos.weekday.2.wed.compline.theotokos.9.3",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 150,
+          "source_incipit": "Молю Тя Слове прежде",
+          "parallel_source_line": 578,
+          "ukrainian_source_line": 398,
+          "uk": "Благаю Тебе, Слове, молитвами Тієї, що народила Тебе, ще до моєї кончини даруй мені палке покаяння і скруху аж до сліз, ціломудрість зі смиренням і божественну любов, а отарі Твоїй — добрий лад.",
+          "en": "I beseech You, O Word, by the prayers of her who bore You, grant me before my end fervent repentance, compunction that brings tears, chastity together with humility, and divine love. Grant good order to Your flock.",
+          "doxology": "glory"
+        },
+        {
+          "id": "octoechos.weekday.2.wed.compline.theotokos.9.4",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 151,
+          "source_incipit": "Умных же и чувственных",
+          "parallel_source_line": 579,
+          "ukrainian_source_line": 400,
+          "uk": "Діво, славою і честю Ти перевершила усіх невидимих і видимих, окрім Самого Бога. Не відкинь з огидою мене, що гріхами перевершив усіх, хто грішив на землі і в давнину, і нині. Спаси мене Твоєю молитвою.",
+          "en": "O Virgin, in glory and honour you have surpassed every being, unseen and seen, save God alone. Do not turn in disgust from me, who in transgressions have surpassed all who have sinned on earth, in ages past and now. Save me by your prayer.",
+          "doxology": "both_now"
+        }
+      ]
+    }
+  ],
+  "interludes": [
+    {
+      "after_ode": 6,
+      "source_line": 122,
+      "parallel_source_line": 548,
+      "ukrainian_source_line": 367,
+      "sessional_heading_line": 124,
+      "preceding_rubrics": [
+        {
+          "ref": "kyrie_eleison",
+          "repeat": 3
+        },
+        {
+          "ref": "glory_both_now"
+        }
+      ],
+      "hymns": [
+        {
+          "id": "octoechos.weekday.2.wed.compline.theotokos.after6.sessional",
+          "kind": "sessional_hymn",
+          "theme": "theotokion",
+          "tone": 2,
+          "source_line": 124,
+          "source_incipit": "Тя величаем Богородице вопиюще",
+          "parallel_source_line": 552,
+          "ukrainian_source_line": 371,
+          "status": "existing_text_reference",
+          "ref": "octoechos.weekday.2.tue.matins.kathisma_1.3"
+        }
+      ]
+    }
+  ],
+  "closing_rubric": {
+    "ref": "axion_estin",
+    "bow": true,
+    "source_line": 153,
+    "parallel_source_line": 581,
+    "ukrainian_source_line": 402
+  },
+  "editorial_notes": [
+    {
+      "id": "octoechos.weekday.2.wed.compline.theotokos.1.3",
+      "note": "The image of propitiation at line 78 is rendered as fervent intercession for cleansing. Review the metaphor against the Greek text of the troparion."
+    },
+    {
+      "id": "octoechos.weekday.2.wed.compline.theotokos.3.1",
+      "note": "Both Slavonic readings describe falling among robbers. The additional house in Ukrainian line 329 is absent here."
+    },
+    {
+      "id": "octoechos.weekday.2.wed.compline.theotokos.6.2",
+      "note": "The Slavonic verb at line 117 carries a nautical sense of steering. The wave of unrecognised sins and the petition for guidance are retained together."
+    },
+    {
+      "id": "octoechos.weekday.2.wed.compline.theotokos.after6.sessional",
+      "note": "The sessional at line 124 also occurs at Tuesday Matins, line 160, and Wednesday Matins, line 163. Its doxology here belongs to the rubric at line 122. There is no model incipit at this placement."
+    },
+    {
+      "id": "octoechos.weekday.2.wed.compline.theotokos.7.4",
+      "note": "Both Slavonic witnesses at lines 133 and 561 describe a heart attached to material things. Ukrainian line 380 reads the image as hardness of heart. Review the adjective against a Greek witness."
+    },
+    {
+      "id": "octoechos.weekday.2.wed.compline.theotokos.9.4",
+      "note": "The closing rubric specifies “It is truly meet”, a bow, the Trisagion prayers through the Lord’s Prayer, the troparia, the usual continuation and the dismissal."
+    }
+  ]
+}
