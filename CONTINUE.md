@@ -12,7 +12,7 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 ### Наступний блок · Next work
 
-- Етап 138. Третій глас. Почати з понеділка, звіривши вечірню напередодні, утреню й літургію. Далі пройти по черзі шість буденних добірок, шість повечір’їв і дванадцять канонів кожного з гласів 3–8. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
+- Етап 139. Звірити й додати вівторкову добірку третього гласу. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
 - Check Greek, Slavonic and Ukrainian witnesses. Keep the independent counts in `tools/octoechos_edition.py` aligned with the checked sources, including first lines, explicit repetitions and any variants in the Saturday condition. Review both generated indices with `python3 tools/build-octoechos.py --refresh-index`. Keep one commit per block.
 - Для 25 травня при збігу з Вознесінням потрібен окремий місцевий припис. Слово «спасительному» лишено без наголосу до прямого підтвердження. The 25 May coincidence and the unmarked adjective still need direct local evidence.
 
@@ -309,6 +309,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 136. Усі 72 добірки мають пряме покликання на українське видання. Вечірню окремо прив’язано до попереднього цивільного дня. Both readers check all 84 comparison destinations in each language and reject a shifted weekday.
 
 137. Відновлено контрольну копію етапу 136. Збіглися 937 файлів дерева Git, два пакети Октоїха та 63 перевірки цілости вебзбірки. All 34 code and content stages from 103 to 136 passed both jobs. See STATUS-NEXT.md for the 24 work areas, device checks and outstanding texts.
+
+138. Понеділок третього гласу. Від недільної вечірні до блаженних додано 31 позицію в семи розділах обома мовами. Для трьох стихир ангелам зазначено умову відсутности Мінеї. [Звірка третього гласу](audit/OCTOECHOS-TONE-3.md).
 
 ### Повторна перевірка · Reproduce
 

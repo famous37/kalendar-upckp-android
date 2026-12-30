@@ -16,6 +16,12 @@ for lang in ('uk','en'):
     second_monday=next(b for b in pack if b['tone']==2 and b['key']=='monday')
     conditional='коли немає Мінеї' if lang=='uk' else 'if there is no Menaion'
     assert [i for i,v in enumerate(second_monday['groups'][0][1]) if conditional in v[0]]==[3,4,5]
+    third_week=[b for b in pack if b['tone']==3 and b['key'] in
+                ('monday','tuesday','wednesday','thursday','friday','saturday')]
+    for b in third_week:
+        conditional_rows=[i for i,v in enumerate(b['groups'][0][1]) if conditional in v[0]]
+        assert conditional_rows==([3,4,5] if b['day'] in (2,3,5) else []),b['key']
+        assert len(b['groups'])==7
     assert all(bool(b['evening'])==(b in compline) for b in pack)
     for tone,(_,count,_,_,_) in TONES.items():
         assert [b['ukEdition'].split('/')[-2] for b in compline if b['tone']==tone]==[

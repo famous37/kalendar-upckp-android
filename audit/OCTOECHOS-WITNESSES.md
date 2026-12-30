@@ -1,5 +1,7 @@
 # Октоїх · Octoechos
 
+[Глас 3 · Tone 3](OCTOECHOS-TONE-3.md)
+
 ## Глас 8, недільна утреня, пісня 4 · Tone 8, Sunday Matins, Ode 4
 
 У [слов’янському Октоїху](https://azbyka.ru/bogosluzhenie/oktoih-voskresnyj-glas-8/) подано лише початкові слова ірмосу другого канону. Для третього вказано той самий ірмос. [Ірмологій](https://blagovist.info/irmolohiy/irmosy-hlas-8) подає кілька текстів зі схожим початком. Самих цих слів замало для вибору.
