@@ -32,7 +32,10 @@ final class IconGallery {
     private final ListView list;
     private final EditText search;
     private final TextView count;
-    private final Spinner filter;
+    private final Spinner filter,periodFilter;
+    private final String[] labels;
+    private final LinkedHashSet<Row> chosen=new LinkedHashSet<>();
+    private TextView compare,reset;
     private boolean dismissed;
     private static String fold(String s){
         return CalendarIndex.fold(s).replaceAll("[^а-яіїєґa-z0-9]+"," ").trim();
@@ -43,6 +46,52 @@ final class IconGallery {
         if(artist.contains("Menologion of Basil II"))return 2;
         if(artist.contains("Kyiv Caves Patericon"))return 3;
         return 4;
+    }
+    // Keep in sync with gallery.mjs. Dates of photographs, overpainting,
+    // the artist's life and ranges across centuries are not artwork dates.
+    private static final java.util.regex.Pattern PERIOD=java.util.regex.Pattern.compile(
+            "\\b([0-9]{1,2})(?:st|nd|rd|th)[ -]century\\b",java.util.regex.Pattern.CASE_INSENSITIVE);
+    static int century(String id,String credit){
+        String s=credit.toLowerCase(Locale.ROOT);
+        if(s.contains("before ")||s.contains("overpainting")||s.matches(".*[0-9](?:st|nd|rd|th)\\s*(?:–|-(?!century)).*"))return -1;
+        java.util.regex.Matcher m=PERIOD.matcher(s);
+        if(m.find()){
+            int n=Integer.parseInt(m.group(1));
+            return m.find()?-1:n;
+        }
+        if(s.contains("menologion of basil ii")&&(s.contains("circa 985")||s.contains("c. 985")))return 10;
+        String year;
+        switch(id){
+            case "agapitus_kyiv_caves": year="1661"; break;
+            case "damian_kyiv_caves": year="1661"; break;
+            case "anthony_kyiv_caves_svensk": year="1288"; break;
+            case "beheading_john": year="1927"; break;
+            case "cursing_fig_tree_roslin": year="1262"; break;
+            case "czestochowa_historical_copy": year="1630"; break;
+            case "euthymius_great": year="1892"; break;
+            case "healing_man_born_blind": year="1686"; break;
+            case "ignatius_kyiv_caves": year="1830"; break;
+            case "last_supper": year="1497"; break;
+            case "leo_catania": year="1818"; break;
+            case "luke_evangelist": year="1650"; break;
+            case "mark_evangelist": year="1657"; break;
+            case "nestor_chronicler": year="1842"; break;
+            case "nino": year="1882"; break;
+            case "onuphrius_great": year="1662"; break;
+            case "pamphilus_caesarea": year="1636"; break;
+            case "pokrov": year="1399"; break;
+            case "simeon_anna": year="1880"; break;
+            case "spyridon": year="1720"; break;
+            case "ten_virgins_millais": year="1864"; break;
+            case "tryphon": year="1857"; break;
+            default:return -1;
+        }
+        return s.contains(year)?(Integer.parseInt(year)+99)/100:-1;
+    }
+    private String periodName(int n){
+        if(n<9||n>20)return en?"No single century recorded":"Без однозначного датування";
+        String[] roman={"IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX"};
+        return en?n+"th century":roman[n-9]+" ст.";
     }
     static int rank(String title,String other,String all,String query,String[] words){
         if(query.isEmpty() || title.equals(query) || other.equals(query))return 0;
@@ -58,7 +107,7 @@ final class IconGallery {
     private static final class Row {
         final Artwork.Work work;
         final String title,key,alternate,all;
-        final int group;
+        final int group,period;
         int score;
         Row(Artwork.Work work){
             this.work=work;
@@ -70,6 +119,7 @@ final class IconGallery {
                 work.creditEn.replaceFirst(" · [^·]+$","")+" "+Artwork.credit(work).replaceFirst(" · [^·]+$","");
             all=key+" "+alternate+" "+fold(credits);
             group=collection(work.source,work.creditEn);
+            period=century(work.id,work.creditEn);
         }
     }
     static void show(MainActivity a){new IconGallery(a).open();}
@@ -97,10 +147,18 @@ final class IconGallery {
             return true;
         });
         header.addView(search,ui.box(MATCH,WRAP));
-        String[] labels=en?new String[]{"All collections","17th-century Menaion","Menologion of Basil II","Kyiv Caves Patericon","Other sources"}:
+        labels=en?new String[]{"All collections","17th-century Menaion","Menologion of Basil II","Kyiv Caves Patericon","Other sources"}:
             new String[]{"Усі збірки","Місяцеслов XVII ст.","Менологій Василія II","Києво-Печерський патерик","Інші джерела"};
         filter=ui.selector(labels,0,en?"Collection":"Збірка");
         ui.above(header,filter,8);
+        String[] periods=new String[14];
+        periods[0]=en?"All centuries":"Усі століття";
+        for(int n=9;n<=20;n++)periods[n-8]=periodName(n);
+        periods[13]=periodName(-1);
+        periodFilter=ui.selector(periods,0,en?"Century":"Століття");
+        ui.above(header,periodFilter,8);
+        ui.above(header,ui.metadata(en?"Dates follow the artwork credits. Works without a single documented century are grouped separately.":
+                "Датування наведено за описами творів. Якщо в описі немає однозначного датування, століття не вказано.",ui.muted),8);
         count=ui.metadata(en?"Opening gallery…":"Відкриваємо галерею…",ui.muted);
         count.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         ui.above(header,count,10);
@@ -113,6 +171,9 @@ final class IconGallery {
     private boolean ready;
     private void open(){
         CalendarDialog dialog=new CalendarDialog(a,en?"Icon gallery":"Галерея ікон",list);
+        compare=dialog.action((en?"Compare":"Порівняти")+" · 0/2",this::compareSelected);
+        reset=dialog.secondaryAction(en?"Clear selection":"Очистити вибір",()->{chosen.clear();selectionChanged();});
+        compare.setEnabled(false);reset.setEnabled(false);
         dialog.dialog.setOnDismissListener(d->{
             dismissed=true;
             worker.shutdownNow();
@@ -124,10 +185,11 @@ final class IconGallery {
             public void onTextChanged(CharSequence s,int start,int before,int count){}
             public void afterTextChanged(Editable s){refresh();}
         });
-        filter.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener(){
+        AdapterView.OnItemSelectedListener listener=new AdapterView.OnItemSelectedListener(){
             @Override public void onItemSelected(AdapterView<?> p,View v,int i,long id){refresh();}
             @Override public void onNothingSelected(AdapterView<?> p){}
-        });
+        };
+        filter.setOnItemSelectedListener(listener);periodFilter.setOnItemSelectedListener(listener);
         worker.execute(()->{
             List<Row> items=new ArrayList<>();
             for(Artwork.Work w:Artwork.catalogue(a.getApplicationContext())){
@@ -148,9 +210,11 @@ final class IconGallery {
         String q=fold(search.getText().toString());
         String[] words=q.split(" ");
         int group=filter.getSelectedItemPosition();
+        int period=periodFilter.getSelectedItemPosition();
         visible.clear();
         for(Row row:catalogue){
             if(group>0 && row.group!=group)continue;
+            if(period>0&&row.period!=(period==13?-1:period+8))continue;
             row.score=rank(row.key,row.alternate,row.all,q,words);
             if(row.score>=0)visible.add(row);
         }
@@ -159,6 +223,49 @@ final class IconGallery {
             (en?"Icons found · ":"Знайдено ікон · ")+visible.size());
         adapter.notifyDataSetChanged();
         list.setSelection(0);
+    }
+    private void selectionChanged(){
+        compare.setText((en?"Compare":"Порівняти")+" · "+chosen.size()+"/2");
+        compare.setEnabled(chosen.size()==2);
+        reset.setEnabled(!chosen.isEmpty());
+        adapter.notifyDataSetChanged();
+    }
+    private void compareSelected(){
+        if(chosen.size()!=2||dismissed)return;
+        LinearLayout body=ui.page(),images=ui.row();
+        body.addView(images,ui.box(MATCH,WRAP));
+        CalendarDialog panel=new CalendarDialog(a,en?"Icon comparison":"Порівняння ікон",ui.scroll(body));
+        int order=0;
+        for(Row row:chosen){
+            Artwork.Work w=row.work;
+            String heading=(++order)+" · "+row.title;
+            LinearLayout tile=ui.column();
+            LinearLayout.LayoutParams pos=ui.flex();
+            pos.setMargins(ui.dp(3),0,ui.dp(3),0);
+            images.addView(tile,pos);
+            ImageView art=new ImageView(a);
+            art.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            tile.addView(art,ui.box(MATCH,Math.min(330,Math.max(165,a.getResources().getConfiguration().screenWidthDp/2))));
+            ui.above(tile,ui.body(heading,ui.ink),6);
+            tile.setFocusable(true);tile.setContentDescription(heading);
+            tile.setOnClickListener(v->IconViewer.open(a,w));
+            art.post(()->{if(art.isAttachedToWindow())Artwork.load(art,w,false);});
+            ui.heading(body,heading);
+            ui.above(body,ui.metadata(periodName(row.period)+(row.group<4?" · "+labels[row.group]:""),ui.muted),6);
+            TextView credit=ui.body(Artwork.credit(w),ui.ink);
+            credit.setTextIsSelectable(true);
+            ui.above(body,credit,6);
+            String changes=en?w.changesEn:w.changes;
+            if(!changes.isEmpty())ui.above(body,ui.metadata(changes,ui.muted),6);
+            body.addView(ui.link(0,en?"Source":"Джерело","",()->ExternalLinks.open(a,w.source)));
+            if(ExternalLinks.allowed(w.licenseUrl,true))
+                body.addView(ui.link(0,en?"License":"Ліцензія","",()->ExternalLinks.open(a,w.licenseUrl)));
+            body.addView(ui.link(0,en?"Remove from comparison":"Вилучити з порівняння","",()->{
+                chosen.remove(row);selectionChanged();panel.dismiss();
+            }));
+        }
+        panel.action(en?"Back to gallery":"Повернутися до галереї",panel::dismiss);
+        panel.show();
     }
     private final BaseAdapter adapter=new BaseAdapter(){
         @Override public int getCount(){return (visible.size()+columns-1)/columns;}
@@ -192,6 +299,7 @@ final class IconGallery {
         final ImageView art=new ImageView(a);
         final TextView title=ui.serif("",BODY_SP,ui.ink);
         final ImageButton info;
+        final CheckBox pick=new CheckBox(a);
         Row current;
         Future<?> pending;
         Tile(){
@@ -204,6 +312,15 @@ final class IconGallery {
             target.addView(art,ui.box(MATCH,168));ui.above(target,title,8);
             target.setOnClickListener(v->{if(current!=null)IconViewer.open(a,current.work);});
             card.addView(target,ui.box(MATCH,WRAP));
+            pick.setText(en?"Compare":"Порівняти");
+            pick.setTextColor(ui.ink);pick.setMinHeight(ui.dp(TOUCH));
+            pick.setOnClickListener(v->{
+                if(current==null)return;
+                if(chosen.contains(current))chosen.remove(current);
+                else if(chosen.size()<2)chosen.add(current);
+                selectionChanged();
+            });
+            card.addView(pick,ui.box(MATCH,WRAP));
             info=ui.icon(R.drawable.ic_info,ui.accent,en?"Details":"Відомості",()->{
                 if(current!=null)IconViewer.showDetails(a,current.work);
             });
@@ -219,6 +336,9 @@ final class IconGallery {
             card.setVisibility(item==null?View.INVISIBLE:View.VISIBLE);
             if(item==null||dismissed)return;
             title.setText(item.title);
+            pick.setChecked(chosen.contains(item));
+            pick.setEnabled(pick.isChecked()||chosen.size()<2);
+            pick.setContentDescription((en?"Compare · ":"Порівняти · ")+item.title);
             target.setContentDescription(item.title);
             info.setContentDescription((en?"About the icon · ":"Відомості про ікону · ")+item.title);
             Bitmap cached=cache.get(item.work.id);

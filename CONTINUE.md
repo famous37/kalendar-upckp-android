@@ -120,6 +120,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 44. Відлік до багатоденного посту або його завершення та вибір, чи показувати харчові настанови. Count remaining days inclusively and separate general guidance from the Typikon. The dietary visibility switch is local to each device.
 
+45. Порівняння двох ікон і пошук за століттям там, де датування підтверджене. Zoom, attribution and sources for both selections. 169 objects have a single documented century. Leave 52 unclassified rather than guess.
+
 ### Повторна перевірка · Reproduce
 
 Run with the extracted web preview as the first directory and the APK as the last argument to the Python checker.
