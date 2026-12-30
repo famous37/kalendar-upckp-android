@@ -204,6 +204,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 86. Перенесені піснеспіви передсвята Благовіщення узгоджено з днем служби. За трьох травневих збігів у Неділю святих отців опущено пару післясвята Вознесіння. [Regression dates and scope](audit/MARK_CHAPTERS.md) include the two neighbouring dates as well as the transferred days.
 
+87. Для 63 основних файлів вебверсії перевіряємо SHA-256 перед встановленням та відновленням. Випробувано підміну файлу Октоїха, відхилення хибної копії, відновлення й читання без мережі. The worker pins a consistent build. Offline storage lists both Octoechos volumes together and verifies integrity before replacing a damaged file.
+
 ### Повторна перевірка · Reproduce
 
 Use the extracted browser artifact from the verified run as `preview`. A raw repository checkout does not contain the generated engine and Bible packs.

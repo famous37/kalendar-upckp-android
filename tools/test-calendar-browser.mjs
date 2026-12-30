@@ -440,6 +440,21 @@ try {
   await page.setViewportSize({width:390,height:844});
   await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);
   await page.evaluate(async()=>{const files=await (await fetch('./data/print-files.json')).json();for(const file of files)await (await fetch('./data/'+file)).arrayBuffer()});
+  // Replace one cached book with valid JSON of the wrong edition. The protected
+  // inventory must find and repair precisely that file before going offline.
+  await page.evaluate(async()=>{
+    const name=(await caches.keys()).find(n=>n.startsWith('upckp-site-'));
+    const cache=await caches.open(name);
+    await cache.put('./data/octoechos-en.json',new Response('[]',{headers:{'Content-Type':'application/json'}}));
+  });
+  await page.locator('#settings').click();
+  await page.locator('#dialog [data-action=offline]').click();
+  const repair=page.locator('[data-pack="octoechos"]');
+  await repair.click();
+  await page.waitForFunction(()=>document.querySelector('#packRefresh')?.disabled===false);
+  assert.equal(await repair.count(),0);
+  assert.match(await page.locator('[data-collection="octoechos"]').innerText(),/2 \/ 2/);
+  await page.locator('#dialog [data-action=close]').click();
   await context.setOffline(true);
   await page.reload();
   await page.locator('.cover-date').waitFor();

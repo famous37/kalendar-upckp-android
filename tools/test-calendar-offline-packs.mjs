@@ -58,3 +58,18 @@ assert(!saved.has(new URL(extraPrint[0],base).href));
 for(const required of files)assert.equal(saved.get(new URL(required,base).href),'old');
 assert.equal((await auditFiles(cache,base,groups.art,signal,groups.art)).extraCount,1);
 console.log('Offline pack audit, selective refresh, required asset protection and failure recovery passed');
+
+const bookFiles=['./data/octoechos-uk.json','./data/octoechos-en.json'];
+const books=groupFiles([...files,...bookFiles],credits,prints);
+assert.deepEqual(books.octoechos,bookFiles);
+assert.deepEqual(optionalPaths('octoechos',bookFiles,files),[]);
+const digest=async text=>'sha256-'+btoa(String.fromCharCode(...new Uint8Array(
+  await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)))));
+const expected=await digest('{"ok":true}');
+const hashes=Object.fromEntries(bookFiles.map(path=>[path,expected]));
+const local={match:async url=>new Response(url.endsWith('-en.json')?'{"ok":true}':'{"ok":null}')};
+const audited=await auditFiles(local,base,bookFiles,signal,[],hashes);
+assert.equal(audited.count,1);
+assert.deepEqual(audited.missing,[new URL(bookFiles[0],base).href]);
+assert.equal(audited.bytes,11);
+console.log('Detected a same-size, valid JSON substitution in a protected offline book');
