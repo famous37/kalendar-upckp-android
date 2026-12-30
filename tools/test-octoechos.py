@@ -116,6 +116,9 @@ for lang in ('uk','en'):
     nicholas=books['nicholas_thursday',2][1]['odes']
     assert [len(o['hymns']) for o in nicholas]==[4]*6+[5,5]
     assert [h['ukrainian_source_line'] for h in nicholas[-1]['hymns']]==[236,238,239,241,242]
+    fri_cross=next(b for b in pack if b['tone']==2 and b['key']=='cross_friday')
+    assert fri_cross['groups'][-1][1][0][1]==records['KatavasiaCycle.text(Cycle.THEOPHANY,9,en)'][lang]
+    assert not fri_cross['paired'][1]
     first_tone=[b['paired'] for b in pairs if b['tone']==1]
     assert [bool(p[1]) for p in first_tone]==[False,False,True,True,True,True]
     assert ('поклін' if lang=='uk' else 'a bow') in first_tone[1][2]

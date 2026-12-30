@@ -65,7 +65,7 @@ SERVICES = {'vespers':('Вечірня напередодні','Vespers on the e
 def existing_irmoi():
     # Only accept the explicit bilingual arrays. Do not run a source expression.
     result = {}
-    for label in ['RESURRECTION_IRMOI','BLIND_ASCENSION_TEXT','NATIVITY_TEXT','HOLY_SATURDAY_TEXT']:
+    for label in ['RESURRECTION_IRMOI','BLIND_ASCENSION_TEXT','NATIVITY_TEXT','HOLY_SATURDAY_TEXT','THEOPHANY_TEXT']:
         resurrection = label == 'RESURRECTION_IRMOI'
         java = (JAVA / ('HymnCycle.java' if resurrection else 'KatavasiaCycle.java')).read_text()
         body = java.split(' '+label+'=')[1].split('};')[0]

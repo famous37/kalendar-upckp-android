@@ -336,3 +336,25 @@ Both repository language renderers passed in memory with 16 added groups, 86 add
 У [грецькому Октоїху](https://azbyka.ru/otechnik/greek/oktoih-na-grecheskom-jazyke/2), 1154, 1159, та в [Tone2Thu](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone2Thu.htm), 149, надруковано іншу композицію. Її акростих збігається з циклом Фотія в названому дослідженні, рядок 186. Не приписувати цим строфам порядкові відповідники Йосифового канону. У слов’янських метаданих зберегти власну форму акростиха і авторство Йосифа за 188.
 
 The 82 positions include 66 new texts. The Apostles follow the eight Resurrection irmoi, Nicholas the eight irmoi of Wednesday Compline. Only the sixth explicitly refers back to the preceding canon. The Greek apostolic canon lacks the opening troparion in Ode 4 and reverses the first two stanzas in Ode 9. The Slavonic and Ukrainian order is retained. Lines 271 and 329 refer to the see of Myra. The second line also uses the image of fragrant myrrh. Line 331 preserves the ambiguity of the Slavonic reference to hidden afflictions. Full Greek verification of the Joseph canon remains pending.
+
+## Tone 2 Friday Matins
+
+Both canons have eight odes, 1 and 3 through 9. The order alternates by ode. All 88 positions were checked in two Slavonic witnesses and the Ukrainian edition. There are 72 new bilingual stanzas and 16 shared irmos positions.
+
+| Canon | Positions by ode | New texts | References |
+|---|---|---:|---:|
+| Cross and martyrs | 6,6,6,6,6,6,6,6 | 40 | 8 |
+| Theotokos | 5,5,5,5,5,5,5,5 | 32 | 8 |
+
+### Reading order and test
+
+The first canon’s ninth irmos at line 338 is the first Theophany canon’s ninth irmos. It is already present in KatavasiaCycle.java, THEOPHANY_TEXT[7]. Add THEOPHANY_TEXT to the explicit bilingual array list in existing_irmoi() in tools/build-octoechos.py to resolve KatavasiaCycle.text(Cycle.THEOPHANY,9,en). Tested this extension in memory, with the repository unchanged. Both Ukrainian and English rendered all 88 positions with the correct order, complete language checks and no unresolved references.
+
+The first canon uses the Sunday cross-resurrection irmoi 1, 5, 6 and 8, Monday Compline 3, the resurrection irmoi 4 and 7 and the first Theophany irmos 9. The second uses Wednesday Compline 1, Monday Compline 3, 4 and 5, the resurrection irmoi 6, 7 and 9, and Tuesday Compline 8. The instructions at lines 223 and 308 explicitly repeat the preceding irmos. The ending specifies “It is truly meet”, the litany, the exapostilarion and the customary psalms. No bow or Magnificat instruction appears in this section.
+
+### Witnesses and editorial review
+
+- [Church Slavonic](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/2_6.html) 187–357 and [parallel Slavonic](https://octoechos.org/t2-6-friday.html) 601–772. The second supplies the missing letter in the title of the Most High at primary line 242.
+- [Ukrainian Friday](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-2-pyatnytsya/) 51–226 confirms the same full order including repeated irmoi 89 and 176.
+- [Greek Friday](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone2Fri.htm) 107–711 and [second Greek witness](https://azbyka.ru/otechnik/greek/oktoih-na-grecheskom-jazyke/2) 1339–1456 have the same Cross canon with textual variants but a different Marian canon. The latter includes an extra stanza in ode 7. Its additional stanzas and acrostic do not belong to the Slavonic recension. Direct Greek locators are limited to the Cross canon and the shared Marian irmoi 1, 6 and 8.
+- The editorial notes record variants in the forms of martyrdom in ode 4 and the wording about weakness in ode 5. The reading of Isaac’s release in ode 9 follows the Greek construction. The unusual Marian invocations in odes 1 and 9 remain provisional. Both languages are independent reading drafts.
