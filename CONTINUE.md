@@ -1,3 +1,5 @@
+[Етапи 239–246 · Особисте видання 4.3.0-alpha.10](audit/alpha10.md)
+
 # Церковний календар · Orthodox Church Calendar
 Робоча гілка dev/calendar-next. Збірка Android має суфікс .personaltest. Стабільні APK, Google Play і Pages не оновлюються.
 Development starts at Android 98f801e and web 0d3d553. Check both jobs for each exact SHA in Calendar · Android and web validation. Use one commit per stage, both languages and both clients. Never use the July KP-215 crop.
