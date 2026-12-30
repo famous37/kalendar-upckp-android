@@ -30,12 +30,13 @@ final class LifeArticle {
             String line=clean(element.text());
             String lower=line.toLowerCase(Locale.ROOT);
             boolean heading=element.tagName().startsWith("h");
-            if(lower.matches("^(тропар.*|кондак.*|джерел[оа]($|:.*)|акафіст.*|також читайте.*|читайте також.*)$")||
+            if(lower.matches("^(тропар(і|ь)?|кондак(и)?|акафіст)([ ,:·].*)?$")||
+                    lower.matches("^(джерел[оа]($|:.*)|також читайте.*|читайте також.*)$")||
                     (heading&&lower.matches("^(молитв[аи]|інші святі).*")))break;
             if(!element.tagName().equals("p")&&!element.tagName().equals("li"))continue;
             if(element.tagName().equals("li")&&element.selectFirst("p")!=null)continue;
             if(line.isEmpty()||line.equals(result.get(result.size()-1))||line.contains("://")||line.contains("<")||
-                    lower.matches("^(ще в розробці|місяця |день пам’яті|пам[’']ять[: ]|календар на |за матеріалами |фото[: ]).*"))continue;
+                    lower.matches("^(ще в розробці|місяця |день пам’яті|пам[’ʼ']ять:|календар на |за матеріалами |фото[: ]).*"))continue;
             result.add(line);chars+=line.length();
         }
         if(chars<45||chars>400000||result.size()>2500)throw new IOException();

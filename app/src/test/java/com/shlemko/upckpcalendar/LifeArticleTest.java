@@ -21,6 +21,12 @@ public class LifeArticleTest {
         String story="Інші святі діви залишилися вірні Христові навіть перед загрозою смерти.";
         assertEquals(story,LifeArticle.paragraphs(OPEN+"<p>"+story+"</p><h2>Інші святі</h2><p>Список</p>"+CLOSE).get(1));
     }
+    @Test public void keepCommemorationNarrativeButDropDateLabels()throws IOException{
+        String first="Пам’ять мучеників зберегли християни, які жили в цьому місті.";
+        String second="Наступного дня вони прийшли до міста, де залишилися до вечора.";
+        assertEquals(Arrays.asList("Святитель",first,second),LifeArticle.paragraphs(OPEN+
+                "<p>Пам’ять: 9 грудня</p><p>"+first+"</p><p>"+second+"</p>"+CLOSE));
+    }
     @Test public void doesNotStoreErrorsOrMenu(){
         for(String input:new String[]{"Please try later",OPEN+"<p>Ще в розробці</p>"+CLOSE,
                 OPEN+"<section class='bvsv'><p>Інші святі та імена календаря цього дня, інші дати свята.</p></section>"+CLOSE}){

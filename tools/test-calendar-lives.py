@@ -3,6 +3,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 from pathlib import Path
 import calendar_lives as lives
+from personal_reading import recover
 
 
 class OfflineReading(unittest.TestCase):
@@ -16,6 +17,18 @@ class OfflineReading(unittest.TestCase):
         self.assertEqual(366, report['completeDates'])
         self.assertEqual(1691, report['entries'])
         self.assertIn(b'02-29', files['lives-uk/index.json'])
+        with TemporaryDirectory() as tmp:
+            apk = Path(tmp) / 'roundtrip.apk'
+            with ZipFile(apk, 'w') as z:
+                for name in lives.SHARED:
+                    z.write(lives.ROOT / name, 'assets/' + name)
+                for name, content in files.items():
+                    z.writestr('assets/' + name, content)
+            self.assertEqual(data, recover(apk))
+        revisions = lives.load(Path(__file__).with_name('reading-revisions-uk.json'))
+        for key, article in revisions.items():
+            self.assertIn(key, data)
+            lives.validate(article, key)
         data.pop(next(aliases.get(k, k) for k in keys if '02-29' in keys[k] and aliases.get(k, k)))
         self.assertRaises(ValueError, lives.build, data)
 
@@ -35,6 +48,7 @@ class OfflineReading(unittest.TestCase):
                 for name, content in files.items():
                     z.writestr('assets/' + name, content)
             lives.verify(apk, files)
+            self.assertRaises(ValueError, recover, apk)
             files['lives-uk/0001.json'] += b' '
             self.assertRaises(ValueError, lives.verify, apk, files)
 
