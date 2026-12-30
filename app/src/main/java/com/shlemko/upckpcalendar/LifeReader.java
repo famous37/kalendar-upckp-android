@@ -37,8 +37,11 @@ final class LifeReader {
         CalendarDialog reader=new CalendarDialog(a,en?"Life of the saint":"Житіє",ui.scroll(page));
         reader.show();
         JSONArray bundled=local(a,id);
-        if(bundled!=null)paint(a,date,page,bundled);
-        else page.addView(ui.body(en?"Opening…":"Відкриваю…",ui.muted));
+        if(bundled!=null&&!LifeBooks.folder(a).exists()){
+            paint(a,date,page,bundled);
+            return;
+        }
+        page.addView(ui.body(en?"Opening…":"Відкриваю…",ui.muted));
         java.util.concurrent.Future<?> task=io.submit(()->{
             JSONArray saved=null;
             try{
@@ -48,8 +51,7 @@ final class LifeReader {
                     if(saved==null&&bundled==null)saved=LifeBooks.save(a,slug);
                 }
             }catch(java.io.IOException|JSONException|IllegalArgumentException ignored){ /* Use the local entry if present. */ }
-            JSONArray article=saved;
-            if(bundled!=null&&(article==null||article.toString().length()<=bundled.toString().length()))return;
+            JSONArray article=bundled!=null&&(saved==null||saved.toString().length()<=bundled.toString().length())?bundled:saved;
             a.runOnUiThread(()->{
                 if(!reader.dialog.isShowing()||a.isFinishing()||a.isDestroyed())return;
                 page.removeAllViews();

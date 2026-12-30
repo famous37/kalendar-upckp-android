@@ -50,6 +50,13 @@ for(const [day,entries] of Object.entries(links))for(const [label,value] of Obje
     }else assert.match(id,/^[a-z0-9_-]+(?:\/[a-z0-9_-]+)*$/);
   }
 }
+const builtIn=new Set([...Object.keys(stories),...data.map(s=>'@'+s.key)]);
+assert.equal(builtIn.size,96);
+for(const key of ['01-01','01-08','12-06','12-26']){
+ for(const value of Object.values(links[key])){
+  for(const [,id] of Array.isArray(value)?value:[[0,value]])assert(builtIn.has(id),key+' '+id);
+ }
+}
 assert.equal(targets.size,1660);
 assert.equal(shelf.size,1641);
 assert(Object.keys(stories).every(id=>targets.has(id)));

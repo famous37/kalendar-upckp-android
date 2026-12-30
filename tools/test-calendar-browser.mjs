@@ -166,9 +166,13 @@ try {
     await pg.keyboard.press('Escape');
     await pg.goto(base+'#date=2027-01-21&style=julian');
     await pg.locator('.saint [data-action="life:gregory_wonderworker_caves"]').waitFor();
+    await pg.context().setOffline(true);
     await pg.locator('.saint [data-action*="hryhoriy-zatvornyk-pecherskyy"]').click();
     await pg.locator('.day-life h3').filter({hasText:'Затворник'}).waitFor();
     await pg.keyboard.press('Escape');
+    assert.equal(await pg.locator('.saint a[href]').count(),0);
+    assert.equal(await pg.locator('.saint .life').count(),12);
+    await pg.context().setOffline(false);
     assert.equal(await pg.locator('.saint [data-action^="saint:"]').count(),0);
     await pg.close();
   }
