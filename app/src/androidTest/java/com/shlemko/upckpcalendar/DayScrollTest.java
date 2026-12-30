@@ -54,7 +54,19 @@ public class DayScrollTest {
                 assertEquals(MainActivity.Screen.DAY,a.screen);
                 DayList day=a.getWindow().getDecorView().findViewWithTag("day_list");
                 assertNotNull(day);
-                assertEquals(a.date.record(a.data).saints.size()+2,day.getAdapter().getItemCount());
+                java.util.List<String> rows=a.date.record(a.data).saints;
+                int inHeading=0;
+                if(target==CalendarMath.gregorianToJdn(2028,3,1)){
+                    // 17 February Julian. The fixed title and the row both identify Theodore.
+                    String name=CommemorationUi.fixedSaint(a.date);
+                    assertEquals("Великомученика Феодора Тирона",name);
+                    assertEquals("velykomuchenyk-feodor-tyron",LifeLinks.find(a,a.date,name));
+                    for(String row:rows)if("velykomuchenyk-feodor-tyron".equals(LifeLinks.find(a,a.date,row)))inHeading++;
+                    assertEquals(1,inHeading);
+                    assertTrue(androidx.test.espresso.matcher.ViewMatchers.hasDescendant(
+                            androidx.test.espresso.matcher.ViewMatchers.withText(name)).matches(day));
+                }
+                assertEquals(rows.size()+2-inHeading,day.getAdapter().getItemCount());
             });
         }
         // Time to the UI queue becoming idle, not frame latency or a release SLA.
