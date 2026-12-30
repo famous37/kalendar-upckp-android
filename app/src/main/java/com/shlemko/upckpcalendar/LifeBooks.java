@@ -33,14 +33,14 @@ final class LifeBooks {
         return index;
     }
 
-    static JSONArray article(Context context,String key){
+    static JSONArray article(Context context,String key,boolean english){
         JSONArray info=index(context).optJSONArray(key);
         if(info==null)return null;
         String code=info.optString(0);
         if(!code.matches("[0-9]{4}"))return null;
         try{
-            JSONArray text=new JSONArray(read(context,code));
-            if(text.length()>1&&info.getString(1).equals(text.getString(0)))return text;
+            JSONArray text=new JSONArray(read(context,(english?"en-":"")+code));
+            if(text.length()>1&&info.getString(english?3:1).equals(text.getString(0)))return text;
         }catch(IOException|JSONException ignored){ /* Original local accounts remain available. */ }
         return null;
     }

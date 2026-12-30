@@ -143,8 +143,8 @@ final class InfoPages {
         ui.above(page,ui.sectionLabel(a.getString(R.string.about_sources_heading)),16);
         ui.rule(page);
         ui.above(page,ui.body(CalendarPreferences.language(a).getLanguage().equals("en")?
-                "Lives of the saints · Blahovist, Nasha Parafiia, Orthodox Church in America, Kharkiv Theological Seminary, Kyiv-Pechersk Patericon, Orthodox Encyclopaedia, Athos Guide, Kyiv-Mohyla Academy Museum.":
-                "Житія святих · «Благовіст», «Наша Парафія», Православна Церква в Америці, Харківська духовна семінарія, Києво-Печерський патерик, «Православна енциклопедія», Athos Guide, Музей Києво-Могилянської академії.",ui.ink),10);
+                "Lives of the saints · Blahovist, Nasha Parafiia, Orthodox Church in America, Kharkiv Theological Seminary, Kyiv-Pechersk Patericon, Orthodox Encyclopaedia, Athos Guide, Kyiv-Mohyla Academy Museum.\nEnglish edition · Translated from Ukrainian with HPLT and OPUS. Editorial review is ongoing.":
+                "Житія святих · «Благовіст», «Наша Парафія», Православна Церква в Америці, Харківська духовна семінарія, Києво-Печерський патерик, «Православна енциклопедія», Athos Guide, Музей Києво-Могилянської академії.\nАнглійське видання · Переклад з української за допомогою HPLT та OPUS. Триває редакційна перевірка.",ui.ink),10);
         page.addView(ui.link(R.drawable.ic_book,a.getString(R.string.licenses),"",this::credits));
         page.addView(ui.link(R.drawable.ic_info,a.getString(R.string.about_privacy),"",()->ExternalLinks.open(a,ExternalLinks.PRIVACY)));
         return ui.scroll(page);

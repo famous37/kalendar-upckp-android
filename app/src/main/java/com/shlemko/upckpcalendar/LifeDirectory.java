@@ -9,11 +9,11 @@ final class LifeDirectory {
     static final class Entry {
         final String id,title,search;
         final JSONArray dates;
-        Entry(String key,JSONArray data,String aliases){
+        Entry(String key,JSONArray data,String aliases,boolean en){
             id=key;
             dates=data.optJSONArray(2);
-            title=data.optString(1);
-            search=CalendarIndex.fold(title+" "+aliases+" "+dates);
+            title=data.optString(en?3:1);
+            search=CalendarIndex.fold(data.optString(1)+" "+data.optString(3)+" "+aliases+" "+dates);
         }
         int fixed(ChurchDate day){
             if(dates==null)return -1;
@@ -52,15 +52,16 @@ final class LifeDirectory {
             if(id.startsWith("@"))seen.add(index.optJSONArray(id).optString(0));
         }
         Map<String,StringBuilder> names=LifeLinks.labels(a);
+        boolean en="en".equals(a.date.locale.getLanguage());
         List<Entry> result=new ArrayList<>();
         for(Iterator<String> i=index.keys();i.hasNext();){
             String id=i.next();
             JSONArray data=index.optJSONArray(id);
             if(data==null||!seen.add(data.optString(0)))continue;
-            result.add(new Entry(id,data,names.containsKey(id)?names.get(id).toString():""));
+            result.add(new Entry(id,data,names.containsKey(id)?names.get(id).toString():"",en));
         }
-        java.text.Collator uk=java.text.Collator.getInstance(Locale.forLanguageTag("uk"));
-        result.sort((x,y)->uk.compare(x.title,y.title));
+        java.text.Collator order=java.text.Collator.getInstance(a.date.locale);
+        result.sort((x,y)->order.compare(x.title,y.title));
         return result;
     }
 }

@@ -86,7 +86,7 @@ public class NextCalendarTest {
             String key=(String)LifeLinks.find(a,a.date,label);
             assertTrue(key.contains("zatvornyk"));
             assertTrue(LifeReader.local(a,key).length()>=3);
-            assertNotNull(LifeBooks.article(a,key));
+            assertNotNull(LifeBooks.article(a,key,false));
             android.widget.TextView row=new android.widget.TextView(a);
             LifeLinks.bind(a,a.date,row,label,false);
             assertTrue(row.performClick());
@@ -106,12 +106,38 @@ public class NextCalendarTest {
         assertTrue(index.length()==42||index.length()==1691);
         for(java.util.Iterator<String> it=index.keys();it.hasNext();){
             String key=it.next();
-            org.json.JSONArray article=LifeBooks.article(context,key);
+            org.json.JSONArray article=LifeBooks.article(context,key,false);
             assertNotNull(key,article);
             assertEquals(index.getJSONArray(key).getString(1),article.getString(0));
-            for(int i=1;i<article.length();i++)assertFalse(article.getString(i).trim().isEmpty());
+            org.json.JSONArray en=LifeBooks.article(context,key,true);
+            assertNotNull(key,en);
+            assertEquals(index.getJSONArray(key).getString(3),en.getString(0));
+            assertEquals(article.length(),en.length());
+            for(int i=1;i<article.length();i++){
+                assertFalse(article.getString(i).trim().isEmpty());
+                assertFalse(en.getString(i).trim().isEmpty());
+            }
         }
-        assertNull(LifeBooks.article(context,"../"));
+        assertNull(LifeBooks.article(context,"../",true));
+    }
+    @Test public void languageSwitchKeepsDateAndChangesStory(){
+        final int day=CalendarMath.gregorianToJdn(2027,1,8);
+        rule.getScenario().onActivity(a->{
+            a.selectDay(day);
+            String key="sobor-presviatoi-bohorodytsi";
+            String uk=LifeReader.local(a,key,false).optString(0);
+            String en=LifeReader.local(a,key,true).optString(0);
+            assertTrue(uk.contains("Богородиці"));
+            assertTrue(en.contains("Theotokos"));
+            assertEquals(uk,LifeReader.local(a,key,false).optString(0));
+            assertEquals(day,a.date.jdn);
+            ChurchDate other=new ChurchDate(day,a.date.calendarStyle,java.util.Locale.ENGLISH);
+            assertEquals(LifeLinks.forDay(a,a.date),LifeLinks.forDay(a,other));
+            org.json.JSONArray info=LifeBooks.index(a).optJSONArray(key);
+            LifeDirectory.Entry entry=new LifeDirectory.Entry(key,info,"",true);
+            assertEquals(en,entry.title);
+            assertTrue(entry.search.contains(CalendarIndex.fold(uk)));
+        });
     }
     @Test public void fixedAndMovingNamesOpenOneText(){
         rule.getScenario().onActivity(a->{
@@ -131,7 +157,7 @@ public class NextCalendarTest {
                     ChurchDate occurrence=entry.occurrence(a,a.date);
                     assertNotNull(entry.id,occurrence);
                     assertTrue(LifeLinks.forDay(a,occurrence).contains(entry.id));
-                    assertNotNull(LifeBooks.article(a,entry.id));
+                    assertNotNull(LifeBooks.article(a,entry.id,false));
                     found.add(entry.id);
                 }
             }

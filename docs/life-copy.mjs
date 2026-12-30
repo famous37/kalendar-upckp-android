@@ -27,7 +27,8 @@ export function combine(shelf,copy,aliases){
   }
  }
 }
-export async function localCopy(aliases,input=null){
+export async function localCopy(aliases,input=null,language='uk'){
+ const slot=language==='en'?'private-en':'private';
  const db=await new Promise((resolve,reject)=>{
   const r=indexedDB.open('upckp-ukrainian-lives',1);
   r.onupgradeneeded=()=>r.result.createObjectStore('shelf');
@@ -37,7 +38,7 @@ export async function localCopy(aliases,input=null){
  try{
   return await new Promise((resolve,reject)=>{
    const t=db.transaction('shelf',input?'readwrite':'readonly'),store=t.objectStore('shelf');
-   const r=store.get('private');
+   const r=store.get(slot);
    let result;
    t.oncomplete=()=>resolve(result);
    t.onabort=()=>reject(t.error);
@@ -49,8 +50,11 @@ export async function localCopy(aliases,input=null){
     if(input){
      try{
       validate(input,aliases);
+      for(const [title] of Object.values(input)){
+       if(language==='en'?/[А-Яа-яІіЇїЄєҐґ]/u.test(title):!/[А-Яа-яІіЇїЄєҐґ]/u.test(title))throw Error('language');
+      }
       Object.assign(result,input);
-      store.put(result,'private');
+      store.put(result,slot);
      }catch{t.abort()}
     }
    };

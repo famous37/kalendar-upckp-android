@@ -9,6 +9,12 @@ const data=JSON.parse(readFileSync(new URL('../app/src/main/assets/saints-starte
 assert.ok(data.length>=66);
 const links=JSON.parse(readFileSync(new URL('../app/src/main/assets/saint-links.json',import.meta.url),'utf8'));
 const stories=JSON.parse(readFileSync(new URL('../app/src/main/assets/saint-lives-uk.json',import.meta.url),'utf8'));
+const translated=JSON.parse(readFileSync(new URL('../app/src/main/assets/saint-lives-en.json',import.meta.url),'utf8'));
+assert.deepEqual(Object.keys(translated).sort(),Object.keys(stories).sort());
+for(const [id,article] of Object.entries(translated)){
+  assert.equal(article.length,stories[id].length,id);
+  assert(article.every(line=>line.trim()&&!/[А-Яа-яІіЇїЄєҐґ]|<|https?:/u.test(line)),id);
+}
 const editions=JSON.parse(readFileSync(new URL('../app/src/main/assets/saint-editions.json',import.meta.url),'utf8'));
 const targets=new Set(), shelf=new Set();
 const {targets:aliasesFor,combine,validate}=await import('../docs/life-copy.mjs');

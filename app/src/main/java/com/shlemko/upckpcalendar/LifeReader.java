@@ -6,26 +6,31 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/** One date, one title, and plain Ukrainian paragraphs. No web views or embedded HTML. */
+/** One date, one title, and plain paragraphs in the selected language. No web views or embedded HTML. */
 final class LifeReader {
     private LifeReader(){}
-    private static JSONObject entries;
-    static synchronized JSONArray local(MainActivity a,String id){
-        JSONArray full=LifeBooks.article(a,id);
+    private static final JSONObject[] catalogues=new JSONObject[2];
+    static JSONArray local(MainActivity a,String id){
+        return local(a,id,"en".equals(a.date.locale.getLanguage()));
+    }
+    static synchronized JSONArray local(MainActivity a,String id,boolean english){
+        JSONArray full=LifeBooks.article(a,id,english);
         if(full!=null)return full;
         try{
-            if(entries==null){
-                JSONObject result=new JSONObject(Artwork.assetText(a,"saint-lives-uk.json"));
+            int slot=english?1:0;
+            String language=english?"en":"uk";
+            if(catalogues[slot]==null){
+                JSONObject result=new JSONObject(Artwork.assetText(a,"saint-lives-"+language+".json"));
                 JSONArray existing=new JSONArray(Artwork.assetText(a,"saints-starter.json"));
                 for(int i=0;i<existing.length();i++){
-                    JSONObject entry=existing.getJSONObject(i),uk=entry.getJSONObject("uk");
+                    JSONObject entry=existing.getJSONObject(i),profile=entry.getJSONObject(language);
                     String key="@"+entry.getString("key");
-                    if(!result.has(key))result.put(key,new JSONArray().put(uk.getString("name"))
-                            .put(uk.getString("life")).put(uk.getString("works")));
+                    if(!result.has(key))result.put(key,new JSONArray().put(profile.getString("name"))
+                            .put(profile.getString("life")).put(profile.getString("works")));
                 }
-                entries=result;
+                catalogues[slot]=result;
             }
-            return entries.optJSONArray(id);
+            return catalogues[slot].optJSONArray(id);
         }catch(JSONException|IllegalArgumentException missing){return null;}
     }
     static void open(MainActivity a,ChurchDate date,String id){
@@ -64,7 +69,7 @@ final class LifeReader {
             String text=article.optString(i).trim();
             if(text.isEmpty())continue;
             TextView paragraph=ui.reading(text,size,ui.ink);
-            paragraph.setTextLocale(java.util.Locale.forLanguageTag("uk"));
+            paragraph.setTextLocale(a.date.locale);
             paragraph.setTextIsSelectable(true);
             ui.above(page,paragraph,12);
         }

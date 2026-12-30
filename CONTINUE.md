@@ -503,6 +503,8 @@ Use the branch tip for development. The executable was verified at stage 228. Ke
 
 234. 42 житія українською та англійською, 127 пар абзаців. Для особистого видання переклади прив’язано до змісту оригіналу. Перевірено також відновлення обох мов з APK.
 
+235. 4.3.0-alpha.9. Читач і покажчик житій вибирають мову календаря, пошук враховує обидві назви. Окремі локальні збірки, перевірка кожної пари на пристрої та вебсторінки трьох календарних стилів.
+
 ### Повторна перевірка · Reproduce
 
 Use the extracted web preview as `preview`. The final comparisons also need previews from stage 190 and alpha.2.

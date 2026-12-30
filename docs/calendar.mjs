@@ -21,7 +21,7 @@ import {searchDays} from './calendar-search.mjs';
 import {printForm} from './print.mjs';
 import {initialize as initializeAndroid,highlights,serviceTexts,psalterNotes,dailyPlan,psalmSets,psalterReadings,parishRange,parishQr,day as androidDay,details as androidDetails,favoriteDate as androidFavoriteDate} from './android-engine.mjs';
 import {feastTitles,systemLanguage,favoriteKey,feastEvents,convertDate,MIN_JDN,MAX_JDN,gJdn,jdnToGreg,encodeDate,styleDate,styleJdn,mdays,leap,easter,record,key,mod} from './calendar-core.mjs';
-const PREVIEW_VERSION='4.3.0-alpha.8';
+const PREVIEW_VERSION='4.3.0-alpha.9';
 const ICON={"book":"M12,6.1 Q7.3,3.1 2.3,5.1 V18.5 Q7.3,16.7 12,19.8 Q16.7,16.7 21.7,18.5 V5.1 Q16.7,3.1 12,6.1 Z M12,6.1 V19.8 M7.2,8 V14.5 M5.2,10.3 H9.2 M15.2,9.2 L18.5,8.6 M15.2,12.6 L18.5,12","cross_book":"M12,2.75 V21.25 M8.75,6 H15.25 M5,10 H19 M8.25,15 L15.75,18","day_cross":"M12,2.75 V21.25 M8.75,6 H15.25 M5,10 H19 M8.25,15 L15.75,18","month":"M6.5,4.6 H17.5 Q21,4.6 21,8.1 V17.4 Q21,21 17.5,21 H6.5 Q3,21 3,17.4 V8.1 Q3,4.6 6.5,4.6 Z M7.6,2.5 V6.6 M16.4,2.5 V6.6 M3,9.5 H21 M7.5,13.4 H8.1 M11.7,13.4 H12.3 M15.9,13.4 H16.5 M7.5,17 H8.1 M11.7,17 H12.3","settings":"M3,6 H7 M11,6 H21 M3,12 H13 M17,12 H21 M3,18 H6 M10,18 H21 M7,6 A2,2 0,1 0,11,6 A2,2 0,1 0,7,6 M13,12 A2,2 0,1 0,17,12 A2,2 0,1 0,13,12 M6,18 A2,2 0,1 0,10,18 A2,2 0,1 0,6,18","search":"M17.6,10.4 A7.2,7.2 0,1 1,3.2 10.4 A7.2,7.2 0,1 1,17.6 10.4 M15.6,15.6 L21,21","share":"M8.1,10.7 L15.9,6.2 M8.1,13.3 L15.9,17.8 M8.5,12 A2.75,2.75 0,1 1,3,12 A2.75,2.75 0,1 1,8.5,12 M21,4.9 A2.75,2.75 0,1 1,15.5,4.9 A2.75,2.75 0,1 1,21,4.9 M21,19.1 A2.75,2.75 0,1 1,15.5,19.1 A2.75,2.75 0,1 1,21,19.1","bookmark":"M8,3.2 H16 Q19,3.2 19,6.2 V20.1 Q19,21.4 17.9,20.7 L12,16.9 L6.1,20.7 Q5,21.4 5,20.1 V6.2 Q5,3.2 8,3.2 Z","bookmark_saved":"M8,3.2 H16 Q19,3.2 19,6.2 V20.1 Q19,21.4 17.9,20.7 L12,16.9 L6.1,20.7 Q5,21.4 5,20.1 V6.2 Q5,3.2 8,3.2 Z M8.6,10.5 L11,12.9 L15.6,8.2","calculator":"M7,2.8 H17 A3,3 0,0 1,20,5.8 V18.2 A3,3 0,0 1,17,21.2 H7 A3,3 0,0 1,4,18.2 V5.8 A3,3 0,0 1,7,2.8 Z M7.5,7 H16.5 M8,12 H10 M9,11 V13 M14,12 H16 M8,17 L10,19 M10,17 L8,19 M14,17 H16 M14,19 H16","close":"M6,6 L18,18 M18,6 L6,18","expand":"M9,3.5 H5 A1.5,1.5 0,0 0,3.5,5 V9 M15,3.5 H19 A1.5,1.5 0,0 1,20.5,5 V9 M20.5,15 V19 A1.5,1.5 0,0 1,19,20.5 H15 M9,20.5 H5 A1.5,1.5 0,0 1,3.5,19 V15","left":"M15,5 L8,12 L15,19","right":"M9,5 L16,12 L9,19"};
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 ICON.date_jump="M7,2.8V6M17,2.8V6M3.5,8.5H20.5M20.5,11V6.5Q20.5,4.5 18.5,4.5H5.5Q3.5,4.5 3.5,6.5V18.5Q3.5,20.5 5.5,20.5H11M16,13.5L20,17.5L16,21.5M12,17.5H20";
@@ -91,32 +91,32 @@ function personalLink(e){
  const events=[...new Set(personal.onDay(e.j))];
  return events.length?'<p class="personal-day">'+events.map(esc).join('<br>')+'</p>':'';
 }
-let livesByDate={},ukLives=Object.create(null),lifeAliases=new Map();
+let livesByDate={},lives={uk:Object.create(null),en:Object.create(null)},lifeAliases=new Map();
 function restoreLives(){
- open(tr('Житія офлайн','Offline lives'),'<p>'+tr('Виберіть копію житій, збережену в календарі на Android.','Choose a copy of the lives saved in the Android calendar.')+
+ open(tr('Житія офлайн','Offline lives'),'<p>'+tr('Виберіть збережену збірку житій українською мовою.','Choose your saved collection of lives in English.')+
  '</p><input id="lifeFile" type="file" accept=".json,application/json" hidden><button class="result" id="pickLifeFile">'+tr('Відкрити збірку','Open collection')+
  '</button><p role="status" id="lifeResult"></p>','reader');
- const file=$('#lifeFile'),pick=$('#pickLifeFile'),result=$('#lifeResult');
+ const language=state.lang,file=$('#lifeFile'),pick=$('#pickLifeFile'),result=$('#lifeResult');
  pick.onclick=()=>file.click();
  file.onchange=async()=>{
   const input=file.files[0];if(!input)return;
   pick.disabled=true;
   try{
    if(input.size>48*1024*1024)throw Error();
-   const copy=await localCopy(lifeAliases,JSON.parse(await input.text()));
-   combine(ukLives,copy,lifeAliases);
+   const copy=await localCopy(lifeAliases,JSON.parse(await input.text()),language);
+   combine(lives[language],copy,lifeAliases);
    result.textContent=tr('Збережено житій · ','Lives saved · ')+Object.keys(copy).length;
   }catch{result.textContent=tr('Не вдалося відкрити збірку. Попередні тексти збережено.','Could not open this copy. Your previous lives are safe.')}
   finally{pick.disabled=false;file.value=''}
  };
 }
 function openLife(key){
- const [title,...paragraphs]=ukLives[key],e=rec(state.j);
+ const [title,...paragraphs]=lives[state.lang][key],e=rec(state.j);
  const primary=state.church?e.old:e.civil,other=state.church?e.civil:e.old;
  const date=esc(weekday(e.j)+' · '+fd(primary)+(state.church?' · '+styleLabel():''));
  const second=encodeDate(primary)===encodeDate(other)?'':
   '<div class="muted">'+esc((state.church?tr('Цивільна дата','Civil date'):styleLabel())+' · '+fd(other))+'</div>';
- open(tr('Житіє','Life of the saint'),'<article class="day-life"><div class="life-date">'+date+second+'</div><div lang="uk"><h3>'+
+ open(tr('Житіє','Life of the saint'),'<article class="day-life"><div class="life-date">'+date+second+'</div><div lang="'+state.lang+'"><h3>'+
   esc(title)+'</h3>'+paragraphs.map(t=>'<p>'+esc(t)+'</p>').join('')+'</div></article>','life');
 }
 function lifeTarget(e,name){
@@ -418,8 +418,8 @@ async function action(a){let e=rec(state.j);if(a==='restoreLives')return restore
  if(read('parish_date',0)!==value)alert(tr('Не вдалося зберегти дату.','Could not save the date.'));
  render();settings()
 }else if(a.startsWith('psalter:'))showPsalter(+a.slice(8),{state,open,esc,tr,dayHeader,styleIndex,psalterNotes,psalmSets,psalterReadings});else if(a.startsWith('life:')){
- const id=a.slice(5),key=ukLives['@'+id]?'@'+id:id;
- if(ukLives[key])openLife(key);else restoreLives();
+ const id=a.slice(5),shelf=lives[state.lang],key=shelf['@'+id]?'@'+id:id;
+ if(shelf[key])openLife(key);else restoreLives();
 }else if(a==='synaxarion')showSaintLibrary({profileKey:'',lifeTarget,saintRow,state,tr,open,esc,fd,styleLabel,credits,rec,dayHeader,addSaint:personal.addSaint,back});else if(a==='bulletin')showBulletin({state,tr,open,esc,fd,rec,exactTitles,styleLabel,weekday,toast,parishRange,parishQr,styleIndex});else if(a==='alerts')showAlerts({state,tr,open,esc,toast,rec,exactTitles,styleLabel,fd,androidFavoriteDate,styleIndex});else if(a==='advanced')showAdvancedSearch({state,tr,open,esc,fd,weekday,androidDetails,rec,styleLabel,exactTitles});else if(a==='dayLayout')showDayLayout({state,tr,open,render,back});else if(a==='week')quickWeek();else if(a==='postcard')showCard({state,tr,open,esc,credits,rec,exactTitles,styleLabel,fd,weekday,toast,serviceTexts,styleIndex});else if(a==='backup')showBackup({state,tr,open,esc,render,toast,applySettings:s=>{
   state.langPref=s.language;state.lang=s.language==='system'?systemLanguage(navigator.language):s.language;
   preferredStyle=state.style=s.style;state.church=s.church;state.theme=s.theme;state.scale=s.scale;
@@ -438,13 +438,21 @@ async function init(){theme();$('#brandText').textContent=tr('Церковний
 try{
  const response=await fetch('./data/saint-links.json');
  if(response.ok)livesByDate=await response.json();
- const [stories,profiles,editions]=await Promise.all(['saint-lives-uk','saints-starter','saint-editions'].map(async file=>{
+ const [ukStories,enStories,profiles,editions]=await Promise.all(['saint-lives-uk','saint-lives-en','saints-starter','saint-editions'].map(async file=>{
   const r=await fetch('./data/'+file+'.json');if(!r.ok)throw Error(file);return r.json();
  }));
- for(const {key,uk} of profiles)ukLives['@'+key]=[uk.name,uk.life,uk.works];
- Object.assign(ukLives,stories);
  lifeAliases=targets(livesByDate,editions);
- try{combine(ukLives,await localCopy(lifeAliases),lifeAliases)}catch{/* An installed reader also works with browser storage disabled. */}
+ for(const language of ['uk','en']){
+  const shelf=lives[language];
+  for(const entry of profiles){
+   const profile=entry[language];
+   shelf['@'+entry.key]=[profile.name,profile.life,profile.works];
+  }
+  Object.assign(shelf,language==='en'?enStories:ukStories);
+ }
+ try{await Promise.all(['uk','en'].map(async language=>{
+  combine(lives[language],await localCopy(lifeAliases,null,language),lifeAliases);
+ }))}catch{/* An installed reader also works with browser storage disabled. */}
 }catch{/* The rest of the calendar can still be read without the index. */}
 applyHash();render();watchToday();$('#brand').onclick=e=>{e.preventDefault();view('day')};$('#settings').onclick=settings;$('#language').onclick=()=>{state.lang=state.lang==='en'?'uk':'en';state.langPref=state.lang;save('lang',state.langPref);render()};document.addEventListener('click',e=>{let b=e.target.closest('[data-view],[data-action],[data-j]');if(!b)return;if(b.dataset.view)view(b.dataset.view);else if(b.dataset.j){close();setDate(+b.dataset.j)}else if(b.dataset.action==='passage')passage(b.textContent);else action(b.dataset.action)});document.addEventListener('input',e=>{if(e.target.id==='q'){state.q=e.target.value;$('#results').innerHTML=matches()}else if(e.target.dataset.setting==='scale'){state.scale=+e.target.value;save('scale',state.scale);$('#scaleValue').textContent=state.scale+'%';theme()}else if(e.target.id==='calcYear')calcResults();else if(['dateYear','dateMonth','dateDay'].includes(e.target.id))updateComparison()});document.addEventListener('change',e=>{if(e.target.id==='calcStyle'){calcResults();return}if(e.target.id==='dateStyle'){updateComparison();return}let k=e.target.dataset.setting;if(k&&k!=='scale'){let v=e.target.value;if(k==='lang'){state.langPref=v;state.lang=v==='system'?systemLanguage(navigator.language):v;save('lang',v)}else{state[k]=['church','icons'].includes(k)?v==='true':v;save(k,state[k]);if(k==='style'){preferredStyle=v;updateAddress()}}render();if(k==='lang'){
  const top=$('.dialog-body').scrollTop;settings();$('.dialog-body').scrollTop=top;

@@ -44,7 +44,7 @@ final class CalendarArticle {
         TextView subtitle=ui.serif(article.getString("subtitle"),CalendarUi.READING_SP,ui.muted);
         subtitle.setTextIsSelectable(true);ui.above(page,subtitle,6);
         ui.above(page,ui.serif((en?"Author: ":"Автор: ")+article.getString("author"),Math.max(14,CalendarUi.READING_SP-2),ui.muted),6);
-        if(en)ui.above(page,ui.serif("English translation of the Ukrainian survey.",Math.max(13,CalendarUi.READING_SP-3),ui.muted),4);
+
         page.addView(new View(a),ui.box(MATCH,12));ui.rule(page);
         heading(contentsLabel(a),20);
         for(int i=0;i<sections.length();i++){

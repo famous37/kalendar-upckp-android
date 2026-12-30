@@ -383,7 +383,7 @@ final class SaintLibrary {
                 break;
             }
         }
-        JSONArray full=LifeBooks.article(a,s.id);
+        JSONArray full=LifeBooks.article(a,s.id,en);
         if(full==null)ui.above(page,ui.reading(s.life,CalendarUi.READING_SP,ui.ink),12);
         else LifeReader.paragraphs(a,page,full);
         ui.heading(page,tr("Твори та спадщина","Works and legacy"));
