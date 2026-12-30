@@ -2,7 +2,6 @@ package com.shlemko.upckpcalendar;
 
 import java.util.List;
 import java.util.ArrayList;
-import java.util.Locale;
 import android.content.Context;
 
 /** Public text only. Keep home-screen summaries independent of the prayer list. */
@@ -24,6 +23,50 @@ final class Highlights {
                 line.startsWith("Воскресне Євангеліє утрені (рядовий цикл): ")))return false;
         int sep=line.indexOf(" · ");
         return sep>0&&gospelLine(line.substring(sep+3));
+    }
+    /** Order by service, not by a translated "Gospel:" prefix. A water blessing
+     * also uses that prefix, while some Sunday readings are bare references. */
+    static final class Gospels implements LiturgicalDetails.Sink {
+        private final boolean en;
+        private final List<String> liturgy=new ArrayList<>(),services=new ArrayList<>(),
+                special=new ArrayList<>(),ordinary=new ArrayList<>();
+        private String title="",context="";
+        private int office=GENERAL;
+        private boolean done;
+        Gospels(boolean en){this.en=en;}
+        public void heading(String label){title=label;context="";office=GENERAL;}
+        public void office(int target){office=target;}
+        public void cue(String line,String label){context=label;}
+        public void finishServices(){done=true;}
+        public void add(String line){
+            if(done)return;
+            if(ordinaryMatins(line)){
+                ordinary.add(line);
+                return;
+            }
+            if(line.startsWith(en?"The Gregorian Paschalion is not verified":"Григоріанська пасхалія не звірена")){
+                if(!ordinary.isEmpty())ordinary.add(line);
+                return;
+            }
+            if(!gospelLine(line))return;
+            String prefix=context;
+            if(prefix.isEmpty()){
+                if(office==OTHER&&line.startsWith(en?"Gospel: ":"Євангеліє: "))prefix=title;
+                else if(!line.contains(": "))
+                    prefix=office==MATINS?(en?"Matins":"Утреня"):title;
+            }
+            String text=prefix.isEmpty()?line:prefix+" · "+line;
+            List<String> target=office==LITURGY?liturgy:office==OTHER?special:services;
+            if(!target.contains(text))target.add(text);
+        }
+        List<String> rows(){
+            List<String> result=new ArrayList<>(liturgy);
+            result.addAll(services);
+            result.addAll(special);
+            if(result.isEmpty())result.addAll(ordinary);
+            if(result.isEmpty())result.add(en?"See readings and rubrics for this day":"Див. читання та устав дня");
+            return result;
+        }
     }
     static List<String> rows(Context c,CalendarData data,ChurchDate d,int kind){
         boolean en="en".equals(d.locale.getLanguage());
@@ -56,21 +99,9 @@ final class Highlights {
                 out.add(ChurchDate.format(next.civil,d.locale)+" · "+title);
             }
         }else if(kind==4){
-            List<String> other=new ArrayList<>(),matins=new ArrayList<>();
-            LiturgicalDetails.collect(c,d,new LiturgicalDetails.Sink(){
-                public void heading(String title){}
-                public void add(String line){
-                    if(line.startsWith(en?"Gospel: ":"Євангеліє: ")){
-                        if(!out.contains(line))out.add(line);
-                    }else if(gospelLine(line)&&!other.contains(line))other.add(line);
-                    else if(ordinaryMatins(line)&&!matins.contains(line))matins.add(line);
-                    else if(line.startsWith(en?"The Gregorian Paschalion is not verified":"Григоріанська пасхалія не звірена")&&!matins.isEmpty())matins.add(line);
-                }
-            });
-            if(out.isEmpty())out.addAll(other);
-            // Preserve the service, ordinary-cycle qualification and any Paschalion warning.
-            if(out.isEmpty())out.addAll(matins);
-            if(out.isEmpty())out.add(en?"See readings and rubrics for this day":"Див. читання та устав дня");
+            Gospels gospels=new Gospels(en);
+            LiturgicalDetails.collect(c,d,gospels);
+            return gospels.rows();
         }
         return out;
     }

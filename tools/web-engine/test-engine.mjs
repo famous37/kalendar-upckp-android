@@ -44,6 +44,18 @@ for(const lang of ['uk','en']){
   assert.equal(JSON.parse(details(gJdn(2027,12,25),2,lang)).fast,0);
 }
 for(const lang of ['uk','en']){
+  const eve=JSON.parse(highlights(gJdn(2026,1,18),0,lang,4));
+  assert.match(eve[0],/(?:Sunday|Неділя).*1:1–8/);
+  assert(eve.some(line=>/(?:Vespers|вечірня).*3:1–18/.test(line)));
+  assert(eve.some(line=>/(?:Blessing of Water|освячення води).*1:9–11/.test(line)));
+  const forty=JSON.parse(highlights(gJdn(2027,3,22),0,lang,4));
+  assert.match(forty[0],/(?:If appointed at the Presanctified Liturgy|Якщо призначено на літургії Передосвячених Дарів).*20:1–16/);
+  for(const year of [2026,2037])for(let role=0;role<3;role++)for(let office=1;office<=5;office++){
+    const rows=JSON.parse(servicePlan(gJdn(year,4,7),0,lang,role,office)).sections.flatMap(s=>s.rows);
+    assert.equal(rows.some(row=>row.includes('1:39–49, 56')),office===2);
+    assert.equal(rows.some(row=>row.includes('1:24–38')),office===4);
+    assert.equal(rows.some(row=>row.includes(year===2026?'24:36–26:2':'24:12–35')),office===4);
+  }
   for(const [m,d] of [[1,2],[1,6],[1,23],[4,26],[4,27],[4,28],[4,30]]){
     const row=JSON.parse(highlights(gJdn(2027,m,d),0,lang,4));
     assert(row.some(t=>/(?:Mt|Mk|Lk|Jn|Мф[.]|Мк[.]|Лк[.]|Ін[.]) [0-9]+:/.test(t)),[lang,m,d,row]);

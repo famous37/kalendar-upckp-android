@@ -138,6 +138,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 53. Уточнено вирівнювання останнього тижня у віджеті, мову підпису ікони та показ харчових настанов. Keep the parish credit with preceding text. Checked 96 Chromium PDF layouts with 2,016 readable QR links.
 
+54. Євангеліє дня зберігає назву служби, умову й альтернативні призначення. Distinguish Matins and Liturgy in the Annunciation orders for Holy Week and Bright Week.
+
 ### Повторна перевірка · Reproduce
 
 Run with the extracted web preview as the first directory and the APK as the last argument to the Python checker.
