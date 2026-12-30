@@ -1,0 +1,678 @@
+{
+  "schema_version": 1,
+  "corpus": "octoechos",
+  "cycle": "weekday",
+  "tone": 2,
+  "liturgical_day": "saturday",
+  "service": "compline",
+  "civil_day": "friday_evening",
+  "canon": "theotokos_supplicatory_saturday",
+  "status": "draft_translations_for_editorial_review",
+  "source_language": "cu",
+  "translation_languages": [
+    "uk",
+    "en"
+  ],
+  "source_url": "https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/2_7.html",
+  "parallel_source_url": "https://octoechos.org/t2-7-saturday.html",
+  "slavonic_comparison_url": "https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/01_bogorodichnik_kniga/bogorodichnik/2-6.html",
+  "irmos_comparison_source_url": "https://blagovist.info/irmolohiy/irmosy-hlas-2",
+  "greek_octoechos_url": "https://azbyka.ru/otechnik/greek/oktoih-na-grecheskom-jazyke/2",
+  "ukrainian_comparison_source_url": "https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-2-pyatnytsya/",
+  "additional_slavonic_source_url": "https://blagovist.info/oktoikh-hlas-2-subota",
+  "greek_heirmologion_url": "https://azbyka.ru/otechnik/greek/irmologij-i-samoglasny-na-grecheskom-jazyke/",
+  "source_locator_note": "Consulted 2026-12-30. Primary Slavonic 65–152, parallel 543–631, Bogorodichnik 29–111, Blahovist 137–222 and Ukrainian Friday evening 305–394. The Greek and Slavonic Heirmologion comparisons concern the irmoi. Greek Octoechos numbers refer to corresponding irmoi, even in other services.",
+  "scope_note": "Supplicatory canon to the Mother of God at Compline on Friday evening for Saturday of Tone 2. The irmoi use the same readings as Thursday Compline. Eight irmoi, 32 troparia and one sessional hymn after ode 6. Fixed prayers outside the canon are excluded.",
+  "ukrainian_sessional_rubric_line": 363,
+  "odes": [
+    {
+      "ode": 1,
+      "irmos": {
+        "status": "existing_text_reference",
+        "ref": "octoechos.weekday.2.wed.compline.theotokos.1.irmos",
+        "source_line": 70,
+        "source_incipit": "Грядите людие поим песнь",
+        "parallel_source_line": 548,
+        "slavonic_comparison_line": 29,
+        "additional_slavonic_source_line": 137,
+        "ukrainian_source_line": 311,
+        "irmos_comparison_line": 322,
+        "greek_source_line": 568
+      },
+      "hymns": [
+        {
+          "id": "octoechos.weekday.2.sat.compline.theotokos.1.1",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 72,
+          "source_incipit": "Жизни источник еси Дево",
+          "parallel_source_line": 550,
+          "slavonic_comparison_line": 33,
+          "additional_slavonic_source_line": 139,
+          "ukrainian_source_line": 313,
+          "uk": "Чиста Діво-Мати, Ти джерело життя, бо народила Начальника й Господа, Життя всього сущого. Ти зрошуєш тих, що з вірою славлять Тебе.",
+          "en": "Pure Virgin Mother, you are the fountain of life, for you bore the Author and Lord of all, who is the Life of all. You refresh with dew those who glorify you in faith."
+        },
+        {
+          "id": "octoechos.weekday.2.sat.compline.theotokos.1.2",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 74,
+          "source_incipit": "Тя утверждение и предстательницу",
+          "parallel_source_line": 552,
+          "slavonic_comparison_line": 35,
+          "additional_slavonic_source_line": 140,
+          "ukrainian_source_line": 315,
+          "uk": "Ми, що сповідуємо Тебе Богородицею, Пречиста, збагатилися, маючи в Тобі опору й Заступницю. Ти рятуєш нас від житейської бурі, Всенепорочна Діво.",
+          "en": "We who confess you as the Mother of God, O most pure Virgin, are enriched by having you as our strength and intercessor. Through you, all-immaculate Virgin, we are saved from the storms of life."
+        },
+        {
+          "id": "octoechos.weekday.2.sat.compline.theotokos.1.3",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 75,
+          "source_incipit": "Яже Источник безсмертия рождши",
+          "parallel_source_line": 553,
+          "slavonic_comparison_line": 36,
+          "additional_slavonic_source_line": 142,
+          "ukrainian_source_line": 316,
+          "uk": "Діво, Ти народила Джерело безсмертя. Зціли мене, ураженого пристрастями, і вихопи з вічного вогню, єдина Богоблагодатна.",
+          "en": "O Maiden, you bore the Fountain of immortality. Heal me, wounded by the passions, and snatch me from eternal fire, you alone endowed with the grace of God.",
+          "doxology": "glory"
+        },
+        {
+          "id": "octoechos.weekday.2.sat.compline.theotokos.1.4",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 77,
+          "source_incipit": "Яже верным прибежище Приснодево",
+          "parallel_source_line": 555,
+          "slavonic_comparison_line": 38,
+          "additional_slavonic_source_line": 144,
+          "ukrainian_source_line": 318,
+          "uk": "Приснодіво, пристановище вірних і могутня помоче тих, що прибігають до Тебе, спаси нас від усякої біди та від шкоди, якої завдає нам супротивник.",
+          "en": "Ever-Virgin, refuge of the faithful and mighty help of those who hasten to you, save us from every distress and from the harm the adversary would do us.",
+          "doxology": "both_now"
+        }
+      ]
+    },
+    {
+      "ode": 3,
+      "irmos": {
+        "status": "existing_text_reference",
+        "ref": "octoechos.weekday.2.tue.compline.theotokos.3.irmos",
+        "source_line": 80,
+        "source_incipit": "Утверди нас в Тебе",
+        "parallel_source_line": 558,
+        "slavonic_comparison_line": 41,
+        "additional_slavonic_source_line": 147,
+        "ukrainian_source_line": 322,
+        "irmos_comparison_line": 373,
+        "greek_source_line": 582
+      },
+      "hymns": [
+        {
+          "id": "octoechos.weekday.2.sat.compline.theotokos.3.1",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 82,
+          "source_incipit": "Златую яко воистинну кадильницу",
+          "parallel_source_line": 560,
+          "slavonic_comparison_line": 43,
+          "additional_slavonic_source_line": 149,
+          "ukrainian_source_line": 324,
+          "uk": "Воістину, Діво, ми називаємо Тебе золотим кадилом, посудиною з манною, горою Божою і прекрасною палатою Бога.",
+          "en": "Truly, O Virgin, we call you the golden censer, the vessel of manna, the mountain of God and His chamber of surpassing beauty."
+        },
+        {
+          "id": "octoechos.weekday.2.sat.compline.theotokos.3.2",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 84,
+          "source_incipit": "Церковь и священное жилище",
+          "parallel_source_line": 562,
+          "slavonic_comparison_line": 45,
+          "additional_slavonic_source_line": 151,
+          "ukrainian_source_line": 325,
+          "uk": "Богородице, Ти храм і свята оселя Слова. Будь завжди очищенням моїх гріхів, Пресвята Діво.",
+          "en": "Theotokos, you are the temple and sacred dwelling of the Word. Be forever the cleansing of my sins, O most holy Virgin."
+        },
+        {
+          "id": "octoechos.weekday.2.sat.compline.theotokos.3.3",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 85,
+          "source_incipit": "Ни язык землен ни",
+          "parallel_source_line": 563,
+          "slavonic_comparison_line": 46,
+          "additional_slavonic_source_line": 152,
+          "ukrainian_source_line": 327,
+          "uk": "Ані людська мова, ані розум безплотних сил не можуть повідати, як Ти народила, Богородице. Бо понад єство й розуміння народила Ти Творця.",
+          "en": "Neither mortal tongue nor the mind of the bodiless powers can tell of your childbearing, O Theotokos, for beyond nature and understanding you gave birth to the Creator.",
+          "doxology": "glory"
+        },
+        {
+          "id": "octoechos.weekday.2.sat.compline.theotokos.3.4",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 87,
+          "source_incipit": "Утверждение буди и прибежище",
+          "parallel_source_line": 565,
+          "slavonic_comparison_line": 48,
+          "additional_slavonic_source_line": 154,
+          "ukrainian_source_line": 329,
+          "uk": "Діво Богородице, будь опорою, пристановищем і покровом тим, що з вірою до Тебе прибігають і сповідують Тебе Матір’ю Божою.",
+          "en": "O Virgin who bore God, be the strength, the refuge and the shelter of those who flee to you in faith and confess you as the Mother of God.",
+          "doxology": "both_now"
+        }
+      ]
+    },
+    {
+      "ode": 4,
+      "irmos": {
+        "status": "existing_text_reference",
+        "ref": "octoechos.cross-resurrection.2.4.irmos",
+        "source_line": 90,
+        "source_incipit": "Услышах Господи славное Твое",
+        "parallel_source_line": 568,
+        "slavonic_comparison_line": 51,
+        "additional_slavonic_source_line": 158,
+        "ukrainian_source_line": 333,
+        "irmos_comparison_line": 403,
+        "greek_source_line": 349,
+        "greek_heirmologion_line": 1814
+      },
+      "hymns": [
+        {
+          "id": "octoechos.weekday.2.sat.compline.theotokos.4.1",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 92,
+          "source_incipit": "Тя Богородице стяжахом христиане",
+          "parallel_source_line": 570,
+          "slavonic_comparison_line": 53,
+          "additional_slavonic_source_line": 160,
+          "ukrainian_source_line": 334,
+          "uk": "Богородице, ми, християни, знайшли в Тобі велику поміч. Вирви нас із тяжких бід.",
+          "en": "O Mother of God, we Christians have found great help in you. Rescue us from grievous distress."
+        },
+        {
+          "id": "octoechos.weekday.2.sat.compline.theotokos.4.2",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 94,
+          "source_incipit": "Неискусобрачная Владычице яже Бога",
+          "parallel_source_line": 572,
+          "slavonic_comparison_line": 55,
+          "additional_slavonic_source_line": 161,
+          "uk": "Владичице, що шлюбу не зазнала й зачала Бога в лоні, визволи нас від усіх напастей і печалей.",
+          "en": "O Lady who knew no wedlock and conceived God in your womb, deliver us from every calamity and sorrow."
+        },
+        {
+          "id": "octoechos.weekday.2.sat.compline.theotokos.4.3",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 96,
+          "source_incipit": "Непобедимую стену Тя",
+          "parallel_source_line": 574,
+          "slavonic_comparison_line": 57,
+          "additional_slavonic_source_line": 163,
+          "ukrainian_source_line": 336,
+          "uk": "У напастях ми, вірні, знайшли в Тобі, Чиста Богородице, нездоланну стіну й могутню надію.",
+          "en": "In our trials we, the faithful, have found in you, most pure Mother of God, a wall that none can breach and a mighty hope.",
+          "doxology": "glory"
+        },
+        {
+          "id": "octoechos.weekday.2.sat.compline.theotokos.4.4",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 97,
+          "source_incipit": "Молитву Твою Владычице",
+          "parallel_source_line": 575,
+          "slavonic_comparison_line": 58,
+          "additional_slavonic_source_line": 165,
+          "ukrainian_source_line": 338,
+          "uk": "Молитва Твоя, Владичице, стала нам твердою опорою, і ми визволяємося від розмаїтих скорбот.",
+          "en": "With your prayer as our firm foothold, O Lady, we are delivered from sorrows of every kind.",
+          "doxology": "both_now"
+        }
+      ]
+    },
+    {
+      "ode": 5,
+      "irmos": {
+        "status": "existing_text_reference",
+        "ref": "octoechos.weekday.2.wed.compline.theotokos.5.irmos",
+        "source_line": 100,
+        "source_incipit": "Света Подателю и веков",
+        "parallel_source_line": 578,
+        "slavonic_comparison_line": 61,
+        "additional_slavonic_source_line": 169,
+        "ukrainian_source_line": 342,
+        "irmos_comparison_line": 440,
+        "greek_source_line": 612
+      },
+      "hymns": [
+        {
+          "id": "octoechos.weekday.2.sat.compline.theotokos.5.1",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 102,
+          "source_incipit": "Воплощенна из Тебе Богородительнице",
+          "parallel_source_line": 580,
+          "slavonic_comparison_line": 63,
+          "additional_slavonic_source_line": 170,
+          "ukrainian_source_line": 343,
+          "uk": "Ми, вірні, пізнали, Мати Божа, що Син, Який від Тебе воплотився і народився без сімені, є істинний Бог і за єством людина. Тому прославляємо Тебе.",
+          "en": "Mother of God, we the faithful have come to know that the Son who took flesh from you and was born without seed is true God and by nature man. Therefore we glorify you."
+        },
+        {
+          "id": "octoechos.weekday.2.sat.compline.theotokos.5.2",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 104,
+          "source_incipit": "Под кров Твой",
+          "parallel_source_line": 582,
+          "slavonic_comparison_line": 65,
+          "additional_slavonic_source_line": 172,
+          "ukrainian_source_line": 345,
+          "uk": "Пречиста Богородице, ми, вірні, повсякчас із вірою прибігаємо під Твій покров і заступництво, і Ти визволяєш нас від усякого лютого нападу.",
+          "en": "Most pure Theotokos, we the faithful ever seek your shelter and protection in faith, and through you we are delivered from every fierce assault."
+        },
+        {
+          "id": "octoechos.weekday.2.sat.compline.theotokos.5.3",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 105,
+          "source_incipit": "Избави нас от напастей",
+          "parallel_source_line": 583,
+          "slavonic_comparison_line": 66,
+          "additional_slavonic_source_line": 174,
+          "ukrainian_source_line": 347,
+          "uk": "Пречиста Діво, визволи нас від напастей і бурі помислів, від усякого гніву й кожного гріха, від голоду, пошести й вічної муки.",
+          "en": "Most pure Virgin, deliver us from calamities and the storm of our thoughts, from all wrath and every sin, from famine and pestilence and from eternal torment.",
+          "doxology": "glory"
+        },
+        {
+          "id": "octoechos.weekday.2.sat.compline.theotokos.5.4",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 107,
+          "source_incipit": "Заступница наша и спасение",
+          "parallel_source_line": 585,
+          "slavonic_comparison_line": 68,
+          "additional_slavonic_source_line": 175,
+          "ukrainian_source_line": 348,
+          "uk": "Владичице, Заступнице наша, спасіння і надіє християн, спаси тих, що з любов’ю і вірою повсякчас оспівують Тебе, Всехвальна Діво.",
+          "en": "O Lady, our intercessor, the salvation and hope of Christians, save those who ever sing your praises in love and faith, O all-praised Virgin.",
+          "doxology": "both_now"
+        }
+      ]
+    },
+    {
+      "ode": 6,
+      "irmos": {
+        "status": "existing_text_reference",
+        "ref": "HymnCycle.resurrectionIrmos(2,6)",
+        "source_line": 110,
+        "source_incipit": "В бездне греховней валяяся",
+        "parallel_source_line": 588,
+        "slavonic_comparison_line": 71,
+        "additional_slavonic_source_line": 179,
+        "ukrainian_source_line": 352,
+        "irmos_comparison_line": 467,
+        "greek_source_line": 626
+      },
+      "hymns": [
+        {
+          "id": "octoechos.weekday.2.sat.compline.theotokos.6.1",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 112,
+          "source_incipit": "Иже волею вся содеваяй",
+          "parallel_source_line": 590,
+          "slavonic_comparison_line": 73,
+          "additional_slavonic_source_line": 181,
+          "ukrainian_source_line": 354,
+          "uk": "Той, Хто Своєю волею все творить, добровільно оселився в лоні Тієї, що мужа не знала, і з милосердя Свого збагатив нетлінням уражених тлінням.",
+          "en": "He who fashions all things by His will chose freely to dwell in the womb of her who knew no husband. In His mercy He bestowed the riches of incorruption on those afflicted by corruption."
+        },
+        {
+          "id": "octoechos.weekday.2.sat.compline.theotokos.6.2",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 114,
+          "source_incipit": "Вышша Вышних Сил",
+          "parallel_source_line": 592,
+          "slavonic_comparison_line": 75,
+          "additional_slavonic_source_line": 182,
+          "ukrainian_source_line": 356,
+          "uk": "Всенепорочна, Ти вища й святіша від вишніх сил, бо понад єство вмістила в лоні Твоїм невмістиме Слово.",
+          "en": "All-immaculate Virgin, you are higher and holier than the powers on high, for beyond the laws of nature you held within your womb the Word whom nothing can contain."
+        },
+        {
+          "id": "octoechos.weekday.2.sat.compline.theotokos.6.3",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 116,
+          "source_incipit": "На пути жития заблужденнаго",
+          "parallel_source_line": 594,
+          "slavonic_comparison_line": 77,
+          "additional_slavonic_source_line": 184,
+          "ukrainian_source_line": 357,
+          "uk": "Владичице, я заблукав на життєвій дорозі й на бездоріжжі часто впадаю в гріхи. Скеруй мене на стежки покаяння.",
+          "en": "O Lady, I have lost my way on the road of life and often fall into sin as I wander far from the path. Guide me to the paths of repentance.",
+          "doxology": "glory"
+        },
+        {
+          "id": "octoechos.weekday.2.sat.compline.theotokos.6.4",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 117,
+          "source_incipit": "Не презри Чистая мольбы",
+          "parallel_source_line": 595,
+          "slavonic_comparison_line": 78,
+          "additional_slavonic_source_line": 186,
+          "ukrainian_source_line": 359,
+          "uk": "Чиста, не погордуй благаннями нашими, бо ми, раби Твої, на Тебе поклали надію. Ти ж бо, Владичице, пристановище й очищення душ.",
+          "en": "O pure Virgin, do not disregard the pleas of us, your servants, who have set our hope on you. For you, O Lady, are a refuge and the cleansing of our souls.",
+          "doxology": "both_now"
+        }
+      ]
+    },
+    {
+      "ode": 7,
+      "irmos": {
+        "status": "existing_text_reference",
+        "ref": "octoechos.weekday.2.tue.compline.theotokos.7.irmos",
+        "source_line": 125,
+        "source_incipit": "Образу златому на поле",
+        "parallel_source_line": 604,
+        "slavonic_comparison_line": 86,
+        "additional_slavonic_source_line": 195,
+        "ukrainian_source_line": 366,
+        "irmos_comparison_line": 509,
+        "greek_source_line": 640
+      },
+      "hymns": [
+        {
+          "id": "octoechos.weekday.2.sat.compline.theotokos.7.1",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 127,
+          "source_incipit": "Отцу соестественна разумнаго Сына",
+          "parallel_source_line": 606,
+          "slavonic_comparison_line": 88,
+          "additional_slavonic_source_line": 196,
+          "ukrainian_source_line": 368,
+          "uk": "Богоблагодатна Владичице, силою Пресвятого Духа Ти дала тіло Синові, Божому Слову, єдиносущному з Отцем. Невпинно моли Його змилуватися над тими, що співають: «Благословенна Ти, що народила Бога в тілі!»",
+          "en": "O Lady full of grace, by the power of the Most Holy Spirit you gave flesh to the Son, the divine Word, of one essence with the Father. Pray to Him without ceasing to have mercy on those who sing, “Blessed are you who bore God in the flesh!”"
+        },
+        {
+          "id": "octoechos.weekday.2.sat.compline.theotokos.7.2",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 128,
+          "source_incipit": "Дево Чистая неискусобрачная Святая",
+          "parallel_source_line": 607,
+          "slavonic_comparison_line": 89,
+          "additional_slavonic_source_line": 198,
+          "ukrainian_source_line": 369,
+          "uk": "Чиста Діво, що шлюбу не зазнала, Свята і Благословенна, Ти підводиш упалих і визволяєш грішників. Спаси мене, блудного, спаси мене, що взиваю до Сина Твого: «Благословенна Ти, що народила Бога в тілі!»",
+          "en": "Pure Virgin who knew no wedlock, holy and blessed, you raise the fallen and deliver sinners. Save me, a prodigal, save me as I cry to your Son, “Blessed are you who bore God in the flesh!”"
+        },
+        {
+          "id": "octoechos.weekday.2.sat.compline.theotokos.7.3",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 130,
+          "source_incipit": "Пристанище твердо предстательница страшна",
+          "parallel_source_line": 609,
+          "slavonic_comparison_line": 91,
+          "additional_slavonic_source_line": 199,
+          "ukrainian_source_line": 371,
+          "uk": "Богородице, для тих, що бідують у нестатках і борються з бурею смутку, Ти надійна пристань, грізна Заступниця й нездоланна стіна. Молитвами Твоїми до Сина спаси рабів Твоїх від усіляких спокус.",
+          "en": "O Mother of God, you are a secure haven, a formidable advocate and an invincible wall for those in dire need and those tossed by the storms of sorrow. By your prayers to your Son save your servants from temptations of every kind.",
+          "doxology": "glory"
+        },
+        {
+          "id": "octoechos.weekday.2.sat.compline.theotokos.7.4",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 131,
+          "source_incipit": "Яже Едино упование",
+          "parallel_source_line": 610,
+          "slavonic_comparison_line": 92,
+          "additional_slavonic_source_line": 201,
+          "ukrainian_source_line": 372,
+          "uk": "Мати Божа, єдина надіє й помоче вірних, поспіши на допомогу рабам Твоїм, що потопають у скорботах, звідусіль огорнуті сум’яттям, страждають від недуг і з любов’ю всієї душі прибігають до Тебе.",
+          "en": "Mother of God, only hope and help of the faithful, hasten to the aid of your servants who are sinking in grief, at a loss on every side, afflicted by sickness and fleeing to you with all the love of their souls.",
+          "doxology": "both_now"
+        }
+      ]
+    },
+    {
+      "ode": 8,
+      "irmos": {
+        "status": "existing_text_reference",
+        "ref": "octoechos.weekday.2.tue.compline.theotokos.8.irmos",
+        "source_line": 134,
+        "source_incipit": "В пещь огненную ко",
+        "parallel_source_line": 613,
+        "slavonic_comparison_line": 95,
+        "additional_slavonic_source_line": 204,
+        "ukrainian_source_line": 376,
+        "irmos_comparison_line": 542,
+        "greek_source_line": 655
+      },
+      "hymns": [
+        {
+          "id": "octoechos.weekday.2.sat.compline.theotokos.8.1",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 136,
+          "source_incipit": "Живый сущий источник",
+          "parallel_source_line": 615,
+          "slavonic_comparison_line": 97,
+          "additional_slavonic_source_line": 206,
+          "ukrainian_source_line": 378,
+          "uk": "Діво Богородице, Ти живе джерело, бо народила Воду життя. Зроси мою душу, що знемогла від полум’я гріха, щоб я славив Тебе по всі віки.",
+          "en": "O Virgin Theotokos, you are a living spring, for you bore the Water of life. Refresh with dew my soul, wasting away in the flame of sin, that I may glorify you for ever."
+        },
+        {
+          "id": "octoechos.weekday.2.sat.compline.theotokos.8.2",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 138,
+          "source_incipit": "Умерщвленных и к персти",
+          "parallel_source_line": 617,
+          "slavonic_comparison_line": 99,
+          "additional_slavonic_source_line": 208,
+          "ukrainian_source_line": 379,
+          "uk": "Чиста й Благословенна Діво Владичице, Ти єдина підвела умертвлених і зведених до праху смерти й тління, бо народила Начальника життя, Христа Бога нашого.",
+          "en": "O Lady, pure and blessed Virgin, you alone raised up those put to death and brought down to the dust of death and decay, for you bore the Author of life, Christ our God."
+        },
+        {
+          "id": "octoechos.weekday.2.sat.compline.theotokos.8.3",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 139,
+          "source_incipit": "Избави мя Владычице Чистая",
+          "parallel_source_line": 618,
+          "slavonic_comparison_line": 100,
+          "additional_slavonic_source_line": 209,
+          "ukrainian_source_line": 381,
+          "uk": "Владичице Чиста, визволи мене від вічного вогню й осуду. Вирви мене з рук злих людей, що хочуть, аби я спіткнувся, щоб я завжди називав Тебе блаженною, як побожно ублажає Тебе все творіння.",
+          "en": "O pure Lady, deliver me from eternal fire and condemnation. Rescue me from evildoers who seek to make me stumble, that I may ever call you blessed, as all creation reverently calls you blessed.",
+          "doxology": "glory"
+        },
+        {
+          "id": "octoechos.weekday.2.sat.compline.theotokos.8.4",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 141,
+          "source_incipit": "В подобии плоти Пребожественный",
+          "parallel_source_line": 620,
+          "slavonic_comparison_line": 102,
+          "additional_slavonic_source_line": 211,
+          "ukrainian_source_line": 382,
+          "uk": "Чиста Діво, від Тебе Пребожественний явився у подобі тіла. Невпинно моли Його змилуватися над нами, що живемо у злі й тремтимо перед вічною мукою.",
+          "en": "From you, O pure Virgin, He who is divine above all appeared in the likeness of flesh. Pray to Him without ceasing to have mercy on us who live in wickedness and tremble at the thought of eternal torment.",
+          "doxology": "both_now"
+        }
+      ]
+    },
+    {
+      "ode": 9,
+      "irmos": {
+        "status": "existing_text_reference",
+        "ref": "octoechos.cross-resurrection.2.9.irmos",
+        "source_line": 144,
+        "source_incipit": "От Бога Бога Слова",
+        "parallel_source_line": 623,
+        "slavonic_comparison_line": 105,
+        "additional_slavonic_source_line": 214,
+        "ukrainian_source_line": 386,
+        "irmos_comparison_line": 598,
+        "greek_source_line": 671
+      },
+      "hymns": [
+        {
+          "id": "octoechos.weekday.2.sat.compline.theotokos.9.1",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 146,
+          "source_incipit": "Человеколюбия Божественнаго сподоби мя",
+          "parallel_source_line": 625,
+          "slavonic_comparison_line": 107,
+          "additional_slavonic_source_line": 216,
+          "ukrainian_source_line": 387,
+          "uk": "Діво, Ти єдина невимовно народила Бога Чоловіколюбця, що прийняв від Тебе тіло. Сподоби мене Божого чоловіколюбства й визволи від прийдешнього полум’я та всілякої муки мене, що з любов’ю прославляю Тебе.",
+          "en": "O Maiden, you alone bore in a manner beyond telling the God who loves mankind and took flesh from you. Count me worthy of His divine love for mankind and deliver me, who glorify you with love, from the flame to come and from every torment."
+        },
+        {
+          "id": "octoechos.weekday.2.sat.compline.theotokos.9.2",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 147,
+          "source_incipit": "Яко крепкую заступницу",
+          "parallel_source_line": 626,
+          "slavonic_comparison_line": 108,
+          "additional_slavonic_source_line": 217,
+          "ukrainian_source_line": 389,
+          "uk": "Всехвальна, усі ми спасаємося, маючи в Тобі могутню Заступницю, надію, стіну й основу, надійний покров і нездоланну твердиню, тиху пристань і єдине могутнє пристановище.",
+          "en": "All-praised Virgin, we are all saved, for we have in you a mighty intercessor, our hope, our wall and foundation, a sure shelter, an invincible stronghold, a haven safe from storms and our one sovereign refuge."
+        },
+        {
+          "id": "octoechos.weekday.2.sat.compline.theotokos.9.3",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 149,
+          "source_incipit": "Детородительнице Дево души моея",
+          "parallel_source_line": 628,
+          "slavonic_comparison_line": 110,
+          "additional_slavonic_source_line": 219,
+          "ukrainian_source_line": 390,
+          "uk": "Діво, що народила Світло, розвій хмари моєї душі. Владичице Всехвальна, дай мені ясно побачити спасенну красу, що невимовно засяяла з Твого пресвятого лона на просвічення народів.",
+          "en": "O Virgin who bore the Light, scatter the clouds from my soul. All-praised Lady, let me see clearly the saving beauty that shone forth beyond all telling from your most holy womb as a light to the nations.",
+          "doxology": "glory"
+        },
+        {
+          "id": "octoechos.weekday.2.sat.compline.theotokos.9.4",
+          "kind": "troparion",
+          "theme": "theotokion",
+          "source_line": 150,
+          "source_incipit": "Свет рождшая Божественный многими",
+          "parallel_source_line": 629,
+          "slavonic_comparison_line": 111,
+          "additional_slavonic_source_line": 220,
+          "ukrainian_source_line": 392,
+          "uk": "Діво, що народила божественне Світло, просвіти моє серце, затьмарене навалою численних пристрастей і помислами, що віддаляють мене від Бога. Повсякчас даруй мені краплину сліз, що змиває з мене скверну гріха.",
+          "en": "O Maiden who bore the divine Light, illumine my heart, darkened by the onslaught of many passions and by thoughts that estrange me from God. Ever grant me a drop of tears to wash away the stain of sin.",
+          "doxology": "both_now"
+        }
+      ]
+    }
+  ],
+  "interludes": [
+    {
+      "after_ode": 6,
+      "source_line": 119,
+      "parallel_source_line": 597,
+      "ukrainian_source_line": 361,
+      "sessional_heading_line": 120,
+      "parallel_sessional_heading_line": 599,
+      "preceding_rubrics": [
+        {
+          "ref": "kyrie_eleison",
+          "repeat": 3
+        },
+        {
+          "ref": "glory_both_now"
+        }
+      ],
+      "hymns": [
+        {
+          "id": "octoechos.weekday.2.sat.compline.theotokos.after6.sessional",
+          "kind": "sessional_hymn",
+          "theme": "theotokion",
+          "source_line": 122,
+          "source_incipit": "Слово без семене зачала",
+          "parallel_source_line": 601,
+          "slavonic_comparison_line": 83,
+          "additional_slavonic_source_line": 191,
+          "ukrainian_source_line": 365,
+          "tone": 2,
+          "uk": "Ти без сімені зачала Слово й народила єдиного Сина, Христа. Новонароджене Дитя, що Його Ти породила, — Твій Творець. Тому величаємо Тебе, Богородице.",
+          "en": "Without seed you conceived the Word and gave birth to the only Son, Christ. You bore your own Creator as a newborn Child. Therefore we magnify you, O Theotokos."
+        }
+      ]
+    }
+  ],
+  "closing_rubric": {
+    "ref": "axion_estin",
+    "bow": true,
+    "source_line": 152,
+    "parallel_source_line": 631,
+    "ukrainian_source_line": 394,
+    "continuation": "troparion"
+  },
+  "editorial_notes": [
+    {
+      "id": "octoechos.weekday.2.sat.compline.theotokos.1.3",
+      "note": "The Slavonic books call Christ the Fountain of immortality. The Ukrainian witness at 316 reads life."
+    },
+    {
+      "id": "octoechos.weekday.2.tue.compline.theotokos.3.irmos",
+      "note": "The shortened verb in the primary text lacks a letter. The parallel at 558, the Bogorodichnik at 41, the Slavonic Heirmologion at 373 and Greek at 582 establish the sense of putting sin to death by the Tree."
+    },
+    {
+      "id": "octoechos.weekday.2.sat.compline.theotokos.4.2",
+      "note": "The Ukrainian web edition moves directly from the first troparion at 334 to Glory at 336. Retain the intervening prayer supported by all four Slavonic witnesses."
+    },
+    {
+      "id": "octoechos.weekday.2.sat.compline.theotokos.after6.sessional",
+      "note": "The Slavonic books specify Tone 2 without a model. The Ukrainian page at 365–366 moves from the sessional straight to the seventh irmos. The ode heading is explicit in Slavonic at 123."
+    },
+    {
+      "id": "octoechos.weekday.2.sat.compline.theotokos.7.1",
+      "note": "The adjective applied to the Son is rendered in the sense of the divine Word. Ukrainian 368 gives the shared nature with the Father without this adjective. The wording merits editorial review."
+    },
+    {
+      "id": "octoechos.weekday.2.sat.compline.theotokos.7.2",
+      "note": "The Slavonic and Ukrainian witnesses both retain the address to the Son followed by the blessing of His Mother. The blessing repeats the conclusion of the preceding troparion."
+    },
+    {
+      "id": "octoechos.weekday.2.tue.compline.theotokos.8.irmos",
+      "note": "The reading in this irmos agrees with Wednesday and Thursday. Tuesday has a different preposition for the change of fire into dew. The sense in translation is the same."
+    },
+    {
+      "id": "octoechos.weekday.2.sat.compline.theotokos.9.3",
+      "note": "The primary reading and Blahovist at 219 address the Virgin as mother of the Child. The parallel at 628, the Bogorodichnik at 110 and Ukrainian 390 agree on mother of the Light. The translation follows these witnesses and preserves the primary incipit in the locator."
+    },
+    {
+      "id": "octoechos.weekday.2.sat.compline.theotokos.9.4",
+      "note": "The final Slavonic clause links the attacks of passions with thoughts that estrange us. The object of estrangement is supplied in translation."
+    }
+  ]
+}

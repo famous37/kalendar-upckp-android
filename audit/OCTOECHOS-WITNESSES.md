@@ -235,3 +235,20 @@ Review the readings for propitiation and attachment to material things on Wednes
 У першому гласі на понеділок і суботу джерело подає скорочене закінчення. На вівторок окремо зазначено Трисвяте. На середу, четвер і п’ятницю також названо тропарі після «Отче наш». У другому гласі на четвер ужито короткий припис із поклоном. У файлах кожного дня поле `closing_rubric` містить місце звірки й послідовність. Усі приписи стосуються читання вибраного тексту.
 
 The [Ukrainian page for Friday evening](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-1-pyatnytsya/) ends with lines 565–568 of the ninth ode. It skips from the first troparion to Glory. The [Tone 1 Slavonic order for Saturday](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/1_7.html) includes the second troparion at 139 and the conclusion at 144. Both remain in the reading edition. There is no Ukrainian line locator for the omitted conclusion. The earlier memorial order at 394–415 is a separate service.
+
+### Повечір’я на п’ятницю і суботу, глас 2 · Friday and Saturday Compline
+
+Звірено 30 грудня 2026 року. У кожному каноні 8 ірмосів, 32 тропарі і сідальний після 6-ї пісні. Окремо збережено «Слава…», «І нині…», триразове «Господи, помилуй», сідальний і завершення з поклоном. У четвер увечері після «Отче наш» вказано тропарі, у п’ятницю — тропар.
+
+| Літургійний день | Слов’янське видання | Паралельне видання | Богородичник | Українське видання |
+|---|---|---|---|---|
+| П’ятниця | [2_6](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/2_6.html) 74–159 | [Октоїх](https://octoechos.org/t2-6-friday.html) 488–573 | [Четвер](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/01_bogorodichnik_kniga/bogorodichnik/2-5.html) 30–110 | [Четвер увечері](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-2-chetver/) 321–412 |
+| Субота | [2_7](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/2_7.html) 65–152 | [Октоїх](https://octoechos.org/t2-7-saturday.html) 543–631 | [П’ятниця](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/01_bogorodichnik_kniga/bogorodichnik/2-6.html) 29–111 | [П’ятниця увечері](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-2-pyatnytsya/) 305–394 |
+
+On Friday all eight irmoi use [the Resurrection service](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/2_1.html), lines 355, 384, 406, 428, 450, 477, 501 and 521. The sessional at 130, model at 128, shares its translations with the third hymn of the first Friday Matins kathisma at 168. There the Slavonic adds a relative pronoun and uses a synonym for life. The introductory doxology belongs only to the local position.
+
+The Saturday irmoi follow Thursday Compline in order. All 16 irmoi were compared with the [Slavonic Heirmologion](https://blagovist.info/irmolohiy/irmosy-hlas-2) and [Greek Octoechos](https://azbyka.ru/otechnik/greek/oktoih-na-grecheskom-jazyke/2). The complete Greek fourth irmos on Saturday is in the [Heirmologion](https://azbyka.ru/otechnik/greek/irmologij-i-samoglasny-na-grecheskom-jazyke/), lines 1814–1818. Greek parallels here concern the irmoi. The troparia are independent translations from Church Slavonic.
+
+The Ukrainian Friday evening edition omits the second troparion of Ode 4 between lines 334 and 336. The translation retains it from Slavonic at 94, with parallels at 572, 55 and [Blahovist](https://blagovist.info/oktoikh-hlas-2-subota) 161. At Ode 9, troparion 3 the reading “Mother of the Light” follows the parallel at 628, the Bogorodichnik at 110 and Ukrainian at 390. Both Slavonic readings are documented. Review Friday 103 and Saturday 127 for the interpretation of difficult adjectives and nouns. Both language versions remain drafts.
+
+The two selections add 65 translated pairs and 17 references, 82 positions in 18 groups. Each selection renders in both languages with counts 5,5,5,5,5,1,5,5,5. The complete inventory after this addition is 1,796 corpus pairs, excluding Java irmoi. Tone 2 has 120 groups and 519 positions.

@@ -45,6 +45,12 @@ for lang in ('uk','en'):
     for word,active in [(('Трисвяте','Trisagion'),[1,2,3,4]),(('Отче наш','Lord’s Prayer'),[2,3,4])]:
         assert [i for i,line in enumerate(closing) if word[int(lang=='en')] in line]==active
     assert all(('відпуст' if lang=='uk' else 'dismissal') in b['closing'] for b in compline)
+    fri2,sat2=[b for b in compline if b['tone']==2][4:6]
+    assert ('тропарі.' if lang=='uk' else 'the troparia.') in fri2['closing']
+    assert ('тропар.' if lang=='uk' else 'the troparion.') in sat2['closing']
+    assert [r[0] for _,r in sat2['groups'] if len(r)>1]==[r[0] for _,r in thu2['groups'] if len(r)>1]
+    assert next(b for b in pack if b['tone']==2 and b['key']=='friday')['groups'][2][1][2][1]==fri2['groups'][5][1][0][1]
+    assert [b['day'] for b in compline if b['tone']==2]==list(range(2,8))
     thu=compline[3]
     assert thu['evening']==('У середу ввечері' if lang=='uk' else 'Wednesday evening')
     assert thu['ukEdition'].endswith('/hlas-1-sereda/')
