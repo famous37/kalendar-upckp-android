@@ -58,4 +58,28 @@ public class PsalterReadingsTest {
         assertTrue(PsalterCycle.schedule(j,CalendarStyle.GREGORIAN,true).readings.isEmpty());
         assertTrue(PsalterCycle.schedule(0,CalendarStyle.JULIAN,false).readings.isEmpty());
     }
+
+    @Test public void ascensionVespersAndMenaionExceptions(){
+        for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+            int feast=s.pascha(2027)+39;
+            int collision=s.pascha(s==CalendarStyle.JULIAN?2035:2028)+39;
+            assertEquals(525,LectionaryCycle.fixedKey(collision,s));
+            assertNull(ServiceRank.serviceRank(collision,s));
+            assertEquals(ServiceRank.Rank.POLYELEOS,ServiceRank.fixedRank(525));
+            for(boolean en:new boolean[]{false,true}){
+                PsalterCycle.Schedule eve=PsalterCycle.schedule(feast-1,s,en);
+                assertTrue(eve.notes.stream().anyMatch(line->line.contains("103")));
+                assertEquals(2,eve.readings.size());
+                check(eve,1,en?"Matins":"Утреня",10,11);
+                PsalterCycle.Schedule evening=PsalterCycle.schedule(feast,s,en);
+                assertTrue(evening.notes.stream().anyMatch(line->line.contains(en?"no vigil":"бдіння не було")));
+                assertTrue(evening.readings.stream().noneMatch(r->r.office.startsWith(en?"Vespers":"Вечірня")));
+                String first=en?"first antiphon":"перший антифон";
+                assertTrue(PsalterCycle.notes(s.pascha(2026)+38,s,en).stream().anyMatch(line->line.contains(first)));
+                String before=String.join(" ",PsalterCycle.notes(collision-1,s,en));
+                assertFalse(before.contains(first));
+                assertTrue(before.contains("103")&&before.contains(en?"locally":"в парафії"));
+            }
+        }
+    }
 }

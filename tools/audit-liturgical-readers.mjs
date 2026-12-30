@@ -11,6 +11,21 @@ const data=name=>readFileSync(resolve(root,'data',name+'.json'),'utf8');
 const {initialize,psalterReadings,serviceTexts,servicePlan,accentHymn}=await load('android-engine');
 const {gJdn}=await load('calendar-core');
 initialize(data('calendar'),data('calendar_en_2027'),data('lectionary_cycle'));
+// Ascension Vespers is on the preceding civil evening. No whole kathisma
+// link for an antiphon or where the local vigil determines the reading.
+for(const [y,m,d,style,variant] of [[2027,6,9,0,0],[2027,6,9,1,0],[2027,6,10,0,1],[2027,6,10,1,1],
+    [2026,5,20,0,2],[2026,5,20,1,2],[2028,5,24,1,3],[2035,6,6,0,3]]){
+  for(const lang of ['uk','en']){
+    const j=gJdn(y,m,d), en=lang==='en';
+    const rows=JSON.parse(servicePlan(j,style,lang,2,0)).sections.find(p=>p.type===2).rows.join(' ');
+    const links=JSON.parse(psalterReadings(j,style,lang));
+    assert(!links.some(([office])=>office.startsWith(en?'Vespers':'Вечірня')));
+    assert(rows.includes((en?['Psalm 103','no vigil','first antiphon','locally']:
+      ['103-го псалма','бдіння не було','перший антифон','в парафії'])[variant]),rows);
+    if(variant===0)assert.deepEqual(links.map(r=>r[1]),[[17],[10,11]]);
+    if(variant===3)assert(!rows.includes(en?'first antiphon':'перший антифон'));
+  }
+}
 const result={start,end,views:0,links:0,properSections:0,stressedRows:0};
 const variants=new Set();
 for(const [style,name] of ['julian','revised','gregorian'].entries()){

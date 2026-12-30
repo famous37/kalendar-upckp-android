@@ -220,6 +220,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 93. У двох канонах восьмого гласу виправлено спільний ірмос четвертої пісні за [повними текстами](audit/OCTOECHOS-WITNESSES.md). Обидва переклади залишаються редакційними. The full Greek and Slavonic readings establish the shared irmos. Both readers and a simulated unresolved reading are covered by tests.
 
+94. Псалтир на Вознесіння. Враховано обидві вечірні, перший антифон при збігах 8 і 21 травня та невизначеність служби 25 травня. No inferred polyeleos appointment for the Third Finding on Ascension. Both evenings checked across 1900–2200 in both languages and Eastern styles.
+
 ### Повторна перевірка · Reproduce
 
 Use the extracted browser artifact from the verified run as `preview`. A raw repository checkout does not contain the generated engine and Bible packs.

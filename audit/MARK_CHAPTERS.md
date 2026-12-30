@@ -146,3 +146,12 @@ Run `audit/run-calendar-logic-audit.sh` in a full checkout. The relevant tests a
 - Неділя святих отців і 8, 21 або 25 травня. Коли глава 48 приписує опустити службу післясвята Вознесіння, звичайна пара тропаря й кондака післясвята не додається. Окремі євхаристійні піснеспіви зберігають власні приписи.
 
 The forefeast hymn pair follows the date selected by AnnunciationCycle within its documented range. Regression cases cover a one-day move, a two-day move and the original dates. On the three May coincidences with the Sunday of the Fathers the ordinary afterfeast pair is omitted. The neighbouring days are tested separately.
+## Вознесіння та 25 травня · Ascension and 25 May
+
+- [Типікон, глава 48, травень](https://predanie.ru/book/101747-tipikon/?chapter=chapter_57). Під 8 травня є Маркова глава на випадок збігу з Вознесінням. Вона приписує на великій вечірні перший антифон 1-ї кафизми. Під 21 травня прямо вказано застосувати ту саму главу. Під 25 травня до глави 8 травня відсилають у випадку неділі святих отців (+42). Окремо розглянуто віддання Вознесіння (+47). Указівки на сам день Вознесіння (+39) для Третього знайдення не виявлено.
+- [Типікон, глава 50, четвер шостої седмиці](https://predanie.ru/book/101747-tipikon/?chapter=chapter_83). У середу ввечері на великій вечірні Вознесіння після 103-го псалма кафизми немає. Увечері в четвер рядова кафизма передбачена тільки там, де не було всенічної. Примітка про повечір’я стосується рядового святого. Вона не визначає долі полієлейної служби Знайдення.
+- [Календар УПЦ КП на 2018 рік, 4 (17) травня, сторінка 37 PDF](https://ukrcoc.org/wp-content/uploads/2017/10/Calendar-2018.pdf#page=37). На великій вечірні Вознесіння «Блажен муж» не співають. На утрені Мк. 16:9–20, на літургії Діян. 1:1–12 і Лк. 24:36–53. У календарі УПЦ КП на 2019 рік (с. 47–48) ті самі читання 6 червня. Пам’ять 25 травня припала тоді на 7 червня, наступний день. Це не приклад перенесення.
+- [OCA, 25 May 2023](https://www.oca.org/readings/daily/2023/05/25). This actual coincidence is a comparison only. Both commemorations are named, with the Gospel of Ascension at Matins and the festal pair at the Liturgy. It gives no UOC-KP appointment for the Forerunner.
+
+The first antiphon is explicit for 8 and 21 May when they coincide with Ascension. No equivalent direction was found for the Third Finding. Keep the commemoration fixed, the saint’s readings conditional and the service date subject to local confirmation. Keep the formal Menaion rank separate from the service actually assigned that day.
+

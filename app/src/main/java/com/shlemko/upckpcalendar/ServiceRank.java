@@ -43,7 +43,10 @@ final class ServiceRank {
      * Alternative transfers remain possible rather than an asserted appointment. */
     static Rank serviceRank(int j,CalendarStyle s){
         int key=LectionaryCycle.fixedKey(j,s);
-        Rank result=fixedRank(key);
+        // The Menaion rank alone cannot appoint the Third Finding on Ascension.
+        // The +50 transfer to Tuesday Matins remains a definite service.
+        boolean unresolvedFinding=key==525&&s!=CalendarStyle.GREGORIAN&&LectionaryCycle.elapsed(j,s)==39;
+        Rank result=unresolvedFinding?null:fixedRank(key);
         int y=s.date(j)[0];
         // First remove displaced or optional fixed-day ranks.
         for(FixedLectionary.Entry e:FixedLectionary.ENTRIES){
@@ -53,7 +56,7 @@ final class ServiceRank {
         }
         // Then add definite transfers; order of records cannot change the result.
         for(FixedLectionary.Entry e:FixedLectionary.ENTRIES){
-            if(e.transfer.isEmpty())continue;
+            if(e.transfer.isEmpty()||(unresolvedFinding&&e.key==525))continue;
             int[] days=FixedLectionary.serviceDates(e,y,s);
             if(days.length==1&&days[0]==j){
                 Rank r=fixedRank(e.key);

@@ -156,7 +156,23 @@ final class PsalterCycle {
         if(p!=Period.PASCHAL&&p!=Period.HOLY_WEEK&&w<=5)
             schedule.full(en?"Midnight Office":"Полунощниця",w==5?9:17);
         for(int i=0;i<6;i++){
-            if(i==5&&ordinarySeason&&w!=5&&nextFestal){
+            if(i==5&&e==38){
+                // Typikon 50, Ascension. Chapter 48 specifies two combinations.
+                int tomorrow=LectionaryCycle.fixedKey(j+1,s);
+                if(tomorrow==508||tomorrow==521)
+                    out.add(en?"Great Vespers of the Ascension with the Menaion service: first antiphon of kathisma 1.":
+                            "Велика вечірня Вознесіння зі службою Мінеї: перший антифон 1-ї кафизми.");
+                else{
+                    out.add(en?"Great Vespers of the Ascension: no kathisma after Psalm 103.":
+                            "Велика вечірня Вознесіння: після 103-го псалма кафизми немає.");
+                    if(tomorrow==525||nextFestal)
+                        out.add(en?"Confirm the combined service locally.":"Порядок поєднання служб звірте в парафії.");
+                }
+            }else if(i==5&&e==39){
+                out.add(en?"Vespers that evening: no kathisma after an all-night vigil. If there was no vigil, read the appointed kathisma.":
+                        "Вечірня цього дня: після всенічного бдіння кафизми немає. Якщо бдіння не було, читають рядову кафизму.");
+                if(nextFestal)out.add(en?"Confirm the combined service locally.":"Порядок поєднання служб звірте в парафії.");
+            }else if(i==5&&ordinarySeason&&w!=5&&nextFestal){
                 if(LectionaryCycle.fixedLordFeast(j+1,s)&&w!=6)
                     out.add(en?"Vespers that evening: no kathisma (Lord's feast).":"Вечірня цього дня: без кафизми (Господнє свято).");
                 else out.add(en?"Vespers that evening: first antiphon of kathisma 1.":"Вечірня цього дня: перший антифон 1-ї кафизми.");
