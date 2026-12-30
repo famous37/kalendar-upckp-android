@@ -3,6 +3,7 @@ from pathlib import Path
 import argparse, json
 from life_style import apply
 from life_typography import polish
+from life_terms import terms
 from calendar_lives import build,calendar,load,sha256,encode
 here=Path(__file__).parent
 def revise(source,target,edition=3):
@@ -40,6 +41,8 @@ def revise(source,target,edition=3):
         for i,(a,b) in fixes.pop(n,{}).items():
             if a!='=':u[i]=a
             e[i]=b
+        if edition==3 and u not in calendar_originals:
+            u,e=map(list,zip(*(terms(n,i,a,b) for i,(a,b) in enumerate(zip(u,e)))))
         result[key]=(u,e)
     if updates or pairs or fixes:raise ValueError("Unapplied editorial corrections")
     uk={k:result[sha256(encode(v)).hexdigest()][0] for k,v in ua.items()}
