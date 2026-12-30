@@ -71,8 +71,9 @@ export async function auditOctoechos(browser,base,lang,width){
        const body=q('#octoechosText');
        check(body&&body.querySelector('h3').textContent.includes(b.evening),key+' context');
        const links=Array.from(body.querySelectorAll('a'),a=>a.getAttribute('href'));
-       check(links[0]===b.source&&links[1]===b.ukEdition,key+' sources');
-       if(b.ukEdition)comparisons++;
+       const expectedLinks=[b.source,...(b.ukVespers?[b.ukVespers]:[]),b.ukEdition];
+       check(JSON.stringify(links)===JSON.stringify(expectedLinks),key+' sources');
+       comparisons+=links.length-1;
        const nodes=all('#octoechosText details');
        if(b.evening){
          check(nodes[5].querySelector('summary + p')?.textContent===b.beforeSessional,key+' before sessional');

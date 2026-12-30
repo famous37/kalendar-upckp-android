@@ -29,6 +29,17 @@ for(const lang of ['uk','en']){
    assert(!validBookList(invalid));
    assert(!validBookList([{...pack[0],[field]:'wrong service'},...pack.slice(1)]));
  }
+ for(const book of pack){
+   const path=editionLinks(book.tone,false);
+   assert.equal(book.ukEdition,path[book.evening?book.day-1:book.day]);
+   assert.equal(book.ukVespers,/^(mon|tues|wednes|thurs|fri|satur)day$/.test(book.key)?path[book.day-1]:undefined);
+ }
+ const shifted=structuredClone(pack);
+ const weekday=shifted.find(b=>b.ukVespers);
+ weekday.ukVespers=weekday.ukEdition;
+ assert(!validBookList(shifted));
+ delete weekday.ukVespers;
+ assert(!validBookList(shifted));
  const mislabelled=structuredClone(pack);
  const memorials=mislabelled.filter(b=>b.key==='departed_saturday');
  assert.notEqual(memorials[0].condition,memorials[1].condition);

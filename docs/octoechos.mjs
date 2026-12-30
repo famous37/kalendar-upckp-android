@@ -97,7 +97,11 @@ export function validBookList(list){
        !Array.isArray(b.groups))return false;
     if(!Number.isInteger(b.day)||typeof b.evening!=='string'||
        text(b.evening)!==b.key.startsWith('theotokos_supplicatory'))return false;
-    if('ukEdition' in b && !validSource(b.ukEdition))return false;
+    if(b.tone<1||b.tone>8||b.day<1||b.day>7)return false;
+    const editions=editionLinks(b.tone,false);
+    if(b.ukEdition!==editions[b.evening?b.day-1:b.day])return false;
+    const hymnDay=b.day>1&&b.groups.length===7;
+    if(hymnDay?b.ukVespers!==editions[b.day-1]:'ukVespers' in b)return false;
     for(const key of ['beforeSessional','closing']){
       if(b.evening?!text(b[key]):key in b)return false;
     }
@@ -210,8 +214,11 @@ export async function showOctoechos(tone,{lang,open,tr,esc}){
         }).join('');
         const link=source.protocol==='https:'&&!source.username&&!source.password&&!source.port?
           '<p><a href="'+esc(source.href)+'" rel="noopener noreferrer" target="_blank">'+tr('Джерело','Source')+'</a></p>':'';
-        const comparison=b.ukEdition?'<p><a href="'+esc(b.ukEdition)+'" rel="noopener noreferrer" target="_blank">'+
-          tr('Українське видання для порівняння','Compare the Ukrainian edition')+'</a></p>':'';
+        const compare=(url,label)=>'<p><a href="'+esc(url)+'" rel="noopener noreferrer" target="_blank">'+label+'</a></p>';
+        const comparison=b.ukVespers?
+          compare(b.ukVespers,tr('Вечірня напередодні українською','Previous Vespers in Ukrainian'))+
+          compare(b.ukEdition,tr('Утреня й літургія українською','Matins and Liturgy in Ukrainian')):
+          compare(b.ukEdition,tr('Українське видання для порівняння','Compare the Ukrainian edition'));
         const title=both?dayNames[b.day]+' · '+tr('Канони утрені','Matins canons'):bookLabel(b.title);
         open(title,'<article class="rubrics" id="octoechosText"><h3>'+toneLabel+' '+b.tone+(b.evening?' · '+esc(b.evening):'')+
           '</h3><p class="rubric-meta">'+hint+'</p>'+content+link+comparison+'</article>','canon');

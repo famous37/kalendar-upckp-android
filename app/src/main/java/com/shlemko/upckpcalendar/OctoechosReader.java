@@ -109,8 +109,6 @@ final class OctoechosReader {
             JSONObject b=data.getJSONObject(i);
             if(!(b.get("tone") instanceof Integer)||!text(b.get("key"))||!text(b.get("title"))
                     ||!ExternalLinks.valid(b.getString("source")))throw new IllegalArgumentException();
-            if(b.has("ukEdition")&&(!text(b.get("ukEdition"))||!ExternalLinks.valid(b.getString("ukEdition"))))
-                throw new IllegalArgumentException();
             if(!(b.get("day") instanceof Integer)||!(b.get("evening") instanceof String)
                     ||text(b.get("evening"))!=b.getString("key").startsWith("theotokos_supplicatory"))
                 throw new IllegalArgumentException();
@@ -127,6 +125,12 @@ final class OctoechosReader {
             StringBuilder shape=new StringBuilder().append(b.getInt("tone")).append('/')
                     .append(b.getInt("day")).append('/').append(b.getString("key")).append('/');
             JSONArray groups=b.getJSONArray("groups");
+            int tone=b.getInt("tone"),day=b.getInt("day");
+            if(day<1||day>7||!editionLink(tone,compline?day-1:day,false).equals(b.opt("ukEdition")))
+                throw new IllegalArgumentException();
+            boolean hymnDay=day>1&&groups.length()==7;
+            if(hymnDay?!editionLink(tone,day-1,false).equals(b.opt("ukVespers")):b.has("ukVespers"))
+                throw new IllegalArgumentException();
             for(int g=0;g<groups.length();g++){
                 JSONArray group=groups.getJSONArray(g),rows=group.getJSONArray(1);
                 if(group.length()!=2||!text(group.get(0)))throw new IllegalArgumentException();
@@ -322,8 +326,14 @@ final class OctoechosReader {
         String source=book.optString("source");
         if(ExternalLinks.valid(source))page.addView(ui.link(R.drawable.ic_book,en?"Source":"Джерело","",()->ExternalLinks.open(a,source)));
         String comparison=book.optString("ukEdition");
-        if(ExternalLinks.valid(comparison))page.addView(ui.link(R.drawable.ic_book,
-                en?"Compare the Ukrainian edition":"Українське видання для порівняння","",()->ExternalLinks.open(a,comparison)));
+        String vespers=book.optString("ukVespers");
+        String description=en?"Compare the Ukrainian edition":"Українське видання для порівняння";
+        if(ExternalLinks.valid(vespers)){
+            page.addView(ui.link(R.drawable.ic_book,en?"Previous Vespers in Ukrainian":"Вечірня напередодні українською",
+                    "",()->ExternalLinks.open(a,vespers)));
+            description=en?"Matins and Liturgy in Ukrainian":"Утреня й літургія українською";
+        }
+        if(ExternalLinks.valid(comparison))page.addView(ui.link(R.drawable.ic_book,description,"",()->ExternalLinks.open(a,comparison)));
         CalendarDialog.read(a,title,ui.scroll(page));
     }
     private static void addStanzas(CalendarUi ui,LinearLayout text,JSONArray rows,boolean en){

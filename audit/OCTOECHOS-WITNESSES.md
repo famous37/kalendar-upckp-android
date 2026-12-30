@@ -380,3 +380,20 @@ The first canon uses the Sunday cross-resurrection irmoi 1, 5, 6 and 8, Monday C
 The first seven irmoi of the saints canon are shared with Tuesday’s penitential canon. Ode 9 is new. The second canon has one new irmos at Ode 1 and uses Monday and Wednesday Compline and the resurrection cycle for the others. Its two refrains reference the identical Tone 1 Saturday texts, keeping the source lines and positions for Tone 2.
 
 The translation checker and both language renderers passed in memory. The tests cover counts, distinct doxologies, references, source locators and the order of the two refrains. The book title must reflect this tone’s conditional rubric in the integrating reader. These are independent reading drafts for ecclesiastical review.
+
+## Покликання з читанки · Edition links
+
+У кожної з 72 добірок є пряме покликання на відповідний розділ [українського Октоїха](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/). У дванадцяти добірках піснеспівів сторінки вечірні напередодні та ранкової служби відкриваються окремо. Для повечір’я завжди вибрано попередній цивільний вечір. Звернення до зовнішнього сайту відбувається лише за вибором читача.
+
+The eight Sunday chapters contain the Resurrection, Cross and Resurrection, and Theotokos canons. The three heading locators at first occurrence in each chapter were checked on 30 December 2026. These links allow comparison. They do not identify the draft translations with the text of that edition.
+
+| Глас · Tone | Воскресний · Resurrection | Хрестовоскресний · Cross and Resurrection | Богородичний · Theotokos |
+|---|---:|---:|---:|
+| [1](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-1-nedilya/) | 188 | 200 | 209 |
+| [2](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-2-nedilya/) | 179 | 191 | 201 |
+| [3](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-3-nedilya/) | 177 | 189 | 196 |
+| [4](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-4-nedilya/) | 180 | 193 | 205 |
+| [5](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-5-nedilya/) | 189 | 200 | 211 |
+| [6](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-6-nedilya/) | 188 | 201 | 212 |
+| [7](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-7-nedilya/) | 184 | 196 | 207 |
+| [8](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-8-nedilya/) | 190 | 202 | 211 |

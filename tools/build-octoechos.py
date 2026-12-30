@@ -256,10 +256,17 @@ def render(records,books,lang):
                 name=('тропар','the troparion') if continuation=='troparion' else ('тропарі','the troparia')
                 text+=(' Трисвяте. Після «Отче наш» — ',' Trisagion. After the Lord’s Prayer, ')[i]+name[i]+'.'
             out[-1]['closing']=text+(' Далі за звичаєм і відпуст.',' Continue as usual, then the dismissal.')[i]
-        if 'ukrainian_comparison_source_url' in book:
-            comparison=book['ukrainian_comparison_source_url']
-            assert re.fullmatch(r'https://parafia[.]org[.]ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-[1-8]-[a-z-]+(?:-2)?/',comparison)
-            out[-1]['ukEdition']=comparison
+        # The Ukrainian edition files the previous evening under its civil day.
+        def ukrainian(slot):
+            slug=('subota','nedilya','ponedilok','vivtorok','sereda','chetver','pyatnytsya','subota-2')[slot]
+            return f'https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-{tone}-{slug}/'
+        comparison=ukrainian(day-1 if evening else day)
+        assert book.get('ukrainian_comparison_source_url',comparison)==comparison
+        out[-1]['ukEdition']=comparison
+        if key in WEEKDAYS:
+            vespers=ukrainian(day-1)
+            assert book.get('ukrainian_vespers_source_url',vespers)==vespers
+            out[-1]['ukVespers']=vespers
     unused={key for key,row in records.items() if 'id' in row}-used
     assert not unused,sorted(unused)
     verify_shape(out)
