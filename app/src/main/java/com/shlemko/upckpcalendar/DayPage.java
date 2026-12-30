@@ -97,6 +97,7 @@ final class DayPage {
                         events.isEmpty()?"":String.join("\n",events),()->PersonalCalendar.show(a)));
             }else if("saints".equals(section)&&!saints.isEmpty()){
                 ui.heading(target,a.getString(R.string.saints));
+                target.addView(ui.link(R.drawable.ic_book,en?"Synaxarion":"Синаксар","",()->SaintLibrary.show(a)));
                 target=below;
             }
         }

@@ -42,6 +42,7 @@ final class InfoPages {
             })));
         group(page,R.string.colors);toggle(page,R.drawable.ic_leaf,R.string.seasonal,0,"seasonal",false);
         group(page,R.string.artwork);toggle(page,R.drawable.ic_preview,R.string.feast_icons,0,"show_icons",true);
+        page.addView(ui.link(R.drawable.ic_book,en?"Synaxarion":"Синаксар","",()->SaintLibrary.show(a)));
         page.addView(ui.link(R.drawable.ic_preview,en?"Icon gallery":"Галерея ікон","",()->IconGallery.show(a)));
         page.addView(ui.link(R.drawable.ic_share,en?"Create a card":"Створити листівку",ChurchDate.full(a.date.civil,a.date.locale),()->ShareCard.show(a)));
         toggle(page,R.drawable.ic_day_cross,R.string.ornaments,0,"decor",true);

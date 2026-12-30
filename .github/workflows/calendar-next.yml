@@ -90,6 +90,7 @@ jobs:
           python3 tools/build-psalter.py "$dir/Bibliia-UPCKP-3.2.0.apk" app/src/main/assets docs/data
       - name: Run independent feature tests
         run: |
+          node tools/test-patristic-reader.mjs
           for t in tools/test-calendar-*.mjs; do
             if [[ "$t" != tools/test-calendar-browser.mjs ]]; then node "$t"; fi
           done

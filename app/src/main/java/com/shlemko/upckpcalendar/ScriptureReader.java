@@ -97,6 +97,7 @@ final class ScriptureReader {
                 }
                 a.ui.above(body,a.ui.metadata(en?"Updated Brenton English Septuagint · American Standard Version Byzantine Text":
                     "Біблія в перекладі Патріарха Філарета · УПЦ Київського Патріархату",a.ui.muted),18);
+                PatristicReader.append(a,body,refs,blocks,en);
             });
         });
     }
