@@ -236,6 +236,15 @@ def render(records,books,lang):
             out[-1]['closing']=('Після канону — «Достойно є…»','After the canon, “It is truly meet…”')[i]
             if book['closing_rubric'].get('bow'):
                 out[-1]['closing']+=(' і поклін',' and a bow')[i]
+            continuation=book['closing_rubric']['continuation']
+            assert continuation in ('usual','trisagion','troparia','troparion')
+            text=out[-1]['closing']+'.'
+            if continuation=='trisagion':
+                text+=(' Трисвяте.',' Trisagion.')[i]
+            if continuation in ('troparion','troparia'):
+                name=('тропар','the troparion') if continuation=='troparion' else ('тропарі','the troparia')
+                text+=(' Трисвяте. Після «Отче наш» — ',' Trisagion. After the Lord’s Prayer, ')[i]+name[i]+'.'
+            out[-1]['closing']=text+(' Далі за звичаєм і відпуст.',' Continue as usual, then the dismissal.')[i]
         if 'ukrainian_comparison_source_url' in book:
             comparison=book['ukrainian_comparison_source_url']
             assert re.fullmatch(r'https://parafia[.]org[.]ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-[1-8]-[a-z-]+(?:-2)?/',comparison)

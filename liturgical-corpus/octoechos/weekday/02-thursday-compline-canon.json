@@ -541,7 +541,8 @@
     "bow": true,
     "source_line": 149,
     "parallel_source_line": 572,
-    "ukrainian_source_line": 393
+    "ukrainian_source_line": 393,
+    "continuation": "usual"
   },
   "editorial_notes": [
     {

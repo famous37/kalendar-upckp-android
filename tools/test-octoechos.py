@@ -40,6 +40,11 @@ for lang in ('uk','en'):
     for b in (wed2,thu2):
         assert bow in b['closing'] and b['groups'][5][1][0][0] in ('Сідальний','Sessional hymn')
     assert [j for j,(a,b) in enumerate(zip(wed2['groups'],thu2['groups'])) if a[1][0]!=b[1][0]]==[2,5]
+    closing=[b['closing'] for b in compline if b['tone']==1]
+    assert [bow in line for line in closing]==[False,True,True,True,True,False]
+    for word,active in [(('Трисвяте','Trisagion'),[1,2,3,4]),(('Отче наш','Lord’s Prayer'),[2,3,4])]:
+        assert [i for i,line in enumerate(closing) if word[int(lang=='en')] in line]==active
+    assert all(('відпуст' if lang=='uk' else 'dismissal') in b['closing'] for b in compline)
     thu=compline[3]
     assert thu['evening']==('У середу ввечері' if lang=='uk' else 'Wednesday evening')
     assert thu['ukEdition'].endswith('/hlas-1-sereda/')

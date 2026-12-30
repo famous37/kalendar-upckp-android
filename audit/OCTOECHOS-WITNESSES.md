@@ -229,3 +229,9 @@ Wednesday lines 122 and 124 give the introductory prayers and the sessional shar
 The repository’s translation checks and both language renderers passed with the current inventory and four new Compline canons in memory, including the Monday and Tuesday references. Each selection has nine groups and 41 positions. The two sessionals carry no duplicate doxology. Both civil evening labels and Ukrainian edition links match their days.
 
 Review the readings for propitiation and attachment to material things on Wednesday, and on Thursday the commandment clause in Ode 6 and the use of birth for the Child in Odes 3 and 8. Specific interpretations and witness differences are recorded in the JSON editorial notes. The Greek Heirmologion supplies no authority for these troparia.
+
+## Завершення повечір’я · Compline endings
+
+У першому гласі на понеділок і суботу джерело подає скорочене закінчення. На вівторок окремо зазначено Трисвяте. На середу, четвер і п’ятницю також названо тропарі після «Отче наш». У другому гласі на четвер ужито короткий припис із поклоном. У файлах кожного дня поле `closing_rubric` містить місце звірки й послідовність. Усі приписи стосуються читання вибраного тексту.
+
+The [Ukrainian page for Friday evening](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-1-pyatnytsya/) ends with lines 565–568 of the ninth ode. It skips from the first troparion to Glory. The [Tone 1 Slavonic order for Saturday](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/1_7.html) includes the second troparion at 139 and the conclusion at 144. Both remain in the reading edition. There is no Ukrainian line locator for the omitted conclusion. The earlier memorial order at 394–415 is a separate service.

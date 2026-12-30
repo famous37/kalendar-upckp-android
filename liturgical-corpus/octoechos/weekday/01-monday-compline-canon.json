@@ -440,7 +440,10 @@
     }
   ],
   "closing_rubric": {
-    "ref": "axion_estin"
+    "ref": "axion_estin",
+    "source_line": 146,
+    "ukrainian_source_line": 620,
+    "continuation": "usual"
   },
   "editorial_notes": [
     {

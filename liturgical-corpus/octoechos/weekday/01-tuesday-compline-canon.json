@@ -458,7 +458,11 @@
     }
   ],
   "closing_rubric": {
-    "ref": "axion_estin"
+    "ref": "axion_estin",
+    "source_line": 148,
+    "ukrainian_source_line": 412,
+    "bow": true,
+    "continuation": "trisagion"
   },
   "editorial_notes": [
     {

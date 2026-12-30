@@ -455,7 +455,11 @@
     }
   ],
   "closing_rubric": {
-    "ref": "axion_estin"
+    "ref": "axion_estin",
+    "source_line": 143,
+    "ukrainian_source_line": 377,
+    "bow": true,
+    "continuation": "troparia"
   },
   "editorial_notes": [
     {
