@@ -80,7 +80,9 @@ final class PrayerSlips extends PrintDocumentAdapter {
             LayoutResultCallback callback,Bundle extra){
         attributes=next;
         List<Slip> result=new ArrayList<>();
-        try(PrintedPdfDocument doc=new PrintedPdfDocument(app,next)){
+        PrintedPdfDocument doc=null;
+        try{
+            doc=new PrintedPdfDocument(app,next);
             int w=doc.getPageContentRect().width()/2-24;
             int h=doc.getPageContentRect().height()/2-28;
             String small=en?"Select A4 or larger paper.":"Виберіть папір А4 або більший.";
@@ -102,6 +104,7 @@ final class PrayerSlips extends PrintDocumentAdapter {
                 }
             }
         }catch(RuntimeException err){callback.onLayoutFailed(en?"Unable to prepare slips.":"Не вдалося підготувати записки.");return;}
+        finally{if(doc!=null)doc.close();}
         slips=result;
         callback.onLayoutFinished(new PrintDocumentInfo.Builder(en?"Prayer-slips.pdf":"Записки.pdf")
                 .setPageCount((result.size()+3)/4).setContentType(PrintDocumentInfo.CONTENT_TYPE_DOCUMENT)
@@ -117,8 +120,9 @@ final class PrayerSlips extends PrintDocumentAdapter {
         final List<Slip> snapshot=slips;
         new Thread(()->{
             List<PageRange> written=new ArrayList<>();
-            try(OutputStream stream=new ParcelFileDescriptor.AutoCloseOutputStream(dest);
-                    PrintedPdfDocument doc=new PrintedPdfDocument(app,settings)){
+            try(OutputStream stream=new ParcelFileDescriptor.AutoCloseOutputStream(dest)){
+                PrintedPdfDocument doc=new PrintedPdfDocument(app,settings);
+                try{
                 Paint border=new Paint(Paint.ANTI_ALIAS_FLAG);
                 border.setStyle(Paint.Style.STROKE);
                 border.setStrokeWidth(.5f);
@@ -135,6 +139,7 @@ final class PrayerSlips extends PrintDocumentAdapter {
                     written.add(new PageRange(n,n));
                 }
                 if(!signal.isCanceled())doc.writeTo(stream);
+                }finally{doc.close();}
             }catch(IOException|RuntimeException err){
                 if(signal.isCanceled())callback.onWriteCancelled();
                 else callback.onWriteFailed(en?"Unable to print.":"Не вдалося надрукувати.");
