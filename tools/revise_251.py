@@ -2,6 +2,7 @@
 from pathlib import Path
 import sys
 from life_style import apply
+from life_typography import polish
 from calendar_lives import build,calendar,load,sha256,encode
 here=Path(__file__).parent
 def revise(source,target):
@@ -30,6 +31,7 @@ def revise(source,target):
         elif u in calendar_originals:pass
         else:u,e=map(list,zip(*(apply(n,i,a,b) for i,(a,b) in enumerate(zip(u,e)))))
         for i,(a,b) in pairs.get(n,{}).items():u[i],e[i]=a,b
+        if u not in calendar_originals:u,e=map(list,zip(*(polish(n,i,a,b) for i,(a,b) in enumerate(zip(u,e)))))
         result[key]=(u,e)
     uk={k:result[sha256(encode(v)).hexdigest()][0] for k,v in ua.items()}
     eng={sha256(encode(u)).hexdigest():e for u,e in result.values()}
