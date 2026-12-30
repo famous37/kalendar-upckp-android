@@ -1,0 +1,43 @@
+import unittest
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
+from pathlib import Path
+import calendar_lives as lives
+
+
+class OfflineReading(unittest.TestCase):
+    def test_complete_set_and_leap_day(self):
+        keys, aliases, stories = lives.calendar()
+        self.assertEqual(1686, len(keys))
+        # Synthetic input, with the same schema and an authentic paragraph for validation.
+        data = {aliases.get(k, k): ["Святий " + k, next(iter(stories.values()))[1]] for k in keys if aliases.get(k, k)}
+        self.assertEqual(1667, len(data))
+        files, report = lives.build(data)
+        self.assertEqual(366, report['completeDates'])
+        self.assertEqual(1686, report['entries'])
+        self.assertIn(b'02-29', files['lives-uk/index.json'])
+        data.pop(next(aliases.get(k, k) for k in keys if '02-29' in keys[k] and aliases.get(k, k)))
+        self.assertRaises(ValueError, lives.build, data)
+
+    def test_bad_article(self):
+        for value in ([], ['Святитель', '…'], ['Святитель', '<script>' * 20],
+                      ['Святитель', 'Ще в розробці. ' * 5], ['Святитель', 'https://example.org/' * 5]):
+            self.assertRaises(ValueError, lives.validate, value, 'example')
+
+    def test_read_back_from_apk(self):
+        files, report = lives.build(None)
+        self.assertLess(report['completeDates'], 366)
+        with TemporaryDirectory() as tmp:
+            apk = Path(tmp) / 'example.apk'
+            with ZipFile(apk, 'w') as z:
+                for name in lives.SHARED:
+                    z.write(lives.ROOT / name, 'assets/' + name)
+                for name, content in files.items():
+                    z.writestr('assets/' + name, content)
+            lives.verify(apk, files)
+            files['lives-uk/0001.json'] += b' '
+            self.assertRaises(ValueError, lives.verify, apk, files)
+
+
+if __name__ == '__main__':
+    unittest.main()
