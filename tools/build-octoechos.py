@@ -264,7 +264,10 @@ def render(records,books,lang):
                 text+=(' Трисвяте.',' Trisagion.')[i]
             if continuation in ('troparion','troparia'):
                 name=('тропар','the troparion') if continuation=='troparion' else ('тропарі','the troparia')
-                text+=(' Трисвяте. Після «Отче наш» — ',' Trisagion. After the Lord’s Prayer, ')[i]+name[i]+'.'
+                text+=(' Трисвяте. Після «Отче наш» — ',' Trisagion. After the Lord’s Prayer, ')[i]
+                if rubric.get('priest_exclamation'):
+                    text+=('виголос священника, потім ','the priest’s exclamation, then ')[i]
+                text+=name[i]+'.'
             out[-1]['closing']=text+(' Далі за звичаєм і відпуст.',' Continue as usual, then the dismissal.')[i]
         # The Ukrainian edition files the previous evening under its civil day.
         def ukrainian(slot):

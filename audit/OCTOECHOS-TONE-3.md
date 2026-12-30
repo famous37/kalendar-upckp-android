@@ -185,3 +185,28 @@ Church Slavonic 63–148, parallel Slavonic 472–557, Ukrainian Wednesday Compl
 - [Слов’янська паралель](https://octoechos.org/t3-5-thursday.html)
 - [Українське видання](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-3-sereda/)
 - [Грецький Ірмологій](https://azbyka.ru/otechnik/greek/irmologij-i-samoglasny-na-grecheskom-jazyke/)
+
+## Tone 3 Friday compline canon
+
+The canon has 41 positions. Odes 1, 3, 4 and 8 share Resurrection irmoi. Odes 5 and 9 share the Meeting of the Lord irmoi. The other two are supplied here. Lord, have mercy three times and Glory and Both now precede the sessional hymn. The closing order includes the priest’s exclamation in the Slavonic books.
+
+Both languages passed a separate render with the calendar generator. 9 groups, 41 positions, 35 new bilingual texts and 6 references. All references resolved. The translations await editorial review.
+
+- [Source](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/3_6.html)
+- [Parallel source](https://octoechos.org/t3-6-friday.html)
+- [Slavonic comparison](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/01_bogorodichnik_kniga/bogorodichnik/3-5.html)
+- [Irmos comparison source](https://blagovist.info/irmolohiy/irmosy-hlas-3)
+- [Greek octoechos](https://azbyka.ru/otechnik/greek/oktoih-na-grecheskom-jazyke/3)
+- [Ukrainian comparison source](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-3-chetver/)
+- [Resurrection irmoi source](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/3_1.html)
+
+Consulted 2026-12-30. Slavonic 60–143, parallel 476–559, Bogorodichnik 32–111, Ukrainian Thursday evening 284–375. The Greek line numbers include related troparia at Wednesday Matins and irmoi in other services.
+
+Thursday Compline for Friday. All eight irmoi, four troparia per ode and the sessional hymn after ode 6 are present. The Greek comparison at Wednesday Matins is a related canon with a different number of troparia.
+
+- Greek 1040 uses the mountain of Habakkuk for the womb of the Virgin. The Slavonic stanza includes the petition for shelter from the heat of the passions.
+- Greek 1055 clarifies that the prayer seeks freedom from an unworthy inclination towards the passions.
+- The sessional hymn after ode 6 has no model incipit. It concerns the Mother at the Cross and is distinct from the Friday Matins sessional hymns.
+- Greek 1113 has the harvesting of fruit. The Slavonic image is of eating the fruit of sin, as in Ukrainian 351.
+- The Greek text links the first garment to divine rebirth. The Slavonic book has no such phrase.
+- Both Slavonic texts explicitly direct a bow and the priest’s exclamation after the Lord’s Prayer before the troparia. Ukrainian 375 omits mention of the exclamation.
