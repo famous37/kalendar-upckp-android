@@ -110,6 +110,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 39. Мінікалендар і святоотцівські уривки. Перевірено зв’язок 18 уривків із джерелами. Two new Android widgets and web week panels show a month and a linked reading. Keep source titles when no excerpt is verified.
 
+40. Спільні для обох платформ межі тижня, місяця, Чотиридесятниці та Страсної седмиці. Generate QR codes locally using only the public date and style. Unit coverage includes leap days and calendar endpoints.
+
 ### Повторна перевірка · Reproduce
 
 Run with the extracted web preview as the first directory and the APK as the last argument to the Python checker.

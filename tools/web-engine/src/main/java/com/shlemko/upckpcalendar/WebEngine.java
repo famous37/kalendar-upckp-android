@@ -75,6 +75,11 @@ public final class WebEngine {
     @JSExport public static String highlights(int j,int style,String lang,int kind){
         return strings(Highlights.rows(activity,activity.data,date(j,style,lang),kind));
     }
+    @JSExport public static String parishQr(int j,int style){return ParishDates.qr(j,CalendarStyle.of(style));}
+    @JSExport public static String parishRange(int j,int style,int mode){
+        int[] dates=ParishDates.range(j,CalendarStyle.of(style),mode);
+        return "["+dates[0]+","+dates[1]+"]";
+    }
     @JSExport public static String servicePlan(int j,int style,String lang,int role,int office){
         ServicePlan p=ServicePlan.forDay(activity,date(j,style,lang));
         boolean en="en".equals(lang);

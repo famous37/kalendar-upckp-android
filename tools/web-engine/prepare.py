@@ -6,7 +6,7 @@ root=Path(__file__).resolve().parents[2]
 android=Path(sys.argv[1])
 src=android/'app/src/main/java/com/shlemko/upckpcalendar'
 dest=root/'tools/web-engine/src/main/java/com/shlemko/upckpcalendar'
-names="""CalendarMath CalendarStyle ChurchDate CalendarData TextCorrections LiturgicalCalendar FeastNames DayAppearance CommemorationUi FeastIcon Menologion2019 SundayCycle LectionaryCycle FixedLectionary TypikonRules MeetingCycle AnnunciationCycle AnnunciationHolyWeek AnnunciationPaschal SaintCoincidences PsalterCycle ServiceRank SearchFacets LiturgicalDetails Highlights ServiceTexts ServicePlan HymnCycle CommonMenaion MenaionHymns KatavasiaCycle LiturgyChants SundayStichera""".split()
+names="""CalendarMath CalendarStyle ChurchDate CalendarData TextCorrections LiturgicalCalendar FeastNames DayAppearance CommemorationUi FeastIcon Menologion2019 SundayCycle LectionaryCycle FixedLectionary TypikonRules MeetingCycle AnnunciationCycle AnnunciationHolyWeek AnnunciationPaschal SaintCoincidences PsalterCycle ServiceRank SearchFacets LiturgicalDetails Highlights ServiceTexts ServicePlan CalendarLink ParishDates HymnCycle CommonMenaion MenaionHymns KatavasiaCycle LiturgyChants SundayStichera""".split()
 for name in names:
     path=src/(name+'.java')
     assert path.is_file(),path

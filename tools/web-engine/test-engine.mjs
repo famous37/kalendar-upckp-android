@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import {initialize,day,details,favoriteDate,highlights,serviceTexts,servicePlan} from '../../docs/android-engine.mjs';
+import {initialize,day,details,favoriteDate,highlights,serviceTexts,servicePlan,parishQr,parishRange} from '../../docs/android-engine.mjs';
 import {gJdn,easter,styleDate,styleJdn} from '../../docs/calendar-core.mjs';
 const read=n=>fs.readFileSync(new URL('../../docs/data/'+n,import.meta.url),'utf8');
 initialize(read('calendar.json'),read('calendar_en_2027.json'),read('lectionary_cycle.json'));
@@ -76,4 +76,13 @@ for(const lang of ['uk','en']){
   assert.equal(sections(1,7,0,0)[0].type,0);
   assert.equal(sections(1,7,1,0)[0].type,1);
   assert.equal(sections(1,7,2,0)[0].type,3);
+}
+for(const [i,s] of ['julian','revised','gregorian'].entries()){
+  const anchor=gJdn(2028,2,29),p=easter(2028,s);
+  assert.deepEqual(JSON.parse(parishRange(anchor,i,1)),[anchor-28,anchor]);
+  assert.deepEqual(JSON.parse(parishRange(anchor,i,2)),[p-48,p-9]);
+  assert.deepEqual(JSON.parse(parishRange(anchor,i,3)),[p-6,p-1]);
+  const bits=parishQr(anchor,i);
+  assert(bits.startsWith('11111110')&&Number.isInteger(Math.sqrt(bits.length)));
+  assert.notEqual(bits,parishQr(anchor+1,i));
 }

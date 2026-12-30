@@ -2,6 +2,7 @@
   <modelVersion>4.0.0</modelVersion><groupId>com.shlemko</groupId><artifactId>calendar-web-engine</artifactId><version>4.2.2</version>
   <properties><project.build.sourceEncoding>UTF-8</project.build.sourceEncoding><maven.compiler.release>17</maven.compiler.release><teavm.version>0.17.0</teavm.version></properties>
   <dependencies>
+    <dependency><groupId>io.nayuki</groupId><artifactId>qrcodegen</artifactId><version>1.8.0</version></dependency>
     <dependency><groupId>org.teavm</groupId><artifactId>teavm-classlib</artifactId><version>${teavm.version}</version></dependency>
     <dependency><groupId>org.teavm</groupId><artifactId>teavm-jso</artifactId><version>${teavm.version}</version></dependency>
   </dependencies>
