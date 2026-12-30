@@ -32,6 +32,12 @@ final class ServicePlan implements LiturgicalDetails.Sink {
     private boolean done;
     ServicePlan(boolean en){this.en=en;title=en?"Rubrics":"Устав";}
     public void heading(String text){title=text;target=GENERAL;active=null;}
+    // Keep this qualification attached when roles reorder the sections or an
+    // office is opened on its own. The next heading resets it.
+    @Override public void parishCondition(boolean english){
+        title+=english?" · If appointed in the parish":" · Якщо призначено в парафії";
+        active=null;
+    }
     public void office(int n){if(n!=target)active=null;target=n;}
     public void finishServices(){done=true;}
     public void note(String text){

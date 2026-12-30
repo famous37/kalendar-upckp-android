@@ -56,6 +56,10 @@ final class LiturgicalDetails {
         // A short contextual label belongs to the following readings, even when a
         // summary omits the Apostle and the full rubric between it and the Gospel.
         default void cue(String line,String label){add(line);}
+        default void parishCondition(boolean en){
+            cue(en?"According to the local service appointment.":"За призначенням служби в парафії.",
+                en?"If appointed in the parish":"Якщо призначено в парафії");
+        }
     }
     // Both Annunciation orders begin with a single Matins Gospel. Their remaining
     // readings belong to the Liturgy, never to every service as a general rubric.
@@ -332,16 +336,20 @@ final class LiturgicalDetails {
                         boolean matinsAppointed=!feast.matins.isEmpty()&&!LectionaryCycle.omitSaintMatins(feast,j,style);
                         if(!eucharistic&&!matinsAppointed)continue;
                         sink.heading(feast.title(en));
-                        if(feast.key!=0&&FixedLectionary.conditional(feast,j,style)){
+                        boolean local=feast.key!=0&&FixedLectionary.conditional(feast,j,style);
+                        // On Holy Spirit Monday the rubric moves Matins to Tuesday.
+                        // Only the Eucharistic readings still require local confirmation.
+                        boolean matinsCertain=local&&feast.key==525&&LectionaryCycle.elapsed(j,style)==51;
+                        if(local){
                             unresolvedCollision=true;
-                            sink.cue(en?"According to the local service appointment.":"За призначенням служби в парафії.",
-                                    en?"If appointed in the parish":"Якщо призначено в парафії");
+                            if(!matinsCertain)sink.parishCondition(en);
                         }
                         if(matinsAppointed){
                             boolean conditionalMatins=!eucharistic||(Math.floorMod(j,7)==6&&feast.key!=325&&feast.key!=715&&!(feast.key==202&&MeetingCycle.festalMatins(j,style))&&!lordFeast);
                             sink.part(Sink.MATINS,(conditionalMatins?(en?"Proper Matins Gospel, if appointed: ":"Євангеліє утрені святого або свята, якщо призначено: "):(en?"Matins: ":"Утреня: "))+LectionaryCycle.localize(feast.matins,en));
                         }
                         if(!eucharistic)continue;
+                        if(matinsCertain)sink.parishCondition(en);
                         sink.office(Sink.LITURGY);
                         if(appointment==LectionaryCycle.FixedReadingAppointment.CONDITIONAL)
                             sink.cue(en?"Readings for the saint, if appointed at the Presanctified Liturgy:":"Читання святому, якщо вони передбачені уставом літургії Передосвячених Дарів:",

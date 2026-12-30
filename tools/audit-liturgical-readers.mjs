@@ -26,6 +26,17 @@ for(const [y,m,d,style,variant] of [[2027,6,9,0,0],[2027,6,9,1,0],[2027,6,10,0,1
     if(variant===3)assert(!rows.includes(en?'first antiphon':'перший антифон'));
   }
 }
+// In each role, qualifications travel with the readings even when filtered.
+for(const [y,m,d,style,conditional] of [[2028,5,25,1,[2,4]],[2035,6,7,0,[2,4]],
+    [1993,6,8,0,[4]],[2019,6,7,0,[]]]){
+  for(const lang of ['uk','en'])for(let role=0;role<3;role++)for(const office of [0,2,4]){
+    const sections=JSON.parse(servicePlan(gJdn(y,m,d),style,lang,role,office)).sections;
+    const finding=sections.filter(p=>p.type===1&&p.title.startsWith(lang==='en'?'Third Finding':'Третє знайдення'));
+    assert.deepEqual(finding.map(p=>p.office).sort(),office?[office]:[2,4]);
+    for(const p of finding)assert.equal(p.title.includes(lang==='en'?'If appointed in the parish':'Якщо призначено в парафії'),
+      conditional.includes(p.office),[y,lang,role,p.title,p.office].join('/'));
+  }
+}
 const result={start,end,views:0,links:0,properSections:0,stressedRows:0};
 const variants=new Set();
 for(const [style,name] of ['julian','revised','gregorian'].entries()){

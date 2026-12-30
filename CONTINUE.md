@@ -222,6 +222,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 94. Псалтир на Вознесіння. Враховано обидві вечірні, перший антифон при збігах 8 і 21 травня та невизначеність служби 25 травня. No inferred polyeleos appointment for the Third Finding on Ascension. Both evenings checked across 1900–2200 in both languages and Eastern styles.
 
+95. Умову парафіяльного призначення збережено біля відповідних читань для кожної ролі. Окремо враховано перенесену утреню після Дня Святого Духа. The qualification stays with the affected office when filtered or reordered. The Tuesday Matins exception is tested independently.
+
 ### Повторна перевірка · Reproduce
 
 Use the extracted browser artifact from the verified run as `preview`. A raw repository checkout does not contain the generated engine and Bible packs.
