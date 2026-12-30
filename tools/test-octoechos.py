@@ -102,6 +102,9 @@ for lang in ('uk','en'):
         assert all(first[k]==other[k] for k in ('day','tone','source','ukEdition'))
         assert len(first['groups'])==len(other['groups'])==8
         assert [g[0] for g in first['groups']]==[g[0] for g in other['groups']]
+    monday_pair=next(b['paired'] for b in pairs if b['tone']==2 and b['day']==2)
+    assert monday_pair[1]==('Пісня Богородиці' if lang=='uk' else 'The Magnificat')
+    assert monday_pair[2].endswith('Далі за звичаєм.' if lang=='uk' else 'Continue as usual.')
     first_tone=[b['paired'] for b in pairs if b['tone']==1]
     assert [bool(p[1]) for p in first_tone]==[False,False,True,True,True,True]
     assert ('поклін' if lang=='uk' else 'a bow') in first_tone[1][2]
@@ -136,7 +139,12 @@ print('Octoechos · both languages and eight rejected corruptions verified')
 # A repeat points to a rubric. It must expand to the preceding text, never a
 # second translation that could silently diverge from the original.
 for tone in range(1,9):
-    if ('angels',tone) in books:
+    if tone==2:
+        first=books['penitential',tone][1]['odes']
+        second=books['angels',tone][1]['odes']
+        assert all(a['irmos']['ref']!=b['irmos']['ref'] for a,b in zip(first,second))
+        assert [o['ode'] for o in second if o['hymns'][0].get('explicit_repeat')==2]==[5,6,7,9]
+    if tone==1:
         for earlier,again in zip(books['penitential',tone][1]['odes'],books['angels',tone][1]['odes']):
             same=again['irmos']
             assert same['rubric']=='same_irmos_as_preceding_canon'

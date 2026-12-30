@@ -258,3 +258,22 @@ The two selections add 65 translated pairs and 17 references, 82 positions in 18
 У [грецькому тексті](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone2Thu.htm) на початку першої пісні маємо ἡ ὑπέροπλος δύναμις. Звірено [грецький текст і англійський переклад](https://digitalchantstand.goarch.org/goa/dcs/p/s/2026/09/26/ma3/gr-en/se.m09.d26.ma3.pdf#page=18), [слов’янську форму](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/2_5.html) та [українське видання](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-2-chetver/). Вислів «переозброєна сила» помилково наводив на думку про заміну зброї. Власний переклад для читання тепер передає перевагу Божої сили над усякою зброєю.
 
 The shared Java text supplies the Sunday canon and the Compline selections for Monday, Tuesday and Friday. The English wording is unchanged. A source test compares each rendered copy against the single shared entry.
+
+### Понеділок, глас 2 · Monday Matins, Tone 2
+
+[Октоїх](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/2_2.html) 178–345, [Благовіст](https://blagovist.info/oktoikh-hlas-2-ponedilok2) 209–380, [українське видання](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-2-ponedilok/) 51–229. Звірено 30 грудня 2026 року. Обидва слов’янські тексти збігаються для всіх 83 позицій після усунення пунктуації, пробілів і наголосів. Порядок українського видання збігається, включно з чотирма повторами. Переклади українською й англійською залишаються проєктом для редакторського перегляду.
+
+| Канон | Позицій у піснях 1, 3–9 | Нові тропарі | Ірмоси за посиланнями |
+|---|---|---:|---:|
+| Покаянний до Господа та Його мучеників, Йосиф | 6, 6, 6, 6, 6, 6, 6, 6 | 40 | 8 |
+| Ангелам, Феофан | 5, 4, 5, 4, 4, 4, 5, 4 | 27 | 8 |
+
+У каноні ангелам двічі співають перші тропарі пісень 5, 6, 7, 9. Слов’янські рядки 260, 280, 299, 340 відповідають українським 141, 162, 182, 224. У пісні 3 є три окремі тропарі без вказівки на повтор. Після пісні 8 співають пісню Богородиці (324, 359, 208). Наприкінці вказано «Достойно є…», поклін, єктенію, світильний і звичайне продовження (345, 380, 229). Вид поклону й розмір єктенії не уточнено.
+
+The penitential irmoi in ode order use the existing Tone 2 texts from Wednesday, Tuesday, Monday and Wednesday Compline, the Resurrection canon, Tuesday Compline, the Resurrection canon and the Cross and Resurrection canon. The angelic canon uses the first seven irmoi of the Cross and Resurrection canon and the ninth of the Sunday Theotokos canon. No irmos is repeated from the preceding canon.
+
+The [Greek Monday service](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone2Mon.htm), lines 105–665, provides parallels for 80 positions. The [second Greek edition](https://azbyka.ru/otechnik/greek/oktoih-na-grecheskom-jazyke/2) supplies the opening troparion on the bed of despair at 626 and the Resurrection irmos on the furnace at 436. The Greek Monday selection uses a different eighth irmos at 532. For the fourth irmos of the angelic canon the Greek Monday text gives the incipit at 303. The [Greek Heirmologion](https://azbyka.ru/otechnik/greek/irmologij-i-samoglasny-na-grecheskom-jazyke/) gives the full text at 1814–1818.
+
+The first martyrion of penitential Ode 4 at 230 is supported by both Slavonic witnesses and Ukrainian 110. Neither Greek Monday selection has this text at the same position. Both Greek selections include a further penitential stanza followed by a different martyrion. The translations follow the Slavonic order. Review the sense of angelic illumination at 240, 260, 280 and 342, and the pronoun after personified Righteousness at 322. The word in the Theotokion at 190 means dispassion. The otherwise similar Saturday Compline text reads immortality.
+
+Both language packs passed the repository’s translation, source-reference and inventory checks in memory. This pair adds 67 translated records and 16 references across 16 groups. From the six Tone 2 Compline canons the new inventory is 1,863 corpus records, with Tone 2 at 136 groups and 602 positions.
