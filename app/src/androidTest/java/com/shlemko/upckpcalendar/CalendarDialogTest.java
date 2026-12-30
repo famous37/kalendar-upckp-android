@@ -96,6 +96,8 @@ public class CalendarDialogTest {
                         if(error!=null)throw error;
                         android.widget.Switch sw=(android.widget.Switch)view;
                         sw.jumpDrawablesToCurrentState();
+                        assertFalse(sw.getShowText());
+                        assertTrue(sw.getParent() instanceof CalendarToggle);
                         android.view.accessibility.AccessibilityNodeInfo node=sw.createAccessibilityNodeInfo();
                         try{
                             assertTrue(node.isCheckable());assertEquals(enabled,node.isChecked());

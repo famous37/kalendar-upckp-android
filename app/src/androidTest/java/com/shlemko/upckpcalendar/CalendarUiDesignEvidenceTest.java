@@ -265,14 +265,8 @@ public final class CalendarUiDesignEvidenceTest {
                     android.view.ViewParent parent=v.getParent();
                     while(parent!=null&&!(parent instanceof CalendarToggle))parent=parent.getParent();
                     assertTrue(parent instanceof CalendarToggle);
-                    TextView visible=((CalendarToggle)parent).stateLabel;
-                    assertTypeBounds(visible);
-                    String who=visible.getText().toString();
-                    assertTrue("State label must fit, including the final letter: "+who,
-                        visible.getPaint().measureText(who)<=visible.getWidth()+.5f||visible.getLineCount()>1);
-                    Rect rect=new Rect();assertTrue(who,visible.getGlobalVisibleRect(rect));
-                    assertEquals("Status clipped horizontally: "+who,visible.getWidth(),rect.width());
-                    assertEquals("Status clipped vertically: "+who,visible.getHeight(),rect.height());
+                    assertFalse(((android.widget.Switch)v).getShowText());
+                    assertSame(((CalendarToggle)parent).control,v);
                 }
             }finally{node.recycle();}
         });

@@ -18,22 +18,18 @@ import android.widget.LinearLayout;
 import android.widget.Switch;
 import android.widget.TextView;
 
-/** One checkable native switch; position, a mark and a word identify its state. */
+/** A native switch exposes its state to TalkBack and shows a moving, marked thumb. */
 final class CalendarToggle extends LinearLayout {
     private static final int[] ON={android.R.attr.state_checked};
     private static final int TRACK_W=56, TRACK_H=28;
     final Switch control;
-    final TextView stateLabel;
     private final String on,off;
-    private final int onInk,offInk;
     private CompoundButton.OnCheckedChangeListener listener;
 
     CalendarToggle(CalendarUi ui,int symbol,String label,String hint,boolean checked){
         super(ui.activity);
         on=ui.activity.getString(R.string.control_on);
         off=ui.activity.getString(R.string.control_off);
-        onInk=Color.parseColor(ThemeTokens.accent(ui.dark));
-        offInk=ui.muted;
         setOrientation(HORIZONTAL);
         setGravity(Gravity.CENTER_VERTICAL);
         setMinimumHeight(ui.dp(CalendarUi.TOUCH));
@@ -54,12 +50,6 @@ final class CalendarToggle extends LinearLayout {
         copy.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
         addView(copy,ui.flex());
 
-        stateLabel=ui.small("",offInk);
-        stateLabel.setLetterSpacing(0);
-        stateLabel.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        android.content.res.Configuration cfg=getResources().getConfiguration();
-        boolean narrow=cfg.screenWidthDp<380&&cfg.fontScale>=1.5f;
-
         control=new Switch(ui.activity);
         control.setShowText(false);
         control.setSplitTrack(false);
@@ -74,40 +64,16 @@ final class CalendarToggle extends LinearLayout {
         control.setContentDescription(hint.isEmpty()?label:label+". "+hint);
         control.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
         control.setChecked(checked);
-        if(narrow){
-            ui.above(copy,stateLabel,1);
-            addView(control,ui.box(CalendarUi.WRAP,CalendarUi.WRAP));
-        }else{
-            LinearLayout device=ui.column();
-            device.setGravity(Gravity.CENTER_HORIZONTAL);
-            device.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-            device.addView(control,ui.box(CalendarUi.WRAP,CalendarUi.WRAP));
-            stateLabel.setGravity(Gravity.CENTER);
-            // A MATCH_PARENT child in a WRAP_CONTENT column initially took
-            // the 56dp track width and painted the last Ukrainian letter
-            // outside the row. Reserve the wider word, avoiding a jump on toggle.
-            int stateWidth=(int)Math.ceil(Math.max(stateLabel.getPaint().measureText(on),stateLabel.getPaint().measureText(off)))+ui.dp(2);
-            stateLabel.setMinWidth(stateWidth);
-            device.addView(stateLabel,ui.box(CalendarUi.WRAP,CalendarUi.WRAP));
-            addView(device,ui.box(CalendarUi.WRAP,CalendarUi.WRAP));
-        }
+        addView(control,ui.box(CalendarUi.WRAP,CalendarUi.WRAP));
         display(checked);
         control.setOnCheckedChangeListener((button,value)->{
             display(value);
             if(listener!=null)listener.onCheckedChanged(button,value);
-            // If the scroll edge exposes only the thumb, let the state word
-            // come into view as well after the user's explicit toggle.
-            post(()->{
-                if(isAttachedToWindow()&&getHeight()>0)
-                    requestRectangleOnScreen(new Rect(0,0,getWidth(),getHeight()),true);
-            });
         });
         setOnClickListener(v->control.performClick());
     }
     private void display(boolean checked){
         String status=checked?on:off;
-        stateLabel.setText(status);
-        stateLabel.setTextColor(checked?onInk:offInk);
         if(Build.VERSION.SDK_INT>=30)control.setStateDescription(status);
     }
     boolean isChecked(){return control.isChecked();}
