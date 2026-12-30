@@ -40,6 +40,44 @@ public class NextCalendarTest {
         title("Листівка дня");pressBack();
         rule.getScenario().onActivity(a->assertEquals(2027,a.date.civil[0]));
     }
+    @Test public void searchAndReferenceLibrary(){
+        pascha();
+        rule.getScenario().onActivity(AdvancedSearch::show);
+        title("Розширений пошук");pressBack();
+        rule.getScenario().onActivity(SaintLibrary::show);
+        title("Синаксар");pressBack();
+        rule.getScenario().onActivity(DayLayout::show);
+        title("Вигляд дня");pressBack();
+        rule.getScenario().onActivity(OfflinePacks::show);
+        title("Матеріяли офлайн");pressBack();
+        rule.getScenario().onActivity(a->assertEquals(5,a.date.civil[1]));
+    }
+    @Test public void printAndAlerts(){
+        pascha();
+        rule.getScenario().onActivity(ParishBulletin::show);
+        title("Парафіяльний вісник");pressBack();
+        rule.getScenario().onActivity(ReminderExport::show);
+        onView(withText(startsWith("Вибрані нагадування · "))).inRoot(isDialog()).check(matches(isDisplayed()));
+        pressBack();
+    }
+    @Test public void readPsalterWithoutNetwork(){
+        pascha();
+        rule.getScenario().onActivity(a->PsalterReader.show(a,a.date));
+        title("Псалтир");
+        long limit=SystemClock.elapsedRealtime()+15000;
+        while(true){
+            try{
+                onView(withText("Кафизма 17")).inRoot(isDialog()).perform(ReaderTestActions.safeScrollTo(),click());
+                break;
+            }catch(androidx.test.espresso.NoMatchingViewException missing){
+                if(SystemClock.elapsedRealtime()>limit)throw missing;
+                SystemClock.sleep(150);
+            }
+        }
+        title("Кафизма 17");
+        onView(withText("Псалом 118")).inRoot(isDialog()).check(matches(isDisplayed()));
+        pressBack();pressBack();
+    }
     @Test public void offlineScriptureAndService(){
         pascha();
         rule.getScenario().onActivity(a->ServicePage.show(a,a.date));

@@ -40,6 +40,13 @@ try {
   await page.locator('.cover-date').filter({hasText:'19'}).waitFor();
   await page.locator('[data-action^="service:"]').first().click();
   await page.locator('.service details summary').first().waitFor();
+  await page.locator('[data-action^="psalter:"]').click();
+  await page.locator('[data-kathisma="16"]').click();
+  assert.equal(await page.locator('#dialogTitle').textContent(),'Кафизма 17');
+  assert.equal(await page.locator('#dialog .rubrics h3').textContent(),'Псалом 118');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('[data-kathisma]').count(),20);
+  await page.keyboard.press('Escape');
   await page.locator('[data-action^="serviceRead:"]').click();
   await page.locator('.scripture-ref').filter({hasText:'1:1–17'}).last().click();
   await page.locator('#verses .verse-label').first().waitFor();
@@ -50,6 +57,19 @@ try {
   await page.locator('.service').waitFor();
   await page.keyboard.press('Escape');
   await page.locator('#settings').click();
+  for(const [action,form] of [['dayLayout','#dayLayout'],['bulletin','#parishBulletin'],['alerts','#alertExport'],['synaxarion','#saintLibrary select']]){
+    await page.locator('#dialog [data-action='+action+']').click();
+    await page.locator(form).waitFor();
+    if(action==='synaxarion'){
+      await page.locator(form).selectOption({index:1});
+      assert.equal(await page.locator('[data-saint-list] summary').count(),12);
+      await page.locator(form).selectOption({index:2});
+      assert.equal(await page.locator('[data-saint-list] summary').count(),7);
+    }
+    if(action==='alerts')assert.equal(await page.locator('#alertExport input[name="personal"]').isChecked(),false);
+    await page.keyboard.press('Escape');
+    await page.locator('.preferences').waitFor();
+  }
   await page.locator('#dialog [data-action=gallery]').click();
   await page.locator('.gallery-icon').first().click();
   await page.locator('.full-art').waitFor();
@@ -70,6 +90,23 @@ try {
   await page.goto(base+'#date=2027-01-07');
   await page.locator('.cover-date').filter({hasText:'25'}).waitFor();
   const nav=async()=>await page.locator('#mobileNav').isVisible()?'#mobileNav':'#desktopNav';
+  const activeNav=await nav();
+  await page.locator(activeNav+' [data-view=search]').click();
+  await page.locator('[data-action=advanced]').click();
+  const form=page.locator('#advancedCalendar');
+  await form.locator('[name=lookupYear]').fill('2027');
+  await form.locator('[name=month]').selectOption('1');
+  await form.locator('[name=rank]').selectOption('1');
+  await form.locator('button[type=submit]').click();
+  await form.locator('.lookup-results [data-j]').first().waitFor();
+  await form.locator('[name=month]').selectOption('5');
+  await form.locator('[name=rank]').selectOption('0');
+  await form.locator('[name=bible]').fill('Jn 1:1');
+  await form.locator('button[type=submit]').click();
+  await form.locator('.lookup-results [data-j]').first().waitFor();
+  await page.keyboard.press('Escape');
+  await page.locator(activeNav+' [data-view=day]').click();
+  console.log('PASS new tools, dates by service rank and verse, bilingual aliases');
   // Check computed opacity after cascade and breakpoint changes, including dialog overlays.
   async function checkGlass(selector){
     const result=await page.locator(selector).evaluate(el=>{
@@ -211,6 +248,15 @@ try {
   await page.reload();
   await page.locator('.cover-date').waitFor();
   assert.equal(await page.locator('html').getAttribute('lang'),'en');
+  await page.locator('#settings').click();
+  await page.locator('#dialog [data-action=offline]').click();
+  await page.locator('#packRows > *').first().waitFor();
+  await page.locator('#dialog [data-action=close]').click();
+  await page.locator('[data-action^="service:"]').first().click();
+  await page.locator('[data-action^="psalter:"]').click();
+  await page.locator('[data-kathisma="19"]').click();
+  assert.equal(await page.locator('#dialog .rubrics h3').last().textContent(),'Psalm 150');
+  await page.locator('#dialog [data-action=close]').click();
   await page.locator('[data-action=rubrics]').click();
   await page.locator('.rubrics .rubric-heading').first().waitFor();
   await page.keyboard.press('Escape');
