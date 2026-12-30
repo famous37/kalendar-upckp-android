@@ -8,14 +8,14 @@ for lang in ('uk','en'):
     pack=render(records,books,lang)
     if len(sys.argv)>1:
         assert json.loads((Path(sys.argv[1])/f'octoechos-{lang}.json').read_text())==pack
-    assert [sum(b['tone']==t for b in pack) for t in range(1,9)]==[27,6]+[3]*6
-    assert sum(len(b['groups']) for b in pack)==405
+    assert [sum(b['tone']==t for b in pack) for t in range(1,9)]==[27,7]+[3]*6
+    assert sum(len(b['groups']) for b in pack)==412
     compline=[b for b in pack if b['key'].startswith('theotokos_supplicatory')]
     assert len(compline)==6
     assert [b['day'] for b in compline]==[2,3,4,5,6,7]
     assert [sum(b['day']==d and b['tone']==1 for b in pack) for d in range(1,8)]==[3,4,4,4,4,4,4]
     assert all(b['day']==1 for b in pack if b['tone']>2)
-    assert [b['day'] for b in pack if b['tone']==2]==[1,1,1]+list(range(2,5))
+    assert [b['day'] for b in pack if b['tone']==2]==[1,1,1]+list(range(2,6))
     second_monday=next(b for b in pack if b['tone']==2 and b['day']==2)
     conditional='коли немає Мінеї' if lang=='uk' else 'if there is no Menaion'
     assert [i for i,v in enumerate(second_monday['groups'][0][1]) if conditional in v[0]]==[3,4,5]
@@ -108,3 +108,9 @@ for tone in range(1,9):
         friday=books['friday',tone][1]['sections'][0]['hymns']
         assert friday[4]['rubric']=='repeat_preceding_sticheron'
         assert friday[4]['ref']==friday[3]['id'] and friday[4]['source_incipit']==friday[3]['source_incipit']
+
+thursday=books['thursday',2][1]['sections']
+assert [h.get('rubric') for h in thursday[0]['hymns'][3:6]]==['if_no_menaion_stichera']*3
+sessional=thursday[3]['hymns']
+assert sessional[1]['rubric']=='repeat_preceding_sessional_hymn'
+assert sessional[1]['ref']==sessional[0]['id']

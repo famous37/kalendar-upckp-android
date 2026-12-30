@@ -143,8 +143,8 @@ def load():
             for canon in data.get('canons',[data]):
                 add(canon['canon'],data['tone'],data['source_url'],canon,WEEKDAYS.index(data['liturgical_day'])+2)
     expected = {(key,n) for key in BOOKS for n in range(1,9 if key in list(BOOKS)[:3] else 2)}
-    expected.update((day,2) for day in WEEKDAYS[:3])
-    assert set(books)==expected and len(records)==1519+88
+    expected.update((day,2) for day in WEEKDAYS[:4])
+    assert set(books)==expected and len(records)==1544+88
     return records,books
 
 
@@ -165,6 +165,9 @@ def render(records,books,lang):
             label=label.replace(KINDS['troparion'][i],('Мученичий','Martyrikon')[i])
         if entry.get('rubric')=='if_no_menaion':
             label+=(' · коли немає Мінеї',' · if there is no Menaion')[i]
+        if entry.get('rubric')=='if_no_menaion_stichera':
+            label+=(' · коли в Мінеї немає стихир святому',
+                    ' · if the Menaion has no stichera for the saint')[i]
         if 'explicit_repeat' in entry:
             assert type(entry['explicit_repeat']) is int and entry['explicit_repeat']==2
             label+=(' · двічі',' · twice')[i]
@@ -240,7 +243,7 @@ if __name__=='__main__':
     for lang,pack in zip(('uk','en'),packs):
         lines=[entry for book in pack for _,group in book['groups'] for entry in group]
         print(lang,len(pack),'selections',len(lines),'texts',sum(v[2] for v in lines),'provisional placements')
-        assert len(lines)==1795 and len({v[1] for v in lines})>650
+        assert len(lines)==1826 and len({v[1] for v in lines})>650
         assert all(any(x[lang]==line[1] for line in lines) for x in records.values() if 'id' in x)
         for target in targets:
             folder=Path(target)
