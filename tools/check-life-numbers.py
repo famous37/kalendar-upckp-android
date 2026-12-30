@@ -2,7 +2,16 @@
 import sys, re, json
 from collections import Counter
 from calendar_lives import load,Path,build
+from life_centuries import _words
+ordinals={word:str(i) for i,word in enumerate(_words,1)}
+ordinal='(?:'+'|'.join(ordinals)+')'
+century_words=re.compile(r'\b'+ordinal+r'(?=(?:,? (?:and |or |to (?:the )?|through )?(?:early |late )?'+ordinal+r'){0,2}(?:[ -]centur(?:y|ies)| Ecumenical Council)\b)',re.I)
+councils=['перш','друг','трет','четверт','п’ят','шост','сьом']
+uk_council=re.compile(r"\b("+'|'.join(councils)+r")(?:ий|ій|ого|ього|ому|ьому|им|ім)(?= Вселенськ)",re.I)
 def tokens(s):
+    s=uk_council.sub(lambda m:str(1+councils.index(m[1].lower())),s.replace("'",'’'))
+    s=re.sub(r'\b[IІ](?= Вселенськ)','1',s)
+    s=century_words.sub(lambda m:ordinals[m[0].lower()],s)
     s=re.sub(r'(?<=\d)[,   ](?=\d\d\d\b)','',s)
     s=s.translate(str.maketrans('ІХ','IX'))
     romans='I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI XVII XVIII XIX XX XXI'.split()
