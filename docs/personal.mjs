@@ -127,11 +127,11 @@ export function createPersonal({state,tr,open,esc,rec,recForStyle,fd,render}){
     };
   }
 
-  function edit(snapshot,type,current,saint=''){
+  function edit(snapshot,type,current,saint='',anchor=state.j,styleAtOpen=state.style,cancel=show){
     if(!snapshot)return show();
     const nameday=type==='nameday',repose=type==='repose';
-    const j=current?current.jdn:nameday?state.j:0;
-    const style=current?.style||(nameday?state.style:'gregorian');
+    const j=current?current.jdn:nameday?anchor:0;
+    const style=current?.style||(nameday?styleAtOpen:'gregorian');
     const name='<label>'+tr('Ім’я','Name')+'<input id="personal-name" required maxlength="100" autocomplete="off" value="'+esc(current?.name||'')+'"></label>';
     const slipNote=nameday?'':'<p class="muted">'+tr('Запишіть ім’я в родовому відмінку, як для церковної записки.','Enter the name as it should appear on a prayer slip.')+'</p>';
     const date=type==='health'?'':'<label>'+(nameday?tr('Цивільна дата іменин','Civil date of the name day')
@@ -172,7 +172,7 @@ export function createPersonal({state,tr,open,esc,rec,recForStyle,fd,render}){
       get('style').onchange=updateOptions;
       updateOptions();
     }
-    form.querySelector('[data-personal="cancel"]').onclick=show;
+    form.querySelector('[data-personal="cancel"]').onclick=cancel;
     if(current)form.querySelector('[data-personal="remove"]').onclick=()=>{
       if(window.confirm(tr('Вилучити запис?','Remove this entry?')+'\n'+current.name))
         commit(snapshot,snapshot.list.filter(r=>r.id!==current.id));
@@ -195,7 +195,7 @@ export function createPersonal({state,tr,open,esc,rec,recForStyle,fd,render}){
       commit(snapshot,list);
     };
   }
-  return {show,addSaint:name=>edit(read(),'nameday',null,name),onDay};
+  return {show,addSaint:(name,anchor,style,cancel)=>edit(read(),'nameday',null,name,anchor,style,cancel),onDay};
 }
 
 // Create an isolated local preview only on request. Do not copy dates, identifiers,

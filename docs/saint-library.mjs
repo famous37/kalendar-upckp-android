@@ -70,7 +70,7 @@ export function profileArtId(saint,credits) {
     Array.isArray(credits) && credits.some(w=>w?.id===id) ? id : null;
 }
 
-export async function showSaintLibrary({state,tr,open,esc,fd,styleLabel,credits}) {
+export async function showSaintLibrary({state,tr,open,esc,fd,styleLabel,credits,addSaint,back}) {
   const {lang,style,j}=state;
   const title=tr('Синаксар','Synaxarion');
   open(title,'<section id="saintLibrary" class="rubrics" style="overflow-wrap:anywhere">'+tr('Завантаження…','Loading…')+'</section>','reader');
@@ -126,6 +126,9 @@ export async function showSaintLibrary({state,tr,open,esc,fd,styleLabel,credits}
         const link=targetLink(target,fd(date)+' · '+styleLabel(style));
         return target===null?link:link+'<button type="button" class="result" data-action="service:'+target+'">'+
           '<span class="name">'+tr('Богослужіння цього дня','Service on this date')+
+          '<small>'+esc(fd(jdnToGreg(target)))+'</small></span></button>'+
+          '<button type="button" class="result" data-nameday="'+esc(s.key)+'" data-fixed="'+esc(mmdd)+'">'+
+          '<span class="name">'+tr('Додати іменини','Add name day')+
           '<small>'+esc(fd(jdnToGreg(target)))+'</small></span></button>';
       }).join('');
       const events=(s.history||[]).map(e=>{
@@ -182,6 +185,15 @@ export async function showSaintLibrary({state,tr,open,esc,fd,styleLabel,credits}
       }
       list.innerHTML=content || (mode===0?'':line(tr('Нічого не знайдено.','No matches.')));
     }
+    list.addEventListener('click',event=>{
+      const button=event.target.closest('button[data-nameday]');
+      if(!button)return;
+      const {nameday,fixed}=button.dataset;
+      const saint=records.find(item=>item.key===nameday);
+      if(!saint?.dates.includes(fixed))return;
+      const target=fixedTarget(today.church[0],fixed,style);
+      if(target!==null)addSaint(saint[lang].name,target,style,back);
+    });
     select.onchange=render;
     input.oninput=render;
     category.onchange=render;

@@ -52,6 +52,18 @@ public class NextCalendarTest {
         title("Матеріяли офлайн");pressBack();
         rule.getScenario().onActivity(a->assertEquals(5,a.date.civil[1]));
     }
+    @Test public void nameDayFromLifeUsesTheChosenCommemoration(){
+        int selected=CalendarMath.gregorianToJdn(2027,1,14);
+        rule.getScenario().onActivity(a->{a.selectDay(selected);SaintLibrary.show(a);});
+        onView(withText("Святитель Василій Великий")).inRoot(isDialog())
+                .perform(ReaderTestActions.safeScrollTo(),click());
+        onView(allOf(withText("Додати іменини"),hasSibling(withText("12 лютого 2027"))))
+                .inRoot(isDialog()).perform(ReaderTestActions.safeScrollTo(),click());
+        onView(withText("2027-02-12")).inRoot(isDialog()).check(matches(isAssignableFrom(android.widget.EditText.class)));
+        onView(withText("Святитель Василій Великий")).inRoot(isDialog())
+                .check(matches(isAssignableFrom(android.widget.EditText.class)));
+        rule.getScenario().onActivity(a->assertEquals(selected,a.date.jdn));
+    }
     @Test public void serviceRolesKeepTheSelectedDay(){
         pascha();
         for(int i=0;i<3;i++){

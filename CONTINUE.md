@@ -160,6 +160,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 64. Звірено 23 прив’язки у 17 уривках Єроніма. Уточнено заголовки для 18 читань. [Boundary review](audit/JEROME-BOUNDARIES.md) covers 14 links across verse divisions and nine contextual links. All 1,397 English links retained. Checked both reader and pack rules.
 
+65. Додати іменини тепер можна з кожної дати в житії. Ім’я людини вписують окремо. Тест у браузері охопив дві мови, три стилі та обидві дати Василія Великого. The selected saint, date and calendar carry over without changing the day on screen. Cancel returns to the expanded life. Android device test added, execution pending.
+
 ### Повторна перевірка · Reproduce
 
 Use the extracted browser artifact from the verified run as `preview`. A raw repository checkout does not contain the generated engine and Bible packs.

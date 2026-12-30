@@ -149,6 +149,18 @@ try {
       await page.locator('.full-art').waitFor();
       await page.keyboard.press('Escape');
       assert(await life.evaluate(x=>x.open));
+      // Select the second of two fixed commemorations, independent of the day on screen.
+      const basil=page.locator('[data-saint-list] details').filter({has:page.locator('[data-nameday=basil]')}).first();
+      if(!await basil.evaluate(x=>x.open))await basil.locator('summary').first().click();
+      const choice=basil.locator('[data-nameday=basil][data-fixed="01-30"]');
+      await choice.click();
+      assert.equal(await page.inputValue('#personal-name'),'');
+      assert.equal(await page.inputValue('#personal-style'),'julian');
+      assert.equal(await page.inputValue('#personal-date'),'2027-02-12');
+      assert.equal(await page.inputValue('#personal-saint'),lives.find(s=>s.key==='basil').uk.name);
+      await page.click('[data-personal=cancel]');
+      assert(await basil.evaluate(x=>x.open));
+      assert.equal(await page.evaluate(()=>localStorage.getItem('upckp_personal_v1')),null);
       await page.locator(form).selectOption({index:2});
       assert.equal(await page.locator('[data-saint-list] summary').count(),21);
       await page.fill('#saintLibrary input[type=search]','1995');

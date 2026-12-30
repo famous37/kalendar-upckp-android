@@ -289,6 +289,10 @@ final class SaintLibrary {
                     tr("Богослужіння цього дня","Service on this date"),
                     ChurchDate.full(CalendarMath.fromJulianDayGregorian(j),day.locale),
                     ()->ServicePage.show(a,new ChurchDate(j,day.calendarStyle,day.locale))));
+            if(j>=0)page.addView(ui.link(R.drawable.ic_date_jump,
+                    tr("Додати іменини","Add name day"),
+                    ChurchDate.full(CalendarMath.fromJulianDayGregorian(j),day.locale),
+                    ()->PersonalCalendar.addSaint(a,new ChurchDate(j,day.calendarStyle,day.locale),s.name)));
         }
         boolean first=true;
         for(Event e:events)if(e.saint==s){
