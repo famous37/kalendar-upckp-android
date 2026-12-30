@@ -38,7 +38,7 @@ final class CalendarPrint {
         year.setSelectAllOnFocus(true);year.setContentDescription(tr(en,"Рік","Year"));
         field(ui,body,tr(en,"Рік","Year"),year);
         TextView error=ui.body("",ui.accent);
-        if(android.os.Build.VERSION.SDK_INT>=19)error.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        error.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         error.setVisibility(View.GONE);ui.above(body,error,4);
         ScrollView form=ui.scroll(body);
         form.setVerticalScrollBarEnabled(true);
@@ -152,6 +152,7 @@ final class CalendarPrint {
         android.content.Context ctx=a.getApplicationContext();CalendarData data=a.data;
         LinearLayout body=ui.page();
         TextView status=ui.body(tr(en,"Створення попереднього перегляду…","Preparing preview…"),ui.muted);
+        status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         body.addView(status);
         ImageView picture=new ImageView(a);picture.setAdjustViewBounds(true);picture.setScaleType(ImageView.ScaleType.FIT_CENTER);
         picture.setContentDescription(tr(en,"Сторінка PDF","PDF page"));
@@ -176,7 +177,7 @@ final class CalendarPrint {
                 final Bitmap rendered=b;
                 main.post(()->{if(closed[0]){if(rendered!=null)rendered.recycle();return;}
                     busy[0]=false;if(rendered==null)status.setText(tr(en,"Не вдалося відобразити сторінку.","Page preview failed."));
-                    else{current[0]=index;setPicture.accept(rendered);status.setText((index+1)+" / "+count[0]);}buttons.run();});
+                    else{current[0]=index;setPicture.accept(rendered);status.setText(a.getString(R.string.pdf_preview_position,index+1,count[0]));}buttons.run();});
             });
         };
         next[0]=dlg.action(tr(en,"Наступна сторінка","Next page"),()->render.accept(current[0]+1));
@@ -199,7 +200,7 @@ final class CalendarPrint {
                 if(closed[0]||a.isFinishing()||a.isDestroyed()){if(first!=null)first.recycle();if(result!=null)result.delete();return;}
                 busy[0]=false;
                 if(first==null||total==0){if(result!=null)result.delete();status.setText(tr(en,"Не вдалося створити перегляд. Перевірте формат або виберіть більший аркуш.","Preview failed. Check the format or choose a larger sheet."));}
-                else{pdf[0]=result;count[0]=total;setPicture.accept(first);status.setText("1 / "+total);}
+                else{pdf[0]=result;count[0]=total;setPicture.accept(first);status.setText(a.getString(R.string.pdf_preview_position,1,total));}
                 buttons.run();
             });
         });

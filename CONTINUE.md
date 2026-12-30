@@ -142,6 +142,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 55. Незалежна тема та розмір тексту кожного віджета. Store the choice by launcher ID and remap or delete it with that instance. The app theme is the default.
 
+56. Доступність вибору дати, стану пошуку й друку. Screen readers receive both dates when they differ and a localised page position. Check TalkBack on the next device run.
+
 ### Повторна перевірка · Reproduce
 
 Run with the extracted web preview as the first directory and the APK as the last argument to the Python checker.

@@ -1,5 +1,8 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="previous_day">Попередній день</string>
+    <string name="day_secondary_date">%1$s · %2$s</string>
+    <string name="pdf_preview_position">Сторінка %1$d із %2$d</string>
+    <string name="dates_checked">Перевірено %1$d із %2$d днів</string>
     <string name="next_day">Наступний день</string>
     <string name="today">Сьогодні</string>
     <string name="previous_month">Попередній місяць</string>

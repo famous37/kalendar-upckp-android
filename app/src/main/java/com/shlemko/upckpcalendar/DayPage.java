@@ -164,20 +164,20 @@ final class DayPage {
         LinearLayout content=ui.column();
         ui.pad(content,14,2,8,10);
         LinearLayout row=ui.row();
-        TextView civil=ui.metadata(date.weekday()+" · "+ChurchDate.full(date.civil),smallInk);
+        boolean primaryOld=CalendarPreferences.churchFirst(a);
+        String secondary=java.util.Arrays.equals(date.old,date.civil)?date.weekday():
+            a.getString(R.string.day_secondary_date,date.weekday(),ChurchDate.full(date.secondaryDate(primaryOld),date.locale));
+        TextView civil=ui.metadata(secondary,smallInk);
         civil.setGravity(Gravity.CENTER_VERTICAL);
         civil.setMinHeight(ui.dp(48));
         civil.setBackground(ui.pressed(0,RADIUS_SM,0));
         civil.setFocusable(true);
-        civil.setContentDescription(a.getString(R.string.choose_civil,ChurchDate.full(date.civil)));
+        civil.setContentDescription(a.getString(R.string.choose_civil,date.weekday()+", "+CalendarPreferences.datePair(a,date,true)));
         civil.setOnClickListener(v -> a.picker(date.jdn)); row.addView(civil,ui.flex());
         boolean saved=a.isFavorite(date);
         ImageButton bookmark=ui.icon(R.drawable.ic_bookmark,smallInk,"",() -> {});
         mark(bookmark,saved); bookmark.setOnClickListener(v -> mark(bookmark,a.toggleFavorite()));
         row.addView(bookmark,ui.box(48,48)); content.addView(row);
-        boolean primaryOld=CalendarPreferences.churchFirst(a);
-        if (!primaryOld && !java.util.Arrays.equals(date.old,date.civil)) civil.setText(date.weekday()+" · "+ChurchDate.full(date.old));
-        if (java.util.Arrays.equals(date.old,date.civil)) civil.setText(date.weekday());
         TextView headline=ui.editorialTitle(ChurchDate.format(date.primaryDate(primaryOld),date.locale),CalendarUi.DATE_TITLE_SP,dateInk);
         headline.setOnClickListener(v->a.picker(date.jdn));headline.setFocusable(true);
         content.addView(headline);

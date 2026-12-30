@@ -324,7 +324,7 @@ final class AdvancedSearch {
                 }catch(RuntimeException unavailableDate){unavailable++;}
                 if((j-first)%60==59){
                     int checked=j-first+1;
-                    a.runOnUiThread(()->{if(live(id))status.setText(tr("Перевірено днів · ","Dates checked · ")+checked+" / "+(end-first));});
+                    a.runOnUiThread(()->{if(live(id))status.setText(a.getString(R.string.dates_checked,checked,end-first));});
                 }
             }
             int skipped=unavailable;
