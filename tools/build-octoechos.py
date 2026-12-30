@@ -319,7 +319,7 @@ def verify_readers(pack, refresh=False):
     # A reviewed inventory lives in both offline readers. Refresh only when
     # deliberately changing the edition, then review the diff before committing.
     entries=inventory(pack)
-    for path,spaces in ((JAVA/'OctoechosReader.java',8),(ROOT/'docs/octoechos.mjs',2)):
+    for path,spaces in ((ROOT/'archive/services/OctoechosReader.java',8),(ROOT/'archive/services/octoechos.mjs',2)):
         content=path.read_text()
         start=content.index('// BEGIN BOOK INDEX')+len('// BEGIN BOOK INDEX')
         end=content.rindex('// END BOOK INDEX')

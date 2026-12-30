@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 
 // Reopen a fresh installation offline before traversing every selection.
 export async function auditOctoechos(browser,base,lang,width){
- const pack=JSON.parse(readFileSync(new URL('../docs/data/octoechos-'+lang+'.json',import.meta.url),'utf8'));
+ const pack=JSON.parse(readFileSync(new URL('../../docs/data/octoechos-'+lang+'.json',import.meta.url),'utf8'));
  const context=await browser.newContext({locale:lang==='uk'?'uk-UA':'en-GB',viewport:{width,height:800},reducedMotion:'reduce'});
  const page=await context.newPage(),errors=[],external=[];
  page.on('pageerror',e=>errors.push(e.message));

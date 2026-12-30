@@ -59,10 +59,12 @@ for(const required of files)assert.equal(saved.get(new URL(required,base).href),
 assert.equal((await auditFiles(cache,base,groups.art,signal,groups.art)).extraCount,1);
 console.log('Offline pack audit, selective refresh, required asset protection and failure recovery passed');
 
-const bookFiles=['./data/octoechos-uk.json','./data/octoechos-en.json'];
+const legacy=['./data/octoechos-uk.json','./data/octoechos-en.json','./octoechos.mjs'];
+assert.deepEqual(groupFiles([...files,...legacy],credits,prints),groups);
+const bookFiles=['./data/psalter-uk.json','./data/psalter-en.json'];
 const books=groupFiles([...files,...bookFiles],credits,prints);
-assert.deepEqual(books.octoechos,bookFiles);
-assert.deepEqual(optionalPaths('octoechos',bookFiles,files),[]);
+assert(books.uk.includes(bookFiles[0])&&books.en.includes(bookFiles[1]));
+assert.deepEqual(optionalPaths('uk',books.uk,[...files,...bookFiles]),[]);
 const digest=async text=>'sha256-'+btoa(String.fromCharCode(...new Uint8Array(
   await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)))));
 const expected=await digest('{"ok":true}');

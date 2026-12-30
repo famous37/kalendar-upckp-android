@@ -39,18 +39,18 @@ function activeInventory(worker){
 }
 
 export function groupFiles(precache,credits,printArt){
-  const data={core:[],uk:[],en:[],octoechos:[],pdf:[],art:[],print:[]};
+  const data={core:[],uk:[],en:[],pdf:[],art:[],print:[]};
   for(const path of new Set(precache)){
     if(typeof path!=='string'||!/^\.\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_.-]+$/.test(path)||path.includes('..'))throw Error('Invalid path');
     const lang=path.match(/^\.\/data\/(?:readings|psalter)-(uk|en)\.json$/);
+    // The previous worker can still control an open tab during an upgrade.
+    if(/^\.\/(?:octoechos\.mjs|data\/octoechos-(uk|en)\.json)$/.test(path))continue;
     if(lang)data[lang[1]].push(path);
-    else if(/^\.\/data\/octoechos-(uk|en)\.json$/.test(path))data.octoechos.push(path);
     else if(path.startsWith('./data/print-art/'))data.print.push(path);
     else if(/^\.\/(?:pdf|print-|vfs_fonts|data\/(?:print-|fonts\/))/.test(path))data.pdf.push(path);
     else data.core.push(path);
   }
   for(const lang of ['uk','en'])if(!data[lang].length)data[lang].push('./data/readings-'+lang+'.json');
-  if(!data.octoechos.length)delete data.octoechos;
   const seen=new Set();
   if(!Array.isArray(credits)||credits.length===0)throw Error('No artwork catalogue');
   for(const row of credits){
@@ -157,7 +157,6 @@ export function showOfflinePacks({tr,open,credits}){
     core:tr('Календар та устав','Calendar and rubrics'),
     uk:tr('Читання українською','Readings in Ukrainian'),
     en:tr('Читання англійською','Readings in English'),
-    octoechos:tr('Октоїх','Octoechos'),
     notesuk:tr('Тлумачення українською','Commentaries in Ukrainian'),
     notesen:tr('Тлумачення англійською','Commentaries in English'),
     pdf:tr('Засоби друку та шрифти','Print tools and typefaces'),

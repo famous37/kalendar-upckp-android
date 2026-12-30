@@ -48,7 +48,7 @@ jobs:
           test -s docs/android-engine.mjs
           test -s docs/index.html
           grep -q "upckp-site-${GITHUB_SHA:0:12}" docs/sw.js
-          for f in docs/data/{readings,psalter,octoechos,patristic}-{uk,en}.json; do test -s "$f"; done
+          for f in docs/data/{readings,psalter,patristic}-{uk,en}.json; do test -s "$f"; done
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
