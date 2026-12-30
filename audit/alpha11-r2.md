@@ -20,7 +20,7 @@
 Відтворення редакції з повних словників alpha.10-r2
 
 ```sh
-python3 tools/revise_251.py INPUT OUTPUT
+python3 tools/revise_251.py INPUT OUTPUT --edition 2
 python3 tools/edition_audit.py OUTPUT PREPARED audit/lives-260.json
 python3 tools/check-life-numbers.py OUTPUT audit/numbers-261.json
 ```
