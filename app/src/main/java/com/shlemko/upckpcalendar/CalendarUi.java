@@ -155,6 +155,7 @@ final class CalendarUi {
     TextView editorialTitle(String label,float size,int color){
         TextView v=text(label,size,color);
         v.setTypeface(bookBold);
+        v.setLetterSpacing(-.012f);
         balance(v);
         v.setLineSpacing(dp(2),1.08f);
         if(Build.VERSION.SDK_INT>=28)v.setAccessibilityHeading(true);
@@ -174,7 +175,7 @@ final class CalendarUi {
     }
     TextView reading(String value,float size,int color){
         TextView v=serif(value,size,color);
-        v.setLineSpacing(dp(2),1.12f);
+        v.setLineSpacing(dp(2),1.16f);
         return v;
     }
     android.widget.EditText field(){

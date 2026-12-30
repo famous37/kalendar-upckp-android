@@ -42,7 +42,9 @@ final class LifeLinks {
         view.setLongClickable(false);
         view.setContentDescription(null);
         view.setTextColor(link==null?a.ui.ink:a.ui.accent);
-        view.setText(heading?DayAppearance.title(label,date.locale):label);
+        String display=label.replace("СВЯТИТЕЛЯ МИКОЛАЯ, АРХИЄПИСКОПА МИР ЛIКIЙСЬКИХ, ЧУДОТВОРЦЯ","Святителя Миколая, архиєпископа Мир Лікійських, чудотворця")
+                .replace("ПЕРЕНЕСЕННЯ МОЩЕЙ СВЯТИТЕЛЯ I ЧУДОТВОРЦЯ МИКОЛАЯ З МИР ЛIКIЙСЬКИХ У М. БАР","Перенесення мощей святителя і чудотворця Миколая з Мир Лікійських до Барі");
+        view.setText(heading?DayAppearance.title(display,date.locale):display);
         if(link instanceof String){
             String id=(String)link;
             view.setOnClickListener(v->open(a,id));
