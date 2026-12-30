@@ -136,15 +136,42 @@ def render(records,books,lang):
     return out
 
 
+def inventory(pack):
+    """One entry per selection, its tone, key and stanza counts by section."""
+    return [str(b['tone'])+'/'+b['key']+'/'+','.join(str(len(rows)) for _,rows in b['groups'])
+            for b in pack]
+
+
+def verify_readers(pack, refresh=False):
+    # A reviewed inventory lives in both offline readers. Refresh only when
+    # deliberately changing the edition, then review the diff before committing.
+    entries=inventory(pack)
+    for path,spaces in ((JAVA/'OctoechosReader.java',8),(ROOT/'docs/octoechos.mjs',2)):
+        content=path.read_text()
+        start=content.index('// BEGIN BOOK INDEX')+len('// BEGIN BOOK INDEX')
+        end=content.rindex('// END BOOK INDEX')
+        lines=',\n'.join(' '*spaces+json.dumps(entry) for entry in entries)
+        indexed=content[:start]+'\n'+lines+'\n'+' '*spaces+content[end:]
+        if indexed!=content:
+            if not refresh:
+                raise ValueError(f'{path.name} requires a reviewed index. Run tools/build-octoechos.py --refresh-index')
+            path.write_text(indexed)
+
+
 if __name__=='__main__':
     records,books=load()
     packs=[render(records,books,lang) for lang in ('uk','en')]
+    assert inventory(packs[0])==inventory(packs[1])
+    targets=sys.argv[1:]
+    refresh=bool(targets and targets[0]=='--refresh-index')
+    if refresh: targets=targets[1:]
+    verify_readers(packs[0], refresh)
     for lang,pack in zip(('uk','en'),packs):
         lines=[entry for book in pack for _,group in book['groups'] for entry in group]
         print(lang,len(pack),'selections',len(lines),'texts',sum(v[2] for v in lines),'provisional placements')
         assert len(lines)==1067 and len({v[1] for v in lines})>650
         assert all(any(x[lang]==line[1] for line in lines) for x in records.values() if 'id' in x)
-        for target in sys.argv[1:]:
+        for target in targets:
             folder=Path(target)
             folder.mkdir(exist_ok=True,parents=True)
             (folder/f'octoechos-{lang}.json').write_text(json.dumps(pack,ensure_ascii=False,separators=(',',':')))

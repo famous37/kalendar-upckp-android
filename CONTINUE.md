@@ -226,6 +226,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 96. Перший глас від середи до суботи. Додано 116 пар перекладів і 13 повторів, включно з суботніми хвалітними. У Chromium після вимкнення мережі звірено весь текст обома мовами. All six weekday selections open offline, with the Saturday Praises in their own section. Editorial review continues.
 
+97. Обидві читальні перевіряють склад кожної добірки, глас, послідовність і кількість текстів у розділах. Додано тести на пошкоджені пакети. Both readers validate the same reviewed inventory. When deliberately changing the edition, run python3 tools/build-octoechos.py --refresh-index and inspect both diffs.
+
 ### Повторна перевірка · Reproduce
 
 Use the extracted browser artifact from the verified run as `preview`. A raw repository checkout does not contain the generated engine and Bible packs.

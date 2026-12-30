@@ -1,6 +1,10 @@
 package com.shlemko.upckpcalendar;
 
+import android.content.Context;
 import android.os.SystemClock;
+import androidx.test.platform.app.InstrumentationRegistry;
+import org.json.JSONArray;
+import org.json.JSONObject;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
@@ -106,6 +110,34 @@ public class ReaderSelectionsTest {
             collectHeadings(scroll,prefix,actual);
             assertEquals(Arrays.asList(expected),actual);
         });
+    }
+
+    @Test public void malformedOfflineEditionIsRejectedBeforeDisplay() throws Exception {
+        Context app=InstrumentationRegistry.getInstrumentation().getTargetContext();
+        for(String lang:new String[]{"uk","en"}){
+            JSONArray data=new JSONArray(Artwork.assetText(app,"octoechos-"+lang+".json"));
+            OctoechosReader.validate(data);
+            JSONObject first=data.getJSONObject(0);
+            JSONArray group=first.getJSONArray("groups").getJSONArray(0).getJSONArray(1);
+            JSONArray verse=group.getJSONArray(0);
+            verse.put(2,"false");
+            rejects(data);
+            verse.put(2,false);
+            first.put("key","unknown");
+            rejects(data);
+            first.put("key","first_resurrection");
+            OctoechosReader.validate(data);
+            group.remove(group.length()-1);
+            rejects(data);
+        }
+    }
+    private static void rejects(JSONArray data) throws Exception {
+        try{
+            OctoechosReader.validate(data);
+            fail("Reader accepted an invalid edition");
+        }catch(IllegalArgumentException expected){
+            // Shape and type errors must reach the reader's failure path.
+        }
     }
 
     @Test public void octoechosChangesToneAndReadsCorrectedIrmos(){
