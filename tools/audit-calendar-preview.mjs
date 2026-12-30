@@ -16,7 +16,7 @@ initialize(file('calendar'),file('calendar_en_2027'),file('lectionary_cycle'));
 const locales=['uk','en'],styles=['julian','revised','gregorian'];
 const inventories=locales.map(lang=>({
   lang,pack:JSON.parse(file('readings-'+lang)),notes:JSON.parse(file('patristic-'+lang)).readings,
-  missing:new Map(),codes:new Set(),mapped:new Set(),edition:0,ok:0,total:0,days:0,groups:0
+  missing:new Map(),codes:new Set(),mapped:new Set(),edition:0,comparison:0,ok:0,total:0,days:0,groups:0
 }));
 const known={
   uk:new Set(['Рим14:19-23,16:25-27']),
@@ -49,6 +49,7 @@ for(let s=0;s<styles.length;s++){
         bag.total++;
         if(keys.every(k=>Object.hasOwn(pack,k)))bag.ok++;
         if(keys.every(k=>Object.hasOwn(pack,k)||pack.$chapters?.[k]?.[6]))bag.edition++;
+        if(keys.every(k=>Object.hasOwn(pack,k)||pack.$chapters?.[k]?.[6]||pack.$chapters?.[k]?.[7]))bag.comparison++;
         for(const k of keys){
           codes.add(k);
           if(pack.$chapters){
@@ -64,8 +65,8 @@ for(let s=0;s<styles.length;s++){
     }
   }
 }
-for(const {lang,days,groups,ok,edition,total,codes,mapped,missing} of inventories){
-  console.log(JSON.stringify({lang,from,to,days,groups,resolvedRows:ok,withEditionNumbering:edition,referenceRows:total,
+for(const {lang,days,groups,ok,edition,comparison,total,codes,mapped,missing} of inventories){
+  console.log(JSON.stringify({lang,from,to,days,groups,resolvedRows:ok,withEditionNumbering:edition,includingComparison:comparison,referenceRows:total,
     references:codes.size,withCommentary:mapped.size,unresolved:Object.fromEntries(missing)}));
   for(const label of missing.keys())assert(known[lang].has(label),'New unrecognised reading '+label);
 }

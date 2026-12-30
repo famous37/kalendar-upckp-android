@@ -5,7 +5,7 @@ Use --calendar <Android checkout> when run from a separate website checkout.
 This only reads the existing publication's book JSONs. No executable APK code is run.
 The reserved $chapters index maps a reference to [book ID, book title, chapter
 numbers, absent labels, verified doxology note, optional complete source chapters,
-optional [edition numbering, passage with original labels]].
+optional [edition numbering, passage with original labels], optional [YLT, comparison verses]].
 Only exact passages are exposed at top level as [title, verses].
 """
 import argparse
@@ -181,6 +181,13 @@ def compile_pack(apk,refs,local,lang):
     print(lang, len(index), 'exact book references out of',len(refs),'source numbering exceptions',missing)
     if len(index)<len(refs)*0.85: raise ValueError('Unexpected source verse coverage')
     if len(contexts)!=len(refs):raise ValueError('Ambiguous chapter index')
+    if lang=='en':
+        import runpy
+        comparison=runpy.run_path(str(Path(__file__).with_name('check-ylt.py')))['check']()
+        for key,rows in comparison.items():
+            if key in index or len(contexts[key])!=6:
+                raise ValueError('Recheck alternate edition coverage for '+key)
+            contexts[key].extend([None,['YLT',rows]])
     index['$chapters']=contexts
     return json.dumps(index,ensure_ascii=False,separators=(',',':')).encode()
 

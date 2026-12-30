@@ -24,7 +24,10 @@ def check(root):
                 assert title==readings[key][0]
                 assert chapters==list(dict.fromkeys(int(v.split(':')[0]) for v,t in readings[key][1]))
             else:
-                assert len(entry) in (6,7) and len(entry[5])==len(chapters)
+                assert len(entry) in (7,8) and len(entry[5])==len(chapters)
+                if len(entry)==8:
+                    assert lang=='en' and entry[6] is None and entry[7][0]=='YLT'
+                    assert all(v and t for v,t in entry[7][1])
                 if len(entry)==7:
                     label,verses=entry[6]
                     assert (book,label) in [(73,'14:19–26'),(46,'4:12–21')]

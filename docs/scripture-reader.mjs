@@ -21,7 +21,7 @@ export function resolveReading(text, pack) {
 }
 // Construct links from verified book and chapter numbers, never asset URLs.
 export function chapterContext(text,pack,lang) {
-  const links=new Map(),issues=new Set(),parallels=[];
+  const links=new Map(),issues=new Set(),parallels=[],comparisons=[];
   const index=pack?.$chapters;
   if(index)for(const key of readingKeys(text)){
     const entry=index[key];
@@ -29,6 +29,11 @@ export function chapterContext(text,pack,lang) {
     const [book,title,numbers,gaps,doxology]=entry;
     if(!Number.isInteger(book)||book<0||book>999||typeof title!=='string'||!title.trim()||
         !Array.isArray(numbers)||!Array.isArray(gaps))continue;
+    const alt=entry[7];
+    if(lang==='en'&&!Object.hasOwn(pack,key)&&!entry[6]&&alt?.[0]==='YLT'&&
+        Array.isArray(alt[1])&&alt[1].length&&alt[1].every(r=>Array.isArray(r)&&/^\d+:\d+$/.test(r[0])&&typeof r[1]==='string'&&r[1].trim())){
+      comparisons.push({heading:title+' '+key.replace(/^[A-Za-z]+/,'').replaceAll('-','–'),verses:alt[1]});
+    }
     const other=entry[6];
     if(!Object.hasOwn(pack,key)&&Array.isArray(other)&&
         ((book===73&&doxology===true&&other[0]==='14:19–26')||
@@ -50,7 +55,7 @@ export function chapterContext(text,pack,lang) {
       if(doxology===true&&book===73)issues.add(lang==='en'?'In this edition the doxology is at Romans 14:24–26.':'У цьому виданні славослов’я вміщено в Рим. 14:24–26.');
     }
   }
-  return {links:[...links.values()],issues:[...issues],parallels};
+  return {links:[...links.values()],issues:[...issues],parallels,comparisons};
 }
 
 export function appendChapterLinks(node,context,lang) {
@@ -68,6 +73,21 @@ export function appendChapterLinks(node,context,lang) {
       number.className='verse-label';number.textContent=v;
       p.append(number,' '+t);node.append(p);
     }
+  }
+  for(const {heading,verses} of context.comparisons||[]){
+    const group=document.createElement('details'),title=document.createElement('summary');
+    group.className='rubric-guidance';
+    title.textContent='Compare · '+heading+' · Young’s Literal Translation (1898)';
+    group.append(title);
+    const note=document.createElement('p');
+    note.textContent='This separate translation follows its own text and verse numbering.';
+    group.append(note);
+    for(const [v,t] of verses){
+      const p=document.createElement('p'),number=document.createElement('span');
+      number.className='verse-label';number.textContent=v;
+      p.append(number,' '+t);group.append(p);
+    }
+    node.append(group);
   }
   for(const {href,label,rows} of context.links){
     if(rows){

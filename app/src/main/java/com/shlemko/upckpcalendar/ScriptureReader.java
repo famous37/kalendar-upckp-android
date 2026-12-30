@@ -63,6 +63,7 @@ final class ScriptureReader {
         final LinkedHashMap<String,String> links=new LinkedHashMap<>();
         final LinkedHashMap<String,String> local=new LinkedHashMap<>();
         final LinkedHashMap<String,String> parallels=new LinkedHashMap<>();
+        final LinkedHashMap<String,String> comparisons=new LinkedHashMap<>();
         final LinkedHashSet<String> issues=new LinkedHashSet<>();
         void load(JSONObject pack,List<String> refs,boolean en){
             JSONObject index=pack.optJSONObject("$chapters");
@@ -87,6 +88,11 @@ final class ScriptureReader {
                 }
                 if(pack.has(key)||gaps.length()==0)continue;
                 JSONArray alternate=entry.optJSONArray(6);
+                JSONArray comparison=entry.optJSONArray(7);
+                if(en&&alternate==null&&comparison!=null&&"YLT".equals(comparison.optString(0))){
+                    String text=chapterText(comparison.optJSONArray(1),true);
+                    if(!text.isEmpty())comparisons.put(title+" "+key.replaceFirst("^[A-Za-z]+","").replace('-','–'),text);
+                }
                 if(alternate!=null){
                     String label=alternate.optString(0,"");
                     boolean romans=book==73&&entry.optBoolean(4,false)&&"14:19–26".equals(label);
@@ -134,6 +140,16 @@ final class ScriptureReader {
                 TextView shown=a.ui.reading(parallels.get(heading),CalendarUi.READING_SP,a.ui.ink);
                 shown.setTextIsSelectable(true);
                 a.ui.above(body,shown,6);
+            }
+            for(String heading:comparisons.keySet()){
+                String edition="Young’s Literal Translation (1898)";
+                body.addView(a.ui.link(0,"Compare · "+heading,edition,()->{
+                    LinearLayout page=a.ui.page();
+                    page.addView(a.ui.metadata(edition+" · This separate translation follows its own text and verse numbering.",a.ui.muted));
+                    TextView text=a.ui.reading(comparisons.get(heading),CalendarUi.READING_SP,a.ui.ink);
+                    text.setTextIsSelectable(true);page.setKeepScreenOn(true);a.ui.above(page,text,8);
+                    CalendarDialog.read(a,heading,a.ui.scroll(page));
+                }));
             }
             for(String url:links.keySet()){
                 String label=links.get(url);

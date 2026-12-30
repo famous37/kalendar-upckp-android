@@ -43,13 +43,20 @@ if(process.argv[2]){
     assert.deepEqual(Object.keys(contexts).filter(k=>!pack[k]).sort(),Object.keys(gaps).sort());
     for(const [key,[book,title,chapters,absent,note,rows]] of Object.entries(contexts)){
       const reference=key.replace(/^(\d*[^0-9]+)/u,'$1 ');
-      const {links,issues,parallels}=chapterContext(reference,pack,lang);
+      const {links,issues,parallels,comparisons}=chapterContext(reference,pack,lang);
       assert.equal(links.length,chapters.length,key);
       assert.equal(links[0].href,'https://famous37.github.io/bibliia-upckp-android/#read/'+book+'/'+chapters[0]+'?lang='+lang);
       if(!pack[key]){
         assert.deepEqual(absent,gaps[key],key);
         assert.equal(note,book===73);
         assert.equal(parallels.length,book===73||book===46?1:0,key);
+        assert.equal(comparisons.length,book===73||book===46?0:1,key);
+        if(comparisons.length){
+          const verses=comparisons[0].verses;
+          assert.equal(verses[0][0],key.match(/\d+:\d+/)[0]);
+          assert.equal(verses.at(-1)[0],chapters.at(-1)+':'+key.match(/\d+$/)[0]);
+          assert.equal(chapterContext(reference,pack,'uk').comparisons.length,0);
+        }
         if(parallels.length){
           assert.equal(parallels[0].verses.at(-1)[0],book===73?'14:26':'4:21');
           assert.equal(parallels[0].verses[0][0],book===73?'14:19':'4:12');

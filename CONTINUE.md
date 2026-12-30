@@ -146,6 +146,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 57. З 35 житій можна відкрити службу в кожну з 58 дат пам’яті. Nineteen individual artworks matched by catalogue ID. Opening a service or image preserves the selected profile.
 
+58. Для 12 англійських покликань додано окрему можливість порівняння з виданням Р. Янґа 1898 року. All 233 labels checked. The main text and patristic index are unchanged. See tools/data/README.md.
+
 ### Повторна перевірка · Reproduce
 
 Run with the extracted web preview as the first directory and the APK as the last argument to the Python checker.
