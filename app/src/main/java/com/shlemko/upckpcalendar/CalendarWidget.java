@@ -27,7 +27,7 @@ public class CalendarWidget extends AppWidgetProvider {
     private static void scheduleRollover(Context context) {
         AppWidgetManager widgets=AppWidgetManager.getInstance(context);
         boolean active=false;
-        for(Class<?> provider:new Class<?>[]{CalendarWidget.class,CompactCalendarWidget.class,LargeCalendarWidget.class,PaschaWidget.class,FastingWidget.class,UpcomingWidget.class,GospelWidget.class,IconWidget.class})
+        for(Class<?> provider:new Class<?>[]{CalendarWidget.class,CompactCalendarWidget.class,LargeCalendarWidget.class,PaschaWidget.class,FastingWidget.class,UpcomingWidget.class,GospelWidget.class,IconWidget.class,MonthWidget.class,PatristicWidget.class})
             active |= widgets.getAppWidgetIds(new ComponentName(context,provider)).length>0;
         android.app.AlarmManager alarms=context.getSystemService(android.app.AlarmManager.class);
         if(alarms==null)return;
@@ -38,11 +38,27 @@ public class CalendarWidget extends AppWidgetProvider {
         long next=DailyReminder.nextAlarmMillis(System.currentTimeMillis(),java.util.TimeZone.getDefault(),0);
         alarms.setAndAllowWhileIdle(android.app.AlarmManager.RTC,next,pending);
     }
+    @Override public void onDeleted(Context context,int[] ids){
+        if(kind(getClass())>=6&&ids!=null)for(int id:ids)WidgetPanels.remove(context,id);
+    }
+    @Override public void onRestored(Context context,int[] oldIds,int[] newIds){
+        if(kind(getClass())>=6&&oldIds!=null&&newIds!=null)
+            for(int i=0;i<Math.min(oldIds.length,newIds.length);i++)WidgetPanels.restore(context,oldIds[i],newIds[i]);
+    }
     @Override public void onDisabled(Context context){scheduleRollover(context);}
     protected int layoutResource(){return R.layout.widget_calendar;}
     @Override public void onReceive(Context context,Intent intent){
         super.onReceive(context,intent);
         String action=intent.getAction();
+        if(WidgetPanels.TOGGLE.equals(action)&&kind(getClass())>=6){
+            int id=intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID,AppWidgetManager.INVALID_APPWIDGET_ID);
+            AppWidgetManager manager=AppWidgetManager.getInstance(context);
+            if(ownsWidget(manager.getAppWidgetIds(new ComponentName(context,getClass())),id)){
+                WidgetPanels.toggle(context,id);
+                render(context,manager,id,layoutResource(),kind(getClass()));
+            }
+            return;
+        }
         if(ROLLOVER.equals(action)||Intent.ACTION_DATE_CHANGED.equals(action)||Intent.ACTION_TIME_CHANGED.equals(action)||
            Intent.ACTION_TIMEZONE_CHANGED.equals(action)||Intent.ACTION_BOOT_COMPLETED.equals(action)||
            Intent.ACTION_MY_PACKAGE_REPLACED.equals(action)||Intent.ACTION_CONFIGURATION_CHANGED.equals(action)){
@@ -75,6 +91,8 @@ public class CalendarWidget extends AppWidgetProvider {
         updateProvider(context,manager,UpcomingWidget.class,R.layout.widget_calendar_large);
         updateProvider(context,manager,GospelWidget.class,R.layout.widget_calendar_large);
         updateProvider(context,manager,IconWidget.class,R.layout.widget_calendar_large);
+        updateProvider(context,manager,MonthWidget.class,R.layout.widget_panel);
+        updateProvider(context,manager,PatristicWidget.class,R.layout.widget_panel);
         scheduleRollover(context);
     }
     private static void updateProvider(Context context,AppWidgetManager manager,Class<?> type,int layout){
@@ -86,6 +104,8 @@ public class CalendarWidget extends AppWidgetProvider {
         if(type==UpcomingWidget.class)return 3;
         if(type==GospelWidget.class)return 4;
         if(type==IconWidget.class)return 5;
+        if(type==MonthWidget.class)return 6;
+        if(type==PatristicWidget.class)return 7;
         return 0;
     }
     private static void render(Context context,AppWidgetManager manager,int id,int layout,int kind){
@@ -93,6 +113,10 @@ public class CalendarWidget extends AppWidgetProvider {
         Bundle size=manager.getAppWidgetOptions(id);
         int width=size.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH,0);
         int height=size.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT,0);
+        if(kind==6||kind==7){
+            WidgetPanels.render(context,manager,id,width,height,kind==6);
+            return;
+        }
         if(width>0 && height>0) {
             layout=height<76 || width<155 ? R.layout.widget_calendar_compact :
                 height>=120 && width>=240 ? R.layout.widget_calendar_large : R.layout.widget_calendar;

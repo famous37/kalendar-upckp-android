@@ -1,3 +1,4 @@
+import {attachWeekWidgets} from './week-widgets.mjs';
 import {serviceChoices,openOffice,inlineOffice} from './service-reader.mjs';
 import {showOfflinePacks} from './offline-packs.mjs';
 import {showPsalter} from './psalter.mjs';
@@ -194,7 +195,8 @@ function quickWeek(){
     '<button type="button" class="scripture-ref" data-action="passage">'+esc(t)+'</button>':'<p>'+esc(t)+'</p>').join('');
  }).join('');
  const art=!w||!state.icons?'':'<h3>'+tr('Ікона дня','Icon of the day')+'</h3><button data-action="art" class="art"><img loading="lazy" style="max-height:38vh;object-fit:contain" src="./data/art/'+esc(w.id)+'.webp" alt="'+esc(state.lang==='en'?titleEn(w):w.title)+'"></button>';
- open(tr('Огляд тижня','Week at a glance'),'<article class="rubrics"><p>'+esc(weekday(j)+' · '+fd(e.civil))+'</p>'+html+art+'</article>','week');
+ open(tr('Огляд тижня','Week at a glance'),'<article class="rubrics"><p>'+esc(weekday(j)+' · '+fd(e.civil))+'</p>'+html+'<section data-week-widgets></section>'+art+'</article>','week');
+ attachWeekWidgets({root:document.querySelector('#dialog [data-week-widgets]'),j,lang:state.lang,style:styleIndex(),rec,tr,esc,fd,monthNom,androidDetails});
 }
 function upcoming(){
  return nextFeasts(state.j,MAX_JDN,rec,exactTitles).map(({e,label})=>result(e,label)).join('')||

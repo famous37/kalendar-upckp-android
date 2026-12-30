@@ -108,6 +108,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 38. Коли розділ «До богослужіння» стоїть першим, читання й устав показано на головній. За ввімкненої вечірньої підготовки вони переходять на завтра без зміни цивільної дати. Test the switch at 18:00 in both languages, keep pinned dates and hidden sections intact.
 
+39. Мінікалендар і святоотцівські уривки. Перевірено зв’язок 18 уривків із джерелами. Two new Android widgets and web week panels show a month and a linked reading. Keep source titles when no excerpt is verified.
+
 ### Повторна перевірка · Reproduce
 
 Run with the extracted web preview as the first directory and the APK as the last argument to the Python checker.
