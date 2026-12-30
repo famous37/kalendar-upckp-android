@@ -12,6 +12,13 @@ def report(folder,output):
     for n,_,d,_ in json.loads(files['lives-uk/index.json']).values():dates[n].update(d)
     whole={n:k for k in (253,259,262) for n in codes(k)}
     whole.update({'0656':263,'1078':260,'0531':260,'0532':260,'0838':260})
+    from check_short import patches
+    for code,(stage,u,e) in patches()[0].items():
+        if [json.loads(files['lives-uk/'+p+code+'.json']) for p in ('','en-')]==[u,e]:
+            whole[code]=stage
+    arethas=[line.split("\t")[1:] for line in (here/"arethas-271.tsv").read_text().splitlines()]
+    if list(map(list,zip(*arethas)))==[json.loads(files["lives-uk/"+p+"0216.json"]) for p in ("","en-")]:
+        whole["0216"]=271
     partial=codes(255)|codes(260)|{'1562','1600','1610'}
     rows=[]
     for n,days in dates.items():

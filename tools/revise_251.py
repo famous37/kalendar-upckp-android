@@ -28,6 +28,12 @@ def revise(source,target,edition=4):
         n,i,u,e=row.split('\t')
         fixes.setdefault(n,{})[int(i)]=(u,e)
     short=patches()[0] if edition>=4 else {}
+    if edition>=4:
+        for line in (here/"arethas-271.tsv").read_text().splitlines():
+            n,a,b=line.split("\t")
+            _,u,e=short.setdefault(n,(271,[],[]))
+            u.append(a)
+            e.append(b)
     result={}
     _,aliases,base=calendar()
     calendar_originals=[v for k,v in base.items() if aliases.get(k,k)==""]
