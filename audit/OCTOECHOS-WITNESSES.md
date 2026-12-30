@@ -118,3 +118,11 @@ The closing cue follows each Slavonic source record. The Friday Ukrainian web tr
 Сім розділів, 31 позиція. З них 28 нових двомовних записів, три стихири спільні з понеділком. Усі позиції зіставлено з українським виданням. У слов’янському тексті 30 збігів після унормування. Для сідального про Йордан другий свідок пояснює синтаксу в дужках. Стихири Предтечі подано без умови про брак Мінеї. У мученичому після другої кафизми у вівторок молимо про спрямування життя, у середу — про мир.
 
 The Greek witness provides 30 corresponding stanzas. It places the martyr hymn after the third recitation and lacks the second Slavonic sessional hymn there. The Slavonic, Ukrainian and Greek witnesses confirm that John immersed the Fountain of compassion in the Jordan. Both translations await local review.
+
+### Середа, глас 2 · Wednesday, Tone 2
+
+[Слов’янське видання](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/2_4.html) · [Паралельний текст](https://blagovist.info/oktoikh-hlas-2-sereda) · [Додаткова звірка](https://octoechos.org/t2-4-wednesday.html) · [Вечірня у вівторок](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-2-vivtorok/) · [Середа](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-2-sereda/) · [Грецький Октоїх](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone2Wed.htm).
+
+Сім розділів, 31 позиція. З них 29 нових двомовних записів, спільний з вівторком сідальний та спільний з понеділком перший тропар блаженних. Для трьох Богородичних стихир на випадок, коли немає Мінеї, у трьох слов’янських свідках зазначено глас 8, а в українському — той самий глас, що й попередні стихири. Умову збережено, розбіжність задокументовано без автоматичного вибору наспіву. В заключному хрестобогородичному на «Господи, взиваю» читання про духовне Світло підтверджують два слов’янські свідки й українське видання.
+
+All 31 positions have Ukrainian counterparts. The parallel Slavonic text agrees in 30 normalised stanzas, with the Light variant at line 115. The 18 Greek locators include aposticha placed at different offices. The Slavonic sequence governs both reading translations, pending local review.
