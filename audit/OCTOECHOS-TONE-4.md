@@ -251,3 +251,28 @@ Friday Compline for liturgical Saturday. The Bogorodichnik adds a refrain at 32 
 - The reading is reconciliation with God. The order specifies Lord, have mercy three times, Glory and Both now before this hymn.
 - This irmos identifies Babylon, as in Heirmologion 650. Other hymns of the youths in the furnace have different words.
 - The Slavonic closing order agrees with Ukrainian 384 in specifying a prostration and a single troparion.
+
+## Tone 4 Monday matins canons
+
+The two groups by ode contain 6,6,6,6,6,6,6,6 and 4,4,5,4,4,4,4,4 positions. The 81 written positions expand to 87 with the six explicit repetitions. The first seven irmoi of the second canon refer to those of the first canon. The first canon shares the ninth irmos with Tuesday Compline.
+
+The repository renderer checked the isolated 81-position selection in Ukrainian and English. The 16 groups contain 65 new bilingual records and 16 references. All references resolved. Translations are working drafts for editorial review.
+
+- [Source](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/4_2.html)
+- [Parallel source](https://octoechos.org/t4-2-monday.html)
+- [Greek comparison](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone4Mon.htm)
+- [Ukrainian comparison source](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-4-ponedilok/)
+
+Compared on 2026-12-30. Slavonic 178–339, parallel 582–744, Ukrainian 51–208 and Greek 108–642. Greek and Ukrainian locators for the seven repeated irmoi mark cues, not reprinted texts.
+
+Monday Matins. Interleave both canons by ode. Six repetitions are prescribed in the angelic canon. Ode nine gives an independent second irmos and has no repeat sign. Sing the Magnificat after ode eight. The final cue for It is truly meet includes a bow.
+
+- The first acrostic is printed in Slavonic. The name Joseph follows it in Greek 110 only. The second acrostic is supplied by Greek 155–157. No second author is given.
+- Both Slavonic witnesses and Ukrainian 69, 88, 127, 146, 165 and 183 mark six stanzas twice. Here the Slavonic participle refers to the angels. The Greek 166 participle refers to the petitioner.
+- The ending follows the Slavonic wording about the birth. Greek 181 refers to knowledge of the Spirit.
+- The Slavonic and Ukrainian witnesses speak of singing with the ranks on high. Greek 232 has an invitation to imitate them.
+- The heading calls this a Theotokion. As in Greek 379 the addressee is Christ, born of the Virgin.
+- The solitary beast is read with the parallel Slavonic 708 and Greek 528. Ukrainian 175 names a rhinoceros. Both Slavonic texts have a vineyard cultivated by the Spirit. The Greek continuation differs.
+- The first canon has the irmos of Eve and the Virgin. The ninth ode of the angels has a different irmos and no instruction to repeat any stanza.
+- Greek 629 clarifies the terms for begetting the Son and the procession of the Spirit. The angels are addressed in the vocative as in both Slavonic witnesses.
+- The closing instruction includes a bow after It is truly meet in Slavonic 339, parallel 744 and Ukrainian 208.

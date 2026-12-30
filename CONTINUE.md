@@ -12,7 +12,7 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 ### Наступний блок · Next work
 
-- Етап 170. Додати канони понеділка четвертого гласу та перевірити шість повторів у каноні ангелам. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
+- Етап 171. Додати покаянний канон і канон Предтечі на вівторок четвертого гласу. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
 - Check Greek, Slavonic and Ukrainian witnesses. Keep the independent counts in `tools/octoechos_edition.py` aligned with the checked sources, including first lines, explicit repetitions and any variants in the Saturday condition. Review both generated indices with `python3 tools/build-octoechos.py --refresh-index`. Keep one commit per block.
 - Для 25 травня при збігу з Вознесінням потрібен окремий місцевий припис. Слово «спасительному» лишено без наголосу до прямого підтвердження. The 25 May coincidence and the unmarked adjective still need direct local evidence.
 
@@ -373,6 +373,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 168. Встановлення залежностей браузера винесено в окремий крок. Повільне отримання пакетів Ubuntu на етапі 141 забрало майже весь попередній час перевірки. Набір команд, перелік браузерів, права й перевірки Android залишилися без змін.
 
 169. Повечір’я на суботу четвертого гласу. Усі шість повечір’їв звірено. В обох читачах покажчик тепер окремо позначає відсутність закінчення в джерелі. Звичайні записи й далі вимагають його наявности.
+
+170. На утрені понеділка четвертого гласу 81 позиція. У двох канонах спільні сім ірмосів. Перевірено шість вказівок на повтор і поклін після «Достойно є».
 
 ### Повторна перевірка · Reproduce
 
