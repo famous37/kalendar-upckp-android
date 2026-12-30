@@ -4,13 +4,16 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 ## Звідки продовжити · Resume here
 
-[Поточний огляд 24 пунктів · Current coverage](STATUS-NEXT.md) · [Відновлення · Recovery](RESTORE.md) · [Код · Source](https://github.com/famous37/kalendar-upckp-android/commit/a99426935d12f72bb9b5b06822bf585bbb99dfb5) · [Тести · Actions](https://github.com/famous37/kalendar-upckp-android/actions/runs/52754220788)
+[Поточний огляд 24 пунктів · Current coverage](STATUS-NEXT.md) · [Відновлення · Recovery](RESTORE.md) · [Код · Source](https://github.com/famous37/kalendar-upckp-android/commit/908349ea9f0c7ab9406945af6ecb116ddfea72b4) · [Тести · Actions](https://github.com/famous37/kalendar-upckp-android/actions/runs/52774325961)
 
-Актуальна тестова версія **4.3.0-alpha.5** з етапу 205. [Встановлення, можливості й обмеження](STATUS-NEXT.md). Попередні тестові версії мають інший підпис. Збережіть і перевірте копію записів перед переходом. Стабільну програму залиште на пристрої.
+Актуальна тестова версія **4.3.0-alpha.7** з етапу 221. [Встановлення, можливості й обмеження](STATUS-NEXT.md). Попередні тестові версії мають інший підпис. Збережіть і перевірте копію записів перед переходом. Стабільну програму залиште на пристрої.
 
-Use the branch tip for development. The tested package comes from stage 205. Do not use an older test build for installation. Back up personal records outside the app before switching test certificates.
+Use the branch tip for development. The tested package comes from stage 221. Do not use an older test build for installation. Back up personal records outside the app before switching test certificates.
 
 ### Подальші перевірки · Follow-up
+
+- Продовжувати редакцію українських житій. Установлено 96 записів різної довжини. Для 88 дат є принаймні один вбудований запис, для 8 дат наявні всі нерухомі записи. Перевірка нижче рахує окремо вбудовані тексти й необов’язкові адреси для приватного читання.
+- На фізичному пристрої випробувати повне збереження річної збірки, переривання Wi-Fi, повторне відкриття без мережі та відновлення власної копії. Збережені читачем тексти не вносити до відкритого репозиторію без дозволу.
 
 - Перед публічним випуском перевірити нагадування після перезапуску телефону, TalkBack, друк і перенесення даних на фізичному пристрої.
 
@@ -476,6 +479,8 @@ Use the branch tip for development. The tested package comes from stage 205. Do 
 
 221. На 4 січня, 28 і 30 серпня розмежовано імена в довгих переліках обома мовами. Перевіряється однакова послідовність посилань у двох версіях. Перевірено розміщення джерел і збереження абзаців житія, що починаються словами «Інші святі». Річна збірка посилається на 1 667 різних сторінок для особистого читання.
 
+222. Перевірено пакет етапу 221. Пройшли 213 модульних тестів та 62 перевірки Android без мережі. Звірено 1 000 спільних ресурсів. Додано перевірку реального покриття вбудованими текстами та кроки перенесення збірки. Повне збереження річного комплекту на фізичному телефоні залишається неперевіреним.
+
 ### Повторна перевірка · Reproduce
 
 Use the extracted web preview as `preview`. The final comparisons also need previews from stage 190 and alpha.2.
@@ -489,6 +494,7 @@ python3 tools/test-calendar-languages.py
 python3 -B tools/test-patristic-boundaries.py preview/data
 node tools/test-calendar-backup-privacy.mjs
 node tools/audit-commemorations.mjs preview
+node tools/audit-offline-lives.mjs preview
 python3 tools/check-bilingual-packs.py preview/data
 python3 tools/check-ylt.py
 node tools/test-scripture-reader.mjs preview/data
