@@ -1,0 +1,907 @@
+{
+  "preview": "f3e2d810b26e41aa6265c2299eb5c276ce3274ed",
+  "dateRange": [
+    {
+      "lang": "uk",
+      "from": 2026,
+      "to": 2030,
+      "days": 5478,
+      "groups": 12655,
+      "resolvedRows": 12626,
+      "withEditionNumbering": 12636,
+      "includingComparison": 12636,
+      "referenceRows": 12636,
+      "references": 899,
+      "withCommentary": 171,
+      "unresolved": {
+        "Рим14:19-23,16:25-27": 10
+      }
+    },
+    {
+      "lang": "en",
+      "from": 2026,
+      "to": 2030,
+      "days": 5478,
+      "groups": 12655,
+      "resolvedRows": 12496,
+      "withEditionNumbering": 12516,
+      "includingComparison": 12636,
+      "referenceRows": 12636,
+      "references": 899,
+      "withCommentary": 535,
+      "unresolved": {
+        "Joel3:12-21": 10,
+        "Rom14:19-23,16:25-27": 10,
+        "Prov1:1-20": 10,
+        "Prov3:34-4:22": 10,
+        "Prov8:32-9:11": 10,
+        "Prov10:31-11:12": 10,
+        "Prov12:23-13:9": 10,
+        "Prov15:20-16:9": 10,
+        "Prov21:3-21": 10,
+        "Prov23:15-24:5": 10,
+        "Ezek1:1-20": 10,
+        "Acts8:26-39": 10,
+        "Acts15:5-34": 10,
+        "Lk17:26-37": 10
+      }
+    }
+  ],
+  "dayCoverage": [
+    {
+      "year": 2027,
+      "style": "julian",
+      "lang": "uk",
+      "days": 365,
+      "icon": 222,
+      "unmatched": 21,
+      "rank": 53,
+      "withServices": 365,
+      "seeReadings": 34,
+      "missed": 0,
+      "unmatchedKeys": 19
+    },
+    {
+      "year": 2027,
+      "style": "julian",
+      "lang": "en",
+      "days": 365,
+      "icon": 222,
+      "unmatched": 21,
+      "rank": 53,
+      "withServices": 365,
+      "seeReadings": 34,
+      "missed": 0,
+      "unmatchedKeys": 19
+    },
+    {
+      "year": 2027,
+      "style": "revised",
+      "lang": "uk",
+      "days": 365,
+      "icon": 221,
+      "unmatched": 22,
+      "rank": 53,
+      "withServices": 365,
+      "seeReadings": 33,
+      "missed": 0,
+      "unmatchedKeys": 20
+    },
+    {
+      "year": 2027,
+      "style": "revised",
+      "lang": "en",
+      "days": 365,
+      "icon": 221,
+      "unmatched": 22,
+      "rank": 53,
+      "withServices": 365,
+      "seeReadings": 33,
+      "missed": 0,
+      "unmatchedKeys": 20
+    },
+    {
+      "year": 2027,
+      "style": "gregorian",
+      "lang": "uk",
+      "days": 365,
+      "icon": 219,
+      "unmatched": 18,
+      "rank": 0,
+      "withServices": 0,
+      "seeReadings": 316,
+      "missed": 0,
+      "unmatchedKeys": 17
+    },
+    {
+      "year": 2027,
+      "style": "gregorian",
+      "lang": "en",
+      "days": 365,
+      "icon": 219,
+      "unmatched": 18,
+      "rank": 0,
+      "withServices": 0,
+      "seeReadings": 316,
+      "missed": 0,
+      "unmatchedKeys": 17
+    }
+  ],
+  "serviceRoles": [
+    {
+      "year": 2027,
+      "calendar": "julian",
+      "lang": "uk",
+      "dates": 365,
+      "total": 6570,
+      "sections": 2235,
+      "withReadings": 361,
+      "empty": 516
+    },
+    {
+      "year": 2027,
+      "calendar": "julian",
+      "lang": "en",
+      "dates": 365,
+      "total": 6570,
+      "sections": 2235,
+      "withReadings": 361,
+      "empty": 516
+    },
+    {
+      "year": 2027,
+      "calendar": "revised",
+      "lang": "uk",
+      "dates": 365,
+      "total": 6570,
+      "sections": 2232,
+      "withReadings": 362,
+      "empty": 501
+    },
+    {
+      "year": 2027,
+      "calendar": "revised",
+      "lang": "en",
+      "dates": 365,
+      "total": 6570,
+      "sections": 2232,
+      "withReadings": 362,
+      "empty": 501
+    },
+    {
+      "year": 2027,
+      "calendar": "gregorian",
+      "lang": "uk",
+      "dates": 365,
+      "total": 6570,
+      "sections": 414,
+      "withReadings": 49,
+      "empty": 0
+    },
+    {
+      "year": 2027,
+      "calendar": "gregorian",
+      "lang": "en",
+      "dates": 365,
+      "total": 6570,
+      "sections": 414,
+      "withReadings": 49,
+      "empty": 0
+    }
+  ],
+  "print": {
+    "browser": "Chromium",
+    "paper": [
+      "A4",
+      "A5",
+      "A6"
+    ],
+    "files": 96,
+    "pages": 438,
+    "linksDecoded": 2016,
+    "results": [
+      {
+        "case": "empty-uk-A4-0",
+        "pages": 1,
+        "rows": 7,
+        "read": 7,
+        "problems": []
+      },
+      {
+        "case": "empty-uk-A4-1",
+        "pages": 4,
+        "rows": 31,
+        "read": 31,
+        "problems": []
+      },
+      {
+        "case": "empty-uk-A4-2",
+        "pages": 5,
+        "rows": 40,
+        "read": 40,
+        "problems": []
+      },
+      {
+        "case": "empty-uk-A4-3",
+        "pages": 1,
+        "rows": 6,
+        "read": 6,
+        "problems": []
+      },
+      {
+        "case": "empty-uk-A5-0",
+        "pages": 2,
+        "rows": 7,
+        "read": 7,
+        "problems": []
+      },
+      {
+        "case": "empty-uk-A5-1",
+        "pages": 5,
+        "rows": 31,
+        "read": 31,
+        "problems": []
+      },
+      {
+        "case": "empty-uk-A5-2",
+        "pages": 7,
+        "rows": 40,
+        "read": 40,
+        "problems": []
+      },
+      {
+        "case": "empty-uk-A5-3",
+        "pages": 1,
+        "rows": 6,
+        "read": 6,
+        "problems": []
+      },
+      {
+        "case": "empty-uk-A6-0",
+        "pages": 2,
+        "rows": 7,
+        "read": 7,
+        "problems": []
+      },
+      {
+        "case": "empty-uk-A6-1",
+        "pages": 8,
+        "rows": 31,
+        "read": 31,
+        "problems": []
+      },
+      {
+        "case": "empty-uk-A6-2",
+        "pages": 11,
+        "rows": 40,
+        "read": 40,
+        "problems": []
+      },
+      {
+        "case": "empty-uk-A6-3",
+        "pages": 2,
+        "rows": 6,
+        "read": 6,
+        "problems": []
+      },
+      {
+        "case": "empty-en-A4-0",
+        "pages": 1,
+        "rows": 7,
+        "read": 7,
+        "problems": []
+      },
+      {
+        "case": "empty-en-A4-1",
+        "pages": 4,
+        "rows": 31,
+        "read": 31,
+        "problems": []
+      },
+      {
+        "case": "empty-en-A4-2",
+        "pages": 5,
+        "rows": 40,
+        "read": 40,
+        "problems": []
+      },
+      {
+        "case": "empty-en-A4-3",
+        "pages": 1,
+        "rows": 6,
+        "read": 6,
+        "problems": []
+      },
+      {
+        "case": "empty-en-A5-0",
+        "pages": 2,
+        "rows": 7,
+        "read": 7,
+        "problems": []
+      },
+      {
+        "case": "empty-en-A5-1",
+        "pages": 5,
+        "rows": 31,
+        "read": 31,
+        "problems": []
+      },
+      {
+        "case": "empty-en-A5-2",
+        "pages": 7,
+        "rows": 40,
+        "read": 40,
+        "problems": []
+      },
+      {
+        "case": "empty-en-A5-3",
+        "pages": 1,
+        "rows": 6,
+        "read": 6,
+        "problems": []
+      },
+      {
+        "case": "empty-en-A6-0",
+        "pages": 2,
+        "rows": 7,
+        "read": 7,
+        "problems": []
+      },
+      {
+        "case": "empty-en-A6-1",
+        "pages": 8,
+        "rows": 31,
+        "read": 31,
+        "problems": []
+      },
+      {
+        "case": "empty-en-A6-2",
+        "pages": 11,
+        "rows": 40,
+        "read": 40,
+        "problems": []
+      },
+      {
+        "case": "empty-en-A6-3",
+        "pages": 2,
+        "rows": 6,
+        "read": 6,
+        "problems": []
+      },
+      {
+        "case": "long-uk-A4-0",
+        "pages": 2,
+        "rows": 7,
+        "read": 7,
+        "problems": []
+      },
+      {
+        "case": "long-uk-A4-1",
+        "pages": 4,
+        "rows": 31,
+        "read": 31,
+        "problems": []
+      },
+      {
+        "case": "long-uk-A4-2",
+        "pages": 5,
+        "rows": 40,
+        "read": 40,
+        "problems": []
+      },
+      {
+        "case": "long-uk-A4-3",
+        "pages": 2,
+        "rows": 6,
+        "read": 6,
+        "problems": []
+      },
+      {
+        "case": "long-uk-A5-0",
+        "pages": 2,
+        "rows": 7,
+        "read": 7,
+        "problems": []
+      },
+      {
+        "case": "long-uk-A5-1",
+        "pages": 6,
+        "rows": 31,
+        "read": 31,
+        "problems": []
+      },
+      {
+        "case": "long-uk-A5-2",
+        "pages": 8,
+        "rows": 40,
+        "read": 40,
+        "problems": []
+      },
+      {
+        "case": "long-uk-A5-3",
+        "pages": 2,
+        "rows": 6,
+        "read": 6,
+        "problems": []
+      },
+      {
+        "case": "long-uk-A6-0",
+        "pages": 4,
+        "rows": 7,
+        "read": 7,
+        "problems": []
+      },
+      {
+        "case": "long-uk-A6-1",
+        "pages": 10,
+        "rows": 31,
+        "read": 31,
+        "problems": []
+      },
+      {
+        "case": "long-uk-A6-2",
+        "pages": 13,
+        "rows": 40,
+        "read": 40,
+        "problems": []
+      },
+      {
+        "case": "long-uk-A6-3",
+        "pages": 4,
+        "rows": 6,
+        "read": 6,
+        "problems": []
+      },
+      {
+        "case": "long-en-A4-0",
+        "pages": 2,
+        "rows": 7,
+        "read": 7,
+        "problems": []
+      },
+      {
+        "case": "long-en-A4-1",
+        "pages": 4,
+        "rows": 31,
+        "read": 31,
+        "problems": []
+      },
+      {
+        "case": "long-en-A4-2",
+        "pages": 5,
+        "rows": 40,
+        "read": 40,
+        "problems": []
+      },
+      {
+        "case": "long-en-A4-3",
+        "pages": 2,
+        "rows": 6,
+        "read": 6,
+        "problems": []
+      },
+      {
+        "case": "long-en-A5-0",
+        "pages": 2,
+        "rows": 7,
+        "read": 7,
+        "problems": []
+      },
+      {
+        "case": "long-en-A5-1",
+        "pages": 6,
+        "rows": 31,
+        "read": 31,
+        "problems": []
+      },
+      {
+        "case": "long-en-A5-2",
+        "pages": 8,
+        "rows": 40,
+        "read": 40,
+        "problems": []
+      },
+      {
+        "case": "long-en-A5-3",
+        "pages": 2,
+        "rows": 6,
+        "read": 6,
+        "problems": []
+      },
+      {
+        "case": "long-en-A6-0",
+        "pages": 4,
+        "rows": 7,
+        "read": 7,
+        "problems": []
+      },
+      {
+        "case": "long-en-A6-1",
+        "pages": 10,
+        "rows": 31,
+        "read": 31,
+        "problems": []
+      },
+      {
+        "case": "long-en-A6-2",
+        "pages": 13,
+        "rows": 40,
+        "read": 40,
+        "problems": []
+      },
+      {
+        "case": "long-en-A6-3",
+        "pages": 4,
+        "rows": 6,
+        "read": 6,
+        "problems": []
+      },
+      {
+        "case": "stress-uk-A4-0",
+        "pages": 1,
+        "rows": 7,
+        "read": 7,
+        "problems": []
+      },
+      {
+        "case": "stress-uk-A4-1",
+        "pages": 4,
+        "rows": 31,
+        "read": 31,
+        "problems": []
+      },
+      {
+        "case": "stress-uk-A4-2",
+        "pages": 5,
+        "rows": 40,
+        "read": 40,
+        "problems": []
+      },
+      {
+        "case": "stress-uk-A4-3",
+        "pages": 1,
+        "rows": 6,
+        "read": 6,
+        "problems": []
+      },
+      {
+        "case": "stress-uk-A5-0",
+        "pages": 2,
+        "rows": 7,
+        "read": 7,
+        "problems": []
+      },
+      {
+        "case": "stress-uk-A5-1",
+        "pages": 6,
+        "rows": 31,
+        "read": 31,
+        "problems": []
+      },
+      {
+        "case": "stress-uk-A5-2",
+        "pages": 7,
+        "rows": 40,
+        "read": 40,
+        "problems": []
+      },
+      {
+        "case": "stress-uk-A5-3",
+        "pages": 2,
+        "rows": 6,
+        "read": 6,
+        "problems": []
+      },
+      {
+        "case": "stress-uk-A6-0",
+        "pages": 3,
+        "rows": 7,
+        "read": 7,
+        "problems": []
+      },
+      {
+        "case": "stress-uk-A6-1",
+        "pages": 9,
+        "rows": 31,
+        "read": 31,
+        "problems": []
+      },
+      {
+        "case": "stress-uk-A6-2",
+        "pages": 12,
+        "rows": 40,
+        "read": 40,
+        "problems": []
+      },
+      {
+        "case": "stress-uk-A6-3",
+        "pages": 3,
+        "rows": 6,
+        "read": 6,
+        "problems": []
+      },
+      {
+        "case": "stress-en-A4-0",
+        "pages": 1,
+        "rows": 7,
+        "read": 7,
+        "problems": []
+      },
+      {
+        "case": "stress-en-A4-1",
+        "pages": 4,
+        "rows": 31,
+        "read": 31,
+        "problems": []
+      },
+      {
+        "case": "stress-en-A4-2",
+        "pages": 5,
+        "rows": 40,
+        "read": 40,
+        "problems": []
+      },
+      {
+        "case": "stress-en-A4-3",
+        "pages": 1,
+        "rows": 6,
+        "read": 6,
+        "problems": []
+      },
+      {
+        "case": "stress-en-A5-0",
+        "pages": 2,
+        "rows": 7,
+        "read": 7,
+        "problems": []
+      },
+      {
+        "case": "stress-en-A5-1",
+        "pages": 6,
+        "rows": 31,
+        "read": 31,
+        "problems": []
+      },
+      {
+        "case": "stress-en-A5-2",
+        "pages": 7,
+        "rows": 40,
+        "read": 40,
+        "problems": []
+      },
+      {
+        "case": "stress-en-A5-3",
+        "pages": 2,
+        "rows": 6,
+        "read": 6,
+        "problems": []
+      },
+      {
+        "case": "stress-en-A6-0",
+        "pages": 3,
+        "rows": 7,
+        "read": 7,
+        "problems": []
+      },
+      {
+        "case": "stress-en-A6-1",
+        "pages": 9,
+        "rows": 31,
+        "read": 31,
+        "problems": []
+      },
+      {
+        "case": "stress-en-A6-2",
+        "pages": 12,
+        "rows": 40,
+        "read": 40,
+        "problems": []
+      },
+      {
+        "case": "stress-en-A6-3",
+        "pages": 3,
+        "rows": 6,
+        "read": 6,
+        "problems": []
+      },
+      {
+        "case": "uk-A4-0",
+        "pages": 1,
+        "rows": 7,
+        "read": 7,
+        "problems": []
+      },
+      {
+        "case": "uk-A4-1",
+        "pages": 4,
+        "rows": 31,
+        "read": 31,
+        "problems": []
+      },
+      {
+        "case": "uk-A4-2",
+        "pages": 5,
+        "rows": 40,
+        "read": 40,
+        "problems": []
+      },
+      {
+        "case": "uk-A4-3",
+        "pages": 1,
+        "rows": 6,
+        "read": 6,
+        "problems": []
+      },
+      {
+        "case": "uk-A5-0",
+        "pages": 2,
+        "rows": 7,
+        "read": 7,
+        "problems": []
+      },
+      {
+        "case": "uk-A5-1",
+        "pages": 5,
+        "rows": 31,
+        "read": 31,
+        "problems": []
+      },
+      {
+        "case": "uk-A5-2",
+        "pages": 7,
+        "rows": 40,
+        "read": 40,
+        "problems": []
+      },
+      {
+        "case": "uk-A5-3",
+        "pages": 2,
+        "rows": 6,
+        "read": 6,
+        "problems": []
+      },
+      {
+        "case": "uk-A6-0",
+        "pages": 3,
+        "rows": 7,
+        "read": 7,
+        "problems": []
+      },
+      {
+        "case": "uk-A6-1",
+        "pages": 9,
+        "rows": 31,
+        "read": 31,
+        "problems": []
+      },
+      {
+        "case": "uk-A6-2",
+        "pages": 12,
+        "rows": 40,
+        "read": 40,
+        "problems": []
+      },
+      {
+        "case": "uk-A6-3",
+        "pages": 2,
+        "rows": 6,
+        "read": 6,
+        "problems": []
+      },
+      {
+        "case": "en-A4-0",
+        "pages": 1,
+        "rows": 7,
+        "read": 7,
+        "problems": []
+      },
+      {
+        "case": "en-A4-1",
+        "pages": 4,
+        "rows": 31,
+        "read": 31,
+        "problems": []
+      },
+      {
+        "case": "en-A4-2",
+        "pages": 5,
+        "rows": 40,
+        "read": 40,
+        "problems": []
+      },
+      {
+        "case": "en-A4-3",
+        "pages": 1,
+        "rows": 6,
+        "read": 6,
+        "problems": []
+      },
+      {
+        "case": "en-A5-0",
+        "pages": 2,
+        "rows": 7,
+        "read": 7,
+        "problems": []
+      },
+      {
+        "case": "en-A5-1",
+        "pages": 5,
+        "rows": 31,
+        "read": 31,
+        "problems": []
+      },
+      {
+        "case": "en-A5-2",
+        "pages": 7,
+        "rows": 40,
+        "read": 40,
+        "problems": []
+      },
+      {
+        "case": "en-A5-3",
+        "pages": 2,
+        "rows": 6,
+        "read": 6,
+        "problems": []
+      },
+      {
+        "case": "en-A6-0",
+        "pages": 3,
+        "rows": 7,
+        "read": 7,
+        "problems": []
+      },
+      {
+        "case": "en-A6-1",
+        "pages": 9,
+        "rows": 31,
+        "read": 31,
+        "problems": []
+      },
+      {
+        "case": "en-A6-2",
+        "pages": 12,
+        "rows": 40,
+        "read": 40,
+        "problems": []
+      },
+      {
+        "case": "en-A6-3",
+        "pages": 2,
+        "rows": 6,
+        "read": 6,
+        "problems": []
+      }
+    ]
+  },
+  "assets": {
+    "count": 997,
+    "combinedDigest": "d6a21732958bad94bc01e0d6789776b1fa94396135fefaf333a8e136158dcd30",
+    "uk": {
+      "inventory": 901,
+      "exact": 900,
+      "sameEditionAlternateLabels": 1,
+      "comparisonTranslation": 0
+    },
+    "en": {
+      "inventory": 901,
+      "exact": 887,
+      "sameEditionAlternateLabels": 2,
+      "comparisonTranslation": 12
+    }
+  },
+  "recheck": {
+    "source": "1ba89a149a54a4d48d6636c4c1681a180c010913",
+    "run": 52701869590,
+    "webArtifactSha256": "a732721bdc06d8f36a915c26675edbd9b83f3a58a7734f00d81fcd257b95a3a3",
+    "matchedReports": [
+      "dateRange",
+      "serviceRoles"
+    ],
+    "androidUnitTests": 182,
+    "androidLintErrors": 0,
+    "androidLintWarnings": 58,
+    "apkBuilt": false,
+    "deviceTestsExecuted": false
+  }
+}

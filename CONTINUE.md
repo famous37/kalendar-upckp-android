@@ -4,21 +4,21 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 ## Звідки продовжити · Resume here
 
-- Останній перевірений код [131ed964b7bb](https://github.com/famous37/kalendar-upckp-android/commit/131ed964b7bb92d448e37bc4012f3295121d1cc3). [Результати перевірок та пакети](https://github.com/famous37/kalendar-upckp-android/actions/runs/52693851578). Збірки GitHub Actions зберігаються 14 днів. Починайте нові зміни з вершини гілки `dev/calendar-next`, щоб зберегти також останні записи перевірки.
-- Start from the current branch tip, including the audit and this log. Build with the pinned Bible input and workflow from the verified commit. Include `[device]` in the commit title for Android emulator checks. Changes to the APK or site require validation on both platforms. Release signing, main and live Pages were left unchanged.
-- [Перевірка · How to test](TESTING-NEXT.md). Імена та дні пам’яті вибирає користувач. Календар не призначає святим професій чи життєвих ролей.
+[Поточний огляд 24 пунктів · Current coverage](STATUS-NEXT.md) · [Код · Source](https://github.com/famous37/kalendar-upckp-android/commit/1ba89a149a54a4d48d6636c4c1681a180c010913) · [Тести · Actions](https://github.com/famous37/kalendar-upckp-android/actions/runs/52701869590)
 
-- [Аудит усіх 24 пунктів · Full scope review](AUDIT-4.3.0-alpha.2.md). Остання тестова версія 4.3.0-alpha.2 має часткове покриття. Перед новим етапом перевірити перелік прогалин. The audit separates implementation status from successful tests.
+Починайте з вершини `dev/calendar-next`. Після етапів 30–61 нового APK ще немає. Звичайна перевірка компілює Android і тести та будує тимчасову браузерну версію. Стабільна гілка й GitHub Pages без змін. Іменини та дні пам’яті вибирає людина. Зберігайте обмеження щодо невстановлених зображень і липневого фраґмента КП-215.
+
+Start at the branch tip, including the latest review. Preserve one commit per stage and validate both languages. Avoid the device packaging marker during source work. Reserve the next distinct test version and its signing strategy before packaging. See the current review for the remaining source and hardware checks.
 
 ### Наступний блок · Next work
 
-1. Додати окремі режими священника, дяка й реґента для звірених служб та оновити формат резервної копії зі зворотною сумісністю. Build the missing service views and migrate preferences and reminders safely.
-2. Звірити нумерацію віршів за виданнями. У пакеті з 901 біблійного покликання залишилося 1 українське й 14 англійських без точної відповідности. Повний список міститься в аудиті. Only introduce a verse mapping with documented edition evidence and boundary tests.
-3. Розширювати синаксар і святоотцівські тлумачення. Зберігати окремі джерела кожною мовою. Distinguish a whole work linked to a reading from a direct verse commentary.
-4. Доповнювати ранґи, поєднання й перенесення служб за звіреним уставом. Зберегти пояснення для варіянтів, що залежать від парафії. A complete Typikon and a full service book remain outside this alpha’s coverage.
-5. Перевірити на фізичному телефоні віджети після опівночі, друк A4, сповіщення та відновлення після оновлення. Емулятор перевірено на Android 15, API 35. Test a physical Android 17 device before promoting the build. Review the 61 Android lint warnings, including localisation and accessibility.
+- Звірити потрібні уставні приписи й повні тексти з виданнями УПЦ КП. Сім груп Маркових глав описано в [реєстрі](audit/MARK_CHAPTERS.md). Do not silently transfer unverified services.
+- Опрацювати відсутні двомовні житія, піснеспіви, святоотцівські пояснення та 23 спірні прив’язки у 17 англійських уривках. Keep edition labels and comparison translations separate.
+- Перевірити попередження Lint та можливість окремого постачання додаткових файлів Android. Check packaging only once the content is ready. Earlier certificates and tests belong to the historical build below.
 
-### Пакети · SHA-256
+### Попередні пакети · Historical 4.3.0-alpha.2 only
+
+[Попередній код](https://github.com/famous37/kalendar-upckp-android/commit/131ed964b7bb92d448e37bc4012f3295121d1cc3) · [Старий огляд](AUDIT-4.3.0-alpha.2.md) · [Інструкція для alpha.2](TESTING-NEXT.md)
 
 | File | SHA-256 |
 | --- | --- |
@@ -154,17 +154,24 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 61. Із підготовки та кожного режиму читача можна відкрити покажчики богослужбових книг. Seven UOC-KP indexes in Ukrainian and six separate English resources. Online only, no automatic download and no inferred appointments.
 
+62. Огляд усіх 24 пунктів, звіти та поточний стан збережено. The reports refer to source 1ba89a1. Normal CI passed on both platforms without creating a test APK. The five-year and service-role reports matched the earlier measurements.
+
 ### Повторна перевірка · Reproduce
 
-Run with the extracted web preview as the first directory and the APK as the last argument to the Python checker.
+Use the extracted browser artifact from the verified run as `preview`. A raw repository checkout does not contain the generated engine and Bible packs.
 
 ```sh
-node tools/audit-calendar-preview.mjs docs 2026 2030
-node tools/audit-day-coverage.mjs docs 2027
-python3 tools/check-bilingual-packs.py docs/data Kalendar-UPCKP-4.3.0-alpha.2.apk
+python3 tools/check-bilingual-packs.py preview/data
+python3 tools/check-ylt.py
+node tools/test-scripture-reader.mjs preview/data
+node tools/test-calendar-psalter.mjs preview/data
+ART_DIR=preview/data/art node tools/test-calendar-saint-library.mjs
+node tools/audit-calendar-preview.mjs preview 2026 2030
+node tools/audit-day-coverage.mjs preview 2027
+node tools/audit-service-roles.mjs preview 2027
 ```
 
-For 2026–2030, each language has 5,478 date/style combinations and 12,636 rows with recognised Scripture references. Exact matches account for 12,626 Ukrainian and 12,496 English rows. These are occurrences, not distinct verses. Same date, fixed calendar, feast flag, artwork key, service rank and fasting degree across languages. This is a software comparison, not a liturgical peer review. The 995 shared files are the Synaxarion, Psalter, Scripture and linked commentary assets. Combined digest `4a99e50db1655340f7632d5b3302514a0acd5ac4bd67fe5ebbe490f2bcba9478`.
+Do not compare the new preview with a historical APK. Check files against an APK from the same source revision when packaging resumes.
 
 ## План · Scope
 - 24, 16. Спільна логіка і пошук · Parity, rank coverage, reading and service filters.
