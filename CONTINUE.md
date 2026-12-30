@@ -1,3 +1,5 @@
+[Етапи 247–250 · Друга редакція житій alpha.10](audit/alpha10-r2.md)
+
 [Етапи 239–246 · Особисте видання 4.3.0-alpha.10](audit/alpha10.md)
 
 # Церковний календар · Orthodox Church Calendar
