@@ -14,6 +14,14 @@ final class ServicePage {
         for(String title:CommemorationUi.titles(date,date.record(a.data)))ui.above(body,ui.body(title,ui.ink),6);
         body.addView(ui.link(R.drawable.ic_book,en?"Readings and rubrics":"Читання та устав","",()->LiturgicalDetails.show(a,date)));
         body.addView(ui.link(R.drawable.ic_book,en?"Psalter":"Псалтир",en?"20 kathismas":"20 кафизм",()->PsalterReader.show(a,date)));
+        ui.heading(body,en?"Service reader":"Читання за службами");
+        String[] labels=ServicePlan.roles(en);
+        String[] descriptions=en?new String[]{"Rubrics and special orders","Readings and kathismas","Tones and chants"}:
+                new String[]{"Устав і особливості служби","Читання й кафизми","Гласи та піснеспіви"};
+        for(int i=0;i<labels.length;i++){
+            int role=i;
+            body.addView(ui.link(0,labels[i],descriptions[i],()->OfficeReader.show(a,date,role)));
+        }
         List<ServiceTexts.Section> sections=ServiceTexts.forDay(date.jdn,date.calendarStyle,en);
         if(!sections.isEmpty()){
             ui.heading(body,en?"For the reader and choir":"Для читця й хору");

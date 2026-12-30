@@ -1,0 +1,105 @@
+package com.shlemko.upckpcalendar;
+
+import android.content.SharedPreferences;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import java.util.List;
+
+/** One bounded reading position per role. The cursor belongs to a day, style, office and language. */
+final class OfficeReader {
+    private final MainActivity activity;
+    private final CalendarUi ui;
+    private final ChurchDate date;
+    private final boolean en;
+    private final int role;
+    private final String[] offices;
+    private final ServicePlan plan;
+    private final LinearLayout page;
+    private final ScrollView scroll;
+    private final CalendarDialog dialog;
+    private final SharedPreferences prefs;
+    private final String key,context;
+    private int office,zoom,generation;
+    private boolean restoring;
+    private static final int RANGE=10000;
+    private static final float[] SIZE={1,1.18f,1.4f,1.65f};
+
+    static void show(MainActivity a,ChurchDate date,int role){
+        if(role>=0&&role<=2)new OfficeReader(a,date,role).open();
+    }
+    private OfficeReader(MainActivity a,ChurchDate d,int role){
+        activity=a;ui=a.ui;date=d;this.role=role;
+        en="en".equals(date.locale.getLanguage());offices=ServicePlan.offices(en);
+        prefs=a.getSharedPreferences("office_reader",0);key="cursor"+role;
+        context=d.jdn+"/"+d.calendarStyle.ordinal()+"/"+en;
+        plan=ServicePlan.forDay(a,d);
+        page=ui.page();scroll=ui.scroll(page);
+        dialog=new CalendarDialog(a,ServicePlan.roles(en)[role],scroll);
+    }
+    private int bounded(String field,int limit){
+        try{int value=prefs.getInt(field,0);return value>=0&&value<limit?value:0;}
+        catch(ClassCastException invalid){return 0;}
+    }
+    private int position(){
+        int height=page.getHeight()+scroll.getPaddingTop()+scroll.getPaddingBottom()-scroll.getHeight();
+        return height>0?Math.round(RANGE*Math.min(1f,Math.max(0f,scroll.getScrollY()/(float)height))):0;
+    }
+    private void remember(){
+        if(restoring)return;
+        prefs.edit().putString(key,context).putInt(key+"_office",office).putInt(key+"_top",position()).putInt("size",zoom).apply();
+    }
+    private void open(){
+        int top=0;
+        try{if(context.equals(prefs.getString(key,""))){office=bounded(key+"_office",offices.length);top=bounded(key+"_top",RANGE+1);}}
+        catch(ClassCastException ignored){}
+        zoom=bounded("size",SIZE.length);
+        scroll.setKeepScreenOn(true);
+        dialog.action(en?"Select service":"Вибрати службу",()->CalendarDialog.choose(activity,
+                en?"Service":"Богослужіння",offices,office,selected->{
+                    if(office!=selected){office=selected;render(0);}
+                }));
+        dialog.secondaryAction(en?"Text size":"Розмір тексту",()->CalendarDialog.choose(activity,
+                en?"Text size":"Розмір тексту",new String[]{"100%","118%","140%","165%"},zoom,selected->{
+                    int progress=position();zoom=selected;render(progress);
+                }));
+        dialog.dialog.setOnDismissListener(d->{remember();scroll.setKeepScreenOn(false);});
+        dialog.show();
+        render(top);
+    }
+    private void render(int progress){
+        restoring=true;
+        int update=++generation;
+        page.removeAllViews();
+        page.addView(ui.sectionLabel(date.weekday()+" · "+ChurchDate.full(date.civil,date.locale)));
+        ui.heading(page,offices[office]);
+        for(String title:CommemorationUi.titles(date,date.record(activity.data)))ui.above(page,ui.body(title,ui.ink),4);
+        String[] order=en?new String[]{"Rubrics first","Readings first","Chants first"}:
+                new String[]{"Спершу устав","Спершу читання","Спершу піснеспіви"};
+        ui.above(page,ui.metadata(order[role]+(en?". Check combinations and transfers with your parish.":
+                ". Поєднання та перенесення служб звіряйте з приписами парафії."),ui.muted),10);
+        List<ServicePlan.Part> parts=plan.select(role,office);
+        boolean specific=false;
+        for(ServicePlan.Part p:parts)if(office==0||p.office==office||(office==5&&p.type==0))specific=true;
+        if(!specific)ui.above(page,ui.metadata(en?
+                "No separate selection for this service. See the daily material below.":
+                "Окремої добірки для цієї служби немає. Нижче подано матеріяли дня.",ui.muted),10);
+        for(ServicePlan.Part part:parts){
+            ui.heading(page,part.title);
+            for(String row:part.rows){
+                TextView t=ui.reading(row,CalendarUi.READING_SP*SIZE[zoom],ui.ink);
+                t.setTextIsSelectable(true);
+                if(part.type<=1)ScriptureReader.bind(activity,t,row,en);
+                ui.above(page,t,8);
+            }
+        }
+        page.addView(ui.link(R.drawable.ic_book,en?"Readings and rubrics":"Читання та устав","",()->LiturgicalDetails.show(activity,date)));
+        page.addView(ui.link(R.drawable.ic_book,en?"Psalter":"Псалтир","",()->PsalterReader.show(activity,date)));
+        page.postOnAnimation(()->page.post(()->{
+            if(generation!=update||!dialog.dialog.isShowing())return;
+            int span=page.getHeight()+scroll.getPaddingTop()+scroll.getPaddingBottom()-scroll.getHeight();
+            scroll.scrollTo(0,Math.round(Math.max(0,span)*(progress/(float)RANGE)));
+            restoring=false;
+        }));
+    }
+}

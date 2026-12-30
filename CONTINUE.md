@@ -102,6 +102,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 35. З усіх 901 покликань кожною мовою відкриваються відповідні глави. Де нумерація відрізняється, збережено вихідне покликання й окремі глави видання. Chapter access and edition-specific gaps are distinct from an exact pericope match. Never fill omitted verses by inference.
 
+36. Окремі повноекранні режими священника, дяка й реґента зі зміною служби та розміру шрифту, переходом до Письма й відновленням позиції. Role views use the edition already in the app. Screen wake lock depends on browser support. A complete service book and accented edition still need source work.
+
 ### Повторна перевірка · Reproduce
 
 Run with the extracted web preview as the first directory and the APK as the last argument to the Python checker.

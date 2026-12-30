@@ -52,6 +52,16 @@ public class NextCalendarTest {
         title("Матеріяли офлайн");pressBack();
         rule.getScenario().onActivity(a->assertEquals(5,a.date.civil[1]));
     }
+    @Test public void serviceRolesKeepTheSelectedDay(){
+        pascha();
+        for(int i=0;i<3;i++){
+            int role=i;
+            rule.getScenario().onActivity(a->OfficeReader.show(a,a.date,role));
+            title(ServicePlan.roles(false)[i]);
+            pressBack();
+        }
+        rule.getScenario().onActivity(a->assertEquals(CalendarMath.gregorianToJdn(2027,5,2),a.date.jdn));
+    }
     @Test public void printAndAlerts(){
         pascha();
         rule.getScenario().onActivity(ParishBulletin::show);

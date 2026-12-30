@@ -60,6 +60,21 @@ try {
   await page.locator('.cover-date').filter({hasText:'19'}).waitFor();
   await page.locator('[data-action^="service:"]').first().click();
   await page.locator('.service details summary').first().waitFor();
+  for(let r=0;r<3;r++){
+    await page.locator('[data-action^="office:"]').nth(r).click();
+    await page.selectOption('#officeSelect','4');
+    await page.selectOption('#officeScale','2');
+    await page.locator('#officeParts .scripture-ref').filter({hasText:'1:1–17'}).first().click();
+    await page.locator('#verses .verse-label').first().waitFor();
+    await page.keyboard.press('Escape');
+    assert.equal(await page.inputValue('#officeSelect'),'4');
+    await page.keyboard.press('Escape');
+    await page.locator('[data-action^="office:"]').nth(r).click();
+    assert.equal(await page.inputValue('#officeSelect'),'4');
+    assert.equal(await page.inputValue('#officeScale'),'2');
+    await page.keyboard.press('Escape');
+  }
+
   await page.locator('[data-action^="psalter:"]').click();
   await page.locator('[data-kathisma="16"]').click();
   assert.equal(await page.locator('#dialogTitle').textContent(),'Кафизма 17');

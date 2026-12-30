@@ -1,3 +1,4 @@
+import {serviceChoices,openOffice} from './service-reader.mjs';
 import {showOfflinePacks} from './offline-packs.mjs';
 import {showPsalter} from './psalter.mjs';
 import {showSaintLibrary} from './saint-library.mjs';
@@ -15,7 +16,7 @@ import {createPersonal} from './personal.mjs';
 import {dayHash,parseDay,nextFeasts} from './day-links.mjs';
 import {searchDays} from './calendar-search.mjs';
 import {printForm} from './print.mjs';
-import {initialize as initializeAndroid,highlights,serviceTexts,day as androidDay,details as androidDetails,favoriteDate as androidFavoriteDate} from './android-engine.mjs';
+import {initialize as initializeAndroid,highlights,serviceTexts,servicePlan,day as androidDay,details as androidDetails,favoriteDate as androidFavoriteDate} from './android-engine.mjs';
 import {feastTitles,systemLanguage,favoriteKey,feastEvents,convertDate,MIN_JDN,MAX_JDN,gJdn,jdnToGreg,encodeDate,styleDate,styleJdn,mdays,leap,easter,record,key,mod} from './calendar-core.mjs';
 const ICON={"book":"M12,6 C9,3.8 5.5,3.6 2.5,5 V19 C6,17.5 9,18 12,20 C15,18 18,17.5 21.5,19 V5 C18.5,3.6 15,3.8 12,6 Z M12,6 V20 M7.25,6.8 V15.5 M5.7,8.2 H8.8 M4.8,10.5 H9.7 M5.9,13 L8.6,14.1 M15,8.7 H18.5 M15,12 H18.5 M15,15.3 H17.7","cross_book":"M12,2.75 V21.25 M8.75,6 H15.25 M5,10 H19 M8.25,15 L15.75,18","day_cross":"M12,2.75 V21.25 M8.75,6 H15.25 M5,10 H19 M8.25,15 L15.75,18","month":"M6,4.8 H18 A3,3 0,0 1,21,7.8 V18 A3,3 0,0 1,18,21 H6 A3,3 0,0 1,3,18 V7.8 A3,3 0,0 1,6,4.8 Z M7.5,2.8 V6.8 M16.5,2.8 V6.8 M3,9 H21 M7,13 H8 M11.5,13 H12.5 M16,13 H17 M7,16.8 H8 M11.5,16.8 H12.5 M16,16.8 H17","settings":"M3,6 H7 M11,6 H21 M3,12 H13 M17,12 H21 M3,18 H6 M10,18 H21 M7,6 A2,2 0,1 0,11,6 A2,2 0,1 0,7,6 M13,12 A2,2 0,1 0,17,12 A2,2 0,1 0,13,12 M6,18 A2,2 0,1 0,10,18 A2,2 0,1 0,6,18","search":"M17,17 L21,21 M18.3,10.5 A7.8,7.8 0,1 1,2.7,10.5 A7.8,7.8 0,1 1,18.3,10.5","share":"M8.1,10.7 L15.9,6.2 M8.1,13.3 L15.9,17.8 M8.5,12 A2.75,2.75 0,1 1,3,12 A2.75,2.75 0,1 1,8.5,12 M21,4.9 A2.75,2.75 0,1 1,15.5,4.9 A2.75,2.75 0,1 1,21,4.9 M21,19.1 A2.75,2.75 0,1 1,15.5,19.1 A2.75,2.75 0,1 1,21,19.1","bookmark":"M7,3 H17 A2,2 0,0 1,19,5 V21 L12,16.8 L5,21 V5 A2,2 0,0 1,7,3 Z","bookmark_saved":"M7,3 H17 A2,2 0,0 1,19,5 V21 L12,16.8 L5,21 V5 A2,2 0,0 1,7,3 Z M8.8,10.4 L11.1,12.8 L15.4,8.5","calculator":"M7,2.8 H17 A3,3 0,0 1,20,5.8 V18.2 A3,3 0,0 1,17,21.2 H7 A3,3 0,0 1,4,18.2 V5.8 A3,3 0,0 1,7,2.8 Z M7.5,7 H16.5 M8,12 H10 M9,11 V13 M14,12 H16 M8,17 L10,19 M10,17 L8,19 M14,17 H16 M14,19 H16","close":"M6,6 L18,18 M18,6 L6,18","expand":"M9,3.5 H5 A1.5,1.5 0,0 0,3.5,5 V9 M15,3.5 H19 A1.5,1.5 0,0 1,20.5,5 V9 M20.5,15 V19 A1.5,1.5 0,0 1,19,20.5 H15 M9,20.5 H5 A1.5,1.5 0,0 1,3.5,19 V15","left":"M15,5 L8,12 L15,19","right":"M9,5 L16,12 L9,19"};
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -102,6 +103,7 @@ function service(j){
   exactTitles(e).map(t=>'<p>'+esc(t)+'</p>').join('')+
   '<button type="button" class="result" data-action="serviceRead:'+j+'">'+ico('book')+'<span class="name">'+tr('Читання та устав','Readings and rubrics')+'</span>'+ico('right')+'</button>'+
   '<button type="button" class="result" data-action="psalter:'+j+'">'+ico('book')+'<span class="name">'+tr('Псалтир · 20 кафизм','Psalter · 20 kathismas')+'</span>'+ico('right')+'</button>'+
+  serviceChoices(j,tr,esc,ico)+
   (groups.length?'<h3>'+tr('Для читця й хору','For the reader and choir')+'</h3>'+groups.map(g=>
    '<details><summary>'+esc(g.title)+'</summary>'+g.rows.map(t=>'<p>'+esc(t)+'</p>').join('')+'</details>').join('')+
    '<p class="rubric-meta">'+tr('Переклади зі слов’янських богослужбових книг для читання. У разі збігу свят і перенесення служб звірте порядок із приписом своєї парафії.',
@@ -226,12 +228,13 @@ function watchHeader(d){
 function open(title,html,panel='form'){
  const d=$('#dialog');
  if(!d.open){dialogOrigin=document.activeElement;parents.length=0}
- else if((['gallery','week'].includes(d.dataset.panel)&&panel==='art')||(d.dataset.panel==='service'&&['rubrics','psalter'].includes(panel))||(d.dataset.panel==='psalter'&&panel==='kathisma')||(['rubrics','overview','week'].includes(d.dataset.panel)&&panel==='passage')||(d.dataset.panel==='settings'&&panel!=='settings')|| (d.dataset.panel==='contents'&&panel==='chapter')){
+ else if((['gallery','week'].includes(d.dataset.panel)&&panel==='art')||(d.dataset.panel==='service'&&['rubrics','psalter','office'].includes(panel))||(d.dataset.panel==='office'&&['rubrics','psalter','passage'].includes(panel))||(d.dataset.panel==='psalter'&&panel==='kathisma')||(['rubrics','overview','week'].includes(d.dataset.panel)&&panel==='passage')||(d.dataset.panel==='settings'&&panel!=='settings')|| (d.dataset.panel==='contents'&&panel==='chapter')){
+  d.querySelector('#serviceReader')?.dispatchEvent(new Event('pause'));
   parents.push({nodes:[...d.childNodes],kind:d.dataset.kind,panel:d.dataset.panel,top:d.querySelector('.dialog-body').scrollTop,focus:document.activeElement});
  }
  d.dataset.panel=panel;
  d.classList.toggle('art-dialog',panel==='art');
- d.dataset.kind=['psalter','kathisma','contents','chapter','rubrics','passage','service','week'].includes(panel)?'reader':panel;
+ d.dataset.kind=['office','psalter','kathisma','contents','chapter','rubrics','passage','service','week'].includes(panel)?'reader':panel;
  d.setAttribute('aria-labelledby','dialogTitle');
  d.innerHTML='<div class="dialog-head">'+(parents.length?btn('back','left',tr('Назад','Back')):'')+
   '<h2 id="dialogTitle">'+esc(title)+'</h2>'+btn('close','close',tr('Закрити','Close'))+'</div><div class="dialog-body">'+html+'</div>';
@@ -242,6 +245,7 @@ function open(title,html,panel='form'){
 }
 function leavePanel(){
  const d=$('#dialog');
+ d.querySelector('#serviceReader')?.dispatchEvent(new Event('pause'));
  d.querySelector('#pdfForm')?.dispatchEvent(new Event('dispose'));
 }
 function back(){
@@ -250,6 +254,7 @@ function back(){
  const d=$('#dialog'),parent=parents.pop();
  d.dataset.kind=parent.kind;d.dataset.panel=parent.panel;d.classList.toggle('art-dialog',parent.panel==='art');
  d.replaceChildren(...parent.nodes);
+ d.querySelector('#serviceReader')?.dispatchEvent(new Event('resume'));
  watchHeader(d);
  d.querySelector('.dialog-body').scrollTop=parent.top;
  parent.focus?.focus({preventScroll:true});
@@ -322,7 +327,7 @@ function updateComparison(){
 }
 function calc(){let y=jdnToGreg(state.j)[0];open(tr('Калькулятор свят','Feast calculator'),'<div class="calc-controls"><label>'+tr('Рік','Year')+'<input id="calcYear" type="number" inputmode="numeric" step="1" min="1" max="9999" value="'+y+'"></label><label>'+tr('Календарний стиль','Calendar style')+'<select id="calcStyle">'+options(['julian','revised','gregorian'].map(s=>[s,styleLabel(s)]),state.style)+'</select></label></div><div id="calcResults" aria-live="polite"></div>');calcResults()}
 function calcResults(){let y=Number($('#calcYear')?.value),s=$('#calcStyle')?.value,out=$('#calcResults');if(!Number.isInteger(y)||y<1||y>9999){out.textContent=tr('Введіть рік від 1 до 9999.','Enter a year from 1 to 9999.');return}out.innerHTML=feastEvents(y,s).map(e=>{const civil=jdnToGreg(e.j),church=styleDate(e.j,s),alt=encodeDate(civil)===encodeDate(church)?'':' · '+fd(church)+' ('+styleLabel(s)+')';return '<button class="result calc-event" data-j="'+e.j+'"><span class="name">'+esc(state.lang==='en'?e.en:e.uk)+'<small>'+esc(fd(civil)+alt)+'</small></span>'+ico('right')+'</button>'}).join('')}
-async function action(a){let e=rec(state.j);if(a.startsWith('psalter:'))showPsalter(+a.slice(8),{state,open,esc,tr,fd,weekday,rec,styleIndex,serviceTexts});else if(a==='synaxarion')showSaintLibrary({state,tr,open,esc,fd,styleLabel});else if(a==='bulletin')showBulletin({state,tr,open,esc,fd,rec,exactTitles,styleLabel,weekday,toast});else if(a==='alerts')showAlerts({state,tr,open,esc,toast,rec,exactTitles,styleLabel,fd,androidFavoriteDate,styleIndex});else if(a==='advanced')showAdvancedSearch({state,tr,open,esc,fd,weekday,androidDetails,rec,styleLabel,exactTitles});else if(a==='dayLayout')showDayLayout({state,tr,open,render,back});else if(a==='week')quickWeek();else if(a==='postcard')showCard({state,tr,open,esc,credits,rec,exactTitles,styleLabel,fd,weekday,toast});else if(a==='backup')showBackup({state,tr,open,esc,render,toast,applySettings:s=>{
+async function action(a){let e=rec(state.j);if(a.startsWith('office:')){const [,j,r]=a.split(':');openOffice(+j,+r,{state,open,read,save,tr,esc,weekday,fd,rec,exactTitles,servicePlan,styleIndex,hasReading})}else if(a.startsWith('psalter:'))showPsalter(+a.slice(8),{state,open,esc,tr,fd,weekday,rec,styleIndex,serviceTexts});else if(a==='synaxarion')showSaintLibrary({state,tr,open,esc,fd,styleLabel});else if(a==='bulletin')showBulletin({state,tr,open,esc,fd,rec,exactTitles,styleLabel,weekday,toast});else if(a==='alerts')showAlerts({state,tr,open,esc,toast,rec,exactTitles,styleLabel,fd,androidFavoriteDate,styleIndex});else if(a==='advanced')showAdvancedSearch({state,tr,open,esc,fd,weekday,androidDetails,rec,styleLabel,exactTitles});else if(a==='dayLayout')showDayLayout({state,tr,open,render,back});else if(a==='week')quickWeek();else if(a==='postcard')showCard({state,tr,open,esc,credits,rec,exactTitles,styleLabel,fd,weekday,toast});else if(a==='backup')showBackup({state,tr,open,esc,render,toast,applySettings:s=>{
   state.langPref=s.language;state.lang=s.language==='system'?systemLanguage(navigator.language):s.language;
   preferredStyle=state.style=s.style;state.church=s.church;state.theme=s.theme;state.scale=s.scale;
   state.icons=!s.hidden.includes('icons');
