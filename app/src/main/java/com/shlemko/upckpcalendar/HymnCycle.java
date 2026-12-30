@@ -1178,6 +1178,13 @@ final class HymnCycle {
         if(delta>=-8||e<=7)return null;
         int f=MeetingCycle.feastDelta(j,s),d=j-s.pascha(s.date(j)[0]);
         if(f<=-48&&d==MeetingCycle.forefeastDelta(f))return PRE_MEETING;
+        // The Annunciation forefeast can move up to two days earlier than 24 March.
+        // Preserve the fixed reading outside the range covered by AnnunciationCycle.
+        if(k>=322&&k<=324){
+            int feast=AnnunciationCycle.feastDelta(j,s);
+            if(feast>=-48&&feast<=3)
+                return d==AnnunciationCycle.forefeastDelta(feast)?PRE_ANNUNCIATION:null;
+        }
         switch(k){case 907:return PRE_BIRTH_MARY;case 805:return PRE_TRANSFIGURATION;
             case 814:return PRE_DORMITION;case 1120:return PRE_ENTRANCE;case 913:return PRE_CROSS;case 324:return PRE_ANNUNCIATION;
             case 1220:return PRE_NATIVITY_START;case 1224:return EVE_NATIVITY;case 105:return EVE_THEOPHANY;
@@ -1198,6 +1205,9 @@ final class HymnCycle {
         if(k>=1226&&k<=1231)return NATIVITY;
         int f=MeetingCycle.feastDelta(j,s),d=j-s.pascha(s.date(j)[0]);
         if(f<=-48&&d>MeetingCycle.serviceDelta(f)&&d<=MeetingCycle.endDelta(f)&&d!=-57)return MEETING;
+        // Ch. 48, 8, 21 and 25 May explicitly omit the afterfeast service on
+        // the Sunday of the Fathers. This governs the pair, not the Eucharistic hymn.
+        if(e==42&&(k==508||k==521||k==525))return null;
         if(e>=40&&e<=47)return ASCENSION;
         if(e>=51&&e<=55)return PENTECOST;
         return null;

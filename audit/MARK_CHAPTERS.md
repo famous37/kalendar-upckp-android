@@ -139,3 +139,10 @@
 The two January Sunday orders and the separate May combinations follow chapter 48. The entries for 21 and 25 May refer back to 8 May only where expressly stated. The Third Finding is the sole new transfer group. Its fixed commemoration remains on 25 May. On the Monday of the Holy Spirit the specific authority concerns Tuesday Matins. The Liturgy readings remain conditional. The entry for 25 May gives no direct order for Ascension Day itself. The dated Ukrainian examples do not establish a universal parish rule.
 
 Run `audit/run-calendar-logic-audit.sh` in a full checkout. The relevant tests are `MarkChapterTest`, `SaintCoincidencesTest` and `FixedLectionaryFormulaTest`. They cover both Eastern styles over years 1–9999, exclusions for the Western Paschalion and civil transfer examples of 7 June to 8 June 1993, 4 June 2020, 5 June 2025 and 5 June 2026. The 1993 example checks the resulting Tuesday date by calculation, without claiming an independent historical service calendar.
+
+### Звірка піснеспівів · Hymn dates
+
+- Передсвято Благовіщення. Піснеспіви відображаються в день служби, зокрема 23 березня 2026 року за новоюліянським стилем. У цивільному календарі для юліянського стилю перевірено 5 квітня 2038 і 4 квітня 2058 року. У день, з якого перенесено службу, повтору немає.
+- Неділя святих отців і 8, 21 або 25 травня. Коли глава 48 приписує опустити службу післясвята Вознесіння, звичайна пара тропаря й кондака післясвята не додається. Окремі євхаристійні піснеспіви зберігають власні приписи.
+
+The forefeast hymn pair follows the date selected by AnnunciationCycle within its documented range. Regression cases cover a one-day move, a two-day move and the original dates. On the three May coincidences with the Sunday of the Fathers the ordinary afterfeast pair is omitted. The neighbouring days are tested separately.

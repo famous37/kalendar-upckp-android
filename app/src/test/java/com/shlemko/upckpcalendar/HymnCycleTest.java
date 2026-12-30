@@ -63,7 +63,8 @@ public class HymnCycleTest {
             int[] keys={102,103,104,105,324,805,814,907,913,1120,1220,1224};
             for(int k:keys){
                 int j=s.jdn(y,k/100,k%100);
-                if(LectionaryCycle.deltaToUpcoming(j,s)>=-8||LectionaryCycle.elapsed(j,s)<=7)
+                if(LectionaryCycle.deltaToUpcoming(j,s)>=-8||LectionaryCycle.elapsed(j,s)<=7
+                        ||k==324&&s==CalendarStyle.REVISED_JULIAN)
                     assertNull(HymnCycle.forefeast(j,s));
                 else valid(HymnCycle.forefeast(j,s));
             }
@@ -76,6 +77,39 @@ public class HymnCycleTest {
                 valid(p);assertEquals("pre_meeting",p.id);
             }
             assertNull(HymnCycle.forefeast(s.pascha(y),s));
+        }
+    }
+    @Test public void markChapterHymnDates(){
+        // Civil dates. The Annunciation falls on Wednesday of Lent V and on Palm Sunday.
+        int[][] examples={{2026,3,23,24},{2038,4,5,6},{2058,4,4,6}};
+        for(int[] ex:examples){
+            CalendarStyle s=ex[0]==2026?CalendarStyle.REVISED_JULIAN:CalendarStyle.JULIAN;
+            int actual=CalendarMath.gregorianToJdn(ex[0],ex[1],ex[2]);
+            int fixed=CalendarMath.gregorianToJdn(ex[0],ex[1],ex[3]);
+            HymnCycle.Pair pair=HymnCycle.forefeast(actual,s);
+            assertNotNull(pair);
+            assertEquals("pre_annunciation",pair.id);
+            assertNull(HymnCycle.forefeast(fixed,s));
+            for(boolean en:new boolean[]{true,false}){
+                String t=en?pair.troparionEn:pair.troparionUk;
+                assertEquals(1,java.util.Collections.frequency(HymnCycle.notes(actual,s,en),t));
+                assertFalse(HymnCycle.notes(fixed,s,en).contains(t));
+            }
+        }
+        for(int key:new int[]{508,521,525}){
+            CalendarStyle s=key==508?CalendarStyle.JULIAN:CalendarStyle.REVISED_JULIAN;
+            int year=key==525?2031:2034;
+            int j=s.jdn(year,5,key%100);
+            assertEquals(s.pascha(year)+42,j);
+            HymnCycle.Pair ascension=HymnCycle.afterfeast(j-1,s);
+            assertEquals("ascension",ascension.id);
+            assertSame(ascension,HymnCycle.afterfeast(j+1,s));
+            assertNull(HymnCycle.afterfeast(j,s));
+            for(boolean en:new boolean[]{true,false}){
+                java.util.List<String> notes=HymnCycle.notes(j,s,en);
+                assertFalse(notes.contains(en?ascension.troparionEn:ascension.troparionUk));
+                assertFalse(notes.contains(en?ascension.kontakionEn:ascension.kontakionUk));
+            }
         }
     }
     @Test public void allYearAssignments(){

@@ -202,6 +202,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 85. Відновлення вебверсії описано в RESTORE.md. Майбутня публікація з main використовує перевірену збірку того самого коміту після обох перевірок. Pages remains restricted to main. This branch runs validation only and cannot publish to the site.
 
+86. Перенесені піснеспіви передсвята Благовіщення узгоджено з днем служби. За трьох травневих збігів у Неділю святих отців опущено пару післясвята Вознесіння. [Regression dates and scope](audit/MARK_CHAPTERS.md) include the two neighbouring dates as well as the transferred days.
+
 ### Повторна перевірка · Reproduce
 
 Use the extracted browser artifact from the verified run as `preview`. A raw repository checkout does not contain the generated engine and Bible packs.
