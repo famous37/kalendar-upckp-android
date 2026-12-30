@@ -276,3 +276,33 @@ Monday Matins. Interleave both canons by ode. Six repetitions are prescribed in 
 - The first canon has the irmos of Eve and the Virgin. The ninth ode of the angels has a different irmos and no instruction to repeat any stanza.
 - Greek 629 clarifies the terms for begetting the Son and the procession of the Spirit. The angels are addressed in the vocative as in both Slavonic witnesses.
 - The closing instruction includes a bow after It is truly meet in Slavonic 339, parallel 744 and Ukrainian 208.
+
+## Tone 4 Tuesday matins canons
+
+The two groups by ode contain 6,6,6,6,6,6,6,6 and 5,5,5,5,5,5,6,6 positions. The second canon shares the first and eighth irmoi with the Sunday Theotokos canon, the third and ninth with Tuesday Compline and the sixth with the Sunday Cross and Resurrection canon.
+
+The repository renderer checked the isolated 90-position selection in Ukrainian and English. The 16 groups contain 85 new bilingual records and 5 references. All references resolved. Translations are working drafts for editorial review.
+
+- [Source](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/4_3.html)
+- [Parallel source](https://octoechos.org/t4-3-tuesday.html)
+- [Greek comparison](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone4Tue.htm)
+- [Ukrainian comparison source](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-4-vivtorok/)
+- [Irmos comparison source](https://azbyka.ru/otechnik/greek/irmologij-i-samoglasny-na-grecheskom-jazyke/)
+
+Compared on 2026-12-30. Slavonic 177–354, parallel 599–779, Ukrainian 50–236 and Greek 111–735. Ukrainian lines 75 and 76 constitute one stanza.
+
+Tuesday Matins. Interleave both canons by ode. There are four Forerunner stanzas before the Theotokion in odes eight and nine, three in the others. Sing the Magnificat after ode eight. No explicit repetition or bow is marked.
+
+- Both Slavonic headings name Joseph and give acrostics. Greek 113 and 160 confirm both attributions. The initials of the working translations do not reproduce the acrostics.
+- Slavonic 189 and parallel 613 contrast the tablets of the Law with Christ. Ukrainian 64 agrees. Greek 154 has a different Theotokion mentioning the ark among other images.
+- Ukrainian 75–76 form one uninterrupted petition.
+- The term for spirit or wind is rendered as wind in the context of thunder and creation.
+- The historical metaphor for immaterial adversaries in Slavonic 209 and Greek 225 is rendered as spirits of darkness. Ukrainian 88 explicitly interprets these as demons.
+- The doubled initial of Forerunner in the principal witness is corrected by parallel 643 and Greek 251.
+- The ending about the earth being full of praise follows Slavonic 224, parallel 649 and Ukrainian 104. Greek 272 has a different ending. Greek Heirmologion 4960–4966 parallels the Slavonic version.
+- The power of endurance follows both Slavonic texts. Greek 295 uses salt as the image of endurance.
+- The descent to Hades is explicit in the Slavonic and Ukrainian 147. Greek 429 refers to the depths.
+- The instrument is rendered as a lyre following Greek 450.
+- The reference to a share in the adversary’s lot is an interpretation of the compressed Slavonic phrase. Ukrainian 187 omits this part. Greek 571 speaks of abduction and plunder.
+- Odes eight and nine of the Forerunner each have an additional independent troparion in all three languages.
+- The instruction to guard the lamp and the resolve of the will follows both Slavonic witnesses, Ukrainian 232 and Greek 727.
