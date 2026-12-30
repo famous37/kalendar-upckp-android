@@ -133,7 +133,7 @@ def load():
                         assert ir['ref']==(a['irmos'].get('ref') or a['irmos']['id'])
                 first['paired_key']=second['canon']
                 first['between_odes']=data.get('between_odes_rubrics',[])
-                first['closing_order']=data.get('closing_rubrics',[])
+                first['closing_order']=data['closing_rubrics']
                 for item in data['canons']:
                     if 'ukrainian_comparison_source_url' in data:
                         item['ukrainian_comparison_source_url']=data['ukrainian_comparison_source_url']
@@ -227,24 +227,30 @@ def render(records,books,lang):
             partner=books[book['paired_key'],tone]
             assert partner[2]==day and partner[0]==url
             order=book['closing_order']
-            assert order[0]['ref']=='axion_estin' and order[1]['ref'] in ('litany','little_litany')
-            tail=[cue['ref'] for cue in order[2:]]
-            assert tail in (['exapostilarion','usual_psalms'],['exapostilarion','usual_continuation'],
-                            ['usual_continuation'],['exapostilarion']), (tone,day,tail)
-            ending=['«Достойно є…»','“It is truly meet…”'][i]
-            if order[0].get('prostration'):
-                ending+=(' і земний поклін',' and a prostration')[i]
-            elif order[0].get('bow'):
-                ending+=(' і поклін',' and a bow')[i]
-            small=order[1]['ref']=='little_litany'
-            ending+=('. Мала єктенія.' if small else '. Єктенія.',
-                     '. Little litany.' if small else '. Litany.')[i]
-            for cue in tail:
-                ending+={
-                    'exapostilarion':(' Світильний за уставом.',' Exapostilarion according to the order of the day.'),
-                    'usual_psalms':(' Звичайні псалми.',' The usual psalms.'),
-                    'usual_continuation':(' Далі за звичаєм.',' Continue as usual.')
-                }[cue][i]
+            if not order:
+                # Tone 4 Thursday goes directly from ode nine to the aposticha (344).
+                assert (tone,day)==(4,5) and order==[], (tone,day)
+                ending=''
+            else:
+                assert (tone,day)!=(4,5)
+                assert order[0]['ref']=='axion_estin' and order[1]['ref'] in ('litany','little_litany')
+                tail=[cue['ref'] for cue in order[2:]]
+                assert tail in (['exapostilarion','usual_psalms'],['exapostilarion','usual_continuation'],
+                                ['usual_continuation'],['exapostilarion']), (tone,day,tail)
+                ending=['«Достойно є…»','“It is truly meet…”'][i]
+                if order[0].get('prostration'):
+                    ending+=(' і земний поклін',' and a prostration')[i]
+                elif order[0].get('bow'):
+                    ending+=(' і поклін',' and a bow')[i]
+                small=order[1]['ref']=='little_litany'
+                ending+=('. Мала єктенія.' if small else '. Єктенія.',
+                         '. Little litany.' if small else '. Litany.')[i]
+                for cue in tail:
+                    ending+={
+                        'exapostilarion':(' Світильний за уставом.',' Exapostilarion according to the order of the day.'),
+                        'usual_psalms':(' Звичайні псалми.',' The usual psalms.'),
+                        'usual_continuation':(' Далі за звичаєм.',' Continue as usual.')
+                    }[cue][i]
             afterEight=''
             if book['between_odes']:
                 rubric,=book['between_odes']
@@ -297,7 +303,8 @@ def render(records,books,lang):
 def inventory(pack):
     """One entry per selection, its tone, day (Sunday = 1), key and stanza counts by section."""
     return [str(b['tone'])+'/'+str(b['day'])+'/'+b['key']+'/'+','.join(str(len(rows)) for _,rows in b['groups'])
-            + ('/'+b['paired'][0] if 'paired' in b else '') for b in pack]
+            + ('/'+b['paired'][0] if 'paired' in b else '')
+            + ('/no-ending' if 'paired' in b and b['paired'][2]=='' else '') for b in pack]
 
 
 def verify_readers(pack, refresh=False):

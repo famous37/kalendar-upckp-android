@@ -189,6 +189,23 @@ for lang in ('uk','en'):
         if d==7:
             second=next(p for p in pack if p['tone']==3 and p['key']==partner)
             assert second['condition']==departed2['condition']
+    for b in (b for b in pairs if b['tone']==4):
+        d=b['day']
+        partner,mag,end=b['paired']
+        assert bool(mag)==(d in (2,3,6))
+        if d==5:
+            assert end==''
+            assert books['thursday',4][1]['sections'][5]['hymns'][0]['source_line']==345
+        else:
+            assert ('Єктенія.' if lang=='uk' else 'Litany.') in end
+            assert ('Світильний' if lang=='uk' else 'Exapostilarion') in end
+            assert ('псалми' if lang=='uk' else 'psalms') in end
+            ground=('земний поклін' if lang=='uk' else 'a prostration') in end
+            assert ground==(d==4)
+            assert (bow in end or ground)==(d in (2,4,7))
+        double=[row['source_line'] for k in [b['key'],partner] for ode in books[k,4][1]['odes']
+                for row in ode['hymns'] if row.get('explicit_repeat')==2]
+        assert double=={2:[194,213,253,273,293,313],4:[195,215,234],5:[186,206,226,247,267,287,307,327]}.get(d,[])
     monday_pair=next(b['paired'] for b in pairs if b['tone']==2 and b['day']==2)
     assert monday_pair[1]==('Пісня Богородиці' if lang=='uk' else 'The Magnificat')
     assert monday_pair[2].endswith('Далі за звичаєм.' if lang=='uk' else 'Continue as usual.')

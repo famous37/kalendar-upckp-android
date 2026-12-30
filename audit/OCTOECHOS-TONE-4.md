@@ -226,3 +226,28 @@ Thursday Compline for liturgical Friday. The Bogorodichnik adds a refrain at 32 
 - The text is shared with Friday Matins 175. The Slavonic participles vary between lifted and being lifted. The rubric before this hymn includes Lord, have mercy three times, Glory and Both now.
 - Both Slavonic versions and Ukrainian 380 retain pasture as the image for the place where sin feeds.
 - The Slavonic closing direction specifies a bow. Ukrainian 386 specifies a bow to the ground. Both have a single troparion.
+
+## Tone 4 Saturday compline canon
+
+The canon contains eight irmoi, four troparia per ode and the sessional hymn after ode 6. Three irmoi are shared with Sunday and four with earlier days of Tone 4. Ode 7 has its own irmos.
+
+Both languages passed a separate render with the calendar generator. 9 groups, 41 positions, 34 new bilingual texts and 7 references. All references resolved. The translations await editorial review.
+
+- [Source](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/4_7.html)
+- [Parallel source](https://blagovist.info/oktoikh-hlas-4-subota)
+- [Slavonic comparison](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/01_bogorodichnik_kniga/bogorodichnik/4-6.html)
+- [Irmos comparison source](https://blagovist.info/irmolohiy/irmosy-hlas-4)
+- [Greek irmos source](https://azbyka.ru/otechnik/greek/irmologij-i-samoglasny-na-grecheskom-jazyke/)
+- [Ukrainian comparison source](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-4-pyatnytsya/)
+
+Consulted 2026-12-30. Slavonic 64–150, parallel 130–220, Bogorodichnik 30–111, Ukrainian Friday evening 292–384. Greek comparisons refer to corresponding irmoi in the Heirmologion, not to the full Compline text.
+
+Friday Compline for liturgical Saturday. The Bogorodichnik adds a refrain at 32 and separate prayers from 112 onwards. These are outside the order in the weekday Octoechos.
+
+- The image of a queen clothed in gold at the right hand of the king follows Psalm 44 in the Septuagint numbering.
+- The Slavonic reads creation and illumination of our souls. Ukrainian 325 reads renewal and salvation.
+- Wednesday Matins 260 has a related text with a different ending. Here the evil spirits inflict the torment, in agreement with Ukrainian 334.
+- Both Slavonic texts and Bogorodichnik 67 have the assault of the passions. Ukrainian 336 differs.
+- The reading is reconciliation with God. The order specifies Lord, have mercy three times, Glory and Both now before this hymn.
+- This irmos identifies Babylon, as in Heirmologion 650. Other hymns of the youths in the furnace have different words.
+- The Slavonic closing order agrees with Ukrainian 384 in specifying a prostration and a single troparion.

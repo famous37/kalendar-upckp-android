@@ -115,6 +115,7 @@ final class OctoechosReader {
         "4/4/theotokos_supplicatory_wednesday/5,5,5,5,5,1,5,5,5",
         "4/5/theotokos_supplicatory_thursday/5,5,5,5,5,1,5,5,5",
         "4/6/theotokos_supplicatory_friday/5,5,5,5,5,1,5,5,5",
+        "4/7/theotokos_supplicatory_saturday/5,5,5,5,5,1,5,5,5",
         "4/2/monday/7,4,3,4,3,4,6",
         "4/3/tuesday/7,4,3,4,3,4,6",
         "4/4/wednesday/7,4,3,4,3,4,6",
@@ -184,12 +185,13 @@ final class OctoechosReader {
                 JSONArray pair=b.optJSONArray("paired");
                 JSONObject next=data.optJSONObject(i+1);
                 if(pair==null||pair.length()!=3||!text(pair.opt(0))||!(pair.opt(1) instanceof String)
-                        ||!text(pair.opt(2))||next==null||compline||b.getInt("day")==1
+                        ||(!"".equals(pair.opt(2))&&!text(pair.opt(2)))||next==null||compline||b.getInt("day")==1
                         ||!pair.getString(0).equals(next.optString("key"))
                         ||b.getInt("tone")!=next.optInt("tone")||b.getInt("day")!=next.optInt("day")
                         ||!b.getString("source").equals(next.optString("source")))
                     throw new IllegalArgumentException();
                 shape.append('/').append(pair.getString(0));
+                if(pair.getString(2).isEmpty())shape.append("/no-ending");
                 JSONArray other=next.getJSONArray("groups");
                 if(groups.length()!=8||other.length()!=8)throw new IllegalArgumentException();
                 for(int g=0;g<8;g++)if(!groups.getJSONArray(g).get(0).equals(other.getJSONArray(g).get(0)))

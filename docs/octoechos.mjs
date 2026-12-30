@@ -97,6 +97,7 @@ const inventory=[
   "4/4/theotokos_supplicatory_wednesday/5,5,5,5,5,1,5,5,5",
   "4/5/theotokos_supplicatory_thursday/5,5,5,5,5,1,5,5,5",
   "4/6/theotokos_supplicatory_friday/5,5,5,5,5,1,5,5,5",
+  "4/7/theotokos_supplicatory_saturday/5,5,5,5,5,1,5,5,5",
   "4/2/monday/7,4,3,4,3,4,6",
   "4/3/tuesday/7,4,3,4,3,4,6",
   "4/4/wednesday/7,4,3,4,3,4,6",
@@ -148,7 +149,7 @@ export function validBookList(list){
     if('paired' in b){
       const next=list[i+1];
       if(!Array.isArray(b.paired)||b.paired.length!==3||!text(b.paired[0])||
-         typeof b.paired[1]!=='string'||!text(b.paired[2])||!next||b.evening||b.day===1||
+         typeof b.paired[1]!=='string'||(b.paired[2]!==''&&!text(b.paired[2]))||!next||b.evening||b.day===1||
          b.paired[0]!==next.key||b.tone!==next.tone||b.day!==next.day||b.source!==next.source||
          b.groups.length!==8||!Array.isArray(next.groups)||next.groups.length!==8||
          b.groups.some((g,j)=>g?.[0]!==next.groups[j]?.[0]))return false;
@@ -161,7 +162,8 @@ export function validBookList(list){
       }
       sizes.push(g[1].length);
     }
-    if(b.tone+'/'+b.day+'/'+b.key+'/'+sizes.join(',')+(b.paired?'/'+b.paired[0]:'')!==inventory[i])return false;
+    if(b.tone+'/'+b.day+'/'+b.key+'/'+sizes.join(',')+(b.paired?'/'+b.paired[0]:'')+
+       (b.paired?.[2]===''?'/no-ending':'')!==inventory[i])return false;
   }
   return true;
 }
