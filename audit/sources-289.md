@@ -1,0 +1,6 @@
+# 289 · Мелетій і мученики Галатії. Миколай Японський
+
+| ID | Звірка | Джерела |
+|---|---|---|
+| 0442 | Обидва числа мучеників збережено як варіянти передання. У джерелах названо різних імператорів. Слово «дружина» означає військовий загін. Спалення Феодора й Фавста описано один раз. | [www.oca.org](<https://www.oca.org/saints/lives/1000/05/24/101504-martyr-meletius-stratelates-who-suffered-in-galatia-and-those-wi>) · [azbyka.org](<https://azbyka.org/days/svv-serapion-egiptjanin-galatijskij-kallinik-galatijskij-feodor-galatijskij-favst-galatijskij>) · [www.orthodoxatlas.org](<https://www.orthodoxatlas.org/saints/12-martyred-tribunes-who-suffered-in-galatia>) |
+| 1259 | Звірено заснування місії й переїзд до Токіо, навчання у Білому, імена японських співпрацівників та звіт за 1890 рік. Дати з подвійним стилем подано явно. Для канонізації подано спільний для джерел рік. | [www.oca.org](<https://www.oca.org/saints/lives/2024/02/03/100455-saint-nicholas-enlightener-of-japan>) · [www.orthodoxjapan.jp](<https://www.orthodoxjapan.jp/hatsuho.html>) · [www.orthodoxjapan.jp](<https://www.orthodoxjapan.jp/history.html>) · [www.mlit.go.jp](<https://www.mlit.go.jp/tagengo-db/common/001561378.pdf#page=1>) · [www.oca.org](<https://www.oca.org/saints/lives/1989/02/03/100455-saint-nicholas-enlightener-of-japan>) |
