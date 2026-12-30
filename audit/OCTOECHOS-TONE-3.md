@@ -275,3 +275,32 @@ Monday Matins. Interleave both canons by ode. The second canon contains three ex
 - The first angelic stanzas in odes 6, 7 and 9 are marked twice in both Slavonic texts and Ukrainian 164, 185 and 226.
 - The allusion to Ham follows the hymn text in both languages, including Greek 571. The stanza is not a quotation of Genesis.
 - Both Slavonic witnesses specify a dissolute way of life. Greek 599 uses the image of the sickness of sin.
+
+## Tone 3 Tuesday matins canons
+
+The two groups by ode contain 6,6,6,6,6,6,6,6 and 5,5,5,5,5,5,5,5 positions. The second canon uses five resurrection irmoi, the fifth of the Cross and Resurrection, the seventh of Monday Matins and the ninth of the Meeting of the Lord. The ninth irmos is read directly from the shared Meeting text.
+
+The repository renderer checked the isolated 88-position selection in Ukrainian and English. The 16 groups contain 80 new bilingual records and 8 references. All references resolved. Translations are working drafts for editorial review.
+
+- [Source](https://xn----7sbahbba0chrecjllhdbcuymu3s.xn--p1ai/bogoslujebnie/oktoih/3_3.html)
+- [Parallel source](https://octoechos.org/t3-3-tuesday.html)
+- [Greek comparison](https://users.sch.gr/geioanni/sel-LEITOYRGIKOI_YMNOI/texts/A-OKTOHXOS/Tone3Tue.htm)
+- [Ukrainian comparison source](https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/oktojih/hlas-3-vivtorok/)
+
+Compared on 2026-12-30. Slavonic 177–346, parallel Slavonic 590–759, Ukrainian 51–228 and Greek 116–714. Ukrainian lines 218 and 220 contain a single irmos.
+
+Tuesday Matins. Interleave both canons by ode. Each ode contains five stanzas after the first irmos and four after the second. The closing rubrics specify a litany without further qualification. The heading gives no author for the second canon.
+
+- Both Slavonic witnesses use King at the close. Greek 125 has Redeemer. The acrostic is given for the first canon without Theotokia in Greek 116–117. Its initials are not reproduced in translation.
+- Greek 226 reads myriads. The Slavonic plural here denotes the hosts of the adversary.
+- The southern direction follows the Slavonic and Ukrainian 96. Greek 269 has the place name Teman.
+- The Slavonic text uses a medicinal herb and a dressing. Greek 282 closes with healing of the soul instead of glorification in faith.
+- The Slavonic haven of repentance corresponds to the haven of salvation in Greek 326.
+- The Slavonic and Ukrainian 115 specify cherubim. Greek 334 has seraphim.
+- The mist of sin in the Slavonic is a sword in Greek 427. The parallel Slavonic 678 clarifies the initial verb.
+- The request to open the gates follows both Slavonic texts and Greek 455. Ukrainian 150 uses a different verbal construction.
+- The difficult Slavonic reading is rendered in the light of Ukrainian 179 and Greek 553, with the speaker surrounded by shameful acts.
+- The negative concerning fear of the fire agrees with both Slavonic witnesses and Ukrainian 210. Greek 661 has an affirmative statement.
+- Greek 668 helps construe the final phrase about transformation by God. The signs and transformation in the Slavonic have been preserved.
+- Spiritual Zion follows the Slavonic and Ukrainian 213. Greek 673 has spiritual glory.
+- Ukrainian 218 and 220 are two parts of the same irmos. Its shared text is the ninth irmos of the Meeting of the Lord.
