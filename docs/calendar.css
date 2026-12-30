@@ -359,3 +359,7 @@ dialog[data-kind=reader] .dialog-body>.rubrics{max-inline-size:var(--reading-wid
 .inline-office{text-align:start;margin:1rem auto;font:1.05rem/1.65 var(--serif);max-width:var(--reading-width)}
 .inline-office p{white-space:pre-line}
 .inline-office .scripture-ref{text-align:start;font:inherit;max-width:100%;overflow-wrap:anywhere}
+
+.day-extras{margin:.6rem 0;text-align:start}
+.day-extras>summary{padding:.7rem .8rem;min-height:48px;color:var(--accent);cursor:pointer;font-weight:600;border-radius:12px;background:var(--blush,transparent)}
+.day-extras>summary:focus-visible{outline:2px solid currentColor}

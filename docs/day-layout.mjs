@@ -56,6 +56,10 @@ export function dayContent({state,today,tr,esc,fd,ico,jdnToGreg,inline},parts){
   // The original icon block also contains related-day navigation, which stays available.
   const date=expanded&&layout.evening&&offerTomorrow(layout,j,today(),clock(new Date()))?j+1:j;
   const sheet=expanded?'<div id="officeSheet" data-date="'+date+'">'+expanded(date)+'</div>':'';
+  const grouped=layout.order.every((k,i)=>k===sections[i])&&layout.hidden.every(k=>k==='icons');
+  if(grouped&&parts.extras){
+    return offer+parts.icons()+parts.readings()+parts.fasting()+parts.extras()+parts.saints();
+  }
   return offer+sheet+layout.order.map(k=>k==='icons'||!layout.hidden.includes(k)?parts[k]():'').join('');
 }
 export function showDayLayout({state,tr,open,render,back}){

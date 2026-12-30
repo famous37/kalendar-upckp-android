@@ -47,6 +47,7 @@ final class DayPage {
         boolean en=date.locale.getLanguage().equals("en");
         DaySections layout=DayLayout.read(a);
         DayLayout.evening(a,page,date,layout);
+        boolean grouped=layout.groupExtras();
         // Keep saints virtualised. Place any following sections in the existing footer.
         LinearLayout below=ui.column(),target=page;
         java.util.List<String> saints=layout.visible("saints")?record.saints:java.util.Collections.emptyList();
@@ -82,9 +83,10 @@ final class DayPage {
             }
             if(!layout.visible(section))continue;
             if("readings".equals(section)){
-                target.addView(ui.link(R.drawable.ic_book, date.locale.getLanguage().equals("en")?"Readings and rubrics":"Читання та устав","",()->LiturgicalDetails.show(a,date)));
+                target.addView(ui.link(R.drawable.ic_book, en?"Daily readings":"Читання дня","",()->LiturgicalDetails.show(a,date)));
             }else if("service".equals(section)){
-                target.addView(ui.link(R.drawable.ic_article,en?"Service preparation":"До богослужіння","",()->ServicePage.show(a,date)));
+                if(grouped)continue;
+                target.addView(serviceLink(en));
                 if(layout.inline()&&!(layout.evening&&date.jdn==ChurchDate.today()&&CalendarMath.supported(date.jdn+1)))
                     target.addView(DayLayout.sheet(a,date));
             }else if("fasting".equals(section)){
@@ -106,8 +108,28 @@ final class DayPage {
                 }
             }else if("personal".equals(section)){
                 java.util.List<String> events=PersonalCalendar.onDay(a,date);
-                target.addView(ui.link(R.drawable.ic_cross_book,en?"Prayer list and name days":"Пом’яник та іменини",
-                        events.isEmpty()?"":String.join("\n",events),()->PersonalCalendar.show(a)));
+                View personal=ui.link(R.drawable.ic_cross_book,en?"Prayer list and name days":"Пом’яник та іменини",
+                        String.join("\n",events),()->PersonalCalendar.show(a));
+                if(!grouped||!events.isEmpty())target.addView(personal);
+                if(grouped){
+                    if(!events.isEmpty())target.addView(serviceLink(en));
+                    else{
+                        LinearLayout extra=ui.column();
+                        extra.addView(serviceLink(en));
+                        extra.addView(personal);
+                        extra.setVisibility(View.GONE);
+                        String title=en?"Psalter and prayer list":"Псалтир і пом’яник";
+                        TextView toggle=ui.button(title,()->{});
+                        toggle.setTag("day_extras");
+                        toggle.setOnClickListener(v->{
+                            boolean show=extra.getVisibility()!=View.VISIBLE;
+                            extra.setVisibility(show?View.VISIBLE:View.GONE);
+                            toggle.setText(show?(en?"Hide additional options":"Згорнути"):title);
+                        });
+                        ui.above(target,toggle,8);
+                        target.addView(extra);
+                    }
+                }
             }else if("saints".equals(section)&&!saints.isEmpty()){
                 ui.heading(target,a.getString(R.string.saints));
                 target.addView(ui.link(R.drawable.ic_book,en?"Synaxarion":"Синаксар","",()->SaintLibrary.show(a)));
@@ -128,6 +150,9 @@ final class DayPage {
         if(below.getChildCount()==0)return new DayList(a,page,saints,footer);
         below.addView(footer,ui.box(MATCH,WRAP));
         return new DayList(a,page,saints,below);
+    }
+    private View serviceLink(boolean en){
+        return ui.link(R.drawable.ic_book,en?"Psalter and parish feast":"Псалтир і храмове свято","",()->ServicePage.show(a,date));
     }
     private void fastDetails(ChurchDate date){
         boolean en="en".equals(date.locale.getLanguage());

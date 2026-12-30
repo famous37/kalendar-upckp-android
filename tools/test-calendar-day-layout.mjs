@@ -15,6 +15,7 @@ assert.equal(offerTomorrow(x,MAX_JDN,MAX_JDN,720),false);
 const parts=Object.fromEntries(all.map(k=>[k,()=>k]));
 const args={state:{j:2460000,icons:true}};
 assert.equal(dayContent(args,parts),all.join(''));
+assert.equal(dayContent(args,{...parts,extras:()=>'*'}),'iconsreadingsfasting*saints');
 globalThis.localStorage={getItem:()=>JSON.stringify({...x,evening:false})};
 assert.equal(dayContent(args,parts),'personalfastingservicereadingsicons');
 delete globalThis.localStorage;

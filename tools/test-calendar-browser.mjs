@@ -59,6 +59,8 @@ try {
   for(const locale of ['uk-UA','en-GB']){
     const pg=await browser.newPage({locale,viewport:{width:320,height:710},serviceWorkers:'block'});
     await pg.goto(base+'#date=2027-08-01&style=julian');
+    await pg.locator('.day-main [data-action=rubrics]').waitFor();
+    if(await pg.locator('.day-extras:not([open])').count())await pg.locator('.day-extras > summary').click();
     await pg.locator('[data-action^="service:"]').first().click();
     await pg.locator('[data-action^="serviceRead:"]').waitFor();
     assert.equal(await pg.locator('[data-action^="office:"],[data-action^="octoechos:"],[data-books]').count(),0);
@@ -69,6 +71,8 @@ try {
   for(const locale of ['uk-UA','en-GB']){
     const pg=await browser.newPage({locale,viewport:{width:320,height:710},serviceWorkers:'block'});
     await pg.goto(base+'#date=2027-07-11&style=julian');
+    await pg.locator('.day-main [data-action=rubrics]').waitFor();
+    if(await pg.locator('.day-extras:not([open])').count())await pg.locator('.day-extras > summary').click();
     await pg.locator('[data-action^="service:"]').first().click();
     await pg.locator('[data-action^="psalter:"]').click();
     await pg.locator('#openPsalm').waitFor();
@@ -115,6 +119,8 @@ try {
   await page.locator('[data-action=restoreStyle]').waitFor();
   assert.equal(await page.evaluate(()=>localStorage.getItem('upckp_style')),null);
   await page.locator('[data-action=restoreStyle]').click();
+  await page.locator('.day-main [data-action=rubrics]').waitFor();
+    if(await page.locator('.day-extras:not([open])').count())await page.locator('.day-extras > summary').click();
   await page.locator('[data-action=personal]').click();
   await page.locator('[data-personal=add][data-type=health]').click();
   await page.locator('#personal-name').fill('PrivateTestEntry');
@@ -130,6 +136,8 @@ try {
   // Check the finished build with genuine data, including nested back navigation.
   await page.goto(base+'#date=2027-05-02&style=julian');
   await page.locator('.cover-date').filter({hasText:'19'}).waitFor();
+  await page.locator('.day-main [data-action=rubrics]').waitFor();
+    if(await page.locator('.day-extras:not([open])').count())await page.locator('.day-extras > summary').click();
   await page.locator('[data-action^="service:"]').first().click();
   await page.locator('.service details summary').first().waitFor();
   const parishButton=page.locator('.service [data-action^="parishDate:"]');
@@ -454,6 +462,8 @@ try {
   await page.locator('#dialog [data-action=offline]').click();
   await page.locator('#packRows > *').first().waitFor();
   await page.locator('#dialog [data-action=close]').click();
+  await page.locator('.day-main [data-action=rubrics]').waitFor();
+    if(await page.locator('.day-extras:not([open])').count())await page.locator('.day-extras > summary').click();
   await page.locator('[data-action^="service:"]').first().click();
   assert.equal(await page.locator('[data-action^="octoechos:"],[data-action^="office:"]').count(),0);
   await page.locator('[data-action^="psalter:"]').click();

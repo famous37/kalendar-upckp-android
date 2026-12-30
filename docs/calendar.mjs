@@ -20,7 +20,7 @@ import {searchDays} from './calendar-search.mjs';
 import {printForm} from './print.mjs';
 import {initialize as initializeAndroid,highlights,serviceTexts,psalterNotes,dailyPlan,psalmSets,psalterReadings,explainDay,parishRange,parishQr,day as androidDay,details as androidDetails,favoriteDate as androidFavoriteDate} from './android-engine.mjs';
 import {feastTitles,systemLanguage,favoriteKey,feastEvents,convertDate,MIN_JDN,MAX_JDN,gJdn,jdnToGreg,encodeDate,styleDate,styleJdn,mdays,leap,easter,record,key,mod} from './calendar-core.mjs';
-const PREVIEW_VERSION='4.3.0-alpha.3';
+const PREVIEW_VERSION='4.3.0-alpha.4';
 const ICON={"book":"M12,6 C9,3.8 5.5,3.6 2.5,5 V19 C6,17.5 9,18 12,20 C15,18 18,17.5 21.5,19 V5 C18.5,3.6 15,3.8 12,6 Z M12,6 V20 M7.25,6.8 V15.5 M5.7,8.2 H8.8 M4.8,10.5 H9.7 M5.9,13 L8.6,14.1 M15,8.7 H18.5 M15,12 H18.5 M15,15.3 H17.7","cross_book":"M12,2.75 V21.25 M8.75,6 H15.25 M5,10 H19 M8.25,15 L15.75,18","day_cross":"M12,2.75 V21.25 M8.75,6 H15.25 M5,10 H19 M8.25,15 L15.75,18","month":"M6,4.8 H18 A3,3 0,0 1,21,7.8 V18 A3,3 0,0 1,18,21 H6 A3,3 0,0 1,3,18 V7.8 A3,3 0,0 1,6,4.8 Z M7.5,2.8 V6.8 M16.5,2.8 V6.8 M3,9 H21 M7,13 H8 M11.5,13 H12.5 M16,13 H17 M7,16.8 H8 M11.5,16.8 H12.5 M16,16.8 H17","settings":"M3,6 H7 M11,6 H21 M3,12 H13 M17,12 H21 M3,18 H6 M10,18 H21 M7,6 A2,2 0,1 0,11,6 A2,2 0,1 0,7,6 M13,12 A2,2 0,1 0,17,12 A2,2 0,1 0,13,12 M6,18 A2,2 0,1 0,10,18 A2,2 0,1 0,6,18","search":"M17,17 L21,21 M18.3,10.5 A7.8,7.8 0,1 1,2.7,10.5 A7.8,7.8 0,1 1,18.3,10.5","share":"M8.1,10.7 L15.9,6.2 M8.1,13.3 L15.9,17.8 M8.5,12 A2.75,2.75 0,1 1,3,12 A2.75,2.75 0,1 1,8.5,12 M21,4.9 A2.75,2.75 0,1 1,15.5,4.9 A2.75,2.75 0,1 1,21,4.9 M21,19.1 A2.75,2.75 0,1 1,15.5,19.1 A2.75,2.75 0,1 1,21,19.1","bookmark":"M7,3 H17 A2,2 0,0 1,19,5 V21 L12,16.8 L5,21 V5 A2,2 0,0 1,7,3 Z","bookmark_saved":"M7,3 H17 A2,2 0,0 1,19,5 V21 L12,16.8 L5,21 V5 A2,2 0,0 1,7,3 Z M8.8,10.4 L11.1,12.8 L15.4,8.5","calculator":"M7,2.8 H17 A3,3 0,0 1,20,5.8 V18.2 A3,3 0,0 1,17,21.2 H7 A3,3 0,0 1,4,18.2 V5.8 A3,3 0,0 1,7,2.8 Z M7.5,7 H16.5 M8,12 H10 M9,11 V13 M14,12 H16 M8,17 L10,19 M10,17 L8,19 M14,17 H16 M14,19 H16","close":"M6,6 L18,18 M18,6 L6,18","expand":"M9,3.5 H5 A1.5,1.5 0,0 0,3.5,5 V9 M15,3.5 H19 A1.5,1.5 0,0 1,20.5,5 V9 M20.5,15 V19 A1.5,1.5 0,0 1,19,20.5 H15 M9,20.5 H5 A1.5,1.5 0,0 1,3.5,19 V15","left":"M15,5 L8,12 L15,19","right":"M9,5 L16,12 L9,19"};
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 ICON.date_jump="M7,2.8V6M17,2.8V6M3.5,8.5H20.5M20.5,11V6.5Q20.5,4.5 18.5,4.5H5.5Q3.5,4.5 3.5,6.5V18.5Q3.5,20.5 5.5,20.5H11M16,13.5L20,17.5L16,21.5M12,17.5H20";
@@ -86,6 +86,14 @@ const rec=j=>{const k=[j,state.style,state.lang].join(':');if(recordCache.has(k)
 const overview=createOverview({state,tr,open,esc,rec,exactTitles,styleLabel,fd,weekday,androidDay,androidDetails,hasReading});
 const personal=createPersonal({state,tr,open,esc,rec,fd,render,
  recForStyle:(j,s)=>JSON.parse(androidDay(j,['julian','revised','gregorian'].indexOf(s),state.lang))});
+function dailyExtras(e){
+ const link=serviceLink(e);
+ if(personal.onDay(e.j).length)return personalLink(e)+link;
+ return '<details class="day-extras"><summary>'+tr('Псалтир і пом’яник','Psalter and prayer list')+'</summary>'+link+personalLink(e)+'</details>';
+}
+function serviceLink(e){
+ return '<button class="result rubric-link" data-action="service:'+e.j+'"><span class="name">'+tr('Псалтир і храмове свято','Psalter and parish feast')+'</span>'+ico('right')+'</button>';
+}
 function personalLink(e){
  const events=personal.onDay(e.j);
  return '<button class="result personal-day" data-action="personal">'+ico('cross_book')+
@@ -184,8 +192,8 @@ function dayActions(){
 }
 function day(){let e=rec(state.j),a=state.church?e.old:e.civil,b=state.church?e.civil:e.old,alt=encodeDate(a)!==encodeDate(b)?' · '+fd(b):'',feasts=exactTitles(e),work=credits.find(x=>x.id===e.art);return '<div class="day-grid"><section class="day-main">'+sharedNotice()+'<div class="cover"><div class="cover-mark">'+ico('day_cross')+'</div><div class="cover-row"><button class="small" data-action="pick">'+esc(weekday(e.j)+alt)+'</button>'+btn('bookmark',saved(e)?'bookmark_saved':'bookmark',tr('Вибране','Bookmark'))+'</div><button class="cover-date" data-action="pick" aria-label="'+tr('Перейти до дати','Go to date')+'">'+esc(fd(a,false))+'</button><div class="small">'+esc((state.church?styleLabel():tr('Цивільний','Civil'))+' · '+a[0])+'</div></div><div class="day-switch">'+btn('prev','left',tr('Попередній день','Previous day'))+'<button data-action="today">'+tr('Сьогодні','Today')+'</button>'+btn('next','right',tr('Наступний день','Next day'))+'</div>'+ ([e.moving?[e.movingCategory,e.moving]:null,(e.feast||e.fixedSaint)&&e.moving!==(e.feast||e.fixedSaint)?[e.fixedCategory,e.feast||e.fixedSaint]:null].filter(Boolean).map(([label,name])=>'<div class="band">'+esc(label)+'</div><h1 class="feast">'+esc(name)+'</h1>').join(''))+(e.note?'<p class="art-caption">'+esc(e.note)+'</p>':'')+dayContent({state,today,tr,esc,fd,ico,jdnToGreg,inline:j=>inlineOffice(j,{esc,dailyPlan,styleIndex,state,fd,rec,exactTitles,hasReading})},{
  icons:()=>(state.icons?(work?'<button class="art" style="--art-ratio:'+(work.width/work.height)+'" data-action="art" aria-label="'+tr('Відкрити ікону','Open icon')+'"><img src="./data/art/'+work.id+'.webp" alt="'+esc(state.lang==='uk'?work.title:titleEn(work))+'" width="'+work.width+'" height="'+work.height+'" decoding="async"></button>':''):'')+(state.icons&&work&&!feasts.length?'<p class="art-caption">'+esc(state.lang==='en'?titleEn(work):work.title)+'</p>':'')+e.related.map(r=>'<button class="result related" data-j="'+r.j+'"><span class="name">'+esc(r.label)+'<small>'+esc(fd(styleDate(r.j,state.style))+(state.style==='gregorian'?'':' · '+fd(jdnToGreg(r.j))))+'</small></span>'+ico('right')+'</button>').join('') +additionalIcon(e),
- readings:()=>'<button class="result rubric-link" data-action="rubrics"><span class="name">'+tr('Читання та устав','Readings and rubrics')+'</span>'+ico('right')+'</button>',
- service:()=>'<button class="result rubric-link" data-action="service:'+e.j+'"><span class="name">'+tr('До богослужіння','Service preparation')+'</span>'+ico('right')+'</button>',
+ readings:()=>'<button class="result rubric-link" data-action="rubrics"><span class="name">'+tr('Читання дня','Daily readings')+'</span>'+ico('right')+'</button>',
+ service:()=>serviceLink(e),extras:()=>dailyExtras(e),
  fasting:()=>dayFasting(e,{state,tr,esc,fd,androidDetails}),
  personal:()=>personalLink(e),
  saints:()=>(e.saints.length?'<section class="saints"><h2>'+tr('Святі та пам’яті дня','Saints and commemorations')+'</h2><button type="button" class="text-button" data-action="synaxarion">'+tr('Синаксар','Synaxarion')+'</button>'+e.saints.map(saintRow).join('')+'</section>':'')

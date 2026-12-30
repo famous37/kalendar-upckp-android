@@ -19,6 +19,14 @@ public class DaySectionsTest {
         d.preset(2);assertTrue(d.inline());assertEquals("service",d.order.get(0));assertFalse(d.visible("personal"));
         d.preset(0);assertFalse(d.inline());assertTrue(d.hidden.isEmpty());assertEquals(DaySections.KEYS,d.order);
     }
+    @Test public void defaultGroupsToolsWithoutOverridingPersonalLayouts(){
+        DaySections d=new DaySections();
+        assertTrue(d.groupExtras());
+        d.visible("icons",false);assertTrue(d.groupExtras());
+        d.visible("personal",false);assertFalse(d.groupExtras());
+        d.preset(2);assertFalse(d.groupExtras());
+        d.preset(0);d.move("saints",0);assertFalse(d.groupExtras());
+    }
     @Test public void eveningIsLocalAndOnlyForToday(){
         DaySections d=new DaySections();int today=CalendarMath.gregorianToJdn(2027,12,31);
         assertFalse(d.offer(today,today,1081));d.evening=true;
