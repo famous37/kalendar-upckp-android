@@ -6,7 +6,7 @@ for(const lang of ['uk','en']){
   for(const kind of [0,1,2,3,4]){
     const out=inlineOffice(200,{esc,styleIndex:()=>1,state:{lang,j:199},fd:String,
       rec:n=>({civil:n}),exactTitles:()=>[title],hasReading:()=>true,
-      servicePlan:(j,style,locale)=>{
+      dailyPlan:(j,style,locale)=>{
         assert.deepEqual([j,style,locale],[200,1,lang]);
         return JSON.stringify({sections:[{title:'<title>',type:kind,rows:['<passage>']}]});
       }});

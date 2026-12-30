@@ -107,7 +107,7 @@ final class DayLayout {
         CalendarUi ui=a.ui;
         LinearLayout block=ui.column();
         ui.above(block,ui.sectionLabel(ChurchDate.full(date.civil,date.locale)),8);
-        ServicePlan plan=ServicePlan.forDay(a,date);
+        ServicePlan plan=ServicePlan.daily(a,date);
         for(ServicePlan.Part part:plan.select(ServicePlan.PRIEST,0)){
             if(part.type>1)continue;
             ui.above(block,ui.sectionLabel(part.title),10);

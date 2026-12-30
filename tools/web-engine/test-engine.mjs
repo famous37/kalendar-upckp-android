@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import {initialize,day,details,favoriteDate,highlights,serviceTexts,servicePlan,serviceBooks,explainDay,parishQr,parishRange} from '../../docs/android-engine.mjs';
+import {initialize,day,details,favoriteDate,highlights,serviceTexts,servicePlan,dailyPlan,psalterNotes,serviceBooks,explainDay,parishQr,parishRange} from '../../docs/android-engine.mjs';
 import {gJdn,easter,styleDate,styleJdn} from '../../docs/calendar-core.mjs';
 const read=n=>fs.readFileSync(new URL('../../docs/data/'+n,import.meta.url),'utf8');
 initialize(read('calendar.json'),read('calendar_en_2027.json'),read('lectionary_cycle.json'));
@@ -13,6 +13,16 @@ for(let style=0;style<3;style++)for(const lang of ['uk','en']){
       const r=JSON.parse(details(p+n,style,lang));assert.ok(r.rows.length>3);assert.ok(r.guidance.length>0);
       assert.ok(!r.rows.some(x=>/^(Readings unavailable|Читання недоступні)/.test(x.text)));
     }
+  }
+}
+// Confirm that omitting the books does not lose a Scripture row or a parish condition.
+for(const style of [0,1,2])for(const lang of ['uk','en']){
+  for(const n of [-49,-7,-3,-1,0,1,7,39,49,60,112]){
+    const j=easter(2027,styles[style])+n;
+    const baseline=JSON.parse(servicePlan(j,style,lang,0,0)).sections.filter(p=>p.type<=1);
+    assert.deepEqual(JSON.parse(dailyPlan(j,style,lang)).sections,baseline);
+    const psalm=JSON.parse(serviceTexts(j,style,lang)).find(p=>p.title.startsWith(lang==='uk'?'Псалтир ·':'Psalter ·'));
+    assert.deepEqual(JSON.parse(psalterNotes(j,style,lang)),psalm?.rows||[]);
   }
 }
 const mary=JSON.parse(day(gJdn(2027,4,18),0,'uk'));

@@ -16,7 +16,7 @@ for(const lang of ['uk','en']){
   for(const j of [200,201]){
     const html=inlineOffice(j,{tr:x=>x,esc:x=>x,styleIndex:()=>0,state:{lang,j:200},fd:String,
       rec:n=>({civil:n}),exactTitles:()=>['tomorrow'],hasReading:t=>t==='Gospel'||t==='Epistle',
-      servicePlan:()=>JSON.stringify({sections:[
+      dailyPlan:()=>JSON.stringify({sections:[
         {title:'Readings',rows:['Epistle','Gospel'],type:1},
         {title:'Rule',rows:['rule'],type:0},
         {title:'Choir',rows:['chant'],type:2}]})});

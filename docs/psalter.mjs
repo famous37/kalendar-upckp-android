@@ -21,13 +21,13 @@ function readingLinks(readings,name,range,tr,esc){
   return '<h3>'+tr('Кафизми за рядовим уставом','Kathismas in the ordinary order')+'</h3>'+links.join('');
 }
 
-export async function showPsalter(j,{state,open,esc,tr,fd,weekday,rec,styleIndex,serviceTexts,psalmSets,psalterReadings}){
+export async function showPsalter(j,{state,open,esc,tr,fd,weekday,rec,styleIndex,psalterNotes,psalmSets,psalterReadings}){
   const style=styleIndex();
-  const item=JSON.parse(serviceTexts(j,style,state.lang)).find(g=>g.title.startsWith(tr('Псалтир ·','Psalter ·')));
+  const notes=JSON.parse(psalterNotes(j,style,state.lang));
   open(tr('Псалтир','Psalter'),'<article class="rubrics"><h3>'+esc(weekday(j)+' · '+fd(rec(j).civil))+'</h3>'+
-    (style===2&&!item?'<p class="rubric-meta">'+tr('Для григоріанського календаря немає щоденного розкладу читання. Доступні всі 20 кафизм.',
+    (style===2&&!notes.length?'<p class="rubric-meta">'+tr('Для григоріанського календаря немає щоденного розкладу читання. Доступні всі 20 кафизм.',
       'The Gregorian calendar has no daily reading schedule here. All 20 kathismas are available.')+'</p>':'')+
-    (item?.rows||[]).map(line=>'<p>'+esc(line)+'</p>').join('')+
+    notes.map(line=>'<p>'+esc(line)+'</p>').join('')+
     '<section id="kathismas" aria-live="polite">'+tr('Завантаження…','Loading…')+'</section></article>','psalter');
   const root=document.querySelector('#kathismas');
   try{
@@ -44,7 +44,7 @@ export async function showPsalter(j,{state,open,esc,tr,fd,weekday,rec,styleIndex
     const psalms=groups.flat();
     const sets=psalmSets?JSON.parse(psalmSets(state.lang)):[];
     if(psalmSets&&(psalms.length!==150||psalms.some(([n,rows],i)=>n!==i+1||!rows.length)))throw Error();
-    const readings=style!==2&&item&&psalterReadings?JSON.parse(psalterReadings(j,style,state.lang)):[];
+    const readings=style!==2&&notes.length&&psalterReadings?JSON.parse(psalterReadings(j,style,state.lang)):[];
     root.innerHTML=readingLinks(readings,name,range,tr,esc)+
       '<form id="openPsalm" novalidate><label>'+tr('Номер псалма · 1–150','Psalm number · 1–150')+
       '<input name="psalm" type="text" inputmode="numeric" autocomplete="off" required></label>'+

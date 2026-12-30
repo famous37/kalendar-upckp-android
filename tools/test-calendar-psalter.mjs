@@ -24,7 +24,7 @@ try{
     const open=(_title,body,name)=>{panel=name;html=body};
     const render=style=>showPsalter(1,{
       state:{lang},open,esc,tr,fd:()=>'',weekday:()=>'',rec:()=>({civil:[]}),styleIndex:()=>style,
-      serviceTexts:()=>JSON.stringify(style===2?[]:[{title:tr('Псалтир ·','Psalter ·'),rows:['Schedule <test>']}])
+      psalterNotes:()=>JSON.stringify(style===2?[]:['Schedule <test>'])
     });
     const select=i=>root.onclick({target:{closest:()=>({dataset:{kathisma:String(i)}})}});
     for(const style of [0,1,2]){

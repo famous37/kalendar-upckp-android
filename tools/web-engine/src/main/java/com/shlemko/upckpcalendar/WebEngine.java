@@ -125,7 +125,17 @@ public final class WebEngine {
         return "["+dates[0]+","+dates[1]+"]";
     }
     @JSExport public static String servicePlan(int j,int style,String lang,int role,int office){
-        ServicePlan p=ServicePlan.forDay(activity,date(j,style,lang));
+        return encodePlan(ServicePlan.forDay(activity,date(j,style,lang)),lang,role,office);
+    }
+    @JSExport public static String dailyPlan(int j,int style,String lang){
+        return encodePlan(ServicePlan.daily(activity,date(j,style,lang)),lang,ServicePlan.PRIEST,0);
+    }
+    @JSExport public static String psalterNotes(int j,int style,String lang){
+        CalendarStyle s=CalendarStyle.of(style);
+        if(!CalendarMath.supported(j)||s==CalendarStyle.GREGORIAN)return "[]";
+        return strings(PsalterCycle.notes(j,s,"en".equals(lang)));
+    }
+    private static String encodePlan(ServicePlan p,String lang,int role,int office){
         boolean en="en".equals(lang);
         StringBuilder b=new StringBuilder("{\"roles\":").append(strings(java.util.Arrays.asList(ServicePlan.roles(en))))
             .append(",\"offices\":").append(strings(java.util.Arrays.asList(ServicePlan.offices(en))))

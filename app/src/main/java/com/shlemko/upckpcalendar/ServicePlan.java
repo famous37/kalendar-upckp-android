@@ -54,7 +54,7 @@ final class ServicePlan implements LiturgicalDetails.Sink {
     private void section(int type,int office,String title,List<String> rows){
         if(!rows.isEmpty())sections.add(new Part(type,office,title,rows));
     }
-    private void hymns(int j,CalendarStyle s){
+    private void rankNotes(int j,CalendarStyle s){
         if(s==CalendarStyle.GREGORIAN)return;
         TypikonRules.MarkChapter mark=TypikonRules.markChapter(j,s);
         List<String> rank=new ArrayList<>();
@@ -65,6 +65,9 @@ final class ServicePlan implements LiturgicalDetails.Sink {
             rank.add(en?"Menaion ranks · Typikon, chapter 47":"Ранґи служб Мінеї · Типікон, глава 47");
         }
         section(RULES,GENERAL,en?"Service rank and rubrics":"Ранґ служби та устав",rank);
+    }
+    private void hymns(int j,CalendarStyle s){
+        if(s==CalendarStyle.GREGORIAN)return;
         if(CalendarMath.supported(j-1))section(CHANTS,VESPERS,en?"Vespers on the preceding evening":"Вечірня напередодні",LiturgyChants.eveningNotes(j-1,s,en));
         List<String> eve=new ArrayList<>(),morning=new ArrayList<>(),liturgy=new ArrayList<>();
         List<String> shared=HymnCycle.ordinaryHymnNotes(j,s,en,eve,morning,liturgy);
@@ -91,9 +94,15 @@ final class ServicePlan implements LiturgicalDetails.Sink {
         }
         return result;
     }
-    static ServicePlan forDay(Context c,ChurchDate d){
+    static ServicePlan daily(Context c,ChurchDate d){
         ServicePlan result=new ServicePlan("en".equals(d.locale.getLanguage()));
         LiturgicalDetails.collect(c,d,result);
+        result.rankNotes(d.jdn,d.calendarStyle);
+        return result;
+    }
+    // Reference for edition comparisons. The day view never builds chant sections.
+    static ServicePlan forDay(Context c,ChurchDate d){
+        ServicePlan result=daily(c,d);
         result.hymns(d.jdn,d.calendarStyle);
         return result;
     }
