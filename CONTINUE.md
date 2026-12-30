@@ -81,6 +81,8 @@ Development starts at Android 98f801e and web 0d3d553. Check both jobs for each 
 
 26. Псалтир і тлумачення. Заголовки та 149 українських приміток відокремлено від номерів віршів. Уривки з однаковими заголовками розрізнено на обох платформах. Preserve alphanumeric verses and clearly label excerpts with the same title in each language.
 
+27. Збірка 4.3.0-alpha.2 для окремого встановлення. Перевірка Псалтиря на зібраних файлах і запуск тестів без мережі на емуляторі Android. Build the isolated APK and browser preview from the same revision and run offline device checks.
+
 ### Повторна перевірка · Reproduce
 
 Run with the extracted web preview as the first directory and the APK as the last argument to the Python checker.

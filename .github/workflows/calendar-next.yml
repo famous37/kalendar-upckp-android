@@ -40,8 +40,8 @@ jobs:
           cp app/src/main/assets/saints-starter.json docs/data/
           python3 tools/check-bilingual-packs.py docs/data app/build/outputs/apk/debug/app-debug.apk
           cd app/build/outputs/apk/debug
-          cp app-debug.apk Kalendar-UPCKP-4.3.0-alpha.1.apk
-          sha256sum Kalendar-UPCKP-4.3.0-alpha.1.apk > SHA256SUMS.txt
+          cp app-debug.apk Kalendar-UPCKP-4.3.0-alpha.2.apk
+          sha256sum Kalendar-UPCKP-4.3.0-alpha.2.apk > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -74,7 +74,7 @@ jobs:
         with:
           name: calendar-personal-test
           path: |
-            app/build/outputs/apk/debug/Kalendar-UPCKP-4.3.0-alpha.1.apk
+            app/build/outputs/apk/debug/Kalendar-UPCKP-4.3.0-alpha.2.apk
             app/build/outputs/apk/debug/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 14
@@ -101,6 +101,7 @@ jobs:
       - name: Run independent feature tests
         run: |
           node tools/test-patristic-reader.mjs
+          node tools/test-calendar-psalter.mjs docs/data
           for t in tools/test-calendar-*.mjs; do
             if [[ "$t" != tools/test-calendar-browser.mjs ]]; then node "$t"; fi
           done
