@@ -1,5 +1,6 @@
 """Apply paired editorial changes to the personal alpha.9 archive, outside git."""
 import sys
+from life_references import restore
 from calendar_lives import load, build, encode, sha256, Path, calendar
 here=Path(__file__).resolve().parent
 def edit(ua,en):
@@ -59,6 +60,26 @@ def edit(ua,en):
             e=re.sub(r'\bSt\. (?=[A-Z])','St ',e)
             u=u.replace('Іісус','Ісус').replace('Іїсус','Ісус').replace('Iсус','Ісус')
             u=re.sub(r"(?<=[А-Яа-яІіЇїЄєҐґ])['ʼ](?=[яюєїЯЮЄЇ])",'’',u)
+            if 'Незадовго до руйнування Єрусалима 72 року помер Евод' in u:
+                u=u.split('Незадовго до руйнування Єрусалима 72 року')[0]+'Після смерти Євода, одного із сімдесяти учнів Христових, Ігнатій став його наступником на Антіохійській катедрі в Сирії.'
+                e=e.split('Shortly before Jerusalem was destroyed')[0]+'After the death of Evodius, one of the Seventy, Ignatius succeeded him as Bishop of Antioch in Syria.'
+            for old,new in [
+                ('On 29 April 1662','On 29 April (12 May) 1662'),
+                ('The Coptic Church also commemorates him on October 25. In addition, the saint is told in Lavsaika, where he is called Apollos.', 'The Coptic Church also commemorates him on 25 Paopi (22 October). The Lausiac History calls him Apollos.'),
+                ('August 29, September 12). He later moved to Phoenicia','August 29, September 23 and October 12). He later moved to Phoenicia'),
+                ('In 1745, on the fourth of the week of Lent','On 14 March 1745, Thursday of the third week of Great Lent'),
+                ('Orthodox Church of January 19, 1918','Orthodox Church of January 19 (February 1), 1918'),
+                ('on April 29, 1671','on 29 April (12 May) 1671'),
+                ('on October 4, 1515','on 4 (17) October 1515'),
+                ('On April 17, 1641','On 17 (30) April 1641')]:
+                e=e.replace(old,new)
+            e=restore(u,e)
+            if u.startswith('4З1 року в місті Ефесі'):
+                u='431'+u[3:]
+                e='In 431 the Third Ecumenical Council convened in Ephesus. It condemned the heresy of Nestorius, who opposed the Orthodox confession of the divine nature of Jesus Christ. Saint Cyril, Patriarch of Alexandria († 444, commemorated on 22 June), presided over the council. Patriarch Juvenal was among those who supported him.'
+            u=u.replace('Нині~6о','Нині-бо').replace('Мир Аикійських','Мир Лікійських').replace('принесті тобі','принести тобі')
+            if u.startswith('. Онисифор святий'):u=u[2:]
+            u=u.replace('єдинородиих','єдинородних').replace('моменту Непорочного Зачаття і воплочення Слова','моменту воплочення Слова')
             for lang,line in ((a,u),(b,e)):
                 lang[i]=re.sub(r' +([,!?])',r'\1',re.sub('  +',' ',line))
         if a[0] in titles:a[0],b[0]=titles[a[0]]
