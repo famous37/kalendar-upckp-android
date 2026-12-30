@@ -172,6 +172,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 70. Особисті записи виключено із системного резервування Android і перенесення налаштувань. Застосунок і браузер пояснюють ручне перенесення. Existing JSON v1/v2 export, selective restore and rollback tests passed. Files remain unencrypted. System behaviour still needs a device check.
 
+71. Для наступної тестової версії зарезервовано 4.3.0-alpha.3 (43003). Стабільні 4.2.4 (42041) і підпис без змін. The preview ID is checked on both platforms. Future package labelling requires matching debug metadata and a separate application ID. No APK assembled. The checkpoint contains source files only.
+
 ### Повторна перевірка · Reproduce
 
 Use the extracted browser artifact from the verified run as `preview`. A raw repository checkout does not contain the generated engine and Bible packs.

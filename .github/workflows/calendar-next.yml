@@ -41,6 +41,7 @@ jobs:
         with: {gradle-version: '8.11.1'}
       - name: Verify Android without packaging a test APK
         run: |
+          python3 tools/test-calendar-version.py
           python3 tools/check-bilingual-packs.py app/src/main/assets
           gradle -PpersonalTest --no-daemon :app:testDebugUnitTest :app:lintDebug :app:compileDebugAndroidTestJavaWithJavac
       - name: Assemble only for an explicit device check
@@ -52,9 +53,10 @@ jobs:
           python3 tools/check-bilingual-packs.py app/src/main/assets app/build/outputs/apk/debug/app-debug.apk
           cp app/src/main/assets/{saints-starter,widget-thoughts,church-history}.json docs/data/
           python3 tools/check-bilingual-packs.py docs/data app/build/outputs/apk/debug/app-debug.apk
+          version=$(python3 tools/test-calendar-version.py --apk-dir app/build/outputs/apk/debug)
           cd app/build/outputs/apk/debug
-          cp app-debug.apk Kalendar-UPCKP-4.3.0-alpha.2.apk
-          sha256sum Kalendar-UPCKP-4.3.0-alpha.2.apk > SHA256SUMS.txt
+          cp app-debug.apk "Kalendar-UPCKP-$version.apk"
+          sha256sum "Kalendar-UPCKP-$version.apk" > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -88,7 +90,7 @@ jobs:
         with:
           name: calendar-personal-test
           path: |
-            app/build/outputs/apk/debug/Kalendar-UPCKP-4.3.0-alpha.2.apk
+            app/build/outputs/apk/debug/Kalendar-UPCKP-*.apk
             app/build/outputs/apk/debug/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 14
@@ -125,6 +127,7 @@ jobs:
       - name: Run independent feature tests
         run: |
           python3 -B tools/test-patristic-boundaries.py docs/data
+          python3 tools/test-calendar-version.py
           python3 -B tools/test-calendar-launchers.py
           node tools/test-patristic-reader.mjs
           node tools/test-calendar-psalter.mjs docs/data
