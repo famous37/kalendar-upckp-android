@@ -12,7 +12,7 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 
 ### Наступний блок · Next work
 
-- Етап 107. Опрацювати канони утрені на п’ятницю першого гласу. Потім продовжити буденні служби решти гласів. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
+- Етап 108. Опрацювати канони утрені на суботу першого гласу. Потім продовжити буденні служби решти гласів. [Звірка Октоїха](audit/OCTOECHOS-WITNESSES.md).
 - Check Greek, Slavonic and Ukrainian witnesses. Review both generated indices with `python3 tools/build-octoechos.py --refresh-index`. Keep one commit per block.
 - Для 25 травня при збігу з Вознесінням потрібен окремий місцевий припис. Слово «спасительному» лишено без наголосу до прямого підтвердження. The 25 May coincidence and the unmarked adjective still need direct local evidence.
 
@@ -247,6 +247,8 @@ Start at the branch tip, including the latest review. Preserve one commit per st
 105. Глас 1 · Середа. Два канони утрені, 81 позицій кожною мовою. 70 new bilingual texts. See [source comparisons](audit/OCTOECHOS-WITNESSES.md).
 
 106. Глас 1 · Четвер. Два канони утрені, 80 позицій кожною мовою. 65 new bilingual texts. See [source comparisons](audit/OCTOECHOS-WITNESSES.md).
+
+107. Глас 1 · П’ятниця. Два канони утрені, 88 позицій кожною мовою. 78 new bilingual texts. See [source comparisons](audit/OCTOECHOS-WITNESSES.md).
 
 ### Повторна перевірка · Reproduce
 
