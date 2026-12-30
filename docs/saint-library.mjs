@@ -126,7 +126,8 @@ export async function showSaintLibrary({state,tr,open,esc,fd,styleLabel,credits,
       hierarch:tr('Святителі','Hierarchs'),
       venerable:tr('Преподобні','Venerable saints'),
       equal_apostles:tr('Рівноапостольні','Equals of the Apostles'),
-      apostle:tr('Апостоли','Apostles')
+      apostle:tr('Апостоли','Apostles'),
+      hieromartyr:tr('Священномученики','Hieromartyrs')
     };
     const fixed=tr('Дні пам’яті','Commemorations');
     const dateLabel=(date,calendar)=>esc(fd(date)+' · '+styleLabel(calendar));

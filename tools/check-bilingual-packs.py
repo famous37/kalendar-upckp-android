@@ -5,7 +5,7 @@ import sys
 import zipfile
 from pathlib import Path
 def check(root):
-    paths=['saints-starter.json','widget-thoughts.json','church-history.json']
+    paths=['saints-starter.json','saint-links.json','widget-thoughts.json','church-history.json']
     history=json.loads((root/'church-history.json').read_bytes())
     assert len(history)>=14 and all(e['uk'] and e['en'] and e['source']['url'].startswith('https://') for e in history)
     records=json.loads((root/paths[0]).read_bytes())

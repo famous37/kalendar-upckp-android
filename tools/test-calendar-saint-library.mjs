@@ -6,7 +6,29 @@ import {gJdn,styleDate,MIN_JDN,MAX_JDN} from '../docs/calendar-core.mjs';
 import {eventTarget,fixedTarget,saintIndex,lifePeriod,profileArtId,linkDay} from '../docs/saint-library.mjs';
 
 const data=JSON.parse(readFileSync(new URL('../app/src/main/assets/saints-starter.json',import.meta.url),'utf8'));
-assert.ok(data.length>=62);
+assert.ok(data.length>=66);
+const links=JSON.parse(readFileSync(new URL('../app/src/main/assets/saint-links.json',import.meta.url),'utf8'));
+const linked=new Set();
+for(let i=0;i<366;i++){
+  const date=new Date(Date.UTC(2024,0,1+i)).toISOString().slice(5,10);
+  for(const re of [/[А-ЯІЄЇ]/i,/[a-z]{3}/i])assert(Object.keys(links[date]).some(label=>re.test(label)),date);
+}
+for(const [day,entries] of Object.entries(links))for(const [label,value] of Object.entries(entries)){
+  let last=-1;
+  for(const [start,id] of Array.isArray(value)?value:[[0,value]]){
+    assert(start>last&&start<label.length&&(last!==-1||start===0),day+' '+label);
+    last=start;
+    if(id.startsWith('@')){
+      const item=data.find(s=>s.key===id.slice(1));
+      assert(item?.dates.includes(day),day+' '+id);
+      linked.add(item.key);
+    }else if(id.startsWith('https://')){
+      assert(['parafia.org.ua','bogoslov.kharkov.ua','www.oca.org'].includes(new URL(id).hostname));
+    }else assert.match(id,/^[a-z0-9_-]+(?:\/[a-z0-9_-]+)*$/);
+  }
+}
+assert.equal(linked.size,data.length);
+assert.equal(new Set(Object.values(links['12-26'])).size,4);
 assert.equal(new Set(data.map(s=>s.key)).size,data.length);
 const artDir=process.env.ART_DIR||fileURLToPath(new URL('../app/src/main/assets/art/',import.meta.url));
 // Explicitly reviewed individual depictions. Exclude shared scenes and namesakes.
@@ -40,7 +62,7 @@ for(const saint of data){
   }
   assert.match(saint.key,/^[a-z0-9_]+$/);
   assert.ok(saint.years && saint.dates.length && saint.sources.length);
-  const categories={hierarch:'Святитель',venerable:'Преподобн',equal_apostles:'Рівноапостольн',apostle:'Апостол'};
+  const categories={hierarch:'Святитель',venerable:'Преподобн',equal_apostles:'Рівноапостольн',apostle:'Апостол',hieromartyr:'Священномученик'};
   assert.ok(saint.uk.name.startsWith(categories[saint.category]));
   const years=saint.years.match(/\d+/g)?.map(Number);
   if(years)assert.deepEqual(saint.lifeYears,[years.length>1?years[0]:null,years.at(-1)]);
@@ -65,8 +87,8 @@ for(const saint of data){
 const day=(m,d,style='julian',q='')=>saintIndex(data,{j:gJdn(2027,m,d),style,lang:'en'},q);
 const keys=items=>items.map(s=>s.key).sort();
 const filter=(category,period='',query='')=>keys(saintIndex(data,{j:gJdn(2027,1,1),style:'julian',lang:'uk'},query,{category,period}).saints);
-assert.equal(filter('venerable').length,30);
-assert.equal(filter('hierarch').length,14);
+assert.equal(filter('venerable').length,32);
+assert.equal(filter('hierarch').length,15);
 assert.equal(filter('equal_apostles').length,3);
 assert.equal(filter('apostle').length,15);
 assert.deepEqual(filter('apostle','44'),['james_zebedee']);

@@ -28,7 +28,7 @@ final class SaintLibrary {
     private final List<Event> events=new ArrayList<>();
     private final LinearLayout results;
     private final CalendarDialog dialog;
-    private static final String[] CATEGORIES={"","hierarch","venerable","equal_apostles","apostle"};
+    private static final String[] CATEGORIES={"","hierarch","venerable","equal_apostles","apostle","hieromartyr"};
     private EditText query,lifeYears;
     private Spinner mode,category;
     private LinearLayout filters,context;
@@ -117,7 +117,8 @@ final class SaintLibrary {
         String categoryLabel=tr("Лик святости","Category of saints");
         filters.addView(ui.metadata(categoryLabel,ui.muted));
         category=ui.selector(new String[]{tr("Усі лики","All categories"),tr("Святителі","Hierarchs"),
-                tr("Преподобні","Venerable saints"),tr("Рівноапостольні","Equals of the Apostles"),tr("Апостоли","Apostles")},0,categoryLabel);
+                tr("Преподобні","Venerable saints"),tr("Рівноапостольні","Equals of the Apostles"),tr("Апостоли","Apostles"),
+                tr("Священномученики","Hieromartyrs")},0,categoryLabel);
         ui.above(filters,category,4);
         lifeYears=ui.field();
         lifeYears.setHint(tr("360 або 350–380","360 or 350–380"));

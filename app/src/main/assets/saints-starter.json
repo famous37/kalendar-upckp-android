@@ -2302,5 +2302,122 @@
         "url": "https://www.oca.org/readings/reference/1-corinthians/7"
       }
     ]
+  },
+  {
+    "key": "nicholas_myra",
+    "dates": [
+      "12-06",
+      "05-09"
+    ],
+    "years": "IV ст.",
+    "yearsEn": "4th century",
+    "category": "hierarch",
+    "lifeYears": [
+      null,
+      null
+    ],
+    "uk": {
+      "name": "Святитель Миколай, архиєпископ Мир Лікійських",
+      "life": "Миколай походив з Патар у Лікії. Змалку вивчав Святе Письмо й служив у храмі. Ставши пресвітером, він роздав батьківський спадок убогим. Згодом його обрали єпископом Мир, міста на півдні Малої Азії.",
+      "works": "Передання оповідає, як Миколай таємно дав зубожілому батькові посаг для трьох дочок. Церква вшановує його як заступника скривджених і помічника подорожніх."
+    },
+    "en": {
+      "name": "St Nicholas, Archbishop of Myra in Lycia",
+      "life": "Nicholas came from Patara in Lycia. He studied Scripture and served in church from an early age. As a priest he gave his inheritance to the poor. He was later chosen as bishop of Myra in southern Asia Minor.",
+      "works": "Tradition tells how Nicholas secretly provided dowries for the three daughters of an impoverished father. He is honoured as a defender of those wronged and a protector of travellers."
+    },
+    "sources": [
+      {
+        "title": "Благовіст · Святитель Миколай, архиєпископ Мир Лікійських",
+        "url": "https://blagovist.info/zhytiia-sviatykh/sviatytel-mykolay-arkhiiepyskop-myr-likiyskykh-chudotvorets"
+      }
+    ]
+  },
+  {
+    "key": "euthymius_sardis",
+    "dates": [
+      "12-26"
+    ],
+    "years": "VIII–IX ст.",
+    "yearsEn": "8th–9th centuries",
+    "category": "hieromartyr",
+    "lifeYears": [
+      null,
+      null
+    ],
+    "uk": {
+      "name": "Священномученик Єфимій, єпископ Сардійський",
+      "life": "Єфимій очолював Сардійську єпархію в Малій Азії. На Сьомому Вселенському соборі в Нікеї він обстоював шанування ікон. Коли у Візантії відновилися переслідування їхніх оборонців, єпископа не раз засилали.",
+      "works": "Попри ув’язнення й побої Єфимій залишився вірний соборному рішенню. За імператора Теофіла він помер від завданих йому ран."
+    },
+    "en": {
+      "name": "Hieromartyr Euthymius, Bishop of Sardis",
+      "life": "Euthymius served as bishop of Sardis in Asia Minor. At the Seventh Ecumenical Council in Nicaea he defended the veneration of icons. When persecution resumed in Byzantium, he was repeatedly sent into exile.",
+      "works": "He upheld the teaching of the council through imprisonment and beatings. He died of his injuries during the reign of Emperor Theophilus."
+    },
+    "sources": [
+      {
+        "title": "Благовіст · Священномученик Єфимій, єпископ Сардійський",
+        "url": "https://blagovist.info/zhytiia-sviatykh/sviashchennomuchenyk-yevfymiy-sardiyskyy-iepyskop"
+      }
+    ]
+  },
+  {
+    "key": "constantine_synada",
+    "dates": [
+      "12-26"
+    ],
+    "years": "VIII–IX ст.",
+    "yearsEn": "8th–9th centuries",
+    "category": "venerable",
+    "lifeYears": [
+      null,
+      null
+    ],
+    "uk": {
+      "name": "Преподобний Константин Синадський",
+      "life": "Константин виріс у юдейській родині в Синаді, місті Фригії. Ще дитиною він зацікавився наукою Христа. Замолоду прийшов до монастиря, де прийняв хрещення й одержав ім’я Константин.",
+      "works": "В обителі він обрав чернече життя. У житії збереглася пам’ять про його сувору стриманість та витривалість у молитві."
+    },
+    "en": {
+      "name": "Venerable Constantine of Synnada",
+      "life": "Constantine grew up in a Jewish family in Synnada, a town in Phrygia. He took an interest in the teaching of Christ as a child. In his youth he entered a monastery, where he was baptised and given the name Constantine.",
+      "works": "He embraced monastic life in the community. His Life recalls his austerity and perseverance in prayer."
+    },
+    "sources": [
+      {
+        "title": "Благовіст · Преподобний Константин Синадський",
+        "url": "https://blagovist.info/zhytiia-sviatykh/prepodobnyy-konstantyn-synadskyy-fryhiyskyy"
+      }
+    ]
+  },
+  {
+    "key": "evaristus_studite",
+    "dates": [
+      "12-26"
+    ],
+    "years": "IX ст.",
+    "yearsEn": "9th century",
+    "category": "venerable",
+    "lifeYears": [
+      null,
+      null
+    ],
+    "uk": {
+      "name": "Преподобний Єварест Студит",
+      "life": "Єварест народився в Галатії. Юнаком він зачитувався творами преподобного Єфрема Сирина й прагнув стати ченцем. Чернечий подвиг привів його до Студійського монастиря в Константинополі.",
+      "works": "У Студійській обителі Єварест провадив життя в молитві, пості й нічних чуваннях. За переданням, він носив залізні вериги."
+    },
+    "en": {
+      "name": "Venerable Evaristus the Studite",
+      "life": "Evaristus was born in Galatia. As a young man he read the writings of Ephrem the Syrian and longed to become a monk. His vocation led him to the monastery of Stoudios in Constantinople.",
+      "works": "At Stoudios he devoted himself to prayer, fasting and night vigils. His Life records that he wore iron chains as an ascetic discipline."
+    },
+    "sources": [
+      {
+        "title": "Благовіст · Преподобний Єварест Студит",
+        "url": "https://blagovist.info/zhytiia-sviatykh/prepodobnyy-yevarest-studyt"
+      }
+    ]
   }
 ]
