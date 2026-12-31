@@ -50,8 +50,14 @@ public class WidgetHighlightsLayoutTest {
                             text.getPaint().getTextBounds(displayed,0,displayed.length(),ink);
                             float x=text.getTotalPaddingLeft()+text.getLayout().getLineLeft(0)+(ink.left+ink.right)/2f;
                             float y=text.getBaseline()+(ink.top+ink.bottom)/2f;
-                            assertEquals(text.getWidth()/2f,x,Math.max(2.5f,d));
-                            assertEquals(text.getHeight()/2f,y,Math.max(2.5f,d));
+                            String label=locale+" "+style+" Pascha "+bounds[0]+"×"+bounds[1]
+                                +" text '"+displayed+"' at "+text.getTextSize()+"px";
+                            assertTrue(label+" padding leaves the complete line visible",
+                                text.getLayout().getHeight()+text.getPaddingTop()+text.getPaddingBottom()<=text.getHeight());
+                            assertTrue(label+" visible ink is inside the body",
+                                text.getBaseline()+ink.top>=0&&text.getBaseline()+ink.bottom<=text.getHeight());
+                            assertEquals(label+" horizontal ink centroid",text.getWidth()/2f,x,Math.max(2.5f,d));
+                            assertEquals(label+" vertical ink centroid",text.getHeight()/2f,y,Math.max(2.5f,d));
                         }
                         if(kind==5){
                             ImageView icon=root.findViewById(R.id.widget_highlight_icon);

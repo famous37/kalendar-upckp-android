@@ -57,12 +57,24 @@ public class UiFeedbackAndSettingsTest {
             LinearLayout selected=(LinearLayout)row.getChildAt(0);
             assertTrue(selected.isSelected());
             assertTrue("Child button remains independently tappable",selected.isClickable());
-            assertEquals(View.IMPORTANT_FOR_ACCESSIBILITY_AUTO,selected.getImportantForAccessibility());
+            // Android promotes a labelled AUTO view to YES in setContentDescription.
+            // The actionable parent, rather than its decorative badge, must be exposed.
+            assertEquals(View.IMPORTANT_FOR_ACCESSIBILITY_YES,selected.getImportantForAccessibility());
+            assertTrue(selected.isImportantForAccessibility());
+            android.view.accessibility.AccessibilityNodeInfo node=selected.createAccessibilityNodeInfo();
+            try{
+                assertEquals("android.widget.Button",node.getClassName().toString());
+                assertEquals(a.getString(R.string.day_tab),String.valueOf(node.getContentDescription()));
+                assertTrue(node.isImportantForAccessibility());
+                assertTrue(node.isClickable());
+                assertTrue(node.isSelected());
+            }finally{node.recycle();}
             assertTrue(selected.getBackground() instanceof RippleDrawable);
             assertNull(selected.getForeground());
             View glyph=selected.getChildAt(0);
             assertTrue(glyph.getBackground() instanceof GradientDrawable);
             assertFalse(glyph.isDuplicateParentStateEnabled());
+            assertEquals(View.IMPORTANT_FOR_ACCESSIBILITY_NO,glyph.getImportantForAccessibility());
             assertNull(glyph.getForeground());
             View button=a.ui.button("QA",()->{});
             assertTrue(button.getBackground() instanceof RippleDrawable);

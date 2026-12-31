@@ -9,15 +9,38 @@ import android.widget.RemoteViews;
 final class WidgetOpticalCenter {
     private WidgetOpticalCenter(){}
 
+    private static final class Geometry {
+        final Rect bounds=new Rect();
+        final float advance;
+        final int lineStart,lineEnd,spareW,spareH;
+        Geometry(Paint paint,String text,int width,int height,int lineHeight,int baseline){
+            paint.getTextBounds(text,0,text.length(),bounds);
+            Paint.FontMetricsInt fm=paint.getFontMetricsInt();
+            // The countdown uses its measured StaticLayout's baseline and
+            // height, which include actual fallback-font/rounding metrics.
+            // The month cells retain their existing plain numeral geometry.
+            lineStart=lineHeight>0?-baseline:fm.ascent;
+            lineEnd=lineHeight>0?lineHeight-baseline:fm.descent;
+            advance=paint.measureText(text);
+            // Keep the same conservative 2px guard in both fitting and padding.
+            spareW=width-(int)Math.ceil(advance)-2;
+            spareH=height-(lineEnd-lineStart)-2;
+        }
+        boolean canCenter(){
+            return WidgetNumericLayout.fullPaddingFits(0,advance,bounds.left,bounds.right,spareW)
+                && WidgetNumericLayout.fullPaddingFits(lineStart,lineEnd,bounds.top,bounds.bottom,spareH);
+        }
+    }
+    static boolean canCenter(Paint paint,String text,int width,int height,int lineHeight,int baseline){
+        return new Geometry(paint,text,width,height,lineHeight,baseline).canCenter();
+    }
     static void apply(RemoteViews views,int id,Paint paint,String text,int width,int height){
-        Rect bounds=new Rect();
-        paint.getTextBounds(text,0,text.length(),bounds);
-        Paint.FontMetricsInt fm=paint.getFontMetricsInt();
-        float advance=paint.measureText(text);
-        int spareW=Math.max(0,width-(int)Math.ceil(advance)-2);
-        int spareH=Math.max(0,height-(fm.descent-fm.ascent)-2);
-        int dx=WidgetNumericLayout.paddingDifference(0,advance,bounds.left,bounds.right,spareW);
-        int dy=WidgetNumericLayout.paddingDifference(fm.ascent,fm.descent,bounds.top,bounds.bottom,spareH);
+        apply(views,id,paint,text,width,height,0,0);
+    }
+    static void apply(RemoteViews views,int id,Paint paint,String text,int width,int height,int lineHeight,int baseline){
+        Geometry g=new Geometry(paint,text,width,height,lineHeight,baseline);
+        int dx=WidgetNumericLayout.paddingDifference(0,g.advance,g.bounds.left,g.bounds.right,g.spareW);
+        int dy=WidgetNumericLayout.paddingDifference(g.lineStart,g.lineEnd,g.bounds.top,g.bounds.bottom,g.spareH);
         views.setViewPadding(id,Math.max(0,dx),Math.max(0,dy),Math.max(0,-dx),Math.max(0,-dy));
     }
 }

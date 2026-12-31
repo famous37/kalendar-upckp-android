@@ -20,6 +20,17 @@ public class WidgetNumericLayoutTest {
         assertEquals(0,WidgetNumericLayout.paddingDifference(0,10,1,2,0));
         assertEquals(0,WidgetNumericLayout.paddingDifference(Float.NaN,10,1,2,10));
     }
+    @Test public void fittingReservesFullOpticalCorrectionBeforeChoosingFont(){
+        // Device-like line box with 4px downward ink-centre displacement.
+        // Four pixels of spare height cannot reserve the full signed shift.
+        assertFalse(WidgetNumericLayout.fullPaddingFits(-34,10,-25,9,4));
+        assertEquals(-4,WidgetNumericLayout.paddingDifference(-34,10,-25,9,4));
+        assertTrue(WidgetNumericLayout.fullPaddingFits(-34,10,-25,9,8));
+        assertEquals(-8,WidgetNumericLayout.paddingDifference(-34,10,-25,9,8));
+        assertTrue(WidgetNumericLayout.fullPaddingFits(0,20,2,18,0));
+        assertFalse(WidgetNumericLayout.fullPaddingFits(0,20,2,18,-1));
+        assertFalse(WidgetNumericLayout.fullPaddingFits(Float.NaN,20,2,18,8));
+    }
     @Test public void countScaleIsProportionateAndBounded(){
         assertEquals(28,WidgetNumericLayout.paschaTargetSp(132,64,true));
         assertEquals(32,WidgetNumericLayout.paschaTargetSp(260,120,false));

@@ -186,7 +186,23 @@ public class ReaderSelectionsTest {
         pressBack();pressBack();
         checkDay();
         rule.getScenario().onActivity(MainActivity::about);
-        onView(isRoot()).check(matches(hasDescendant(withText("Джерела"))));
-        onView(isRoot()).check(matches(hasDescendant(withText(startsWith("Житія святих ·")))));
+        // Sources were moved from the About page to a dedicated offline
+        // register. Enter it through the real About link, rather than expect
+        // obsolete inline credits or merely check that a label exists.
+        onView(withText("Джерела та ліцензії"))
+                .perform(ReaderTestActions.safeScrollTo(),click());
+        contains("Джерела та ліцензії");
+        contains("Житія святих і церковна історія");
+        contains("Повний реєстр вичитки");
+        contains("Реєстр дат і століть");
+        excludes("Не вдалося прочитати джерельний реєстр цього видання.");
+        openRow("Поетапні джерельні реєстри");
+        contains("Поетапні джерельні реєстри");
+        contains("Етап 313");
+        contains("Етап 383");
+        excludes("Не вдалося прочитати джерельний реєстр цього видання.");
+        pressBack();pressBack();
+        onView(withText("Джерела та ліцензії")).check(matches(isDisplayed()));
+        checkDay();
     }
 }

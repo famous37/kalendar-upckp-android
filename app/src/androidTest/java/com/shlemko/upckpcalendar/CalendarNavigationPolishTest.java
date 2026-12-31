@@ -143,7 +143,29 @@ public class CalendarNavigationPolishTest {
         onView(withText("Обрати")).inRoot(isDialog()).perform(click());
         assertDay(civil(2028,1,7));
         pressBack();
-        onView(withContentDescription("Пошук у календарі")).check(matches(withText("Різдво")));
+        rule.getScenario().onActivity(a->{
+            assertEquals(MainActivity.Screen.SEARCH,a.screen);
+            assertEquals("Різдво",a.query);
+            assertEquals(2027,a.browseYear(true));
+            android.widget.ListView list=a.findViewById(android.R.id.content).findViewWithTag("browse_list");
+            assertNotNull(list);
+            // The search is a virtualised list with a scrollable header. The
+            // return path deliberately restores the old result position, which
+            // may leave the search field detached. Verify the data before scrolling.
+            boolean foundNativity=false;
+            for(int i=0;i<list.getAdapter().getCount();i++){
+                Object row=list.getAdapter().getItem(i);
+                if(row instanceof CalendarIndex.Result){
+                    CalendarIndex.Result result=(CalendarIndex.Result)row;
+                    assertEquals("Returned search results remain in their original civil year",2027,result.date.civil[0]);
+                    if(result.date.jdn==nativity)foundNativity=true;
+                }
+            }
+            assertTrue("The former Nativity result is still present",foundNativity);
+            list.setSelectionFromTop(0,0); // reveal the header without changing the query/year
+        });
+        InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+        onView(withContentDescription("Пошук у календарі")).check(matches(allOf(withText("Різдво"),isDisplayed())));
         onView(withText(allOf(startsWith("Знайдено"),endsWith("2027")))).check(matches(isDisplayed()));
         onData(resultFor(nativity)).perform(click());
         assertDay(nativity);

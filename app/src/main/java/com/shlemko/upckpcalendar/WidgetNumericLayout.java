@@ -15,6 +15,16 @@ final class WidgetNumericLayout {
         return Math.round(Math.max(-spare,Math.min(spare,boxStart+boxEnd-inkStart-inkEnd)));
     }
 
+    /** Test the *unclamped* correction before fitting a one-line countdown.
+     * A box can contain the font's line height yet have no spare padding
+     * available to centre the actual ink. Reserve that space before choosing
+     * the final font, rather than relying on an insufficient clamped shift. */
+    static boolean fullPaddingFits(float boxStart,float boxEnd,float inkStart,float inkEnd,int spare){
+        if(spare<0||!Float.isFinite(boxStart)||!Float.isFinite(boxEnd)||
+                !Float.isFinite(inkStart)||!Float.isFinite(inkEnd))return false;
+        return Math.abs(Math.round(boxStart+boxEnd-inkStart-inkEnd))<=spare;
+    }
+
     /** Compact cards retain a prominent count; wider cards increase gradually
      * instead of jumping to an oversized 52sp at a large-height breakpoint. */
     static int paschaTargetSp(int width,int height,boolean compact){

@@ -89,6 +89,19 @@ final class WidgetHighlights {
         int height(WidgetHighlightText.Measure m,WidgetHighlightText.Fit f,boolean bold){
             return m.height(f.text,f.sp,bold);
         }
+        TextPaint boldPaint(int sp){
+            TextPaint paint=new TextPaint(Paint.ANTI_ALIAS_FLAG);
+            paint.setTypeface(Typeface.create("sans-serif",Typeface.BOLD));
+            paint.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP,sp,c.getResources().getDisplayMetrics()));
+            return paint;
+        }
+        StaticLayout countdownLayout(String text,TextPaint paint){
+            StaticLayout.Builder b=StaticLayout.Builder.obtain(text,0,text.length(),paint,innerW)
+                .setIncludePad(false).setBreakStrategy(android.graphics.text.LineBreaker.BREAK_STRATEGY_SIMPLE)
+                .setHyphenationFrequency(android.text.Layout.HYPHENATION_FREQUENCY_NONE);
+            if(android.os.Build.VERSION.SDK_INT>=28)b.setUseLineSpacingFromFallbacks(true);
+            return b.build();
+        }
     }
 
     static RemoteViews views(Context c,int id,float width,float height,int kind){
@@ -103,6 +116,18 @@ final class WidgetHighlights {
     private static WidgetHighlightText.Fit heading(Panel p,String value,int width,int room){
         return WidgetHighlightText.one(value,p.measure(width),p.font(p.compact?13:15),p.floor(12),true,
             Math.max(0,room));
+    }
+    private static WidgetHighlightText.Fit centeredCount(Panel p,WidgetHighlightText.Fit body,int floor,int room){
+        if(body.text.isEmpty()||body.lines!=1)return body;
+        for(int sp=body.sp;sp>=floor;sp--){
+            TextPaint paint=p.boldPaint(sp);
+            StaticLayout line=p.countdownLayout(body.text,paint);
+            if(line.getHeight()<=room&&line.getLineCount()==1
+                    &&WidgetOpticalCenter.canCenter(paint,body.text,p.innerW,room,
+                        line.getHeight(),line.getLineBaseline(0)))
+                return new WidgetHighlightText.Fit(body.text,sp,1,body.shown,body.total);
+        }
+        return null;
     }
     private static RemoteViews pascha(Panel p){
         RemoteViews v=p.create(R.layout.widget_pascha);
@@ -123,21 +148,56 @@ final class WidgetHighlights {
         if(ft.shown==0||room-p.height(m,ft,false)<m.height(count,p.font(20),true))
             ft=new WidgetHighlightText.Fit("",11,0,0,1);
         int bodyRoom=room-p.height(m,ft,false);
-        WidgetHighlightText.Fit body=WidgetHighlightText.one(count,m,p.font(WidgetNumericLayout.paschaTargetSp(p.width,p.height,p.compact)),p.floor(16),true,bodyRoom);
+        int bodyFloor=p.floor(16);
+        int bodyTarget=p.font(WidgetNumericLayout.paschaTargetSp(p.width,p.height,p.compact));
+        WidgetHighlightText.Fit body=WidgetHighlightText.one(count,m,bodyTarget,bodyFloor,true,bodyRoom);
         // Old hosts occasionally resize below the provider minimum; preserve the main number.
         if(body.text.isEmpty()){
             hd=new WidgetHighlightText.Fit("",11,0,0,1);
             ft=hd;bodyRoom=p.innerH;
-            body=WidgetHighlightText.one(count,m,p.font(26),p.floor(12),true,bodyRoom);
+            bodyFloor=p.floor(12);bodyTarget=p.font(26);
+            body=WidgetHighlightText.one(count,m,bodyTarget,bodyFloor,true,bodyRoom);
         }
+        // A one-line count may fit geometrically but still require a small
+        // padding shift to centre its visible ink. Choose the largest font
+        // which fits both the line and that entire correction. This matters
+        // on short launcher cells: clamping the correction after selecting
+        // the largest line leaves the count visibly below the centre.
+        WidgetHighlightText.Fit centered=centeredCount(p,body,bodyFloor,bodyRoom);
+        if(centered==null&&!ft.text.isEmpty()){
+            // On a tight or large-font host the optional date is less
+            // important than a completely visible, centred countdown.
+            WidgetHighlightText.Fit retry=centeredCount(p,
+                WidgetHighlightText.one(count,m,bodyTarget,bodyFloor,true,room),bodyFloor,room);
+            if(retry!=null&&!retry.text.isEmpty()&&retry.lines==1&&retry.shown>=body.shown){
+                ft=new WidgetHighlightText.Fit("",11,0,0,1);
+                bodyRoom=room;centered=retry;
+            }
+        }
+        if(centered==null){
+            // Continue down to the established minimum before sacrificing
+            // the heading; a pathological host smaller than its advertised
+            // bounds keeps the bounded, non-clipped fallback.
+            int minimum=p.floor(12);
+            centered=centeredCount(p,body,minimum,bodyRoom);
+            if(centered==null&&!hd.text.isEmpty()){
+                WidgetHighlightText.Fit retry=centeredCount(p,
+                    WidgetHighlightText.one(count,m,bodyTarget,minimum,true,p.innerH),minimum,p.innerH);
+                if(retry!=null&&!retry.text.isEmpty()&&retry.lines==1&&retry.shown>=body.shown){
+                    hd=new WidgetHighlightText.Fit("",11,0,0,1);ft=hd;
+                    bodyRoom=p.innerH;centered=retry;
+                }
+            }
+        }
+        if(centered!=null)body=centered;
         p.bind(v,R.id.widget_highlight_title,hd,p.accent,title);
         p.bind(v,R.id.widget_highlight_body,body,p.ink,title+" · "+count+(date.isEmpty()?"":" · "+date));
         p.bind(v,R.id.widget_highlight_footer,ft,p.accent,date);
         if(!body.text.isEmpty()&&body.lines==1){
-            Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG);
-            paint.setTypeface(Typeface.create("sans-serif",Typeface.BOLD));
-            paint.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP,body.sp,p.c.getResources().getDisplayMetrics()));
-            WidgetOpticalCenter.apply(v,R.id.widget_highlight_body,paint,body.text,p.innerW,bodyRoom);
+            TextPaint paint=p.boldPaint(body.sp);
+            StaticLayout line=p.countdownLayout(body.text,paint);
+            if(line.getLineCount()==1)WidgetOpticalCenter.apply(v,R.id.widget_highlight_body,paint,body.text,
+                p.innerW,bodyRoom,line.getHeight(),line.getLineBaseline(0));
         }
         return v;
     }
