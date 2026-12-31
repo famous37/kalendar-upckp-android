@@ -7,6 +7,8 @@ import android.text.InputFilter;
 import android.text.TextWatcher;
 import android.util.TypedValue;
 import android.view.Gravity;
+import android.view.MotionEvent;
+import android.view.ViewConfiguration;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.EditText;
@@ -288,7 +290,37 @@ final class PrayerBookPage {
             try{a.startActivity(Intent.createChooser(send,label));}
             catch(ActivityNotFoundException ex){Toast.makeText(a,tr("Немає застосунку для поширення.","No sharing app is available."),Toast.LENGTH_SHORT).show();}
         });
-        button.setTag("prayer_share");ui.above(page,button,12);
+        button.setTag("prayer_share");
+        // A horizontal pan starting on this full-width action belongs to
+        // the control, never to the reader's Back gesture. Android's default
+        // View click is otherwise still possible when the entire drag stays
+        // inside the same wide rectangle. Cancel the tap once it moves past
+        // platform touch slop; ordinary taps, keyboard and accessibility
+        // performClick retain their normal behavior.
+        button.setOnTouchListener(new View.OnTouchListener(){
+            final int slop=ViewConfiguration.get(a).getScaledTouchSlop();
+            float x,y;
+            boolean dragged;
+            public boolean onTouch(View view,MotionEvent e){
+                int action=e.getActionMasked();
+                if(action==MotionEvent.ACTION_DOWN){
+                    x=e.getRawX();y=e.getRawY();dragged=false;return false;
+                }
+                if(action==MotionEvent.ACTION_CANCEL){dragged=false;return false;}
+                if(dragged){if(action==MotionEvent.ACTION_UP)dragged=false;return true;}
+                if(action==MotionEvent.ACTION_POINTER_DOWN||
+                    (action==MotionEvent.ACTION_MOVE||action==MotionEvent.ACTION_UP)
+                    && Math.hypot(e.getRawX()-x,e.getRawY()-y)>slop){
+                    MotionEvent cancel=MotionEvent.obtain(e);
+                    cancel.setAction(MotionEvent.ACTION_CANCEL);
+                    view.onTouchEvent(cancel);cancel.recycle();
+                    dragged=action!=MotionEvent.ACTION_UP;
+                    return true;
+                }
+                return false;
+            }
+        });
+        ui.above(page,button,12);
     }
     /** Preserve the same aligned paragraph, not merely the old pixel
      * offset, when letter shapes and line wraps change. */

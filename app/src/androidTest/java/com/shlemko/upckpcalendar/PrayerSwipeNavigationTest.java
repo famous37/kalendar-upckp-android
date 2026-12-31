@@ -1,6 +1,10 @@
 package com.shlemko.upckpcalendar;
 
 import android.graphics.Rect;
+import android.app.Activity;
+import android.app.Instrumentation;
+import android.content.Intent;
+import android.content.IntentFilter;
 import android.text.Selection;
 import android.text.Spannable;
 import android.view.View;
@@ -22,6 +26,7 @@ import org.hamcrest.Matcher;
 import org.junit.Rule;
 import org.junit.Test;
 import static androidx.test.espresso.Espresso.onView;
+import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.matcher.ViewMatchers.*;
 import static org.hamcrest.Matchers.*;
 import static org.junit.Assert.*;
@@ -82,13 +87,15 @@ public final class PrayerSwipeNavigationTest {
                     assertTrue("Control must be clickable",button.isClickable());
                     float x=Math.max(visible.left+8*dpi,Math.min(left,visible.right-8*dpi)),y=visible.centerY();
                     assertTrue("Control lies inside safe reader area: "+control,y>=top&&y<=bottom);
-                    // Exit the original clickable bounds, otherwise an
-                    // ordinary Android View may interpret a pan wholly inside
-                    // its rectangle as a click and open the share chooser.
-                    float end="prayer_share".equals(control)?screen[0]+v.getWidth()-2*dpi:right;
-                    assertTrue("Control drag ends beyond its touch slop",
-                        end>visible.right+android.view.ViewConfiguration.get(v.getContext()).getScaledTouchSlop());
-                    from=new float[]{x,y};to=new float[]{end,y};
+                    int slop=android.view.ViewConfiguration.get(v.getContext()).getScaledTouchSlop();
+                    if("prayer_share".equals(control)){
+                        // The entire pan stays inside the wide Share button.
+                        // Moving well beyond touch slop must still cancel a tap.
+                        assertTrue("Share drag stays inside the same control",
+                            right<visible.right&&right>visible.left&&right-x>slop);
+                    }else assertTrue("Language drag exits the original control",
+                        right>visible.right+slop);
+                    from=new float[]{x,y};to=new float[]{right,y};
                 }else if(vertical){
                     from=new float[]{(left+right)/2f,top+(bottom-top)*.78f};
                     to=new float[]{from[0],top+(bottom-top)*.24f};
@@ -173,6 +180,13 @@ public final class PrayerSwipeNavigationTest {
         final String[] priorLanguage={null},selected={""},category={""},appLanguage={""};
         final boolean[] hadLanguage={false};final int[] before={0};
         final ActionMode[] activeSelection={null};
+        Instrumentation instrumentation=InstrumentationRegistry.getInstrumentation();
+        // Block only the actual chooser activity; assert exact launches so
+        // a spurious activation is a control regression, not an unrelated
+        // Espresso NoActivityResumed failure on the next interaction.
+        Instrumentation.ActivityMonitor chooser=instrumentation.addMonitor(
+            new IntentFilter(Intent.ACTION_CHOOSER),
+            new Instrumentation.ActivityResult(Activity.RESULT_CANCELED,null),true);
         try{
             rule.getScenario().onActivity(a->{
                 priorLanguage[0]=a.prayerBook.language;hadLanguage[0]=a.prefs.contains(PrayerBookState.LANGUAGE_KEY);
@@ -212,6 +226,16 @@ public final class PrayerSwipeNavigationTest {
             });
             idle();
             onView(withTagValue(is("prayerbook_reader"))).perform(pan(1,false,"prayer_share",false));
+            idle();
+            assertEquals("Dragging Share cannot launch its chooser",0,chooser.getHits());
+            rule.getScenario().onActivity(a->assertEquals("The scrolled Share control owns its drag",
+                selected[0],a.prayerBook.selected));
+            // The actual tap still launches precisely one chooser, with no
+            // navigation or selection change. The monitor prevents leaving
+            // the Activity during the remainder of this device test.
+            onView(withTagValue(is("prayer_share"))).perform(click());
+            idle();
+            assertEquals("A real Share tap launches exactly one chooser",1,chooser.getHits());
             rule.getScenario().onActivity(a->{
                 assertEquals("The scrolled Share control owns its drag",selected[0],a.prayerBook.selected);
                 ScrollView scroll=reader(a);revealPrayerBody(scroll);trackSelection(scroll,activeSelection);
@@ -249,6 +273,7 @@ public final class PrayerSwipeNavigationTest {
             onView(withTagValue(is("prayerbook_reader"))).perform(pan(1,false,false));
             rule.getScenario().onActivity(a->assertClosed(a,selected[0],category[0],appLanguage[0]));
         }finally{
+            instrumentation.removeMonitor(chooser);
             rule.getScenario().onActivity(a->{
                 a.prayerBook.showGroups();a.navigate(MainActivity.Screen.DAY);
                 if(priorLanguage[0]!=null)a.prayerBook.changeLanguage(a.prefs,priorLanguage[0]);
