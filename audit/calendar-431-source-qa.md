@@ -1,0 +1,5 @@
+# Stage 431 — post-test refinements verified without APK
+
+Exact stage430 source `fdf898e4bb1ad84c0cf4aef80261c1f6dc1bff6c`. Actual Android Gradle `testDebugUnitTest lintDebug compileDebugAndroidTestJavaWithJavac` succeeded: 309/309 unit tests, 83 suites, no failures/errors/skips; lint 0 errors / 43 warnings; actual instrumentation sources compiled including all three new device classes. No assemble/packageDebug task selected or executed. Tests cover the new presentation, source-cleaning, quote attribution, control press, footer and transaction changes. The 109 mandatory device tests are registered exactly but not rerun on device yet. Existing alpha.13 signed and raw APK checksums and original private corpus remain unchanged.
+
+Browser and offline assets passed exact stage429 tests, shared engine and 1,038-resource source parity. User-confirmed full lives APK and independently validated print output establish the prior sample confusion. All current user-reported refinements are implemented and source-tested. No public deployment, new APK or stable release was authorized/performed; new Android on-device validation is pending separate APK approval.
