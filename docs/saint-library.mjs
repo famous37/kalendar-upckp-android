@@ -15,9 +15,11 @@ export function dayLifeTarget(links,churchDate,name,style) {
   const key=[month,day].map(n=>String(n).padStart(2,'0')).join('-');
   const direct=links[key]?.[name];
   if(direct!==null&&direct!==undefined)return direct;
-  if(key==='02-28'&&['julian','revised','gregorian'].includes(style)&&!leap(year,style)){
+  if(key==='02-28'&&['julian','revised','gregorian'].includes(style)){
     const transferred=links['02-29']?.[name];
-    if(transferred!==null&&transferred!==undefined)return transferred;
+    // A redundant wildcard alias must not resurrect a leap-day saint on
+    // 28 February of a leap church year. The direct fixed-date entry wins.
+    if(transferred!==null&&transferred!==undefined)return leap(year,style)?undefined:transferred;
   }
   return links['*']?.[name];
 }

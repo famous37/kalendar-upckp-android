@@ -17,49 +17,122 @@ adb shell am start -W -n "$app/$ns.MainActivity"
 adb shell uiautomator dump /sdcard/day.xml
 adb pull /sdcard/day.xml "$out/day.xml"
 adb exec-out screencap -p > "$out/day.png"
-timeout 480s adb shell am instrument -w -r -e class "$ns.NextCalendarTest,$ns.EnglishCalendarTest,$ns.LiturgicalSurfaceTest,$ns.BackupFileTest,$ns.ReminderCategoriesTest,$ns.ShareCardContentTest,$ns.ReaderSelectionsTest" "$app.test/$ns.CalendarTestRunner" | tee "$out/tests.txt"
-grep -Eq 'OK \([1-9][0-9]* tests?\)' "$out/tests.txt"
-! grep -Eq 'INSTRUMENTATION_STATUS_CODE: -[1-4]' "$out/tests.txt"
-
-# Run the system checks separately so the original offline smoke report is retained.
-run_calendar_checks() {
-    local label=$1 suite=$2 expected=${3:-} report="$out/$1.txt"
-    timeout 480s adb shell am instrument -w -r -e offlineAudit true -e class "$suite" "$app.test/$ns.CalendarTestRunner" | tee "$report"
-    grep -Eq 'OK \([1-9][0-9]* tests?\)' "$report"
-    if grep -Eq 'INSTRUMENTATION_STATUS_CODE: -[1-4]' "$report"; then return 1; fi
-    # A positive total alone could hide an unselected/undiscovered new class.
-    if [[ -n "$expected" ]]; then grep -Eq "OK \($expected tests?\)" "$report"; fi
+# Collect every independent suite, even after a test assertion fails. A partial
+# run is never green: command errors, unexpected counts, ignored/skipped cases,
+# lost airplane mode and missing evidence all make the final step fail.
+failed=()
+suite_passed=false
+summary="$out/suite-status.tsv"
+printf 'suite\tstatus\tdetail\n' > "$summary"
+record_failure() {
+    local label=$1 detail=$2
+    failed+=("$label")
+    printf '%s\tFAIL\t%s\n' "$label" "$detail" | tee -a "$summary"
+    echo "::error::Device check $label: $detail"
 }
-run_calendar_checks glass "$ns.GlassReaderTest"
-adb exec-out run-as "$app" cat cache/glass.jpg > "$out/glass.jpg"
-test -s "$out/glass.jpg"
-run_calendar_checks delivery "$ns.CalendarDeliveryTest,$ns.ReminderRecoveryTest,$ns.WidgetHostRolloverTest"
-run_calendar_checks controls "$ns.CalendarDialogTest,$ns.PreferenceCompatibilityTest,$ns.DayScrollTest"
+record_skip() {
+    printf '%s\tSKIP\t%s\n' "$1" "$2" | tee -a "$summary"
+}
+airplane_on() {
+    local status
+    status=$(adb shell settings get global airplane_mode_on | tr -d '\r') || return 1
+    [[ "$status" == 1 ]]
+}
+run_calendar_checks() {
+    local label=$1 suite=$2 expected=$3 report="$out/$1.txt" audit=${4:-true}
+    local args=() reason=()
+    suite_passed=false
+    if ! airplane_on; then
+        record_failure "$label" "Airplane mode is off before suite; not running this suite online"
+        # Re-establish the isolated test environment for the remaining suites.
+        adb shell cmd connectivity airplane-mode enable || true
+        adb shell svc wifi disable || true
+        adb shell svc data disable || true
+        return 0
+    fi
+    if [[ "$audit" == true ]]; then args=(-e offlineAudit true); fi
+    if ! timeout 480s adb shell am instrument -w -r "${args[@]}" -e class "$suite" "$app.test/$ns.CalendarTestRunner" | tee "$report"; then
+        reason+=("instrumentation command failed or timed out")
+    fi
+    if ! grep -Eq "^[[:space:]]*OK \($expected tests?\)[[:space:]]*$" "$report"; then
+        reason+=("expected exactly $expected successful tests")
+    fi
+    if grep -Eq 'INSTRUMENTATION_STATUS_CODE: -[1-4]' "$report"; then
+        reason+=("failed, ignored or skipped test case")
+    fi
+    if ! airplane_on; then
+        reason+=("airplane mode was lost")
+        adb shell cmd connectivity airplane-mode enable || true
+        adb shell svc wifi disable || true
+        adb shell svc data disable || true
+    fi
+    if ((${#reason[@]})); then
+        record_failure "$label" "${reason[*]}"
+        # Capture this failure before subsequent tests alter the screen. A timed
+        # out instrumentation must be stopped to let the next suite run safely.
+        timeout 10s adb logcat -b crash -d > "$out/$label-crash.txt" || true
+        timeout 10s adb exec-out screencap -p > "$out/$label-failed.png" || true
+        timeout 10s adb shell am force-stop "$app.test" || true
+        timeout 10s adb shell am force-stop "$app" || true
+    else
+        suite_passed=true
+        printf '%s\tPASS\t%s tests\n' "$label" "$expected" | tee -a "$summary"
+    fi
+}
+capture_app_file() {
+    local source=$1 dest=$2
+    if ! adb exec-out run-as "$app" cat "$source" > "$out/$dest" || [[ ! -s "$out/$dest" ]]; then
+        rm -f "$out/$dest"
+        record_failure "evidence:$dest" "Missing device artifact $source"
+    fi
+}
+# Preserve the original smoke report and selections. Its exact count is 35.
+run_calendar_checks tests "$ns.NextCalendarTest,$ns.EnglishCalendarTest,$ns.LiturgicalSurfaceTest,$ns.BackupFileTest,$ns.ReminderCategoriesTest,$ns.ShareCardContentTest,$ns.ReaderSelectionsTest" 35 false
+
+run_calendar_checks glass "$ns.GlassReaderTest" 1
+if "$suite_passed"; then
+    capture_app_file cache/glass.jpg glass.jpg
+else
+    record_skip evidence:glass.jpg "GlassReaderTest suite failed"
+fi
+run_calendar_checks delivery "$ns.CalendarDeliveryTest,$ns.ReminderRecoveryTest,$ns.WidgetHostRolloverTest" 8
+run_calendar_checks controls "$ns.CalendarDialogTest,$ns.PreferenceCompatibilityTest,$ns.DayScrollTest" 10
 # New reader/shell gates are explicit so the user-approved APK cannot be
 # delivered after only the older calendar smoke selection.
 run_calendar_checks prayerbook "$ns.PrayerBookNavigationTest" 4
 run_calendar_checks chrome "$ns.SystemBarsTest,$ns.BottomNavigationStyleTest,$ns.UiFeedbackAndSettingsTest,$ns.UiIconAuditTest,$ns.GlobalTypographyTest" 8
-for theme in 1 2 3; do
-    for screen in DAY MONTH SEARCH FAVORITES PRAYERBOOK SETTINGS ABOUT ARTICLE; do
-        adb exec-out run-as "$app" cat "files/chrome-$theme-$screen.png" > "$out/chrome-$theme-$screen.png"
-        test -s "$out/chrome-$theme-$screen.png"
+if "$suite_passed"; then
+    for theme in 1 2 3; do
+        for screen in DAY MONTH SEARCH FAVORITES PRAYERBOOK SETTINGS ABOUT ARTICLE; do
+            capture_app_file "files/chrome-$theme-$screen.png" "chrome-$theme-$screen.png"
+        done
     done
-done
-adb exec-out run-as "$app" cat files/translucent-bars.png > "$out/translucent-bars.png"
-test -s "$out/translucent-bars.png"
-for theme in light dark; do
-    adb pull "/sdcard/Pictures/KalendarThemeQA/ui-icon-atlas-$theme.png" "$out/ui-icon-atlas-$theme.png"
-    test -s "$out/ui-icon-atlas-$theme.png"
-done
+    capture_app_file files/translucent-bars.png translucent-bars.png
+    for theme in light dark; do
+        image="ui-icon-atlas-$theme.png"
+        if ! adb pull "/sdcard/Pictures/KalendarThemeQA/$image" "$out/$image" || [[ ! -s "$out/$image" ]]; then
+            rm -f "$out/$image"
+            record_failure "evidence:$image" "Missing device icon atlas"
+        fi
+    done
+else
+    record_skip evidence:chrome "Chrome suite failed; no dependent screenshots/atlases claimed"
+fi
 
 # Original navigation, actual airplane-mode asset loading and new widget
 # rendering at real Android sizes (including the new daily quotations).
 run_calendar_checks navigation "$ns.CalendarNavigationPolishTest#relatedCommemorationsBackAndReturnAfterRecreation,$ns.CalendarNavigationPolishTest#pickerRejectsCivilCenturyLeapAndAcceptsJulianLeap,$ns.CalendarNavigationPolishTest#searchBackRetainsYearAndFixedBookmarkStaysInThatCivilYear,$ns.CalendarNavigationPolishTest#monthPickerKeepsTheSelectedDayWhenDatesAreConfirmedUnchanged,$ns.OfflineCalendarTest,$ns.LocalePreferenceTest,$ns.CommemorationUiTest,$ns.LifeShareIntentTest" 10
 run_calendar_checks widgets "$ns.DayWidgetRenderingTest,$ns.MonthWidgetRenderingTest,$ns.WidgetHighlightsLayoutTest,$ns.DailyThoughtWidgetTest,$ns.BibleQuoteWidgetRenderingTest" 7
 
-run_calendar_checks print "$ns.CalendarPrintTest,$ns.PrintFormTest#realPrintEntryKeepsActionsVisibleAndSettingsAcrossRecreation,$ns.PrintFormTest#tallFormAndNumericKeyboardDoNotHideFooter"
+run_calendar_checks print "$ns.CalendarPrintTest,$ns.PrintFormTest#realPrintEntryKeepsActionsVisibleAndSettingsAcrossRecreation,$ns.PrintFormTest#tallFormAndNumericKeyboardDoNotHideFooter" 15
 # The CI shelf is a sample. These tests exercise native page flow, contents
 # links, book-format UI and explicit refusal of a partial lives collection;
 # they do not claim a complete annual lives PDF from the sample.
 run_calendar_checks print_links "$ns.CalendarPrintLivesTest,$ns.CalendarPrintNavigationTest,$ns.PrintLivesTest,$ns.PrintFormTest#livesEditionUsesBookFormatsAndSurvivesRecreation" 8
-test "$(adb shell settings get global airplane_mode_on | tr -d '\r')" = 1
+if ! airplane_on; then record_failure airplane "Final airplane-mode invariant failed"; fi
+printf '\nDevice suite results (106 expected tests):\n'
+cat "$summary"
+if ((${#failed[@]})); then
+    echo "::error::Failed device checks or required evidence: ${failed[*]}"
+    exit 1
+fi

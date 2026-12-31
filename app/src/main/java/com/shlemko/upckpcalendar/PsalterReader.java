@@ -149,8 +149,10 @@ final class PsalterReader {
                 String psalmTitle=(en?"Psalm ":"Псалом ")+numberOfPsalm;
                 a.ui.heading(body,psalmTitle);
                 String online=PsalterOnline.url(numberOfPsalm,en);
-                if(!online.isEmpty())body.addView(a.ui.link(0,psalmTitle,
-                    en?"Open psalm in the Bible online":"Відкрити псалом у Біблії онлайн",
+                // Keep the canonical heading distinct from its optional online action.
+                // Include the psalm number in the action (also read by TalkBack), as on the web.
+                if(!online.isEmpty())body.addView(a.ui.link(0,
+                    (en?"Open psalm in the Bible online · ":"Відкрити псалом у Біблії онлайн · ")+psalmTitle,"",
                     ()->ExternalLinks.open(a,online)));
                 StringBuilder text=new StringBuilder();
                 for(int k=0;k<rows.length();k++){

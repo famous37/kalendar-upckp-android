@@ -31,6 +31,11 @@ public class LiturgicalSurfaceTest {
         // Kyiv Patriarchate calendar 2018, printed folios 92–93.
         date(2018,4,7);rubrics();
         onView(withText(containsString("7 квітня 2018"))).inRoot(isDialog()).check(matches(isDisplayed()));
+        // Service-order notes are intentionally collapsed, independently of the readings cards.
+        onView(withText("Порядок богослужінь і примітки · розгорнути")).inRoot(isDialog())
+            .perform(ReaderTestActions.safeScrollTo(),click());
+        onView(withText("Порядок богослужінь і примітки · згорнути")).inRoot(isDialog())
+            .check(matches(isDisplayed()));
         onView(withText(startsWith("Божественна літургія святителя Василія Великого")))
             .inRoot(isDialog()).perform(ReaderTestActions.safeScrollTo()).check(matches(isDisplayed()));
         onView(withText("Літургія · Апостол дня: Рим. 6:3–11")).inRoot(isDialog())

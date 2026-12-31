@@ -102,7 +102,8 @@ public class ReaderSelectionsTest {
         }
     }
     private static void psalms(String prefix,Integer... expected){
-        // A single psalm has the same title in the fixed header and in the body.
+        // Read only canonical body headings, not the separate fixed dialog
+        // title or labelled online action. Any duplicate heading still fails.
         onView(isAssignableFrom(ScrollView.class)).inRoot(isDialog()).check((scroll,missing)->{
             if(missing!=null)throw missing;
             List<Integer> actual=new ArrayList<>();
@@ -131,6 +132,7 @@ public class ReaderSelectionsTest {
         onView(number).inRoot(isDialog()).perform(ReaderTestActions.safeScrollTo(),replaceText("150"),
                 closeSoftKeyboard(),pressImeActionButton());
         psalms("Псалом ",150);
+        contains("Відкрити псалом у Біблії онлайн · Псалом 150");
         selectable("1  Хваліть Бога в святих Його");
         pressBack();
         onView(number).inRoot(isDialog()).perform(ReaderTestActions.safeScrollTo(),replaceText("1"),closeSoftKeyboard());
@@ -145,12 +147,16 @@ public class ReaderSelectionsTest {
         rule.getScenario().onActivity(a->PsalterReader.show(a,new ChurchDate(
                 ReaderTestActions.civilJdn(2027,5,2),CalendarStyle.GREGORIAN,Locale.ENGLISH)));
         awaitRow("Six Psalms");
-        contains("The Gregorian calendar has no daily reading schedule here. All 20 kathismas are available.");
+        contains("Ordinary Finnish Vigiliakirja patterns A and B: Psalter once weekly; B adds kathisma 18 at five Vespers. The exact daily division is not verified.");
+        excludes("Kathismas for the day");
+        contains("All kathismas");
+        for(int n=1;n<=20;n++)contains("Kathisma "+n);
         String[] names={"Six Psalms","First Hour","Third Hour","Sixth Hour","Ninth Hour"};
         Integer[][] selections={{3,37,62,87,102,142},{5,89,100},{16,24,50},{53,54,90},{83,84,85}};
         for(int i=0;i<names.length;i++){
             openRow(names[i]);
             psalms("Psalm ",selections[i]);
+            for(int n:selections[i])contains("Open psalm in the Bible online · Psalm "+n);
             contains("Updated Brenton English Septuagint");
             pressBack();
         }
@@ -173,7 +179,7 @@ public class ReaderSelectionsTest {
                 .perform(ReaderTestActions.safeScrollTo(),replaceText("Matthias"),closeSoftKeyboard());
         excludes("Апостол Яків Зеведеїв");
         openRow("Апостол Матфій");
-        contains("I ст.");
+        contains("Апостол Матфій · I століття");
         contains("Дні пам’яті");
         excludes("Джерела");
         excludes("Відкрити зображення");

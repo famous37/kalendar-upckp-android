@@ -80,19 +80,28 @@ public class NextCalendarTest {
     }
     @Test public void offlineReaderStaysInsideTheSelectedDay(){
         int selected=CalendarMath.gregorianToJdn(2027,1,21);
+        // The public CI sample and the complete private shelf have separately
+        // reviewed titles for the same saint. Assert the exact installed edition.
+        int shelf=LifeBooks.index(InstrumentationRegistry.getInstrumentation().getTargetContext()).length();
+        assertTrue(shelf==42||shelf==1691);
+        String expectedTitle=shelf==1691?"Преподобний Григорій, затворник Києво-Печерський":
+            "Преподобний Григорій Затворник, у Дальніх печерах";
+        String expectedPeriod="XIII–XIV століття (за переданням)";
         rule.getScenario().onActivity(a->{
             a.selectDay(selected);
             String label=a.date.record(a.data).saints.get(3);
             String key=(String)LifeLinks.find(a,a.date,label);
-            assertTrue(key.contains("zatvornyk"));
+            assertEquals("prepodobnyy-hryhoriy-zatvornyk-pecherskyy-v-dalnikh-pecherakh",key);
             assertTrue(LifeReader.local(a,key).length()>=3);
+            assertEquals(expectedTitle,LifeReader.local(a,key).optString(0));
+            assertEquals(expectedPeriod,LifePeriods.label(a,key,false));
             assertNotNull(LifeBooks.article(a,key,false));
             android.widget.TextView row=new android.widget.TextView(a);
             LifeLinks.bind(a,a.date,row,label,false);
             assertTrue(row.performClick());
         });
         title("Житіє");
-        title("Преподобний Григорій Затворник, у Дальніх печерах");
+        title(expectedTitle+" · "+expectedPeriod);
         pressBack();
         rule.getScenario().onActivity(a->assertEquals(selected,a.date.jdn));
     }
@@ -141,19 +150,30 @@ public class NextCalendarTest {
     }
     @Test public void transferredLeapDayLivesKeepTheirOfflineLinks(){
         rule.getScenario().onActivity(a->{
-            String key="prepodobnyy-kassian-rymlianyn";
-            String[] names={"Прп. Касіяна Римлянина (435)","Venerable John Cassian the Roman (435)."};
+            String[] keys={"prepodobnyy-kassian-rymlianyn","muchenyk-feoktyryst-spovidnyk",
+                    "prepodobnyy-ioan-nazvanyy-varsonofiiem-iepyskop-damaskyy"};
+            String[][] names={
+                {"Прп. Касіяна Римлянина (435)","Мч. Феокториста (VIII)",
+                    "Прп. Іоанна, нареченого Варсонофієм, єп. Дамаського (V)"},
+                {"Venerable John Cassian the Roman (435).","Martyr Theocteristus (8th c.).",
+                    "Venerable John, named Barsanuphius, Bishop of Damascus (5th c.)."}};
             java.util.Locale[] languages={java.util.Locale.forLanguageTag("uk-UA"),java.util.Locale.ENGLISH};
-            for(CalendarStyle style:CalendarStyle.values())for(int i=0;i<names.length;i++){
+            for(CalendarStyle style:CalendarStyle.values())for(int i=0;i<languages.length;i++){
                 ChurchDate common=new ChurchDate(style.jdn(2027,2,28),style,languages[i]);
                 ChurchDate leapEve=new ChurchDate(style.jdn(2028,2,28),style,languages[i]);
                 ChurchDate leap=new ChurchDate(style.jdn(2028,2,29),style,languages[i]);
-                assertTrue(common.record(a.data).saints.contains(names[i]));
-                assertEquals(key,LifeLinks.find(a,common,names[i]));
-                assertTrue(LifeLinks.forDay(a,common).contains(key));
-                assertFalse(leapEve.record(a.data).saints.contains(names[i]));
-                assertNull(LifeLinks.find(a,leapEve,names[i]));
-                assertEquals(key,LifeLinks.find(a,leap,names[i]));
+                for(int k=0;k<keys.length;k++){
+                    String name=names[i][k],key=keys[k];
+                    assertTrue(common.record(a.data).saints.contains(name));
+                    assertEquals(key,LifeLinks.find(a,common,name));
+                    assertTrue(LifeLinks.forDay(a,common).contains(key));
+                    assertFalse(leapEve.record(a.data).saints.contains(name));
+                    assertNull(LifeLinks.find(a,leapEve,name));
+                    assertFalse(LifeLinks.forDay(a,leapEve).contains(key));
+                    assertTrue(leap.record(a.data).saints.contains(name));
+                    assertEquals(key,LifeLinks.find(a,leap,name));
+                    assertTrue(LifeLinks.forDay(a,leap).contains(key));
+                }
             }
         });
     }
@@ -271,6 +291,13 @@ public class NextCalendarTest {
         }
         title("Кафизма 17");
         onView(withText("Псалом 118")).inRoot(isDialog()).check(matches(isDisplayed()));
+        onView(withText("Відкрити псалом у Біблії онлайн · Псалом 118")).inRoot(isDialog())
+            .check(matches(isDisplayed()));
+        onView(withText(startsWith("1  Блаженні непорочні, що ходять у законі Господнім."))).inRoot(isDialog())
+            .check((verse,missing)->{
+                if(missing!=null)throw missing;
+                assertTrue("Offline psalm text remains selectable",((TextView)verse).isTextSelectable());
+            });
         pressBack();pressBack();
     }
     @Test public void offlineScriptureAndService(){

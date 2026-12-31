@@ -63,9 +63,14 @@ final class LifeLinks {
         // The fixed calendar transfers 29 February commemorations to 28
         // February in common church years; retain the exact original labels
         // and article IDs without assigning leap-day saints every year.
-        if(date.old[1]==2&&date.old[2]==28&&!date.calendarStyle.leap(date.old[0])){
+        if(date.old[1]==2&&date.old[2]==28){
             JSONObject leap=index.optJSONObject("02-29");
-            if(leap!=null&&leap.has(label))return leap.opt(label);
+            // Some legacy aliases also exist in the movable index. They are
+            // not movable commemorations: never let a leap-year 28 February
+            // query fall through to that alias. An actual fixed-date match
+            // above still takes precedence over any transferred entry.
+            if(leap!=null&&leap.has(label))
+                return date.calendarStyle.leap(date.old[0])?null:leap.opt(label);
         }
         JSONObject movable=index.optJSONObject("*");
         return movable==null?null:movable.opt(label);

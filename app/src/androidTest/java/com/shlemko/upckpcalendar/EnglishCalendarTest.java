@@ -51,7 +51,7 @@ public class EnglishCalendarTest {
                 CalendarData.Day row=christmas.record(data);
                 String note=en?"Adoration of the Magi":"Поклоніння волхвів";
                 assertEquals(note,row.note);
-                assertTrue(row.feast,row.feast.contains(en?"Nativity of Christ":"РІЗДВО"));
+                assertEquals(en?"Nativity of Christ":"Різдво Господа Бога і Спаса нашого Ісуса Христа",row.feast);
                 assertFalse(row.saints.toString(),row.saints.toString().contains(note));
                 CalendarIndex index=new CalendarIndex(data,christmas.civil[0],style,locale);
                 assertTrue(note,index.find(note).stream().anyMatch(x->x.date.jdn==j&&x.label.equals(note)));

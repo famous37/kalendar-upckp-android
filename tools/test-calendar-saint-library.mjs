@@ -14,17 +14,20 @@ for(const style of ['julian','revised','gregorian']){
   for(const [name,id] of Object.entries(links['02-29'])){
     assert.deepEqual(dayLifeTarget(links,[2027,2,28],name,style),id);
     assert.deepEqual(dayLifeTarget(links,[2028,2,29],name,style),id);
-    assert.equal(dayLifeTarget(links,[2028,2,28],name,style),links['02-28']?.[name]??links['*']?.[name]);
+    assert.deepEqual(dayLifeTarget(links,[2028,2,28],name,style),links['02-28']?.[name]);
     assert.equal(dayLifeTarget(links,[2027,3,1],name,style),links['03-01']?.[name]??links['*']?.[name]);
   }
   for(const [name,id] of Object.entries(links['02-28']))assert.deepEqual(dayLifeTarget(links,[2027,2,28],name,style),id);
 }
-const transferTest={'02-28':{same:'direct'},'02-29':{same:'duplicate',x:'transferred'},'*':{x:'global'}};
-assert.equal(dayLifeTarget(transferTest,[1900,2,28],'x','julian'),'global');
+const transferTest={'02-28':{same:'direct'},'02-29':{same:'duplicate',x:'transferred'},'*':{x:'global',moving:'movable'}};
+assert.equal(dayLifeTarget(transferTest,[1900,2,28],'x','julian'),undefined);
 assert.equal(dayLifeTarget(transferTest,[1900,2,28],'x','gregorian'),'transferred');
 assert.equal(dayLifeTarget(transferTest,[2800,2,28],'x','revised'),'transferred');
-assert.equal(dayLifeTarget(transferTest,[2800,2,28],'x','gregorian'),'global');
+assert.equal(dayLifeTarget(transferTest,[2800,2,28],'x','gregorian'),undefined);
 assert.equal(dayLifeTarget(transferTest,[2027,2,28],'same','julian'),'direct');
+assert.equal(dayLifeTarget(transferTest,[2028,2,28],'same','julian'),'direct');
+assert.equal(dayLifeTarget(transferTest,[2028,2,28],'moving','gregorian'),'movable');
+assert.equal(dayLifeTarget(transferTest,[2028,2,29],'x','revised'),'transferred');
 const stories=JSON.parse(readFileSync(new URL('../app/src/main/assets/saint-lives-uk.json',import.meta.url),'utf8'));
 const translated=JSON.parse(readFileSync(new URL('../app/src/main/assets/saint-lives-en.json',import.meta.url),'utf8'));
 assert.deepEqual(Object.keys(translated).sort(),Object.keys(stories).sort());
