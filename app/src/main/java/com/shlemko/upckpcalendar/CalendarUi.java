@@ -230,6 +230,7 @@ final class CalendarUi {
         field.setLayerInsetEnd(1,dp(10));
         field.setLayerGravity(1,Gravity.END|Gravity.CENTER_VERTICAL);
         spinner.setBackground(field);
+        singleFeedback(spinner);
         return spinner;
     }
     CalendarToggle toggle(String title,String hint,boolean checked){
@@ -254,13 +255,26 @@ final class CalendarUi {
     Drawable pressed(int fill, int radius, int stroke) {
         StateListDrawable states=new StateListDrawable();
         int resting=fill==Color.TRANSPARENT?Color.TRANSPARENT:fill;
-        int feedback=Color.parseColor(ThemeTokens.pressed(dark));
-        // Keep the selected date's high-contrast paper-on-wine palette on keyboard focus.
-        int focusedFill=fill==WINE?WINE:feedback;
-        int focusedStroke=fill==WINE?GOLD:(stroke==Color.TRANSPARENT?accent:stroke);
-        states.addState(new int[]{android.R.attr.state_focused},shape(focusedFill,radius,focusedStroke));
+        // A single tinted ripple handles touch; keyboard focus gets a stable
+        // visible outline, not a second filled highlight. Disabled controls
+        // never flash. Keep the wine-selected date contrast intact.
+        int focusedStroke=fill==WINE?GOLD:accent;
+        states.addState(new int[]{-android.R.attr.state_enabled},shape(resting,radius,stroke));
+        states.addState(new int[]{android.R.attr.state_focused},shape(resting,radius,focusedStroke));
         states.addState(new int[]{},shape(resting,radius,stroke));
-        return new android.graphics.drawable.RippleDrawable(ColorStateList.valueOf(dark?0x26ffffff:0x18602b3a),states,shape(Color.WHITE,radius,0));
+        int tint=(fill==WINE?GOLD:accent)&0x00ffffff;
+        ColorStateList colors=new ColorStateList(
+            new int[][]{new int[]{-android.R.attr.state_enabled},new int[]{android.R.attr.state_pressed},
+                new int[]{android.R.attr.state_focused},new int[]{android.R.attr.state_hovered},new int[]{}},
+            new int[]{Color.TRANSPARENT,tint|0x28000000,Color.TRANSPARENT,tint|0x14000000,tint|0x28000000});
+        return new android.graphics.drawable.RippleDrawable(colors,states,shape(Color.WHITE,radius,0));
+    }
+    // Custom controls already draw their own keyboard focus outline.
+    // Remove the framework's automatic focus overlay and any inherited
+    // foreground ripple so there is exactly one visual feedback layer.
+    void singleFeedback(View v){
+        if(Build.VERSION.SDK_INT>=26)v.setDefaultFocusHighlightEnabled(false);
+        v.setForeground(null);
     }
     ImageView image(int resource, int color) {
         ImageView v = new ImageView(activity);
@@ -281,6 +295,7 @@ final class CalendarUi {
         b.setContentDescription(description);
         if(Build.VERSION.SDK_INT>=26 && !description.isEmpty()) b.setTooltipText(description);
         b.setBackground(pressed(0, PILL_RADIUS, 0));
+        singleFeedback(b);
         b.setOnClickListener(v -> click.run());
         b.setFocusable(true);
         return b;
@@ -323,6 +338,7 @@ final class CalendarUi {
         b.setMinimumHeight(dp(TOUCH));
         pad(b, 10, 4, 10, 4);
         b.setBackground(pressed(blush, RADIUS_MD, 0));
+        singleFeedback(b);
         b.setFocusable(true);
         b.setOnClickListener(v -> click.run());
         return b;
@@ -337,12 +353,15 @@ final class CalendarUi {
         int foreground=Color.parseColor(ThemeTokens.actionInk(dark));
         b.setTextColor(foreground);
         // Keep text contrast and a visible outline when keyboard focus enters a
-        // solid action. The foreground also supplies the controlled ripple.
+        // solid action. Only the tinted ripple supplies touch feedback.
         StateListDrawable states=new StateListDrawable();
         states.addState(new int[]{android.R.attr.state_focused},shape(fill,RADIUS_MD,foreground));
         states.addState(new int[]{},shape(fill,RADIUS_MD,Color.TRANSPARENT));
-        b.setBackground(new android.graphics.drawable.RippleDrawable(
-            ColorStateList.valueOf((foreground&0x00ffffff)|0x24000000),states,shape(Color.WHITE,RADIUS_MD,0)));
+        int tint=foreground&0x00ffffff;
+        b.setBackground(new android.graphics.drawable.RippleDrawable(new ColorStateList(
+            new int[][]{new int[]{-android.R.attr.state_enabled},new int[]{android.R.attr.state_pressed},
+                new int[]{android.R.attr.state_focused},new int[]{android.R.attr.state_hovered},new int[]{}},
+            new int[]{Color.TRANSPARENT,tint|0x24000000,Color.TRANSPARENT,tint|0x14000000,tint|0x24000000}),states,shape(Color.WHITE,RADIUS_MD,0)));
         return b;
     }
     void buttonSymbol(TextView button,int resource,int color){
@@ -380,6 +399,7 @@ final class CalendarUi {
         row.addView(words, flex());
         row.addView(image(R.drawable.ic_right, muted), box(18,18));
         row.setBackground(pressed(0, RADIUS_SM, 0));
+        singleFeedback(row);
         row.setFocusable(true);
         row.setOnClickListener(v -> action.run());
         return row;

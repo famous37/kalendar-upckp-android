@@ -35,6 +35,7 @@ final class CalendarToggle extends LinearLayout {
         setMinimumHeight(ui.dp(CalendarUi.TOUCH));
         ui.pad(this,0,4,0,4);
         setBackground(ui.pressed(Color.TRANSPARENT,CalendarUi.RADIUS_SM,Color.TRANSPARENT));
+        ui.singleFeedback(this);
         setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
 
         if(symbol!=0){
@@ -52,6 +53,8 @@ final class CalendarToggle extends LinearLayout {
 
         control=new Switch(ui.activity);
         control.setShowText(false);
+        control.setBackground(ui.pressed(Color.TRANSPARENT,CalendarUi.PILL_RADIUS,Color.TRANSPARENT));
+        ui.singleFeedback(control);
         control.setSplitTrack(false);
         control.setThumbTintList(null);
         control.setTrackTintList(null);

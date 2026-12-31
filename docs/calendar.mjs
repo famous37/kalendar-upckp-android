@@ -58,7 +58,16 @@ function refreshToday(){
 }
 function watchToday(){
  document.addEventListener('visibilitychange',refreshToday);
- window.addEventListener('pageshow',refreshToday);
+ window.addEventListener('pageshow',e=>{
+  refreshToday();
+  if(e.persisted){
+   const d=$('#dialog');
+   if(d?.open&&d.dataset.panel==='settings'){
+    for(const group of d.querySelectorAll('.pref-group[open]'))group.open=false;
+    const body=d.querySelector('.dialog-body');if(body)body.scrollTop=0;
+   }
+  }
+ });
  window.addEventListener('focus',refreshToday);
  $('#dialog').addEventListener('close',refreshToday);
  document.addEventListener('focusout',event=>{

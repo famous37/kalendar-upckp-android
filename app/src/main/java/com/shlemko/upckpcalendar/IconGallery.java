@@ -304,7 +304,7 @@ final class IconGallery {
         Future<?> pending;
         Tile(){
             ui.card(card);
-            target.setFocusable(true);target.setBackground(ui.pressed(0,CARD_RADIUS,0));
+            target.setFocusable(true);target.setBackground(ui.pressed(0,CARD_RADIUS,0));ui.singleFeedback(target);
             ui.pad(target,6,6,6,0);
             art.setScaleType(ImageView.ScaleType.FIT_CENTER);
             art.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);

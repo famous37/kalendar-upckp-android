@@ -18,7 +18,7 @@ final class DayPage {
         LinearLayout controls=ui.row();
         controls.addView(ui.icon(R.drawable.ic_left,ui.ink,a.getString(R.string.previous_day),() -> a.turnDay(-1)),ui.box(48,48));
         TextView today=ui.button(a.getString(R.string.today),() -> a.selectDay(ChurchDate.today()));
-        today.setBackground(ui.pressed(0,PILL_RADIUS,0));
+        today.setBackground(ui.pressed(0,PILL_RADIUS,0));ui.singleFeedback(today);
         controls.addView(today,ui.flex());
         controls.addView(ui.icon(R.drawable.ic_right,ui.ink,a.getString(R.string.next_day),() -> a.turnDay(1)),ui.box(48,48));
         page.addView(controls);
@@ -69,7 +69,7 @@ final class DayPage {
                 java.util.List<Artwork.Work> additionalWorks=CalendarPreferences.readBoolean(a.prefs,"show_icons",true)?Artwork.additionalWorksForDate(a,date):java.util.Collections.emptyList();
                 for(Artwork.Work additional:additionalWorks){
                     LinearLayout link=ui.row();link.setGravity(Gravity.CENTER);link.setMinimumHeight(ui.dp(48));
-                    link.setBackground(ui.pressed(0,RADIUS_SM,0));link.setFocusable(true);
+                    link.setBackground(ui.pressed(0,RADIUS_SM,0));ui.singleFeedback(link);link.setFocusable(true);
                     ImageView thumbnail=new ImageView(a);
                     thumbnail.setScaleType(ImageView.ScaleType.FIT_CENTER);
                     thumbnail.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
@@ -155,7 +155,7 @@ final class DayPage {
         TextView civil=ui.metadata(secondary,smallInk);
         civil.setGravity(Gravity.CENTER_VERTICAL);
         civil.setMinHeight(ui.dp(48));
-        civil.setBackground(ui.pressed(0,RADIUS_SM,0));
+        civil.setBackground(ui.pressed(0,RADIUS_SM,0));ui.singleFeedback(civil);
         civil.setFocusable(true);
         civil.setContentDescription(a.getString(R.string.choose_civil,date.weekday()+", "+CalendarPreferences.datePair(a,date,true)));
         civil.setOnClickListener(v -> a.picker(date.jdn)); row.addView(civil,ui.flex());

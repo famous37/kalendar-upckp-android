@@ -238,7 +238,7 @@ public final class YearOverview {
             final int month=m;
             LinearLayout card=ui.column();
             ui.pad(card,6,8,6,6);
-            card.setBackground(ui.pressed(ui.surface,CalendarUi.CARD_RADIUS,ui.border));
+            card.setBackground(ui.pressed(ui.surface,CalendarUi.CARD_RADIUS,ui.border));ui.singleFeedback(card);
             card.setFocusable(true);
             card.setOnClickListener(v->openMonth(month));
             card.setContentDescription(months[m-1]+" "+year+". "+summary(first(m),end(m)));

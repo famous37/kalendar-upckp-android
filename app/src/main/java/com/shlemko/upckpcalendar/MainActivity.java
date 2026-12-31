@@ -43,6 +43,11 @@ public final class MainActivity extends Activity {
     int monthAnchor, dayScroll, browseFirst, browseTop;
     private int dayFirst;
     int settingsGroups;
+    // Expanded sections are a transient UI session, not a calendar preference.
+    // A saved Bundle may be restored after process death; only a recreation
+    // in the current process may preserve the existing open sections.
+    private static long settingsSession=System.nanoTime();
+    private boolean resetSettingsOnStart;
     private int monthScroll, monthHorizontal, settingsScroll, searchFirst, searchTop, savedFirst, savedTop;
     private int searchYear, favoritesYear;
     private static final int MAX_RELATED_HISTORY=16;
@@ -119,8 +124,10 @@ public final class MainActivity extends Activity {
             browseFirst = saved.getInt("browseFirst");
             browseTop = saved.getInt("browseTop");
             monthScroll=saved.getInt("monthScroll"); monthHorizontal=saved.getInt("monthHorizontal");
-            settingsGroups=saved.getInt("settingsGroups",0);
-            settingsScroll=saved.getInt("settingsScroll");
+            if(saved.getLong("settingsSession",0)==settingsSession){
+                settingsGroups=saved.getInt("settingsGroups",0)&63;
+                settingsScroll=Math.max(0,saved.getInt("settingsScroll",0));
+            }
             searchYear=saved.getInt("searchYear");favoritesYear=saved.getInt("favoritesYear");
             int[] related=saved.getIntArray("relatedHistory");
             if(related!=null)for(int i=0;i+2<related.length&&relatedHistory.size()<MAX_RELATED_HISTORY;i+=3)
@@ -286,7 +293,7 @@ public final class MainActivity extends Activity {
             item.setOrientation(LinearLayout.VERTICAL);
             item.setGravity(Gravity.CENTER);
             item.setMinimumHeight(ui.dp(TOUCH));
-            item.setBackground(ui.pressed(0,RADIUS_MD,0));
+            item.setBackground(ui.pressed(0,RADIUS_MD,0));ui.singleFeedback(item);
             ImageView glyph=navGlyph(TAB_ICONS[i],active,true);
             item.addView(glyph,ui.box(48,38));
             item.setSelected(active);
@@ -313,9 +320,11 @@ public final class MainActivity extends Activity {
     private ImageView navGlyph(int icon,boolean active,boolean enabled){
         ImageView glyph=ui.image(icon,active?ui.accent:ui.muted);
         ui.pad(glyph,12,7,12,7);
-        glyph.setDuplicateParentStateEnabled(true);
+        glyph.setDuplicateParentStateEnabled(false);
         glyph.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        if(active)glyph.setBackground(ui.pressed(ui.blush,PILL_RADIUS,0));
+        // The parent owns the sole press/focus feedback. The selected glyph
+        // is a stable badge, not a second ripple following the parent's state.
+        if(active)glyph.setBackground(ui.shape(ui.blush,PILL_RADIUS,0));
         if(!enabled&&!active)glyph.setAlpha(.42f);
         return glyph;
     }
@@ -323,7 +332,7 @@ public final class MainActivity extends Activity {
         LinearLayout item=ui.column();item.setGravity(Gravity.CENTER);item.setMinimumHeight(ui.dp(48));
         item.setTag(tag);item.setContentDescription(label);item.setEnabled(enabled);item.setFocusable(enabled);
         boolean selected=articleSection<0 && "article_nav_contents".equals(tag);
-        item.setBackground(ui.pressed(0,RADIUS_MD,0));item.setSelected(selected);
+        item.setBackground(ui.pressed(0,RADIUS_MD,0));ui.singleFeedback(item);item.setSelected(selected);
         ImageView glyph=navGlyph(icon,selected,enabled);
         if(enabled)glyph.setImageTintList(android.content.res.ColorStateList.valueOf(ui.accent));
         item.addView(glyph,ui.box(48,38));
@@ -679,6 +688,7 @@ public final class MainActivity extends Activity {
             out.putBundle("calendarPrintForm",calendarPrintForm.get());
         if (date == null) return;
         remember();
+        out.putLong("settingsSession",settingsSession);
         out.putInt("settingsGroups",settingsGroups);
         out.putInt("lastMonthDay",lastMonthDay);out.putInt("monthScroll",monthScroll);out.putInt("settingsScroll",settingsScroll);
         out.putInt("monthHorizontal",monthHorizontal);out.putInt("searchYear",searchYear);out.putInt("favoritesYear",favoritesYear);
@@ -727,6 +737,10 @@ public final class MainActivity extends Activity {
         f.addAction(Intent.ACTION_TIMEZONE_CHANGED);
         f.addAction(Intent.ACTION_TIME_CHANGED);
         registerReceiver(clock, f);
+        if(resetSettingsOnStart){
+            resetSettingsOnStart=false;
+            if(screen==Screen.SETTINGS&&observedToday==ChurchDate.today())render();
+        }
         checkToday();
     }
     private void checkToday() {
@@ -744,6 +758,13 @@ public final class MainActivity extends Activity {
         render();
     }
     @Override protected void onStop() {
+        // Background/close starts a fresh settings view next time. During a
+        // theme/font/language recreation or a system PDF picker, preserve the
+        // active editor's transient state rather than collapsing mid-task.
+        if(!isChangingConfigurations()&&pendingCalendarPrint==null){
+            resetSettingsOnStart=screen==Screen.SETTINGS&&(settingsGroups!=0||settingsScroll!=0);
+            settingsGroups=0;settingsScroll=0;settingsSession++;
+        }
         if (date != null) unregisterReceiver(clock);
         super.onStop();
     }

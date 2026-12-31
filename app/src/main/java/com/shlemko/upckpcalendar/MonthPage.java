@@ -90,7 +90,7 @@ final class MonthPage {
             ui.above(preview,ui.editorialTitle(name,CalendarUi.SECTION_SP,ui.ink),4);
         TextView open=ui.button(a.getString(R.string.open_day),()->a.selectDay(selected.jdn));
         open.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);ui.pad(open,0,2,0,2);
-        open.setBackground(ui.pressed(0,RADIUS_SM,0));preview.addView(open);
+        open.setBackground(ui.pressed(0,RADIUS_SM,0));ui.singleFeedback(open);preview.addView(open);
         ui.above(page,preview,10);
         page.addView(ui.link(R.drawable.ic_info,a.getString(R.string.legend),"",()->CalendarDialog.message(a,a.getString(R.string.legend),a.getString(R.string.legend_text))));
         page.addView(ui.link(R.drawable.ic_calculator,a.getString(R.string.feast_calculator),"",()->InfoPages.pascha(a,year)));
@@ -114,7 +114,7 @@ final class MonthPage {
         LinearLayout v=ui.column();v.setGravity(Gravity.CENTER);ui.pad(v,0,4,0,3);v.setMinimumHeight(ui.dp(52));
         boolean selected=d.jdn==a.monthAnchor, current=d.jdn==today, great=DayAppearance.great(d);
         int ink=selected?PAPER:great||Math.floorMod(d.jdn,7)==6?ui.accent:ui.ink;
-        v.setBackground(ui.pressed(selected?WINE:0,RADIUS_MD,current?(selected?GOLD:ui.accent):0));
+        v.setBackground(ui.pressed(selected?WINE:0,RADIUS_MD,current?(selected?GOLD:ui.accent):0));ui.singleFeedback(v);
         v.addView(ui.text(String.valueOf(d.civil[2]),SECTION_SP,ink),ui.box(WRAP,WRAP));
         if(d.old[2]!=d.civil[2] || d.old[1]!=d.civil[1]) v.addView(ui.text(String.valueOf(d.old[2]),SMALL_SP,selected?PAPER:ui.muted),ui.box(WRAP,WRAP));
         v.addView(new Marks(a,ui,great,false,false,selected),ui.box(26,6));
