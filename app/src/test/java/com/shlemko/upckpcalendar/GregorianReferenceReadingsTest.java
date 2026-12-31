@@ -11,7 +11,7 @@ public class GregorianReferenceReadingsTest {
     private static JSONObject data()throws Exception{
         Path p=Paths.get("src/main/assets/lectionary_cycle.json");
         if(!Files.isRegularFile(p))p=Paths.get("app/src/main/assets/lectionary_cycle.json");
-        return new JSONObject(Files.readString(p));
+        return new JSONObject(new String(Files.readAllBytes(p),java.nio.charset.StandardCharsets.UTF_8));
     }
     private static String[] pair(JSONObject data,int y,int m,int d)throws Exception{
         return GregorianReferenceReadings.pair(data,GregorianReferenceReadings.base(j(y,m,d)));
