@@ -1,0 +1,26 @@
+# Stage 389 — Integrated calendar QA
+
+Tested source checkpoint: [71981f8](https://github.com/famous37/kalendar-upckp-android/commit/71981f8931b7eea1a89040e9ba21ff2e81edcfcc). This document does not change the application or corpus.
+
+## Results across both platforms and languages
+
+- Stages [385](calendar-385.md), [386](calendar-386-readings.md), [387](calendar-387-stability.md), [388](calendar-388-navigation.md) document the corrections, source evidence, limits and regression tests. [Ancillary source notes](LITURGICAL-ANCILLARY-QA.md).
+- 150,778,684 universal arithmetic assertions over 3,652,059 civil days in all 3 styles; independent 1900–2200 audit, 903 independently dated Paschas, calendar-specific printed fixtures; 2,368,986 fixed lectionary assertions.
+- The local Kyiv Patriarchate lectionary index supplied 280 ordered pairs compared individually to the app, with 7 differences adjudicated; 35 Triodion principal pairs and particular Annunciation collisions reviewed. Source-backed corrections made rather than inventing services.
+- 130 integrated JUnit tests (74 core + 56 ancillary); 30 JS/Python feature suites passed with correct fixture arguments. Added tests for published Paschas, Psalter links, feast links, corrupt preferences and ancient/modern date boundaries. Android parser and resource validation passed. Android device instrumentation cannot be run against the new build until APK compilation is authorized.
+- 5,478 actual bilingual daily article target sets match (2026–2030), 120 fixed festal links and 72 transferred leap-day links restored. 87,840 actual-engine fixed favorite checks, including 18 rare dual-date years. The 1,675-pair edited corpus was regenerated unchanged, 1,691 keys and 366 dates, SHA-256 `70add21add3dae09104b56f8108b4e762f2c9265a8f1169364fab9bc4da5898e`.
+- Liturgical-reader audit of generated shared engine: 10,956 bilingual date/style views, 24,862 Psalter links, 990 proper-hymn sections, 645 accented rows. 2027 day coverage audit found zero omitted Gospel highlights (ordinary non-Eucharistic days and unverified Western rubrics intentionally remain marked). Commemoration audit 10,956 linked days; service-role audit 39,420 cases (six language/style combinations × 6,570).
+- 12,647 Scripture reference rows per language over 2026–2030 resolved either exactly, via explicitly documented edition numbering, or via approved comparison edition. The underlying generated packs have 902 indexed references, 901 exact UA and 888 exact EN; pre-existing numbered-edition differences are not falsely represented as exact in the source translation.
+- Online Psalter shares the existing Gospel reader URL scheme, 150 Psalms × 2 languages; actual live target testing on 10 pages. Local Psalter and the 1,675 life pairs remain readable without network.
+- Java 17 source compiled to the actual browser engine with TeaVMTool 0.17.0, using the repository pom's SIMPLE mode, ES2015, minification, strict=false. No replacement JS algorithm or deployed legacy binary used. Engine SHA-256 `d9030229a8c148ae72dd2ced7cac2763871b728caa6b2757c4433f2f7b9cfe29`. Standalone matching-config TeaVM compilation succeeded; the independent Maven dependency download did not finish during this audit.
+
+## Explicit limitations
+- The Eastern Paschalion and the supported Ukrainian Orthodox rubrics are the normative source comparisons; the Gregorian Western Paschalion remains truthfully labelled unverified for Slavonic rubrics. Proleptic date arithmetic is not proof of historical observance, and the app is not a replacement for every local Typikon or optional service.
+- Optional icon inventory is not universal, notably 21/22/18 days with uninstalled icon keys in 2027 Julian/Revised/Gregorian respectively. The UI safely omits unmatched artwork; no fabricated icons or images substituted.
+- No APK/AAB or signed build, no deployment, no CI ran. The changes are committed for an explicitly authorized future release.
+
+## Final Chromium execution
+- Cumulative stage 388 full browser suite exited 0 at 2026-12-31 12:40:47 UTC, using exact latest committed sources and the shared TeaVM engine (SHA above). Both language variants; seven mobile/desktop viewport sizes; 150% scale; glass navigation, date forms, midnight rollover, bookmarks and rare duplicate date; search, reading and art zoom; service-worker protected-cache corruption detection and repair; offline Scripture and Psalter; zero page errors.
+- Verified actual offline PDF generation and viewer: seven A5/A4/A3/A2 combinations including 29-page A5 and two-page A5 flip, both languages, monochrome, page count, page size and orientation. The earlier independent rendering/extraction of the same print engine's 42 generated pages found zero blank pages and zero out-of-page words.
+- The integrated 387 private reader smoke independently imported all 1,675 pairs, verified offline reload, correct Cassian transfer, language switching and navigation at seven widths. The reader and underlying corpus did not change in stage 388. 65 service-worker core assets were integrity-pinned, and no live publication occurred.
+- WebKit and Firefox were not available in this test environment; Chromium was the actual browser exercised.
