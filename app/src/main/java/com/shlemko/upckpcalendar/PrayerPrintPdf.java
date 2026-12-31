@@ -70,6 +70,8 @@ final class PrayerPrintPdf {
     private static String sectionKey(Entry e,Section s){return "section-"+e.id+"-"+s.id;}
     static boolean sameTitle(String a,String b){return a.trim().equalsIgnoreCase(b.trim());}
     private static final float MARGIN=28,TOP=39,BOTTOM=32;
+    // Keep one exact, integer page area for both planning and drawing.
+    static final int CONTENTS_TOP=82,CONTENTS_BOTTOM=32;
     private final Context ctx;private final Edition edition;private final int w,h,paper;
     private final Locale locale;
     private final PdfDocument doc=new PdfDocument();
@@ -80,11 +82,30 @@ final class PrayerPrintPdf {
     private final int quiet=0xff665a51;
     private final PdfBookNavigation nav;
     private final List<TocRow> navigationRows;
-    private final List<List<TocRow>> contents;
+    private final List<MeasuredTocRow> measuredContents;
+    private final List<List<TocPlacement>> contents;
     private PdfDocument.Page page;private Canvas c;private int n;private float y;private boolean drawingContents;
     static final class TocRow {
         final String id,title,parent;final int depth;
         TocRow(String id,String title,int depth,String parent){this.id=id;this.title=title;this.depth=depth;this.parent=parent;}
+    }
+    /** A native StaticLayout is measured once and retained through rendering.
+     * Recreating it after the body is laid out can use different native
+     * shaping/font fallback metrics. Reservations must not depend on a
+     * second measurement. */
+    private static final class MeasuredTocRow {
+        final TocRow row;final StaticLayout layout;final int textHeight,height;
+        MeasuredTocRow(TocRow row,StaticLayout layout){
+            this.row=row;this.layout=layout;this.textHeight=layout.getHeight();
+            if(textHeight<=0||textHeight>Integer.MAX_VALUE-4)
+                throw new IllegalStateException("Invalid prayer contents layout height: "+row.id+" = "+textHeight);
+            this.height=Math.max(17,textHeight+4);
+        }
+    }
+    static final class TocPlacement {
+        final int index,top,height;
+        TocPlacement(int index,int top,int height){this.index=index;this.top=top;this.height=height;}
+        int bottom(){return top+height;}
     }
     private PrayerPrintPdf(Context context,Edition edition,int paper){
         if(paper!=A5&&paper!=A4)throw new IllegalArgumentException("Prayerbook paper size");
@@ -94,7 +115,17 @@ final class PrayerPrintPdf {
         linePaint=pdfTextPaint();
         serif=Typeface.createFromAsset(ctx.getAssets(),"fonts/NotoSerif-Regular.ttf");
         serifBold=Typeface.createFromAsset(ctx.getAssets(),"fonts/NotoSerif-Bold.ttf");
-        navigationRows=navigationRows(edition);contents=planContents();nav=new PdfBookNavigation(contents.size());
+        navigationRows=navigationRows(edition);
+        List<MeasuredTocRow> measured=new ArrayList<>();
+        int[] heights=new int[navigationRows.size()];
+        for(int i=0;i<navigationRows.size();i++){
+            TocRow row=navigationRows.get(i);
+            MeasuredTocRow exact=new MeasuredTocRow(row,tocLayout(row));
+            measured.add(exact);heights[i]=exact.height;
+        }
+        measuredContents=Collections.unmodifiableList(measured);
+        contents=paginateContents(navigationRows,heights,h);
+        nav=new PdfBookNavigation(contents.size());
     }
     static void write(Context ctx,Edition edition,int paper,OutputStream out,Runnable finalizing)throws IOException{
         PrayerPrintPdf p=new PrayerPrintPdf(ctx,edition,paper);boolean transferred=false;
@@ -393,7 +424,6 @@ final class PrayerPrintPdf {
         return layout(row.title,w-tocLeft(row.depth)-(int)MARGIN-40,tocSize(row.depth),row.depth==0?wine:ink,
             row.depth<2?serifBold:serif,1.16f);
     }
-    private float tocHeight(TocRow row){return Math.max(17,tocLayout(row).getHeight()+4);}
     /** One visible row per distinct prayer title in the same hierarchy.
      * A category that repeats its first rule becomes the parent of that
      * rule's distinct sections; a one-section rule repeating its title has
@@ -416,45 +446,72 @@ final class PrayerPrintPdf {
         rows.add(new TocRow(COLOPHON,edition.en?"Publication details":"Вихідні відомості",0,null));
         return Collections.unmodifiableList(rows);
     }
-    private List<List<TocRow>> planContents(){
-        List<TocRow> rows=navigationRows;
-        List<List<TocRow>> result=new ArrayList<>();List<TocRow> current=new ArrayList<>();
-        float height=0,available=h-BOTTOM-82;
-        for(int i=0;i<rows.size();i++){
-            TocRow row=rows.get(i);float rh=tocHeight(row),need=rh;
-            if(i+1<rows.size()&&rows.get(i+1).depth>row.depth){
-                need+=tocHeight(rows.get(i+1));
-                if(i+2<rows.size()&&rows.get(i+2).depth>rows.get(i+1).depth)
-                    need+=tocHeight(rows.get(i+2));
-            }
-            if(rh>available)throw new IllegalStateException("Prayer contents row exceeds page");
-            if(!current.isEmpty()&&(height+rh>available||height+need>available)){
-                result.add(current);current=new ArrayList<>();height=0;
-            }
-            current.add(row);height+=rh;
+    /** Pure pagination over exact measured integer row heights, not an
+     * estimate. Store every location so drawing cannot drift from the
+     * reservation. A parent stays with its first child/grandchild when
+     * that group fits; no row is duplicated, omitted or clipped. */
+    static List<List<TocPlacement>> paginateContents(List<TocRow> rows,int[] heights,int pageHeight){
+        int limit=pageHeight-CONTENTS_BOTTOM,available=limit-CONTENTS_TOP;
+        if(rows.isEmpty()||rows.size()!=heights.length||available<17)
+            throw new IllegalArgumentException("Invalid prayer contents dimensions");
+        for(int i=0;i<heights.length;i++){
+            if(heights[i]<17||heights[i]>available)
+                throw new IllegalStateException("Prayer contents row exceeds page: "+rows.get(i).id+
+                    " height="+heights[i]+" available="+available);
         }
-        if(!current.isEmpty())result.add(current);
-        return result;
+        List<List<TocPlacement>> result=new ArrayList<>();
+        List<TocPlacement> current=new ArrayList<>();
+        int cursor=CONTENTS_TOP;
+        for(int i=0;i<rows.size();i++){
+            TocRow row=rows.get(i);int rh=heights[i],need=rh;
+            if(i+1<rows.size()&&rows.get(i+1).depth>row.depth){
+                need+=heights[i+1];
+                if(i+2<rows.size()&&rows.get(i+2).depth>rows.get(i+1).depth)need+=heights[i+2];
+            }
+            if(!current.isEmpty()&&(rh>limit-cursor||need>limit-cursor)){
+                result.add(Collections.unmodifiableList(current));current=new ArrayList<>();
+                cursor=CONTENTS_TOP;
+            }
+            if(rh>limit-cursor)
+                throw new IllegalStateException("Prayer contents placement exceeds page: "+row.id);
+            TocPlacement placement=new TocPlacement(i,cursor,rh);
+            current.add(placement);cursor=placement.bottom();
+        }
+        if(!current.isEmpty())result.add(Collections.unmodifiableList(current));
+        return Collections.unmodifiableList(result);
     }
     private void drawContents(int total){
         finish();drawingContents=true;n=1;
         try{
+            int placed=0,limit=h-CONTENTS_BOTTOM;
             for(int i=0;i<contents.size();i++){
                 flowPage();
                 if(i==0)nav.anchor(PdfBookNavigation.CONTENTS,2,TOP);
                 text(i==0?tr("Зміст","Contents"):tr("Зміст · продовження","Contents · continued"),MARGIN,TOP+21,20,wine,serifBold);
-                line(MARGIN,TOP+28,w-MARGIN,TOP+28,gold);y=82;
-                for(TocRow row:contents.get(i)){
-                    float top=y,rh=tocHeight(row);StaticLayout l=tocLayout(row);
-                    draw(l,tocLeft(row.depth),top+1);
+                line(MARGIN,TOP+28,w-MARGIN,TOP+28,gold);
+                int end=CONTENTS_TOP;
+                for(TocPlacement placement:contents.get(i)){
+                    MeasuredTocRow measured=measuredContents.get(placement.index);
+                    TocRow row=measured.row;
+                    if(placement.index!=placed++||placement.top!=end||placement.height!=measured.height||
+                            placement.bottom()>limit||measured.layout.getHeight()!=measured.textHeight||
+                            measured.textHeight+4>placement.height)
+                        throw new IllegalStateException("Prayer contents placement mismatch: "+edition.language+
+                            " paper="+paper+" sheet="+n+" row="+row.id+" top="+placement.top+
+                            " height="+placement.height+" measured="+measured.textHeight+" actual="+
+                            measured.layout.getHeight()+" limit="+limit);
+                    float top=placement.top,rh=placement.height;
+                    draw(measured.layout,tocLeft(row.depth),top+1);
                     String number=String.valueOf(nav.page(row.id));
                     text(number,w-MARGIN-measure(number,tocSize(row.depth),serifBold),top+tocSize(row.depth)+1,
                         tocSize(row.depth),red,serifBold);
                     nav.link(n,tocLeft(row.depth),top,w-MARGIN-tocLeft(row.depth),rh,row.id);
-                    line(tocLeft(row.depth),top+rh-1,w-MARGIN,top+rh-1,rule);y+=rh;
+                    line(tocLeft(row.depth),top+rh-1,w-MARGIN,top+rh-1,rule);
+                    end=placement.bottom();
                 }
-                if(y>h-BOTTOM+.01f)throw new IllegalStateException("Prayer contents overflow");
+                if(end>limit)throw new IllegalStateException("Prayer contents overflow: page="+n+" bottom="+end+" limit="+limit);
             }
+            if(placed!=navigationRows.size())throw new IllegalStateException("Prayer contents row count mismatch");
             if(n!=1+nav.contentsPages)throw new IllegalStateException("Prayer contents pagination");
             finish();n=total;
             nav.bookmark(PdfBookNavigation.CONTENTS,tr("Зміст","Contents"),null);

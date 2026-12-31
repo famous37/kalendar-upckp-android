@@ -332,11 +332,21 @@ public final class PrayerPrintTest {
                 assertTrue(closing.contains("drshlemko.com"));
                 assertFalse(closing.contains("MITLicense"));
                 int actualRows=0;
-                for(int page=1;page<firstBody;page++)for(PDAnnotation annotation:pdf.getPage(page).getAnnotations()){
-                    PDPageXYZDestination dest=destination(annotation);
-                    int target=pdf.getPages().indexOf(dest.getPage());
-                    assertTrue(dest.getTop()>0&&dest.getTop()<=height);
-                    if(target>=firstBody)actualRows++;else assertEquals(1,target);
+                for(int page=1;page<firstBody;page++){
+                    float previous=PrayerPrintPdf.CONTENTS_TOP;
+                    for(PDAnnotation annotation:pdf.getPage(page).getAnnotations()){
+                        PDPageXYZDestination dest=destination(annotation);
+                        int target=pdf.getPages().indexOf(dest.getPage());
+                        assertTrue(dest.getTop()>0&&dest.getTop()<=height);
+                        if(target>=firstBody){
+                            actualRows++;
+                            com.tom_roush.pdfbox.pdmodel.common.PDRectangle rect=annotation.getRectangle();
+                            float top=height-rect.getUpperRightY(),bottom=height-rect.getLowerLeftY();
+                            assertTrue("Exact native TOC row bounds and order",top>=previous-.01f&&
+                                bottom>top&&bottom<=height-PrayerPrintPdf.CONTENTS_BOTTOM+.01f);
+                            previous=bottom;
+                        }else assertEquals(1,target);
+                    }
                 }
                 assertEquals(rows,actualRows);
                 // Real text extraction from body pages, including Slavonic
@@ -355,6 +365,9 @@ public final class PrayerPrintTest {
     }
     @Test public void actualNativePdfInFourRepresentationsAndBothBookSizesPlusFullBook()throws Exception{
         Context ctx=context();
+        // The selected Creed used by the actual preview must itself
+        // render a valid, exact native TOC before exercising longer rules.
+        checkPdf(PrayerPrintModel.load(ctx,"uk","daily-creed",""),PrayerPrintPdf.A5);
         for(String mode:new String[]{"uk","en","cu","cu-uk"}){
             PrayerPrintPdf.Edition rule=PrayerPrintModel.load(ctx,mode,"morning-rule","");
             for(int paper:new int[]{PrayerPrintPdf.A5,PrayerPrintPdf.A4})checkPdf(rule,paper);

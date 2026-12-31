@@ -145,6 +145,48 @@ public final class PrayerPrintModelTest {
             catch(PrayerPrintModel.Unavailable expected){}
         }
     }
+    @Test public void measuredContentsPlacementsExactlyReservePageAndRetainEveryRow()throws Exception{
+        // The failed native path must not reserve using one metric and draw
+        // using another. Exercise exact integer boundary and parent keep.
+        List<PrayerPrintPdf.TocRow> sample=Arrays.asList(
+            new PrayerPrintPdf.TocRow("a","A",0,null),
+            new PrayerPrintPdf.TocRow("b","B",0,null),
+            new PrayerPrintPdf.TocRow("c","C",1,"b"),
+            new PrayerPrintPdf.TocRow("d","D",2,"c"),
+            new PrayerPrintPdf.TocRow("e","E",0,null));
+        List<List<PrayerPrintPdf.TocPlacement>> plan=PrayerPrintPdf.paginateContents(sample,
+            new int[]{440,20,20,20,421},595);
+        assertEquals(2,plan.size());
+        assertEquals(1,plan.get(0).size()); // B/C/D together on next leaf
+        assertEquals(4,plan.get(1).size());
+        assertEquals(595-PrayerPrintPdf.CONTENTS_BOTTOM,plan.get(1).get(3).bottom()); // exact full capacity
+        try{
+            PrayerPrintPdf.paginateContents(sample,new int[]{482,20,20,20,20},595);
+            fail("Oversize row accepted instead of strict bounds");
+        }catch(IllegalStateException expected){}
+        // Replay the actual full title hierarchy, selected scope and
+        // variable/multi-line native metric scenarios in both paper sizes.
+        Random rng=new Random(445);
+        for(String mode:new String[]{"uk","en","cu","cu-uk"})for(String selected:new String[]{"","morning-rule","daily-creed"}){
+            PrayerPrintPdf.Edition edition=PrayerPrintModel.build(corpus,letters,presentation,sections,mode,selected,"");
+            List<PrayerPrintPdf.TocRow> rows=PrayerPrintPdf.navigationRows(edition);
+            for(int height:new int[]{595,842})for(int trial=0;trial<12;trial++){
+                int[] metrics=new int[rows.size()];
+                for(int i=0;i<metrics.length;i++)metrics[i]=17+rng.nextInt(84);
+                List<List<PrayerPrintPdf.TocPlacement>> pages=PrayerPrintPdf.paginateContents(rows,metrics,height);
+                int next=0;
+                for(List<PrayerPrintPdf.TocPlacement> page:pages){
+                    assertFalse(page.isEmpty());int cursor=PrayerPrintPdf.CONTENTS_TOP;
+                    for(PrayerPrintPdf.TocPlacement row:page){
+                        assertEquals(next,row.index);assertEquals(metrics[next],row.height);
+                        assertEquals(cursor,row.top);cursor=row.bottom();
+                        assertTrue(cursor<=height-PrayerPrintPdf.CONTENTS_BOTTOM);next++;
+                    }
+                }
+                assertEquals(rows.size(),next);
+            }
+        }
+    }
     @Test public void exportPermissionIsFailClosed()throws Exception{
         JSONObject denied=new JSONObject(raw);
         denied.getJSONArray("prayers").getJSONObject(0).getJSONObject("languages")
