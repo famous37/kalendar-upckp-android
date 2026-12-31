@@ -11,6 +11,13 @@ public class PatristicThoughtTest {
         // Synthetic test labels are deliberately never included in the asset.
         return new PatristicThought.Quote(id,"Автор","Author","Твір, § 1","Work, § 1","Текст","Text",Arrays.asList(tags));
     }
+    @Test public void chronologyAppearsInCitationAndShareButDoesNotChangeIdentity(){
+        PatristicThought.Quote q=new PatristicThought.Quote("a","Автор","Author","Твір, § 1","Work, § 1",
+            "Текст","Text",Arrays.asList("prayer"),"II ст.","2nd c.");
+        assertEquals("Author",q.author(true));
+        assertEquals("Автор (II ст.)\n(Твір, § 1)",q.citation(false));
+        assertEquals("Text\n\nAuthor (2nd c.)\n(Work, § 1)",q.shareText(true));
+    }
     @Test public void exactFeastTakesPriorityOverOrdinaryReading(){
         List<PatristicThought.Quote> corpus=Arrays.asList(q("a","faith"),q("b","resurrection"),
             q("c","annunciation","theotokos"),q("d","dormition","theotokos"),q("e","cross"),

@@ -16,16 +16,25 @@ import java.util.regex.Pattern;
 final class PatristicThought {
     private PatristicThought(){}
     static final class Quote {
-        final String id,authorUk,authorEn,workUk,workEn,uk,en;
+        final String id,authorUk,authorEn,workUk,workEn,uk,en,periodUk,periodEn;
         final Set<String> tags;
         Quote(String id,String authorUk,String authorEn,String workUk,String workEn,String uk,String en,Collection<String> tags){
+            this(id,authorUk,authorEn,workUk,workEn,uk,en,tags,"","");
+        }
+        Quote(String id,String authorUk,String authorEn,String workUk,String workEn,String uk,String en,
+                Collection<String> tags,String periodUk,String periodEn){
             this.id=id;this.authorUk=authorUk;this.authorEn=authorEn;this.workUk=workUk;this.workEn=workEn;this.uk=uk;this.en=en;
+            this.periodUk=periodUk;this.periodEn=periodEn;
             this.tags=Collections.unmodifiableSet(new LinkedHashSet<>(tags));
         }
         String text(boolean english){return english?en:uk;}
         String author(boolean english){return english?authorEn:authorUk;}
+        String period(boolean english){return english?periodEn:periodUk;}
+        String attribution(boolean english){
+            String period=period(english);return author(english)+(period.isEmpty()?"":" ("+period+")");
+        }
         String work(boolean english){return english?workEn:workUk;}
-        String citation(boolean english){return author(english)+"\n("+work(english)+")";}
+        String citation(boolean english){return attribution(english)+"\n("+work(english)+")";}
         String shareText(boolean english){return text(english)+"\n\n"+citation(english);}
     }
     private static volatile List<Quote> cached;
@@ -33,7 +42,9 @@ final class PatristicThought {
         if(cached!=null)return cached;
         try{
             String raw=Artwork.assetText(c,"daily-thoughts.json").trim();
-            JSONArray rows=raw.startsWith("[")?new JSONArray(raw):new JSONObject(raw).getJSONArray("quotes");
+            JSONObject collection=new JSONObject(raw);
+            JSONArray rows=collection.getJSONArray("quotes");
+            JSONObject periods=collection.getJSONObject("authorPeriods");
             List<Quote> out=new ArrayList<>();Set<String> ids=new HashSet<>();
             for(int i=0;i<rows.length();i++){
                 JSONObject r=rows.getJSONObject(i);
@@ -47,7 +58,11 @@ final class PatristicThought {
                 JSONArray labels=r.getJSONArray("tags");Set<String> tags=new LinkedHashSet<>();
                 for(int n=0;n<labels.length();n++)tags.add(labels.getString(n));
                 if(tags.isEmpty())throw new IllegalArgumentException("Missing quote tags");
-                out.add(new Quote(values[0],values[1],values[2],values[3],values[4],values[5],values[6],tags));
+                JSONArray chronology=periods.getJSONArray(values[2]);
+                String periodUk=chronology.getString(0).trim(),periodEn=chronology.getString(1).trim();
+                if(periodUk.isEmpty()||periodEn.isEmpty()||periodUk.contains("http")||periodEn.contains("http"))
+                    throw new IllegalArgumentException("Missing author chronology");
+                out.add(new Quote(values[0],values[1],values[2],values[3],values[4],values[5],values[6],tags,periodUk,periodEn));
             }
             if(out.isEmpty())return Collections.emptyList();
             cached=Collections.unmodifiableList(out);
@@ -258,7 +273,7 @@ final class PatristicThought {
     }
     static String[] widgetSelection(Context c,ChurchDate d,boolean en){
         Quote q=forDate(c,d);
-        return q==null?null:new String[]{q.id,q.author(en),q.work(en),"",q.text(en)};
+        return q==null?null:new String[]{q.id,q.attribution(en),q.work(en),"",q.text(en)};
     }
     static void card(MainActivity a,LinearLayout host,ChurchDate day){
         Quote q=forDate(a,day);

@@ -34,6 +34,11 @@ for q,s in zip(quotes,sources):
     assert src.get('url','').startswith('https://') or (src.get('repo') and src.get('path') and src.get('sha'))
     if 'sha' in src:assert re.fullmatch(r'[a-f0-9]{40}|[a-f0-9]{64}',src['sha']),(q['id'],src['sha'])
 authors=Counter(q['authorEn'] for q in quotes)
+periods=a['authorPeriods']
+assert set(periods)==set(authors)
+for pair in periods.values():
+    assert len(pair)==2 and all(isinstance(x,str) and x.strip() and not re.search(r'https?://',x) for x in pair)
+
 themes=Counter(tag for q in quotes for tag in q['tags'])
 assert len(authors)>=15
 assert themes==report['theme_counts']

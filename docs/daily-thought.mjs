@@ -112,11 +112,18 @@ export function thoughtWeights(jdn,delta,month,day,firstGospel=''){
 export function validateThoughts(input){
  const rows=Array.isArray(input)?input:input?.quotes;
  if(!Array.isArray(rows)||!rows.length)return [];
- const ids=new Set();
+ const ids=new Set(),periods=Array.isArray(input)?null:input?.authorPeriods;
  for(const row of rows){
   if(!row||!['id','authorUk','authorEn','workUk','workEn','uk','en'].every(k=>typeof row[k]==='string'&&row[k].trim()&&!/https?:\/\//.test(row[k]))||
      ids.has(row.id)||!Array.isArray(row.tags)||!row.tags.length||!row.tags.every(t=>typeof t==='string'&&t.trim()))return [];
   ids.add(row.id);
+ }
+ if(periods){
+  for(const row of rows){
+   const p=periods[row.authorEn];
+   if(!Array.isArray(p)||p.length!==2||!p.every(v=>typeof v==='string'&&v.trim()&&!/https?:\/\//.test(v)))return [];
+  }
+  return rows.map(row=>({...row,periodUk:periods[row.authorEn][0],periodEn:periods[row.authorEn][1]}));
  }
  return rows;
 }
@@ -188,7 +195,8 @@ export async function thoughtForDay({j,style,highlights}){
 }
 export function localizedThought(q,lang){
  if(!q)return null;
- const en=lang==='en',quote=en?q.en:q.uk,author=en?q.authorEn:q.authorUk,work=en?q.workEn:q.workUk;
+ const en=lang==='en',quote=en?q.en:q.uk,name=en?q.authorEn:q.authorUk,work=en?q.workEn:q.workUk;
+ const period=en?q.periodEn:q.periodUk,author=name+(period?' ('+period+')':'');
  return {quote,author,work,full:quote+'\n\n'+author+'\n('+work+')'};
 }
 async function copyThought(button,full,done){

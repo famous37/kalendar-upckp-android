@@ -549,6 +549,13 @@
             "en": "Complete patristic quotation provenance register"
           },
           "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/daily-thoughts-provenance.json"
+        },
+        {
+          "label": {
+            "uk": "Хронологія авторів святоотцівських цитат",
+            "en": "Chronology of patristic quotation authors"
+          },
+          "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/calendar-414-author-chronology.md"
         }
       ]
     }

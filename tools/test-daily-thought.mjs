@@ -1,11 +1,16 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {gJdn} from '../docs/calendar-core.mjs';
-import {validateThoughts,selectThought,selectThoughtAvoiding,selectThoughtForDay,thoughtWeights} from '../docs/daily-thought.mjs';
+import {validateThoughts,localizedThought,selectThought,selectThoughtAvoiding,selectThoughtForDay,thoughtWeights} from '../docs/daily-thought.mjs';
 const q=(id,authorEn,tags)=>({id,authorEn,authorUk:authorEn,workEn:'Work, § 1',workUk:'Твір, § 1',uk:'Текст',en:'Text',tags});
 const a=q('a','Author A',['charity']),b=q('b','Author A',['charity']),c=q('c','Author B',['charity']);
 const all=[a,b,c,q('d','Author A',['resurrection']),q('e','Author B',['annunciation']),q('f','Author C',['dormition'])];
 assert.equal(validateThoughts({version:1,quotes:all}).length,all.length);
+const withPeriod=validateThoughts({version:1,quotes:[a],authorPeriods:{'Author A':['II ст.','2nd c.']}})[0];
+assert.equal(localizedThought(withPeriod,'uk').author,'Author A (II ст.)');
+assert.equal(localizedThought(withPeriod,'en').full,'Text\n\nAuthor A (2nd c.)\n(Work, § 1)');
+assert.equal(validateThoughts({version:1,quotes:[a],authorPeriods:{}}).length,0);
+
 assert.equal(validateThoughts([...all,a]).length,0);
 assert.equal(validateThoughts([{...a,workEn:'https://example.invalid'}]).length,0);
 const j=gJdn(2027,4,1);
