@@ -3,6 +3,7 @@ import {readFileSync} from 'node:fs';
 import {mkdir} from 'node:fs/promises';
 import {spawn} from 'node:child_process';
 import {chromium,webkit,firefox} from 'playwright';
+import {gJdn} from '../docs/calendar-core.mjs';
 const lives=JSON.parse(readFileSync(new URL('../app/src/main/assets/saints-starter.json',import.meta.url),'utf8'));
 const server=spawn('python3',['-m','http.server','8765','--bind','127.0.0.1','--directory','docs'],{stdio:'ignore'});
 const base='http://127.0.0.1:8765/';
@@ -212,6 +213,56 @@ try {
       for(const id of transferred)await pg.locator('.saint [data-action="life:'+id+'"]').waitFor();
     }
     await pg.close();
+  }
+  // Input-calendar conversions and saved occurrence collisions must agree with Android.
+  {
+    const expectFields=async(pg,values)=>assert.deepEqual(await Promise.all(['dateYear','dateMonth','dateDay'].map(id=>pg.locator('#'+id).inputValue().then(Number))),values);
+    const bookmarked=pg=>pg.locator('.cover [data-action=bookmark] path').getAttribute('d').then(d=>d.includes('M8.6'));
+    const saved=pg=>pg.evaluate(()=>JSON.parse(localStorage.getItem('upckp_saved')||'[]'));
+    async function openDate(pg,date,style,keys=[]){
+     await pg.goto(base+'#date='+date+'&style='+style);
+     await pg.evaluate(keys=>localStorage.setItem('upckp_saved',JSON.stringify(keys)),keys);
+     await pg.reload();await pg.locator('.cover-date').waitFor();
+    }
+    async function nav(pg,view){await pg.locator('#mobileNav [data-view='+view+']').click()}
+    async function expectSavedRows(pg,js){await nav(pg,'saved');assert.deepEqual(await pg.locator('#app [data-j]').evaluateAll(ns=>ns.map(n=>+n.dataset.j)),js)}
+    for(const locale of ['uk-UA','en-GB']){
+     const pg=await browser.newPage({locale,viewport:{width:390,height:840},serviceWorkers:'block'});
+     await openDate(pg,'2027-01-07','julian');
+     await pg.locator('.cover-date').click();await expectFields(pg,[2027,1,7]);
+     await pg.locator('#dateStyle').selectOption('julian');await expectFields(pg,[2026,12,25]);
+     await pg.locator('#dateStyle').selectOption('revised');await expectFields(pg,[2027,1,7]);
+     await pg.locator('#dateStyle').selectOption('gregorian');await expectFields(pg,[2027,1,7]);
+     await pg.locator('#applyDate').click();assert.match(pg.url(),/date=2027-01-07&style=julian$/);
+     await pg.locator('.cover-date').click();
+     for(const [id,v] of [['dateYear','2100'],['dateMonth','2'],['dateDay','29']])await pg.locator('#'+id).fill(v);
+     assert(await pg.locator('#applyDate').isDisabled());
+     await pg.locator('#dateStyle').selectOption('julian');await expectFields(pg,[2100,2,29]);assert(await pg.locator('#applyDate').isEnabled());
+     await pg.keyboard.press('Escape');
+     // Transferred date and fixed/movable overlap occur together for Gregorian 2027-02-28.
+     await openDate(pg,'2027-02-28','gregorian',['02-29','02-28','pascha:-28']);
+     assert(await bookmarked(pg));
+     await expectSavedRows(pg,[gJdn(2027,2,28)]);
+     await pg.locator('#app [data-j]').click();assert.match(pg.url(),/date=2027-02-28&style=gregorian$/);
+     await pg.locator('.cover [data-action=bookmark]').click();assert.deepEqual(await saved(pg),[]);assert(!(await bookmarked(pg)));
+     await expectSavedRows(pg,[]);
+     // In 2028 the ordinary and leap day remain separate.
+     await openDate(pg,'2028-02-28','gregorian',['02-29','02-28']);
+     await expectSavedRows(pg,[gJdn(2028,2,28),gJdn(2028,2,29)]);
+     await pg.locator('#app [data-j]').first().click();await pg.locator('.cover [data-action=bookmark]').click();assert.deepEqual(await saved(pg),['02-29']);
+     await expectSavedRows(pg,[gJdn(2028,2,29)]);
+     // Palm Sunday 2027 Julian coincides with a fixed feast; deduplicate but remove both.
+     await openDate(pg,'2027-04-25','julian',['04-12','pascha:-7']);
+     assert(await bookmarked(pg));await expectSavedRows(pg,[gJdn(2027,4,25)]);
+     await pg.locator('#app [data-j]').click();await pg.locator('.cover [data-action=bookmark]').click();assert.deepEqual(await saved(pg),[]);
+     // Rare revised year 400 has two December 31 commemorations in civil year.
+     await openDate(pg,'0400-01-01','revised',['12-31']);
+     assert(await bookmarked(pg));await expectSavedRows(pg,[gJdn(400,1,1),gJdn(400,12,31)]);
+     await pg.locator('#app [data-j]').last().click();assert.match(pg.url(),/date=0400-12-31&style=revised$/);assert(await bookmarked(pg));
+     await pg.locator('.cover [data-action=bookmark]').click();assert.deepEqual(await saved(pg),[]);await expectSavedRows(pg,[]);
+     console.log('PASS',locale,'absolute input-date conversion, invalid-date recovery, common/leap-day bookmark separation, movable/fixed dedup & removal, revised 400 double occurrence');
+     await pg.close();
+    }
   }
   // A running page must cross midnight including year boundaries. A shared date is fixed.
   for(const pinned of [false,true]){

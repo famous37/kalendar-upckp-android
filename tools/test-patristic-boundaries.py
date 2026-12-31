@@ -46,7 +46,17 @@ assert outside('Commentary on Galatians · 4:29-5:1a','5:2')
 checked=deepcopy(raw)
 assert review(checked,digests)==(17,23)
 assert checked['readings']==raw['readings']
-assert (len(checked['works']),len(checked['readings']),sum(map(len,checked['readings'].values())))==(795,536,1397)
+assert (len(checked['works']),len(checked['readings']),sum(map(len,checked['readings'].values())))==(796,537,1399)
+# Stage 386: the corrected local lectionary extends Matthew 18:1–11 and
+# restores the fourth memorial Saturday. Verify the precise commentary
+# entries, not merely the new aggregate count.
+assert 'Mt18:7-11' not in checked['readings']
+new_mt={checked['works'][r[0]]['title']:r[1] for r in checked['readings']['Mt18:1-11']}
+assert new_mt=={'Commentary on Matthew · Matthew 18':'18:1–10',
+                'Homilies on Matthew · Homily 58':'18:1–3, 18:5–6',
+                'Homilies on Matthew · Homily 59':'18:7, 18:10'}
+assert [(checked['works'][r[0]]['title'],r[1]) for r in checked['readings']['1Cor15:47-57']]==[
+    ('Homilies on 1 Corinthians · Homily 42','15:47, 15:51–53, 15:55, 15:57')]
 for src,dst in zip(raw['works'],checked['works']):
     if src['title'] in approved:
         assert dst==dict(src,sourceTitle=src['title'],title=src['title']+' ('+approved[src['title']]['note']+')')
@@ -72,4 +82,4 @@ for change in ('text','edition','title','range','locator','missing'):
     except ValueError:pass
     else:raise AssertionError('Accepted an unreviewed change to '+change)
     assert all('sourceTitle' not in w for w in case['works'])
-print('Jerome verified · 17 excerpts · 23 wider links · 18 readings · all 1,397 English links preserved')
+print('Jerome verified · 17 excerpts · 23 wider links · 18 readings · 1,399 English links including the source-corrected references verified')
