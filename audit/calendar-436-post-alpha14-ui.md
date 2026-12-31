@@ -1,0 +1,18 @@
+# Stage 436 — post-alpha.14 reader and widget refinements
+
+Source checkpoint: 7baa66356380f91ff1d4eccdfc87dd22cb3ee4c2 (73 exact changed blobs verified against fetched Git tree). Both Android and browser source updated; no APK build, publication, or device run authorized at this stage. The already delivered full alpha.14 is unchanged.
+
+## Requested changes
+- Prayerbook: 52 entries, 19 compound rules and 33 indivisible prayers; 1,206 meaningful source-aware sections across 208 language/script modes, exact contiguous coverage of 4,302 raw and displayed blocks. Source variants and pastoral/liturgical rubrics preserved, no interpolated prayer text. Separate section menu, individual reader, previous/next, back/swipe, readable language/script and font controls; top-right share only with source-required attribution. Canonical original/translit/presentation SHA unchanged; section index SHA256 42fb9a6920f536af61da84435b6ab9b728088cb1226592b8665a5a8836806bf9.
+- Day UI: inline Bible/Fathers duplicates removed, footer shortcuts remain. One selected-day fasting entrance displays season/degree/countdown and opens guidance, including service rank, marriage, and substantive health/pastoral advice; readings retain scripture services and Psalter. Life full-text sharing is in top-right icon, not a bottom action.
+- Widgets: grouped quote and reference with adjacent spacing, no redundant Bible title, regular smaller attributions, compact default footprints and accurate picker previews; actual pinned Gospel verse from the appointed reading, exact verse citation, no-Gospel/temporarily unavailable distinguished. Selected-day click target; retain optical centering, locale, preferences and themes.
+
+## Checks
+- Actual local Gradle tasks testDebugUnitTest, lintDebug, compileDebugAndroidTestJavaWithJavac: build successful. 319/319 unit tests, 86 suites, 0 failures/errors/skips; lint 0 errors/43 warnings; Android instrumentation source compiles. No assemble/package task.
+- Fasting data regression: 30,684 actual date/style/locale collector cases (2027–2040), 4,380 single-row visibility cases; all 10 degrees, marriage states and real rank notes retained. PDFs are not changed by this UI move.
+- Widget source audit: 11 providers and qualifying layouts. 15,348 date/style entries, 14,027 exact passage entries plus 32 explicitly bound context-first, 1,289 genuine no-Gospel; 0 mismatches. 5,292 font/host approximation combinations without overflow or empty/disproportionate layouts. Source-derived preview is a simulation, not an Android launcher screenshot. Actual device/launcher verification remains pending next separately authorized build.
+- Live Chromium: exhaustive 1,206 individual pages with 4,302 blocks; six responsive final CSS configurations (320, 390, 290 at 150%, 1360, 844 landscape, 1100); full regression including offline reload, navigation, share payload, gestures and seven real PDF samples plus monochrome. Firefox/WebKit unavailable locally; retained in CI.
+- Both isolated Android/web fixtures: 1,041 shared resources, identical SHA256 digest 0d863a303af86d2fd359a36cab368655dbc438655ecea819d1a204e115368098; 86 required service-worker integrity paths. Existing life corpus, 441 source-aware Fathers quotes and 167 rights export mappings unchanged. Previous APKs and private full life archives verified unchanged by SHA.
+
+## Next gate
+Only after explicit authorization: version alpha.15, complete personal-test APK with all 1,675 bilingual lives, same signing cert, Android offline instrumentation including real launcher RemoteViews and final web CI. No public release or corpus publication.
