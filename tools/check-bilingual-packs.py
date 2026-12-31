@@ -33,7 +33,15 @@ def check(root):
                 assert title==readings[key][0]
                 assert chapters==list(dict.fromkeys(int(v.split(':')[0]) for v,t in readings[key][1]))
             else:
-                assert len(entry) in (7,8) and len(entry[5])==len(chapters)
+                assert len(entry) in (6,7,8) and len(entry[5])==len(chapters)
+                if len(entry)==6:
+                    # Finnish reference can cross a verified omission in the
+                    # pinned English LXX/NT edition. The complete available
+                    # chapters remain offline; no invented passage.
+                    proven={'1Kgs7:51,8:1,3-7,9-11':['7:51'], 'Prov10:31-32,11:1-12':['11:4'],
+                            'Dan3:46-88':['3:67–70'], 'Lk17:1-24:3':['17:36'],
+                            'Lk17:26-37,18:8':['17:36']}
+                    assert lang=='en' and key in proven and gaps==proven[key] and not note
                 if len(entry)==8:
                     assert lang=='en' and entry[6] is None and entry[7][0]=='YLT'
                     assert all(v and t for v,t in entry[7][1])

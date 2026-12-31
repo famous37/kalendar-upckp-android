@@ -126,7 +126,8 @@ final class PsalterCycle {
     static Schedule schedule(int j,CalendarStyle s,boolean en){
         Schedule schedule=new Schedule();
         List<String> out=schedule.notes;
-        if(s==CalendarStyle.GREGORIAN||!CalendarMath.supported(j))return schedule;
+        if(!CalendarMath.supported(j))return schedule;
+        if(s==CalendarStyle.GREGORIAN)return FinnishRules.psalter(j,en);
         Period p=period(j,s);
         int[][] row=ordinary(j,s);
         int w=Math.floorMod(j,7),d=LectionaryCycle.deltaToUpcoming(j,s),e=LectionaryCycle.elapsed(j,s);

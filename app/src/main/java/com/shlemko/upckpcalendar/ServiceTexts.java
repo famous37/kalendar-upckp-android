@@ -15,7 +15,11 @@ final class ServiceTexts {
     }
     static List<Section> forDay(int j,CalendarStyle style,boolean en){
         List<Section> out=new ArrayList<>();
-        if(!CalendarMath.supported(j)||style==CalendarStyle.GREGORIAN)return out;
+        if(!CalendarMath.supported(j))return out;
+        if(style==CalendarStyle.GREGORIAN){
+            add(out,en?"Psalter · ordinary rule":"Псалтир · рядовий устав",PsalterCycle.notes(j,style,en));
+            return out;
+        }
         List<String> rules=new ArrayList<>();
         TypikonRules.MarkChapter mark=TypikonRules.markChapter(j,style);
         if(mark!=null)rules.add(mark.label(en));

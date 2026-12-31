@@ -1,0 +1,3509 @@
+[
+  {
+    "date": "2027-01-01",
+    "physicalPdfPages": [
+      5
+    ],
+    "printedPages": [
+      4
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Gen 17:1-7,9-12,14",
+      "Prov 8:22-30",
+      "Prov 10:31-11:12"
+    ],
+    "note": "Circumcision & Basil.",
+    "siteExactMatches": [
+      [
+        "Other",
+        "Gen 17:1-7,9-12,14"
+      ],
+      [
+        "Other",
+        "Prov 8:22-30"
+      ],
+      [
+        "Other",
+        "Prov 10:31-11:12"
+      ]
+    ]
+  },
+  {
+    "date": "2027-01-01",
+    "physicalPdfPages": [
+      6
+    ],
+    "printedPages": [
+      5
+    ],
+    "kind": "separate_optional_service",
+    "office": "Other",
+    "refs": [
+      "1Tim 2:1-7",
+      "Lk 4:16-22"
+    ],
+    "note": "New year thanksgiving prayer service after the liturgical instructions; not main.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-01-02",
+    "physicalPdfPages": [
+      7
+    ],
+    "printedPages": [
+      6
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Wis 3:1-9",
+      "Wis 5:15-6:3",
+      "Wis 4:7-15"
+    ],
+    "note": "",
+    "siteExactMatches": [
+      [
+        "Vespers",
+        "Wis 3:1-9"
+      ],
+      [
+        "Vespers",
+        "Wis 5:15-6:3"
+      ],
+      [
+        "Vespers",
+        "Wis 4:7-15"
+      ]
+    ]
+  },
+  {
+    "date": "2027-01-04",
+    "physicalPdfPages": [
+      7
+    ],
+    "printedPages": [
+      6
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Rom 8:8-14",
+      "Lk 10:1-15"
+    ],
+    "note": "Apostles.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-01-11",
+    "physicalPdfPages": [
+      11
+    ],
+    "printedPages": [
+      10
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Wis 3:1-9",
+      "Wis 5:15-6:3",
+      "Wis 4:7-15"
+    ],
+    "note": "",
+    "siteExactMatches": [
+      [
+        "Vespers",
+        "Wis 3:1-9"
+      ],
+      [
+        "Vespers",
+        "Wis 5:15-6:3"
+      ],
+      [
+        "Vespers",
+        "Wis 4:7-15"
+      ]
+    ]
+  },
+  {
+    "date": "2027-01-16",
+    "physicalPdfPages": [
+      11
+    ],
+    "printedPages": [
+      10
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "1Cor 4:9-16",
+      "Mt 9:36-38,10:1-2,5-8"
+    ],
+    "note": "Apostle Peter.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-01-17",
+    "physicalPdfPages": [
+      12
+    ],
+    "printedPages": [
+      11
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Wis 3:1-9",
+      "Wis 5:15-6:3",
+      "Wis 4:7-15"
+    ],
+    "note": "",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-01-20",
+    "physicalPdfPages": [
+      14
+    ],
+    "printedPages": [
+      13
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Wis 3:1-9",
+      "Wis 5:15-6:3",
+      "Wis 4:7-15"
+    ],
+    "note": "",
+    "siteExactMatches": [
+      [
+        "Vespers",
+        "Wis 3:1-9"
+      ],
+      [
+        "Vespers",
+        "Wis 5:15-6:3"
+      ],
+      [
+        "Vespers",
+        "Wis 4:7-15"
+      ]
+    ]
+  },
+  {
+    "date": "2027-01-24",
+    "physicalPdfPages": [
+      14
+    ],
+    "printedPages": [
+      13
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Wis 3:1-9",
+      "Wis 5:15-6:3",
+      "Wis 4:7-15"
+    ],
+    "note": "",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-01-28",
+    "physicalPdfPages": [
+      15
+    ],
+    "printedPages": [
+      14
+    ],
+    "kind": "source_problem",
+    "office": "Liturgy",
+    "refs": [
+      "Gal 3:22-6:2",
+      "Mt 11:27-30",
+      "Lk 6:17-23a"
+    ],
+    "note": "Printed Gal3:22–6:2 suspicious vs repeated monastic Gal5:22–6:2. Gospel alternate Mt or Lk, not both. Do not silently normalize.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-01-29",
+    "physicalPdfPages": [
+      15
+    ],
+    "printedPages": [
+      14
+    ],
+    "kind": "explicit_transfer",
+    "office": "Vespers",
+    "refs": [
+      "Deut 1:8-11,15-17",
+      "Deut 10:14-21",
+      "Wis 3:1-9"
+    ],
+    "note": "Three Holy Hierarchs transferred from Sat Jan30 to Fri Jan29 for memorial Saturday.",
+    "siteExactMatches": [
+      [
+        "Vespers",
+        "Deut 1:8-11,15-17"
+      ],
+      [
+        "Vespers",
+        "Deut 10:14-21"
+      ],
+      [
+        "Vespers",
+        "Wis 3:1-9"
+      ]
+    ]
+  },
+  {
+    "date": "2027-01-28",
+    "physicalPdfPages": [
+      15
+    ],
+    "printedPages": [
+      14
+    ],
+    "kind": "optional_transfer",
+    "office": "Liturgy",
+    "refs": [
+      "Heb 10:32-38",
+      "Heb 4:14-5:6",
+      "Mk 9:33-41"
+    ],
+    "note": "Ignatius may be celebrated on another day, e.g. Jan28. First epistle OR second, not both.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-01-30",
+    "physicalPdfPages": [
+      15
+    ],
+    "printedPages": [
+      14
+    ],
+    "kind": "precedence",
+    "office": "Liturgy",
+    "refs": [],
+    "note": "Memorial Saturday (Triodion), Panikhida after Liturgy; Hierarchs transferred Jan29.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-01-31",
+    "physicalPdfPages": [
+      16
+    ],
+    "printedPages": [
+      15
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "1Cor 12:27-13:8",
+      "Mt 10:1,5-8"
+    ],
+    "note": "Healers.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-02-01",
+    "physicalPdfPages": [
+      17
+    ],
+    "printedPages": [
+      16
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Rom 8:28-39",
+      "Lk 10:19-21"
+    ],
+    "note": "Tryphon.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-02-02",
+    "physicalPdfPages": [
+      17
+    ],
+    "printedPages": [
+      16
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Ex 12:51-13:3,10-12,14-16,22:29",
+      "Lev 12:1-4,6,8",
+      "Num 8:16-17",
+      "Isa 6:1-12",
+      "Isa 19:1-5,12,16,19-21"
+    ],
+    "note": "Presentation: first reading composite Ex+Lev+Num.",
+    "siteExactMatches": [
+      [
+        "Other",
+        "Isa 6:1-12"
+      ],
+      [
+        "Other",
+        "Isa 19:1-5,12,16,19-21"
+      ]
+    ]
+  },
+  {
+    "date": "2027-02-03",
+    "physicalPdfPages": [
+      18
+    ],
+    "printedPages": [
+      17
+    ],
+    "kind": "no_liturgy",
+    "office": "Liturgy",
+    "refs": [],
+    "note": "Guide explicitly says no Liturgy.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-02-05",
+    "physicalPdfPages": [
+      20
+    ],
+    "printedPages": [
+      19
+    ],
+    "kind": "no_liturgy",
+    "office": "Liturgy",
+    "refs": [],
+    "note": "Guide explicitly says no Liturgy.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-02-14",
+    "physicalPdfPages": [
+      22
+    ],
+    "printedPages": [
+      21
+    ],
+    "kind": "separate_optional_service",
+    "office": "Other",
+    "refs": [
+      "Rom 16:17-20",
+      "Mt 18:10-18"
+    ],
+    "note": "Orthodoxy Sunday icon procession and prayer service after Liturgy.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-02-24",
+    "physicalPdfPages": [
+      23
+    ],
+    "printedPages": [
+      22
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Isa 40:1-3,9,41:17-18,45:8,48:20-21,54:1",
+      "Mal 3:1-2,5-7,12,17-18,4:4-6",
+      "Wis 4:7,16-17,19-20,5:1-7"
+    ],
+    "note": "Presanctified: two Triodion plus these saint parimias, then separate saint Epistle/Gospel after Great Prokeimenon (numbers not printed).",
+    "siteExactMatches": [
+      [
+        "Vespers",
+        "Isa 40:1-3,9,41:17-18,45:8,48:20-21,54:1"
+      ]
+    ]
+  },
+  {
+    "date": "2027-03-08",
+    "physicalPdfPages": [
+      27
+    ],
+    "printedPages": [
+      26
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Isa 43:9-14",
+      "Wis 3:1-9",
+      "Wis 4:7-15"
+    ],
+    "note": "Guide Monday March8 gives saint Vespers triad; p28 lists another before Liturgy (see separate row).",
+    "siteExactMatches": [
+      [
+        "Vespers",
+        "Isa 43:9-14"
+      ],
+      [
+        "Vespers",
+        "Wis 3:1-9"
+      ],
+      [
+        "Vespers",
+        "Wis 4:7-15"
+      ]
+    ]
+  },
+  {
+    "date": "2027-03-08",
+    "physicalPdfPages": [
+      28
+    ],
+    "printedPages": [
+      27
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Isa 43:9-14",
+      "Wis 3:1-9",
+      "Wis 5:15-24,6:1-3"
+    ],
+    "note": "At subsequent Presanctified Vespers, distinct saint reading set (guide names Sebastian). Keep source office timing; do not flatten duplicate. ",
+    "siteExactMatches": [
+      [
+        "Vespers",
+        "Isa 43:9-14"
+      ],
+      [
+        "Vespers",
+        "Wis 3:1-9"
+      ]
+    ]
+  },
+  {
+    "date": "2027-03-21",
+    "physicalPdfPages": [
+      34
+    ],
+    "printedPages": [
+      33
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Gen 49:1-2,8-12",
+      "Zeph 3:14-19",
+      "Zech 9:9-15"
+    ],
+    "note": "Palm Sunday.",
+    "siteExactMatches": [
+      [
+        "Vespers",
+        "Gen 49:1-2,8-12"
+      ],
+      [
+        "Vespers",
+        "Zech 9:9-15"
+      ]
+    ]
+  },
+  {
+    "date": "2027-03-22",
+    "physicalPdfPages": [
+      34
+    ],
+    "printedPages": [
+      33
+    ],
+    "kind": "explicit_holy_week",
+    "office": "Matins",
+    "refs": [
+      "Mt 21:18-43"
+    ],
+    "note": "Great Monday–Wednesday; full hours gospel spans.",
+    "siteExactMatches": [
+      [
+        "Matins",
+        "Mt 21:18-43"
+      ]
+    ]
+  },
+  {
+    "date": "2027-03-22",
+    "physicalPdfPages": [
+      34
+    ],
+    "printedPages": [
+      33
+    ],
+    "kind": "explicit_holy_week",
+    "office": "Third Hour",
+    "refs": [
+      "Mt 1:1-14:36"
+    ],
+    "note": "Great Monday–Wednesday; full hours gospel spans.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-03-22",
+    "physicalPdfPages": [
+      34
+    ],
+    "printedPages": [
+      33
+    ],
+    "kind": "explicit_holy_week",
+    "office": "Sixth Hour",
+    "refs": [
+      "Ezek 1:1-20",
+      "Mt 15:1-28:20"
+    ],
+    "note": "Great Monday–Wednesday; full hours gospel spans.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-03-22",
+    "physicalPdfPages": [
+      34
+    ],
+    "printedPages": [
+      33
+    ],
+    "kind": "explicit_holy_week",
+    "office": "Ninth Hour",
+    "refs": [
+      "Mk 1:1-8:38"
+    ],
+    "note": "Great Monday–Wednesday; full hours gospel spans.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-03-22",
+    "physicalPdfPages": [
+      34
+    ],
+    "printedPages": [
+      33
+    ],
+    "kind": "explicit_holy_week",
+    "office": "Vespers",
+    "refs": [
+      "Ex 1:1-20",
+      "Job 1:1-12"
+    ],
+    "note": "Great Monday–Wednesday; full hours gospel spans.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-03-22",
+    "physicalPdfPages": [
+      34
+    ],
+    "printedPages": [
+      33
+    ],
+    "kind": "explicit_holy_week",
+    "office": "Liturgy",
+    "refs": [
+      "Mt 24:3-35"
+    ],
+    "note": "Great Monday–Wednesday; full hours gospel spans.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-03-23",
+    "physicalPdfPages": [
+      35
+    ],
+    "printedPages": [
+      34
+    ],
+    "kind": "explicit_holy_week",
+    "office": "Matins",
+    "refs": [
+      "Mt 22:15-23:39"
+    ],
+    "note": "Great Monday–Wednesday; full hours gospel spans.",
+    "siteExactMatches": [
+      [
+        "Matins",
+        "Mt 22:15-23:39"
+      ]
+    ]
+  },
+  {
+    "date": "2027-03-23",
+    "physicalPdfPages": [
+      35
+    ],
+    "printedPages": [
+      34
+    ],
+    "kind": "explicit_holy_week",
+    "office": "Third Hour",
+    "refs": [
+      "Mk 9:1-16:20"
+    ],
+    "note": "Great Monday–Wednesday; full hours gospel spans.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-03-23",
+    "physicalPdfPages": [
+      35
+    ],
+    "printedPages": [
+      34
+    ],
+    "kind": "explicit_holy_week",
+    "office": "Sixth Hour",
+    "refs": [
+      "Ezek 1:21-2:1",
+      "Lk 1:1-8:56"
+    ],
+    "note": "Great Monday–Wednesday; full hours gospel spans.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-03-23",
+    "physicalPdfPages": [
+      35
+    ],
+    "printedPages": [
+      34
+    ],
+    "kind": "explicit_holy_week",
+    "office": "Ninth Hour",
+    "refs": [
+      "Lk 9:1-16:31"
+    ],
+    "note": "Great Monday–Wednesday; full hours gospel spans.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-03-23",
+    "physicalPdfPages": [
+      35
+    ],
+    "printedPages": [
+      34
+    ],
+    "kind": "explicit_holy_week",
+    "office": "Vespers",
+    "refs": [
+      "Ex 2:5-10",
+      "Job 1:13-22"
+    ],
+    "note": "Great Monday–Wednesday; full hours gospel spans.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-03-23",
+    "physicalPdfPages": [
+      35
+    ],
+    "printedPages": [
+      34
+    ],
+    "kind": "explicit_holy_week",
+    "office": "Liturgy",
+    "refs": [
+      "Mt 24:36-26:2"
+    ],
+    "note": "Great Monday–Wednesday; full hours gospel spans.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-03-24",
+    "physicalPdfPages": [
+      35
+    ],
+    "printedPages": [
+      34
+    ],
+    "kind": "explicit_holy_week",
+    "office": "Matins",
+    "refs": [
+      "Jn 12:17-50"
+    ],
+    "note": "Great Monday–Wednesday; full hours gospel spans.",
+    "siteExactMatches": [
+      [
+        "Matins",
+        "Jn 12:17-50"
+      ]
+    ]
+  },
+  {
+    "date": "2027-03-24",
+    "physicalPdfPages": [
+      35
+    ],
+    "printedPages": [
+      34
+    ],
+    "kind": "explicit_holy_week",
+    "office": "Third Hour",
+    "refs": [
+      "Lk 17:1-24:3"
+    ],
+    "note": "Great Monday–Wednesday; full hours gospel spans.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-03-24",
+    "physicalPdfPages": [
+      35
+    ],
+    "printedPages": [
+      34
+    ],
+    "kind": "explicit_holy_week",
+    "office": "Sixth Hour",
+    "refs": [
+      "Ezek 2:3-3:3",
+      "Jn 1:1-8:59"
+    ],
+    "note": "Great Monday–Wednesday; full hours gospel spans.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-03-24",
+    "physicalPdfPages": [
+      35
+    ],
+    "printedPages": [
+      34
+    ],
+    "kind": "explicit_holy_week",
+    "office": "Ninth Hour",
+    "refs": [
+      "Jn 9:1-13:30"
+    ],
+    "note": "Great Monday–Wednesday; full hours gospel spans.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-03-24",
+    "physicalPdfPages": [
+      35
+    ],
+    "printedPages": [
+      34
+    ],
+    "kind": "explicit_holy_week",
+    "office": "Vespers",
+    "refs": [
+      "Ex 2:11-22",
+      "Job 2:1-10"
+    ],
+    "note": "Great Monday–Wednesday; full hours gospel spans.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-03-24",
+    "physicalPdfPages": [
+      35
+    ],
+    "printedPages": [
+      34
+    ],
+    "kind": "explicit_holy_week",
+    "office": "Liturgy",
+    "refs": [
+      "Mt 26:6-16"
+    ],
+    "note": "Great Monday–Wednesday; full hours gospel spans.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-03-24",
+    "physicalPdfPages": [
+      35,
+      36
+    ],
+    "printedPages": [
+      34,
+      35
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Gen 28:10-17",
+      "Ezek 43:27-44:4",
+      "Prov 9:1-11"
+    ],
+    "note": "Annunciation eve Great Vespers includes three feast readings in addition to two Triodion.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-03-25",
+    "physicalPdfPages": [
+      39
+    ],
+    "printedPages": [
+      38
+    ],
+    "kind": "separate_optional_service",
+    "office": "Other",
+    "refs": [
+      "Jn 13:1-11",
+      "Jn 13:12-17"
+    ],
+    "note": "Cathedral footwashing after ambo prayer (at washing, after washing).",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-04-02",
+    "physicalPdfPages": [
+      44
+    ],
+    "printedPages": [
+      43
+    ],
+    "kind": "optional_service",
+    "office": "Matins",
+    "refs": [
+      "Lk 1:39-49,56"
+    ],
+    "note": "Bright Friday Theotokos optional dove-tail service.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-04-02",
+    "physicalPdfPages": [
+      44
+    ],
+    "printedPages": [
+      43
+    ],
+    "kind": "optional_service",
+    "office": "Liturgy",
+    "refs": [
+      "Phil 2:5-11",
+      "Lk 10:38-42,11:27-28"
+    ],
+    "note": "Bright Friday Theotokos optional dove-tail service.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-04-21",
+    "physicalPdfPages": [
+      46
+    ],
+    "printedPages": [
+      45
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Mic 4:2,3,5,6:1-5,8,5:4",
+      "Isa 55:1-13",
+      "Prov 9:1-11"
+    ],
+    "note": "Mid-Pentecost, composite Micah sequence source order.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-04-23",
+    "physicalPdfPages": [
+      47
+    ],
+    "printedPages": [
+      46
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Isa 43:9-14",
+      "Wis 3:1-9",
+      "Wis 4:7-15"
+    ],
+    "note": "George.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-04-25",
+    "physicalPdfPages": [
+      48
+    ],
+    "printedPages": [
+      47
+    ],
+    "kind": "not_celebrated",
+    "office": "Liturgy",
+    "refs": [
+      "1Pet 5:6-14",
+      "Lk 10:16-21",
+      "Mk 6:7-13"
+    ],
+    "note": "Mark not celebrated; listed reference with alternative Gospel (OR), do not append.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-04-27",
+    "physicalPdfPages": [
+      48
+    ],
+    "printedPages": [
+      47
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "1Cor 4:9-16",
+      "Mt 13:54-58"
+    ],
+    "note": "Simeon.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-04-28",
+    "physicalPdfPages": [
+      48
+    ],
+    "printedPages": [
+      47
+    ],
+    "kind": "printed_date_typo",
+    "office": "Other",
+    "refs": [],
+    "note": "Printed KE 28.5 between April27 and Apr30: intended April28 (Wed); no numeric readings.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-05-02",
+    "physicalPdfPages": [
+      48
+    ],
+    "printedPages": [
+      47
+    ],
+    "kind": "not_celebrated",
+    "office": "Liturgy",
+    "refs": [
+      "Heb 7:26-8:2",
+      "Mt 5:14-19"
+    ],
+    "note": "Athanasius not celebrated; do not append.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-05-06",
+    "physicalPdfPages": [
+      50,
+      51
+    ],
+    "printedPages": [
+      49,
+      50
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Isa 2:2-3",
+      "Isa 62:10-63:3,7-9",
+      "Zech 14:1,4,8-11"
+    ],
+    "note": "Ascension.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-05-06",
+    "physicalPdfPages": [
+      51
+    ],
+    "printedPages": [
+      50
+    ],
+    "kind": "not_celebrated",
+    "office": "Liturgy",
+    "refs": [
+      "Gal 5:22-6:2",
+      "Mt 11:27-30"
+    ],
+    "note": "Righteous Job not celebrated; do not append.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-05-08",
+    "physicalPdfPages": [
+      51,
+      52
+    ],
+    "printedPages": [
+      50,
+      51
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "1Jn 3:21-4:6",
+      "1Jn 4:11-16",
+      "1Jn 4:20-5:5"
+    ],
+    "note": "John Theologian; combined Pentecostarion and Saint; Guide correct weekday Sat vs site stale Friday. Day and saint Liturgy readings.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-05-09",
+    "physicalPdfPages": [
+      52,
+      53
+    ],
+    "printedPages": [
+      51,
+      52
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Gen 14:14-20",
+      "Deut 1:8-11,15-17",
+      "Deut 10:14-21",
+      "Prov 10:7,6,3:13-16,8:6,34-35,4,12,14,17,5-9,1:23,15:4",
+      "Prov 10:31-32,11:1-12",
+      "Wis 4:7-15"
+    ],
+    "note": "Holy fathers & Nicholas translation; both separate reading triads, fathers then saint.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-05-10",
+    "physicalPdfPages": [
+      55
+    ],
+    "printedPages": [
+      54
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "1Cor 4:9-16",
+      "Mt 13:54-58"
+    ],
+    "note": "Apostle Simon.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-05-11",
+    "physicalPdfPages": [
+      55
+    ],
+    "printedPages": [
+      54
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Prov 10:7,6,3:13-16,8:6,34-35,4,12,14,17,5-9,1:23,15:4",
+      "Prov 10:31-32,11:1-12",
+      "Wis 4:7-15"
+    ],
+    "note": "",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-05-15",
+    "physicalPdfPages": [
+      55
+    ],
+    "printedPages": [
+      54
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "2Cor 4:6-15",
+      "Lk 14:25-35"
+    ],
+    "note": "Pachomius, saint service separately from memorial.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-05-16",
+    "physicalPdfPages": [
+      56
+    ],
+    "printedPages": [
+      55
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Num 11:16-17,24-29",
+      "Joel 2:23-32",
+      "Ezek 36:24-28"
+    ],
+    "note": "Pentecost.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-05-21",
+    "physicalPdfPages": [
+      57
+    ],
+    "printedPages": [
+      56
+    ],
+    "kind": "source_problem",
+    "office": "Vespers",
+    "refs": [
+      "1Kgs 8:22-23,27-30",
+      "Isa 61:10-62:5",
+      "Isa 60:1-16"
+    ],
+    "note": "Guide image actually prints 4. Kun. 8:22-23,27-30 (2Kgs8 ends at 29); 1Kgs correction corroborated exact July15 and Aug16 passage. Alternative Pentecost set is separately explicit.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-05-21",
+    "physicalPdfPages": [
+      57
+    ],
+    "printedPages": [
+      56
+    ],
+    "kind": "alternate_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Num 11:16-17,24-29",
+      "Joel 2:23-32",
+      "Ezek 36:24-28"
+    ],
+    "note": "Explicit Tai (OR) after saints set; not an additive six-parimia set.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-05-23",
+    "physicalPdfPages": [
+      58
+    ],
+    "printedPages": [
+      57
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Isa 43:9-14",
+      "Wis 3:1-9",
+      "Wis 5:15-6:3"
+    ],
+    "note": "All Saints.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-05-24",
+    "physicalPdfPages": [
+      58
+    ],
+    "printedPages": [
+      57
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Col 3:12-16",
+      "Mt 5:14-19"
+    ],
+    "note": "Simeon.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-05-25",
+    "physicalPdfPages": [
+      58
+    ],
+    "printedPages": [
+      57
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Isa 40:1-3,9,41:17-18,45:8,48:20-21,54:1",
+      "Mal 3:1-2,5-7,12,17-18,22-24",
+      "Wis 4:7,16-20,5:1-7"
+    ],
+    "note": "Malachi Finnish chapter 3:22–24 numbering corresponds standard English 4:4–6. Preserve provenance.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-05-27",
+    "physicalPdfPages": [
+      58
+    ],
+    "printedPages": [
+      57
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Eph 6:10-17",
+      "Lk 12:8-12"
+    ],
+    "note": "John Russian.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-06-05",
+    "physicalPdfPages": [
+      59
+    ],
+    "printedPages": [
+      58
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Wis 3:1-9",
+      "Wis 5:15-6:3",
+      "Wis 4:7-15"
+    ],
+    "note": "",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-06-12",
+    "physicalPdfPages": [
+      60
+    ],
+    "printedPages": [
+      59
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Wis 3:1-9",
+      "Wis 5:15-6:3",
+      "Wis 4:7-15"
+    ],
+    "note": "",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-06-08",
+    "physicalPdfPages": [
+      59
+    ],
+    "printedPages": [
+      58
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "2Tim 2:1-10",
+      "Mt 10:16-22"
+    ],
+    "note": "Theodore Stratelates.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-06-17",
+    "physicalPdfPages": [
+      60
+    ],
+    "printedPages": [
+      59
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Eph 6:10-17",
+      "Lk 21:12-19"
+    ],
+    "note": "Martyrs.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-06-21",
+    "physicalPdfPages": [
+      60
+    ],
+    "printedPages": [
+      59
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Eph 6:10-17",
+      "Lk 21:5-7,10-11,20-24"
+    ],
+    "note": "Julian.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-06-24",
+    "physicalPdfPages": [
+      60
+    ],
+    "printedPages": [
+      59
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Gen 17:15-17,19,18:11-14,21:1-2,4-8",
+      "Judg 13:2-8,13-14,17-18,21",
+      "Isa 40:1-3,9,41:17-18,45:8,48:20-21,54:1"
+    ],
+    "note": "Nativity of Forerunner.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-06-25",
+    "physicalPdfPages": [
+      60
+    ],
+    "printedPages": [
+      59
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "2Cor 6:1-10",
+      "Lk 7:36-50"
+    ],
+    "note": "Febronia.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-06-26",
+    "physicalPdfPages": [
+      60,
+      61
+    ],
+    "printedPages": [
+      59,
+      60
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Gen 28:10-17",
+      "Ezek 43:27-44:4",
+      "Prov 9:1-11"
+    ],
+    "note": "",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-06-28",
+    "physicalPdfPages": [
+      61
+    ],
+    "printedPages": [
+      60
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Wis 3:1-9",
+      "Wis 5:15-6:3",
+      "Wis 4:7-15"
+    ],
+    "note": "",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-06-29",
+    "physicalPdfPages": [
+      61
+    ],
+    "printedPages": [
+      60
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "1Pet 1:3-9",
+      "1Pet 1:13-19",
+      "1Pet 2:11-24"
+    ],
+    "note": "Peter and Paul.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-07-01",
+    "physicalPdfPages": [
+      62
+    ],
+    "printedPages": [
+      61
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "1Cor 12:27-13:8",
+      "Mt 10:1,5-8"
+    ],
+    "note": "Unmercenaries.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-07-04",
+    "physicalPdfPages": [
+      62
+    ],
+    "printedPages": [
+      61
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Heb 8:3-6",
+      "Mt 7:12-21"
+    ],
+    "note": "Andrew Crete.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-07-08",
+    "physicalPdfPages": [
+      62
+    ],
+    "printedPages": [
+      61
+    ],
+    "kind": "dedicated_saint_alternate",
+    "office": "Liturgy",
+    "refs": [
+      "2Tim 2:1-10",
+      "Lk 6:17-19,9:1,10:16-21",
+      "Mt 10:37-42"
+    ],
+    "note": "Procopius; Luke OR Matthew.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-07-10",
+    "physicalPdfPages": [
+      63
+    ],
+    "printedPages": [
+      62
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Gen 28:10-17",
+      "Ezek 43:27-44:4",
+      "Prov 9:1-11"
+    ],
+    "note": "",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-07-11",
+    "physicalPdfPages": [
+      63
+    ],
+    "printedPages": [
+      62
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "2Cor 6:1-10",
+      "Lk 7:36-50"
+    ],
+    "note": "Euphemia.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-07-15",
+    "physicalPdfPages": [
+      63
+    ],
+    "printedPages": [
+      62
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "1Kgs 8:22-23,27-30",
+      "Isa 61:10-62:5",
+      "Isa 60:1-16"
+    ],
+    "note": "",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-07-17",
+    "physicalPdfPages": [
+      63
+    ],
+    "printedPages": [
+      62
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "2Cor 6:1-10",
+      "Lk 7:36-50"
+    ],
+    "note": "Marina.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-07-18",
+    "physicalPdfPages": [
+      64
+    ],
+    "printedPages": [
+      63
+    ],
+    "kind": "source_problem",
+    "office": "Vespers",
+    "refs": [
+      "Gen 14:14-20",
+      "Deut 1:8-11,15-17",
+      "Deut 10:14-21"
+    ],
+    "note": "Printed malformed Gen14:14–20:5; Moos1:8–11,15–17; Moos10:14–21. Correction supported by p52 May9 exact parallel; no silent source edit.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-07-19",
+    "physicalPdfPages": [
+      64
+    ],
+    "printedPages": [
+      63
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Wis 3:1-9",
+      "Wis 5:15-6:3",
+      "Wis 4:7-15"
+    ],
+    "note": "",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-07-20",
+    "physicalPdfPages": [
+      64
+    ],
+    "printedPages": [
+      63
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "1Kgs 17:1-23",
+      "1Kgs 18:1,17-41,44,42,45-46,19:16,19-21",
+      "2Kgs 2:1,6-14"
+    ],
+    "note": "Elias, nonsequential composite source order.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-07-22",
+    "physicalPdfPages": [
+      64
+    ],
+    "printedPages": [
+      63
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "1Cor 9:2-12",
+      "Lk 8:1-3"
+    ],
+    "note": "Mary Magdalene.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-07-24",
+    "physicalPdfPages": [
+      65
+    ],
+    "printedPages": [
+      64
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "2Cor 6:1-10",
+      "Lk 7:36-50"
+    ],
+    "note": "Christina.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-07-27",
+    "physicalPdfPages": [
+      65
+    ],
+    "printedPages": [
+      64
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Isa 43:9-14",
+      "Wis 3:1-9",
+      "Wis 4:7-15"
+    ],
+    "note": "",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-07-31",
+    "physicalPdfPages": [
+      65
+    ],
+    "printedPages": [
+      64
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Gal 5:22-6:2",
+      "Mt 11:27-30"
+    ],
+    "note": "Eudocimus.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-08-02",
+    "physicalPdfPages": [
+      68
+    ],
+    "printedPages": [
+      67
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Acts 6:8-7:5,47-60",
+      "Mt 21:33-42"
+    ],
+    "note": "Stephen.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-08-03",
+    "physicalPdfPages": [
+      69
+    ],
+    "printedPages": [
+      68
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Gal 5:22-6:2",
+      "Lk 6:17-23a"
+    ],
+    "note": "Isaac.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-08-06",
+    "physicalPdfPages": [
+      69
+    ],
+    "printedPages": [
+      68
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Ex 24:12-18",
+      "Ex 33:11-23,34:4-6,8",
+      "1Kgs 19:3-9,11-13,15-16"
+    ],
+    "note": "Transfiguration.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-08-07",
+    "physicalPdfPages": [
+      69
+    ],
+    "printedPages": [
+      68
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Gen 28:10-17",
+      "Ezek 43:27-44:4",
+      "Prov 9:1-11"
+    ],
+    "note": "",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-08-08",
+    "physicalPdfPages": [
+      70
+    ],
+    "printedPages": [
+      69
+    ],
+    "kind": "optional_transfer",
+    "office": "Liturgy",
+    "refs": [
+      "Acts 1:12-17,21-26",
+      "Lk 1:1-16"
+    ],
+    "note": "Matthias service may take place Aug8 instead of Aug9.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-08-09",
+    "physicalPdfPages": [
+      70
+    ],
+    "printedPages": [
+      69
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Wis 3:1-9",
+      "Wis 5:15-6:3",
+      "Wis 4:7-15"
+    ],
+    "note": "",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-08-15",
+    "physicalPdfPages": [
+      71
+    ],
+    "printedPages": [
+      70
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Gen 28:10-17",
+      "Ezek 43:27-44:4",
+      "Prov 9:1-11"
+    ],
+    "note": "Dormition Sunday; p73 explicitly Sunday+feast Liturgy readings.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-08-16",
+    "physicalPdfPages": [
+      73
+    ],
+    "printedPages": [
+      72
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Deut 4:1,6-7,9-15",
+      "Deut 5:1-7,9-10,23-26,28,6:1-2,4-5,13,18",
+      "1Kgs 8:22-23,27-30"
+    ],
+    "note": "",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-08-18",
+    "physicalPdfPages": [
+      73
+    ],
+    "printedPages": [
+      72
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Eph 6:10-17",
+      "Lk 12:2-12"
+    ],
+    "note": "Martyrs.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-08-19",
+    "physicalPdfPages": [
+      74
+    ],
+    "printedPages": [
+      73
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Eph 6:10-17",
+      "Lk 21:12-19"
+    ],
+    "note": "Martyrs.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-08-25",
+    "physicalPdfPages": [
+      74
+    ],
+    "printedPages": [
+      73
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Tit 1:1-4,2:15-3:3,12-13,15",
+      "Mt 5:14-19"
+    ],
+    "note": "Apostles.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-08-27",
+    "physicalPdfPages": [
+      74
+    ],
+    "printedPages": [
+      73
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Gal 5:22-6:2",
+      "Mt 4:25-5:12"
+    ],
+    "note": "Poimen.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-08-29",
+    "physicalPdfPages": [
+      74,
+      75
+    ],
+    "printedPages": [
+      73,
+      74
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Isa 40:1-3,41:17-18,45:8,48:20-21,54:1",
+      "Mal 3:1-2,5-7,12,17,4:4-6",
+      "Wis 4:7,16-17,19-20,5:1-7"
+    ],
+    "note": "Beheading Sunday, p77 explicitly Sunday and Saint Liturgy readings.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-08-30",
+    "physicalPdfPages": [
+      77
+    ],
+    "printedPages": [
+      76
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Wis 3:1-9",
+      "Wis 5:15-6:3",
+      "Wis 4:7-15"
+    ],
+    "note": "",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-09-01",
+    "physicalPdfPages": [
+      78
+    ],
+    "printedPages": [
+      77
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Isa 61:1-10",
+      "Lev 26:3-12,14-17,19-20,22-23,40-41",
+      "Wis 4:7-15"
+    ],
+    "note": "",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-09-02",
+    "physicalPdfPages": [
+      78
+    ],
+    "printedPages": [
+      77
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Rom 8:28-39",
+      "Jn 15:1-7"
+    ],
+    "note": "Mamas.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-09-03",
+    "physicalPdfPages": [
+      78
+    ],
+    "printedPages": [
+      77
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Heb 13:7-16",
+      "Jn 10:9-16"
+    ],
+    "note": "Anthimus.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-09-04",
+    "physicalPdfPages": [
+      78
+    ],
+    "printedPages": [
+      77
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Heb 11:33-12:2",
+      "Lk 12:32-40"
+    ],
+    "note": "Martyrs.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-09-06",
+    "physicalPdfPages": [
+      78
+    ],
+    "printedPages": [
+      77
+    ],
+    "kind": "printed_date_conflict",
+    "office": "Liturgy",
+    "refs": [
+      "Heb 6:13-20",
+      "Mt 23:29-39"
+    ],
+    "note": "Printed SU6.9 (Monday actual); standard Zachariah/Elizabeth is Sep5 Sun. Do not transfer automatically.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-09-07",
+    "physicalPdfPages": [
+      78
+    ],
+    "printedPages": [
+      77
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Eph 6:10-17",
+      "Jn 15:17-16:2"
+    ],
+    "note": "Sozon.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-09-08",
+    "physicalPdfPages": [
+      78,
+      79
+    ],
+    "printedPages": [
+      77,
+      78
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Gen 28:10-17",
+      "Ezek 43:27-44:4",
+      "Prov 9:1-11"
+    ],
+    "note": "",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-09-09",
+    "physicalPdfPages": [
+      79
+    ],
+    "printedPages": [
+      78
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Gal 4:22-31",
+      "Lk 8:16-21"
+    ],
+    "note": "Righteous.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-09-11",
+    "physicalPdfPages": [
+      79
+    ],
+    "printedPages": [
+      78
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Wis 3:1-9",
+      "Wis 5:15-6:3",
+      "Wis 4:7-15"
+    ],
+    "note": "",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-09-13",
+    "physicalPdfPages": [
+      80
+    ],
+    "printedPages": [
+      79
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "1Kgs 8:22-23,27-30",
+      "Prov 3:19-34",
+      "Prov 9:1-11"
+    ],
+    "note": "",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-09-14",
+    "physicalPdfPages": [
+      80
+    ],
+    "printedPages": [
+      79
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Ex 15:22-16:1",
+      "Prov 3:11-18",
+      "Isa 60:11-16"
+    ],
+    "note": "",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-09-15",
+    "physicalPdfPages": [
+      80,
+      81
+    ],
+    "printedPages": [
+      79,
+      80
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "2Tim 2:1-10",
+      "Mt 10:16-22"
+    ],
+    "note": "Niketas.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-09-16",
+    "physicalPdfPages": [
+      81
+    ],
+    "printedPages": [
+      80
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "2Cor 6:1-10",
+      "Lk 7:36-50"
+    ],
+    "note": "Euphemia.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-09-20",
+    "physicalPdfPages": [
+      81
+    ],
+    "printedPages": [
+      80
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Eph 6:10-17",
+      "Lk 21:12-19"
+    ],
+    "note": "Eustathius.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-09-22",
+    "physicalPdfPages": [
+      81
+    ],
+    "printedPages": [
+      80
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Heb 4:14-5:10",
+      "Jn 10:9-16"
+    ],
+    "note": "Fokas.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-09-24",
+    "physicalPdfPages": [
+      81
+    ],
+    "printedPages": [
+      80
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "2Tim 3:10-15",
+      "Mt 25:1-13"
+    ],
+    "note": "Thecla.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-09-25",
+    "physicalPdfPages": [
+      82
+    ],
+    "printedPages": [
+      81
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Wis 3:1-9",
+      "Wis 5:15-6:3",
+      "Wis 4:7-15"
+    ],
+    "note": "",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-09-26",
+    "physicalPdfPages": [
+      82
+    ],
+    "printedPages": [
+      81
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "1Jn 3:21-4:6",
+      "1Jn 4:11-16",
+      "1Jn 4:20-5:5"
+    ],
+    "note": "",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-09-28",
+    "physicalPdfPages": [
+      82
+    ],
+    "printedPages": [
+      81
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Eph 6:10-17",
+      "Lk 6:17-23a"
+    ],
+    "note": "Chariton.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-09-29",
+    "physicalPdfPages": [
+      82
+    ],
+    "printedPages": [
+      81
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Gal 5:22-6:2",
+      "Lk 6:17-23a"
+    ],
+    "note": "Kyriakos.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-09-30",
+    "physicalPdfPages": [
+      83
+    ],
+    "printedPages": [
+      82
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "1Cor 16:13-24",
+      "Mt 24:42-47"
+    ],
+    "note": "Gregory.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-10-01",
+    "physicalPdfPages": [
+      83
+    ],
+    "printedPages": [
+      82
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Gen 28:10-17",
+      "Ezek 43:27-44:4",
+      "Prov 9:1-11"
+    ],
+    "note": "",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-10-02",
+    "physicalPdfPages": [
+      83
+    ],
+    "printedPages": [
+      82
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "1Tim 1:12-17",
+      "Jn 10:9-16"
+    ],
+    "note": "Martyrs.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-10-03",
+    "physicalPdfPages": [
+      83
+    ],
+    "printedPages": [
+      82
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Acts 17:16-34",
+      "Mt 13:44-54"
+    ],
+    "note": "Dionysius.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-10-07",
+    "physicalPdfPages": [
+      83
+    ],
+    "printedPages": [
+      82
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Heb 11:33-12:2",
+      "Lk 21:12-19"
+    ],
+    "note": "Martyrs.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-10-10",
+    "physicalPdfPages": [
+      84
+    ],
+    "printedPages": [
+      83
+    ],
+    "kind": "explicit_transfer",
+    "office": "Vespers",
+    "refs": [
+      "Gen 14:14-20",
+      "Deut 1:8-10,15-17",
+      "Deut 10:14-21"
+    ],
+    "note": "Holy fathers transferred from Oct17 due Finnish joint unmercenary feast; these Great Vespers parimias.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-10-12",
+    "physicalPdfPages": [
+      84
+    ],
+    "printedPages": [
+      83
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Eph 6:10-17",
+      "Lk 21:12-19"
+    ],
+    "note": "Martyrs.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-10-16",
+    "physicalPdfPages": [
+      84
+    ],
+    "printedPages": [
+      83
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "2Tim 2:1-10",
+      "Mt 27:33-54"
+    ],
+    "note": "Longinus.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-10-17",
+    "physicalPdfPages": [
+      84
+    ],
+    "printedPages": [
+      83
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Isa 61:1-9",
+      "Isa 35:1-10"
+    ],
+    "note": "Joint unmercenaries nearest Sunday to Oct17–18, combined with Octoechos. Third reference invalid, see next row.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-10-17",
+    "physicalPdfPages": [
+      84
+    ],
+    "printedPages": [
+      83
+    ],
+    "kind": "invalid_source_reference",
+    "office": "Vespers",
+    "refs": [
+      "Prov 3:19-54"
+    ],
+    "note": "Visually verified exact printed impossible reference (Prov3 ends35), no conjectural correction.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-10-18",
+    "physicalPdfPages": [
+      85
+    ],
+    "printedPages": [
+      84
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "1Jn 1:1-7",
+      "Jas 1:1-12",
+      "Jude 1:1-25"
+    ],
+    "note": "",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-10-20",
+    "physicalPdfPages": [
+      85
+    ],
+    "printedPages": [
+      84
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "2Tim 2:1-10",
+      "Jn 15:17-16:2"
+    ],
+    "note": "Artemius.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-10-22",
+    "physicalPdfPages": [
+      85
+    ],
+    "printedPages": [
+      84
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Heb 7:26-8:2",
+      "Jn 10:9-16"
+    ],
+    "note": "Abercius.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-10-22",
+    "physicalPdfPages": [
+      85
+    ],
+    "printedPages": [
+      84
+    ],
+    "kind": "explicit_transfer",
+    "office": "Liturgy",
+    "refs": [],
+    "note": "Apostle James transferred from Oct23 memorial Saturday; local day + apostle Liturgy custom, exact apostolic refs not printed.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-10-23",
+    "physicalPdfPages": [
+      85
+    ],
+    "printedPages": [
+      84
+    ],
+    "kind": "precedence",
+    "office": "Liturgy",
+    "refs": [],
+    "note": "Memorial Saturday: prayers for departed, Panikhida. James transferred to Oct22.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-10-23",
+    "physicalPdfPages": [
+      86
+    ],
+    "printedPages": [
+      85
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Heb 11:33-40",
+      "Mt 10:32-38,19:27-30"
+    ],
+    "note": "Arethas; dedicated saint listed amid memorial Saturday, not unconditionally main.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-10-25",
+    "physicalPdfPages": [
+      86
+    ],
+    "printedPages": [
+      85
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Heb 4:7-13",
+      "Mt 10:1-8"
+    ],
+    "note": "Martyrs.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-10-26",
+    "physicalPdfPages": [
+      86
+    ],
+    "printedPages": [
+      85
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Isa 63:15-19,64:1-5,8-9",
+      "Jer 2:2-12",
+      "Wis 4:7-15"
+    ],
+    "note": "",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-10-27",
+    "physicalPdfPages": [
+      86
+    ],
+    "printedPages": [
+      85
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Eph 6:10-17",
+      "Lk 21:12-19"
+    ],
+    "note": "Nestor.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-10-29",
+    "physicalPdfPages": [
+      86
+    ],
+    "printedPages": [
+      85
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Gal 5:22-6:2",
+      "Mt 11:27-30"
+    ],
+    "note": "Venerables.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-11-01",
+    "physicalPdfPages": [
+      86
+    ],
+    "printedPages": [
+      85
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "1Cor 12:27-13:8",
+      "Mt 10:1,5-8"
+    ],
+    "note": "Unmercenaries.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-11-02",
+    "physicalPdfPages": [
+      86
+    ],
+    "printedPages": [
+      85
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Eph 6:10-17",
+      "Mt 10:16-22"
+    ],
+    "note": "Martyrs.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-11-03",
+    "physicalPdfPages": [
+      86
+    ],
+    "printedPages": [
+      85
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Eph 6:10-17",
+      "Lk 21:12-19"
+    ],
+    "note": "Akepsimas.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-11-04",
+    "physicalPdfPages": [
+      87
+    ],
+    "printedPages": [
+      86
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Gal 5:22-6:2",
+      "Mt 4:25-5:12"
+    ],
+    "note": "Joannicius.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-11-06",
+    "physicalPdfPages": [
+      87
+    ],
+    "printedPages": [
+      86
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Wis 3:1-9",
+      "Wis 5:15-6:3",
+      "Wis 4:7-15"
+    ],
+    "note": "",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-11-06",
+    "physicalPdfPages": [
+      87
+    ],
+    "printedPages": [
+      86
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Heb 7:26-8:2",
+      "Lk 12:8-12"
+    ],
+    "note": "Paul.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-11-07",
+    "physicalPdfPages": [
+      87
+    ],
+    "printedPages": [
+      86
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Gal 5:22-6:2",
+      "Mt 4:25-5:12"
+    ],
+    "note": "Lazarus.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-11-08",
+    "physicalPdfPages": [
+      87
+    ],
+    "printedPages": [
+      86
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Josh 5:13-15",
+      "Judg 6:2-7",
+      "Isa 14:7-20"
+    ],
+    "note": "",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-11-09",
+    "physicalPdfPages": [
+      87,
+      88
+    ],
+    "printedPages": [
+      86,
+      87
+    ],
+    "kind": "await_composite_transcription",
+    "office": "Vespers",
+    "refs": [],
+    "note": "Nectarios: three unusually complex mixed book composites. Consult OCR p88; do not flatten or fabricate.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-11-11",
+    "physicalPdfPages": [
+      88
+    ],
+    "printedPages": [
+      87
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Eph 6:10-17",
+      "Mt 10:32-33,37-38,19:27-30"
+    ],
+    "note": "Martyrs.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-11-11",
+    "physicalPdfPages": [
+      88
+    ],
+    "printedPages": [
+      87
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Heb 13:17-21",
+      "Mt 4:25-5:12"
+    ],
+    "note": "Theodore.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-11-12",
+    "physicalPdfPages": [
+      88
+    ],
+    "printedPages": [
+      87
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Heb 4:14-5:6",
+      "Lk 6:17-23a"
+    ],
+    "note": "John.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-11-13",
+    "physicalPdfPages": [
+      88
+    ],
+    "printedPages": [
+      87
+    ],
+    "kind": "await_composite_transcription",
+    "office": "Vespers",
+    "refs": [],
+    "note": "John Chrysostom: three unusually complex mixed book composites. Consult OCR p88; retain grouped order.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-11-15",
+    "physicalPdfPages": [
+      89
+    ],
+    "printedPages": [
+      88
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Eph 6:10-17",
+      "Lk 12:8-12"
+    ],
+    "note": "Martyrs.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-11-16",
+    "physicalPdfPages": [
+      89
+    ],
+    "printedPages": [
+      88
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "1Pet 1:1-2:6",
+      "1Pet 2:21-3:9",
+      "1Pet 4:1-11"
+    ],
+    "note": "Source explicitly prints Peter’s epistles.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-11-17",
+    "physicalPdfPages": [
+      89
+    ],
+    "printedPages": [
+      88
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "1Cor 12:7-11",
+      "Mt 10:1-8"
+    ],
+    "note": "Gregory.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-11-20",
+    "physicalPdfPages": [
+      89
+    ],
+    "printedPages": [
+      88
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Heb 7:26-8:2",
+      "Jn 10:9-16"
+    ],
+    "note": "Saints.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-11-21",
+    "physicalPdfPages": [
+      89,
+      90
+    ],
+    "printedPages": [
+      88,
+      89
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Ex 40:1-5,9-10,16,34-35",
+      "1Kgs 7:51,8:1,3-7,9-11",
+      "Ezek 43:27-44:4"
+    ],
+    "note": "Guide duplicates LA21.11 then SU21.11. Actual Sunday; same three refs once.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-11-23",
+    "physicalPdfPages": [
+      90
+    ],
+    "printedPages": [
+      89
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Heb 13:7-16",
+      "Mt 24:42-47"
+    ],
+    "note": "Hierarchs.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-11-24",
+    "physicalPdfPages": [
+      90
+    ],
+    "printedPages": [
+      89
+    ],
+    "kind": "dedicated_saint_alternate",
+    "office": "Liturgy",
+    "refs": [
+      "Phil 3:20-4:3",
+      "Jn 15:17-16:2",
+      "Mt 5:14-19"
+    ],
+    "note": "Clement; John Gospel OR Matthew.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-11-27",
+    "physicalPdfPages": [
+      91
+    ],
+    "printedPages": [
+      90
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Phil 3:20-4:3",
+      "Mt 5:14-19"
+    ],
+    "note": "James.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-11-28",
+    "physicalPdfPages": [
+      91
+    ],
+    "printedPages": [
+      90
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "2Tim 1:8-18",
+      "Mt 10:23-31"
+    ],
+    "note": "Stephen.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-11-30",
+    "physicalPdfPages": [
+      91
+    ],
+    "printedPages": [
+      90
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "1Pet 1:1-2:6",
+      "1Pet 2:21-3:9",
+      "1Pet 4:1-11"
+    ],
+    "note": "",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-12-05",
+    "physicalPdfPages": [
+      92
+    ],
+    "printedPages": [
+      91
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Wis 3:1-9",
+      "Wis 5:15-6:3",
+      "Wis 4:7-15"
+    ],
+    "note": "",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-12-06",
+    "physicalPdfPages": [
+      92
+    ],
+    "printedPages": [
+      91
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Prov 10:7,6,3:13-16,8:6,34-35,4,12,14,17,5-9,1:23,15:4",
+      "Prov 10:31-32,11:1-12",
+      "Wis 4:7-15"
+    ],
+    "note": "",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-12-06",
+    "physicalPdfPages": [
+      92
+    ],
+    "printedPages": [
+      91
+    ],
+    "kind": "separate_optional_service",
+    "office": "Other",
+    "refs": [
+      "1Tim 2:1-6,1:17",
+      "Lk 17:12-19"
+    ],
+    "note": "Finnish Independence Day thanksgiving after liturgy.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-12-10",
+    "physicalPdfPages": [
+      92
+    ],
+    "printedPages": [
+      91
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Eph 6:10-17",
+      "Lk 21:12-19"
+    ],
+    "note": "Martyrs.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-12-12",
+    "physicalPdfPages": [
+      93
+    ],
+    "printedPages": [
+      92
+    ],
+    "kind": "not_celebrated",
+    "office": "Liturgy",
+    "refs": [
+      "Eph 5:8b-19",
+      "Jn 10:9-16"
+    ],
+    "note": "Spyridon not celebrated due Forefathers Sunday; not main.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-12-15",
+    "physicalPdfPages": [
+      93
+    ],
+    "printedPages": [
+      92
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Wis 3:1-9",
+      "Wis 5:15-6:3",
+      "Wis 4:7-15"
+    ],
+    "note": "",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-12-17",
+    "physicalPdfPages": [
+      93
+    ],
+    "printedPages": [
+      92
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Heb 11:33-12:2",
+      "Lk 11:47-12:1"
+    ],
+    "note": "Daniel and three youths.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-12-19",
+    "physicalPdfPages": [
+      93
+    ],
+    "printedPages": [
+      92
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Gen 14:14-20",
+      "Deut 1:8-10,15-17",
+      "Deut 10:14-21"
+    ],
+    "note": "",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-12-20",
+    "physicalPdfPages": [
+      94
+    ],
+    "printedPages": [
+      93
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Wis 3:1-9",
+      "Wis 5:15-6:3",
+      "Wis 4:7-15"
+    ],
+    "note": "",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-12-23",
+    "physicalPdfPages": [
+      94
+    ],
+    "printedPages": [
+      93
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Eph 6:10-17",
+      "Lk 21:12-19"
+    ],
+    "note": "Cretan martyrs.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-12-24",
+    "physicalPdfPages": [
+      94
+    ],
+    "printedPages": [
+      93
+    ],
+    "kind": "explicit_royal_hours",
+    "office": "First Hour",
+    "refs": [
+      "Mic 5:2-4",
+      "Heb 1:1-12",
+      "Mt 1:18-25"
+    ],
+    "note": "Nativity Eve.",
+    "siteExactMatches": [
+      [
+        "First Hour",
+        "Mic 5:2-4"
+      ],
+      [
+        "First Hour",
+        "Heb 1:1-12"
+      ],
+      [
+        "First Hour",
+        "Mt 1:18-25"
+      ],
+      [
+        "Liturgy",
+        "Heb 1:1-12"
+      ]
+    ]
+  },
+  {
+    "date": "2027-12-24",
+    "physicalPdfPages": [
+      94
+    ],
+    "printedPages": [
+      93
+    ],
+    "kind": "explicit_royal_hours",
+    "office": "Third Hour",
+    "refs": [
+      "Bar 3:36-4:4",
+      "Gal 3:23-29",
+      "Lk 2:1-20"
+    ],
+    "note": "Nativity Eve.",
+    "siteExactMatches": [
+      [
+        "Third Hour",
+        "Bar 3:36-4:4"
+      ],
+      [
+        "Third Hour",
+        "Gal 3:23-29"
+      ],
+      [
+        "Third Hour",
+        "Lk 2:1-20"
+      ],
+      [
+        "Vespers",
+        "Bar 3:36-4:4"
+      ],
+      [
+        "Liturgy",
+        "Lk 2:1-20"
+      ]
+    ]
+  },
+  {
+    "date": "2027-12-24",
+    "physicalPdfPages": [
+      94
+    ],
+    "printedPages": [
+      93
+    ],
+    "kind": "explicit_royal_hours",
+    "office": "Sixth Hour",
+    "refs": [
+      "Isa 7:10-16,8:1-4,8-10",
+      "Heb 1:10-2:3",
+      "Mt 2:1-12"
+    ],
+    "note": "Nativity Eve.",
+    "siteExactMatches": [
+      [
+        "Sixth Hour",
+        "Isa 7:10-16,8:1-4,8-10"
+      ],
+      [
+        "Sixth Hour",
+        "Heb 1:10-2:3"
+      ],
+      [
+        "Sixth Hour",
+        "Mt 2:1-12"
+      ],
+      [
+        "Vespers",
+        "Isa 7:10-16,8:1-4,8-10"
+      ]
+    ]
+  },
+  {
+    "date": "2027-12-24",
+    "physicalPdfPages": [
+      94
+    ],
+    "printedPages": [
+      93
+    ],
+    "kind": "explicit_royal_hours",
+    "office": "Ninth Hour",
+    "refs": [
+      "Isa 9:6-7",
+      "Heb 2:11-18",
+      "Mt 2:13-23"
+    ],
+    "note": "Nativity Eve.",
+    "siteExactMatches": [
+      [
+        "Ninth Hour",
+        "Isa 9:6-7"
+      ],
+      [
+        "Ninth Hour",
+        "Heb 2:11-18"
+      ],
+      [
+        "Ninth Hour",
+        "Mt 2:13-23"
+      ]
+    ]
+  },
+  {
+    "date": "2027-12-24",
+    "physicalPdfPages": [
+      95
+    ],
+    "printedPages": [
+      94
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Gen 1:1-13",
+      "Num 24:5-6,8-9,17-18",
+      "Mic 4:6-7,5:1-3",
+      "Isa 11:1-10",
+      "Bar 3:36-4:4",
+      "Dan 2:31-36,44-45",
+      "Isa 9:5-6",
+      "Isa 7:10-16,8:1-4,8-10"
+    ],
+    "note": "Eight parimias, Great Vespers with Basil Liturgy.",
+    "siteExactMatches": [
+      [
+        "Third Hour",
+        "Bar 3:36-4:4"
+      ],
+      [
+        "Sixth Hour",
+        "Isa 7:10-16,8:1-4,8-10"
+      ],
+      [
+        "Vespers",
+        "Gen 1:1-13"
+      ],
+      [
+        "Vespers",
+        "Num 24:5-6,8-9,17-18"
+      ],
+      [
+        "Vespers",
+        "Mic 4:6-7,5:1-3"
+      ],
+      [
+        "Vespers",
+        "Isa 11:1-10"
+      ],
+      [
+        "Vespers",
+        "Bar 3:36-4:4"
+      ],
+      [
+        "Vespers",
+        "Dan 2:31-36,44-45"
+      ],
+      [
+        "Vespers",
+        "Isa 9:5-6"
+      ],
+      [
+        "Vespers",
+        "Isa 7:10-16,8:1-4,8-10"
+      ]
+    ]
+  },
+  {
+    "date": "2027-12-24",
+    "physicalPdfPages": [
+      95
+    ],
+    "printedPages": [
+      94
+    ],
+    "kind": "explicit_vespers_liturgy",
+    "office": "Liturgy",
+    "refs": [
+      "Heb 1:1-12",
+      "Lk 2:1-20"
+    ],
+    "note": "Basil Liturgy after eight parimias. Guide copied Theophany-eve prokeimenon wording, numerical refs are Nativity.",
+    "siteExactMatches": [
+      [
+        "First Hour",
+        "Heb 1:1-12"
+      ],
+      [
+        "Third Hour",
+        "Lk 2:1-20"
+      ],
+      [
+        "Liturgy",
+        "Heb 1:1-12"
+      ],
+      [
+        "Liturgy",
+        "Lk 2:1-20"
+      ]
+    ]
+  },
+  {
+    "date": "2027-12-26",
+    "physicalPdfPages": [
+      96
+    ],
+    "printedPages": [
+      95
+    ],
+    "kind": "not_separately_celebrated",
+    "office": "Liturgy",
+    "refs": [
+      "Heb 2:11-18",
+      "Mt 2:13-23"
+    ],
+    "note": "Theotokos feast not separately celebrated due Sunday after Nativity; texts combined; refs printed but not unconditional appends.",
+    "siteExactMatches": [
+      [
+        "Liturgy",
+        "Mt 2:13-23"
+      ]
+    ]
+  },
+  {
+    "date": "2027-12-27",
+    "physicalPdfPages": [
+      97
+    ],
+    "printedPages": [
+      96
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Acts 6:8-15,7:1-5,47-60",
+      "Mt 21:33-42"
+    ],
+    "note": "Stephen.",
+    "siteExactMatches": [
+      [
+        "Liturgy",
+        "Acts 6:8-15,7:1-5,47-60"
+      ],
+      [
+        "Liturgy",
+        "Mt 21:33-42"
+      ]
+    ]
+  },
+  {
+    "date": "2027-12-28",
+    "physicalPdfPages": [
+      97
+    ],
+    "printedPages": [
+      96
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "Rom 8:3-9",
+      "Lk 10:19-21"
+    ],
+    "note": "Nicomedia martyrs; printed KE28.12 wrong weekday, date Tuesday.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-12-29",
+    "physicalPdfPages": [
+      97
+    ],
+    "printedPages": [
+      96
+    ],
+    "kind": "dedicated_saint_reference",
+    "office": "Liturgy",
+    "refs": [
+      "2Cor 5:15-21",
+      "Mt 2:13-23"
+    ],
+    "note": "Infant martyrs.",
+    "siteExactMatches": []
+  },
+  {
+    "date": "2027-12-31",
+    "physicalPdfPages": [
+      97
+    ],
+    "printedPages": [
+      96
+    ],
+    "kind": "explicit_transfer",
+    "office": "Liturgy",
+    "refs": [],
+    "note": "Friday reads Saturday-after-Nativity due simultaneous Saturday Jan1 2028 Circumcision+Basil, refs not printed.",
+    "siteExactMatches": []
+  }
+]

@@ -25,7 +25,7 @@ const citationSignature=(lang,key)=>{
 let views=0,changed=0,references=0,gospelWidgets=0;
 for(let y=2027;y<=2040;y++)for(let j=gJdn(y,1,1);j<gJdn(y+1,1,1);j++)for(let s=0;s<3;s++)for(const lang of ['uk','en']){
  const en=lang==='en',r=JSON.parse(E.details(j,s,lang)).rows,t=rows.get(j+':'+s);
- const header=r.findIndex(x=>x.kind==='heading'&&x.text.startsWith(en?'Reference readings':'Довідкові читання'));
+ const header=r.findIndex(x=>x.kind==='heading'&&x.text.startsWith(en?'Reference readings · not a UOC-KP appointment':'Довідкові читання · не уставне призначення УПЦ КП'));
  assert.equal(header>=0,!!t,[y,j,s,lang].join('/'));
  views++;
  if(!t)continue;changed++;

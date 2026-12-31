@@ -3,7 +3,8 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 public class ServiceTextsTest {
     @Test public void noUnsupportedGregorianRubrics(){
-        assertTrue(ServiceTexts.forDay(CalendarMath.gregorianToJdn(2027,1,7),CalendarStyle.GREGORIAN,true).isEmpty());
+        assertTrue(ServiceTexts.forDay(CalendarMath.gregorianToJdn(2027,1,7),CalendarStyle.GREGORIAN,true).stream()
+            .allMatch(part->part.title.equals("Psalter · ordinary rule")));
     }
     @Test public void bothLanguagesAndPrecedingEvening(){
         for (CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN})

@@ -92,6 +92,7 @@ final class TypikonRules {
         return delta==-7||delta==0||delta==39||delta==49||k==101||k==106||k==202||k==325||k==624||k==629||k==806||k==815||k==829||k==908||k==914||k==1001||k==1121||k==1225;
     }
     static List<String> wedding(int jdn,CalendarStyle s,boolean en) {
+        if(s==CalendarStyle.GREGORIAN)return FinnishRules.weddingReasons(jdn,en);
         List<String> r=new ArrayList<>();
         int[] c=CalendarMath.fromJulianDayGregorian(jdn),d=s.date(jdn),next=s.date(jdn+1);
         int p=s.pascha(c[0]),delta=jdn-p,k=d[1]*100+d[2],nk=next[1]*100+next[2],w=Math.floorMod(jdn,7);
@@ -133,6 +134,7 @@ final class TypikonRules {
         String label(boolean english){return english?en:uk;}
     }
     static FastDegree fastingDegree(int j,CalendarStyle s){
+        if(s==CalendarStyle.GREGORIAN)return FinnishRules.fastingDegree(j);
         LiturgicalCalendar.FastContext f=new LiturgicalCalendar.FastContext(j,s);
         int k=f.key,w=f.weekday,delta=f.delta;
         boolean weekend=w>=5,weekly=w==2||w==4;

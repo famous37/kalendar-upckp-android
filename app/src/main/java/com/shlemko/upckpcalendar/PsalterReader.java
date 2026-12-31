@@ -16,9 +16,6 @@ final class PsalterReader {
         LinearLayout body=ui.page();
         CalendarDialog dialog=new CalendarDialog(a,en?"Psalter":"Псалтир",ui.scroll(body));
         CalendarUi.dayHeader(a,body,date);
-        if(date.calendarStyle==CalendarStyle.GREGORIAN)
-            ui.above(body,ui.metadata(en?"The Gregorian calendar has no daily reading schedule here. All 20 kathismas are available.":
-                    "Для григоріанського календаря немає щоденного розкладу читання. Доступні всі 20 кафизм.",ui.muted),8);
         PsalterCycle.Schedule schedule=PsalterCycle.schedule(date.jdn,date.calendarStyle,en);
         // A scheduled kathisma is already represented by a button. Preserve
         // qualified notes, partial psalms and exceptions in their original wording.

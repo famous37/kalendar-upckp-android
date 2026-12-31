@@ -38,13 +38,11 @@ export function countdown(j,style,tr,fd){
     tr('Днів до початку · ','Days until it begins · ')+p.days+' · '+date;
 }
 const calendarLabel=(e,tr,hide)=>displayFast(e.fasting||tr('Піст не зазначено','No fast marked'),hide);
-const unverified=tr=>tr('Докладний харчовий устав фінської пасхалії в цьому виданні не звірено.',
-    'The detailed dietary rules of the Finnish Paschalion have not been verified in this edition.');
 
 // Filter the visible copy only. Search, service calculations and paper
 // editions consume the original rows without losing any rubrics.
 export function visibleRubrics(rows,e,style,tr,hide=hideDiet()){
-  if(!hide&&style!=='gregorian')return rows;
+  if(!hide)return rows;
   const visible=[];
   let skip=false;
   for(const row of rows){
@@ -53,7 +51,6 @@ export function visibleRubrics(rows,e,style,tr,hide=hideDiet()){
       skip=row.text===tr('Піст','Fasting');
       if(skip){
         visible.push(row,{kind:'meta',text:calendarLabel(e,tr,true)});
-        if(style==='gregorian')visible.push({kind:'meta',text:unverified(tr)});
         continue;
       }
     }
@@ -68,12 +65,11 @@ export function dayFasting(e,{state,tr,esc,fd,androidDetails,compact=false}){
   let html='<section class="fast-note" data-fasting><p>'+esc(general)+'</p>'+
     (status?'<p style="white-space:pre-line">'+esc(status)+'</p>':'');
   if(compact)return html+'</section>';
-  if(!hide&&state.style==='gregorian')html+='<p>'+unverified(tr)+'</p>';
-  else if(!hide){
+  if(!hide){
     let lines=[],guidance='';
     try{
       // Use the detailed rubric itself: Annunciation can override the baseline.
-      const details=JSON.parse(androidDetails(e.j,state.style==='julian'?0:1,state.lang));
+      const details=JSON.parse(androidDetails(e.j,state.style==='julian'?0:state.style==='revised'?1:2,state.lang));
       guidance=details.guidance;
       let inFast=false;
       for(const row of details.rows){

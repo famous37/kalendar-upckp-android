@@ -16,6 +16,7 @@ final class LiturgicalDetails {
     // Validate the entire index before publishing the cached corpus; a malformed
     // asset must not silently turn a missing entry into a different day's reading.
     static void validateCycle(JSONObject data) throws JSONException {
+        FinnishReadings.validate(data);
         JSONArray pascha=data.getJSONArray("pascha"),ordinary=data.getJSONArray("ordinary");
         if(pascha.length()!=50||ordinary.length()!=33)throw new JSONException("Invalid lectionary cycle length");
         for(int i=0;i<50;i++)validatePair(pascha.getJSONArray(i));
@@ -130,9 +131,6 @@ final class LiturgicalDetails {
                     String summary=en?fastEnglish(date.fasting()):date.fasting();
                     if(summary.startsWith(en?"Cheesefare":"Сирний"))summary=summary.split(" · ")[0];
                     a.ui.above(body,a.ui.metadata(summary,a.ui.muted),6);
-                    if(date.calendarStyle==CalendarStyle.GREGORIAN)
-                        a.ui.above(body,a.ui.metadata(en?"The fasting degree has not been verified for the Western Paschalion.":
-                                "Для західної пасхалії ступінь посту не звірено.",a.ui.muted),6);
                 }
             }
             public void add(String text){
@@ -157,9 +155,58 @@ final class LiturgicalDetails {
         CalendarDialog.read(a,en?"Daily readings":"Читання дня",a.ui.scroll(page));
     }
 
+    // Finnish Gregorian Paschalion uses the same offline reader and print sink.
+    // Do not run the Slavonic local-service branches after selecting this mode.
+    private static TypikonRules.FastDegree collectGregorian(android.content.Context a,ChurchDate date,Sink sink,boolean en){
+        int j=date.jdn;
+        CalendarStyle style=date.calendarStyle;
+        String service=FinnishRules.seasonalLiturgy(j,en);
+        if(!service.isEmpty()){
+            sink.heading(en?"Order of services":"Богослужіння");
+            sink.add(service);
+        }
+        try{
+            if(cycle==null){
+                JSONObject loaded=read(a,"lectionary_cycle.json");
+                validateCycle(loaded);
+                cycle=loaded;
+            }
+            JSONArray exact=FinnishReadings.at(cycle,j);
+            if(exact!=null){
+                int tone=SundayCycle.tone(j,style),sunday=SundayCycle.sundayAfterPentecost(j,style);
+                if(LectionaryCycle.elapsed(j,style)==49||LectionaryCycle.fixedLordFeast(j,style))tone=0;
+                if(tone>0||sunday>0){
+                    sink.heading(en?"Sunday cycle":"Недільний цикл");
+                    if(sunday>0)sink.add((en?"Sunday after Pentecost: ":"Неділя після П’ятидесятниці: ")+sunday);
+                    if(tone>0)sink.add((en?"Tone: ":"Глас: ")+tone);
+                }
+                FinnishReadings.render(cycle,exact,sink,en);
+            }else GregorianReferenceReadings.collect(cycle,date,sink);
+        }catch(Exception e){
+            android.util.Log.e("LiturgicalDetails","Unable to load Finnish lectionary",e);
+            sink.note(en?"Readings unavailable.":"Читання недоступні.");
+        }
+        sink.finishServices();
+        java.util.List<String> psalter=PsalterCycle.notes(j,style,en);
+        if(!psalter.isEmpty()){
+            sink.heading(en?"Psalter · ordinary rule":"Псалтир · рядовий устав");
+            for(String line:psalter)sink.add(line);
+        }
+        TypikonRules.FastDegree degree=TypikonRules.fastingDegree(j,style);
+        sink.heading(en?"Fasting":"Піст");
+        if(!date.fasting().equals(LiturgicalCalendar.NO_FAST_MARK))sink.add(en?fastEnglish(date.fasting()):date.fasting());
+        sink.add(FinnishRules.fastingLabel(j,en));
+        sink.heading(en?"Marriage":"Вінчання");
+        java.util.List<String> reasons=FinnishRules.weddingReasons(j,en);
+        if(!reasons.isEmpty())sink.add((en?"Marriage is not celebrated: ":"Вінчання не відправляється: ")+String.join("; ",reasons));
+        else sink.add(FinnishRules.weddingAdvisory(j,en));
+        return degree;
+    }
+
     /** Shared text source for the screen and offline printed calendar. */
     static TypikonRules.FastDegree collect(android.content.Context a,ChurchDate date,Sink sink){
         boolean en=date.locale.getLanguage().equals("en");
+        if(date.calendarStyle==CalendarStyle.GREGORIAN)return collectGregorian(a,date,sink,en);
         int tone=SundayCycle.tone(date.jdn,date.calendarStyle),matins=SundayCycle.matins(date.jdn,date.calendarStyle),sunday=SundayCycle.sundayAfterPentecost(date.jdn,date.calendarStyle);
         int fixedKey=LectionaryCycle.fixedKey(date.jdn,date.calendarStyle);
         boolean lordFeast=date.calendarStyle!=CalendarStyle.GREGORIAN&&LectionaryCycle.fixedLordFeast(date.jdn,date.calendarStyle);
@@ -248,9 +295,7 @@ final class LiturgicalDetails {
                 boolean unresolvedCollision=false;
                 boolean omitOrdinary=LectionaryCycle.replacesOrdinaryLiturgy(j,style);
                 boolean incomplete=false;
-                if(style==CalendarStyle.GREGORIAN){
-                    sink.add(en?"The Gregorian Paschalion is not verified against the Slavonic rubrics.":"Григоріанська пасхалія не звірена зі слов’янським уставом.");
-                }else{
+                {
                     JSONArray pair=null;
                     if(tri!=0)pair=cycle.getJSONObject("triodion").optJSONArray(String.valueOf(tri));
                     else if(elapsed>=0&&elapsed<50)pair=cycle.getJSONArray("pascha").optJSONArray(elapsed);

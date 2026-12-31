@@ -37,11 +37,9 @@ export async function showPsalter(j,{state,open,esc,tr,dayHeader,styleIndex,psal
   const style=styleIndex();
   const lang=state.lang==='en'?'en':'uk';
   const notes=JSON.parse(psalterNotes(j,style,state.lang));
-  const readings=style!==2&&notes.length&&psalterReadings?JSON.parse(psalterReadings(j,style,state.lang)):[];
+  const readings=notes.length&&psalterReadings?JSON.parse(psalterReadings(j,style,state.lang)):[];
   const linked=new Set(readings.map(([office,nums])=>office+': '+nums.join(', ')));
   open(tr('Псалтир','Psalter'),'<article class="rubrics">'+dayHeader(j)+
-    (style===2&&!notes.length?'<p class="rubric-meta">'+tr('Для григоріанського календаря немає щоденного розкладу читання. Доступні всі 20 кафизм.',
-      'The Gregorian calendar has no daily reading schedule here. All 20 kathismas are available.')+'</p>':'')+
     notes.filter(line=>!linked.has(line)).map(line=>'<p>'+esc(line)+'</p>').join('')+
     onlineLink(1,tr('Відкрити Псалтир онлайн · Псалом 1','Open Psalter online · Psalm 1'),lang,esc,'index')+
     '<section id="kathismas" aria-live="polite">'+tr('Завантаження…','Loading…')+'</section></article>','psalter');

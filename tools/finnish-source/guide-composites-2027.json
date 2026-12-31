@@ -1,0 +1,70 @@
+[
+  {
+    "date": "2027-11-09",
+    "physicalPdfPages": [
+      87,
+      88
+    ],
+    "printedPages": [
+      86,
+      87
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Prov 10:7,6,3:13-16,8:6,34-35,4,12,14,17,5-9,22:21,19",
+      "Wis 4:7-15",
+      "Prov 10:31-32,11:2,10:2,11:7,19,13:2,9,15:2,14:33,22:11",
+      "Wis 6:13,12,14-16,7:30,8:2,3-4,7-8,17-18,21,9:1-5,10-11,14"
+    ],
+    "note": "Three source parimias; visually transcribed p88/f87; retain composite book/verse order and group boundaries. Separate refs if schema cannot group.",
+    "siteExactMatches": [],
+    "parimiaGroups": [
+      [
+        "Prov 10:7,6,3:13-16,8:6,34-35,4,12,14,17,5-9,22:21,19"
+      ],
+      [
+        "Wis 4:7-15",
+        "Prov 10:31-32,11:2,10:2,11:7,19,13:2,9,15:2,14:33,22:11"
+      ],
+      [
+        "Wis 6:13,12,14-16,7:30,8:2,3-4,7-8,17-18,21,9:1-5,10-11,14"
+      ]
+    ]
+  },
+  {
+    "date": "2027-11-13",
+    "physicalPdfPages": [
+      88
+    ],
+    "printedPages": [
+      87
+    ],
+    "kind": "explicit_vespers",
+    "office": "Vespers",
+    "refs": [
+      "Prov 10:7,6,3:13-16,8:6,34-35,4,12,14,17,5-9,22:21,19",
+      "Prov 10:31-32,11:2,10:2,11:7,19,13:2,9,15:2,14:33,22:11",
+      "Wis 6:13,12,14-16,7:30,8:2-4,7-8,17-18,21,9:1-5,10-11,14",
+      "Prov 29:2",
+      "Wis 4:1,14,6:11,17-18,21-23,7:15-16,21-22,26-27,29,10:9-12,7:30,2:1,10-17,19-22,15:1,16:13",
+      "Prov 3:34"
+    ],
+    "note": "Three source parimias; visually transcribed p88/f87; retain composite book/verse order and group boundaries. Separate refs if schema cannot group.",
+    "siteExactMatches": [],
+    "parimiaGroups": [
+      [
+        "Prov 10:7,6,3:13-16,8:6,34-35,4,12,14,17,5-9,22:21,19"
+      ],
+      [
+        "Prov 10:31-32,11:2,10:2,11:7,19,13:2,9,15:2,14:33,22:11",
+        "Wis 6:13,12,14-16,7:30,8:2-4,7-8,17-18,21,9:1-5,10-11,14",
+        "Prov 29:2"
+      ],
+      [
+        "Wis 4:1,14,6:11,17-18,21-23,7:15-16,21-22,26-27,29,10:9-12,7:30,2:1,10-17,19-22,15:1,16:13",
+        "Prov 3:34"
+      ]
+    ]
+  }
+]

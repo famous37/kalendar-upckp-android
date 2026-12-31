@@ -91,7 +91,7 @@ public final class WebEngine {
     }
     @JSExport public static String parishQr(int j,int style){return ParishDates.qr(j,CalendarStyle.of(style));}
     @JSExport public static String psalterReadings(int j,int style,String lang){
-        if(style<0||style>1)return "[]";
+        if(style<0||style>2)return "[]";
         PsalterCycle.Schedule schedule=PsalterCycle.schedule(j,CalendarStyle.of(style),"en".equals(lang));
         StringBuilder out=new StringBuilder("[");
         for(PsalterCycle.Reading r:schedule.readings){
@@ -139,7 +139,7 @@ public final class WebEngine {
     }
     @JSExport public static String psalterNotes(int j,int style,String lang){
         CalendarStyle s=CalendarStyle.of(style);
-        if(!CalendarMath.supported(j)||s==CalendarStyle.GREGORIAN)return "[]";
+        if(!CalendarMath.supported(j))return "[]";
         return strings(PsalterCycle.notes(j,s,"en".equals(lang)));
     }
     private static String encodePlan(ServicePlan p,String lang,int role,int office){

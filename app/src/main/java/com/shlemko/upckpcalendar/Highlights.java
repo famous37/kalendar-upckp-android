@@ -10,6 +10,7 @@ final class Highlights {
     static boolean gospelLine(String line){
         int split=line.lastIndexOf(": ");
         String part=split<0?line:line.substring(split+2);
+        part=part.replaceFirst("^[0-9]{1,2} · ","");
         int dot=part.indexOf(". ");
         if(dot>0&&dot<3&&Character.isDigit(part.charAt(0))&&(dot==1||Character.isDigit(part.charAt(1))))
             part=part.substring(dot+2);
@@ -42,10 +43,6 @@ final class Highlights {
             if(done)return;
             if(ordinaryMatins(line)){
                 ordinary.add(line);
-                return;
-            }
-            if(line.startsWith(en?"The Gregorian Paschalion is not verified":"Григоріанська пасхалія не звірена")){
-                if(!ordinary.isEmpty())ordinary.add(line);
                 return;
             }
             if(!gospelLine(line))return;

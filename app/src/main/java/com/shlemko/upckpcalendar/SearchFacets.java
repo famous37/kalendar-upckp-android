@@ -8,7 +8,6 @@ final class SearchFacets {
         return r==null?0:r.ordinal()+1;
     }
     static int fasting(int j,CalendarStyle style){
-        if(style==CalendarStyle.GREGORIAN)return 0;
         switch(TypikonRules.fastingDegree(j,style)){
             case FREE:return 1;
             case CHEESE:return 2;

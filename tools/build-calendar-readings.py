@@ -16,12 +16,12 @@ from pathlib import Path
 from zipfile import ZipFile
 
 BOOKS = {
-    'Gen':0,'Ex':1,'Num':3,'Josh':6,'Judg':7,'1Kgs':11,'2Kgs':12,'Job':26,
+    'Gen':0,'Ex':1,'Lev':2,'Num':3,'Deut':4,'Ruth':8,'1Sam':9,'2Sam':10,'1Chr':13,'2Chr':14,'Ps':27,'Song':30,'Wis':31,'Sir':32,'Hos':45,'Amos':47,'Obad':48,'Nah':51,'Hab':52,'Hag':54,'Mal':56,'Josh':6,'Judg':7,'1Kgs':11,'2Kgs':12,'Job':26,
     'Prov':28,'Isa':34,'Jer':35,'Bar':38,'Ezek':39,'Dan':40,'Joel':46,
     'Jonah':49,'Mic':50,'Zeph':53,'Zech':55,'Mt':61,'Mk':62,'Lk':59,'Jn':60,
     'Acts':87,'Jas':65,'1Pet':66,'2Pet':67,'1Jn':68,'2Jn':69,'3Jn':70,
     'Jude':71,'Rom':73,'1Cor':74,'2Cor':75,'Gal':76,'Eph':77,'Phil':78,
-    'Col':79,'1Thess':80,'2Thess':81,'1Tim':82,'2Tim':83,'Tit':84,'Heb':86,
+    'Col':79,'1Thess':80,'2Thess':81,'1Tim':82,'2Tim':83,'Tit':84,'Phlm':85,'Heb':86,
 }
 # Additional references assembled at runtime from separate book names and verses.
 ASSEMBLED = '''Mt 24:3-35
@@ -42,12 +42,13 @@ REFERENCE = re.compile(r'(?<![a-zA-Z0-9])([123]?\s*[A-Z][a-zA-Z]+)\s+'
 
 def discover(root):
     source=root/'app/src/main/java/com/shlemko/upckpcalendar'
-    names='LectionaryCycle LiturgicalDetails FixedLectionary AnnunciationHolyWeek AnnunciationPaschal AnnunciationCycle MeetingCycle SaintCoincidences SundayCycle'
+    names='LectionaryCycle LiturgicalDetails GregorianReferenceReadings FixedLectionary AnnunciationHolyWeek AnnunciationPaschal AnnunciationCycle MeetingCycle SaintCoincidences SundayCycle'
     full='\n'.join((source/(name+'.java')).read_text(encoding='utf8') for name in names.split())
     local=dict(re.findall(r'\{"([1-3]?[A-Za-z]+)","([1-4]? ?[А-Яа-яіІєЄїЇґҐ]+\.)"\}',full))
     if not set(BOOKS) <= set(local):
         raise ValueError('Missing Ukrainian Bible book names: '+str(set(BOOKS)-set(local)))
-    lectionary=(root/'app/src/main/assets/lectionary_cycle.json').read_text(encoding='utf8')
+    data=json.loads((root/'app/src/main/assets/lectionary_cycle.json').read_text(encoding='utf8'))
+    lectionary=json.dumps({k:v for k,v in data.items() if k not in ('finnishPublished','finnishNumbering')},ensure_ascii=False)
     refs=set()
     for m in REFERENCE.finditer((full+'\n'+lectionary+'\n'+ASSEMBLED).replace('–','-')):
         book=re.sub(r'\s+','',m[1])
@@ -55,6 +56,20 @@ def discover(root):
     if len(refs)<850:
         raise ValueError('Incomplete lectionary inventory: '+str(len(refs)))
     return sorted(refs),local
+
+def finnish_refs(root,lang):
+    data=json.loads((root/'app/src/main/assets/lectionary_cycle.json').read_text(encoding='utf8'))
+    published=data.get('finnishPublished',{})
+    mapping=data.get('finnishNumbering',{})
+    refs=set()
+    for rows in published.values():
+        for office,source in rows:
+            ref=mapping.get(source,[source,source])[lang=='en']
+            match=REFERENCE.fullmatch(ref)
+            if not match or (book:=re.sub(r'\s+','',match[1])) not in BOOKS:
+                raise ValueError('Unparsed Finnish reading '+source+' -> '+ref)
+            refs.add((book,re.sub(r'\s+','',match[2])))
+    return refs
 
 def chapters(rows):
     result={}
@@ -204,7 +219,7 @@ def main():
         raise ValueError('Unexpected Bible APK digest')
     refs,local=discover(a.calendar)
     with ZipFile(a.apk) as apk:
-        packs={lang:compile_pack(apk,refs,local,lang) for lang in ('uk','en')}
+        packs={lang:compile_pack(apk,sorted(set(refs)|finnish_refs(a.calendar,lang)),local,lang) for lang in ('uk','en')}
     for directory in a.outputs:
         directory.mkdir(parents=True,exist_ok=True)
         for lang,data in packs.items():

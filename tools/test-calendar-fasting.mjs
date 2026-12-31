@@ -25,7 +25,8 @@ const rows=[['heading','Fasting'],['text',e.fasting],['text','Food detail'],['he
 const hidden=visibleRubrics(rows,e,'julian',tr,true);
 assert.deepEqual(hidden.map(r=>r.text),['Fasting','Cheesefare','Marriage','Church rule']);
 assert.equal(visibleRubrics(rows,e,'julian',tr,false),rows);
-assert(!visibleRubrics(rows,e,'gregorian',tr,false).some(r=>r.text==='Food detail'));
+assert(visibleRubrics(rows,e,'gregorian',tr,false).some(r=>r.text==='Food detail'));
+assert(!visibleRubrics(rows,e,'gregorian',tr,true).some(r=>r.text==='Food detail'));
 const api={tr,fd,esc:String,state:{lang:'en',style:'julian'},androidDetails:()=>JSON.stringify({rows,guidance:'Pastoral care'})};
 assert.match(dayFasting(e,api),/Food detail/);
 assert.match(dayFasting(e,api),/Pastoral care/);

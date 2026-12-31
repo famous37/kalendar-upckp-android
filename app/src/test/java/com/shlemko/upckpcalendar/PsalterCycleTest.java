@@ -60,7 +60,7 @@ public class PsalterCycleTest {
         assertArrayEquals(new int[]{18},PsalterCycle.ordinary(monday,s)[5]);
         assertTrue(PsalterCycle.notes(monday,s,false).stream().anyMatch(x->x.startsWith("Утреня:")));
         assertTrue(PsalterCycle.notes(monday,s,true).stream().anyMatch(x->x.startsWith("Matins:")));
-        assertTrue(PsalterCycle.notes(monday,CalendarStyle.GREGORIAN,true).isEmpty());
+        assertFalse(PsalterCycle.notes(monday,CalendarStyle.GREGORIAN,true).isEmpty());
         int p=s.pascha(2026);
         int[][] copy=PsalterCycle.ordinary(p-48,s);
         copy[0][0]=99;

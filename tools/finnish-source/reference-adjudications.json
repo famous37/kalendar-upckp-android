@@ -1,0 +1,5 @@
+[
+  {"old":"Prov 31:8-32","new":"Prov 31:8-31","note":"Finnish source repeatedly prints nonexistent verse 32 (Pascha−9 in 2025/2026/2027). Canonical endpoint 31 verified UOC-KP seasonalOffice−9 and OCA Triodion sixth Friday Vespers.","source":"https://www.oca.org/files/PDF/Music/Lent/6th.Fri.Lent.vespers.prok.serb.pdf"},
+  {"old":"Mt 10:46-52","new":"Mk 10:46-52","note":"Calendar lead prints impossible Matthew chapter 10 ending; same-day Gospel accordion identifies Mark 10:46–52. Correct book only."},
+  {"date":"2027-03-27","old":"Ex 13:20-14:32","new":"Ex 13:20-14:31","note":"Printed guide p40 literally ends at nonexistent verse 14:32; correct to canonical final verse 31. Subsequent Moses song separately identified from printed guide and historical Finnish calendar.","source":"https://ort.fi/wp-content/uploads/2026/08/Liturgiset_ohjeet_2027.pdf"}
+]

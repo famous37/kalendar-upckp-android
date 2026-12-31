@@ -38,7 +38,7 @@ for(const lang of ['uk','en']){
     const parts=JSON.parse(serviceTexts(gJdn(2027,5,2),style,lang));
     assert.ok(parts.some(x=>x.rows.some(t=>t.includes(lang==='en'?'Troparion':'Тропар'))));
   }
-  assert.deepEqual(JSON.parse(serviceTexts(gJdn(2027,5,2),2,lang)),[]);
+  assert(JSON.parse(serviceTexts(gJdn(2027,5,2),2,lang)).every(part=>part.title.startsWith(lang==='uk'?'Псалтир ·':'Psalter ·')));
 }
 
 for(const lang of ['uk','en']){
@@ -51,7 +51,7 @@ for(const lang of ['uk','en']){
   assert.equal(JSON.parse(details(gJdn(2027,12,25),1,lang)).rank,1);
   assert.equal(JSON.parse(details(gJdn(2027,5,2),0,lang)).fast,1);
   assert.equal(JSON.parse(details(gJdn(2027,12,25),2,lang)).rank,0);
-  assert.equal(JSON.parse(details(gJdn(2027,12,25),2,lang)).fast,0);
+  assert.equal(JSON.parse(details(gJdn(2027,12,25),2,lang)).fast,1);
 }
 for(const lang of ['uk','en']){
   const eve=JSON.parse(highlights(gJdn(2026,1,18),0,lang,4));
@@ -70,11 +70,11 @@ for(const lang of ['uk','en']){
     const row=JSON.parse(highlights(gJdn(2027,m,d),0,lang,4));
     assert(row.some(t=>/(?:Mt|Mk|Lk|Jn|Мф[.]|Мк[.]|Лк[.]|Ін[.]) [0-9]+:/.test(t)),[lang,m,d,row]);
   }
-  for(const style of [1,2]){
-    const lines=JSON.parse(highlights(gJdn(2027,1,24),style,lang,4));
-    assert.match(lines[0],/Matins Gospel .* · Mt 28:|утрені .* · Мф. 28:|Matins Gospel .* · Mk 16:|утрені .* · Мк. 16:/);
-    if(style===2)assert.match(lines[1],/Gregorian Paschalion|Григоріанська пасхалія/);
-  }
+  const revised=JSON.parse(highlights(gJdn(2027,1,24),1,lang,4));
+  assert.match(revised[0],/Matins Gospel .* · Mt 28:|утрені .* · Мф. 28:|Matins Gospel .* · Mk 16:|утрені .* · Мк. 16:/);
+  const finnish=JSON.parse(highlights(gJdn(2027,3,28),2,lang,4));
+  assert(finnish.some(line=>/(?:Jn|Ін\.) 1:1–17/.test(line)));
+  assert(!finnish.some(line=>/not verified|не звірена/.test(line)));
   const big=JSON.parse(highlights(gJdn(2027,1,1),0,lang,3));
   assert.equal(big.length,4);
   assert.match(big[0],/Nativity|Різдво/);
@@ -111,7 +111,8 @@ for(const lang of ['uk','en']){
     assert(lines(1,6,role,1).some(x=>x.includes('1:1–13')));
     assert.equal(lines(4,30,role,2).filter(x=>/^\d+\. /.test(x)&&/\d+:/.test(x)).length,12);
     assert(lines(5,2,role,4).some(x=>x.includes('1:1–17')));
-    assert(!sections(1,24,role,0,2).some(x=>x.type>=2));
+    assert(sections(1,24,role,0,2).some(x=>x.type===2));
+    assert(!sections(1,24,role,0,2).some(x=>x.type>2));
   }
   assert.equal(sections(1,7,0,0)[0].type,0);
   assert.equal(sections(1,7,1,0)[0].type,1);

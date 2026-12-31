@@ -350,7 +350,7 @@
         },
         {
           "kind": "p",
-          "text": "Finnish Orthodox Paschalion. In 2023 the Assembly of Bishops of the Orthodox Church of Finland confirmed its continued use of the Gregorian calendar. This app’s Gregorian mode calculates Pascha and its movable feasts according to that calendar model while retaining the UOC-KP menologion. It is not an official edition of the Finnish local menologion or complete service rubrics: readings, fasting and local service combinations are given according to the available verified sources. [19–23]"
+          "text": "Finnish Orthodox Paschalion. In 2023 the Assembly of Bishops of the Orthodox Church of Finland confirmed its continued use of the Gregorian calendar. This app’s Gregorian mode calculates Pascha and its movable feasts according to that calendar model while retaining the UOC-KP menologion. It is not an official edition of the Finnish local menologion or complete service rubrics: readings, fasting and local service combinations are given according to the available verified sources. [19–26]"
         },
         {
           "kind": "h3",
@@ -450,6 +450,18 @@
             {
               "url": "https://ort.fi/jumalanpalveluskalenterit/",
               "text": "Orthodox Church of Finland. Parish service schedules."
+            },
+            {
+              "url": "https://ort.fi/wp-content/uploads/2026/08/Liturgiset_ohjeet_2027.pdf",
+              "text": "Orthodox Church of Finland. Liturgical directives for 2027."
+            },
+            {
+              "url": "https://ort.fi/wp-content/uploads/2025/10/Liturgiset_ohjeet_2026.pdf",
+              "text": "Orthodox Church of Finland. Liturgical directives for 2026."
+            },
+            {
+              "url": "https://ort.fi/kuopionjakarjalanhiippakunta/2025/08/21/psalmien-kaytosta/",
+              "text": "Diocese of Kuopio and Karelia. On the use of psalms."
             }
           ]
         },

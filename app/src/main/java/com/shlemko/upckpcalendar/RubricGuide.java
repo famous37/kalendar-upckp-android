@@ -24,8 +24,8 @@ final class RubricGuide {
         out.add((en?"Pascha this year · ":"Пасха цього року · ")+SaintCoincidences.date(p,en)+
                 (en?" (civil date)":" (цивільна дата)"));
         if(style==CalendarStyle.GREGORIAN){
-            out.add(en?"The Gregorian Paschalion has no verified Slavonic service combinations in this edition.":
-                    "Для григоріянської пасхалії в цьому виданні немає звірених поєднань служб за слов’янським уставом.");
+            out.add(en?"Finnish Orthodox Paschalion · Menaion, Triodion, Pentecostarion and Octoechos.":
+                    "Фінляндська православна Пасхалія · Мінея, Пісна й Цвітна Тріоді, Октоїх.");
             return out;
         }
         ServiceRank.Rank rank=ServiceRank.serviceRank(j,style);

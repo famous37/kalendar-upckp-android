@@ -41,7 +41,7 @@ final class CalendarPreferences {
         catch(ClassCastException e){return false;}
     }
     static boolean showDietaryDetails(Context c,ChurchDate day){
-        return !hideDiet(c)&&day.calendarStyle!=CalendarStyle.GREGORIAN;
+        return !hideDiet(c);
     }
     static boolean churchFirst(Context c) {
         try{return prefs(c).getBoolean("church_first",true);}

@@ -1,0 +1,5 @@
+days/
+source-*.json
+normalized-*.json
+provenance-*.json
+__pycache__/

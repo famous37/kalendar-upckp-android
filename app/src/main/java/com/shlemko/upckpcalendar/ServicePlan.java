@@ -67,7 +67,10 @@ final class ServicePlan implements LiturgicalDetails.Sink {
         section(RULES,GENERAL,en?"Service rank and rubrics":"Ранґ служби та устав",rank);
     }
     private void hymns(int j,CalendarStyle s){
-        if(s==CalendarStyle.GREGORIAN)return;
+        if(s==CalendarStyle.GREGORIAN){
+            section(PSALMS,GENERAL,en?"Psalter · ordinary rule for the day":"Псалтир · рядовий устав дня",PsalterCycle.notes(j,s,en));
+            return;
+        }
         if(CalendarMath.supported(j-1))section(CHANTS,VESPERS,en?"Vespers on the preceding evening":"Вечірня напередодні",LiturgyChants.eveningNotes(j-1,s,en));
         List<String> eve=new ArrayList<>(),morning=new ArrayList<>(),liturgy=new ArrayList<>();
         List<String> shared=HymnCycle.ordinaryHymnNotes(j,s,en,eve,morning,liturgy);

@@ -28,14 +28,14 @@ try{
     const open=(_title,body,name)=>{panel=name;html=body};
     const render=style=>showPsalter(1,{
       state:{lang},open,esc,tr,dayHeader:()=>'',styleIndex:()=>style,
-      psalterNotes:()=>JSON.stringify(style===2?[]:['Schedule <test>'])
+      psalterNotes:()=>JSON.stringify(['Schedule <test>'])
     });
     const select=i=>root.onclick({target:{closest:()=>({dataset:{kathisma:String(i)}})}});
     for(const style of [0,1,2]){
       await render(style);
       assert.equal(panel,'psalter');
-      assert.equal(html.includes(tr('григоріанського','Gregorian')),style===2);
-      assert.equal(html.includes('Schedule &lt;test&gt;'),style!==2);
+      assert(!html.includes(tr('немає щоденного','no daily reading schedule')));
+      assert(html.includes('Schedule &lt;test&gt;'));
       assert(html.includes('data-psalter-online="index" href="'+url(1)+'" target="_blank" rel="noopener noreferrer"'));
       assert(html.includes(tr('Відкрити Псалтир онлайн · Псалом 1','Open Psalter online · Psalm 1')));
       assert.equal((root.innerHTML.match(/data-kathisma=/g)||[]).length,20);
