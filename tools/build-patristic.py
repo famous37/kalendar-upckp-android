@@ -107,7 +107,26 @@ def direct(entry,author):
             if all(type(n) is int for n in (lo,i,hi)) and 0<=lo<=i<hi<=len(entry['paragraphs']):
                 yield r,(lo,hi)
     elif entry.get('referenceSchema')==1:
-        for r in entry.get('verseRanges') or []:
+        ranges=entry.get('verseRanges') or []
+        if author=='jerome' and entry.get('id')=='en-jerome-431280addeb09e857353924b':
+            # Pinned Philemon closing paragraph: the v25 lemma is genuine.
+            # The second paragraph explains the closing blessing and the names
+            # of certain correspondents; it is not a commentary on every verse
+            # of 1:1–24. The new complete reading exposes an overly broad
+            # imported "matched source excerpt" range. Keep the verified v25
+            # lemma, and the complete original paragraph array, unchanged.
+            expected=[dict(book=85,chapter=1,first=25,last=25,evidence='editorial-lemma',anchor='1:25'),
+                      dict(book=85,chapter=1,first=1,last=24,evidence='editorial-lemma',anchor='Matched source excerpt: Commentary on Philemon')]
+            if (entry.get('cycleTitle')!='Commentary on Philemon' or entry.get('title')!='1:25'
+                    or entry.get('source')!='Historical Christian Faith'
+                    or entry.get('edition')!='English translation, Historical Christian Faith'
+                    or entry.get('license')!='Public domain'
+                    or entry.get('url')!=JEROME_URL+'Commentary%20on%20Philemon.html'
+                    or hashlib.sha256(encode(entry['paragraphs'])).hexdigest()!='027317e0f538e64ddc7fc36e6d5bb0658374fc61a444c21a732ff48526c43670'
+                    or ranges!=expected):
+                raise ValueError('Recheck reviewed Jerome Philemon closing lemma')
+            ranges=ranges[:1]
+        for r in ranges:
             if r.get('evidence')=='editorial-lemma' and isinstance(r.get('anchor'),str) and r['anchor'].strip():
                 yield r,None
 

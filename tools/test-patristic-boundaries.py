@@ -46,10 +46,20 @@ assert outside('Commentary on Galatians · 4:29-5:1a','5:2')
 checked=deepcopy(raw)
 assert review(checked,digests)==(17,23)
 assert checked['readings']==raw['readings']
-assert (len(checked['works']),len(checked['readings']),sum(map(len,checked['readings'].values())))==(796,537,1399)
+assert (len(checked['works']),len(checked['readings']),sum(map(len,checked['readings'].values())))==(824,575,1717)
 # Stage 386: the corrected local lectionary extends Matthew 18:1–11 and
 # restores the fourth memorial Saturday. Verify the precise commentary
 # entries, not merely the new aggregate count.
+# The new complete Finnish reference to Philemon must retain Jerome's
+# genuine closing lemma, not the erroneous imported all-chapter range.
+phlm=next(i for i,w in enumerate(raw['works']) if w['title']=='Commentary on Philemon · 1:25')
+assert digests[phlm]=='027317e0f538e64ddc7fc36e6d5bb0658374fc61a444c21a732ff48526c43670'
+assert readings['$chapters']['Phlm1:1-25'][0]==85
+assert [v for v,t in readings['Phlm1:1-25'][1]]==[f'1:{i}' for i in range(1,26)]
+assert [r for r in checked['readings']['Phlm1:1-25'] if r[0]==phlm]==[
+    [phlm,'1:25','https://famous37.github.io/bibliia-upckp-android/#read/85/1/24?lang=en']]
+assert 'sourceTitle' not in checked['works'][phlm]
+assert not outside(checked['works'][phlm]['title'],'1:25')
 assert 'Mt18:7-11' not in checked['readings']
 new_mt={checked['works'][r[0]]['title']:r[1] for r in checked['readings']['Mt18:1-11']}
 assert new_mt=={'Commentary on Matthew · Matthew 18':'18:1–10',
@@ -82,4 +92,4 @@ for change in ('text','edition','title','range','locator','missing'):
     except ValueError:pass
     else:raise AssertionError('Accepted an unreviewed change to '+change)
     assert all('sourceTitle' not in w for w in case['works'])
-print('Jerome verified · 17 excerpts · 23 wider links · 18 readings · 1,399 English links including the source-corrected references verified')
+print('Jerome verified · 17 excerpts · 23 wider links · 18 readings · 1,717 English links including exact Philemon closing lemma and source-corrected references verified')
