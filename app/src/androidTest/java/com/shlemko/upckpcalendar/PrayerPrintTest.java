@@ -138,11 +138,11 @@ public final class PrayerPrintTest {
             toolbarIcon();
             onView(withTagValue(is((Object)"prayerbook_pdf"))).perform(dragPrint());
             rule.getScenario().onActivity(a->{assertNull(a.calendarPrintForm);assertNull(a.pendingCalendarPrint);});
-            menu("","",0);pressBack();
+            menu("","",0);androidx.test.espresso.Espresso.pressBack();
             rule.getScenario().onActivity(a->{assertTrue(a.prayerBook.groups());a.openPrayerCategory("morning");});
-            menu("","",0);pressBack();
+            menu("","",0);androidx.test.espresso.Espresso.pressBack();
             rule.getScenario().onActivity(a->{assertEquals("morning",a.prayerBook.category);a.openPrayer("morning-rule");});
-            menu("morning-rule","",1);pressBack();
+            menu("morning-rule","",1);androidx.test.espresso.Espresso.pressBack();
             rule.getScenario().onActivity(a->{assertEquals("morning-rule",a.prayerBook.selected);a.openPrayerSection("prayer-1");});
             menu("morning-rule","prayer-1",2);
             choose("Мова видання",3);choose("Формат паперу",1);
@@ -162,7 +162,7 @@ public final class PrayerPrintTest {
                 assertEquals("prayer-1",a.prayerBook.section);assertEquals("uk",a.prayerBook.language);
                 assertNull(a.pendingCalendarPrint);
             });
-            pressBack();toolbarIcon();
+            androidx.test.espresso.Espresso.pressBack();toolbarIcon();
             // Force the actual header into a narrow measured viewport (as
             // in split screen) at the enlarged font. The existing action
             // views must reflow, with Print still fixed at the right.
