@@ -132,4 +132,79 @@ public final class PrayerBookNavigationTest {
             restore.commit();rule.getScenario().recreate();
         }
     }
+
+    @Test public void churchSlavonicLetteringSwitchesCatalogueAndReaderWithoutTranslation(){
+        android.content.Context context=InstrumentationRegistry.getInstrumentation().getTargetContext();
+        android.content.SharedPreferences prefs=CalendarPreferences.prefs(context);
+        String oldPrayer=prefs.getString(PrayerBookState.LANGUAGE_KEY,null);
+        boolean hadScript=prefs.contains(PrayerBookState.LETTERING_KEY),oldScript=prefs.getBoolean(PrayerBookState.LETTERING_KEY,false);
+        final String[] selectedId={""};
+        try{
+            rule.getScenario().onActivity(a->{
+                a.navigate(MainActivity.Screen.PRAYERBOOK);a.prayerBook.showGroups();a.render();
+                a.setPrayerLanguage("cu");a.setPrayerLettering(false);
+                PrayerBookCorpus original;PrayerBookTranslit trans;
+                try{original=PrayerBookCorpus.load(a);trans=PrayerBookTranslit.load(a,original);}
+                catch(Exception e){throw new AssertionError("Missing aligned offline lettering",e);}
+                PrayerBookCorpus.Prayer p=original.prayers.get(0);selectedId[0]=p.id;
+                PrayerBookCorpus.Variant cu=p.in("cu");PrayerBookTranslit.Entry letters=trans.entry(p.id);
+                a.openPrayerCategory(p.category);
+                View root=a.getWindow().getDecorView();
+                assertNotNull(root.findViewWithTag("prayer_lettering_original"));
+                TextView originalChoice=root.findViewWithTag("prayer_lettering_original");
+                assertTrue(originalChoice.isSelected());
+                assertEquals(cu.title,catalogueTitle(root,p.id).getText().toString());
+                View ukChoice=root.findViewWithTag("prayer_lettering_uk");
+                assertTrue(ukChoice.performClick());
+                assertEquals("cu",a.prayerBook.language);assertTrue(a.prayerBook.ukrainianLettering);
+                assertEquals(p.category,a.prayerBook.category);
+                assertEquals(letters.title,catalogueTitle(root,p.id).getText().toString());
+                assertEquals("uk",catalogueTitle(root,p.id).getTextLocale().getLanguage());
+                EditText query=root.findViewWithTag("prayer_search");query.setText(letters.title);
+                assertNotNull(root.findViewWithTag("prayer_item_"+p.id));
+                a.openPrayer(p.id);
+                assertReader(root,letters.title,letters.blocks,"uk");
+                assertNotNull(root.findViewWithTag("prayer_lettering_source"));
+                a.setPrayerLettering(false);
+                assertReader(root,cu.title,cu.blocks,"cu");
+                assertNull(root.findViewWithTag("prayer_lettering_source"));
+                a.setPrayerLettering(true);a.setPrayerLanguage("uk");
+                assertReader(root,p.in("uk").title,p.in("uk").blocks,"uk");
+                assertNull(root.findViewWithTag("prayer_lettering_original"));
+                a.setPrayerLanguage("cu");
+                assertReader(root,letters.title,letters.blocks,"uk");
+                assertTrue(prefs.getBoolean(PrayerBookState.LETTERING_KEY,false));
+            });
+            rule.getScenario().recreate();
+            rule.getScenario().onActivity(a->{
+                assertEquals(MainActivity.Screen.PRAYERBOOK,a.screen);assertEquals("cu",a.prayerBook.language);
+                assertTrue(a.prayerBook.ukrainianLettering);assertEquals(selectedId[0],a.prayerBook.selected);
+                try{
+                    PrayerBookCorpus original=PrayerBookCorpus.load(a);
+                    PrayerBookTranslit.Entry e=PrayerBookTranslit.load(a,original).entry(selectedId[0]);
+                    assertReader(a.getWindow().getDecorView(),e.title,e.blocks,"uk");
+                }catch(Exception e){throw new AssertionError(e);}
+            });
+        }finally{
+            rule.getScenario().onActivity(a->{a.prayerBook.showGroups();a.navigate(MainActivity.Screen.DAY);});
+            android.content.SharedPreferences.Editor restore=prefs.edit();
+            if(oldPrayer==null)restore.remove(PrayerBookState.LANGUAGE_KEY);else restore.putString(PrayerBookState.LANGUAGE_KEY,oldPrayer);
+            if(hadScript)restore.putBoolean(PrayerBookState.LETTERING_KEY,oldScript);else restore.remove(PrayerBookState.LETTERING_KEY);
+            restore.commit();rule.getScenario().recreate();
+        }
+    }
+    private static TextView catalogueTitle(View root,String id){
+        LinearLayout row=root.findViewWithTag("prayer_item_"+id);
+        assertNotNull(row);
+        return (TextView)((LinearLayout)row.getChildAt(0)).getChildAt(0);
+    }
+    private static void assertReader(View root,String title,java.util.List<PrayerBookCorpus.Block> expected,String locale){
+        TextView heading=root.findViewWithTag("prayer_title");
+        assertNotNull(heading);assertEquals(title,heading.getText().toString());assertEquals(locale,heading.getTextLocale().getLanguage());
+        LinearLayout body=root.findViewWithTag("prayer_text");assertNotNull(body);assertEquals(expected.size(),body.getChildCount());
+        for(int i=0;i<expected.size();i++){
+            TextView block=(TextView)body.getChildAt(i);
+            assertEquals(expected.get(i).text,block.getText().toString());assertEquals(locale,block.getTextLocale().getLanguage());
+        }
+    }
 }

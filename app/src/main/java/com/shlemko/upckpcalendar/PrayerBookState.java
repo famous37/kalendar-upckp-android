@@ -6,10 +6,12 @@ import java.util.Locale;
 
 /** Prayer content preferences do not change the application language or font. */
 final class PrayerBookState {
-    static final String LANGUAGE_KEY="prayerbook_language", FONT_KEY="prayerbook_font";
+    static final String LANGUAGE_KEY="prayerbook_language", FONT_KEY="prayerbook_font",
+        LETTERING_KEY="prayerbook_ukrainian_lettering";
     static final int[] FONTS={16,18,20,22,24,28,32};
     String language,category="",query="",selected="";
     private boolean establishedLanguage;
+    boolean ukrainianLettering;
     int font,groupScroll,listScroll,readerScroll;
     PrayerBookState(SharedPreferences prefs,Locale appLocale){
         String saved;
@@ -22,6 +24,8 @@ final class PrayerBookState {
         int value;
         try{value=prefs.getInt(FONT_KEY,18);}catch(ClassCastException invalid){value=18;}
         font=validFont(value);
+        try{ukrainianLettering=prefs.getBoolean(LETTERING_KEY,false);}
+        catch(ClassCastException invalid){ukrainianLettering=false;}
     }
     private static String defaultLanguage(Locale locale){return "en".equals(locale.getLanguage())?"en":"uk";}
     void begin(SharedPreferences prefs,Locale appLocale){
@@ -52,6 +56,9 @@ final class PrayerBookState {
         language=lang;establishedLanguage=true;
         prefs.edit().putString(LANGUAGE_KEY,lang).apply();
         if(reading())readerScroll=0;else if(!groups())listScroll=0;
+    }
+    void changeLettering(SharedPreferences prefs,boolean ukrainian){
+        ukrainianLettering=ukrainian;prefs.edit().putBoolean(LETTERING_KEY,ukrainian).apply();
     }
     void changeFont(SharedPreferences prefs,int size){
         font=validFont(size);prefs.edit().putInt(FONT_KEY,font).apply();

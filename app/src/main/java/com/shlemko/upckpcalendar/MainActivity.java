@@ -661,6 +661,17 @@ public final class MainActivity extends Activity {
         }
         prayerBook.changeLanguage(prefs,language);render();
     }
+    void setPrayerLettering(boolean ukrainian){
+        if(screen!=Screen.PRAYERBOOK||!"cu".equals(prayerBook.language)||prayerBook.ukrainianLettering==ukrainian)return;
+        PrayerBookPage.ReaderAnchor anchor=prayerBook.reading()?PrayerBookPage.captureAnchor(pageView):null;
+        remember();
+        if(keyboardVisible){
+            ((InputMethodManager)getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(root.getWindowToken(),0);
+            root.requestFocus();
+        }
+        prayerBook.changeLettering(prefs,ukrainian);render();
+        if(anchor!=null)PrayerBookPage.restoreAnchor(pageView,anchor,prayerBook);
+    }
     void setPrayerFont(int size){
         if(screen!=Screen.PRAYERBOOK||size==prayerBook.font||!prayerBook.reading())return;
         remember();prayerBook.changeFont(prefs,size);render();

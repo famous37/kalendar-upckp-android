@@ -523,5 +523,16 @@ dialog[data-kind=reader] .dialog-body>.rubrics{max-inline-size:var(--reading-wid
 .prayer-share-status:empty{display:none}
 .prayer-copy{min-height:9rem}
 /* Historic Cyrillic diacritics and titla must use the same bundled face even
-   in instructions; the Church Slavonic text is never transliterated. */
+   in instructions; the original remains independently available. */
 .prayer-text[lang=cu] .prayer-rubric{font-family:var(--serif)}
+
+/* Church Slavonic script is a view of the same edition, not a fourth language. */
+.prayer-script-host:empty{display:none}
+.prayer-script-host{margin:.25rem 0 .8rem;min-width:0}
+.prayer-script-caption,.prayer-script-note,.prayer-script-status{margin:.3rem 0;font:.88rem/1.45 var(--ui-font);color:var(--muted);overflow-wrap:anywhere}
+.prayer-scripts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem}
+.prayer-scripts button{min-width:0;min-height:44px;border:1px solid var(--border);border-radius:12px;padding:.5rem .25rem;background:var(--surface);color:var(--muted);font:600 .9rem/1.4 var(--ui-font);white-space:normal;overflow-wrap:anywhere}
+.prayer-scripts button[aria-pressed=true]{border-color:var(--accent);background:var(--badge);color:var(--accent)}
+.prayer-scripts button:disabled{opacity:.5;cursor:default}
+.prayer-script-note{color:var(--accent)}
+@media(max-width:220px){.prayer-scripts{grid-template-columns:minmax(0,1fr)}}

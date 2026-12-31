@@ -92,10 +92,12 @@ final class PrayerBookCorpus {
     }
     final List<Category> categories;
     final List<Prayer> prayers;
+    final String sourceSha256;
     private final Map<String,Prayer> byId;
     private final Map<String,Category> byCategory;
     private static PrayerBookCorpus cache;
-    private PrayerBookCorpus(Map<String,Category> categories,Map<String,Prayer> prayers){
+    private PrayerBookCorpus(Map<String,Category> categories,Map<String,Prayer> prayers,String sha){
+        sourceSha256=sha;
         byId=Collections.unmodifiableMap(prayers);byCategory=Collections.unmodifiableMap(categories);
         this.categories=Collections.unmodifiableList(new ArrayList<>(categories.values()));
         this.prayers=Collections.unmodifiableList(new ArrayList<>(prayers.values()));
@@ -107,11 +109,15 @@ final class PrayerBookCorpus {
                            ByteArrayOutputStream out=new ByteArrayOutputStream()){
             byte[] buffer=new byte[16384];int n;
             while((n=in.read(buffer))!=-1)out.write(buffer,0,n);
-            cache=parse(out.toString(StandardCharsets.UTF_8.name()));
+            byte[] raw=out.toByteArray();
+            cache=parse(new String(raw,StandardCharsets.UTF_8),sha256(raw));
         }
         return cache;
     }
     static PrayerBookCorpus parse(String text)throws JSONException{
+        return parse(text,sha256(text.getBytes(StandardCharsets.UTF_8)));
+    }
+    private static PrayerBookCorpus parse(String text,String sha)throws JSONException{
         JSONObject root=new JSONObject(text);
         if(root.getInt("version")!=1)throw new JSONException("Prayerbook version");
         Map<String,Category> cats=new LinkedHashMap<>();
@@ -147,18 +153,31 @@ final class PrayerBookCorpus {
             prayers.put(id,new Prayer(id,cat,variants));
         }
         if(prayers.isEmpty()||cats.isEmpty())throw new JSONException("Empty prayerbook");
-        return new PrayerBookCorpus(cats,prayers);
+        return new PrayerBookCorpus(cats,prayers,sha);
+    }
+    private static String sha256(byte[] raw){
+        try{
+            byte[] digest=java.security.MessageDigest.getInstance("SHA-256").digest(raw);
+            char[] hex="0123456789abcdef".toCharArray(),out=new char[digest.length*2];
+            for(int i=0;i<digest.length;i++){
+                int n=digest[i]&255;out[i*2]=hex[n>>>4];out[i*2+1]=hex[n&15];
+            }
+            return new String(out);
+        }catch(java.security.NoSuchAlgorithmException impossible){throw new IllegalStateException(impossible);}
     }
     /** Search all attested titles and only the selected language's body.
      * Alternative prayer bodies are never searched/displayed as the selected edition. */
-    List<Prayer> search(String lang,String cat,String query){
+    List<Prayer> search(String lang,String cat,String query){return search(lang,cat,query,null);}
+    List<Prayer> search(String lang,String cat,String query,PrayerBookTranslit lettering){
         String words=normalize(query);String[] wanted=words.split(" ");List<Prayer> result=new ArrayList<>();
         for(Prayer p:prayers){
             if(!cat.isEmpty()&&!p.category.equals(cat))continue;
             if(words.isEmpty()){result.add(p);continue;}
             Variant v=p.in(lang);boolean matched=true;
+            PrayerBookTranslit.Entry letters="cu".equals(lang)&&lettering!=null?lettering.entry(p.id):null;
             for(String word:wanted)
-                if(!p.titleSearch.contains(word)&&(v==null||!v.search.contains(word))){matched=false;break;}
+                if(!p.titleSearch.contains(word)&&(v==null||!v.search.contains(word))
+                    &&(letters==null||!letters.search.contains(word))){matched=false;break;}
             if(matched)result.add(p);
         }
         return result;

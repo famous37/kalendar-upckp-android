@@ -25,9 +25,9 @@
 
 ### Розробницька гілка / Development branch
 
-У `dev/calendar-next` додано офлайн-молитовник: 52 молитви й правила українською, церковнослов’янською та англійською, з окремим вибором мови, пошуком, розміром тексту і джерелами. Див. [джерельний реєстр молитовника](audit/prayerbook-audit.md).
+У `dev/calendar-next` додано офлайн-молитовник: 52 молитви й правила українською, церковнослов’янською та англійською, з окремим вибором мови, пошуком, розміром тексту і джерелами. Для церковнослов’янської мови є окремий режим читання українськими літерами зі збереженням ориґіналу. Див. [джерельний реєстр молитовника](audit/prayerbook-audit.md) та [методику читання](audit/prayerbook-translit-method.md).
 
-The development branch includes the offline prayer book: 52 prayers and rules in all three languages, with independent text language, search, adjustable reading size and source attribution. These changes are not yet a released APK or deployed browser version.
+The development branch includes the offline prayer book: 52 prayers and rules in all three languages, with independent text language, search, adjustable reading size and source attribution. Church Slavonic also has an independent Ukrainian-letter reading aid alongside the unchanged original. These changes are not yet a released APK or deployed browser version.
 
 
 ## Build / Збірка

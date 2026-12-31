@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
-import {validatePrayerbook,visibleTitle,searchPrayers,prayerShareText} from '../docs/prayerbook.mjs';
+import {createHash} from 'node:crypto';
+import {validatePrayerbook,validatePrayerbookTransliteration,visibleTitle,searchPrayers,prayerShareText} from '../docs/prayerbook.mjs';
 import {groupFiles,optionalPaths} from '../docs/offline-packs.mjs';
 
 // Structural data only: these tokens are not prayers or liturgical material.
@@ -25,14 +26,37 @@ for(const mutate of [
 ]){
  const copy=structuredClone(data);mutate(copy);assert.throws(()=>validatePrayerbook(copy));
 }
-const core=['./prayerbook.mjs','./data/prayerbook.json','./data/prayerbook-rights.md'];
+const core=['./prayerbook.mjs','./data/prayerbook.json','./data/prayerbook-translit-uk.json','./data/prayerbook-rights.md'];
 assert.deepEqual(groupFiles(core,[{id:'test'}],['print-art/test.webp']).core,core);
 assert.deepEqual(optionalPaths('art',core,core),[]);
 console.log('PASS prayerbook structural validation, language isolation, missing editions, search and allowed sharing');
 
+// Structural script-view tokens only, never prayer text.
+const sha='a'.repeat(64), script={version:1,sourceSha256:sha,method:{uk:'METHOD UK',en:'METHOD EN'},rights:{uk:'RIGHTS UK',en:'RIGHTS EN'},prayers:[
+ {id:'a',title:'LETTER TITLE',blocks:[{type:'heading',text:'LETTER HEADING'},{type:'rubric',text:'LETTER RUBRIC'},{type:'text',text:'LETTER BODY'}]}
+]};
+assert.equal(validatePrayerbookTransliteration(script,data,sha),script);
+const lettering={data:script,byId:new Map(script.prayers.map(p=>[p.id,p]))};
+assert.equal(visibleTitle(data.prayers[0],'cu','uk',lettering).title,'LETTER TITLE');
+assert.equal(visibleTitle(data.prayers[0],'uk','uk',lettering).title,'TEST УКА');
+assert.deepEqual(searchPrayers(data,'one','cu','letter body',lettering).map(p=>p.id),['a']);
+assert.deepEqual(searchPrayers(data,'one','cu','абв letter',lettering).map(p=>p.id),['a']);
+assert.deepEqual(searchPrayers(data,'all','uk','letter body',lettering),[]);
+assert.deepEqual(searchPrayers(data,'all','en','letter body',lettering),[]);
+assert.equal(data.prayers[0].languages.cu.title,'TEST СЛА');
+const letterEdition={...data.prayers[0].languages.cu,title:script.prayers[0].title,blocks:script.prayers[0].blocks};
+const shared=prayerShareText(letterEdition,{label:'TRANSLITERATION NOT TRANSLATION',method:'METHOD',rights:'RIGHTS'});
+assert.ok(shared.startsWith('LETTER TITLE\n\nTRANSLITERATION NOT TRANSLATION\n\nLETTER HEADING\n\nLETTER RUBRIC\n\nLETTER BODY\n\nMETHOD\nRIGHTS\n\nTEST SOURCE'));
+assert.ok(!shared.includes('А́БВ'));
+for(const mutate of [
+ d=>d.sourceSha256='b'.repeat(64),d=>d.prayers=[],d=>d.prayers.push(d.prayers[0]),
+ d=>d.prayers[0].id='b',d=>d.prayers[0].blocks.pop(),d=>d.prayers[0].blocks[1].type='text',
+ d=>d.prayers[0].blocks[1].text='',d=>d.prayers[0].title='\ufffd',d=>delete d.method.en
+]){const copy=structuredClone(script);mutate(copy);assert.throws(()=>validatePrayerbookTransliteration(copy,data,sha))}
+console.log('PASS source-bound transliteration validation, immutable originals, chosen title/search and labelled sharing');
 const installed=new URL('../app/src/main/assets/prayerbook.json',import.meta.url);
 if(existsSync(installed)){
- const book=validatePrayerbook(JSON.parse(readFileSync(installed,'utf8')));
+ const raw=readFileSync(installed),book=validatePrayerbook(JSON.parse(raw.toString('utf8')));
  const counts={uk:0,cu:0,en:0};
  for(const p of book.prayers)for(const l of ['uk','cu','en']){
   const expected=visibleTitle(p,l),v=p.languages[l];
@@ -42,4 +66,14 @@ if(existsSync(installed)){
  }
  for(const count of Object.values(counts))assert(count>0);
  console.log('PASS installed prayerbook:',book.prayers.length,'prayers,',book.categories.length,'categories, editions',counts);
+ const derivative=new URL('../app/src/main/assets/prayerbook-translit-uk.json',import.meta.url);
+ if(existsSync(derivative)){
+  const d=validatePrayerbookTransliteration(JSON.parse(readFileSync(derivative,'utf8')),book,createHash('sha256').update(raw).digest('hex'));
+  const alt={data:d,byId:new Map(d.prayers.map(p=>[p.id,p]))};
+  for(const p of book.prayers.filter(p=>p.languages.cu)){
+   const v=alt.byId.get(p.id);assert.equal(visibleTitle(p,'cu','uk',alt).title,v.title);
+   assert(searchPrayers(book,p.category,'cu',v.title,alt).some(row=>row.id===p.id));
+  }
+  console.log('PASS installed lettering:',d.prayers.length,'texts,',d.prayers.reduce((n,p)=>n+p.blocks.length,0),'source-aligned blocks');
+ }
 }

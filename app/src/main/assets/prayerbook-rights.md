@@ -17,6 +17,10 @@
 
 Умови використання окремих цифрових джерел стосуються відповідних текстів молитов, а не програмного коду, ікон, інших перекладів чи видань. Для цитованої транскрипції Ponomar нижче подано повний текст її ліцензії. Для транскрипції Вікіджерел передбачено поширення її похідних на умовах CC BY-SA 4.0.
 
+### Церковнослов’янське читання українськими літерами
+
+Окремий допоміжний запис — похідний від точних церковнослов’янських текстів цього молитовника. Збережено мову, граматичні форми й порядок слів джерела, розкрито скорочення під титлами та передано числа арабськими цифрами. Це не переклад українською, не відновлення повного історичного київського ізводу й не нове церковно затверджене видання. Незмінений церковнослов’янський текст доступний поруч. За основу взято історичні приписи вимови Андрія Геращенка (1917, с. 6) та Івана Огієнка (1921, с. 3–11; [факсиміле](https://files.diasporiana.org.ua/books/21788/file.pdf)), із методичною звіркою [передмови 2019 року](https://oou.org.ua/2019/07/01/yak-po-suchasnomu-zvuchyt-mova-czerkvy-peredmova-do-ukrayinskogo-transliteruvannya-czerkovnoslovyanskyh-tekstiv/) й [сучасних правил](https://xn--80ad6b1e.xn--j1amh/b/molytvoslov-cs-ukr/pravyla-cs-transliteratsiyi-pravyla-transliteratsiyi), не їхні сучасні тексти молитов. Усі умови MIT, CC BY-SA 4.0 та зазначена атрибуція джерел поширюються також на похідні тексти; не застосовуються до всього програмного коду.
+
 ## English
 
 A separate collection of Orthodox prayers for private devotional reading. It is not a complete reproduction of the modern Great Orthodox Prayer Book or a new ecclesiastically approved edition. Each text identifies its edition, location, transcription or translation method and terms of reuse. The Ukrainian, Church Slavonic and English variants of a prayer may differ according to their source editions. Clergy-only blessings, dismissals, absolution and service formulas are not presented as private lay prayers. Traditional attributions in titles follow the source edition and do not independently establish modern critical authorship.
@@ -32,6 +36,10 @@ The user-selected Nasha Parafiia *Great Orthodox Prayer Book* webpage is a consu
 - Orthodox Church in America, seasonal guidance for daily prayer during the Paschal period, https://www.oca.org/reflections/fr.-steven-kostoff/i-ascend-unto-my-father-and-your-father. The note about O Heavenly King is editorial, separate from the historical text; the application does not alter prayer text according to the date.
 
 The licence terms apply to the relevant individual text or transcription, not to the entire application's software, images, or unrelated works.
+
+### Church Slavonic in Ukrainian letters
+
+The separate reading aid is a derivative of the exact Church Slavonic texts of this prayer book. It retains source language, grammatical forms and word order, expands titlo abbreviations and renders numeral signs as Arabic digits. It is not a Ukrainian translation, a reconstruction of the complete historical Kyiv recension, or a newly ecclesiastically approved edition. The unmodified Church Slavonic texts remain available alongside it. Pronunciation references include Andrii Herashchenko (1917, p. 6) and Ivan Ohienko (1921, pp. 3–11; [facsimile](https://files.diasporiana.org.ua/books/21788/file.pdf)); methodological comparison includes the [2019 preface](https://oou.org.ua/2019/07/01/yak-po-suchasnomu-zvuchyt-mova-czerkvy-peredmova-do-ukrayinskogo-transliteruvannya-czerkovnoslovyanskyh-tekstiv/) and [contemporary guidance](https://xn--80ad6b1e.xn--j1amh/b/molytvoslov-cs-ukr/pravyla-cs-transliteratsiyi-pravyla-transliteratsiyi), not copies of their modern prayer texts. All underlying MIT and CC BY-SA 4.0 conditions and source-specific attributions remain applicable to the derivative texts; these are not blanket software licences.
 
 ## Ponomar full MIT License
 MIT License

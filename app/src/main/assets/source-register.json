@@ -566,8 +566,8 @@
         "en": "Prayerbook · sources and editions"
       },
       "text": {
-        "uk": "Приватні православні молитви подано за окремими історичними редакціями: українсько-церковнослов’янським виданням Андрія Геращенка 1917 року, давніми церковнослов’янськими текстами цифрової бібліотеки Ponomar, історичними англійськими виданнями Г. В. Шанна (1891) та І. Гапґуд (1906), а також новими джерельними перекладами й Біблією проєкту. Для кожної мовної редакції зазначено джерело й точне місце; мовні редакції можуть різнитися за джерелом. «Великий православний молитовник» сайту «Наша Парафія» (основа видання 2008 р.) є довідковим покажчиком, а не дозволом на поширення сучасного перекладу; його сучасні тексти не копіювали. Книга призначена для приватного моління, а не для самостійного звершування священничих чинів. Транскрипції Ponomar зберігають MIT License (© 2018 Slavonic Computing Initiative), сім варіянтів за Вікіджерелами — атрибуцію й CC BY-SA 4.0. Це не загальна ліцензія програмного коду чи інших матеріялів. Відчитане факсиміле Києво-Печерської лаври 1901 р. використано для історичної звірки (не видається за джерело всієї цифрової транскрипції); Великодні часи подано за Квітною Тріоддю Ponomar (1992), з позначеними пристосуваннями для мирян.",
-        "en": "Private Orthodox prayers are drawn from distinct historical editions: Andrii Herashchenko’s Ukrainian–Church Slavonic 1917 prayer book, traditional Church Slavonic texts in the Ponomar library, historical English translations by G. V. Shann (1891) and Isabel Hapgood (1906), new source-grounded translations, and the project Bible. Each language variant identifies its source and precise location; source editions may differ. Nasha Parafiia’s Great Orthodox Prayer Book (based on the 2008 compilation) is a consultation index, not permission to redistribute modern translations; its modern editorial texts are not copied. The book is for private devotion, not clergy-only rites. Ponomar transcriptions retain their MIT License (© 2018 Slavonic Computing Initiative), and seven Wikisource variants retain attribution and CC BY-SA 4.0. This is not a blanket licence for the application code or unrelated materials. The 1901 Kyiv Pechersk Lavra facsimile is a historical comparison witness (not the source of the entire digital transcription); Paschal Hours follow the Ponomar Pentecostarion (1992), with identified adaptations for private lay reading."
+        "uk": "Приватні православні молитви подано за окремими історичними редакціями: українсько-церковнослов’янським виданням Андрія Геращенка 1917 року, давніми церковнослов’янськими текстами цифрової бібліотеки Ponomar, історичними англійськими виданнями Г. В. Шанна (1891) та І. Гапґуд (1906), а також новими джерельними перекладами й Біблією проєкту. Для кожної мовної редакції зазначено джерело й точне місце; мовні редакції можуть різнитися за джерелом. «Великий православний молитовник» сайту «Наша Парафія» (основа видання 2008 р.) є довідковим покажчиком, а не дозволом на поширення сучасного перекладу; його сучасні тексти не копіювали. Книга призначена для приватного моління, а не для самостійного звершування священничих чинів. Транскрипції Ponomar зберігають MIT License (© 2018 Slavonic Computing Initiative), сім варіянтів за Вікіджерелами — атрибуцію й CC BY-SA 4.0. Це не загальна ліцензія програмного коду чи інших матеріялів. Відчитане факсиміле Києво-Печерської лаври 1901 р. використано для історичної звірки (не видається за джерело всієї цифрової транскрипції); Великодні часи подано за Квітною Тріоддю Ponomar (1992), з позначеними пристосуваннями для мирян. Для церковнослов’янської редакції є окремий допоміжний запис українськими літерами: розкрито скорочення під титлами, числа записано арабськими цифрами, історичні знаки передано українською абеткою; збережено церковнослов’янську лексику, граматичні форми й порядок слів, наголоси джерела там, де документовано. Це не переклад українською й не реконструкція цілісного історичного київського ізводу. Поряд з допоміжним записом доступний незмінений церковнослов’янський текст. Орієнтири вимови: Геращенко (1917, с. 6), Огієнко (1921, с. 3–11) та сучасні методичні праці; не відтворюємо їхні тексти молитов. Права й атрибуція кожного джерела поширюються також на похідний запис.",
+        "en": "Private Orthodox prayers are drawn from distinct historical editions: Andrii Herashchenko’s Ukrainian–Church Slavonic 1917 prayer book, traditional Church Slavonic texts in the Ponomar library, historical English translations by G. V. Shann (1891) and Isabel Hapgood (1906), new source-grounded translations, and the project Bible. Each language variant identifies its source and precise location; source editions may differ. Nasha Parafiia’s Great Orthodox Prayer Book (based on the 2008 compilation) is a consultation index, not permission to redistribute modern translations; its modern editorial texts are not copied. The book is for private devotion, not clergy-only rites. Ponomar transcriptions retain their MIT License (© 2018 Slavonic Computing Initiative), and seven Wikisource variants retain attribution and CC BY-SA 4.0. This is not a blanket licence for the application code or unrelated materials. The 1901 Kyiv Pechersk Lavra facsimile is a historical comparison witness (not the source of the entire digital transcription); Paschal Hours follow the Ponomar Pentecostarion (1992), with identified adaptations for private lay reading. A separate Ukrainian-alphabet reading aid is available for the Church Slavonic edition: titlo abbreviations are expanded, numeral signs are rendered as Arabic digits, and historical graphemes are rendered in the Ukrainian alphabet. Church Slavonic vocabulary, grammatical forms and word order are retained, along with documented source stress marks. This is neither a Ukrainian translation nor a reconstruction of the complete historical Kyiv recension. The unmodified Church Slavonic text remains available. Pronunciation references are Herashchenko (1917, p. 6), Ohienko (1921, pp. 3–11), and contemporary methodological guidance; their modern prayer texts are not reproduced. Each source’s rights and attribution also apply to the derivative reading aid."
       },
       "links": [
         {
@@ -653,6 +653,27 @@
             "en": "Ponomar · Pentecostarion (1992), Paschal Hours"
           },
           "url": "https://ponomar.net/maktabah/TsvetnayaTriod1992/02chas.html"
+        },
+        {
+          "label": {
+            "uk": "Іван Огієнко · Українська вимова церковно-слов’янського богослужбового тексту (1921, с. 3–11)",
+            "en": "Ivan Ohienko · Ukrainian pronunciation of the Church Slavonic liturgical text (1921, pp. 3–11)"
+          },
+          "url": "https://files.diasporiana.org.ua/books/21788/file.pdf"
+        },
+        {
+          "label": {
+            "uk": "Відкритий православний університет · Передмова до українського транслітерування (2019; методичний орієнтир)",
+            "en": "Open Orthodox University · Preface to Ukrainian transliteration (2019; methodological reference)"
+          },
+          "url": "https://oou.org.ua/2019/07/01/yak-po-suchasnomu-zvuchyt-mova-czerkvy-peredmova-do-ukrayinskogo-transliteruvannya-czerkovnoslovyanskyh-tekstiv/"
+        },
+        {
+          "label": {
+            "uk": "Православний молитвослов · Правила передавання українськими літерами (методична звірка)",
+            "en": "Orthodox prayer book · Rules for Ukrainian-letter rendering (methodological comparison)"
+          },
+          "url": "https://xn--80ad6b1e.xn--j1amh/b/molytvoslov-cs-ukr/pravyla-cs-transliteratsiyi-pravyla-transliteratsiyi"
         }
       ]
     }

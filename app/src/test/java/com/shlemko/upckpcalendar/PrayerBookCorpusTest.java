@@ -75,8 +75,7 @@ public class PrayerBookCorpusTest {
             java.lang.reflect.Proxy.newProxyInstance(getClass().getClassLoader(),
             new Class<?>[]{android.content.SharedPreferences.Editor.class},(proxy,method,args)->{
                 switch(method.getName()){
-                    case "putString": values.put((String)args[0],args[1]);return proxy;
-                    case "putInt": values.put((String)args[0],args[1]);return proxy;
+                    case "putString": case "putInt": case "putBoolean": values.put((String)args[0],args[1]);return proxy;
                     case "apply": return null;
                     default:throw new UnsupportedOperationException(method.getName());
                 }
@@ -85,7 +84,7 @@ public class PrayerBookCorpusTest {
             java.lang.reflect.Proxy.newProxyInstance(getClass().getClassLoader(),
             new Class<?>[]{android.content.SharedPreferences.class},(proxy,method,args)->{
                 switch(method.getName()){
-                    case "getString": case "getInt": return values.getOrDefault(args[0],args[1]);
+                    case "getString": case "getInt": case "getBoolean": return values.getOrDefault(args[0],args[1]);
                     case "edit": return editor;
                     default:throw new UnsupportedOperationException(method.getName());
                 }
@@ -101,6 +100,11 @@ public class PrayerBookCorpusTest {
         PrayerBookState afterRecreate=new PrayerBookState(prefs,uk);
         afterRecreate.begin(prefs,uk);
         assertEquals("cu",afterRecreate.language);assertEquals("cu",values.get(PrayerBookState.LANGUAGE_KEY));
+        assertFalse(afterRecreate.ukrainianLettering);
+        afterRecreate.changeLettering(prefs,true);afterRecreate.changeLanguage(prefs,"en");
+        PrayerBookState scriptIndependent=new PrayerBookState(prefs,uk);
+        assertTrue(scriptIndependent.ukrainianLettering);assertEquals("en",scriptIndependent.language);
+        assertEquals(true,values.get(PrayerBookState.LETTERING_KEY));
         // An old malformed preference is not rewritten until actual entry.
         values.put(PrayerBookState.LANGUAGE_KEY,17);
         PrayerBookState malformed=new PrayerBookState(prefs,en);

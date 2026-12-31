@@ -5,7 +5,7 @@ import sys
 import zipfile
 from pathlib import Path
 def check(root):
-    paths=['saints-starter.json','saint-links.json','saint-lives-uk.json','saint-lives-en.json','saint-editions.json','saint-periods.json','saint-life-errata.json','widget-thoughts.json','church-history.json','prayerbook.json','prayerbook-rights.md']
+    paths=['saints-starter.json','saint-links.json','saint-lives-uk.json','saint-lives-en.json','saint-editions.json','saint-periods.json','saint-life-errata.json','widget-thoughts.json','church-history.json','prayerbook.json','prayerbook-rights.md','prayerbook-translit-uk.json']
     import runpy
     runpy.run_path(str(Path(__file__).with_name('validate-life-periods.py')))['check'](root)
     # Include the exact reviewed prayerbook, its licence notice, and its source
@@ -13,6 +13,8 @@ def check(root):
     project=Path(__file__).resolve().parents[1]
     runpy.run_path(str(project/'tools/validate-prayerbook.py'))['validate'](
         root/'prayerbook.json',project/'audit/prayerbook-provenance.json')
+    runpy.run_path(str(project/'tools/validate-prayerbook-translit.py'))['validate'](
+        root/'prayerbook.json',root/'prayerbook-translit-uk.json',project/'audit/prayerbook-translit-provenance.json')
     assert (root/'prayerbook-rights.md').read_bytes()==(project/'app/src/main/assets/prayerbook-rights.md').read_bytes(), 'Prayerbook rights notice mismatch'
     stories = [json.loads((root/f'saint-lives-{lang}.json').read_bytes()) for lang in ('uk','en')]
     assert stories[0].keys() == stories[1].keys()

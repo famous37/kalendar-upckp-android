@@ -1,0 +1,329 @@
+{
+  "version": 1,
+  "sourceSha256": "a737c53dd1a383d1c4fb38b18bd18476b8e0f41c892ab2d3a2f7932f439d6487",
+  "runtimeSha256": "4156902afc1ae0d4734f3324f66124684413f1acb617a85fa079513d55017fd2",
+  "entries": {
+    "morning-rule": {
+      "blocks": 53,
+      "cuSha256": "27616d4072dc6c0618a7269b70e7a53b452aecf8617b0ca6068dd373b098b33e",
+      "translitSha256": "fdd5146fd56c2fa2cac22d66474382c036c52adbccc45cf29c3b1a4ce9d2237c",
+      "sourceSha256": "57fcdc9a20aa6180fc99a9aa60cc25dced78e6e9170539ad8ca2a9633d151996"
+    },
+    "morning-1917-short": {
+      "blocks": 47,
+      "cuSha256": "43bf802b689fc33346b20cbd86445b2d73c2781c31d31bc3efa2bccd585525c5",
+      "translitSha256": "13a922e9cf776cc37490559779acd2664e007b1b4c377f317d66c373b6544d5e",
+      "sourceSha256": "3416075d4711834249183d3f6e3cdecce84692aff4fe021a0c8b200980aca246"
+    },
+    "evening-rule": {
+      "blocks": 68,
+      "cuSha256": "1b6a586ce87a0bf9968ba51449b684ced7ef49925d82a4104c9e67ec64d9ef5b",
+      "translitSha256": "a053074857c0f31cb4c4e8376309db678e042c3895c7dfa44df4961ab6a77467",
+      "sourceSha256": "57a4536a7d21fbf21de963cbf73ceddf38ae63c3b21b9eaca4caee227073a872"
+    },
+    "evening-1917-short": {
+      "blocks": 33,
+      "cuSha256": "912fc277a842627618d92fad2ea5328c6788c0a0b1560adb88865d3c6cb4d49f",
+      "translitSha256": "42b2ed74ed01460f0c768b61d9d567c1ad5a132896b98ea370b13f8791a7c1de",
+      "sourceSha256": "f2f9225c66f985c00bbdf26dc61280c547e799bd385698f396df0b7ea1495c39"
+    },
+    "daily-initial": {
+      "blocks": 12,
+      "cuSha256": "23a5240dba53aa052e47e3e3d34c6aa38a675918252382459d8824f26447a632",
+      "translitSha256": "ee8b2da3d01e6d5ab963c189ff956a5cc7404723e10fb16efdeb48152132d3f1",
+      "sourceSha256": "8b6d23afbe79fde9063e1e7ca4c24d34a0f6366aee3cb53b79e58e7d1f6cab2a"
+    },
+    "daily-meals": {
+      "blocks": 4,
+      "cuSha256": "f75231ba469a43835ce244a2129db6cac560f8f46db35349be8bb6e3581d912f",
+      "translitSha256": "de4acaf4495d005e600359a45d3e96d88d5bcedd25b99326f18c8d8ee1b0427d",
+      "sourceSha256": "4d25f72260a23b99d07ae1ba72720c407374a1f4446bed5ecb2045ec55c1179b"
+    },
+    "daily-study": {
+      "blocks": 4,
+      "cuSha256": "51bb0bf519461fac0c835c3c91d612dc6e706ed3e9a0a0cd5176557a031547c6",
+      "translitSha256": "c960612e9a170eab3b72bbd00bc916f961f382492cbafa948ba90a4ee7d1c6dc",
+      "sourceSha256": "4491698e76c7dc348a3ac849f8cd41a7d3eaca63652f58074438a853dbd88128"
+    },
+    "daily-simeon": {
+      "blocks": 1,
+      "cuSha256": "a44b08b08a12d9c72f86f7bdfde6341ba6b61bc852e7f8d3f9cfe2df19d58be9",
+      "translitSha256": "742cb99bd13e95ebb1dae4c632fdc79255eee5e9c494c14dc9f304de7a67db0a",
+      "sourceSha256": "182ea7440ffb5f898a0ea68763d67be8fc113e7d3a007cce4fcd51384326520b"
+    },
+    "daily-creed": {
+      "blocks": 2,
+      "cuSha256": "143e34724592fcd3e360fc19b11dc12aeeb177c0ebac0484a8bc997249bc80be",
+      "translitSha256": "96cac98eff0f027576eac26739df7f5d2eaea5904d78183b610eaa51737db103",
+      "sourceSha256": "ad5c4468af399a2f585e453d1e4b33b75f18f4564bebfd7f60456dc4413aff68"
+    },
+    "daily-heavenly-king": {
+      "blocks": 2,
+      "cuSha256": "77fba8b7de9a7913305dddccb224c2ad9c9b80bf6f44be69cbc8d360cd017db0",
+      "translitSha256": "6727e3e5105ab74bea25a879e8f622315ce8bf0b94a14da3465b506ae3274a2a",
+      "sourceSha256": "8ff042c3669e057dad719790f0df1e5cf5c4421cd6ee534d992cbd3b3cb0d430"
+    },
+    "daily-trisagion": {
+      "blocks": 1,
+      "cuSha256": "b0559af5fa94c5cc33b5838dec09e12b4d5b70565043df297648127b671f65d3",
+      "translitSha256": "4cad6f15394ce0cc42c2f656ddb6f7743666548c03a349137ca27edae3b6d309",
+      "sourceSha256": "15beae8101e12d86f240395974b3559b1797e44c2cc281665e2b583abbe155bf"
+    },
+    "daily-trinity": {
+      "blocks": 1,
+      "cuSha256": "4a72cb0676ada53ca595e180ae4f8a977d92c493e6f911a4500e0ae8198a7b1f",
+      "translitSha256": "fef266ac318f6ec6feb6e47b4f598bd53e6a892c764c5cc06427681f64afd149",
+      "sourceSha256": "7988a9cdd83257265e7769ec746643298a5f170f98db9cca973e0f2858b2d96d"
+    },
+    "daily-doxology": {
+      "blocks": 1,
+      "cuSha256": "99ad1f2549d8a114e7439c3d61f835f0ed0585346a5dc984d2745c93aa9d442a",
+      "translitSha256": "46f87fde38ce279692f9e12d100d4dc7e8153e13a85568f19490f5f94399c338",
+      "sourceSha256": "15beae8101e12d86f240395974b3559b1797e44c2cc281665e2b583abbe155bf"
+    },
+    "daily-lords-prayer": {
+      "blocks": 1,
+      "cuSha256": "131cab1fae27eede3d7df03423f48a7ad2665047cf68b60f3cbacef7482d9c71",
+      "translitSha256": "3629aa1a43c16bab3f99db0abe0e57639c3112ea4f0c2cc06c67e181e8b2e2d3",
+      "sourceSha256": "dd00c7d7aa84f0c5b8b8ae4b52a2f665152e8ec45cd7dc4c5dd8a0b971df6cdc"
+    },
+    "daily-ephrem": {
+      "blocks": 13,
+      "cuSha256": "e0ae35078a0a7c5519293d41cce6fc31acd6786470a2cb508b4652553b969090",
+      "translitSha256": "c2d1eac17694d7d2045488386881943a67894e0beb4a643e0858341f10f71af1",
+      "sourceSha256": "5219226add3d5e388340e918c254db1cd17615112a80d8191739c2ff76f515e2"
+    },
+    "daily-worship": {
+      "blocks": 3,
+      "cuSha256": "46c60d0b4a373d2733592d8f4c53f59134a6e6567a2d40f0821e1555c97de38d",
+      "translitSha256": "c843c9e04caac8508411552dca0eb120596ce9df957afe548ba9ed0919fa81ba",
+      "sourceSha256": "dd00c7d7aa84f0c5b8b8ae4b52a2f665152e8ec45cd7dc4c5dd8a0b971df6cdc"
+    },
+    "daily-travel": {
+      "blocks": 2,
+      "cuSha256": "c6a5ce0d671ceec7f4033ded0eca29dfe9b8f0207b21778661a89a8aec1ee73e",
+      "translitSha256": "2172007068b79a6358e8b4a7aef4b7e636fd51c12e46f0e67d058ef658685eab",
+      "sourceSha256": "53481bd29873cb6014f3e2770a31bbcdc3f2ef269cf65734a017cce94dbd0177"
+    },
+    "communion-preparation": {
+      "blocks": 82,
+      "cuSha256": "ed5ac055e6ea02b76cfef353b9244b87209bbc882e4b25c92dd2368afc0efaae",
+      "translitSha256": "05b72b5a6cbe953fcae0d67f24b4729a682fd77d8eadba2944000a6207024921",
+      "sourceSha256": "1b2e106e7bf62e3695ba8cb18607ffb0ce15058e77e21f5b698fb467f69286af"
+    },
+    "communion-thanksgiving": {
+      "blocks": 15,
+      "cuSha256": "bd8cb541c8fb4b7c1cd4d76e70e2c1c377eb5dd8eb4b7d01dd38995f4585517d",
+      "translitSha256": "8433d57a09b60fa76402d6c06e77d6b226eac30ef48e77a22d43ab2dc3a8f281",
+      "sourceSha256": "5fd581118057daf33dab33f65d6ea96eb2505575d6fd51f2c869aff9b4d7a7bc"
+    },
+    "communion-metaphrastes-1917": {
+      "blocks": 3,
+      "cuSha256": "822942c2aa1afe26623b10cbc15f4d160dda142ce3dfc84377280181302e5066",
+      "translitSha256": "bd62340321fda85577d6468486f7fb5cf96deb4c34ea46ad7fc1b03735d7a39e",
+      "sourceSha256": "cac0555d730e6cf0b2388ffe40b79e379905e60f699fea303cacc250784717a7"
+    },
+    "repentance-ephrem": {
+      "blocks": 3,
+      "cuSha256": "7a89bcc54c66c83c42c4883c627403e8f5ca316dfdff8f3e9f90971f01a588b0",
+      "translitSha256": "6f0eaecb019a38f17ca373071a4f2eeed1aa57b7aa1d63730adfcd234f273b28",
+      "sourceSha256": "e1a7aff1b8fd16a1cb73849c88ed1b1caf41d365a01bfe0533d40229dce9b49b"
+    },
+    "theotokos-angelic-greeting": {
+      "blocks": 1,
+      "cuSha256": "e58290eb387c1cc8c38986b74d2412c4d216b026dc4c74edefdfc39879ea29c2",
+      "translitSha256": "040633b09f5fcfc0a2fcd2417f5785f0f6e12f3c6266f5eac06ece2303573d17",
+      "sourceSha256": "75b9e35c79efbda0384a0152cd804b40bede0429392c459da864ad5a195cde64"
+    },
+    "theotokos-axion": {
+      "blocks": 1,
+      "cuSha256": "1a9515ba5326d151e1e1a711793a6fb7ada33110c455ccbaff799c89a0ed00f8",
+      "translitSha256": "447934392f2897dd34bb1c61594aa72a9c6c950df716eb3d9d6df2bb5e45ee01",
+      "sourceSha256": "d69d763522990c558822f89e2ef8888b5849deb9d6b152f45a481541c95980a8"
+    },
+    "theotokos-more-honourable": {
+      "blocks": 1,
+      "cuSha256": "c11c308f89defe77db7897df21ee785ddafc6feb3dbbe3c6287e68d4725a2e60",
+      "translitSha256": "e9024a73ee8f421cd811d425ab98808b19e6f9304c4111680978d139750f70d1",
+      "sourceSha256": "4491698e76c7dc348a3ac849f8cd41a7d3eaca63652f58074438a853dbd88128"
+    },
+    "canon-communion": {
+      "blocks": 74,
+      "cuSha256": "ae72c8e47bd93117a6ade86c0485d72f673663bcdcae1094ece10482e71b9ca4",
+      "translitSha256": "c073162ff5a29a03ca2fef231ce388515b73b44f95011a0e3818badf5b0144e8",
+      "sourceSha256": "b7262dc126aca49caaa45081b101ff7050a025ffaccf8dadfc55d8091ddc4b63"
+    },
+    "canon-guardian-angel": {
+      "blocks": 60,
+      "cuSha256": "5488599245c1079cc5a178b59a25e137425817109b89b1051064a0d73f2ef11b",
+      "translitSha256": "72d91cdcac990fa2434efd87e9b5ddfc8d4c15f803d99f7071db9f58779d3005",
+      "sourceSha256": "4bce4343341168d485bcfe3c3c99066943f8e0ed06ba7a00032635d90239da93"
+    },
+    "canon-theotokos": {
+      "blocks": 79,
+      "cuSha256": "2293a924d386796383e76db95602ffe1a4cc6b25f73aa42f93ae42395cea409e",
+      "translitSha256": "8a47bebd0d6d687d6a4939a1939bd183e4914f5ef7a367f9308a0bba0b56d02d",
+      "sourceSha256": "24b49fc25a67417769b7146510681de7058662a38007964ed740a2b9c3e50cef"
+    },
+    "canon-cross": {
+      "blocks": 66,
+      "cuSha256": "1660b262416d56c33ce4e48d94b81d350dcb4bcc697e3111dafadb72eee09ba1",
+      "translitSha256": "9ff8081f710897f13f7ed94659742ece30ef3e5eacbbd69f29d2677804361d48",
+      "sourceSha256": "e0985b27f00878baacad0102a68f163f12c7b9fa0f2a9e779fa4c7ba542ffa29"
+    },
+    "canon-precursor": {
+      "blocks": 61,
+      "cuSha256": "472d544975081acd5497335a5af891f7ec0d0950b866ff28447d654d36afda44",
+      "translitSha256": "ea9a8a370327e247608b822aa79c2863b90c93f1317ddc3c2abd02212e1cee67",
+      "sourceSha256": "9bc821b97a62ee7eb513bbd4dd6ded1c8e20634f1005b9cbe48f1f88dc4e5d8e"
+    },
+    "canon-archangel": {
+      "blocks": 58,
+      "cuSha256": "94ddd28c8872cab5af2786dbf58b68c055539b6d04f737320da7fea482a39ddd",
+      "translitSha256": "7b7b1c3280c75f956b8482fa5fd99955994252a2c0098d0d5fc28ab99a77996d",
+      "sourceSha256": "b85754b4dd015db8323f577dba3ed742c8c1473f5e11aeb41d60502ebaf8022c"
+    },
+    "canon-all-saints": {
+      "blocks": 57,
+      "cuSha256": "ccafd955a030a1c754f264a3380515acc82fc59208affcb64d8f2669245cad9a",
+      "translitSha256": "16b1a720006ad030be15232759d1c9248c97636aa9e245d1c5a130b573453a97",
+      "sourceSha256": "1fcbf8a1de1a0a9bf7373f29f63e7be92df9d3afb9d3679c7d144db6cca890eb"
+    },
+    "akathist-theotokos": {
+      "blocks": 29,
+      "cuSha256": "e5f76b8144c258178b181cd69a0bef2c92221d1f041cd72ab0f93c4d8a34eb40",
+      "translitSha256": "24223a40bee3fe415193e76193a20db62ea8d04b954bf36c1b410bf48f67dd90",
+      "sourceSha256": "5b53dc2639690445b625270b8c4fcee0667ab47c2f8f71c2aee6d70c0e364a16"
+    },
+    "akathist-jesus": {
+      "blocks": 31,
+      "cuSha256": "2340cc6deaf2d4968210d6b8f648b7d047bc71b35a3d768ba409c3b206f78e35",
+      "translitSha256": "e67f5afb8613d4a5d7af5cd594af392612d3a20fbb9cba540513e3339541bd98",
+      "sourceSha256": "c38e64861adeabe573d57863fc9408c79f7e15a7c25a23c49a8c0bd123284936"
+    },
+    "psalm-50": {
+      "blocks": 5,
+      "cuSha256": "3610eebbd9dbf2a0a30ae3e36733630fcb053d6e040ee0c169e11a188d37a3b9",
+      "translitSha256": "1c6b65134a66a49b433f06c8dda20d3a7ab82841d4bc2c2d5a5d3e291df1cfe1",
+      "sourceSha256": "11bfe0a4c02cd1c5ab8798f727db8090e0ad9f0ccae3921b589d497e40b73043"
+    },
+    "psalm-22": {
+      "blocks": 7,
+      "cuSha256": "be85d33d87451b10a37ac1bf84b6c6e0b65a467016b524ba53ebba2caf15a3cf",
+      "translitSha256": "a6a20e9a554b4c20437dc71eba892685daba9741dd5e9dcac81268a56f19bccd",
+      "sourceSha256": "bb999d85496fe721e4c9ea8adfb3fdacb3f20fe8e61f38f25909591ebea78a19"
+    },
+    "psalm-26": {
+      "blocks": 15,
+      "cuSha256": "f8271f0bd6d1a7bea7183e5199e9caf522f238df400484151dc641fe51be2b31",
+      "translitSha256": "427906cf8dae5c286288e4012becb7b61012784b65dffca4df615926152ddf7a",
+      "sourceSha256": "f2e41f2086249e7bc4a52e0a76602c2cc729eea196dd2bc45b8ca02c50dc6733"
+    },
+    "psalm-90": {
+      "blocks": 17,
+      "cuSha256": "2630054498e619ad799e2337b93ad8c7fd45dc623cdfccfb539a7b3168250f03",
+      "translitSha256": "3fc2edec7e607bc63b21c432e2ac89ff9ca32faa4a1a048740ee3e1f3bbeb6b1",
+      "sourceSha256": "7ab05f19291552083e1f395b0f13ab78cc3052f5a922d0f467272a8cc5ac6284"
+    },
+    "psalm-102": {
+      "blocks": 23,
+      "cuSha256": "8a04addeaf717f5451fae2899046b3cd5a1cced88aa28a7e22e8ad3b196f6686",
+      "translitSha256": "31eb0dff820e773140d85da18f07bdd6be6c9195747f6cd59b1d3a9fd9683fe9",
+      "sourceSha256": "3a0cde9e7e8178572a7327e6ac20c06894864181dca1002834a571529c284400"
+    },
+    "psalm-130": {
+      "blocks": 4,
+      "cuSha256": "b7fad567227ac10007f0363a3fef4a6f2c5ace24c31f97158f20a59c0bf41bb5",
+      "translitSha256": "64d5e0be436c4e9668b586f54ee62da04e3ea2505af3f18429aba87e0a12576f",
+      "sourceSha256": "b4b39268ed62f57eafe4b74478ff331d58a72cb755ab6b4f81b9fc1e940d75f7"
+    },
+    "psalm-142": {
+      "blocks": 13,
+      "cuSha256": "801427c70d3673976e7cd50c7bd9e15305c0c86fbb8c2043f70e214f5281c1dd",
+      "translitSha256": "6a35bf745b32d73d37930309e6501b387607b16f1ca95a4fb45523fe0509d9ff",
+      "sourceSha256": "fe49a58f818f074ccb24844bc400770d6b84a17212466096d6dee5e923206f26"
+    },
+    "needs-patron-saint": {
+      "blocks": 1,
+      "cuSha256": "ff583ac11b4502d58cacb38bb20a919bbd25f30091eb9a1cfe81635f266fbaa1",
+      "translitSha256": "220c75beb633a17d53af80c919fa61c5f3a754c89353bfad63df1139af391d63",
+      "sourceSha256": "5a7063fa34c653152289c7146b2d424cc1ce04f3737d1643fe3e19b09d667049"
+    },
+    "needs-country": {
+      "blocks": 1,
+      "cuSha256": "304c987fb938ca0139ad3841ae180376264a62f9850f3601ba2f978e482df317",
+      "translitSha256": "a590a0745d3d9fe6f2d957f73191cc8cb8ce9f5897701bafdbb829d20f39a03e",
+      "sourceSha256": "5a7063fa34c653152289c7146b2d424cc1ce04f3737d1643fe3e19b09d667049"
+    },
+    "needs-living": {
+      "blocks": 1,
+      "cuSha256": "60cd3246b165820ff4553e71451aa625997c99f08cc237ce3afe2580da47b736",
+      "translitSha256": "09991ed6da53a3d10c71f3f45d2c32723281772cd71e58732a868d58135afd5b",
+      "sourceSha256": "a0219dcb90d6fa36138e6c231d27fa498e887740728a9306a30e4d01fa4595d1"
+    },
+    "needs-guardian-angel": {
+      "blocks": 1,
+      "cuSha256": "7da6dbe75c90d1ddcff1f79d9102a8d841cd45fa3478865b4c061414316f99b2",
+      "translitSha256": "97bc812aa3a0f9d9175526ea34c17517e99f14138379bb3dde02a127051c4947",
+      "sourceSha256": "ca86679d6e899e0801e53e0daa581e30ea33afb75e23aaea4499e4af38a774ab"
+    },
+    "needs-family": {
+      "blocks": 2,
+      "cuSha256": "8b7d14fa10627ddd62684767fe3f25089269eb12da05b785c1f3ba17a6b0c1d5",
+      "translitSha256": "cf2e35f68e9f05ad1fe388a05adf38985a4d7665168fad6e57d8fe924dd162a0",
+      "sourceSha256": "53481bd29873cb6014f3e2770a31bbcdc3f2ef269cf65734a017cce94dbd0177"
+    },
+    "needs-sick-afflicted": {
+      "blocks": 2,
+      "cuSha256": "6cd3a7e886799ac9704de343477fa0edfd543f05f20d26d316d93982eef9afce",
+      "translitSha256": "1c89d61a31e37a6651c01cf15a2da6f2425f6fd26061e36533267d51c47cd15d",
+      "sourceSha256": "53481bd29873cb6014f3e2770a31bbcdc3f2ef269cf65734a017cce94dbd0177"
+    },
+    "needs-enemies": {
+      "blocks": 2,
+      "cuSha256": "c6d5f575c4ab45c5b725d30321af8933189d186b450b90cc6ce2fcd7ee314410",
+      "translitSha256": "4f6cc64dba668f09a45fddd9adf720a288e1464e8c2324dfa6dc121d3f92bc0d",
+      "sourceSha256": "53481bd29873cb6014f3e2770a31bbcdc3f2ef269cf65734a017cce94dbd0177"
+    },
+    "needs-return-to-faith": {
+      "blocks": 2,
+      "cuSha256": "19ad0364ce25402d74df543d0fcae704808ec5461d07a4095ddfac8bde98df47",
+      "translitSha256": "149eaa8e6f32e6132324f42f5d95152bdf20c3d68e26e9f1c50e15e4e4bf0ff5",
+      "sourceSha256": "53481bd29873cb6014f3e2770a31bbcdc3f2ef269cf65734a017cce94dbd0177"
+    },
+    "departed-prayer": {
+      "blocks": 1,
+      "cuSha256": "4f570eceec4eca2f8490741824c24b48f9cf37f7ca36f7f63a3fa1948a2b8e75",
+      "translitSha256": "2272c02ef776f4961145d52b79eb9eb76cfcee14233f9381d3af6e10c6b2d16c",
+      "sourceSha256": "75b9e35c79efbda0384a0152cd804b40bede0429392c459da864ad5a195cde64"
+    },
+    "departed-parents": {
+      "blocks": 2,
+      "cuSha256": "5ba54ab2da11fb070414222ceb972b83af05c8f2bedf5155a24af5ebea6d96f4",
+      "translitSha256": "abf0cb860442a9b566587566cca5cb04e9d35b763e649fd6e0ca961a68fc6301",
+      "sourceSha256": "81446621c6ddca8632f8b7ac7972c9c1f313956a068bf629322d1fc27204285f"
+    },
+    "departed-all": {
+      "blocks": 2,
+      "cuSha256": "963a9012b13f32251ed59863a307802d775ea224aba91f0b3a6c7f74aae4917e",
+      "translitSha256": "8fb16f6ab8cb36cb22ce6799b97cebbc1ea86326407b19b00e4f912f10efcbbe",
+      "sourceSha256": "81446621c6ddca8632f8b7ac7972c9c1f313956a068bf629322d1fc27204285f"
+    },
+    "paschal-hours": {
+      "blocks": 27,
+      "cuSha256": "bf94755f8216199f5ba17c60f8703308dd01d957bf2a3987a7f451bd7e20eb34",
+      "translitSha256": "1b58daf5246497d8a3f7e124c4c1236f782372cadea76d911071688b120d36c8",
+      "sourceSha256": "9c1bd83ff544e50c9ce57089f506ac95bc562762dd976260e437dabea4617546"
+    }
+  },
+  "entryCount": 52,
+  "blockCount": 997,
+  "blockTypes": {
+    "rubric": 81,
+    "text": 787,
+    "heading": 129
+  },
+  "stressCount": 16622,
+  "numeralCount": 301,
+  "wordCount": 26037
+}
