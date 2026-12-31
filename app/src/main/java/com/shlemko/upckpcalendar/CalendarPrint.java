@@ -283,9 +283,11 @@ final class CalendarPrint {
         android.content.Context ctx=a.getApplicationContext();
         LinearLayout body=ui.page();
         TextView status=ui.body(tr(en,"Створення попереднього перегляду…","Preparing preview…"),ui.muted);
+        status.setTag("pdf_preview_status");
         status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         body.addView(status);
         ImageView picture=new ImageView(a);picture.setAdjustViewBounds(true);picture.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        picture.setTag("pdf_preview_page");
         picture.setContentDescription(tr(en,"Сторінка PDF","PDF page"));
         body.addView(picture,new LinearLayout.LayoutParams(-1,-2));
         CalendarDialog dlg=new CalendarDialog(a,tr(en,"Попередній перегляд PDF","PDF preview"),ui.scroll(body));

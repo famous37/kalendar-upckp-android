@@ -142,9 +142,9 @@ public class PrintFormTest {
         onView(withContentDescription("Кольоровий друк")).inRoot(isDialog())
             .perform(ReaderTestActions.safeScrollTo(),click());
         onView(withText("Перегляд PDF")).inRoot(isDialog()).perform(click());
-        waitForPage("1 / 2");
+        waitForPage("Сторінка 1 із 2 · перейти");
         onView(withText("Наступна сторінка")).inRoot(isDialog()).perform(click());
-        waitForPage("2 / 2");
+        waitForPage("Сторінка 2 із 2 · перейти");
         // Both the form and its preview own a close button. Close only the
         // topmost window via Back; reopening must not switch the edition.
         androidx.test.espresso.Espresso.pressBack();

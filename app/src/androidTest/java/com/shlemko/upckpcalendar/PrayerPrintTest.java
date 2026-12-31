@@ -38,7 +38,6 @@ import static androidx.test.espresso.action.ViewActions.*;
 import static androidx.test.espresso.matcher.RootMatchers.isDialog;
 import static androidx.test.espresso.matcher.ViewMatchers.*;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
-import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.allOf;
 import static org.junit.Assert.*;
@@ -197,19 +196,29 @@ public final class PrayerPrintTest {
             assertTrue(a.prayerBook.reading());
         });
         menu("daily-creed","whole",1);
-        // The actual PDF preview renders and parses a native PDF, not an
-        // imitation. Wait for its real page counter.
+        // Parse the same exact selected native edition independently.
+        // The actual preview must display that page count and rendered ink;
+        // a dialog opening or a placeholder/old counter is not enough.
+        int expectedPages=creedPreviewPageCount();
         onView(withText("Перегляд PDF")).inRoot(isDialog()).perform(click());
-        long limit=SystemClock.uptimeMillis()+120000;
-        boolean preview=false;
-        while(SystemClock.uptimeMillis()<limit){
-            try{onView(withText(containsString("1 / "))).inRoot(isDialog()).check(matches(isDisplayed()));preview=true;break;}
-            catch(androidx.test.espresso.NoMatchingViewException|AssertionError notReady){SystemClock.sleep(150);}
-        }
-        assertTrue("Actual prayerbook PDF preview opened",preview);
+        android.graphics.Bitmap first=waitForRenderedPrayerPage(1,expectedPages);
+        onView(withText("Наступна сторінка")).inRoot(isDialog()).perform(click());
+        android.graphics.Bitmap second=waitForRenderedPrayerPage(2,expectedPages);
+        assertNotSame("Next page replaces the actual rendered bitmap",first,second);
+        onView(withText("Попередня сторінка")).inRoot(isDialog()).perform(click());
+        assertNotSame("Previous page renders the cover again",second,waitForRenderedPrayerPage(1,expectedPages));
         androidx.test.espresso.Espresso.pressBack();
+        rule.getScenario().onActivity(a->{
+            assertNotNull(a.calendarPrintForm);
+            android.os.Bundle draft=a.calendarPrintForm.get();
+            assertEquals("daily-creed",draft.getString("prayer"));
+            assertEquals("whole",draft.getString("section"));
+            assertEquals("uk",draft.getString("mode"));
+            assertEquals(1,draft.getInt("scope"));assertEquals(0,draft.getInt("paper"));
+            assertNull(a.pendingCalendarPrint);
+        });
         onView(withText("Створити PDF")).inRoot(isDialog()).perform(click());
-        limit=SystemClock.uptimeMillis()+120000;boolean picker=false;
+        long limit=SystemClock.uptimeMillis()+120000;boolean picker=false;
         while(SystemClock.uptimeMillis()<limit){
             for(String line:shell("dumpsys activity activities").split("\n"))
                 if(line.contains("ResumedActivity")&&line.contains("documentsui")&&
@@ -250,6 +259,58 @@ public final class PrayerPrintTest {
             catch(IOException expected){}
         });
         androidx.test.espresso.Espresso.pressBack();
+    }
+    private static int creedPreviewPageCount()throws Exception{
+        Context ctx=context();
+        PrayerPrintPdf.Edition edition=PrayerPrintModel.load(ctx,"uk","daily-creed","");
+        CalendarPrint.Prepared prepared=CalendarPrint.prepare(ctx,
+            out->PrayerPrintPdf.write(ctx,edition,PrayerPrintPdf.A5,out,null),null);
+        try(ParcelFileDescriptor fd=ParcelFileDescriptor.open(prepared.file,ParcelFileDescriptor.MODE_READ_ONLY);
+                android.graphics.pdf.PdfRenderer pdf=new android.graphics.pdf.PdfRenderer(fd)){
+            int pages=pdf.getPageCount();assertTrue("Creed includes cover, contents, prayer and colophon",pages>=4);
+            return pages;
+        }finally{prepared.file.delete();}
+    }
+    private static android.graphics.Bitmap waitForRenderedPrayerPage(int page,int total){
+        long deadline=SystemClock.uptimeMillis()+120000;
+        final String expected="Сторінка "+page+" із "+total+" · перейти";
+        final String[] actual={"<preview status absent>"};
+        final boolean[] ready={false};
+        do{
+            try{
+                onView(withTagValue(is((Object)"pdf_preview_status"))).inRoot(isDialog()).check((view,error)->{
+                    if(error!=null)throw error;
+                    actual[0]=((TextView)view).getText().toString();
+                    ready[0]=expected.equals(actual[0])&&view.isEnabled();
+                    if(!actual[0].equals("Створення попереднього перегляду…")
+                            &&!actual[0].matches("Сторінка \\d+ із "+total+" · перейти"))
+                        fail("Native prayer PDF preview reported: "+actual[0]);
+                });
+            }catch(androidx.test.espresso.NoMatchingViewException notReady){ready[0]=false;}
+            if(ready[0])break;
+            SystemClock.sleep(100);
+        }while(SystemClock.uptimeMillis()<deadline);
+        assertTrue("Rendered prayer PDF page: expected "+expected+", actual "+actual[0],ready[0]);
+        onView(withTagValue(is((Object)"pdf_preview_status"))).inRoot(isDialog())
+            .check(matches(allOf(withText(expected),isDisplayed())));
+        final android.graphics.Bitmap[] bitmap={null};
+        onView(withTagValue(is((Object)"pdf_preview_page"))).inRoot(isDialog()).check((view,error)->{
+            if(error!=null)throw error;
+            assertTrue(view.isShown());
+            android.graphics.drawable.Drawable drawable=((android.widget.ImageView)view).getDrawable();
+            assertTrue("The actual PDF preview has a bitmap",drawable instanceof android.graphics.drawable.BitmapDrawable);
+            bitmap[0]=((android.graphics.drawable.BitmapDrawable)drawable).getBitmap();
+            assertNotNull(bitmap[0]);assertFalse(bitmap[0].isRecycled());
+            assertEquals(Math.round(420*1.5f),bitmap[0].getWidth());
+            assertEquals(Math.round(595*1.5f),bitmap[0].getHeight());
+            int ink=0;
+            for(int y=0;y<bitmap[0].getHeight();y+=4)for(int x=0;x<bitmap[0].getWidth();x+=4){
+                int rgb=bitmap[0].getPixel(x,y);
+                if((rgb&0x00ffffff)!=0x00ffffff)ink++;
+            }
+            assertTrue("Rendered native PDF page is not blank",ink>50);
+        });
+        return bitmap[0];
     }
     private static PDPageXYZDestination destination(PDAnnotation annotation)throws Exception{
         assertTrue(annotation instanceof PDAnnotationLink);
