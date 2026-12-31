@@ -103,13 +103,34 @@ try {
     await pg.goto(base+'#date=2027-04-07&style=julian');
     await pg.locator('.day-main .actions button').first().waitFor();
     await pg.locator('nav:visible [data-view=prayerbook]').click();
-    const catalogue=pg.locator('#prayerbook');
+    const catalogue=pg.locator('#prayerbook'),cataloguePrint=pg.locator('header .toolbar #prayerbookPrint');
     await catalogue.locator('.prayer-group').first().waitFor();
+    assert(await cataloguePrint.isEnabled());assert(await cataloguePrint.isVisible());
+    assert.equal(await catalogue.locator('[data-prayer-print]').count(),0);
+    const checkPrayerOptions=async(scope,scopes)=>{
+      const form=pg.locator('[data-prayer-print-form]');assert(await form.isVisible());
+      assert.equal(await form.locator('#ppscope').inputValue(),scope);
+      assert.deepEqual(await form.locator('#ppscope option').evaluateAll(items=>items.map(x=>x.value)),scopes);
+      assert.deepEqual(await form.locator('#ppmode option').evaluateAll(items=>items.map(x=>x.value)),['uk','en','cu','cu-uk']);
+      assert.deepEqual(await form.locator('#ppsize option').evaluateAll(items=>items.map(x=>x.value)),['A5','A4']);
+      assert.equal(await form.locator('#ppmode').inputValue(),lang);
+      assert.equal(await form.locator('#pdfResult a[download]').count(),0,'Printer opens choices, never auto-generates');
+      assert.equal(await form.getAttribute('aria-busy'),null);
+    };
+    await cataloguePrint.click();await checkPrayerOptions('all',['all']);await pg.keyboard.press('Escape');
+    assert(await catalogue.isVisible());assert(await cataloguePrint.evaluate(el=>document.activeElement===el));
+    await catalogue.locator('[data-prayer-category=morning]').click();await cataloguePrint.click();
+    await checkPrayerOptions('all',['all']);await pg.keyboard.press('Escape');
+    assert(await catalogue.locator('[data-prayer-groups]').isVisible());await catalogue.locator('[data-prayer-groups]').click();
     const p=prayerbook.prayers.find(p=>p.id==='morning-rule'),rows=prayerSections.prayers[p.id][lang];
     await catalogue.locator('[data-prayer-search]').fill(p.languages[lang].title);
     await catalogue.locator('[data-prayer-id="morning-rule"]').click();
     const list=pg.locator('#prayerSections');assert.equal(await list.locator('[data-prayer-section]').count(),rows.length);
     assert.deepEqual(await list.locator('[data-prayer-section]').allTextContents(),rows.map(r=>r.title));
+    const rulePrint=pg.locator('#dialog .dialog-head [data-prayer-print=rule]');assert(await rulePrint.isVisible());
+    assert.equal(await list.locator('[data-prayer-print]').count(),0);await rulePrint.click();
+    await checkPrayerOptions('rule',['all','rule']);await pg.keyboard.press('Escape');
+    assert(await list.isVisible());assert(await rulePrint.evaluate(el=>document.activeElement===el));
     const section=rows[1];await list.locator('[data-prayer-section="'+section.id+'"]').click();
     const reader=pg.locator('#prayerReader');assert.equal(await reader.getAttribute('data-prayer-section'),section.id);
     assert.equal(await reader.locator('article h3').textContent(),section.title);
@@ -117,10 +138,10 @@ try {
     assert.equal(await pg.locator('#dialog .dialog-head [data-prayer-share]').count(),1);
     assert.equal(await reader.locator('[data-prayer-share]').count(),0);
     const selectedText=(await reader.locator('[data-prayer-block]').allTextContents()).join('');
-    await reader.locator('[data-prayer-print=section]').click();
+    assert.equal(await reader.locator('[data-prayer-print]').count(),0);
+    const sectionPrint=pg.locator('#dialog .dialog-head [data-prayer-print=section]');assert(await sectionPrint.isVisible());
+    await sectionPrint.click();await checkPrayerOptions('section',['all','rule','section']);
     const prayerPrint=pg.locator('[data-prayer-print-form]');
-    assert.equal(await prayerPrint.locator('#ppscope').inputValue(),'section');
-    assert.equal(await prayerPrint.locator('#ppmode').inputValue(),lang);
     await prayerPrint.locator('button[type=submit]').click();
     await prayerPrint.locator('#pdfResult a[download]').waitFor({timeout:90000});
     const proof=await pg.evaluate(async({entryId,sectionId})=>{
@@ -149,6 +170,7 @@ try {
     assert.ok(compact(proof.body).includes(compact(selectedText)),'Exact selected prayer in actual PDF');
     await pg.keyboard.press('Escape');
     assert.equal(await reader.getAttribute('data-prayer-section'),section.id);
+    assert(await sectionPrint.evaluate(el=>document.activeElement===el));
     await reader.locator('[data-prayer-font="1"]').click();
     await reader.locator('[data-prayer-language="'+other+'"]').click();
     assert.equal(await reader.getAttribute('data-prayer-section'),section.id,'Shared semantic section survives language switch');
@@ -634,8 +656,11 @@ try {
     await page.locator(selector+' [data-view=prayerbook]').click();
     await page.locator('#prayerbook .prayer-group').first().waitFor();
     assert.equal(await page.locator(selector+' [data-view=prayerbook]').getAttribute('aria-current'),'page');
+    assert(await page.locator('#prayerbookPrint').isVisible());assert(await page.locator('#prayerbookPrint').isEnabled());
+    assert(await page.locator('#prayerbookPrint').evaluate(el=>{const r=el.getBoundingClientRect();return r.width>=44&&r.height>=44&&r.right<=innerWidth&&r.left>=0}));
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'Prayer book overflow '+width);
     await page.locator(selector+' [data-view=day]').click();
+    assert(await page.locator('#prayerbookPrint').isHidden());
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'Navigation overflow '+width);
   }
   for(const [width,height] of [[320,568],[980,2020],[1200,850]]){

@@ -56,6 +56,7 @@ final class PrayerBookPage {
             return ui.scroll(page);
         }
         state.begin(a.prefs,ChurchDate.language);
+        a.prayerPrintAvailable=true;
         page.addView(languageControls());
         if("cu".equals(state.language)){
             ui.above(page,letteringControls(),8);
@@ -64,8 +65,6 @@ final class PrayerBookPage {
                     "Ukrainian lettering is unavailable."),ui.muted),6);
             }
         }
-        LinearLayout print=ui.link(R.drawable.ic_print,tr("Молитовник у PDF","Prayer book PDF"),"",()->PrayerPrint.show(a));
-        print.setTag("prayerbook_pdf");ui.above(page,print,8);
         PrayerBookCorpus.Prayer selected=state.entryOpen()?corpus.prayer(state.selected):null;
         if(state.entryOpen()&&selected==null)state.close();
         if(selected!=null){

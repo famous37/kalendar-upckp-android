@@ -579,15 +579,25 @@ dialog[data-kind=reader] .dialog-body>.rubrics{max-inline-size:var(--reading-wid
 .prayer-section-row svg{color:var(--accent)}
 .dialog-head .prayer-share{touch-action:manipulation;flex:none}
 @media(prefers-reduced-motion:no-preference){dialog[data-panel=prayerText] .dialog-body{animation:calendar-in .19s cubic-bezier(.2,0,0,1)}}
-/* Three reader controls must never force a split word in the title. */
-dialog[data-panel=prayerText] .dialog-head{gap:4px;padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right))}
-dialog[data-panel=prayerText] #dialogTitle{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(.95rem,3.9vw,1.25rem)}
-
-/* Prayer-book printing is a contextual action, not another devotional page. */
-.prayer-titlebar{display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-width:0}
-.prayer-titlebar>h1,.prayer-titlebar>h3{flex:1;min-width:0;overflow-wrap:anywhere}
-.prayer-titlebar>.prayer-print-action{flex:none;align-self:center}
+/* A single printer action belongs to the current screen's sticky toolbar.
+   Keep full touch targets and the reader title readable on narrow displays. */
+#prayerbookPrint[hidden]{display:none}
+.toolbar:has(#prayerbookPrint:not([hidden])){padding-block:3px}
+.toolbar:has(#prayerbookPrint:not([hidden])) .brand{line-height:1.3}
+.prayer-print-action{flex:none;touch-action:manipulation}
 .prayer-print-action svg{stroke-width:1.65}
+dialog[data-panel=prayerText] .dialog-head,dialog[data-panel=prayerSections] .dialog-head{gap:4px;padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right))}
+dialog[data-panel=prayerText] #dialogTitle{min-width:0;overflow-wrap:anywhere;font-size:clamp(.95rem,3.9vw,1.25rem)}
+@media(max-width:360px){
+  .toolbar:has(#prayerbookPrint:not([hidden])) .brand{font-size:clamp(16px,4.8vw,1rem)}
+  .prayerbook h1{font-size:clamp(1.5rem,7vw,2rem)}
+  dialog:is([data-panel=prayerText],[data-panel=prayerSections]) .dialog-head:has(.prayer-print-action){display:grid;grid-template-columns:repeat(4,minmax(44px,1fr));align-items:center}
+  dialog:is([data-panel=prayerText],[data-panel=prayerSections]) .dialog-head:has(.prayer-print-action) #dialogTitle{grid-area:2 / 1 / 3 / -1;text-align:center;white-space:normal;overflow-wrap:anywhere}
+  dialog:is([data-panel=prayerText],[data-panel=prayerSections]) .dialog-head:has(.prayer-print-action) [data-action=back]{grid-area:1/1;justify-self:start}
+  dialog[data-panel=prayerText] .dialog-head:has(.prayer-print-action) [data-prayer-share]{grid-area:1/2;justify-self:end}
+  dialog:is([data-panel=prayerText],[data-panel=prayerSections]) .dialog-head:has(.prayer-print-action) [data-prayer-print]{grid-area:1/3;justify-self:end}
+  dialog:is([data-panel=prayerText],[data-panel=prayerSections]) .dialog-head:has(.prayer-print-action) [data-action=close]{grid-area:1/4;justify-self:end}
+}
 #pdfForm[data-prayer-print-form] select{width:100%;min-width:0}
 #ppMissing[hidden]{display:none}
 

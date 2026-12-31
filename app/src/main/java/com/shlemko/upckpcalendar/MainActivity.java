@@ -45,6 +45,8 @@ public final class MainActivity extends Activity {
     SharedPreferences prefs;
     PrayerBookState prayerBook;
     Runnable prayerShareAction;
+    boolean prayerPrintAvailable;
+    private int prayerToolbarWidth=-1;
     ChurchDate date;
     int monthAnchor, dayScroll, browseFirst, browseTop;
     private int dayFirst;
@@ -182,7 +184,10 @@ public final class MainActivity extends Activity {
         // padding must never activate content visible underneath it.
         CalendarDialog.blockChromeTouches(bar);CalendarDialog.blockChromeTouches(tabs);
         shell.panels(bar,tabs);
-        bar.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->applyPanelInsets());
+        bar.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->{
+            applyPanelInsets();
+            if(r-l!=or-ol)bar.post(this::ensurePrayerToolbarWidth);
+        });
         tabs.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->{
             applyPanelInsets();
             if(r-l!=or-ol)tabs.post(this::ensureNavigationWidth);
@@ -247,6 +252,9 @@ public final class MainActivity extends Activity {
     }
     private void toolbar() {
         bar.removeAllViews();
+        bar.setOrientation(LinearLayout.HORIZONTAL);
+        bar.setGravity(Gravity.CENTER_VERTICAL);
+        prayerToolbarWidth=-1;
         boolean nested = screen == Screen.SETTINGS || screen == Screen.ABOUT || screen == Screen.ARTICLE
             ||screen==Screen.PRAYERBOOK&&prayerBook.nested();
         android.content.res.Configuration config=getResources().getConfiguration();
@@ -301,6 +309,58 @@ public final class MainActivity extends Activity {
             settingsOrigin = screen;
             navigate(Screen.SETTINGS);
         }), ui.box(48,48));
+        if(screen==Screen.PRAYERBOOK){
+            name.setTag("prayerbook_toolbar_title");
+            // A prayerbook title is a real heading, not a reduced or
+            // ellipsized label merely to make room for another action.
+            name.setMaxLines(Integer.MAX_VALUE);name.setEllipsize(null);
+            ImageButton print=null;
+            if(prayerPrintAvailable){
+                boolean en=ChurchDate.language.getLanguage().equals("en");
+                print=ui.icon(R.drawable.ic_print,ui.ink,
+                    en?"Prayer book PDF":"Молитовник у PDF",()->PrayerPrint.show(this));
+                print.setTag("prayerbook_pdf");
+                ui.cancelClickOnDrag(print);
+                bar.addView(print,ui.box(TOUCH,TOUCH));
+            }
+            fitPrayerToolbar(name,print);
+        }
+    }
+    private int prayerToolbarAvailable(){
+        int width=bar.getWidth()>0?bar.getWidth():ui.dp(getResources().getConfiguration().screenWidthDp);
+        return Math.max(1,width-bar.getPaddingLeft()-bar.getPaddingRight());
+    }
+    private void ensurePrayerToolbarWidth(){
+        if(screen==Screen.PRAYERBOOK&&bar.getWidth()>0&&prayerToolbarWidth!=prayerToolbarAvailable())
+            toolbar();
+    }
+    /** Reserve actual measured title and 48dp actions. On narrow windows or
+     * enlarged text, keep Print at the right of the title row and move the
+     * other existing actions intact to a right-aligned second glass row. */
+    private void fitPrayerToolbar(TextView title,ImageButton print){
+        int available=prayerToolbarAvailable();prayerToolbarWidth=available;
+        int natural=0;
+        for(int i=0;i<bar.getChildCount();i++){
+            View v=bar.getChildAt(i);LinearLayout.LayoutParams lp=(LinearLayout.LayoutParams)v.getLayoutParams();
+            v.measure(View.MeasureSpec.makeMeasureSpec(lp.width>0?lp.width:0,lp.width>0?View.MeasureSpec.EXACTLY:View.MeasureSpec.UNSPECIFIED),
+                View.MeasureSpec.makeMeasureSpec(lp.height>0?lp.height:0,lp.height>0?View.MeasureSpec.EXACTLY:View.MeasureSpec.UNSPECIFIED));
+            natural+=v.getMeasuredWidth()+lp.leftMargin+lp.rightMargin;
+        }
+        if(natural<=available)return;
+        java.util.List<View> first=new java.util.ArrayList<>(),second=new java.util.ArrayList<>();
+        boolean afterTitle=false;
+        for(int i=0;i<bar.getChildCount();i++){
+            View v=bar.getChildAt(i);
+            if(!afterTitle||v==print)first.add(v);else second.add(v);
+            if(v==title)afterTitle=true;
+        }
+        bar.removeAllViews();bar.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout top=ui.row();top.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout actions=ui.row();actions.setGravity(Gravity.END|Gravity.CENTER_VERTICAL);
+        for(View v:first)top.addView(v,v.getLayoutParams());
+        for(View v:second)actions.addView(v,v.getLayoutParams());
+        bar.addView(top,ui.box(MATCH,WRAP));
+        if(!second.isEmpty())bar.addView(actions,ui.box(MATCH,WRAP));
     }
     private void toggleLanguage() {
         remember();
@@ -435,6 +495,7 @@ public final class MainActivity extends Activity {
         ChurchDate shown=screen==Screen.MONTH ? new ChurchDate(monthAnchor) : date;
         ui.accent=CalendarPreferences.readBoolean(prefs,"seasonal",false)?DayAppearance.accent(shown,ui.dark,base):base;
         prayerShareAction=null;
+        prayerPrintAvailable=false;
         if(screen!=Screen.PRAYERBOOK)toolbar();
         navigation();
         CalendarMotion.reset(pageView);

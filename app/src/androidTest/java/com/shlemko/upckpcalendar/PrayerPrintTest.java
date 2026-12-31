@@ -5,6 +5,15 @@ import android.os.Build;
 import android.os.SystemClock;
 import android.os.ParcelFileDescriptor;
 import android.view.View;
+import android.graphics.Rect;
+import android.widget.ImageButton;
+import android.widget.Spinner;
+import android.widget.TextView;
+import androidx.test.espresso.UiController;
+import androidx.test.espresso.ViewAction;
+import androidx.test.espresso.action.Press;
+import androidx.test.espresso.action.Swipe;
+import org.hamcrest.Matcher;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
@@ -30,6 +39,8 @@ import static androidx.test.espresso.matcher.RootMatchers.isDialog;
 import static androidx.test.espresso.matcher.ViewMatchers.*;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.is;
+import static org.hamcrest.Matchers.allOf;
 import static org.junit.Assert.*;
 
 /** Native prayerbook entry point and the real PDF/SAF transaction. */
@@ -43,19 +54,149 @@ public final class PrayerPrintTest {
             byte[] b=new byte[4096];for(int n;(n=in.read(b))!=-1;)out.write(b,0,n);return out.toString("UTF-8");
         }
     }
-    @Test public void prayerbookFormPreviewAndCancelledDocumentPickerRetainSelection()throws Exception{
-        rule.getScenario().onActivity(a->{
-            a.navigate(MainActivity.Screen.PRAYERBOOK);a.prayerBook.showGroups();a.render();
-            a.openPrayerCategory("daily");a.openPrayer("daily-creed");
-            assertTrue(a.prayerBook.reading());
-            View print=a.getWindow().getDecorView().findViewWithTag("prayerbook_pdf");
-            assertNotNull(print);assertTrue(print.performClick());
-            assertNotNull(a.calendarPrintForm);
-            android.os.Bundle b=a.calendarPrintForm.get();
-            assertTrue(b.getBoolean("prayerbook"));assertEquals("daily-creed",b.getString("prayer"));
-            assertEquals(1,b.getInt("scope"));assertEquals(0,b.getInt("paper"));
-            assertNull(a.pendingCalendarPrint);
+    private static void toolbarIcon(){
+        onView(withTagValue(is((Object)"prayerbook_pdf"))).check((view,error)->{
+            if(error!=null)throw error;
+            assertTrue(view instanceof ImageButton&&view.isClickable()&&view.isFocusable());
+            assertEquals("Молитовник у PDF",view.getContentDescription());
+            int touch=Math.round(48*view.getResources().getDisplayMetrics().density);
+            assertTrue(view.getWidth()>=touch&&view.getHeight()>=touch);
+            View root=view.getRootView(),bar=root.findViewWithTag("calendar_top");
+            Rect icon=new Rect(),header=new Rect();
+            assertTrue(view.getGlobalVisibleRect(icon));assertTrue(bar.getGlobalVisibleRect(header));
+            assertEquals(view.getWidth(),icon.width());assertEquals(view.getHeight(),icon.height());
+            assertTrue("Print stays at the right edge of the measured header",Math.abs(header.right-bar.getPaddingRight()-icon.right)<=1);
+            View page=root.findViewWithTag("prayerbook_page");assertNotNull(page);
+            assertNull("No duplicate print row in scrolling contents",page.findViewWithTag("prayerbook_pdf"));
         });
+        onView(withTagValue(is((Object)"prayerbook_toolbar_title"))).check((view,error)->{
+            if(error!=null)throw error;
+            TextView t=(TextView)view;
+            assertEquals("Молитовник",t.getText().toString());
+            android.text.Layout layout=t.getLayout();assertNotNull(layout);
+            assertTrue(layout.getLineCount()>0);
+            for(int i=0;i<layout.getLineCount();i++)assertEquals(0,layout.getEllipsisCount(i));
+            assertEquals(t.length(),layout.getLineEnd(layout.getLineCount()-1));
+        });
+    }
+    private static ViewAction dragPrint(){
+        return new ViewAction(){
+            public Matcher<View> getConstraints(){return allOf(isAssignableFrom(ImageButton.class),isDisplayed());}
+            public String getDescription(){return "Drag within the prayerbook print icon without activating it";}
+            public void perform(UiController ui,View view){
+                int[] xy=new int[2];view.getLocationOnScreen(xy);
+                float d=view.getResources().getDisplayMetrics().density;
+                float[] start={xy[0]+6*d,xy[1]+view.getHeight()/2f},end={xy[0]+view.getWidth()-6*d,start[1]};
+                assertTrue(end[0]-start[0]>2*android.view.ViewConfiguration.get(view.getContext()).getScaledTouchSlop());
+                assertEquals(Swipe.Status.SUCCESS,Swipe.FAST.sendSwipe(ui,start,end,Press.FINGER.describePrecision()));
+                ui.loopMainThreadUntilIdle();
+            }
+        };
+    }
+    private static void choices(String label,String... wanted){
+        onView(withContentDescription(label)).inRoot(isDialog()).check((view,error)->{
+            if(error!=null)throw error;
+            assertTrue(view instanceof Spinner);Spinner spinner=(Spinner)view;
+            assertEquals(wanted.length,spinner.getAdapter().getCount());
+            for(int i=0;i<wanted.length;i++)assertEquals(wanted[i],spinner.getAdapter().getItem(i).toString());
+        });
+    }
+    private static void choose(String label,int value){
+        onView(withContentDescription(label)).inRoot(isDialog()).perform(new ViewAction(){
+            public Matcher<View> getConstraints(){return isAssignableFrom(Spinner.class);}
+            public String getDescription(){return "Choose available edition option "+value;}
+            public void perform(UiController ui,View view){
+                Spinner spinner=(Spinner)view;assertTrue(value<spinner.getAdapter().getCount());
+                spinner.setSelection(value);ui.loopMainThreadUntilIdle();
+            }
+        });
+    }
+    private void menu(String prayer,String section,int scope){
+        toolbarIcon();
+        onView(withTagValue(is((Object)"prayerbook_pdf"))).perform(click());
+        onView(withText("Молитовник у PDF")).inRoot(isDialog()).check(matches(isDisplayed()));
+        String[] scopes={"Увесь молитовник","Обрана молитва або правило","Обрана частина"};
+        choices("Обсяг видання",Arrays.copyOf(scopes,scope+1));
+        choices("Мова видання","Українська","Церковнослов’янська · ориґінал",
+            "Церковнослов’янська · українські літери","Англійська");
+        choices("Формат паперу","A5","A4");
+        rule.getScenario().onActivity(a->{
+            assertNotNull(a.calendarPrintForm);android.os.Bundle b=a.calendarPrintForm.get();
+            assertTrue(b.getBoolean("prayerbook"));assertEquals(prayer,b.getString("prayer"));
+            assertEquals(section,b.getString("section"));assertEquals(scope,b.getInt("scope"));
+            assertEquals(0,b.getInt("paper"));assertNull("Print opens options, not an automatic export",a.pendingCalendarPrint);
+        });
+    }
+    @Test public void prayerbookFormPreviewAndCancelledDocumentPickerRetainSelection()throws Exception{
+        android.content.SharedPreferences prefs=CalendarPreferences.prefs(context());
+        boolean hadFont=prefs.contains("fontSize");int oldFont=prefs.getInt("fontSize",18);
+        try{
+            rule.getScenario().onActivity(a->{
+                a.navigate(MainActivity.Screen.PRAYERBOOK);a.prayerBook.showGroups();a.render();
+                a.setPrayerLanguage("uk");
+            });
+            toolbarIcon();
+            onView(withTagValue(is((Object)"prayerbook_pdf"))).perform(dragPrint());
+            rule.getScenario().onActivity(a->{assertNull(a.calendarPrintForm);assertNull(a.pendingCalendarPrint);});
+            menu("","",0);pressBack();
+            rule.getScenario().onActivity(a->{assertTrue(a.prayerBook.groups());a.openPrayerCategory("morning");});
+            menu("","",0);pressBack();
+            rule.getScenario().onActivity(a->{assertEquals("morning",a.prayerBook.category);a.openPrayer("morning-rule");});
+            menu("morning-rule","",1);pressBack();
+            rule.getScenario().onActivity(a->{assertEquals("morning-rule",a.prayerBook.selected);a.openPrayerSection("prayer-1");});
+            menu("morning-rule","prayer-1",2);
+            choose("Мова видання",3);choose("Формат паперу",1);
+            rule.getScenario().onActivity(a->{
+                android.os.Bundle b=a.calendarPrintForm.get();assertEquals("en",b.getString("mode"));
+                assertEquals(1,b.getInt("paper"));assertEquals("uk",a.prayerBook.language);
+            });
+            // Enlarged native font exercises the responsive header and the
+            // actual restored print form without choosing a different prayer.
+            prefs.edit().putInt("fontSize",28).commit();
+            rule.getScenario().recreate();
+            onView(withText("Молитовник у PDF")).inRoot(isDialog()).check(matches(isDisplayed()));
+            rule.getScenario().onActivity(a->{
+                android.os.Bundle b=a.calendarPrintForm.get();assertEquals("morning-rule",b.getString("prayer"));
+                assertEquals("prayer-1",b.getString("section"));assertEquals(2,b.getInt("scope"));
+                assertEquals("en",b.getString("mode"));assertEquals(1,b.getInt("paper"));
+                assertEquals("prayer-1",a.prayerBook.section);assertEquals("uk",a.prayerBook.language);
+                assertNull(a.pendingCalendarPrint);
+            });
+            pressBack();toolbarIcon();
+            // Force the actual header into a narrow measured viewport (as
+            // in split screen) at the enlarged font. The existing action
+            // views must reflow, with Print still fixed at the right.
+            final int[] previous={-1};
+            try{
+                rule.getScenario().onActivity(a->{
+                    View bar=a.getWindow().getDecorView().findViewWithTag("calendar_top");
+                    android.view.ViewGroup.LayoutParams lp=bar.getLayoutParams();
+                    previous[0]=lp.width;lp.width=a.ui.dp(240);bar.setLayoutParams(lp);
+                });
+                InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+                toolbarIcon();
+                onView(withTagValue(is((Object)"calendar_top"))).check((view,error)->{
+                    if(error!=null)throw error;
+                    assertEquals(android.widget.LinearLayout.VERTICAL,((android.widget.LinearLayout)view).getOrientation());
+                    assertNotNull(view.findViewWithTag("prayer_share"));
+                });
+            }finally{
+                rule.getScenario().onActivity(a->{
+                    View bar=a.getWindow().getDecorView().findViewWithTag("calendar_top");
+                    android.view.ViewGroup.LayoutParams lp=bar.getLayoutParams();
+                    lp.width=previous[0];bar.setLayoutParams(lp);
+                });
+            }
+        }finally{
+            android.content.SharedPreferences.Editor reset=prefs.edit();
+            if(hadFont)reset.putInt("fontSize",oldFont);else reset.remove("fontSize");
+            reset.commit();rule.getScenario().recreate();
+        }
+        rule.getScenario().onActivity(a->{
+            a.prayerBook.showGroups();a.render();a.openPrayerCategory("daily");a.openPrayer("daily-creed");
+            assertTrue(a.prayerBook.reading());
+        });
+        menu("daily-creed","whole",1);
         // The actual PDF preview renders and parses a native PDF, not an
         // imitation. Wait for its real page counter.
         onView(withText("Перегляд PDF")).inRoot(isDialog()).perform(click());
