@@ -1,0 +1,5 @@
+# Джерела · етап 364
+
+| ID | Історична й літературна вичитка | Джерела |
+|---|---|---|
+| 0844 | Full ancient Vita BHG 2116z–2119 in Acta SS. Feb. III §§1–19 compared with the existing narrative; teacher's own Instruction I.15 corroborates the disciple and vision tradition; scholarly Orthodox chronology early 530s, death first half VI c., anonymous final redaction late VI c.; corrected favourite attendant versus unproved kinship, Barsanuphius/name and military/infirmary terminology, litra as weight not volume, and false machine translation. All substantive episodes retained, vision attributed, dietary/medical and punitive historical practice contextualised, ethnic stereotype not repeated as fact. | [Acta Sanctorum, Vita §§1–19](https://actasanctorum.org/february/day-23/dositheus.html) · [Dorotheus, Instruction I.15, PG 88](https://migne.app/pg/88/doctrinae/) · [Orthodox Encyclopedia, Dositheus](https://www.pravenc.ru/text/180307.html) · [OCA, February 19](https://www.oca.org/saints/lives/0204/02/19/100566-venerable-dositheus-of-palestine-disciple-of-venerable-abba-doro) |
