@@ -39,6 +39,7 @@ print('Prepared',len(names),'Android calendar modules and exact assets.')
 # Compile the release compositor itself. Only platform graphics, thread
 # cancellation and bitmap IO belong to the browser backend.
 shutil.copyfile(src/'PrintCredits.java',dest/'PrintCredits.java')
+shutil.copyfile(src/'PdfBookNavigation.java',dest/'PdfBookNavigation.java')
 feasts=(src/'FeastCalculator.java').read_text().split('    static void show(')[0]
 (dest/'FeastCalculator.java').write_text(feasts.replace('import android.view.Gravity;','')+'}\n')
 pdf=(src/'CalendarPrintPdf.java').read_text()

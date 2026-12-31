@@ -49,8 +49,12 @@ final class CalendarPrintPdf {
     private Canvas c;
     private float y;
     private int n;
+    private final PdfBookNavigation navigation;
+    private boolean writingContents;
+    private int navigationMonth;
     private CalendarPrintPdf(Context ctx,CalendarData data,Options o){
         this.ctx=ctx;this.data=data;this.o=o;int[] size=o.size();w=size[0];h=size[1];
+        navigation=o.mode==FULL||o.mode==LIVES?new PdfBookNavigation(o.first(),o.last()):null;
         linePaint=pdfTextPaint();
         serif=Typeface.createFromAsset(ctx.getAssets(),"fonts/NotoSerif-Regular.ttf");
         serifBold=Typeface.createFromAsset(ctx.getAssets(),"fonts/NotoSerif-Bold.ttf");
@@ -76,12 +80,20 @@ final class CalendarPrintPdf {
     static void write(Context ctx,CalendarData data,Options o,OutputStream out,LifeSource lives)throws IOException{
         if(o.mode==LIVES&&lives==null)throw new IOException(o.en()?"Complete lives are required for this edition.":"Для цього видання потрібні повні житія святих.");
         CalendarPrintPdf p=new CalendarPrintPdf(ctx,data,o);
+        boolean transferred=false;
         try{
-            if(o.mode==FULL){p.full();p.begin();p.publicationPanel(0,0,p.w,p.h);}
-            else if(o.mode==LIVES){p.lives(lives);p.begin();p.publicationPanel(0,0,p.w,p.h);}
-            else if(o.mode==FLIP)p.flip();else if(o.mode==CLASSIC)p.classic();else p.wall();
-            p.finish();p.doc.writeTo(out);
-        }finally{p.finish();p.doc.close();}
+            if(o.mode==FULL||o.mode==LIVES){
+                if(o.mode==FULL)p.full();else p.lives(lives);
+                p.begin();p.navigation.anchor(PdfBookNavigation.PUBLICATION,p.n,0);
+                p.publicationPanel(0,0,p.w,p.h);
+                int total=p.n;p.contents(total);p.finish();
+                transferred=true;
+                PdfBookNavigationWriter.write(ctx,p.doc,out,p.navigation,total,p.w,p.h);
+            }else{
+                if(o.mode==FLIP)p.flip();else if(o.mode==CLASSIC)p.classic();else p.wall();
+                p.finish();p.doc.writeTo(out);
+            }
+        }finally{p.finish();if(!transferred)p.doc.close();}
     }
     private String tr(String uk,String en){return o.en()?en:uk;}
     private String month(int m){return o.en()?new java.text.DateFormatSymbols(Locale.ENGLISH).getMonths()[m-1]:ChurchDate.MONTH_NAMES[m-1];}
@@ -297,7 +309,7 @@ final class CalendarPrintPdf {
             .setAlignment(Layout.Alignment.ALIGN_NORMAL).setIncludePad(false).setLineSpacing(0,spacing).build();
     }
     private void draw(StaticLayout l,float x,float top){c.save();c.translate(x,top);l.draw(c);c.restore();}
-    private void begin(){if(Thread.currentThread().isInterrupted())throw new java.util.concurrent.CancellationException("Print preview cancelled");finish();page=doc.startPage(new PdfDocument.PageInfo.Builder(w,h,++n).create());c=page.getCanvas();fill(0,0,w,h,Color.WHITE);}
+    private void begin(){if(Thread.currentThread().isInterrupted())throw new java.util.concurrent.CancellationException("Print preview cancelled");finish();++n;page=writingContents?PdfBookNavigationWriter.contentsPage(doc,w,h,n):doc.startPage(new PdfDocument.PageInfo.Builder(w,h,n).create());c=page.getCanvas();fill(0,0,w,h,Color.WHITE);}
     private void finish(){if(page!=null){doc.finishPage(page);page=null;c=null;}}
     private void flowPage(){
         begin();float mid=w/2f;
@@ -306,7 +318,9 @@ final class CalendarPrintPdf {
         fill(52,20,74,30,Color.WHITE);fill(w-74,20,w-52,30,Color.WHITE);
         sign(63,25,4,n%2==0?0:1,gold);sign(w-63,25,4,n%2==0?2:3,gold);
         line(28,h-26,w-28,h-26,rule);
-        center(String.valueOf(n),mid,h-12,9,ink,serif);y=39;
+        center(String.valueOf(n),mid,h-12,9,ink,serif);
+        if(navigation!=null)bookFooter();
+        y=39;
     }
     private void flow(String s,float size,int color,Typeface font){
         if(s==null||s.trim().isEmpty())return;
@@ -323,19 +337,22 @@ final class CalendarPrintPdf {
     }
     private void heading(String s,float size){if(y+size*3>h-32)flowPage();flow(s,size,red,bold);}
     private void full(){
-        bookCover();flowPage();heading(tr("Річне коло свят","Annual cycle of feasts"),22);flow(style(),12,ink,serif);flow(pascha(),13,red,bold);
+        bookStart();heading(tr("Річне коло свят","Annual cycle of feasts"),22);flow(style(),12,ink,serif);flow(pascha(),13,red,bold);
         heading(tr("Свята та пам’ятні дні","Feasts and commemorations"),14);
         for(FeastCalculator.Event e:FeastCalculator.events(o.style,o.year)){
             int[] d=CalendarMath.fromJulianDayGregorian(e.jdn);
             if(d[0]==o.year&&(o.month==0||d[1]==o.month))flow(ChurchDate.format(d,o.locale)+" — "+(o.en()?e.en:e.uk),11,ink,sans);
         }
         for(int m=o.first();m<=o.last();m++){
-            flowPage();
+            navigationMonth=m;flowPage();
+            navigation.anchor(PdfBookNavigation.month(m),n,y);
             monthRibbon(month(m)+" "+o.year,28,y,w-56,28,20);
             y+=34;
             for(int d=1;d<=days(m);d++){
                 PrintDay p=item(m,d);ChurchDate day=p.date;
-                if(y+52>h-32)flowPage();line(28,y,w-28,y,rule);y+=6;
+                if(y+52>h-32)flowPage();
+                navigation.anchor(PdfBookNavigation.day(m,d),n,y);
+                line(28,y,w-28,y,rule);y+=6;
                 flow(ChurchDate.full(day.civil,o.locale)+" · "+day.weekday(),14,p.great||p.sunday?red:ink,bold);
                 if(!Arrays.equals(day.civil,day.old))flow(ChurchDate.full(day.old,o.locale)+" · "+style(),9,ink,sans);
                 for(String name:p.commemorations)flow(name,11,ink,serif);
@@ -449,7 +466,7 @@ final class CalendarPrintPdf {
         void finish(){if(!pending.isEmpty())flush(0);}
     }
     private void lives(LifeSource source)throws IOException{
-        bookCover();flowPage();
+        bookStart();
         lifeHeading(tr("Річне коло свят","Annual cycle of feasts"),22,red,bold,20);
         lifeFlow(style(),12,ink,serif,1.12f,3);
         lifeFlow(pascha(),13,red,bold,1.12f,4);
@@ -460,7 +477,8 @@ final class CalendarPrintPdf {
                 lifeFlow(ChurchDate.format(d,o.locale)+" — "+(o.en()?e.en:e.uk),11,ink,sans,1.12f,3);
         }
         for(int m=o.first();m<=o.last();m++){
-            runningDay=null;flowPage();
+            runningDay=null;navigationMonth=m;flowPage();
+            navigation.anchor(PdfBookNavigation.month(m),n,y);
             monthRibbon(month(m)+" "+o.year,28,y,w-56,28,20);y+=34;
             for(int d=1;d<=days(m);d++){
                 if(Thread.currentThread().isInterrupted())throw new java.util.concurrent.CancellationException("Print preview cancelled");
@@ -470,11 +488,15 @@ final class CalendarPrintPdf {
                     throw new IOException(tr("Немає повних житій на ","No complete lives for ")+ChurchDate.full(day.civil,o.locale));
                 // A new day never receives the previous day's running heading.
                 runningDay=null;
-                if(y+82>h-32)flowPage();
+                String dateHeading=ChurchDate.full(day.civil,o.locale)+" · "+day.weekday();
+                float headingSize=o.paper==A4?17:14;
+                int headingColor=p.great||p.sunday?red:ink;
+                float startReserve=6+lifeLayout(dateHeading,headingSize,headingColor,bold,1.12f).getHeight()+LIFE_HEADING_GAP+25;
+                if(y+Math.max(82,startReserve)>h-32)flowPage();
                 runningDay=day;
+                navigation.anchor(PdfBookNavigation.day(m,d),n,y);
                 line(28,y,w-28,y,rule);y+=6;
-                lifeHeading(ChurchDate.full(day.civil,o.locale)+" · "+day.weekday(),o.paper==A4?17:14,
-                        p.great||p.sunday?red:ink,bold,25);
+                lifeHeading(dateHeading,headingSize,headingColor,bold,25);
                 if(!Arrays.equals(day.civil,day.old))
                     lifeFlow(ChurchDate.full(day.old,o.locale)+" · "+style(),9,ink,sans,1.10f,3);
                 for(String name:p.commemorations)lifeFlow(name,11,ink,serif,1.12f,3);
@@ -502,6 +524,119 @@ final class CalendarPrintPdf {
                 y+=8;runningDay=null;
             }
         }
+    }
+    private void bookStart(){
+        bookCover();finish();
+        PdfBookNavigationWriter.reserve(doc,w,h,navigation.contentsPages);
+        n+=navigation.contentsPages;flowPage();
+        navigation.anchor(PdfBookNavigation.FEASTS,n,y);
+    }
+    private void bookFooter(){
+        // Omit any self-link on the front contents page. Running pages
+        // always return to the front and, in annual books, to their month.
+        if(!writingContents||n>2){
+            String label=tr("До змісту","Contents");
+            text(label,28,h-12,9,red,sans);
+            navigation.link(n,28,h-23,measure(label,9,sans)+8,18,PdfBookNavigation.CONTENTS);
+        }
+        if(!writingContents&&navigationMonth>0&&navigation.annual()){
+            String label=tr("До місяця","Month index");float width=measure(label,9,sans);
+            text(label,w-28-width,h-12,9,red,sans);
+            navigation.link(n,w-36-width,h-23,width+8,18,PdfBookNavigation.monthIndex(navigationMonth));
+        }
+    }
+    private void contents(int total){
+        finish();writingContents=true;navigationMonth=0;n=1;
+        try{
+            navigation.anchor(PdfBookNavigation.CONTENTS,2,39);
+            for(int m=o.first();m<=o.last();m++)
+                navigation.anchor(PdfBookNavigation.monthIndex(m),navigation.indexPage(m),39);
+            if(navigation.annual())annualContents();
+            for(int m=o.first();m<=o.last();m++)dailyContents(m);
+            if(n!=1+navigation.contentsPages)throw new IllegalStateException("Invalid front contents pagination");
+            finish();n=total;
+            navigation.bookmark(PdfBookNavigation.CONTENTS,tr("Зміст","Contents"),null);
+            navigation.bookmark(PdfBookNavigation.FEASTS,tr("Річне коло свят","Annual cycle of feasts"),null);
+            for(int m=o.first();m<=o.last();m++){
+                String parent=PdfBookNavigation.month(m);
+                navigation.bookmark(parent,month(m)+" "+o.year,null);
+                navigation.bookmark(PdfBookNavigation.monthIndex(m),tr("Покажчик днів","Daily index"),parent);
+                for(int d=1;d<=days(m);d++){
+                    ChurchDate day=date(m,d);
+                    navigation.bookmark(PdfBookNavigation.day(m,d),
+                        ChurchDate.full(day.civil,o.locale)+" · "+day.weekday(),parent);
+                }
+            }
+            navigation.bookmark(PdfBookNavigation.PUBLICATION,tr("Вихідні відомості","Publication details"),null);
+        }finally{writingContents=false;}
+    }
+    private void contentsHeading(String title,String copy){
+        // The original running-page ornament, palette and real embedded
+        // fonts are used unchanged. Index text has its own sans-serif face
+        // so it is unambiguous when extracting the actual lives.
+        heading(title,22);flow(copy,10,ink,sans);y+=5;
+    }
+    private void indexValue(String id,float left,float right,float top,float row,String label,float size){
+        float baseline=top+row*.70f;
+        String value=String.valueOf(navigation.page(id));float end=right-3;
+        float pageSize=Math.min(12,row*.48f),valueWidth=measure(value,pageSize,bold);
+        float maxWidth=end-valueWidth-12-left-3;
+        if(measure(label,size,sans)>maxWidth)size*=maxWidth/measure(label,size,sans);
+        text(label,left+3,baseline,size,red,sans);
+        text(value,end-valueWidth,baseline,pageSize,red,bold);
+        navigation.link(n,left,top,right-left,row,id);
+    }
+    private void annualContents(){
+        flowPage();
+        contentsHeading(tr("Зміст","Contents"),tr("Оберіть початок місяця або покажчик днів. Числа праворуч — сторінки.","Choose a month opening or its daily index. Numbers on the right are page numbers."));
+        float left=28,right=w-28,mid=left+(right-left)*.60f;
+        float row=Math.min(36,(h-55-y-20)/15);
+        indexValue(PdfBookNavigation.FEASTS,left,right,y,row,tr("Річне коло свят","Annual cycle of feasts"),11);y+=row+4;
+        monthRibbon(tr("Місяць","Month"),left,y,mid-left-8,20,12);
+        monthRibbon(tr("Покажчик днів","Daily index"),mid+2,y,right-mid-2,20,12);y+=24;
+        for(int m=o.first();m<=o.last();m++){
+            indexValue(PdfBookNavigation.month(m),left,mid-8,y,row,month(m),12);
+            indexValue(PdfBookNavigation.monthIndex(m),mid+2,right,y,row,tr("Дні","Days"),11);
+            line(left,y+row,right,y+row,rule);y+=row;
+        }
+        y+=3;
+        indexValue(PdfBookNavigation.PUBLICATION,left,right,y,row,tr("Вихідні відомості","Publication details"),11);y+=row;
+        if(y>h-32)throw new IllegalStateException("Annual contents overflow");
+    }
+    private void dailyContents(int m){
+        flowPage();
+        if(n!=navigation.indexPage(m))throw new IllegalStateException("Unexpected month index page");
+        contentsHeading(navigation.annual()?tr("Покажчик днів","Daily index"):tr("Зміст","Contents"),
+            tr("Оберіть дату, щоб перейти до відповідної сторінки.","Choose a date to jump to its page."));
+        monthRibbon(month(m)+" "+o.year,28,y,w-56,28,20);y+=32;
+        float row=22,left=28,right=w-28;
+        indexValue(PdfBookNavigation.month(m),left,right,y,row,tr("Початок місяця","Month opening"),11);y+=row;
+        if(!navigation.annual()){
+            indexValue(PdfBookNavigation.FEASTS,left,right,y,row,tr("Річне коло свят","Annual cycle of feasts"),11);y+=row;
+        }
+        y+=4;
+        int rows=(days(m)+1)/2;
+        float col=(w-56-18)/2;
+        for(int k=0;k<2;k++){
+            float x=left+k*(col+18);
+            text(tr("Дата","Date"),x+3,y+13,10,ink,bold);
+            String pageTitle=tr("Стор.","Page");
+            text(pageTitle,x+col-3-measure(pageTitle,10,bold),y+13,10,ink,bold);
+            line(x,y+18,x+col,y+18,gold);
+        }
+        y+=20;
+        row=Math.min(32,(h-55-y-(!navigation.annual()?24:0))/rows);
+        for(int d=1;d<=days(m);d++){
+            int k=(d-1)/rows,i=(d-1)%rows;float x=left+k*(col+18),yy=y+i*row;
+            ChurchDate day=date(m,d);
+            indexValue(PdfBookNavigation.day(m,d),x,x+col,yy,row,d+" · "+day.weekday(),11);
+            line(x,yy+row,x+col,yy+row,rule);
+        }
+        y+=rows*row;
+        if(!navigation.annual()){
+            y+=4;indexValue(PdfBookNavigation.PUBLICATION,left,right,y,20,tr("Вихідні відомості","Publication details"),11);y+=20;
+        }
+        if(y>h-32)throw new IllegalStateException("Daily contents overflow");
     }
     private void bookCover(){
         begin();

@@ -85,18 +85,43 @@ export function printForm(state,open,tr){
 
 async function showPreview(blob,out,tr,button){
  button.disabled=true;
- const view=document.createElement('section');view.className='pdfPreview';view.innerHTML='<div class="previewBar"><button type="button" id="pdfPrev" aria-label="'+tr('Попередня сторінка','Previous page')+'">‹</button><span aria-live="polite" id="pdfPage">…</span><button type="button" id="pdfNext" aria-label="'+tr('Наступна сторінка','Next page')+'">›</button></div><canvas aria-label="'+tr('Сторінка PDF','PDF page')+'"></canvas>';
- out.append(view);const label=view.querySelector('span'),canvas=view.querySelector('canvas'),prev=view.querySelector('#pdfPrev'),next=view.querySelector('#pdfNext');
+ const view=document.createElement('section');view.className='pdfPreview';
+ view.innerHTML='<div class="previewBar"><button type="button" id="pdfPrev" aria-label="'+tr('Попередня сторінка','Previous page')+'">‹</button><span aria-live="polite" id="pdfPage">…</span><button type="button" id="pdfNext" aria-label="'+tr('Наступна сторінка','Next page')+'">›</button></div><div class="previewJump"><label for="pdfJump">'+tr('Сторінка','Page')+'</label><input id="pdfJump" type="number" inputmode="numeric" min="1" step="1" aria-label="'+tr('Номер сторінки','Page number')+'"><button type="button" id="pdfGo">'+tr('Перейти','Go')+'</button></div><div class="previewSheet"><canvas aria-label="'+tr('Сторінка PDF','PDF page')+'"></canvas><div class="previewLinks"></div></div>';
+ out.append(view);const label=view.querySelector('span'),canvas=view.querySelector('canvas'),prev=view.querySelector('#pdfPrev'),next=view.querySelector('#pdfNext'),jump=view.querySelector('#pdfJump'),go=view.querySelector('#pdfGo'),links=view.querySelector('.previewLinks'),jumpRow=view.querySelector('.previewJump');
+ // The preview is inside the print form. Entering a page must not reset or resubmit the export.
+ jumpRow.addEventListener('input',ev=>ev.stopPropagation());
  try{
  const pdfjs=await import('./pdf-viewer.mjs');pdfjs.GlobalWorkerOptions.workerSrc=new URL('./pdf.worker.mjs',import.meta.url).href;
  const task=pdfjs.getDocument({data:new Uint8Array(await blob.arrayBuffer()),isEvalSupported:false});
  viewer=task;const pdf=await task.promise;let n=1,running=false;
- const render=async()=>{if(running||!view.isConnected)return;running=true;prev.disabled=next.disabled=true;try{
+ jump.max=pdf.numPages;
+ const navigate=target=>{if(running||!Number.isInteger(target)||target<1||target>pdf.numPages||target===n)return;n=target;render().catch(console.error)};
+ const render=async()=>{if(running||!view.isConnected)return;running=true;prev.disabled=next.disabled=jump.disabled=go.disabled=true;links.replaceChildren();try{
  const page=await pdf.getPage(n),box=page.getViewport({scale:1}),w=Math.max(100,view.clientWidth),scale=Math.min(3,w/box.width*Math.min(devicePixelRatio||1,2)),vp=page.getViewport({scale});
- canvas.width=Math.ceil(vp.width);canvas.height=Math.ceil(vp.height);await page.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise;
- label.textContent=n+' / '+pdf.numPages;prev.disabled=n===1;next.disabled=n===pdf.numPages;
- }finally{running=false}};
- prev.onclick=()=>{if(n>1){n--;render().catch(console.error)}};next.onclick=()=>{if(n<pdf.numPages){n++;render().catch(console.error)}};
+ canvas.width=Math.ceil(vp.width);canvas.height=Math.ceil(vp.height);
+ await page.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise;
+ // Overlay only actual PDF internal links: never navigate to a remote URI from a preview.
+ const annotations=await page.getAnnotations({intent:'display'});
+ for(const a of annotations){
+ if(a.subtype!=='Link'||!a.dest||!a.rect)continue;
+ try{
+ const dest=typeof a.dest==='string'?await pdf.getDestination(a.dest):a.dest;
+ if(!Array.isArray(dest)||!dest.length)continue;
+ const target=typeof dest[0]==='number'?dest[0]+1:(await pdf.getPageIndex(dest[0]))+1;
+ if(target<1||target>pdf.numPages)continue;
+ const rect=vp.convertToViewportRectangle(a.rect),x=Math.min(rect[0],rect[2]),y=Math.min(rect[1],rect[3]),width=Math.abs(rect[2]-rect[0]),height=Math.abs(rect[3]-rect[1]);
+ if(!width||!height)continue;
+ const link=document.createElement('button');link.type='button';link.className='pdfInternalLink';
+ link.style.cssText='left:'+100*x/vp.width+'%;top:'+100*y/vp.height+'%;width:'+100*width/vp.width+'%;height:'+100*height/vp.height+'%';
+ link.setAttribute('aria-label',tr('Перейти до сторінки ','Go to page ')+target);link.dataset.page=target;
+ link.onclick=()=>navigate(target);links.append(link);
+ }catch(err){console.warn('PDF destination unavailable',err)}
+ }
+ label.textContent=n+' / '+pdf.numPages;jump.value=n;prev.disabled=n===1;next.disabled=n===pdf.numPages;
+ }finally{running=false;jump.disabled=go.disabled=false}};
+ prev.onclick=()=>navigate(n-1);next.onclick=()=>navigate(n+1);
+ const goTo=()=>{if(jump.reportValidity())navigate(jump.valueAsNumber)};
+ go.onclick=goTo;jump.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();ev.stopPropagation();goTo()}};
  await render();view.scrollIntoView({block:'nearest'});
  }catch(err){console.error(err);view.remove();button.disabled=false;button.textContent=tr('Відкрити PDF у браузері','Open PDF in browser');button.onclick=()=>window.open(activeURL,'_blank','noopener')}
 }

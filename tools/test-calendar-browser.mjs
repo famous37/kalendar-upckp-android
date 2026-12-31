@@ -689,10 +689,28 @@ try {
         const lib=await import('./pdf-viewer.mjs');lib.GlobalWorkerOptions.workerSrc=new URL('./pdf.worker.mjs',location.href).href;
         const data=new Uint8Array(await (await fetch(document.querySelector('#pdfResult a').href)).arrayBuffer());
         const task=lib.getDocument({data,isEvalSupported:false});const pdf=await task.promise;
-        try{return (await (await pdf.getPage(3)).getTextContent()).items.map(x=>x.str).join(' ')}finally{await task.destroy()}
+        try{
+          const destination=await pdf.getDestination('day-1-1');
+          if(!destination)throw Error('day destination missing');
+          const number=(await pdf.getPageIndex(destination[0]))+1;
+          const contents=await pdf.getOutline();
+          if(!contents?.some(x=>x.title==='Contents'))throw Error('book outline missing');
+          return {text:(await (await pdf.getPage(number)).getTextContent()).items.map(x=>x.str).join(' '),number};
+        }finally{await task.destroy()}
       });
-      assert.match(text,/Martyrs Elijah, Probus and Ares of Egypt/);
-      await page.locator('#pdfResult button').click();await page.locator('#pdfPage').filter({hasText:/1 \/ [1-9]/}).waitFor({timeout:30000});await page.locator('#pdfNext').click();await page.locator('#pdfPage').filter({hasText:/2 \/ [1-9]/}).waitFor();}
+      assert.match(text.text,/Martyrs Elijah, Probus and Ares of Egypt/);
+      await page.locator('#pdfResult button').click();await page.locator('#pdfPage').filter({hasText:/1 \/ [1-9]/}).waitFor({timeout:30000});await page.locator('#pdfNext').click();await page.locator('#pdfPage').filter({hasText:/2 \/ [1-9]/}).waitFor();
+      const dayLink=page.locator('.pdfInternalLink[data-page="'+text.number+'"]').first();
+      await dayLink.waitFor();await dayLink.click();await page.locator('#pdfPage').filter({hasText:new RegExp('^'+text.number+' / ')}).waitFor();
+      await page.locator('.pdfInternalLink[data-page="2"]').first().click();await page.locator('#pdfPage').filter({hasText:/^2 \/ [1-9]/}).waitFor();
+      const last=Number(await page.locator('#pdfJump').getAttribute('max'));
+      assert.ok(last>2);
+      await page.locator('#pdfJump').fill(String(last));await page.locator('#pdfGo').click();
+      await page.locator('#pdfPage').filter({hasText:new RegExp('^'+last+' / '+last+'$')}).waitFor();
+      assert.equal(await page.locator('#pdfNext').isDisabled(),true);
+      await page.locator('#pdfJump').fill('1');await page.locator('#pdfJump').press('Enter');
+      await page.locator('#pdfPage').filter({hasText:/^1 \/ [1-9]/}).waitFor();
+      assert.equal(await page.locator('#pdfPrev').isDisabled(),true);}
   }
   await mkdir('proof',{recursive:true});
   for(const [edition,size,month] of [['0','A5','1'],['1','A5','1'],['1','A4 · 2 × A5','0'],['2','A3','0'],['2','A4','4'],['3','A2','0'],['3','A2','4']]){

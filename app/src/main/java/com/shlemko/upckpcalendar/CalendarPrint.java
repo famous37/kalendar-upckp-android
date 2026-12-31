@@ -224,7 +224,8 @@ final class CalendarPrint {
         };
         final TextView[] previous={null},next={null};
         Runnable buttons=()->{if(previous[0]!=null){previous[0].setEnabled(!busy[0]&&current[0]>0);previous[0].setAlpha(previous[0].isEnabled()?1f:.4f);}
-            if(next[0]!=null){next[0].setEnabled(!busy[0]&&current[0]+1<count[0]);next[0].setAlpha(next[0].isEnabled()?1f:.4f);}};
+            if(next[0]!=null){next[0].setEnabled(!busy[0]&&current[0]+1<count[0]);next[0].setAlpha(next[0].isEnabled()?1f:.4f);}
+            status.setEnabled(!busy[0]&&count[0]>1);};
         java.util.function.IntConsumer render=index->{
             if(closed[0]||busy[0]||pdf[0]==null||index<0||index>=count[0])return;
             busy[0]=true;buttons.run();File f=pdf[0];
@@ -233,9 +234,32 @@ final class CalendarPrint {
                 final Bitmap rendered=b;
                 main.post(()->{if(closed[0]){if(rendered!=null)rendered.recycle();return;}
                     busy[0]=false;if(rendered==null)status.setText(tr(en,"Не вдалося відобразити сторінку.","Page preview failed."));
-                    else{current[0]=index;setPicture.accept(rendered);status.setText(a.getString(R.string.pdf_preview_position,index+1,count[0]));}buttons.run();});
+                    else{current[0]=index;setPicture.accept(rendered);status.setText(a.getString(R.string.pdf_preview_position,index+1,count[0])+(count[0]>1?tr(en," · перейти"," · go to page"):""));}buttons.run();});
             });
         };
+        // Tap the page counter to jump directly to any page of a long book.
+        status.setOnClickListener(v->{
+            if(busy[0]||closed[0]||count[0]<2)return;
+            LinearLayout jumpBody=ui.page();
+            EditText field=ui.field();
+            field.setInputType(InputType.TYPE_CLASS_NUMBER);
+            field.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_GO|android.view.inputmethod.EditorInfo.IME_FLAG_NO_EXTRACT_UI);
+            field.setText(String.valueOf(current[0]+1));field.setSelectAllOnFocus(true);
+            field.setContentDescription(tr(en,"Номер сторінки","Page number"));
+            jumpBody.addView(ui.body(tr(en,"Від 1 до ","From 1 to ")+count[0],ui.muted));
+            jumpBody.addView(field,new LinearLayout.LayoutParams(-1,-2));
+            CalendarDialog jump=new CalendarDialog(a,tr(en,"Перейти до сторінки","Go to page"),ui.scroll(jumpBody),true);
+            Runnable go=()->{
+                int n;try{n=Integer.parseInt(field.getText().toString().trim());}catch(NumberFormatException e){n=0;}
+                if(n<1||n>count[0]){field.setError(tr(en,"Введіть дійсний номер сторінки","Enter a valid page number"));return;}
+                jump.dismiss();if(n!=current[0]+1)render.accept(n-1);
+            };
+            jump.action(tr(en,"Перейти","Go"),go);
+            field.setOnEditorActionListener((input,action,event)->{
+                if(action==android.view.inputmethod.EditorInfo.IME_ACTION_GO){go.run();return true;}return false;
+            });
+            jump.show();
+        });
         next[0]=dlg.action(tr(en,"Наступна сторінка","Next page"),()->render.accept(current[0]+1));
         previous[0]=dlg.secondaryAction(tr(en,"Попередня сторінка","Previous page"),()->render.accept(current[0]-1));
         ui.buttonSymbol(previous[0],R.drawable.ic_left,previous[0].getCurrentTextColor());
@@ -256,7 +280,7 @@ final class CalendarPrint {
                 if(closed[0]||a.isFinishing()||a.isDestroyed()){if(first!=null)first.recycle();if(result!=null)result.delete();return;}
                 busy[0]=false;
                 if(first==null||total==0){if(result!=null)result.delete();status.setText(message!=null?message:tr(en,"Не вдалося створити перегляд. Перевірте формат або виберіть більший аркуш.","Preview failed. Check the format or choose a larger sheet."));}
-                else{pdf[0]=result;count[0]=total;setPicture.accept(first);status.setText(a.getString(R.string.pdf_preview_position,1,total));}
+                else{pdf[0]=result;count[0]=total;setPicture.accept(first);status.setText(a.getString(R.string.pdf_preview_position,1,total)+(total>1?tr(en," · перейти"," · go to page"):""));}
                 buttons.run();
             });
         });

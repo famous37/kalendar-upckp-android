@@ -60,6 +60,7 @@ android {
 dependencies {
     testImplementation 'org.jsoup:jsoup:1.18.3'
     implementation 'io.nayuki:qrcodegen:1.8.0'
+    implementation 'com.tom-roush:pdfbox-android:2.0.27.0'
     implementation 'androidx.work:work-runtime:2.10.1'
     implementation 'androidx.recyclerview:recyclerview:1.4.0'
     testImplementation 'junit:junit:4.13.2'

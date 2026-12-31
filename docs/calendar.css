@@ -187,6 +187,16 @@ dialog[data-kind=reader] .dialog-body>.rubrics{max-inline-size:var(--reading-wid
 #pdfResult .paperBtn{margin:5px 4px 5px 0;display:inline-flex;align-items:center;justify-content:center;text-align:center;white-space:normal}
 .pdfPreview{min-width:0;width:100%;margin-top:12px;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg)}
 .pdfPreview canvas{display:block;max-width:100%;height:auto;margin:0 auto;background:white}
+.pdfPreview .previewSheet{position:relative;width:fit-content;max-width:100%;margin:0 auto;line-height:0}
+.pdfPreview .previewLinks{position:absolute;inset:0;pointer-events:none}
+#pdfResult .pdfInternalLink{position:absolute;display:block;padding:0;min-height:0;min-width:0;max-width:none;border:none;margin:0;border-radius:2px;background:transparent;pointer-events:auto;cursor:pointer;box-shadow:none}
+#pdfResult .pdfInternalLink:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+#pdfResult .pdfInternalLink:hover{background:rgba(164,123,64,.10)}
+.previewJump{display:flex;justify-content:center;align-items:center;gap:8px;padding:0 5px 8px}
+#pdfResult .previewJump label{display:inline;margin:0;color:var(--muted);font-size:.88em}
+#pdfResult .previewJump input{width:6ch;min-width:68px;min-height:44px;padding:5px 7px;text-align:center;margin:0}
+#pdfResult .previewJump button{min-height:44px;padding:5px 12px;margin:0;border-radius:9px;color:var(--accent);background:var(--badge)}
+
 .previewBar,.artZoom{display:flex;align-items:center;justify-content:center;gap:12px;padding:5px;flex-wrap:wrap}
 #pdfResult .previewBar button,.artZoom button{min-width:44px;min-height:44px;border-radius:9px;color:var(--accent);background:var(--badge);font-size:1.12em}
 #pdfResult .previewBar button:disabled,.artZoom button:disabled{opacity:.4}
