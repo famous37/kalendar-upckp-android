@@ -1,3 +1,15 @@
+// Book 27 in both editions of the same Bible used by the offline Psalter.
+// Psalm 151 is outside the calendar's twenty kathismas.
+export function psalmOnlineUrl(number,lang){
+  if(!Number.isInteger(number)||number<1||number>150)return '';
+  return 'https://famous37.github.io/bibliia-upckp-android/#read/27/'+number+'?lang='+(lang==='en'?'en':'uk');
+}
+function onlineLink(number,label,lang,esc,kind){
+  const href=psalmOnlineUrl(number,lang);
+  return href?'<p><a class="psalter-online" data-psalter-online="'+kind+'" href="'+esc(href)+
+    '" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a></p>':'';
+}
+
 function psalmRow([number,text],esc,tr){
   const label=String(number??'');
   if(label==='0')return '<p><em>'+esc(text)+'</em></p>';
@@ -23,6 +35,7 @@ function readingLinks(readings,name,range,tr,esc){
 
 export async function showPsalter(j,{state,open,esc,tr,dayHeader,styleIndex,psalterNotes,psalmSets,psalterReadings}){
   const style=styleIndex();
+  const lang=state.lang==='en'?'en':'uk';
   const notes=JSON.parse(psalterNotes(j,style,state.lang));
   const readings=style!==2&&notes.length&&psalterReadings?JSON.parse(psalterReadings(j,style,state.lang)):[];
   const linked=new Set(readings.map(([office,nums])=>office+': '+nums.join(', ')));
@@ -30,10 +43,11 @@ export async function showPsalter(j,{state,open,esc,tr,dayHeader,styleIndex,psal
     (style===2&&!notes.length?'<p class="rubric-meta">'+tr('Для григоріанського календаря немає щоденного розкладу читання. Доступні всі 20 кафизм.',
       'The Gregorian calendar has no daily reading schedule here. All 20 kathismas are available.')+'</p>':'')+
     notes.filter(line=>!linked.has(line)).map(line=>'<p>'+esc(line)+'</p>').join('')+
+    onlineLink(1,tr('Відкрити Псалтир онлайн · Псалом 1','Open Psalter online · Psalm 1'),lang,esc,'index')+
     '<section id="kathismas" aria-live="polite">'+tr('Завантаження…','Loading…')+'</section></article>','psalter');
   const root=document.querySelector('#kathismas');
   try{
-    const response=await fetch('./data/psalter-'+(state.lang==='en'?'en':'uk')+'.json');
+    const response=await fetch('./data/psalter-'+lang+'.json');
     if(!response.ok)throw Error();
     const groups=await response.json();
     if(!root.isConnected)return;
@@ -62,6 +76,7 @@ export async function showPsalter(j,{state,open,esc,tr,dayHeader,styleIndex,psal
       ).join('')+(links?'</details>':'');
     const read=(title,group)=>{
       open(title,'<article class="rubrics">'+group.map(([n,rows])=>'<h3>'+tr('Псалом ','Psalm ')+esc(n)+'</h3>'+
+        onlineLink(n,tr('Відкрити псалом у Біблії онлайн · Псалом ','Open psalm in the Bible online · Psalm ')+n,lang,esc,'chapter')+
         rows.map(row=>psalmRow(row,esc,tr)).join('')).join('')+
         '<p class="rubric-meta">'+tr('Біблія в перекладі Патріарха Філарета · УПЦ Київського Патріархату','Updated Brenton English Septuagint')+'</p></article>','kathisma');
     };

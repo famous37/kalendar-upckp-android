@@ -95,6 +95,11 @@ try {
     await pg.locator('[data-daily-kathisma]').first().waitFor();
     assert.equal(await pg.locator('[data-action^="office:"],[data-action^="octoechos:"],[data-books],.service,.parish-setting').count(),0);
     assert.equal(await pg.locator('#openPsalm:visible').count(),0);
+    const online=pg.locator('#dialog [data-psalter-online="index"]');
+    assert(await online.isVisible());
+    assert.equal(await online.getAttribute('href'),'https://famous37.github.io/bibliia-upckp-android/#read/27/1?lang='+(locale==='uk-UA'?'uk':'en'));
+    assert.equal(await online.getAttribute('target'),'_blank');
+    assert.equal(await online.getAttribute('rel'),'noopener noreferrer');
     assert(await pg.locator('#dialog .rubrics').evaluate(el=>el.scrollWidth<=el.clientWidth+2));
     await pg.close();
   }
@@ -109,6 +114,8 @@ try {
     assert.deepEqual(await buttons.evaluateAll(nodes=>nodes.map(n=>n.dataset.dailyKathisma)),['2','3']);
     await buttons.first().click();
     assert.equal(await pg.locator('#dialogTitle').textContent(),locale==='uk-UA'?'Кафизма 2':'Kathisma 2');
+    assert.deepEqual(await pg.locator('#dialog [data-psalter-online="chapter"]').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href'))),
+      Array.from({length:8},(_,i)=>'https://famous37.github.io/bibliia-upckp-android/#read/27/'+(i+9)+'?lang='+(locale==='uk-UA'?'uk':'en')));
     const text=await pg.locator('#dialog .rubrics').innerText();
     await pg.keyboard.press('Escape');
     await pg.locator('.psalm-catalogue summary').click();
@@ -258,10 +265,14 @@ try {
   await page.fill('#openPsalm input','50');
   await page.press('#openPsalm input','Enter');
   assert.equal(await page.locator('#dialog .rubrics h3').textContent(),'Псалом 50');
+  assert.equal(await page.locator('#dialog [data-psalter-online="chapter"]').getAttribute('href'),
+    'https://famous37.github.io/bibliia-upckp-android/#read/27/50?lang=uk');
   await page.keyboard.press('Escape');
   await page.locator('[data-kathisma="16"]').click();
   assert.equal(await page.locator('#dialogTitle').textContent(),'Кафизма 17');
   assert.equal(await page.locator('#dialog .rubrics h3').textContent(),'Псалом 118');
+  assert.equal(await page.locator('#dialog [data-psalter-online="chapter"]').getAttribute('href'),
+    'https://famous37.github.io/bibliia-upckp-android/#read/27/118?lang=uk');
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('[data-kathisma]').count(),20);
   await page.keyboard.press('Escape');
@@ -583,6 +594,8 @@ try {
   await page.keyboard.press('Escape');
   await page.locator('[data-kathisma="19"]').click();
   assert.equal(await page.locator('#dialog .rubrics h3').last().textContent(),'Psalm 150');
+  assert.equal(await page.locator('#dialog [data-psalter-online="chapter"]').last().getAttribute('href'),
+    'https://famous37.github.io/bibliia-upckp-android/#read/27/150?lang=en');
   await page.locator('#dialog [data-action=close]').click();
   await page.locator('[data-action=rubrics]').click();
   await page.locator('.rubrics .rubric-heading').first().waitFor();

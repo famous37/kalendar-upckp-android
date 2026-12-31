@@ -27,6 +27,10 @@ final class PsalterReader {
         for(String line:schedule.notes)if(!linked.contains(line))
             ui.above(body,ui.body(line,ui.ink),8);
 
+        // The online reference is optional; listing and reading still use local assets.
+        ui.above(body,ui.link(0,en?"Psalter online":"Псалтир онлайн",
+            en?"Open in the Bible · Psalm 1":"Відкрити в Біблії · Псалом 1",
+            ()->ExternalLinks.open(a,PsalterOnline.url(1,en))),8);
         TextView status=ui.metadata(en?"Loading…":"Завантаження…",ui.muted);
         body.addView(status);
         dialog.show();
@@ -144,7 +148,13 @@ final class PsalterReader {
         try{
             for(int i=0;i<group.length();i++){
                 JSONArray ps=group.getJSONArray(i),rows=ps.getJSONArray(1);
-                a.ui.heading(body,(en?"Psalm ":"Псалом ")+ps.getInt(0));
+                int numberOfPsalm=ps.getInt(0);
+                String psalmTitle=(en?"Psalm ":"Псалом ")+numberOfPsalm;
+                a.ui.heading(body,psalmTitle);
+                String online=PsalterOnline.url(numberOfPsalm,en);
+                if(!online.isEmpty())body.addView(a.ui.link(0,psalmTitle,
+                    en?"Open psalm in the Bible online":"Відкрити псалом у Біблії онлайн",
+                    ()->ExternalLinks.open(a,online)));
                 StringBuilder text=new StringBuilder();
                 for(int k=0;k<rows.length();k++){
                     JSONArray row=rows.getJSONArray(k);
