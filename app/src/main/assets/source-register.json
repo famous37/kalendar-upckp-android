@@ -428,8 +428,8 @@
         "en": "Scripture, liturgical books and the Church Fathers"
       },
       "text": {
-        "uk": "Українські біблійні читання й Псалтир — за перекладом Патріярха Філарета (УПЦ КП); англійські — Updated Brenton English Septuagint та American Standard Version Byzantine Text. Біблійні тексти подано за нумерацією відповідного видання. Богослужбові книги мають власні джерельні видання; джерела, видання й умови використання тлумачень зазначено в читачі біля твору. Ці відомості не є загальною ліцензією всього корпусу.",
-        "en": "Ukrainian Bible readings and the Psalter use the translation of Patriarch Filaret (UOC-KP); English readings use the Updated Brenton English Septuagint and American Standard Version Byzantine Text. Bible passages follow the numbering of their respective editions. Liturgical books have their own source editions; patristic commentaries retain their sources, editions and terms of use beside each work in the reader. These details are not a blanket licence for the entire corpus."
+        "uk": "Українські біблійні читання й Псалтир — за перекладом Патріярха Філарета (УПЦ КП); англійські — Updated Brenton English Septuagint та American Standard Version Byzantine Text. Біблійні тексти подано за нумерацією відповідного видання. Богослужбові книги мають власні джерельні видання; джерела, видання й умови використання тлумачень зазначено в читачі біля твору. Ці відомості не є загальною ліцензією всього корпусу. Щоденні біблійні цитати добираються з тих самих видань; це окрема духовна читанка, а не додатковий богослужбовий устав.",
+        "en": "Ukrainian Bible readings and the Psalter use the translation of Patriarch Filaret (UOC-KP); English readings use the Updated Brenton English Septuagint and American Standard Version Byzantine Text. Bible passages follow the numbering of their respective editions. Liturgical books have their own source editions; patristic commentaries retain their sources, editions and terms of use beside each work in the reader. These details are not a blanket licence for the entire corpus. Daily Scripture quotations are selected from those same editions as a separate devotional reading, not an additional liturgical appointment."
       },
       "links": [
         {
@@ -494,6 +494,61 @@
             "en": "All Saints of North America · Lenten Triodion"
           },
           "url": "https://www.st-sergius.org/services6.html"
+        },
+        {
+          "label": {
+            "uk": "Щоденні біблійні цитати · джерельний реєстр",
+            "en": "Daily Scripture quotations · source register"
+          },
+          "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/DAILY_BIBLE_QUOTES.md"
+        }
+      ]
+    },
+    {
+      "id": "patristic-daily-thoughts",
+      "title": {
+        "uk": "Святоотцівська думка дня",
+        "en": "Daily patristic thought"
+      },
+      "text": {
+        "uk": "Цитати з автентичних творів давніх церковних письменників: дослівні уривки робочих українських перекладів бібліотеки «Патрологія — Bibliotheca Patrum» (упорядник Василь Шлемко), а також нові переклади з історичних видань грецького й латинського тексту. Частину грецьких і сирійських творів подано за перевіреними історичними перекладами; мовний свідок і спосіб перекладу явно зазначені в джерельному реєстрі. Автор, твір і точне місце наведені при кожній цитаті. Добірка доступна офлайн; не є остаточним критичним виданням. Сучасні сторонні переклади, імпортовані лише для особистого користування, не вжиті. Для частин добірки, створених за цифровими транскрипціями Open Greek and Latin / First1KGreek та іншими матеріялами з ліцензією CC BY-SA 4.0, збережено авторство, покликання й умову поширення похідного тексту на тих самих умовах. Ліцензійні відомості стосуються текстів цитат, а не програмного коду, ікон чи інших матеріялів застосунку.",
+        "en": "Quotations from authentic works of ancient Christian writers: literal excerpts from the working Ukrainian translations of Bibliotheca Patrum (compiled by Vasyl Shlemko), together with new translations from historical editions of Greek and Latin texts. Some Greek and Syriac works use verified historical translations; each linguistic witness and translation method is explicitly identified in the provenance register. Each quotation states its author, work and precise location. The collection is available offline and is not a final critical edition. Modern third-party translations imported for personal use are excluded. Portions derived from Open Greek and Latin / First1KGreek digital transcriptions and other CC BY-SA 4.0 material retain attribution, source references and the corresponding ShareAlike conditions. These licensing notices concern the quotation texts, not the application code, icons or other materials."
+      },
+      "links": [
+        {
+          "label": {
+            "uk": "CC BY-SA 4.0 — умови ліцензії",
+            "en": "CC BY-SA 4.0 — licence terms"
+          },
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "label": {
+            "uk": "Open Greek and Latin — First Thousand Years of Greek",
+            "en": "Open Greek and Latin — First Thousand Years of Greek"
+          },
+          "url": "https://github.com/OpenGreekAndLatin/First1KGreek"
+        },
+        {
+          "label": {
+            "uk": "Corpus Scriptorum Ecclesiasticorum Latinorum (історичні видання)",
+            "en": "Corpus Scriptorum Ecclesiasticorum Latinorum (historical editions)"
+          },
+          "url": "https://csel.at/en/"
+        },
+        {
+          "label": {
+            "uk": "Perseus Digital Library — давні грецькі тексти",
+            "en": "Perseus Digital Library — ancient Greek texts"
+          },
+          "url": "https://atlas.perseus.tufts.edu/"
+        },
+        {
+          "label": {
+            "uk": "Повний джерельний реєстр святоотцівських цитат",
+            "en": "Complete patristic quotation provenance register"
+          },
+          "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/daily-thoughts-provenance.json"
         }
       ]
     }

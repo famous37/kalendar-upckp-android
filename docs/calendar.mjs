@@ -2,6 +2,8 @@ import {dayFasting,displayFast,hideDiet} from './fasting.mjs';
 import {buildReadingScreen} from './readings-layout.mjs';
 import {sourceTitle,aboutHtml,sourcesHtml,stagesHtml,artworkCreditsHtml,printCreditsHtml,sourceFallbackHtml,notices,loadSourceRegister} from './source-register.mjs';
 import {attachWeekWidgets} from './week-widgets.mjs';
+import {attachDailyThought} from './daily-thought.mjs';
+import {attachDailyBible} from './daily-bible.mjs';
 import {inlineOffice} from './service-reader.mjs';
 import {targets,localCopy,pairedCopy,combine,lifeHeading,lifeShareText} from './life-copy.mjs';
 import {showOfflinePacks} from './offline-packs.mjs';
@@ -291,7 +293,7 @@ function dayActions(){
 }
 function day(){let e=rec(state.j),a=state.church?e.old:e.civil,b=state.church?e.civil:e.old,alt=encodeDate(a)!==encodeDate(b)?' · '+fd(b)+' · '+(state.church?tr('Цивільна дата','Civil date'):styleLabel()):'',names=[...new Set(e.saints)].filter(n=>n&&n!==e.note&&!sameLife(e,n,e.moving)&&!sameLife(e,n,e.feast||e.fixedSaint)),work=credits.find(x=>x.id===e.art);return '<div class="day-grid"><section class="day-main">'+sharedNotice()+'<div class="cover"><div class="cover-mark">'+ico('day_cross')+'</div><div class="cover-row"><button class="small" data-action="pick">'+esc(weekday(e.j)+alt)+'</button>'+btn('bookmark',saved(e)?'bookmark_saved':'bookmark',tr('Вибране','Bookmark'))+'</div><button class="cover-date" data-action="pick" aria-label="'+tr('Перейти до дати','Go to date')+'">'+esc(fd(a,false))+'</button><div class="small">'+esc((state.church?styleLabel():tr('Цивільний','Civil'))+' · '+a[0])+'</div></div><div class="day-switch">'+btn('prev','left',tr('Попередній день','Previous day'))+'<button data-action="today">'+tr('Сьогодні','Today')+'</button>'+btn('next','right',tr('Наступний день','Next day'))+'</div>'+ ([e.moving?[e.movingCategory,e.moving]:null,(e.feast||e.fixedSaint)&&!sameLife(e,e.moving,e.feast||e.fixedSaint)?[e.fixedCategory,e.feast||e.fixedSaint]:null].filter(Boolean).map(([label,name])=>'<div class="band">'+esc(label)+'</div><h1 class="feast">'+lifeText(e,name)+'</h1>').join(''))+(e.note&&![e.feast,e.moving].includes(e.note)?'<p class="art-caption">'+esc(e.note)+'</p>':'') +(read('parish_date',0)===e.old[1]*100+e.old[2]?'<div class="band parish-mark">'+tr('Храмове свято','Parish feast')+'</div>':'')+dayContent({state,today,tr,esc,fd,ico,jdnToGreg,inline:j=>inlineOffice(j,{esc,dailyPlan,styleIndex,state,fd,rec,exactTitles,hasReading})},{
  icons:()=>(state.icons?(work?'<button class="art" style="--art-ratio:'+(work.width/work.height)+'" data-action="art" aria-label="'+tr('Відкрити ікону','Open icon')+'"><img src="./data/art/'+work.id+'.webp" alt="'+esc(state.lang==='uk'?work.title:titleEn(work))+'" width="'+work.width+'" height="'+work.height+'" decoding="async"></button>':''):'')+e.related.map(r=>'<button class="result related" data-j="'+r.j+'"><span class="name">'+esc(r.label)+'<small>'+esc(fd(styleDate(r.j,state.style))+(state.style==='gregorian'?'':' · '+fd(jdnToGreg(r.j))))+'</small></span>'+ico('right')+'</button>').join('') +additionalIcon(e),
- readings:()=>'<button class="result rubric-link" data-action="rubrics"><span class="name">'+tr('Читання дня','Daily readings')+'</span>'+ico('right')+'</button>',
+ readings:()=>'<section data-daily-bible></section><button class="result rubric-link" data-action="rubrics"><span class="name">'+tr('Читання дня','Daily readings')+'</span>'+ico('right')+'</button><section data-daily-thought></section>',
  service:()=>'',
  fasting:()=>dayFasting(e,{state,tr,esc,fd,androidDetails,compact:true}),
  personal:()=>personalLink(e),
@@ -311,7 +313,7 @@ function quickWeek(){
  }).join('');
  const art=!w||!state.icons?'':'<h3>'+tr('Ікона дня','Icon of the day')+'</h3><button data-action="art" class="art"><img loading="lazy" style="max-height:38vh;object-fit:contain" src="./data/art/'+esc(w.id)+'.webp" alt="'+esc(state.lang==='en'?titleEn(w):w.title)+'"></button>';
  open(tr('Огляд тижня','Week at a glance'),'<article class="rubrics"><p>'+esc(weekday(j)+' · '+fd(e.civil))+'</p>'+html+'<section data-week-widgets></section>'+art+'</article>','week');
- attachWeekWidgets({root:document.querySelector('#dialog [data-week-widgets]'),j,lang:state.lang,style:styleIndex(),rec,tr,esc,fd,monthNom,androidDetails});
+ attachWeekWidgets({root:document.querySelector('#dialog [data-week-widgets]'),j,lang:state.lang,style:styleIndex(),rec,tr,esc,fd,monthNom,androidDetails,highlights,open});
 }
 function upcoming(){
  return nextFeasts(state.j,MAX_JDN,rec,exactTitles).map(({e,label})=>result(e,label)).join('')||
@@ -334,6 +336,11 @@ function render(){
  const control=active?.closest('#app button[data-action]');
  theme();$('#brandText').textContent=tr('Церковний календар','Orthodox Church Calendar');$('#mark').innerHTML=ico('cross_book');$('#settings').innerHTML=ico('settings');$('#settings').setAttribute('aria-label',tr('Налаштування','Settings'));$('#language').textContent=state.lang==='en'?'UA':'EN';$('#language').setAttribute('aria-label',tr('Перемкнути на англійську','Switch to Ukrainian'));$('#desktopNav').innerHTML=nav();$('#mobileNav').innerHTML=nav();let a=$('#app');if(state.view==='day')a.innerHTML=day();else if(state.view==='month')a.innerHTML='<section class="wide panel">'+monthHeader(false)+grid(false)+'<button class="result" data-action="overview"><span class="name">'+tr('Огляд року','Year overview')+'<small>'+tr('Тижні, пости, стилі та ICS','Weeks, fasts, styles and ICS')+'</small></span>'+ico('right')+'</button></section>';else if(state.view==='search')a.innerHTML='<section class="wide"><h1>'+tr('Пошук святих і свят','Search saints and feasts')+'</h1><label class="search-field">'+ico('search')+'<input type="search" id="q" aria-label="'+tr('Пошук','Search')+'" value="'+esc(state.q)+'" placeholder="'+tr('Ім’я святого або назва свята','Saint or feast')+'"></label><button type="button" data-action="advanced" class="text-button">'+tr('Розширений пошук','Advanced search')+'</button><div id="results">'+matches()+'</div></section>';else a.innerHTML='<section class="wide"><h1>'+tr('Вибране','Saved')+'</h1>'+savedRows()+'</section>';
  linkDay(document.getElementById('dailyLives'),state,tr,esc,fd);
+ if(state.view==='day'){
+   const opts={j:state.j,lang:state.lang,style:styleIndex(),tr,esc,fd,highlights,open};
+   attachDailyBible({...opts,root:a.querySelector('[data-daily-bible]')});
+   attachDailyThought({...opts,root:a.querySelector('[data-daily-thought]')});
+ }
  if(restore)$('#'+restore+' .active')?.focus({preventScroll:true});
  else if(control)document.querySelector('#app [data-action="'+control.dataset.action+'"]')?.focus({preventScroll:true});
 }

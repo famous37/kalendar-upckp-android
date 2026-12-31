@@ -6,7 +6,7 @@ SUPPORTED={"LinearLayout","RelativeLayout","FrameLayout","GridLayout","TextView"
            "ImageView","ImageButton","Button","ProgressBar","Space","ViewStub",
            "AnalogClock","Chronometer","TextClock","ListView","GridView","StackView","AdapterViewFlipper"}
 EXPECTED={"CalendarWidget","CompactCalendarWidget","LargeCalendarWidget","PaschaWidget","FastingWidget",
-          "UpcomingWidget","GospelWidget","IconWidget","MonthWidget","PatristicWidget"}
+          "UpcomingWidget","GospelWidget","IconWidget","MonthWidget","PatristicWidget","BibleQuoteWidget"}
 def dp(s):
     return float(re.fullmatch(r"([0-9.]+)dp",s)[1])
 def check(root):

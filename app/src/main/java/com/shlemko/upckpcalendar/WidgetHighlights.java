@@ -267,65 +267,80 @@ final class WidgetHighlights {
         return v;
     }
 
+    /** Daily Scripture remains its own panel; Gospel references are untouched. */
+    static RemoteViews bible(Context c,int id,float width,float height){
+        return bibleForDate(c,id,width,height,CalendarPreferences.date(c,ChurchDate.today()));
+    }
+    static RemoteViews bibleForDate(Context c,int id,float width,float height,ChurchDate day){
+        Panel p=new Panel(c,id,width,height,210,142,day);
+        BibleQuoteCycle.Quote q=BibleQuoteCycle.select(day.jdn,day.calendarStyle,p.en);
+        String title=p.tr("Цитата зі Святого Письма","Daily Scripture");
+        WidgetHighlightText.Measure m=p.measure(p.innerW);
+        // Reserve the complete, independent reference before sizing the quote.
+        WidgetHighlightText.Fit foot=WidgetHighlightText.one(q.citation(p.en),m,p.font(13),p.floor(11),false,p.innerH);
+        int footer=p.height(m,foot,false);
+        WidgetHighlightText.Fit hd=heading(p,title,p.innerW,Math.max(0,p.innerH/4));
+        int bodyRoom=Math.max(0,p.innerH-p.height(m,hd,true)-footer-p.dp(4));
+        int target=p.font(p.compact?15:p.height>=220?21:p.height>=160?18:16);
+        int floor=p.floor(p.compact?12:13);
+        WidgetHighlightText.Fit text=BibleQuoteLayout.fit(q.text,m,target,floor,bodyRoom);
+        // Very small hosts should prefer meaningful quotation text over a
+        // redundant title; never expend the citation space on typography.
+        if(text.shown==0||hd.shown==0){
+            WidgetHighlightText.Fit larger=BibleQuoteLayout.fit(q.text,m,target,floor,
+                Math.max(0,p.innerH-footer-p.dp(3)));
+            if(larger.text.length()>=text.text.length()||hd.shown==0){
+                hd=new WidgetHighlightText.Fit("",11,0,0,1);
+                text=larger;
+            }
+        }
+        RemoteViews v=p.create(R.layout.widget_highlight);
+        p.bind(v,R.id.widget_highlight_title,hd,p.accent,title+" · "+q.theme);
+        p.bind(v,R.id.widget_highlight_body,text,p.ink,q.text+" · "+q.citation(p.en)+" · "+q.edition);
+        p.bind(v,R.id.widget_highlight_footer,foot,p.accent,q.citation(p.en));
+        Intent open=DailyReminder.openIntent(c,day.jdn).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            .putExtra(DailyBibleQuote.OPEN_EXTRA,true)
+            .setData(android.net.Uri.parse("upckpcalendar://widget-scripture/"+id+"/"+day.jdn));
+        v.setOnClickPendingIntent(R.id.widget_card,PendingIntent.getActivity(c,id,open,
+            PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE));
+        return v;
+    }
+
     static RemoteViews thought(Context c,int id,float width,float height){
         return thoughtForDate(c,id,width,height,CalendarPreferences.date(c,ChurchDate.today()));
     }
     static RemoteViews thoughtForDate(Context c,int id,float width,float height,ChurchDate day){
         return thoughtForSelection(c,id,width,height,day,
-            WidgetPanels.thoughtSelection(c,day,"en".equals(day.locale.getLanguage())),
-            WidgetPanels.panelAlternate(c,id));
+            WidgetPanels.thoughtSelection(c,day,"en".equals(day.locale.getLanguage())),false);
     }
+    // Keep the former test entry point; the old title-only flag no longer
+    // hides the actual daily quotation or its attribution.
     static RemoteViews thoughtForSelection(Context c,int id,float width,float height,ChurchDate day,
             String[] selected,boolean alternate){
         Panel p=new Panel(c,id,width,height,236,176,day);
         String title=p.c.getString(R.string.widget_thought_name);
-        String ref=selected==null?"":WidgetPanels.reference(selected[0],p.en);
-        String source=selected==null?p.tr("До сьогоднішніх читань у збірці немає тлумачення.",
-            "No commentary is available for today’s readings."):selected[1]+"\n"+selected[2]+" · "+selected[3];
+        String source=selected==null?p.tr("Вивірена офлайн-збірка недоступна.",
+            "The reviewed offline collection is unavailable."):
+            selected[1]+"\n("+selected[2]+(selected[3].isEmpty()?"":" · "+selected[3])+")";
         String excerpt=selected==null?"":selected[4];
-        boolean control=!excerpt.isEmpty(),quote=control&&!alternate;
-        String action=alternate?p.tr("Уривок","Excerpt"):p.tr("Назва","Title");
-        int toggleSize=Math.min(15,p.font(13));
-        TextPaint togglePaint=new TextPaint(Paint.ANTI_ALIAS_FLAG);
-        togglePaint.setTypeface(Typeface.create("sans-serif",Typeface.BOLD));
-        togglePaint.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP,toggleSize,c.getResources().getDisplayMetrics()));
-        int toggleW=control?Math.max(p.dp(48),(int)Math.ceil(togglePaint.measureText(action))+p.dp(12)):0;
-        int headW=Math.max(1,p.innerW-toggleW-p.dp(control?4:0));
-        WidgetHighlightText.Measure hm=p.measure(headW),m=p.measure(p.innerW);
-        String heading=ref.isEmpty()?title:ref;
-        WidgetHighlightText.Fit hd=WidgetHighlightText.one(heading,hm,p.font(16),p.floor(12),true,Math.max(p.dp(28),p.innerH/3));
-        int headH=Math.max(p.height(hm,hd,true),control?p.dp(48):0);
-        int room=Math.max(0,p.innerH-headH-p.dp(2));
-        int sourceRoom=quote?Math.max(0,room-m.height("Aa",p.floor(13),false)-p.dp(5)):room;
-        WidgetHighlightText.Fit sf=WidgetHighlightText.one(source,m,p.font(quote?15:p.height>=210?26:19),p.floor(13),true,sourceRoom);
-        // Never show an anonymous excerpt. If room is too tight for its
-        // complete source attribution, devote the card to the source instead.
-        if(quote&&sf.shown==0){
-            WidgetHighlightText.Fit whole=WidgetHighlightText.one(source,m,p.font(p.height>=210?24:17),p.floor(12),true,room);
-            sf=whole;quote=false;
-        }
-        WidgetHighlightText.Fit xf=quote?WidgetHighlightText.one(excerpt,m,p.font(p.height>=230?19:16),p.floor(13),
-            false,Math.max(0,room-p.height(m,sf,true)-p.dp(3))):new WidgetHighlightText.Fit("",13,0,0,1);
-        if(xf.text.isEmpty()&&quote){
-            sf=WidgetHighlightText.one(source,m,p.font(p.height>=210?24:18),p.floor(12),true,room);
-        }
-        RemoteViews v=p.create(xf.text.isEmpty()?R.layout.widget_thought_title_only:R.layout.widget_thought);
-        p.bind(v,R.id.widget_thought_title,hd,p.accent,title+" · "+ChurchDate.full(p.day.civil,p.day.locale)+(ref.isEmpty()?"":" · "+ref));
-        p.bind(v,R.id.widget_thought_source,sf,p.ink,source);
+        WidgetHighlightText.Measure m=p.measure(p.innerW);
+        WidgetHighlightText.ThoughtFit fit=WidgetHighlightText.thought(m,source,excerpt,
+            p.font(p.height>=210?15:13),p.font(p.height>=230?22:p.height>=176?18:15),
+            p.floor(11),p.floor(12),p.innerH,p.dp(3));
+        WidgetHighlightText.Fit xf=fit.quote,sf=fit.source;
+        RemoteViews v=p.create(R.layout.widget_thought);
+        v.setViewVisibility(R.id.widget_thought_title,View.GONE);
+        v.setViewVisibility(R.id.widget_thought_toggle,View.GONE);
         p.bind(v,R.id.widget_thought_excerpt,xf,p.ink,excerpt);
-        v.setViewVisibility(R.id.widget_thought_toggle,control?View.VISIBLE:View.GONE);
-        v.setTextViewText(R.id.widget_thought_toggle,action);
-        v.setTextViewTextSize(R.id.widget_thought_toggle,TypedValue.COMPLEX_UNIT_SP,toggleSize);
-        v.setTextColor(R.id.widget_thought_toggle,p.accent);
-        v.setContentDescription(R.id.widget_thought_toggle,alternate?p.tr("Показати уривок","Show excerpt"):
-            p.tr("Показати лише назву","Show title only"));
-        Intent toggle=new Intent(c,PatristicWidget.class).setAction(WidgetPanels.TOGGLE)
-            .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID,id);
-        v.setOnClickPendingIntent(R.id.widget_thought_toggle,PendingIntent.getBroadcast(c,id,toggle,
+        p.bind(v,R.id.widget_thought_source,sf,p.accent,source);
+        // Tapping the card opens the complete local quotation even when
+        // the home-screen host could only fit an abbreviated excerpt.
+        v.setContentDescription(R.id.widget_card,title+" · "+ChurchDate.full(day.civil,day.locale)
+            +"\n"+excerpt+"\n"+source);
+        Intent open=DailyReminder.openIntent(c,day.jdn).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            .putExtra("open_daily_thought",true);
+        v.setOnClickPendingIntent(R.id.widget_card,PendingIntent.getActivity(c,id,open,
             PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE));
-        // The full quote remains accessible with its source even if a small
-        // card can only render the bibliography or part of the excerpt.
-        v.setContentDescription(R.id.widget_thought_source,source+((excerpt.isEmpty()||!xf.text.isEmpty())?"":"\n"+excerpt));
         return v;
     }
     private WidgetHighlights(){}

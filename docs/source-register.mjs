@@ -41,7 +41,7 @@ export function validateSourceRegister(data){
   for(const l of ['uk','en']){text(row,'title',l);text(row,'text',l)}
   row.links.forEach(link);
  }
- for(const id of ['calendar','finnish','fasting','lives','scripture'])if(!ids.has(id))throw Error('Incomplete source groups');
+ for(const id of ['calendar','finnish','fasting','lives','scripture','patristic-daily-thoughts'])if(!ids.has(id))throw Error('Incomplete source groups');
  data.lifeStages.forEach(link);
  const subjects=new Set();
  for(const row of data.printArt){
@@ -82,6 +82,7 @@ const links=(rows,lang)=>rows.map(row=>'<p>'+link(text(row,'label',lang),row.url
 export const notices={
  font:{title:{uk:'Noto Serif · The Noto Project Authors',en:'Noto Serif · The Noto Project Authors'}, licence:'SIL Open Font License 1.1',path:'./data/fonts/LICENSE.txt'},
  qr:{title:{uk:'QR Code generator · Project Nayuki',en:'QR Code generator · Project Nayuki'},licence:'MIT License',path:'./qr-license.txt'},
+ patristic:{title:{uk:'Джерела та права цитат',en:'Quotation sources and rights'},path:'./data/daily-thoughts-rights.md'},
  print:{title:{uk:'Ориґінальний реєстр з контрольними сумами',en:'Original register with verification hashes'},path:'./data/print-art-attribution.md'},
  pdfmake:{title:{uk:'pdfmake · правовий текст',en:'pdfmake · licence notice'},path:'./pdfmake-LICENSE.txt'},
  pdfkit:{title:{uk:'PDFKit · правовий текст',en:'PDFKit · licence notice'},path:'./pdfkit-LICENSE.txt'},
@@ -91,7 +92,7 @@ export function sourcesHtml(data,lang){
  validateSourceRegister(data);
  const groups=data.groups.map(row=>'<details class="rubric-guidance"><summary>'+escape(text(row,'title',lang))+'</summary>'+
  '<p>'+escape(text(row,'text',lang))+'</p>'+links(row.links,lang)+(row.id==='lives'?
- button('sourceLifeStages',t(lang,'Поетапні джерельні реєстри','Stage-by-stage source registers')+' · '+data.lifeStages.length):'')+'</details>').join('');
+ button('sourceLifeStages',t(lang,'Поетапні джерельні реєстри','Stage-by-stage source registers')+' · '+data.lifeStages.length):row.id==='patristic-daily-thoughts'?button('sourceNotice:patristic',notices.patristic.title[lang]):'')+'</details>').join('');
  return '<article class="rubrics"><p>'+escape(text(data,'notice',lang))+'</p>'+groups+
  '<h3>'+t(lang,'Іконографія й репродукції','Iconography and reproductions')+'</h3>'+
  '<p>'+t(lang,'Авторство, джерело, ліцензію та зміни подано для кожного зображення окремо. Списки екранних і друкованих репродукцій різняться.',
@@ -99,7 +100,7 @@ export function sourcesHtml(data,lang){
  button('sourceScreenArt',t(lang,'Ікони на екрані','Screen artwork'))+
  button('sourcePrintArt',t(lang,'Репродукції для друку','Print artwork')+' · '+data.printArt.length)+
  '<h3>'+t(lang,'Шрифти й програмні компоненти','Fonts and software components')+'</h3>'+
- Object.entries(notices).filter(([id])=>id!=='print').map(([id,spec])=>button('sourceNotice:'+id,spec.title[lang]+(spec.licence?' · '+spec.licence:''))).join('')+'</article>';
+ Object.entries(notices).filter(([id])=>id!=='print'&&id!=='patristic').map(([id,spec])=>button('sourceNotice:'+id,spec.title[lang]+(spec.licence?' · '+spec.licence:''))).join('')+'</article>';
 }
 export function stagesHtml(data,lang){return '<article class="rubrics">'+links(data.lifeStages,lang)+'</article>'}
 export function artworkCreditsHtml(credits,lang,titleEn,artistEn){

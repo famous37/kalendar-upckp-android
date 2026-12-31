@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {attachDailyBible} from '../docs/daily-bible.mjs';
+const tr=(u,e)=>e, esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+let click,dialog,calls;
+const root={innerHTML:'',querySelector(selector){assert.equal(selector,'.daily-bible-open');return {addEventListener(type,fn){assert.equal(type,'click');click=fn}}}};
+const opts={root,j:2461496,lang:'en',style:2,tr,esc,fd:String,highlights:(...args)=>{
+  calls=args;return JSON.stringify(['Jn 20:19','Exact <sample> text','Paschal hope','Bible edition','excerpt']);
+},open:(...args)=>{dialog=args}};
+attachDailyBible(opts);
+assert.deepEqual(calls,[2461496,2,'en',8]);
+assert.match(root.innerHTML,/Exact &lt;sample&gt; text/);
+assert.match(root.innerHTML,/Jn 20:19 · excerpt/);
+assert.match(root.innerHTML,/Paschal hope/);
+click();
+assert.match(dialog[1],/Bible edition/);
+assert.match(dialog[1],/not an additional appointed daily reading/);
+assert.match(dialog[1],/Exact &lt;sample&gt; text/);
+root.innerHTML='';
+attachDailyBible({...opts,highlights:()=>JSON.stringify(['bad'])});
+assert.equal(root.innerHTML,'');
+console.log('Daily Bible quote card, exact shared engine identity, safe markup, full offline dialog passed.');

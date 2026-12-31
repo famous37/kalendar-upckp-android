@@ -90,7 +90,9 @@ final class DayPage {
             }
             if(!layout.visible(section))continue;
             if("readings".equals(section)){
+                DailyBibleQuote.card(a,target,date);
                 target.addView(ui.link(R.drawable.ic_book, en?"Daily readings":"Читання дня","",()->DailyReadingsUi.show(a,date)));
+                PatristicThought.card(a,target,date);
             }else if("service".equals(section)){
                 if(layout.inline()&&!(layout.evening&&date.jdn==ChurchDate.today()&&CalendarMath.supported(date.jdn+1)))
                     target.addView(DayLayout.sheet(a,date));

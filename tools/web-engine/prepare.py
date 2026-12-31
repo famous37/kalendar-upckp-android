@@ -6,7 +6,7 @@ root=Path(__file__).resolve().parents[2]
 android=Path(sys.argv[1])
 src=android/'app/src/main/java/com/shlemko/upckpcalendar'
 dest=root/'tools/web-engine/src/main/java/com/shlemko/upckpcalendar'
-names="""CalendarMath CalendarStyle ChurchDate CalendarData TextCorrections LiturgicalCalendar FeastNames DayAppearance CommemorationUi FeastIcon Menologion2019 SundayCycle LectionaryCycle WinterReferenceReadings FinnishReadings GregorianReferenceReadings FinnishRules FixedLectionary TypikonRules FastingGuidance MeetingCycle AnnunciationCycle AnnunciationHolyWeek AnnunciationPaschal SaintCoincidences PsalterCycle ServiceRank SearchFacets LiturgicalDetails ReadingsPresentation Highlights ServiceTexts ServicePlan ServiceBooks RubricGuide CalendarLink ParishDates HymnCycle HymnAccents CommonMenaion MenaionHymns KatavasiaCycle LiturgyChants SundayStichera""".split()
+names="""CalendarMath CalendarStyle ChurchDate CalendarData TextCorrections LiturgicalCalendar FeastNames DayAppearance CommemorationUi FeastIcon Menologion2019 SundayCycle LectionaryCycle WinterReferenceReadings FinnishReadings GregorianReferenceReadings FinnishRules FixedLectionary TypikonRules FastingGuidance MeetingCycle AnnunciationCycle AnnunciationHolyWeek AnnunciationPaschal SaintCoincidences PsalterCycle ServiceRank SearchFacets LiturgicalDetails ReadingsPresentation Highlights BibleQuoteCycle BibleQuoteTexts ServiceTexts ServicePlan ServiceBooks RubricGuide CalendarLink ParishDates HymnCycle HymnAccents CommonMenaion MenaionHymns KatavasiaCycle LiturgyChants SundayStichera""".split()
 for name in names:
     path=src/(name+'.java')
     assert path.is_file(),path
@@ -27,7 +27,7 @@ source=source[:source.index('    private static final String[] FORMATS=')]+'}\n'
 source=re.sub(r'^import android\.[^\n]+\n','',source,flags=re.M)
 (dest/'PrintArtwork.java').write_text(source,encoding='utf8')
 assets=android/'app/src/main/assets'
-for file in ['church-history.json','widget-thoughts.json','saints-starter.json','saint-links.json','saint-lives-uk.json','saint-lives-en.json','saint-editions.json','saint-periods.json','saint-life-errata.json','calendar.json','calendar_en_2027.json','lectionary_cycle.json','articles/calendar-en.json','articles/calendar-uk.json','source-register.json','print-art-attribution.md','fonts/LICENSE.txt']:
+for file in ['church-history.json','widget-thoughts.json','daily-thoughts.json','daily-thoughts-rights.md','saints-starter.json','saint-links.json','saint-lives-uk.json','saint-lives-en.json','saint-editions.json','saint-periods.json','saint-life-errata.json','calendar.json','calendar_en_2027.json','lectionary_cycle.json','articles/calendar-en.json','articles/calendar-uk.json','source-register.json','print-art-attribution.md','fonts/LICENSE.txt']:
     out=root/'docs/data'/file
     out.parent.mkdir(parents=True,exist_ok=True)
     shutil.copyfile(assets/file,out)

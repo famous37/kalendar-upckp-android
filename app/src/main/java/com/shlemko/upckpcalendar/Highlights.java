@@ -99,6 +99,8 @@ final class Highlights {
             Gospels gospels=new Gospels(en);
             LiturgicalDetails.collect(c,d,gospels);
             return gospels.rows();
+        }else if(kind==8){
+            return BibleQuoteCycle.select(j,style,en).rows();
         }
         return out;
     }

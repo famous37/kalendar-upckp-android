@@ -1,0 +1,71 @@
+package com.shlemko.upckpcalendar;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.RemoteViews;
+import android.widget.TextView;
+import androidx.test.platform.app.InstrumentationRegistry;
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+public class BibleQuoteWidgetRenderingTest {
+    @Test public void exactReferenceAndFullAccessibilityAtRealLauncherSizes(){
+        Context raw=InstrumentationRegistry.getInstrumentation().getTargetContext();
+        InstrumentationRegistry.getInstrumentation().runOnMainSync(()->{
+            for(java.util.Locale locale:new java.util.Locale[]{new java.util.Locale("uk"),java.util.Locale.ENGLISH}){
+                android.content.res.Configuration cfg=new android.content.res.Configuration(raw.getResources().getConfiguration());
+                cfg.setLocale(locale);
+                Context c=raw.createConfigurationContext(cfg);
+                boolean en="en".equals(locale.getLanguage());
+                for(CalendarStyle style:CalendarStyle.values()){
+                    for(int j:new int[]{style.pascha(2027)-2,style.pascha(2027),style.pascha(2027)+49,
+                            style.jdn(2027,12,25),CalendarMath.gregorianToJdn(2028,2,29)}){
+                        ChurchDate day=new ChurchDate(j,style,locale);
+                        BibleQuoteCycle.Quote q=BibleQuoteCycle.select(j,style,en);
+                        for(int[] bounds:new int[][]{{152,104},{210,142},{320,230},{340,120}}){
+                            RemoteViews views=WidgetHighlights.bibleForDate(c,6178,bounds[0],bounds[1],day);
+                            View root=views.apply(c,new FrameLayout(c));
+                            float d=c.getResources().getDisplayMetrics().density;
+                            int w=Math.round(bounds[0]*d),h=Math.round(bounds[1]*d);
+                            root.measure(View.MeasureSpec.makeMeasureSpec(w,View.MeasureSpec.EXACTLY),
+                                View.MeasureSpec.makeMeasureSpec(h,View.MeasureSpec.EXACTLY));
+                            root.layout(0,0,w,h);
+                            TextView body=root.findViewById(R.id.widget_highlight_body),ref=root.findViewById(R.id.widget_highlight_footer);
+                            assertEquals(q.citation(en),ref.getText().toString());
+                            assertTrue(ref.getVisibility()==View.VISIBLE&&ref.getLayout().getHeight()<=ref.getHeight());
+                            String shown=body.getText().toString();
+                            assertFalse(shown.isEmpty());
+                            assertTrue(shown.equals(q.text)||shown.endsWith("…")&&q.text.startsWith(shown.substring(0,shown.length()-1)));
+                            assertTrue(body.getLayout().getHeight()<=body.getHeight());
+                            assertTrue(body.getContentDescription().toString().contains(q.text));
+                            assertTrue(body.getContentDescription().toString().contains(q.edition));
+                            assertTrue(root.hasOnClickListeners());
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    @Test public void quoteWidgetRestoresStyleWithoutMovingOtherPanelState(){
+        Context c=InstrumentationRegistry.getInstrumentation().getTargetContext();
+        SharedPreferences p=WidgetStyle.prefs(c);
+        // Disposable IDs and full cleanup; do not touch installed host instances.
+        int old=1_923_041_801,next=1_923_041_802;
+        String x="style_"+old,y="style_"+next,a=WidgetPanels.key(old),b=WidgetPanels.key(next);
+        assumeMissing(p,x,y,a,b);
+        try{
+            p.edit().putInt(x,12).putBoolean(a,true).putBoolean(b,false).commit();
+            new BibleQuoteWidget().onRestored(c,new int[]{old},new int[]{next});
+            assertFalse(p.contains(x));assertEquals(12,p.getInt(y,0));
+            assertTrue(p.getBoolean(a,false));assertFalse(p.getBoolean(b,true));
+            new BibleQuoteWidget().onDeleted(c,new int[]{next});
+            assertFalse(p.contains(y));assertTrue(p.contains(a));assertTrue(p.contains(b));
+        }finally{p.edit().remove(x).remove(y).remove(a).remove(b).commit();}
+    }
+    private static void assumeMissing(SharedPreferences p,String... keys){
+        for(String key:keys)org.junit.Assume.assumeFalse(p.contains(key));
+    }
+}

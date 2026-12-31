@@ -1,0 +1,385 @@
+{
+  "corpus": 441,
+  "authors": 17,
+  "stats": [
+    {
+      "year": 2027,
+      "style": "julian",
+      "days": 365,
+      "distinct": 245,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 0
+    },
+    {
+      "year": 2027,
+      "style": "revised",
+      "days": 365,
+      "distinct": 242,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 0
+    },
+    {
+      "year": 2027,
+      "style": "gregorian",
+      "days": 365,
+      "distinct": 227,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 1
+    },
+    {
+      "year": 2028,
+      "style": "julian",
+      "days": 366,
+      "distinct": 231,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 0
+    },
+    {
+      "year": 2028,
+      "style": "revised",
+      "days": 366,
+      "distinct": 239,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 0
+    },
+    {
+      "year": 2028,
+      "style": "gregorian",
+      "days": 366,
+      "distinct": 235,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 0
+    },
+    {
+      "year": 2029,
+      "style": "julian",
+      "days": 365,
+      "distinct": 230,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 0
+    },
+    {
+      "year": 2029,
+      "style": "revised",
+      "days": 365,
+      "distinct": 219,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 0
+    },
+    {
+      "year": 2029,
+      "style": "gregorian",
+      "days": 365,
+      "distinct": 237,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 0
+    },
+    {
+      "year": 2030,
+      "style": "julian",
+      "days": 365,
+      "distinct": 223,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 0
+    },
+    {
+      "year": 2030,
+      "style": "revised",
+      "days": 365,
+      "distinct": 239,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 1
+    },
+    {
+      "year": 2030,
+      "style": "gregorian",
+      "days": 365,
+      "distinct": 238,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 0
+    },
+    {
+      "year": 2031,
+      "style": "julian",
+      "days": 365,
+      "distinct": 231,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 1
+    },
+    {
+      "year": 2031,
+      "style": "revised",
+      "days": 365,
+      "distinct": 231,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 0
+    },
+    {
+      "year": 2031,
+      "style": "gregorian",
+      "days": 365,
+      "distinct": 234,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 0
+    },
+    {
+      "year": 2032,
+      "style": "julian",
+      "days": 366,
+      "distinct": 240,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 0
+    },
+    {
+      "year": 2032,
+      "style": "revised",
+      "days": 366,
+      "distinct": 234,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 0
+    },
+    {
+      "year": 2032,
+      "style": "gregorian",
+      "days": 366,
+      "distinct": 228,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 0
+    },
+    {
+      "year": 2033,
+      "style": "julian",
+      "days": 365,
+      "distinct": 226,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 0
+    },
+    {
+      "year": 2033,
+      "style": "revised",
+      "days": 365,
+      "distinct": 242,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 1
+    },
+    {
+      "year": 2033,
+      "style": "gregorian",
+      "days": 365,
+      "distinct": 234,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 1
+    },
+    {
+      "year": 2034,
+      "style": "julian",
+      "days": 365,
+      "distinct": 231,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 1
+    },
+    {
+      "year": 2034,
+      "style": "revised",
+      "days": 365,
+      "distinct": 225,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 0
+    },
+    {
+      "year": 2034,
+      "style": "gregorian",
+      "days": 365,
+      "distinct": 236,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 0
+    },
+    {
+      "year": 2035,
+      "style": "julian",
+      "days": 365,
+      "distinct": 234,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 0
+    },
+    {
+      "year": 2035,
+      "style": "revised",
+      "days": 365,
+      "distinct": 223,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 0
+    },
+    {
+      "year": 2035,
+      "style": "gregorian",
+      "days": 365,
+      "distinct": 232,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 0
+    },
+    {
+      "year": 2036,
+      "style": "julian",
+      "days": 366,
+      "distinct": 229,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 0
+    },
+    {
+      "year": 2036,
+      "style": "revised",
+      "days": 366,
+      "distinct": 230,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 0
+    },
+    {
+      "year": 2036,
+      "style": "gregorian",
+      "days": 366,
+      "distinct": 231,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 0
+    },
+    {
+      "year": 2037,
+      "style": "julian",
+      "days": 365,
+      "distinct": 223,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 0
+    },
+    {
+      "year": 2037,
+      "style": "revised",
+      "days": 365,
+      "distinct": 226,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 0
+    },
+    {
+      "year": 2037,
+      "style": "gregorian",
+      "days": 365,
+      "distinct": 221,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 0
+    },
+    {
+      "year": 2038,
+      "style": "julian",
+      "days": 365,
+      "distinct": 232,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 0
+    },
+    {
+      "year": 2038,
+      "style": "revised",
+      "days": 365,
+      "distinct": 241,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 1
+    },
+    {
+      "year": 2038,
+      "style": "gregorian",
+      "days": 365,
+      "distinct": 240,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 0
+    },
+    {
+      "year": 2039,
+      "style": "julian",
+      "days": 365,
+      "distinct": 235,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 0
+    },
+    {
+      "year": 2039,
+      "style": "revised",
+      "days": 365,
+      "distinct": 232,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 0
+    },
+    {
+      "year": 2039,
+      "style": "gregorian",
+      "days": 365,
+      "distinct": 242,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 0
+    },
+    {
+      "year": 2040,
+      "style": "julian",
+      "days": 366,
+      "distinct": 236,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 0
+    },
+    {
+      "year": 2040,
+      "style": "revised",
+      "days": 366,
+      "distinct": 232,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 0
+    },
+    {
+      "year": 2040,
+      "style": "gregorian",
+      "days": 366,
+      "distinct": 224,
+      "distinctAuthors": 17,
+      "adjacentQuoteRepeats": 0,
+      "adjacentAuthorRepeats": 0
+    }
+  ],
+  "repeats": []
+}

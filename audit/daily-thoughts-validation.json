@@ -1,0 +1,972 @@
+{
+  "daily-thoughts.json": {
+    "bytes": 249469,
+    "sha256": "6f8286ccedc5da43ea17281386b640e0f21b81a3b3fd43a94ab076690399e01d"
+  },
+  "daily-thoughts-provenance.json": {
+    "bytes": 343576,
+    "sha256": "6c062b8ea40d5ea4a88bbbd117d1bc85358f15a25fba362b3f9890c2a3c23e2e"
+  },
+  "distinct_quotes": 441,
+  "authors": [
+    {
+      "uk": "Священномученик Кипріан Карфагенський",
+      "en": "St Cyprian of Carthage",
+      "count": 58
+    },
+    {
+      "uk": "Священномученик Іриней Ліонський",
+      "en": "St Irenaeus of Lyons",
+      "count": 56
+    },
+    {
+      "uk": "Блаженний Єронім Стридонський",
+      "en": "St Jerome of Stridon",
+      "count": 55
+    },
+    {
+      "uk": "Преподобний Єфрем Сирин",
+      "en": "St Ephrem the Syrian",
+      "count": 42
+    },
+    {
+      "uk": "Преподобний Ісаак Сирин",
+      "en": "St Isaac the Syrian",
+      "count": 29
+    },
+    {
+      "uk": "Священномученик Ігнатій Богоносець",
+      "en": "St Ignatius of Antioch",
+      "count": 28
+    },
+    {
+      "uk": "Святитель Лев Великий",
+      "en": "St Leo the Great",
+      "count": 28
+    },
+    {
+      "uk": "Святитель Афанасій Великий",
+      "en": "St Athanasius the Great",
+      "count": 27
+    },
+    {
+      "uk": "Священномученик Климент Римський",
+      "en": "St Clement of Rome",
+      "count": 25
+    },
+    {
+      "uk": "Святитель Григорій Ніський",
+      "en": "St Gregory of Nyssa",
+      "count": 25
+    },
+    {
+      "uk": "Єрма",
+      "en": "Hermas",
+      "count": 21
+    },
+    {
+      "uk": "Святитель Василій Великий",
+      "en": "St Basil the Great",
+      "count": 12
+    },
+    {
+      "uk": "Святитель Іоан Золотоустий",
+      "en": "St John Chrysostom",
+      "count": 12
+    },
+    {
+      "uk": "Священномученик Полікарп Смирнський",
+      "en": "St Polycarp of Smyrna",
+      "count": 10
+    },
+    {
+      "uk": "Святитель Григорій Богослов",
+      "en": "St Gregory the Theologian",
+      "count": 6
+    },
+    {
+      "uk": "Преподобний Іоан Дамаскин",
+      "en": "St John of Damascus",
+      "count": 5
+    },
+    {
+      "uk": "Святий мученик Юстин Філософ",
+      "en": "St Justin Martyr",
+      "count": 2
+    }
+  ],
+  "theme_counts": {
+    "annunciation": 4,
+    "ascension": 8,
+    "charity": 52,
+    "cross": 27,
+    "discipleship": 103,
+    "dormition": 5,
+    "eucharist": 12,
+    "faith": 148,
+    "fasting": 10,
+    "general": 3,
+    "hope": 91,
+    "humility": 67,
+    "incarnation": 46,
+    "love": 81,
+    "martyrdom": 3,
+    "nativity": 27,
+    "patience": 39,
+    "peace": 42,
+    "pentecost": 19,
+    "prayer": 63,
+    "presentation": 1,
+    "repentance": 47,
+    "resurrection": 33,
+    "saints": 4,
+    "scripture": 35,
+    "theophany": 12,
+    "theotokos": 16,
+    "transfiguration": 4
+  },
+  "components": {
+    "quotes-own.json": {
+      "sha256": "d8ab430e58f0767bd6f5a95bb086f53f6304ac47b5bc9eea27b0b8c0befaae30",
+      "submitted": 139,
+      "accepted": 139
+    },
+    "quotes-athanasius.json": {
+      "sha256": "4cf6304b7932f081b34239a22483691593514c9b03a956224db9fd1976a84923",
+      "submitted": 25,
+      "accepted": 25
+    },
+    "quotes-jerome.json": {
+      "sha256": "9354c8c0a1d55cc547eaaceaab79dc1b8ca680fa5a2ad944515aafebf20413dd",
+      "submitted": 55,
+      "accepted": 55
+    },
+    "quotes-syriac.json": {
+      "sha256": "e82212d069fd8bede9b8b4ad8109b49d77d3aea0fb2462c6f330165ceff4b71f",
+      "submitted": 60,
+      "accepted": 60
+    },
+    "quotes-apostolic.json": {
+      "sha256": "b53057c1c131e4cff3822c82a4fd1086c1f5650d276b4fca891d2b23f4df36c2",
+      "submitted": 63,
+      "accepted": 63
+    },
+    "quotes-greek.json": {
+      "sha256": "847f05e0df6254bd2898f64b1dfb56b73258121ef0f26a8ae2c6f5a1a45d4a2c",
+      "submitted": 55,
+      "accepted": 55
+    },
+    "quotes-feasts.json": {
+      "sha256": "0ac179865091d051bf87d220ff6f2a565743e10888fd6b2ca4b21dc2a0a33a92",
+      "submitted": 40,
+      "accepted": 39
+    },
+    "quotes-damascene.json": {
+      "sha256": "5de6b718d6c86ec045793d6a35de897a8e884c22d93cc136fb937b1c26e891eb",
+      "submitted": 6,
+      "accepted": 5
+    }
+  },
+  "source_types": {
+    "private-project-own-or-reviewed-historical-relay": 290,
+    "external-ancient-public-domain-new-translation": 151
+  },
+  "duplicates_removed": [],
+  "display_and_theme_refinements": [
+    {
+      "id": "cyprian-de-bono-patientiae-23-037",
+      "before": {
+        "tags": [
+          "cross",
+          "humility",
+          "hope"
+        ],
+        "workUk": "Про благо терпіння, § 23",
+        "workEn": "On the Good of Patience, § 23"
+      },
+      "after": {
+        "tags": [
+          "humility",
+          "hope"
+        ],
+        "workUk": "Про благо терпіння, § 23",
+        "workEn": "On the Good of Patience, § 23"
+      }
+    },
+    {
+      "id": "cyprian-ad-donatum-5-040",
+      "before": {
+        "tags": [
+          "faith",
+          "pentecost"
+        ],
+        "workUk": "До Доната, § 5",
+        "workEn": "To Donatus, § 5"
+      },
+      "after": {
+        "tags": [
+          "faith"
+        ],
+        "workUk": "До Доната, § 5",
+        "workEn": "To Donatus, § 5"
+      }
+    },
+    {
+      "id": "ignatius-eph-04-01-01",
+      "before": {
+        "tags": [
+          "peace",
+          "love"
+        ],
+        "workUk": "Послання до ефесян, 4.1",
+        "workEn": "Letter to the ephesians, 4.1"
+      },
+      "after": {
+        "tags": [
+          "peace",
+          "love"
+        ],
+        "workUk": "Послання до ефесян, 4.1",
+        "workEn": "Letter to the Ephesians, 4.1"
+      }
+    },
+    {
+      "id": "ignatius-eph-09-01-01",
+      "before": {
+        "tags": [
+          "faith",
+          "love"
+        ],
+        "workUk": "Послання до ефесян, 9.1",
+        "workEn": "Letter to the ephesians, 9.1"
+      },
+      "after": {
+        "tags": [
+          "faith",
+          "love"
+        ],
+        "workUk": "Послання до ефесян, 9.1",
+        "workEn": "Letter to the Ephesians, 9.1"
+      }
+    },
+    {
+      "id": "ignatius-eph-10-01-01",
+      "before": {
+        "tags": [
+          "prayer",
+          "repentance"
+        ],
+        "workUk": "Послання до ефесян, 10.1",
+        "workEn": "Letter to the ephesians, 10.1"
+      },
+      "after": {
+        "tags": [
+          "prayer",
+          "repentance"
+        ],
+        "workUk": "Послання до ефесян, 10.1",
+        "workEn": "Letter to the Ephesians, 10.1"
+      }
+    },
+    {
+      "id": "ignatius-eph-10-02-01",
+      "before": {
+        "tags": [
+          "love",
+          "humility",
+          "prayer"
+        ],
+        "workUk": "Послання до ефесян, 10.2",
+        "workEn": "Letter to the ephesians, 10.2"
+      },
+      "after": {
+        "tags": [
+          "love",
+          "humility",
+          "prayer"
+        ],
+        "workUk": "Послання до ефесян, 10.2",
+        "workEn": "Letter to the Ephesians, 10.2"
+      }
+    },
+    {
+      "id": "ignatius-eph-13-01-01",
+      "before": {
+        "tags": [
+          "eucharist",
+          "prayer"
+        ],
+        "workUk": "Послання до ефесян, 13.1",
+        "workEn": "Letter to the ephesians, 13.1"
+      },
+      "after": {
+        "tags": [
+          "eucharist",
+          "prayer"
+        ],
+        "workUk": "Послання до ефесян, 13.1",
+        "workEn": "Letter to the Ephesians, 13.1"
+      }
+    },
+    {
+      "id": "ignatius-eph-13-02-01",
+      "before": {
+        "tags": [
+          "peace",
+          "love"
+        ],
+        "workUk": "Послання до ефесян, 13.2",
+        "workEn": "Letter to the ephesians, 13.2"
+      },
+      "after": {
+        "tags": [
+          "peace",
+          "love"
+        ],
+        "workUk": "Послання до ефесян, 13.2",
+        "workEn": "Letter to the Ephesians, 13.2"
+      }
+    },
+    {
+      "id": "ignatius-eph-14-01-01",
+      "before": {
+        "tags": [
+          "faith",
+          "love"
+        ],
+        "workUk": "Послання до ефесян, 14.1",
+        "workEn": "Letter to the ephesians, 14.1"
+      },
+      "after": {
+        "tags": [
+          "faith",
+          "love"
+        ],
+        "workUk": "Послання до ефесян, 14.1",
+        "workEn": "Letter to the Ephesians, 14.1"
+      }
+    },
+    {
+      "id": "ignatius-eph-14-02-01",
+      "before": {
+        "tags": [
+          "discipleship",
+          "faith"
+        ],
+        "workUk": "Послання до ефесян, 14.2",
+        "workEn": "Letter to the ephesians, 14.2"
+      },
+      "after": {
+        "tags": [
+          "discipleship",
+          "faith"
+        ],
+        "workUk": "Послання до ефесян, 14.2",
+        "workEn": "Letter to the Ephesians, 14.2"
+      }
+    },
+    {
+      "id": "ignatius-eph-15-01-01",
+      "before": {
+        "tags": [
+          "humility",
+          "discipleship"
+        ],
+        "workUk": "Послання до ефесян, 15.1",
+        "workEn": "Letter to the ephesians, 15.1"
+      },
+      "after": {
+        "tags": [
+          "humility",
+          "discipleship"
+        ],
+        "workUk": "Послання до ефесян, 15.1",
+        "workEn": "Letter to the Ephesians, 15.1"
+      }
+    },
+    {
+      "id": "ignatius-eph-15-03-01",
+      "before": {
+        "tags": [
+          "discipleship",
+          "faith"
+        ],
+        "workUk": "Послання до ефесян, 15.3",
+        "workEn": "Letter to the ephesians, 15.3"
+      },
+      "after": {
+        "tags": [
+          "discipleship",
+          "faith"
+        ],
+        "workUk": "Послання до ефесян, 15.3",
+        "workEn": "Letter to the Ephesians, 15.3"
+      }
+    },
+    {
+      "id": "ignatius-eph-18-02-01",
+      "before": {
+        "tags": [
+          "incarnation",
+          "nativity",
+          "annunciation",
+          "theotokos"
+        ],
+        "workUk": "Послання до ефесян, 18.2",
+        "workEn": "Letter to the ephesians, 18.2"
+      },
+      "after": {
+        "tags": [
+          "incarnation",
+          "nativity",
+          "annunciation",
+          "theotokos"
+        ],
+        "workUk": "Послання до ефесян, 18.2",
+        "workEn": "Letter to the Ephesians, 18.2"
+      }
+    },
+    {
+      "id": "ignatius-eph-19-01-01",
+      "before": {
+        "tags": [
+          "nativity",
+          "theotokos",
+          "incarnation"
+        ],
+        "workUk": "Послання до ефесян, 19.1",
+        "workEn": "Letter to the ephesians, 19.1"
+      },
+      "after": {
+        "tags": [
+          "nativity",
+          "theotokos",
+          "incarnation"
+        ],
+        "workUk": "Послання до ефесян, 19.1",
+        "workEn": "Letter to the Ephesians, 19.1"
+      }
+    },
+    {
+      "id": "ignatius-eph-20-02-01",
+      "before": {
+        "tags": [
+          "eucharist",
+          "resurrection"
+        ],
+        "workUk": "Послання до ефесян, 20.2",
+        "workEn": "Letter to the ephesians, 20.2"
+      },
+      "after": {
+        "tags": [
+          "eucharist"
+        ],
+        "workUk": "Послання до ефесян, 20.2",
+        "workEn": "Letter to the Ephesians, 20.2"
+      }
+    },
+    {
+      "id": "ignatius-magn-06-02-01",
+      "before": {
+        "tags": [
+          "love",
+          "peace"
+        ],
+        "workUk": "Послання до магнезійців, 6.2",
+        "workEn": "Letter to the magnesians, 6.2"
+      },
+      "after": {
+        "tags": [
+          "love",
+          "peace"
+        ],
+        "workUk": "Послання до магнезійців, 6.2",
+        "workEn": "Letter to the Magnesians, 6.2"
+      }
+    },
+    {
+      "id": "ignatius-magn-07-01-01",
+      "before": {
+        "tags": [
+          "prayer",
+          "peace",
+          "hope"
+        ],
+        "workUk": "Послання до магнезійців, 7.1",
+        "workEn": "Letter to the magnesians, 7.1"
+      },
+      "after": {
+        "tags": [
+          "prayer",
+          "peace",
+          "hope"
+        ],
+        "workUk": "Послання до магнезійців, 7.1",
+        "workEn": "Letter to the Magnesians, 7.1"
+      }
+    },
+    {
+      "id": "ignatius-magn-10-01-01",
+      "before": {
+        "tags": [
+          "discipleship",
+          "faith"
+        ],
+        "workUk": "Послання до магнезійців, 10.1",
+        "workEn": "Letter to the magnesians, 10.1"
+      },
+      "after": {
+        "tags": [
+          "discipleship",
+          "faith"
+        ],
+        "workUk": "Послання до магнезійців, 10.1",
+        "workEn": "Letter to the Magnesians, 10.1"
+      }
+    },
+    {
+      "id": "ignatius-rom-07-03-01",
+      "before": {
+        "tags": [
+          "eucharist",
+          "love"
+        ],
+        "workUk": "Послання до римлян, 7.3",
+        "workEn": "Letter to the romans, 7.3"
+      },
+      "after": {
+        "tags": [
+          "eucharist",
+          "love"
+        ],
+        "workUk": "Послання до римлян, 7.3",
+        "workEn": "Letter to the Romans, 7.3"
+      }
+    },
+    {
+      "id": "ignatius-philad-07-02-01",
+      "before": {
+        "tags": [
+          "peace",
+          "discipleship"
+        ],
+        "workUk": "Послання до філядельфійців, 7.2",
+        "workEn": "Letter to the philadelphians, 7.2"
+      },
+      "after": {
+        "tags": [
+          "peace",
+          "discipleship"
+        ],
+        "workUk": "Послання до філядельфійців, 7.2",
+        "workEn": "Letter to the Philadelphians, 7.2"
+      }
+    },
+    {
+      "id": "ignatius-philad-08-01-01",
+      "before": {
+        "tags": [
+          "peace",
+          "repentance"
+        ],
+        "workUk": "Послання до філядельфійців, 8.1",
+        "workEn": "Letter to the philadelphians, 8.1"
+      },
+      "after": {
+        "tags": [
+          "peace",
+          "repentance"
+        ],
+        "workUk": "Послання до філядельфійців, 8.1",
+        "workEn": "Letter to the Philadelphians, 8.1"
+      }
+    },
+    {
+      "id": "ignatius-philad-08-02-01",
+      "before": {
+        "tags": [
+          "discipleship",
+          "peace"
+        ],
+        "workUk": "Послання до філядельфійців, 8.2",
+        "workEn": "Letter to the philadelphians, 8.2"
+      },
+      "after": {
+        "tags": [
+          "discipleship",
+          "peace"
+        ],
+        "workUk": "Послання до філядельфійців, 8.2",
+        "workEn": "Letter to the Philadelphians, 8.2"
+      }
+    },
+    {
+      "id": "ignatius-smyrn-08-02-01",
+      "before": {
+        "tags": [
+          "faith",
+          "peace"
+        ],
+        "workUk": "Послання до смирнян, 8.2",
+        "workEn": "Letter to the smyrnaeans, 8.2"
+      },
+      "after": {
+        "tags": [
+          "faith",
+          "peace"
+        ],
+        "workUk": "Послання до смирнян, 8.2",
+        "workEn": "Letter to the Smyrnaeans, 8.2"
+      }
+    },
+    {
+      "id": "ignatius-polyc-01-02-01",
+      "before": {
+        "tags": [
+          "peace",
+          "love"
+        ],
+        "workUk": "Послання до полікарпа, 1.2",
+        "workEn": "Letter to polycarp, 1.2"
+      },
+      "after": {
+        "tags": [
+          "peace",
+          "love"
+        ],
+        "workUk": "Послання до полікарпа, 1.2",
+        "workEn": "Letter to Polycarp, 1.2"
+      }
+    },
+    {
+      "id": "ignatius-polyc-02-01-01",
+      "before": {
+        "tags": [
+          "charity",
+          "patience"
+        ],
+        "workUk": "Послання до полікарпа, 2.1",
+        "workEn": "Letter to polycarp, 2.1"
+      },
+      "after": {
+        "tags": [
+          "charity",
+          "patience"
+        ],
+        "workUk": "Послання до полікарпа, 2.1",
+        "workEn": "Letter to Polycarp, 2.1"
+      }
+    },
+    {
+      "id": "ignatius-polyc-03-01-01",
+      "before": {
+        "tags": [
+          "patience",
+          "humility"
+        ],
+        "workUk": "Послання до полікарпа, 3.1",
+        "workEn": "Letter to polycarp, 3.1"
+      },
+      "after": {
+        "tags": [
+          "patience",
+          "humility"
+        ],
+        "workUk": "Послання до полікарпа, 3.1",
+        "workEn": "Letter to Polycarp, 3.1"
+      }
+    },
+    {
+      "id": "ignatius-polyc-03-02-01",
+      "before": {
+        "tags": [
+          "incarnation",
+          "nativity",
+          "hope"
+        ],
+        "workUk": "Послання до полікарпа, 3.2",
+        "workEn": "Letter to polycarp, 3.2"
+      },
+      "after": {
+        "tags": [
+          "incarnation",
+          "nativity",
+          "hope"
+        ],
+        "workUk": "Послання до полікарпа, 3.2",
+        "workEn": "Letter to Polycarp, 3.2"
+      }
+    },
+    {
+      "id": "ignatius-polyc-04-01-01",
+      "before": {
+        "tags": [
+          "charity",
+          "love"
+        ],
+        "workUk": "Послання до полікарпа, 4.1",
+        "workEn": "Letter to polycarp, 4.1"
+      },
+      "after": {
+        "tags": [
+          "charity",
+          "love"
+        ],
+        "workUk": "Послання до полікарпа, 4.1",
+        "workEn": "Letter to Polycarp, 4.1"
+      }
+    },
+    {
+      "id": "ignatius-polyc-05-02-01",
+      "before": {
+        "tags": [
+          "humility",
+          "discipleship"
+        ],
+        "workUk": "Послання до полікарпа, 5.2",
+        "workEn": "Letter to polycarp, 5.2"
+      },
+      "after": {
+        "tags": [
+          "humility",
+          "discipleship"
+        ],
+        "workUk": "Послання до полікарпа, 5.2",
+        "workEn": "Letter to Polycarp, 5.2"
+      }
+    },
+    {
+      "id": "ignatius-polyc-06-02-01",
+      "before": {
+        "tags": [
+          "patience",
+          "love"
+        ],
+        "workUk": "Послання до полікарпа, 6.2",
+        "workEn": "Letter to polycarp, 6.2"
+      },
+      "after": {
+        "tags": [
+          "patience",
+          "love"
+        ],
+        "workUk": "Послання до полікарпа, 6.2",
+        "workEn": "Letter to Polycarp, 6.2"
+      }
+    },
+    {
+      "id": "clement-rome-08-01-01",
+      "before": {
+        "tags": [
+          "repentance",
+          "pentecost"
+        ],
+        "workUk": "Перше послання до коринтян, 8.1",
+        "workEn": "First Letter to the Corinthians, 8.1"
+      },
+      "after": {
+        "tags": [
+          "repentance"
+        ],
+        "workUk": "Перше послання до коринтян, 8.1",
+        "workEn": "First Letter to the Corinthians, 8.1"
+      }
+    },
+    {
+      "id": "gr-nyssa-561",
+      "before": {
+        "tags": [
+          "ascension",
+          "prayer",
+          "scripture"
+        ],
+        "workUk": "На Вознесіння Христове",
+        "workEn": "On the Ascension of Christ"
+      },
+      "after": {
+        "tags": [
+          "prayer",
+          "scripture"
+        ],
+        "workUk": "На Вознесіння Христове",
+        "workEn": "On the Ascension of Christ"
+      }
+    },
+    {
+      "id": "leo-sermon51-3",
+      "before": {
+        "tags": [
+          "transfiguration",
+          "scripture"
+        ],
+        "workUk": "Про Преображення Господнє, 51.IV",
+        "workEn": "On the Transfiguration, 51.IV"
+      },
+      "after": {
+        "tags": [
+          "scripture"
+        ],
+        "workUk": "Про Преображення Господнє, 51.IV",
+        "workEn": "On the Transfiguration, 51.IV"
+      }
+    },
+    {
+      "id": "leo-sermon51-4",
+      "before": {
+        "tags": [
+          "transfiguration",
+          "patience",
+          "hope"
+        ],
+        "workUk": "Про Преображення Господнє, 51.V",
+        "workEn": "On the Transfiguration, 51.V"
+      },
+      "after": {
+        "tags": [
+          "patience",
+          "hope"
+        ],
+        "workUk": "Про Преображення Господнє, 51.V",
+        "workEn": "On the Transfiguration, 51.V"
+      }
+    },
+    {
+      "id": "leo-sermon73-1",
+      "excluded": "Context-dependent pronoun: exact but not self-contained enough for a daily thought."
+    },
+    {
+      "id": "ephrem-feasts-lord-52-1",
+      "before": {
+        "tags": [
+          "presentation",
+          "incarnation"
+        ],
+        "workUk": "Слово про Господа нашого, §52",
+        "workEn": "On Our Lord, §52"
+      },
+      "after": {
+        "tags": [
+          "incarnation"
+        ],
+        "workUk": "Слово про Господа нашого, §52",
+        "workEn": "On Our Lord, §52"
+      }
+    },
+    {
+      "id": "damascene-dormition-1-10-01",
+      "before": {
+        "tags": [
+          "dormition",
+          "theotokos",
+          "hope"
+        ],
+        "workUk": "Слово 1 на Успіння Пресвятої Богородиці",
+        "workEn": "Homily 1 on the Dormition of the Mother of God"
+      },
+      "after": {
+        "tags": [
+          "dormition",
+          "theotokos",
+          "hope"
+        ],
+        "workUk": "Слово 1 на Успіння Пресвятої Богородиці, § 10",
+        "workEn": "Homily 1 on the Dormition of the Mother of God, § 10"
+      }
+    },
+    {
+      "id": "damascene-dormition-1-10-02",
+      "excluded": "The masculine pronoun refers to Christ in the preceding sentence, not Mary; unsuitable as a detached daily quotation."
+    },
+    {
+      "id": "damascene-dormition-1-10-03",
+      "before": {
+        "tags": [
+          "dormition",
+          "theotokos"
+        ],
+        "workUk": "Слово 1 на Успіння Пресвятої Богородиці",
+        "workEn": "Homily 1 on the Dormition of the Mother of God"
+      },
+      "after": {
+        "tags": [
+          "dormition",
+          "theotokos"
+        ],
+        "workUk": "Слово 1 на Успіння Пресвятої Богородиці, § 10",
+        "workEn": "Homily 1 on the Dormition of the Mother of God, § 10"
+      }
+    },
+    {
+      "id": "damascene-dormition-1-10-04",
+      "before": {
+        "tags": [
+          "dormition",
+          "theotokos",
+          "hope"
+        ],
+        "workUk": "Слово 1 на Успіння Пресвятої Богородиці",
+        "workEn": "Homily 1 on the Dormition of the Mother of God"
+      },
+      "after": {
+        "tags": [
+          "dormition",
+          "theotokos",
+          "hope"
+        ],
+        "workUk": "Слово 1 на Успіння Пресвятої Богородиці, § 10",
+        "workEn": "Homily 1 on the Dormition of the Mother of God, § 10"
+      }
+    },
+    {
+      "id": "damascene-dormition-1-11-05",
+      "before": {
+        "tags": [
+          "dormition",
+          "theotokos"
+        ],
+        "workUk": "Слово 1 на Успіння Пресвятої Богородиці",
+        "workEn": "Homily 1 on the Dormition of the Mother of God"
+      },
+      "after": {
+        "tags": [
+          "dormition",
+          "theotokos"
+        ],
+        "workUk": "Слово 1 на Успіння Пресвятої Богородиці, § 11",
+        "workEn": "Homily 1 on the Dormition of the Mother of God, § 11"
+      }
+    },
+    {
+      "id": "damascene-dormition-2-03-06",
+      "before": {
+        "tags": [
+          "dormition",
+          "theotokos",
+          "hope"
+        ],
+        "workUk": "Слово 2 на Успіння Пресвятої Богородиці",
+        "workEn": "Homily 2 on the Dormition of the Mother of God"
+      },
+      "after": {
+        "tags": [
+          "dormition",
+          "theotokos",
+          "hope"
+        ],
+        "workUk": "Слово 2 на Успіння Пресвятої Богородиці, § 3",
+        "workEn": "Homily 2 on the Dormition of the Mother of God, § 3"
+      }
+    }
+  ],
+  "quote_length": {
+    "uk": [
+      31,
+      190
+    ],
+    "en": [
+      28,
+      225
+    ]
+  },
+  "validation": "Exact source-span/section verification in each batch; merged IDs nonempty and unique, normalized bilingual text dedup, canonical tag vocabulary, all provenance forms present, no source URLs/private paths in runtime. No app compile/publish."
+}

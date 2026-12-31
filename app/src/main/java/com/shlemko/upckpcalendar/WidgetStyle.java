@@ -138,11 +138,11 @@ final class WidgetStyle {
         CalendarDialog sheet=new CalendarDialog(a,en?"Home screen widgets":"Віджети головного екрана",a.ui.scroll(page));
         Class<?>[] types={CalendarWidget.class,CompactCalendarWidget.class,LargeCalendarWidget.class,
                 PaschaWidget.class,FastingWidget.class,UpcomingWidget.class,GospelWidget.class,IconWidget.class,
-                MonthWidget.class,PatristicWidget.class};
+                MonthWidget.class,PatristicWidget.class,BibleQuoteWidget.class};
         String[] labels={en?"Day":"День",en?"Compact day":"Стислий день",en?"Large day":"Великий день",
                 a.getString(R.string.next_pascha),a.getString(R.string.next_fasting),a.getString(R.string.next_upcoming),
                 a.getString(R.string.next_gospel),a.getString(R.string.next_icon),a.getString(R.string.widget_month_name),
-                a.getString(R.string.widget_thought_name)};
+                a.getString(R.string.widget_thought_name),a.getString(R.string.widget_bible_quote_name)};
         for(int i=0;i<types.length;i++){
             ComponentName provider=new ComponentName(a,types[i]);
             int[] ids=manager.getAppWidgetIds(provider);

@@ -82,6 +82,25 @@ final class WidgetHighlightText {
         return new Fit(first.text,first.sp,first.lines,first.shown,total);
     }
 
+    static final class ThoughtFit {
+        final Fit quote,source;
+        ThoughtFit(Fit quote,Fit source){this.quote=quote;this.source=source;}
+    }
+    // Keep the citation intact where its measured height permits it, while
+    // reserving visible quotation space. The full source and quote stay in
+    // accessibility text and the local reader even if a tiny host abbreviates.
+    static ThoughtFit thought(Measure m,String source,String excerpt,int sourceSp,int quoteSp,
+                              int sourceFloor,int quoteFloor,int room,int gap){
+        int quoteLine=m.height("Aa",quoteFloor,false);
+        int citationRoom=excerpt.isEmpty()?room:Math.max(0,room-2*quoteLine-gap);
+        Fit sf=one(source,m,sourceSp,sourceFloor,true,citationRoom);
+        if(sf.shown==0&&!excerpt.isEmpty())
+            sf=one(source,m,sourceSp,sourceFloor,true,Math.max(0,room-quoteLine-gap));
+        int quoteRoom=Math.max(0,room-m.height(sf.text,sf.sp,true)-gap);
+        Fit xf=BibleQuoteLayout.fit(excerpt,m,quoteSp,quoteFloor,quoteRoom);
+        return new ThoughtFit(xf,sf);
+    }
+
     private static final Pattern GOSPEL_REF=Pattern.compile(
         "(?<![\\p{L}])(?:Mt|Mk|Lk|Jn|Мф\\.|Мк\\.|Лк\\.|Ін\\.)\\s*\\d[\\d,:;–—\\-ab ]*");
     static String gospelRow(String row,String source,String gospelLabel){

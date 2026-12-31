@@ -1,5 +1,6 @@
 import {gJdn,jdnToGreg,mdays,MIN_JDN,MAX_JDN} from './calendar-core.mjs';
 import {readingKeys} from './scripture-reader.mjs';
+import {attachDailyThought} from './daily-thought.mjs';
 
 // Select only works that the offline edition indexes for an actual reading.
 // An excerpt belongs to its work, not necessarily to an individual verse.
@@ -37,19 +38,13 @@ export function monthCells(j,sundayFirst=false){
 
 const display=key=>{try{return localStorage.getItem('upckp_week_'+key)==='1'}catch{return false}};
 function save(key,value){try{localStorage.setItem('upckp_week_'+key,value?'1':'0')}catch{/* Session only. */}}
-async function asset(name){
-  const response=await fetch(new URL('./data/'+name+'.json',import.meta.url));
-  if(!response.ok)throw Error('Unavailable local edition');
-  return response.json();
-}
 
-export async function attachWeekWidgets({root,j,lang,style,rec,tr,esc,fd,monthNom,androidDetails}){
+export async function attachWeekWidgets({root,j,lang,style,rec,tr,esc,fd,monthNom,androidDetails,highlights,open}){
   if(!root)return;
   const [year,month]=jdnToGreg(j),en=lang==='en';
   const title=monthNom()[month-1]+' '+year;
   const days=en?['Mo','Tu','We','Th','Fr','Sa','Su']:['Пн','Вт','Ср','Чт','Пт','Сб','Нд'];
   const sunday=tr('Тиждень із неділі','Start week on Sunday');
-  const only=tr('Лише назва твору','Show title only');
   root.innerHTML='<section data-thought></section><details class="rubric-guidance"><summary>'+
     tr('Мінікалендар','Mini month')+' · '+esc(title)+'</summary>'+
     '<button type="button" class="text-button" data-sunday>'+sunday+'</button><div data-days></div></details>';
@@ -78,33 +73,5 @@ export async function attachWeekWidgets({root,j,lang,style,rec,tr,esc,fd,monthNo
   switchDay.onclick=()=>{sundayFirst=!sundayFirst;save('sunday',sundayFirst);drawMonth()};
   drawMonth();
   const panel=root.querySelector('[data-thought]');
-  panel.setAttribute('aria-busy','true');
-  let item=null;
-  try{
-    const rows=JSON.parse(androidDetails(j,style,lang)).rows;
-    const [index,quotes]=await Promise.all([asset(en?'patristic-en':'patristic-uk'),asset('widget-thoughts').catch(()=>({}))]);
-    item=weekThought(rows,index,quotes);
-  }catch{/* A date without commentary still has its calendar. */}
-  panel.removeAttribute('aria-busy');
-  const dated=' · '+esc(fd(jdnToGreg(j)));
-  if(!item){
-    panel.innerHTML='<h3>'+tr('Тлумачення','Commentary')+dated+'</h3><p class="muted">'+
-      tr('До читань цього дня у збірці немає тлумачення.','No commentary is available for these readings.')+'</p>';
-    return;
-  }
-  let titleOnly=display('titleOnly');
-  function drawThought(){
-    const quoted=!!item.quote&&!titleOnly;
-    panel.innerHTML='<h3>'+(quoted?tr('Святоотцівська думка','Patristic thought'):tr('Тлумачення','Commentary'))+dated+'</h3>'+
-      (quoted?'<p class="rubric-text">'+esc(item.quote)+'</p>':'')+
-      '<p>'+esc(item.author)+' · '+esc(item.title)+'</p><p class="rubric-meta">'+esc(item.source)+'</p>'+
-      '<button type="button" class="scripture-ref" data-action="passage">'+esc(item.text)+'</button>'+
-      (item.quote?'<button class="text-button" type="button" data-title-only aria-pressed="'+titleOnly+'">'+(titleOnly?'✓ ':'')+only+'</button>':'');
-    const control=panel.querySelector('[data-title-only]');
-    if(control)control.onclick=()=>{
-      titleOnly=!titleOnly;save('titleOnly',titleOnly);drawThought();
-      panel.querySelector('[data-title-only]').focus({preventScroll:true});
-    };
-  }
-  drawThought();
+  await attachDailyThought({root:panel,j,lang,style,tr,esc,fd,highlights,open,expanded:true});
 }

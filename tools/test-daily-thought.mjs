@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {gJdn} from '../docs/calendar-core.mjs';
+import {validateThoughts,selectThought,selectThoughtAvoiding,selectThoughtForDay,thoughtWeights} from '../docs/daily-thought.mjs';
+const q=(id,authorEn,tags)=>({id,authorEn,authorUk:authorEn,workEn:'Work, § 1',workUk:'Твір, § 1',uk:'Текст',en:'Text',tags});
+const a=q('a','Author A',['charity']),b=q('b','Author A',['charity']),c=q('c','Author B',['charity']);
+const all=[a,b,c,q('d','Author A',['resurrection']),q('e','Author B',['annunciation']),q('f','Author C',['dormition'])];
+assert.equal(validateThoughts({version:1,quotes:all}).length,all.length);
+assert.equal(validateThoughts([...all,a]).length,0);
+assert.equal(validateThoughts([{...a,workEn:'https://example.invalid'}]).length,0);
+const j=gJdn(2027,4,1);
+assert.equal(selectThought(all,j,0,0,4,1,'Mt 25:31-46').id,'d');
+assert.equal(selectThought(all,j,0,-20,3,25,'Mt 25:31-46').id,'e');
+assert.equal(selectThought(all,j,0,100,8,15,'Mt 25:31-46').id,'f');
+assert.equal(selectThoughtAvoiding(all,j,0,170,10,3,'Mt 25:31-46',a,b).id,'c');
+assert.equal(selectThought([a,b],j,0,170,10,3,'Mt 25:31-46').id,
+ selectThought([b,a],j,0,170,10,3,'Mt 25:31-46').id);
+if(process.argv[2]){
+ const rows=validateThoughts(JSON.parse(readFileSync(process.argv[2],'utf8')));
+ assert.ok(rows.length>=366,'Distinct source-verified bilingual quote corpus');
+ let n=0;
+ for(let year=2027;year<=2040;year++)for(let style=0;style<3;style++)
+ for(let date=gJdn(year,1,1);date<gJdn(year+1,1,1);date++){
+  const quote=selectThoughtForDay(rows,date,style,()=> 'Mt 5:1-12');
+  assert.ok(quote?.id&&quote.authorUk&&quote.authorEn&&quote.workUk&&quote.workEn);
+  n++;
+ }
+ console.log('PASS',n,'calendar/style selections; source corpus',rows.length);
+}
+console.log('PASS daily thought themes, identity and neighbor avoidance');

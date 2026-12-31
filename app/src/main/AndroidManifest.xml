@@ -70,6 +70,10 @@
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_month_info"/>
         </receiver>
+        <receiver android:name=".BibleQuoteWidget" android:exported="false" android:label="@string/widget_bible_quote_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_bible_quote_info"/>
+        </receiver>
         <receiver android:name=".PatristicWidget" android:exported="false" android:label="@string/widget_thought_name">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_thought_info"/>

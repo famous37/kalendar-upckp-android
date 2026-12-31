@@ -147,6 +147,7 @@ public final class MainActivity extends Activity {
             });
         }
         UpdateWorker.schedule(this);
+        consumeDailyContent(getIntent());
 
     }
     private void buildShell() {
@@ -728,6 +729,24 @@ public final class MainActivity extends Activity {
             if (screen == Screen.DAY) selectDay(target);
             else navigateToDay(target);
         }
+        consumeDailyContent(intent);
+    }
+    // A daily-content widget opens its exact local reader. Consume the
+    // request immediately so a later rotation/recreation never repeats it.
+    private void consumeDailyContent(Intent intent){
+        if(intent==null||root==null)return;
+        boolean thought=intent.getBooleanExtra("open_daily_thought",false);
+        boolean bible=intent.getBooleanExtra("open_daily_bible_quote",false);
+        if(!thought&&!bible)return;
+        intent.removeExtra("open_daily_thought");
+        intent.removeExtra("open_daily_bible_quote");
+        int target=DailyReminder.targetDay(intent);
+        final ChurchDate selected=CalendarPreferences.date(this,target!=0?target:ChurchDate.today());
+        root.post(()->{
+            if(isFinishing()||isDestroyed())return;
+            if(bible)DailyBibleQuote.open(this,selected);
+            else PatristicThought.open(this,selected);
+        });
     }
     @Override protected void onStart() {
         super.onStart();

@@ -23,7 +23,7 @@ public class CalendarWidget extends AppWidgetProvider {
     private static void scheduleRollover(Context context) {
         AppWidgetManager widgets=AppWidgetManager.getInstance(context);
         boolean active=false;
-        for(Class<?> provider:new Class<?>[]{CalendarWidget.class,CompactCalendarWidget.class,LargeCalendarWidget.class,PaschaWidget.class,FastingWidget.class,UpcomingWidget.class,GospelWidget.class,IconWidget.class,MonthWidget.class,PatristicWidget.class})
+        for(Class<?> provider:new Class<?>[]{CalendarWidget.class,CompactCalendarWidget.class,LargeCalendarWidget.class,PaschaWidget.class,FastingWidget.class,UpcomingWidget.class,GospelWidget.class,IconWidget.class,MonthWidget.class,PatristicWidget.class,BibleQuoteWidget.class})
             active |= widgets.getAppWidgetIds(new ComponentName(context,provider)).length>0;
         android.app.AlarmManager alarms=context.getSystemService(android.app.AlarmManager.class);
         if(alarms==null)return;
@@ -36,17 +36,17 @@ public class CalendarWidget extends AppWidgetProvider {
     }
     @Override public void onDeleted(Context context,int[] ids){
         if(ids!=null)for(int id:ids)WidgetStyle.remove(context,id);
-        if(kind(getClass())>=6&&ids!=null)for(int id:ids)WidgetPanels.remove(context,id);
+        if(panelKind(kind(getClass()))&&ids!=null)for(int id:ids)WidgetPanels.remove(context,id);
     }
     @Override public void onRestored(Context context,int[] oldIds,int[] newIds){
-        WidgetStyle.restore(context,oldIds,newIds,kind(getClass())>=6);
+        WidgetStyle.restore(context,oldIds,newIds,panelKind(kind(getClass())));
     }
     @Override public void onDisabled(Context context){scheduleRollover(context);}
     protected int layoutResource(){return R.layout.widget_calendar;}
     @Override public void onReceive(Context context,Intent intent){
         super.onReceive(context,intent);
         String action=intent.getAction();
-        if(WidgetPanels.TOGGLE.equals(action)&&kind(getClass())>=6){
+        if(WidgetPanels.TOGGLE.equals(action)&&panelKind(kind(getClass()))){
             int id=intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID,AppWidgetManager.INVALID_APPWIDGET_ID);
             AppWidgetManager manager=AppWidgetManager.getInstance(context);
             if(ownsWidget(manager.getAppWidgetIds(new ComponentName(context,getClass())),id)){
@@ -89,6 +89,7 @@ public class CalendarWidget extends AppWidgetProvider {
         updateProvider(context,manager,IconWidget.class,R.layout.widget_icon_highlight);
         updateProvider(context,manager,MonthWidget.class,R.layout.widget_month);
         updateProvider(context,manager,PatristicWidget.class,R.layout.widget_thought);
+        updateProvider(context,manager,BibleQuoteWidget.class,R.layout.widget_highlight);
         scheduleRollover(context);
     }
     private static void updateProvider(Context context,AppWidgetManager manager,Class<?> type,int layout){
@@ -102,17 +103,20 @@ public class CalendarWidget extends AppWidgetProvider {
         if(type==IconWidget.class)return 5;
         if(type==MonthWidget.class)return 6;
         if(type==PatristicWidget.class)return 7;
+        if(type==BibleQuoteWidget.class)return 8;
         return 0;
     }
+    private static boolean panelKind(int kind){return kind==6||kind==7;}
     private static void render(Context context,AppWidgetManager manager,int id,int layout,int kind){
         Context c=CalendarPreferences.localized(context);
-        int defaultW=kind==6?180:kind==7?210:kind==1||kind==5?132:kind>0?210:
+        int defaultW=kind==6?180:kind==7||kind==8?210:kind==1||kind==5?132:kind>0?210:
             layout==R.layout.widget_calendar_compact?130:layout==R.layout.widget_calendar_large?260:180;
-        int defaultH=kind==6?152:kind==7?150:kind==1?64:kind==5?132:kind>0?120:
+        int defaultH=kind==6?152:kind==7?150:kind==8?142:kind==1?64:kind==5?132:kind>0?120:
             layout==R.layout.widget_calendar_compact?62:layout==R.layout.widget_calendar_large?120:82;
         WidgetStyle.updateSized(c,manager,id,defaultW,defaultH,(w,h)->{
             if(kind==6)return MonthWidget.buildMonth(c,id,w,h);
             if(kind==7)return WidgetHighlights.thought(c,id,w,h);
+            if(kind==8)return WidgetHighlights.bible(c,id,w,h);
             if(kind>=1&&kind<=5)return WidgetHighlights.views(c,id,w,h,kind);
             return dayViews(c,id,w,h);
         });
