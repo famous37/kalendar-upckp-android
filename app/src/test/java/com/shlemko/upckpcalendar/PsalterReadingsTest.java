@@ -82,4 +82,30 @@ public class PsalterReadingsTest {
             }
         }
     }
+
+    @Test public void vigilAndDoxologyAreNotTheSameRank(){
+        // Fixed feast of Peter and Paul, civil Monday in 2027, summer cycle.
+        int summer=CalendarStyle.JULIAN.jdn(2027,6,29);
+        // Friday vigil-ranked St Anthony the Great in the winter cycle.
+        int winter=CalendarStyle.JULIAN.jdn(2026,1,17);
+        // Doxology-ranked Deposition of the Belt, Sunday in summer 2026.
+        int doxology=CalendarStyle.JULIAN.jdn(2026,8,31);
+        assertEquals(ServiceRank.Rank.DOXOLOGY,ServiceRank.serviceRank(doxology,CalendarStyle.JULIAN));
+        assertEquals(ServiceRank.Rank.VIGIL,ServiceRank.serviceRank(winter,CalendarStyle.JULIAN));
+        assertEquals(PsalterCycle.Period.WINTER,PsalterCycle.period(winter,CalendarStyle.JULIAN));
+        for(boolean en:new boolean[]{false,true}){
+            String conditional=en?"after an all-night vigil":"після всенічного бдіння";
+            for(int j:new int[]{summer,winter}){
+                PsalterCycle.Schedule schedule=PsalterCycle.schedule(j,CalendarStyle.JULIAN,en);
+                assertEquals(2,schedule.notes.stream().filter(s->s.contains(conditional)).count());
+                assertTrue(schedule.readings.isEmpty());
+            }
+            String sunday=String.join(" ",PsalterCycle.notes(doxology,CalendarStyle.JULIAN,en));
+            assertTrue(sunday.contains(en?"kathisma 17 when no polyeleos":"17-та кафизма, якщо не призначено полієлею"));
+            for(CalendarStyle style:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+                int pentecost=style.pascha(2027)+49;
+                assertTrue(PsalterCycle.notes(pentecost,style,en).contains(en?"Matins: polyeleos.":"Утреня: полієлей."));
+            }
+        }
+    }
 }

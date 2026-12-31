@@ -175,8 +175,21 @@ final class FixedLectionary {
         int tri=LectionaryCycle.triodionDelta(j,s);
         if(tri==-50)out.add(new Entry(0,"Усі преподобні отці, що в подвигу просяяли","All Holy Ascetic Fathers","","Gal 5:22-6:2","Mt 11:27-30",""));
         if(tri==-43)out.add(new Entry(0,"Великомученик Феодор Тирон","Great Martyr Theodore the Recruit","","2Tim 2:1-10","Jn 15:17-16:2",""));
-        if(tri==-21)out.add(new Entry(0,"Преподобний Іоан Ліствичник","Venerable John Climacus","","Eph 5:9-19","Mt 4:25-5:12",""));
-        if(tri==-14)out.add(new Entry(0,"Преподобна Марія Єгипетська","Venerable Mary of Egypt","","Gal 3:23-29","Lk 7:36-50",""));
+        int key=LectionaryCycle.fixedKey(j,s);
+        // Typikon ch. 48, March 24–26: the services of Climacus and Mary
+        // move away from their fourth/fifth Lenten Sunday in this coincidence.
+        boolean annCycle=key>=324&&key<=326;
+        if(tri==-21&&!annCycle)out.add(new Entry(0,"Преподобний Іоан Ліствичник","Venerable John Climacus","","Eph 5:9-19","Mt 4:25-5:12",""));
+        if(tri==-14&&!annCycle)out.add(new Entry(0,"Преподобна Марія Єгипетська","Venerable Mary of Egypt","","Gal 3:23-29","Lk 7:36-50",""));
+        // UOC-KP 2018/2019: on the fifth Saturday, the Akathist pair is
+        // additional to the ordinary Saturday. If Annunciation itself falls
+        // on this day the Typikon assigns only that feast's Eucharistic pair.
+        if(tri==-15&&key!=325)out.add(new Entry(0,"Похвала Пресвятої Богородиці (субота акафісту)","Praise of the Most Holy Theotokos (Saturday of the Akathist)","","Heb 9:1-7","Lk 10:38-42,11:27-28",""));
+        // March 26 Mark chapters: the regular and Annunciation readings
+        // combine in these weekend leave-taking cases; the Akathist Saturday
+        // instead keeps the proper Akathist reading above.
+        if(key==326&&(tri==-29||tri==-22||tri==-28||tri==-21||tri==-14))
+            out.add(new Entry(0,"Віддання Благовіщення","Leave-taking of Annunciation","","Heb 2:11-18","Lk 1:24-38",""));
         if(tri==-35)out.add(new Entry(0,"Святитель Григорій Палама","St Gregory Palamas","","Heb 7:26-8:2","Jn 10:9-16",""));
         if(j==p+5)out.add(new Entry(0,"Пресвята Богородиця · Живоносне джерело","Most Holy Theotokos · Life-Giving Spring","","Phil 2:5-11","Lk 10:38-42,11:27-28",""));
         // The 2019 calendar assigns Prince Volodymyr's proper readings at

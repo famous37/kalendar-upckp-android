@@ -164,6 +164,8 @@ final class LiturgicalDetails {
         int fixedKey=LectionaryCycle.fixedKey(date.jdn,date.calendarStyle);
         boolean lordFeast=date.calendarStyle!=CalendarStyle.GREGORIAN&&LectionaryCycle.fixedLordFeast(date.jdn,date.calendarStyle);
         boolean lordFeastSunday=lordFeast&&Math.floorMod(date.jdn,7)==6;
+        // Pentecost uses festal propers rather than the ordinary Sunday tone.
+        if(date.jdn-SundayCycle.previousPascha(date.jdn,date.calendarStyle)==49)tone=0;
         if(!lordFeastSunday&&(tone>0||matins>0)){
             sink.heading(en?"Sunday cycle":"Недільний цикл");
             if(sunday>0)sink.add((en?"Sunday after Pentecost: ":"Неділя після П’ятидесятниці: ")+sunday);

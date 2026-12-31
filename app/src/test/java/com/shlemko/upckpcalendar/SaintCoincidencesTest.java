@@ -109,7 +109,8 @@ public class SaintCoincidencesTest {
                     boolean martyrs=(d==-36||d==-29||d==-22)&&j==style.jdn(year,3,9);
                     boolean forerunner=(d==-36||d==-29)&&j==style.jdn(year,2,24);
                     boolean alternative=d==-36&&j+1==style.jdn(year,2,24);
-                    SaintCoincidences.MemorialAppointment expected=meeting||martyrs||forerunner?
+                    boolean annunciation=(d==-29||d==-22)&&(j==style.jdn(year,3,25)||j==style.jdn(year,3,26));
+                    SaintCoincidences.MemorialAppointment expected=meeting||martyrs||forerunner||annunciation?
                         SaintCoincidences.MemorialAppointment.OMITTED:alternative?
                         SaintCoincidences.MemorialAppointment.CONDITIONAL:SaintCoincidences.MemorialAppointment.ORDINARY;
                     assertEquals(style+" "+year+" "+d,expected,SaintCoincidences.memorialAppointment(j,style));

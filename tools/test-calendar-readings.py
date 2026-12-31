@@ -2,6 +2,7 @@
 from pathlib import Path
 import runpy
 import unittest
+import json
 
 scope=runpy.run_path(str(Path(__file__).with_name('build-calendar-readings.py')))
 extract=scope['extract']
@@ -21,6 +22,19 @@ class ReadingsTest(unittest.TestCase):
     def test_no_inferred_verse_or_partial_text(self):
         for numbers in ('1:3-4','2:2','2:3','3:1-3','1:1,3:1-3','2:4-1:1','4:1'):
             self.assertEqual(extract(self.data,numbers),[],numbers)
+
+    def test_lectionary_source_anchors(self):
+        cycle=json.loads((Path(__file__).resolve().parents[1]/'app/src/main/assets/lectionary_cycle.json').read_text())
+        # UOC-KP printed editions plus the live Ukrainian index.
+        self.assertEqual(cycle['ordinary'][8][0],['1Cor 11:31-12:6','Mt 18:1-11'])
+        self.assertEqual(cycle['triodion']['-52'],['Jude 1:11-25','Lk 23:1-34,44-56'])
+        self.assertEqual(cycle['additionalOffices']['-22'],[['Memorial','1Cor 15:47-57'],['Memorial','Jn 5:24-30']])
+        for day in ('-57','-36','-29','48'):
+            self.assertIn(['Memorial','1Thess 4:13-17'],cycle['additionalOffices'][day])
+        self.assertEqual(cycle['pascha'][0],['Acts 1:1-8','Jn 1:1-17'])
+        self.assertEqual(cycle['pascha'][39],['Acts 1:1-12','Lk 24:36-53'])
+        self.assertEqual(cycle['pascha'][49],['Acts 2:1-11','Jn 7:37-52,8:12'])
+        self.assertEqual(cycle['additionalOffices']['49'],[['Matins','Jn 20:19-23']])
 
     def test_chapter_context_without_substitution(self):
         context=scope['chapter_context']

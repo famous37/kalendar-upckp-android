@@ -96,7 +96,9 @@ final class CommemorationUi {
                 result.add(new Related(other,en(d)?"Fixed commemoration":"Нерухома пам’ять"));
         }
         for(int[] pair:PAIRS)if(key(d)==pair[0]){
-            int other=d.calendarStyle.pascha(d.civil[0])+pair[1];
+            // Pair in the same ecclesiastical year, not the civil year:
+            // in distant Julian centuries a fixed November date is in civil January.
+            int other=d.calendarStyle.pascha(d.old[0])+pair[1];
             if(other!=d.jdn&&CalendarMath.supported(other))
                 result.add(new Related(other,en(d)?"Lenten commemoration":"Великопісне вшанування"));
         }

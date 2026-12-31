@@ -264,6 +264,12 @@ final class LectionaryCycle {
             if(j==fathers||j==fathers-7)return true;
         }
         int k=fixedKey(j,s),w=Math.floorMod(j,7);
+        // Typikon, March 26: Annunciation on the third, fourth or
+        // Akathist Saturday of Lent uses only the festal Eucharistic pair.
+        if(k==325){
+            int d=triodionDelta(j,s);
+            if(d==-29||d==-22||d==-15)return true;
+        }
         // Great feasts of the Theotokos and saints combine with Sunday,
         // but on weekdays their own readings replace the ordinary pair.
         // Meeting and Annunciation require their own movable-cycle chapters.

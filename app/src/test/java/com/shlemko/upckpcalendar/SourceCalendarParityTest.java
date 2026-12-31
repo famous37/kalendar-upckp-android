@@ -138,6 +138,45 @@ public class SourceCalendarParityTest {
             }
         }
     }
+    @Test public void lentenReadingsAndAnnunciationWeekendPrecedence(){
+        for(int[] date:new int[][]{{2018,3,24},{2019,4,13}}){
+            int n=j(date[0],date[1],date[2]);
+            assertEquals(-15, n-S.pascha(date[0]));
+            assertTrue(FixedLectionary.supplementary(n,S).stream().anyMatch(e->
+                e.apostle.equals("Heb 9:1-7")&&e.gospel.equals("Lk 10:38-42,11:27-28")));
+        }
+        int ann2019=j(2019,4,7);
+        assertFalse(FixedLectionary.supplementary(ann2019,S).stream()
+            .anyMatch(e->e.gospel.equals("Mt 4:25-5:12")));
+        // All three fixed calendar days on the fourth/fifth Lenten Sundays.
+        for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
+            for(int year=1900;year<=2200;year++){
+                int p=s.pascha(year);
+                for(int d:new int[]{-21,-14}){
+                    int n=p+d,key=LectionaryCycle.fixedKey(n,s);
+                    String g=d==-21?"Mt 4:25-5:12":"Lk 7:36-50";
+                    assertEquals(!(key>=324&&key<=326),
+                        FixedLectionary.supplementary(n,s).stream().anyMatch(e->e.gospel.equals(g)));
+                }
+                for(int d:new int[]{-29,-22,-15,-28,-21,-14}){
+                    int n=p+d,key=LectionaryCycle.fixedKey(n,s);
+                    if(key==325&&(d==-29||d==-22||d==-15)){
+                        assertTrue(LectionaryCycle.replacesOrdinaryLiturgy(n,s));
+                        assertFalse(FixedLectionary.supplementary(n,s).stream().anyMatch(e->e.apostle.equals("Heb 9:1-7")));
+                    }
+                    if(key==326&&d!=-15)
+                        assertTrue(FixedLectionary.supplementary(n,s).stream().anyMatch(e->e.apostle.equals("Heb 2:11-18")&&e.gospel.equals("Lk 1:24-38")));
+                }
+            }
+            assertEquals(j(2027,5,2),s.pascha(2027));
+            assertEquals(39,LectionaryCycle.elapsed(j(2027,6,10),s));
+            assertEquals(49,LectionaryCycle.elapsed(j(2027,6,20),s));
+        }
+        AnnunciationHolyWeek tuesday=AnnunciationHolyWeek.of(j(2026,4,7),S);
+        assertNotNull(tuesday);
+        assertEquals(-5,tuesday.delta);
+        assertEquals(java.util.Arrays.asList("Matins: Lk 1:39–49, 56","Liturgy · Apostle: Heb 2:11–18 · lection 306","Liturgy · Gospel of the feast: Lk 1:24–38 · lection 3","Liturgy · Gospel of the day: Mt 24:36–26:2 · lection 102"),tuesday.readings(true));
+    }
     @Test public void fixedFestalPeriodsAreCompleteAndBilingual(){
         int[][] cycles={{1,2,6,14},{8,5,6,13},{8,14,15,23},{9,7,8,12},{9,13,14,21},{11,20,21,25},{12,20,25,31}};
         for(int[] f:cycles){

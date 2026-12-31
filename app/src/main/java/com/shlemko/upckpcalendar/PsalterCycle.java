@@ -134,11 +134,15 @@ final class PsalterCycle {
         ServiceRank.Rank rank=ServiceRank.serviceRank(j,s);
         ServiceRank.Rank nextRank=ServiceRank.serviceRank(j+1,s);
         boolean currentFestal=rank!=null&&rank.doxology;
+        boolean currentPolyeleos=rank!=null&&rank.polyeleos;
+        boolean currentVigil=rank!=null&&rank.vigil;
         boolean nextFestal=nextRank!=null&&nextRank.polyeleos;
         boolean transferred=!SaintCoincidences.notes(j,s,en).isEmpty()||!MeetingCycle.notes(j,s,en).isEmpty();
         if(ordinarySeason&&p==Period.WINTER&&currentFestal&&row[0].length==3){
             int third=row[0][2];row[0]=Arrays.copyOf(row[0],2);
-            row[5]=rank.vigil?new int[0]:new int[]{third};
+            // The third kathisma moves to Vespers if no vigil was served.
+            // The evening restriction is stated conditionally below.
+            row[5]=new int[]{third};
         }
         String[] uk={"Утреня","Перший час","Третій час","Шостий час","Дев’ятий час","Вечірня цього дня"};
         String[] eng={"Matins","First Hour","Third Hour","Sixth Hour","Ninth Hour","Vespers that evening"};
@@ -153,8 +157,13 @@ final class PsalterCycle {
             schedule.readings.add(new Reading(en?eng[0]:uk[0],new int[]{17}));
             return schedule;
         }
-        if(p!=Period.PASCHAL&&p!=Period.HOLY_WEEK&&w<=5)
-            schedule.full(en?"Midnight Office":"Полунощниця",w==5?9:17);
+        if(p!=Period.PASCHAL&&p!=Period.HOLY_WEEK&&w<=5){
+            int midnight=w==5?9:17;
+            if(currentVigil)
+                out.add(en?"Midnight Office: omitted after an all-night vigil; otherwise kathisma "+midnight+".":
+                        "Полунощниця: після всенічного бдіння не звершується; якщо бдіння не було — кафизма "+midnight+".");
+            else schedule.full(en?"Midnight Office":"Полунощниця",midnight);
+        }
         for(int i=0;i<6;i++){
             if(i==5&&e==38){
                 // Typikon 50, Ascension. Chapter 48 specifies two combinations.
@@ -176,6 +185,9 @@ final class PsalterCycle {
                 if(LectionaryCycle.fixedLordFeast(j+1,s)&&w!=6)
                     out.add(en?"Vespers that evening: no kathisma (Lord's feast).":"Вечірня цього дня: без кафизми (Господнє свято).");
                 else out.add(en?"Vespers that evening: first antiphon of kathisma 1.":"Вечірня цього дня: перший антифон 1-ї кафизми.");
+            }else if(i==5&&ordinarySeason&&currentVigil&&w<5&&row[i].length>0){
+                out.add(en?"Vespers that evening: no kathisma after an all-night vigil. Otherwise: "+numbers(row[i])+".":
+                        "Вечірня цього дня: після всенічного бдіння кафизми немає. Якщо бдіння не було: "+numbers(row[i])+".");
             }else if(row[i].length>0){
                 schedule.full(en?eng[i]:uk[i],row[i]);
             }
@@ -183,7 +195,7 @@ final class PsalterCycle {
         if(w==6&&p!=Period.PASCHAL){
             boolean babylon=d==-63||d==-56||d==-49;
             if(babylon)out.add(en?"Matins: polyeleos and Psalm 136.":"Утреня: полієлей і псалом 136.");
-            else if(p==Period.WINTER||e==7||d==-7||currentFestal)
+            else if(p==Period.WINTER||e==7||e==49||d==-7||currentPolyeleos)
                 out.add(en?"Matins: polyeleos.":"Утреня: полієлей.");
             else if(d!=-7)out.add(en?"Matins: kathisma 17 when no polyeleos is appointed.":"Утреня: 17-та кафизма, якщо не призначено полієлею.");
         }

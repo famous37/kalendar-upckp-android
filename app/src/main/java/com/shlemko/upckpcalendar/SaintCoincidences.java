@@ -70,6 +70,11 @@ final class SaintCoincidences {
         if(LectionaryCycle.meetingOnlyLiturgy(j,style))return MemorialAppointment.OMITTED;
         int p=SundayCycle.nextPascha(j,style),d=j-p;
         if(!memorialSaturday(d))return MemorialAppointment.ORDINARY;
+        // Typikon, March 25–26: on the third/fourth Lenten Saturday
+        // Annunciation replaces all Eucharistic readings; its leave-taking
+        // combines the ordinary pair with that of the feast, not the memorial.
+        int key=LectionaryCycle.fixedKey(j,style);
+        if((d==-29||d==-22)&&(key==325||key==326))return MemorialAppointment.OMITTED;
         int y=style.date(j)[0];
         MemorialAppointment result=MemorialAppointment.ORDINARY;
         for(Saint saint:new Saint[]{Saint.FORERUNNER,Saint.MARTYRS}){
