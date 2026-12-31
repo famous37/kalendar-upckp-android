@@ -110,6 +110,7 @@ final class WebGraphics {
     static class Layout {enum Alignment{ALIGN_NORMAL}}
     static class StaticLayout {
         final List<String> lines=new ArrayList<>();
+        final List<Integer> lineStarts=new ArrayList<>();
         TextPaint paint;
         int ascent,step,height;
         static class Builder {
@@ -130,22 +131,31 @@ final class WebGraphics {
             ascent=Math.round(TextPaint.metric("",paint.face,paint.size,5));
             height=ascent+Math.round(TextPaint.metric("",paint.face,paint.size,6));
             step=Math.round(height*b.spacing);
+            int paragraphStart=0;
             for(String paragraph:b.text.split("\\n",-1)){
                 String line="";
+                int lineStart=paragraphStart,wordStart=paragraphStart;
                 for(String word:paragraph.split(" ")){
                     String next=line.isEmpty()?word:line+" "+word;
-                    if(paint.measureText(next)<=b.width){line=next;continue;}
-                    if(!line.isEmpty())lines.add(line);
+                    if(paint.measureText(next)<=b.width){line=next;wordStart+=word.length()+1;continue;}
+                    if(!line.isEmpty()){lines.add(line);lineStarts.add(lineStart);}
                     line="";
+                    lineStart=wordStart;
                     for(int i=0;i<word.length();i++){
                         char ch=word.charAt(i);
-                        if(!line.isEmpty()&&paint.measureText(line+ch)>b.width){lines.add(line);line="";}
+                        if(!line.isEmpty()&&paint.measureText(line+ch)>b.width){
+                            lines.add(line);lineStarts.add(lineStart);line="";lineStart=wordStart+i;
+                        }
                         line+=ch;
                     }
+                    wordStart+=word.length()+1;
                 }
-                lines.add(line);
+                lines.add(line);lineStarts.add(lineStart);
+                paragraphStart+=paragraph.length()+1;
             }
+            lineStarts.add(b.text.length());
         }
+        int getLineStart(int i){return lineStarts.get(i);}
         int getLineCount(){return lines.size();}
         int getLineTop(int i){return i*step;}
         int getLineBottom(int i){return i*step+(i+1==lines.size()?height:step);}

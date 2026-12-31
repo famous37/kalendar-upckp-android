@@ -6,7 +6,7 @@ export function printForm(state,open,tr){
  const option=(a,i)=>a.map((x,n)=>'<option value="'+n+'" '+(i===n?'selected':'')+'>'+x+'</option>').join('');
  const field=(label,id,html)=>'<label>'+label+'<select id="'+id+'">'+html+'</select></label>';
  const months=l=>Array.from({length:12},(_,i)=>new Intl.DateTimeFormat(l,{month:'long'}).format(new Date(2024,i,1)));
- const editions=[tr('Богослужбовий календар','Liturgical book'),tr('Перекидний календар','Flip calendar'),tr('Настінний календар','Wall calendar'),tr('Місяцеслов','Calendar of saints')];
+ const editions=[tr('Богослужбовий календар','Liturgical book'),tr('Перекидний календар','Flip calendar'),tr('Настінний календар','Wall calendar'),tr('Місяцеслов','Calendar of saints'),tr('Богослужбовий календар із житіями','Liturgical book with lives')];
  const labels=[tr('Юліанський','Julian'),tr('Новоюліанський','Revised Julian'),tr('Григоріанський','Gregorian')];
  open(tr('Календар для друку','Printable calendar'),'<form id="pdfForm"><label>'+tr('Рік','Year')+'<input id="py" type="number" min="2" max="9998" required value="'+year+'"></label>'+
  field(tr('Період','Period'),'pm',option([tr('Увесь рік','Entire year'),...months(state.lang)],0))+
@@ -15,9 +15,10 @@ export function printForm(state,open,tr){
  field(tr('Мова видання','Edition language'),'pl',option(['Українська','English'],+(state.lang==='en')))+
  field(tr('Іконографія','Iconography'),'pa',option([tr('З іконами','With icons'),tr('Без ікон','Without icons')],0))+
  field(tr('Друк','Printing'),'pb',option([tr('Кольоровий','Color'),tr('Чорно-білий','Black and white')],0))+
+ '<p id="pdfLivesHint" hidden>'+tr('Повні житія беруться лише з парної українсько-англійської збірки, завантаженої через налаштування. Після її завантаження PDF можна створити без Інтернету.','Full lives come only from the paired Ukrainian–English collection imported in Settings. Once imported, the PDF can be created offline.')+'</p>'+
  '<button class="paperBtn" type="submit">'+tr('Створити й переглянути PDF','Create and preview PDF')+'</button><output aria-live="polite" id="pdfResult"></output></form>');
  const form=$('pdfForm'),out=$('pdfResult'),button=form.querySelector('button');
- $('pe').onchange=()=>{const k=+$('pe').value;$('pa').parentElement.style.display=k?'':'none';$('ps').innerHTML=[['A5','A4'],['A5','A4','A3','A4 · 2 × A5'],($('pm').value==='0'?['A3','A2','A1']:['A5','A4','A3','A2','A1']),['A2','A1']][k].map(s=>'<option>'+s+'</option>').join('')};
+ $('pe').onchange=()=>{const k=+$('pe').value;$('pa').parentElement.style.display=k>0&&k<4?'':'none';$('pdfLivesHint').hidden=k!==4;$('ps').innerHTML=[['A5','A4'],['A5','A4','A3','A4 · 2 × A5'],($('pm').value==='0'?['A3','A2','A1']:['A5','A4','A3','A2','A1']),['A2','A1'],['A5','A4']][k].map(s=>'<option>'+s+'</option>').join('')};
  $('pm').onchange=()=>{const old=$('ps').value;$('pe').onchange();if([...$('ps').options].some(o=>o.value===old))$('ps').value=old};
  $('pe').onchange();
  const reset=()=>{if(activeURL)URL.revokeObjectURL(activeURL);activeURL=null;viewer?.destroy().catch(()=>{});viewer=null;out.replaceChildren()};
@@ -29,7 +30,7 @@ export function printForm(state,open,tr){
  const controls=[...form.querySelectorAll('input,select,button')];
  controls.forEach(x=>x.disabled=true);
  const status=document.createElement('span'),cancel=document.createElement('button');
- status.textContent=tr('Створення PDF…','Preparing PDF…');
+ status.textContent=k===4?tr('Перевірка повної збірки житій…','Checking the complete lives collection…'):tr('Створення PDF…','Preparing PDF…');
  cancel.type='button';cancel.className='paperBtn';cancel.textContent=tr('Скасувати','Cancel');
  out.append(status,cancel);
  const abort=new AbortController();
@@ -43,7 +44,7 @@ export function printForm(state,open,tr){
    abort.signal.onabort=()=>reject(new DOMException('Cancelled','AbortError'));
    worker.onerror=e=>reject(Error(e.message));
    worker.onmessage=async({data})=>{
-    if(data.error)return reject(Error(data.error));
+    if(data.error)return reject(Object.assign(Error(data.error),{code:data.code}));
     if(data.blob)return resolve(data.blob);
     try{
      const images=new Map();
@@ -64,14 +65,14 @@ export function printForm(state,open,tr){
      worker.postMessage({images},Array.from(images.values(),v=>v.bytes));
     }catch(e){reject(e)}
    };
-   worker.postMessage({args:[y,m,k,paperIndex,style,!!en,!bw,$('pa').value==='0']});
+   worker.postMessage({args:[y,m,k,paperIndex,style,!!en,!bw,k!==4&&$('pa').value==='0']});
  });
  if(!form.isConnected||abort.signal.aborted)return;
  activeURL=URL.createObjectURL(blob);out.replaceChildren();
  const preview=document.createElement('button');preview.type='button';preview.className='paperBtn';preview.textContent=tr('Попередній перегляд PDF','PDF preview');preview.onclick=()=>showPreview(blob,out,tr,preview);out.append(preview);
- for(const download of [false,true]){let a=document.createElement('a');a.href=activeURL;a.className='paperBtn';a.textContent=download?tr('Зберегти PDF','Save PDF'):tr('Переглянути й друкувати','Preview and print');if(download)a.download='Calendar-'+y+'-'+(m||'annual')+'-'+['liturgical','flip','wall','classic'][k]+'-'+(paperIndex===3?'A4-2up':paper)+'-'+styles[style]+'-'+(en?'en':'uk')+(bw?'-mono':'')+'.pdf';else{a.target='_blank';a.rel='noopener'}out.append(a)}
- if(k&&$('pa').value==='0'){const credits=document.createElement('a');credits.className='credit';credits.href='./data/print-art-attribution.md';credits.target='_blank';credits.rel='noopener';credits.textContent=tr('Джерела історичних ікон','Historical icon sources');out.append(credits)}
- }catch(err){if(abort.signal.aborted){out.replaceChildren();return}console.error(err);out.textContent=tr('Не вдалося створити PDF. Спробуйте коротший період або перевірте підключення.','Could not create PDF. Try a shorter period or check your connection.')}
+ for(const download of [false,true]){let a=document.createElement('a');a.href=activeURL;a.className='paperBtn';a.textContent=download?tr('Зберегти PDF','Save PDF'):tr('Переглянути й друкувати','Preview and print');if(download)a.download='Calendar-'+y+'-'+(m||'annual')+'-'+['liturgical','flip','wall','classic','liturgical-lives'][k]+'-'+(paperIndex===3?'A4-2up':paper)+'-'+styles[style]+'-'+(en?'en':'uk')+(bw?'-mono':'')+'.pdf';else{a.target='_blank';a.rel='noopener'}out.append(a)}
+ if(k>0&&k<4&&$('pa').value==='0'){const credits=document.createElement('a');credits.className='credit';credits.href='./data/print-art-attribution.md';credits.target='_blank';credits.rel='noopener';credits.textContent=tr('Джерела історичних ікон','Historical icon sources');out.append(credits)}
+ }catch(err){if(abort.signal.aborted){out.replaceChildren();return}if(err.code==='livesUnavailable'){out.textContent=tr('Для цього видання потрібна повна парна збірка житій. Завантажте її в налаштуваннях, у розділі читання без Інтернету. Неповний PDF не створено.','This edition requires the complete paired lives collection. Import it in the offline reading section of Settings. No incomplete PDF was created.')}else{console.error(err);out.textContent=tr('Не вдалося створити PDF. Спробуйте коротший період або перевірте підключення.','Could not create PDF. Try a shorter period or check your connection.')}}
  finally{worker?.terminate();form.removeEventListener('dispose',stop);controls.forEach(x=>x.disabled=false)}
  };
 }

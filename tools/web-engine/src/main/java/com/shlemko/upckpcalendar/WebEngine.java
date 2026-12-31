@@ -3,6 +3,13 @@ import android.widget.TextView;
 import java.util.Locale;
 import java.util.List;
 import org.json.JSONObject;
+import org.json.JSONArray;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.Map;
 import org.teavm.jso.JSBody;
 import org.teavm.jso.JSExport;
 
@@ -161,7 +168,59 @@ public final class WebEngine {
         CalendarPrintPdf.Options options=new CalendarPrintPdf.Options(year,month,edition,paper,
             CalendarStyle.of(style),english?Locale.ENGLISH:new Locale("uk","UA"),art,color);
         if(prepare)return CalendarPrintPdf.subjects(activity,activity.data,options);
+        if(edition==CalendarPrintPdf.LIVES)throw new IOException("Complete paired lives required");
         CalendarPrintPdf.write(activity,activity.data,options,null);
+        return "";
+    }
+
+    /** The worker supplies a locally validated, complete day index and
+     * immutable full paragraphs. The adapter verifies the whole period
+     * before the compositor can emit a page. */
+    @JSExport public static String printLives(int year,int month,int edition,int paper,int style,boolean english,boolean color,boolean art,String payload) throws IOException {
+        if(edition!=CalendarPrintPdf.LIVES)throw new IllegalArgumentException("Invalid lives edition");
+        CalendarPrintPdf.Options options=new CalendarPrintPdf.Options(year,month,edition,paper,
+            CalendarStyle.of(style),english?Locale.ENGLISH:new Locale("uk","UA"),art,color);
+        final Map<Integer,List<List<String>>> schedule=new LinkedHashMap<>();
+        try{
+            JSONObject source=new JSONObject(payload);
+            JSONObject days=source.getJSONObject("days"),articles=source.getJSONObject("articles");
+            Map<String,List<String>> texts=new LinkedHashMap<>();
+            int total=0;
+            for(int m=options.first();m<=options.last();m++){
+                for(int d=1;d<=CalendarStyle.GREGORIAN.daysInMonth(year,m);d++){
+                    int j=CalendarMath.gregorianToJdn(year,m,d);
+                    JSONArray ids=days.getJSONArray(String.valueOf(j));
+                    if(ids.length()==0)throw new IllegalArgumentException("Empty day lives");
+                    LinkedHashSet<String> seen=new LinkedHashSet<>();
+                    ArrayList<List<String>> row=new ArrayList<>();
+                    for(int k=0;k<ids.length();k++){
+                        String id=ids.getString(k);
+                        if(id.isEmpty()||!seen.add(id))throw new IllegalArgumentException("Invalid life ID");
+                        List<String> lines=texts.get(id);
+                        if(lines==null){
+                            JSONArray article=articles.getJSONArray(id);
+                            if(article.length()<2)throw new IllegalArgumentException("Incomplete life");
+                            ArrayList<String> paragraphs=new ArrayList<>();
+                            for(int p=0;p<article.length();p++){
+                                String line=article.getString(p);
+                                if(line.trim().isEmpty())throw new IllegalArgumentException("Empty paragraph");
+                                paragraphs.add(line);
+                            }
+                            lines=Collections.unmodifiableList(paragraphs);texts.put(id,lines);
+                        }
+                        row.add(lines);
+                    }
+                    total+=row.size();schedule.put(j,Collections.unmodifiableList(row));
+                }
+            }
+            if(schedule.size()!=days.length()||texts.size()!=articles.length()||total!=source.getNonnegativeInt("total"))
+                throw new IllegalArgumentException("Lives coverage mismatch");
+        }catch(Exception invalid){throw new IOException("Invalid complete lives index",invalid);}
+        CalendarPrintPdf.write(activity,activity.data,options,null,(date,record)->{
+            List<List<String>> entries=schedule.get(date.jdn);
+            if(entries==null)throw new IOException("Date missing from lives index");
+            return entries;
+        });
         return "";
     }
 }

@@ -1,5 +1,6 @@
 package com.shlemko.upckpcalendar;
 
+import android.content.Context;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.json.JSONArray;
@@ -10,18 +11,28 @@ import org.json.JSONObject;
 final class LifeReader {
     private LifeReader(){}
     private static final JSONObject[] catalogues=new JSONObject[2];
+    private static final JSONObject[] fullBuiltIn=new JSONObject[2];
     static JSONArray local(MainActivity a,String id){
         return local(a,id,"en".equals(a.date.locale.getLanguage()));
     }
-    static synchronized JSONArray local(MainActivity a,String id,boolean english){
-        JSONArray full=LifeBooks.article(a,id,english);
-        if(full!=null)return full;
+    static JSONArray local(Context context,String id,boolean english){
+        JSONArray full=LifeBooks.article(context,id,english);
+        return full!=null?full:builtIn(context,id,english);
+    }
+    static synchronized JSONArray builtInComplete(Context context,String id,boolean english){
+        int slot=english?1:0;
+        try{
+            if(fullBuiltIn[slot]==null)fullBuiltIn[slot]=new JSONObject(Artwork.assetText(context,"saint-lives-"+(english?"en":"uk")+".json"));
+            return fullBuiltIn[slot].optJSONArray(id);
+        }catch(JSONException|IllegalArgumentException missing){return null;}
+    }
+    static synchronized JSONArray builtIn(Context context,String id,boolean english){
         try{
             int slot=english?1:0;
             String language=english?"en":"uk";
             if(catalogues[slot]==null){
-                JSONObject result=new JSONObject(Artwork.assetText(a,"saint-lives-"+language+".json"));
-                JSONArray existing=new JSONArray(Artwork.assetText(a,"saints-starter.json"));
+                JSONObject result=new JSONObject(Artwork.assetText(context,"saint-lives-"+language+".json"));
+                JSONArray existing=new JSONArray(Artwork.assetText(context,"saints-starter.json"));
                 for(int i=0;i<existing.length();i++){
                     JSONObject entry=existing.getJSONObject(i),profile=entry.getJSONObject(language);
                     String key="@"+entry.getString("key");

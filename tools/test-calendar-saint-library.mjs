@@ -266,3 +266,40 @@ for(const bad of [{uk,en:uk},{uk,en:{test:['Saint','Житіє']}},{uk,en:{test:
 const updated={id:['Previous longer heading','Previous longer body']};
 combine(updated,en,one);
 assert.deepEqual(updated.id,en.test);
+
+// The full liturgical print edition reads exact date targets, never short
+// profiles or fuzzy name matches. Two equal titles can be different people;
+// two distinct keys may be the exact same complete bilingual article.
+const {printLivesData}=await import('../docs/life-copy.mjs');
+const printLinks={
+ '02-28':{Feast:'festal','Saint A / Saint B':[[0,'a'],[10,'b']],Alias:'alias',Twin:'twin'},
+ '02-29':{Extra:'extra'},
+ '03-01':{Twin:'twin',Other:'other'},
+ '*':{Moving:'a'}
+};
+const printEditions={festal:'',a:'a',alias:'a',b:'b',twin:'twin',extra:'extra',other:'other'};
+const printPair={uk:{a:['Святий','Перший абзац','Другий абзац'],b:['Святий','Інша особа'],twin:['Святий','Перший абзац','Другий абзац'],extra:['Пам’ять','Перенесено'],other:['Інший','Текст']},
+ en:{a:['Saint','First paragraph','Second paragraph'],b:['Saint','A different person'],twin:['Saint','First paragraph','Second paragraph'],extra:['Memory','Transferred'],other:['Another','Text']}};
+const printBuiltins={uk:{festal:['Свято','Повне джерельне житіє']},en:{festal:['Feast','Full reviewed life']}};
+const printRecords=[{j:1,old:[2027,2,28],moving:'Moving',feast:'Feast',saints:['Alias','Saint A / Saint B','Twin','Extra','rubric without a life']},{j:2,old:[2027,3,1],saints:['Twin','Other']}];
+const printFixture={links:printLinks,editions:printEditions,copy:printPair,builtins:printBuiltins,records:printRecords,style:'julian',lang:'uk',target:dayLifeTarget};
+const result=printLivesData(printFixture);
+assert.deepEqual(result.days[1],['a','festal','b','extra']);
+assert.deepEqual(result.days[2],['a','other']);
+assert.equal(result.total,6);
+assert.equal(Object.keys(result.articles).length,5);
+assert.deepEqual(result.articles.a,printPair.uk.a);
+assert.deepEqual(result.articles.b,printPair.uk.b);
+assert.deepEqual(result.articles.festal,printBuiltins.uk.festal);
+assert.deepEqual(printLivesData({...printFixture,lang:'en'}).articles.a,printPair.en.a);
+const failPrint=patch=>assert.throws(()=>printLivesData({...printFixture,...patch}));
+failPrint({copy:{uk:printPair.uk,en:{...printPair.en,twin:['Saint','Missing paragraph']}}});
+const missing=structuredClone(printPair);delete missing.en.extra;failPrint({copy:missing});
+failPrint({builtins:{uk:printBuiltins.uk,en:{}}});
+failPrint({records:[printRecords[0],printRecords[0]]});
+failPrint({records:[{j:3,old:[2027,3,2],saints:['rubric only']}]});
+failPrint({target:()=>[[1,'a']]});
+failPrint({target:()=>[[0,'not-linked']]});
+const leapPrint=printLivesData({...printFixture,records:[{...printRecords[0],old:[2028,2,28]}]});
+assert(!leapPrint.days[1].includes('extra'));
+console.log('Exact print-lives coverage, ordering, deduplication, leap transfer and fail-closed validation verified.');

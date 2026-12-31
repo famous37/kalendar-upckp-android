@@ -11,18 +11,19 @@ import java.util.*;
 
 /** Offline PDF editions using the application's calendar and lectionary. */
 final class CalendarPrintPdf {
-    static final int FULL=0, FLIP=1, WALL=2, CLASSIC=3, A5=0, A4=1, A3=2, TWO_UP=3, A2=4, A1=5;
+    static final int FULL=0, FLIP=1, WALL=2, CLASSIC=3, LIVES=4, A5=0, A4=1, A3=2, TWO_UP=3, A2=4, A1=5;
     static final class Options {
         final int year,month,mode,paper;
         final CalendarStyle style;
         final Locale locale;
         final boolean art,color;
         Options(int year,int month,int mode,int paper,CalendarStyle style,Locale locale,boolean art,boolean color){
-            if(year<2||year>9998||month<0||month>12||mode<0||mode>3||paper<0||paper>5||(paper==TWO_UP&&mode!=FLIP)
+            if(year<2||year>9998||month<0||month>12||mode<0||mode>LIVES||paper<0||paper>5||(paper==TWO_UP&&mode!=FLIP)
                     ||(mode==CLASSIC&&paper!=A2&&paper!=A1)
+                    ||(mode==LIVES&&paper!=A5&&paper!=A4)
                     ||(mode==WALL&&month==0&&(paper==A5||paper==A4)))
                 throw new IllegalArgumentException("Invalid print options");
-            this.year=year;this.month=month;this.mode=mode;this.paper=paper;this.style=style;this.locale=locale;this.art=mode!=FULL&&art;this.color=color;
+            this.year=year;this.month=month;this.mode=mode;this.paper=paper;this.style=style;this.locale=locale;this.art=mode!=FULL&&mode!=LIVES&&art;this.color=color;
         }
         boolean en(){return "en".equals(locale.getLanguage());}
         int first(){return month==0?1:month;}
@@ -31,7 +32,7 @@ final class CalendarPrintPdf {
             if(paper==TWO_UP)return new int[]{595,842};
             int a=paper==A5?420:paper==A4?595:paper==A3?842:paper==A2?1191:1684;
             int b=paper==A5?595:paper==A4?842:paper==A3?1191:paper==A2?1684:2384;
-            return mode==FULL?new int[]{a,b}:new int[]{b,a};
+            return mode==FULL||mode==LIVES?new int[]{a,b}:new int[]{b,a};
         }
     }
     private final Context ctx;
@@ -62,16 +63,29 @@ final class CalendarPrintPdf {
         shade=o.color?0xfff2eadb:0xffeaeaea;
         rule=o.color?0xffd3c8b6:0xffc8c8c8;
     }
+    /** Complete, already resolved and preflighted lives in the chosen language.
+     * The provider preserves calendar order and deduplicates canonical article
+     * identities within this date only. Every article includes the title at 0,
+     * followed by all original paragraphs. No network or placeholder fallback. */
+    interface LifeSource {
+        List<List<String>> articles(ChurchDate date,CalendarData.Day record) throws IOException;
+    }
     static void write(Context ctx,CalendarData data,Options o,OutputStream out)throws IOException{
+        write(ctx,data,o,out,null);
+    }
+    static void write(Context ctx,CalendarData data,Options o,OutputStream out,LifeSource lives)throws IOException{
+        if(o.mode==LIVES&&lives==null)throw new IOException(o.en()?"Complete lives are required for this edition.":"Для цього видання потрібні повні житія святих.");
         CalendarPrintPdf p=new CalendarPrintPdf(ctx,data,o);
         try{
-            if(o.mode==FULL){p.full();p.begin();p.publicationPanel(0,0,p.w,p.h);}else if(o.mode==FLIP)p.flip();else if(o.mode==CLASSIC)p.classic();else p.wall();
+            if(o.mode==FULL){p.full();p.begin();p.publicationPanel(0,0,p.w,p.h);}
+            else if(o.mode==LIVES){p.lives(lives);p.begin();p.publicationPanel(0,0,p.w,p.h);}
+            else if(o.mode==FLIP)p.flip();else if(o.mode==CLASSIC)p.classic();else p.wall();
             p.finish();p.doc.writeTo(out);
         }finally{p.finish();p.doc.close();}
     }
     private String tr(String uk,String en){return o.en()?en:uk;}
     private String month(int m){return o.en()?new java.text.DateFormatSymbols(Locale.ENGLISH).getMonths()[m-1]:ChurchDate.MONTH_NAMES[m-1];}
-    private String title(){return o.mode==FULL?tr("Православний богослужбовий календар","Orthodox Liturgical Calendar"):tr("Православний календар","Orthodox Calendar");}
+    private String title(){return o.mode==FULL||o.mode==LIVES?tr("Православний богослужбовий календар","Orthodox Liturgical Calendar"):tr("Православний календар","Orthodox Calendar");}
     private String period(){return o.month==0?String.valueOf(o.year):month(o.month)+" "+o.year;}
     private String style(){return o.style==CalendarStyle.JULIAN?tr("Юліанський календар","Julian calendar"):o.style==CalendarStyle.REVISED_JULIAN?tr("Новоюліанський календар","Revised Julian calendar"):tr("Григоріанський календар","Gregorian calendar");}
     private String pascha(){return tr("Пасха Христова: ","Pascha: ")+ChurchDate.full(CalendarMath.fromJulianDayGregorian(o.style.pascha(o.year)),o.locale);}
@@ -332,6 +346,119 @@ final class CalendarPrintPdf {
             }
         }
     }
+    // The ordinary FULL edition above remains unchanged. The full-lives
+    // edition has a separate paginator: no clipped duplicate paragraph text
+    // is emitted outside the visible page (important for search/copy/print).
+    private ChurchDate runningDay;
+    private float lifeSize(){return o.paper==A4?12:11;}
+    private void lifeContinuationPage(){
+        flowPage();
+        if(runningDay!=null){
+            fitCenter(ChurchDate.full(runningDay.civil,o.locale)+tr(" · продовження"," · continued"),
+                    w/2f,y+8,9,w-56,red,serif);
+            y+=16;
+        }
+    }
+    private StaticLayout lifeLayout(String s,float size,int color,Typeface font,float spacing){
+        return paragraph(s,w-56,size,color,font,spacing);
+    }
+    private void lifeFlow(String s,float size,int color,Typeface font,float spacing,float gap){
+        if(s==null||s.trim().isEmpty())return;
+        StaticLayout whole=lifeLayout(s,size,color,font,spacing);
+        int count=whole.getLineCount();
+        for(int first=0;first<count;){
+            // Choose a complete visible line range. Each piece is measured
+            // again as a standalone layout and drawn only once on this page.
+            if(y+size*1.60f>h-32)lifeContinuationPage();
+            int top=whole.getLineTop(first),last=first;
+            while(last<count&&y+whole.getLineBottom(last)-top<=h-32)last++;
+            if(last==first){lifeContinuationPage();continue;}
+            // Avoid a lone line at the foot or head of a continued paragraph.
+            if(last<count&&last-first==1){lifeContinuationPage();continue;}
+            if(count-last==1&&last-first>2)last--;
+            StaticLayout visible=null;
+            while(last>first){
+                if(first==0&&last==count)visible=whole;
+                else{
+                    int start=whole.getLineStart(first);
+                    int end=last==count?s.length():whole.getLineStart(last);
+                    // Only boundary whitespace is suppressed; the entire
+                    // non-whitespace source span is preserved in sequence.
+                    while(end>start&&Character.isWhitespace(s.charAt(end-1)))end--;
+                    visible=lifeLayout(s.substring(start,end),size,color,font,spacing);
+                }
+                if(y+visible.getHeight()<=h-32)break;
+                last--;visible=null;
+            }
+            if(visible==null){
+                // A normal line cannot exceed a fresh A5/A4 page. A broken
+                // backend must fail, rather than loop or truncate its text.
+                if(y<70)throw new IllegalStateException("Printed life line exceeds page");
+                lifeContinuationPage();continue;
+            }
+            draw(visible,28,y);
+            y+=visible.getHeight();first=last;
+            if(first<count)lifeContinuationPage();
+            else y+=gap;
+        }
+    }
+    private void lifeHeading(String s,float size,int color,Typeface font,float reserve){
+        StaticLayout l=lifeLayout(s,size,color,font,1.12f);
+        if(y+l.getHeight()+reserve>h-32)lifeContinuationPage();
+        lifeFlow(s,size,color,font,1.12f,4);
+    }
+    private void lives(LifeSource source)throws IOException{
+        bookCover();flowPage();
+        lifeHeading(tr("Річне коло свят","Annual cycle of feasts"),22,red,bold,20);
+        lifeFlow(style(),12,ink,serif,1.12f,3);
+        lifeFlow(pascha(),13,red,bold,1.12f,4);
+        lifeHeading(tr("Свята та пам’ятні дні","Feasts and commemorations"),14,red,bold,16);
+        for(FeastCalculator.Event e:FeastCalculator.events(o.style,o.year)){
+            int[] d=CalendarMath.fromJulianDayGregorian(e.jdn);
+            if(d[0]==o.year&&(o.month==0||d[1]==o.month))
+                lifeFlow(ChurchDate.format(d,o.locale)+" — "+(o.en()?e.en:e.uk),11,ink,sans,1.12f,3);
+        }
+        for(int m=o.first();m<=o.last();m++){
+            runningDay=null;flowPage();
+            monthRibbon(month(m)+" "+o.year,28,y,w-56,28,20);y+=34;
+            for(int d=1;d<=days(m);d++){
+                if(Thread.currentThread().isInterrupted())throw new java.util.concurrent.CancellationException("Print preview cancelled");
+                PrintDay p=item(m,d);ChurchDate day=p.date;
+                List<List<String>> articles=source.articles(day,p.record);
+                if(articles==null||articles.isEmpty())
+                    throw new IOException(tr("Немає повних житій на ","No complete lives for ")+ChurchDate.full(day.civil,o.locale));
+                // A new day never receives the previous day's running heading.
+                runningDay=null;
+                if(y+82>h-32)flowPage();
+                runningDay=day;
+                line(28,y,w-28,y,rule);y+=6;
+                lifeHeading(ChurchDate.full(day.civil,o.locale)+" · "+day.weekday(),o.paper==A4?17:14,
+                        p.great||p.sunday?red:ink,bold,25);
+                if(!Arrays.equals(day.civil,day.old))
+                    lifeFlow(ChurchDate.full(day.old,o.locale)+" · "+style(),9,ink,sans,1.10f,3);
+                for(String name:p.commemorations)lifeFlow(name,11,ink,serif,1.12f,3);
+                LiturgicalDetails.collect(ctx,day,new LiturgicalDetails.Sink(){
+                    public void heading(String s){lifeHeading(s,11,red,bold,16);}
+                    public void add(String s){lifeFlow(s,10,ink,sans,1.12f,3);}
+                });
+                y+=7;
+                lifeHeading(tr("Житія святих","Lives of Saints"),o.paper==A4?16:14,red,serifBold,36);
+                for(List<String> article:articles){
+                    if(Thread.currentThread().isInterrupted())throw new java.util.concurrent.CancellationException("Print preview cancelled");
+                    if(article==null||article.size()<2)
+                        throw new IOException(tr("Неповне житіє на ","Incomplete life for ")+ChurchDate.full(day.civil,o.locale));
+                    for(String part:article)
+                        if(part==null||part.trim().isEmpty())
+                            throw new IOException(tr("Неповне житіє на ","Incomplete life for ")+ChurchDate.full(day.civil,o.locale));
+                    lifeHeading(article.get(0),o.paper==A4?13:12,wine,serifBold,lifeSize()*3.5f);
+                    for(int i=1;i<article.size();i++)
+                        lifeFlow(article.get(i),lifeSize(),ink,serif,1.16f,4.5f);
+                    y+=4;
+                }
+                y+=8;runningDay=null;
+            }
+        }
+    }
     private void bookCover(){
         begin();
         c.save();c.scale(w/420f,h/595f);
@@ -345,7 +472,8 @@ final class CalendarPrintPdf {
         line(66,281,354,281,gold);
         fitCenter(period(),210,365,66,360,wine,serifBold);
         fitCenter(style(),210,408,16,360,ink,serif);
-        fitCenter(tr("Місяцеслов · читання · богослужбовий устав","Menologion · readings · liturgical rubrics"),210,492,11,360,ink,serif);
+        fitCenter(o.mode==LIVES?tr("Місяцеслов · читання · устав · житія святих","Menologion · readings · rubrics · lives of saints"):
+                tr("Місяцеслов · читання · богослужбовий устав","Menologion · readings · liturgical rubrics"),210,492,11,360,ink,serif);
         c.restore();
     }
     /** Only separately reviewed print artwork is eligible. Never substitute app thumbnails. */

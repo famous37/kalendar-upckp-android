@@ -185,6 +185,25 @@ public class PrintFormTest {
         });
         onView(withContentDescription("Закрити")).inRoot(isDialog()).perform(click());
     }
+    @Test public void livesEditionUsesBookFormatsAndSurvivesRecreation(){
+        openFromMonth();
+        onView(withContentDescription("Тип видання")).inRoot(isDialog())
+            .perform(ReaderTestActions.safeScrollTo(),click());
+        onData(is("Богослужбовий календар із житіями святих")).inRoot(isPlatformPopup()).perform(click());
+        onView(withContentDescription("Формат паперу")).inRoot(isDialog())
+            .perform(ReaderTestActions.safeScrollTo(),click());
+        onData(is("A4")).inRoot(isPlatformPopup()).perform(click());
+        onView(withContentDescription("Іконографія")).inRoot(isDialog())
+            .check(matches(withEffectiveVisibility(Visibility.GONE)));
+        rule.getScenario().recreate();
+        assertFooter();
+        rule.getScenario().onActivity(a->{
+            android.os.Bundle b=a.calendarPrintForm.get();
+            assertEquals(CalendarPrintPdf.LIVES,b.getInt("mode"));
+            assertEquals(CalendarPrintPdf.A4,b.getInt("paper"));
+        });
+        onView(withContentDescription("Закрити")).inRoot(isDialog()).perform(click());
+    }
     private void waitForPage(String page){
         long deadline=android.os.SystemClock.uptimeMillis()+12000;
         androidx.test.espresso.NoMatchingViewException missing=null;

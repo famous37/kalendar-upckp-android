@@ -36,7 +36,23 @@ async function load(name,method){
  if(!response.ok)throw Error(name);
  return response[method]();
 }
-let engine,args;
+let engine,args,lifePayload;
+// Read the locally imported pair and the already cached public calendar/link
+// index. No private article is obtained from the network or sent off device.
+async function prepareLives(){
+ const [year,month,, ,styleIndex,english]=args;
+ const style=['julian','revised','gregorian'][styleIndex],lang=english?'en':'uk';
+ const [{targets,readPairedCopy,printLivesData},{dayLifeTarget},{gJdn,mdays},links,editions,uk,en]=await Promise.all([
+  import('./life-copy.mjs'),import('./saint-library.mjs'),import('./calendar-core.mjs'),
+  load('saint-links.json','json'),load('saint-editions.json','json'),
+  load('saint-lives-uk.json','json'),load('saint-lives-en.json','json')
+ ]);
+ const copy=await readPairedCopy(targets(links,editions)),records=[];
+ const sizes=mdays(year,'gregorian');
+ for(let m=month||1;m<=(month||12);m++)for(let d=1;d<=sizes[m-1];d++)
+  records.push(JSON.parse(engine.day(gJdn(year,m,d),styleIndex,lang)));
+ return JSON.stringify(printLivesData({links,editions,copy,builtins:{uk,en},records,style,lang,target:dayLifeTarget}));
+}
 self.onmessage=async({data})=>{
  try{
   if(data.args){
@@ -45,6 +61,9 @@ self.onmessage=async({data})=>{
    const resources=await Promise.all(['calendar.json','calendar_en_2027.json','lectionary_cycle.json'].map(n=>load(n,'text')));
    engine.initialize(...resources);
    self.files=new Set((await load('print-files.json','json')).map(n=>n.split('/').pop().split('.')[0]));
+   if(args[2]===4){
+    try{lifePayload=await prepareLives()}catch{postMessage({error:'Complete paired lives unavailable',code:'livesUnavailable'});return}
+   }
    const ids=engine.printEdition(...args,true).split(',').filter(Boolean);
    postMessage({ids});
    return;
@@ -60,7 +79,10 @@ self.onmessage=async({data})=>{
   p.on('data',chunk=>chunks.push(chunk));
   p.on('end',()=>postMessage({blob:new Blob(chunks,{type:'application/pdf'})}));
   p.on('error',e=>postMessage({error:String(e)}));
-  engine.printEdition(...args,false);
+  if(args[2]===4){
+   if(!lifePayload)throw Error('Complete paired lives unavailable');
+   engine.printLives(...args,lifePayload);lifePayload=null;
+  }else engine.printEdition(...args,false);
   p.end();
  }catch(e){postMessage({error:String(e)+' '+e.stack})}
 };

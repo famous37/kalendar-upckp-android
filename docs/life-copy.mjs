@@ -67,7 +67,7 @@ export async function localCopy(aliases,input=null,language='uk'){
 
 // Both languages are committed in one transaction so an interrupted import
 // can never leave the two shelves at different revisions.
-export async function pairedCopy(aliases,input){
+export function validatePair(aliases,input){
  const {uk,en}=input;
  validate(uk,aliases);validate(en,aliases);
  if(Object.keys(uk).length!==aliases.size||Object.keys(en).length!==aliases.size)throw Error('coverage');
@@ -75,6 +75,10 @@ export async function pairedCopy(aliases,input){
   if(uk[key].length!==en[key].length||!/[А-Яа-яІіЇїЄєҐґ]/u.test(uk[key][0])||
      !/[A-Za-z]/.test(en[key][0])||en[key].some(line=>/[А-Яа-яІіЇїЄєҐґ]/u.test(line)))throw Error('pair');
  }
+ return {uk,en};
+}
+export async function pairedCopy(aliases,input){
+ const {uk,en}=validatePair(aliases,input);
  const db=await openShelf();
  try{
   await new Promise((resolve,reject)=>{
@@ -84,4 +88,86 @@ export async function pairedCopy(aliases,input){
   });
  }finally{db.close()}
  return {uk,en};
+}
+
+
+// Read both languages from one read-only transaction, not from the
+// in-memory reader (which can contain short public fallback biographies).
+// A partial copy, old index or mismatched language pair is not sufficient
+// for the complete liturgical PDF.
+export async function readPairedCopy(aliases){
+ const db=await openShelf();
+ try{
+  const copy=await new Promise((resolve,reject)=>{
+   const t=db.transaction('shelf','readonly'),store=t.objectStore('shelf');
+   const uk=store.get('private'),en=store.get('private-en');
+   t.oncomplete=()=>resolve({uk:uk.result,en:en.result});
+   t.onabort=()=>reject(t.error||Error('copy'));
+  });
+  return validatePair(aliases,copy);
+ }finally{db.close()}
+}
+
+// Build a compact, exact day-to-article index from the same localized
+// day records and link resolver as the interactive reader. Each complete
+// article crosses the renderer boundary just once, even if commemorated
+// on several dates. No lookups by first name or guessed saint identity.
+export function printLivesData({links,editions,copy,builtins,records,style,lang,target}){
+ if(!['julian','revised','gregorian'].includes(style)||!['uk','en'].includes(lang)||
+   !Array.isArray(records)||!records.length||typeof target!=='function')throw Error('print index');
+ const aliases=targets(links,editions);
+ validatePair(aliases,copy);
+ // Only the explicit reviewed bundled entries are eligible here. The
+ // abbreviated saint profiles are never used to fill missing full texts.
+ const publicIds=new Map(Object.keys(editions).filter(k=>editions[k]==='').map(k=>[k,new Set([k])]));
+ const publicCopy={uk:Object.create(null),en:Object.create(null)};
+ for(const id of publicIds.keys())for(const l of ['uk','en']){
+  if(!Object.hasOwn(builtins[l],id))throw Error('bundled life missing');
+  publicCopy[l][id]=builtins[l][id];
+ }
+ if(publicIds.size)validatePair(publicIds,publicCopy);
+ const days=Object.create(null),articles=Object.create(null);
+ const resolved=new Map(),identities=new Map();
+ let total=0;
+ const articleKey=id=>{
+  if(resolved.has(id))return resolved.get(id);
+  const slug=Object.hasOwn(editions,id)?editions[id]:id;
+  const key=slug||id,shelf=slug?copy:publicCopy;
+  if(!Object.hasOwn(shelf[lang],key))throw Error('linked life missing');
+  const lines=shelf[lang][key];
+  // Twelve distinct source slugs in the reviewed corpus share an exact
+  // paired article. Deduplicate only when BOTH full texts are identical.
+  const identity=JSON.stringify([shelf.uk[key],shelf.en[key]]);
+  let canonical=identities.get(identity);
+  if(canonical===undefined){
+   canonical=key;
+   if(Object.hasOwn(articles,key))throw Error('conflicting article key');
+   identities.set(identity,key);articles[key]=lines;
+  }
+  resolved.set(id,canonical);
+  return canonical;
+ };
+ for(const r of records){
+  if(!Number.isInteger(r?.j)||Object.hasOwn(days,String(r.j))||!Array.isArray(r.old)||r.old.length!==3||
+    !r.old.every(Number.isInteger)||!Array.isArray(r.saints)||r.saints.some(s=>typeof s!=='string'))throw Error('invalid day');
+  const seen=new Set();
+  // Visible order: moving heading, fixed heading, then the day's saints.
+  for(const name of new Set([r.moving,r.feast||r.fixedSaint,...r.saints])){
+   if(!name)continue;
+   if(typeof name!=='string')throw Error('invalid label');
+   const link=target(links,r.old,name,style);
+   if(link==null)continue; // not every festal/rubrical title has a life
+   const parts=typeof link==='string'?[[0,link]]:link;
+   if(!Array.isArray(parts)||!parts.length||parts[0]?.[0]!==0)throw Error('invalid life link');
+   let previous=-1;
+   for(const part of parts){
+    if(!Array.isArray(part)||part.length!==2||!Number.isInteger(part[0])||part[0]<=previous||
+      part[0]<0||part[0]>=name.length||typeof part[1]!=='string'||!part[1])throw Error('invalid life link');
+    previous=part[0];seen.add(articleKey(part[1]));
+   }
+  }
+  if(!seen.size)throw Error('no linked life for selected date');
+  days[r.j]=[...seen];total+=seen.size;
+ }
+ return {days,articles,total};
 }
