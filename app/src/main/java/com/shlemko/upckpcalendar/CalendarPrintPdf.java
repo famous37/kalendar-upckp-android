@@ -842,6 +842,48 @@ final class CalendarPrintPdf {
             default:return o.en()?e.en:e.uk;
         }
     }
+    /** Uniform short labels for the narrow month columns of the annual
+     * poster. Each title identifies the same event as the full flip list;
+     * abbreviations replace repeated titles, never an event or date. */
+    private String wallEvent(FeastCalculator.Event e){
+        switch(e.uk){
+            case "Вознесіння Господнє":return tr("Вознесіння","Ascension");
+            case "П’ятидесятниця":return tr("Свята Тройця","Pentecost");
+            case "Покрова Пресвятої Богородиці":return tr("Покрова","Protection of Mary");
+            case "Успіння Пресвятої Богородиці":return tr("Успіння","Dormition");
+            case "Різдво Пресвятої Богородиці":return tr("Різдво Богородиці","Mary’s Nativity");
+            case "Введення в храм Пресвятої Богородиці":return tr("Введення в храм","Entry to Temple");
+            case "Стрітення Господнє":return tr("Стрітення","Meeting of Lord");
+            case "Воздвиження Хреста Господнього":return tr("Воздвиж. Хреста","Exaltation of Cross");
+            case "Усікновення глави Іоана Предтечі":return tr("Усікн. Предтечі","Beheading of John");
+            case "Апостолів Петра і Павла":return tr("Петра і Павла","Sts Peter and Paul");
+            case "Троїцька поминальна субота":return tr("Троїцька субота","Trinity Mem. Sat.");
+            case "Преподобного Феодосія Великого":return tr("Феодосія Вел.","Theodosius Great");
+            case "Преподобного Антонія Великого":return tr("Антонія Вел.","Anthony the Great");
+            case "Преподобного Євфимія Великого":return tr("Євфимія Вел.","Euthymius Great");
+            case "Святителя Григорія Богослова":return tr("Григорія Богосл.","Gregory Theol.");
+            case "Перенесення мощей Іоана Золотоустого":return tr("Мощі Золотоуст.","Relics: Chrysostom");
+            case "Перше й друге знайдення глави Іоана Предтечі":return tr("Глава Іоана (1–2)","John’s Head (1–2)");
+            case "Сорока мучеників Севастійських":return tr("40 мчч. Севаст.","40 of Sebaste");
+            case "Великомученика Юрія Переможця":return tr("Вмч. Юрія","St George");
+            case "Апостола Якова Зеведеєва":return tr("Якова Зевед.","James (Zebedee)");
+            case "Апостола і євангелиста Іоана Богослова":return tr("Іоана Богосл.","John Theologian");
+            case "Рівноапостольних Кирила й Методія":return tr("Кирила й Методія","Cyril & Methodius");
+            case "Рівноапостольних Константина й Олени":return tr("Конст. й Олени","Constantine & Helen");
+            case "Третє знайдення глави Іоана Предтечі":return tr("Глава Іоана (3-тє)","John’s Head (3rd)");
+            case "Апостола Якова Алфеєва":return tr("Якова Алф.","James (Alphaeus)");
+            case "Собор Архістратига Михаїла та інших Небесних Сил":return tr("Арханг. Михаїла","Archangel Michael");
+            case "Святителя Іоана Золотоустого":return tr("Іоана Золотоуст.","John Chrysostom");
+            case "Преподобного Сави Освяченого":return tr("Сави Освяч.","Sabbas Sanctified");
+            case "Торжество Православ’я":return tr("Торж. Правосл.","Orthodoxy Sunday");
+            case "Святителя Григорія Палами":return tr("Григорія Палами","Gregory Palamas");
+            case "Хрестопоклонна неділя":return tr("Хрестопоклонна","Cross Sunday");
+            case "Преподобного Іоана Ліствичника":return tr("Іоана Ліствич.","John Climacus");
+            case "Преподобної Марії Єгипетської":return tr("Марії Єгипет.","Mary of Egypt");
+            case "Неділя всіх святих землі Української":return tr("Святих України","Saints of Ukraine");
+            default:return shortEvent(e);
+        }
+    }
     private String eventLine(FeastCalculator.Event e,boolean brief){
         return String.format(Locale.ROOT,"%02d  ",CalendarMath.fromJulianDayGregorian(e.jdn)[2])+
             (brief?shortEvent(e):(o.en()?e.en:e.uk));
@@ -1024,6 +1066,51 @@ final class CalendarPrintPdf {
             default:return conciseName(moving);
         }
     }
+    /** Complete, source-derived short forms. A small cell may name one
+     * saint rather than all their epithets; type never shrinks to fit. */
+    private List<String> compactCellNames(String value){
+        LinkedHashSet<String> names=new LinkedHashSet<>();
+        names.add(value);
+        switch(value){
+            case "Хрестопоклонна":names.add("Хресто-\nпоклонна");break;
+            case "Veneration of the Cross":names.add("Cross Sunday");break;
+            case "Преображення":names.add("Преобра-\nження");break;
+            case "Transfiguration":names.add("Transfigu-\nration");break;
+            case "Благовіщення":names.add("Благові-\nщення");break;
+            case "Воздвиження Хреста":names.add("Воздвиж. Хреста");break;
+            case "Собор арханг. Михаїла":case "Собор архангела Михаїла":
+                names.add("Арханг. Михаїла");break;
+            case "П’ятидесятниця":names.add("Свята Тройця");break;
+            case "Богоявлення":names.add("Бого-\nявлення");break;
+            case "Переполовення":names.add("Переполо-\nвення");break;
+            case "Відд. Переполовення":names.add("Відд. Перепол.");break;
+            case "Відд. П’ятидесятниці":names.add("Відд. Тройці");break;
+        }
+        String ranks=o.en()?"(?iu)^(?:Sts?|Ven\\.?(?: Mart\\.)?|Hierom\\.|Gt\\. Mart\\.|Mart\\.|Ap\\.|Proph\\.) +":
+            "(?iu)^(?:Св|Свтт?|Прпп?|Мчч?|Мцц?|Сщмчч?|Прмчч?|Прмцц?|Вмчч?|Вмцц?|Апп?|Прор|Правв?|Бл[гж]в?)\\. +";
+        String core=value.replaceFirst(ranks,"").trim();
+        if(!core.equals(value)&&!core.isEmpty()){
+            String rank=value.substring(0,value.length()-core.length()).trim();
+            int comma=core.indexOf(',');
+            String clause=comma>0?core.substring(0,comma).trim():core;
+            if(!clause.isEmpty()&&Character.isUpperCase(clause.charAt(0))){
+                names.add(rank+" "+clause);
+                String first=clause.split(" ")[0].replaceAll("[.,;:…()]+$","");
+                if(!first.isEmpty()&&Character.isUpperCase(first.charAt(0))&&
+                        !Arrays.asList("Bishop","Archbishop","Patriarch","Holy","Great","The","Єпископа",
+                            "Архиєпископа","Патріярха","Святого","Святих").contains(first)){
+                    String singular=rank.replace("Sts","St").replace("Свтт.","Свт.")
+                        .replace("Прпп.","Прп.").replace("Мчч.","Мч.").replace("Мцц.","Мц.")
+                        .replace("Сщмчч.","Сщмч.").replace("Прмчч.","Прмч.")
+                        .replace("Прмцц.","Прмц.").replace("Вмчч.","Вмч.").replace("Вмцц.","Вмц.")
+                        .replace("Апп.","Ап.").replace("Правв.","Прав.");
+                    names.add(singular+" "+first);
+                    names.add(first);
+                }
+            }
+        }
+        return new ArrayList<>(names);
+    }
     private List<String> dailyNames(PrintDay p){
         LinkedHashSet<String> choices=new LinkedHashSet<>();
         for(FeastCalculator.Event e:monthEvents(p.date.civil[1]))if(e.jdn==p.date.jdn)choices.add(shortEvent(e));
@@ -1039,78 +1126,75 @@ final class CalendarPrintPdf {
         if(!p.record.note.isEmpty())choices.add(conciseName(p.record.note));
         choices.remove("");
         if(choices.isEmpty())throw new IllegalStateException("Missing daily print title: "+p.date.jdn);
-        return new ArrayList<>(choices);
+        LinkedHashSet<String> compact=new LinkedHashSet<>();
+        for(String choice:choices)compact.addAll(compactCellNames(choice));
+        return new ArrayList<>(compact);
+    }
+    private boolean cellLineFits(String value,float size,float width){
+        // Text advance alone can understate the final glyph outline
+        // (e.g. an English line ending "of"). Choose a different wrap or
+        // source-derived abbreviation, never squeeze the font.
+        if(measure(value,size,serif)>width-.2f)return false;
+        RectF b=glyphInk(value,size,serif),ref=glyphInk(ROLE_LETTERS,size,serif);
+        float baseline=(FLIP_CELL_LEADING-ref.top-ref.bottom)/2;
+        return b.width()<=width-.2f && baseline+b.top>=.05f && baseline+b.bottom<=FLIP_CELL_LEADING-.05f;
     }
     private List<String> wrapCell(String value,float size,float width,int maxLines){
         ArrayList<String> lines=new ArrayList<>();
+        if(value.contains("\n")){
+            for(String line:value.split("\n")){
+                if(line.isEmpty()||!cellLineFits(line,size,width))return null;
+                lines.add(line);
+            }
+            return lines.size()<=maxLines?lines:null;
+        }
         String current="";
         for(String word:value.split(" ")){
             String next=current.isEmpty()?word:current+" "+word;
-            if(measure(next,size,serif)<=width){current=next;continue;}
-            if(current.isEmpty()||lines.size()+1>=maxLines||measure(word,size,serif)>width)return null;
+            if(cellLineFits(next,size,width)){current=next;continue;}
+            if(current.isEmpty()||lines.size()+1>=maxLines||!cellLineFits(word,size,width))return null;
             lines.add(current);current=word;
         }
         if(!current.isEmpty())lines.add(current);
         return lines.isEmpty()?null:lines;
     }
+    private static final float FLIP_CIVIL=16,FLIP_CHURCH=8.8f,FLIP_WEEK=12.5f,
+        FLIP_CELL=7.4f,FLIP_CELL_LEADING=9.1f,FLIP_EVENT=9.2f,WALL_CIVIL=11.5f,WALL_CHURCH=6.1f,
+        WALL_WEEK=9.5f,WALL_EVENT=8.4f;
+    private static final String ROLE_DIGITS="0123456789.",ROLE_LETTERS="АЇЙҐДЦЩÁÅgjpqy";
+    /** Center a fixed type role by the same reference baseline. No font
+     * reduction, stretching, or clipping to accommodate an individual word. */
+    private void fixedInk(String value,String reference,float x,float top,float width,float height,
+            float size,float padX,float padY,int color,Typeface face){
+        RectF b=glyphInk(value,size,face),ref=glyphInk(reference,size,face);
+        float baseline=top+(height-ref.top-ref.bottom)/2;
+        if(b.width()>width-2*padX+.08f||baseline+b.top<top+padY-.15f||
+                baseline+b.bottom>top+height-padY+.15f)
+            throw new IllegalArgumentException("Fixed print type does not fit: "+value);
+        text(value,x+width/2-b.centerX(),baseline,size,color,face);
+    }
+    private void fixedMonthRibbon(String name,float x,float top,float width,float height,
+            float size,float mark,float scale){
+        fill(x,top,x+width,top+height,red);
+        float edge=Math.min(2*scale,height*.13f);
+        line(x+2*scale,top+edge,x+width-2*scale,top+edge,gold);
+        line(x+2*scale,top+height-edge,x+width-2*scale,top+height-edge,gold);
+        float inset=Math.min(width*.10f,height*.80f),insideTop=top+edge+.25f*scale,insideH=height-2*edge-.5f*scale;
+        fixedInk("Α","ΑΩ",x,insideTop,2*inset,insideH,mark,.4f*scale,.3f*scale,Color.WHITE,serif);
+        fixedInk("Ω","ΑΩ",x+width-2*inset,insideTop,2*inset,insideH,mark,.4f*scale,.3f*scale,Color.WHITE,serif);
+        fixedInk(name,"АЇЙҐДЦЩABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789·",x+inset+mark+2*scale,insideTop,
+            width-2*inset-2*mark-4*scale,insideH,size,.5f*scale,.3f*scale,Color.WHITE,serifBold);
+    }
     private void cellLabel(PrintDay p,float x,float top,float width,float height){
-        List<String> names=dailyNames(p),lines=null;
-        float fs=8.4f;
-        // Preserve the preferred feast or saint whenever it fits at a useful
-        // size, then try a whole alternate saint, not an arbitrary glyph cut.
-        for(String name:names){
-            for(fs=8.4f;fs>=6.0f-.01f;fs-=.3f){
-                lines=wrapCell(name,fs,width-2,Math.max(1,Math.min(3,(int)(height/(fs*1.08f)))));
-                if(lines!=null)break;
-            }
+        List<String> lines=null;
+        for(String name:dailyNames(p)){
+            lines=wrapCell(name,FLIP_CELL,width-2,2);
             if(lines!=null)break;
-            if(!name.contains(" ")&&measure(name,6.1f,serif)<=width-2){
-                fs=6.1f;lines=Collections.singletonList(name);break;
-            }
         }
-        if(lines==null){
-            fs=6.1f;
-            // A rank on its own ("Мч.…", "Mart.…") identifies nobody.
-            // If the long title still cannot fit, retain its first named
-            // saint without the rank. Omit a descriptive suffix, not the
-            // person's name. A single long proper word can scale slightly.
-            String ranks=o.en()?"(?iu)^(?:Sts?|Ven\\.?(?: Mart\\.)?|Hierom\\.|Gt\\. Mart\\.|Mart\\.|Ap\\.|Proph\\.) +":
-                "(?iu)^(?:Св|Свтт?|Прпп?|Мчч?|Мцц?|Сщмчч?|Прмчч?|Прмцц?|Вмчч?|Вмцц?|Апп?|Прор|Правв?|Бл[гж]в?)\\. +";
-            for(String original:names){
-                String core=original.replaceFirst(ranks,"").trim();
-                if(core.equals(original))continue;
-                int comma=core.indexOf(',');
-                if(comma>0)core=core.substring(0,comma).trim();
-                int cut=core.indexOf(' ');
-                if(cut>0)core=core.substring(0,cut);
-                core=core.replaceAll("[.,;:…]+$","");
-                if(!core.isEmpty()&&Character.isUpperCase(core.charAt(0))){
-                    lines=Collections.singletonList(core);break;
-                }
-            }
-            if(lines==null){
-                // Non-personal titles must remain meaningful. Fit the whole
-                // preferred canonical label, including its identifying words,
-                // over as many lines as physically available.
-                for(String value:names){
-                    for(fs=6.1f;fs>=5.3f;fs-=.2f){
-                        lines=wrapCell(value,fs,width-2,Math.max(1,Math.min(3,(int)(height/(fs*1.08f)))));
-                        if(lines!=null)break;
-                    }
-                    if(lines!=null)break;
-                }
-                if(lines==null){
-                    // A complete exceptional proper word is preferable to
-                    // an empty generic rank. Shortest actual source choice.
-                    String value=names.get(0);
-                    for(String name:names)if(name.length()<value.length())value=name;
-                    lines=Collections.singletonList(value);fs=6.1f;
-                }
-            }
-        }
-        float lh=Math.min(height/lines.size(),fs*1.17f),yy=top+(height-lines.size()*lh)/2;
+        if(lines==null)throw new IllegalStateException("No fixed-size commemoration: "+p.date.jdn+" "+dailyNames(p));
+        float lh=FLIP_CELL_LEADING,yy=top+(height-lines.size()*lh)/2;
         for(String name:lines){
-            inkCenter(name,x,yy,width,lh,fs,1,.4f,p.great||p.sunday?red:ink,serif);
+            fixedInk(name,ROLE_LETTERS,x,yy,width,lh,FLIP_CELL,1,.1f,p.great||p.sunday?red:ink,serif);
             yy+=lh;
         }
     }
@@ -1161,35 +1245,39 @@ final class CalendarPrintPdf {
         String[] week=o.en()?new String[]{"Mon","Tue","Wed","Thu","Fri","Sat","Sun"}:new String[]{"Пн","Вт","Ср","Чт","Пт","Сб","Нд"};
         int offset=Math.floorMod(date(m,1).jdn,7);
         int rows=(offset+days(m)+6)/7;
-        float cw=width/7f,header=compact?Math.max(15,Math.min(24,cw*.48f)):23,ch=(height-header)/rows;
+        float scale=compact?w/1191f:dailyLabels?1:w/595f;
+        float cw=width/7f,header=compact?15*scale:dailyLabels?23:23*scale,ch=(height-header)/rows;
+        float weekSize=compact?WALL_WEEK*scale:dailyLabels?FLIP_WEEK:12*scale;
+        float civilSize=compact?WALL_CIVIL*scale:dailyLabels?FLIP_CIVIL:20*scale;
+        float churchSize=compact?WALL_CHURCH*scale:dailyLabels?FLIP_CHURCH:10*scale;
         fill(x,top,x+width,top+header,o.color?0xfff7f1e4:0xffeeeeee);
-        inkBand(week,x,top,width,header,Math.min(compact?11:13,cw*.39f),1,1.35f,ink,red,bold);
+        String refWeek=String.join("",week);
+        for(int i=0;i<7;i++)
+            fixedInk(week[i],refWeek,x+i*cw,top,cw,header,weekSize,.5f*scale,.4f*scale,i==6?red:ink,bold);
         line(x,top+header,x+width,top+header,rule);
         for(int d=1;d<=days(m);d++){
             PrintDay p=item(m,d);ChurchDate day=p.date;int pos=offset+d-1,col=pos%7,row=pos/7;float l=x+col*cw,t=top+header+row*ch;
             TypikonRules.FastDegree fast=p.fast;
             if(fast!=TypikonRules.FastDegree.FREE&&fast!=TypikonRules.FastDegree.SPECIAL)fill(l+.5f,t+.5f,l+cw-.5f,t+ch-.5f,shade);
-            if(fast==TypikonRules.FastDegree.SPECIAL)text("*",l+1,t+6,6,ink,bold);
+            if(fast==TypikonRules.FastDegree.SPECIAL)text("*",l+1*scale,t+6*scale,6*scale,ink,bold);
             boolean feast=p.great;
             boolean dual=!Arrays.equals(day.old,day.civil);
             if(dailyLabels){
-                float dateH=ch*.46f;
-                float numberW=dual?(cw-8)*.53f:cw-8;
-                inkCenter(String.valueOf(d),l+4,t+1,numberW,dateH-1,
-                    Math.min(19,dateH*.91f),1,.6f,feast||col==6?red:ink,bold);
-                if(dual)inkCenter(day.old[2]+"."+day.old[1],l+4+numberW,t+1,cw-8-numberW,dateH-1,
-                    Math.min(9.2f,dateH*.65f),.75f,.6f,ink,sans);
-                cellLabel(p,l+1,t+dateH,cw-2,ch-dateH-1);
+                float dateH=ch*.41f;
+                float numberW=dual?(cw-8)*.47f:cw-8;
+                fixedInk(String.valueOf(d),ROLE_DIGITS,l+4,t+.5f,numberW,dateH-.5f,
+                    civilSize,.6f,.1f,feast||col==6?red:ink,bold);
+                if(dual)fixedInk(day.old[2]+"."+day.old[1],ROLE_DIGITS,l+4+numberW,t+.5f,cw-8-numberW,dateH-.5f,
+                    churchSize,.4f,.1f,ink,sans);
+                cellLabel(p,l+1,t+dateH,cw-2,ch-dateH-.7f);
             }else{
-                float upper=ch*(dual?.625f:1f);
-                float topInset=Math.min(3.5f,ch*.095f),clearance=Math.min(1.2f,ch*.042f);
-                inkCenter(String.valueOf(d),l,t+topInset,cw,upper-topInset,
-                    Math.min(compact?Math.max(15,w/65f):32,Math.min(cw*.68f,ch*.56f)),1,clearance,feast||col==6?red:ink,bold);
-                if(dual)
-                    inkCenter(day.old[2]+"."+day.old[1],l,t+upper,cw,ch-upper,
-                        Math.min(compact?Math.max(8,w/125f):12,ch*.26f),1,clearance,ink,sans);
+                float upper=ch*(dual?.57f:1f);
+                fixedInk(String.valueOf(d),ROLE_DIGITS,l,t,cw,upper,civilSize,
+                    .4f*scale,.2f*scale,feast||col==6?red:ink,bold);
+                if(dual)fixedInk(day.old[2]+"."+day.old[1],ROLE_DIGITS,l,t+upper,cw,ch-upper,
+                    churchSize,.4f*scale,.2f*scale,ink,sans);
             }
-            if(feast)fill(l+cw-4,t+2,l+cw-1,t+5,red);
+            if(feast)fill(l+cw-4*scale,t+2*scale,l+cw-1*scale,t+5*scale,red);
             line(l,t+ch,l+cw,t+ch,rule);
         }
     }
@@ -1209,9 +1297,9 @@ final class CalendarPrintPdf {
         manuscriptFrame(595,420,8);
         sign(297.5f,20,4.8f,3,gold);
         sign(105,19,4.8f,0,gold);sign(190,19,4.8f,3,gold);sign(405,19,4.8f,3,gold);sign(490,19,4.8f,1,gold);
-        monthRibbon(month(m).toUpperCase(o.locale)+" · "+o.year,20,30,555,32,23);
+        fixedMonthRibbon(month(m).toUpperCase(o.locale)+" · "+o.year,20,30,555,32,23,12,1);
         String a=illustration?monthArt(m):null;
-        float gx=194,aw=155;
+        float gx=187,aw=148;
         if(a!=null){
             String name=PrintArtwork.title(a,o.en());
             StaticLayout cap=layout(name,(int)aw,11,red,serif);
@@ -1220,29 +1308,33 @@ final class CalendarPrintPdf {
             draw(cap,25,75+imageH+5);
         }else{
             iconCross(25,75,aw,190);
-            fitCenter(paschaCaption(),102.5f,286,9,aw,red,serif);
+            center(paschaCaption(),25+aw/2,286,8.5f,red,serif);
         }
         grid(m,gx,75,570-gx,223,false,true);ornament(297.5f,310,544);
-        fitCenter(tr("ВЕЛИКІ СВЯТА Й ВАЖЛИВІ ДНІ","GREAT FEASTS AND PRINCIPAL DAYS"),
-            297.5f,323,9.2f,544,wine,serifBold);
+        center(tr("ВЕЛИКІ СВЯТА Й ВАЖЛИВІ ДНІ","GREAT FEASTS AND PRINCIPAL DAYS"),
+            297.5f,323,9.2f,wine,serifBold);
+        List<FeastCalculator.Event> events=monthEvents(m);
         ArrayList<String> feasts=new ArrayList<>();
-        for(FeastCalculator.Event e:monthEvents(m))feasts.add(eventLine(e,false));
+        for(FeastCalculator.Event e:events)feasts.add(eventLine(e,false));
         if(feasts.isEmpty())feasts.add(noMonthEvents());
-        float fs=11;int[] columns=new int[feasts.size()];float[] positions=new float[feasts.size()];
-        for(;;){
-            float[] tops={330,330,330};boolean fits=true;
+        int[] columns=new int[feasts.size()];float[] positions=new float[feasts.size()];
+        StaticLayout[] blocks=new StaticLayout[feasts.size()];
+        boolean fits=false;
+        for(int pass=0;pass<2&&!fits;pass++){
+            if(pass==1&&!events.isEmpty()){
+                feasts.clear();for(FeastCalculator.Event e:events)feasts.add(eventLine(e,true));
+            }
+            float[] tops={330,330,330};fits=true;
             for(int i=0;i<feasts.size();i++){
                 int col=0;for(int j=1;j<3;j++)if(tops[j]<tops[col])col=j;
-                StaticLayout l=layout(feasts.get(i),176,fs,ink,serif);
-                columns[i]=col;positions[i]=tops[col];tops[col]+=l.getHeight()+3;
-                if(tops[col]>393)fits=false;
+                StaticLayout l=compactLayout(feasts.get(i),176,FLIP_EVENT,ink,serif,true);
+                blocks[i]=l;columns[i]=col;positions[i]=tops[col];tops[col]+=l.getHeight()+1.6f;
+                if(tops[col]>394)fits=false;
             }
-            if(fits)break;
-            if(fs<=7)throw new IllegalArgumentException("Great feast list exceeds flip calendar layout");
-            fs-=.5f;
         }
-        for(int i=0;i<feasts.size();i++)draw(layout(feasts.get(i),176,fs,ink,serif),20+columns[i]*187,positions[i]);
-        fitCenter(panelLegend(m)+tr("  ·  Пам’яті скорочено","  ·  Commemorations abridged"),297.5f,400,9,540,ink,serif);
+        if(!fits)throw new IllegalArgumentException("Fixed-size flip feast list exceeds calendar layout");
+        for(int i=0;i<blocks.length;i++)draw(blocks[i],20+columns[i]*187,positions[i]);
+        center(panelLegend(m)+tr("  ·  Пам’яті скорочено","  ·  Commemorations abridged"),297.5f,400,8.5f,ink,serif);
         c.restore();
     }
     private void cover(float ox,float oy,float pw,float ph){
@@ -1316,16 +1408,17 @@ final class CalendarPrintPdf {
      * poster. Abbreviated event titles are readable without losing dates. */
     private void wallMonth(int m,float x,float top,float width,float height,float scale){
         float ribbonH=height*.115f;
-        monthRibbon(month(m).toUpperCase(o.locale),x,top,width,ribbonH,Math.min(width*.082f,19*scale));
+        fixedMonthRibbon(month(m).toUpperCase(o.locale),x,top,width,ribbonH,16.5f*scale,9.5f*scale,scale);
         ArrayList<String> entries=new ArrayList<>();
-        for(FeastCalculator.Event e:monthEvents(m))entries.add(eventLine(e,true));
+        for(FeastCalculator.Event e:monthEvents(m))entries.add(String.format(Locale.ROOT,"%02d  ",
+            CalendarMath.fromJulianDayGregorian(e.jdn)[2])+wallEvent(e));
         if(entries.isEmpty())entries.add(tr("Без дат із річного переліку","No annual-list dates"));
         // Preserve the date grid. Choose one or two ordered columns for
         // the month list by measured total height, not a fixed line count.
-        float fs=9.1f*scale,feastH=0,gridTop=top+ribbonH+3*scale,maxList=height*.33f,entryGap=.8f*scale;
+        float fs=WALL_EVENT*scale,feastH=0,gridTop=top+ribbonH+3*scale,maxList=height*.33f,entryGap=.6f*scale;
         StaticLayout[] layouts=null;
         int cut=entries.size(),columnCount=1;
-        while(true){
+        {
             float best=Float.POSITIVE_INFINITY;
             for(int cols=1;cols<=(entries.size()>3?2:1);cols++){
                 float colW=width/cols;
@@ -1346,9 +1439,7 @@ final class CalendarPrintPdf {
                 if(need<best){best=need;layouts=test;cut=split;columnCount=cols;}
             }
             feastH=best;
-            if(feastH<=maxList)break;
-            if(fs<=7f*scale)throw new IllegalArgumentException("Month feast list exceeds annual poster layout");
-            fs=Math.max(7f*scale,fs-.25f*scale);
+            if(feastH>maxList)throw new IllegalArgumentException("Fixed-size month feast list exceeds annual poster layout");
         }
         float listTop=top+height-feastH-3*scale;
         grid(m,x,gridTop,width,listTop-gridTop-3*scale,true);
@@ -1392,12 +1483,12 @@ final class CalendarPrintPdf {
                 fitCenter(paschaCaption(),margin+artW/2,bottom-14*w/1191f,12*w/1191f,artW,red,serif);
             }
             float gx=margin+artW+2*gap;
-            float ribbonH=Math.min(38,(bottom-top-gap)*.10f);
-            monthRibbon(month(o.month).toUpperCase(o.locale),gx,top,usableW,ribbonH,Math.min(24,ribbonH*.60f));
+            float ribbonH=Math.min(38*w/595f,(bottom-top-gap)*.10f);
+            fixedMonthRibbon(month(o.month).toUpperCase(o.locale),gx,top,usableW,ribbonH,16*w/595f,9*w/595f,w/595f);
             grid(o.month,gx,top+ribbonH+gap*.3f,usableW,bottom-top-gap-ribbonH-gap*.3f,false);
         }
         line(margin,bottom,w-margin,bottom,gold);
-        fitCenter(legend(),w/2f,o.month==0?798*h/842f:bottom+footer*.19f,8*w/1191f,w-2*margin,ink,serif);
+        center(legend(),w/2f,o.month==0?798*h/842f:bottom+footer*.19f,8*w/1191f,ink,serif);
         posterFooter(bottom,footer,margin,bottom+footer*.35f,footer*.60f);
         finish();
     }

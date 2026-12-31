@@ -1,0 +1,7 @@
+# Stage 399 — Uniform typographic roles, flip and wall editions
+
+Use shared fixed reference point sizes rather than day-by-day/subject-by-subject reduction. Scale only with physical paper/layout format. The dates, week headings, dated saint labels, and monthly feast lists use independent role families. Wrap or use source-derived unambiguous shortened labels, preserving all dates and commemorated subjects. Original wine/gold palette, wide icon panel, frames, fasting tone and central content are preserved.
+
+Actual Ukrainian 2027 A4 flip: 365/365 civil and church date pairs and daily labels, 60/60 full monthly events, exact effective sizes per role (22.654pt civil, 12.46 church, 17.699 weekday, 10.478 daily label, 13.026 footer, 32.566 title), no clipping or ellipsis. Annual A3 wall: 365/365 pairs and 60/60 dated concise events, 11.5pt civil, 6.1 church, 9.5 weekday, 8.4 event, 16.5 title. Visual review of February and six-row May layouts plus annual wall passed.
+
+Actual 13 Chromium offline PDF variants passed (both languages, all three styles, A5–A1, two-up, icon/cross, colour/mono). Zero outside-text, duplicate-glyph, blank-page findings; seven mono pixel audits passed. 468 source-font stress layouts, including 360 monthly wall variants, and 2,190 fixed-size real PDFKit glyph-fit checks passed. The exact glyph contour test corrected a formerly marginal EN A5 accent/descender case without shrinking fonts. APK/CI/publication not performed.
