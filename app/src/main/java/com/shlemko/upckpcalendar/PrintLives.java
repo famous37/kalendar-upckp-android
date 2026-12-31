@@ -52,7 +52,7 @@ final class PrintLives implements CalendarPrintPdf.LifeSource {
             for(String id:ids){
                 if(Thread.currentThread().isInterrupted())throw new java.util.concurrent.CancellationException();
                 JSONArray info=installed.optJSONArray(id);
-                String identity=info!=null?"#"+info.optString(0):id;
+                String identity=LifePeriods.identity(ctx,id,info!=null?"#"+info.optString(0):id);
                 // Check every referenced alias before deduplicating it: a
                 // corrupted alias or file may not silently disappear.
                 List<String> text=cache.get(id);
@@ -60,10 +60,19 @@ final class PrintLives implements CalendarPrintPdf.LifeSource {
                     JSONArray value=installed.has(id)?LifeBooks.article(ctx,id,en):
                         fullShelf?null:LifeReader.builtInComplete(ctx,id,en);
                     text=checked(value);
+                    if(text!=null)text=checked(LifePeriods.correct(ctx,id,en,value));
                     if(text==null){
                         missing.add(id);
                         if(firstMissing==null){firstMissing=date;firstId=id;}
-                    }else cache.put(id,text);
+                    }else{
+                        String label=LifePeriods.label(ctx,id,en);
+                        if(!label.isEmpty()){
+                            List<String> decorated=new ArrayList<>(text);
+                            decorated.set(0,text.get(0)+" · "+label);
+                            text=Collections.unmodifiableList(decorated);
+                        }
+                        cache.put(id,text);
+                    }
                 }
                 if(text!=null&&seen.add(identity))articles.add(text);
             }

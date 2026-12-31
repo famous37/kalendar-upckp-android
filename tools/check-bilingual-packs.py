@@ -5,7 +5,9 @@ import sys
 import zipfile
 from pathlib import Path
 def check(root):
-    paths=['saints-starter.json','saint-links.json','saint-lives-uk.json','saint-lives-en.json','saint-editions.json','widget-thoughts.json','church-history.json']
+    paths=['saints-starter.json','saint-links.json','saint-lives-uk.json','saint-lives-en.json','saint-editions.json','saint-periods.json','saint-life-errata.json','widget-thoughts.json','church-history.json']
+    import runpy
+    runpy.run_path(str(Path(__file__).with_name('validate-life-periods.py')))['check'](root)
     stories = [json.loads((root/f'saint-lives-{lang}.json').read_bytes()) for lang in ('uk','en')]
     assert stories[0].keys() == stories[1].keys()
     for key, uk in stories[0].items():

@@ -42,16 +42,16 @@ let engine,args,lifePayload;
 async function prepareLives(){
  const [year,month,, ,styleIndex,english]=args;
  const style=['julian','revised','gregorian'][styleIndex],lang=english?'en':'uk';
- const [{targets,readPairedCopy,printLivesData},{dayLifeTarget},{gJdn,mdays},links,editions,uk,en]=await Promise.all([
+ const [{targets,readPairedCopy,printLivesData},{dayLifeTarget},{gJdn,mdays},links,editions,uk,en,periods,errata]=await Promise.all([
   import('./life-copy.mjs'),import('./saint-library.mjs'),import('./calendar-core.mjs'),
   load('saint-links.json','json'),load('saint-editions.json','json'),
-  load('saint-lives-uk.json','json'),load('saint-lives-en.json','json')
+  load('saint-lives-uk.json','json'),load('saint-lives-en.json','json'),load('saint-periods.json','json'),load('saint-life-errata.json','json')
  ]);
  const copy=await readPairedCopy(targets(links,editions)),records=[];
  const sizes=mdays(year,'gregorian');
  for(let m=month||1;m<=(month||12);m++)for(let d=1;d<=sizes[m-1];d++)
   records.push(JSON.parse(engine.day(gJdn(year,m,d),styleIndex,lang)));
- return JSON.stringify(printLivesData({links,editions,copy,builtins:{uk,en},records,style,lang,target:dayLifeTarget}));
+ return JSON.stringify(printLivesData({links,editions,copy,builtins:{uk,en},records,style,lang,target:dayLifeTarget,periods,errata}));
 }
 self.onmessage=async({data})=>{
  try{

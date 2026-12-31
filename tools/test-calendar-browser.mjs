@@ -165,6 +165,7 @@ try {
     await pg.goto(base+'#date=2027-01-14&style=julian');
     await pg.locator('.saint [data-action="life:basil"]').click();
     await pg.locator('.day-life p').first().waitFor();
+    assert.equal(await pg.locator('.life-period').textContent(),uk?'бл. 329–379':'c. 329–379');
     assert.equal(await pg.locator('.day-life [lang]').getAttribute('lang'),uk?'uk':'en');
     assert.equal(/[А-Яа-яЇїІіЄєҐґ]/u.test(await pg.locator('.day-life p').first().innerText()),!!uk);
     assert.equal(await pg.locator('.day-life a,.day-life details,.day-life button').count(),0);

@@ -100,7 +100,7 @@ function personalLink(e){
  const events=[...new Set(personal.onDay(e.j))];
  return events.length?'<p class="personal-day">'+events.map(esc).join('<br>')+'</p>':'';
 }
-let livesByDate={},lives={uk:Object.create(null),en:Object.create(null)},lifeAliases=new Map();
+let livesByDate={},lives={uk:Object.create(null),en:Object.create(null)},lifeAliases=new Map(),lifePeriods=Object.create(null),lifeEditions=Object.create(null),lifeErrata=Object.create(null);
 function restoreLives(){
  open(tr('Житія офлайн','Offline lives'),'<p>'+tr('Виберіть двомовну збірку житій або збірку українською.','Choose a bilingual collection of lives or one in English.')+
  '</p><input id="lifeFile" type="file" accept=".json,application/json" hidden><button class="result" id="pickLifeFile">'+tr('Відкрити збірку','Open collection')+
@@ -127,13 +127,15 @@ function restoreLives(){
  };
 }
 function openLife(key){
- const [title,...paragraphs]=lives[state.lang][key],e=rec(state.j);
+ const id=lifeEditions[key]||key;
+ const [title,...paragraphs]=lifeErrata[id]?.[state.lang]||lives[state.lang][key],e=rec(state.j);
+ const period=lifePeriods[id]?.[state.lang==='en'?1:0];
  const primary=state.church?e.old:e.civil,other=state.church?e.civil:e.old;
  const date=esc(weekday(e.j)+' · '+fd(primary)+(state.church?' · '+styleLabel():''));
  const second=encodeDate(primary)===encodeDate(other)?'':
   '<div class="muted">'+esc((state.church?tr('Цивільна дата','Civil date'):styleLabel())+' · '+fd(other))+'</div>';
  open(tr('Житіє','Life of the saint'),'<article class="day-life"><div class="life-date">'+date+second+'</div><div lang="'+state.lang+'"><h3>'+
-  esc(title)+'</h3>'+paragraphs.map(t=>'<p>'+esc(t)+'</p>').join('')+'</div></article>','life');
+  esc(title)+'</h3>'+(period?'<div class="life-period">'+esc(period)+'</div>':'')+paragraphs.map(t=>'<p>'+esc(t)+'</p>').join('')+'</div></article>','life');
 }
 function lifeTarget(e,name){
  return dayLifeTarget(livesByDate,e.old,name,e.style??state.style);
@@ -469,7 +471,9 @@ try{
  const [ukStories,enStories,profiles,editions]=await Promise.all(['saint-lives-uk','saint-lives-en','saints-starter','saint-editions'].map(async file=>{
   const r=await fetch('./data/'+file+'.json');if(!r.ok)throw Error(file);return r.json();
  }));
- lifeAliases=targets(livesByDate,editions);
+ lifeAliases=targets(livesByDate,editions);lifeEditions=editions;
+ // A missing chronology asset in older offline editions must not hide the life itself.
+ try{const [periodResponse,errataResponse]=await Promise.all([fetch('./data/saint-periods.json'),fetch('./data/saint-life-errata.json')]);if(periodResponse.ok)lifePeriods=await periodResponse.json();if(errataResponse.ok)lifeErrata=await errataResponse.json()}catch{}
  for(const language of ['uk','en']){
   const shelf=lives[language];
   for(const entry of profiles){

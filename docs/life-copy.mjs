@@ -112,7 +112,7 @@ export async function readPairedCopy(aliases){
 // day records and link resolver as the interactive reader. Each complete
 // article crosses the renderer boundary just once, even if commemorated
 // on several dates. No lookups by first name or guessed saint identity.
-export function printLivesData({links,editions,copy,builtins,records,style,lang,target}){
+export function printLivesData({links,editions,copy,builtins,records,style,lang,target,periods=null,errata=null}){
  if(!['julian','revised','gregorian'].includes(style)||!['uk','en'].includes(lang)||
    !Array.isArray(records)||!records.length||typeof target!=='function')throw Error('print index');
  const aliases=targets(links,editions);
@@ -134,15 +134,17 @@ export function printLivesData({links,editions,copy,builtins,records,style,lang,
   const slug=Object.hasOwn(editions,id)?editions[id]:id;
   const key=slug||id,shelf=slug?copy:publicCopy;
   if(!Object.hasOwn(shelf[lang],key))throw Error('linked life missing');
-  const lines=shelf[lang][key];
+  const lines=errata?.[key]?.[lang]||shelf[lang][key];
   // Twelve distinct source slugs in the reviewed corpus share an exact
   // paired article. Deduplicate only when BOTH full texts are identical.
-  const identity=JSON.stringify([shelf.uk[key],shelf.en[key]]);
+  const identity=JSON.stringify([errata?.[key]?.uk||shelf.uk[key],errata?.[key]?.en||shelf.en[key]]);
   let canonical=identities.get(identity);
   if(canonical===undefined){
    canonical=key;
    if(Object.hasOwn(articles,key))throw Error('conflicting article key');
-   identities.set(identity,key);articles[key]=lines;
+   identities.set(identity,key);
+   const label=periods?.[key]?.[lang==='en'?1:0];
+   articles[key]=label?[lines[0]+" · "+label,...lines.slice(1)]:lines;
   }
   resolved.set(id,canonical);
   return canonical;

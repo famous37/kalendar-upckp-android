@@ -47,6 +47,7 @@ final class LifeReader {
     static void open(MainActivity a,ChurchDate date,String id){
         JSONArray article=local(a,id);
         boolean en="en".equals(a.date.locale.getLanguage());
+        article=LifePeriods.correct(a,id,en,article);
         if(article==null){
             CalendarDialog.message(a,en?"Life of the saint":"Житіє",
                 en?"This life is not available in the installed offline collection.":
@@ -56,14 +57,15 @@ final class LifeReader {
         CalendarUi ui=a.ui;
         LinearLayout page=ui.page();
         CalendarDialog reader=new CalendarDialog(a,en?"Life of the saint":"Житіє",ui.scroll(page));
-        paint(a,date,page,article);
+        paint(a,date,page,article,LifePeriods.label(a,id,en));
         reader.show();
     }
-    private static void paint(MainActivity a,ChurchDate date,LinearLayout page,JSONArray article){
+    private static void paint(MainActivity a,ChurchDate date,LinearLayout page,JSONArray article,String period){
         CalendarUi ui=a.ui;
         int size=CalendarUi.READING_SP; // activityContext already applies the reader’s font scale
         if(date==null){
             page.addView(ui.editorialTitle(article.optString(0),size+3,ui.ink));
+            if(!period.isEmpty())ui.above(page,ui.metadata(period,ui.muted),4);
             paragraphs(a,page,article);
             return;
         }
@@ -76,6 +78,7 @@ final class LifeReader {
                     ChurchDate.full(date.secondaryDate(church),date.locale),ui.muted),3);
         }
         ui.above(page,ui.editorialTitle(article.optString(0),size+3,ui.ink),16);
+        if(!period.isEmpty())ui.above(page,ui.metadata(period,ui.muted),4);
         paragraphs(a,page,article);
     }
     static void paragraphs(MainActivity a,LinearLayout page,JSONArray article){
