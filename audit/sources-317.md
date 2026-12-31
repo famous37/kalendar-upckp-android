@@ -1,0 +1,15 @@
+# Джерела · етап 317
+
+| ID | Вичитка й історична звірка | Джерела |
+|---|---|---|
+| 0639 | Діян. 9:36–42: імена, милостиня, одяг удів, Лідда, воскресіння за апостольським свідченням; дальша біографія невідома. | [Діяння 9:36–42](https://www.biblegateway.com/passage/?search=Acts%209%3A36-42&version=KJV) |
+| 0676 | Феодорит, Historia religiosa XXX.1–3, безпосередній сучасник; наслідування Марона, хатина, стриманість, гостинність і тихий голос. Рік смерти приблизний. | [Феодорит, розділ XXX](https://catholiclibrary.org/library/view?chunk.id=00000177&docId=/Fathers-Synchronized-EN/Theodoretus_of_Cyrrhus__Historia_religiosa.en.html) · [OCA](https://www.oca.org/saints/lives/1990/03/01/100632-saint-domnina-the-younger-of-syria) |
+| 0877 | Кирило Скитопольський, Житіє Євфимія; Фаран, пустеля, кіновія, Савва, кончина та наступники. | [Acta Sanctorum, джерельний огляд із покликаннями на Кирила](https://actasanctorum.org/september/day-03/theoctistus.html) |
+| 1016 | Власні твори Марка; місце життя й ототожнення з іншими Марками непевні; не подавати житійні подробиці про Золотоустого за доведені. | [Pappas Patristic Institute](https://www.pappaspatristicinstitute.com/post/on-fasting-mark-the-ascetic) · [Oxford research repository](https://ora.ox.ac.uk/objects/uuid%3Aa858706f-4264-4953-87c9-43aec2eb743b/files/m27b17a290bbf837841481795012436c4#page=97) |
+| 1294 | Іконошанувальник за Льва V; епізод суперечки з імператором та заслання 815 за житієм, кончина без точної дати. | [OCA](https://www.oca.org/saints/lives/2455/08/08/102229-holy-confessor-emilian-bishop-of-kyzikos) · [PBE Aimilianos 1](https://pbe.kcl.ac.uk/data/D01/F20.htm) |
+| 0780 | Ігумен та священник; листи Теодора Студита 816, 818 і звернення 817; непевна дата смерти. | [PBE Athanasios](https://pbe.kcl.ac.uk/data/D15/F62.htm) · [Православна енциклопедія](https://www.pravenc.ru/text/77018.html) |
+| 0998 | Візантійський синаксар: Сицилія, Етна, дванадцять ченців, мандрівка й кончина біля Коринфа; відсутні точні роки. | [Православна енциклопедія](https://www.pravenc.ru/text/2110786.html) |
+| 0924 | Кирило Скитопольський, Євагрій IV.7, Мосх 25 та BHG 2186: собор 518 і заміщення кафедри до 536 спростовують 587–596; житійні мотиви атрибутовано. | [Православна енциклопедія](https://www.pravenc.ru/text/471543.html?mode=edition&reader=1) · [OCA, розбіжне датування](https://www.oca.org/saints/lives/0577/10/03/102847-saint-john-the-chozebite-bishop-of-caesarea-palestine) |
+| 1457 | PmbZ та BHG 2044; хронологія Василія I, Трифона, Феофілакта, Константина VII і джерельна непевність щодо канону. | [PmbZ](https://telota.bbaw.de/pmbz/scripts/browse.xql?position=11679) · [GOARCH](https://www.goarch.org/chapel/saints?contentid=393&language=en) · [Дослідження творів](https://www.nardecchiadigital.it/index.php?journal=Sileno-AG&op=view&page=article&path%5B%5D=3907) |
+
+Окрема повторна звірка ID 0778: [критичне видання Феостирикта](https://olympias.lib.uoi.gr/jspui/handle/123456789/27827?mode=full), §23, с. 123 та коментар с. 204: 26 жовтня, рік невідомий; рання житійна згадка про кипарис і зцілення. Виправлено редакцію 316; не зараховано як нове житіє.
