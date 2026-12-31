@@ -1,3 +1,5 @@
+[Етапи 313–423 · 4.3.0-alpha.12, особиста тестова збірка](audit/calendar-423-alpha12-private-handoff.md)
+
 [Етапи 251–257 · 4.3.0-alpha.11](audit/alpha11.md)
 
 [Попередня тестова версія 4.3.0-alpha.10 · редакція 2](audit/alpha10-r2.md)
