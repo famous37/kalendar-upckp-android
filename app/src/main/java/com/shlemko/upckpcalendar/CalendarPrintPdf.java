@@ -323,17 +323,12 @@ final class CalendarPrintPdf {
         y=39;
     }
     private void flow(String s,float size,int color,Typeface font){
-        if(s==null||s.trim().isEmpty())return;
-        StaticLayout l=layout(s,w-56,size,color,font);
-        for(int first=0;first<l.getLineCount();){
-            if(y+size*1.5f>h-32)flowPage();
-            int last=first,top=l.getLineTop(first);
-            while(last<l.getLineCount()&&y+l.getLineBottom(last)-top<=h-32)last++;
-            if(last==first){flowPage();continue;}
-            int height=l.getLineBottom(last-1)-top;
-            c.save();c.clipRect(28,y,w-28,y+height);c.translate(28,y-top);l.draw(c);c.restore();
-            y+=height+3;first=last;
-        }
+        // Draw only the visible fragment of a wrapped paragraph. The old
+        // clipped whole-layout draw emitted off-page hidden text when a long
+        // commemoration crossed a page, impairing PDF search and extraction.
+        // With no runningDay in FULL or contents, the same proven paginator
+        // creates ordinary numbered pages without a continuation heading.
+        lifeFlow(s,size,color,font,1.12f,3);
     }
     private void heading(String s,float size){if(y+size*3>h-32)flowPage();flow(s,size,red,bold);}
     private void full(){
@@ -350,22 +345,28 @@ final class CalendarPrintPdf {
             y+=34;
             for(int d=1;d<=days(m);d++){
                 PrintDay p=item(m,d);ChurchDate day=p.date;
-                if(y+52>h-32)flowPage();
+                String dateHeading=ChurchDate.full(day.civil,o.locale)+" · "+day.weekday();
+                String oldDate=Arrays.equals(day.civil,day.old)?"":ChurchDate.full(day.old,o.locale)+" · "+style();
+                int headingColor=p.great||p.sunday?red:ink;
+                // Keep the date, optional second-calendar date and opening
+                // commemoration together, even in compact A5 or a long list.
+                float reserve=6+layout(dateHeading,w-56,14,headingColor,bold).getHeight()+3;
+                if(!oldDate.isEmpty())reserve+=layout(oldDate,w-56,9,ink,sans).getHeight()+3;
+                reserve+=p.commemorations.isEmpty()?28:lifeTextReserve(p.commemorations.get(0),11,ink,serif,1.12f);
+                if(y+Math.max(52,reserve)>h-32)flowPage();
                 navigation.anchor(PdfBookNavigation.day(m,d),n,y);
                 line(28,y,w-28,y,rule);y+=6;
-                flow(ChurchDate.full(day.civil,o.locale)+" · "+day.weekday(),14,p.great||p.sunday?red:ink,bold);
-                if(!Arrays.equals(day.civil,day.old))flow(ChurchDate.full(day.old,o.locale)+" · "+style(),9,ink,sans);
+                flow(dateHeading,14,headingColor,bold);
+                if(!oldDate.isEmpty())flow(oldDate,9,ink,sans);
                 for(String name:p.commemorations)flow(name,11,ink,serif);
-                LiturgicalDetails.collect(ctx,day,new LiturgicalDetails.Sink(){
-                    public void heading(String s){CalendarPrintPdf.this.heading(s,11);}
-                    public void add(String s){flow(s,10,ink,sans);}
-                });y+=7;
+                LifeRubrics rubrics=new LifeRubrics();
+                LiturgicalDetails.collect(ctx,day,rubrics);rubrics.finish();y+=7;
             }
         }
     }
-    // The ordinary FULL edition above remains unchanged. The full-lives
-    // edition has a separate paginator: no clipped duplicate paragraph text
-    // is emitted outside the visible page (important for search/copy/print).
+    // Both liturgical book editions share a visible-fragment paginator:
+    // no clipped duplicate paragraph text is emitted outside the visible
+    // page (important for search/copy/print).
     private ChurchDate runningDay;
     private float lifeSize(){return o.paper==A4?12:11;}
     private void lifeContinuationPage(){

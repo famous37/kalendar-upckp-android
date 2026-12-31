@@ -338,9 +338,10 @@ final class SaintLibrary {
         int end=Math.min(entries.size(),start+32);
         for(int i=start;i<end;i++){
             LifeDirectory.Entry entry=entries.get(i);
-            int j=entry.fixed(day);
-            String detail=j<0?"":ChurchDate.full(CalendarMath.fromJulianDayGregorian(j),day.locale);
-            results.addView(ui.link(0,entry.title,detail,()->LifeReader.open(a,entry.occurrence(a,day),entry.id)));
+            ChurchDate occurrence=entry.occurrence(a,day);
+            String when=occurrence==null?"":ChurchDate.full(occurrence.civil,day.locale);
+            String detail=entry.period.isEmpty()?when:when.isEmpty()?entry.period:entry.period+" · "+when;
+            results.addView(ui.link(0,entry.title,detail,()->LifeReader.open(a,occurrence,entry.id)));
         }
         if(end<entries.size()){
             TextView next=ui.button(tr("Показати ще","Show more"),()->{});
@@ -373,8 +374,12 @@ final class SaintLibrary {
     private void profile(Saint s){
         LinearLayout page=ui.page();
         CalendarDialog reader=new CalendarDialog(a,tr("Житіє","Life of the saint"),ui.scroll(page));
-        page.addView(ui.sectionLabel(s.name));
-        ui.above(page,ui.metadata(s.years,ui.muted),6);
+        JSONArray source=LifeBooks.article(a,s.id,en);
+        if(source==null)source=LifeReader.builtInComplete(a,s.id,en);
+        JSONArray full=LifePeriods.correct(a,s.id,en,source);
+        String period=LifePeriods.label(a,s.id,en);
+        page.addView(ui.sectionLabel(full==null?s.name:full.optString(0,s.name)));
+        ui.above(page,ui.metadata(full==null||period.isEmpty()?s.years:period,ui.muted),6);
         // The day's artwork may depict another saint. Use only the reviewed profile link.
         if(!s.artId.isEmpty()){
             for(Artwork.Work work:Artwork.catalogue(a))if(work.id.equals(s.artId)){
@@ -383,7 +388,6 @@ final class SaintLibrary {
                 break;
             }
         }
-        JSONArray full=LifeBooks.article(a,s.id,en);
         if(full==null)ui.above(page,ui.reading(s.life,CalendarUi.READING_SP,ui.ink),12);
         else LifeReader.paragraphs(a,page,full);
         ui.heading(page,tr("Твори та спадщина","Works and legacy"));

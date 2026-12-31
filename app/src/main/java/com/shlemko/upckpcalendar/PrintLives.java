@@ -57,6 +57,9 @@ final class PrintLives implements CalendarPrintPdf.LifeSource {
                 // corrupted alias or file may not silently disappear.
                 List<String> text=cache.get(id);
                 if(text==null&&!missing.contains(id)){
+                    if(!LifePeriods.valid(ctx,id))throw new Incomplete(tr(en,
+                        "Немає перевіреної хронології або поправок до житія: "+label(ctx,date,data,id)+". Повне видання не створено.",
+                        "Reviewed chronology or corrections are unavailable for: "+label(ctx,date,data,id)+". A complete edition was not created."));
                     JSONArray value=installed.has(id)?LifeBooks.article(ctx,id,en):
                         fullShelf?null:LifeReader.builtInComplete(ctx,id,en);
                     text=checked(value);

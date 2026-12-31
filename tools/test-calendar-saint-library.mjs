@@ -75,10 +75,23 @@ for(const [day,entries] of Object.entries(links))for(const [label,value] of Obje
     }else assert.match(id,/^[a-z0-9_-]+(?:\/[a-z0-9_-]+)*$/);
   }
 }
-// Some long lists are split into two printed lines in Ukrainian but not English.
+// Some long lists are split into two printed lines. The Far Caves
+// English combined legacy label remains a lookup alias, not a second
+// displayed list; the two presentation segments preserve that sequence.
 for(const [day,people] of [['01-04',72],['08-28',52],['08-30',13]]){
-  const sequence=latin=>Object.entries(links[day]).filter(([text,value])=>Array.isArray(value)&&/^[A-Z]/.test(text)===latin)
-    .flatMap(([,parts])=>parts.map(([,key])=>key));
+  const sequence=latin=>{
+    const rows=Object.entries(links[day]).filter(([text,value])=>Array.isArray(value)&&/^[A-Z]/.test(text)===latin);
+    const flatten=items=>items.flatMap(([,parts])=>parts.map(([,key])=>key));
+    if(day==='08-28'&&latin){
+      const legacy=rows.filter(([,parts])=>parts.length===people+1);
+      const segments=rows.filter(([,parts])=>parts.length<people+1);
+      assert.equal(legacy.length,1);
+      assert.equal(segments.length,2);
+      assert.deepEqual(flatten(segments),flatten(legacy),day+' legacy alias');
+      return flatten(segments);
+    }
+    return flatten(rows);
+  };
   assert.equal(sequence(false).length,people+1);
   assert.deepEqual(sequence(true),sequence(false),day);
 }
@@ -300,6 +313,26 @@ failPrint({records:[printRecords[0],printRecords[0]]});
 failPrint({records:[{j:3,old:[2027,3,2],saints:['rubric only']}]});
 failPrint({target:()=>[[1,'a']]});
 failPrint({target:()=>[[0,'not-linked']]});
+// Chronology and paired corrections are mandatory for the actual print
+// worker. A metadata-bearing caller also rejects missing periods or malformed
+// corrections, even if the damaged identity falls outside the selected month.
+const printPeriods=Object.fromEntries(['a','b','twin','extra','other','festal'].map(id=>[id,['IV століття','4th century','century']]));
+const printErrata={b:{uk:['Інший святий','Виправлений текст'],en:['Different saint','Corrected text']}};
+const withMetadata={...printFixture,periods:printPeriods,errata:printErrata};
+assert.deepEqual(printLivesData(withMetadata).articles.b,['Інший святий · IV століття','Виправлений текст']);
+assert.deepEqual(printLivesData({...withMetadata,lang:'en'}).articles.b,['Different saint · 4th century','Corrected text']);
+const failMetadata=patch=>assert.throws(()=>printLivesData({...withMetadata,...patch}));
+failMetadata({periods:null});failMetadata({errata:null});
+const missingPeriod={...printPeriods};delete missingPeriod.b;failMetadata({periods:missingPeriod});
+failMetadata({periods:{...printPeriods,b:['','4th century','century']}});
+failMetadata({periods:{...printPeriods,b:['IV століття','ІV століття','century']}});
+failMetadata({periods:{...printPeriods,b:['IV століття','4th century','invalid']}});
+failMetadata({errata:{b:{uk:['Святий',''],en:['Saint','Life']}}});
+failMetadata({errata:{b:{uk:['Святий','Житіє'],en:['Saint']}}});
+failMetadata({errata:{b:{uk:['Святий','Житіє'],en:['Saint','Житіє']}}});
+failMetadata({errata:{unknown:printErrata.b}});
+failMetadata({requireMetadata:true,errata:{}}); // incomplete reviewed edition
+failPrint({requireMetadata:true,periods:null,errata:null}); // worker cannot bypass via JSON null
 const leapPrint=printLivesData({...printFixture,records:[{...printRecords[0],old:[2028,2,28]}]});
 assert(!leapPrint.days[1].includes('extra'));
 console.log('Exact print-lives coverage, ordering, deduplication, leap transfer and fail-closed validation verified.');

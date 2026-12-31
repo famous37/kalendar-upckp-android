@@ -108,11 +108,40 @@ export async function readPairedCopy(aliases){
  }finally{db.close()}
 }
 
+// A complete PDF includes the reviewed chronology and identity corrections.
+// Keep metadata optional only for legacy callers/testing that explicitly
+// request raw article data; the actual worker always requires both assets.
+function validatePrintMetadata(periods,errata,keys,required){
+ if(!required&&periods===null&&errata===null)return;
+ const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+ if(!object(periods)||!object(errata)||Object.keys(periods).length!==keys.size)
+  throw Error('reviewed chronology or corrections unavailable');
+ // The reviewed stage-400 edition has twelve identity corrections.
+ // Update this count together with the next reviewed errata asset.
+ if(required&&Object.keys(errata).length!==12)throw Error('reviewed corrections incomplete');
+ for(const key of keys){
+  const row=Object.hasOwn(periods,key)&&periods[key];
+  if(!Array.isArray(row)||row.length!==3||
+    !row.every(v=>typeof v==='string'&&v.trim())||
+    row.slice(0,2).some(v=>v.length>100)||
+    /[А-Яа-яІіЇїЄєҐґ]/u.test(row[1])||
+    !/[А-Яа-яІіЇїЄєҐґ]|[0-9]/u.test(row[0])||
+    !['range','century','death','event','unknown'].includes(row[2]))
+   throw Error('invalid reviewed chronology');
+ }
+ for(const [key,correction] of Object.entries(errata)){
+  if(!keys.has(key)||!object(correction)||Object.keys(correction).length!==2||
+    !Object.hasOwn(correction,'uk')||!Object.hasOwn(correction,'en'))
+   throw Error('invalid reviewed correction');
+  validatePair(new Map([[key,new Set([key])]]),{uk:{[key]:correction.uk},en:{[key]:correction.en}});
+ }
+}
+
 // Build a compact, exact day-to-article index from the same localized
 // day records and link resolver as the interactive reader. Each complete
 // article crosses the renderer boundary just once, even if commemorated
 // on several dates. No lookups by first name or guessed saint identity.
-export function printLivesData({links,editions,copy,builtins,records,style,lang,target,periods=null,errata=null}){
+export function printLivesData({links,editions,copy,builtins,records,style,lang,target,periods=null,errata=null,requireMetadata=false}){
  if(!['julian','revised','gregorian'].includes(style)||!['uk','en'].includes(lang)||
    !Array.isArray(records)||!records.length||typeof target!=='function')throw Error('print index');
  const aliases=targets(links,editions);
@@ -126,6 +155,7 @@ export function printLivesData({links,editions,copy,builtins,records,style,lang,
   publicCopy[l][id]=builtins[l][id];
  }
  if(publicIds.size)validatePair(publicIds,publicCopy);
+ validatePrintMetadata(periods,errata,new Set([...aliases.keys(),...publicIds.keys()]),requireMetadata);
  const days=Object.create(null),articles=Object.create(null);
  const resolved=new Map(),identities=new Map();
  let total=0;

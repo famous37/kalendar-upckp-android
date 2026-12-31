@@ -144,8 +144,9 @@ final class OfflinePacks {
         list.add(new Pack(en?"Calendar and rubrics":"Календар та устав",9,"widget-thoughts.json","church-history.json",
                 "calendar.json","calendar_en_2027.json","lectionary_cycle.json","source_calendar_2018.json",
                 "articles/calendar-uk.json","articles/calendar-en.json","art/credits.json"));
-        list.add(new Pack(en?"Built-in lives and links":"Вбудовані житія та покликання",5,
-                "saints-starter.json","saint-links.json","saint-lives-uk.json","saint-lives-en.json","saint-editions.json"));
+        list.add(new Pack(en?"Built-in lives and links":"Вбудовані житія та покликання",7,
+                "saints-starter.json","saint-links.json","saint-lives-uk.json","saint-lives-en.json","saint-editions.json",
+                "saint-periods.json","saint-life-errata.json"));
         Pack shelf=lifeShelf(context);
         if(shelf!=null)list.add(shelf);
         list.add(new Pack(en?"Readings in Ukrainian":"Читання українською",2,"readings-uk.json","psalter-uk.json"));

@@ -51,12 +51,14 @@ public class PrintLivesTest {
                 Set<String> codes=new HashSet<>();
                 for(String id:LifeLinks.forPrintDay(context,data,date)){
                     JSONArray index=LifeBooks.index(context).getJSONArray(id);
-                    String code=index.getString(0);
-                    if(!codes.add(code))continue;
-                    JSONArray article=LifeBooks.article(context,id,o.en());
+                    String identity=LifePeriods.identity(context,id,"#"+index.getString(0));
+                    if(!codes.add(identity))continue;
+                    JSONArray article=LifePeriods.correct(context,id,o.en(),LifeBooks.article(context,id,o.en()));
                     assertNotNull(article);
+                    assertTrue(LifePeriods.valid(context,id));
                     List<String> text=new ArrayList<>();
-                    for(int p=0;p<article.length();p++)text.add(article.getString(p));
+                    text.add(article.getString(0)+" · "+LifePeriods.label(context,id,o.en()));
+                    for(int p=1;p<article.length();p++)text.add(article.getString(p));
                     expected.add(text);
                 }
                 assertFalse(articles.isEmpty());
@@ -65,8 +67,8 @@ public class PrintLivesTest {
                 for(List<String> a:articles)paragraphs+=a.size()-1;
                 distinct.addAll(codes);days++;
             }
-            assertEquals(365,days);assertEquals(1930,occurrences);assertEquals(1675,distinct.size());
-            assertEquals(10955,paragraphs);
+            assertEquals(365,days);assertEquals(1930,occurrences);assertEquals(1676,distinct.size());
+            assertEquals(11009,paragraphs);
         }
     }
     @Test public void cancelledPreflightIsNotConvertedToAPartialCollection()throws Exception{

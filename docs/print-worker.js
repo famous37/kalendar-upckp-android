@@ -51,7 +51,7 @@ async function prepareLives(){
  const sizes=mdays(year,'gregorian');
  for(let m=month||1;m<=(month||12);m++)for(let d=1;d<=sizes[m-1];d++)
   records.push(JSON.parse(engine.day(gJdn(year,m,d),styleIndex,lang)));
- return JSON.stringify(printLivesData({links,editions,copy,builtins:{uk,en},records,style,lang,target:dayLifeTarget,periods,errata}));
+ return JSON.stringify(printLivesData({links,editions,copy,builtins:{uk,en},records,style,lang,target:dayLifeTarget,periods,errata,requireMetadata:true}));
 }
 self.onmessage=async({data})=>{
  try{

@@ -17,7 +17,7 @@ final class LifeReader {
     }
     static JSONArray local(Context context,String id,boolean english){
         JSONArray full=LifeBooks.article(context,id,english);
-        return full!=null?full:builtIn(context,id,english);
+        return LifePeriods.correct(context,id,english,full!=null?full:builtIn(context,id,english));
     }
     static synchronized JSONArray builtInComplete(Context context,String id,boolean english){
         int slot=english?1:0;
@@ -47,7 +47,6 @@ final class LifeReader {
     static void open(MainActivity a,ChurchDate date,String id){
         JSONArray article=local(a,id);
         boolean en="en".equals(a.date.locale.getLanguage());
-        article=LifePeriods.correct(a,id,en,article);
         if(article==null){
             CalendarDialog.message(a,en?"Life of the saint":"Житіє",
                 en?"This life is not available in the installed offline collection.":
