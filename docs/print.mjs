@@ -37,7 +37,7 @@ export function printForm(state,open,tr){
  cancel.onclick=()=>abort.abort();
  const stop=()=>abort.abort();
  form.addEventListener('dispose',stop,{once:true});
- let worker;
+ let worker,missingIcons=0;
  try{
  const blob=await new Promise((resolve,reject)=>{
    worker=new Worker('./print-worker.js');
@@ -47,11 +47,16 @@ export function printForm(state,open,tr){
     if(data.error)return reject(Object.assign(Error(data.error),{code:data.code}));
     if(data.blob)return resolve(data.blob);
     try{
-     const images=new Map();
+     const images=new Map();let attempted=0;
      for(const id of data.ids){
       if(abort.signal.aborted)return;
-      status.textContent=tr('Підготовка ікон','Preparing icons')+' '+(images.size+1)+' / '+data.ids.length;
-      const img=new Image();img.src='./data/print-art/'+id+'.webp';await img.decode();
+      status.textContent=tr('Підготовка ікон','Preparing icons')+' '+(++attempted)+' / '+data.ids.length;
+      const img=new Image();img.src='./data/print-art/'+id+'.webp';
+      try{await img.decode()}catch{
+       img.removeAttribute('src');if(abort.signal.aborted)return;
+       missingIcons++;continue; // optional unavailable/corrupt artwork only
+      }
+      if(abort.signal.aborted){img.removeAttribute('src');return;}
       const c=document.createElement('canvas'),ratio=Math.min(1,(k===1?800:1400)/Math.max(img.width,img.height));
       c.width=Math.round(img.width*ratio);c.height=Math.round(img.height*ratio);
       const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);
@@ -71,6 +76,7 @@ export function printForm(state,open,tr){
  activeURL=URL.createObjectURL(blob);out.replaceChildren();
  const preview=document.createElement('button');preview.type='button';preview.className='paperBtn';preview.textContent=tr('Попередній перегляд PDF','PDF preview');preview.onclick=()=>showPreview(blob,out,tr,preview);out.append(preview);
  for(const download of [false,true]){let a=document.createElement('a');a.href=activeURL;a.className='paperBtn';a.textContent=download?tr('Зберегти PDF','Save PDF'):tr('Переглянути й друкувати','Preview and print');if(download)a.download='Calendar-'+y+'-'+(m||'annual')+'-'+['liturgical','flip','wall','classic','liturgical-lives'][k]+'-'+(paperIndex===3?'A4-2up':paper)+'-'+styles[style]+'-'+(en?'en':'uk')+(bw?'-mono':'')+'.pdf';else{a.target='_blank';a.rel='noopener'}out.append(a)}
+ if(missingIcons){const warning=document.createElement('p');warning.className='muted';warning.textContent=tr('Деякі ікони недоступні. Використано наявні образи або православний хрест.','Some icons were unavailable. Available artwork or the Orthodox cross was used.');out.append(warning)}
  if(k>0&&k<4&&$('pa').value==='0'){const credits=document.createElement('a');credits.className='credit';credits.href='./data/print-art-attribution.md';credits.target='_blank';credits.rel='noopener';credits.textContent=tr('Джерела історичних ікон','Historical icon sources');out.append(credits)}
  }catch(err){if(abort.signal.aborted){out.replaceChildren();return}if(err.code==='livesUnavailable'){out.textContent=tr('Для цього видання потрібна повна парна збірка житій. Завантажте її в налаштуваннях, у розділі читання без Інтернету. Неповний PDF не створено.','This edition requires the complete paired lives collection. Import it in the offline reading section of Settings. No incomplete PDF was created.')}else{console.error(err);out.textContent=tr('Не вдалося створити PDF. Спробуйте коротший період або перевірте підключення.','Could not create PDF. Try a shorter period or check your connection.')}}
  finally{worker?.terminate();form.removeEventListener('dispose',stop);controls.forEach(x=>x.disabled=false)}

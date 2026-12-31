@@ -69,6 +69,9 @@ self.onmessage=async({data})=>{
    return;
   }
   self.images=data.images;
+  // The manifest was only a discovery hint. The compositor may now use
+  // exactly the successfully decoded artwork, falling back to its cross.
+  self.files=new Set(self.images.keys());
   const p=self.pdf=new PDFDocument({autoFirstPage:false,margin:0});
   for(const name of fonts){
    const file=name+'.ttf';

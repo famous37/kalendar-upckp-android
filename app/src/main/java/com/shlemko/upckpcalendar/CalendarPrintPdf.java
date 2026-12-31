@@ -402,10 +402,51 @@ final class CalendarPrintPdf {
             else y+=gap;
         }
     }
+    private static final float LIFE_HEADING_GAP=4;
     private void lifeHeading(String s,float size,int color,Typeface font,float reserve){
         StaticLayout l=lifeLayout(s,size,color,font,1.12f);
-        if(y+l.getHeight()+reserve>h-32)lifeContinuationPage();
-        lifeFlow(s,size,color,font,1.12f,4);
+        if(y+l.getHeight()+LIFE_HEADING_GAP+reserve>h-32)lifeContinuationPage();
+        lifeFlow(s,size,color,font,1.12f,LIFE_HEADING_GAP);
+    }
+    /** Reserve measured opening text, including the flow's minimum-start rule.
+     * Long paragraphs need three opening lines; short ones stay in full. */
+    private float lifeTextReserve(String s,float size,int color,Typeface font,float spacing){
+        StaticLayout l=lifeLayout(s,size,color,font,spacing);
+        int lines=Math.min(3,l.getLineCount());
+        return Math.max(size*1.60f,l.getLineBottom(lines-1)+1);
+    }
+    private float lifeTitleSize(){return o.paper==A4?13:12;}
+    private float lifeBodyReserve(List<String> article){
+        return Math.max(lifeSize()*3.5f,lifeTextReserve(article.get(1),lifeSize(),ink,serif,1.16f));
+    }
+    private float lifeFirstArticleReserve(List<String> article){
+        return lifeLayout(article.get(0),lifeTitleSize(),wine,serifBold,1.12f).getHeight()
+                +LIFE_HEADING_GAP+lifeBodyReserve(article);
+    }
+    /** Keep each rubric heading with the opening lines of its actual next row.
+     * Consecutive headings are reserved as a group; nothing is dropped. */
+    private final class LifeRubrics implements LiturgicalDetails.Sink {
+        private final List<String> pending=new ArrayList<>();
+        public void heading(String s){if(s!=null&&!s.trim().isEmpty())pending.add(s);}
+        private void flush(float after){
+            float reserve=after;
+            float[] heights=new float[pending.size()];
+            for(int i=pending.size()-1;i>=0;i--){
+                heights[i]=lifeLayout(pending.get(i),11,red,bold,1.12f).getHeight()+LIFE_HEADING_GAP;
+                reserve+=heights[i];
+            }
+            for(int i=0;i<pending.size();i++){
+                reserve-=heights[i];
+                lifeHeading(pending.get(i),11,red,bold,reserve);
+            }
+            pending.clear();
+        }
+        public void add(String s){
+            if(s==null||s.trim().isEmpty())return;
+            if(!pending.isEmpty())flush(lifeTextReserve(s,10,ink,sans,1.12f));
+            lifeFlow(s,10,ink,sans,1.12f,3);
+        }
+        void finish(){if(!pending.isEmpty())flush(0);}
     }
     private void lives(LifeSource source)throws IOException{
         bookCover();flowPage();
@@ -437,20 +478,23 @@ final class CalendarPrintPdf {
                 if(!Arrays.equals(day.civil,day.old))
                     lifeFlow(ChurchDate.full(day.old,o.locale)+" · "+style(),9,ink,sans,1.10f,3);
                 for(String name:p.commemorations)lifeFlow(name,11,ink,serif,1.12f,3);
-                LiturgicalDetails.collect(ctx,day,new LiturgicalDetails.Sink(){
-                    public void heading(String s){lifeHeading(s,11,red,bold,16);}
-                    public void add(String s){lifeFlow(s,10,ink,sans,1.12f,3);}
-                });
-                y+=7;
-                lifeHeading(tr("Житія святих","Lives of Saints"),o.paper==A4?16:14,red,serifBold,36);
+                LifeRubrics rubrics=new LifeRubrics();
+                LiturgicalDetails.collect(ctx,day,rubrics);rubrics.finish();
                 for(List<String> article:articles){
-                    if(Thread.currentThread().isInterrupted())throw new java.util.concurrent.CancellationException("Print preview cancelled");
                     if(article==null||article.size()<2)
                         throw new IOException(tr("Неповне житіє на ","Incomplete life for ")+ChurchDate.full(day.civil,o.locale));
                     for(String part:article)
                         if(part==null||part.trim().isEmpty())
                             throw new IOException(tr("Неповне житіє на ","Incomplete life for ")+ChurchDate.full(day.civil,o.locale));
-                    lifeHeading(article.get(0),o.paper==A4?13:12,wine,serifBold,lifeSize()*3.5f);
+                }
+                y+=7;
+                // The section heading, the first article title and its opening
+                // paragraph must begin on the same page.
+                lifeHeading(tr("Житія святих","Lives of Saints"),o.paper==A4?16:14,red,serifBold,
+                        lifeFirstArticleReserve(articles.get(0)));
+                for(List<String> article:articles){
+                    if(Thread.currentThread().isInterrupted())throw new java.util.concurrent.CancellationException("Print preview cancelled");
+                    lifeHeading(article.get(0),lifeTitleSize(),wine,serifBold,lifeBodyReserve(article));
                     for(int i=1;i<article.size();i++)
                         lifeFlow(article.get(i),lifeSize(),ink,serif,1.16f,4.5f);
                     y+=4;
@@ -500,9 +544,9 @@ final class CalendarPrintPdf {
             }
             if(priority==100)break;
         }
-        // In distant calendar years no approved feast may fall in a civil month.
-        // Use the central Resurrection icon as a thematic illustration, not a date claim.
-        return best!=null?best:paschaArtwork();
+        // No appropriate approved icon in this month: keep the icon slot
+        // and draw its vector Orthodox cross, not an unrelated image.
+        return best;
     }
     // Standalone calendars must not require a technical attribution page.
     // Keep all approved assets for the app, but select only PD/CC0 for print.
@@ -655,7 +699,7 @@ final class CalendarPrintPdf {
             case "Святителя Миколая Чудотворця":return tr("Свт. Миколая","St Nicholas");
             case "Торжество Православ’я":return tr("Торжество Православ’я","Orthodoxy Sunday");
             case "Святителя Григорія Палами":return tr("Свт. Григорія Палами","St Gregory Palamas");
-            case "Хрестопоклонна неділя":return tr("Хрестопоклонна неділя","Veneration of the Cross");
+            case "Хрестопоклонна неділя":return tr("Хрестопоклонна","Veneration of the Cross");
             case "Преподобного Іоана Ліствичника":return tr("Прп. Іоана Ліствичника","St John Climacus");
             case "Преподобної Марії Єгипетської":return tr("Прп. Марії Єгипетської","St Mary of Egypt");
             case "Неділя всіх святих":return tr("Всіх святих","All Saints");
@@ -703,7 +747,7 @@ final class CalendarPrintPdf {
         // A group commemorated together may have dozens of names. Its first
         // member and group marker remain faithful in a deliberately short cell.
         String[] fragments=value.split(o.en()?"(?i),? and with (him|her|them) |,? and others":"(?:,? і з ним[и]? |,? та інших|,? та iнших)");
-        if(fragments.length>1)value=fragments[0].trim()+" …";
+        if(fragments.length>1)value=fragments[0].trim();
         return value.isEmpty()?raw.trim():value;
     }
     /** Reviewed short forms of unusually long commemorations in the bilingual
@@ -723,6 +767,7 @@ final class CalendarPrintPdf {
             case 212:return tr("Іверська ікона","Iveron Icon");
             case 216:return tr("Мчч. Памфіла й інших","Mart. Pamphilus");
             case 217:return tr("Вмч. Феодора Тирона","St Theodore Tyron");
+            case 223:return tr("Сщмч. Полікарпа","St Polycarp of Smyrna");
             case 224:return tr("Глава Предтечі (1–2)","St John’s Head (1–2)");
             case 225:return tr("Свт. Тарасія","St Tarasius");
             case 307:return tr("Єпископи Херсонесу","Bishops of Chersonesus");
@@ -730,6 +775,8 @@ final class CalendarPrintPdf {
             case 311:return tr("Свт. Софронія","St Sophronius");
             case 319:return tr("Хрисанфа і Дарії","Chrysanthus and Daria");
             case 320:return tr("Отці обителі св. Сави","Martyrs of St Sabbas");
+            case 323:return tr("Прмч. Никона","St Nikon");
+            case 331:return tr("Сщмч. Іпатія","St Hypatius");
             case 410:return tr("Мч. Терентія","Mart. Terence");
             case 416:return tr("Мц. Агапії","Mart. Agapia");
             case 420:return tr("Прп. Феодора Трихини","St Theodore Trichinas");
@@ -749,7 +796,8 @@ final class CalendarPrintPdf {
             case 602:return tr("Свт. Никифора Сповідника","St Nicephorus");
             case 603:return tr("Мч. Лукиліана","Mart. Lucillian");
             case 609:return tr("Свт. Кирила Олекс.","St Cyril of Alexandria");
-            case 616:return tr("Свт. Тихона Амафунтського","St Tikhon of Amathus");
+            case 610:return tr("Сщмч. Тимофія","St Timothy of Prusa");
+            case 616:return tr("Свт. Тихона","St Tikhon of Amathus");
             case 617:return tr("Мч. Мануїла","Mart. Manuel");
             case 618:return tr("Мч. Леонтія","Mart. Leontius");
             case 625:return tr("Прмц. Февронії","Ven. Mart. Febronia");
@@ -759,26 +807,36 @@ final class CalendarPrintPdf {
             case 722:return tr("Марії Магдалини","St Mary Magdalene");
             case 723:return tr("Почаївська ікона","Pochaiv Icon");
             case 725:return tr("Успіння прав. Анни","Dormition of St Anna");
+            case 727:return tr("Вмч. Пантелеймона","St Panteleimon");
             case 728:return tr("Ап. Прохора","Ap. Prochorus");
-            case 802:return tr("Мощі першомуч. Стефана","Relics of St Stephen");
+            case 802:return tr("Мощі св. Стефана","Relics of St Stephen");
             case 810:return tr("Мч. Лаврентія","Mart. Laurence");
-            case 813:return tr("Мощі Максима Сповідника","Relics of St Maximus");
+            case 811:return tr("Мч. Євпла","Mart. Euplus");
+            case 813:return tr("Мощі прп. Максима","Relics of St Maximus");
             case 819:return tr("Мч. Андрія Стратилата","Mart. Andrew Stratelates");
             case 825:return tr("Мощі ап. Варфоломія","Relics: Bartholomew");
+            case 830:return tr("Свт. Олександра","St Alexander");
             case 831:return tr("Пояс Богородиці","Cincture of the Theotokos");
             case 901:return tr("Церковне новоліття","Church New Year");
             case 902:return tr("Мч. Маманта","Mart. Mamas");
+            case 904:return tr("Сщмч. Вавили","St Babylas");
+            case 912:return tr("Сщмч. Автонома","St Autonomus");
             case 920:return tr("Вмч. Євстафія Плакиди","St Eustathius Placidas");
             case 925:return tr("Прп. Єфросинії","St Euphrosyne");
             case 926:return tr("Ап. Іоана Богослова","St John the Theologian");
-            case 930:return tr("Сщмч. Григорія Вірменського","St Gregory of Armenia");
+            case 930:return tr("Григорія Вірменського","St Gregory of Armenia");
             case 1003:return tr("Сщмч. Дионисія Ареопагіта","St Dionysius the Areopagite");
+            case 1014:return tr("Мч. Назарія","Mart. Nazarius");
+            case 1023:return tr("Якова, брата Госп.","James, Lord’s brother");
             case 1024:return tr("Мч. Арефи","Mart. Arethas");
+            case 1028:return tr("Мц. Параскеви","Mart. Parasceva");
+            case 1102:return tr("Мч. Акиндина","Mart. Acindynus");
+            case 1105:return tr("Мч. Галактіона","Mart. Galaction");
             case 1108:return tr("Собор архангела Михаїла","Synaxis: Archangel Michael");
             case 1116:return tr("Ап. Матфея","Ap. Matthew");
             case 1117:return tr("Свт. Григорія Чудотворця","St Gregory Wonderworker");
             case 1123:return tr("Свт. Амфилохія","St Amphilochius");
-            case 1128:return tr("Прмч. Стефана Нового","St Stephen the New");
+            case 1128:return tr("Стефана Нового","St Stephen the New");
             case 1129:return tr("Мч. Парамона","Mart. Paramon");
             case 1206:return tr("Свт. Миколая Чудотворця","St Nicholas");
             case 1214:return tr("Мч. Фирса","Mart. Thyrsus");
@@ -810,7 +868,7 @@ final class CalendarPrintPdf {
             case -36:return tr("2-га пом. субота","2nd Memorial Sat.");
             case -35:return tr("Свт. Григорія Палами","St Gregory Palamas");
             case -29:return tr("3-тя пом. субота","3rd Memorial Sat.");
-            case -28:return tr("Хрестопоклонна неділя","Veneration of the Cross");
+            case -28:return tr("Хрестопоклонна","Veneration of the Cross");
             case -22:return tr("4-та пом. субота","4th Memorial Sat.");
             case -21:return tr("Прп. Іоана Ліствичника","St John Climacus");
             case -15:return tr("Похвала Богородиці","Akathist Saturday");
@@ -820,12 +878,12 @@ final class CalendarPrintPdf {
             case 21:return tr("Неділя розслабленого","Paralytic Sunday");
             case 24:return tr("Переполовення","Mid-Pentecost");
             case 28:return tr("Неділя самарянки","Samaritan Woman");
-            case 31:return tr("Віддання Переполовення","Mid-Pentecost leave-taking");
+            case 31:return tr("Відд. Переполовення","Mid-Pentecost end");
             case 35:return tr("Неділя сліпого","Blind Man Sunday");
             case 38:return tr("Віддання Пасхи","Pascha leave-taking");
             case 42:return tr("Отці І Собору","Fathers of Nicaea I");
-            case 47:return tr("Віддання Вознесіння","Ascension leave-taking");
-            case 55:return tr("Віддання П’ятидесятниці","Pentecost leave-taking");
+            case 47:return tr("Відд. Вознесіння","Ascension leave-taking");
+            case 55:return tr("Відд. П’ятидесятниці","Pentecost leave-taking");
             case 56:return tr("Неділя всіх святих","All Saints Sunday");
             case 63:return tr("Всіх святих України","All Saints of Ukraine");
             default:return conciseName(moving);
@@ -836,16 +894,14 @@ final class CalendarPrintPdf {
         for(FeastCalculator.Event e:monthEvents(p.date.civil[1]))if(e.jdn==p.date.jdn)choices.add(shortEvent(e));
         String moving=shortMoving(p);
         if(!moving.isEmpty())choices.add(moving);
-        if(choices.isEmpty()){
-            String fixed=shortFixed(p);
-            if(!fixed.isEmpty())choices.add(fixed);
-            if(!p.record.feast.isEmpty())choices.add(conciseName(p.record.feast));
-            // Show one whole identifiable saint where possible; do not let an
-            // extremely long first group prevent displaying a shorter saint.
-            for(String name:p.record.saints)choices.add(conciseName(name));
-            for(String name:p.titles)choices.add(conciseName(name));
-            if(!p.record.note.isEmpty())choices.add(conciseName(p.record.note));
-        }
+        String fixed=shortFixed(p);
+        if(!fixed.isEmpty())choices.add(fixed);
+        if(!p.record.feast.isEmpty())choices.add(conciseName(p.record.feast));
+        // The principal feast stays first. If an exceptionally long label
+        // cannot fit, a whole alternate saint from that day is still valid.
+        for(String name:p.record.saints)choices.add(conciseName(name));
+        for(String name:p.titles)choices.add(conciseName(name));
+        if(!p.record.note.isEmpty())choices.add(conciseName(p.record.note));
         choices.remove("");
         if(choices.isEmpty())throw new IllegalStateException("Missing daily print title: "+p.date.jdn);
         return new ArrayList<>(choices);
@@ -868,7 +924,7 @@ final class CalendarPrintPdf {
         // Preserve the preferred feast or saint whenever it fits at a useful
         // size, then try a whole alternate saint, not an arbitrary glyph cut.
         for(String name:names){
-            for(fs=8.4f;fs>=6.5f-.01f;fs-=.3f){
+            for(fs=8.4f;fs>=6.0f-.01f;fs-=.3f){
                 lines=wrapCell(name,fs,width-2,Math.max(1,Math.min(3,(int)(height/(fs*1.08f)))));
                 if(lines!=null)break;
             }
@@ -878,27 +934,43 @@ final class CalendarPrintPdf {
             }
         }
         if(lines==null){
-            fs=6.6f;
-            String value=names.get(0);
-            if(!value.contains(" ")){
-                inkCenter(value,x,top,width,height,fs,1,.4f,p.great||p.sunday?red:ink,serif);
-                return;
-            }
-            int count=Math.max(1,Math.min(3,(int)(height/(fs*1.08f))));
-            // Ellipsis makes exceptional abridgment explicit. Only remove
-            // complete words and keep as much of the source label as fits.
-            while(lines==null&&!value.isEmpty()){
-                lines=wrapCell(value+"…",fs,width-2,count);
-                if(lines!=null)break;
-                int cut=value.lastIndexOf(' ');
-                if(cut<0)break;
-                value=value.substring(0,cut);
+            fs=6.1f;
+            // A rank on its own ("Мч.…", "Mart.…") identifies nobody.
+            // If the long title still cannot fit, retain its first named
+            // saint without the rank. Omit a descriptive suffix, not the
+            // person's name. A single long proper word can scale slightly.
+            String ranks=o.en()?"(?iu)^(?:Sts?|Ven\\.?(?: Mart\\.)?|Hierom\\.|Gt\\. Mart\\.|Mart\\.|Ap\\.|Proph\\.) +":
+                "(?iu)^(?:Св|Свтт?|Прпп?|Мчч?|Мцц?|Сщмчч?|Прмчч?|Прмцц?|Вмчч?|Вмцц?|Апп?|Прор|Правв?|Бл[гж]в?)\\. +";
+            for(String original:names){
+                String core=original.replaceFirst(ranks,"").trim();
+                if(core.equals(original))continue;
+                int comma=core.indexOf(',');
+                if(comma>0)core=core.substring(0,comma).trim();
+                int cut=core.indexOf(' ');
+                if(cut>0)core=core.substring(0,cut);
+                core=core.replaceAll("[.,;:…]+$","");
+                if(!core.isEmpty()&&Character.isUpperCase(core.charAt(0))){
+                    lines=Collections.singletonList(core);break;
+                }
             }
             if(lines==null){
-                // Exceptionally long single proper names: scale the actual
-                // whole word into the cell rather than cutting its letters.
-                String word=names.get(0).split(" ")[0];
-                lines=Collections.singletonList(word+"…");
+                // Non-personal titles must remain meaningful. Fit the whole
+                // preferred canonical label, including its identifying words,
+                // over as many lines as physically available.
+                for(String value:names){
+                    for(fs=6.1f;fs>=5.3f;fs-=.2f){
+                        lines=wrapCell(value,fs,width-2,Math.max(1,Math.min(3,(int)(height/(fs*1.08f)))));
+                        if(lines!=null)break;
+                    }
+                    if(lines!=null)break;
+                }
+                if(lines==null){
+                    // A complete exceptional proper word is preferable to
+                    // an empty generic rank. Shortest actual source choice.
+                    String value=names.get(0);
+                    for(String name:names)if(name.length()<value.length())value=name;
+                    lines=Collections.singletonList(value);fs=6.1f;
+                }
             }
         }
         float lh=Math.min(height/lines.size(),fs*1.17f),yy=top+(height-lines.size()*lh)/2;
