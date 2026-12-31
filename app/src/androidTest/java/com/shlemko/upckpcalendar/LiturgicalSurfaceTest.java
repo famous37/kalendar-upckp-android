@@ -11,6 +11,7 @@ import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.Espresso.pressBack;
 import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
+import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
 import static androidx.test.espresso.matcher.RootMatchers.isDialog;
 import static androidx.test.espresso.matcher.ViewMatchers.*;
 import static org.hamcrest.Matchers.*;
@@ -25,7 +26,9 @@ public class LiturgicalSurfaceTest {
     private void rubrics(){
         onView(withText("Читання дня")).perform(ReaderTestActions.safeScrollTo(),click());
         onView(withText("Читання дня")).inRoot(isDialog()).check(matches(isDisplayed()));
-        onView(withText("Вінчання")).inRoot(isDialog()).check(matches(org.hamcrest.Matchers.not(isDisplayed())));
+        onView(withText("Вінчання")).inRoot(isDialog()).check(doesNotExist());
+        onView(withText("Ранг богослужіння")).inRoot(isDialog()).check(doesNotExist());
+        onView(withText("Настанови щодо посту")).inRoot(isDialog()).check(doesNotExist());
     }
     @Test public void uocKp2018HolySaturdayThenPaschaReadingsHaveTheirOwnDates() {
         // Kyiv Patriarchate calendar 2018, printed folios 92–93.
@@ -42,6 +45,12 @@ public class LiturgicalSurfaceTest {
             .perform(ReaderTestActions.safeScrollTo()).check(matches(isDisplayed()));
         onView(withText("Літургія · Апостол свята: Євр. 2:11–18")).inRoot(isDialog())
             .perform(ReaderTestActions.safeScrollTo()).check(matches(isDisplayed()));
+        pressBack();
+        // The fasting entrance is one actual row. It now owns the complete
+        // daily supplementary wedding/rank information, not the readings.
+        onView(withTagValue(is((Object)"day_fasting_guidance"))).perform(ReaderTestActions.safeScrollTo(),click());
+        onView(withTagValue(is((Object)"fasting_guidance_page"))).inRoot(isDialog()).check(matches(isDisplayed()));
+        onView(withText("Вінчання")).inRoot(isDialog()).perform(ReaderTestActions.safeScrollTo()).check(matches(isDisplayed()));
         pressBack();
         onView(withContentDescription("Наступний день")).perform(ReaderTestActions.safeScrollTo(),click());
         rubrics();

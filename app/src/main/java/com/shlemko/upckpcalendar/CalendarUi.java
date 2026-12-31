@@ -305,6 +305,35 @@ final class CalendarUi {
         b.setFocusable(true);
         return b;
     }
+    /** Keep a reader action a button, not a drag-to-activate surface.
+     * Normal taps return false to the platform, so native performClick,
+     * keyboard and accessibility activation are unchanged. */
+    @android.annotation.SuppressLint("ClickableViewAccessibility")
+    void cancelClickOnDrag(View button){
+        button.setOnTouchListener(new View.OnTouchListener(){
+            final int slop=android.view.ViewConfiguration.get(activity).getScaledTouchSlop();
+            float x,y;
+            boolean dragged;
+            public boolean onTouch(View view,android.view.MotionEvent e){
+                int action=e.getActionMasked();
+                if(action==android.view.MotionEvent.ACTION_DOWN){
+                    x=e.getRawX();y=e.getRawY();dragged=false;return false;
+                }
+                if(action==android.view.MotionEvent.ACTION_CANCEL){dragged=false;return false;}
+                if(dragged){if(action==android.view.MotionEvent.ACTION_UP)dragged=false;return true;}
+                if(action==android.view.MotionEvent.ACTION_POINTER_DOWN||
+                    (action==android.view.MotionEvent.ACTION_MOVE||action==android.view.MotionEvent.ACTION_UP)
+                    && Math.hypot(e.getRawX()-x,e.getRawY()-y)>slop){
+                    android.view.MotionEvent cancel=android.view.MotionEvent.obtain(e);
+                    cancel.setAction(android.view.MotionEvent.ACTION_CANCEL);
+                    view.onTouchEvent(cancel);cancel.recycle();
+                    dragged=action!=android.view.MotionEvent.ACTION_UP;
+                    return true;
+                }
+                return false;
+            }
+        });
+    }
     private final class ActionText extends TextView {
         private Drawable symbol;
         ActionText(){super(CalendarUi.this.activity);}

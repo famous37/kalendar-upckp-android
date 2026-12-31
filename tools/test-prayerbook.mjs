@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {validatePrayerbook,validatePrayerbookTransliteration,visibleTitle,searchPrayers,prayerShareText,validatePrayerPresentation,presentedPrayer} from '../docs/prayerbook.mjs';
+import {validatePrayerbook,validatePrayerbookTransliteration,visibleTitle,searchPrayers,prayerShareText,validatePrayerPresentation,presentedPrayer,validatePrayerSections,prayerSectionView} from '../docs/prayerbook.mjs';
 import {groupFiles,optionalPaths} from '../docs/offline-packs.mjs';
 
 // Structural data only: these tokens are not prayers or liturgical material.
@@ -96,4 +96,28 @@ if(existsSync(overridesPath)){
   views++;
  }
  console.log('PASS',views,'presentations preserving all sacred text;',changed,'exact matched overrides; legal sharing only');
+}
+
+const sectionsPath=new URL('../app/src/main/assets/prayerbook-sections.json',import.meta.url);
+if(existsSync(sectionsPath)){
+ const raw=readFileSync(installed),book=validatePrayerbook(JSON.parse(raw)),sha=createHash('sha256').update(raw).digest('hex');
+ const dr=readFileSync(new URL('../app/src/main/assets/prayerbook-translit-uk.json',import.meta.url)),d=validatePrayerbookTransliteration(JSON.parse(dr),book,sha),letters={data:d,sha:createHash('sha256').update(dr).digest('hex'),byId:new Map(d.prayers.map(p=>[p.id,p]))};
+ const pr=readFileSync(overridesPath),presentation=validatePrayerPresentation(JSON.parse(pr),book,sha),presSha=createHash('sha256').update(pr).digest('hex');
+ const sections=validatePrayerSections(JSON.parse(readFileSync(sectionsPath)),book,sha,letters,presentation,presSha);
+ let views=0,pages=0,blocks=0;
+ for(const p of book.prayers)for(const [key,rows] of Object.entries(sections.prayers[p.id])){
+  const edition=key==='cu-uk'?{...p.languages.cu,...letters.byId.get(p.id)}:p.languages[key];
+  const whole=presentedPrayer(p.id,key,edition,presentation,letters.sha),expected=whole.blocks.map((b,i)=>({...b,index:b.index??i}));
+  const sliced=rows.flatMap(s=>{
+    const view=prayerSectionView(whole,s);assert.equal(view.title,s.title);assert(view.blocks.length>0);
+    const payload=prayerShareText(view,key==='cu-uk'?{changed:'Changed lettering'}:null,key==='cu-uk'?'cu':key);
+    assert(payload.startsWith([s.title,...view.blocks.map(b=>b.text)].join('\n\n')));return view.blocks;
+  });
+  assert.deepEqual(sliced,expected,'Every visible block occurs exactly once: '+p.id+'/'+key);
+  views++;pages+=rows.length;blocks+=sliced.length;
+ }
+ const bad=structuredClone(sections);bad.prayers[book.prayers[0].id].uk[0].end++;
+ assert.throws(()=>validatePrayerSections(bad,book,sha,letters,presentation,presSha));
+ assert.throws(()=>validatePrayerSections(sections,book,sha,letters,presentation,'0'.repeat(64)));
+ console.log('PASS verified sections: '+views+' views, '+pages+' pages, '+blocks+' visible blocks with no omission or duplication');
 }

@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
-    android:minWidth="210dp" android:minHeight="150dp" android:targetCellWidth="3"
-    android:targetCellHeight="2" android:updatePeriodMillis="1800000"
+    android:minWidth="180dp" android:minHeight="104dp" android:targetCellWidth="3"
+    android:targetCellHeight="2" android:previewLayout="@layout/widget_quote_preview_fathers"
+    android:updatePeriodMillis="1800000"
     android:initialLayout="@layout/widget_thought" android:widgetCategory="home_screen"
-    android:minResizeWidth="180dp" android:minResizeHeight="132dp"
+    android:minResizeWidth="152dp" android:minResizeHeight="92dp"
     android:resizeMode="horizontal|vertical" android:description="@string/widget_thought_name"/>

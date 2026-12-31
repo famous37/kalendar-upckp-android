@@ -24,7 +24,7 @@ public class BibleQuoteWidgetRenderingTest {
                             style.jdn(2027,12,25),CalendarMath.gregorianToJdn(2028,2,29)}){
                         ChurchDate day=new ChurchDate(j,style,locale);
                         BibleQuoteCycle.Quote q=BibleQuoteCycle.select(j,style,en);
-                        for(int[] bounds:new int[][]{{152,104},{210,142},{320,230},{340,120}}){
+                        for(int[] bounds:new int[][]{{130,62},{152,104},{180,82},{210,142},{320,230},{340,120},{480,360}}){
                             RemoteViews views=WidgetHighlights.bibleForDate(c,6178,bounds[0],bounds[1],day);
                             View root=views.apply(c,new FrameLayout(c));
                             float d=c.getResources().getDisplayMetrics().density;
@@ -47,6 +47,8 @@ public class BibleQuoteWidgetRenderingTest {
                             assertEquals(q.citation(en),ref.getContentDescription().toString());
                             assertFalse(spoken.contains(q.edition));
                             assertFalse(spoken.contains("https://")||spoken.contains("http://"));
+                            assertEquals(View.GONE,root.findViewById(R.id.widget_highlight_title).getVisibility());
+                            assertGrouped(root,body,ref,d);
                             assertTrue(root.hasOnClickListeners());
                             assertTrue(root.isClickable());
                         }
@@ -54,6 +56,17 @@ public class BibleQuoteWidgetRenderingTest {
                 }
             }
         });
+    }
+
+    static void assertGrouped(View root,TextView quote,TextView source,float density){
+        assertTrue(quote.getVisibility()==View.VISIBLE&&source.getVisibility()==View.VISIBLE);
+        assertEquals("Adjacent quotation and source",Math.round(3*density),source.getTop()-quote.getBottom(),1);
+        assertTrue("Source typography smaller than quote",source.getTextSize()<quote.getTextSize());
+        assertFalse("Source is not bold",source.getTypeface().isBold());
+        View title=root.findViewById(R.id.widget_highlight_title);
+        int top=title!=null&&title.getVisibility()==View.VISIBLE?title.getTop():quote.getTop();
+        assertEquals("Outer space is balanced, not between quote/source",
+            top-root.getPaddingTop(),root.getHeight()-root.getPaddingBottom()-source.getBottom(),2);
     }
 
     @Test public void quoteWidgetRestoresStyleWithoutMovingOtherPanelState(){

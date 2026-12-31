@@ -71,4 +71,16 @@ public class WidgetHighlightTextTest {
         assertEquals(0,f.shown);assertTrue(f.text.startsWith("Мф."));
         assertTrue(f.text.endsWith("…"));assertEquals(2,f.total);
     }
+    @Test public void quoteAndSourceFitOneGroupWithProportionalRegularAttribution(){
+        String quote="Love and mercy are more precious than any worldly treasure.";
+        String source="St John Chrysostom (4th c.), Homily 1";
+        for(int width:new int[]{130,180,260,320})for(int height:new int[]{62,92,142,230}){
+            WidgetHighlightText.Measure m=measure(width);
+            WidgetHighlightText.ThoughtFit f=WidgetHighlightText.thought(m,source,quote,14,23,11,12,height,3);
+            assertTrue(m.height(f.quote.text,f.quote.sp,false)+m.height(f.source.text,f.source.sp,false)+
+                (f.quote.text.isEmpty()||f.source.text.isEmpty()?0:3)<=height);
+            if(!f.quote.text.isEmpty()&&!f.source.text.isEmpty())assertTrue(f.source.sp<f.quote.sp);
+            if(width>=260&&height>=142){assertEquals(quote,f.quote.text);assertEquals(source,f.source.text);}
+        }
+    }
 }

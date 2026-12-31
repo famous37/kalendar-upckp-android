@@ -7,6 +7,8 @@ import {gJdn} from '../docs/calendar-core.mjs';
 const lives=JSON.parse(readFileSync(new URL('../app/src/main/assets/saints-starter.json',import.meta.url),'utf8'));
 const churchHistory=JSON.parse(readFileSync(new URL('../app/src/main/assets/church-history.json',import.meta.url),'utf8'));
 const history1995=churchHistory.filter(event=>event.date.startsWith('1995-'));
+const prayerbook=JSON.parse(readFileSync(new URL('../app/src/main/assets/prayerbook.json',import.meta.url),'utf8'));
+const prayerSections=JSON.parse(readFileSync(new URL('../app/src/main/assets/prayerbook-sections.json',import.meta.url),'utf8'));
 const server=spawn('python3',['-m','http.server','8765','--bind','127.0.0.1','--directory','docs'],{stdio:'ignore'});
 const base='http://127.0.0.1:8765/';
 let browser;
@@ -55,6 +57,8 @@ try {
     await pg.locator('.actions [data-action=personal]').waitFor();
     assert.equal(await pg.locator('.day-main [data-action=personal]').count(),1);
     assert.equal(await pg.locator('.day-main [data-action^="psalter:"]').count(),0);
+    assert.equal(await pg.locator('.day-main [data-daily-bible],.day-main [data-daily-thought]').count(),0);
+    assert.equal(await pg.locator('.day-main button[data-fasting][data-action=fasting]').count(),1);
     await pg.evaluate(()=>document.fonts.ready);
     await pg.screenshot({path:'proof/ui/'+locale+'-day.png'});
     await pg.locator('#settings').click();
@@ -69,6 +73,35 @@ try {
     for(const header of await pg.locator('.pref-group > summary').all()){
       assert(await header.evaluate(el=>el.scrollWidth<=el.clientWidth+2&&el.getBoundingClientRect().height>=44));
     }
+    await pg.close();
+  }
+  for(const locale of ['uk-UA','en-GB']){
+    const lang=locale==='uk-UA'?'uk':'en',other=lang==='uk'?'en':'uk';
+    const pg=await browser.newPage({locale,viewport:{width:320,height:710},serviceWorkers:'block',reducedMotion:'reduce'});
+    await pg.goto(base+'#date=2027-04-07&style=julian');
+    await pg.locator('nav:visible [data-view=prayerbook]').click();
+    const catalogue=pg.locator('#prayerbook');
+    await catalogue.locator('.prayer-group').first().waitFor();
+    const p=prayerbook.prayers.find(p=>p.id==='morning-rule'),rows=prayerSections.prayers[p.id][lang];
+    await catalogue.locator('[data-prayer-search]').fill(p.languages[lang].title);
+    await catalogue.locator('[data-prayer-id="morning-rule"]').click();
+    const list=pg.locator('#prayerSections');assert.equal(await list.locator('[data-prayer-section]').count(),rows.length);
+    assert.deepEqual(await list.locator('[data-prayer-section]').allTextContents(),rows.map(r=>r.title));
+    const section=rows[1];await list.locator('[data-prayer-section="'+section.id+'"]').click();
+    const reader=pg.locator('#prayerReader');assert.equal(await reader.getAttribute('data-prayer-section'),section.id);
+    assert.equal(await reader.locator('article h3').textContent(),section.title);
+    assert(await reader.locator('[data-prayer-block]').evaluateAll((nodes,{start,end})=>nodes.every(n=>+n.dataset.prayerBlock>=start&&+n.dataset.prayerBlock<end),section));
+    assert.equal(await pg.locator('#dialog .dialog-head [data-prayer-share]').count(),1);
+    assert.equal(await reader.locator('[data-prayer-share]').count(),0);
+    await reader.locator('[data-prayer-font="1"]').click();
+    await reader.locator('[data-prayer-language="'+other+'"]').click();
+    assert.equal(await reader.getAttribute('data-prayer-section'),section.id,'Shared semantic section survives language switch');
+    await pg.keyboard.press('Escape');
+    assert.equal(await list.locator('[data-prayer-section]').count(),prayerSections.prayers[p.id][other].length);
+    await pg.keyboard.press('Escape');
+    assert.equal(await pg.locator('#dialog[open]').count(),0);
+    assert.equal(await catalogue.locator('[data-prayer-search]').inputValue(),p.languages[lang].title);
+    assert.equal(await pg.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
     await pg.close();
   }
   for(const locale of ['uk-UA','en-GB']){
@@ -144,9 +177,12 @@ try {
     assert(context.includes(uk?'26 грудня 2026':'26 December 2026'));
     assert(context.includes(uk?'8 січня 2027':'8 January 2027'));
     await pg.screenshot({path:'proof/ui/'+locale+'-readings.png'});
-    const supplementary=pg.locator('#dialog .reading-expand').filter({has:pg.locator('summary').filter({hasText:uk?'Піст, ранг і вінчання':'Fasting, rank and marriage'})});
-    await supplementary.locator('summary').click();
-    assert((await supplementary.innerText()).includes(uk?'Вінчання':'Marriage'));
+    assert.equal(await pg.locator('#dialog .reading-expand').filter({has:pg.locator('summary').filter({hasText:uk?'Піст, ранг і вінчання':'Fasting, rank and marriage'})}).count(),0);
+    await pg.keyboard.press('Escape');
+    await pg.locator('.day-main button[data-fasting]').click();
+    assert.equal(await pg.locator('#dialog .selected-day').innerText(),context);
+    assert((await pg.locator('#dialog .fasting-supplement').last().innerText()).includes(uk?'Вінчання':'Marriage'));
+    assert.equal(await pg.locator('#dialog [data-action^="psalter:"]').count(),0);
     await pg.keyboard.press('Escape');
     await pg.locator('.day-main [data-action=personal]').click();
     assert.equal(await pg.locator('#dialog .selected-day').innerText(),context);
@@ -172,6 +208,7 @@ try {
     assert.equal(await pg.locator('.day-life [lang]').getAttribute('lang'),uk?'uk':'en');
     assert.equal(/[А-Яа-яЇїІіЄєҐґ]/u.test(await pg.locator('.day-life p').first().innerText()),!!uk);
     assert.equal(await pg.locator('.day-life a,.day-life details,.day-life button').count(),0);
+    assert.equal(await pg.locator('#dialog .dialog-head .life-share').count(),1);
     await pg.keyboard.press('Escape');
     await pg.goto(base+'#date=2026-12-19&style=julian');
     await pg.locator('.saint [data-action="life:nicholas_myra"]').click();
@@ -179,6 +216,7 @@ try {
     assert.equal(await pg.locator('.day-life [lang]').getAttribute('lang'),uk?'uk':'en');
     assert.equal(/[А-Яа-яЇїІіЄєҐґ]/u.test(await pg.locator('.day-life p').first().innerText()),!!uk);
     assert.equal(await pg.locator('.day-life a,.day-life details,.day-life button').count(),0);
+    assert.equal(await pg.locator('#dialog .dialog-head .life-share').count(),1);
     await pg.keyboard.press('Escape');
     await pg.goto(base+'#date=2027-01-21&style=julian');
     await pg.locator('.saint [data-action="life:gregory_wonderworker_caves"]').waitFor();

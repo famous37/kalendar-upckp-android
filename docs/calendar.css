@@ -562,3 +562,23 @@ dialog[data-kind=reader] .dialog-body>.rubrics{max-inline-size:var(--reading-wid
   #pdfForm[aria-busy=true] button[type=submit]{cursor:wait}
   #pdfResult>span{display:block;margin-block:.5rem;font-weight:600;color:var(--accent)}
 }
+
+/* One compact day row; the full dietary/rank/marriage guidance is a reader. */
+.fasting-row{align-items:center;min-height:52px;gap:.7rem;padding:.8rem .4rem;border-bottom:1px solid var(--border);border-radius:12px;color:var(--accent)}
+.fasting-row .name{display:grid;gap:.2rem;min-width:0}
+.fasting-row strong{font:600 1rem/1.45 var(--serif)}
+.fasting-row small{font:.85rem/1.45 var(--ui-font);overflow-wrap:anywhere}
+.fast-countdown{white-space:pre-line}
+.fasting-screen .fasting-summary{margin-bottom:1rem}
+.fasting-screen .fasting-summary h3,.fasting-screen .fasting-supplement h3{color:var(--accent)}
+
+/* Rule catalogue and one prayer per reader; same font and controls as lives. */
+.prayer-rule-title{font:600 1.2rem/1.45 var(--serif);color:var(--accent);margin:.85rem 0 .4rem;overflow-wrap:anywhere}
+.prayer-section-list{display:grid;grid-template-columns:minmax(0,1fr)}
+.prayer-section-row{min-height:48px;align-items:center;padding:.7rem .25rem;font:600 1rem/1.45 var(--serif)}
+.prayer-section-row svg{color:var(--accent)}
+.dialog-head .prayer-share{touch-action:manipulation;flex:none}
+@media(prefers-reduced-motion:no-preference){dialog[data-panel=prayerText] .dialog-body{animation:calendar-in .19s cubic-bezier(.2,0,0,1)}}
+/* Three reader controls must never force a split word in the title. */
+dialog[data-panel=prayerText] .dialog-head{gap:4px;padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right))}
+dialog[data-panel=prayerText] #dialogTitle{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(.95rem,3.9vw,1.25rem)}

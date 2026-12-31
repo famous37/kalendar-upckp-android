@@ -86,19 +86,47 @@ final class WidgetHighlightText {
         final Fit quote,source;
         ThoughtFit(Fit quote,Fit source){this.quote=quote;this.source=source;}
     }
-    // Keep the citation intact where its measured height permits it, while
-    // reserving visible quotation space. The full source and quote stay in
-    // accessibility text and the local reader even if a tiny host abbreviates.
+    // Quote and citation are one measured visual group. Use regular
+    // attribution type (smaller than the quotation), prioritise complete
+    // text, then abbreviate only on genuinely constrained hosts.
     static ThoughtFit thought(Measure m,String source,String excerpt,int sourceSp,int quoteSp,
                               int sourceFloor,int quoteFloor,int room,int gap){
+        source=source.trim();excerpt=excerpt.trim();
+        Fit emptyQuote=new Fit("",quoteFloor,0,0,0);
+        if(excerpt.isEmpty())return new ThoughtFit(emptyQuote,one(source,m,sourceSp,sourceFloor,false,room));
+        if(source.isEmpty())return new ThoughtFit(BibleQuoteLayout.fit(excerpt,m,quoteSp,quoteFloor,room),new Fit("",sourceFloor,0,0,0));
+        sourceSp=Math.max(sourceSp,sourceFloor);quoteSp=Math.max(quoteSp,quoteFloor);
+        for(int q=quoteSp;q>=quoteFloor;q--){
+            if(!fits(m,excerpt,q,false,room-gap))continue;
+            for(int a=Math.max(sourceFloor,Math.min(sourceSp,q-2));a>=sourceFloor;a--){
+                int h=m.height(excerpt,q,false);
+                if(fits(m,source,a,false,room-gap-h))
+                    return new ThoughtFit(new Fit(excerpt,q,m.lines(excerpt,q,false),1,1),
+                        new Fit(source,a,m.lines(source,a,false),1,1));
+            }
+        }
+        // Preserve the full attribution whenever one actual line of quote
+        // can coexist. Prefer longer visible complete-word prefix, then type.
+        ThoughtFit best=null;
+        for(int a=sourceSp;a>=sourceFloor;a--){
+            if(!fits(m,source,a,false,room-gap))continue;
+            int spare=room-gap-m.height(source,a,false);
+            Fit q=BibleQuoteLayout.fit(excerpt,m,quoteSp,quoteFloor,spare);
+            if(q.text.isEmpty()||a>=q.sp)continue;
+            Fit sf=new Fit(source,a,m.lines(source,a,false),1,1);
+            if(best==null||q.text.length()>best.quote.text.length()||
+                    q.text.length()==best.quote.text.length()&&q.sp>best.quote.sp)
+                best=new ThoughtFit(q,sf);
+        }
+        if(best!=null)return best;
         int quoteLine=m.height("Aa",quoteFloor,false);
-        int citationRoom=excerpt.isEmpty()?room:Math.max(0,room-2*quoteLine-gap);
-        Fit sf=one(source,m,sourceSp,sourceFloor,true,citationRoom);
-        if(sf.shown==0&&!excerpt.isEmpty())
-            sf=one(source,m,sourceSp,sourceFloor,true,Math.max(0,room-quoteLine-gap));
-        int quoteRoom=Math.max(0,room-m.height(sf.text,sf.sp,true)-gap);
-        Fit xf=BibleQuoteLayout.fit(excerpt,m,quoteSp,quoteFloor,quoteRoom);
-        return new ThoughtFit(xf,sf);
+        int smallSource=Math.max(sourceFloor,Math.min(sourceSp,quoteFloor-1));
+        Fit sf=one(source,m,smallSource,sourceFloor,false,Math.max(0,room-2*quoteLine-gap));
+        if(sf.text.isEmpty())sf=one(source,m,smallSource,sourceFloor,false,Math.max(0,room-quoteLine-gap));
+        Fit q=BibleQuoteLayout.fit(excerpt,m,quoteSp,quoteFloor,
+            Math.max(0,room-m.height(sf.text,sf.sp,false)-(sf.text.isEmpty()?0:gap)));
+        if(q.text.isEmpty()&&sf.text.isEmpty())sf=one(source,m,sourceSp,sourceFloor,false,room);
+        return new ThoughtFit(q,sf);
     }
 
     private static final Pattern GOSPEL_REF=Pattern.compile(

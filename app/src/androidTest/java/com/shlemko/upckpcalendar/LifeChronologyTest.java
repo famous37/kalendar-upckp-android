@@ -36,7 +36,8 @@ public final class LifeChronologyTest {
             SaintLibrary.openLife(a,"erasmus_caves");
         });
         onView(withText(LifeShareText.heading(title[0],period[0]))).inRoot(isDialog()).check(matches(isDisplayed()));
-        onView(withText(share[0])).inRoot(isDialog()).check(matches(isDisplayed()));
+        onView(withContentDescription(share[0])).inRoot(isDialog()).check(matches(isDisplayed()));
+        onView(withTagValue(org.hamcrest.Matchers.is((Object)"life_share"))).inRoot(isDialog()).check(matches(isDisplayed()));
         pressBack();
     }
     @Test public void directoryKeepsCorrectedIdentityAndActualTransferredDate(){

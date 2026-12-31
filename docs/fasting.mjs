@@ -1,4 +1,5 @@
 import {fastSummary,jdnToGreg,MIN_JDN,MAX_JDN} from './calendar-core.mjs';
+import {withoutProvenance} from './readings-layout.mjs';
 
 export const dietKey='upckp_hide_diet';
 export function hideDiet(){
@@ -67,34 +68,37 @@ export function guidanceMarkup(guidance,esc){
       '<strong>'+esc(block.slice(0,split))+'</strong><p>'+esc(block.slice(split+1))+'</p>';
   }).join('');
 }
-export function dayFasting(e,{state,tr,esc,fd,androidDetails,compact=false}){
-  const hide=hideDiet();
-  const general=calendarLabel(e,tr,hide);
-  const status=countdown(e.j,state.style,tr,fd);
-  let html='<section class="fast-note" data-fasting><p>'+esc(general)+'</p>'+
-    (status?'<p style="white-space:pre-line">'+esc(status)+'</p>':'');
-  if(!hide){
-    let lines=[],guidance='';
-    try{
-      // Use the detailed rubric itself: Annunciation can override the baseline.
-      const details=JSON.parse(androidDetails(e.j,state.style==='julian'?0:state.style==='revised'?1:2,state.lang));
-      guidance=details.guidance;
-      let inFast=false;
-      for(const row of details.rows){
-        if(row.kind==='heading'){inFast=row.text===tr('Піст','Fasting');continue}
-        if(inFast&&row.kind==='text'&&row.text!==general)lines.push(row.text);
-      }
-    }catch{/* The calendar and countdown remain available. */}
-    if(lines.length||guidance){
-      // The full guidance already contains the exact daily rubric; avoid
-      // duplicating it in the compact Day card. Preserve independent row fallback.
-      const rubric=compact&&guidance?'':lines.length?
-        '<strong>'+tr('Типікон · устав дня','Typikon · daily rubric')+'</strong>'+
-        lines.map(value=>'<p>'+esc(value)+'</p>').join(''):'';
-      html+='<details class="rubric-guidance"><summary>'+tr('Ступінь посту й настанови','Fasting degree and guidance')+
-        '</summary><div class="rubrics" style="text-align:start;color:var(--ink);font-size:1rem">'+rubric+
-        guidanceMarkup(guidance,esc)+'</div></details>';
-    }
-  }
-  return html+'</section>';
+function fastingRows(plan){return (plan?.supplement||[]).find(g=>g.fasting)?.rows||[]}
+function degreeRows(plan,general){return [...new Set(fastingRows(plan).map(r=>r.text).filter(t=>t&&t!==general))]}
+export function dayFasting(e,{state,tr,esc,fd,ico,readingPresentation}){
+ const hide=hideDiet(),general=calendarLabel(e,tr,hide),status=countdown(e.j,state.style,tr,fd);
+ let degree='';
+ if(!hide)try{
+  const plan=JSON.parse(readingPresentation(e.j,state.style==='julian'?0:state.style==='revised'?1:2,state.lang));
+  // First distinct daily degree is the actual source row, not an inferred diet.
+  degree=degreeRows(plan,calendarLabel(e,tr,false))[0]||'';
+ }catch{/* The season and countdown still remain tappable. */}
+ return '<button type="button" class="result fasting-row" data-fasting data-action="fasting"><span class="name"><strong>'+esc(general)+'</strong>'+
+  (status?'<small class="fast-countdown">'+esc(status)+'</small>':'')+
+  (degree?'<small class="fast-degree">'+esc(degree)+'</small>':'')+
+  '</span>'+ico('right')+'</button>';
+}
+// Guidance owns the supplement that previously occupied the Scripture reader.
+// Preserve every source-specific caveat; do not repeat identical degree text
+// when it is already the first rubric in the full guidance.
+export function buildFastingScreen(plan,e,{state,tr,esc,fd,hide=hideDiet()}){
+ const general=calendarLabel(e,tr,hide),status=countdown(e.j,state.style,tr,fd);
+ let html='<section class="fasting-summary"><h3>'+esc(general)+'</h3>'+
+  (status?'<p class="fast-countdown">'+esc(status)+'</p>':'')+'</section>';
+ const guidance=hide?'':String(plan.guidance||'');
+ if(!hide){
+  const extra=degreeRows(plan,calendarLabel(e,tr,false)).filter(t=>!guidance.includes(t)).map(t=>withoutProvenance(t,tr)).filter(Boolean);
+  if(extra.length)html+='<div class="fasting-caveats">'+extra.map(t=>'<p>'+esc(t)+'</p>').join('')+'</div>';
+  if(guidance)html+='<section class="reading-guidance">'+guidanceMarkup(guidance,esc)+'</section>';
+ }
+ for(const g of (plan.supplement||[]).filter(g=>!g.psalter&&!g.fasting)){
+  const title=withoutProvenance(g.title,tr),rows=g.rows.map(r=>withoutProvenance(r.text,tr)).filter(Boolean);
+  if(rows.length)html+='<section class="fasting-supplement">'+(title?'<h3>'+esc(title)+'</h3>':'')+rows.map(t=>'<p>'+esc(t)+'</p>').join('')+'</section>';
+ }
+ return html;
 }

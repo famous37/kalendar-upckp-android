@@ -19,6 +19,9 @@ for name in providers:
     for key in ('targetCellWidth', 'targetCellHeight'):
         assert int(modern.pop(prefix+key)) > 0
     assert modern.pop(prefix+'description').startswith('@string/')
+    preview=modern.pop(prefix+'previewLayout',None)
+    if preview:
+        assert (res/(preview[1:]+'.xml')).is_file(),name
     assert base == modern, name
     for key in ('minWidth', 'minHeight', 'initialLayout', 'resizeMode'):
         assert base[prefix+key]
@@ -128,3 +131,23 @@ for suffix in ('', '-v26', '-v33'):
     for ref in drawables:
         assert (res/(ref[1:]+'.xml')).is_file(), ref
 print('Verified 6 widget layouts, full card hit targets and 3 launcher resource variants')
+
+# Devotional quote cards must be one centered visual group, not two views
+# separated by a weighted body and a fixed bottom source.
+for name,body,source in [('widget_quote','widget_highlight_body','widget_highlight_footer'),
+                         ('widget_thought','widget_thought_excerpt','widget_thought_source'),
+                         ('widget_thought_title_only','widget_thought_excerpt','widget_thought_source')]:
+    card=ET.parse(res/'layout'/(name+'.xml')).getroot()
+    assert card.get(prefix+'gravity')=='center_vertical'
+    ids={n.get(prefix+'id','').split('/')[-1]:n for n in card.iter()}
+    for key in (body,source):
+        node=ids[key]
+        assert node.get(prefix+'layout_height')=='wrap_content' and prefix+'layout_weight' not in node.attrib
+        assert node.get(prefix+'textStyle','normal')!='bold'
+    assert ids[source].get(prefix+'layout_marginTop')=='3dp'
+for name,kind in [('widget_bible_quote_info','bible'),('widget_next_gospel','gospel'),('widget_thought_info','fathers')]:
+    info=ET.parse(res/'xml-v31'/(name+'.xml')).getroot()
+    assert int(info.get(prefix+'minWidth')[:-2])<=180
+    assert int(info.get(prefix+'minHeight')[:-2])<=104
+    assert info.get(prefix+'previewLayout')=='@layout/widget_quote_preview_'+kind
+print('Grouped quotation layouts, compact picker defaults and exact preview layouts verified')

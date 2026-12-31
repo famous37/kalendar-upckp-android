@@ -37,20 +37,31 @@ public final class PrayerBookProvenanceTest {
                 String[] modes={"uk","en","cu","cu-uk"};
                 String[] expected={"Коротке ранішнє правило","Short Morning Prayer Rule",
                     "Молитвы утреннія (краткія)","Молитви утреннія (краткія)"};
+                PrayerBookSections sections;
+                try{
+                    PrayerBookCorpus corpus=PrayerBookCorpus.load(a);PrayerBookTranslit trans=PrayerBookTranslit.load(a,corpus);
+                    sections=PrayerBookSections.load(a,corpus,trans,PrayerBookPresentation.load(a,corpus,trans));
+                }catch(Exception e){throw new AssertionError(e);}
                 for(int i=0;i<modes.length;i++){
                     boolean letters="cu-uk".equals(modes[i]);
                     a.setPrayerLanguage(letters?"cu":modes[i]);a.setPrayerLettering(letters);
                     View root=a.getWindow().getDecorView();
+                    if(a.prayerBook.reading())a.onBackPressed();
+                    assertEquals(expected[i],((TextView)root.findViewWithTag("prayer_entry_title")).getText().toString());
+                    assertNull(root.findViewWithTag("prayer_share"));
+                    root.findViewWithTag("prayer_section_psalm-50").performClick();
+                    PrayerBookSections.Section part=sections.section(id,modes[i],"psalm-50");
                     TextView heading=root.findViewWithTag("prayer_title");
-                    assertEquals(expected[i],heading.getText().toString());
+                    assertEquals(part.title,heading.getText().toString());
                     assertNull(root.findViewWithTag("prayer_source"));
                     assertNull(root.findViewWithTag("prayer_lettering_source"));
                     assertNull(root.findViewWithTag("prayer_lettering_notice"));
                     assertNotNull(root.findViewWithTag("prayer_share"));
                     android.widget.LinearLayout body=root.findViewWithTag("prayer_text");
-                    assertNotNull(body);
+                    assertNotNull(body);assertEquals(part.blocks.size(),body.getChildCount());
                     for(int k=0;k<body.getChildCount();k++){
                         String text=((TextView)body.getChildAt(k)).getText().toString();
+                        assertEquals(part.blocks.get(k).text,text);
                         assertFalse(text.startsWith("Редакційна примітка"));
                         assertFalse(text.startsWith("Editorial note:"));
                     }

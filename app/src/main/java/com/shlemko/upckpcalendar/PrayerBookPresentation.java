@@ -22,18 +22,43 @@ final class PrayerBookPresentation {
     private static final int SHARE_LIMIT=50_000;
     private static PrayerBookPresentation cache;
     private final String sourceSha256,translitSha256;
+    final String assetSha256;
     private final Map<String,Reading> readings;
     private final Map<String,List<String>> notes;
 
     static final class Reading {
         final String title,search;
         final List<PrayerBookCorpus.Block> blocks;
+        final List<Integer> rawIndexes;
         Reading(String title,List<PrayerBookCorpus.Block> blocks){
+            this(title,blocks,sequential(blocks.size()));
+        }
+        Reading(String title,List<PrayerBookCorpus.Block> blocks,List<Integer> rawIndexes){
             this.title=title;
             this.blocks=Collections.unmodifiableList(blocks);
+            this.rawIndexes=Collections.unmodifiableList(rawIndexes);
+            if(blocks.size()!=rawIndexes.size())throw new IllegalArgumentException("Prayer block index mismatch");
             StringBuilder text=new StringBuilder(title);
             for(PrayerBookCorpus.Block block:blocks)text.append(' ').append(block.text);
             search=PrayerBookCorpus.normalize(text.toString());
+        }
+        private static List<Integer> sequential(int size){
+            List<Integer> result=new ArrayList<>();
+            for(int i=0;i<size;i++)result.add(i);
+            return result;
+        }
+        PrayerBookCorpus.Block rawBlock(int index){
+            int found=Collections.binarySearch(rawIndexes,index);
+            return found<0?null:blocks.get(found);
+        }
+        Reading section(String name,int start,int end){
+            List<Integer> indexes=new ArrayList<>();
+            List<PrayerBookCorpus.Block> visible=new ArrayList<>();
+            for(int i=0;i<blocks.size();i++){
+                int index=rawIndexes.get(i);
+                if(index>=start&&index<end){indexes.add(index);visible.add(blocks.get(i));}
+            }
+            return new Reading(name,visible,indexes);
         }
         String shareText(PrayerBookCorpus.Source source,String language,boolean en){
             // Never offer a citation in lieu of a prayer. Honor sharing
@@ -56,8 +81,8 @@ final class PrayerBookPresentation {
             return out.length()<=SHARE_LIMIT?out.toString():null;
         }
     }
-    private PrayerBookPresentation(String source,String translit,Map<String,Reading> readings,Map<String,List<String>> notes){
-        sourceSha256=source;translitSha256=translit;
+    private PrayerBookPresentation(String source,String translit,String asset,Map<String,Reading> readings,Map<String,List<String>> notes){
+        sourceSha256=source;translitSha256=translit;assetSha256=asset;
         this.readings=Collections.unmodifiableMap(readings);
         this.notes=Collections.unmodifiableMap(notes);
     }
@@ -106,7 +131,7 @@ final class PrayerBookPresentation {
         }
         for(Iterator<String> it=overrides.keys();it.hasNext();)
             if(corpus.prayer(it.next())==null)throw new JSONException("Unknown prayer presentation ID");
-        return new PrayerBookPresentation(corpus.sourceSha256,trans==null?"":trans.assetSha256,all,notes);
+        return new PrayerBookPresentation(corpus.sourceSha256,trans==null?"":trans.assetSha256,PrayerBookCorpus.sha256(json.getBytes(StandardCharsets.UTF_8)),all,notes);
     }
     private static void put(Map<String,Reading> all,Map<String,List<String>> notes,String id,String language,
                             String title,List<PrayerBookCorpus.Block> blocks,JSONObject row)throws JSONException{
@@ -132,6 +157,7 @@ final class PrayerBookPresentation {
         JSONObject changes=override.optJSONObject("blocks");
         if(changes==null&&override.has("blocks"))throw new JSONException("Invalid prayer presentation blocks");
         List<PrayerBookCorpus.Block> visible=new ArrayList<>();
+        List<Integer> rawIndexes=new ArrayList<>();
         for(int n=0;n<blocks.size();n++){
             PrayerBookCorpus.Block block=blocks.get(n);
             String index=String.valueOf(n);
@@ -140,8 +166,8 @@ final class PrayerBookPresentation {
                     throw new JSONException("Prayer text cannot be changed by presentation");
                 String displayed=replace(changes.getJSONObject(index),block.text);
                 sourceNotes.add(block.text);
-                if(!displayed.isEmpty())visible.add(new PrayerBookCorpus.Block(block.type,displayed));
-            }else visible.add(block);
+                if(!displayed.isEmpty()){visible.add(new PrayerBookCorpus.Block(block.type,displayed));rawIndexes.add(n);}
+            }else{visible.add(block);rawIndexes.add(n);}
         }
         if(changes!=null)for(Iterator<String> it=changes.keys();it.hasNext();){
             String index=it.next();
@@ -149,7 +175,7 @@ final class PrayerBookPresentation {
             try{if(Integer.parseInt(index)>=blocks.size())throw new JSONException("Unknown prayer block index");}
             catch(NumberFormatException ex){throw new JSONException("Invalid prayer block index");}
         }
-        all.put(key,new Reading(title,visible));
+        all.put(key,new Reading(title,visible,rawIndexes));
         notes.put(key,Collections.unmodifiableList(sourceNotes));
     }
     private static String replace(JSONObject entry,String source)throws JSONException{

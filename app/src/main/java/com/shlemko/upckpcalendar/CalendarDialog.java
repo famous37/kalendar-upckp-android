@@ -22,7 +22,7 @@ final class CalendarDialog {
     final Dialog dialog;
     final CalendarUi ui;
     final LinearLayout actions;
-    private final LinearLayout root,headerPanel;
+    private final LinearLayout root,headerPanel,headerRow;
     private final boolean compact;
     private TextView primary,secondary;
     private boolean pairNormallyHorizontal,compactEditing;
@@ -70,6 +70,7 @@ final class CalendarDialog {
         root.setDescendantFocusability(android.view.ViewGroup.FOCUS_BEFORE_DESCENDANTS);
         int gutter=compact?ui.dp(16):ui.page().getPaddingLeft();
         LinearLayout header=ui.dialogHeader(title,a.getString(R.string.close),dialog::dismiss);
+        headerRow=header;
         if(compact)ui.pad(header,16,4,4,4);
         root.addView(header,ui.box(MATCH,WRAP));
         ui.rule(root);
@@ -191,6 +192,14 @@ final class CalendarDialog {
             return false;
         v.setPadding(l,t,r,b);
         return true;
+    }
+    // Reader actions belong in the existing measured top chrome, just
+    // before Close. No lower duplicate or new panel consumes reading space.
+    android.widget.ImageButton headerAction(int icon,String label,Runnable action){
+        android.widget.ImageButton button=ui.icon(icon,ui.ink,label,action);
+        ui.cancelClickOnDrag(button);
+        headerRow.addView(button,headerRow.getChildCount()-1,ui.box(TOUCH,TOUCH));
+        return button;
     }
     // Calculator controls are part of the measured glass panel, not a
     // second opaque form over an independently clipped result viewport.

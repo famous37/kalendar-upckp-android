@@ -17,6 +17,7 @@ import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.FrameLayout;
+import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -43,6 +44,7 @@ public final class MainActivity extends Activity {
     final java.util.Set<Runnable> calendarPrintCleanups=new java.util.LinkedHashSet<>();
     SharedPreferences prefs;
     PrayerBookState prayerBook;
+    Runnable prayerShareAction;
     ChurchDate date;
     int monthAnchor, dayScroll, browseFirst, browseTop;
     private int dayFirst;
@@ -286,6 +288,12 @@ public final class MainActivity extends Activity {
         languageButton.setMinimumWidth(ui.dp(TOUCH));
         ui.pad(languageButton,6,4,6,4);
         bar.addView(languageButton,ui.box(WRAP,WRAP));
+        if(screen==Screen.PRAYERBOOK&&prayerBook.reading()&&prayerShareAction!=null){
+            boolean en=ChurchDate.language.getLanguage().equals("en");
+            ImageButton share=ui.icon(R.drawable.ic_share,ui.ink,
+                en?"Share prayer":"Поділитися молитвою",prayerShareAction);
+            share.setTag("prayer_share");ui.cancelClickOnDrag(share);bar.addView(share,ui.box(48,48));
+        }
         if (!nested) bar.addView(ui.icon(R.drawable.ic_settings, ui.ink, getString(R.string.settings), () -> {
             settingsOrigin = screen;
             navigate(Screen.SETTINGS);
@@ -344,7 +352,7 @@ public final class MainActivity extends Activity {
             item.setOnClickListener(v -> {
                 if (target == screen) {
                     if(target==Screen.PRAYERBOOK){
-                        if(prayerBook.reading())closePrayer();
+                        if(prayerBook.entryOpen())closePrayer();
                         else if(prayerBook.nested())showPrayerGroups();
                     }
                     return;
@@ -423,7 +431,8 @@ public final class MainActivity extends Activity {
         int base=android.graphics.Color.parseColor(ThemeTokens.accent(ui.dark));
         ChurchDate shown=screen==Screen.MONTH ? new ChurchDate(monthAnchor) : date;
         ui.accent=CalendarPreferences.readBoolean(prefs,"seasonal",false)?DayAppearance.accent(shown,ui.dark,base):base;
-        toolbar();
+        prayerShareAction=null;
+        if(screen!=Screen.PRAYERBOOK)toolbar();
         navigation();
         CalendarMotion.reset(pageView);
         stage.removeAllViews();
@@ -437,6 +446,9 @@ public final class MainActivity extends Activity {
             default: pageView = new DayPage(this).build();
         }
         stage.addView(pageView, new FrameLayout.LayoutParams(MATCH, MATCH));
+        // The selected semantic section provides its exact share payload.
+        // Build first so the top action never points to a previous prayer.
+        if(screen==Screen.PRAYERBOOK)toolbar();
         applyPanelInsets();
         if(screen==Screen.DAY && pageView instanceof DayList)((DayList)pageView).restore(dayFirst,dayScroll);
         int offset = screen==Screen.MONTH ? monthScroll : screen==Screen.SETTINGS ? settingsScroll : screen==Screen.ARTICLE ? articleScroll : screen==Screen.PRAYERBOOK ? prayerBook.offset() : 0;
@@ -563,7 +575,7 @@ public final class MainActivity extends Activity {
                 int[] loc=new int[2];stage.getLocationOnScreen(loc);
                 downX=e.getRawX();downY=e.getRawY();swipeScreen=screen;horizontalGesture=false;
                 boolean prayerReader=screen==Screen.PRAYERBOOK&&prayerBook.reading();
-                swipePrayerId=prayerReader?prayerBook.selected:null;
+                swipePrayerId=prayerReader?prayerBook.readerKey():null;
                 int top=loc[1]+Math.max(safeTop+ui.dp(48),bar.getHeight());
                 int bottom=loc[1]+stage.getHeight()-(keyboardVisible?0:Math.max(safeBottom+ui.dp(48),tabs.getHeight()));
                 swipeEligible=(screen==Screen.DAY||screen==Screen.MONTH||screen==Screen.ARTICLE||prayerReader)
@@ -585,7 +597,7 @@ public final class MainActivity extends Activity {
                 if(swipeScreen==Screen.PRAYERBOOK){
                     // In LTR prayer editions only rightward motion means Back.
                     // Never consume a leftward drag or a changed/closed reader.
-                    if(swipePrayerId==null||!swipePrayerId.equals(prayerBook.selected)||dx<=-slop&&x>y){
+                    if(swipePrayerId==null||!swipePrayerId.equals(prayerBook.readerKey())||dx<=-slop&&x>y){
                         swipeEligible=false;break;
                     }
                 }
@@ -611,7 +623,7 @@ public final class MainActivity extends Activity {
             case MotionEvent.ACTION_UP:{
                 if(horizontalGesture){
                     horizontalGesture=false;
-                    boolean prayerBack=screen==Screen.PRAYERBOOK&&swipePrayerId!=null&&swipePrayerId.equals(prayerBook.selected);
+                    boolean prayerBack=screen==Screen.PRAYERBOOK&&swipePrayerId!=null&&swipePrayerId.equals(prayerBook.readerKey());
                     boolean turn=swipeEligible && swipeScreen==screen
                         && (screen!=Screen.PRAYERBOOK||prayerBack)
                         && (prayerBack?dx:Math.abs(dx))>=ui.dp(screen==Screen.ARTICLE||prayerBack?72:60)
@@ -684,21 +696,21 @@ public final class MainActivity extends Activity {
         navigate(Screen.DAY);
     }
     void rememberPrayerIndexPosition(){
-        if(screen==Screen.PRAYERBOOK&&pageView!=null&&!prayerBook.reading())prayerBook.remember(pageView.getScrollY());
+        if(screen==Screen.PRAYERBOOK&&pageView!=null&&!prayerBook.entryOpen())prayerBook.remember(pageView.getScrollY());
     }
     void refreshPrayerIndexNavigation(){
-        if(screen!=Screen.PRAYERBOOK||prayerBook.reading())return;
+        if(screen!=Screen.PRAYERBOOK||prayerBook.entryOpen())return;
         toolbar();
         if(pageView!=null){View view=pageView;view.post(()->view.scrollTo(0,prayerBook.offset()));}
     }
     void openPrayerCategory(String id){
-        if(screen!=Screen.PRAYERBOOK||prayerBook.reading()||id==null||id.isEmpty())return;
+        if(screen!=Screen.PRAYERBOOK||prayerBook.entryOpen()||id==null||id.isEmpty())return;
         remember();
         ((InputMethodManager)getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(root.getWindowToken(),0);
         root.requestFocus();prayerBook.openCategory(id);render();enter(0);
     }
     void showPrayerGroups(){
-        if(screen!=Screen.PRAYERBOOK||prayerBook.reading()||!prayerBook.nested())return;
+        if(screen!=Screen.PRAYERBOOK||prayerBook.entryOpen()||!prayerBook.nested())return;
         remember();
         ((InputMethodManager)getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(root.getWindowToken(),0);
         root.requestFocus();prayerBook.showGroups();render();enter(-1);
@@ -710,9 +722,13 @@ public final class MainActivity extends Activity {
         root.requestFocus();
         prayerBook.select(id);render();enter(0);
     }
+    void openPrayerSection(String id){
+        if(screen!=Screen.PRAYERBOOK||!prayerBook.entryOpen()||id==null||id.isEmpty())return;
+        remember();root.requestFocus();prayerBook.selectSection(id);render();enter(0);
+    }
     void closePrayer(){
-        if(screen!=Screen.PRAYERBOOK||!prayerBook.reading())return;
-        remember();prayerBook.close();render();enter(-1);
+        if(screen!=Screen.PRAYERBOOK||!prayerBook.entryOpen())return;
+        remember();prayerBook.backEntry();render();enter(-1);
     }
     void setPrayerLanguage(String language){
         if(screen!=Screen.PRAYERBOOK||!PrayerBookCorpus.language(language)||language.equals(prayerBook.language))return;
@@ -732,7 +748,7 @@ public final class MainActivity extends Activity {
             root.requestFocus();
         }
         prayerBook.changeLettering(prefs,ukrainian);render();
-        if(anchor!=null)PrayerBookPage.restoreAnchor(pageView,anchor,prayerBook);
+        if(anchor!=null&&prayerBook.reading())PrayerBookPage.restoreAnchor(pageView,anchor,prayerBook);
     }
     void setPrayerFont(int size){
         if(screen!=Screen.PRAYERBOOK||size==prayerBook.font||!prayerBook.reading())return;
@@ -770,7 +786,7 @@ public final class MainActivity extends Activity {
         switch (screen) {
             case ARTICLE: if(articleSection>=0)showArticleSection(-1);else navigate(articleOrigin); break;
             case ABOUT: navigate(Screen.SETTINGS); break;
-            case PRAYERBOOK: if(prayerBook.reading())closePrayer();else if(prayerBook.nested())showPrayerGroups();else navigate(Screen.DAY);break;
+            case PRAYERBOOK: if(prayerBook.entryOpen())closePrayer();else if(prayerBook.nested())showPrayerGroups();else navigate(Screen.DAY);break;
             case SETTINGS: navigate(settingsOrigin); break;
             case DAY:
                 if(!relatedHistory.isEmpty()){returnFromRelatedDay();return;}
@@ -908,14 +924,17 @@ public final class MainActivity extends Activity {
         if(intent==null||root==null)return;
         boolean thought=intent.getBooleanExtra("open_daily_thought",false);
         boolean bible=intent.getBooleanExtra("open_daily_bible_quote",false);
-        if(!thought&&!bible)return;
+        boolean gospel=intent.getBooleanExtra("open_gospel_readings",false);
+        if(!thought&&!bible&&!gospel)return;
         intent.removeExtra("open_daily_thought");
         intent.removeExtra("open_daily_bible_quote");
+        intent.removeExtra("open_gospel_readings");
         int target=DailyReminder.targetDay(intent);
         final ChurchDate selected=CalendarPreferences.date(this,target!=0?target:ChurchDate.today());
         root.post(()->{
             if(isFinishing()||isDestroyed())return;
-            if(bible)DailyBibleQuote.open(this,selected);
+            if(gospel)DailyReadingsUi.show(this,selected);
+            else if(bible)DailyBibleQuote.open(this,selected);
             else PatristicThought.open(this,selected);
         });
     }

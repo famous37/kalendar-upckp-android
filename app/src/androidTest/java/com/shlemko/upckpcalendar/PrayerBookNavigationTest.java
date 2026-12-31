@@ -22,10 +22,12 @@ public final class PrayerBookNavigationTest {
                 View root=a.getWindow().getDecorView();
                 assertNotNull(root.findViewWithTag("calendar_tab_prayerbook"));
                 assertNotNull(root.findViewWithTag("prayerbook_library"));
-                PrayerBookCorpus book;PrayerBookPresentation presentation;
+                PrayerBookCorpus book;PrayerBookPresentation presentation;PrayerBookSections sections;
                 try{
                     book=PrayerBookCorpus.load(a);
-                    presentation=PrayerBookPresentation.load(a,book,PrayerBookTranslit.load(a,book));
+                    PrayerBookTranslit trans=PrayerBookTranslit.load(a,book);
+                    presentation=PrayerBookPresentation.load(a,book,trans);
+                    sections=PrayerBookSections.load(a,book,trans,presentation);
                 }catch(Exception e){throw new AssertionError("Missing verified offline corpus",e);}
                 assertFalse(book.prayers.isEmpty());
                 PrayerBookCorpus.Prayer p=book.prayers.get(0);
@@ -38,15 +40,24 @@ public final class PrayerBookNavigationTest {
                 assertEquals(appLanguage,ChurchDate.language.getLanguage());
                 View item=root.findViewWithTag("prayer_item_"+p.id);
                 assertNotNull(item);item.performClick();
-                TextView title=root.findViewWithTag("prayer_title");
                 PrayerBookPresentation.Reading clean=presentation.reading(p.id,lang);
-                assertEquals(clean.title,title.getText().toString());
+                assertEquals(clean.title,((TextView)root.findViewWithTag("prayer_entry_title")).getText().toString());
+                assertNotNull(root.findViewWithTag("prayerbook_sections"));
+                assertNull(root.findViewWithTag("prayer_text"));
+                assertNull(root.findViewWithTag("prayer_share"));
+                java.util.List<PrayerBookSections.Section> pages=sections.sections(p.id,lang);
+                assertTrue(pages.size()>1);
+                for(PrayerBookSections.Section part:pages)assertNotNull(root.findViewWithTag("prayer_section_"+part.id));
+                PrayerBookSections.Section part=pages.get(0);
+                assertTrue(root.findViewWithTag("prayer_section_"+part.id).performClick());
+                TextView title=root.findViewWithTag("prayer_title");
+                assertEquals(part.title,title.getText().toString());
                 assertEquals(lang,title.getTextLocale().getLanguage());
                 LinearLayout body=root.findViewWithTag("prayer_text");
-                assertNotNull(body);assertEquals(clean.blocks.size(),body.getChildCount());
+                assertNotNull(body);assertEquals(part.blocks.size(),body.getChildCount());
                 for(int i=0;i<body.getChildCount();i++){
                     TextView paragraph=(TextView)body.getChildAt(i);
-                    assertEquals(clean.blocks.get(i).text,paragraph.getText().toString());
+                    assertEquals(part.blocks.get(i).text,paragraph.getText().toString());
                     assertEquals(lang,paragraph.getTextLocale().getLanguage());
                 }
                 int chosenFont=a.prayerBook.font==24?20:24;
@@ -54,7 +65,14 @@ public final class PrayerBookNavigationTest {
                 assertEquals(chosenFont,a.prefs.getInt(PrayerBookState.FONT_KEY,0));
                 a.onBackPressed();
                 assertEquals(MainActivity.Screen.PRAYERBOOK,a.screen);assertFalse(a.prayerBook.reading());
-                assertEquals(p.category,a.prayerBook.category);assertNotNull(root.findViewWithTag("prayer_item_"+p.id));
+                assertEquals(p.id,a.prayerBook.selected);assertNotNull(root.findViewWithTag("prayer_section_"+part.id));
+                assertEquals(p.category,a.prayerBook.category);
+                a.onBackPressed();assertFalse(a.prayerBook.entryOpen());assertNotNull(root.findViewWithTag("prayer_item_"+p.id));
+                // Single indivisible prayers still open directly, with no redundant contents screen.
+                a.prayerBook.showGroups();a.render();a.openPrayerCategory("daily");a.openPrayer("daily-creed");
+                assertTrue(a.prayerBook.reading());assertEquals("whole",a.prayerBook.section);
+                assertNotNull(root.findViewWithTag("prayer_share"));assertNull(root.findViewWithTag("prayerbook_sections"));
+                a.onBackPressed();assertFalse(a.prayerBook.entryOpen());
                 a.onBackPressed();assertTrue(a.prayerBook.groups());assertNotNull(root.findViewWithTag("prayer_category_"+p.category));
                 EditText search=root.findViewWithTag("prayer_search");
                 search.setText(clean.title);
@@ -147,8 +165,9 @@ public final class PrayerBookNavigationTest {
             rule.getScenario().onActivity(a->{
                 a.navigate(MainActivity.Screen.PRAYERBOOK);a.prayerBook.showGroups();a.render();
                 a.setPrayerLanguage("cu");a.setPrayerLettering(false);
-                PrayerBookCorpus original;PrayerBookTranslit trans;PrayerBookPresentation presentation;
-                try{original=PrayerBookCorpus.load(a);trans=PrayerBookTranslit.load(a,original);presentation=PrayerBookPresentation.load(a,original,trans);}
+                PrayerBookCorpus original;PrayerBookTranslit trans;PrayerBookPresentation presentation;PrayerBookSections sections;
+                try{original=PrayerBookCorpus.load(a);trans=PrayerBookTranslit.load(a,original);presentation=PrayerBookPresentation.load(a,original,trans);
+                    sections=PrayerBookSections.load(a,original,trans,presentation);}
                 catch(Exception e){throw new AssertionError("Missing aligned offline lettering",e);}
                 PrayerBookCorpus.Prayer p=original.prayers.get(0);selectedId[0]=p.id;
                 a.openPrayerCategory(p.category);
@@ -169,17 +188,22 @@ public final class PrayerBookNavigationTest {
                 EditText query=root.findViewWithTag("prayer_search");query.setText(cleanLetters.title);
                 assertNotNull(root.findViewWithTag("prayer_item_"+p.id));
                 a.openPrayer(p.id);
-                assertReader(root,cleanLetters.title,cleanLetters.blocks,"uk");
+                assertNotNull(root.findViewWithTag("prayerbook_sections"));
+                assertTrue(root.findViewWithTag("prayer_section_psalm-50").performClick());
+                PrayerBookSections.Section letterSection=sections.section(p.id,PrayerBookPresentation.LETTERING,"psalm-50");
+                PrayerBookSections.Section cuSection=sections.section(p.id,"cu","psalm-50");
+                PrayerBookSections.Section ukSection=sections.section(p.id,"uk","psalm-50");
+                assertReader(root,letterSection.title,letterSection.blocks,"uk");
                 assertNull(root.findViewWithTag("prayer_lettering_source"));
                 assertNull(root.findViewWithTag("prayer_lettering_notice"));
                 a.setPrayerLettering(false);
-                assertReader(root,cleanCu.title,cleanCu.blocks,"cu");
+                assertReader(root,cuSection.title,cuSection.blocks,"cu");
                 assertNull(root.findViewWithTag("prayer_lettering_source"));
                 a.setPrayerLettering(true);a.setPrayerLanguage("uk");
-                assertReader(root,cleanUk.title,cleanUk.blocks,"uk");
+                assertReader(root,ukSection.title,ukSection.blocks,"uk");
                 assertNull(root.findViewWithTag("prayer_lettering_original"));
                 a.setPrayerLanguage("cu");
-                assertReader(root,cleanLetters.title,cleanLetters.blocks,"uk");
+                assertReader(root,letterSection.title,letterSection.blocks,"uk");
                 assertTrue(prefs.getBoolean(PrayerBookState.LETTERING_KEY,false));
             });
             rule.getScenario().recreate();
@@ -188,9 +212,12 @@ public final class PrayerBookNavigationTest {
                 assertTrue(a.prayerBook.ukrainianLettering);assertEquals(selectedId[0],a.prayerBook.selected);
                 try{
                     PrayerBookCorpus original=PrayerBookCorpus.load(a);
-                    PrayerBookPresentation.Reading clean=PrayerBookPresentation.load(a,original,PrayerBookTranslit.load(a,original))
-                        .reading(selectedId[0],PrayerBookPresentation.LETTERING);
-                    assertReader(a.getWindow().getDecorView(),clean.title,clean.blocks,"uk");
+                    PrayerBookTranslit trans=PrayerBookTranslit.load(a,original);
+                    PrayerBookPresentation presentation=PrayerBookPresentation.load(a,original,trans);
+                    PrayerBookSections.Section section=PrayerBookSections.load(a,original,trans,presentation)
+                        .section(selectedId[0],PrayerBookPresentation.LETTERING,"psalm-50");
+                    assertEquals("psalm-50",a.prayerBook.section);
+                    assertReader(a.getWindow().getDecorView(),section.title,section.blocks,"uk");
                 }catch(Exception e){throw new AssertionError(e);}
             });
         }finally{
@@ -210,7 +237,9 @@ public final class PrayerBookNavigationTest {
         assertNull(root.findViewWithTag("prayer_source"));
         assertNull(root.findViewWithTag("prayer_lettering_notice"));
         assertNull(root.findViewWithTag("prayer_lettering_source"));
-        assertNotNull(root.findViewWithTag("prayer_share"));
+        View share=root.findViewWithTag("prayer_share");
+        assertTrue(share instanceof android.widget.ImageButton);assertTrue(share.isClickable()&&share.isFocusable());
+        View reader=root.findViewWithTag("prayerbook_reader");assertNotNull(reader);assertNull(reader.findViewWithTag("prayer_share"));
         TextView heading=root.findViewWithTag("prayer_title");
         assertNotNull(heading);assertEquals(title,heading.getText().toString());assertEquals(locale,heading.getTextLocale().getLanguage());
         LinearLayout body=root.findViewWithTag("prayer_text");assertNotNull(body);assertEquals(expected.size(),body.getChildCount());

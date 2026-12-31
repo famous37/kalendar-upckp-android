@@ -4,7 +4,6 @@ import android.os.Build;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import java.util.ArrayList;
 import java.util.List;
 
 /** The daily reader uses source-aware cards; the calendar's raw collector,
@@ -60,26 +59,6 @@ final class DailyReadingsUi {
         LinearLayout ps=ui.column();ui.card(ps);ui.pad(ps,12,2,12,2);
         ps.addView(ui.link(R.drawable.ic_book,tr(en,"Псалтир","Psalter"),detail,()->PsalterReader.show(a,day)));
         ui.above(page,ps,12);
-        boolean detailed=CalendarPreferences.showDietaryDetails(a,day);
-        List<ReadingsPresentation.Group> supplementary=new ArrayList<>();
-        for(ReadingsPresentation.Group group:plan.supplement)
-            if(!ReadingsPresentation.psalter(group,en))supplementary.add(group);
-        if(!supplementary.isEmpty()){
-            LinearLayout more=expandable(ui,page,tr(en,"Піст, ранг і вінчання","Fasting, rank and marriage"),false,en);
-            for(ReadingsPresentation.Group group:supplementary){
-                if(!detailed&&ReadingsPresentation.fasting(group,en)){
-                    String summary=day.fasting();
-                    if(en)summary=LiturgicalDetails.fastEnglish(summary);
-                    if(summary.startsWith(en?"Cheesefare":"Сирний"))summary=summary.split(" · ")[0];
-                    ui.heading(more,group.title);ui.above(more,ui.body(summary,ui.ink),3);
-                }else group(a,more,group,en,"");
-            }
-        }
-        // Standalone visible action rather than duplicated diet explanations.
-        if(detailed)ui.above(page,ui.link(R.drawable.ic_leaf,tr(en,"Настанови щодо посту","Fasting guidance"),
-            tr(en,"Устав саме цього дня","Guidance for this day"),
-            ()->CalendarDialog.message(a,tr(en,"Настанови щодо посту","Fasting guidance"),
-                FastingGuidance.forDay(day,plan.degree,en))),8);
         CalendarDialog.read(a,tr(en,"Читання дня","Daily readings"),ui.scroll(page));
     }
     private static boolean hasReading(ReadingsPresentation.Group group){
@@ -105,7 +84,7 @@ final class DailyReadingsUi {
         });
         card.addView(button);card.addView(body);ui.above(page,card,12);return body;
     }
-    private static void group(MainActivity a,LinearLayout box,ReadingsPresentation.Group group,boolean en,String parent){
+    static void group(MainActivity a,LinearLayout box,ReadingsPresentation.Group group,boolean en,String parent){
         CalendarUi ui=a.ui;
         boolean same=group.title.equals(parent)||
             parent.equals(en?"Divine Liturgy":"Божественна літургія")&&group.title.equals(en?"Liturgy":"Літургія");

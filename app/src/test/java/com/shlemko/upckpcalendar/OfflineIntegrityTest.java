@@ -10,8 +10,8 @@ public class OfflineIntegrityTest {
     @Test public void prayerbookInventoryIncludesAllRequiredReaderAssets(){
         String[] files=OfflinePacks.prayerbookFiles();
         assertArrayEquals(new String[]{"prayerbook.json","prayerbook-rights.md","prayerbook-translit-uk.json",
-            "prayerbook-reading-overrides.json"},files);
-        assertEquals(4,new java.util.HashSet<>(java.util.Arrays.asList(files)).size());
+            "prayerbook-reading-overrides.json","prayerbook-sections.json"},files);
+        assertEquals(5,new java.util.HashSet<>(java.util.Arrays.asList(files)).size());
     }
     @Test public void streamingChecksAgainstInstalledPackage()throws Exception{
         ZipEntry reference=new ZipEntry("assets/test");

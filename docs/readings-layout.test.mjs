@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {buildReadingScreen} from './readings-layout.mjs';
+import {buildReadingScreen,withoutProvenance} from './readings-layout.mjs';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const t=(en=false)=>({tr:(uk,eng)=>en?eng:uk,esc,ico:name=>'<svg aria-hidden="true" data-icon="'+name+'"></svg>',j:2461500,kathismas:true});
 const row=(text,kind='text',caption=text)=>({text,kind,caption});
@@ -20,7 +20,7 @@ test('ordered offices keep raw composite and conditional references clickable',(
   assert.equal(html.split(qualifier).length-1,1);
   assert.match(html,/data-action="psalter:2461500"/);
   assert.ok(!html.includes('Утреня: 2, 3')); // schedule remains directly linked
-  assert.match(html,/<strong>Устав дня<\/strong>/);
+  assert.doesNotMatch(html,/<strong>Устав дня<\/strong>/);
 });
 test('legitimate omission shows general instructions, no fictitious readings',()=>{
   const plan={source:'Reference Byzantine cycle',offices:[],general:[group('Order of services',[row('No Divine Liturgy on this day.')])],supplement:[]};
@@ -30,12 +30,19 @@ test('legitimate omission shows general instructions, no fictitious readings',()
   assert.ok(html.includes('No separate Scripture readings'));
   assert.ok(!html.includes('data-action="passage"'));
 });
-test('hidden dietary details leave the summary and independent rank/marriage intact',()=>{
+test('supplements are relocated to fasting screen, notices stay safe',()=>{
   const plan={offices:[],general:[],notices:['<script>bad</script>'],supplement:[
     group('Fasting',[row('No meat, fish or dairy')],{fasting:true}),group('Marriage',[row('Confirm with parish')])],
     guidance:'Forbidden detail'};
   const html=buildReadingScreen(plan,{...t(true),hide:true,fastLabel:'Great Lent'});
-  assert.ok(html.includes('Great Lent')&&html.includes('Confirm with parish'));
+  assert.ok(!html.includes('Great Lent')&&!html.includes('Confirm with parish'));
   assert.ok(!html.includes('No meat')&&!html.includes('Forbidden detail'));
   assert.ok(html.includes('&lt;script&gt;bad&lt;/script&gt;')&&!html.includes('<script>'));
+});
+
+test('non-appointment warnings survive, source-only text stays in register',()=>{
+ const en=t(true),p={source:'Reference Byzantine cycle · Gregorian Paschalion; not a published annual appointment.',offices:[],general:[],supplement:[]};
+ assert.match(buildReadingScreen(p,en),/not a published annual appointment/);
+ assert.doesNotMatch(buildReadingScreen({...p,source:'Orthodox Church of Finland · published calendar and liturgical guide for 2027.'},en),/Orthodox Church of Finland/);
+ assert.equal(withoutProvenance('Reference only · Andreev, source ID · if no saint reading is appointed · not a UOC-KP appointment',en.tr),'Reference only · if no saint reading is appointed · not a UOC-KP appointment');
 });

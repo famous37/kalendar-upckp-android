@@ -10,7 +10,10 @@ src=worker.read_text(encoding='utf8')
 assert src.count('__DEPLOY_REVISION__')==src.count('const INTEGRITY = {};')==1
 paths=json.loads(re.search(r'^const PRECACHE = (\[.*\]);$',src,re.M).group(1))
 assert len(set(paths))==len(paths)
-assert {'./index.html','./android-engine.mjs','./calendar.mjs'}<=set(paths)
+assert {'./index.html','./android-engine.mjs','./calendar.mjs',
+        './data/prayerbook.json','./data/prayerbook-translit-uk.json',
+        './data/prayerbook-reading-overrides.json','./data/prayerbook-sections.json',
+        './data/prayerbook-rights.md'}<=set(paths)
 for lang in ('uk','en'):
     for name in ('psalter','readings','patristic'):
         assert './data/'+name+'-'+lang+'.json' in paths

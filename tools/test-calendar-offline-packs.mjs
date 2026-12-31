@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import {waitForCalendarWorker,groupFiles,cachedBytes,auditFiles,optionalPaths,updateOptional} from '../docs/offline-packs.mjs';
-const files=['./index.html','./prayerbook.mjs','./data/prayerbook.json','./data/prayerbook-translit-uk.json','./data/prayerbook-reading-overrides.json','./data/prayerbook-rights.md','./data/print-files.json','./data/readings-uk.json','./data/readings-en.json','./data/fonts/NotoSerif-Bold.ttf','./data/print-art/pascha.webp','./pdfkit.js'];
+const files=['./index.html','./prayerbook.mjs','./data/prayerbook.json','./data/prayerbook-translit-uk.json','./data/prayerbook-reading-overrides.json','./data/prayerbook-sections.json','./data/prayerbook-rights.md','./data/print-files.json','./data/readings-uk.json','./data/readings-en.json','./data/fonts/NotoSerif-Bold.ttf','./data/print-art/pascha.webp','./pdfkit.js'];
 const credits=[{id:'nativity'},{id:'john_1'}];
 const prints=['print-art/pascha.webp','print-art/nativity.webp'];
 const groups=groupFiles(files,credits,prints);
-assert.deepEqual(groups.core,['./index.html','./prayerbook.mjs','./data/prayerbook.json','./data/prayerbook-translit-uk.json','./data/prayerbook-reading-overrides.json','./data/prayerbook-rights.md']);
+assert.deepEqual(groups.core,['./index.html','./prayerbook.mjs','./data/prayerbook.json','./data/prayerbook-translit-uk.json','./data/prayerbook-reading-overrides.json','./data/prayerbook-sections.json','./data/prayerbook-rights.md']);
 assert.equal(groups.pdf.length,3);
 assert.deepEqual(groups.uk,['./data/readings-uk.json']);
 assert.deepEqual(groups.en,['./data/readings-en.json']);

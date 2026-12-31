@@ -6,7 +6,7 @@ const id=v=>typeof v==='string'&&/^[a-z0-9][a-z0-9_-]{0,79}$/.test(v);
 const content=v=>typeof v==='string'&&v.trim().length>0;
 function secureSource(value){try{const u=new URL(value);return u.protocol==='https:'&&!!u.hostname&&!u.username&&!u.password&&(!u.port||u.port==='443')}catch{return false}}
 const PREF='upckp_prayer_language',FONT_PREF='upckp_prayer_font',SCRIPT_PREF='upckp_prayer_cu_uk_letters',FONTS=[16,18,20,22,24,28,32];
-let cached,loading,sourceSha,translitCache,translitLoading,presentationCache,presentationLoading;
+let cached,loading,sourceSha,translitCache,translitLoading,presentationCache,presentationLoading,presentationSha,sectionsCache,sectionsLoading;
 async function rawSha(bytes){try{return [...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('')}catch{return null}}
 export function validatePrayerbook(data){
  if(data?.version!==1||!Array.isArray(data.categories)||!Array.isArray(data.prayers)||!data.categories.length||!data.prayers.length)throw Error('Invalid prayerbook');
@@ -105,10 +105,51 @@ export function presentedPrayer(id,key,edition,presentation,translitSha=null){
 }
 async function loadPresentation(book){
  if(presentationCache)return presentationCache;
- if(!presentationLoading)presentationLoading=fetch('./data/prayerbook-reading-overrides.json').then(r=>{
-  if(!r.ok)throw Error();return r.json();
+ if(!presentationLoading)presentationLoading=fetch('./data/prayerbook-reading-overrides.json').then(async r=>{
+  if(!r.ok)throw Error();const bytes=await r.arrayBuffer();presentationSha=await rawSha(bytes);return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
  }).then(data=>validatePrayerPresentation(data,book,sourceSha)).then(data=>presentationCache=data).catch(()=>null).finally(()=>presentationLoading=null);
  return presentationLoading;
+}
+// The sectional catalogue is a separate, reviewed index over the three
+// immutable prayer/script/presentation assets. Ranges always address raw blocks.
+export function validatePrayerSections(data,book,sha,lettering,presentation,presSha){
+ if(data?.version!==1||!sha||data.sourceSha256!==sha||!lettering?.sha||data.translitSha256!==lettering.sha||
+    !presSha||data.presentationSha256!==presSha||!plain(data.prayers))throw Error('Unverified prayer section index');
+ const expected=new Set(book.prayers.map(p=>p.id));
+ if(Object.keys(data.prayers).length!==expected.size||Object.keys(data.prayers).some(k=>!expected.has(k)))throw Error('Incomplete prayer sections');
+ for(const p of book.prayers){
+  const versions=data.prayers[p.id],keys=Object.keys(p.languages);
+  if(lettering.byId.has(p.id))keys.push('cu-uk');
+  if(!plain(versions)||Object.keys(versions).length!==keys.length||Object.keys(versions).some(k=>!keys.includes(k)))throw Error('Incomplete prayer section languages');
+  for(const key of keys){
+   const raw=key==='cu-uk'?lettering.byId.get(p.id):p.languages[key],view=presentedPrayer(p.id,key,raw,presentation,lettering.sha),sections=versions[key],ids=new Set();
+   if(!Array.isArray(sections)||!sections.length)throw Error('Missing prayer sections');
+   let cursor=0;
+   for(const section of sections){
+    if(!id(section?.id)||ids.has(section.id)||!content(section.title)||section.start!==cursor||
+       !Number.isInteger(section.end)||section.end<=cursor||section.end>raw.blocks.length||
+       !Number.isInteger(section.titleBlock))throw Error('Invalid prayer section');
+    const title=section.titleBlock===-1?view.title:
+     (section.titleBlock>=section.start&&section.titleBlock<section.end?view.blocks.find((b,i)=>(b.index??i)===section.titleBlock)?.text:null);
+    if(!title||!title.includes(section.title)||!view.blocks.some((b,i)=>(b.index??i)>=section.start&&(b.index??i)<section.end))throw Error('Prayer section title/text mismatch');
+    ids.add(section.id);cursor=section.end;
+   }
+   if(cursor!==raw.blocks.length)throw Error('Incomplete prayer section range');
+  }
+ }
+ return data;
+}
+export function prayerSectionView(edition,section){
+ if(!edition||!section)return edition;
+ return {...edition,title:section.title,blocks:edition.blocks.map((b,i)=>({...b,index:b.index??i})).filter(b=>b.index>=section.start&&b.index<section.end)};
+}
+async function loadSections(book,presentation){
+ if(sectionsCache)return sectionsCache;
+ if(!sectionsLoading)sectionsLoading=Promise.all([loadTransliteration(book),fetch('./data/prayerbook-sections.json').then(async r=>{
+  if(!r.ok)throw Error('Prayer sections unavailable');return r.json();
+ })]).then(([letters,data])=>validatePrayerSections(data,book,sourceSha,letters,presentation,presentationSha)).then(data=>sectionsCache=data)
+ .finally(()=>sectionsLoading=null);
+ return sectionsLoading;
 }
 function currentLang(fallback){
  try{const lang=JSON.parse(localStorage.getItem(PREF));if(LANGS.includes(lang))return lang}catch{}
@@ -175,9 +216,9 @@ export function prayerShareText(edition,script=null,language='uk'){
  return text.length<=50000?text:'';
 }
 
-export function createPrayerbook({state,tr,open,ico,close}){
+export function createPrayerbook({state,tr,open,ico,close,back}){
  let language,font=currentFont(),category='all',query='',catalogueRoot,groupScroll=0;
- let ukrainianLetters=currentScript(),lettering=null,presentation=null,scriptStatus='idle',activeReader=null;
+ let ukrainianLetters=currentScript(),lettering=null,presentation=null,scriptStatus='idle',activeReader=null,activeSections=null,sectionIndex=null;
  const name=()=>tr('Молитовник','Prayer book');
  const langName=l=>({uk:tr('Українська','Ukrainian'),cu:tr('Церковнослов’янська','Church Slavonic'),en:tr('Англійська','English')})[l];
  const selectedLanguage=()=>tr('Мова тексту','Text language')+' · '+langName(language);
@@ -211,6 +252,7 @@ export function createPrayerbook({state,tr,open,ico,close}){
  function updateScript(root){const host=root?.querySelector('.prayer-script-host');if(host)host.innerHTML=scriptMarkup()}
  function refreshScriptViews(){
   if(catalogueRoot?.isConnected&&cached){updateScript(catalogueRoot);results(cached,catalogueRoot)}
+  if(activeSections?.root.isConnected)renderSections(activeSections.p,activeSections.root);
   if(activeReader?.root.isConnected&&language==='cu'){
    const view=selectedLettering()?'uk':'original';
    if(activeReader.root.dataset.prayerScriptView===view)updateScript(activeReader.root);
@@ -236,6 +278,7 @@ export function createPrayerbook({state,tr,open,ico,close}){
   if(!root.isConnected)return;
   if(!data.categories.some(c=>c.id===category))category='all';
   root.innerHTML='<h1>'+escape(name())+'</h1>'+langControl()+scriptHost()+
+   (!sectionIndex?'<p class="muted" role="status">'+escape(tr('Покажчик окремих молитов недоступний. Збережено повний текст.','Individual prayer index unavailable. The complete text is retained.'))+'</p>':'')+
    '<label class="prayer-search-label"><span>'+escape(tr('Пошук молитов','Search prayers'))+'</span><span class="search-field">'+ico('search')+
    '<input type="search" maxlength="256" data-prayer-search value="'+escape(query)+'" placeholder="'+escape(tr('Назва або слова молитви','Title or words of a prayer'))+'"></span></label>'+
    '<div class="prayer-category-name"></div><p class="prayer-count muted" role="status"></p><div class="prayer-results"></div>';
@@ -256,7 +299,7 @@ export function createPrayerbook({state,tr,open,ico,close}){
    }
    if(b.dataset.prayerId){
     const p=data.prayers.find(p=>p.id===b.dataset.prayerId);
-    if(p)readPrayer(p);
+    if(p)openPrayer(p);
    }
   };
   filter();ensureTranslit();
@@ -306,33 +349,86 @@ export function createPrayerbook({state,tr,open,ico,close}){
   const scroller=root.closest('.dialog-body'),viewport=scroller.getBoundingClientRect(),oldScroll=scroller.scrollTop;
   const anchor=preserve&&oldScroll>0?[...root.querySelectorAll('[data-prayer-block]')].find(b=>{const r=b.getBoundingClientRect();return r.bottom>viewport.top+1&&r.top<viewport.bottom}):null;
   const index=anchor?.dataset.prayerBlock,offset=anchor?anchor.getBoundingClientRect().top-viewport.top:0;
-  readerContent(p,root);
+  readerContent(p,root,activeReader?.sectionId);
   const target=index!==undefined?root.querySelector('[data-prayer-block="'+index+'"]'):null;
   if(target)scroller.scrollTop+=target.getBoundingClientRect().top-viewport.top-offset;
   else if(preserve)scroller.scrollTop=oldScroll;
  }
- function readerContent(p,root){
+ function rowsFor(p){
+  const key=selectedLettering()?'cu-uk':language;
+  return sectionIndex?.prayers?.[p.id]?.[key]||[];
+ }
+ function syncCatalogue(){
+  if(catalogueRoot?.isConnected){updateLanguage(catalogueRoot);updateScript(catalogueRoot);results(cached,catalogueRoot)}
+ }
+ function renderSections(p,root){
+  root.dataset.prayerVersion=selectedLettering()?'cu-uk':language;
+  const title=visibleTitle(p,language,state.lang,selectedLettering(),presentation),rows=rowsFor(p);
+  root.innerHTML=langControl()+scriptHost()+'<h3 class="prayer-rule-title">'+escape(title.title)+'</h3>'+
+    '<p class="muted" role="status">'+escape(tr('Молитви','Prayers')+' · '+rows.length)+'</p>'+
+    '<div class="prayer-section-list">'+rows.map((s,i)=>'<button type="button" class="result prayer-section-row" data-prayer-section="'+s.id+'"><span class="name">'+escape(s.title)+'</span>'+ico('right')+'</button>').join('')+'</div>'+
+    (!rows.length?'<p class="muted">'+escape(tr('Цією мовою розділи недоступні. Виберіть іншу мову.','Sections are unavailable in this language. Choose another language.'))+'</p>':'');
+  root.onclick=event=>{
+   const b=event.target.closest('button');if(!b)return;
+   if(b.dataset.prayerLanguage){if(selectLanguage(b.dataset.prayerLanguage)){syncCatalogue();renderSections(p,root);ensureTranslit();root.closest('.dialog-body').scrollTop=0;root.querySelector('.prayer-langs [aria-pressed=true]')?.focus({preventScroll:true})}return}
+   if(b.dataset.prayerScript){chooseScript(b.dataset.prayerScript,root);return}
+   if(b.hasAttribute('data-prayer-script-retry')){ensureTranslit(true);return}
+   if(b.dataset.prayerSection)readPrayer(p,b.dataset.prayerSection);
+  };
+ }
+ function openSections(p){
+  activeReader=null;open(name(),'<section id="prayerSections" class="prayer-reader"></section>','prayerSections');
+  const root=document.querySelector('#prayerSections'),d=root.closest('dialog');activeSections={p,root};
+  renderSections(p,root);ensureTranslit();installReaderBack(root,d,back||close);
+  root.addEventListener('prayerresume',()=>{const previous=activeReader?.sectionId;activeReader=null;activeSections={p,root};
+   if(root.dataset.prayerVersion!==(selectedLettering()?'cu-uk':language)){renderSections(p,root);(root.querySelector('[data-prayer-section="'+previous+'"]')||root.querySelector('[data-prayer-section]'))?.focus({preventScroll:true})}
+   ensureTranslit()});
+ }
+ function headerShare(root,edition,text){
+  const head=root.closest('dialog').querySelector('.dialog-head');head.querySelector('[data-prayer-share]')?.remove();
+  if(!edition||!text)return;
+  const btn=document.createElement('button'),label=tr('Поділитися текстом','Share text');
+  btn.type='button';btn.className='icon-button prayer-share';btn.setAttribute('data-prayer-share','');btn.setAttribute('aria-label',label);btn.title=label;btn.innerHTML=ico('share');
+  // Reject accidental release after a drag; preserve authentic taps, keyboard,
+  // screen-reader activation and the actual share payload.
+  let start=null,drag=false;
+  btn.addEventListener('pointerdown',e=>{start={x:e.clientX,y:e.clientY};drag=false});
+  btn.addEventListener('pointermove',e=>{if(start&&Math.hypot(e.clientX-start.x,e.clientY-start.y)>10)drag=true});
+  btn.addEventListener('pointerup',e=>{if(start&&Math.hypot(e.clientX-start.x,e.clientY-start.y)>10)drag=true;start=null});
+  btn.addEventListener('pointercancel',()=>{drag=true;start=null});
+  btn.onclick=e=>{if(e.detail&&drag){drag=false;return}void share(edition,root,text)};
+  head.querySelector('[data-action=close]').before(btn);
+ }
+ function readerContent(p,root,sectionId){
   const original=p.languages[language],variant=selectedLettering()?.byId.get(p.id);
-  const script=original&&variant?scriptMeta():null;
-  const sourceEdition=script?{...original,title:variant.title,blocks:variant.blocks}:original;
-  const edition=presentedPrayer(p.id,script?'cu-uk':language,sourceEdition,presentation,lettering?.sha),shared=edition?prayerShareText(edition,script,language):'';
-  const title=visibleTitle(p,language,state.lang,selectedLettering(),presentation);
+  const script=original&&variant?scriptMeta():null,sourceEdition=script?{...original,title:variant.title,blocks:variant.blocks}:original;
+  const whole=presentedPrayer(p.id,script?'cu-uk':language,sourceEdition,presentation,lettering?.sha);
+  const rows=rowsFor(p),section=rows.find(r=>r.id===sectionId)||rows[0]||null,edition=prayerSectionView(whole,section);
+  if(activeReader?.root===root)activeReader.sectionId=section?.id||null;
+  root.dataset.prayerSection=section?.id||'whole';
+  const shared=edition?prayerShareText(edition,script,language):'',title=visibleTitle(p,language,state.lang,selectedLettering(),presentation);
   root.dataset.prayerScriptView=script?'uk':'original';
   root.innerHTML=langControl()+scriptHost()+
-   '<article lang="'+title.language+'" class="prayer-text"><h3 tabindex="-1">'+escape(title.title)+'</h3>'+
+   '<article lang="'+title.language+'" class="prayer-text"><h3 tabindex="-1">'+escape(edition?.title||title.title)+'</h3>'+
    (edition?fontControls()+edition.blocks.map((b,index)=>b.type==='heading'?'<h4 data-prayer-block="'+(b.index??index)+'">'+escape(b.text)+'</h4>':
     '<p data-prayer-block="'+(b.index??index)+'" class="'+(b.type==='rubric'?'prayer-rubric':'prayer-paragraph')+'">'+escape(b.text)+'</p>').join(''):'')+'</article>'+
-   (edition?(shared?'<button type="button" class="text-button" data-prayer-share>'+ico('share')+' '+escape(tr('Поділитися текстом','Share text'))+'</button><p class="prayer-share-status muted" role="status"></p>':''):
+   (edition?'<p class="prayer-share-status muted" role="status"></p>':
     '<p class="prayer-missing" role="status">'+escape(tr('Перевіреного тексту цією мовою в збірці немає. Виберіть іншу доступну мову.','This collection has no verified text in that language. Choose another available language.'))+' '+escape(tr('Назва подана мовою','Title is shown in')+': '+langName(title.language))+'.</p>'+
     '<div class="prayer-alternatives">'+LANGS.filter(l=>p.languages[l]).map(l=>'<button class="text-button" type="button" data-prayer-language="'+l+'">'+escape(langName(l))+'</button>').join('')+'</div>');
-  applyFont(root);
+  headerShare(root,edition,shared);applyFont(root);
   root.onclick=e=>{
    const b=e.target.closest('button');if(!b)return;
    if(b.dataset.prayerLanguage){
     if(!selectLanguage(b.dataset.prayerLanguage))return;
-    // Rebuild both views only after explicit selection. No hidden fallback.
-    if(catalogueRoot?.isConnected){updateLanguage(catalogueRoot);updateScript(catalogueRoot);results(cached,catalogueRoot)}
-    readerContent(p,root);ensureTranslit();
+    syncCatalogue();
+    const row=activeReader?.sectionId,alternatives=rowsFor(p);
+    if(row&&alternatives.length&&!alternatives.some(a=>a.id===row)){
+     // Different witnesses may not contain this prayer at all. Return to their
+     // own catalogue instead of pretending an unrelated prayer is equivalent.
+     if(activeReader?.fromList&&back)back();else openSections(p);
+     return;
+    }
+    readerContent(p,root,row);ensureTranslit();
     root.closest('.dialog-body').scrollTop=0;
     root.querySelector('.prayer-langs [aria-pressed=true]')?.focus({preventScroll:true});
    }else if(b.dataset.prayerScript){chooseScript(b.dataset.prayerScript,root);
@@ -340,7 +436,7 @@ export function createPrayerbook({state,tr,open,ico,close}){
    else if(b.dataset.prayerFont){
     font=FONTS[Math.max(0,Math.min(FONTS.length-1,FONTS.indexOf(font)+Number(b.dataset.prayerFont)))];
     keepFont(font);applyFont(root);
-   }else if(b.hasAttribute('data-prayer-share')&&edition&&shared)void share(edition,root,shared);
+   }
   };
  }
  async function share(edition,root,text){
@@ -354,7 +450,7 @@ export function createPrayerbook({state,tr,open,ico,close}){
  }
  // An inward edge swipe or quick rightward reader swipe behaves like the system Back
  // gesture. Do not steal vertical scrolling, pinch zoom, selections or taps.
- function installReaderBack(root,d){
+ function installReaderBack(root,d,navigateBack){
   let start=null;
   root.addEventListener('touchstart',event=>{
    start=null;
@@ -366,15 +462,19 @@ export function createPrayerbook({state,tr,open,ico,close}){
   root.addEventListener('touchend',event=>{
    const a=start;start=null;if(!a||event.touches.length||event.changedTouches.length!==1||!root.isConnected||!d.open)return;
    const t=event.changedTouches[0],dx=t.clientX-a.x,dy=t.clientY-a.y;
-   if(a.edge*dx>=72&&Math.abs(dx)>Math.abs(dy)*1.6&&performance.now()-a.t<1000&&!window.getSelection()?.toString().trim())close?.();
+   if(a.edge*dx>=72&&Math.abs(dx)>Math.abs(dy)*1.6&&performance.now()-a.t<1000&&!window.getSelection()?.toString().trim())navigateBack?.();
   },{passive:true});
  }
- function readPrayer(p){
-  open(name(),'<section id="prayerReader" class="prayer-reader"></section>','reader');
+ function openPrayer(p){
+  const rows=rowsFor(p);if(rows.length>1)openSections(p);else{activeSections=null;readPrayer(p,rows[0]?.id||null)}
+ }
+ function readPrayer(p,sectionId){
+  const fromList=Boolean(activeSections?.p===p&&activeSections.root.isConnected);
+  open(name(),'<section id="prayerReader" class="prayer-reader"></section>','prayerText');
   const root=document.querySelector('#prayerReader'),d=root.closest('dialog');
-  activeReader={p,root};readerContent(p,root);ensureTranslit();installReaderBack(root,d);
+  activeReader={p,root,sectionId,fromList};readerContent(p,root,sectionId);ensureTranslit();installReaderBack(root,d,back||close);
   d.addEventListener('close',()=>{
-   if(activeReader?.root===root)activeReader=null;
+   if(!d.open){if(activeReader?.root===root)activeReader=null;activeSections=null}
    if(!d.open&&catalogueRoot?.isConnected)(catalogueRoot.querySelector('[data-prayer-id="'+p.id+'"]')||catalogueRoot.querySelector('[data-prayer-search]'))?.focus({preventScroll:true});
   },{once:true});
  }
@@ -384,7 +484,11 @@ export function createPrayerbook({state,tr,open,ico,close}){
   // Default to the interface language only on first use, then independently.
   if(!language){language=currentLang(state.lang);keepLang(language)}
   root.innerHTML='<h1>'+escape(name())+'</h1><p class="muted" role="status">'+escape(tr('Завантаження молитовника…','Loading prayer book…'))+'</p>';
-  try{const book=await loadPrayerbook();presentation=await loadPresentation(book);display(book,root)}catch{
+  try{const book=await loadPrayerbook();presentation=await loadPresentation(book);
+   // On a missing/corrupt index keep the genuine text usable; explicitly label the fallback.
+   sectionIndex=await loadSections(book,presentation).catch(()=>null);
+   if(sectionIndex&&translitCache){lettering=translitCache;scriptStatus='ready'}
+   display(book,root)}catch{
    if(!root.isConnected)return;
    root.innerHTML='<h1>'+escape(name())+'</h1><p class="muted" role="status">'+escape(tr('Молитовник недоступний у цьому офлайн-виданні.','The prayer book is unavailable in this offline edition.'))+'</p>'+
    '<button type="button" class="text-button" data-prayer-retry>'+escape(tr('Спробувати ще раз','Try again'))+'</button>';

@@ -7,8 +7,6 @@ import android.text.InputFilter;
 import android.text.TextWatcher;
 import android.util.TypedValue;
 import android.view.Gravity;
-import android.view.MotionEvent;
-import android.view.ViewConfiguration;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.EditText;
@@ -31,6 +29,7 @@ final class PrayerBookPage {
     private PrayerBookCorpus corpus;
     private PrayerBookTranslit lettering;
     private PrayerBookPresentation presentation;
+    private PrayerBookSections sections;
     private LinearLayout results;
     private TextView count;
     PrayerBookPage(MainActivity a){
@@ -48,6 +47,7 @@ final class PrayerBookPage {
             corpus=PrayerBookCorpus.load(a);
             try{lettering=PrayerBookTranslit.load(a,corpus);}catch(Exception unavailable){lettering=null;}
             presentation=PrayerBookPresentation.load(a,corpus,lettering);
+            sections=PrayerBookSections.load(a,corpus,lettering,presentation);
         }catch(Exception unavailable){
             // Missing/corrupt data is an honest error, never a synthetic prayer
             // or an automatic web fetch. Other tabs remain available.
@@ -64,12 +64,25 @@ final class PrayerBookPage {
                     "Ukrainian lettering is unavailable."),ui.muted),6);
             }
         }
-        PrayerBookCorpus.Prayer selected=state.reading()?corpus.prayer(state.selected):null;
-        if(state.reading()&&selected==null)state.close();
-        if(selected!=null)read(page,selected);
-        else index(page);
+        PrayerBookCorpus.Prayer selected=state.entryOpen()?corpus.prayer(state.selected):null;
+        if(state.entryOpen()&&selected==null)state.close();
+        if(selected!=null){
+            String code=displayCode(selected);
+            List<PrayerBookSections.Section> pages=sections.sections(selected.id,code);
+            boolean hadSelection=state.reading(),direct=!hadSelection&&!state.collection;
+            state.collection=state.collection||pages.size()>1;
+            if(selected.in(state.language)==null||pages.isEmpty()){
+                state.collection=true;state.showSections();sectionIndex(page,selected,code,pages);
+            }else{
+                PrayerBookSections.Section part=hadSelection?sections.section(selected.id,code,state.section):null;
+                if(part==null&&pages.size()==1&&direct){part=pages.get(0);state.selectSection(part.id);}
+                else if(part==null){state.collection=true;state.showSections();}
+                if(part==null)sectionIndex(page,selected,code,pages);
+                else read(page,selected,code,part);
+            }
+        }else index(page);
         ScrollView scroll=ui.scroll(page);
-        scroll.setTag(state.reading()?"prayerbook_reader":"prayerbook_library");
+        scroll.setTag(state.reading()?"prayerbook_reader":state.entryOpen()?"prayerbook_sections":"prayerbook_library");
         return scroll;
     }
     private View languageControls(){
@@ -224,25 +237,43 @@ final class PrayerBookPage {
             link.setTag("prayer_item_"+p.id);results.addView(link);ui.rule(results);
         }
     }
-    private void read(LinearLayout page,PrayerBookCorpus.Prayer prayer){
-        PrayerBookCorpus.Variant v=prayer.in(state.language);
-        String alternate=prayer.displayLanguage(state.language,en?"en":"uk");
-        PrayerBookTranslit.Entry letters=useLettering()?lettering.entry(prayer.id):null;
-        String displayCode=letters==null?alternate:PrayerBookPresentation.LETTERING;
-        PrayerBookPresentation.Reading reading=presentation.reading(prayer.id,displayCode);
-        String title=reading.title;
+    private String displayCode(PrayerBookCorpus.Prayer prayer){
+        return useLettering()&&lettering.entry(prayer.id)!=null?PrayerBookPresentation.LETTERING:
+            prayer.displayLanguage(state.language,en?"en":"uk");
+    }
+    private String displayLocale(String code){return PrayerBookPresentation.LETTERING.equals(code)?"uk":code;}
+    private void sectionIndex(LinearLayout page,PrayerBookCorpus.Prayer prayer,String code,List<PrayerBookSections.Section> pages){
+        String title=presentation.reading(prayer.id,code).title;
         TextView heading=ui.editorialTitle(title,CalendarUi.TITLE_SP,ui.ink);
-        heading.setTag("prayer_title");heading.setTextIsSelectable(true);
-        heading.setTextLocale(textLocale(letters==null?alternate:"uk"));
+        heading.setTag("prayer_entry_title");heading.setTextLocale(textLocale(displayLocale(code)));
         ui.above(page,heading,14);
-        PrayerBookCorpus.Category category=corpus.category(prayer.category);
-        ui.above(page,ui.metadata(category.title(en),ui.muted),4);
-        if(v==null){
+        if(prayer.in(state.language)==null||pages.isEmpty()){
             ui.above(page,ui.body(tr("Молитва цією мовою недоступна. Оберіть іншу мову.",
                 "This prayer is unavailable in the selected language. Choose another language."),ui.ink),12);
             for(String lang:PrayerBookCorpus.LANGUAGES)if(prayer.in(lang)!=null)
                 page.addView(ui.link(0,PrayerBookCorpus.name(lang,en),"",()->a.setPrayerLanguage(lang)));
             return;
+        }
+        ui.above(page,ui.metadata(tr("Молитви","Prayers")+" · "+pages.size(),ui.muted),8);
+        for(PrayerBookSections.Section part:pages){
+            LinearLayout row=ui.link(0,part.title,"",()->a.openPrayerSection(part.id));
+            row.setTag("prayer_section_"+part.id);
+            TextView name=(TextView)((LinearLayout)row.getChildAt(0)).getChildAt(0);
+            name.setTypeface(ui.readingFont());name.setTextLocale(textLocale(displayLocale(code)));
+            page.addView(row);ui.rule(page);
+        }
+    }
+    private void read(LinearLayout page,PrayerBookCorpus.Prayer prayer,String code,PrayerBookSections.Section part){
+        PrayerBookPresentation.Reading reading=part.reading;
+        TextView heading=ui.editorialTitle(part.title,CalendarUi.TITLE_SP,ui.ink);
+        heading.setTag("prayer_title");heading.setTextIsSelectable(true);
+        heading.setTextLocale(textLocale(displayLocale(code)));
+        ui.above(page,heading,14);
+        String breadcrumb=state.collection?presentation.reading(prayer.id,code).title:corpus.category(prayer.category).title(en);
+        if(!breadcrumb.equals(part.title)){
+            TextView context=ui.metadata(breadcrumb,ui.muted);
+            if(state.collection){context.setTypeface(ui.readingFont());context.setTextLocale(textLocale(displayLocale(code)));}
+            ui.above(page,context,4);
         }
         ui.above(page,fontControls(),8);
         ui.rule(page);
@@ -257,13 +288,13 @@ final class PrayerBookPage {
             text.setTextSize(TypedValue.COMPLEX_UNIT_PX,TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP,
                 sp,a.getApplicationContext().getResources().getDisplayMetrics()));
             text.setTextIsSelectable(true);
-            text.setTextLocale(textLocale(letters==null?state.language:"uk"));
+            text.setTextLocale(textLocale(displayLocale(code)));
             if(!titleBlock)text.setTypeface(ui.readingFont());
             if(rubric)text.setLineSpacing(ui.dp(1),1.12f);
             ui.above(body,text,titleBlock?14:rubric?6:9);
         }
         page.addView(body);
-        share(page,reading,v.source,displayCode);
+        prepareShare(reading,prayer.in(state.language).source,code);
     }
     private View fontControls(){
         LinearLayout row=ui.row();row.setGravity(Gravity.CENTER_VERTICAL);
@@ -281,46 +312,15 @@ final class PrayerBookPage {
         row.addView(plus,ui.box(48,48));
         return row;
     }
-    private void share(LinearLayout page,PrayerBookPresentation.Reading reading,PrayerBookCorpus.Source source,String language){
+    private void prepareShare(PrayerBookPresentation.Reading reading,PrayerBookCorpus.Source source,String language){
         String payload=reading.shareText(source,language,en);
         if(payload==null)return;
         String label=tr("Поділитися молитвою","Share prayer");
-        TextView button=ui.button(label,()->{
+        a.prayerShareAction=()->{
             Intent send=new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,payload);
             try{a.startActivity(Intent.createChooser(send,label));}
             catch(ActivityNotFoundException ex){Toast.makeText(a,tr("Немає застосунку для поширення.","No sharing app is available."),Toast.LENGTH_SHORT).show();}
-        });
-        button.setTag("prayer_share");
-        // A horizontal pan starting on this full-width action belongs to
-        // the control, never to the reader's Back gesture. Android's default
-        // View click is otherwise still possible when the entire drag stays
-        // inside the same wide rectangle. Cancel the tap once it moves past
-        // platform touch slop; ordinary taps, keyboard and accessibility
-        // performClick retain their normal behavior.
-        button.setOnTouchListener(new View.OnTouchListener(){
-            final int slop=ViewConfiguration.get(a).getScaledTouchSlop();
-            float x,y;
-            boolean dragged;
-            public boolean onTouch(View view,MotionEvent e){
-                int action=e.getActionMasked();
-                if(action==MotionEvent.ACTION_DOWN){
-                    x=e.getRawX();y=e.getRawY();dragged=false;return false;
-                }
-                if(action==MotionEvent.ACTION_CANCEL){dragged=false;return false;}
-                if(dragged){if(action==MotionEvent.ACTION_UP)dragged=false;return true;}
-                if(action==MotionEvent.ACTION_POINTER_DOWN||
-                    (action==MotionEvent.ACTION_MOVE||action==MotionEvent.ACTION_UP)
-                    && Math.hypot(e.getRawX()-x,e.getRawY()-y)>slop){
-                    MotionEvent cancel=MotionEvent.obtain(e);
-                    cancel.setAction(MotionEvent.ACTION_CANCEL);
-                    view.onTouchEvent(cancel);cancel.recycle();
-                    dragged=action!=MotionEvent.ACTION_UP;
-                    return true;
-                }
-                return false;
-            }
-        });
-        ui.above(page,button,12);
+        };
     }
     /** Preserve the same aligned paragraph, not merely the old pixel
      * offset, when letter shapes and line wraps change. */
@@ -346,12 +346,7 @@ final class PrayerBookPage {
             if(rect.bottom>viewport)return new ReaderAnchor(i,Math.max(0,Math.min(1,
                 (viewport-rect.top)/(float)Math.max(1,rect.height()))));
         }
-        View source=scroll.findViewWithTag("prayer_share");
-        if(source!=null){
-            android.graphics.Rect rect=bounds(scroll,source);
-            return new ReaderAnchor(-1,Math.max(0,Math.min(1,(viewport-rect.top)/(float)Math.max(1,rect.height()))));
-        }
-        return null;
+        return new ReaderAnchor(body.getChildCount()-1,1);
     }
     static void restoreAnchor(View page,ReaderAnchor anchor,PrayerBookState state){
         if(!(page instanceof ScrollView)||anchor==null)return;
@@ -359,8 +354,7 @@ final class PrayerBookPage {
         scroll.post(()->{
             if(!scroll.isAttachedToWindow())return;
             LinearLayout body=scroll.findViewWithTag("prayer_text");
-            View target=anchor.block<0?scroll.findViewWithTag("prayer_share"):
-                body==null||anchor.block>=body.getChildCount()?null:body.getChildAt(anchor.block);
+            View target=body==null||anchor.block<0||anchor.block>=body.getChildCount()?null:body.getChildAt(anchor.block);
             if(target==null)return;
             android.graphics.Rect rect=bounds(scroll,target);
             scroll.scrollTo(0,Math.max(0,rect.top+Math.round(anchor.fraction*rect.height())-scroll.getPaddingTop()));

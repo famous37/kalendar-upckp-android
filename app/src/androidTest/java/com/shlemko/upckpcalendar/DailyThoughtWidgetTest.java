@@ -26,7 +26,7 @@ public class DailyThoughtWidgetTest {
                         PatristicThought.Quote q=PatristicThought.forDate(c,d);
                         assertNotNull(q);
                         assertFalse(q.citation(en).contains("http"));
-                        for(int[] size:new int[][]{{180,132},{236,176},{320,230}}){
+                        for(int[] size:new int[][]{{152,92},{180,104},{180,132},{236,176},{320,230},{480,360}}){
                             View view=WidgetHighlights.thoughtForDate(c,6140,size[0],size[1],d).apply(c,new FrameLayout(c));
                             float scale=c.getResources().getDisplayMetrics().density;
                             int width=Math.round(scale*size[0]),height=Math.round(scale*size[1]);
@@ -37,7 +37,7 @@ public class DailyThoughtWidgetTest {
                             assertEquals(View.VISIBLE,quote.getVisibility());assertEquals(View.VISIBLE,source.getVisibility());
                             assertEquals(q.text(en),quote.getContentDescription().toString());
                             assertEquals(q.citation(en),source.getContentDescription().toString());
-                            assertTrue(quote.getBottom()<=source.getTop());
+                            BibleQuoteWidgetRenderingTest.assertGrouped(view,quote,source,scale);
                             assertTrue(quote.getHeight()>=quote.getLayout().getHeight());
                             assertTrue(source.getHeight()>=source.getLayout().getHeight());
                             assertEquals(View.GONE,view.findViewById(R.id.widget_thought_toggle).getVisibility());

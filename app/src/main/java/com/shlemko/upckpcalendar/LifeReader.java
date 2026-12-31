@@ -111,7 +111,7 @@ final class LifeReader {
     }
     static void addShare(MainActivity a,CalendarDialog reader,JSONArray article,String period,boolean en,boolean complete){
         String label=complete?(en?"Share life":"Поділитися житієм"):(en?"Share profile":"Поділитися нарисом");
-        TextView button=reader.action(label,()->{
+        android.widget.ImageButton button=reader.headerAction(R.drawable.ic_share,label,()->{
             Intent send=shareIntent(article,period);
             try{a.startActivity(Intent.createChooser(send,label));}
             catch(RuntimeException unavailable){
@@ -125,7 +125,7 @@ final class LifeReader {
                 }else Toast.makeText(a,en?"Sharing is unavailable":"Поширення недоступне",Toast.LENGTH_SHORT).show();
             }
         });
-        a.ui.buttonSymbol(button,R.drawable.ic_share,button.getCurrentTextColor());
+        button.setTag("life_share");
     }
     static void paragraphs(MainActivity a,LinearLayout page,JSONArray article){
         CalendarUi ui=a.ui;

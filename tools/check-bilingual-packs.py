@@ -5,7 +5,7 @@ import sys
 import zipfile
 from pathlib import Path
 def check(root):
-    paths=['saints-starter.json','saint-links.json','saint-lives-uk.json','saint-lives-en.json','saint-editions.json','saint-periods.json','saint-life-errata.json','widget-thoughts.json','daily-thoughts.json','daily-thoughts-rights.md','church-history.json','prayerbook.json','prayerbook-rights.md','prayerbook-translit-uk.json','prayerbook-reading-overrides.json']
+    paths=['saints-starter.json','saint-links.json','saint-lives-uk.json','saint-lives-en.json','saint-editions.json','saint-periods.json','saint-life-errata.json','widget-thoughts.json','daily-thoughts.json','daily-thoughts-rights.md','church-history.json','prayerbook.json','prayerbook-rights.md','prayerbook-translit-uk.json','prayerbook-reading-overrides.json','prayerbook-sections.json']
     import runpy
     runpy.run_path(str(Path(__file__).with_name('validate-life-periods.py')))['check'](root)
     # Include the exact reviewed prayerbook, its licence notice, and its source
@@ -23,6 +23,10 @@ def check(root):
         root/'prayerbook.json',root/'prayerbook-translit-uk.json',project/'audit/prayerbook-translit-provenance.json')
     runpy.run_path(str(project/'tools/validate-prayerbook-presentation.py'))['validate'](
         root/'prayerbook.json',root/'prayerbook-translit-uk.json',root/'prayerbook-reading-overrides.json')
+    runpy.run_path(str(project/'tools/validate-prayerbook-sections.py'))['validate'](
+        root/'prayerbook.json',root/'prayerbook-translit-uk.json',
+        root/'prayerbook-reading-overrides.json',root/'prayerbook-sections.json')
+    assert (root/'prayerbook-sections.json').read_bytes()==(project/'app/src/main/assets/prayerbook-sections.json').read_bytes(), 'Prayerbook sections mismatch'
     assert (root/'prayerbook-reading-overrides.json').read_bytes()==(project/'app/src/main/assets/prayerbook-reading-overrides.json').read_bytes(), 'Prayerbook presentation mismatch'
     assert (root/'prayerbook-rights.md').read_bytes()==(project/'app/src/main/assets/prayerbook-rights.md').read_bytes(), 'Prayerbook rights notice mismatch'
     stories = [json.loads((root/f'saint-lives-{lang}.json').read_bytes()) for lang in ('uk','en')]

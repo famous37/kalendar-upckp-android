@@ -64,10 +64,10 @@ assert count==36
 worker=(root/'docs/sw.js').read_text()
 precache=json.loads(re.search(r'^const PRECACHE = (\[.*\]);$',worker,re.M).group(1))
 required={'./source-register.mjs','./data/source-register.json','./data/print-art-attribution.md',
-          './data/fonts/LICENSE.txt','./qr-license.txt','./pdfmake-LICENSE.txt','./pdfkit-LICENSE.txt','./pdfjs-LICENSE.txt','./data/daily-thoughts-rights.md','./data/daily-thoughts.json','./data/prayerbook.json','./data/prayerbook-translit-uk.json','./data/prayerbook-reading-overrides.json','./data/prayerbook-rights.md'}
+          './data/fonts/LICENSE.txt','./qr-license.txt','./pdfmake-LICENSE.txt','./pdfkit-LICENSE.txt','./pdfjs-LICENSE.txt','./data/daily-thoughts-rights.md','./data/daily-thoughts.json','./data/prayerbook.json','./data/prayerbook-translit-uk.json','./data/prayerbook-reading-overrides.json','./data/prayerbook-sections.json','./data/prayerbook-rights.md'}
 assert required<=set(precache)
 prepare=(root/'tools/web-engine/prepare.py').read_text()
-for path in ('source-register.json','print-art-attribution.md','fonts/LICENSE.txt','qr-license.txt','daily-thoughts-rights.md','daily-thoughts.json','prayerbook.json','prayerbook-translit-uk.json','prayerbook-reading-overrides.json','prayerbook-rights.md'):assert path in prepare
+for path in ('source-register.json','print-art-attribution.md','fonts/LICENSE.txt','qr-license.txt','daily-thoughts-rights.md','daily-thoughts.json','prayerbook.json','prayerbook-translit-uk.json','prayerbook-reading-overrides.json','prayerbook-sections.json','prayerbook-rights.md'):assert path in prepare
 android=(root/'app/src/main/java/com/shlemko/upckpcalendar/InfoPages.java').read_text()
 assert 'Editorial review is ongoing' not in android
 assert 'Триває редакційна перевірка' not in android

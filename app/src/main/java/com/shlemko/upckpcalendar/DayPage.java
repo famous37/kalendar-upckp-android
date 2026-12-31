@@ -90,26 +90,12 @@ final class DayPage {
             }
             if(!layout.visible(section))continue;
             if("readings".equals(section)){
-                DailyBibleQuote.card(a,target,date);
                 target.addView(ui.link(R.drawable.ic_book, en?"Daily readings":"Читання дня","",()->DailyReadingsUi.show(a,date)));
-                PatristicThought.card(a,target,date);
             }else if("service".equals(section)){
                 if(layout.inline()&&!(layout.evening&&date.jdn==ChurchDate.today()&&CalendarMath.supported(date.jdn+1)))
                     target.addView(DayLayout.sheet(a,date));
             }else if("fasting".equals(section)){
-                boolean hide=CalendarPreferences.hideDiet(a);
-                String summary=FastingPeriod.display(YearOverview.fasting(date,en,true),hide);
-                TextView fast=ui.body(summary,ui.accent);
-                fast.setGravity(Gravity.CENTER);ui.above(target,fast,8);
-                String countdown=FastingPeriod.countdown(date);
-                if(!countdown.isEmpty()){
-                    TextView period=ui.metadata(countdown,ui.muted);
-                    period.setGravity(Gravity.CENTER);ui.above(target,period,5);
-                }
-                if(!hide)ui.above(target,ui.link(R.drawable.ic_leaf,
-                    en?"Fasting degree and guidance":"Ступінь посту й настанови",
-                    FastingGuidance.dailyLabel(date,en),()->CalendarDialog.message(a,
-                        en?"Fasting guidance":"Настанови щодо посту",FastingGuidance.forDay(date,en))),8);
+                ui.above(target,FastingGuidanceUi.row(a,date),8);
             }else if("personal".equals(section)){
                 java.util.List<String> events=PersonalCalendar.onDay(a,date);
                 if(!events.isEmpty())ui.above(target,ui.metadata(String.join("\n",events),ui.accent),8);

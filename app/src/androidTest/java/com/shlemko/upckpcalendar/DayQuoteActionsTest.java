@@ -17,6 +17,7 @@ import static androidx.test.espresso.matcher.RootMatchers.isDialog;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.action.ViewActions.click;
 import static org.hamcrest.Matchers.is;
+import static org.hamcrest.Matchers.not;
 
 @RunWith(AndroidJUnit4.class)
 public final class DayQuoteActionsTest {
@@ -47,8 +48,13 @@ public final class DayQuoteActionsTest {
                     fathers[0]=PatristicThought.forDate(a,a.date);
                     assertNotNull(fathers[0]);
                     DayList day=a.getWindow().getDecorView().findViewWithTag("day_list");
-                    day.showFooter();
+                    day.restore(0,0);
                 });
+                onView(isRoot()).check(matches(not(hasDescendant(withText(en?"Scripture quotation of the day":"Цитата зі Святого Письма")))));
+                onView(isRoot()).check(matches(not(hasDescendant(withTagValue(is((Object)"daily_thought_card"))))));
+                rule.getScenario().onActivity(a->((DayList)a.getWindow().getDecorView().findViewWithTag("day_list")).showFooter());
+                onView(isRoot()).check(matches(not(hasDescendant(withText(en?"Scripture quotation of the day":"Цитата зі Святого Письма")))));
+                onView(isRoot()).check(matches(not(hasDescendant(withTagValue(is((Object)"daily_thought_card"))))));
                 for(String tag:new String[]{"day_date_jump","day_bible_quote","day_fathers_quote"}){
                     onView(withTagValue(is((Object)tag))).check((view,error)->{
                         if(error!=null)throw error;

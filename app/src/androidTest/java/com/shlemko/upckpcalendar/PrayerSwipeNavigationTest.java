@@ -88,12 +88,7 @@ public final class PrayerSwipeNavigationTest {
                     float x=Math.max(visible.left+8*dpi,Math.min(left,visible.right-8*dpi)),y=visible.centerY();
                     assertTrue("Control lies inside safe reader area: "+control,y>=top&&y<=bottom);
                     int slop=android.view.ViewConfiguration.get(v.getContext()).getScaledTouchSlop();
-                    if("prayer_share".equals(control)){
-                        // The entire pan stays inside the wide Share button.
-                        // Moving well beyond touch slop must still cancel a tap.
-                        assertTrue("Share drag stays inside the same control",
-                            right<visible.right&&right>visible.left&&right-x>slop);
-                    }else assertTrue("Language drag exits the original control",
+                    assertTrue("Reader control drag exits the original control",
                         right>visible.right+slop);
                     from=new float[]{x,y};to=new float[]{right,y};
                 }else if(vertical){
@@ -129,6 +124,28 @@ public final class PrayerSwipeNavigationTest {
                 ui.loopMainThreadUntilIdle();
             }
         };
+    }
+    private static ViewAction dragTopShare(){
+        return new ViewAction(){
+            public Matcher<View> getConstraints(){return allOf(isAssignableFrom(android.widget.ImageButton.class),isDisplayed());}
+            public String getDescription(){return "Drag inside the pinned prayer Share icon";}
+            public void perform(UiController ui,View v){
+                Rect r=screenBounds(v);assertNotNull(r);
+                float d=v.getResources().getDisplayMetrics().density;
+                assertTrue(r.width()>=48*d&&r.height()>=48*d);
+                float[] from={r.left+6*d,r.centerY()},to={r.right-6*d,r.centerY()};
+                int slop=android.view.ViewConfiguration.get(v.getContext()).getScaledTouchSlop();
+                assertTrue(to[0]-from[0]>2*slop);
+                assertEquals(Swipe.Status.SUCCESS,Swipe.FAST.sendSwipe(ui,from,to,Press.FINGER.describePrecision()));
+                ui.loopMainThreadUntilIdle();
+            }
+        };
+    }
+    private static void revealControl(ScrollView scroll,String tag){
+        View control=scroll.findViewWithTag(tag);assertNotNull(control);
+        Rect bounds=new Rect();control.getDrawingRect(bounds);scroll.offsetDescendantRectToMyCoords(control,bounds);
+        int gap=Math.round(16*scroll.getResources().getDisplayMetrics().density);
+        scroll.scrollTo(0,Math.max(1,bounds.top-scroll.getPaddingTop()-gap));
     }
     private static void revealPrayerBody(ScrollView scroll){
         LinearLayout body=scroll.findViewWithTag("prayer_text");assertNotNull(body);
@@ -169,16 +186,19 @@ public final class PrayerSwipeNavigationTest {
         clearSelection(scroll);
         assertFalse("No prayer title/body text remains selected",selectedText(scroll));
     }
-    private static void assertClosed(MainActivity a,String id,String category,String appLanguage){
+    private static void assertClosed(MainActivity a,String id,String section,String category,String appLanguage){
         assertEquals(MainActivity.Screen.PRAYERBOOK,a.screen);
-        assertFalse("A rightward pan on unselected reading text returns to its category",a.prayerBook.reading());
-        assertEquals(category,a.prayerBook.category);assertEquals("uk",a.prayerBook.language);
+        assertFalse("A rightward pan on unselected reading text returns to individual prayer choices",a.prayerBook.reading());
+        assertEquals(id,a.prayerBook.selected);assertEquals(category,a.prayerBook.category);assertEquals("uk",a.prayerBook.language);
         assertEquals(appLanguage,ChurchDate.language.getLanguage());
-        assertNotNull(a.getWindow().getDecorView().findViewWithTag("prayer_item_"+id));
+        View root=a.getWindow().getDecorView();
+        assertNotNull(root.findViewWithTag("prayerbook_sections"));
+        assertNotNull(root.findViewWithTag("prayer_section_"+section));
+        assertNull(root.findViewWithTag("prayer_share"));
     }
     @Test public void horizontalBackPreservesCategoryAndSelectionOrScrollCannotCloseReader(){
-        final String[] priorLanguage={null},selected={""},category={""},appLanguage={""};
-        final boolean[] hadLanguage={false};final int[] before={0};
+        final String[] priorLanguage={null},selected={""},section={""},category={""},appLanguage={""};
+        final boolean[] hadLanguage={false},hadFont={false};final int[] before={0},priorFont={18};
         final ActionMode[] activeSelection={null};
         Instrumentation instrumentation=InstrumentationRegistry.getInstrumentation();
         // Block only the actual chooser activity; assert exact launches so
@@ -190,18 +210,25 @@ public final class PrayerSwipeNavigationTest {
         try{
             rule.getScenario().onActivity(a->{
                 priorLanguage[0]=a.prayerBook.language;hadLanguage[0]=a.prefs.contains(PrayerBookState.LANGUAGE_KEY);
+                priorFont[0]=a.prayerBook.font;hadFont[0]=a.prefs.contains(PrayerBookState.FONT_KEY);
                 appLanguage[0]=ChurchDate.language.getLanguage();
                 a.navigate(MainActivity.Screen.PRAYERBOOK);a.prayerBook.showGroups();a.render();a.setPrayerLanguage("uk");
                 try{
-                    PrayerBookCorpus.Prayer longer=null;int longest=0;
-                    for(PrayerBookCorpus.Prayer p:PrayerBookCorpus.load(a).prayers){
-                        PrayerBookCorpus.Variant uk=p.in("uk");
-                        if(uk!=null&&uk.blocks.size()>longest){longer=p;longest=uk.blocks.size();}
+                    PrayerBookCorpus book=PrayerBookCorpus.load(a);PrayerBookTranslit trans=PrayerBookTranslit.load(a,book);
+                    PrayerBookSections sections=PrayerBookSections.load(a,book,trans,PrayerBookPresentation.load(a,book,trans));
+                    int longest=0;
+                    for(PrayerBookCorpus.Prayer p:book.prayers){
+                        java.util.List<PrayerBookSections.Section> parts=sections.sections(p.id,"uk");
+                        if(parts.size()<2)continue;
+                        for(PrayerBookSections.Section part:parts){
+                            int length=0;for(PrayerBookCorpus.Block block:part.blocks)length+=block.text.length();
+                            if(length>longest){longest=length;selected[0]=p.id;section[0]=part.id;category[0]=p.category;}
+                        }
                     }
-                    assertNotNull(longer);assertTrue(longest>20);
-                    selected[0]=longer.id;category[0]=longer.category;
+                    assertTrue("A complete individual prayer can scroll",longest>2000);
                 }catch(Exception e){throw new AssertionError(e);}
-                a.openPrayerCategory(category[0]);a.openPrayer(selected[0]);
+                a.openPrayerCategory(category[0]);a.openPrayer(selected[0]);a.openPrayerSection(section[0]);
+                a.setPrayerFont(20);
             });
             idle();android.os.SystemClock.sleep(250);idle();
             // First prove the positive path on a pristine reader, before
@@ -210,34 +237,37 @@ public final class PrayerSwipeNavigationTest {
                 revealPrayerBody(scroll);assertFalse(selectedText(scroll));});
             idle();
             onView(withTagValue(is("prayerbook_reader"))).perform(pan(1,false,false));
-            rule.getScenario().onActivity(a->assertClosed(a,selected[0],category[0],appLanguage[0]));
+            rule.getScenario().onActivity(a->assertClosed(a,selected[0],section[0],category[0],appLanguage[0]));
             // Reopen the same prayer to exercise every negative guard.
-            rule.getScenario().onActivity(a->a.openPrayer(selected[0]));
+            rule.getScenario().onActivity(a->a.openPrayerSection(section[0]));
             idle();android.os.SystemClock.sleep(250);idle();
             // At the top, a drag starting on a real language control must not navigate Back.
             onView(withTagValue(is("prayerbook_reader"))).perform(pan(1,false,true));
             rule.getScenario().onActivity(a->{
                 assertEquals(selected[0],a.prayerBook.selected);assertEquals("uk",a.prayerBook.language);
                 ScrollView scroll=reader(a);
-                // Verify a scrolled control too; local drawing coordinates
-                // include the ScrollView offset, screen touch coordinates do not.
-                scroll.scrollTo(0,scroll.getChildAt(0).getHeight());
-                assertTrue("Footer must be scrolled",scroll.getScrollY()>0);
+                // Verify a scrolled font-control drag too. The Share button
+                // now lives only in the pinned chrome, not in the body.
+                revealControl(scroll,"prayer_font_minus");
+                assertTrue("The control is on a scrolled reader",scroll.getScrollY()>0);
+                assertNull(scroll.findViewWithTag("prayer_share"));
             });
             idle();
-            onView(withTagValue(is("prayerbook_reader"))).perform(pan(1,false,"prayer_share",false));
+            onView(withTagValue(is("prayerbook_reader"))).perform(pan(1,false,"prayer_font_minus",false));
+            rule.getScenario().onActivity(a->{
+                assertEquals("The scrolled font control owns its drag",section[0],a.prayerBook.section);
+                assertEquals(20,a.prayerBook.font);revealPrayerBody(reader(a));
+            });
             idle();
-            assertEquals("Dragging Share cannot launch its chooser",0,chooser.getHits());
-            rule.getScenario().onActivity(a->assertEquals("The scrolled Share control owns its drag",
-                selected[0],a.prayerBook.selected));
-            // The actual tap still launches precisely one chooser, with no
-            // navigation or selection change. The monitor prevents leaving
-            // the Activity during the remainder of this device test.
+            onView(withTagValue(is("prayer_share"))).perform(dragTopShare());
+            idle();
+            assertEquals("Dragging the pinned Share icon cannot launch its chooser",0,chooser.getHits());
+            rule.getScenario().onActivity(a->assertEquals(section[0],a.prayerBook.section));
             onView(withTagValue(is("prayer_share"))).perform(click());
             idle();
             assertEquals("A real Share tap launches exactly one chooser",1,chooser.getHits());
             rule.getScenario().onActivity(a->{
-                assertEquals("The scrolled Share control owns its drag",selected[0],a.prayerBook.selected);
+                assertEquals(section[0],a.prayerBook.section);
                 ScrollView scroll=reader(a);revealPrayerBody(scroll);trackSelection(scroll,activeSelection);
             });
             idle();
@@ -271,13 +301,15 @@ public final class PrayerSwipeNavigationTest {
             rule.getScenario().onActivity(a->{assertNull(activeSelection[0]);
                 assertFalse("The final gesture starts after native selection clearance",selectedText(reader(a)));});
             onView(withTagValue(is("prayerbook_reader"))).perform(pan(1,false,false));
-            rule.getScenario().onActivity(a->assertClosed(a,selected[0],category[0],appLanguage[0]));
+            rule.getScenario().onActivity(a->assertClosed(a,selected[0],section[0],category[0],appLanguage[0]));
         }finally{
             instrumentation.removeMonitor(chooser);
             rule.getScenario().onActivity(a->{
                 a.prayerBook.showGroups();a.navigate(MainActivity.Screen.DAY);
                 if(priorLanguage[0]!=null)a.prayerBook.changeLanguage(a.prefs,priorLanguage[0]);
+                a.prayerBook.changeFont(a.prefs,priorFont[0]);
                 if(!hadLanguage[0])a.prefs.edit().remove(PrayerBookState.LANGUAGE_KEY).apply();
+                if(!hadFont[0])a.prefs.edit().remove(PrayerBookState.FONT_KEY).apply();
             });
         }
     }

@@ -59,9 +59,8 @@ final class WidgetHighlights {
             RemoteViews v=new RemoteViews(c.getPackageName(),layout);
             v.setInt(R.id.widget_card,"setBackgroundResource",style.background(c,dark));
             v.setViewPadding(R.id.widget_card,pad,pad,pad,pad);
-            Intent open=new Intent(c,MainActivity.class)
-                .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP)
-                .putExtra("open_today",true);
+            Intent open=DailyReminder.openIntent(c,day.jdn).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                .setData(android.net.Uri.parse("upckpcalendar://widget-day/"+id+"/"+day.jdn));
             v.setOnClickPendingIntent(R.id.widget_card,PendingIntent.getActivity(c,id,open,
                 PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE));
             return v;
@@ -72,9 +71,11 @@ final class WidgetHighlights {
                     TextPaint paint=new TextPaint(Paint.ANTI_ALIAS_FLAG);
                     paint.setTypeface(Typeface.create("sans-serif",bold?Typeface.BOLD:Typeface.NORMAL));
                     paint.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP,sp,c.getResources().getDisplayMetrics()));
-                    return StaticLayout.Builder.obtain(text,0,text.length(),paint,Math.max(1,pixels))
+                    StaticLayout.Builder b=StaticLayout.Builder.obtain(text,0,text.length(),paint,Math.max(1,pixels))
                         .setIncludePad(false).setBreakStrategy(android.graphics.text.LineBreaker.BREAK_STRATEGY_SIMPLE)
-                        .setHyphenationFrequency(android.text.Layout.HYPHENATION_FREQUENCY_NONE).build();
+                        .setHyphenationFrequency(android.text.Layout.HYPHENATION_FREQUENCY_NONE);
+                    if(android.os.Build.VERSION.SDK_INT>=28)b.setUseLineSpacingFromFallbacks(true);
+                    return b.build();
                 }
                 public int height(String text,int sp,boolean bold){return text.isEmpty()?0:layout(text,sp,bold).getHeight();}
                 public int lines(String text,int sp,boolean bold){return text.isEmpty()?0:layout(text,sp,bold).getLineCount();}
@@ -109,9 +110,9 @@ final class WidgetHighlights {
     }
     static RemoteViews viewsForDate(Context c,int id,float width,float height,int kind,ChurchDate day){
         if(kind<1||kind>5)throw new IllegalArgumentException("Specialized widget kind "+kind);
-        Panel p=new Panel(c,id,width,height,kind==1||kind==5?132:236,
-            kind==1?72:kind==5?150:142,day);
-        return kind==1?pascha(p):kind==5?icon(p):list(p,kind);
+        Panel p=new Panel(c,id,width,height,kind==1||kind==5?132:180,
+            kind==1?64:kind==5?132:82,day);
+        return kind==1?pascha(p):kind==5?icon(p):kind==4?gospel(p):list(p,kind);
     }
     private static WidgetHighlightText.Fit heading(Panel p,String value,int width,int room){
         return WidgetHighlightText.one(value,p.measure(width),p.font(p.compact?13:15),p.floor(12),true,
@@ -202,11 +203,6 @@ final class WidgetHighlights {
         return v;
     }
 
-    /** Put the exact Gospel reference before longer service descriptors. The
-     * source qualifier is moved to the card heading, never silently discarded. */
-    static String gospelDisplay(String row,boolean en){
-        return WidgetHighlightText.gospelRow(row,GregorianReferenceReadings.label(en),en?"Gospel":"Євангеліє");
-    }
     private static List<String> rows(Panel p,int kind){
         try{
             List<String> values=new ArrayList<>(Highlights.rows(p.c,CalendarData.load(p.c),p.day,kind));
@@ -221,33 +217,15 @@ final class WidgetHighlights {
         if(full.isEmpty())full=Collections.singletonList(p.c.getString(R.string.open_calendar));
         List<String> display=new ArrayList<>(full);
         String title=kind==2?p.tr("Пости · 7 днів","Fasting · 7 days"):
-            kind==3?p.tr("Найближчі свята","Next great feasts"):p.tr("Євангеліє дня","Gospel of the day");
+            p.tr("Найближчі свята","Next great feasts");
         String description=p.c.getString(HEADINGS[kind]);
         boolean referenceBody=false;
-        if(kind==4){
-            boolean gregorian=p.day.calendarStyle==CalendarStyle.GREGORIAN;
-            boolean reference=gregorian&&p.day.civil[0]!=2027;
-            String qualifier=GregorianReferenceReadings.label(p.en);
-            for(String row:full)if(row.contains(qualifier)||row.contains("Reference only · ")||
-                    row.contains("Лише довідково · ")){reference=true;break;}
-            // Qualifier must remain visible even when a smallest card can
-            // show just one Gospel citation (also non-Gregorian winter gaps).
-            if(reference){
-                referenceBody=true;
-                title=p.tr("Довідка · Євангеліє","Reference Gospel");
-                description+=p.tr(" · довідкові читання, не уставне призначення"," · reference readings, not an annual appointment");
-                if(gregorian)description+=" · "+qualifier;
-            }else if(gregorian){
-                title=p.tr("Фінляндія · Євангеліє","Finland · Gospel");
-                description+=p.tr(" · календар Православної Церкви Фінляндії"," · Finnish Orthodox calendar");
-            }
-        }else if(kind==2&&p.day.calendarStyle==CalendarStyle.GREGORIAN){
+        if(kind==2&&p.day.calendarStyle==CalendarStyle.GREGORIAN){
             boolean reference=p.day.civil[0]!=2027;
             referenceBody=reference;
             title=reference?p.tr("Довідка · піст","Reference fasting"):p.tr("Фінляндія · піст","Finland · fasting");
             description+=reference?p.tr(" · довідково"," · reference"):p.tr(" · православний календар Фінляндії"," · Finnish Orthodox calendar");
         }
-        if(kind==4)for(int i=0;i<display.size();i++)display.set(i,gospelDisplay(display.get(i),p.en));
         WidgetHighlightText.Measure m=p.measure(p.innerW);
         WidgetHighlightText.Fit hd=heading(p,title,p.innerW,Math.max(0,p.innerH/3));
         if(referenceBody&&hd.shown==0&&!display.isEmpty())
@@ -327,43 +305,75 @@ final class WidgetHighlights {
         return v;
     }
 
-    /** Daily Scripture remains its own panel; Gospel references are untouched. */
+    private static int quoteTarget(Panel p){
+        // Readable, proportional typography across skinny and tall cells.
+        // A wide, short card is still bounded by its actual measured height.
+        return p.font(p.compact?15:p.height>=230&&p.width>=250?23:p.height>=160?20:17);
+    }
+    private static int sourceTarget(Panel p){
+        return p.font(p.compact?11:p.height>=200&&p.width>=220?14:12);
+    }
+    private static RemoteViews quoteCard(Panel p,String title,String excerpt,String source,String access,
+                                         String action,String route){
+        RemoteViews v=p.create(R.layout.widget_quote);
+        WidgetHighlightText.Measure m=p.measure(p.innerW);
+        WidgetHighlightText.Fit hd=title.isEmpty()?new WidgetHighlightText.Fit("",11,0,0,0):
+            WidgetHighlightText.one(title,m,p.font(12),p.floor(11),false,Math.max(0,p.innerH/3));
+        if(!title.isEmpty()&&hd.shown==0)
+            hd=WidgetHighlightText.one(p.tr("Довідка","Reference"),m,p.font(11),p.floor(11),false,Math.max(0,p.innerH/3));
+        int room=Math.max(0,p.innerH-p.height(m,hd,false));
+        WidgetHighlightText.ThoughtFit fit=WidgetHighlightText.thought(m,source,excerpt,
+            sourceTarget(p),quoteTarget(p),p.floor(11),p.floor(12),room,p.dp(3));
+        p.bind(v,R.id.widget_highlight_title,hd,p.accent,title);
+        p.bind(v,R.id.widget_highlight_body,fit.quote,p.ink,
+            excerpt+(source.isEmpty()?"":" · "+source));
+        p.bind(v,R.id.widget_highlight_footer,fit.source,p.accent,source);
+        // The complete exact source remains accessible even if the host
+        // only has room for an abbreviated, visibly marked quotation.
+        v.setContentDescription(R.id.widget_card,access);
+        Intent open=DailyReminder.openIntent(p.c,p.day.jdn).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            .putExtra(action,true)
+            .setData(android.net.Uri.parse("upckpcalendar://"+route+"/"+p.id+"/"+p.day.jdn));
+        v.setOnClickPendingIntent(R.id.widget_card,PendingIntent.getActivity(p.c,p.id,open,
+            PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE));
+        return v;
+    }
+    private static RemoteViews gospel(Panel p){
+        List<String> canonical;
+        try{
+            ChurchDate english=new ChurchDate(p.day.jdn,p.day.calendarStyle,java.util.Locale.ENGLISH);
+            canonical=Highlights.rows(p.c,CalendarData.load(p.c),english,4);
+        }catch(Exception unavailable){canonical=Collections.emptyList();}
+        String key=WidgetGospelQuote.firstKey(canonical);
+        String label=p.tr("Євангеліє дня","Gospel of the day");
+        boolean reference=p.day.calendarStyle==CalendarStyle.GREGORIAN&&p.day.civil[0]!=2027;
+        String selectedRow=WidgetGospelQuote.firstRow(canonical);
+        if(selectedRow.contains(GregorianReferenceReadings.label(true))||selectedRow.contains("Reference only · "))reference=true;
+        String qualifier=reference?p.tr("Довідка · Євангеліє","Reference Gospel"):"";
+        if(key.isEmpty()){
+            String text=canonical.isEmpty()?p.tr("Євангельське читання недоступне.","Gospel reading unavailable."):
+                p.tr("На цей день окремого євангельського читання не зазначено.","No separate Gospel reading is listed for this day.");
+            return quoteCard(p,qualifier,text,"",label+" · "+text,
+                "open_gospel_readings","widget-gospel");
+        }
+        WidgetGospelQuote.Quote quote=WidgetGospelQuote.forKey(p.c,key,p.en);
+        String source=quote==null?WidgetPanels.reference(WidgetGospelQuote.localKey(key,p.en),p.en):quote.reference;
+        String text=quote==null?p.tr("Текст читання недоступний.","Reading text unavailable."):quote.text;
+        // Retain the source qualifier only for genuinely reference-only
+        // readings. The actual first verse and selected date are exact.
+        return quoteCard(p,qualifier,text,source,(reference?qualifier:label)+" · "+text+" · "+source,
+            "open_gospel_readings","widget-gospel");
+    }
+
+    /** Daily Scripture is a separate exact, source-verified editorial quote. */
     static RemoteViews bible(Context c,int id,float width,float height){
         return bibleForDate(c,id,width,height,CalendarPreferences.date(c,ChurchDate.today()));
     }
     static RemoteViews bibleForDate(Context c,int id,float width,float height,ChurchDate day){
-        Panel p=new Panel(c,id,width,height,210,142,day);
+        Panel p=new Panel(c,id,width,height,180,82,day);
         BibleQuoteCycle.Quote q=BibleQuoteCycle.select(day.jdn,day.calendarStyle,p.en);
-        String title=p.tr("Цитата зі Святого Письма","Daily Scripture");
-        WidgetHighlightText.Measure m=p.measure(p.innerW);
-        // Reserve the complete, independent reference before sizing the quote.
-        WidgetHighlightText.Fit foot=WidgetHighlightText.one(q.citation(p.en),m,p.font(13),p.floor(11),false,p.innerH);
-        int footer=p.height(m,foot,false);
-        WidgetHighlightText.Fit hd=heading(p,title,p.innerW,Math.max(0,p.innerH/4));
-        int bodyRoom=Math.max(0,p.innerH-p.height(m,hd,true)-footer-p.dp(4));
-        int target=p.font(p.compact?15:p.height>=220?21:p.height>=160?18:16);
-        int floor=p.floor(p.compact?12:13);
-        WidgetHighlightText.Fit text=BibleQuoteLayout.fit(q.text,m,target,floor,bodyRoom);
-        // Very small hosts should prefer meaningful quotation text over a
-        // redundant title; never expend the citation space on typography.
-        if(text.shown==0||hd.shown==0){
-            WidgetHighlightText.Fit larger=BibleQuoteLayout.fit(q.text,m,target,floor,
-                Math.max(0,p.innerH-footer-p.dp(3)));
-            if(larger.text.length()>=text.text.length()||hd.shown==0){
-                hd=new WidgetHighlightText.Fit("",11,0,0,1);
-                text=larger;
-            }
-        }
-        RemoteViews v=p.create(R.layout.widget_highlight);
-        p.bind(v,R.id.widget_highlight_title,hd,p.accent,title+" · "+q.theme);
-        p.bind(v,R.id.widget_highlight_body,text,p.ink,q.text+" · "+q.citation(p.en));
-        p.bind(v,R.id.widget_highlight_footer,foot,p.accent,q.citation(p.en));
-        Intent open=DailyReminder.openIntent(c,day.jdn).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            .putExtra(DailyBibleQuote.OPEN_EXTRA,true)
-            .setData(android.net.Uri.parse("upckpcalendar://widget-scripture/"+id+"/"+day.jdn));
-        v.setOnClickPendingIntent(R.id.widget_card,PendingIntent.getActivity(c,id,open,
-            PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE));
-        return v;
+        return quoteCard(p,"",q.text,q.citation(p.en),q.text+" · "+q.citation(p.en),
+            DailyBibleQuote.OPEN_EXTRA,"widget-scripture");
     }
 
     static RemoteViews thought(Context c,int id,float width,float height){
@@ -377,16 +387,18 @@ final class WidgetHighlights {
     // hides the actual daily quotation or its attribution.
     static RemoteViews thoughtForSelection(Context c,int id,float width,float height,ChurchDate day,
             String[] selected,boolean alternate){
-        Panel p=new Panel(c,id,width,height,236,176,day);
+        Panel p=new Panel(c,id,width,height,180,104,day);
         String title=p.c.getString(R.string.widget_thought_name);
         String source=selected==null?p.tr("Вивірена офлайн-збірка недоступна.",
             "The reviewed offline collection is unavailable."):
             selected[1]+"\n("+selected[2]+(selected[3].isEmpty()?"":" · "+selected[3])+")";
         String excerpt=selected==null?"":selected[4];
         WidgetHighlightText.Measure m=p.measure(p.innerW);
-        WidgetHighlightText.ThoughtFit fit=WidgetHighlightText.thought(m,source,excerpt,
-            p.font(p.height>=210?15:13),p.font(p.height>=230?22:p.height>=176?18:15),
-            p.floor(11),p.floor(12),p.innerH,p.dp(3));
+        // Allow wrapping naturally instead of forcing one separate line
+        // for the author; preserve the exact two-line citation in TalkBack.
+        String visibleSource=source.replace('\n',' ');
+        WidgetHighlightText.ThoughtFit fit=WidgetHighlightText.thought(m,visibleSource,excerpt,
+            sourceTarget(p),quoteTarget(p),p.floor(11),p.floor(12),p.innerH,p.dp(3));
         WidgetHighlightText.Fit xf=fit.quote,sf=fit.source;
         RemoteViews v=p.create(R.layout.widget_thought);
         v.setViewVisibility(R.id.widget_thought_title,View.GONE);
@@ -398,7 +410,8 @@ final class WidgetHighlights {
         v.setContentDescription(R.id.widget_card,title+" · "+ChurchDate.full(day.civil,day.locale)
             +"\n"+excerpt+"\n"+source);
         Intent open=DailyReminder.openIntent(c,day.jdn).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            .putExtra("open_daily_thought",true);
+            .putExtra("open_daily_thought",true)
+            .setData(android.net.Uri.parse("upckpcalendar://widget-fathers/"+id+"/"+day.jdn));
         v.setOnClickPendingIntent(R.id.widget_card,PendingIntent.getActivity(c,id,open,
             PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE));
         return v;

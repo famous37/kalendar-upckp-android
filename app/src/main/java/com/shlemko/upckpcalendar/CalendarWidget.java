@@ -85,11 +85,11 @@ public class CalendarWidget extends AppWidgetProvider {
         updateProvider(context,manager,PaschaWidget.class,R.layout.widget_pascha);
         updateProvider(context,manager,FastingWidget.class,R.layout.widget_highlight);
         updateProvider(context,manager,UpcomingWidget.class,R.layout.widget_highlight);
-        updateProvider(context,manager,GospelWidget.class,R.layout.widget_highlight);
+        updateProvider(context,manager,GospelWidget.class,R.layout.widget_quote);
         updateProvider(context,manager,IconWidget.class,R.layout.widget_icon_highlight);
         updateProvider(context,manager,MonthWidget.class,R.layout.widget_month);
         updateProvider(context,manager,PatristicWidget.class,R.layout.widget_thought);
-        updateProvider(context,manager,BibleQuoteWidget.class,R.layout.widget_highlight);
+        updateProvider(context,manager,BibleQuoteWidget.class,R.layout.widget_quote);
         scheduleRollover(context);
     }
     private static void updateProvider(Context context,AppWidgetManager manager,Class<?> type,int layout){
@@ -109,9 +109,9 @@ public class CalendarWidget extends AppWidgetProvider {
     private static boolean panelKind(int kind){return kind==6||kind==7;}
     private static void render(Context context,AppWidgetManager manager,int id,int layout,int kind){
         Context c=CalendarPreferences.localized(context);
-        int defaultW=kind==6?180:kind==7||kind==8?210:kind==1||kind==5?132:kind>0?210:
+        int defaultW=kind==6?180:kind==1||kind==5?132:kind>0?180:
             layout==R.layout.widget_calendar_compact?130:layout==R.layout.widget_calendar_large?260:180;
-        int defaultH=kind==6?152:kind==7?150:kind==8?142:kind==1?64:kind==5?132:kind>0?120:
+        int defaultH=kind==6?152:kind==7?104:kind==1?64:kind==5?132:kind>0?82:
             layout==R.layout.widget_calendar_compact?62:layout==R.layout.widget_calendar_large?120:82;
         WidgetStyle.updateSized(c,manager,id,defaultW,defaultH,(w,h)->{
             if(kind==6)return MonthWidget.buildMonth(c,id,w,h);
@@ -247,9 +247,8 @@ public class CalendarWidget extends AppWidgetProvider {
         if(bodyVisible)views.setInt(R.id.widget_saints,"setMaxLines",
             Math.max(1,layoutOf(visible,bodyPaint,bodyWidth).getLineCount()));
         if(!bodyVisible&&!full.isEmpty())views.setContentDescription(R.id.widget_date,exactDate+" · "+full);
-        Intent open=new Intent(context,MainActivity.class);
-        open.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        open.putExtra("open_today",true);
+        Intent open=DailyReminder.openIntent(context,day.jdn).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            .setData(android.net.Uri.parse("upckpcalendar://widget-day/"+id+"/"+day.jdn));
         PendingIntent click=PendingIntent.getActivity(context,id,open,
             PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
         views.setOnClickPendingIntent(R.id.widget_card,click);

@@ -26,7 +26,7 @@ public class WidgetHighlightsLayoutTest {
                 for(int[] bounds:new int[][]{{112,54},{130,72},{132,64},{210,120},{260,210},{340,120},{132,132},{180,132},{320,230}}){
                     for(int kind=1;kind<=7;kind++){
                         if(kind==6||kind==1&&bounds[0]<112)continue;
-                        if(kind>=2&&kind<=4&&(bounds[1]<72||bounds[0]<130)||kind==5&&(bounds[1]<92||bounds[0]<100)||kind==7&&(bounds[0]<180||bounds[1]<132))continue;
+                        if(kind>=2&&kind<=4&&(bounds[1]<72||bounds[0]<130)||kind==5&&(bounds[1]<92||bounds[0]<100)||kind==7&&(bounds[0]<152||bounds[1]<92))continue;
                         RemoteViews views=kind==7?WidgetHighlights.thoughtForDate(c,6151,bounds[0],bounds[1],day):
                             WidgetHighlights.viewsForDate(c,6151,bounds[0],bounds[1],kind,day);
                         View root=views.apply(c,new FrameLayout(c));
@@ -84,6 +84,65 @@ public class WidgetHighlightsLayoutTest {
                 View gospel=WidgetHighlights.viewsForDate(c,6152,130,72,4,gap).apply(c,new FrameLayout(c));
                 TextView title=gospel.findViewById(R.id.widget_highlight_title);
                 assertTrue(title.getText().toString().startsWith(en?"Reference":"Довідка"));
+                for(CalendarStyle style:CalendarStyle.values()){
+                    for(int j:new int[]{style.pascha(2027),style.pascha(2027)+49,style.jdn(2027,12,25),
+                            CalendarMath.gregorianToJdn(2028,2,29)}){
+                        ChurchDate day=new ChurchDate(j,style,locale);
+                        java.util.List<String> rawRows;
+                        try{rawRows=Highlights.rows(c,CalendarData.load(c),new ChurchDate(j,style,java.util.Locale.ENGLISH),4);}
+                        catch(Exception failure){throw new AssertionError(failure);}
+                        String key=WidgetGospelQuote.firstKey(rawRows);
+                        if(key.isEmpty())continue;
+                        WidgetGospelQuote.Quote wanted=WidgetGospelQuote.forKey(c,key,en);assertNotNull(wanted);
+                        for(int[] size:new int[][]{{130,72},{180,82},{320,230}}){
+                            View view=WidgetHighlights.viewsForDate(c,6152,size[0],size[1],4,day).apply(c,new FrameLayout(c));
+                            float scale=c.getResources().getDisplayMetrics().density;
+                            int width=Math.round(scale*size[0]),height=Math.round(scale*size[1]);
+                            view.measure(View.MeasureSpec.makeMeasureSpec(width,View.MeasureSpec.EXACTLY),
+                                View.MeasureSpec.makeMeasureSpec(height,View.MeasureSpec.EXACTLY));view.layout(0,0,width,height);
+                            TextView quote=view.findViewById(R.id.widget_highlight_body),ref=view.findViewById(R.id.widget_highlight_footer);
+                            assertEquals(wanted.reference,ref.getContentDescription().toString());
+                            assertEquals(wanted.text+" · "+wanted.reference,quote.getContentDescription().toString());
+                            assertFalse(quote.getText().toString().isEmpty());
+                            assertTrue(quote.getLayout().getHeight()<=quote.getHeight());
+                            assertEquals(wanted.reference,ref.getText().toString());
+                            assertTrue(ref.getLayout().getHeight()<=ref.getHeight());
+                            BibleQuoteWidgetRenderingTest.assertGrouped(view,quote,ref,scale);
+                            assertTrue(view.hasOnClickListeners()&&view.isClickable());
+                        }
+                    }
+                }
+
+                ChurchDate noGospel=new ChurchDate(CalendarMath.gregorianToJdn(2027,2,3),CalendarStyle.GREGORIAN,locale);
+                View missing=WidgetHighlights.viewsForDate(c,6152,180,82,4,noGospel).apply(c,new FrameLayout(c));
+                TextView missingText=missing.findViewById(R.id.widget_highlight_body);
+                assertEquals(en?"No separate Gospel reading is listed for this day.":
+                    "На цей день окремого євангельського читання не зазначено.",
+                    missingText.getContentDescription().toString());
+                assertEquals(View.GONE,missing.findViewById(R.id.widget_highlight_footer).getVisibility());
+                // Explicit per-widget palettes: no change to the launcher-wide
+                // theme or an existing user's widget instance preferences.
+                android.content.SharedPreferences prefs=WidgetStyle.prefs(c);
+                final int paletteId=1923041868;String paletteKey="style_"+paletteId;
+                boolean had=prefs.contains(paletteKey);int previous=prefs.getInt(paletteKey,0);
+                try{
+                    for(int theme=1;theme<=3;theme++){
+                        prefs.edit().putInt(paletteKey,theme*10).commit();
+                        ChurchDate real=new ChurchDate(CalendarStyle.JULIAN.pascha(2027),CalendarStyle.JULIAN,locale);
+                        for(int[] b:new int[][]{{180,104},{360,260}}){
+                            View bible=WidgetHighlights.bibleForDate(c,paletteId,b[0],b[1],real).apply(c,new FrameLayout(c));
+                            View fathers=WidgetHighlights.thoughtForDate(c,paletteId,b[0],b[1],real).apply(c,new FrameLayout(c));
+                            View gos=WidgetHighlights.viewsForDate(c,paletteId,b[0],b[1],4,real).apply(c,new FrameLayout(c));
+                            int ink=android.graphics.Color.parseColor(ThemeTokens.ink(theme!=1));
+                            assertEquals(ink,((TextView)bible.findViewById(R.id.widget_highlight_body)).getCurrentTextColor());
+                            assertEquals(ink,((TextView)fathers.findViewById(R.id.widget_thought_excerpt)).getCurrentTextColor());
+                            assertEquals(ink,((TextView)gos.findViewById(R.id.widget_highlight_body)).getCurrentTextColor());
+                            assertNotNull(bible.getBackground());assertNotNull(fathers.getBackground());assertNotNull(gos.getBackground());
+                        }
+                    }
+                }finally{
+                    if(had)prefs.edit().putInt(paletteKey,previous).commit();else prefs.edit().remove(paletteKey).commit();
+                }
                 // Synthetic deterministic sample tests layout; never enters real corpus.
                 String[] selected={en?"Mt5:1-12":"Мф5:1-12",en?"Test author":"Автор для перевірки",
                     en?"Test title of a cited work":"Назва цитованого твору",en?"vol. 1, p. 12":"т. 1, с. 12",

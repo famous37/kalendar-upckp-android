@@ -140,7 +140,7 @@ final class OfflinePacks {
         }
     }
     static String[] prayerbookFiles(){
-        return new String[]{PrayerBookCorpus.ASSET,"prayerbook-rights.md",PrayerBookTranslit.ASSET,PrayerBookPresentation.ASSET};
+        return new String[]{PrayerBookCorpus.ASSET,"prayerbook-rights.md",PrayerBookTranslit.ASSET,PrayerBookPresentation.ASSET,PrayerBookSections.ASSET};
     }
     private List<Pack> inventory(Context context){
         List<Pack> list=new ArrayList<>();
@@ -155,7 +155,7 @@ final class OfflinePacks {
         if(shelf!=null)list.add(shelf);
         list.add(new Pack(en?"Readings in Ukrainian":"Читання українською",2,"readings-uk.json","psalter-uk.json"));
         list.add(new Pack(en?"Readings in English":"Читання англійською",2,"readings-en.json","psalter-en.json"));
-        list.add(new Pack(en?"Orthodox prayer book":"Православний молитовник",4,prayerbookFiles()));
+        list.add(new Pack(en?"Orthodox prayer book":"Православний молитовник",prayerbookFiles().length,prayerbookFiles()));
         list.add(new Pack(en?"Typefaces":"Шрифти",3,"fonts/NotoSerif-Regular.ttf","fonts/NotoSerif-Bold.ttf","fonts/LICENSE.txt"));
         for(String lang:new String[]{"uk","en"}){
             String title="uk".equals(lang)?(en?"Commentaries in Ukrainian":"Тлумачення українською"):

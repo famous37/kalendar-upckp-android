@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@id/widget_card" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:gravity="center_vertical" android:padding="6dp" android:background="@drawable/widget_background">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical" android:visibility="gone">
+        <TextView android:id="@id/widget_thought_title" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:includeFontPadding="false" android:fontFamily="sans-serif"
+            android:textStyle="bold" android:textSize="16sp" android:maxLines="3" android:ellipsize="end"
+            android:breakStrategy="simple" android:hyphenationFrequency="none"/>
+        <TextView android:id="@id/widget_thought_toggle" android:layout_width="wrap_content" android:layout_height="48dp"
+            android:minWidth="48dp" android:layout_marginStart="4dp" android:paddingStart="6dp" android:paddingEnd="6dp"
+            android:gravity="center" android:fontFamily="sans-serif" android:textStyle="bold" android:textSize="13sp"
+            android:maxLines="1" android:ellipsize="end" android:focusable="true"/>
+    </LinearLayout>
+    <TextView android:id="@id/widget_thought_excerpt" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:includeFontPadding="false" android:gravity="start"
+        android:fontFamily="sans-serif" android:textSize="16sp" android:text="@string/widget_preview_fathers_quote" android:textColor="#F4EBDB" android:ellipsize="end"
+        android:breakStrategy="simple" android:hyphenationFrequency="none"/>
+    <TextView android:id="@id/widget_thought_source" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="3dp" android:includeFontPadding="false" android:fontFamily="sans-serif"
+        android:textSize="12sp" android:text="@string/widget_preview_fathers_source" android:textColor="#DDC39D" android:ellipsize="end" android:breakStrategy="simple" android:hyphenationFrequency="none"/>
+</LinearLayout>

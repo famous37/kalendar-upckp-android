@@ -102,6 +102,12 @@ public class NextCalendarTest {
         });
         title("Житіє");
         title(expectedTitle+" · "+expectedPeriod);
+        // The real sample and full shelf share through the same pinned,
+        // accessible top action, never the previous duplicate bottom button.
+        onView(withTagValue(is((Object)"life_share"))).inRoot(isDialog())
+            .check(matches(allOf(isDisplayed(),isClickable(),withContentDescription("Поділитися житієм"))));
+        onView(withText("Поділитися житієм")).inRoot(isDialog())
+            .check(androidx.test.espresso.assertion.ViewAssertions.doesNotExist());
         pressBack();
         rule.getScenario().onActivity(a->assertEquals(selected,a.date.jdn));
     }
