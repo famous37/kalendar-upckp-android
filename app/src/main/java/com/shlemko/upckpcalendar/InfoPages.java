@@ -20,7 +20,8 @@ final class InfoPages {
         final int size=index;
         boolean en=CalendarPreferences.language(a).getLanguage().equals("en");
         page=section(root,0,R.drawable.ic_month,en?"Calendar and language":"Календар і мова",en);
-        String[] styles=a.getResources().getStringArray(R.array.calendar_styles);
+        String[] styles=a.getResources().getStringArray(R.array.calendar_styles).clone();
+        styles[CalendarStyle.GREGORIAN.ordinal()]=en?"Gregorian (Finnish Paschalion)":"Григоріанський (фінська пасхалія)";
         int style=CalendarPreferences.style(a).ordinal();
         page.addView(ui.link(R.drawable.ic_month,a.getString(R.string.calendar_style),styles[style],()->CalendarDialog.choose(a,a.getString(R.string.calendar_style),styles,style,which->{
                 a.prefs.edit().putInt("calendar_style",which).apply();CalendarWidget.refreshAll(a);a.recreate();
@@ -145,6 +146,10 @@ final class InfoPages {
         ui.above(page,ui.body(CalendarPreferences.language(a).getLanguage().equals("en")?
                 "Lives of the saints · Blahovist, Nasha Parafiia, Orthodox Church in America, Kharkiv Theological Seminary, Kyiv-Pechersk Patericon, Orthodox Encyclopaedia, Athos Guide, Kyiv-Mohyla Academy Museum.\nEnglish edition · Translated from Ukrainian with HPLT and OPUS. Editorial review is ongoing.":
                 "Житія святих · «Благовіст», «Наша Парафія», Православна Церква в Америці, Харківська духовна семінарія, Києво-Печерський патерик, «Православна енциклопедія», Athos Guide, Музей Києво-Могилянської академії.\nАнглійське видання · Переклад з української за допомогою HPLT та OPUS. Триває редакційна перевірка.",ui.ink),10);
+        boolean en=CalendarPreferences.language(a).getLanguage().equals("en");
+        page.addView(ui.link(R.drawable.ic_book,en?"Calendar sources":"Джерела календаря","",()->{
+            a.openArticle();a.showArticleSection(4);
+        }));
         page.addView(ui.link(R.drawable.ic_book,a.getString(R.string.licenses),"",this::credits));
         page.addView(ui.link(R.drawable.ic_info,a.getString(R.string.about_privacy),"",()->ExternalLinks.open(a,ExternalLinks.PRIVACY)));
         return ui.scroll(page);

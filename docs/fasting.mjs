@@ -38,8 +38,8 @@ export function countdown(j,style,tr,fd){
     tr('Днів до початку · ','Days until it begins · ')+p.days+' · '+date;
 }
 const calendarLabel=(e,tr,hide)=>displayFast(e.fasting||tr('Піст не зазначено','No fast marked'),hide);
-const unverified=tr=>tr('Для західної пасхалії ступінь посту не звірено.',
-    'The fasting degree has not been verified for the Western Paschalion.');
+const unverified=tr=>tr('Докладний харчовий устав фінської пасхалії в цьому виданні не звірено.',
+    'The detailed dietary rules of the Finnish Paschalion have not been verified in this edition.');
 
 // Filter the visible copy only. Search, service calculations and paper
 // editions consume the original rows without losing any rubrics.

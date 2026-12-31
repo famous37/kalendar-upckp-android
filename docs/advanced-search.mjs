@@ -158,8 +158,8 @@ export function showAdvancedSearch({state,tr,open,esc,fd,weekday,androidDetails,
     '<label>'+tr('Ступінь посту','Fasting degree')+'<select name="fast">'+options(fasts)+'</select></label>')+
     '<label style="display:flex;align-items:center;gap:.7rem"><input name="wedding" type="checkbox" style="width:1.4rem;height:1.4rem;min-height:0;flex:none">'+
     tr('Лише можливі дні вінчання','Possible wedding dates only')+'</label>'+
-    '<p class="muted">'+hint+(style===2?' '+tr('Григоріянська пасхалія не звірена зі слов’янським уставом.',
-      'The Gregorian Paschalion has not been verified against the Slavonic rubrics.'):'')+'</p>'+
+    '<p class="muted">'+hint+(style===2?' '+tr('Фінська православна пасхалія: пошук охоплює лише наявні джерельні дані.',
+      'Finnish Orthodox Paschalion: search covers only the available sourced data.'):'')+'</p>'+
     '<button class="paperBtn" type="submit">'+submit+'</button><p role="status"></p><div class="lookup-results"></div></form>','advanced');
   const form=document.getElementById('advancedCalendar'),f=form.elements;
   const status=form.querySelector('[role=status]'),results=form.querySelector('.lookup-results'),button=form.querySelector('button');

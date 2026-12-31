@@ -386,7 +386,7 @@ function settings(){
  const group=(id,icon,name,body)=>'<details data-group="'+id+'" class="pref-group"'+(expanded.has(id)?' open':'')+'><summary>'+ico(icon)+'<span>'+name+'</span>'+ico('right')+'</summary>'+body+'</details>';
  const tool=(action,icon,label)=>'<button type="button" class="pref-tool" data-action="'+action+'"'+
   (action==='offline'?' id="offlineArt"':'')+'>'+ico(icon)+'<span>'+label+'</span>'+ico('right')+'</button>';
- const calendar=field('style',tr('Календарний стиль','Calendar style'),['julian','revised','gregorian'].map(k=>[k,styleLabel(k)]))+
+ const calendar=field('style',tr('Календарний стиль','Calendar style'),['julian','revised','gregorian'].map(k=>[k,k==='gregorian'?tr('Григоріанський (фінська пасхалія)','Gregorian (Finnish Paschalion)'):styleLabel(k)]))+
   field('church',tr('Основна дата','Primary date'),[['true',tr('Церковна','Church')],['false',tr('Цивільна','Civil')]])+
   field('lang',tr('Мова','Language'),[['system',tr('За мовою системи','System default')],['uk','Українська'],['en','English']],state.langPref);
  const display=tool('dayLayout','book',tr('Вигляд дня','Day layout'))+
@@ -410,6 +410,7 @@ function settings(){
   group('files','bookmark',tr('Дані й довідка','Data and help'),tool('backup','bookmark',tr('Резервна копія','Local backup'))+
     tool('offline','download',tr('Матеріяли офлайн','Offline content'))+
     tool('article','info',tr('Про календар','About the calendar'))+
+    tool('article:4','book',tr('Джерела календаря','Calendar sources'))+
     tool('restoreLives','book',tr('Житія офлайн','Offline lives')))+
   '<footer class="muted">'+tr('Юліанський календар присвячено пам’яті Патріарха Філарета. Розробник: Василь Шлемко.','The Julian calendar is dedicated to the memory of Patriarch Filaret. Developer: Vasyl Shlemko.')+' · ' + PREVIEW_VERSION + '<br><a href="./privacy-calendar.html">'+tr('Політика конфіденційності','Privacy policy')+'</a></footer></div>','settings');
 }

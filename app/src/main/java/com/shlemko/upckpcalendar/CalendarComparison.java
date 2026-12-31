@@ -44,8 +44,8 @@ final class CalendarComparison {
     static void show(MainActivity a,int initialYear) {
         CalendarUi ui=a.ui;
         boolean en=CalendarPreferences.language(a).getLanguage().equals("en");
-        String[] labels=en ? new String[]{"Julian · traditional Pascha","Revised Julian · traditional Pascha","Gregorian · Western Pascha"} :
-            new String[]{"Юліанський · традиційна пасхалія","Новоюліанський · традиційна пасхалія","Григоріанський · західна пасхалія"};
+        String[] labels=en ? new String[]{"Julian · traditional Pascha","Revised Julian · traditional Pascha","Gregorian · Finnish Paschalion"} :
+            new String[]{"Юліанський · традиційна пасхалія","Новоюліанський · традиційна пасхалія","Григоріанський · фінська пасхалія"};
         LinearLayout body=ui.page();
         LinearLayout control=ui.row();control.addView(ui.text(en?"Civil year":"Цивільний рік",CONTROL_SP,ui.ink),ui.flex());
         EditText year=ui.field();year.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);year.setTypeface(ui.controlFont());

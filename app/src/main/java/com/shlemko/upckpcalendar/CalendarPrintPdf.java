@@ -99,7 +99,7 @@ final class CalendarPrintPdf {
     private String month(int m){return o.en()?new java.text.DateFormatSymbols(Locale.ENGLISH).getMonths()[m-1]:ChurchDate.MONTH_NAMES[m-1];}
     private String title(){return o.mode==FULL||o.mode==LIVES?tr("Православний богослужбовий календар","Orthodox Liturgical Calendar"):tr("Православний календар","Orthodox Calendar");}
     private String period(){return o.month==0?String.valueOf(o.year):month(o.month)+" "+o.year;}
-    private String style(){return o.style==CalendarStyle.JULIAN?tr("Юліанський календар","Julian calendar"):o.style==CalendarStyle.REVISED_JULIAN?tr("Новоюліанський календар","Revised Julian calendar"):tr("Григоріанський календар","Gregorian calendar");}
+    private String style(){return o.style==CalendarStyle.JULIAN?tr("Юліанський календар","Julian calendar"):o.style==CalendarStyle.REVISED_JULIAN?tr("Новоюліанський календар","Revised Julian calendar"):tr("Григоріанський календар · фінська пасхалія","Gregorian calendar · Finnish Paschalion");}
     private String pascha(){return tr("Пасха Христова: ","Pascha: ")+ChurchDate.full(CalendarMath.fromJulianDayGregorian(o.style.pascha(o.year)),o.locale);}
     private String paschaCaption(){return tr("Пасха Христова · ","Pascha · ")+ChurchDate.full(CalendarMath.fromJulianDayGregorian(o.style.pascha(o.year)),o.locale);}
     private String author(){return tr("Уклав і розробив Василь Шлемко","Compiled and designed by Vasyl Shlemko");}
@@ -1514,6 +1514,9 @@ final class CalendarPrintPdf {
         friezePattern(30,ph-27,pw-60,pw>ph?6.5f:6,seq);
         sign(mid,pw>ph?62.5f:88.5f,pw>ph?9:11,2,gold);
         fitCenter(paschaCaption(),mid,ph*.26f,18,pw-60,wine,serifBold);
+        if(o.style==CalendarStyle.GREGORIAN)
+            fitCenter(tr("Пасхалія: Фінляндська Православна Церква · ort.fi",
+                "Paschalion: Orthodox Church of Finland · ort.fi"),mid,ph*.299f,9,pw-60,ink,serif);
         float x=pw*.18f,top=ph*.32f,width=pw*.64f,height=ph*.41f;
         bookFastingPanel(x,top,width,height);
         friezePattern(pw*.22f,ph*.78f,pw*.56f,2.5f,new int[]{3,3,3,3,3,3,3});

@@ -121,8 +121,8 @@ export function createOverview({state,tr,open,esc,rec,exactTitles,styleLabel,fd,
         return '<section class="ov-card">'+heading+'<p class="ov-date">'+esc(fd(e.old))+'</p>'+
           '<p>'+esc(names)+'</p>'+memorialLine(memorialOf(e),names)+'<p class="muted">'+tr('За календарем · ','Calendar · ')+esc(fast)+'</p>'+
           (status?'<p class="muted" style="white-space:pre-line">'+esc(status)+'</p>':'')+
-          (style==='gregorian'?'<p class="muted">'+tr('Західна пасхалія. Читання подано в межах наявних календарних даних.',
-            'Western Paschalion. Readings follow the limits of the available calendar.')+'</p>':'')+
+          (style==='gregorian'?'<p class="muted">'+tr('Фінська православна пасхалія. Читання й устав подано в межах звірених джерел.',
+            'Finnish Orthodox Paschalion. Readings and rubrics are shown as far as the available sources establish them.')+'</p>':'')+
           '<details data-rubrics="'+i+'"><summary>'+tr('Читання та устав','Readings and rubrics')+'</summary><div></div></details></section>';
       }catch{return '<section class="ov-card">'+heading+'<p>'+failed()+'</p></section>'}
     });

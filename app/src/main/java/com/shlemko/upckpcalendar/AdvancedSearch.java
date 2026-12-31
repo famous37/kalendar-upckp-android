@@ -234,8 +234,8 @@ final class AdvancedSearch {
         ui.above(body,wedding,12);
         String hint=tr("Лише прямо зазначені служби. Можливі дні вінчання звірте зі своєю парафією.",
                 "Only explicitly listed services are shown. Confirm possible wedding dates with your parish.");
-        if(style==CalendarStyle.GREGORIAN)hint+=tr(" Григоріянська пасхалія не звірена зі слов’янським уставом.",
-                " The Gregorian Paschalion has not been verified against the Slavonic rubrics.");
+        if(style==CalendarStyle.GREGORIAN)hint+=tr(" Фінська православна пасхалія: пошук охоплює лише наявні джерельні дані.",
+                " Finnish Orthodox Paschalion: search covers only the available sourced data.");
         ui.above(body,ui.metadata(hint,ui.muted),8);
         button=ui.button(find(),this::start);
         ui.above(body,button,14);

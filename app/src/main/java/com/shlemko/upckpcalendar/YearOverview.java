@@ -368,8 +368,8 @@ public final class YearOverview {
             String countdown=FastingPeriod.countdown(cd);
             if(!countdown.isEmpty())ui.above(box,ui.metadata(countdown,ui.muted),4);
             if(s==CalendarStyle.GREGORIAN)ui.above(box,ui.metadata(
-                en?"Western Paschalion. Readings follow the limits of the available calendar.":
-                        "Західна пасхалія. Читання подано в межах наявних календарних даних.",ui.muted),4);
+                en?"Finnish Orthodox Paschalion. Readings and rubrics are shown as far as the available sources establish them.":
+                        "Фінська православна пасхалія. Читання й устав подано в межах звірених джерел.",ui.muted),4);
             box.addView(ui.link(R.drawable.ic_book,en?"Readings and rubrics":"Читання та устав","",()->LiturgicalDetails.show(a,cd)));
             ui.rule(box);
         }

@@ -349,6 +349,10 @@
           "text": "Calendar diversity reflects the different historical paths of Christian communities. Correct comparison requires attention to the fixed cycle, Paschal computation, rite and local calendar of saints. This survey does not claim to cover every independent community."
         },
         {
+          "kind": "p",
+          "text": "Finnish Orthodox Paschalion. In 2023 the Assembly of Bishops of the Orthodox Church of Finland confirmed its continued use of the Gregorian calendar. This app’s Gregorian mode calculates Pascha and its movable feasts according to that calendar model while retaining the UOC-KP menologion. It is not an official edition of the Finnish local menologion or complete service rubrics: readings, fasting and local service combinations are given according to the available verified sources. [19–23]"
+        },
+        {
           "kind": "h3",
           "text": "Sources and recommended reading"
         },
@@ -426,6 +430,26 @@
             {
               "url": "https://www.soc-wus.org/ourchurch/syriac%20calendar.htm",
               "text": "Syriac Orthodox Archdiocese. Liturgical Calendar of the Syriac Orthodox Church."
+            },
+            {
+              "url": "https://ort.fi/kirkkovuoden-kierto/",
+              "text": "Orthodox Church of Finland. The Church Year (Kirkkovuosi)."
+            },
+            {
+              "url": "https://ort.fi/wp-content/uploads/2024/01/Piispainkokouksen-lausunto-paasiaisen-ajankohdasta-kirkolliskokouksessa-2023_0.pdf",
+              "text": "Assembly of Bishops of the Orthodox Church of Finland. Statement on the date of Pascha, 2023."
+            },
+            {
+              "url": "https://ort.fi/kirkkovuoden-kierto/suuret-juhlat/",
+              "text": "Orthodox Church of Finland. Great Feasts (Suuret juhlat)."
+            },
+            {
+              "url": "https://ort.fi/kirkkovuoden-kierto/paastopaivat-ja-ajat/",
+              "text": "Orthodox Church of Finland. Fasting Days and Periods (Paastopäivät ja -ajat)."
+            },
+            {
+              "url": "https://ort.fi/jumalanpalveluskalenterit/",
+              "text": "Orthodox Church of Finland. Parish service schedules."
             }
           ]
         },
