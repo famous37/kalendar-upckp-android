@@ -12,6 +12,7 @@ const load=name=>import(pathToFileURL(join(preview,name+'.mjs')));
 const {initialize,day}=await load('android-engine');
 const {gJdn}=await load('calendar-core');
 const {targets}=await load('life-copy');
+const {dayLifeTarget}=await load('saint-library');
 initialize(...['calendar','calendar_en_2027','lectionary_cycle'].map(read));
 const links=data('saint-links'),editions=data('saint-editions');
 const local=new Set([...Object.keys(data('saint-lives-uk')),...data('saints-starter').map(s=>'@'+s.key)]);
@@ -42,7 +43,7 @@ for(let j=gJdn(2026,1,1);j<gJdn(2031,1,1);j++)for(let style=0;style<3;style++){
     // The same saint may appear as both a fixed and a moving title and again in the list.
     // Match the display rule. Do not collapse individual members of a group.
     const single=new Set();
-    const values=[...labels].map(label=>links[key]?.[label]??links['*']?.[label]).filter(id=>{
+    const values=[...labels].map(label=>dayLifeTarget(links,entry.old,label,['julian','revised','gregorian'][style])).filter(id=>{
       if(!id)return false;
       if(Array.isArray(id))return true;
       if(single.has(id))return false;

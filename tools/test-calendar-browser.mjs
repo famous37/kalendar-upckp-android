@@ -192,6 +192,27 @@ try {
     assert.equal(await pg.locator('.saint [data-action^="saint:"]').count(),0);
     await pg.close();
   }
+  // February 29 lives remain selectable when transferred to February 28.
+  // In leap years those lives must appear on their own date only.
+  for(const locale of ['uk-UA','en-GB']){
+    const pg=await browser.newPage({locale,viewport:{width:320,height:710},serviceWorkers:'block'});
+    const transferred=['prepodobnyy-kassian-rymlianyn','muchenyk-feoktyryst-spovidnyk','prepodobnyy-ioan-nazvanyy-varsonofiiem-iepyskop-damaskyy'];
+    for(const style of ['julian','revised','gregorian']){
+      const common=style==='julian'?'2027-03-13':'2027-02-28';
+      const leap28=style==='julian'?'2028-03-12':'2028-02-28';
+      const leap29=style==='julian'?'2028-03-13':'2028-02-29';
+      await pg.goto(base+'#date='+common+'&style='+style);
+      for(const id of transferred)await pg.locator('.saint [data-action="life:'+id+'"]').waitFor();
+      await pg.locator('.saint [data-action="life:prepodobnyy_vasyliy_spovidnyk"]').waitFor();
+      await pg.goto(base+'#date='+leap28+'&style='+style);
+      await pg.reload();
+      await pg.locator('.saint [data-action="life:prepodobnyy_vasyliy_spovidnyk"]').waitFor();
+      for(const id of transferred)assert.equal(await pg.locator('.saint [data-action="life:'+id+'"]').count(),0);
+      await pg.goto(base+'#date='+leap29+'&style='+style);
+      for(const id of transferred)await pg.locator('.saint [data-action="life:'+id+'"]').waitFor();
+    }
+    await pg.close();
+  }
   // A running page must cross midnight including year boundaries. A shared date is fixed.
   for(const pinned of [false,true]){
     const pg=await browser.newPage({locale:'uk-UA',timezoneId:'UTC',serviceWorkers:'block'});

@@ -82,8 +82,8 @@ public final class MainActivity extends Activity {
         prefs = getSharedPreferences("calendar_settings", MODE_PRIVATE);
         ChurchDate.style=CalendarPreferences.style(this);
         ChurchDate.language=CalendarPreferences.language(this);
-        articleLastSection=Math.max(-1,Math.min(4,prefs.getInt("article_last_section",-1)));
-        articleLastScroll=Math.max(0,prefs.getInt("article_last_scroll",0));
+        articleLastSection=Math.max(-1,Math.min(4,CalendarPreferences.readInt(prefs,"article_last_section",-1)));
+        articleLastScroll=Math.max(0,CalendarPreferences.readInt(prefs,"article_last_scroll",0));
         try { data = CalendarData.load(this); }
         catch (Exception e) {
             new AlertDialog.Builder(this).setMessage(getString(R.string.load_failed))
@@ -91,15 +91,15 @@ public final class MainActivity extends Activity {
             return;
         }
         observedToday = ChurchDate.today();
-        int last = prefs.contains("civil_jdn") ? prefs.getInt("civil_jdn", observedToday)
-                : ChurchDate.fromMillis(prefs.getLong("last_selected_day", System.currentTimeMillis()));
-        if (last == prefs.getInt("seen_today", observedToday) || getIntent().getBooleanExtra("open_today", false)) last = observedToday;
+        int previous=CalendarPreferences.selectedDay(prefs,observedToday);
+        int last=previous;
+        if (last == CalendarPreferences.readInt(prefs,"seen_today",observedToday) || getIntent().getBooleanExtra("open_today", false)) last = observedToday;
         int reminderDay=DailyReminder.targetDay(getIntent());
         if (reminderDay!=0) last=reminderDay;
         date = new ChurchDate(last);
-        boolean sameDay=last==prefs.getInt("civil_jdn",last);
-        dayFirst=sameDay?Math.max(0,prefs.getInt("day_first",0)):0;
-        dayScroll=sameDay && prefs.contains("day_first")?prefs.getInt("last_scroll",0):0;
+        boolean sameDay=last==previous;
+        dayFirst=sameDay?Math.max(0,CalendarPreferences.readInt(prefs,"day_first",0)):0;
+        dayScroll=sameDay && prefs.contains("day_first")?CalendarPreferences.readInt(prefs,"last_scroll",0):0;
         monthAnchor = date.jdn;
         lastMonthDay=date.jdn;
         if (saved != null) {
@@ -217,7 +217,7 @@ public final class MainActivity extends Activity {
             ImageView mark = ui.image(R.drawable.ic_cross_book, ui.accent);
             ui.pad(mark, 0, 0, 0, 0);
             bar.addView(mark, ui.box(28,28));
-            if (!compactBrand&&prefs.getBoolean("decor",true)) {
+            if (!compactBrand&&CalendarPreferences.readBoolean(prefs,"decor",true)) {
                 View divider = new View(this); divider.setBackgroundColor(ui.border);
                 LinearLayout.LayoutParams lp=ui.box(1,25);lp.leftMargin=ui.dp(10);bar.addView(divider,lp);
             }
@@ -352,7 +352,7 @@ public final class MainActivity extends Activity {
     void render() {
         int base=android.graphics.Color.parseColor(ThemeTokens.accent(ui.dark));
         ChurchDate shown=screen==Screen.MONTH ? new ChurchDate(monthAnchor) : date;
-        ui.accent=prefs.getBoolean("seasonal",false)?DayAppearance.accent(shown,ui.dark,base):base;
+        ui.accent=CalendarPreferences.readBoolean(prefs,"seasonal",false)?DayAppearance.accent(shown,ui.dark,base):base;
         toolbar();
         navigation();
         CalendarMotion.reset(pageView);
@@ -537,7 +537,7 @@ public final class MainActivity extends Activity {
     }
     int browseYear(boolean search){
         int value=search?searchYear:favoritesYear;
-        return value>0?value:date.civil[0];
+        return value>=1&&value<=9999?value:date.civil[0];
     }
     void openRelatedDay(int jdn){
         if(screen!=Screen.DAY||date.jdn==jdn||!DateNavigation.supported(jdn))return;
@@ -606,7 +606,10 @@ public final class MainActivity extends Activity {
         }
     }
     @Override public void onBackPressed() { back(); }
-    Set<String> favorites() { return prefs.getStringSet("favorite_old_dates", Collections.emptySet()); }
+    Set<String> favorites() {
+        try { return prefs.getStringSet("favorite_old_dates", Collections.emptySet()); }
+        catch(ClassCastException invalid){return Collections.emptySet();}
+    }
     boolean isFavorite(ChurchDate day) { return favorites().stream().anyMatch(day::matchesFavorite); }
     boolean toggleFavorite() {
         Set<String> keys = new HashSet<>(favorites());
@@ -729,6 +732,9 @@ public final class MainActivity extends Activity {
     private void checkToday() {
         int now = ChurchDate.today();
         if (observedToday == now || date == null) return;
+        // A clock/timezone broadcast can arrive while the user is reading a
+        // historical day or scrolling a list. Save the live viewport first.
+        remember();
         if (date.jdn == observedToday) {
             date = new ChurchDate(now);
             if (monthAnchor == observedToday) monthAnchor = now;

@@ -118,7 +118,9 @@ public final class CalendarData {
                 else if(d==f+1&&AnnunciationCycle.hasLeaveTaking(f))note=en?"Leavetaking of Annunciation":"Віддання Благовіщення";
             }
         }
-        return new Day(base.feast,names,note);
+        // Use the same canonical heading as the bilingual article index and WebEngine.
+        // The raw printed source remains unchanged in getOld().
+        return new Day(DayAppearance.title(base.feast,date.locale),names,note);
     }
     private Day localizedFixed(ChurchDate date) {
         int month=date.old[1],day=date.old[2];

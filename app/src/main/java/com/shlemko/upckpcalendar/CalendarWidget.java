@@ -131,7 +131,7 @@ public class CalendarWidget extends AppWidgetProvider {
         views.setInt(R.id.widget_card,"setBackgroundResource",
             style.background(context,dark));
         int accent=Color.parseColor(ThemeTokens.accent(dark)),ink=Color.parseColor(ThemeTokens.ink(dark));
-        if(context.getSharedPreferences("calendar_settings",0).getBoolean("seasonal",false))
+        if(CalendarPreferences.readBoolean(CalendarPreferences.prefs(context),"seasonal",false))
             accent=DayAppearance.accent(day,dark,accent);
         views.setTextColor(R.id.widget_date,ink); views.setTextColor(R.id.widget_saints,ink);
         views.setTextColor(R.id.widget_title,accent); views.setTextColor(R.id.widget_civil,accent);
@@ -270,7 +270,7 @@ public class CalendarWidget extends AppWidgetProvider {
         return s.replaceFirst("[.;]+$","");
     }
     private static Bitmap widgetIcon(Context context,ChurchDate day,int accent) {
-        Artwork.Work work=CalendarPreferences.prefs(context).getBoolean("show_icons",true)?Artwork.forDate(context,day):null;
+        Artwork.Work work=CalendarPreferences.readBoolean(CalendarPreferences.prefs(context),"show_icons",true)?Artwork.forDate(context,day):null;
         if(work!=null)try(InputStream in=context.getAssets().open("art/"+work.id+".webp")) {
             BitmapFactory.Options o=new BitmapFactory.Options();
             o.inSampleSize=Math.max(1,Integer.highestOneBit(Math.max(work.width,work.height)/128));

@@ -139,6 +139,24 @@ public class NextCalendarTest {
             assertTrue(entry.search.contains(CalendarIndex.fold(uk)));
         });
     }
+    @Test public void transferredLeapDayLivesKeepTheirOfflineLinks(){
+        rule.getScenario().onActivity(a->{
+            String key="prepodobnyy-kassian-rymlianyn";
+            String[] names={"Прп. Касіяна Римлянина (435)","Venerable John Cassian the Roman (435)."};
+            java.util.Locale[] languages={java.util.Locale.forLanguageTag("uk-UA"),java.util.Locale.ENGLISH};
+            for(CalendarStyle style:CalendarStyle.values())for(int i=0;i<names.length;i++){
+                ChurchDate common=new ChurchDate(style.jdn(2027,2,28),style,languages[i]);
+                ChurchDate leapEve=new ChurchDate(style.jdn(2028,2,28),style,languages[i]);
+                ChurchDate leap=new ChurchDate(style.jdn(2028,2,29),style,languages[i]);
+                assertTrue(common.record(a.data).saints.contains(names[i]));
+                assertEquals(key,LifeLinks.find(a,common,names[i]));
+                assertTrue(LifeLinks.forDay(a,common).contains(key));
+                assertFalse(leapEve.record(a.data).saints.contains(names[i]));
+                assertNull(LifeLinks.find(a,leapEve,names[i]));
+                assertEquals(key,LifeLinks.find(a,leap,names[i]));
+            }
+        });
+    }
     @Test public void fixedAndMovingNamesOpenOneText(){
         rule.getScenario().onActivity(a->{
             ChurchDate d=new ChurchDate(2462185,CalendarStyle.GREGORIAN,a.date.locale);

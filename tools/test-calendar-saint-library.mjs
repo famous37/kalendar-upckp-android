@@ -3,11 +3,28 @@ import {existsSync,readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {gJdn,styleDate,MIN_JDN,MAX_JDN} from '../docs/calendar-core.mjs';
-import {eventTarget,fixedTarget,saintIndex,lifePeriod,profileArtId,linkDay} from '../docs/saint-library.mjs';
+import {eventTarget,fixedTarget,saintIndex,lifePeriod,profileArtId,linkDay,dayLifeTarget} from '../docs/saint-library.mjs';
 
 const data=JSON.parse(readFileSync(new URL('../app/src/main/assets/saints-starter.json',import.meta.url),'utf8'));
 assert.ok(data.length>=66);
 const links=JSON.parse(readFileSync(new URL('../app/src/main/assets/saint-links.json',import.meta.url),'utf8'));
+// All transferred February 29 commemorations retain their own article links
+// in common church years, in both languages and all supported styles.
+for(const style of ['julian','revised','gregorian']){
+  for(const [name,id] of Object.entries(links['02-29'])){
+    assert.deepEqual(dayLifeTarget(links,[2027,2,28],name,style),id);
+    assert.deepEqual(dayLifeTarget(links,[2028,2,29],name,style),id);
+    assert.equal(dayLifeTarget(links,[2028,2,28],name,style),links['02-28']?.[name]??links['*']?.[name]);
+    assert.equal(dayLifeTarget(links,[2027,3,1],name,style),links['03-01']?.[name]??links['*']?.[name]);
+  }
+  for(const [name,id] of Object.entries(links['02-28']))assert.deepEqual(dayLifeTarget(links,[2027,2,28],name,style),id);
+}
+const transferTest={'02-28':{same:'direct'},'02-29':{same:'duplicate',x:'transferred'},'*':{x:'global'}};
+assert.equal(dayLifeTarget(transferTest,[1900,2,28],'x','julian'),'global');
+assert.equal(dayLifeTarget(transferTest,[1900,2,28],'x','gregorian'),'transferred');
+assert.equal(dayLifeTarget(transferTest,[2800,2,28],'x','revised'),'transferred');
+assert.equal(dayLifeTarget(transferTest,[2800,2,28],'x','gregorian'),'global');
+assert.equal(dayLifeTarget(transferTest,[2027,2,28],'same','julian'),'direct');
 const stories=JSON.parse(readFileSync(new URL('../app/src/main/assets/saint-lives-uk.json',import.meta.url),'utf8'));
 const translated=JSON.parse(readFileSync(new URL('../app/src/main/assets/saint-lives-en.json',import.meta.url),'utf8'));
 assert.deepEqual(Object.keys(translated).sort(),Object.keys(stories).sort());

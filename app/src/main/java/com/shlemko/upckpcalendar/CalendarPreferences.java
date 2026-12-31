@@ -6,12 +6,31 @@ import java.util.Locale;
 final class CalendarPreferences {
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences("calendar_settings",0); }
     // Older or malformed preference types must not prevent app/widget startup.
-    private static int readInt(SharedPreferences p,String key,int fallback) {
+    static int readInt(SharedPreferences p,String key,int fallback) {
         try { return p.getInt(key,fallback); }
         catch(ClassCastException e) {
             try { return Integer.parseInt(p.getString(key,"")); }
             catch(ClassCastException|NumberFormatException invalid) { return fallback; }
         }
+    }
+    static boolean readBoolean(SharedPreferences p,String key,boolean fallback) {
+        try { return p.getBoolean(key,fallback); }
+        catch(ClassCastException invalid) { return fallback; }
+    }
+    static int theme(Context c) {
+        int value=readInt(prefs(c),"theme",0);
+        return value>=0&&value<=3?value:0;
+    }
+    // A stale or corrupt date must not enter the calendar formula or day/month
+    // arrays. Keep the legacy milliseconds migration only for a valid date.
+    static int selectedDay(SharedPreferences p,int today) {
+        int value=today;
+        if(p.contains("civil_jdn"))value=readInt(p,"civil_jdn",today);
+        else {
+            try{value=ChurchDate.fromMillis(p.getLong("last_selected_day",System.currentTimeMillis()));}
+            catch(ClassCastException invalid){value=today;}
+        }
+        return CalendarMath.supported(value)?value:today;
     }
     private static String readString(SharedPreferences p,String key,String fallback) {
         try { return p.getString(key,fallback); }

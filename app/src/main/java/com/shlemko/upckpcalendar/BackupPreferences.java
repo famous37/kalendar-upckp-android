@@ -18,9 +18,9 @@ final class BackupPreferences {
         SharedPreferences p=a.prefs;
         Map<String,?> existing=p.getAll();
         Map<String,Object> s=new LinkedHashMap<>(),d=new LinkedHashMap<>(),alerts=new LinkedHashMap<>();
-        Object lang=existing.get("language"),theme=existing.get("theme");
+        Object lang=existing.get("language");
         s.put("language",Arrays.asList("uk","en").contains(lang)?lang:"system");
-        s.put("theme",BackupOptions.THEMES.get(theme instanceof Integer&&(int)theme>=0&&(int)theme<4?(int)theme:0));
+        s.put("theme",BackupOptions.THEMES.get(CalendarPreferences.theme(a)));
         s.put("style",BackupData.STYLES[CalendarPreferences.style(a).ordinal()]);
         s.put("scale",BackupOptions.scale(CalendarPreferences.fontSize(a)));
         s.put("church",CalendarPreferences.churchFirst(a));

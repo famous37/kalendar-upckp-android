@@ -35,10 +35,15 @@ final class LifeReader {
     }
     static void open(MainActivity a,ChurchDate date,String id){
         JSONArray article=local(a,id);
-        if(article==null)return;
+        boolean en="en".equals(a.date.locale.getLanguage());
+        if(article==null){
+            CalendarDialog.message(a,en?"Life of the saint":"Житіє",
+                en?"This life is not available in the installed offline collection.":
+                    "Цього житія немає у встановленій офлайн-збірці.");
+            return;
+        }
         CalendarUi ui=a.ui;
         LinearLayout page=ui.page();
-        boolean en="en".equals(a.date.locale.getLanguage());
         CalendarDialog reader=new CalendarDialog(a,en?"Life of the saint":"Житіє",ui.scroll(page));
         paint(a,date,page,article);
         reader.show();

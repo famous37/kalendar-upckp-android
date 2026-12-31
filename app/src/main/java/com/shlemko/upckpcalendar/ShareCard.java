@@ -149,7 +149,7 @@ public final class ShareCard extends Fragment {
                     "Ім’я вводиться вручну й буде видиме на листівці.",ui.muted),6);
             icon=new CheckBox(a);
             icon.setText(en?"Include icon":"З іконою");icon.setTextColor(ui.ink);
-            icon.setChecked(spec.containsKey("art")&&a.prefs.getBoolean("show_icons",true));
+            icon.setChecked(spec.containsKey("art")&&CalendarPreferences.readBoolean(a.prefs,"show_icons",true));
             icon.setMinHeight(ui.dp(48));
             if(spec.containsKey("art"))body.addView(icon);
             image=new ImageView(a);

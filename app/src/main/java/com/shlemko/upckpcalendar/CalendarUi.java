@@ -38,7 +38,7 @@ final class CalendarUi {
     CalendarUi(Activity activity) {
         this.activity = activity;
         dark = UiTheme.isDark(activity);
-        black = activity.getSharedPreferences("calendar_settings", 0).getInt("theme", 0) == 3;
+        black = CalendarPreferences.theme(activity) == 3;
         if (book == null) {
             book=Typeface.createFromAsset(activity.getAssets(),"fonts/NotoSerif-Regular.ttf");
             bookBold=Typeface.createFromAsset(activity.getAssets(),"fonts/NotoSerif-Bold.ttf");

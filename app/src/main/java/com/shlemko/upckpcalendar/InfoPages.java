@@ -15,7 +15,7 @@ final class InfoPages {
     View settings() {
         LinearLayout root=ui.page(),page;
         String[] themes=a.getResources().getStringArray(R.array.themes),sizes=a.getResources().getStringArray(R.array.font_sizes);
-        int mode=Math.max(0,Math.min(3,a.prefs.getInt("theme",0))),index=1;
+        int mode=CalendarPreferences.theme(a),index=1;
         for(int i=0;i<SP.length;i++)if(a.fontSize()==SP[i])index=i;
         final int size=index;
         boolean en=CalendarPreferences.language(a).getLanguage().equals("en");
@@ -60,7 +60,7 @@ final class InfoPages {
         }
         page.addView(ui.link(R.drawable.ic_bell,en?"Selected reminders":"Вибрані нагадування","",()->ReminderExport.show(a)));
         ChurchDate day=a.date;
-        int parish=a.prefs.getInt("parish_date",0),key=RubricGuide.key(day.old);
+        int parish=CalendarPreferences.readInt(a.prefs,"parish_date",0),key=RubricGuide.key(day.old);
         String parishName=en?"Parish feast":"Храмове свято";
         String churchLabel=CalendarPreferences.dateLabel(a,day,true);
         String current=parish==0?(en?"Not set":"Не вибрано"):
@@ -115,7 +115,7 @@ final class InfoPages {
         return content;
     }
     private void toggle(LinearLayout page,int symbol,int title,int hint,String key,boolean defaultValue) {
-        boolean value=a.prefs.getBoolean(key,defaultValue);
+        boolean value=CalendarPreferences.readBoolean(a.prefs,key,defaultValue);
         switchRow(page,symbol,title,hint,value,()->{
             a.prefs.edit().putBoolean(key,!value).apply();CalendarWidget.refreshAll(a);a.refreshSettings();
         });

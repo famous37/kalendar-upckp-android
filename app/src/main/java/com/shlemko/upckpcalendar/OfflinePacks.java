@@ -20,6 +20,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import org.json.JSONArray;
+import org.json.JSONObject;
 
 /** Read-only audit of the installed application's bundled assets. No network or private files. */
 final class OfflinePacks {
@@ -101,11 +102,52 @@ final class OfflinePacks {
             }
         }
     }
+    // The public edition has a built-in sample; the personal edition
+    // supplies its own indexed bilingual corpus. Verify every original and
+    // translated file referenced by that index, even aliases of a single life.
+    private Pack lifeShelf(Context context){
+        boolean personal=context.getPackageName().endsWith(".personaltest");
+        String title=en?"Extended offline lives":"Розширені житія офлайн";
+        try{
+            String[] installed=context.getAssets().list("lives-uk");
+            if(installed==null||installed.length==0){
+                if(!personal)return null;
+                throw new IOException("Missing shelf");
+            }
+            JSONObject index=new JSONObject(Artwork.assetText(context,"lives-uk/index.json"));
+            if(index.length()!=42&&index.length()!=1691)throw new IOException("Invalid life index");
+            Set<String> paths=new LinkedHashSet<>();paths.add("lives-uk/index.json");
+            for(java.util.Iterator<String> keys=index.keys();keys.hasNext();){
+                JSONArray row=index.getJSONArray(keys.next());
+                if(row.length()!=4||!row.getString(0).matches("[0-9]{4}")
+                        ||row.getString(1).trim().isEmpty()||row.getString(3).trim().isEmpty()
+                        ||row.getJSONArray(2).length()==0)throw new IOException("Invalid life entry");
+                String code=row.getString(0);
+                paths.add("lives-uk/"+code+".json");
+                paths.add("lives-uk/en-"+code+".json");
+            }
+            // Fixed corpus: 1,691 index keys alias 1,675 complete pairs.
+            // A damaged index must not hide missing works by reusing codes.
+            if(index.length()==1691&&paths.size()!=3351)throw new IOException("Incomplete life corpus");
+            if(index.length()==42&&paths.size()!=85)throw new IOException("Incomplete life sample");
+            if(index.length()==42)title=en?"Sample of extended offline lives":"Зразок розширеної збірки житій";
+            return new Pack(title,paths.size(),paths.toArray(new String[0]));
+        }catch(Exception invalid){
+            Pack missing=new Pack(title,1,"lives-uk/index.json");
+            missing.valid=false;
+            missing.firstProblem="lives-uk/index.json";
+            return missing;
+        }
+    }
     private List<Pack> inventory(Context context){
         List<Pack> list=new ArrayList<>();
-        list.add(new Pack(en?"Calendar and rubrics":"Календар та устав",9,"saints-starter.json","widget-thoughts.json","church-history.json",
-                "calendar.json","calendar_en_2027.json","lectionary_cycle.json",
+        list.add(new Pack(en?"Calendar and rubrics":"Календар та устав",9,"widget-thoughts.json","church-history.json",
+                "calendar.json","calendar_en_2027.json","lectionary_cycle.json","source_calendar_2018.json",
                 "articles/calendar-uk.json","articles/calendar-en.json","art/credits.json"));
+        list.add(new Pack(en?"Built-in lives and links":"Вбудовані житія та покликання",5,
+                "saints-starter.json","saint-links.json","saint-lives-uk.json","saint-lives-en.json","saint-editions.json"));
+        Pack shelf=lifeShelf(context);
+        if(shelf!=null)list.add(shelf);
         list.add(new Pack(en?"Readings in Ukrainian":"Читання українською",2,"readings-uk.json","psalter-uk.json"));
         list.add(new Pack(en?"Readings in English":"Читання англійською",2,"readings-en.json","psalter-en.json"));
         list.add(new Pack(en?"Typefaces":"Шрифти",2,"fonts/NotoSerif-Regular.ttf","fonts/NotoSerif-Bold.ttf"));

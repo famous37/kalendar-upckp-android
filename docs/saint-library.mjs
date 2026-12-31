@@ -1,4 +1,4 @@
-import {convertDate,styleDate,jdnToGreg} from './calendar-core.mjs';
+import {convertDate,styleDate,jdnToGreg,leap} from './calendar-core.mjs';
 
 const parts = date => date.split('-').map(Number);
 const occurs = ([,m,d],mmdd) => {
@@ -6,6 +6,21 @@ const occurs = ([,m,d],mmdd) => {
   return month===m && day===d;
 };
 const fold = text => text.toLowerCase().replace(/[’ʼ'‘\u0301\u00ad]/g,'').replace(/‑/g,'-').trim();
+
+// The shared calendar engine transfers February 29 commemorations to
+// February 28 in common church years. Keep links available on that day,
+// without looking at other dates or overriding its own commemorations.
+export function dayLifeTarget(links,churchDate,name,style) {
+  const [year,month,day]=churchDate;
+  const key=[month,day].map(n=>String(n).padStart(2,'0')).join('-');
+  const direct=links[key]?.[name];
+  if(direct!==null&&direct!==undefined)return direct;
+  if(key==='02-28'&&['julian','revised','gregorian'].includes(style)&&!leap(year,style)){
+    const transferred=links['02-29']?.[name];
+    if(transferred!==null&&transferred!==undefined)return transferred;
+  }
+  return links['*']?.[name];
+}
 
 // A commemoration belongs to the selected church year. A historical date
 // retains its own calendar, even when the reader changes calendar styles.

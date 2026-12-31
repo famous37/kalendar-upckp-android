@@ -22,7 +22,7 @@ final class DayPage {
         controls.addView(today,ui.flex());
         controls.addView(ui.icon(R.drawable.ic_right,ui.ink,a.getString(R.string.next_day),() -> a.turnDay(1)),ui.box(48,48));
         page.addView(controls);
-        Artwork.Work work=a.prefs.getBoolean("show_icons",true)?Artwork.forDate(a,date):null;
+        Artwork.Work work=CalendarPreferences.readBoolean(a.prefs,"show_icons",true)?Artwork.forDate(a,date):null;
         CalendarData.Day record=date.record(a.data);
         String movable=date.movable();
         String movingTitle=CommemorationUi.movingTitle(date);
@@ -47,7 +47,7 @@ final class DayPage {
             ui.above(page,note,5);
         }
         boolean en=date.locale.getLanguage().equals("en");
-        if(a.prefs.getInt("parish_date",0)==RubricGuide.key(date.old))
+        if(CalendarPreferences.readInt(a.prefs,"parish_date",0)==RubricGuide.key(date.old))
             band(page,en?"Parish feast":"Храмове свято");
         DaySections layout=DayLayout.read(a);
         DayLayout.evening(a,page,date,layout);
@@ -66,7 +66,7 @@ final class DayPage {
                 if(work!=null){
                     illustration(target,work);
                 }
-                java.util.List<Artwork.Work> additionalWorks=a.prefs.getBoolean("show_icons",true)?Artwork.additionalWorksForDate(a,date):java.util.Collections.emptyList();
+                java.util.List<Artwork.Work> additionalWorks=CalendarPreferences.readBoolean(a.prefs,"show_icons",true)?Artwork.additionalWorksForDate(a,date):java.util.Collections.emptyList();
                 for(Artwork.Work additional:additionalWorks){
                     LinearLayout link=ui.row();link.setGravity(Gravity.CENTER);link.setMinimumHeight(ui.dp(48));
                     link.setBackground(ui.pressed(0,RADIUS_SM,0));link.setFocusable(true);
@@ -139,7 +139,7 @@ final class DayPage {
         int smallInk=android.graphics.Color.parseColor(ThemeTokens.coverMeta(ui.dark));
         frame.setBackground(ui.shape(paper,CARD_RADIUS,stroke));
         frame.setClipToOutline(true);
-        if (a.prefs.getBoolean("decor",true) && a.getResources().getConfiguration().fontScale<1.6f) {
+        if (CalendarPreferences.readBoolean(a.prefs,"decor",true) && a.getResources().getConfiguration().fontScale<1.6f) {
             ImageView engraving=ui.image(R.drawable.church_engraving,ui.dark ? GOLD : WINE);
             engraving.setAlpha(ui.dark ? .27f : .11f);
             FrameLayout.LayoutParams corner=new FrameLayout.LayoutParams(ui.dp(105),ui.dp(98),Gravity.BOTTOM|Gravity.END);
@@ -197,9 +197,9 @@ final class DayPage {
     }
     private void band(LinearLayout page,String label) {
         LinearLayout row=ui.row(); row.setGravity(Gravity.CENTER);
-        if (a.prefs.getBoolean("decor",true)) ornament(row);
+        if (CalendarPreferences.readBoolean(a.prefs,"decor",true)) ornament(row);
         TextView text=ui.small(label,ui.accent); text.setGravity(Gravity.CENTER); ui.pad(text,8,0,8,0); row.addView(text,new LinearLayout.LayoutParams(0,WRAP,1f));
-        if (a.prefs.getBoolean("decor",true)) ornament(row);
+        if (CalendarPreferences.readBoolean(a.prefs,"decor",true)) ornament(row);
         ui.above(page,row,12);
     }
     private void ornament(LinearLayout row) {

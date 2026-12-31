@@ -25,6 +25,13 @@ final class LifeLinks {
         String key=String.format(Locale.ROOT,"%02d-%02d",date.old[1],date.old[2]);
         JSONObject day=index.optJSONObject(key);
         if(day!=null&&day.has(label))return day.opt(label);
+        // The fixed calendar transfers 29 February commemorations to 28
+        // February in common church years; retain the exact original labels
+        // and article IDs without assigning leap-day saints every year.
+        if(date.old[1]==2&&date.old[2]==28&&!date.calendarStyle.leap(date.old[0])){
+            JSONObject leap=index.optJSONObject("02-29");
+            if(leap!=null&&leap.has(label))return leap.opt(label);
+        }
         JSONObject movable=index.optJSONObject("*");
         return movable==null?null:movable.opt(label);
     }

@@ -4,7 +4,7 @@ import {inlineOffice} from './service-reader.mjs';
 import {targets,localCopy,pairedCopy,combine} from './life-copy.mjs';
 import {showOfflinePacks} from './offline-packs.mjs';
 import {showPsalter} from './psalter.mjs';
-import {linkDay,showSaintLibrary} from './saint-library.mjs';
+import {linkDay,showSaintLibrary,dayLifeTarget} from './saint-library.mjs';
 import {appendPatristic} from './patristic-reader.mjs';
 import {showBulletin} from './bulletin.mjs';
 import {showAlerts} from './alerts.mjs';
@@ -127,8 +127,7 @@ function openLife(key){
   esc(title)+'</h3>'+paragraphs.map(t=>'<p>'+esc(t)+'</p>').join('')+'</div></article>','life');
 }
 function lifeTarget(e,name){
- const date=encodeDate(e.old).slice(-5);
- return livesByDate[date]?.[name]??livesByDate['*']?.[name];
+ return dayLifeTarget(livesByDate,e.old,name,e.style??state.style);
 }
 function sameLife(e,first,second){
  if(!first||!second)return false;

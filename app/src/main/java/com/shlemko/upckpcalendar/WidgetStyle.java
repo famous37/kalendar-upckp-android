@@ -23,7 +23,7 @@ final class WidgetStyle {
     int palette(int inherited){return theme==0?inherited:theme;}
     boolean dark(Context c){return theme==0?UiTheme.isDark(c):theme!=1;}
     int background(Context c,boolean dark){
-        return palette(CalendarPreferences.prefs(c).getInt("theme",0))==3?R.drawable.widget_background_black:
+        return palette(CalendarPreferences.theme(c))==3?R.drawable.widget_background_black:
             dark?R.drawable.widget_background:R.drawable.widget_background_light;
     }
     static SharedPreferences prefs(Context c){return c.getSharedPreferences("widget_panels",0);}
