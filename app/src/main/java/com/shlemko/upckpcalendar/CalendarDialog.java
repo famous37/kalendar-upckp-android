@@ -22,7 +22,7 @@ final class CalendarDialog {
     final Dialog dialog;
     final CalendarUi ui;
     final LinearLayout actions;
-    private final LinearLayout root;
+    private final LinearLayout root,headerPanel;
     private final boolean compact;
     private TextView primary,secondary;
     private boolean pairNormallyHorizontal,compactEditing;
@@ -31,8 +31,7 @@ final class CalendarDialog {
     }
     CalendarDialog(MainActivity a,String title,View content,boolean compact) {
         ui=a.ui;this.compact=compact;
-        int theme=compact?(ui.dark?android.R.style.Theme_Material_Dialog_NoActionBar:android.R.style.Theme_Material_Light_Dialog_NoActionBar):
-            (ui.dark?android.R.style.Theme_Material_NoActionBar:android.R.style.Theme_Material_Light_NoActionBar);
+        int theme=SystemBars.dialogTheme(ui,compact);
         dialog=new Dialog(a,theme);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
         root=new LinearLayout(a){
@@ -90,7 +89,7 @@ final class CalendarDialog {
         // Non-scrolling forms use the same shell but keep their controls clear
         // of the overlay. Compact selection dialogs retain the bounded layout.
         final GlassFrame overlay;
-        final LinearLayout headerPanel,footerPanel;
+        final LinearLayout footerPanel;
         final int foot=ui.dp(16);
         if(!compact){
             int originalTop=content.getPaddingTop(),originalBottom=content.getPaddingBottom();
@@ -112,14 +111,8 @@ final class CalendarDialog {
             overlay.addView(footerPanel,new FrameLayout.LayoutParams(MATCH,WRAP,Gravity.BOTTOM));
             if(content instanceof ScrollView||content instanceof ListView)
                 ((ViewGroup)content).setClipToPadding(false);
-            Runnable update=()->{
-                int top=originalTop+headerPanel.getHeight();
-                int bottom=originalBottom+footerPanel.getHeight();
-                padIfChanged(content,content.getPaddingLeft(),top,content.getPaddingRight(),bottom);
-            };
-            headerPanel.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->update.run());
-            footerPanel.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->update.run());
-            overlay.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->update.run());
+            overlay.panelInsets((top,bottom)->padIfChanged(content,content.getPaddingLeft(),
+                originalTop+top,content.getPaddingRight(),originalBottom+bottom));
         }else{
             overlay=null;headerPanel=null;footerPanel=null;
         }
@@ -140,7 +133,7 @@ final class CalendarDialog {
             w.setGravity(Gravity.CENTER);
             dialog.setCanceledOnTouchOutside(true);
         }else{
-            SystemBars.configure(w,ui.dark);
+            SystemBars.configureFullscreenDialog(w,ui);
             SystemBars.listen(root,(l,t,r,b,ime)->{
                 View editor=root.findFocus();
                 int room=(root.getHeight()>0?root.getHeight():
@@ -178,7 +171,8 @@ final class CalendarDialog {
                         editor.requestRectangleOnScreen(new Rect(0,0,editor.getWidth(),editor.getHeight()),true);
                         // Scrollers can draw under the chrome. The framework's
                         // focus rectangle alone may still land behind it.
-                        if(content instanceof ScrollView)revealInScroll((ScrollView)content,editor);
+                        if(content instanceof ScrollView&&isDescendant(content,editor))
+                            revealInScroll((ScrollView)content,editor);
                     }
                 });
                 if(BuildConfig.DEBUG&&ime>b)
@@ -192,12 +186,31 @@ final class CalendarDialog {
         if(Build.VERSION.SDK_INT>=30)return ime>bottom?ime:0;
         return Build.VERSION.SDK_INT>=26?Math.max(bottom,ime):0;
     }
-    static void padIfChanged(View v,int l,int t,int r,int b){
-        if(v.getPaddingLeft()!=l||v.getPaddingTop()!=t||v.getPaddingRight()!=r||v.getPaddingBottom()!=b)
-            v.setPadding(l,t,r,b);
+    static boolean padIfChanged(View v,int l,int t,int r,int b){
+        if(v.getPaddingLeft()==l&&v.getPaddingTop()==t&&v.getPaddingRight()==r&&v.getPaddingBottom()==b)
+            return false;
+        v.setPadding(l,t,r,b);
+        return true;
+    }
+    // Calculator controls are part of the measured glass panel, not a
+    // second opaque form over an independently clipped result viewport.
+    void pinControls(View controls){
+        if(compact)throw new IllegalStateException("Pinned controls require the full dialog");
+        headerPanel.addView(controls,1,ui.box(MATCH,WRAP));
+    }
+    static boolean canPinControls(android.content.res.Configuration config){
+        return config.screenWidthDp>=360&&config.screenHeightDp>=480&&config.fontScale<=1.3f;
+    }
+    private static boolean isDescendant(View host,View child){
+        for(android.view.ViewParent parent=child.getParent();parent!=null;parent=parent.getParent())
+            if(parent==host)return true;
+        return false;
     }
     static void blockChromeTouches(View panel){
         panel.setClickable(true);
+        panel.setFocusable(false);
+        if(Build.VERSION.SDK_INT>=26)panel.setDefaultFocusHighlightEnabled(false);
+        panel.setForeground(null);
         panel.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
     }
     private static void revealInScroll(ScrollView scroll,View editor){
@@ -310,8 +323,7 @@ final class CalendarDialog {
             int width=Math.min(ui.dp(480),Math.max(ui.dp(1),ui.activity.getResources().getDisplayMetrics().widthPixels-ui.dp(24)));
             w.setLayout(width,WRAP);
         }else{
-            w.setLayout(MATCH,MATCH);
-            SystemBars.configure(w,ui.dark);
+            SystemBars.configureFullscreenDialog(w,ui);
         }
         root.requestFocus();
         root.requestApplyInsets();

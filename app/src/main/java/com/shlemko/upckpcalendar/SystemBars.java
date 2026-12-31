@@ -12,6 +12,18 @@ import android.view.WindowManager;
 /** One edge-to-edge policy for the calendar and the icon reader. */
 final class SystemBars {
     interface Insets { void apply(int left,int top,int right,int bottom,int keyboard); }
+    static int dialogTheme(CalendarUi ui,boolean compact){
+        if(compact)return ui.dark?R.style.CalendarCompactDark:R.style.CalendarCompactLight;
+        return ui.black?R.style.AppThemeBlack:ui.dark?R.style.AppThemeDark:R.style.AppTheme;
+    }
+    // The same non-floating warm theme and transparent edge-to-edge flags
+    // before attachment and again after Dialog.show() (OEMs may reset them).
+    static void configureFullscreenDialog(Window w,CalendarUi ui){
+        w.clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND|WindowManager.LayoutParams.FLAG_BLUR_BEHIND);
+        w.setGravity(android.view.Gravity.FILL);
+        w.setLayout(CalendarUi.MATCH,CalendarUi.MATCH);
+        configure(w,ui.dark);
+    }
     static void configure(Window w,boolean dark) {
         // Ensure PhoneWindow has installed its DecorView before using the controller.
         w.getDecorView();

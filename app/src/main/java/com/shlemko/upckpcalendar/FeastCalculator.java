@@ -1,5 +1,4 @@
 package com.shlemko.upckpcalendar;
-import android.app.AlertDialog;
 import android.view.Gravity;
 import android.widget.*;
 import java.util.*;
@@ -46,27 +45,61 @@ final class FeastCalculator {
     private static void add(List<Event> out,CalendarStyle style,int y,int m,int d,String uk,String en) {
         for(int j:CalendarMath.fixedDatesInCivilYear(style,y,m,d))out.add(new Event(j,uk,en));
     }
-    static void show(MainActivity a,int initialYear) {
+    static void show(MainActivity a,int initialYear){open(a,initialYear);}
+    static CalendarDialog open(MainActivity a,int initialYear) {
         CalendarUi ui=a.ui;
         LinearLayout body=ui.page();
-        LinearLayout controls=ui.row(); controls.setGravity(Gravity.CENTER_VERTICAL);
+        android.content.res.Configuration config=a.getResources().getConfiguration();
+        boolean pinned=CalendarDialog.canPinControls(config);
+        // Keep the full labels and touch targets at high font magnification.
+        // On a short/narrow viewport, the entire editor scrolls instead.
+        LinearLayout controls=pinned?ui.row():ui.column();
+        controls.setTag("feast_controls");
+        controls.setGravity(Gravity.CENTER_VERTICAL);
+        boolean en=ChurchDate.language.getLanguage().equals("en");
+        LinearLayout yearGroup=ui.column(),styleGroup=ui.column();
+        TextView yearLabel=ui.metadata(en?"Year":"Рік",ui.muted);
+        TextView styleLabel=ui.metadata(a.getString(R.string.calendar_style),ui.muted);
+        yearGroup.addView(yearLabel,ui.box(MATCH,WRAP));
+        styleGroup.addView(styleLabel,ui.box(MATCH,WRAP));
         EditText year=ui.field();year.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);year.setTypeface(ui.controlFont());
         year.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(4)});
         year.setText(String.valueOf(Math.max(1,Math.min(9999,initialYear))));year.setSelectAllOnFocus(true);
-        year.setContentDescription(a.getString(R.string.select_year)); controls.addView(year,ui.box(100,WRAP));
+        year.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_DONE|
+            android.view.inputmethod.EditorInfo.IME_FLAG_NO_EXTRACT_UI);
+        year.setContentDescription(a.getString(R.string.select_year));
+        ui.above(yearGroup,year,4);
         Spinner styles=ui.selector(a.getResources().getStringArray(R.array.calendar_styles),CalendarPreferences.style(a).ordinal(),a.getString(R.string.calendar_style));
-        controls.addView(styles,ui.flex());body.addView(controls);
-        LinearLayout results=ui.column();
-        ScrollView scroll=ui.scroll(results);
-        body.addView(scroll,new LinearLayout.LayoutParams(MATCH,0,1));
-        boolean en=ChurchDate.language.getLanguage().equals("en");
-        CalendarDialog sheet=new CalendarDialog(a,a.getString(R.string.feast_calculator),body);
+        ui.above(styleGroup,styles,4);
+        if(pinned){
+            int gutter=body.getPaddingLeft();
+            controls.setPadding(gutter,ui.dp(2),gutter,ui.dp(8));
+            controls.addView(yearGroup,ui.box(100,WRAP));
+            LinearLayout.LayoutParams styleParams=ui.flex();
+            styleParams.leftMargin=ui.dp(8);
+            controls.addView(styleGroup,styleParams);
+        }else{
+            controls.addView(yearGroup,ui.box(MATCH,WRAP));
+            ui.above(controls,styleGroup,8);
+            body.addView(controls,ui.box(MATCH,WRAP));
+        }
+        LinearLayout results=ui.column();results.setTag("feast_results");
+        ui.above(body,results,pinned?0:12);
+        ScrollView scroll=ui.scroll(body);scroll.setTag("feast_scroll");
+        CalendarDialog sheet=new CalendarDialog(a,a.getString(R.string.feast_calculator),scroll);
+        if(pinned)sheet.pinControls(controls);
         Runnable update=()->{
             results.removeAllViews();
             CalendarStyle style=CalendarStyle.of(styles.getSelectedItemPosition());
             int selectedYear;
-            try {selectedYear=Integer.parseInt(year.getText().toString());} catch(NumberFormatException ex){return;}
-            if(selectedYear<1||selectedYear>9999)return;
+            try {selectedYear=Integer.parseInt(year.getText().toString());}
+            catch(NumberFormatException ex){selectedYear=0;}
+            if(selectedYear<1||selectedYear>9999){
+                TextView error=ui.body(en?"Enter a year from 1 to 9999.":"Введіть рік від 1 до 9999.",ui.accent);
+                error.setAccessibilityLiveRegion(android.view.View.ACCESSIBILITY_LIVE_REGION_POLITE);
+                results.addView(error);
+                return;
+            }
             for(Event event:events(style,selectedYear)){
                 int[] civil=CalendarMath.fromJulianDayGregorian(event.jdn),church=style.date(event.jdn);
                 String date=ChurchDate.full(civil);
@@ -76,6 +109,7 @@ final class FeastCalculator {
                 else{ui.above(results,ui.reading(title,CalendarUi.READING_SP,ui.ink),8);ui.above(results,ui.text(date,BODY_SP,ui.muted),2);}
                 ui.rule(results);
             }
+            scroll.scrollTo(0,0);
         };
         year.addTextChangedListener(new android.text.TextWatcher(){public void beforeTextChanged(CharSequence s,int start,int count,int after){}public void onTextChanged(CharSequence s,int start,int before,int count){update.run();}public void afterTextChanged(android.text.Editable s){}});
         styles.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener(){
@@ -83,6 +117,6 @@ final class FeastCalculator {
             public void onNothingSelected(AdapterView<?> parent){}
         });
         update.run();
-        sheet.show();
+        sheet.show();return sheet;
     }
 }

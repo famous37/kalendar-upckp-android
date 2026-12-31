@@ -1,6 +1,5 @@
 package com.shlemko.upckpcalendar;
 
-import android.app.AlertDialog;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.Gravity;
@@ -41,24 +40,46 @@ final class CalendarComparison {
         }
         return out;
     }
-    static void show(MainActivity a,int initialYear) {
+    static void show(MainActivity a,int initialYear){open(a,initialYear);}
+    static CalendarDialog open(MainActivity a,int initialYear) {
         CalendarUi ui=a.ui;
         boolean en=CalendarPreferences.language(a).getLanguage().equals("en");
         String[] labels=en ? new String[]{"Julian · traditional Pascha","Revised Julian · traditional Pascha","Gregorian · Finnish Paschalion"} :
             new String[]{"Юліанський · традиційна пасхалія","Новоюліанський · традиційна пасхалія","Григоріанський · фінська пасхалія"};
         LinearLayout body=ui.page();
-        LinearLayout control=ui.row();control.addView(ui.text(en?"Civil year":"Цивільний рік",CONTROL_SP,ui.ink),ui.flex());
+        boolean pinned=CalendarDialog.canPinControls(a.getResources().getConfiguration());
+        LinearLayout control=pinned?ui.row():ui.column();
+        control.setTag("comparison_controls");control.addView(ui.text(en?"Civil year":"Цивільний рік",CONTROL_SP,ui.ink),
+            pinned?ui.flex():ui.box(MATCH,WRAP));
         EditText year=ui.field();year.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);year.setTypeface(ui.controlFont());
         year.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(4)});
         year.setText(String.valueOf(Math.max(1,Math.min(9999,initialYear))));year.setSelectAllOnFocus(true);
-        year.setContentDescription(en?"Civil year":"Цивільний рік");control.addView(year,ui.box(100,WRAP));body.addView(control);
+        year.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_DONE|
+            android.view.inputmethod.EditorInfo.IME_FLAG_NO_EXTRACT_UI);
+        year.setContentDescription(en?"Civil year":"Цивільний рік");
+        if(pinned){
+            int gutter=body.getPaddingLeft();
+            control.setPadding(gutter,ui.dp(2),gutter,ui.dp(8));
+            control.addView(year,ui.box(100,WRAP));
+        }else{
+            ui.above(control,year,4);
+            body.addView(control,ui.box(MATCH,WRAP));
+        }
         ui.above(body,ui.text(en?"Civil dates for Byzantine models. Opening a date does not change your selected calendar.":"Цивільні дати для візантійських моделей. Перехід до дати не змінює обраного календаря.",BODY_SP,ui.muted),4);
-        LinearLayout results=ui.column();ScrollView scroll=ui.scroll(results);body.addView(scroll,new LinearLayout.LayoutParams(MATCH,0,1));
-        CalendarDialog dialog=new CalendarDialog(a,title(a),body);
+        LinearLayout results=ui.column();results.setTag("comparison_results");
+        body.addView(results,ui.box(MATCH,WRAP));
+        ScrollView scroll=ui.scroll(body);scroll.setTag("comparison_scroll");
+        CalendarDialog dialog=new CalendarDialog(a,title(a),scroll);
+        if(pinned)dialog.pinControls(control);
         Runnable update=()->{
             results.removeAllViews();
-            int y;try{y=Integer.parseInt(year.getText().toString());}catch(NumberFormatException ex){return;}
-            if(y<1||y>9999)return;
+            int y;try{y=Integer.parseInt(year.getText().toString());}catch(NumberFormatException ex){y=0;}
+            if(y<1||y>9999){
+                TextView error=ui.body(en?"Enter a year from 1 to 9999.":"Введіть рік від 1 до 9999.",ui.accent);
+                error.setAccessibilityLiveRegion(android.view.View.ACCESSIBILITY_LIVE_REGION_POLITE);
+                results.addView(error);
+                return;
+            }
             Map<String,String> names=new LinkedHashMap<>();
             for(CalendarStyle style:CalendarStyle.values())for(FeastCalculator.Event e:FeastCalculator.events(style,y))names.put(e.en,e.uk);
             names.put("St Nicholas","Святителя Миколая");
@@ -78,6 +99,6 @@ final class CalendarComparison {
             scroll.scrollTo(0,0);
         };
         year.addTextChangedListener(new TextWatcher(){public void beforeTextChanged(CharSequence s,int start,int count,int after){}public void onTextChanged(CharSequence s,int start,int before,int count){update.run();}public void afterTextChanged(Editable e){}});
-        update.run();dialog.show();
+        update.run();dialog.show();return dialog;
     }
 }

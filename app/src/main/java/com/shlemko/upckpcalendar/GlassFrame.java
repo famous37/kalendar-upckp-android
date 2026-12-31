@@ -15,6 +15,8 @@ final class GlassFrame extends FrameLayout {
     private final int foot;
     private View upper,lower;
     private Frost frost;
+    interface PanelInsets { boolean apply(int top,int bottom); }
+    private PanelInsets panelInsets;
     GlassFrame(Context context,int paper,int foot){
         super(context);
         this.paper=paper;
@@ -24,6 +26,18 @@ final class GlassFrame extends FrameLayout {
         upper=top;lower=bottom;
         top.setBackground(SystemBars.scrim(paper,true));
         bottom.setBackground(SystemBars.scrim(paper,false));
+    }
+    // Measure the header and footer before the content's final measure.
+    // Applying the padding from layout listeners used to leave a one-frame
+    // overlap (and a stale height when controls wrapped at larger text sizes).
+    void panelInsets(PanelInsets callback){panelInsets=callback;}
+    @Override protected void onMeasure(int widthSpec,int heightSpec){
+        super.onMeasure(widthSpec,heightSpec);
+        if(panelInsets!=null&&upper!=null&&lower!=null){
+            int top=upper.getVisibility()==VISIBLE?upper.getMeasuredHeight():0;
+            int bottom=lower.getVisibility()==VISIBLE?lower.getMeasuredHeight():foot;
+            if(panelInsets.apply(top,bottom))super.onMeasure(widthSpec,heightSpec);
+        }
     }
     @Override protected boolean drawChild(Canvas c,View child,long time){
         if(child!=getChildAt(0)||upper==null||Build.VERSION.SDK_INT<31||!c.isHardwareAccelerated())

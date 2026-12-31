@@ -214,7 +214,9 @@ final class CalendarUi {
             }
             @Override public View getDropDownView(int position,View convert,android.view.ViewGroup parent){
                 TextView t=text(getItem(position),CONTROL_SP,ink);
-                t.setBackgroundColor(surface);t.setMinHeight(dp(TOUCH));
+                t.setBackgroundColor(Color.TRANSPARENT);t.setMinHeight(dp(TOUCH));
+                // Let the popup list own its single pressed feedback.
+                singleFeedback(t);
                 t.setGravity(Gravity.CENTER_VERTICAL);pad(t,12,8,12,8);
                 return t;
             }

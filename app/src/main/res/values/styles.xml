@@ -24,6 +24,18 @@
     </style>
     <style name="AppThemeBlack" parent="@style/AppThemeDark"><item name="android:windowBackground">#000000</item><item name="android:statusBarColor">@android:color/transparent</item><item name="android:navigationBarColor">@android:color/transparent</item></style>
     <style name="CalendarLaunch" parent="@style/AppTheme"><item name="android:windowBackground">@color/launch_paper</item></style>
+    <style name="CalendarCompactLight" parent="android:style/Theme.Material.Light.Dialog.NoActionBar">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:colorAccent">#602B3A</item>
+        <item name="android:colorControlHighlight">#28602B3A</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+    <style name="CalendarCompactDark" parent="android:style/Theme.Material.Dialog.NoActionBar">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:colorAccent">#C9AD83</item>
+        <item name="android:colorControlHighlight">#28DDC39D</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
     <style name="CalendarCompactMotion">
         <item name="android:windowEnterAnimation">@anim/calendar_dialog_enter</item>
         <item name="android:windowExitAnimation">@anim/calendar_dialog_exit</item>

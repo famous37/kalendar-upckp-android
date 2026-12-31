@@ -213,6 +213,56 @@ public class DialogEdgeToEdgeTest {
             });
         }finally{close();}
     }
+    @Test public void calculatorsUseOneMeasuredGlassViewportAndNeverHideFirstResult(){
+        try {
+            for(boolean comparison:new boolean[]{false,true}){
+                rule.getScenario().onActivity(a->{
+                    CalendarDialog dlg=comparison?CalendarComparison.open(a,2027):FeastCalculator.open(a,2027);
+                    window=dlg.dialog;
+                });
+                settle();
+                rule.getScenario().onActivity(a->{
+                    Window w=window.getWindow();
+                    View root=tagged(w,"calendar_dialog_root"),upper=tagged(w,"calendar_dialog_header"),
+                        lower=tagged(w,"calendar_dialog_footer");
+                    String prefix=comparison?"comparison":"feast";
+                    ScrollView scroll=(ScrollView)tagged(w,prefix+"_scroll");
+                    View controls=tagged(w,prefix+"_controls");
+                    ViewGroup results=(ViewGroup)tagged(w,prefix+"_results");
+                    shell(w,root,upper,lower,scroll);
+                    assertFalse(scroll.getClipToPadding());
+                    assertEquals(upper.getHeight(),scroll.getPaddingTop());
+                    assertEquals(lower.getHeight(),scroll.getPaddingBottom());
+                    assertTrue(top(results.getChildAt(0))>=top(upper)+upper.getHeight());
+                    if(CalendarDialog.canPinControls(a.getResources().getConfiguration())){
+                        assertSame(upper,controls.getParent());
+                        int position=top(controls);
+                        scroll.scrollTo(0,a.ui.dp(260));
+                        assertTrue(scroll.getScrollY()>0);
+                        assertEquals(position,top(controls));
+                    }else{
+                        assertSame(scroll.getChildAt(0),controls.getParent());
+                    }
+                    assertTrue(scroll.canScrollVertically(1));
+                    scroll.scrollTo(0,scroll.getChildAt(0).getHeight()+scroll.getPaddingBottom());
+                    assertFalse(scroll.canScrollVertically(1));
+                    assertTrue(top(results.getChildAt(results.getChildCount()-1))
+                        +results.getChildAt(results.getChildCount()-1).getHeight()<=top(lower));
+                    scroll.scrollTo(0,0);
+                    assertTrue(top(results.getChildAt(0))>=top(upper)+upper.getHeight());
+                });
+                close();
+            }
+        }finally{close();}
+    }
+    @Test public void controlsScrollAtLargeTypeAndShortHeight(){
+        android.content.res.Configuration config=new android.content.res.Configuration();
+        config.screenWidthDp=390;config.screenHeightDp=800;config.fontScale=1f;
+        assertTrue(CalendarDialog.canPinControls(config));
+        config.fontScale=1.6f;assertFalse(CalendarDialog.canPinControls(config));
+        config.fontScale=1f;config.screenHeightDp=400;assertFalse(CalendarDialog.canPinControls(config));
+        config.screenHeightDp=800;config.screenWidthDp=320;assertFalse(CalendarDialog.canPinControls(config));
+    }
     private static RectF mapped(ImageView image){
         RectF box=new RectF(0,0,image.getDrawable().getIntrinsicWidth(),image.getDrawable().getIntrinsicHeight());
         image.getImageMatrix().mapRect(box);

@@ -14,7 +14,7 @@ import static com.shlemko.upckpcalendar.CalendarUi.*;
 final class IconViewer {
     static Dialog open(MainActivity a, Artwork.Work work) {
         CalendarUi ui = a.ui;
-        Dialog dialog = new Dialog(a,ui.dark?android.R.style.Theme_Material_NoActionBar:android.R.style.Theme_Material_Light_NoActionBar);
+        Dialog dialog = new Dialog(a,SystemBars.dialogTheme(ui,false));
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
         LinearLayout root=ui.column();
         root.setTag("icon_viewer_root");
@@ -66,7 +66,7 @@ final class IconViewer {
         Window window = dialog.getWindow();
         window.setBackgroundDrawable(new ColorDrawable(ui.bg));
         window.setWindowAnimations(R.style.CalendarFullMotion);
-        SystemBars.configure(window,ui.dark);
+        SystemBars.configureFullscreenDialog(window,ui);
         SystemBars.listen(root,(left,topInset,right,bottomInset,keyboard)->{
             boolean edge=Build.VERSION.SDK_INT>=30;
             CalendarDialog.padIfChanged(root,left,edge?0:topInset,right,CalendarDialog.rootBottom(bottomInset,keyboard));
@@ -74,8 +74,7 @@ final class IconViewer {
             CalendarDialog.padIfChanged(footer,0,0,0,edge&&keyboard<=bottomInset?bottomInset:0);
         });
         dialog.show();
-        window.setLayout(MATCH,MATCH);
-        SystemBars.configure(window,ui.dark);
+        SystemBars.configureFullscreenDialog(window,ui);
         root.requestApplyInsets();
         Artwork.load(art,work,true,()->{
             if(!dialog.isShowing())return;
