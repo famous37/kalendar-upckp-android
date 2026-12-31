@@ -12,8 +12,8 @@
         "en": "Menologion, Paschalion and calendars"
       },
       "text": {
-        "uk": "Основою є «Православний церковний календар» УПЦ КП на 2018 і 2019 роки (Видавниче управління УПЦ КП; протоієреї Олександер Трофимлюк та Іоан Київський). Нерухомі пам’яті збережено в усіх трьох стилях. Покликання нижче охоплюють джерельну звірку, обчислення пасхалії та історію календарів; вони не замінюють видання на конкретний рік.",
-        "en": "The underlying menologion is the UOC-KP Orthodox Church Calendar for 2018 and 2019 (UOC-KP Publishing Administration; archpriests Oleksandr Trofymliuk and Ioan Kyivskyi). The fixed commemorations are retained in all three systems. These references document source verification, Paschal calculations and calendar history; they do not replace an annual calendar."
+        "uk": "Основою є «Православний церковний календар» УПЦ КП на 2018 і 2019 роки (Видавниче управління УПЦ КП; протоієреї Олександер Трофимлюк та Іоан Київський). Нерухомі пам’яті збережено в усіх трьох стилях. Покликання нижче охоплюють джерельну звірку, обчислення пасхалії та історію календарів; вони не замінюють видання на конкретний рік. Уставні ранґи Мінеї та Маркові глави — за Типіконом, глави 47–48. В окремих зимових прогалинах 2027–2040 років подано довідкові читання з календаря УПЦ КП 2019 р. (за зіставним пасхальним роком), календаря Православної Церкви в Америці та таблиць А. А. Андреєва (2018); це не уставні призначення УПЦ КП на відповідний рік. Точні дати й джерела наведено в окремому реєстрі.",
+        "en": "The underlying menologion is the UOC-KP Orthodox Church Calendar for 2018 and 2019 (UOC-KP Publishing Administration; archpriests Oleksandr Trofymliuk and Ioan Kyivskyi). The fixed commemorations are retained in all three systems. These references document source verification, Paschal calculations and calendar history; they do not replace an annual calendar. The Menaion ranks and Mark chapters follow the Typikon, chapters 47–48. Selected winter gaps in 2027–2040 use reference readings from the UOC-KP calendar of 2019 (an analogous Paschal year), the Orthodox Church in America’s calendar and A. A. Andreev’s 2018 tables; these are not annual UOC-KP appointments. Exact dates and sources are listed in the separate register."
       },
       "links": [
         {
@@ -148,6 +148,20 @@
             "en": "Syriac Orthodox Archdiocese. Liturgical Calendar of the Syriac Orthodox Church."
           },
           "url": "https://www.soc-wus.org/ourchurch/syriac%20calendar.htm"
+        },
+        {
+          "label": {
+            "uk": "Особливі збіги та Маркові глави",
+            "en": "Festal coincidences and the Mark chapters"
+          },
+          "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/MARK_CHAPTERS.md"
+        },
+        {
+          "label": {
+            "uk": "Зимові довідкові читання (2027–2040)",
+            "en": "Winter reference-only readings (2027–2040)"
+          },
+          "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/calendar-403-winter-reference-readings.md"
         }
       ]
     },
@@ -158,8 +172,8 @@
         "en": "Gregorian style · Finnish Paschalion"
       },
       "text": {
-        "uk": "На 2027 рік читання й пісні приписи звірено з офіційним календарем та богослужбовими настановами Фінляндської Православної Церкви. Окремо перевірено поєднання свят, вінчання та вживання Псалтиря. Для інших років подано розрахункові дані, а не видані місцеві настанови. Місяцеслов УПЦ КП не замінено фінляндським.",
-        "en": "Readings and fasting prescriptions for 2027 were checked against the official calendar and liturgical directives of the Orthodox Church of Finland. Feast collisions, marriage guidance and use of the Psalter were also checked. Other years use calculated data rather than published local directives. The UOC-KP menologion is not replaced by the Finnish one."
+        "uk": "На 2027 рік читання й пісні приписи звірено з офіційним календарем та богослужбовими настановами Фінляндської Православної Церкви. Окремо перевірено поєднання свят, вінчання та вживання Псалтиря. Для інших років подано розрахункові дані, а не видані місцеві настанови. Місяцеслов УПЦ КП не замінено фінляндським. Довідкові читання в інші роки спираються на спільний візантійський цикл і не є річними уставними призначеннями. Порядки кафизм А й Б фінської Всенічної книги звірено лише в засвідчених межах; точного щоденного розподілу для всіх днів не встановлено.",
+        "en": "Readings and fasting prescriptions for 2027 were checked against the official calendar and liturgical directives of the Orthodox Church of Finland. Feast collisions, marriage guidance and use of the Psalter were also checked. Other years use calculated data rather than published local directives. The UOC-KP menologion is not replaced by the Finnish one. Reference readings in other years use the common Byzantine cycle and are not published annual appointments. Patterns A and B of the Finnish Vigiliakirja are verified only within the documented limits; their exact daily division is not established for all days."
       },
       "links": [
         {
@@ -301,6 +315,13 @@
             "en": "Daily readings and provenance"
           },
           "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/finnish-readings-2027.json"
+        },
+        {
+          "label": {
+            "uk": "Спільний візантійський довідковий цикл",
+            "en": "Common Byzantine reference cycle"
+          },
+          "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/GREGORIAN_COMMON_REFERENCE.md"
         }
       ]
     },
@@ -370,6 +391,13 @@
             "en": "WHO · Alcohol"
           },
           "url": "https://www.who.int/news-room/fact-sheets/detail/alcohol"
+        },
+        {
+          "label": {
+            "uk": "Церковні та медичні засади настанов щодо посту",
+            "en": "Church and medical foundations of fasting guidance"
+          },
+          "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/FASTING_GUIDANCE.md"
         }
       ]
     },
@@ -380,8 +408,8 @@
         "en": "Lives of the saints and church history"
       },
       "text": {
-        "uk": "Початкові джерела: «Благовіст», «Наша Парафія», Православна Церква в Америці, Харківська духовна семінарія, Києво-Печерський патерик, «Православна енциклопедія», Athos Guide, Музей Києво-Могилянської академії; згодом долучено першоджерела й історичні дослідження. Для початкового англійського перекладу використовували HPLT та OPUS. Двомовну літературну й історичну вичитку корпусу завершено; окремо уточнено особи й датування. Історичні факти, церковне передання та непевні відомості розрізнено. Повнота доступних офлайн текстів залежить від установленого видання. Джерела окремих житій збережено у поетапних реєстрах, а не зведено лише до цього переліку.",
-        "en": "Initial sources: Blahovist, Nasha Parafiia, Orthodox Church in America, Kharkiv Theological Seminary, Kyiv-Pechersk Patericon, Orthodox Encyclopaedia, Athos Guide, and the Kyiv-Mohyla Academy Museum; primary sources and historical scholarship were added during review. HPLT and OPUS were used for the initial English translation. Bilingual literary and historical review of the corpus is complete; identities and dates were subsequently refined. Historical evidence, church tradition and uncertain details are distinguished. Offline text coverage depends on the installed edition. The individual references are recorded in the stage-by-stage source registers, not merely in this list."
+        "uk": "Початкові джерела: «Благовіст», «Наша Парафія», Православна Церква в Америці, Харківська духовна семінарія, Києво-Печерський патерик, «Православна енциклопедія», Athos Guide, Музей Києво-Могилянської академії; згодом долучено першоджерела й історичні дослідження. Для початкового англійського перекладу використовували HPLT та OPUS. Двомовну літературну й історичну вичитку корпусу завершено; окремо уточнено особи й датування. Історичні факти, церковне передання та непевні відомості розрізнено. Повнота доступних офлайн текстів залежить від установленого видання. Джерела окремих житій збережено у поетапних реєстрах, а не зведено лише до цього переліку. Друк житій використовує повні встановлені офлайн тексти: за відсутности потрібних текстів повне видання не створюється.",
+        "en": "Initial sources: Blahovist, Nasha Parafiia, Orthodox Church in America, Kharkiv Theological Seminary, Kyiv-Pechersk Patericon, Orthodox Encyclopaedia, Athos Guide, and the Kyiv-Mohyla Academy Museum; primary sources and historical scholarship were added during review. HPLT and OPUS were used for the initial English translation. Bilingual literary and historical review of the corpus is complete; identities and dates were subsequently refined. Historical evidence, church tradition and uncertain details are distinguished. Offline text coverage depends on the installed edition. The individual references are recorded in the stage-by-stage source registers, not merely in this list. Printing the lives uses the complete installed offline texts: a complete edition is not created if any required texts are missing."
       },
       "links": [
         {
@@ -428,8 +456,8 @@
         "en": "Scripture, liturgical books and the Church Fathers"
       },
       "text": {
-        "uk": "Українські біблійні читання й Псалтир — за перекладом Патріярха Філарета (УПЦ КП); англійські — Updated Brenton English Septuagint та American Standard Version Byzantine Text. Біблійні тексти подано за нумерацією відповідного видання. Богослужбові книги мають власні джерельні видання; джерела, видання й умови використання тлумачень зазначено в читачі біля твору. Ці відомості не є загальною ліцензією всього корпусу. Щоденні біблійні цитати добираються з тих самих видань; це окрема духовна читанка, а не додатковий богослужбовий устав.",
-        "en": "Ukrainian Bible readings and the Psalter use the translation of Patriarch Filaret (UOC-KP); English readings use the Updated Brenton English Septuagint and American Standard Version Byzantine Text. Bible passages follow the numbering of their respective editions. Liturgical books have their own source editions; patristic commentaries retain their sources, editions and terms of use beside each work in the reader. These details are not a blanket licence for the entire corpus. Daily Scripture quotations are selected from those same editions as a separate devotional reading, not an additional liturgical appointment."
+        "uk": "Українські біблійні читання й Псалтир — за перекладом Патріярха Філарета (УПЦ КП); англійські — Updated Brenton English Septuagint та American Standard Version Byzantine Text. Біблійні тексти подано за нумерацією відповідного видання. Богослужбові книги мають власні джерельні видання; джерела, видання й умови використання тлумачень наведено нижче за авторами й творами. Ці відомості не є загальною ліцензією всього корпусу. Щоденні біблійні цитати добираються з тих самих видань; це окрема духовна читанка, а не додатковий богослужбовий устав. Для окремих англійських порівняльних уривків, де нумерація чи текст різняться, вжито Young’s Literal Translation (1898), не підставляючи їх до основного перекладу. Псалтир має нумерацію Септуаґінти.",
+        "en": "Ukrainian Bible readings and the Psalter use the translation of Patriarch Filaret (UOC-KP); English readings use the Updated Brenton English Septuagint and American Standard Version Byzantine Text. Bible passages follow the numbering of their respective editions. Liturgical books have their own source editions; patristic commentary sources, editions and terms of use are listed below by author and work. These details are not a blanket licence for the entire corpus. Daily Scripture quotations are selected from those same editions as a separate devotional reading, not an additional liturgical appointment. Separate English comparison passages use Young’s Literal Translation (1898) where text or numbering differs, never substituting it for the main translation. The Psalter follows Septuagint numbering."
       },
       "links": [
         {
@@ -501,6 +529,20 @@
             "en": "Daily Scripture quotations · source register"
           },
           "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/DAILY_BIBLE_QUOTES.md"
+        },
+        {
+          "label": {
+            "uk": "Шестипсалміє та вибрані псалми часів",
+            "en": "Six Psalms and selections for the Hours"
+          },
+          "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/PSALM-SELECTIONS.md"
+        },
+        {
+          "label": {
+            "uk": "Young’s Literal Translation (1898) · Звірені порівняльні уривки",
+            "en": "Young’s Literal Translation (1898) · verified comparison passages"
+          },
+          "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/tools/check-ylt.py"
         }
       ]
     },

@@ -22,11 +22,12 @@ final class CalendarPrint {
     static final int REQUEST=7412;
     private static final ExecutorService worker=Executors.newSingleThreadExecutor();
     private static final ExecutorService previewWorker=Executors.newSingleThreadExecutor();
+    private static volatile boolean saving;
     private static String tr(boolean en,String uk,String english){return en?english:uk;}
     static void show(MainActivity a,int anchor){show(a,anchor,null);}
 
     static void show(MainActivity a,int anchor,Bundle draft){
-        if(a.calendarPrintForm!=null)return;
+        if(a.calendarPrintForm!=null||a.pendingCalendarPrint!=null||saving)return;
         CalendarUi ui=a.ui;
         boolean en=CalendarPreferences.language(a).getLanguage().equals("en");
         int[] date=CalendarMath.fromJulianDayGregorian(anchor);
@@ -40,6 +41,12 @@ final class CalendarPrint {
         TextView error=ui.body("",ui.accent);
         error.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         error.setVisibility(View.GONE);ui.above(body,error,4);
+        ProgressBar busyIndicator=new ProgressBar(a,null,android.R.attr.progressBarStyleSmall);
+        busyIndicator.setIndeterminate(true);
+        busyIndicator.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(ui.accent));
+        busyIndicator.setContentDescription(tr(en,"Створення PDF","Preparing PDF"));
+        busyIndicator.setVisibility(View.GONE);
+        ui.above(body,busyIndicator,4);
         ScrollView form=ui.scroll(body);
         form.setVerticalScrollBarEnabled(true);
         String[] months=new String[13];months[0]=tr(en,"Увесь рік","Entire year");
@@ -88,53 +95,84 @@ final class CalendarPrint {
             public void onTextChanged(CharSequence x,int start,int before,int count){}
             public void afterTextChanged(android.text.Editable x){if(error.getVisibility()==View.VISIBLE)problem.accept("");}
         });
-        final boolean[] checking={false};
+        final boolean[] checking={false},closed={false};
         final Future<?>[] preflightTask={null};
+        Runnable cancelPreparation=()->{
+            closed[0]=true;
+            if(preflightTask[0]!=null)preflightTask[0].cancel(true);
+        };
+        a.calendarPrintCleanups.add(cancelPreparation);
         final TextView[] preflightButtons={null,null};
         java.util.function.Consumer<Boolean> setChecking=busy->{
             checking[0]=busy;
+            busyIndicator.setVisibility(busy?View.VISIBLE:View.GONE);
+            if(preflightButtons[0]!=null)preflightButtons[0].setText(busy?tr(en,"Створення…","Preparing…"):tr(en,"Створити PDF","Create PDF"));
             for(TextView button:preflightButtons)if(button!=null){
                 button.setEnabled(!busy);
                 button.setAlpha(busy?.45f:1f);
             }
         };
         TextView createPdf=dialog.action(tr(en,"Створити PDF","Create PDF"),()->{
-            if(checking[0])return;
+            if(closed[0]||checking[0])return;
             try{
                 CalendarPrintPdf.Options o=options(year,month,mode,selectedPaper(paper[0],paperIds[0]),style,language,art,color);
                 Bundle b=new Bundle();b.putInt("year",o.year);b.putInt("month",o.month);b.putInt("mode",o.mode);b.putInt("paper",o.paper);
                 b.putInt("style",o.style.ordinal());b.putString("locale",o.locale.toLanguageTag());b.putBoolean("art",o.art);b.putBoolean("color",o.color);
                 if(a.calendarPrintForm!=null)b.putBundle("form",a.calendarPrintForm.get());
-                // Do not create an empty destination document when the offline
-                // source collection is incomplete. Validate the exact period,
-                // style and language off the UI thread, before the picker.
-                if(o.mode==CalendarPrintPdf.LIVES){
-                    setChecking.accept(true);
-                    problem.accept(tr(en,"Перевіряємо повноту збірки житій…","Checking the complete lives collection…"));
-                    android.content.Context context=a.getApplicationContext();CalendarData data=a.data;
-                    preflightTask[0]=worker.submit(()->{
-                        String failure=null;
-                        try{PrintLives.load(context,data,o);}
-                        catch(java.util.concurrent.CancellationException cancelled){return;}
-                        catch(PrintLives.Incomplete e){failure=e.getMessage();}
-                        catch(Exception e){android.util.Log.e("CalendarPrint","Lives preflight failed",e);
-                            failure=tr(en,"Не вдалося перевірити офлайн-збірку житій.","Could not verify the offline lives collection.");}
-                        final String message=failure;
-                        a.runOnUiThread(()->{
-                            setChecking.accept(false);
-                            if(!dialog.dialog.isShowing()||a.isFinishing()||a.isDestroyed())return;
-                            // Do not send stale options to the picker if the
-                            // user changed any setting while preflight ran.
-                            try{
-                                CalendarPrintPdf.Options current=options(year,month,mode,selectedPaper(paper[0],paperIds[0]),style,language,art,color);
-                                if(!sameOptions(o,current)){problem.accept(tr(en,"Параметри змінено. Повторіть створення PDF.","Options changed. Please create the PDF again."));return;}
-                                if(message!=null){problem.accept(message);return;}
-                                launchPicker(a,dialog,o,b);
-                            }catch(IllegalArgumentException e){problem.accept(tr(en,"Перевірте параметри PDF.","Check the PDF options."));}
-                            catch(android.content.ActivityNotFoundException e){a.pendingCalendarPrint=null;problem.accept(tr(en,"Немає системного засобу збереження PDF.","No system PDF save provider."));}
+                // Finish and validate the real PDF in private storage before
+                // asking the system to create any destination document.
+                // This also preflights the selected lives exactly once.
+                setChecking.accept(true);
+                problem.accept(o.mode==CalendarPrintPdf.LIVES?
+                    tr(en,"Перевіряємо повноту збірки житій…","Checking the complete lives collection…"):
+                    tr(en,"Створюємо PDF…","Preparing PDF…"));
+                android.content.Context context=a.getApplicationContext();CalendarData data=a.data;
+                preflightTask[0]=worker.submit(()->{
+                    File draftPdf=null;PrintFileTransaction.Fingerprint fingerprint=null;String failure=null;
+                    try{
+                        PrintLives lives=o.mode==CalendarPrintPdf.LIVES?PrintLives.load(context,data,o):null;
+                        a.runOnUiThread(()->{if(!closed[0]&&checking[0]&&dialog.dialog.isShowing())problem.accept(tr(en,"Створюємо PDF…","Preparing PDF…"));});
+                        draftPdf=File.createTempFile("calendar-print-",".pdf",PrintScratch.directory(context.getCacheDir()));
+                        Runnable finalizing=()->a.runOnUiThread(()->{
+                            if(!closed[0]&&checking[0]&&dialog.dialog.isShowing())
+                                problem.accept(tr(en,"Завершуємо PDF…","Finalizing PDF…"));
                         });
+                        try(OutputStream out=new BufferedOutputStream(new FileOutputStream(draftPdf))){
+                            CalendarPrintPdf.write(context,data,o,out,lives,finalizing);
+                        }
+                        a.runOnUiThread(()->{if(!closed[0]&&checking[0]&&dialog.dialog.isShowing())problem.accept(tr(en,"Перевіряємо готовий PDF…","Checking the prepared PDF…"));});
+                        fingerprint=PrintFileTransaction.inspect(draftPdf);
+                        try(ParcelFileDescriptor fd=ParcelFileDescriptor.open(draftPdf,ParcelFileDescriptor.MODE_READ_ONLY);
+                                PdfRenderer renderer=new PdfRenderer(fd)){
+                            if(renderer.getPageCount()<1)throw new IOException("PDF has no pages");
+                        }
+                        if(Thread.currentThread().isInterrupted())throw new java.util.concurrent.CancellationException();
+                    }catch(java.util.concurrent.CancellationException|InterruptedIOException cancelled){
+                        if(draftPdf!=null)draftPdf.delete();return;
+                    }catch(PrintLives.Incomplete e){failure=e.getMessage();}
+                    catch(OutOfMemoryError lowMemory){failure=tr(en,"Не вистачає пам’яті для цього видання. Спробуйте створити PDF за місяць.","Not enough memory for this edition. Try creating a monthly PDF.");}
+                    catch(Exception e){android.util.Log.e("CalendarPrint","PDF preparation failed",e);
+                        failure=tr(en,"Не вдалося створити справний PDF. Перевірте параметри або виберіть менший період.","Could not prepare a valid PDF. Check the options or choose a shorter period.");}
+                    if(failure!=null&&draftPdf!=null){draftPdf.delete();draftPdf=null;}
+                    final File prepared=draftPdf;final PrintFileTransaction.Fingerprint checked=fingerprint;final String message=failure;
+                    a.runOnUiThread(()->{
+                        if(closed[0]||!dialog.dialog.isShowing()||a.isChangingConfigurations()||a.isFinishing()||a.isDestroyed()){
+                            if(prepared!=null)prepared.delete();return;
+                        }
+                        setChecking.accept(false);
+                        // Never save a PDF prepared for stale form options.
+                        try{
+                            CalendarPrintPdf.Options current=options(year,month,mode,selectedPaper(paper[0],paperIds[0]),style,language,art,color);
+                            if(!sameOptions(o,current)){if(prepared!=null)prepared.delete();problem.accept(tr(en,"Параметри змінено. Повторіть створення PDF.","Options changed. Please create the PDF again."));return;}
+                            if(message!=null){problem.accept(message);return;}
+                            if(prepared==null||checked==null){problem.accept(tr(en,"Не вдалося створити PDF.","Could not prepare the PDF."));return;}
+                            b.putString("preparedPdf",prepared.getName());
+                            b.putLong("preparedBytes",checked.bytes);b.putString("preparedSha256",checked.sha256);
+                            launchPicker(a,dialog,o,b);
+                        }catch(IllegalArgumentException e){if(prepared!=null)prepared.delete();problem.accept(tr(en,"Перевірте параметри PDF.","Check the PDF options."));}
+                        catch(android.content.ActivityNotFoundException|SecurityException e){if(prepared!=null)prepared.delete();a.pendingCalendarPrint=null;problem.accept(tr(en,"Немає системного засобу збереження PDF.","No system PDF save provider."));}
                     });
-                }else launchPicker(a,dialog,o,b);
+                });
             }catch(IllegalArgumentException e){problem.accept(tr(en,"Введіть рік від 2 до 9998 та перевірте формат паперу.","Enter a year from 2 to 9998 and check the paper size."));}
             catch(android.content.ActivityNotFoundException e){a.pendingCalendarPrint=null;problem.accept(tr(en,"Немає системного засобу збереження PDF.","No system PDF save provider."));}
         });
@@ -150,11 +188,8 @@ final class CalendarPrint {
             boolean lives=mode.getSelectedItemPosition()==CalendarPrintPdf.LIVES;
             boolean visible=mode.getSelectedItemPosition()!=CalendarPrintPdf.FULL&&!lives;
             art.setVisibility(visible?View.VISIBLE:View.GONE);
-            artNote.setVisibility(lives||visible&&art.isChecked()?View.VISIBLE:View.GONE);
-            artNote.setText(lives?tr(en,
-                "Використовуються повні житія зі встановленої офлайн-збірки. За браком потрібних текстів видання не створюється. Повний річний PDF може бути великим.",
-                "Full lives are taken from the installed offline collection. If any required text is missing, the edition will not be created. The annual PDF may be large."):
-                tr(en,"Використовуються лише окремі друковані ілюстрації. За їх відсутності видання буде без відповідного зображення.","Only dedicated print artwork is used. Missing illustrations are omitted."));
+            artNote.setVisibility(lives?View.VISIBLE:View.GONE);
+            artNote.setText(tr(en,"Повний річний PDF може бути великим.","The annual PDF may be large."));
         };
         art.setOnCheckedChangeListener((button,checked)->artStatus.run());
         mode.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener(){
@@ -176,7 +211,10 @@ final class CalendarPrint {
             return b;
         };
         a.calendarPrintForm=formState;
-        dialog.dialog.setOnDismissListener(d->{if(preflightTask[0]!=null)preflightTask[0].cancel(true);if(a.calendarPrintForm==formState)a.calendarPrintForm=null;});
+        dialog.dialog.setOnDismissListener(d->{
+            cancelPreparation.run();a.calendarPrintCleanups.remove(cancelPreparation);
+            if(a.calendarPrintForm==formState)a.calendarPrintForm=null;
+        });
         artStatus.run();dialog.show();
         if(draft!=null)form.post(()->form.scrollTo(0,draft.getInt("body_y")));
     }
@@ -265,7 +303,13 @@ final class CalendarPrint {
         ui.buttonSymbol(previous[0],R.drawable.ic_left,previous[0].getCurrentTextColor());
         ui.buttonSymbol(next[0],R.drawable.ic_right,next[0].getCurrentTextColor());
         buttons.run();
-        dlg.dialog.setOnDismissListener(d->{closed[0]=true;setPicture.accept(null);if(task[0]!=null)task[0].cancel(true);File f=pdf[0];pdf[0]=null;if(f!=null)previewWorker.execute(()->f.delete());});
+        Runnable cancelPreview=()->{
+            if(closed[0])return;
+            closed[0]=true;setPicture.accept(null);if(task[0]!=null)task[0].cancel(true);
+            File f=pdf[0];pdf[0]=null;if(f!=null)previewWorker.execute(()->f.delete());
+        };
+        a.calendarPrintCleanups.add(cancelPreview);
+        dlg.dialog.setOnDismissListener(d->{cancelPreview.run();a.calendarPrintCleanups.remove(cancelPreview);});
         dlg.show();
         task[0]=previewWorker.submit(()->{
             File f=null;Bitmap b=null;int pages=0;String failure=null;
@@ -310,52 +354,78 @@ final class CalendarPrint {
             if(a.pendingCalendarPrint==null&&!a.isFinishing()&&!a.isDestroyed())show(a,a.monthAnchor,draft);
         });
     }
+    private static File preparedFile(android.content.Context ctx,Bundle b){
+        try{return PrintScratch.prepared(ctx.getCacheDir(),b.getString("preparedPdf"));}
+        catch(IOException missing){return null;}
+    }
+    private static void discard(File file){if(file!=null)file.delete();}
+    /** A genuinely finishing activity abandons its outstanding picker request.
+     * Configuration recreation retains the pending Bundle and prepared bytes. */
+    static void abandonPending(MainActivity a){
+        Bundle pending=a.pendingCalendarPrint;a.pendingCalendarPrint=null;
+        if(pending!=null)discard(preparedFile(a.getApplicationContext(),pending));
+    }
+    private static boolean deleteCreatedDocument(android.content.Context ctx,Uri uri){
+        // ACTION_CREATE_DOCUMENT creates a new document rather than an
+        // existing file chosen for editing. Clean up only the exact returned
+        // document; do not traverse the provider or delete other files.
+        try{return android.provider.DocumentsContract.isDocumentUri(ctx,uri)&&
+            android.provider.DocumentsContract.deleteDocument(ctx.getContentResolver(),uri);}
+        catch(Exception denied){return false;}
+    }
     static void result(MainActivity a,int resultCode,Intent intent){
         Bundle b=a.pendingCalendarPrint;a.pendingCalendarPrint=null;
         if(b==null)return;
+        android.content.Context ctx=a.getApplicationContext();
+        File prepared=preparedFile(ctx,b);
         if(resultCode!=Activity.RESULT_OK||intent==null||intent.getData()==null){
-            // Cancelling the system destination picker is not cancelling the
-            // form. No document is created, and all unsubmitted choices return.
-            restoreAfterPicker(a,b);
-            return;
+            discard(prepared);
+            // No destination was created; preserve every form choice.
+            restoreAfterPicker(a,b);return;
         }
         Uri uri=intent.getData();
         if(!documentDestination(uri)){
+            discard(prepared);
             Toast.makeText(a,tr(CalendarPreferences.language(a).getLanguage().equals("en"),
                     "Не вдалося зберегти PDF. Виберіть іншу папку.","Could not save PDF. Choose another folder."),
                     Toast.LENGTH_LONG).show();
-            restoreAfterPicker(a,b);
-            return;
+            restoreAfterPicker(a,b);return;
         }
-        CalendarPrintPdf.Options o;
-        try{o=new CalendarPrintPdf.Options(b.getInt("year"),b.getInt("month"),b.getInt("mode"),b.getInt("paper"),CalendarStyle.of(b.getInt("style")),Locale.forLanguageTag(b.getString("locale","uk")),b.getBoolean("art"),b.getBoolean("color"));}
-        catch(IllegalArgumentException e){Toast.makeText(a,tr(CalendarPreferences.language(a).getLanguage().equals("en"),"Недійсні параметри PDF. Повторіть вибір.","Invalid PDF options. Please select again."),Toast.LENGTH_LONG).show();return;}
-        boolean en=o.en();
-        android.content.Context ctx=a.getApplicationContext();CalendarData data=a.data;
-        Toast.makeText(ctx,tr(en,"Створення PDF…","Creating PDF…"),Toast.LENGTH_SHORT).show();
+        boolean en="en".equals(Locale.forLanguageTag(b.getString("locale","uk")).getLanguage());
+        PrintFileTransaction.Fingerprint expected=new PrintFileTransaction.Fingerprint(b.getLong("preparedBytes",-1),b.getString("preparedSha256",""));
+        saving=true;
+        Toast.makeText(ctx,tr(en,"Збереження PDF…","Saving PDF…"),Toast.LENGTH_LONG).show();
         worker.execute(()->{
-            File tmp=null;boolean ok=false;String failure=null;
+            boolean ok=false,removed=false;
             try{
-                tmp=File.createTempFile("calendar-print-",".pdf",PrintScratch.directory(ctx.getCacheDir()));
-                try(OutputStream out=new BufferedOutputStream(new FileOutputStream(tmp))){writePdf(ctx,data,o,out);}
-                try(InputStream in=new BufferedInputStream(new FileInputStream(tmp));OutputStream out=ctx.getContentResolver().openOutputStream(uri,"wt")){
-                    if(out==null)throw new IOException("No output stream");
-                    byte[] buffer=new byte[65536];int n;while((n=in.read(buffer))!=-1)out.write(buffer,0,n);
+                if(prepared==null)throw new IOException("Prepared PDF unavailable");
+                PrintFileTransaction.require(prepared,expected);
+                try(OutputStream out=ctx.getContentResolver().openOutputStream(uri,"wt")){
+                    PrintFileTransaction.copy(prepared,expected,out);
+                }
+                // Re-open after the provider has committed/closed the writer.
+                // No success or external viewer until the saved bytes match.
+                try(InputStream saved=ctx.getContentResolver().openInputStream(uri)){
+                    PrintFileTransaction.verify(saved,expected);
                 }
                 ok=true;
-            }catch(PrintLives.Incomplete e){failure=e.getMessage();}
-            catch(Exception e){android.util.Log.e("CalendarPrint","PDF export failed",e);}
-            finally{if(tmp!=null)tmp.delete();}
-            final boolean saved=ok;final String message=failure;
+            }catch(Exception e){
+                android.util.Log.e("CalendarPrint","PDF save failed",e);
+                removed=deleteCreatedDocument(ctx,uri);
+            }finally{discard(prepared);}
+            final boolean saved=ok,cleaned=removed;
             new android.os.Handler(android.os.Looper.getMainLooper()).post(()->{
-                Toast.makeText(ctx,saved?tr(en,"PDF збережено","PDF saved"):message!=null?message:tr(en,"Не вдалося створити PDF","PDF export failed"),Toast.LENGTH_LONG).show();
+                saving=false;
+                String message=saved?tr(en,"PDF збережено","PDF saved"):
+                    cleaned?tr(en,"Не вдалося зберегти PDF. Спробуйте іншу папку.","Could not save the PDF. Try another folder."):
+                    tr(en,"Не вдалося перевірити збережений PDF. Якщо залишився неповний файл, вилучіть його та спробуйте іншу папку.","Could not verify the saved PDF. If an incomplete file remains, remove it and try another folder.");
+                Toast.makeText(ctx,message,Toast.LENGTH_LONG).show();
                 if(saved&&!a.isFinishing()&&!a.isDestroyed()){
                     Intent open=new Intent(Intent.ACTION_VIEW).setDataAndType(uri,"application/pdf").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                    // A missing viewer or a provider withdrawing its read grant
-                    // cannot invalidate the file we have already saved.
                     try{a.startActivity(open);}catch(android.content.ActivityNotFoundException|SecurityException ignored){}
-                }
+                }else if(!saved)restoreAfterPicker(a,b);
             });
         });
     }
+
 }

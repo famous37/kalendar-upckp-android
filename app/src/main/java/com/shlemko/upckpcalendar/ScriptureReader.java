@@ -142,10 +142,9 @@ final class ScriptureReader {
                 a.ui.above(body,shown,6);
             }
             for(String heading:comparisons.keySet()){
-                String edition="Young’s Literal Translation (1898)";
-                body.addView(a.ui.link(0,"Compare · "+heading,edition,()->{
+                body.addView(a.ui.link(0,"Compare · "+heading,"Alternate translation",()->{
                     LinearLayout page=a.ui.page();
-                    page.addView(a.ui.metadata(edition+" · This separate translation follows its own text and verse numbering.",a.ui.muted));
+                    page.addView(a.ui.metadata("The alternate translation follows its own text and verse numbering.",a.ui.muted));
                     TextView text=a.ui.reading(comparisons.get(heading),CalendarUi.READING_SP,a.ui.ink);
                     text.setTextIsSelectable(true);page.setKeepScreenOn(true);a.ui.above(page,text,8);
                     CalendarDialog.read(a,heading,a.ui.scroll(page));
@@ -211,8 +210,6 @@ final class ScriptureReader {
                     text.setTextIsSelectable(true);
                     a.ui.above(body,text,6);
                 }
-                a.ui.above(body,a.ui.metadata(en?"Updated Brenton English Septuagint · American Standard Version Byzantine Text":
-                    "Біблія в перекладі Патріярха Філарета · УПЦ Київського Патріярхату",a.ui.muted),18);
                 chapters.append(a,body,en);
                 PatristicReader.append(a,body,refs,blocks,en);
             });

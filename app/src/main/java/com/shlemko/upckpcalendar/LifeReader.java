@@ -64,9 +64,12 @@ final class LifeReader {
         Resolved content=resolve(a,id,en);
         JSONArray article=content.article;
         if(article==null){
-            CalendarDialog.message(a,en?"Life of the saint":"Житіє",
-                en?"This life is not available in the installed offline collection.":
+            String missing=LifeBooks.controlSample(a)?
+                (en?"This is the control sample (42 lives). Install the complete offline edition to read this life.":
+                    "Установлено тестову збірку (42 житія). Для читання цього житія встановіть повне офлайн-видання."):
+                (en?"This life is not available in the installed offline collection.":
                     "Цього житія немає у встановленій офлайн-збірці.");
+            CalendarDialog.message(a,en?"Life of the saint":"Житіє",missing);
             return;
         }
         CalendarUi ui=a.ui;

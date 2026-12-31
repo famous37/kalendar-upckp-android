@@ -17,6 +17,7 @@ final class BibleQuoteCycle {
             excerpt="excerpt".equals(row[7]);
         }
         String citation(boolean en){return reference+(excerpt?(en?" · excerpt":" · уривок"):"");}
+        String shareText(boolean en){return text+"\n\n"+citation(en);}
         List<String> rows(){return Arrays.asList(reference,text,theme,edition,excerpt?"excerpt":"verse");}
     }
     private static String tr(boolean en,String uk,String english){return en?english:uk;}

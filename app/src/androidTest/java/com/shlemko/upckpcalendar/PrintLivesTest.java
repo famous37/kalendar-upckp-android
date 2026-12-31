@@ -34,10 +34,29 @@ public class PrintLivesTest {
         boolean full=LifeBooks.index(context).length()==1691;
         for(Locale locale:new Locale[]{UK,Locale.ENGLISH}){
             CalendarPrintPdf.Options o=options(0,CalendarStyle.JULIAN,locale);
+            // Civil 1 January 2027 (Julian 19 December 2026): the six
+            // actual displayed lives are absent from the 42-life control
+            // sample, but each must resolve in the full installed edition.
+            ChurchDate first=new ChurchDate(CalendarMath.gregorianToJdn(2027,1,1),o.style,locale);
+            Set<String> firstIds=LifeLinks.forPrintDay(context,data,first);
+            assertEquals(new LinkedHashSet<>(Arrays.asList(
+                "muchenyk-vonifatiy","prepodobnyy-illia-muromets-pecherskyy-v-blyzhnikh-pecherakh",
+                "muchenyky-illia-prov-ta-arys-iehyptiany","muchenyk-poliievkt-i-sviashchennomuchenyk-tymofiy-dyiakon",
+                "sviatyy-vonifatiy-mylostyvyy-iepyskop-ferentiyskyy","sviatytel-hryhoriy-iepyskop-omirytskyy")),firstIds);
+            for(String id:firstIds){
+                JSONArray article=LifeReader.local(context,id,o.en());
+                if(full){assertNotNull(id,article);assertTrue(article.length()>1);}
+                else if(LifeBooks.controlSample(context))assertNull(id,article);
+            }
             if(!full){
                 try{PrintLives.load(context,data,o);fail("Partial collection accepted");}
                 catch(PrintLives.Incomplete expected){
                     assertTrue(expected.getMessage().contains(o.en()?"First gap:":"Перша прогалина:"));
+                    if(LifeBooks.controlSample(context)){
+                        assertTrue(expected.getMessage().contains(o.en()?"control sample (42 lives)":"тестову збірку (42 житія)"));
+                        assertTrue(expected.getMessage().contains("1648"));
+                        assertTrue(expected.getMessage().contains(o.en()?"Martyr Boniface":"Мч. Вонифатія (290)"));
+                    }
                 }
                 continue;
             }

@@ -17,6 +17,19 @@ final class PrintScratch {
         return PROCESS.directory(cache);
     }
 
+    /** Resolve an already prepared file after an external document picker
+     * (including activity/process recreation). Never initialize the cleanup
+     * session here, since it would retire this still-pending file. Accept
+     * only the exact generated basename inside the private print directory. */
+    static File prepared(File cache,String name)throws IOException{
+        if(cache==null||name==null||!name.matches("calendar-print-[0-9]+\\.pdf"))
+            throw new IOException("Invalid prepared PDF name");
+        File dir=new File(cache.getCanonicalFile(),FOLDER),file=new File(dir,name);
+        if(!dir.equals(dir.getCanonicalFile())||!file.equals(file.getCanonicalFile())||!file.isFile())
+            throw new IOException("Prepared PDF unavailable");
+        return file;
+    }
+
     /** All production writers share PROCESS; a separate instance models a new
      * process in a JVM test. The first use is serialized across export and
      * preview executors. The manifest intentionally uses a single app process. */

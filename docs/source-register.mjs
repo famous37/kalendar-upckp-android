@@ -89,10 +89,19 @@ export const notices={
  pdfkit:{title:{uk:'PDFKit · правовий текст',en:'PDFKit · licence notice'},path:'./pdfkit-LICENSE.txt'},
  pdfjs:{title:{uk:'PDF.js · правовий текст',en:'PDF.js · licence notice'},path:'./pdfjs-LICENSE.txt'}
 };
+const moreSources=(id,lang)=>{
+ const actions={
+  calendar:['sourceCalendarArticle','Джерела та видання статті про календарі','Sources and edition of the calendar article'],
+  scripture:['sourceCommentaries','Джерела святоотцівських тлумачень','Patristic commentary sources'],
+  lives:['sourceHistory','Джерела церковної історії та житій','Church history and profile sources'],
+  prayerbook:['sourcePrayerEntries','Джерела окремих молитов','Sources for individual prayers']
+ };
+ const spec=actions[id];return spec?button(spec[0],t(lang,spec[1],spec[2])):'';
+};
 export function sourcesHtml(data,lang){
  validateSourceRegister(data);
  const groups=data.groups.map(row=>'<details class="rubric-guidance"><summary>'+escape(text(row,'title',lang))+'</summary>'+
- '<p>'+escape(text(row,'text',lang))+'</p>'+links(row.links,lang)+(row.id==='lives'?
+ '<p>'+escape(text(row,'text',lang))+'</p>'+links(row.links,lang)+moreSources(row.id,lang)+(row.id==='lives'?
  button('sourceLifeStages',t(lang,'Поетапні джерельні реєстри','Stage-by-stage source registers')+' · '+data.lifeStages.length):row.id==='patristic-daily-thoughts'?button('sourceNotice:patristic',notices.patristic.title[lang]):row.id==='prayerbook'?button('sourceNotice:prayerbook',notices.prayerbook.title[lang]):'')+'</details>').join('');
  return '<article class="rubrics"><p>'+escape(text(data,'notice',lang))+'</p>'+groups+
  '<h3>'+t(lang,'Іконографія й репродукції','Iconography and reproductions')+'</h3>'+
@@ -129,5 +138,59 @@ export function printCreditsHtml(data,lang){
 export function sourceFallbackHtml(lang){
  return '<article class="rubrics"><p>'+t(lang,'Не вдалося прочитати джерельний реєстр цього видання.','The source register for this edition could not be read.')+'</p>'+
  button('sourceScreenArt',t(lang,'Ікони на екрані','Screen artwork'))+
+ ['calendar','scripture','lives','prayerbook'].map(id=>moreSources(id,lang)).join('')+
  Object.entries(notices).map(([id,spec])=>button('sourceNotice:'+id,spec.title[lang]+(spec.licence?' · '+spec.licence:''))).join('')+'</article>';
+}
+
+function sourceValue(value){return typeof value==='string'&&value.trim()?escape(value):''}
+function safeSourceLink(url,label){
+ try{return link(label||url,https(url))}catch{return sourceValue(label||url)}
+}
+function sourceParagraphs(values){return [...new Set(values.filter(v=>typeof v==='string'&&v.trim()))].map(v=>'<p style="white-space:pre-wrap">'+escape(v)+'</p>').join('')}
+function sourceDetail(title,body){return '<details class="rubric-guidance"><summary>'+escape(title)+'</summary>'+body+'</details>'}
+export function commentarySourcesHtml(data,lang){
+ if(!Array.isArray(data?.works))throw Error('Missing commentary sources');
+ const authors=new Map(),seen=new Set();
+ for(const w of data.works){
+  if(typeof w?.author!=='string'||typeof w?.title!=='string')continue;
+  const key=JSON.stringify([w.author,w.title,w.edition,w.source,w.license,w.url]);if(seen.has(key))continue;seen.add(key);
+  if(!authors.has(w.author))authors.set(w.author,[]);authors.get(w.author).push(w);
+ }
+ const order=new Intl.Collator(lang==='en'?'en-GB':'uk-UA');
+ return '<article class="rubrics">'+[...authors].sort(([a],[b])=>order.compare(a,b)).map(([author,works])=>
+  sourceDetail(author,works.map(w=>sourceDetail(w.title,sourceParagraphs([w.edition,w.source,w.license])+
+   (w.url?'<p>'+safeSourceLink(w.url,t(lang,'Джерело','Source'))+'</p>':''))).join(''))).join('')+'</article>';
+}
+export function historySourcesHtml(history,profiles,lang){
+ if(!Array.isArray(history)||!Array.isArray(profiles))throw Error('Missing historical sources');
+ const citation=s=>s?.title?'<p>'+safeSourceLink(s.url,s.title)+'</p>':'';
+ return '<article class="rubrics"><h3>'+t(lang,'Історія Церкви','Church history')+'</h3>'+
+ history.map(h=>sourceDetail(h[lang]||h.uk||h.en,sourceParagraphs([h.date,h.calendar])+citation(h.source))).join('')+
+ '<h3>'+t(lang,'Житія святих','Lives of the saints')+'</h3>'+
+ profiles.map(p=>sourceDetail(p[lang]?.name||p.uk?.name||p.en?.name||p.key,(p.sources||[]).map(citation).join('')+(p.history||[]).map(h=>sourceDetail(h[lang]||h.uk||h.en||h.date,citation(h.source))).join(''))).join('')+'</article>';
+}
+export function calendarArticleSourcesHtml(article,lang){
+ if(!Array.isArray(article?.sections))throw Error('Missing article sources');
+ const rows=article.sections.flatMap(section=>section.blocks.filter(b=>b.kind==='sources').flatMap(b=>b.links||[]));
+ const editorial=article.sections.flatMap(section=>section.blocks.filter(b=>b.kind==='p'&&/^(Survey compiled|Дата укладання)/.test(b.text)).map(b=>b.text));
+ return '<article class="rubrics"><h3>'+escape(article.title)+'</h3>'+sourceParagraphs([article.author,article.edition,...editorial])+
+ rows.map(r=>'<p>'+safeSourceLink(r.url,r.text)+'</p>').join('')+'</article>';
+}
+export function prayerEntrySourcesHtml(book,lettering,overrides,lang){
+ if(!Array.isArray(book?.prayers)||!overrides?.prayers)throw Error('Missing prayer sources');
+ const names={uk:t(lang,'Українська','Ukrainian'),en:t(lang,'Англійська','English'),cu:t(lang,'Церковнослов’янська','Church Slavonic'),'cu-uk':t(lang,'Церковнослов’янська українськими літерами','Church Slavonic in Ukrainian lettering')};
+ const hidden=(id,key)=>{
+  const patch=overrides.prayers[id]?.[key];
+  if(!patch)return '';
+  const entries=[patch.title?.source,...Object.values(patch.blocks||{}).map(b=>b.source)].filter(v=>typeof v==='string');
+  return entries.length?'<h4>'+t(lang,'Ориґінальні редакційні позначення','Original editorial notes')+'</h4>'+sourceParagraphs(entries):'';
+ };
+ return '<article class="rubrics">'+book.prayers.map(p=>sourceDetail(p.languages[lang]?.title||p.languages.uk?.title||p.id,
+  ['uk','cu','cu-uk','en'].map(key=>{
+   const v=p.languages[key==='cu-uk'?'cu':key];if(!v)return '';
+   const s=v.source;if(!s)return '';
+   const extra=key==='cu-uk'?[lettering?.method?.[lang],lettering?.rights?.[lang]]:[];
+   return sourceDetail(names[key],sourceParagraphs([s.author,s.title,s.edition,s.locator,s.rights,s.license,s.method,s.sourceBlob,...extra])+
+    (s.url?'<p>'+safeSourceLink(s.url,t(lang,'Джерело','Source'))+'</p>':'')+[s.licenseUrl,...(s.editorialSources||[]),...(s.additionalSources||[])].filter(Boolean).map(u=>'<p>'+safeSourceLink(u,u)+'</p>').join('')+hidden(p.id,key));
+  }).join(''))).join('')+'</article>';
 }

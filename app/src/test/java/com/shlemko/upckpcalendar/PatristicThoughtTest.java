@@ -53,4 +53,80 @@ public class PatristicThoughtTest {
         assertEquals("a",PatristicThought.selectAvoiding(Collections.singletonList(a),j,0,172,10,3,"Mt 25:31-46",a,b).id);
     }
 
+    private static java.nio.file.Path file(String path){
+        java.nio.file.Path p=java.nio.file.Paths.get(path);
+        if(java.nio.file.Files.isRegularFile(p))return p;
+        p=java.nio.file.Paths.get("..").resolve(path);
+        if(java.nio.file.Files.isRegularFile(p))return p;
+        throw new AssertionError("Missing fixture: "+path);
+    }
+    private static String asset()throws Exception{
+        return java.nio.file.Files.readString(file("app/src/main/assets/daily-thoughts.json"));
+    }
+    @Test public void allActualExportsPreserveCitationAndOnlyLicensedPassagesReceiveCredit()throws Exception{
+        List<PatristicThought.Quote> corpus=PatristicThought.parse(asset());
+        org.json.JSONArray sources=new org.json.JSONObject(java.nio.file.Files.readString(
+            file("audit/daily-thoughts-provenance.json"))).getJSONArray("quotes");
+        assertEquals(441,corpus.size());assertEquals(corpus.size(),sources.length());
+        int licensed=0,project=0,perseus=0,ogl=0;
+        for(int i=0;i<corpus.size();i++){
+            PatristicThought.Quote q=corpus.get(i);
+            org.json.JSONObject provenance=sources.getJSONObject(i),src=provenance.getJSONObject("source");
+            assertEquals(q.id,provenance.getString("id"));
+            boolean cc=src.getString("rights").contains("CC BY-SA 4.0");
+            assertEquals(cc,q.shareAttribution!=null);
+            if(cc){
+                licensed++;
+                assertEquals(src.getString("edition"),q.shareAttribution.edition);
+                switch(q.shareAttribution.kind){
+                    case "project":
+                        project++;assertEquals("quotes-own.json",provenance.getString("batch"));
+                        assertEquals("https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/daily-thoughts-provenance.json",
+                            q.shareAttribution.url);break;
+                    case "perseus":
+                        perseus++;assertEquals("quotes-apostolic.json",provenance.getString("batch"));
+                        assertEquals(src.getString("url"),q.shareAttribution.url);break;
+                    case "ogl":
+                        ogl++;assertEquals("quotes-athanasius.json",provenance.getString("batch"));
+                        assertEquals(src.getString("url"),q.shareAttribution.url);break;
+                    default:fail("Unknown source type");
+                }
+            }
+            for(boolean en:new boolean[]{false,true}){
+                String display=q.displayText(en),share=q.shareText(en);
+                assertEquals(q.text(en)+"\n\n"+q.citation(en),display);
+                assertFalse(display.contains("http://"));assertFalse(display.contains("https://"));
+                assertFalse(display.contains("CC BY-SA"));
+                assertFalse(share.contains("famous37/patrologia-ua"));assertFalse(share.contains("corpus/edition-"));
+                if(cc){
+                    assertTrue(share.startsWith(display+"\n\n"+(en?"Source: ":"Джерело: ")));
+                    assertTrue(share.contains(q.shareAttribution.edition));
+                    assertTrue(share.contains(q.shareAttribution.url));
+                    assertTrue(share.endsWith("CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/"));
+                    assertTrue(share.contains(en?"Selected excerpt":"Вибір уривка"));
+                    if(q.shareAttribution.kind.equals("project"))
+                        assertTrue(share.contains((en?"Quotation ID: ":"Ідентифікатор цитати: ")+q.id));
+                }else assertEquals(display,share);
+            }
+        }
+        assertEquals(167,licensed);assertEquals(79,project);assertEquals(63,perseus);assertEquals(25,ogl);
+    }
+    private static void rejected(org.json.JSONObject data){
+        try{PatristicThought.parse(data.toString());fail("Malformed attribution corpus must be rejected");}
+        catch(org.json.JSONException|IllegalArgumentException expected){}
+        catch(Exception unexpected){throw new AssertionError(unexpected);}
+    }
+    @Test public void missingMalformedAndMismatchedAttributionsCannotSilentlyExport()throws Exception{
+        org.json.JSONObject noMap=new org.json.JSONObject(asset());noMap.remove("shareAttributions");rejected(noMap);
+        org.json.JSONObject count=new org.json.JSONObject(asset());count.put("shareAttributionCount",166);rejected(count);
+        org.json.JSONObject missing=new org.json.JSONObject(asset()),map=missing.getJSONObject("shareAttributions");
+        map.remove(map.keys().next());rejected(missing);
+        missing.put("shareAttributionCount",166);rejected(missing);
+        org.json.JSONObject unknown=new org.json.JSONObject(asset());map=unknown.getJSONObject("shareAttributions");
+        String id=map.keys().next();Object value=map.remove(id);map.put("unknown",value);rejected(unknown);
+        org.json.JSONObject broken=new org.json.JSONObject(asset());map=broken.getJSONObject("shareAttributions");
+        map.getJSONObject(map.keys().next()).put("url","https://famous37/patrologia-ua/private");
+        rejected(broken);
+    }
+
 }

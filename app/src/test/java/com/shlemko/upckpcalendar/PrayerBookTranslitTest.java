@@ -60,14 +60,19 @@ public class PrayerBookTranslitTest {
         try{PrayerBookTranslit.parse(json.toString(),original);fail("Malformed transliteration accepted");}
         catch(org.json.JSONException expected){}
     }
-    @Test public void sharedTextNeverPretendsToBeTranslationAndPreservesLicense()throws Exception{
+    @Test public void sharedTextIsCleanAndRetainsOnlyRequiredLicense()throws Exception{
         PrayerBookCorpus original=source();PrayerBookTranslit trans=PrayerBookTranslit.parse(letters(original).toString(),original);
         PrayerBookCorpus.Variant cu=original.prayer("sample").in("cu");PrayerBookTranslit.Entry e=trans.entry("sample");
-        String text=trans.shareText(e,cu,false,true);
-        assertTrue(text.contains("транслітерація, не переклад"));assertTrue(text.contains(e.blocks.get(1).text));
-        assertFalse(text.contains(cu.blocks.get(1).text));assertTrue(text.endsWith(cu.source.citation()));
-        assertTrue(text.contains("TEST full license"));assertTrue(text.contains("TEST метод"));assertTrue(text.contains("TEST права"));
-        String en=trans.shareText(e,cu,true,true);assertTrue(en.contains("transliteration, not translation"));
-        assertFalse(trans.shareText(e,cu,false,false).contains(e.blocks.get(1).text));
+        PrayerBookPresentation.Reading reading=new PrayerBookPresentation.Reading(e.title,e.blocks);
+        assertEquals(e.title+"\n\nTEST heading\n\n"+e.blocks.get(1).text+"\n\nTEST full license",
+            reading.shareText(cu.source,PrayerBookPresentation.LETTERING,false));
+        assertTrue(trans.note(false).contains("транслітерація, не переклад"));
+        assertTrue(trans.note(false).contains("TEST метод"));assertTrue(trans.note(false).contains("TEST права"));
+        // The complete source citation remains recoverable in the central register.
+        assertTrue(cu.source.citation().contains("TEST locator"));
+        assertTrue(cu.source.citation().contains("TEST source"));
+        PrayerBookCorpus.Variant uk=original.prayer("sample").in("uk");
+        assertEquals(uk.title+"\n\nTEST heading\n\n"+uk.blocks.get(1).text,
+            new PrayerBookPresentation.Reading(uk.title,uk.blocks).shareText(uk.source,"uk",true));
     }
 }

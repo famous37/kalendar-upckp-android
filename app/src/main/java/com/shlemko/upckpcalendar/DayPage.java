@@ -121,18 +121,7 @@ final class DayPage {
                 if(!saints.isEmpty())target=below;
             }
         }
-        LinearLayout footer=ui.row();
-        ui.pad(footer,0,0,0,12);
-        ImageButton article=ui.icon(R.drawable.ic_article,ui.accent,CalendarArticle.title(a),a::openArticle);
-        article.setTag("day_article_entry");
-        footer.addView(article,ui.box(48,48));
-        footer.addView(new View(a),new LinearLayout.LayoutParams(0,0,1f));
-        LinearLayout actions=ui.row(); actions.setGravity(Gravity.END);
-        actions.addView(ui.icon(R.drawable.ic_date_jump,ui.accent,ChurchDate.language.getLanguage().equals("en")?"Go to date":"Перейти до дати",()->a.picker(date.jdn)),ui.box(48,48));
-        actions.addView(ui.icon(R.drawable.ic_calculator,ui.accent,a.getString(R.string.feast_calculator),()->FeastCalculator.show(a,date.civil[0])),ui.box(48,48));
-        actions.addView(ui.icon(R.drawable.ic_name_days,ui.accent,en?"Prayer list and name days":"Пом’яник та іменини",()->PersonalCalendar.show(a)),ui.box(48,48));
-        actions.addView(ui.icon(R.drawable.ic_share,ui.accent,a.getString(R.string.share_day),a::share),ui.box(48,48));
-        footer.addView(actions,ui.box(WRAP,WRAP));
+        LinearLayout footer=DayFooterActions.build(a,date);
         if(below.getChildCount()==0)return new DayList(a,page,saints,footer);
         below.addView(footer,ui.box(MATCH,WRAP));
         return new DayList(a,page,saints,below);

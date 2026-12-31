@@ -119,7 +119,9 @@ final class DayLayout {
             if(part.type>1)continue;
             ui.above(block,ui.sectionLabel(part.title),10);
             for(String row:part.rows){
-                TextView line=ui.reading(row,CalendarUi.READING_SP,ui.ink);
+                String shown=ReaderDisplay.withoutProvenance(row,en);
+                if(shown.isEmpty())continue;
+                TextView line=ui.reading(shown,CalendarUi.READING_SP,ui.ink);
                 ScriptureReader.bind(a,line,row,en);
                 ui.above(block,line,5);
             }

@@ -17,15 +17,19 @@ final class DailyReadingsUi {
         ReadingsPresentation.Plan plan=ReadingsPresentation.collect(a,day);
         LinearLayout page=ui.page();
         CalendarUi.dayHeader(a,page,day);
-        if(!plan.source.isEmpty()){
-            TextView source=ui.metadata(plan.source,ui.muted);
+        if(!plan.source.isEmpty()&&!(day.calendarStyle==CalendarStyle.GREGORIAN&&day.civil[0]==2027&&
+                plan.source.startsWith(en?"Orthodox Church of Finland":"Православна Церква Фінляндії"))){
+            TextView source=ui.metadata(ReaderDisplay.withoutProvenance(plan.source,en),ui.muted);
             ui.above(page,source,12);
         }
         ui.above(page,ui.metadata(tr(en,
             "Торкніться біблійного покликання, щоб відкрити текст. Час початку богослужінь уточнюйте в парафії.",
             "Tap a Bible reference to open the text. Confirm service times with your parish."),ui.muted),8);
         // Source-specific conditions are never hidden behind optional sections.
-        for(String notice:new java.util.LinkedHashSet<>(plan.notices))ui.above(page,ui.metadata(notice,ui.muted),6);
+        for(String notice:new java.util.LinkedHashSet<>(plan.notices)){
+            String shown=ReaderDisplay.withoutProvenance(notice,en);
+            if(!shown.isEmpty())ui.above(page,ui.metadata(shown,ui.muted),6);
+        }
         boolean readings=false;
         for(int office:plan.offices){
             List<ReadingsPresentation.Group> groups=plan.groups(office);
@@ -46,8 +50,8 @@ final class DailyReadingsUi {
             readings|=generalReadings;
         }
         if(!readings)ui.above(page,ui.metadata(tr(en,
-            "У звірених джерелах для цього дня окремих біблійних читань не зазначено.",
-            "No separate Scripture readings are listed for this day in the verified sources."),ui.muted),8);
+            "На цей день окремих біблійних читань не зазначено.",
+            "No separate Scripture readings are listed for this day."),ui.muted),8);
         // The complete schedule (including exceptions), every kathisma and
         // psalm, and its optional online Bible links are in the same reader.
         PsalterCycle.Schedule schedule=PsalterCycle.schedule(day.jdn,day.calendarStyle,en);
@@ -106,7 +110,7 @@ final class DailyReadingsUi {
         boolean same=group.title.equals(parent)||
             parent.equals(en?"Divine Liturgy":"Божественна літургія")&&group.title.equals(en?"Liturgy":"Літургія");
         if(!group.title.isEmpty()&&!same){
-            TextView label=ui.sectionLabel(group.title);
+            TextView label=ui.sectionLabel(ReaderDisplay.withoutProvenance(group.title,en));
             if(Build.VERSION.SDK_INT>=28)label.setAccessibilityHeading(true);
             ui.above(box,label,8);
         }
@@ -124,6 +128,8 @@ final class DailyReadingsUi {
                 ScriptureReader.bind(a,view,text,en);
                 ui.above(box,view,2);
             }else{
+                text=ReaderDisplay.withoutProvenance(text,en);
+                if(text.isEmpty())continue;
                 view=row.kind.equals("note")||row.kind.equals("cue")?ui.metadata(text,ui.muted):ui.body(text,ui.ink);
                 view.setTextIsSelectable(true);
                 ui.above(box,view,4);

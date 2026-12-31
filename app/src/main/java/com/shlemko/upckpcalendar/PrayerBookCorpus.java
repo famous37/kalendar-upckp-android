@@ -37,15 +37,29 @@ final class PrayerBookCorpus {
         Block(String type,String text){this.type=type;this.text=text;}
     }
     static final class Source {
-        final String title,edition,locator,url,rights,method,license,author;
+        final String title,edition,locator,url,rights,method,license,author,licenseUrl,sourceBlob;
+        final List<String> editorialSources,additionalSources;
         final boolean shareable;
         Source(JSONObject o)throws JSONException{
             title=required(o,"title");edition=required(o,"edition");locator=required(o,"locator");
             url=required(o,"url");rights=required(o,"rights");method=required(o,"method");
             license=optional(o,"license");author=optional(o,"author");
-            if(!validSourceUrl(url)||o.has("shareable")&&!(o.opt("shareable") instanceof Boolean))
+            licenseUrl=optional(o,"licenseUrl");sourceBlob=optional(o,"sourceBlob");
+            editorialSources=sourceLinks(o,"editorialSources");additionalSources=sourceLinks(o,"additionalSources");
+            if(!validSourceUrl(url)||!licenseUrl.isEmpty()&&!validSourceUrl(licenseUrl)||o.has("shareable")&&!(o.opt("shareable") instanceof Boolean))
                 throw new JSONException("Invalid prayer provenance");
             shareable=Boolean.TRUE.equals(o.opt("shareable"));
+        }
+        private static List<String> sourceLinks(JSONObject o,String field)throws JSONException{
+            if(!o.has(field))return Collections.emptyList();
+            JSONArray links=o.getJSONArray(field);
+            List<String> values=new ArrayList<>();
+            for(int i=0;i<links.length();i++){
+                String value=links.getString(i);
+                if(!validSourceUrl(value))throw new JSONException("Invalid supplementary prayer source");
+                values.add(value);
+            }
+            return Collections.unmodifiableList(values);
         }
         String citation(){
             return (author.isEmpty()?"":author+"\n")+title+"\n"+edition+"\n"+locator+"\n"+url+"\n"+rights+
@@ -61,13 +75,6 @@ final class PrayerBookCorpus {
             StringBuilder text=new StringBuilder(title);
             for(Block b:blocks)text.append(' ').append(b.text);
             search=normalize(text.toString());
-        }
-        String shareText(){
-            StringBuilder out=new StringBuilder(title);
-            // Only an explicit source permission permits sharing the complete
-            // text. Bibliographic citation is available for every edition.
-            if(source.shareable)for(Block b:blocks)out.append("\n\n").append(b.text);
-            return out.append("\n\n").append(source.citation()).toString();
         }
     }
     static final class Prayer {
@@ -155,7 +162,7 @@ final class PrayerBookCorpus {
         if(prayers.isEmpty()||cats.isEmpty())throw new JSONException("Empty prayerbook");
         return new PrayerBookCorpus(cats,prayers,sha);
     }
-    private static String sha256(byte[] raw){
+    static String sha256(byte[] raw){
         try{
             byte[] digest=java.security.MessageDigest.getInstance("SHA-256").digest(raw);
             char[] hex="0123456789abcdef".toCharArray(),out=new char[digest.length*2];
@@ -169,15 +176,28 @@ final class PrayerBookCorpus {
      * Alternative prayer bodies are never searched/displayed as the selected edition. */
     List<Prayer> search(String lang,String cat,String query){return search(lang,cat,query,null);}
     List<Prayer> search(String lang,String cat,String query,PrayerBookTranslit lettering){
+        return search(lang,cat,query,lettering,null);
+    }
+    List<Prayer> search(String lang,String cat,String query,PrayerBookTranslit lettering,PrayerBookPresentation presentation){
         String words=normalize(query);String[] wanted=words.split(" ");List<Prayer> result=new ArrayList<>();
         for(Prayer p:prayers){
             if(!cat.isEmpty()&&!p.category.equals(cat))continue;
             if(words.isEmpty()){result.add(p);continue;}
             Variant v=p.in(lang);boolean matched=true;
             PrayerBookTranslit.Entry letters="cu".equals(lang)&&lettering!=null?lettering.entry(p.id):null;
+            PrayerBookPresentation.Reading reading=presentation==null?null:presentation.reading(p.id,lang);
+            PrayerBookPresentation.Reading letterReading=presentation==null?null:presentation.reading(p.id,PrayerBookPresentation.LETTERING);
+            String titleSearch=p.titleSearch;
+            // Keep historic aliases discoverable, and also search the clean
+            // navigation label, without indexing hidden editorial notes.
+            if(presentation!=null)for(String code:LANGUAGES){
+                PrayerBookPresentation.Reading other=presentation.reading(p.id,code);
+                if(other!=null)titleSearch+=" "+normalize(other.title);
+            }
+            String body=reading!=null?reading.search:v==null?"":v.search;
+            String lettersBody=letters==null?"":letterReading!=null?letterReading.search:letters.search;
             for(String word:wanted)
-                if(!p.titleSearch.contains(word)&&(v==null||!v.search.contains(word))
-                    &&(letters==null||!letters.search.contains(word))){matched=false;break;}
+                if(!titleSearch.contains(word)&&!body.contains(word)&&!lettersBody.contains(word)){matched=false;break;}
             if(matched)result.add(p);
         }
         return result;

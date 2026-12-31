@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {validatePrayerbook,validatePrayerbookTransliteration,visibleTitle,searchPrayers,prayerShareText} from '../docs/prayerbook.mjs';
+import {validatePrayerbook,validatePrayerbookTransliteration,visibleTitle,searchPrayers,prayerShareText,validatePrayerPresentation,presentedPrayer} from '../docs/prayerbook.mjs';
 import {groupFiles,optionalPaths} from '../docs/offline-packs.mjs';
 
 // Structural data only: these tokens are not prayers or liturgical material.
@@ -17,8 +17,8 @@ assert.deepEqual(searchPrayers(data,'one','cu','абв').map(p=>p.id),['a']);
 assert.deepEqual(searchPrayers(data,'all','en','укг'),[]);
 assert.deepEqual(searchPrayers(data,'all','en','укв').map(p=>p.id),['b']);
 assert.deepEqual(searchPrayers(data,'two','en','').map(p=>p.id),['b']);
-assert.equal(prayerShareText(data.prayers[0].languages.uk),'TEST УКА\n\nSECTION\n\nRUBRIC\n\nBODY УКБ\n\nTEST SOURCE\nTEST EDITION\nTEST LOCATOR\nhttps://example.com\nTEST RIGHTS\nTEST METHOD');
-assert.equal(prayerShareText(data.prayers[1].languages.uk),'TEST УКВ\n\nTEST SOURCE\nTEST EDITION\nTEST LOCATOR\nhttps://example.com\nTEST RIGHTS\nTEST METHOD');
+assert.equal(prayerShareText(data.prayers[0].languages.uk),'TEST УКА\n\nSECTION\n\nRUBRIC\n\nBODY УКБ');
+assert.equal(prayerShareText(data.prayers[1].languages.uk),'');
 for(const mutate of [
  d=>d.version=2,d=>d.prayers[0].category='missing',d=>d.prayers[1].id='a',d=>d.prayers[0].languages.fr=edition('X','Y'),
  d=>d.prayers[0].languages.uk.blocks=[],d=>d.prayers[0].languages.uk.source.url='javascript:alert(1)',d=>delete d.prayers[0].languages.uk.source.rights,
@@ -26,7 +26,7 @@ for(const mutate of [
 ]){
  const copy=structuredClone(data);mutate(copy);assert.throws(()=>validatePrayerbook(copy));
 }
-const core=['./prayerbook.mjs','./data/prayerbook.json','./data/prayerbook-translit-uk.json','./data/prayerbook-rights.md'];
+const core=['./prayerbook.mjs','./data/prayerbook.json','./data/prayerbook-translit-uk.json','./data/prayerbook-reading-overrides.json','./data/prayerbook-rights.md'];
 assert.deepEqual(groupFiles(core,[{id:'test'}],['print-art/test.webp']).core,core);
 assert.deepEqual(optionalPaths('art',core,core),[]);
 console.log('PASS prayerbook structural validation, language isolation, missing editions, search and allowed sharing');
@@ -46,7 +46,7 @@ assert.deepEqual(searchPrayers(data,'all','en','letter body',lettering),[]);
 assert.equal(data.prayers[0].languages.cu.title,'TEST СЛА');
 const letterEdition={...data.prayers[0].languages.cu,title:script.prayers[0].title,blocks:script.prayers[0].blocks};
 const shared=prayerShareText(letterEdition,{label:'TRANSLITERATION NOT TRANSLATION',method:'METHOD',rights:'RIGHTS'});
-assert.ok(shared.startsWith('LETTER TITLE\n\nTRANSLITERATION NOT TRANSLATION\n\nLETTER HEADING\n\nLETTER RUBRIC\n\nLETTER BODY\n\nMETHOD\nRIGHTS\n\nTEST SOURCE'));
+assert.equal(shared,'LETTER TITLE\n\nLETTER HEADING\n\nLETTER RUBRIC\n\nLETTER BODY');
 assert.ok(!shared.includes('А́БВ'));
 for(const mutate of [
  d=>d.sourceSha256='b'.repeat(64),d=>d.prayers=[],d=>d.prayers.push(d.prayers[0]),
@@ -76,4 +76,24 @@ if(existsSync(installed)){
   }
   console.log('PASS installed lettering:',d.prayers.length,'texts,',d.prayers.reduce((n,p)=>n+p.blocks.length,0),'source-aligned blocks');
  }
+}
+
+const overridesPath=new URL('../app/src/main/assets/prayerbook-reading-overrides.json',import.meta.url);
+if(existsSync(overridesPath)){
+ const raw=readFileSync(installed),b=validatePrayerbook(JSON.parse(raw)),dRaw=readFileSync(new URL('../app/src/main/assets/prayerbook-translit-uk.json',import.meta.url)),d=JSON.parse(dRaw);
+ const originalHash=createHash('sha256').update(raw).digest('hex'),derivedHash=createHash('sha256').update(dRaw).digest('hex');
+ const patch=validatePrayerPresentation(JSON.parse(readFileSync(overridesPath)),b,originalHash);
+ assert.equal(patch.translitSha256,derivedHash);
+ let views=0,changed=0;
+ for(const p of b.prayers)for(const lang of ['uk','en','cu','cu-uk']){
+  const v=lang==='cu-uk'?{...p.languages.cu,...d.prayers.find(x=>x.id===p.id)}:p.languages[lang],view=presentedPrayer(p.id,lang,v,patch,derivedHash);
+  assert.deepEqual(view.blocks.filter(x=>x.type==='text').map(x=>x.text),v.blocks.filter(x=>x.type==='text').map(x=>x.text));
+  if(patch.prayers[p.id]?.[lang]){assert.notEqual(view,v);changed++;}
+  const share=prayerShareText(view,lang==='cu-uk'?{changed:'Changed lettering'}:null,lang==='cu-uk'?'cu':lang);
+  assert(share.startsWith([view.title,...view.blocks.map(x=>x.text)].join('\n\n')));
+  if((lang==='cu'||lang==='cu-uk')&&v.source.license)assert(share.endsWith(v.source.license));
+  else assert.equal(share,[view.title,...view.blocks.map(x=>x.text)].join('\n\n'));
+  views++;
+ }
+ console.log('PASS',views,'presentations preserving all sacred text;',changed,'exact matched overrides; legal sharing only');
 }

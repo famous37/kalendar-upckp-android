@@ -38,6 +38,9 @@ public final class MainActivity extends Activity {
     CalendarData data;
     Bundle pendingCalendarPrint;
     java.util.function.Supplier<Bundle> calendarPrintForm;
+    // UI-owned print preparation/preview tasks must not outlive their activity.
+    // A validated pending system-picker request or provider write is separate.
+    final java.util.Set<Runnable> calendarPrintCleanups=new java.util.LinkedHashSet<>();
     SharedPreferences prefs;
     PrayerBookState prayerBook;
     ChurchDate date;
@@ -56,6 +59,7 @@ public final class MainActivity extends Activity {
     private float downX, downY;
     private boolean swipeEligible;
     private Screen swipeScreen;
+    private String swipePrayerId;
     private boolean horizontalGesture;
     private android.window.OnBackInvokedCallback backHandler;
     private int previousAccent;
@@ -330,14 +334,7 @@ public final class MainActivity extends Activity {
         for (int i = 0; i < TABS.length; i++) {
             Screen target = TABS[i];
             boolean active = screen == target;
-            LinearLayout item=new LinearLayout(this){
-                @Override public CharSequence getAccessibilityClassName(){return android.widget.Button.class.getName();}
-            };
-            item.setOrientation(LinearLayout.VERTICAL);
-            item.setGravity(Gravity.CENTER);
-            item.setMinimumHeight(ui.dp(TOUCH));
-            item.setMinimumWidth(ui.dp(TOUCH));
-            item.setBackground(ui.pressed(0,RADIUS_MD,0));ui.singleFeedback(item);
+            LinearLayout item=navItem();
             ImageView glyph=navGlyph(TAB_ICONS[i],active,true);
             item.addView(glyph,ui.box(48,38));
             item.setSelected(active);
@@ -368,22 +365,34 @@ public final class MainActivity extends Activity {
             strip.addView(item,narrow?ui.box(TOUCH,WRAP):ui.flex());
         }
     }
+    private LinearLayout navItem(){
+        LinearLayout item=new LinearLayout(this){
+            @Override public CharSequence getAccessibilityClassName(){return android.widget.Button.class.getName();}
+        };
+        item.setOrientation(LinearLayout.VERTICAL);item.setGravity(Gravity.CENTER);
+        item.setMinimumHeight(ui.dp(TOUCH));item.setMinimumWidth(ui.dp(TOUCH));
+        // The whole tab is a generous 48dp input/accessibility target, but
+        // only its existing rounded glyph badge ever changes colour.
+        item.setBackground(null);ui.singleFeedback(item);
+        return item;
+    }
     private ImageView navGlyph(int icon,boolean active,boolean enabled){
         ImageView glyph=ui.image(icon,active?ui.accent:ui.muted);
         ui.pad(glyph,12,7,12,7);
-        glyph.setDuplicateParentStateEnabled(false);
+        glyph.setDuplicateParentStateEnabled(true);
         glyph.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        // The parent owns the sole press/focus feedback. The selected glyph
-        // is a stable badge, not a second ripple following the parent's state.
-        if(active)glyph.setBackground(ui.shape(ui.blush,PILL_RADIUS,0));
+        glyph.setFocusable(false);glyph.setClickable(false);ui.singleFeedback(glyph);
+        // The badge alone inherits press/focus from the parent. Its original
+        // 48×38dp bounds, corner radius and glyph tint never change.
+        glyph.setBackground(ui.pressed(active?ui.blush:android.graphics.Color.TRANSPARENT,PILL_RADIUS,0));
         if(!enabled&&!active)glyph.setAlpha(.42f);
         return glyph;
     }
     private void articleNav(int icon,String label,boolean enabled,Runnable action,String tag){
-        LinearLayout item=ui.column();item.setGravity(Gravity.CENTER);item.setMinimumHeight(ui.dp(48));
+        LinearLayout item=navItem();
         item.setTag(tag);item.setContentDescription(label);item.setEnabled(enabled);item.setFocusable(enabled);
         boolean selected=articleSection<0 && "article_nav_contents".equals(tag);
-        item.setBackground(ui.pressed(0,RADIUS_MD,0));ui.singleFeedback(item);item.setSelected(selected);
+        item.setSelected(selected);
         ImageView glyph=navGlyph(icon,selected,enabled);
         if(enabled)glyph.setImageTintList(android.content.res.ColorStateList.valueOf(ui.accent));
         item.addView(glyph,ui.box(48,38));
@@ -506,6 +515,37 @@ public final class MainActivity extends Activity {
         android.graphics.Rect visible=new android.graphics.Rect();
         return grid.getGlobalVisibleRect(visible) && screenY>=visible.top && screenY<visible.bottom;
     }
+    /** Selectable prayer paragraphs keep Android's own selection gestures.
+     * A quick rightward pan remains available when nothing is selected. */
+    private static boolean prayerSelectionActive(View view){
+        if(view instanceof TextView){
+            TextView text=(TextView)view;
+            if(text.isTextSelectable()&&text.hasSelection())return true;
+        }
+        if(view instanceof android.view.ViewGroup){
+            android.view.ViewGroup group=(android.view.ViewGroup)view;
+            for(int i=0;i<group.getChildCount();i++)if(prayerSelectionActive(group.getChildAt(i)))return true;
+        }
+        return false;
+    }
+    private static boolean prayerControlAt(View view,float x,float y){
+        if(view==null||view.getVisibility()!=View.VISIBLE)return false;
+        android.graphics.Rect visible=new android.graphics.Rect();
+        if(!view.getLocalVisibleRect(visible))return false;
+        int[] xy=new int[2];view.getLocationOnScreen(xy);visible.offset(xy[0],xy[1]);
+        if(!visible.contains((int)x,(int)y))return false;
+        if(view instanceof android.widget.EditText||view instanceof android.widget.AbsSpinner||
+                view instanceof android.widget.SeekBar||view instanceof android.widget.HorizontalScrollView)return true;
+        // Read-only selectable text is not a button; slow presses and existing
+        // selections are separately rejected before a pan is intercepted.
+        if(view instanceof TextView&&((TextView)view).isTextSelectable())return false;
+        if(view.isClickable()||view.isLongClickable())return true;
+        if(view instanceof android.view.ViewGroup){
+            android.view.ViewGroup group=(android.view.ViewGroup)view;
+            for(int i=group.getChildCount()-1;i>=0;i--)if(prayerControlAt(group.getChildAt(i),x,y))return true;
+        }
+        return false;
+    }
     @Override public boolean dispatchTouchEvent(MotionEvent e) {
         if(stage==null || ui==null)return super.dispatchTouchEvent(e);
         float dx=e.getRawX()-downX,dy=e.getRawY()-downY;
@@ -513,12 +553,15 @@ public final class MainActivity extends Activity {
             case MotionEvent.ACTION_DOWN:{
                 int[] loc=new int[2];stage.getLocationOnScreen(loc);
                 downX=e.getRawX();downY=e.getRawY();swipeScreen=screen;horizontalGesture=false;
+                boolean prayerReader=screen==Screen.PRAYERBOOK&&prayerBook.reading();
+                swipePrayerId=prayerReader?prayerBook.selected:null;
                 int top=loc[1]+Math.max(safeTop+ui.dp(48),bar.getHeight());
                 int bottom=loc[1]+stage.getHeight()-(keyboardVisible?0:Math.max(safeBottom+ui.dp(48),tabs.getHeight()));
-                swipeEligible=(screen==Screen.DAY||screen==Screen.MONTH||screen==Screen.ARTICLE)
+                swipeEligible=(screen==Screen.DAY||screen==Screen.MONTH||screen==Screen.ARTICLE||prayerReader)
                     && downY>=top && downY<bottom && downX>loc[0]+ui.dp(24)
                     && downX<loc[0]+stage.getWidth()-ui.dp(24)
-                    && (screen!=Screen.MONTH||!inNarrowGrid(downY));
+                    && (screen!=Screen.MONTH||!inNarrowGrid(downY))
+                    && (!prayerReader||(!keyboardVisible&&!prayerSelectionActive(pageView)&&!prayerControlAt(pageView,downX,downY)));
                 break;
             }
             case MotionEvent.ACTION_POINTER_DOWN:
@@ -530,6 +573,13 @@ public final class MainActivity extends Activity {
                 if(!swipeEligible||swipeScreen!=screen)break;
                 float x=Math.abs(dx),y=Math.abs(dy);
                 int slop=android.view.ViewConfiguration.get(this).getScaledTouchSlop();
+                if(swipeScreen==Screen.PRAYERBOOK){
+                    // In LTR prayer editions only rightward motion means Back.
+                    // Never consume a leftward drag or a changed/closed reader.
+                    if(swipePrayerId==null||!swipePrayerId.equals(prayerBook.selected)||dx<=-slop&&x>y){
+                        swipeEligible=false;break;
+                    }
+                }
                 // Vertical/diagonal scrolling locks out page turns for the entire gesture.
                 if(y>=slop && y>=x*.75f){swipeEligible=false;break;}
                 if(e.getEventTime()-e.getDownTime()>=android.view.ViewConfiguration.getLongPressTimeout()){
@@ -545,25 +595,28 @@ public final class MainActivity extends Activity {
                 break;
             }
             case MotionEvent.ACTION_CANCEL:{
-                boolean handled=horizontalGesture;horizontalGesture=false;swipeEligible=false;
+                boolean handled=horizontalGesture;horizontalGesture=false;swipeEligible=false;swipePrayerId=null;
                 if(handled)return true;
                 break;
             }
             case MotionEvent.ACTION_UP:{
                 if(horizontalGesture){
                     horizontalGesture=false;
+                    boolean prayerBack=screen==Screen.PRAYERBOOK&&swipePrayerId!=null&&swipePrayerId.equals(prayerBook.selected);
                     boolean turn=swipeEligible && swipeScreen==screen
-                        && Math.abs(dx)>=ui.dp(screen==Screen.ARTICLE?72:60)
+                        && (screen!=Screen.PRAYERBOOK||prayerBack)
+                        && (prayerBack?dx:Math.abs(dx))>=ui.dp(screen==Screen.ARTICLE||prayerBack?72:60)
                         && Math.abs(dx)>1.8f*Math.abs(dy);
-                    swipeEligible=false;
+                    swipeEligible=false;swipePrayerId=null;
                     if(turn){
                         int direction=dx<0?1:-1;
-                        if(screen==Screen.ARTICLE)turnArticle(direction);
+                        if(prayerBack)closePrayer();
+                        else if(screen==Screen.ARTICLE)turnArticle(direction);
                         else if(screen==Screen.DAY)turnDay(direction);else if(screen==Screen.MONTH)turnMonth(direction);
                     }
                     return true;
                 }
-                swipeEligible=false;break;
+                swipeEligible=false;swipePrayerId=null;break;
             }
         }
         return super.dispatchTouchEvent(e);
@@ -884,6 +937,15 @@ public final class MainActivity extends Activity {
         }
         observedToday = now;
         render();
+    }
+    @Override protected void onDestroy() {
+        for(Runnable cleanup:new java.util.ArrayList<>(calendarPrintCleanups)){
+            try{cleanup.run();}catch(RuntimeException failure){android.util.Log.w("CalendarPrint","Print cleanup failed",failure);}
+        }
+        calendarPrintCleanups.clear();
+        try{
+            if(isFinishing()&&!isChangingConfigurations())CalendarPrint.abandonPending(this);
+        }finally{super.onDestroy();}
     }
     @Override protected void onStop() {
         // Background/close starts a fresh settings view next time. During a

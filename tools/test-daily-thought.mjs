@@ -21,7 +21,16 @@ assert.equal(selectThoughtAvoiding(all,j,0,170,10,3,'Mt 25:31-46',a,b).id,'c');
 assert.equal(selectThought([a,b],j,0,170,10,3,'Mt 25:31-46').id,
  selectThought([b,a],j,0,170,10,3,'Mt 25:31-46').id);
 if(process.argv[2]){
- const rows=validateThoughts(JSON.parse(readFileSync(process.argv[2],'utf8')));
+ const data=JSON.parse(readFileSync(process.argv[2],'utf8')),rows=validateThoughts(data,true);
+ assert.equal(data.shareAttributionCount,167);
+ let shares=0;for(const q of rows)for(const lang of ['uk','en']){const local=localizedThought(q,lang),a=data.shareAttributions[q.id];
+ assert(!local.full.includes('https://'));
+ if(a){assert(local.shareFull.startsWith(local.full+'\n\n'));assert(local.shareFull.includes(a.url));assert(local.shareFull.includes(a.edition));assert(local.shareFull.endsWith('CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/'));shares++;}
+ else assert.equal(local.shareFull,local.full);
+ }assert.equal(shares,334);
+ let bad=structuredClone(data);delete bad.shareAttributions;assert.equal(validateThoughts(bad,true).length,0);
+ bad=structuredClone(data);const first=Object.keys(bad.shareAttributions)[0];bad.shareAttributions[first].url='https://example.invalid';assert.equal(validateThoughts(bad,true).length,0);
+ console.log('PASS',rows.length*2,'localized exports;',shares,'CC BY-SA share-only attributions');
  assert.ok(rows.length>=366,'Distinct source-verified bilingual quote corpus');
  let n=0;
  for(let year=2027;year<=2040;year++)for(let style=0;style<3;style++)

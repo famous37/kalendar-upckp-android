@@ -157,7 +157,7 @@ public class ReaderSelectionsTest {
             openRow(names[i]);
             psalms("Psalm ",selections[i]);
             for(int n:selections[i])contains("Open psalm in the Bible online · Psalm "+n);
-            contains("Updated Brenton English Septuagint");
+            excludes("Updated Brenton English Septuagint");
             pressBack();
         }
         pressBack();

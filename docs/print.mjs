@@ -17,15 +17,15 @@ export function printForm(state,open,tr){
  field(tr('Друк','Printing'),'pb',option([tr('Кольоровий','Color'),tr('Чорно-білий','Black and white')],0))+
  '<p id="pdfLivesHint" hidden>'+tr('Повні житія беруться лише з парної українсько-англійської збірки, завантаженої через налаштування. Після її завантаження PDF можна створити без Інтернету.','Full lives come only from the paired Ukrainian–English collection imported in Settings. Once imported, the PDF can be created offline.')+'</p>'+
  '<button class="paperBtn" type="submit">'+tr('Створити й переглянути PDF','Create and preview PDF')+'</button><output aria-live="polite" id="pdfResult"></output></form>');
- const form=$('pdfForm'),out=$('pdfResult'),button=form.querySelector('button');
+ const form=$('pdfForm'),out=$('pdfResult'),button=form.querySelector('button'),idleLabel=button.textContent;let busy=false;
  $('pe').onchange=()=>{const k=+$('pe').value;$('pa').parentElement.style.display=k>0&&k<4?'':'none';$('pdfLivesHint').hidden=k!==4;$('ps').innerHTML=[['A5','A4'],['A5','A4','A3','A4 · 2 × A5'],($('pm').value==='0'?['A3','A2','A1']:['A5','A4','A3','A2','A1']),['A2','A1'],['A5','A4']][k].map(s=>'<option>'+s+'</option>').join('')};
  $('pm').onchange=()=>{const old=$('ps').value;$('pe').onchange();if([...$('ps').options].some(o=>o.value===old))$('ps').value=old};
  $('pe').onchange();
  const reset=()=>{if(activeURL)URL.revokeObjectURL(activeURL);activeURL=null;viewer?.destroy().catch(()=>{});viewer=null;out.replaceChildren()};
- form.oninput=reset;
+ form.oninput=()=>{if(!busy)reset()};
  form.addEventListener('dispose',reset,{once:true});
  form.onsubmit=async ev=>{
- ev.preventDefault();reset();const y=+$('py').value,m=+$('pm').value,k=+$('pe').value,size=$('ps').value,style=+$('pc').value,en=+$('pl').value,bw=+$('pb').value;
+ ev.preventDefault();if(busy)return;busy=true;reset();form.setAttribute('aria-busy','true');button.textContent=tr('Створення PDF…','Creating PDF…');const y=+$('py').value,m=+$('pm').value,k=+$('pe').value,size=$('ps').value,style=+$('pc').value,en=+$('pl').value,bw=+$('pb').value;
  const paper=size.slice(0,2),paperIndex=size.includes('×')?3:['A5','A4','A3','','A2','A1'].indexOf(paper);
  const controls=[...form.querySelectorAll('input,select,button')];
  controls.forEach(x=>x.disabled=true);
@@ -73,13 +73,14 @@ export function printForm(state,open,tr){
    worker.postMessage({args:[y,m,k,paperIndex,style,!!en,!bw,k!==4&&$('pa').value==='0']});
  });
  if(!form.isConnected||abort.signal.aborted)return;
+ if(!(blob instanceof Blob)||blob.type!=='application/pdf'||blob.size<16||await blob.slice(0,5).text()!=='%PDF-')throw Error('Invalid PDF output');
+ if(!form.isConnected||abort.signal.aborted)return;
  activeURL=URL.createObjectURL(blob);out.replaceChildren();
  const preview=document.createElement('button');preview.type='button';preview.className='paperBtn';preview.textContent=tr('Попередній перегляд PDF','PDF preview');preview.onclick=()=>showPreview(blob,out,tr,preview);out.append(preview);
  for(const download of [false,true]){let a=document.createElement('a');a.href=activeURL;a.className='paperBtn';a.textContent=download?tr('Зберегти PDF','Save PDF'):tr('Переглянути й друкувати','Preview and print');if(download)a.download='Calendar-'+y+'-'+(m||'annual')+'-'+['liturgical','flip','wall','classic','liturgical-lives'][k]+'-'+(paperIndex===3?'A4-2up':paper)+'-'+styles[style]+'-'+(en?'en':'uk')+(bw?'-mono':'')+'.pdf';else{a.target='_blank';a.rel='noopener'}out.append(a)}
  if(missingIcons){const warning=document.createElement('p');warning.className='muted';warning.textContent=tr('Деякі ікони недоступні. Використано наявні образи або православний хрест.','Some icons were unavailable. Available artwork or the Orthodox cross was used.');out.append(warning)}
- if(k>0&&k<4&&$('pa').value==='0'){const credits=document.createElement('a');credits.className='credit';credits.href='./data/print-art-attribution.md';credits.target='_blank';credits.rel='noopener';credits.textContent=tr('Джерела історичних ікон','Historical icon sources');out.append(credits)}
- }catch(err){if(abort.signal.aborted){out.replaceChildren();return}if(err.code==='livesUnavailable'){out.textContent=tr('Для цього видання потрібна повна парна збірка житій. Завантажте її в налаштуваннях, у розділі читання без Інтернету. Неповний PDF не створено.','This edition requires the complete paired lives collection. Import it in the offline reading section of Settings. No incomplete PDF was created.')}else{console.error(err);out.textContent=tr('Не вдалося створити PDF. Спробуйте коротший період або перевірте підключення.','Could not create PDF. Try a shorter period or check your connection.')}}
- finally{worker?.terminate();form.removeEventListener('dispose',stop);controls.forEach(x=>x.disabled=false)}
+ }catch(err){if(abort.signal.aborted){if(form.isConnected)out.textContent=tr('Створення PDF скасовано.','PDF creation cancelled.');return}if(err.code==='livesUnavailable'){out.textContent=tr('Для цього видання потрібна повна парна збірка житій. Завантажте її в налаштуваннях, у розділі читання без Інтернету. Неповний PDF не створено.','This edition requires the complete paired lives collection. Import it in the offline reading section of Settings. No incomplete PDF was created.')}else{console.error(err);out.textContent=tr('Не вдалося створити PDF. Спробуйте коротший період або перевірте підключення.','Could not create PDF. Try a shorter period or check your connection.')}}
+ finally{worker?.terminate();form.removeEventListener('dispose',stop);busy=false;form.removeAttribute('aria-busy');button.textContent=idleLabel;controls.forEach(x=>x.disabled=false)}
  };
 }
 

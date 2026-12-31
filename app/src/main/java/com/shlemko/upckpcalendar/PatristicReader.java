@@ -77,6 +77,52 @@ final class PatristicReader {
         }
     }
 
+    /** Work-specific provenance, opened exclusively inside Sources & Licences. */
+    static void showSources(MainActivity a){
+        final boolean en=CalendarPreferences.language(a).getLanguage().equals("en");
+        String lang=en?"en":"uk";
+        CalendarUi ui=a.ui;
+        LinearLayout body=ui.page();
+        CalendarDialog dialog=new CalendarDialog(a,en?"Patristic commentary sources":"Джерела святоотцівських тлумачень",ui.scroll(body));
+        TextView loading=ui.metadata(en?"Loading…":"Завантаження…",ui.muted);
+        body.addView(loading);dialog.show();
+        Context context=a.getApplicationContext();
+        IO.execute(()->{
+            LinkedHashMap<String,List<Work>> authors=new LinkedHashMap<>();
+            try{
+                JSONObject data=pack(context,lang);
+                if(data!=null){
+                    JSONArray rows=data.getJSONArray("works");
+                    for(int i=0;i<rows.length();i++){
+                        Work w=new Work(rows.getJSONObject(i),lang);
+                        if(w.author.isEmpty()||w.title.isEmpty()||w.edition.isEmpty())throw new IOException();
+                        authors.computeIfAbsent(w.author,key->new ArrayList<>()).add(w);
+                    }
+                }
+            }catch(Exception absent){authors.clear();}
+            a.runOnUiThread(()->{
+                if(a.isFinishing()||a.isDestroyed()||!dialog.dialog.isShowing())return;
+                body.removeAllViews();
+                if(authors.isEmpty()){
+                    body.addView(ui.metadata(en?"Commentary sources unavailable.":"Джерела тлумачень недоступні.",ui.muted));
+                    return;
+                }
+                List<String> names=new ArrayList<>(authors.keySet());
+                names.sort(java.text.Collator.getInstance(CalendarPreferences.language(a)));
+                for(String author:names)body.addView(ui.link(0,author,String.valueOf(authors.get(author).size()),()->{
+                    LinearLayout panel=ui.page();
+                    for(Work w:authors.get(author)){
+                        ui.heading(panel,w.title);
+                        TextView credit=ui.body(w.credit,ui.ink);credit.setTextIsSelectable(true);
+                        ui.above(panel,credit,6);
+                        if(!w.url.isEmpty())panel.addView(ui.link(0,en?"Open source online":"Відкрити джерело онлайн","",()->ExternalLinks.open(a,w.url)));
+                    }
+                    CalendarDialog.read(a,author,ui.scroll(panel));
+                }));
+            });
+        });
+    }
+
     /** Call once after the complete, aligned Scripture passage has been rendered. */
     static void append(MainActivity a,LinearLayout body,List<String> keys,List<String[]> scripture,boolean en){
         if(keys.isEmpty()||keys.size()!=scripture.size())return;
@@ -170,25 +216,17 @@ final class PatristicReader {
         LinearLayout body=ui.page();
         CalendarDialog reader=new CalendarDialog(a,w.author,ui.scroll(body));
         ui.heading(body,w.displayTitle);
-        ui.above(body,ui.metadata(w.edition,ui.muted),6);
         for(String key:w.citations.keySet()){
             String uri=w.citations.get(key);
             if(uri==null||uri.isEmpty())ui.above(body,ui.body(key,ui.accent),8);
             else body.addView(ui.link(0,key,en?"Open verse in Bible online":"Відкрити вірш у Біблії онлайн",()->ExternalLinks.open(a,uri)));
         }
-        body.addView(ui.link(0,en?"Source and edition":"Джерело та видання","",()->{
-            LinearLayout source=ui.page();
-            TextView metadata=ui.body(w.author+"\n"+w.title+"\n\n"+w.credit,ui.ink);
-            metadata.setTextIsSelectable(true);source.addView(metadata);
-            if(!w.url.isEmpty())source.addView(ui.link(0,en?"Open source online":"Відкрити джерело онлайн","",()->ExternalLinks.open(a,w.url)));
-            new CalendarDialog(a,en?"Source and edition":"Джерело та видання",ui.scroll(source)).show();
-        }));
         ui.rule(body);
         LinearLayout content=ui.column();body.addView(content);
         reader.action(en?"Back to Scripture":"До Святого Письма",reader::dismiss);
         reader.show();
-        String unavailable=en?"The text is unavailable offline. See the source and edition.":
-                "Текст недоступний офлайн. Перегляньте джерело та видання.";
+        String unavailable=en?"The text is unavailable offline.":
+                "Текст недоступний офлайн.";
         if(w.asset.isEmpty()){ui.above(content,ui.metadata(unavailable,ui.muted),12);return;}
         ui.above(content,ui.metadata(en?"Opening text…":"Відкриваємо текст…",ui.muted),12);
         Context app=a.getApplicationContext();

@@ -109,7 +109,7 @@ export function thoughtWeights(jdn,delta,month,day,firstGospel=''){
  put(35,ordinary[mod(jdn,ordinary.length)]);put(10,'general');
  return weights;
 }
-export function validateThoughts(input){
+export function validateThoughts(input,requireAttribution=false){
  const rows=Array.isArray(input)?input:input?.quotes;
  if(!Array.isArray(rows)||!rows.length)return [];
  const ids=new Set(),periods=Array.isArray(input)?null:input?.authorPeriods;
@@ -118,14 +118,24 @@ export function validateThoughts(input){
      ids.has(row.id)||!Array.isArray(row.tags)||!row.tags.length||!row.tags.every(t=>typeof t==='string'&&t.trim()))return [];
   ids.add(row.id);
  }
+ const attributions=Array.isArray(input)?null:input?.shareAttributions;
+ if(requireAttribution||attributions!==undefined&&attributions!==null||input?.shareAttributionCount!==undefined){
+  if(!attributions||typeof attributions!=='object'||Array.isArray(attributions)||!Number.isInteger(input.shareAttributionCount)||input.shareAttributionCount!==Object.keys(attributions).length||(requireAttribution&&input.shareAttributionCount!==167))return [];
+  for(const [id,v] of Object.entries(attributions)){
+   if(!ids.has(id)||!v||!['project','perseus','ogl'].includes(v.kind)||typeof v.edition!=='string'||!v.edition.trim()||typeof v.url!=='string')return [];
+   const publicSource=v.kind==='project'&&v.url==='https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/daily-thoughts-provenance.json'||v.kind==='perseus'&&v.url.startsWith('https://beta.perseus.tufts.edu/')||v.kind==='ogl'&&v.url.startsWith('https://github.com/OpenGreekAndLatin/First1KGreek/');
+   if(!publicSource||/\s/.test(v.url)||/corpus\/edition-|https?:\/\//.test(v.edition))return [];
+  }
+ }
+ const withCredit=row=>({...row,shareAttribution:attributions?.[row.id]||null});
  if(periods){
   for(const row of rows){
    const p=periods[row.authorEn];
    if(!Array.isArray(p)||p.length!==2||!p.every(v=>typeof v==='string'&&v.trim()&&!/https?:\/\//.test(v)))return [];
   }
-  return rows.map(row=>({...row,periodUk:periods[row.authorEn][0],periodEn:periods[row.authorEn][1]}));
+  return rows.map(row=>({...withCredit(row),periodUk:periods[row.authorEn][0],periodEn:periods[row.authorEn][1]}));
  }
- return rows;
+ return rows.map(withCredit);
 }
 export function rankedThoughts(rows,jdn,style,delta,month,day,firstGospel=''){
  if(!rows.length)return [];
@@ -164,7 +174,7 @@ let pending;
 async function corpus(){
  if(!pending)pending=fetch(new URL('./data/daily-thoughts.json',import.meta.url))
   .then(r=>{if(!r.ok)throw Error('Offline thought collection unavailable');return r.json()})
-  .then(validateThoughts).catch(()=>{pending=null;return []});
+  .then(data=>validateThoughts(data,true)).catch(()=>{pending=null;return []});
  return pending;
 }
 const gospelCache=new Map();
@@ -197,7 +207,14 @@ export function localizedThought(q,lang){
  if(!q)return null;
  const en=lang==='en',quote=en?q.en:q.uk,name=en?q.authorEn:q.authorUk,work=en?q.workEn:q.workUk;
  const period=en?q.periodEn:q.periodUk,author=name+(period?' ('+period+')':'');
- return {quote,author,work,full:quote+'\n\n'+author+'\n('+work+')'};
+ const full=quote+'\n\n'+author+'\n('+work+')',a=q.shareAttribution;
+ let shareFull=full;
+ if(a){
+  const credit=a.kind==='project'?(en?'Bibliotheca Patrum (Vasyl Shlemko); Open Greek and Latin':'Патрологія — Bibliotheca Patrum (Василь Шлемко); Open Greek and Latin'):a.kind==='perseus'?'Perseus Digital Library / First1KGreek':'Open Greek and Latin / First1KGreek';
+  const changes=a.kind==='project'?(en?'Selected excerpt; new English rendering.':'Вибір уривка з перекладу.'):(en?'Selected excerpt; new English translation.':'Вибір уривка; новий український переклад.');
+  shareFull+='\n\n'+(en?'Source: ':'Джерело: ')+credit+' · '+a.edition+'\n'+a.url+(a.kind==='project'?'\n'+(en?'Quotation ID: ':'Ідентифікатор цитати: ')+q.id:'')+'\n'+changes+'\nCC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/';
+ }
+ return {quote,author,work,full,shareFull};
 }
 async function copyThought(button,full,done){
  try{
@@ -210,25 +227,30 @@ async function copyThought(button,full,done){
    textarea.style.cssText='width:100%;min-height:7rem';button.after(textarea);textarea.focus();textarea.select();
  }
 }
-/** The compact main-day card opens a local reader; the week panel can show
- * its whole short quotation directly. No external URL or commentary link. */
-export async function attachDailyThought({root,j,lang,style,tr,esc,fd,highlights,open,expanded=false}){
+function fullThoughtMarkup(q,date,tr,esc){
+ return '<article class="rubrics daily-thought-full"><p class="rubric-meta">'+esc(date)+'</p><blockquote>'+esc(q.quote)+'</blockquote><p class="daily-thought-citation">'+esc(q.author)+'<br>('+esc(q.work)+')</p><button class="text-button" type="button" data-share-thought>'+tr('Поділитися','Share')+'</button></article>';
+}
+function wireThought(root,q,tr){const button=root?.querySelector('[data-share-thought]');if(button)button.onclick=()=>copyThought(button,q.shareFull,tr('Скопійовано','Copied'))}
+export async function showDailyThought(opts){
+ const {j,lang,tr,esc,fd,open}=opts,title=tr('Святоотцівська думка','Patristic thought');
+ open(title,'<section id="dailyThoughtReader" aria-live="polite"><p>'+tr('Завантаження…','Loading…')+'</p></section>','reader');
+ const root=document.querySelector('#dailyThoughtReader'),q=localizedThought(await thoughtForDay(opts),lang);
+ if(!root?.isConnected)return;
+ if(!q){root.textContent=tr('Цитата недоступна.','Quotation unavailable.');return}
+ root.innerHTML=fullThoughtMarkup(q,fd(jdnToGreg(j)),tr,esc);wireThought(root,q,tr);
+}
+/** A selected-date quotation, never an external commentary or source link. */
+export async function attachDailyThought(opts){
+ const {root,j,lang,tr,esc,fd,expanded=false}=opts;
  if(!root)return;
- const q=localizedThought(await thoughtForDay({j,style,highlights}),lang);
+ const q=localizedThought(await thoughtForDay(opts),lang);
  if(!root.isConnected)return;
  if(!q){root.remove();return}
- const title=tr('Святоотцівська думка','Patristic thought');
- const date=fd(jdnToGreg(j));
- const fullMarkup=()=>'<article class="rubrics daily-thought-full"><p class="rubric-meta">'+esc(date)+'</p><blockquote>'+esc(q.quote)+'</blockquote><p class="daily-thought-citation">'+esc(q.author)+'<br>('+esc(q.work)+')</p><button class="text-button" type="button" data-share-thought>'+tr('Поділитися','Share')+'</button></article>';
- const wire=(node)=>{const b=node?.querySelector('[data-share-thought]');if(b)b.onclick=()=>copyThought(b,q.full,tr('Скопійовано','Copied'))};
+ const title=tr('Святоотцівська думка','Patristic thought'),date=fd(jdnToGreg(j));
  if(expanded){
-   root.innerHTML='<h3>'+title+' · '+esc(date)+'</h3>'+fullMarkup();
-   wire(root);
+  root.innerHTML='<h3>'+title+' · '+esc(date)+'</h3>'+fullThoughtMarkup(q,date,tr,esc);wireThought(root,q,tr);
  }else{
   root.innerHTML='<button class="daily-thought-card" type="button" data-open-thought><span class="daily-thought-label">'+title+'</span><span class="daily-thought-quote">'+esc(q.quote)+'</span><span class="daily-thought-citation">'+esc(q.author)+'<br>('+esc(q.work)+')</span></button>';
-  root.querySelector('[data-open-thought]').onclick=()=>{
-   open(title,fullMarkup(),'reader');
-   wire(document.querySelector('#dialog .dialog-body'));
-  };
+  root.querySelector('[data-open-thought]').onclick=()=>showDailyThought(opts);
  }
 }

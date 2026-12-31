@@ -21,7 +21,7 @@ export function buildReadingScreen(plan,{tr,esc,ico,j,hide=false,fastLabel='',ka
   };
   const expand=(label,content,open=false)=>'<details class="reading-card reading-expand"'+(open?' open':'')+'><summary>'+esc(label)+'</summary>'+content+'</details>';
   const notes=[...new Set(plan.notices||[])];
-  let html=plan.source?'<p class="reading-source">'+esc(plan.source)+'</p>':'';
+  let html='';
   html+='<p class="reading-instruction">'+esc(tr('Торкніться біблійного покликання, щоб відкрити текст. Час початку богослужінь уточнюйте в парафії.',
     'Tap a Bible reference to open the text. Confirm service times with your parish.'))+'</p>';
   if(notes.length)html+='<aside class="reading-notices">'+notes.map(n=>'<p>'+esc(n)+'</p>').join('')+'</aside>';

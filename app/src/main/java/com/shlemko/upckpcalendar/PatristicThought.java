@@ -15,16 +15,49 @@ import java.util.regex.Pattern;
  * optional full commentary reader. Selection never depends on UI language. */
 final class PatristicThought {
     private PatristicThought(){}
+    private static final String SHARE_LICENSE="https://creativecommons.org/licenses/by-sa/4.0/";
+    private static final String PUBLIC_REGISTER="https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/daily-thoughts-provenance.json";
+
+    /** Licence metadata is for the exported quotation only, never reader,
+     * day card, launcher widget, or spoken content descriptions. */
+    static final class ShareAttribution {
+        final String kind,edition,url;
+        ShareAttribution(String kind,String edition,String url){
+            this.kind=kind;this.edition=edition;this.url=url;
+            boolean publicSource="project".equals(kind)&&PUBLIC_REGISTER.equals(url)
+                ||"perseus".equals(kind)&&url.startsWith("https://beta.perseus.tufts.edu/")
+                ||"ogl".equals(kind)&&url.startsWith("https://github.com/OpenGreekAndLatin/First1KGreek/");
+            if(!publicSource||edition.trim().isEmpty()||edition.contains("corpus/edition-")
+                    ||edition.contains("http://")||edition.contains("https://")||Pattern.compile("\\s").matcher(url).find())
+                throw new IllegalArgumentException("Invalid quotation share attribution");
+        }
+        String citation(String id,boolean en){
+            boolean project="project".equals(kind);
+            String credit=project?(en?"Bibliotheca Patrum (Vasyl Shlemko); Open Greek and Latin":
+                "Патрологія — Bibliotheca Patrum (Василь Шлемко); Open Greek and Latin"):
+                "perseus".equals(kind)?"Perseus Digital Library / First1KGreek":"Open Greek and Latin / First1KGreek";
+            String changes=project?(en?"Selected excerpt; new English rendering.":"Вибір уривка з перекладу."):
+                en?"Selected excerpt; new English translation.":"Вибір уривка; новий український переклад.";
+            return (en?"Source: ":"Джерело: ")+credit+" · "+edition+"\n"+url+
+                (project?"\n"+(en?"Quotation ID: ":"Ідентифікатор цитати: ")+id:"")+
+                "\n"+changes+"\nCC BY-SA 4.0: "+SHARE_LICENSE;
+        }
+    }
     static final class Quote {
         final String id,authorUk,authorEn,workUk,workEn,uk,en,periodUk,periodEn;
         final Set<String> tags;
+        final ShareAttribution shareAttribution;
         Quote(String id,String authorUk,String authorEn,String workUk,String workEn,String uk,String en,Collection<String> tags){
             this(id,authorUk,authorEn,workUk,workEn,uk,en,tags,"","");
         }
         Quote(String id,String authorUk,String authorEn,String workUk,String workEn,String uk,String en,
                 Collection<String> tags,String periodUk,String periodEn){
+            this(id,authorUk,authorEn,workUk,workEn,uk,en,tags,periodUk,periodEn,null);
+        }
+        Quote(String id,String authorUk,String authorEn,String workUk,String workEn,String uk,String en,
+                Collection<String> tags,String periodUk,String periodEn,ShareAttribution shareAttribution){
             this.id=id;this.authorUk=authorUk;this.authorEn=authorEn;this.workUk=workUk;this.workEn=workEn;this.uk=uk;this.en=en;
-            this.periodUk=periodUk;this.periodEn=periodEn;
+            this.periodUk=periodUk;this.periodEn=periodEn;this.shareAttribution=shareAttribution;
             this.tags=Collections.unmodifiableSet(new LinkedHashSet<>(tags));
         }
         String text(boolean english){return english?en:uk;}
@@ -35,38 +68,50 @@ final class PatristicThought {
         }
         String work(boolean english){return english?workEn:workUk;}
         String citation(boolean english){return attribution(english)+"\n("+work(english)+")";}
-        String shareText(boolean english){return text(english)+"\n\n"+citation(english);}
+        String displayText(boolean english){return text(english)+"\n\n"+citation(english);}
+        String shareText(boolean english){return displayText(english)+(shareAttribution==null?"":"\n\n"+shareAttribution.citation(id,english));}
     }
     private static volatile List<Quote> cached;
+    static List<Quote> parse(String raw)throws Exception{
+        JSONObject collection=new JSONObject(raw);
+        JSONArray rows=collection.getJSONArray("quotes");
+        JSONObject periods=collection.getJSONObject("authorPeriods");
+        JSONObject shares=collection.getJSONObject("shareAttributions");
+        int expected=collection.getInt("shareAttributionCount");
+        if(collection.getInt("version")!=1||expected!=167||expected!=shares.length()||expected>rows.length())
+            throw new IllegalArgumentException("Incomplete quotation share attributions");
+        Map<String,ShareAttribution> attributions=new HashMap<>();
+        for(Iterator<String> it=shares.keys();it.hasNext();){
+            String id=it.next();JSONObject a=shares.getJSONObject(id);
+            attributions.put(id,new ShareAttribution(a.getString("kind"),a.getString("edition"),a.getString("url")));
+        }
+        List<Quote> out=new ArrayList<>();Set<String> ids=new HashSet<>();
+        for(int i=0;i<rows.length();i++){
+            JSONObject r=rows.getJSONObject(i);
+            String[] values=new String[7];String[] fields={"id","authorUk","authorEn","workUk","workEn","uk","en"};
+            for(int n=0;n<fields.length;n++){
+                values[n]=r.getString(fields[n]).trim();
+                if(values[n].isEmpty()||values[n].contains("http://")||values[n].contains("https://"))
+                    throw new IllegalArgumentException("Invalid quote field "+fields[n]);
+            }
+            if(!ids.add(values[0]))throw new IllegalArgumentException("Duplicate quote "+values[0]);
+            JSONArray labels=r.getJSONArray("tags");Set<String> tags=new LinkedHashSet<>();
+            for(int n=0;n<labels.length();n++)tags.add(labels.getString(n));
+            if(tags.isEmpty())throw new IllegalArgumentException("Missing quote tags");
+            JSONArray chronology=periods.getJSONArray(values[2]);
+            String periodUk=chronology.getString(0).trim(),periodEn=chronology.getString(1).trim();
+            if(periodUk.isEmpty()||periodEn.isEmpty()||periodUk.contains("http")||periodEn.contains("http"))
+                throw new IllegalArgumentException("Missing author chronology");
+            out.add(new Quote(values[0],values[1],values[2],values[3],values[4],values[5],values[6],tags,periodUk,periodEn,
+                attributions.remove(values[0])));
+        }
+        if(!attributions.isEmpty())throw new IllegalArgumentException("Unknown quotation attribution");
+        return Collections.unmodifiableList(out);
+    }
     private static synchronized List<Quote> load(Context c){
         if(cached!=null)return cached;
         try{
-            String raw=Artwork.assetText(c,"daily-thoughts.json").trim();
-            JSONObject collection=new JSONObject(raw);
-            JSONArray rows=collection.getJSONArray("quotes");
-            JSONObject periods=collection.getJSONObject("authorPeriods");
-            List<Quote> out=new ArrayList<>();Set<String> ids=new HashSet<>();
-            for(int i=0;i<rows.length();i++){
-                JSONObject r=rows.getJSONObject(i);
-                String[] values=new String[7];String[] fields={"id","authorUk","authorEn","workUk","workEn","uk","en"};
-                for(int n=0;n<fields.length;n++){
-                    values[n]=r.getString(fields[n]).trim();
-                    if(values[n].isEmpty()||values[n].contains("http://")||values[n].contains("https://"))
-                        throw new IllegalArgumentException("Invalid quote field "+fields[n]);
-                }
-                if(!ids.add(values[0]))throw new IllegalArgumentException("Duplicate quote "+values[0]);
-                JSONArray labels=r.getJSONArray("tags");Set<String> tags=new LinkedHashSet<>();
-                for(int n=0;n<labels.length();n++)tags.add(labels.getString(n));
-                if(tags.isEmpty())throw new IllegalArgumentException("Missing quote tags");
-                JSONArray chronology=periods.getJSONArray(values[2]);
-                String periodUk=chronology.getString(0).trim(),periodEn=chronology.getString(1).trim();
-                if(periodUk.isEmpty()||periodEn.isEmpty()||periodUk.contains("http")||periodEn.contains("http"))
-                    throw new IllegalArgumentException("Missing author chronology");
-                out.add(new Quote(values[0],values[1],values[2],values[3],values[4],values[5],values[6],tags,periodUk,periodEn));
-            }
-            if(out.isEmpty())return Collections.emptyList();
-            cached=Collections.unmodifiableList(out);
-            return cached;
+            cached=parse(Artwork.assetText(c,"daily-thoughts.json").trim());return cached;
         }catch(Exception absent){return Collections.emptyList();}
     }
     private static void weight(Map<String,Integer> weights,int score,String... tags){
@@ -289,7 +334,7 @@ final class PatristicThought {
         quote.setMaxLines(4);quote.setEllipsize(android.text.TextUtils.TruncateAt.END);
         ui.above(card,quote,6);
         ui.above(card,ui.metadata(q.citation(en),ui.muted),5);
-        card.setContentDescription((en?"Patristic thought. ":"Святоотцівська думка. ")+q.shareText(en));
+        card.setContentDescription((en?"Patristic thought. ":"Святоотцівська думка. ")+q.displayText(en));
         card.setOnClickListener(v->open(a,day,q));
         ui.above(host,card,12);
     }
@@ -304,14 +349,17 @@ final class PatristicThought {
         CalendarUi ui=a.ui;LinearLayout body=ui.page();
         body.addView(ui.metadata(ChurchDate.full(day.civil,day.locale),ui.muted));
         TextView quote=ui.reading(q.text(en),CalendarUi.READING_SP,ui.ink);
+        quote.setTag("daily_fathers_quote_text");
         quote.setTextIsSelectable(true);ui.above(body,quote,12);
         TextView author=ui.metadata(q.citation(en),ui.muted);
+        author.setTag("daily_fathers_quote_citation");
         author.setTextIsSelectable(true);ui.above(body,author,10);
         CalendarDialog dialog=new CalendarDialog(a,en?"Patristic thought":"Святоотцівська думка",ui.scroll(body));
         TextView share=dialog.action(en?"Share":"Поділитися",()->{
             Intent send=new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,q.shareText(en));
             a.startActivity(Intent.createChooser(send,en?"Share":"Поділитися"));
         });
+        share.setTag("daily_fathers_quote_share");
         ui.buttonSymbol(share,R.drawable.ic_share,share.getCurrentTextColor());
         dialog.show();
     }

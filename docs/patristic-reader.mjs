@@ -155,12 +155,8 @@ function workPanel(work,lang){
     if(i)refs.append(document.createTextNode(' · '));
     refs.append(citation(r.title,r.url));
   });
-  const info=element('details');
-  info.append(element('summary',en?'Source and edition':'Джерело та видання'),
-    element('p',work.credit.join('\n'),'rubric-meta'));
-  if(work.url)info.append(citation(en?'Open source online':'Відкрити джерело онлайн',work.url));
   const content=element('section');
-  root.append(refs,info,content);
+  root.append(refs,content);
   let busy=false,done=false;
   async function load(){
     if(busy||done||!root.open)return;
@@ -170,8 +166,8 @@ function workPanel(work,lang){
     busy=false;
     if(!root.isConnected||!root.open){content.replaceChildren();return}
     if(!rows.length){
-      const message=element('p',en?'The text is unavailable offline. See the source and edition.':
-        'Текст недоступний офлайн. Перегляньте джерело та видання.','rubric-meta');
+      const message=element('p',en?'The text is unavailable offline.':
+        'Текст недоступний офлайн.','rubric-meta');
       content.replaceChildren(message);
       if(work.asset){
         const retry=element('button',en?'Try again':'Спробувати знову','text-button');

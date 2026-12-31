@@ -356,7 +356,7 @@ final class WidgetHighlights {
         }
         RemoteViews v=p.create(R.layout.widget_highlight);
         p.bind(v,R.id.widget_highlight_title,hd,p.accent,title+" · "+q.theme);
-        p.bind(v,R.id.widget_highlight_body,text,p.ink,q.text+" · "+q.citation(p.en)+" · "+q.edition);
+        p.bind(v,R.id.widget_highlight_body,text,p.ink,q.text+" · "+q.citation(p.en));
         p.bind(v,R.id.widget_highlight_footer,foot,p.accent,q.citation(p.en));
         Intent open=DailyReminder.openIntent(c,day.jdn).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             .putExtra(DailyBibleQuote.OPEN_EXTRA,true)

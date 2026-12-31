@@ -71,14 +71,7 @@ export function saintIndex(records,{j,style,lang,milestones=[]},query='',{catego
     anniversaries: events.filter(({target,event})=>j>=target && occurs(styleDate(j,event.calendar),event.date.slice(5)))};
 }
 
-function sourceLink(source,esc) {
-  try {
-    const url = new URL(source.url);
-    if (url.protocol==='https:' && !url.username && !url.password && !url.port)
-      return '<p><a target="_blank" rel="noopener noreferrer" href="'+esc(url.href)+'">'+esc(source.title)+'</a></p>';
-  } catch { /* Keep a malformed citation readable as plain text. */ }
-  return '<p>'+esc(source.title)+'</p>';
-}
+
 
 // Never use the day's artwork as a fallback. Other commemorations can share the day.
 export function profileArtId(saint,credits) {
@@ -155,8 +148,7 @@ export async function showSaintLibrary({profileKey,lifeTarget,saintRow,state,tr,
       if(!s&&event){
         const when=fd(parts(event.date))+' · '+styleLabel(event.calendar);
         return '<details class="rubric-guidance"><summary>'+esc(when)+'<br>'+esc(event[lang])+
-          '</summary>'+targetLink(eventTarget(event),when)+heading(tr('Джерело','Source'))+
-          sourceLink(event.source,esc)+'</details>';
+          '</summary>'+targetLink(eventTarget(event),when)+'</details>';
       }
       const t=s[lang];
       const id=profileArtId(s,credits);

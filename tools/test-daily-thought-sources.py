@@ -2,7 +2,7 @@
 """Validate the frozen runtime/provenance pair and the editorial audit."""
 from collections import Counter
 from hashlib import sha256
-import json, re, unicodedata
+import json, re, unicodedata, runpy
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -46,4 +46,10 @@ for feast in ('nativity','theophany','annunciation','presentation','transfigurat
     assert themes[feast]>0,feast
 assert len(report['authors'])==len(authors)
 assert all(authors[x['en']]==x['count'] for x in report['authors'])
+derive=runpy.run_path(str(ROOT/'tools/build-daily-thought-share-attributions.py'))['share_attributions']
+expected=derive(a,p)
+assert a['shareAttributionCount']==len(expected)
+assert a['shareAttributions']==expected
+assert report['share_attribution_counts']=={'total':len(expected),**dict(Counter(row['kind'] for row in expected.values()))}
+print(f'{len(expected)} exact CC BY-SA export-only attributions; displayed quote fields remain clean.')
 print(f'{len(quotes)} unique bilingual quotations, {len(authors)} authors, {len(themes)} verified theme tags; runtime and provenance hashes agree.')

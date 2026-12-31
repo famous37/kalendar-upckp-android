@@ -211,11 +211,25 @@ public class CalendarUiTest {
         rule.getScenario().onActivity(a->{DayList list=a.getWindow().getDecorView().findViewWithTag("day_list");list.showFooter();});
         onView(withContentDescription("Перейти до дати")).check((view,error)->{
             if(error!=null)throw error;
-            android.view.ViewGroup actions=(android.view.ViewGroup)view.getParent();
-            assertEquals(3,actions.getChildCount());
-            assertSame(view,actions.getChildAt(0));
+            android.view.View ancestor=view;
+            while(ancestor.getParent() instanceof android.view.View&&!"day_footer_actions".equals(ancestor.getTag()))
+                ancestor=(android.view.View)ancestor.getParent();
+            assertEquals("day_footer_actions",ancestor.getTag());
+            android.view.ViewGroup footer=(android.view.ViewGroup)ancestor;
+            java.util.List<String> tags=new java.util.ArrayList<>();
+            for(int i=0;i<footer.getChildCount();i++){
+                android.view.ViewGroup row=(android.view.ViewGroup)footer.getChildAt(i);
+                for(int n=0;n<row.getChildCount();n++){
+                    android.view.ViewGroup cell=(android.view.ViewGroup)row.getChildAt(n);
+                    android.view.View icon=cell.getChildAt(0);
+                    assertTrue(icon.isClickable()&&icon.isFocusable());
+                    assertTrue(icon.getContentDescription().length()>0);
+                    tags.add(icon.getTag().toString());
+                }
+            }
+            assertEquals(java.util.Arrays.asList("day_article_entry","day_date_jump","day_bible_quote",
+                "day_fathers_quote","day_feast_calculator","day_name_days","day_share"),tags);
             assertEquals("Перейти до дати",view.getContentDescription());
-            assertNotEquals(actions.getChildAt(2).getContentDescription(),"Наступний день");
         });
     }
 

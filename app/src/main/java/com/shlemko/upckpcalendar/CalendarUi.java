@@ -255,21 +255,24 @@ final class CalendarUi {
         return d;
     }
     Drawable pressed(int fill, int radius, int stroke) {
+        return pressed(fill,radius,stroke,fill==WINE?GOLD:accent);
+    }
+    private Drawable pressed(int fill,int radius,int stroke,int focusedStroke){
+        int down=ControlPressColors.pressed(fill,accent);
+        int hover=ControlPressColors.hovered(fill,accent);
         StateListDrawable states=new StateListDrawable();
-        int resting=fill==Color.TRANSPARENT?Color.TRANSPARENT:fill;
-        // A single tinted ripple handles touch; keyboard focus gets a stable
-        // visible outline, not a second filled highlight. Disabled controls
-        // never flash. Keep the wine-selected date contrast intact.
-        int focusedStroke=fill==WINE?GOLD:accent;
-        states.addState(new int[]{-android.R.attr.state_enabled},shape(resting,radius,stroke));
-        states.addState(new int[]{android.R.attr.state_focused},shape(resting,radius,focusedStroke));
-        states.addState(new int[]{},shape(resting,radius,stroke));
-        int tint=(fill==WINE?GOLD:accent)&0x00ffffff;
-        ColorStateList colors=new ColorStateList(
-            new int[][]{new int[]{-android.R.attr.state_enabled},new int[]{android.R.attr.state_pressed},
-                new int[]{android.R.attr.state_focused},new int[]{android.R.attr.state_hovered},new int[]{}},
-            new int[]{Color.TRANSPARENT,tint|0x28000000,Color.TRANSPARENT,tint|0x14000000,tint|0x28000000});
-        return new android.graphics.drawable.RippleDrawable(colors,states,shape(Color.WHITE,radius,0));
+        // One shape per state, always with the same rounded geometry. Filled
+        // controls darken their own colour; transparent ones have one subtle
+        // accent shape. Never stack a ripple or grey framework overlay.
+        states.addState(new int[]{-android.R.attr.state_enabled},shape(fill,radius,stroke));
+        states.addState(new int[]{android.R.attr.state_pressed,android.R.attr.state_focused},shape(down,radius,focusedStroke));
+        states.addState(new int[]{android.R.attr.state_pressed},shape(down,radius,stroke));
+        states.addState(new int[]{android.R.attr.state_hovered,android.R.attr.state_focused},shape(hover,radius,focusedStroke));
+        states.addState(new int[]{android.R.attr.state_focused},shape(fill,radius,focusedStroke));
+        states.addState(new int[]{android.R.attr.state_hovered},shape(hover,radius,stroke));
+        states.addState(new int[]{},shape(fill,radius,stroke));
+        states.setEnterFadeDuration(0);states.setExitFadeDuration(0);
+        return states;
     }
     // Custom controls already draw their own keyboard focus outline.
     // Remove the framework's automatic focus overlay and any inherited
@@ -354,16 +357,9 @@ final class CalendarUi {
         int fill=Color.parseColor(ThemeTokens.actionFill(dark));
         int foreground=Color.parseColor(ThemeTokens.actionInk(dark));
         b.setTextColor(foreground);
-        // Keep text contrast and a visible outline when keyboard focus enters a
-        // solid action. Only the tinted ripple supplies touch feedback.
-        StateListDrawable states=new StateListDrawable();
-        states.addState(new int[]{android.R.attr.state_focused},shape(fill,RADIUS_MD,foreground));
-        states.addState(new int[]{},shape(fill,RADIUS_MD,Color.TRANSPARENT));
-        int tint=foreground&0x00ffffff;
-        b.setBackground(new android.graphics.drawable.RippleDrawable(new ColorStateList(
-            new int[][]{new int[]{-android.R.attr.state_enabled},new int[]{android.R.attr.state_pressed},
-                new int[]{android.R.attr.state_focused},new int[]{android.R.attr.state_hovered},new int[]{}},
-            new int[]{Color.TRANSPARENT,tint|0x24000000,Color.TRANSPARENT,tint|0x14000000,tint|0x24000000}),states,shape(Color.WHITE,RADIUS_MD,0)));
+        // Contrast and focus remain on the same rounded button. The fill
+        // itself darkens rather than gaining a second feedback overlay.
+        b.setBackground(pressed(fill,RADIUS_MD,Color.TRANSPARENT,foreground));
         return b;
     }
     void buttonSymbol(TextView button,int resource,int color){

@@ -78,6 +78,11 @@ final class CalendarPrintPdf {
         write(ctx,data,o,out,null);
     }
     static void write(Context ctx,CalendarData data,Options o,OutputStream out,LifeSource lives)throws IOException{
+        write(ctx,data,o,out,lives,null);
+    }
+    /** Optional actual-stage callback after rendering, before PDF serialization
+     * and navigation finalization. Existing export and browser calls are unchanged. */
+    static void write(Context ctx,CalendarData data,Options o,OutputStream out,LifeSource lives,Runnable finalizing)throws IOException{
         if(o.mode==LIVES&&lives==null)throw new IOException(o.en()?"Complete lives are required for this edition.":"Для цього видання потрібні повні житія святих.");
         CalendarPrintPdf p=new CalendarPrintPdf(ctx,data,o);
         boolean transferred=false;
@@ -87,11 +92,14 @@ final class CalendarPrintPdf {
                 p.begin();p.navigation.anchor(PdfBookNavigation.PUBLICATION,p.n,0);
                 p.publicationPanel(0,0,p.w,p.h);
                 int total=p.n;p.contents(total);p.finish();
+                if(finalizing!=null)finalizing.run();
                 transferred=true;
                 PdfBookNavigationWriter.write(ctx,p.doc,out,p.navigation,total,p.w,p.h);
             }else{
                 if(o.mode==FLIP)p.flip();else if(o.mode==CLASSIC)p.classic();else p.wall();
-                p.finish();p.doc.writeTo(out);
+                p.finish();
+                if(finalizing!=null)finalizing.run();
+                p.doc.writeTo(out);
             }
         }finally{p.finish();if(!transferred)p.doc.close();}
     }

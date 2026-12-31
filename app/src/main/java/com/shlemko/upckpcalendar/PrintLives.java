@@ -86,7 +86,10 @@ final class PrintLives implements CalendarPrintPdf.LifeSource {
             // user can identify the gap. No truncated PDF or silent skips.
             String when=ChurchDate.full(firstMissing.civil,o.locale);
             String subject=label(ctx,firstMissing,data,firstId).trim().replaceFirst("[.]+$","");
-            throw new Incomplete(tr(en,
+            String edition=hasShelf&&LifeBooks.controlSample(ctx)?tr(en,
+                "Установлено тестову збірку (42 житія). Для друку повного видання потрібна повна офлайн-збірка. ",
+                "This is the control sample (42 lives). Printing a complete edition requires the complete offline collection. "):"";
+            throw new Incomplete(edition+tr(en,
                 "Кількість відсутніх або пошкоджених житій у встановленій збірці: "+missing.size()+". Перша прогалина: "+when+" · "+subject+". Повне видання не створено.",
                 "Missing or damaged lives in the installed collection: "+missing.size()+". First gap: "+when+" · "+subject+". A complete edition was not created."));
         }

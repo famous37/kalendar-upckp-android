@@ -23,6 +23,15 @@ public class BibleQuoteCycleTest {
         }
         assertEquals(118,ot);assertEquals(7,excerpts);
     }
+    @Test public void sharingKeepsExactTextAndVerseButNoTechnicalMetadata(){
+        for(String[] row:BibleQuoteTexts.ROWS)for(boolean en:new boolean[]{false,true}){
+            BibleQuoteCycle.Quote q=new BibleQuoteCycle.Quote(row,en);
+            assertEquals(q.text+"\n\n"+q.citation(en),q.shareText(en));
+            assertFalse(q.shareText(en).contains(q.edition));
+            assertFalse(q.shareText(en).contains("http://"));
+            assertFalse(q.shareText(en).contains("https://"));
+        }
+    }
     @Test public void everyDateEveryStyleHasSameBilingualIdentityAndNoRepeat(){
         int count=0;
         for(CalendarStyle s:CalendarStyle.values()){

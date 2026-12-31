@@ -57,8 +57,8 @@ jobs:
           python3 tools/check-bilingual-packs.py docs/data app/build/outputs/apk/debug/app-debug.apk
           version=$(python3 tools/test-calendar-version.py --apk-dir app/build/outputs/apk/debug)
           cd app/build/outputs/apk/debug
-          cp app-debug.apk "Kalendar-UPCKP-$version.apk"
-          sha256sum "Kalendar-UPCKP-$version.apk" > SHA256SUMS.txt
+          cp app-debug.apk "Kalendar-UPCKP-$version-CONTROL-SAMPLE-42-LIVES.apk"
+          sha256sum "Kalendar-UPCKP-$version-CONTROL-SAMPLE-42-LIVES.apk" > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -90,9 +90,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: github.ref == 'refs/heads/dev/calendar-next' && contains(github.event.head_commit.message, '[device]')
         with:
-          name: calendar-personal-test
+          name: calendar-CONTROL-SAMPLE-42-LIVES
           path: |
-            app/build/outputs/apk/debug/Kalendar-UPCKP-*.apk
+            app/build/outputs/apk/debug/Kalendar-UPCKP-*-CONTROL-SAMPLE-42-LIVES.apk
             app/build/outputs/apk/debug/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 14

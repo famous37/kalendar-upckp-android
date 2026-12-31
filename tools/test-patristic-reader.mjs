@@ -95,9 +95,8 @@ if(process.argv.includes('--browser')){
       assert.equal(await page.locator('script').count(),0);
       await contents.locator('button').click();
       assert((await contents.innerText()).includes('Final paragraph'));
-      await panels.first().locator('details summary').click();
-      assert((await panels.first().innerText()).includes('Test license'));
-      assert.equal(await panels.first().locator('a').count(),3);
+      assert(!(await panels.first().innerText()).includes('Test license'));
+      assert.equal(await panels.first().locator('a').count(),2);
       assert(await page.evaluate(()=>{const b=document.querySelector('.dialog-body');return b.scrollWidth<=b.clientWidth+1}));
       await contents.locator('button').click();
       assert.equal(await panels.first().getAttribute('open'),null);

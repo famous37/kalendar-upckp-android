@@ -150,7 +150,9 @@ public class PrintFormTest {
         androidx.test.espresso.Espresso.pressBack();
         assertFooter();
         onView(withText("Створити PDF")).inRoot(isDialog()).perform(click());
-        long deadline=android.os.SystemClock.uptimeMillis()+6000;
+        // The destination picker now opens only after real PDF preparation
+        // and PdfRenderer validation, which may take time on slow hardware.
+        long deadline=android.os.SystemClock.uptimeMillis()+90000;
         boolean picker=false;
         while(android.os.SystemClock.uptimeMillis()<deadline){
             for(String line:shell("dumpsys activity activities").split("\\n"))
@@ -160,6 +162,17 @@ public class PrintFormTest {
             android.os.SystemClock.sleep(75);
         }
         assertTrue("Android document picker actually opened",picker);
+        final String[] preparedName={null};
+        rule.getScenario().onActivity(a->{
+            assertNotNull(a.pendingCalendarPrint);
+            preparedName[0]=a.pendingCalendarPrint.getString("preparedPdf");
+            try{
+                java.io.File prepared=PrintScratch.prepared(a.getCacheDir(),preparedName[0]);
+                PrintFileTransaction.Fingerprint fingerprint=PrintFileTransaction.inspect(prepared);
+                assertEquals(fingerprint.bytes,a.pendingCalendarPrint.getLong("preparedBytes"));
+                assertEquals(fingerprint.sha256,a.pendingCalendarPrint.getString("preparedSha256"));
+            }catch(java.io.IOException failure){throw new AssertionError(failure);}
+        });
         if(Build.VERSION.SDK_INT<=25){
             // Nougat can show a drawer or keyboard before leaving DocumentsUI.
             android.os.SystemClock.sleep(1200);
@@ -176,6 +189,8 @@ public class PrintFormTest {
         assertFooter();
         rule.getScenario().onActivity(a->{
             assertNull(a.pendingCalendarPrint);
+            try{PrintScratch.prepared(a.getCacheDir(),preparedName[0]);fail("Cancelled prepared PDF remained");}
+            catch(java.io.IOException expected){}
             assertNotNull(a.calendarPrintForm);
             android.os.Bundle b=a.calendarPrintForm.get();
             assertEquals("2028",b.getString("year_text"));
@@ -195,9 +210,17 @@ public class PrintFormTest {
         onData(is("A4")).inRoot(isPlatformPopup()).perform(click());
         onView(withContentDescription("Іконографія")).inRoot(isDialog())
             .check(matches(withEffectiveVisibility(Visibility.GONE)));
+        java.util.concurrent.atomic.AtomicBoolean ownerDestroyed=new java.util.concurrent.atomic.AtomicBoolean();
+        rule.getScenario().onActivity(a->{
+            assertEquals("The live form has one owner cleanup",1,a.calendarPrintCleanups.size());
+            a.calendarPrintCleanups.add(()->ownerDestroyed.set(true));
+        });
         rule.getScenario().recreate();
+        assertTrue("Activity destruction cancels its owned print work",ownerDestroyed.get());
         assertFooter();
         rule.getScenario().onActivity(a->{
+            assertEquals("Restored form has a fresh owner, not old callbacks",1,a.calendarPrintCleanups.size());
+            assertNull("Rotation alone cannot launch a destination picker",a.pendingCalendarPrint);
             android.os.Bundle b=a.calendarPrintForm.get();
             assertEquals(CalendarPrintPdf.LIVES,b.getInt("mode"));
             assertEquals(CalendarPrintPdf.A4,b.getInt("paper"));

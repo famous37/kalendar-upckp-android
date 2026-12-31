@@ -33,6 +33,14 @@ final class LifeBooks {
         return index;
     }
 
+    /** The generated public/device-control shelf contains exactly 42
+     * complete bilingual sample articles. Identify it separately from a
+     * full private shelf or an unreadable/otherwise partial installation. */
+    static boolean controlSample(Context context){return index(context).length()==42;}
+    static String controlSampleLabel(boolean english){
+        return english?"Control sample · 42 lives":"Тестова збірка · 42 житія";
+    }
+
     static JSONArray article(Context context,String key,boolean english){
         JSONArray info=index(context).optJSONArray(key);
         if(info==null)return null;

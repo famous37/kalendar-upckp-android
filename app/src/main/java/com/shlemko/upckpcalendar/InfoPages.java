@@ -93,7 +93,6 @@ final class InfoPages {
         page.addView(ui.link(R.drawable.ic_update,a.getString(R.string.updates),BuildConfig.VERSION_NAME,()->UpdateSettings.show(a)));
         ui.rule(page);
         page.addView(ui.link(R.drawable.ic_info,a.getString(R.string.about),"",a::about));
-        page.addView(ui.link(R.drawable.ic_book,a.getString(R.string.licenses),"",()->SourceRegister.show(a)));
         return ui.scroll(root);
     }
     private LinearLayout section(LinearLayout root,int id,int icon,String label,boolean en){
@@ -136,6 +135,8 @@ final class InfoPages {
         TextView name=ui.text(a.getString(R.string.app_name),SECTION_SP,ui.ink);
         name.setTypeface(CalendarUi.MEDIUM);identity.addView(name);
         ui.above(identity,ui.text(a.getString(R.string.about_version,BuildConfig.VERSION_NAME),SMALL_SP,ui.muted),2);
+        if(LifeBooks.controlSample(a))
+            ui.above(identity,ui.text(LifeBooks.controlSampleLabel("en".equals(a.date.locale.getLanguage())),SMALL_SP,ui.muted),2);
         header.addView(identity,ui.flex());page.addView(header);
         aboutText(page,R.string.about_summary,12);
         aboutSection(page,R.string.about_content_heading,R.string.about_features);

@@ -34,9 +34,11 @@ public class PrayerBookCorpusTest {
         assertEquals("С҃ты́й бж҃е",first.in("cu").blocks.get(1).text);
         assertEquals("Ма́ти\nдру́га, п’ять",first.in("uk").blocks.get(1).text);
         assertEquals("TEST locator",first.in("uk").source.locator);
-        assertTrue(first.in("uk").shareText().contains("Ма́ти\nдру́га"));
-        assertFalse(first.in("cu").shareText().contains("С҃ты́й бж҃е"));
-        assertTrue(first.in("cu").shareText().contains("TEST source"));
+        PrayerBookCorpus.Variant ua=first.in("uk"),cu=first.in("cu");
+        assertEquals("Молитва TEST\n\nTEST heading\n\nМа́ти\nдру́га, п’ять",
+            new PrayerBookPresentation.Reading(ua.title,ua.blocks).shareText(ua.source,"uk",false));
+        assertNull(new PrayerBookPresentation.Reading(cu.title,cu.blocks).shareText(cu.source,"cu",false));
+        assertTrue(cu.source.citation().contains("TEST source"));
     }
     @Test public void searchNormalizesMarksOnlyInItsIndexAndRespectsCategory()throws Exception{
         PrayerBookCorpus book=PrayerBookCorpus.parse(sample().toString());

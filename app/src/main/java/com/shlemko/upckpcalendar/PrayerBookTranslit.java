@@ -27,12 +27,12 @@ final class PrayerBookTranslit {
             search=PrayerBookCorpus.normalize(index.toString());
         }
     }
-    final String sourceSha256;
+    final String sourceSha256,assetSha256;
     private final String methodUk,methodEn,rightsUk,rightsEn;
     private final Map<String,Entry> entries;
     private static PrayerBookTranslit cache;
-    private PrayerBookTranslit(String sha,String methodUk,String methodEn,String rightsUk,String rightsEn,Map<String,Entry> entries){
-        sourceSha256=sha;this.methodUk=methodUk;this.methodEn=methodEn;this.rightsUk=rightsUk;this.rightsEn=rightsEn;
+    private PrayerBookTranslit(String sha,String assetSha,String methodUk,String methodEn,String rightsUk,String rightsEn,Map<String,Entry> entries){
+        sourceSha256=sha;assetSha256=assetSha;this.methodUk=methodUk;this.methodEn=methodEn;this.rightsUk=rightsUk;this.rightsEn=rightsEn;
         this.entries=Collections.unmodifiableMap(entries);
     }
     Entry entry(String id){return entries.get(id);}
@@ -83,14 +83,7 @@ final class PrayerBookTranslit {
         for(PrayerBookCorpus.Prayer p:source.prayers)
             if(p.in("cu")!=null&&!entries.containsKey(p.id))throw new JSONException("Incomplete Church Slavonic transliteration");
         if(entries.isEmpty())throw new JSONException("Empty Church Slavonic transliteration");
-        return new PrayerBookTranslit(sha,methodUk,methodEn,rightsUk,rightsEn,entries);
-    }
-    String shareText(Entry entry,PrayerBookCorpus.Variant original,boolean en,boolean includeText){
-        StringBuilder out=new StringBuilder(entry.title).append("\n\n").append(label(en));
-        if(includeText&&original.source.shareable)
-            for(PrayerBookCorpus.Block b:entry.blocks)out.append("\n\n").append(b.text);
-        return out.append("\n\n").append(method(en)).append("\n").append(rights(en))
-            .append("\n\n").append(original.source.citation()).toString();
+        return new PrayerBookTranslit(sha,PrayerBookCorpus.sha256(json.getBytes(StandardCharsets.UTF_8)),methodUk,methodEn,rightsUk,rightsEn,entries);
     }
     private static String required(JSONObject object,String key)throws JSONException{
         Object value=object.opt(key);

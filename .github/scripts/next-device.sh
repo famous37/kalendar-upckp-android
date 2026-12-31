@@ -99,7 +99,7 @@ run_calendar_checks delivery "$ns.CalendarDeliveryTest,$ns.ReminderRecoveryTest,
 run_calendar_checks controls "$ns.CalendarDialogTest,$ns.PreferenceCompatibilityTest,$ns.DayScrollTest" 10
 # New reader/shell gates are explicit so the user-approved APK cannot be
 # delivered after only the older calendar smoke selection.
-run_calendar_checks prayerbook "$ns.PrayerBookNavigationTest" 4
+run_calendar_checks prayerbook "$ns.PrayerBookNavigationTest,$ns.PrayerSwipeNavigationTest,$ns.PrayerBookProvenanceTest" 6
 run_calendar_checks chrome "$ns.SystemBarsTest,$ns.BottomNavigationStyleTest,$ns.UiFeedbackAndSettingsTest,$ns.UiIconAuditTest,$ns.GlobalTypographyTest" 8
 if "$suite_passed"; then
     for theme in 1 2 3; do
@@ -121,7 +121,7 @@ fi
 
 # Original navigation, actual airplane-mode asset loading and new widget
 # rendering at real Android sizes (including the new daily quotations).
-run_calendar_checks navigation "$ns.CalendarNavigationPolishTest#relatedCommemorationsBackAndReturnAfterRecreation,$ns.CalendarNavigationPolishTest#pickerRejectsCivilCenturyLeapAndAcceptsJulianLeap,$ns.CalendarNavigationPolishTest#searchBackRetainsYearAndFixedBookmarkStaysInThatCivilYear,$ns.CalendarNavigationPolishTest#monthPickerKeepsTheSelectedDayWhenDatesAreConfirmedUnchanged,$ns.OfflineCalendarTest,$ns.LocalePreferenceTest,$ns.CommemorationUiTest,$ns.LifeShareIntentTest" 10
+run_calendar_checks navigation "$ns.CalendarNavigationPolishTest#relatedCommemorationsBackAndReturnAfterRecreation,$ns.CalendarNavigationPolishTest#pickerRejectsCivilCenturyLeapAndAcceptsJulianLeap,$ns.CalendarNavigationPolishTest#searchBackRetainsYearAndFixedBookmarkStaysInThatCivilYear,$ns.CalendarNavigationPolishTest#monthPickerKeepsTheSelectedDayWhenDatesAreConfirmedUnchanged,$ns.OfflineCalendarTest,$ns.LocalePreferenceTest,$ns.CommemorationUiTest,$ns.LifeShareIntentTest,$ns.DayQuoteActionsTest" 11
 run_calendar_checks widgets "$ns.DayWidgetRenderingTest,$ns.MonthWidgetRenderingTest,$ns.WidgetHighlightsLayoutTest,$ns.DailyThoughtWidgetTest,$ns.BibleQuoteWidgetRenderingTest" 7
 
 run_calendar_checks print "$ns.CalendarPrintTest,$ns.PrintFormTest#realPrintEntryKeepsActionsVisibleAndSettingsAcrossRecreation,$ns.PrintFormTest#tallFormAndNumericKeyboardDoNotHideFooter" 15
@@ -130,7 +130,7 @@ run_calendar_checks print "$ns.CalendarPrintTest,$ns.PrintFormTest#realPrintEntr
 # they do not claim a complete annual lives PDF from the sample.
 run_calendar_checks print_links "$ns.CalendarPrintLivesTest,$ns.CalendarPrintNavigationTest,$ns.PrintLivesTest,$ns.PrintFormTest#livesEditionUsesBookFormatsAndSurvivesRecreation" 8
 if ! airplane_on; then record_failure airplane "Final airplane-mode invariant failed"; fi
-printf '\nDevice suite results (106 expected tests):\n'
+printf '\nDevice suite results (109 expected tests):\n'
 cat "$summary"
 if ((${#failed[@]})); then
     echo "::error::Failed device checks or required evidence: ${failed[*]}"

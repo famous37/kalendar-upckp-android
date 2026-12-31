@@ -536,3 +536,29 @@ dialog[data-kind=reader] .dialog-body>.rubrics{max-inline-size:var(--reading-wid
 .prayer-scripts button:disabled{opacity:.5;cursor:default}
 .prayer-script-note{color:var(--accent)}
 @media(max-width:220px){.prayer-scripts{grid-template-columns:minmax(0,1fr)}}
+
+/* Single rounded pressed state; the navigation container is never filled.
+   Filled controls darken in place, while transparent controls acquire one tint. */
+@media screen {
+  :root{--press-tint:rgba(96,43,58,.16);--hover-tint:rgba(96,43,58,.08)}
+  html[data-theme=dark],html[data-theme=black]{--press-tint:rgba(122,56,77,.54);--hover-tint:rgba(122,56,77,.28)}
+  .actions{grid-template-columns:repeat(8,minmax(0,1fr));}
+  .actions .icon-button{min-height:48px;border-radius:12px}
+  @media(max-width:900px){.actions{grid-template-columns:repeat(4,minmax(0,1fr));}}
+  .nav-button,.nav-button:hover,.nav-button:active{background:transparent;box-shadow:none;transform:none}
+  .nav-button.active .glyph{box-shadow:none}
+  .nav-button .glyph{min-width:48px;min-height:38px;transform:none;border-radius:12px}
+  .nav-button:not(.active):active .glyph,.icon-button:active,.result:active,.pref-tool:active,.saint .life:only-child:active{background:var(--press-tint);transform:none;box-shadow:none;border-radius:12px}
+  .nav-button.active:active .glyph,.cell.selected:active,.text-button:active,.paperBtn:active,.prayer-langs button[aria-pressed=true]:active,.prayer-scripts button[aria-pressed=true]:active,#pdfResult button:active{filter:brightness(.88);opacity:1;transform:none}
+  .nav-button .glyph:active,.nav-button:active .glyph{transform:none}
+  .prayer-langs button[aria-pressed=false]:active,.prayer-scripts button[aria-pressed=false]:active,.cell:not(.selected):active{background:var(--press-tint)}
+  @media(hover:hover){
+    .nav-button:not(.active):hover .glyph,.icon-button:hover,.result:hover,.pref-tool:hover{background:var(--hover-tint)}
+    .nav-button.active:hover .glyph{filter:brightness(.94)}
+    .nav-button.active:active .glyph,.text-button:active,.paperBtn:active{filter:brightness(.88)}
+    .nav-button:not(.active):active .glyph,.icon-button:active,.result:active,.pref-tool:active{background:var(--press-tint)}
+  }
+  .dialog-body:has(.prayer-reader){touch-action:pan-y pinch-zoom}
+  #pdfForm[aria-busy=true] button[type=submit]{cursor:wait}
+  #pdfResult>span{display:block;margin-block:.5rem;font-weight:600;color:var(--accent)}
+}

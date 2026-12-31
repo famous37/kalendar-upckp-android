@@ -51,6 +51,10 @@ final class BrowsePage {
         section = ui.small("", ui.accent);
         ui.above(page, section, 10);
         list = new ListView(a);
+        // Use the same warm, rounded state shape as links; the framework
+        // list selector must not put a second grey layer over a result.
+        list.setSelector(ui.pressed(0,RADIUS_SM,0));list.setDrawSelectorOnTop(false);
+        ui.singleFeedback(list);
         list.setDivider(new ColorDrawable(ui.border));
         list.setDividerHeight(Math.max(1, ui.dp(.75f)));
         list.setVerticalScrollBarEnabled(false);

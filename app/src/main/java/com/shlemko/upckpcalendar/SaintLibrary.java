@@ -356,10 +356,6 @@ final class SaintLibrary {
         CalendarDialog reader=new CalendarDialog(a,tr("Історія Церкви","Church history"),ui.scroll(page));
         link(page,reader,event.dateLabel,event.target);
         ui.above(page,ui.reading(event.text,CalendarUi.READING_SP,ui.ink),12);
-        if(ExternalLinks.valid(event.url)){
-            ui.heading(page,tr("Джерело","Source"));
-            page.addView(ui.link(0,event.source,"",()->ExternalLinks.open(a,event.url)));
-        }
         reader.show();
     }
     private void link(LinearLayout page,CalendarDialog reader,String text,int j){

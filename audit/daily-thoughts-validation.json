@@ -1,7 +1,7 @@
 {
   "daily-thoughts.json": {
-    "bytes": 250417,
-    "sha256": "070b48d07cc19a5796a74b9fcc83496fc6ba877c7336fd567d5e3a8b4c255eb2"
+    "bytes": 296798,
+    "sha256": "7ced3f975b586365bdb1af2b3dbfbd3a6d7e1b8ba149a1532ec9b4c1ed85a3f0"
   },
   "daily-thoughts-provenance.json": {
     "bytes": 343576,
@@ -968,5 +968,11 @@
       225
     ]
   },
-  "validation": "Exact source-span/section verification in each batch; merged IDs nonempty and unique, normalized bilingual text dedup, canonical tag vocabulary, all provenance forms present, no source URLs/private paths in runtime. No app compile/publish."
+  "validation": "Exact source-span/section verification in each batch; merged IDs nonempty and unique, normalized bilingual text dedup, canonical tag vocabulary, all provenance forms present, no source URLs/private paths in displayed quote fields; verified public share attribution only. No app compile/publish.",
+  "share_attribution_counts": {
+    "total": 167,
+    "project": 79,
+    "perseus": 63,
+    "ogl": 25
+  }
 }

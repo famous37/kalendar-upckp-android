@@ -252,14 +252,9 @@ final class IconGallery {
             art.post(()->{if(art.isAttachedToWindow())Artwork.load(art,w,false);});
             ui.heading(body,heading);
             ui.above(body,ui.metadata(periodName(row.period)+(row.group<4?" · "+labels[row.group]:""),ui.muted),6);
-            TextView credit=ui.body(Artwork.credit(w),ui.ink);
-            credit.setTextIsSelectable(true);
-            ui.above(body,credit,6);
-            String changes=en?w.changesEn:w.changes;
-            if(!changes.isEmpty())ui.above(body,ui.metadata(changes,ui.muted),6);
-            body.addView(ui.link(0,en?"Source":"Джерело","",()->ExternalLinks.open(a,w.source)));
-            if(ExternalLinks.allowed(w.licenseUrl,true))
-                body.addView(ui.link(0,en?"License":"Ліцензія","",()->ExternalLinks.open(a,w.licenseUrl)));
+            TextView artist=ui.body(Artwork.credit(w).replaceFirst(" · [^·]+$",""),ui.ink);
+            artist.setTextIsSelectable(true);
+            ui.above(body,artist,6);
             body.addView(ui.link(0,en?"Remove from comparison":"Вилучити з порівняння","",()->{
                 chosen.remove(row);selectionChanged();panel.dismiss();
             }));

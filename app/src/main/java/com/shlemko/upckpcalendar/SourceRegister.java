@@ -7,6 +7,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import java.text.Collator;
 import java.util.ArrayList;
+import java.util.List;
 import static com.shlemko.upckpcalendar.CalendarUi.*;
 
 /** Offline source index and file-specific attribution. Source citations are not a redistribution licence. */
@@ -70,11 +71,19 @@ final class SourceRegister {
                 if("prayerbook".equals(group.getString("id"))){
                     String title=tr("Джерела та права молитовника","Prayer book sources and rights");
                     body.addView(ui.link(R.drawable.ic_prayerbook,title,"",()->notice(title,"prayerbook-rights.md")));
+                    body.addView(ui.link(R.drawable.ic_book,tr("Джерела окремих молитов","Sources of individual prayers"),"",this::prayerbookSources));
+                }
+                if("scripture".equals(group.getString("id"))){
+                    body.addView(ui.link(R.drawable.ic_book,tr("Джерела святоотцівських тлумачень","Patristic commentary sources"),"",()->PatristicReader.showSources(a)));
+                }
+                if("calendar".equals(group.getString("id"))){
+                    body.addView(ui.link(R.drawable.ic_book,tr("Джерела та видання статті про календарі","Sources and edition of the calendar article"),"",this::articleSources));
                 }
                 if("lives".equals(group.getString("id"))){
                     JSONArray stages=register.getJSONArray("lifeStages");
                     String title=tr("Поетапні джерельні реєстри","Stage-by-stage source registers");
                     body.addView(ui.link(R.drawable.ic_book,title,String.valueOf(stages.length()),()->stageSources(title,stages)));
+                    body.addView(ui.link(R.drawable.ic_book,tr("Джерела церковної історії та житій","Church history and profile sources"),"",this::historySources));
                 }
             }
             JSONArray print=register.getJSONArray("printArt");
@@ -96,6 +105,121 @@ final class SourceRegister {
                 ()->notice("QR Code generator · Project Nayuki","qr-license.txt")));
         CalendarDialog.read(a,a.getString(R.string.licenses),ui.scroll(body));
     }
+    private void prayerbookSources(){
+        String title=tr("Джерела окремих молитов","Sources of individual prayers");
+        LinearLayout body=ui.page();
+        try{
+            PrayerBookCorpus book=PrayerBookCorpus.load(a);
+            PrayerBookTranslit letters;
+            try{letters=PrayerBookTranslit.load(a,book);}catch(Exception missing){letters=null;}
+            final PrayerBookTranslit trans=letters;
+            PrayerBookPresentation cleaned;
+            try{cleaned=PrayerBookPresentation.load(a,book,trans);}catch(Exception missing){cleaned=null;}
+            final PrayerBookPresentation presentation=cleaned;
+            if(trans!=null){
+                heading(body,tr("Церковнослов’янський текст українськими літерами","Church Slavonic in Ukrainian lettering"));
+                paragraph(body,trans.note(en));
+            }
+            for(PrayerBookCorpus.Category category:book.categories){
+                heading(body,category.title(en));
+                for(PrayerBookCorpus.Prayer prayer:book.prayers)if(prayer.category.equals(category.id)){
+                    String code=prayer.displayLanguage(lang,lang);
+                    PrayerBookPresentation.Reading reading=presentation==null?null:presentation.reading(prayer.id,code);
+                    String name=reading==null?prayer.in(code).title:reading.title;
+                    body.addView(ui.link(0,name,"",()->prayerSourceDetail(name,prayer,trans,presentation)));
+                }
+            }
+        }catch(Exception ex){body.removeAllViews();error(body);}
+        CalendarDialog.read(a,title,ui.scroll(body));
+    }
+    private void prayerSourceDetail(String title,PrayerBookCorpus.Prayer prayer,PrayerBookTranslit trans,
+                                    PrayerBookPresentation presentation){
+        LinearLayout body=ui.page();
+        try{
+            for(String code:PrayerBookCorpus.LANGUAGES){
+                PrayerBookCorpus.Variant v=prayer.in(code);
+                if(v==null)continue;
+                PrayerBookCorpus.Source source=v.source;
+                heading(body,PrayerBookCorpus.name(code,en));
+                paragraph(body,v.title+"\n"+source.citation());
+                link(body,tr("Відкрити джерело","Open source"),source.url);
+                if(!source.licenseUrl.isEmpty())link(body,tr("Ліцензія","Licence"),source.licenseUrl);
+                for(String address:source.editorialSources)link(body,tr("Редакційна звірка","Editorial comparison"),address);
+                for(String address:source.additionalSources)link(body,tr("Додаткове джерело","Additional source"),address);
+                if(!source.sourceBlob.isEmpty())paragraph(body,tr("Джерельна версія · ","Source revision · ")+source.sourceBlob);
+                if(presentation!=null){
+                    List<String> notes=presentation.sourceNotes(prayer.id,code);
+                    if(!notes.isEmpty()){
+                        heading(body,tr("Примітки до джерела й видання","Source and edition notes"));
+                        for(String note:notes)paragraph(body,note);
+                    }
+                }
+                if("cu".equals(code)&&trans!=null){
+                    heading(body,tr("Українські літери","Ukrainian lettering"));
+                    PrayerBookTranslit.Entry entry=trans.entry(prayer.id);
+                    if(entry!=null)paragraph(body,entry.title);
+                    paragraph(body,trans.note(en));
+                    if(presentation!=null)for(String note:presentation.sourceNotes(prayer.id,PrayerBookPresentation.LETTERING))
+                        paragraph(body,note);
+                }
+            }
+        }catch(JSONException | RuntimeException ex){body.removeAllViews();error(body);}
+        CalendarDialog.read(a,title,ui.scroll(body));
+    }
+    private void articleSources(){
+        LinearLayout body=ui.page();
+        try{
+            JSONObject article=new JSONObject(Artwork.assetText(a,"articles/calendar-"+lang+".json"));
+            heading(body,article.getString("title"));
+            paragraph(body,article.getString("author")+" · "+article.getString("edition"));
+            JSONArray sections=article.getJSONArray("sections");
+            for(int i=0;i<sections.length();i++){
+                JSONArray blocks=sections.getJSONObject(i).getJSONArray("blocks");
+                for(int j=0;j<blocks.length();j++){
+                    JSONObject block=blocks.getJSONObject(j);
+                    if("sources".equals(block.getString("kind"))){
+                        JSONArray rows=block.getJSONArray("links");
+                        for(int n=0;n<rows.length();n++){
+                            JSONObject item=rows.getJSONObject(n);
+                            link(body,item.getString("text"),item.getString("url"));
+                        }
+                    }else if("p".equals(block.getString("kind"))){
+                        String value=block.getString("text");
+                        if(value.startsWith(en?"Survey compiled ":"Дата укладання огляду: "))paragraph(body,value);
+                    }
+                }
+            }
+        }catch(JSONException | RuntimeException ex){body.removeAllViews();error(body);}
+        CalendarDialog.read(a,tr("Джерела та видання статті про календарі","Sources and edition of the calendar article"),ui.scroll(body));
+    }
+    private void eventSource(LinearLayout body,JSONObject e)throws JSONException{
+        JSONObject source=e.optJSONObject("source");
+        if(source==null)return;
+        paragraph(body,e.getString("date")+" · "+e.getString(lang));
+        link(body,source.getString("title"),source.getString("url"));
+    }
+    private void historySources(){
+        LinearLayout body=ui.page();
+        try{
+            heading(body,tr("Історія Церкви","Church history"));
+            JSONArray history=new JSONArray(Artwork.assetText(a,"church-history.json"));
+            for(int i=0;i<history.length();i++)eventSource(body,history.getJSONObject(i));
+            heading(body,tr("Житія та спадщина","Lives and legacy"));
+            JSONArray saints=new JSONArray(Artwork.assetText(a,"saints-starter.json"));
+            for(int i=0;i<saints.length();i++){
+                JSONObject s=saints.getJSONObject(i);
+                ui.heading(body,s.getJSONObject(lang).getString("name"));
+                JSONArray refs=s.getJSONArray("sources");
+                for(int j=0;j<refs.length();j++){
+                    JSONObject ref=refs.getJSONObject(j);
+                    link(body,ref.getString("title"),ref.getString("url"));
+                }
+                JSONArray events=s.optJSONArray("history");
+                if(events!=null)for(int j=0;j<events.length();j++)eventSource(body,events.getJSONObject(j));
+            }
+        }catch(JSONException | RuntimeException ex){body.removeAllViews();error(body);}
+        CalendarDialog.read(a,tr("Джерела церковної історії та житій","Church history and profile sources"),ui.scroll(body));
+    }
     private void stageSources(String title,JSONArray rows){
         LinearLayout body=ui.page();
         try{links(body,rows);}catch(JSONException ex){body.removeAllViews();error(body);}
@@ -108,7 +232,7 @@ final class SourceRegister {
         works.sort((left,right)->order.compare(Artwork.title(left),Artwork.title(right)));
         if(works.isEmpty())error(body);
         for(Artwork.Work work:works)
-            body.addView(ui.link(R.drawable.ic_info,Artwork.title(work),Artwork.credit(work),()->IconViewer.showDetails(a,work)));
+            body.addView(ui.link(R.drawable.ic_info,Artwork.title(work),Artwork.credit(work),()->IconViewer.showSourceDetails(a,work)));
         CalendarDialog.read(a,tr("Ікони на екрані","Screen artwork"),ui.scroll(body));
     }
     private void printCredits(JSONArray rows){

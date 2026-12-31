@@ -1,9 +1,9 @@
 import {dayFasting,displayFast,hideDiet} from './fasting.mjs';
 import {buildReadingScreen} from './readings-layout.mjs';
-import {sourceTitle,aboutHtml,sourcesHtml,stagesHtml,artworkCreditsHtml,printCreditsHtml,sourceFallbackHtml,notices,loadSourceRegister} from './source-register.mjs';
+import {sourceTitle,aboutHtml,sourcesHtml,stagesHtml,artworkCreditsHtml,printCreditsHtml,sourceFallbackHtml,notices,loadSourceRegister,commentarySourcesHtml,historySourcesHtml,calendarArticleSourcesHtml,prayerEntrySourcesHtml} from './source-register.mjs';
 import {attachWeekWidgets} from './week-widgets.mjs';
-import {attachDailyThought} from './daily-thought.mjs';
-import {attachDailyBible} from './daily-bible.mjs';
+import {attachDailyThought,showDailyThought} from './daily-thought.mjs';
+import {attachDailyBible,showDailyBible} from './daily-bible.mjs';
 import {createPrayerbook} from './prayerbook.mjs';
 import {inlineOffice} from './service-reader.mjs';
 import {targets,localCopy,pairedCopy,combine,lifeHeading,lifeShareText} from './life-copy.mjs';
@@ -17,7 +17,7 @@ import {showAdvancedSearch} from './advanced-search.mjs';
 import {dayContent,showDayLayout} from './day-layout.mjs';
 import {showCard} from './share-card.mjs';
 import {showBackup,dailyTime,rememberDaily} from './backup.mjs';
-import {showGallery,artistEn,titleEn} from './gallery.mjs';
+import {showGallery,artistEn,titleEn,century} from './gallery.mjs';
 import {createOverview} from './overview.mjs';
 import {hasReading, readPassageDetails, appendChapterLinks} from './scripture-reader.mjs';
 import {createPersonal} from './personal.mjs';
@@ -30,9 +30,11 @@ const PREVIEW_VERSION='4.3.0-alpha.13';
 const ICON={"book":"M12,6.1 Q7.3,3.1 2.3,5.1 V18.5 Q7.3,16.7 12,19.8 Q16.7,16.7 21.7,18.5 V5.1 Q16.7,3.1 12,6.1 Z M12,6.1 V19.8 M7.2,8 V14.5 M5.2,10.3 H9.2 M15.2,9.2 L18.5,8.6 M15.2,12.6 L18.5,12","cross_book":"M12,2.75 V21.25 M8.75,6 H15.25 M5,10 H19 M8.25,15 L15.75,18","day_cross":"M12,2.75 V21.25 M8.75,6 H15.25 M5,10 H19 M8.25,15 L15.75,18","month":"M6.5,4.6 H17.5 Q21,4.6 21,8.1 V17.4 Q21,21 17.5,21 H6.5 Q3,21 3,17.4 V8.1 Q3,4.6 6.5,4.6 Z M7.6,2.5 V6.6 M16.4,2.5 V6.6 M3,9.5 H21 M7.5,13.4 H8.1 M11.7,13.4 H12.3 M15.9,13.4 H16.5 M7.5,17 H8.1 M11.7,17 H12.3","settings":"M3,6 H7 M11,6 H21 M3,12 H13 M17,12 H21 M3,18 H6 M10,18 H21 M7,6 A2,2 0,1 0,11,6 A2,2 0,1 0,7,6 M13,12 A2,2 0,1 0,17,12 A2,2 0,1 0,13,12 M6,18 A2,2 0,1 0,10,18 A2,2 0,1 0,6,18","search":"M17.6,10.4 A7.2,7.2 0,1 1,3.2 10.4 A7.2,7.2 0,1 1,17.6 10.4 M15.6,15.6 L21,21","share":"M8.1,10.7 L15.9,6.2 M8.1,13.3 L15.9,17.8 M8.5,12 A2.75,2.75 0,1 1,3,12 A2.75,2.75 0,1 1,8.5,12 M21,4.9 A2.75,2.75 0,1 1,15.5,4.9 A2.75,2.75 0,1 1,21,4.9 M21,19.1 A2.75,2.75 0,1 1,15.5,19.1 A2.75,2.75 0,1 1,21,19.1","bookmark":"M8,3.2 H16 Q19,3.2 19,6.2 V20.1 Q19,21.4 17.9,20.7 L12,16.9 L6.1,20.7 Q5,21.4 5,20.1 V6.2 Q5,3.2 8,3.2 Z","bookmark_saved":"M8,3.2 H16 Q19,3.2 19,6.2 V20.1 Q19,21.4 17.9,20.7 L12,16.9 L6.1,20.7 Q5,21.4 5,20.1 V6.2 Q5,3.2 8,3.2 Z M8.6,10.5 L11,12.9 L15.6,8.2","calculator":"M7,2.8 H17 A3,3 0,0 1,20,5.8 V18.2 A3,3 0,0 1,17,21.2 H7 A3,3 0,0 1,4,18.2 V5.8 A3,3 0,0 1,7,2.8 Z M7.5,7 H16.5 M8,12 H10 M9,11 V13 M14,12 H16 M8,17 L10,19 M10,17 L8,19 M14,17 H16 M14,19 H16","close":"M6,6 L18,18 M18,6 L6,18","expand":"M9,3.5 H5 A1.5,1.5 0,0 0,3.5,5 V9 M15,3.5 H19 A1.5,1.5 0,0 1,20.5,5 V9 M20.5,15 V19 A1.5,1.5 0,0 1,19,20.5 H15 M9,20.5 H5 A1.5,1.5 0,0 1,3.5,19 V15","left":"M15,5 L8,12 L15,19","right":"M9,5 L16,12 L9,19"};
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 ICON.date_jump="M7,2.8V6M17,2.8V6M3.5,8.5H20.5M20.5,11V6.5Q20.5,4.5 18.5,4.5H5.5Q3.5,4.5 3.5,6.5V18.5Q3.5,20.5 5.5,20.5H11M16,13.5L20,17.5L16,21.5M12,17.5H20";
-ICON.prayerbook='M5.5,3.5 H18.5 Q20.5,3.5 20.5,5.5 V19.5 H6.5 Q3.5,19.5 3.5,17 V6 Q3.5,3.5 5.5,3.5 Z M6.5,19.5 Q4.5,19.5 4.5,21 H20.5 M12.5,6.8 V15.8 M10.8,8.6 H14.2 M9.1,10.7 H15.9 M10.5,13.4 L14.5,14.8';
+ICON.prayerbook='M6.5,3.4 H18.8 Q20.3,3.4 20.3,4.9 V18.2 H6.5 Q3.7,18.2 3.7,20 Q3.7,21 5.1,21 H20.3 M3.7,20 V6.2 Q3.7,3.4 6.5,3.4 M7,3.4 V18.2 M13.5,6.2 V15.6 M11.8,8.2 H15.2 M10,10.5 H17 M11.3,13.1 L15.7,14.9';
 ICON.print='M6 8V3h12v5 M6 17H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2 M6 14h12v7H6z M17.5 11h1 M9 17.5h6';
-ICON.name_days='M10.1,7 A2.9,2.9 0,1 1,4.3 7 A2.9,2.9 0,1 1,10.1 7 M2.7,20.5 V17.8 Q2.7,13.2 7.2,13.2 Q11.7,13.2 11.7,17.8 V20.5 M17.6,2.9 V14.2 M15.4,5.1 H19.8 M13.9,8.2 H21.3 M15.3,11.7 L19.9,13.5 M15.1,17.5 H21.1 M15.1,20.5 H19.2';
+ICON.name_days='M5.8,3.4 H18.2 Q20.6,3.4 20.6,5.8 V18.2 Q20.6,20.6 18.2,20.6 H5.8 Q3.4,20.6 3.4,18.2 V5.8 Q3.4,3.4 5.8,3.4 Z M10.7,8.5 A2.2,2.2 0,1 1,6.3 8.5 A2.2,2.2 0,1 1,10.7 8.5 M5.8,16.6 V15.5 Q5.8,12.7 8.5,12.7 Q11.2,12.7 11.2,15.5 V16.6 M14.2,8.7 H17.9 M14.2,12.2 H17.9 M14.2,15.7 H17.9';
+ICON.bible_quote='M12,6 Q7.5,3.2 2.8,5.2 V18.4 Q7.5,16.5 12,19.7 Q16.5,16.5 21.2,18.4 V5.2 Q16.5,3.2 12,6 Z M12,6 V19.7 M7.4,8.1 V14.5 M5.5,10.5 H9.3 M15.1,9.2 V11.4 L14.4,12.9 M18.4,9.2 V11.4 L17.7,12.9';
+ICON.fathers_quote='M5.5,3.8 H18.5 Q21,3.8 21,6.3 V15.8 Q21,18.3 18.5,18.3 H12.3 L7.4,21 V18.3 H5.5 Q3,18.3 3,15.8 V6.3 Q3,3.8 5.5,3.8 Z M7.5,8.2 H10.6 V11.5 L8.6,13.4 M14,8.2 H17.1 V11.5 L15.1,13.4';
 ICON.info='M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M10.5 11.5H12V17 M10.5 17h3 M12 7.2v.5';
 ICON.bell='M5 11a7 7 0 0 1 14 0v3l2 3H3l2-3z M10 20a2.5 2.5 0 0 0 4 0 M12 2v2';
 ICON.download='M12 3v12 M7 10l5 5 5-5 M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4';
@@ -41,7 +43,7 @@ const tr=(u,e)=>state.lang==='en'?e:u,today=()=>{let d=new Date;return gJdn(d.ge
 function read(k,d){try{return JSON.parse(localStorage.getItem('upckp_'+k))??d}catch{return d}}
 function save(k,v){try{localStorage.setItem('upckp_'+k,JSON.stringify(v))}catch{}}
 const state={lang:read('lang','system')==='system'?systemLanguage(navigator.language):read('lang','system'),langPref:read('lang','system'),style:read('style','julian'),theme:read('theme','auto'),scale:read('scale',100),church:read('church',true),icons:read('icons',true),saved:(Array.isArray(read('saved',[]))?read('saved',[]):[]).filter(x=>typeof x==='string'&&/^(?:\d{1,2}-\d{1,2}|pascha:(?:canon|-?\d{1,2}))$/.test(x)).map(x=>x.startsWith('pascha:')?x:x.split('-').map(y=>y.padStart(2,'0')).join('-')),j:today(),view:'day',month:jdnToGreg(today()).slice(0,2),q:''};
-const prayerbook=createPrayerbook({state,tr,open,ico});
+const prayerbook=createPrayerbook({state,tr,open,ico,close});
 if(!['julian','revised','gregorian'].includes(state.style))state.style='julian';
 let uk,en,credits,dialogOrigin;
 let preferredStyle=state.style;
@@ -251,12 +253,12 @@ async function passage(text){
  }
  node.innerHTML=sections.map(s=>'<h4>'+esc(s.heading)+'</h4>'+s.verses.map(([v,t])=>
   '<p><span class="verse-label">'+esc(v)+'</span> '+esc(t)+'</p>').join('')).join('')+
-  '<p class="rubric-meta">'+tr('Біблія в перекладі Патріярха Філарета · УПЦ Київського Патріярхату','Updated Brenton English Septuagint · American Standard Version Byzantine Text')+'</p>';
+  '';
  appendChapterLinks(node,context,lang);
  void appendPatristic(node,text,lang,sections);
 }
-function articleBlock(b){if(b.kind==='h3')return '<h3>'+esc(b.text)+'</h3>';if(b.kind==='p'||b.kind==='aside')return '<p class="'+(b.kind==='aside'?'article-quote':'')+'">'+esc(b.text)+'</p>';if(b.kind==='table')return '<div class="article-table"><table><thead><tr>'+b.headers.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+b.rows.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';if(b.kind==='sources')return b.links.filter(x=>/^https?:\/\//.test(x.url)).map(x=>'<p><a target="_blank" rel="noopener noreferrer" href="'+esc(x.url)+'">'+esc(x.text)+'</a></p>').join('');return b.text?'<p>'+esc(b.text)+'</p>':''}
-function article(index=-1){const a=articles[state.lang];if(!a)return;let body=index<0?'<p class="muted">'+esc(a.edition)+'</p><h3>'+esc(a.title)+'</h3><p>'+esc(a.subtitle)+'</p><p>'+esc(a.author)+'</p>'+a.sections.map((s,i)=>'<button class="result" data-action="article:'+i+'"><span class="name">'+esc(s.toc)+'</span>'+ico('right')+'</button>').join(''):'<button class="text-button" data-action="article">'+tr('Зміст','Contents')+'</button><h3>'+esc(a.sections[index].title)+'</h3>'+a.sections[index].blocks.map(articleBlock).join('')+(index+1<a.sections.length?'<button class="text-button" data-action="article:'+(index+1)+'">'+tr('Наступний розділ','Next section')+'</button>':'');if(index<0)body+='<button class="result" data-action="sourceRegister"><span class="name">'+sourceTitle(state.lang)+'</span>'+ico('right')+'</button>';open(a.title,'<article class="rubrics">'+body+'</article>',index<0?'contents':'chapter')}
+function articleBlock(b){if(b.kind==='sources'||b.kind==='h3'&&/^(Джерела та рекомендована література|Sources and recommended reading)$/.test(b.text)||b.kind==='p'&&/^(Дата укладання|Survey compiled)/.test(b.text))return '';if(b.kind==='h3')return '<h3>'+esc(b.text)+'</h3>';if(b.kind==='p'||b.kind==='aside')return '<p class="'+(b.kind==='aside'?'article-quote':'')+'">'+esc(b.text)+'</p>';if(b.kind==='table')return '<div class="article-table"><table><thead><tr>'+b.headers.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+b.rows.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';if(b.kind==='sources')return b.links.filter(x=>/^https?:\/\//.test(x.url)).map(x=>'<p><a target="_blank" rel="noopener noreferrer" href="'+esc(x.url)+'">'+esc(x.text)+'</a></p>').join('');return b.text?'<p>'+esc(b.text)+'</p>':''}
+function article(index=-1){const a=articles[state.lang];if(!a)return;let body=index<0?'<h3>'+esc(a.title)+'</h3><p>'+esc(a.subtitle)+'</p><p>'+esc(a.author)+'</p>'+a.sections.map((s,i)=>'<button class="result" data-action="article:'+i+'"><span class="name">'+esc(i===4?tr('Висновки','Conclusions'):s.toc)+'</span>'+ico('right')+'</button>').join(''):'<button class="text-button" data-action="article">'+tr('Зміст','Contents')+'</button><h3>'+esc(index===4?tr('Висновки','Conclusions'):a.sections[index].title)+'</h3>'+a.sections[index].blocks.map(articleBlock).join('')+(index+1<a.sections.length?'<button class="text-button" data-action="article:'+(index+1)+'">'+tr('Наступний розділ','Next section')+'</button>':'');open(a.title,'<article class="rubrics">'+body+'</article>',index<0?'contents':'chapter')}
 const companionArt={"101":["basil"],"104":["seventy_apostles","mark_evangelist","luke_evangelist","stephen","nicanor_deacon","timothy_apostle","onesimus_apostle","andronicus_apostle","jason_sosipater","carpus_apostle","aristarchus_pudens_trophimus"],"108":["gregory_wonderworker_kyiv_caves"],"130":["gregory_theologian","chrysostom"],"205":["theodosius_chernihiv"],"214":["michael_chernihiv_theodore"],"227":["titus_presbyter_kyiv_caves"],"313":["sabinus_martyr"],"503":["timothy_mavra","anthony_theodosius_chernihiv"],"506":["job_pochaiv"],"524":["nicetas_stolpnik"],"525":["third_finding_john"],"601":["agapitus_kyiv_caves"],"624":["nativity_john_baptist"],"630":["andrew","james_zebedee","john_theologian","thomas_apostle","matthew_evangelist","jude_apostle"],"710":["anthony_theodosius_chernihiv","anthony_kyiv_caves_svensk"],"723":["pochaiv_theotokos_vetka"],"728":["nicanor_deacon"],"730":["andronicus_apostle"],"801":["maccabees_seven"],"814":["theodosius_caves"],"816":["mandylion_translation"],"826":["vyshhorod_icon_meeting"],"828":["job_pochaiv","theodosius_caves","ignatius_kyiv_caves"],"902":["theodosius_caves","anthony_theodosius_chernihiv","anthony_kyiv_caves_svensk"],"908":["kursk_root","pochaiv_theotokos_vetka"],"909":["theodosius_chernihiv"],"920":["michael_chernihiv_theodore"],"928":["nikon_kyiv_caves","eustratius_kyiv_caves","agapitus_kyiv_caves","anthony_theodosius_chernihiv","nestor_chronicler","damian_kyiv_caves","jeremiah_kyiv_caves","matthew_kyiv_caves","anthony_kyiv_caves_svensk","gregory_wonderworker_kyiv_caves","titus_presbyter_kyiv_caves","nikon_dry_kyiv_caves","mark_theophilus_john_caves","spyridon_nicodemus_caves"],"1005":["damian_kyiv_caves","jeremiah_kyiv_caves","matthew_kyiv_caves"],"1014":["nazarius_companions"],"1027":["nestor_chronicler"],"1028":["terence_neonilla","job_pochaiv"],"1031":["spyridon_nicodemus_caves"],"1124":["catherine"],"1126":["alypius_stylite"],"1127":["kursk_root"],"1204":["john_damascus"],"1211":["nikon_dry_kyiv_caves"],"1220":["ignatius_kyiv_caves"],"1229":["mark_theophilus_john_caves"]};
 function additionalIcon(e){
  if(!state.icons)return '';
@@ -287,6 +289,8 @@ function dayActions(){
  const actions=[
   ['article','info',tr('Церковні календарі','Church calendars')],
   ['pick','date_jump',tr('Перейти до дати','Go to date')],
+  ['bibleQuote','bible_quote',tr('Цитата зі Святого Письма','Scripture quotation of the day')],
+  ['fathersQuote','fathers_quote',tr('Святоотцівська думка','Patristic thought')],
   ['calculator','calculator',tr('Калькулятор свят','Feast calculator')],
   ['print','print',tr('Календар для друку · PDF','Printable calendar · PDF')],
   ['personal','name_days',tr('Пом’яник та іменини','Prayer list and name days')],
@@ -361,7 +365,7 @@ function watchHeader(d){
 function open(title,html,panel='form'){
  const d=$('#dialog');
  if(!d.open){dialogOrigin=document.activeElement;parents.length=0}
- else if((d.dataset.panel==='reader'&&d.querySelector('#saintLibrary')&&['art','personal','life'].includes(panel))||(['gallery','week'].includes(d.dataset.panel)&&panel==='art')||(d.dataset.panel==='rubrics'&&panel==='psalter')||(d.dataset.panel==='psalter'&&panel==='kathisma')||(['rubrics','overview','week'].includes(d.dataset.panel)&&panel==='passage')||(d.dataset.panel==='settings'&&panel!=='settings')||(['about','sourceRegister','sourceStages','sourceScreenArt','sourcePrintArt'].includes(d.dataset.panel)&&d.dataset.panel!==panel&&['sourceRegister','sourceStages','sourceScreenArt','sourcePrintArt','sourceNotice','contents'].includes(panel))||(d.dataset.panel==='contents'&&['chapter','reader','sourceRegister'].includes(panel))){
+ else if((d.dataset.panel==='reader'&&d.querySelector('#saintLibrary')&&['art','personal','life'].includes(panel))||(['gallery','week'].includes(d.dataset.panel)&&panel==='art')||(d.dataset.panel==='rubrics'&&panel==='psalter')||(d.dataset.panel==='psalter'&&panel==='kathisma')||(['rubrics','overview','week'].includes(d.dataset.panel)&&panel==='passage')||(d.dataset.panel==='settings'&&panel!=='settings')||(['about','sourceRegister','sourceStages','sourceScreenArt','sourcePrintArt','sourceCommentaries','sourceHistory','sourceCalendarArticle','sourcePrayerEntries'].includes(d.dataset.panel)&&d.dataset.panel!==panel&&['sourceRegister','sourceStages','sourceScreenArt','sourcePrintArt','sourceCommentaries','sourceHistory','sourceCalendarArticle','sourcePrayerEntries','sourceNotice','contents'].includes(panel))||(d.dataset.panel==='contents'&&['chapter','reader','sourceRegister'].includes(panel))){
   d.querySelector('#serviceReader')?.dispatchEvent(new Event('pause'));
   parents.push({nodes:[...d.childNodes],kind:d.dataset.kind,panel:d.dataset.panel,top:d.querySelector('.dialog-body').scrollTop,focus:document.activeElement});
  }
@@ -442,7 +446,6 @@ function settings(){
   group('files','bookmark',tr('Дані й довідка','Data and help'),tool('backup','bookmark',tr('Резервна копія','Local backup'))+
     tool('offline','download',tr('Матеріяли офлайн','Offline content'))+
     tool('about','info',tr('Про застосунок','About the app'))+
-    tool('sourceRegister','book',sourceTitle(state.lang))+
     tool('article','book',tr('Церковні календарі','Church calendars'))+
     tool('restoreLives','book',tr('Житія офлайн','Offline lives')))+
   '<footer class="muted">'+tr('Юліянський календар присвячено пам’яті Патріярха Філарета. Розробник: Василь Шлемко.','The Julian calendar is dedicated to the memory of Patriarch Filaret. Developer: Vasyl Shlemko.')+' · ' + PREVIEW_VERSION + '<br><a href="./privacy-calendar.html">'+tr('Політика конфіденційности','Privacy policy')+'</a></footer></div>','settings');
@@ -475,18 +478,25 @@ function calcResults(){let y=Number($('#calcYear')?.value),s=$('#calcStyle')?.va
 async function showSourcePanel(kind){
  const lang=state.lang;
  const headings={
-  register:sourceTitle(lang),
-  stages:tr('Поетапні джерельні реєстри','Stage-by-stage source registers'),
-  screen:tr('Ікони на екрані','Screen artwork'),
-  print:tr('Репродукції для друку','Print artwork')
+  register:sourceTitle(lang),stages:tr('Поетапні джерельні реєстри','Stage-by-stage source registers'),
+  screen:tr('Ікони на екрані','Screen artwork'),print:tr('Репродукції для друку','Print artwork'),
+  commentaries:tr('Джерела святоотцівських тлумачень','Patristic commentary sources'),
+  history:tr('Джерела церковної історії та житій','Church history and profile sources'),
+  article:tr('Джерела та видання статті про календарі','Sources and edition of the calendar article'),
+  prayers:tr('Джерела окремих молитов','Sources for individual prayers')
  };
- open(headings[kind],'<div id="sourceRegisterBody" aria-live="polite"><p>'+tr('Завантаження…','Loading…')+'</p></div>',{register:'sourceRegister',stages:'sourceStages',screen:'sourceScreenArt',print:'sourcePrintArt'}[kind]);
- const body=$('#sourceRegisterBody');
+ const panels={register:'sourceRegister',stages:'sourceStages',screen:'sourceScreenArt',print:'sourcePrintArt',commentaries:'sourceCommentaries',history:'sourceHistory',article:'sourceCalendarArticle',prayers:'sourcePrayerEntries'};
+ open(headings[kind],'<div id="sourceRegisterBody" aria-live="polite"><p>'+tr('Завантаження…','Loading…')+'</p></div>',panels[kind]);
+ const body=$('#sourceRegisterBody'),read=async file=>{const r=await fetch('./data/'+file);if(!r.ok)throw Error();return r.json()};
  try{
-  const data=kind==='screen'?null:await loadSourceRegister();
-  if(!body.isConnected)return;
-  body.innerHTML=kind==='register'?sourcesHtml(data,lang):kind==='stages'?stagesHtml(data,lang):
-    kind==='screen'?artworkCreditsHtml(credits,lang,titleEn,artistEn):printCreditsHtml(data,lang);
+  let html;
+  if(kind==='screen')html=artworkCreditsHtml(credits,lang,titleEn,artistEn);
+  else if(kind==='commentaries')html=commentarySourcesHtml(await read('patristic-'+lang+'.json'),lang);
+  else if(kind==='history'){const [h,p]=await Promise.all([read('church-history.json'),read('saints-starter.json')]);html=historySourcesHtml(h,p,lang)}
+  else if(kind==='article')html=calendarArticleSourcesHtml(articles[lang],lang);
+  else if(kind==='prayers'){const [book,lettering,overrides]=await Promise.all([read('prayerbook.json'),read('prayerbook-translit-uk.json'),read('prayerbook-reading-overrides.json')]);html=prayerEntrySourcesHtml(book,lettering,overrides,lang)}
+  else{const data=await loadSourceRegister();html=kind==='register'?sourcesHtml(data,lang):kind==='stages'?stagesHtml(data,lang):printCreditsHtml(data,lang)}
+  if(body.isConnected)body.innerHTML=html;
  }catch(error){if(body.isConnected){if(kind==='register')body.innerHTML=sourceFallbackHtml(lang);else body.textContent=tr('Не вдалося прочитати джерельний реєстр цього видання.','The source register for this edition could not be read.')}}
 }
 async function showSourceNotice(id){
@@ -508,6 +518,11 @@ async function action(a){let e=rec(state.j);if(a==='restoreLives')return restore
  if(a==='sourceLifeStages')return showSourcePanel('stages');
  if(a==='sourceScreenArt')return showSourcePanel('screen');
  if(a==='sourcePrintArt')return showSourcePanel('print');
+ if(a==='sourceCommentaries')return showSourcePanel('commentaries');
+ if(a==='sourceHistory')return showSourcePanel('history');
+ if(a==='sourceCalendarArticle')return showSourcePanel('article');
+ if(a==='sourcePrayerEntries')return showSourcePanel('prayers');
+ if(a==='bibleQuote'||a==='fathersQuote'){const opts={j:state.j,lang:state.lang,style:styleIndex(),tr,esc,fd,highlights,open};return a==='bibleQuote'?showDailyBible(opts):showDailyThought(opts)}
  if(a.startsWith('sourceNotice:'))return showSourceNotice(a.slice(13));
  if(a.startsWith('parishDate:')||a.startsWith('parishClear:')){
  const j=+a.split(':')[1],date=rec(j).old,clear=a.startsWith('parishClear:');
@@ -578,7 +593,7 @@ init();
 
 function openArtwork(w,e){
  const title=state.lang==='uk'?w.title:titleEn(w);
- open(title,'<div class="artViewport" tabindex="0" role="region" aria-label="'+esc(title)+'" aria-describedby="artHelp"><img class="full-art" src="./data/art/'+esc(w.id)+'.webp" alt="'+esc(title)+'" width="'+w.width+'" height="'+w.height+'"></div><div class="artZoom" role="group" aria-label="'+tr('Масштаб','Zoom')+'"><button id="artMinus" type="button" aria-label="'+tr('Зменшити','Zoom out')+'">−</button><button id="artReset" type="button" aria-label="'+tr('Вписати в екран','Fit to screen')+'">100%</button><span id="artStatus" role="status"></span><button id="artPlus" type="button" aria-label="'+tr('Збільшити','Zoom in')+'">+</button></div><p id="artHelp">'+tr('Клавіші + і − змінюють масштаб, 0 вписує в екран, стрілки пересувають зображення.','Use + and − to zoom, 0 to fit and the arrow keys to pan.')+'</p><p class="credit">'+esc((state.lang==='en'?artistEn(w):w.artist)+' · '+w.license)+(typeof w.source==='string'&&/^https:\/\/commons\.wikimedia\.org\//.test(w.source)?' · <a href="'+esc(w.source)+'" target="_blank" rel="noopener noreferrer">'+tr('Джерело','Source')+'</a>':'')+'</p>','art');
+ open(title,'<div class="artViewport" tabindex="0" role="region" aria-label="'+esc(title)+'" aria-describedby="artHelp"><img class="full-art" src="./data/art/'+esc(w.id)+'.webp" alt="'+esc(title)+'" width="'+w.width+'" height="'+w.height+'"></div><div class="artZoom" role="group" aria-label="'+tr('Масштаб','Zoom')+'"><button id="artMinus" type="button" aria-label="'+tr('Зменшити','Zoom out')+'">−</button><button id="artReset" type="button" aria-label="'+tr('Вписати в екран','Fit to screen')+'">100%</button><span id="artStatus" role="status"></span><button id="artPlus" type="button" aria-label="'+tr('Збільшити','Zoom in')+'">+</button></div><p id="artHelp">'+tr('Клавіші + і − змінюють масштаб, 0 вписує в екран, стрілки пересувають зображення.','Use + and − to zoom, 0 to fit and the arrow keys to pan.')+'</p><p class="credit">'+esc(((state.lang==='en'?artistEn(w):w.artist)||tr('Автор невідомий','Unknown artist'))+(century(w)>0?tr(' · '+century(w)+' ст.',' · '+century(w)+(century(w)===21?'st':'th')+' century'):''))+'</p>','art');
  const view=document.querySelector('.artViewport'),img=view.querySelector('img'),minus=document.getElementById('artMinus'),plus=document.getElementById('artPlus'),reset=document.getElementById('artReset');
  const status=document.getElementById('artStatus');
  let zoom=1;

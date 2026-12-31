@@ -89,16 +89,18 @@ final class IconViewer {
         return dialog;
     }
     static void showDetails(MainActivity a,Artwork.Work work){
+        LinearLayout body=a.ui.page();
+        String artist=Artwork.credit(work).replaceFirst(" · [^·]+$","");
+        TextView text=a.ui.body(artist,a.ui.ink);text.setTextIsSelectable(true);body.addView(text);
+        CalendarDialog.read(a,Artwork.title(work),a.ui.scroll(body));
+    }
+    static void showSourceDetails(MainActivity a,Artwork.Work work){
         boolean en=ChurchDate.language.getLanguage().equals("en");
         LinearLayout body=a.ui.page();
         TextView credit=a.ui.text(Artwork.credit(work),CalendarUi.CONTROL_SP,a.ui.ink);
         credit.setTextIsSelectable(true);body.addView(credit);
-        if(!work.changes.isEmpty() && work.licenseUrl.startsWith("https://creativecommons.org/licenses/")){
-            String change=work.changes.toLowerCase(java.util.Locale.ROOT).contains("кадрування")
-                ? (en?"Image cropped and adapted for this edition.":"Зображення кадровано й адаптовано для цього видання.")
-                : (en?"Image adapted for this edition.":"Зображення адаптовано для цього видання.");
-            a.ui.above(body,a.ui.body(change,a.ui.muted),8);
-        }
+        String changes=en?work.changesEn:work.changes;
+        if(!changes.isEmpty())a.ui.above(body,a.ui.body(changes,a.ui.muted),8);
         CalendarDialog details=new CalendarDialog(a,Artwork.title(work),a.ui.scroll(body));
         details.action(en?"Source":"Джерело",()->ExternalLinks.open(a,work.source));
         if(ExternalLinks.allowed(work.licenseUrl,true))details.action(en?"License":"Ліцензія",()->ExternalLinks.open(a,work.licenseUrl));

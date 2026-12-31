@@ -512,11 +512,11 @@ try {
   for(const [width,height] of [[320,568],[980,2020],[1200,850]]){
     await page.setViewportSize({width,height});
     const buttons=page.locator('.day-main .actions button');
-    assert.deepEqual(await buttons.evaluateAll(items=>items.map(el=>el.dataset.action)),['article','pick','calculator','print','personal','share']);
+    assert.deepEqual(await buttons.evaluateAll(items=>items.map(el=>el.dataset.action)),['article','pick','bibleQuote','fathersQuote','calculator','print','personal','share']);
     assert.equal(await page.locator('.day-main [data-action=print]').count(),1);
     assert.ok(await buttons.evaluateAll(items=>items.every(el=>{
       const r=el.getBoundingClientRect();
-      return r.width>=44&&r.height>=44&&r.top===items[0].getBoundingClientRect().top&&el.querySelector('svg')&&el.getAttribute('aria-label');
+      return r.width>=44&&r.height>=44&&el.querySelector('svg')&&el.getAttribute('aria-label');
     })));
     assert.equal(await page.locator('.day-grid aside').isVisible(),width===1200);
     assert.ok(await page.evaluate(()=>Math.abs(document.querySelector('.day-grid').getBoundingClientRect().top-document.querySelector('.cover').getBoundingClientRect().top)<2));

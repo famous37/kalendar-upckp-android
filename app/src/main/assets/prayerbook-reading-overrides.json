@@ -1,0 +1,467 @@
+{
+  "version": 1,
+  "sourceSha256": "a737c53dd1a383d1c4fb38b18bd18476b8e0f41c892ab2d3a2f7932f439d6487",
+  "translitSha256": "4156902afc1ae0d4734f3324f66124684413f1acb617a85fa079513d55017fd2",
+  "prayers": {
+    "morning-1917-short": {
+      "uk": {
+        "title": {
+          "source": "Ранішнє правило (1917)",
+          "text": "Коротке ранішнє правило"
+        },
+        "blocks": {
+          "0": {
+            "source": "Редакційна примітка: у Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника.",
+            "text": "У Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника."
+          }
+        }
+      },
+      "en": {
+        "title": {
+          "source": "Morning Prayer Rule (1917)",
+          "text": "Short Morning Prayer Rule"
+        },
+        "blocks": {
+          "0": {
+            "source": "In the Slavonic Orthodox tradition the customary beginning differs during the Paschal season: the Paschal Hours replace the ordinary rule in Bright Week; O Heavenly King is omitted until Pentecost. Follow your parish and priest’s guidance.",
+            "text": "During Bright Week the Paschal Hours replace the ordinary morning and evening rule; O Heavenly King is omitted until Pentecost. Follow your parish and priest’s guidance."
+          }
+        }
+      },
+      "cu": {
+        "title": {
+          "source": "Молитвы утреннія (1917)",
+          "text": "Молитвы утреннія (краткія)"
+        },
+        "blocks": {
+          "0": {
+            "source": "Редакційна примітка (українською): у Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника.",
+            "text": "У Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника."
+          }
+        }
+      },
+      "cu-uk": {
+        "title": {
+          "source": "Молитви утреннія (1917)",
+          "text": "Молитви утреннія (краткія)"
+        },
+        "blocks": {
+          "0": {
+            "source": "Редакційна примітка (українською): у Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника.",
+            "text": "У Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника."
+          }
+        }
+      }
+    },
+    "evening-1917-short": {
+      "uk": {
+        "title": {
+          "source": "Вечірнє правило (1917)",
+          "text": "Коротке вечірнє правило"
+        },
+        "blocks": {
+          "0": {
+            "source": "Редакційна примітка: у Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника.",
+            "text": "У Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника."
+          }
+        }
+      },
+      "en": {
+        "title": {
+          "source": "Evening Prayer Rule (1917)",
+          "text": "Short Evening Prayer Rule"
+        },
+        "blocks": {
+          "0": {
+            "source": "In the Slavonic Orthodox tradition the customary beginning differs during the Paschal season: the Paschal Hours replace the ordinary rule in Bright Week; O Heavenly King is omitted until Pentecost. Follow your parish and priest’s guidance.",
+            "text": "During Bright Week the Paschal Hours replace the ordinary morning and evening rule; O Heavenly King is omitted until Pentecost. Follow your parish and priest’s guidance."
+          }
+        }
+      },
+      "cu": {
+        "title": {
+          "source": "Молитвы на сонъ грядущимъ (1917)",
+          "text": "Молитвы на сонъ грядущимъ (краткія)"
+        },
+        "blocks": {
+          "0": {
+            "source": "Редакційна примітка (українською): у Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника.",
+            "text": "У Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника."
+          }
+        }
+      },
+      "cu-uk": {
+        "title": {
+          "source": "Молитви на сон грядущим (1917)",
+          "text": "Молитви на сон грядущим (краткія)"
+        },
+        "blocks": {
+          "0": {
+            "source": "Редакційна примітка (українською): у Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника.",
+            "text": "У Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника."
+          }
+        }
+      }
+    },
+    "communion-metaphrastes-1917": {
+      "uk": {
+        "title": {
+          "source": "Молитва перед святим Причастям (1917)",
+          "text": "Молитва перед святим Причастям"
+        }
+      },
+      "en": {
+        "title": {
+          "source": "Prayer before Holy Communion (1917)",
+          "text": "Prayer before Holy Communion"
+        }
+      }
+    },
+    "morning-rule": {
+      "uk": {
+        "blocks": {
+          "0": {
+            "source": "Редакційна примітка: у Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника.",
+            "text": "У Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника."
+          }
+        }
+      },
+      "cu": {
+        "blocks": {
+          "0": {
+            "source": "Редакційна примітка (українською): у Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника.",
+            "text": "У Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника."
+          }
+        }
+      },
+      "en": {
+        "blocks": {
+          "0": {
+            "source": "In the Slavonic Orthodox tradition the customary beginning differs during the Paschal season: the Paschal Hours replace the ordinary rule in Bright Week; O Heavenly King is omitted until Pentecost. Follow your parish and priest’s guidance.",
+            "text": "During Bright Week the Paschal Hours replace the ordinary morning and evening rule; O Heavenly King is omitted until Pentecost. Follow your parish and priest’s guidance."
+          }
+        }
+      },
+      "cu-uk": {
+        "blocks": {
+          "0": {
+            "source": "Редакційна примітка (українською): у Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника.",
+            "text": "У Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника."
+          }
+        }
+      }
+    },
+    "evening-rule": {
+      "uk": {
+        "blocks": {
+          "0": {
+            "source": "Редакційна примітка: у Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника.",
+            "text": "У Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника."
+          }
+        }
+      },
+      "cu": {
+        "blocks": {
+          "0": {
+            "source": "Редакційна примітка (українською): у Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника.",
+            "text": "У Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника."
+          }
+        }
+      },
+      "en": {
+        "blocks": {
+          "0": {
+            "source": "In the Slavonic Orthodox tradition the customary beginning differs during the Paschal season: the Paschal Hours replace the ordinary rule in Bright Week; O Heavenly King is omitted until Pentecost. Follow your parish and priest’s guidance.",
+            "text": "During Bright Week the Paschal Hours replace the ordinary morning and evening rule; O Heavenly King is omitted until Pentecost. Follow your parish and priest’s guidance."
+          },
+          "87": {
+            "source": "The historical prayer book gives the following counsel to recollect the day before lying down:",
+            "text": "Before lying down, recollect the day:"
+          },
+          "93": {
+            "source": "The historical source additionally cites an ascetic counsel from the Paterikon (Word 4) concerning voluntarily bearing bodily hardship. It is a monastic example, not a general requirement; physical ascetic practices depend on health and pastoral guidance.",
+            "text": "Physical ascetic practices depend on health and pastoral guidance."
+          }
+        }
+      },
+      "cu-uk": {
+        "blocks": {
+          "0": {
+            "source": "Редакційна примітка (українською): у Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника.",
+            "text": "У Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника."
+          }
+        }
+      }
+    },
+    "daily-initial": {
+      "uk": {
+        "blocks": {
+          "0": {
+            "source": "Редакційна примітка: у Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника.",
+            "text": "У Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника."
+          }
+        }
+      },
+      "cu": {
+        "blocks": {
+          "0": {
+            "source": "Редакційна примітка (українською): у Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника.",
+            "text": "У Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника."
+          }
+        }
+      },
+      "en": {
+        "blocks": {
+          "0": {
+            "source": "Editorial note: during Bright Week the Paschal Hours replace the ordinary morning and evening rule; O Heavenly King is omitted from Pascha until Pentecost. Follow your priest’s guidance.",
+            "text": "During Bright Week the Paschal Hours replace the ordinary morning and evening rule; O Heavenly King is omitted from Pascha until Pentecost. Follow your priest’s guidance."
+          }
+        }
+      },
+      "cu-uk": {
+        "blocks": {
+          "0": {
+            "source": "Редакційна примітка (українською): у Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника.",
+            "text": "У Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника."
+          }
+        }
+      }
+    },
+    "daily-heavenly-king": {
+      "cu": {
+        "blocks": {
+          "0": {
+            "source": "Редакційна примітка (українською): у Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника.",
+            "text": "У Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника."
+          }
+        }
+      },
+      "cu-uk": {
+        "blocks": {
+          "0": {
+            "source": "Редакційна примітка (українською): у Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника.",
+            "text": "У Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника."
+          }
+        }
+      },
+      "en": {
+        "blocks": {
+          "1": {
+            "source": "In the Russian/Slavonic tradition this prayer is omitted between Pascha and Pentecost, according to the liturgical season and local custom.",
+            "text": "This prayer is omitted from Pascha until Pentecost, according to the liturgical season and local custom."
+          }
+        }
+      }
+    },
+    "communion-preparation": {
+      "uk": {
+        "blocks": {
+          "0": {
+            "source": "Редакційна примітка: у Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника.",
+            "text": "У Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника."
+          }
+        }
+      },
+      "cu": {
+        "blocks": {
+          "0": {
+            "source": "Редакційна примітка (українською): у Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника.",
+            "text": "У Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника."
+          }
+        }
+      },
+      "en": {
+        "blocks": {
+          "0": {
+            "source": "Editorial note: during Bright Week the Paschal Hours replace the ordinary morning and evening rule; O Heavenly King is omitted from Pascha until Pentecost. Follow your priest’s guidance.",
+            "text": "During Bright Week the Paschal Hours replace the ordinary morning and evening rule; O Heavenly King is omitted from Pascha until Pentecost. Follow your priest’s guidance."
+          },
+          "1": {
+            "source": "The 1891 edition appoints the ordinary Hours and Typika before these private prayers, with 1 Corinthians 11:23–32 and John 6:48–54. Preparation for Holy Communion is undertaken according to one’s priest’s guidance.",
+            "text": "Before these private prayers, read the appointed Hours and Typika, with 1 Corinthians 11:23–32 and John 6:48–54, according to your priest’s guidance."
+          },
+          "26": {
+            "source": "Shann’s historical 1891 edition introduces the following hymn with “But in Holy and Great Quadragesima say”. The hymn itself belongs to the service of Great and Holy Thursday (the washing of the disciples’ feet). This historical rubric is preserved as source information, not as a direction to use the hymn throughout Lent. Follow the appointed local rule.",
+            "text": "The following hymn belongs to Great and Holy Thursday (the washing of the disciples’ feet); follow the appointed local rule."
+          }
+        }
+      },
+      "cu-uk": {
+        "blocks": {
+          "0": {
+            "source": "Редакційна примітка (українською): у Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника.",
+            "text": "У Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника."
+          }
+        }
+      }
+    },
+    "canon-communion": {
+      "uk": {
+        "blocks": {
+          "0": {
+            "source": "Редакційна примітка: у Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника.",
+            "text": "У Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника."
+          }
+        }
+      },
+      "cu": {
+        "blocks": {
+          "0": {
+            "source": "Редакційна примітка (українською): у Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника.",
+            "text": "У Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника."
+          }
+        }
+      },
+      "en": {
+        "blocks": {
+          "0": {
+            "source": "Editorial note: during Bright Week the Paschal Hours replace the ordinary morning and evening rule; O Heavenly King is omitted from Pascha until Pentecost. Follow your priest’s guidance.",
+            "text": "During Bright Week the Paschal Hours replace the ordinary morning and evening rule; O Heavenly King is omitted from Pascha until Pentecost. Follow your priest’s guidance."
+          },
+          "1": {
+            "source": "For personal prayer before Holy Communion. Shann places this canon after the Creed at Compline. The following comprises all the odes printed in the 1891 edition, as a separate devotional canon; the ordinary Compline itself is not repeated here.",
+            "text": "For personal prayer before Holy Communion, after the Creed at Compline."
+          }
+        }
+      },
+      "cu-uk": {
+        "blocks": {
+          "0": {
+            "source": "Редакційна примітка (українською): у Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника.",
+            "text": "У Світлий тиждень звичайне ранішнє й вечірнє правило замінюють Великодні часи; «Царю Небесний» не читають від Пасхи до П’ятдесятниці. Додержуйтеся настанови свого духівника."
+          }
+        }
+      }
+    },
+    "canon-theotokos": {
+      "uk": {
+        "blocks": {
+          "0": {
+            "source": "Для приватного молитовного читання. Твір ченця Теостирикта за традиційною атрибуцією джерела; священничі благословення, виголоси й єктенії церковного молебню тут не відтворюються.",
+            "text": "Для приватної молитви починають чином мирянина, без священничих благословень, виголосів і єктеній."
+          },
+          "7": {
+            "source": "У джерелі передбачено читання канону без ірмосів; ірмоси, надруковані в ньому, подано для повноти матеріялу.",
+            "text": "У молебні канон читають без ірмосів."
+          }
+        }
+      },
+      "en": {
+        "blocks": {
+          "0": {
+            "source": "Supplicatory canon sung in sorrow and distress; attributed in the source to Theosterictus the monk. In church it begins with the priest’s blessing, Psalm 142 (143), the doxology and Alleluia, and God is the Lord with its verses. For private prayer follow the lay opening and omit priest-only petitions and blessings.",
+            "text": "Supplicatory canon in sorrow and distress. For private prayer follow the lay opening and omit priest-only petitions and blessings."
+          },
+          "5": {
+            "source": "Once. Then Psalm 50 (51). The canon is in Tone 8. The printed source includes irmoi for reference; in its moleben form the canon is sung without the irmoi. Refrain: Most Holy Theotokos, save us.",
+            "text": "Once. Then Psalm 50 (51). Tone 8. In the moleben the canon is sung without the irmoi. Refrain: Most Holy Theotokos, save us."
+          },
+          "87": {
+            "source": "Repeat the preceding hymn, as printed.",
+            "text": "Repeat the preceding hymn."
+          }
+        }
+      }
+    },
+    "canon-cross": {
+      "uk": {
+        "blocks": {
+          "0": {
+            "source": "Історичний текст. Згадка про імператора в одній із пісень належить до давньої церковної редакції; її не замінено сучасною політичною формулою.",
+            "text": "Згадка про імператора належить до давньої церковної традиції."
+          },
+          "11": {
+            "source": "Твір Григорія Синаїта. Голос 4. (Традиційна атрибуція джерела.)",
+            "text": "Твір Григорія Синаїта. Голос 4."
+          }
+        }
+      },
+      "en": {
+        "blocks": {
+          "9": {
+            "source": "Canon to the Precious and Life-giving Cross, Tone 4, attributed in the source to Gregory of Sinai. Refrain: Glory, O Lord, to Thy precious Cross. The military and imperial expressions in this historical hymn are part of its original liturgical imagery, not a modern political prayer.",
+            "text": "Canon to the Precious and Life-giving Cross, Tone 4. Traditionally attributed to Gregory of Sinai. Refrain: Glory, O Lord, to Thy precious Cross. The reference to the emperor belongs to the ancient liturgical tradition."
+          }
+        }
+      }
+    },
+    "canon-precursor": {
+      "en": {
+        "blocks": {
+          "9": {
+            "source": "Canon to John the Forerunner, Tone 2, attributed in the source to Joseph. Acrostic: “Baptist, receive this prayer.” Refrain: Holy great John, Forerunner of the Lord, pray to God for us.",
+            "text": "Canon to John the Forerunner, Tone 2. A composition of Joseph. Acrostic: “Baptist, receive this prayer.” Refrain: Holy great John, Forerunner of the Lord, pray to God for us."
+          }
+        }
+      }
+    },
+    "canon-archangel": {
+      "uk": {
+        "blocks": {
+          "0": {
+            "source": "Канон, голос 8. Його акростих: «Торжествуймо, богомудрі, похвалу соборові безплотних». Твір Йосифа (традиційна атрибуція).",
+            "text": "Канон, голос 8. Його акростих: «Торжествуймо, богомудрі, похвалу соборові безплотних». Твір Йосифа."
+          }
+        }
+      }
+    },
+    "canon-all-saints": {
+      "uk": {
+        "blocks": {
+          "0": {
+            "source": "Молебний канон до небесних сил та всіх святих. Твір господина Йосифа, з акростихом за абеткою. Голос 8 (традиційна атрибуція).",
+            "text": "Молебний канон до небесних сил та всіх святих. Твір господина Йосифа, з акростихом за абеткою. Голос 8."
+          }
+        }
+      }
+    },
+    "akathist-theotokos": {
+      "en": {
+        "blocks": {
+          "0": {
+            "source": "The Great Akathist, Tone 8, in the traditional Church Slavonic order. The thirteen kontakia and twelve ikoi are presented in full; the separate liturgical service and its surrounding canon are not included.",
+            "text": "Tone 8."
+          }
+        }
+      }
+    },
+    "akathist-jesus": {
+      "en": {
+        "blocks": {
+          "0": {
+            "source": "Akathist to the Sweetest Jesus, Tone 8, in the traditional Church Slavonic order. The core kontakia and ikoi are presented in full, apart from the surrounding liturgical office.",
+            "text": "Tone 8."
+          }
+        }
+      }
+    },
+    "needs-country": {
+      "en": {
+        "blocks": {
+          "1": {
+            "source": "Historical 1917 hymn text in its Orthodox form. It is not a promise of military success; use in personal prayer according to conscience and parish practice.",
+            "text": "This prayer is not a promise of military success; follow your conscience and parish guidance."
+          }
+        }
+      }
+    },
+    "paschal-hours": {
+      "uk": {
+        "blocks": {
+          "0": {
+            "source": "Від неділі святої Пасхи до суботи Світлого тижня включно за православною традицією ці часи читають удома замість ранішнього й вечірнього молитовного правила. Тут подано чин мирянина, без священничих виголосів.",
+            "text": "Від неділі святої Пасхи до суботи Світлого тижня включно ці часи читають удома замість ранішнього й вечірнього молитовного правила. Чин мирянина."
+          }
+        }
+      },
+      "en": {
+        "blocks": {
+          "0": {
+            "source": "From the great and holy Sunday of Pascha through Bright Saturday this form of the Paschal Hours replaces the customary hours and, in common lay usage, the usual morning and evening rule. This is a reader’s form: priest-only blessing and exclamation have been replaced by the customary lay invocation. Follow local pastoral practice.",
+            "text": "From the great and holy Sunday of Pascha through Bright Saturday these Hours replace the customary hours and, in common lay usage, the morning and evening rule. Use the lay opening and conclusion, following local pastoral practice."
+          }
+        }
+      }
+    }
+  }
+}

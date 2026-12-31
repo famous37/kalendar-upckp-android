@@ -93,8 +93,8 @@ export function showGallery({credits,state,tr,open,esc,openArtwork,rec}) {
     '<input type="search" autocomplete="off" aria-label="'+prompt+'" placeholder="'+prompt+'">'+
     '<select data-collection aria-label="'+tr('Збірка','Collection')+'">'+options+'</select>'+
     '<select data-period aria-label="'+tr('Століття','Century')+'">'+periodOptions+'</select></div>'+
-    '<p class="gallery-note">'+tr('Датування наведено за описами творів. Якщо в описі немає однозначного датування, століття не вказано.',
-      'Dates follow the artwork credits. Works without a single documented century are grouped separately.')+'</p>'+
+    '<p class="gallery-note">'+tr('Якщо твір не має однозначного датування, століття не вказано.',
+      'Works without a single documented century are grouped separately.')+'</p>'+
     '<div class="gallery-tools" hidden><button type="button" data-compare></button><button type="button" data-reset>'+
       tr('Очистити вибір','Clear selection')+'</button></div>'+
     '<section class="gallery-comparison" aria-live="polite" hidden></section>'+
@@ -110,15 +110,10 @@ export function showGallery({credits,state,tr,open,esc,openArtwork,rec}) {
   // Bound the number of decoded source images, even without native lazy loading.
   let page=0, filtered=rows;
   const pageSize=12;
-  const sourceLink=(url,label)=>/^https:\/\/(?:commons\.wikimedia\.org|creativecommons\.org)\//.test(url) ?
-    '<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(label)+'</a>':esc(label);
   function provenance(row){
-    const {w,group,period}=row;
-    const artist=en?artistEn(w):w.artist,changes=en?w.changes_en:w.changes;
+    const {w,group,period}=row,artist=en?artistEn(w):w.artist;
     return '<p>'+esc(periodLabel(period,tr))+(group<4?' · '+esc(groups[group]):'')+'</p>'+
-      '<p>'+esc(artist||tr('Автор невідомий','Unknown artist'))+'</p>'+
-      (changes?'<p>'+esc(changes)+'</p>':'')+
-      '<p>'+sourceLink(w.source,tr('Джерело','Source'))+' · '+sourceLink(w.licenseUrl,w.license||'')+'</p>';
+      '<p>'+esc(artist||tr('Автор невідомий','Unknown artist'))+'</p>';
   }
   function updateSelection(){
     pair.hidden=true;pair.replaceChildren();
@@ -199,14 +194,7 @@ export function showGallery({credits,state,tr,open,esc,openArtwork,rec}) {
   };
   function view(w){
     openArtwork({...w,title_en:titleEn(w),artist:en?artistEn(w):w.artist},rec(state.j));
-    const credit=document.querySelector('#dialog[data-panel="art"] p.credit');
-    if(credit){
-      const details=document.createElement('details'), summary=document.createElement('summary');
-      details.className='gallery-credit';
-      summary.textContent=tr('Відомості про ікону','About the icon');
-      credit.replaceWith(details);
-      details.append(summary,credit);
-    }
+
   };
   render();
 }
