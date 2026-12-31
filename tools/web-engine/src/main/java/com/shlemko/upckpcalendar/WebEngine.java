@@ -259,4 +259,40 @@ public final class WebEngine {
         });
         return "";
     }
+
+    /** A preflighted, source-bound prayer edition, using exactly the same
+     * renderer and PDF navigation model as Android. Invalid input emits no page. */
+    @JSExport public static String printPrayers(int paper,String payload) throws IOException {
+        PrayerPrintPdf.Edition edition;
+        try {
+            JSONObject source=new JSONObject(payload);
+            String language=source.getString("language");
+            JSONArray rawGroups=source.getJSONArray("groups"),rawCredits=source.getJSONArray("credits");
+            ArrayList<PrayerPrintPdf.Group> groups=new ArrayList<>();
+            ArrayList<String> credits=new ArrayList<>();
+            for(int g=0;g<rawGroups.length();g++){
+                JSONObject group=rawGroups.getJSONObject(g);JSONArray rawEntries=group.getJSONArray("entries");
+                ArrayList<PrayerPrintPdf.Entry> entries=new ArrayList<>();
+                for(int e=0;e<rawEntries.length();e++){
+                    JSONObject entry=rawEntries.getJSONObject(e);JSONArray rawSections=entry.getJSONArray("sections");
+                    ArrayList<PrayerPrintPdf.Section> sections=new ArrayList<>();
+                    for(int r=0;r<rawSections.length();r++){
+                        JSONObject section=rawSections.getJSONObject(r);JSONArray rawBlocks=section.getJSONArray("blocks");
+                        ArrayList<PrayerPrintPdf.Block> blocks=new ArrayList<>();
+                        for(int b=0;b<rawBlocks.length();b++){
+                            JSONObject block=rawBlocks.getJSONObject(b);
+                            blocks.add(new PrayerPrintPdf.Block(block.getString("type"),block.getString("text")));
+                        }
+                        sections.add(new PrayerPrintPdf.Section(section.getString("id"),section.getString("title"),blocks));
+                    }
+                    entries.add(new PrayerPrintPdf.Entry(entry.getString("id"),entry.getString("title"),sections));
+                }
+                groups.add(new PrayerPrintPdf.Group(group.getString("id"),group.getString("title"),entries));
+            }
+            for(int c=0;c<rawCredits.length();c++)credits.add(rawCredits.getString(c));
+            edition=new PrayerPrintPdf.Edition(language,"en".equals(language),groups,credits);
+        }catch(Exception invalid){throw new IOException("Invalid prayer print edition",invalid);}
+        PrayerPrintPdf.write(activity==null?new MainActivity():activity,edition,paper,null,null);
+        return "";
+    }
 }

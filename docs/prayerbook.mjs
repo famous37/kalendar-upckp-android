@@ -216,7 +216,7 @@ export function prayerShareText(edition,script=null,language='uk'){
  return text.length<=50000?text:'';
 }
 
-export function createPrayerbook({state,tr,open,ico,close,back}){
+export function createPrayerbook({state,tr,open,ico,close,back,print}){
  let language,font=currentFont(),category='all',query='',catalogueRoot,groupScroll=0;
  let ukrainianLetters=currentScript(),lettering=null,presentation=null,scriptStatus='idle',activeReader=null,activeSections=null,sectionIndex=null;
  const name=()=>tr('Молитовник','Prayer book');
@@ -274,10 +274,18 @@ export function createPrayerbook({state,tr,open,ico,close,back}){
   root.querySelector('.prayer-scripts [aria-pressed=true]')?.focus({preventScroll:true});
  }
  const localizedCategory=c=>state.lang==='en'?c.en:c.uk;
+ const printIcon=(scope,label)=>sectionIndex&&typeof print==='function'?'<button type="button" class="icon-button prayer-print-action" data-prayer-print="'+scope+'" aria-label="'+escape(label)+'" title="'+escape(label)+'">'+ico('print')+'</button>':'';
+ function printOptions(scope,p=null,section=null){
+  if(!sectionIndex||typeof print!=='function')return;
+  const languageKey=selectedLettering()?'cu-uk':language;
+  const title=p?visibleTitle(p,language,state.lang,selectedLettering(),presentation).title:'';
+  const sectionModes=section&&p?Object.entries(sectionIndex.prayers[p.id]).filter(([,rows])=>rows.some(row=>row.id===section.id)).map(([mode])=>mode):[];
+  print({language:languageKey,scope,entryId:p?.id||null,entryTitle:title,sectionId:section?.id||null,sectionTitle:section?.title||'',sectionModes});
+ }
  function display(data,root){
   if(!root.isConnected)return;
   if(!data.categories.some(c=>c.id===category))category='all';
-  root.innerHTML='<h1>'+escape(name())+'</h1>'+langControl()+scriptHost()+
+  root.innerHTML='<div class="prayer-titlebar"><h1>'+escape(name())+'</h1>'+printIcon('all',tr('Молитовник для друку · PDF','Printable prayer book · PDF'))+'</div>'+langControl()+scriptHost()+
    (!sectionIndex?'<p class="muted" role="status">'+escape(tr('Покажчик окремих молитов недоступний. Збережено повний текст.','Individual prayer index unavailable. The complete text is retained.'))+'</p>':'')+
    '<label class="prayer-search-label"><span>'+escape(tr('Пошук молитов','Search prayers'))+'</span><span class="search-field">'+ico('search')+
    '<input type="search" maxlength="256" data-prayer-search value="'+escape(query)+'" placeholder="'+escape(tr('Назва або слова молитви','Title or words of a prayer'))+'"></span></label>'+
@@ -286,6 +294,7 @@ export function createPrayerbook({state,tr,open,ico,close,back}){
   root.oninput=e=>{if(e.target.matches('[data-prayer-search]')){query=e.target.value;filter()}};
   root.onclick=e=>{
    const b=e.target.closest('button');if(!b)return;
+   if(b.dataset.prayerPrint){printOptions('all');return}
    if(b.dataset.prayerLanguage){if(selectLanguage(b.dataset.prayerLanguage)){updateLanguage(root);updateScript(root);filter();ensureTranslit()}return}
    if(b.dataset.prayerScript){chooseScript(b.dataset.prayerScript,root);return}
    if(b.hasAttribute('data-prayer-script-retry')){ensureTranslit(true);return}
@@ -364,12 +373,13 @@ export function createPrayerbook({state,tr,open,ico,close,back}){
  function renderSections(p,root){
   root.dataset.prayerVersion=selectedLettering()?'cu-uk':language;
   const title=visibleTitle(p,language,state.lang,selectedLettering(),presentation),rows=rowsFor(p);
-  root.innerHTML=langControl()+scriptHost()+'<h3 class="prayer-rule-title">'+escape(title.title)+'</h3>'+
+  root.innerHTML=langControl()+scriptHost()+'<div class="prayer-titlebar"><h3 class="prayer-rule-title">'+escape(title.title)+'</h3>'+printIcon('rule',tr('Розділ для друку · PDF','Printable rule · PDF'))+'</div>'+
     '<p class="muted" role="status">'+escape(tr('Молитви','Prayers')+' · '+rows.length)+'</p>'+
     '<div class="prayer-section-list">'+rows.map((s,i)=>'<button type="button" class="result prayer-section-row" data-prayer-section="'+s.id+'"><span class="name">'+escape(s.title)+'</span>'+ico('right')+'</button>').join('')+'</div>'+
     (!rows.length?'<p class="muted">'+escape(tr('Цією мовою розділи недоступні. Виберіть іншу мову.','Sections are unavailable in this language. Choose another language.'))+'</p>':'');
   root.onclick=event=>{
    const b=event.target.closest('button');if(!b)return;
+   if(b.dataset.prayerPrint){printOptions('rule',p);return}
    if(b.dataset.prayerLanguage){if(selectLanguage(b.dataset.prayerLanguage)){syncCatalogue();renderSections(p,root);ensureTranslit();root.closest('.dialog-body').scrollTop=0;root.querySelector('.prayer-langs [aria-pressed=true]')?.focus({preventScroll:true})}return}
    if(b.dataset.prayerScript){chooseScript(b.dataset.prayerScript,root);return}
    if(b.hasAttribute('data-prayer-script-retry')){ensureTranslit(true);return}
@@ -409,7 +419,7 @@ export function createPrayerbook({state,tr,open,ico,close,back}){
   const shared=edition?prayerShareText(edition,script,language):'',title=visibleTitle(p,language,state.lang,selectedLettering(),presentation);
   root.dataset.prayerScriptView=script?'uk':'original';
   root.innerHTML=langControl()+scriptHost()+
-   '<article lang="'+title.language+'" class="prayer-text"><h3 tabindex="-1">'+escape(edition?.title||title.title)+'</h3>'+
+   '<article lang="'+title.language+'" class="prayer-text"><div class="prayer-titlebar"><h3 tabindex="-1">'+escape(edition?.title||title.title)+'</h3>'+(section?printIcon('section',tr('Молитва для друку · PDF','Printable prayer · PDF')):'')+'</div>'+
    (edition?fontControls()+edition.blocks.map((b,index)=>b.type==='heading'?'<h4 data-prayer-block="'+(b.index??index)+'">'+escape(b.text)+'</h4>':
     '<p data-prayer-block="'+(b.index??index)+'" class="'+(b.type==='rubric'?'prayer-rubric':'prayer-paragraph')+'">'+escape(b.text)+'</p>').join(''):'')+'</article>'+
    (edition?'<p class="prayer-share-status muted" role="status"></p>':
@@ -418,6 +428,7 @@ export function createPrayerbook({state,tr,open,ico,close,back}){
   headerShare(root,edition,shared);applyFont(root);
   root.onclick=e=>{
    const b=e.target.closest('button');if(!b)return;
+   if(b.dataset.prayerPrint){printOptions('section',p,section);return}
    if(b.dataset.prayerLanguage){
     if(!selectLanguage(b.dataset.prayerLanguage))return;
     syncCatalogue();

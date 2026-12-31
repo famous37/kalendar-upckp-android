@@ -166,6 +166,7 @@ jobs:
           python3 tools/validate-prayerbook-presentation.py docs/data/prayerbook.json docs/data/prayerbook-translit-uk.json docs/data/prayerbook-reading-overrides.json
           python3 tools/validate-prayerbook-sections.py docs/data/prayerbook.json docs/data/prayerbook-translit-uk.json docs/data/prayerbook-reading-overrides.json docs/data/prayerbook-sections.json
           node tools/test-prayerbook.mjs docs/data/prayerbook.json
+          node tools/test-prayer-print-data.mjs
           if ! timeout 90s mvn -B -f tools/web-engine/pom.xml process-classes; then
             echo "Retrying calendar build using the Maven Central mirror"
             cat > "$RUNNER_TEMP/maven-mirror.xml" <<'XML'

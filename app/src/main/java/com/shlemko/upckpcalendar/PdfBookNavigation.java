@@ -12,10 +12,17 @@ final class PdfBookNavigation {
     final int first,last,contentsPages;
     final Map<String,Anchor> anchors=new LinkedHashMap<>();
     final List<Hotspot> links=new ArrayList<>();
+    final List<External> externalLinks=new ArrayList<>();
     final List<Bookmark> outline=new ArrayList<>();
     PdfBookNavigation(int first,int last){
         this.first=first;this.last=last;
         contentsPages=first==last?1:1+last-first+1;
+    }
+    /** Non-calendar books measure their own front contents leaves. They
+     * share the exact page destinations, outline and link writer. */
+    PdfBookNavigation(int contentsPages){
+        if(contentsPages<1)throw new IllegalArgumentException("Invalid PDF contents count");
+        this.first=0;this.last=0;this.contentsPages=contentsPages;
     }
     boolean annual(){return first!=last;}
     int indexPage(int m){return annual()?3+m-first:2;}
@@ -27,6 +34,12 @@ final class PdfBookNavigation {
         final int page;final float x,y,w,h;final String id;
         Hotspot(int page,float x,float y,float w,float h,String id){
             this.page=page;this.x=x;this.y=y;this.w=w;this.h=h;this.id=id;
+        }
+    }
+    static final class External {
+        final int page;final float x,y,w,h;final String url;
+        External(int page,float x,float y,float w,float h,String url){
+            this.page=page;this.x=x;this.y=y;this.w=w;this.h=h;this.url=url;
         }
     }
     static final class Bookmark {
@@ -48,6 +61,11 @@ final class PdfBookNavigation {
         links.add(new Hotspot(page,x,y,w,h,id));
     }
     void bookmark(String id,String title,String parent){outline.add(new Bookmark(id,title,parent));}
+    void external(int page,float x,float y,float w,float h,String url){
+        if(page<1||x<0||y<0||w<=0||h<=0||url==null||!url.startsWith("https://"))
+            throw new IllegalArgumentException("Invalid PDF external link");
+        externalLinks.add(new External(page,x,y,w,h,url));
+    }
     void validate(int pages,int w,int h){
         for(Anchor a:anchors.values())if(a.page>pages||a.y>=h)throw new IllegalStateException("PDF destination outside page");
         Set<String> seen=new HashSet<>();
@@ -55,6 +73,10 @@ final class PdfBookNavigation {
             target(b.id);
             if((b.parent!=null&&!seen.contains(b.parent))||!seen.add(b.id))
                 throw new IllegalStateException("Invalid PDF outline "+b.id);
+        }
+        for(External link:externalLinks){
+            if(link.page>pages||link.x+link.w>w+.01f||link.y+link.h>h+.01f)
+                throw new IllegalStateException("PDF external link outside page "+link.page);
         }
         for(Hotspot link:links){
             target(link.id);

@@ -84,6 +84,69 @@ export function printForm(state,open,tr){
  };
 }
 
+// The prayerbook uses the same cancellable PDF worker, result links and
+// internal-link preview as the calendar. Its options are independent of dates.
+export function prayerPrintForm(state,open,tr,{language='uk',entryId=null,sectionId=null,sectionModes=[],entryTitle='',sectionTitle='',scope='all'}={}){
+ const labels={uk:tr('Українська','Ukrainian'),en:tr('Англійська','English'),cu:tr('Церковнослов’янська · ориґінал','Church Slavonic · original'),'cu-uk':tr('Церковнослов’янська · українські літери','Church Slavonic · Ukrainian lettering')};
+ const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const opt=(key,title,selected)=>'<option value="'+esc(key)+'" '+(selected?'selected':'')+'>'+esc(title)+'</option>';
+ const field=(label,id,html)=>'<label>'+esc(label)+'<select id="'+id+'">'+html+'</select></label>';
+ const scopes=[['all',tr('Увесь молитовник','Entire prayer book')]];
+ if(entryId)scopes.push(['rule',tr('Вибраний розділ','Selected rule')+' · '+entryTitle]);
+ if(entryId&&sectionId)scopes.push(['section',tr('Вибрана молитва','Selected prayer')+' · '+sectionTitle]);
+ open(tr('Молитовник для друку','Printable prayer book'),'<form id="pdfForm" data-prayer-print-form>'+
+  field(tr('Обсяг видання','Edition scope'),'ppscope',scopes.map(([k,t])=>opt(k,t,k===scope)).join(''))+
+  field(tr('Мова тексту','Text language'),'ppmode',Object.entries(labels).map(([k,t])=>opt(k,t,k===language)).join(''))+
+  field(tr('Формат паперу','Paper size'),'ppsize',opt('A5','A5',true)+opt('A4','A4',false))+
+  '<p id="ppMissing" class="muted" role="status" hidden>'+esc(tr('Ця молитва відсутня у вибраному джерелі. Виберіть іншу мову або весь розділ.','This prayer is absent from the selected source. Choose another language or the whole rule.'))+'</p>'+
+  '<button class="paperBtn" type="submit">'+tr('Створити й переглянути PDF','Create and preview PDF')+'</button><output aria-live="polite" id="pdfResult"></output></form>','prayerPrint');
+ const form=$('pdfForm'),out=$('pdfResult'),button=form.querySelector('button[type=submit]'),idleLabel=button.textContent;
+ let busy=false;
+ const reset=()=>{if(activeURL)URL.revokeObjectURL(activeURL);activeURL=null;viewer?.destroy().catch(()=>{});viewer=null;out.replaceChildren()};
+ const valid=()=>$('ppscope').value!=='section'||sectionModes.includes($('ppmode').value);
+ const update=()=>{$('ppMissing').hidden=valid();button.disabled=busy||!valid()};
+ form.oninput=()=>{if(!busy){reset();update()}};
+ form.addEventListener('dispose',reset,{once:true});update();
+ form.onsubmit=async ev=>{
+  ev.preventDefault();if(busy||!valid())return;
+  const mode=$('ppmode').value,size=$('ppsize').value,kind=$('ppscope').value;
+  const selection={language:mode,scope:kind,entryId,sectionId};
+  busy=true;reset();form.setAttribute('aria-busy','true');button.textContent=tr('Створення PDF…','Creating PDF…');
+  const controls=[...form.querySelectorAll('input,select,button')];controls.forEach(x=>x.disabled=true);
+  const status=document.createElement('span'),cancel=document.createElement('button');
+  status.textContent=tr('Перевірка текстів молитовника…','Checking prayer book texts…');
+  cancel.type='button';cancel.className='paperBtn';cancel.textContent=tr('Скасувати','Cancel');out.append(status,cancel);
+  const abort=new AbortController(),stop=()=>abort.abort();cancel.onclick=stop;
+  form.addEventListener('dispose',stop,{once:true});let worker;
+  try{
+   const blob=await new Promise((resolve,reject)=>{
+    worker=new Worker('./print-worker.js');abort.signal.onabort=()=>reject(new DOMException('Cancelled','AbortError'));
+    worker.onerror=e=>reject(Error(e.message));worker.onmessage=({data})=>{
+     if(data.error)return reject(Error(data.error));
+     if(data.phase==='layout')status.textContent=tr('Верстка молитовника…','Laying out the prayer book…');
+     if(data.blob)resolve(data.blob);
+    };
+    worker.postMessage({prayer:{selection,paper:size==='A5'?0:1}});
+   });
+   if(!form.isConnected||abort.signal.aborted)return;
+   if(!(blob instanceof Blob)||blob.type!=='application/pdf'||blob.size<16||await blob.slice(0,5).text()!=='%PDF-')throw Error('Invalid PDF output');
+   if(!form.isConnected||abort.signal.aborted)return;
+   activeURL=URL.createObjectURL(blob);out.replaceChildren();
+   const preview=document.createElement('button');preview.type='button';preview.className='paperBtn';preview.textContent=tr('Попередній перегляд PDF','PDF preview');preview.onclick=()=>showPreview(blob,out,tr,preview);out.append(preview);
+   const filename='Orthodox-Prayerbook-'+mode+'-'+size+(kind==='all'?'':'-'+entryId+(kind==='section'?'-'+sectionId:''))+'.pdf';
+   for(const download of [false,true]){
+    const a=document.createElement('a');a.href=activeURL;a.className='paperBtn';a.textContent=download?tr('Зберегти PDF','Save PDF'):tr('Переглянути й друкувати','Preview and print');
+    if(download)a.download=filename;else{a.target='_blank';a.rel='noopener'}out.append(a);
+   }
+  }catch(err){
+   if(form.isConnected)out.textContent=abort.signal.aborted?tr('Створення PDF скасовано.','PDF creation cancelled.'):tr('Не вдалося створити молитовник. Перевірте наявність повного офлайн-видання та спробуйте ще раз.','Could not create the prayer book. Check that the complete offline edition is available and try again.');
+   if(!abort.signal.aborted)console.error(err);
+  }finally{
+   worker?.terminate();form.removeEventListener('dispose',stop);busy=false;form.removeAttribute('aria-busy');button.textContent=idleLabel;controls.forEach(x=>x.disabled=false);if(form.isConnected)update();
+  }
+ };
+}
+
 async function showPreview(blob,out,tr,button){
  button.disabled=true;
  const view=document.createElement('section');view.className='pdfPreview';

@@ -23,6 +23,35 @@ final class CalendarPrint {
     private static final ExecutorService worker=Executors.newSingleThreadExecutor();
     private static final ExecutorService previewWorker=Executors.newSingleThreadExecutor();
     private static volatile boolean saving;
+    static boolean busy(MainActivity a){return a.pendingCalendarPrint!=null||saving;}
+    static Future<?> submitPreparation(Runnable task){return worker.submit(task);}
+    interface PdfSource {void write(OutputStream out)throws Exception;}
+    static final class Prepared {
+        final File file;final PrintFileTransaction.Fingerprint fingerprint;
+        Prepared(File file,PrintFileTransaction.Fingerprint fingerprint){this.file=file;this.fingerprint=fingerprint;}
+        void bind(Bundle request){
+            request.putString("preparedPdf",file.getName());
+            request.putLong("preparedBytes",fingerprint.bytes);
+            request.putString("preparedSha256",fingerprint.sha256);
+        }
+    }
+    /** Same validated private file contract used by calendar and prayerbook.
+     * Nothing is written to a document provider before this succeeds. */
+    static Prepared prepare(android.content.Context ctx,PdfSource source,Runnable verifying)throws Exception{
+        File file=File.createTempFile("calendar-print-",".pdf",PrintScratch.directory(ctx.getCacheDir()));
+        boolean ready=false;
+        try{
+            try(OutputStream out=new BufferedOutputStream(new FileOutputStream(file))){source.write(out);}
+            if(verifying!=null)verifying.run();
+            PrintFileTransaction.Fingerprint checked=PrintFileTransaction.inspect(file);
+            try(ParcelFileDescriptor fd=ParcelFileDescriptor.open(file,ParcelFileDescriptor.MODE_READ_ONLY);
+                    PdfRenderer renderer=new PdfRenderer(fd)){
+                if(renderer.getPageCount()<1)throw new IOException("PDF has no pages");
+            }
+            if(Thread.currentThread().isInterrupted())throw new java.util.concurrent.CancellationException();
+            ready=true;return new Prepared(file,checked);
+        }finally{if(!ready)file.delete();}
+    }
     private static String tr(boolean en,String uk,String english){return en?english:uk;}
     static void show(MainActivity a,int anchor){show(a,anchor,null);}
 
@@ -222,12 +251,16 @@ final class CalendarPrint {
         return a.year==b.year&&a.month==b.month&&a.mode==b.mode&&a.paper==b.paper&&a.style==b.style&&a.locale.equals(b.locale)&&a.art==b.art&&a.color==b.color;
     }
     private static void launchPicker(MainActivity a,CalendarDialog dialog,CalendarPrintPdf.Options o,Bundle b){
-        Intent create=new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/pdf");
         String period=o.month==0?String.valueOf(o.year):String.format(Locale.ROOT,"%04d-%02d",o.year,o.month);
         String[] types={"liturgical","flip","wall","classic","lives"};
         String[] sizes={"A5","A4","A3","A4-2up","A2","A1"};
-        create.putExtra(Intent.EXTRA_TITLE,"Calendar-"+period+"-"+types[o.mode]+"-"+sizes[o.paper]+"-"+o.style.name().toLowerCase(Locale.ROOT)+"-"+o.locale.getLanguage()+".pdf");
-        a.pendingCalendarPrint=b;a.startActivityForResult(create,REQUEST);dialog.dismiss();
+        launchPreparedPicker(a,dialog,"Calendar-"+period+"-"+types[o.mode]+"-"+sizes[o.paper]+"-"+
+            o.style.name().toLowerCase(Locale.ROOT)+"-"+o.locale.getLanguage()+".pdf",b);
+    }
+    static void launchPreparedPicker(MainActivity a,CalendarDialog dialog,String filename,Bundle request){
+        Intent create=new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/pdf");
+        create.putExtra(Intent.EXTRA_TITLE,filename);
+        a.pendingCalendarPrint=request;a.startActivityForResult(create,REQUEST);dialog.dismiss();
     }
     private static void writePdf(android.content.Context ctx,CalendarData data,CalendarPrintPdf.Options o,OutputStream out)throws IOException{
         if(o.mode==CalendarPrintPdf.LIVES)CalendarPrintPdf.write(ctx,data,o,out,PrintLives.load(ctx,data,o));
@@ -242,8 +275,12 @@ final class CalendarPrint {
     }
     /** Render the actual exported PDF, not an approximation of the layout. */
     private static void preview(MainActivity a,CalendarPrintPdf.Options o,boolean en){
-        CalendarUi ui=a.ui;
         android.content.Context ctx=a.getApplicationContext();CalendarData data=a.data;
+        previewDocument(a,en,out->writePdf(ctx,data,o,out));
+    }
+    static void previewDocument(MainActivity a,boolean en,PdfSource source){
+        CalendarUi ui=a.ui;
+        android.content.Context ctx=a.getApplicationContext();
         LinearLayout body=ui.page();
         TextView status=ui.body(tr(en,"Створення попереднього перегляду…","Preparing preview…"),ui.muted);
         status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
@@ -315,10 +352,13 @@ final class CalendarPrint {
             File f=null;Bitmap b=null;int pages=0;String failure=null;
             try{
                 f=File.createTempFile("calendar-preview-",".pdf",PrintScratch.directory(ctx.getCacheDir()));
-                try(OutputStream out=new BufferedOutputStream(new FileOutputStream(f))){writePdf(ctx,data,o,out);}
+                try(OutputStream out=new BufferedOutputStream(new FileOutputStream(f))){source.write(out);}
                 try(ParcelFileDescriptor fd=ParcelFileDescriptor.open(f,ParcelFileDescriptor.MODE_READ_ONLY);PdfRenderer renderer=new PdfRenderer(fd)){pages=renderer.getPageCount();}
                 b=renderPreview(f,0);
-            }catch(java.util.concurrent.CancellationException ignored){}catch(PrintLives.Incomplete e){failure=e.getMessage();}catch(Exception e){android.util.Log.e("CalendarPrint","Preview failed",e);}
+            }catch(java.util.concurrent.CancellationException ignored){}catch(PrintLives.Incomplete e){failure=e.getMessage();}
+            catch(PrayerPrintModel.Unavailable unavailable){failure=tr(en,"Обране молитовне видання недоступне для друку.","The selected prayer edition is unavailable for printing.");}
+            catch(OutOfMemoryError lowMemory){failure=tr(en,"Не вистачає пам’яті для перегляду.","Not enough memory for preview.");}
+            catch(Exception e){android.util.Log.e("CalendarPrint","Preview failed",e);}
             final File result=f;final Bitmap first=b;final int total=pages;final String message=failure;
             main.post(()->{
                 if(closed[0]||a.isFinishing()||a.isDestroyed()){if(first!=null)first.recycle();if(result!=null)result.delete();return;}
@@ -351,7 +391,10 @@ final class CalendarPrint {
     private static void restoreAfterPicker(MainActivity a,Bundle request){
         Bundle draft=request.getBundle("form");
         if(draft!=null&&!a.isFinishing()&&!a.isDestroyed())a.getWindow().getDecorView().post(()->{
-            if(a.pendingCalendarPrint==null&&!a.isFinishing()&&!a.isDestroyed())show(a,a.monthAnchor,draft);
+            if(a.pendingCalendarPrint==null&&!a.isFinishing()&&!a.isDestroyed()){
+                if(draft.getBoolean("prayerbook"))PrayerPrint.show(a,draft);
+                else show(a,a.monthAnchor,draft);
+            }
         });
     }
     private static File preparedFile(android.content.Context ctx,Bundle b){

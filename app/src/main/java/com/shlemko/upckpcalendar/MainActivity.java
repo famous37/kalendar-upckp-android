@@ -152,7 +152,10 @@ public final class MainActivity extends Activity {
         if(saved!=null&&pendingCalendarPrint==null){
             Bundle restored=saved.getBundle("calendarPrintForm");
             if(restored!=null)root.post(()->{
-                if(!isFinishing()&&!isDestroyed())CalendarPrint.show(this,monthAnchor,restored);
+                if(!isFinishing()&&!isDestroyed()){
+                    if(restored.getBoolean("prayerbook"))PrayerPrint.show(this,restored);
+                    else CalendarPrint.show(this,monthAnchor,restored);
+                }
             });
         }
         UpdateWorker.schedule(this);

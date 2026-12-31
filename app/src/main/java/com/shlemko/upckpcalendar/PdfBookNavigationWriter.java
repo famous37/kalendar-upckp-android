@@ -7,6 +7,7 @@ import com.tom_roush.pdfbox.io.MemoryUsageSetting;
 import com.tom_roush.pdfbox.pdmodel.*;
 import com.tom_roush.pdfbox.pdmodel.common.PDRectangle;
 import com.tom_roush.pdfbox.pdmodel.interactive.annotation.*;
+import com.tom_roush.pdfbox.pdmodel.interactive.action.PDActionURI;
 import com.tom_roush.pdfbox.pdmodel.interactive.documentnavigation.destination.PDPageXYZDestination;
 import com.tom_roush.pdfbox.pdmodel.interactive.documentnavigation.outline.*;
 import java.io.*;
@@ -56,6 +57,13 @@ final class PdfBookNavigationWriter {
             PDBorderStyleDictionary border=new PDBorderStyleDictionary();border.setWidth(0);annotation.setBorderStyle(border);
             annotation.setDestination(destination(ordered,nav.target(link.id),h));
             src.getAnnotations().add(annotation);
+        }
+        for(PdfBookNavigation.External link:nav.externalLinks){
+            PDAnnotationLink annotation=new PDAnnotationLink();
+            annotation.setRectangle(new PDRectangle(link.x,h-link.y-link.h,link.w,link.h));
+            PDBorderStyleDictionary border=new PDBorderStyleDictionary();border.setWidth(0);annotation.setBorderStyle(border);
+            PDActionURI action=new PDActionURI();action.setURI(link.url);annotation.setAction(action);
+            ordered.get(link.page-1).getAnnotations().add(annotation);
         }
         PDDocumentOutline outline=new PDDocumentOutline();doc.getDocumentCatalog().setDocumentOutline(outline);
         Map<String,PDOutlineItem> items=new LinkedHashMap<>();

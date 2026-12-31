@@ -20,6 +20,8 @@ final class PdfBookNavigationWriter {
     private static native void anchor(int page,String id,float y);
     @JSBody(params={"page","x","y","w","h","id"},script="self.pdf.switchToPage(page-1);self.pdf.goTo(x,y,w,h,id);")
     private static native void link(int page,float x,float y,float w,float h,String id);
+    @JSBody(params={"page","x","y","w","h","url"},script="self.pdf.switchToPage(page-1);self.pdf.link(x,y,w,h,url);")
+    private static native void external(int page,float x,float y,float w,float h,String url);
     // PDFKit's outline.addItem binds a bookmark to the current page. Its
     // default Fit destination is replaced by the exact native XYZ position.
     @JSBody(params={"page","id","y","title","parent"},script=
@@ -33,6 +35,7 @@ final class PdfBookNavigationWriter {
         nav.validate(total,w,h);start(total);
         for(var e:nav.anchors.entrySet())anchor(e.getValue().page,e.getKey(),e.getValue().y);
         for(PdfBookNavigation.Hotspot a:nav.links)link(a.page,a.x,a.y,a.w,a.h,a.id);
+        for(PdfBookNavigation.External a:nav.externalLinks)external(a.page,a.x,a.y,a.w,a.h,a.url);
         for(PdfBookNavigation.Bookmark b:nav.outline){
             PdfBookNavigation.Anchor a=nav.target(b.id);outline(a.page,b.id,a.y,b.title,b.parent);
         }

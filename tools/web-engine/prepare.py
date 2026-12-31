@@ -75,3 +75,10 @@ pdf=pdf[:pdf.index('        Bitmap source=')]+"""
     }
 """ +pdf[pdf.index('    private void grid('):]
 (dest/'CalendarPrintPdf.java').write_text(pdf)
+
+# Same prayerbook compositor, using the platform PDFKit graphics surface.
+prayer=(src/'PrayerPrintPdf.java').read_text(encoding='utf8')
+prayer=re.sub(r'import android.graphics\.\*;.*?import android.text.TextPaint;',
+              'import static com.shlemko.upckpcalendar.WebGraphics.*;',prayer,flags=re.S)
+prayer=prayer.replace('if(Thread.currentThread().isInterrupted())throw new java.util.concurrent.CancellationException("Print preview cancelled");','')
+(dest/'PrayerPrintPdf.java').write_text(prayer,encoding='utf8')

@@ -63,7 +63,7 @@ for actual,(subject,rows) in zip(register['printArt'],expected):
 assert count==36
 worker=(root/'docs/sw.js').read_text()
 precache=json.loads(re.search(r'^const PRECACHE = (\[.*\]);$',worker,re.M).group(1))
-required={'./source-register.mjs','./data/source-register.json','./data/print-art-attribution.md',
+required={'./source-register.mjs','./prayer-print-data.mjs','./data/source-register.json','./data/print-art-attribution.md',
           './data/fonts/LICENSE.txt','./qr-license.txt','./pdfmake-LICENSE.txt','./pdfkit-LICENSE.txt','./pdfjs-LICENSE.txt','./data/daily-thoughts-rights.md','./data/daily-thoughts.json','./data/prayerbook.json','./data/prayerbook-translit-uk.json','./data/prayerbook-reading-overrides.json','./data/prayerbook-sections.json','./data/prayerbook-rights.md'}
 assert required<=set(precache)
 prepare=(root/'tools/web-engine/prepare.py').read_text()

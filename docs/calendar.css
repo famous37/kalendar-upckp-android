@@ -582,3 +582,16 @@ dialog[data-kind=reader] .dialog-body>.rubrics{max-inline-size:var(--reading-wid
 /* Three reader controls must never force a split word in the title. */
 dialog[data-panel=prayerText] .dialog-head{gap:4px;padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right))}
 dialog[data-panel=prayerText] #dialogTitle{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(.95rem,3.9vw,1.25rem)}
+
+/* Prayer-book printing is a contextual action, not another devotional page. */
+.prayer-titlebar{display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-width:0}
+.prayer-titlebar>h1,.prayer-titlebar>h3{flex:1;min-width:0;overflow-wrap:anywhere}
+.prayer-titlebar>.prayer-print-action{flex:none;align-self:center}
+.prayer-print-action svg{stroke-width:1.65}
+#pdfForm[data-prayer-print-form] select{width:100%;min-width:0}
+#ppMissing[hidden]{display:none}
+
+/* Initial controls are visibly and semantically disabled until the offline
+   resources and event handlers are ready; no ignored early taps. */
+#brand[aria-disabled=true]{pointer-events:none;opacity:.75}
+header button:disabled,nav button:disabled{opacity:.55;cursor:wait}

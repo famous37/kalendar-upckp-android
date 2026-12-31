@@ -53,26 +53,8 @@ async function prepareLives(){
   records.push(JSON.parse(engine.day(gJdn(year,m,d),styleIndex,lang)));
  return JSON.stringify(printLivesData({links,editions,copy,builtins:{uk,en},records,style,lang,target:dayLifeTarget,periods,errata,requireMetadata:true}));
 }
-self.onmessage=async({data})=>{
- try{
-  if(data.args){
-   args=data.args;
-   engine=await import('./android-engine.mjs');
-   const resources=await Promise.all(['calendar.json','calendar_en_2027.json','lectionary_cycle.json'].map(n=>load(n,'text')));
-   engine.initialize(...resources);
-   self.files=new Set((await load('print-files.json','json')).map(n=>n.split('/').pop().split('.')[0]));
-   if(args[2]===4){
-    try{lifePayload=await prepareLives()}catch{postMessage({error:'Complete paired lives unavailable',code:'livesUnavailable'});return}
-   }
-   const ids=engine.printEdition(...args,true).split(',').filter(Boolean);
-   postMessage({ids});
-   return;
-  }
-  self.images=data.images;
-  // The manifest was only a discovery hint. The compositor may now use
-  // exactly the successfully decoded artwork, falling back to its cross.
-  self.files=new Set(self.images.keys());
-  const p=self.pdf=new PDFDocument({autoFirstPage:false,margin:0,bufferPages:args[2]===0||args[2]===4});
+async function setupPdf(bufferPages){
+ const p=self.pdf=new PDFDocument({autoFirstPage:false,margin:0,bufferPages});
   for(const name of fonts){
    const file=name+'.ttf';
    const bytes=vfs[file]?Uint8Array.from(atob(vfs[file]),c=>c.charCodeAt(0)).buffer:await load('fonts/'+file,'arrayBuffer');
@@ -93,6 +75,39 @@ self.onmessage=async({data})=>{
   p.on('data',chunk=>chunks.push(chunk));
   p.on('end',()=>postMessage({blob:new Blob(chunks,{type:'application/pdf'})}));
   p.on('error',e=>postMessage({error:String(e)}));
+ return p;
+}
+self.onmessage=async({data})=>{
+ try{
+  if(data.prayer){
+   const {selection,paper}=data.prayer;
+   if(![0,1].includes(paper))throw Error('Invalid prayerbook paper');
+   engine=await import('./android-engine.mjs');
+   const {loadPrayerPrintEdition}=await import('./prayer-print-data.mjs');
+   const model=await loadPrayerPrintEdition(selection);
+   postMessage({phase:'layout'});
+   const p=await setupPdf(true);
+   engine.printPrayers(paper,JSON.stringify(model));
+   p.end();return;
+  }
+  if(data.args){
+   args=data.args;
+   engine=await import('./android-engine.mjs');
+   const resources=await Promise.all(['calendar.json','calendar_en_2027.json','lectionary_cycle.json'].map(n=>load(n,'text')));
+   engine.initialize(...resources);
+   self.files=new Set((await load('print-files.json','json')).map(n=>n.split('/').pop().split('.')[0]));
+   if(args[2]===4){
+    try{lifePayload=await prepareLives()}catch{postMessage({error:'Complete paired lives unavailable',code:'livesUnavailable'});return}
+   }
+   const ids=engine.printEdition(...args,true).split(',').filter(Boolean);
+   postMessage({ids});
+   return;
+  }
+  self.images=data.images;
+  // The manifest was only a discovery hint. The compositor may now use
+  // exactly the successfully decoded artwork, falling back to its cross.
+  self.files=new Set(self.images.keys());
+  const p=await setupPdf(args[2]===0||args[2]===4);
   if(args[2]===4){
    if(!lifePayload)throw Error('Complete paired lives unavailable');
    engine.printLives(...args,lifePayload);lifePayload=null;

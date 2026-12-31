@@ -64,6 +64,8 @@ final class PrayerBookPage {
                     "Ukrainian lettering is unavailable."),ui.muted),6);
             }
         }
+        LinearLayout print=ui.link(R.drawable.ic_print,tr("Молитовник у PDF","Prayer book PDF"),"",()->PrayerPrint.show(a));
+        print.setTag("prayerbook_pdf");ui.above(page,print,8);
         PrayerBookCorpus.Prayer selected=state.entryOpen()?corpus.prayer(state.selected):null;
         if(state.entryOpen()&&selected==null)state.close();
         if(selected!=null){

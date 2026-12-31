@@ -51,6 +51,28 @@ try {
   }
   browser=await chromium.launch({headless:true});
   await mkdir('proof/ui',{recursive:true});
+  // A slow first visit must never show tappable navigation with unwired handlers.
+  {
+    const loading=await browser.newPage({viewport:{width:320,height:710},serviceWorkers:'block'});
+    let release;const gate=new Promise(resolve=>{release=resolve});
+    await loading.route('**/data/calendar.json',async route=>{await gate;await route.continue()});
+    try{
+      await loading.goto(base+'#date=2027-04-07&style=julian',{waitUntil:'domcontentloaded'});
+      const prayerNav=loading.locator('nav:visible [data-view=prayerbook]');
+      await prayerNav.waitFor();
+      assert(await prayerNav.isDisabled());
+      assert(await loading.locator('#settings').isDisabled());
+      assert(await loading.locator('#language').isDisabled());
+      assert.equal(await loading.locator('#app').getAttribute('aria-busy'),'true');
+      release();
+      await loading.locator('.day-main .actions button').first().waitFor();
+      assert(await prayerNav.isEnabled());
+      assert(await loading.locator('#settings').isEnabled());
+      assert(await loading.locator('#language').isEnabled());
+      assert.equal(await loading.locator('#app').getAttribute('aria-busy'),null);
+      await prayerNav.click();await loading.locator('#prayerbook .prayer-group').first().waitFor();
+    }finally{release();await loading.close()}
+  }
   for(const locale of ['uk-UA','en-GB']){
     const pg=await browser.newPage({locale,viewport:{width:390,height:840},serviceWorkers:'block',reducedMotion:'reduce'});
     await pg.goto(base+'#date=2027-04-07&style=julian');
@@ -79,6 +101,7 @@ try {
     const lang=locale==='uk-UA'?'uk':'en',other=lang==='uk'?'en':'uk';
     const pg=await browser.newPage({locale,viewport:{width:320,height:710},serviceWorkers:'block',reducedMotion:'reduce'});
     await pg.goto(base+'#date=2027-04-07&style=julian');
+    await pg.locator('.day-main .actions button').first().waitFor();
     await pg.locator('nav:visible [data-view=prayerbook]').click();
     const catalogue=pg.locator('#prayerbook');
     await catalogue.locator('.prayer-group').first().waitFor();
@@ -93,6 +116,35 @@ try {
     assert(await reader.locator('[data-prayer-block]').evaluateAll((nodes,{start,end})=>nodes.every(n=>+n.dataset.prayerBlock>=start&&+n.dataset.prayerBlock<end),section));
     assert.equal(await pg.locator('#dialog .dialog-head [data-prayer-share]').count(),1);
     assert.equal(await reader.locator('[data-prayer-share]').count(),0);
+    const selectedText=(await reader.locator('[data-prayer-block]').allTextContents()).join('');
+    await reader.locator('[data-prayer-print=section]').click();
+    const prayerPrint=pg.locator('[data-prayer-print-form]');
+    assert.equal(await prayerPrint.locator('#ppscope').inputValue(),'section');
+    assert.equal(await prayerPrint.locator('#ppmode').inputValue(),lang);
+    await prayerPrint.locator('button[type=submit]').click();
+    await prayerPrint.locator('#pdfResult a[download]').waitFor({timeout:90000});
+    const proof=await pg.evaluate(async({entryId,sectionId})=>{
+      const lib=await import('./pdf-viewer.mjs');lib.GlobalWorkerOptions.workerSrc=new URL('./pdf.worker.mjs',location.href).href;
+      const blob=await(await fetch(document.querySelector('#pdfResult a[download]').href)).arrayBuffer(),bytes=blob.byteLength;
+      const task=lib.getDocument({data:new Uint8Array(blob),isEvalSupported:false}),pdf=await task.promise;
+      try{
+        const outline=await pdf.getOutline(),rule=outline.find(x=>x.items?.some(y=>y.items?.length)),entry=rule?.items[0],section=entry?.items[0];
+        const dest=await pdf.getDestination('section-'+entryId+'-'+sectionId);
+        const idx=await pdf.getPageIndex(dest[0]),publication=await pdf.getDestination('publication'),end=await pdf.getPageIndex(publication[0]),colophon=await pdf.getDestination('colophon'),last=await pdf.getPageIndex(colophon[0]);
+        let body='';for(let i=idx+1;i<=end;i++){
+          const lines=(await(await pdf.getPage(i)).getTextContent()).items.filter(x=>x.str?.trim()).map(x=>x.str);
+          body+=lines.slice(2).join('');
+        }
+        return {title:section?.title,body,bytes,pages:pdf.numPages,sources:end+1,last:last+1};
+      }finally{await task.destroy()}
+    },{entryId:p.id,sectionId:section.id});
+    assert.equal(proof.title,section.title);
+    assert.ok(proof.pages>=5&&proof.bytes>1000);
+    assert.equal(proof.sources,proof.pages-1);assert.equal(proof.last,proof.pages);
+    const compact=v=>v.normalize('NFC').replace(/\s+/gu,'');
+    assert.ok(compact(proof.body).includes(compact(selectedText)),'Exact selected prayer in actual PDF');
+    await pg.keyboard.press('Escape');
+    assert.equal(await reader.getAttribute('data-prayer-section'),section.id);
     await reader.locator('[data-prayer-font="1"]').click();
     await reader.locator('[data-prayer-language="'+other+'"]').click();
     assert.equal(await reader.getAttribute('data-prayer-section'),section.id,'Shared semantic section survives language switch');
