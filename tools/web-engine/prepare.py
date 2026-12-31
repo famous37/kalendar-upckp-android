@@ -60,9 +60,15 @@ pdf=pdf[:pdf.index('        Bitmap source=')]+"""
     static String subjects(Context ctx,CalendarData data,Options options){
         CalendarPrintPdf p=new CalendarPrintPdf(ctx,data,options);
         if(!options.art)return "";
-        if(options.month==0)p.used.add(p.requireArtwork("pascha"));
+        if(options.month==0){
+            String id=p.paschaArtwork();
+            if(id!=null)p.used.add(id);
+        }
         if(options.month!=0||options.mode==FLIP)
-            for(int m=options.first();m<=options.last();m++)p.used.add(p.monthArt(m));
+            for(int m=options.first();m<=options.last();m++){
+                String id=p.monthArt(m);
+                if(id!=null)p.used.add(id);
+            }
         return String.join(",",p.used);
     }
 """ +pdf[pdf.index('    private void grid('):]

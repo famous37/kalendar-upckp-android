@@ -675,12 +675,24 @@ try {
   await page.locator('.day-main [data-action=print]').click();
   await page.locator('#py').fill('2027');
   await page.locator('#pm').selectOption('1');
+  await page.locator('#pc').selectOption('0');
   for(const l of ['0','1']){
     await page.locator('#pl').selectOption(l);
     await page.locator('#pdfForm button[type=submit]').click();
     await page.locator('#pdfResult a[download]').waitFor({timeout:60000});
     assert.ok(await page.evaluate(async()=> (await (await fetch(document.querySelector('#pdfResult a').href)).blob()).size>9000));
-    if(l==='1'){await page.locator('#pdfResult button').click();await page.locator('#pdfPage').filter({hasText:/1 \/ [1-9]/}).waitFor({timeout:30000});await page.locator('#pdfNext').click();await page.locator('#pdfPage').filter({hasText:/2 \/ [1-9]/}).waitFor();}
+    if(l==='1'){
+      // Greek Alpha ornament measurement previously cached its Latin A
+      // component without Unicode. The page looked right but search/copy
+      // silently omitted this A from the embedded text layer.
+      const text=await page.evaluate(async()=>{
+        const lib=await import('./pdf-viewer.mjs');lib.GlobalWorkerOptions.workerSrc=new URL('./pdf.worker.mjs',location.href).href;
+        const data=new Uint8Array(await (await fetch(document.querySelector('#pdfResult a').href)).arrayBuffer());
+        const task=lib.getDocument({data,isEvalSupported:false});const pdf=await task.promise;
+        try{return (await (await pdf.getPage(3)).getTextContent()).items.map(x=>x.str).join(' ')}finally{await task.destroy()}
+      });
+      assert.match(text,/Martyrs Elijah, Probus and Ares of Egypt/);
+      await page.locator('#pdfResult button').click();await page.locator('#pdfPage').filter({hasText:/1 \/ [1-9]/}).waitFor({timeout:30000});await page.locator('#pdfNext').click();await page.locator('#pdfPage').filter({hasText:/2 \/ [1-9]/}).waitFor();}
   }
   await mkdir('proof',{recursive:true});
   for(const [edition,size,month] of [['0','A5','1'],['1','A5','1'],['1','A4 · 2 × A5','0'],['2','A3','0'],['2','A4','4'],['3','A2','0'],['3','A2','4']]){
