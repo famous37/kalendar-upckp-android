@@ -5,12 +5,18 @@ import sys
 import zipfile
 from pathlib import Path
 def check(root):
-    paths=['saints-starter.json','saint-links.json','saint-lives-uk.json','saint-lives-en.json','saint-editions.json','saint-periods.json','saint-life-errata.json','widget-thoughts.json','church-history.json','prayerbook.json','prayerbook-rights.md','prayerbook-translit-uk.json','prayerbook-reading-overrides.json']
+    paths=['saints-starter.json','saint-links.json','saint-lives-uk.json','saint-lives-en.json','saint-editions.json','saint-periods.json','saint-life-errata.json','widget-thoughts.json','daily-thoughts.json','daily-thoughts-rights.md','church-history.json','prayerbook.json','prayerbook-rights.md','prayerbook-translit-uk.json','prayerbook-reading-overrides.json']
     import runpy
     runpy.run_path(str(Path(__file__).with_name('validate-life-periods.py')))['check'](root)
     # Include the exact reviewed prayerbook, its licence notice, and its source
     # boundaries in both the pre-build and the future explicitly authorised APK checks.
     project=Path(__file__).resolve().parents[1]
+    # The daily patristic share licence is part of the frozen offline corpus.
+    # Validate its source manifest, then require exact runtime and notice bytes
+    # in every checked source/web directory and (below) in the packaged APK.
+    runpy.run_path(str(project/'tools/test-daily-thought-sources.py'))
+    for name in ('daily-thoughts.json','daily-thoughts-rights.md'):
+        assert (root/name).read_bytes()==(project/'app/src/main/assets'/name).read_bytes(), 'Daily quotation asset mismatch: '+name
     runpy.run_path(str(project/'tools/validate-prayerbook.py'))['validate'](
         root/'prayerbook.json',project/'audit/prayerbook-provenance.json')
     runpy.run_path(str(project/'tools/validate-prayerbook-translit.py'))['validate'](

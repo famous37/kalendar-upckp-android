@@ -54,6 +54,7 @@ jobs:
           python3 tools/check-bilingual-packs.py app/src/main/assets app/build/outputs/apk/debug/app-debug.apk
           cp app/src/main/assets/{saints-starter,saint-links,saint-lives-uk,saint-lives-en,saint-editions,saint-periods,saint-life-errata,widget-thoughts,church-history}.json docs/data/
           cp app/src/main/assets/{prayerbook.json,prayerbook-rights.md,prayerbook-translit-uk.json,prayerbook-reading-overrides.json} docs/data/
+          cp app/src/main/assets/{daily-thoughts.json,daily-thoughts-rights.md} docs/data/
           python3 tools/check-bilingual-packs.py docs/data app/build/outputs/apk/debug/app-debug.apk
           version=$(python3 tools/test-calendar-version.py --apk-dir app/build/outputs/apk/debug)
           cd app/build/outputs/apk/debug
@@ -153,6 +154,8 @@ jobs:
       - name: Build shared Android calendar engine for browser
         run: |
           python3 tools/web-engine/prepare.py .android-source
+          cmp .android-source/app/src/main/assets/daily-thoughts.json docs/data/daily-thoughts.json
+          cmp .android-source/app/src/main/assets/daily-thoughts-rights.md docs/data/daily-thoughts-rights.md
           cmp .android-source/app/src/main/assets/prayerbook.json docs/data/prayerbook.json
           cmp .android-source/app/src/main/assets/prayerbook-rights.md docs/data/prayerbook-rights.md
           cmp .android-source/app/src/main/assets/prayerbook-translit-uk.json docs/data/prayerbook-translit-uk.json

@@ -4,6 +4,10 @@ import android.graphics.Rect;
 import android.text.Selection;
 import android.text.Spannable;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -31,32 +35,69 @@ public final class PrayerSwipeNavigationTest {
         assertNotNull(reader);return reader;
     }
     private static void idle(){InstrumentationRegistry.getInstrumentation().waitForIdleSync();}
+    private static Rect screenBounds(View view){
+        Rect visible=new Rect();
+        if(!view.getGlobalVisibleRect(visible))return null;
+        int[] origin=new int[2];view.getRootView().getLocationOnScreen(origin);
+        visible.offset(origin[0],origin[1]);return visible;
+    }
+    private static TextView visiblePrayerParagraph(ScrollView scroll){
+        LinearLayout body=scroll.findViewWithTag("prayer_text");assertNotNull(body);
+        int[] origin=new int[2];scroll.getLocationOnScreen(origin);
+        float dpi=scroll.getResources().getDisplayMetrics().density;
+        int left=Math.round(origin[0]+scroll.getWidth()*.27f);
+        int right=Math.round(origin[0]+scroll.getWidth()*.73f);
+        Rect viewport=new Rect(left,origin[1]+scroll.getPaddingTop()+Math.round(12*dpi),
+            right+1,origin[1]+scroll.getHeight()-scroll.getPaddingBottom()-Math.round(12*dpi));
+        TextView best=null;int distance=Integer.MAX_VALUE;
+        for(int i=0;i<body.getChildCount();i++){
+            TextView t=(TextView)body.getChildAt(i);Rect bounds=screenBounds(t);
+            if(bounds==null||!bounds.intersect(viewport)||bounds.width()!=viewport.width()
+                ||bounds.height()<12*dpi)continue;
+            int d=Math.abs(bounds.centerY()-viewport.centerY());
+            if(d<distance){best=t;distance=d;}
+        }
+        assertNotNull("A selectable body paragraph must actually be visible",best);
+        return best;
+    }
     private static ViewAction pan(int direction,boolean vertical,boolean control){
-        return pan(direction,vertical,control,false);
+        return pan(direction,vertical,control?"prayer_language_uk":null,false);
     }
     private static ViewAction pan(int direction,boolean vertical,boolean control,boolean hold){
+        return pan(direction,vertical,control?"prayer_language_uk":null,hold);
+    }
+    private static ViewAction pan(int direction,boolean vertical,String control,boolean hold){
         return new ViewAction(){
             public Matcher<View> getConstraints(){return allOf(isAssignableFrom(ScrollView.class),isDisplayed());}
-            public String getDescription(){return vertical?"Scroll prayer vertically":control?"Pan across prayer controls":"Pan across the prayer text";}
+            public String getDescription(){return vertical?"Scroll prayer vertically":control!=null?"Pan across prayer control "+control:"Pan across the prayer text";}
             public void perform(UiController ui,View v){
                 int[] screen=new int[2];v.getLocationOnScreen(screen);
                 float dpi=v.getResources().getDisplayMetrics().density;
                 float left=screen[0]+v.getWidth()*.27f,right=screen[0]+v.getWidth()*.73f;
                 float top=screen[1]+v.getPaddingTop()+8*dpi,bottom=screen[1]+v.getHeight()-v.getPaddingBottom()-8*dpi;
-                float middle=(top+bottom)/2f;
                 float[] from,to;
-                if(control){
-                    View button=v.findViewWithTag("prayer_language_uk");
-                    assertNotNull("Wide phone language control",button);
-                    int[] xy=new int[2];button.getLocationOnScreen(xy);
-                    float x=xy[0]+button.getWidth()/2f,y=xy[1]+button.getHeight()/2f;
-                    from=new float[]{x,y};to=new float[]{right,y};
+                if(control!=null){
+                    View button=v.findViewWithTag(control);assertNotNull(control,button);
+                    Rect visible=screenBounds(button);assertNotNull("Visible control "+control,visible);
+                    assertTrue("Control must be clickable",button.isClickable());
+                    float x=Math.max(visible.left+8*dpi,Math.min(left,visible.right-8*dpi)),y=visible.centerY();
+                    assertTrue("Control lies inside safe reader area: "+control,y>=top&&y<=bottom);
+                    // Exit the original clickable bounds, otherwise an
+                    // ordinary Android View may interpret a pan wholly inside
+                    // its rectangle as a click and open the share chooser.
+                    float end="prayer_share".equals(control)?screen[0]+v.getWidth()-2*dpi:right;
+                    assertTrue("Control drag ends beyond its touch slop",
+                        end>visible.right+android.view.ViewConfiguration.get(v.getContext()).getScaledTouchSlop());
+                    from=new float[]{x,y};to=new float[]{end,y};
                 }else if(vertical){
                     from=new float[]{(left+right)/2f,top+(bottom-top)*.78f};
                     to=new float[]{from[0],top+(bottom-top)*.24f};
                 }else{
-                    from=new float[]{direction>0?left:right,middle};
-                    to=new float[]{direction>0?right:left,middle};
+                    TextView t=visiblePrayerParagraph((ScrollView)v);Rect bounds=screenBounds(t);
+                    assertTrue(t.isTextSelectable());assertNotNull(bounds);
+                    float y=(Math.max(top,bounds.top)+Math.min(bottom,bounds.bottom))/2f;
+                    from=new float[]{direction>0?left:right,y};
+                    to=new float[]{direction>0?right:left,y};
                 }
                 assertTrue("Real swipe must be long enough",Math.hypot(to[0]-from[0],to[1]-from[1])>=80*dpi);
                 if(hold){
@@ -87,16 +128,51 @@ public final class PrayerSwipeNavigationTest {
         Rect bounds=new Rect();body.getDrawingRect(bounds);scroll.offsetDescendantRectToMyCoords(body,bounds);
         scroll.scrollTo(0,Math.max(0,bounds.top-scroll.getPaddingTop()));
     }
-    private static void clearSelection(LinearLayout body){
-        for(int i=0;i<body.getChildCount();i++){
-            TextView t=(TextView)body.getChildAt(i);
-            if(t.getText() instanceof Spannable)Selection.removeSelection((Spannable)t.getText());
-            t.clearFocus();
+    private static void trackSelection(View view,ActionMode[] active){
+        if(view instanceof TextView&&((TextView)view).isTextSelectable()){
+            ((TextView)view).setCustomSelectionActionModeCallback(new ActionMode.Callback(){
+                public boolean onCreateActionMode(ActionMode mode,Menu menu){active[0]=mode;return true;}
+                public boolean onPrepareActionMode(ActionMode mode,Menu menu){return false;}
+                public boolean onActionItemClicked(ActionMode mode,MenuItem item){return false;}
+                public void onDestroyActionMode(ActionMode mode){if(active[0]==mode)active[0]=null;}
+            });
         }
+        if(view instanceof ViewGroup){ViewGroup g=(ViewGroup)view;
+            for(int i=0;i<g.getChildCount();i++)trackSelection(g.getChildAt(i),active);}
+    }
+    private static void clearSelection(View view){
+        if(view instanceof TextView){TextView t=(TextView)view;
+            if(t.isTextSelectable()){
+                if(t.getText() instanceof Spannable)Selection.removeSelection((Spannable)t.getText());
+                t.clearFocus();}}
+        if(view instanceof ViewGroup){ViewGroup g=(ViewGroup)view;
+            for(int i=0;i<g.getChildCount();i++)clearSelection(g.getChildAt(i));}
+    }
+    private static boolean selectedText(View view){
+        if(view instanceof TextView&&((TextView)view).isTextSelectable()&&((TextView)view).hasSelection())return true;
+        if(view instanceof ViewGroup){ViewGroup g=(ViewGroup)view;
+            for(int i=0;i<g.getChildCount();i++)if(selectedText(g.getChildAt(i)))return true;}
+        return false;
+    }
+    private static void finishSelection(ScrollView scroll,ActionMode[] active){
+        // Clear the framework toolbar too, not just Spannable marks while
+        // Android's selection editor may still own the next touch.
+        if(active[0]!=null)active[0].finish();
+        assertNull("Native selection mode was dismissed",active[0]);
+        clearSelection(scroll);
+        assertFalse("No prayer title/body text remains selected",selectedText(scroll));
+    }
+    private static void assertClosed(MainActivity a,String id,String category,String appLanguage){
+        assertEquals(MainActivity.Screen.PRAYERBOOK,a.screen);
+        assertFalse("A rightward pan on unselected reading text returns to its category",a.prayerBook.reading());
+        assertEquals(category,a.prayerBook.category);assertEquals("uk",a.prayerBook.language);
+        assertEquals(appLanguage,ChurchDate.language.getLanguage());
+        assertNotNull(a.getWindow().getDecorView().findViewWithTag("prayer_item_"+id));
     }
     @Test public void horizontalBackPreservesCategoryAndSelectionOrScrollCannotCloseReader(){
         final String[] priorLanguage={null},selected={""},category={""},appLanguage={""};
         final boolean[] hadLanguage={false};final int[] before={0};
+        final ActionMode[] activeSelection={null};
         try{
             rule.getScenario().onActivity(a->{
                 priorLanguage[0]=a.prayerBook.language;hadLanguage[0]=a.prefs.contains(PrayerBookState.LANGUAGE_KEY);
@@ -114,11 +190,31 @@ public final class PrayerSwipeNavigationTest {
                 a.openPrayerCategory(category[0]);a.openPrayer(selected[0]);
             });
             idle();android.os.SystemClock.sleep(250);idle();
+            // First prove the positive path on a pristine reader, before
+            // any native selection toolbar or fling can own the next gesture.
+            rule.getScenario().onActivity(a->{ScrollView scroll=reader(a);
+                revealPrayerBody(scroll);assertFalse(selectedText(scroll));});
+            idle();
+            onView(withTagValue(is("prayerbook_reader"))).perform(pan(1,false,false));
+            rule.getScenario().onActivity(a->assertClosed(a,selected[0],category[0],appLanguage[0]));
+            // Reopen the same prayer to exercise every negative guard.
+            rule.getScenario().onActivity(a->a.openPrayer(selected[0]));
+            idle();android.os.SystemClock.sleep(250);idle();
             // At the top, a drag starting on a real language control must not navigate Back.
             onView(withTagValue(is("prayerbook_reader"))).perform(pan(1,false,true));
             rule.getScenario().onActivity(a->{
                 assertEquals(selected[0],a.prayerBook.selected);assertEquals("uk",a.prayerBook.language);
-                ScrollView scroll=reader(a);revealPrayerBody(scroll);
+                ScrollView scroll=reader(a);
+                // Verify a scrolled control too; local drawing coordinates
+                // include the ScrollView offset, screen touch coordinates do not.
+                scroll.scrollTo(0,scroll.getChildAt(0).getHeight());
+                assertTrue("Footer must be scrolled",scroll.getScrollY()>0);
+            });
+            idle();
+            onView(withTagValue(is("prayerbook_reader"))).perform(pan(1,false,"prayer_share",false));
+            rule.getScenario().onActivity(a->{
+                assertEquals("The scrolled Share control owns its drag",selected[0],a.prayerBook.selected);
+                ScrollView scroll=reader(a);revealPrayerBody(scroll);trackSelection(scroll,activeSelection);
             });
             idle();
             rule.getScenario().onActivity(a->{ScrollView scroll=reader(a);assertTrue(scroll.canScrollVertically(1));before[0]=scroll.getScrollY();});
@@ -130,8 +226,8 @@ public final class PrayerSwipeNavigationTest {
             onView(withTagValue(is("prayerbook_reader"))).perform(pan(-1,false,false));
             rule.getScenario().onActivity(a->{
                 assertEquals(selected[0],a.prayerBook.selected);
-                ScrollView scroll=reader(a);LinearLayout body=scroll.findViewWithTag("prayer_text");
-                TextView text=(TextView)body.getChildAt(0);assertTrue(text.isTextSelectable());
+                ScrollView scroll=reader(a);
+                TextView text=visiblePrayerParagraph(scroll);assertTrue(text.isTextSelectable());
                 assertTrue(text.getText() instanceof Spannable);
                 Selection.setSelection((Spannable)text.getText(),0,Math.min(4,text.length()));
                 assertTrue(text.hasSelection());
@@ -139,20 +235,19 @@ public final class PrayerSwipeNavigationTest {
             onView(withTagValue(is("prayerbook_reader"))).perform(pan(1,false,false));
             rule.getScenario().onActivity(a->{
                 assertEquals("Active selection owns the gesture",selected[0],a.prayerBook.selected);
-                clearSelection((LinearLayout)reader(a).findViewWithTag("prayer_text"));
+                ScrollView scroll=reader(a);finishSelection(scroll,activeSelection);revealPrayerBody(scroll);
             });
+            idle();
             onView(withTagValue(is("prayerbook_reader"))).perform(pan(1,false,false,true));
             rule.getScenario().onActivity(a->{
                 assertEquals("A stationary long press followed by a drag is not Back",selected[0],a.prayerBook.selected);
-                clearSelection((LinearLayout)reader(a).findViewWithTag("prayer_text"));
+                ScrollView scroll=reader(a);finishSelection(scroll,activeSelection);revealPrayerBody(scroll);
             });
+            idle();
+            rule.getScenario().onActivity(a->{assertNull(activeSelection[0]);
+                assertFalse("The final gesture starts after native selection clearance",selectedText(reader(a)));});
             onView(withTagValue(is("prayerbook_reader"))).perform(pan(1,false,false));
-            rule.getScenario().onActivity(a->{
-                assertEquals(MainActivity.Screen.PRAYERBOOK,a.screen);assertFalse(a.prayerBook.reading());
-                assertEquals(category[0],a.prayerBook.category);assertEquals("uk",a.prayerBook.language);
-                assertEquals(appLanguage[0],ChurchDate.language.getLanguage());
-                assertNotNull(a.getWindow().getDecorView().findViewWithTag("prayer_item_"+selected[0]));
-            });
+            rule.getScenario().onActivity(a->assertClosed(a,selected[0],category[0],appLanguage[0]));
         }finally{
             rule.getScenario().onActivity(a->{
                 a.prayerBook.showGroups();a.navigate(MainActivity.Screen.DAY);

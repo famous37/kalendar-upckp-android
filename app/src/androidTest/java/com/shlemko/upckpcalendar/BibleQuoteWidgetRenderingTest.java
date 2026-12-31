@@ -39,9 +39,16 @@ public class BibleQuoteWidgetRenderingTest {
                             assertFalse(shown.isEmpty());
                             assertTrue(shown.equals(q.text)||shown.endsWith("…")&&q.text.startsWith(shown.substring(0,shown.length()-1)));
                             assertTrue(body.getLayout().getHeight()<=body.getHeight());
-                            assertTrue(body.getContentDescription().toString().contains(q.text));
-                            assertTrue(body.getContentDescription().toString().contains(q.edition));
+                            // TalkBack receives the complete quotation and its
+                            // exact verse/excerpt label, not the edition notice.
+                            // The latter is retained centrally in Sources.
+                            String spoken=body.getContentDescription().toString();
+                            assertEquals(q.text+" · "+q.citation(en),spoken);
+                            assertEquals(q.citation(en),ref.getContentDescription().toString());
+                            assertFalse(spoken.contains(q.edition));
+                            assertFalse(spoken.contains("https://")||spoken.contains("http://"));
                             assertTrue(root.hasOnClickListeners());
+                            assertTrue(root.isClickable());
                         }
                     }
                 }

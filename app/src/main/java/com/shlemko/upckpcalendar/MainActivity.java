@@ -529,20 +529,29 @@ public final class MainActivity extends Activity {
         return false;
     }
     private static boolean prayerControlAt(View view,float x,float y){
-        if(view==null||view.getVisibility()!=View.VISIBLE)return false;
+        if(view==null)return false;
+        // getGlobalVisibleRect uses root coordinates, while MotionEvent raw
+        // coordinates refer to the screen. Do not add a ScrollView's local
+        // drawing rectangle to its screen origin: the local rect includes
+        // its own scroll offset and would miss controls below the first page.
+        int[] origin=new int[2];view.getRootView().getLocationOnScreen(origin);
+        return prayerControlAtRoot(view,x-origin[0],y-origin[1]);
+    }
+    private static boolean prayerControlAtRoot(View view,float x,float y){
+        if(view.getVisibility()!=View.VISIBLE)return false;
         android.graphics.Rect visible=new android.graphics.Rect();
-        if(!view.getLocalVisibleRect(visible))return false;
-        int[] xy=new int[2];view.getLocationOnScreen(xy);visible.offset(xy[0],xy[1]);
-        if(!visible.contains((int)x,(int)y))return false;
+        if(!view.getGlobalVisibleRect(visible)||!visible.contains((int)x,(int)y))return false;
         if(view instanceof android.widget.EditText||view instanceof android.widget.AbsSpinner||
                 view instanceof android.widget.SeekBar||view instanceof android.widget.HorizontalScrollView)return true;
         // Read-only selectable text is not a button; slow presses and existing
         // selections are separately rejected before a pan is intercepted.
         if(view instanceof TextView&&((TextView)view).isTextSelectable())return false;
-        if(view.isClickable()||view.isLongClickable())return true;
+        // The vertical reading container itself is not a control even
+        // on platforms that mark a scrollable view clickable for accessibility.
+        if(!(view instanceof ScrollView)&&(view.isClickable()||view.isLongClickable()))return true;
         if(view instanceof android.view.ViewGroup){
             android.view.ViewGroup group=(android.view.ViewGroup)view;
-            for(int i=group.getChildCount()-1;i>=0;i--)if(prayerControlAt(group.getChildAt(i),x,y))return true;
+            for(int i=group.getChildCount()-1;i>=0;i--)if(prayerControlAtRoot(group.getChildAt(i),x,y))return true;
         }
         return false;
     }

@@ -5,6 +5,8 @@ import {spawn} from 'node:child_process';
 import {chromium,webkit,firefox} from 'playwright';
 import {gJdn} from '../docs/calendar-core.mjs';
 const lives=JSON.parse(readFileSync(new URL('../app/src/main/assets/saints-starter.json',import.meta.url),'utf8'));
+const churchHistory=JSON.parse(readFileSync(new URL('../app/src/main/assets/church-history.json',import.meta.url),'utf8'));
+const history1995=churchHistory.filter(event=>event.date.startsWith('1995-'));
 const server=spawn('python3',['-m','http.server','8765','--bind','127.0.0.1','--directory','docs'],{stdio:'ignore'});
 const base='http://127.0.0.1:8765/';
 let browser;
@@ -410,8 +412,14 @@ try {
       assert.equal(await page.locator('[data-saint-list] summary').count(),30);
       await page.fill('#saintLibrary input[type=search]','1995');
       assert.equal(await page.locator('[data-saint-list] summary').count(),2);
-      await page.locator('[data-saint-list] summary').first().click();
-      assert((await page.locator('[data-saint-list] details[open] a').getAttribute('href')).startsWith('https://risu.ua/'));
+      assert.equal(history1995.length,2);
+      for(const event of history1995){
+        const row=page.locator('[data-saint-list] details').filter({has:page.locator('summary').filter({hasText:new RegExp([event.uk,event.en].map(v=>v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'))})});
+        assert.equal(await row.count(),1,'Exact local historical commemoration');
+        await row.locator('summary').click();
+        assert.equal(await row.locator('button[data-j]').getAttribute('data-j'),String(gJdn(...event.date.split('-').map(Number))));
+        assert.equal(await row.locator('a').count(),0,'Technical sources stay outside devotional/history reader');
+      }
     }
     if(action==='alerts'){
       assert.equal(await page.locator('#alertExport input[name="personal"]').isChecked(),false);
@@ -422,6 +430,33 @@ try {
     await page.keyboard.press('Escape');
     await page.locator('.preferences').waitFor();
   }
+  // The actual historical witnesses remain reachable centrally, with exact
+  // links and labels for both 1995 events, not in the reading pane.
+  await revealSetting(page,'[data-action=about]');
+  await page.locator('#dialog [data-action=about]').click();
+  await page.locator('#dialog [data-action=sourceRegister]').click();
+  const historySources=page.locator('#dialog [data-action=sourceHistory]');
+  await historySources.waitFor({state:'attached'});
+  await historySources.evaluate(el=>el.closest('details').open=true);
+  await historySources.click();
+  await page.locator('#sourceRegisterBody article').waitFor();
+  for(const event of history1995){
+    const summary=page.getByText(event.uk,{exact:true}).or(page.getByText(event.en,{exact:true}));
+    const sourceRow=page.locator('#sourceRegisterBody > article > details').filter({has:summary});
+    assert.equal(await sourceRow.count(),1,'Exact historical event in the central register');
+    assert.ok((await sourceRow.textContent()).includes(event.date));
+    const source=sourceRow.locator('a[href="'+event.source.url+'"]');
+    assert.equal(await source.count(),1,'Exact historical source centralized for this event');
+    assert.equal(await source.textContent(),event.source.title);
+    assert.equal(new URL(await source.getAttribute('href')).hostname,'risu.ua');
+    assert.equal(await source.getAttribute('target'),'_blank');
+  }
+  await page.keyboard.press('Escape');
+  await page.locator('#dialog [data-action=sourceHistory]').waitFor({state:'attached'});
+  await page.keyboard.press('Escape');
+  await page.locator('#dialog [data-action=sourceRegister]').waitFor();
+  await page.keyboard.press('Escape');
+  await page.locator('.preferences').waitFor();
   await revealSetting(page,'[data-action=gallery]');
   await page.locator('#dialog [data-action=gallery]').click();
   await page.locator('.gallery-icon').first().click();
