@@ -23,7 +23,7 @@ public final class LifeChronologyTest {
     }
     @Test public void curatedProfileAndDirectReaderUseSameReviewedIdentity(){
         complete();
-        final String[] title={null},period={null};
+        final String[] title={null},period={null},share={null};
         rule.getScenario().onActivity(a->{
             String key="@erasmus_caves";
             assertTrue(LifeReader.local(a,key,false).optString(0).contains("Еразм"));
@@ -32,10 +32,11 @@ public final class LifeChronologyTest {
             title[0]=LifeReader.local(a,key,en).optString(0);
             period[0]=LifePeriods.label(a,key,en);
             assertFalse(period[0].isEmpty());
+            share[0]=en?"Share life":"Поділитися житієм";
             SaintLibrary.openLife(a,"erasmus_caves");
         });
-        onView(withText(title[0])).inRoot(isDialog()).check(matches(isDisplayed()));
-        onView(withText(period[0])).inRoot(isDialog()).check(matches(isDisplayed()));
+        onView(withText(LifeShareText.heading(title[0],period[0]))).inRoot(isDialog()).check(matches(isDisplayed()));
+        onView(withText(share[0])).inRoot(isDialog()).check(matches(isDisplayed()));
         pressBack();
     }
     @Test public void directoryKeepsCorrectedIdentityAndActualTransferredDate(){

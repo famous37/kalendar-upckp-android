@@ -378,8 +378,13 @@ final class SaintLibrary {
         if(source==null)source=LifeReader.builtInComplete(a,s.id,en);
         JSONArray full=LifePeriods.correct(a,s.id,en,source);
         String period=LifePeriods.label(a,s.id,en);
-        page.addView(ui.sectionLabel(full==null?s.name:full.optString(0,s.name)));
-        ui.above(page,ui.metadata(full==null||period.isEmpty()?s.years:period,ui.muted),6);
+        // Only a starter profile may fall back to its own reviewed years.
+        // A complete corrected life must not borrow another profile's date.
+        if(full==null&&period.isEmpty())period=s.years;
+        String title=full==null?s.name:full.optString(0,s.name);
+        page.addView(ui.editorialTitle(LifeShareText.heading(title,period),CalendarUi.READING_SP+3,ui.ink));
+        JSONArray share=full==null?new JSONArray().put(s.name).put(s.life).put(s.works):full;
+        LifeReader.addShare(a,reader,share,period,en,full!=null);
         // The day's artwork may depict another saint. Use only the reviewed profile link.
         if(!s.artId.isEmpty()){
             for(Artwork.Work work:Artwork.catalogue(a))if(work.id.equals(s.artId)){
@@ -396,7 +401,7 @@ final class SaintLibrary {
         for(int[] date:s.dates){
             int j=target(date,day.calendarStyle);
             link(page,reader,label(date,day.calendarStyle),j);
-            if(j>=0)page.addView(ui.link(R.drawable.ic_date_jump,
+            if(j>=0)page.addView(ui.link(R.drawable.ic_name_days,
                     tr("Додати іменини","Add name day"),
                     ChurchDate.full(CalendarMath.fromJulianDayGregorian(j),day.locale),
                     ()->PersonalCalendar.addSaint(a,new ChurchDate(j,day.calendarStyle,day.locale),s.name)));

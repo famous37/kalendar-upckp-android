@@ -1,0 +1,2020 @@
+{
+  "version": 1,
+  "notice": {
+    "uk": "Покликання на матеріяли та джерельні реєстри не означають дозволу на їхнє довільне поширення. Авторство, ліцензію й умови використання слід звіряти з відповідним джерелом. Відомості та локальні правові тексти доступні офлайн; зовнішні покликання потребують мережі.",
+    "en": "References to materials and source registers do not grant unrestricted redistribution rights. Consult each source for attribution, licensing and terms of use. The register and local legal notices are available offline; external links require a connection."
+  },
+  "groups": [
+    {
+      "id": "calendar",
+      "title": {
+        "uk": "Місяцеслов, пасхалія та календарі",
+        "en": "Menologion, Paschalion and calendars"
+      },
+      "text": {
+        "uk": "Основою є «Православний церковний календар» УПЦ КП на 2018 і 2019 роки (Видавниче управління УПЦ КП; протоієреї Олександер Трофимлюк та Іоан Київський). Нерухомі пам’яті збережено в усіх трьох стилях. Покликання нижче охоплюють джерельну звірку, обчислення пасхалії та історію календарів; вони не замінюють видання на конкретний рік.",
+        "en": "The underlying menologion is the UOC-KP Orthodox Church Calendar for 2018 and 2019 (UOC-KP Publishing Administration; archpriests Oleksandr Trofymliuk and Ioan Kyivskyi). The fixed commemorations are retained in all three systems. These references document source verification, Paschal calculations and calendar history; they do not replace an annual calendar."
+      },
+      "links": [
+        {
+          "label": {
+            "uk": "Звірка календаря 2018 року",
+            "en": "2018 calendar source audit"
+          },
+          "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/SOURCE_VERIFICATION_2018.md"
+        },
+        {
+          "label": {
+            "uk": "Звірка календаря 2019 року",
+            "en": "2019 calendar source audit"
+          },
+          "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/SOURCE_VERIFICATION_2019.md"
+        },
+        {
+          "label": {
+            "uk": "Greek Orthodox Archdiocese of America. The Calendar of the Orthodox Church.",
+            "en": "Greek Orthodox Archdiocese of America. The Calendar of the Orthodox Church."
+          },
+          "url": "https://www.goarch.org/-/the-calendar-of-the-orthodox-church"
+        },
+        {
+          "label": {
+            "uk": "Greek Orthodox Archdiocese of America. Changing Times, Changing Dates.",
+            "en": "Greek Orthodox Archdiocese of America. Changing Times, Changing Dates."
+          },
+          "url": "https://www.goarch.org/-/changing-times-changing-dates"
+        },
+        {
+          "label": {
+            "uk": "Gajić N. The curious case of the Milankovitch calendar. HGSS, 2019.",
+            "en": "Gajić N. The curious case of the Milankovitch calendar. HGSS, 2019."
+          },
+          "url": "https://hgss.copernicus.org/articles/10/235/2019/"
+        },
+        {
+          "label": {
+            "uk": "Єпископ Сильвестр (Стойчев). Problems of the church calendar.",
+            "en": "Bishop Sylvester (Stoychev). Problems of the church calendar."
+          },
+          "url": "https://live.church.ua/articles/publications/1717/?lang=en"
+        },
+        {
+          "label": {
+            "uk": "ПЦУ. Доповідь на Помісному Соборі 27 липня 2023 року.",
+            "en": "Orthodox Church of Ukraine. Report to the Local Council, 27 July 2023."
+          },
+          "url": "https://www.pomisna.info/uk/document-post/dopovid-predstoyatelya-na-pomisnomu-sobori-27-lypnya-2023-r/"
+        },
+        {
+          "label": {
+            "uk": "Basilica.ro. Romanian historical communities and the Old Calendar.",
+            "en": "Basilica.ro. Romanian historical communities and the Old Calendar."
+          },
+          "url": "https://next.basilica.ro/en/romanian-historical-communities-begin-nativity-fast-according-to-old-calendar/"
+        },
+        {
+          "label": {
+            "uk": "World Council of Churches. Orthodox churches (Oriental).",
+            "en": "World Council of Churches. Orthodox churches (Oriental)."
+          },
+          "url": "https://www.oikoumene.org/church-families/orthodox-churches-oriental"
+        },
+        {
+          "label": {
+            "uk": "Ethiopian Orthodox Tewahedo Church. The Ethiopian Calendar.",
+            "en": "Ethiopian Orthodox Tewahedo Church. The Ethiopian Calendar."
+          },
+          "url": "https://www.ethiopianorthodox.org/english/calendar.html"
+        },
+        {
+          "label": {
+            "uk": "Saint Mary of Egypt Coptic Orthodox Church. Coptic Calendar (year-specific reference).",
+            "en": "Saint Mary of Egypt Coptic Orthodox Church. Coptic Calendar (year-specific reference)."
+          },
+          "url": "https://saintmaryofegypt.squarespace.com/calendar"
+        },
+        {
+          "label": {
+            "uk": "Armenian Prelacy. Discover the Liturgical Calendar.",
+            "en": "Armenian Prelacy. Discover the Liturgical Calendar."
+          },
+          "url": "https://armenianprelacy.org/discover-the-liturgical-calendar/"
+        },
+        {
+          "label": {
+            "uk": "Orthodox Church in America. Lenten and Paschal Cycle.",
+            "en": "Orthodox Church in America. Lenten and Paschal Cycle."
+          },
+          "url": "https://www.oca.org/fs/paschal-cycle"
+        },
+        {
+          "label": {
+            "uk": "St Mary’s Jacobite Syrian Orthodox Cathedral. Liturgical Calendar.",
+            "en": "St Mary’s Jacobite Syrian Orthodox Cathedral. Liturgical Calendar."
+          },
+          "url": "https://www.bsmcathedral.org/Liturgical_calendar.html"
+        },
+        {
+          "label": {
+            "uk": "Malankara Map. Liturgical Calendar 2026–2027.",
+            "en": "Malankara Map. Liturgical Calendar 2026–2027."
+          },
+          "url": "https://malankaramap.com/calendar.html"
+        },
+        {
+          "label": {
+            "uk": "Time and Date. Armenian/Orthodox Easter Sunday in Israel.",
+            "en": "Time and Date. Armenian/Orthodox Easter Sunday in Israel."
+          },
+          "url": "https://www.timeanddate.com/holidays/israel/armenian-orthodox-easter"
+        },
+        {
+          "label": {
+            "uk": "OrthodoxWiki. Church Calendar (довідковий огляд).",
+            "en": "OrthodoxWiki. Church Calendar (reference overview)."
+          },
+          "url": "https://orthodoxwiki.org/Calendar"
+        },
+        {
+          "label": {
+            "uk": "Assyrian Church of the East. Liturgical Calendar.",
+            "en": "Assyrian Church of the East. Liturgical Calendar."
+          },
+          "url": "https://news.assyrianchurch.org/liturgical-calendar/"
+        },
+        {
+          "label": {
+            "uk": "Syriac Orthodox Archdiocese. Liturgical Calendar of the Syriac Orthodox Church.",
+            "en": "Syriac Orthodox Archdiocese. Liturgical Calendar of the Syriac Orthodox Church."
+          },
+          "url": "https://www.soc-wus.org/ourchurch/syriac%20calendar.htm"
+        }
+      ]
+    },
+    {
+      "id": "finnish",
+      "title": {
+        "uk": "Григоріянський стиль · фінляндська пасхалія",
+        "en": "Gregorian style · Finnish Paschalion"
+      },
+      "text": {
+        "uk": "На 2027 рік читання й пісні приписи звірено з офіційним календарем та богослужбовими настановами Фінляндської Православної Церкви. Окремо перевірено поєднання свят, вінчання та вживання Псалтиря. Для інших років подано розрахункові дані, а не видані місцеві настанови. Місяцеслов УПЦ КП не замінено фінляндським.",
+        "en": "Readings and fasting prescriptions for 2027 were checked against the official calendar and liturgical directives of the Orthodox Church of Finland. Feast collisions, marriage guidance and use of the Psalter were also checked. Other years use calculated data rather than published local directives. The UOC-KP menologion is not replaced by the Finnish one."
+      },
+      "links": [
+        {
+          "label": {
+            "uk": "Фінляндська православна церква. Календар на 28.03.2027.",
+            "en": "Orthodox Church of Finland. Calendar for 28 March 2027."
+          },
+          "url": "https://ort.fi/kirkkokalenteri/20270328/"
+        },
+        {
+          "label": {
+            "uk": "Фінляндська Православна Церква. Церковний рік (Kirkkovuosi).",
+            "en": "Orthodox Church of Finland. The Church Year (Kirkkovuosi)."
+          },
+          "url": "https://ort.fi/kirkkovuoden-kierto/"
+        },
+        {
+          "label": {
+            "uk": "Собор єпископів Фінляндської Православної Церкви. Висновок щодо дати Пасхи, 2023 рік.",
+            "en": "Assembly of Bishops of the Orthodox Church of Finland. Statement on the date of Pascha, 2023."
+          },
+          "url": "https://ort.fi/wp-content/uploads/2024/01/Piispainkokouksen-lausunto-paasiaisen-ajankohdasta-kirkolliskokouksessa-2023_0.pdf"
+        },
+        {
+          "label": {
+            "uk": "Фінляндська Православна Церква. Великі свята (Suuret juhlat).",
+            "en": "Orthodox Church of Finland. Great Feasts (Suuret juhlat)."
+          },
+          "url": "https://ort.fi/kirkkovuoden-kierto/suuret-juhlat/"
+        },
+        {
+          "label": {
+            "uk": "Фінляндська Православна Церква. Пісні дні й періоди (Paastopäivät ja -ajat).",
+            "en": "Orthodox Church of Finland. Fasting Days and Periods (Paastopäivät ja -ajat)."
+          },
+          "url": "https://ort.fi/kirkkovuoden-kierto/paastopaivat-ja-ajat/"
+        },
+        {
+          "label": {
+            "uk": "Фінляндська Православна Церква. Парафіяльні розклади богослужінь.",
+            "en": "Orthodox Church of Finland. Parish service schedules."
+          },
+          "url": "https://ort.fi/jumalanpalveluskalenterit/"
+        },
+        {
+          "label": {
+            "uk": "Фінляндська Православна Церква. Богослужбові настанови на 2027 рік.",
+            "en": "Orthodox Church of Finland. Liturgical directives for 2027."
+          },
+          "url": "https://ort.fi/wp-content/uploads/2026/08/Liturgiset_ohjeet_2027.pdf"
+        },
+        {
+          "label": {
+            "uk": "Фінляндська Православна Церква. Богослужбові настанови на 2026 рік.",
+            "en": "Orthodox Church of Finland. Liturgical directives for 2026."
+          },
+          "url": "https://ort.fi/wp-content/uploads/2025/10/Liturgiset_ohjeet_2026.pdf"
+        },
+        {
+          "label": {
+            "uk": "Єпархія Куопіо і Карелії. Про вживання псалмів.",
+            "en": "Diocese of Kuopio and Karelia. On the use of psalms."
+          },
+          "url": "https://ort.fi/kuopionjakarjalanhiippakunta/2025/08/21/psalmien-kaytosta/"
+        },
+        {
+          "label": {
+            "uk": "Єпархія Куопіо й Карелії · Про піст",
+            "en": "Diocese of Kuopio and Karelia · On fasting"
+          },
+          "url": "https://ort.fi/kuopionjakarjalanhiippakunta/2025/11/13/paastosta/"
+        },
+        {
+          "label": {
+            "uk": "Єпархія Куопіо й Карелії · Про календар",
+            "en": "Diocese of Kuopio and Karelia · On the calendar"
+          },
+          "url": "https://ort.fi/kuopionjakarjalanhiippakunta/2025/08/31/kalenterista/"
+        },
+        {
+          "label": {
+            "uk": "Фінляндська Православна Церква · Вінчання",
+            "en": "Orthodox Church of Finland · Weddings"
+          },
+          "url": "https://ort.fi/juhlahetket/avioliittoon-vihkiminen/"
+        },
+        {
+          "label": {
+            "uk": "Фінляндська Православна Церква · Таїнство шлюбу",
+            "en": "Orthodox Church of Finland · The sacrament of marriage"
+          },
+          "url": "https://ort.fi/sakramentit/avioliitto/"
+        },
+        {
+          "label": {
+            "uk": "Фінляндська Православна Церква · Літургія Ранішосвячених Дарів",
+            "en": "Orthodox Church of Finland · Liturgy of the Presanctified Gifts"
+          },
+          "url": "https://ort.fi/news/suuren-paaston-aikana-toimitettava-ennenpyhitettyjen-lahjain-liturgia-on-yksi-kirkkomme-liturgisen-elaman-aarteista/"
+        },
+        {
+          "label": {
+            "uk": "Джерельний реєстр фінляндської пасхалії",
+            "en": "Finnish Paschalion source register"
+          },
+          "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/calendar-406-finnish-sources.md"
+        },
+        {
+          "label": {
+            "uk": "Фінляндські уставні приписи й межі даних",
+            "en": "Finnish rubrics and limits of the data"
+          },
+          "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/FINNISH-RULES.md"
+        },
+        {
+          "label": {
+            "uk": "Докладний реєстр читань на 2027 рік",
+            "en": "Detailed readings source register for 2027"
+          },
+          "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/FINNISH-READINGS-2027.md"
+        },
+        {
+          "label": {
+            "uk": "Зіставлення біблійної нумерації",
+            "en": "Bible numbering correspondences"
+          },
+          "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/FINNISH-READING-NUMBERING.md"
+        },
+        {
+          "label": {
+            "uk": "Щоденний реєстр постів на 2027 рік",
+            "en": "Daily fasting register for 2027"
+          },
+          "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/finnish-fasting-2027.tsv"
+        },
+        {
+          "label": {
+            "uk": "Щоденні читання та їхні джерела",
+            "en": "Daily readings and provenance"
+          },
+          "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/finnish-readings-2027.json"
+        }
+      ]
+    },
+    {
+      "id": "fasting",
+      "title": {
+        "uk": "Піст · церковні та практичні настанови",
+        "en": "Fasting · church and practical guidance"
+      },
+      "text": {
+        "uk": "Церковні джерела пояснюють духовний зміст посту, його ступені й ікономію. Медичні та харчові джерела використано лише для загальних порад щодо безпечного постування, а не для встановлення церковного уставу. Поради не є особистим медичним або пастирським приписом.",
+        "en": "Church references explain the spiritual purpose of fasting, fasting degrees and pastoral economia. Medical and nutritional references inform general guidance on safe fasting, not liturgical prescriptions. Guidance does not constitute individual medical or pastoral advice."
+      },
+      "links": [
+        {
+          "label": {
+            "uk": "Православна Церква в Америці · Устав посту та суцільні седмиці",
+            "en": "Orthodox Church in America · Fasting & Fast-Free Seasons of the Church"
+          },
+          "url": "https://www.oca.org/liturgics/outlines/fasting-fast-free-seasons-of-the-church"
+        },
+        {
+          "label": {
+            "uk": "Прот. Тома Гопко · Православна віра: піст",
+            "en": "Fr Thomas Hopko · The Orthodox Faith: Fasting"
+          },
+          "url": "https://www.oca.org/orthodoxy/the-orthodox-faith/spirituality/prayer-fasting-and-almsgiving/fasting"
+        },
+        {
+          "label": {
+            "uk": "Святий і Великий Собор · Значення посту та його дотримання нині",
+            "en": "Holy and Great Council · The Importance of Fasting and Its Observance Today"
+          },
+          "url": "https://www.holycouncil.org/fasting"
+        },
+        {
+          "label": {
+            "uk": "Грецька православна архиєпархія Америки · Здоровий піст",
+            "en": "Greek Orthodox Archdiocese of America · Healthy Fasting: A Practice for All Ages"
+          },
+          "url": "https://www.goarch.org/-/healthy-fasting-a-practice-for-all-ages"
+        },
+        {
+          "label": {
+            "uk": "NHS · Рослинне харчування",
+            "en": "NHS · The vegan diet"
+          },
+          "url": "https://www.nhs.uk/live-well/eat-well/how-to-eat-a-balanced-diet/the-vegan-diet/"
+        },
+        {
+          "label": {
+            "uk": "NHS · Вода, напої й достатнє пиття",
+            "en": "NHS · Water, drinks and hydration"
+          },
+          "url": "https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/water-drinks-nutrition/"
+        },
+        {
+          "label": {
+            "uk": "NHS Specialist Pharmacy Service · Безпечне вживання ліків під час посту",
+            "en": "NHS Specialist Pharmacy Service · Optimising medicines during fasting"
+          },
+          "url": "https://sps.nhs.uk/articles/optimising-medicines-during-fasting/"
+        },
+        {
+          "label": {
+            "uk": "ВООЗ · Алкоголь",
+            "en": "WHO · Alcohol"
+          },
+          "url": "https://www.who.int/news-room/fact-sheets/detail/alcohol"
+        }
+      ]
+    },
+    {
+      "id": "lives",
+      "title": {
+        "uk": "Житія святих і церковна історія",
+        "en": "Lives of the saints and church history"
+      },
+      "text": {
+        "uk": "Початкові джерела: «Благовіст», «Наша Парафія», Православна Церква в Америці, Харківська духовна семінарія, Києво-Печерський патерик, «Православна енциклопедія», Athos Guide, Музей Києво-Могилянської академії; згодом долучено першоджерела й історичні дослідження. Для початкового англійського перекладу використовували HPLT та OPUS. Двомовну літературну й історичну вичитку корпусу завершено; окремо уточнено особи й датування. Історичні факти, церковне передання та непевні відомості розрізнено. Повнота доступних офлайн текстів залежить від установленого видання. Джерела окремих житій збережено у поетапних реєстрах, а не зведено лише до цього переліку.",
+        "en": "Initial sources: Blahovist, Nasha Parafiia, Orthodox Church in America, Kharkiv Theological Seminary, Kyiv-Pechersk Patericon, Orthodox Encyclopaedia, Athos Guide, and the Kyiv-Mohyla Academy Museum; primary sources and historical scholarship were added during review. HPLT and OPUS were used for the initial English translation. Bilingual literary and historical review of the corpus is complete; identities and dates were subsequently refined. Historical evidence, church tradition and uncertain details are distinguished. Offline text coverage depends on the installed edition. The individual references are recorded in the stage-by-stage source registers, not merely in this list."
+      },
+      "links": [
+        {
+          "label": {
+            "uk": "Підсумковий редакційний звіт",
+            "en": "Final editorial report"
+          },
+          "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/editorial-384.md"
+        },
+        {
+          "label": {
+            "uk": "Повний реєстр вичитки",
+            "en": "Complete editorial register"
+          },
+          "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/review-384.tsv"
+        },
+        {
+          "label": {
+            "uk": "Уточнення датування житій",
+            "en": "Chronology review"
+          },
+          "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/calendar-398-life-chronology.md"
+        },
+        {
+          "label": {
+            "uk": "Джерела уточнених осіб",
+            "en": "Identity corrections and sources"
+          },
+          "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/calendar-398-life-errata.md"
+        },
+        {
+          "label": {
+            "uk": "Реєстр дат і століть",
+            "en": "Register of lifetimes and centuries"
+          },
+          "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/calendar-398-life-periods.tsv"
+        }
+      ]
+    },
+    {
+      "id": "scripture",
+      "title": {
+        "uk": "Святе Письмо, богослужбові книги й Отці Церкви",
+        "en": "Scripture, liturgical books and the Church Fathers"
+      },
+      "text": {
+        "uk": "Українські біблійні читання й Псалтир — за перекладом Патріярха Філарета (УПЦ КП); англійські — Updated Brenton English Septuagint та American Standard Version Byzantine Text. Біблійні тексти подано за нумерацією відповідного видання. Богослужбові книги мають власні джерельні видання; джерела, видання й умови використання тлумачень зазначено в читачі біля твору. Ці відомості не є загальною ліцензією всього корпусу.",
+        "en": "Ukrainian Bible readings and the Psalter use the translation of Patriarch Filaret (UOC-KP); English readings use the Updated Brenton English Septuagint and American Standard Version Byzantine Text. Bible passages follow the numbering of their respective editions. Liturgical books have their own source editions; patristic commentaries retain their sources, editions and terms of use beside each work in the reader. These details are not a blanket licence for the entire corpus."
+      },
+      "links": [
+        {
+          "label": {
+            "uk": "Біблія · окремий двомовний читач",
+            "en": "Bible · separate bilingual reader"
+          },
+          "url": "https://famous37.github.io/bibliia-upckp-android/"
+        },
+        {
+          "label": {
+            "uk": "«Наша Парафія» · Богослужбові книги",
+            "en": "Nasha Parafiia · Liturgical books"
+          },
+          "url": "https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/"
+        },
+        {
+          "label": {
+            "uk": "Служебник · «Навчальні відомості», розділ «Колір риз»",
+            "en": "Liturgikon · Instructional notes, Vestment colours"
+          },
+          "url": "https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/sluzhebnyk/navchalni-vidomosti/"
+        },
+        {
+          "label": {
+            "uk": "Православна Церква в Америці · Богослужбові тексти",
+            "en": "Orthodox Church in America · Service texts"
+          },
+          "url": "https://www.oca.org/liturgics/service-texts"
+        },
+        {
+          "label": {
+            "uk": "All Saints of North America · Октоїх",
+            "en": "All Saints of North America · Octoechos"
+          },
+          "url": "https://www.st-sergius.org/services2.html"
+        },
+        {
+          "label": {
+            "uk": "All Saints of North America · Загальна Мінея",
+            "en": "All Saints of North America · General Menaion"
+          },
+          "url": "https://www.st-sergius.org/services3.html"
+        },
+        {
+          "label": {
+            "uk": "All Saints of North America · Мінея",
+            "en": "All Saints of North America · Menaion"
+          },
+          "url": "https://www.st-sergius.org/services4.html"
+        },
+        {
+          "label": {
+            "uk": "All Saints of North America · Тріодь Квітна",
+            "en": "All Saints of North America · Pentecostarion"
+          },
+          "url": "https://www.st-sergius.org/services5.html"
+        },
+        {
+          "label": {
+            "uk": "All Saints of North America · Тріодь Постова",
+            "en": "All Saints of North America · Lenten Triodion"
+          },
+          "url": "https://www.st-sergius.org/services6.html"
+        }
+      ]
+    }
+  ],
+  "lifeStages": [
+    {
+      "label": {
+        "uk": "Етап 241",
+        "en": "Stage 241"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-241.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 253",
+        "en": "Stage 253"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-253.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 255",
+        "en": "Stage 255"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-255.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 259",
+        "en": "Stage 259"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-259.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 260",
+        "en": "Stage 260"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-260.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 262",
+        "en": "Stage 262"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-262.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 263",
+        "en": "Stage 263"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-263.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 265",
+        "en": "Stage 265"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-265.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 266",
+        "en": "Stage 266"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-266.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 267",
+        "en": "Stage 267"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-267.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 268",
+        "en": "Stage 268"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-268.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 269",
+        "en": "Stage 269"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-269.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 270",
+        "en": "Stage 270"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-270.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 271",
+        "en": "Stage 271"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-271.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 273",
+        "en": "Stage 273"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-273.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 274",
+        "en": "Stage 274"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-274.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 275",
+        "en": "Stage 275"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-275.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 276",
+        "en": "Stage 276"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-276.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 277",
+        "en": "Stage 277"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-277.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 278",
+        "en": "Stage 278"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-278.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 279",
+        "en": "Stage 279"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-279.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 280",
+        "en": "Stage 280"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-280.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 281",
+        "en": "Stage 281"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-281.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 282",
+        "en": "Stage 282"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-282.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 283",
+        "en": "Stage 283"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-283.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 284",
+        "en": "Stage 284"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-284.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 285",
+        "en": "Stage 285"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-285.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 286",
+        "en": "Stage 286"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-286.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 287",
+        "en": "Stage 287"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-287.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 289",
+        "en": "Stage 289"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-289.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 290",
+        "en": "Stage 290"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-290.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 291",
+        "en": "Stage 291"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-291.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 292",
+        "en": "Stage 292"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-292.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 293",
+        "en": "Stage 293"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-293.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 295",
+        "en": "Stage 295"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-295.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 296",
+        "en": "Stage 296"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-296.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 297",
+        "en": "Stage 297"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-297.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 298",
+        "en": "Stage 298"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-298.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 299",
+        "en": "Stage 299"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-299.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 300",
+        "en": "Stage 300"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-300.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 302",
+        "en": "Stage 302"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-302.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 303",
+        "en": "Stage 303"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-303.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 304",
+        "en": "Stage 304"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-304.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 305",
+        "en": "Stage 305"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-305.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 306",
+        "en": "Stage 306"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-306.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 307",
+        "en": "Stage 307"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-307.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 308",
+        "en": "Stage 308"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-308.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 309",
+        "en": "Stage 309"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-309.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 310",
+        "en": "Stage 310"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-310.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 311",
+        "en": "Stage 311"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-311.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 313",
+        "en": "Stage 313"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-313.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 314",
+        "en": "Stage 314"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-314.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 315",
+        "en": "Stage 315"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-315.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 316",
+        "en": "Stage 316"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-316.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 317",
+        "en": "Stage 317"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-317.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 318",
+        "en": "Stage 318"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-318.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 319",
+        "en": "Stage 319"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-319.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 320",
+        "en": "Stage 320"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-320.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 321",
+        "en": "Stage 321"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-321.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 322",
+        "en": "Stage 322"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-322.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 323",
+        "en": "Stage 323"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-323.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 324",
+        "en": "Stage 324"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-324.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 325",
+        "en": "Stage 325"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-325.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 326",
+        "en": "Stage 326"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-326.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 327",
+        "en": "Stage 327"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-327.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 328",
+        "en": "Stage 328"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-328.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 329",
+        "en": "Stage 329"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-329.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 330",
+        "en": "Stage 330"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-330.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 331",
+        "en": "Stage 331"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-331.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 332",
+        "en": "Stage 332"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-332.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 333",
+        "en": "Stage 333"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-333.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 334",
+        "en": "Stage 334"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-334.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 335",
+        "en": "Stage 335"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-335.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 336",
+        "en": "Stage 336"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-336.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 337",
+        "en": "Stage 337"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-337.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 338",
+        "en": "Stage 338"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-338.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 339",
+        "en": "Stage 339"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-339.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 340",
+        "en": "Stage 340"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-340.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 341",
+        "en": "Stage 341"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-341.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 342",
+        "en": "Stage 342"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-342.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 343",
+        "en": "Stage 343"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-343.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 344",
+        "en": "Stage 344"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-344.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 345",
+        "en": "Stage 345"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-345.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 346",
+        "en": "Stage 346"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-346.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 347",
+        "en": "Stage 347"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-347.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 348",
+        "en": "Stage 348"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-348.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 349",
+        "en": "Stage 349"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-349.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 350",
+        "en": "Stage 350"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-350.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 351",
+        "en": "Stage 351"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-351.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 352",
+        "en": "Stage 352"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-352.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 353",
+        "en": "Stage 353"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-353.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 354",
+        "en": "Stage 354"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-354.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 355",
+        "en": "Stage 355"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-355.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 356",
+        "en": "Stage 356"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-356.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 357",
+        "en": "Stage 357"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-357.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 358",
+        "en": "Stage 358"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-358.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 359",
+        "en": "Stage 359"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-359.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 360",
+        "en": "Stage 360"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-360.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 361",
+        "en": "Stage 361"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-361.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 362",
+        "en": "Stage 362"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-362.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 363",
+        "en": "Stage 363"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-363.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 364",
+        "en": "Stage 364"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-364.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 365",
+        "en": "Stage 365"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-365.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 366",
+        "en": "Stage 366"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-366.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 367",
+        "en": "Stage 367"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-367.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 368",
+        "en": "Stage 368"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-368.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 369",
+        "en": "Stage 369"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-369.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 370",
+        "en": "Stage 370"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-370.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 371",
+        "en": "Stage 371"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-371.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 372",
+        "en": "Stage 372"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-372.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 373",
+        "en": "Stage 373"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-373.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 374",
+        "en": "Stage 374"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-374.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 375",
+        "en": "Stage 375"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-375.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 376",
+        "en": "Stage 376"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-376.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 377",
+        "en": "Stage 377"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-377.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 378",
+        "en": "Stage 378"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-378.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 379",
+        "en": "Stage 379"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-379.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 380",
+        "en": "Stage 380"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-380.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 382",
+        "en": "Stage 382"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-382.md"
+    },
+    {
+      "label": {
+        "uk": "Етап 383",
+        "en": "Stage 383"
+      },
+      "url": "https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/sources-383.md"
+    }
+  ],
+  "printArt": [
+    {
+      "id": "agapitus_kyiv_caves",
+      "title": {
+        "uk": "Преподобний Агапіт Києво-Печерський, лікар безвідплатний",
+        "en": "St Agapitus of the Kyiv Caves, unmercenary physician"
+      },
+      "entries": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:%D0%90%D0%B3%D0%B0%D0%BF%D0%B8%D1%82_%D0%91%D0%B5%D0%B7%D0%BC%D0%B5%D0%B4%D0%BD%D0%B8%D0%BA_%D0%9F%D0%B5%D1%87%D0%B5%D1%80%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BA.jpg",
+          "artist": "Unknown authorUnknown author",
+          "license": "Public domain",
+          "licenseUrl": "",
+          "changes": {
+            "uk": "Обрізання сторонніх полів за потреби, оптимізація WebP без збільшення розміру; див. маніфест партії.",
+            "en": "Crop extraneous margins as needed, WebP optimisation without upscaling; see the batch manifest."
+          }
+        }
+      ]
+    },
+    {
+      "id": "all_saints",
+      "title": {
+        "uk": "Собор усіх святих",
+        "en": "Synaxis of All Saints"
+      },
+      "entries": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:All_Saints_Icon_in_Ano_Melas_Gorno_Statitsa_1877.jpg",
+          "artist": "Unknown authorUnknown author",
+          "license": "Public domain",
+          "licenseUrl": "",
+          "changes": {
+            "uk": "Обрізання сторонніх полів за потреби, оптимізація WebP без збільшення розміру; див. маніфест партії.",
+            "en": "Crop extraneous margins as needed, WebP optimisation without upscaling; see the batch manifest."
+          }
+        }
+      ]
+    },
+    {
+      "id": "annunciation",
+      "title": {
+        "uk": "Благовіщення",
+        "en": "Annunciation"
+      },
+      "entries": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Tzanfournaris_Emmanuel_-_The_Annunciation_-_Google_Art_Project.jpg",
+          "artist": "Emmanuel Tzanfournaris",
+          "license": "Public domain",
+          "licenseUrl": "",
+          "changes": {
+            "uk": "Попереднє ручне обрізання полів; перетворення з керуванням кольором на sRGB; зменшення розміру тільки за потреби; кодування WebP; без ґенеративної реставрації.",
+            "en": "Prior manual margin crop; color-managed sRGB conversion; downsample only as necessary; WebP encoding; no generative restoration"
+          }
+        }
+      ]
+    },
+    {
+      "id": "archangel_michael",
+      "title": {
+        "uk": "Архистратиг Михаїл",
+        "en": "Archangel Michael"
+      },
+      "entries": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Icon_of_S._Michael_(N._Jerusalem).jpg",
+          "artist": "Anonymous Russian icon painter (before 1917) Public domain image (according to PD-Russia-expired )",
+          "license": "Public domain",
+          "licenseUrl": "",
+          "changes": {
+            "uk": "Попереднє ручне обрізання полів; перетворення з керуванням кольором на sRGB; зменшення розміру тільки за потреби; кодування WebP; без ґенеративної реставрації.",
+            "en": "Prior manual margin crop; color-managed sRGB conversion; downsample only as necessary; WebP encoding; no generative restoration"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ascension",
+      "title": {
+        "uk": "Вознесіння Господнє",
+        "en": "Ascension of the Lord"
+      },
+      "entries": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Tzanfournaris_Emmanuel_-_The_Ascension_-_Google_Art_Project.jpg",
+          "artist": "Emmanuel Tzanfournaris",
+          "license": "Public domain",
+          "licenseUrl": "",
+          "changes": {
+            "uk": "Попереднє ручне обрізання полів; перетворення з керуванням кольором на sRGB; зменшення розміру тільки за потреби; кодування WebP; без ґенеративної реставрації.",
+            "en": "Prior manual margin crop; color-managed sRGB conversion; downsample only as necessary; WebP encoding; no generative restoration"
+          }
+        }
+      ]
+    },
+    {
+      "id": "baptism",
+      "title": {
+        "uk": "Богоявлення",
+        "en": "Theophany"
+      },
+      "entries": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:%C3%89cole_de_(%C3%89cole_bulgare)_Bulgarie_-_Le_Bapt%C3%AAme_du_Christ_-_PPP4892_-_Mus%C3%A9e_des_Beaux-Arts_de_la_ville_de_Paris.jpg",
+          "artist": "School of Bulgaria",
+          "license": "Public domain",
+          "licenseUrl": "",
+          "changes": {
+            "uk": "Попереднє ручне обрізання полів; перетворення з керуванням кольором на sRGB; зменшення розміру тільки за потреби; кодування WebP; без ґенеративної реставрації.",
+            "en": "Prior manual margin crop; color-managed sRGB conversion; downsample only as necessary; WebP encoding; no generative restoration"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bartholomew_barnabas",
+      "title": {
+        "uk": "Апостоли Варфоломій і Варнава",
+        "en": "Ss Bartholomew and Barnabas"
+      },
+      "entries": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:The_Apostle_Bartholomew_Emmanuel_Tzanes.png",
+          "artist": "Emmanuel Tzanes",
+          "license": "Public domain",
+          "licenseUrl": "",
+          "changes": {
+            "uk": "Обрізання сторонніх полів за потреби, оптимізація WebP без збільшення розміру; див. маніфест партії.",
+            "en": "Crop extraneous margins as needed, WebP optimisation without upscaling; see the batch manifest."
+          }
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:St._Barnabas-Ikone.jpg",
+          "artist": "Gerhard Haubold",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+          "changes": {
+            "uk": "Обрізання сторонніх полів за потреби, оптимізація WebP без збільшення розміру; див. маніфест партії.",
+            "en": "Crop extraneous margins as needed, WebP optimisation without upscaling; see the batch manifest."
+          }
+        }
+      ]
+    },
+    {
+      "id": "beheading_john",
+      "title": {
+        "uk": "Усікновення глави Іоана Предтечі",
+        "en": "Beheading of St John the Forerunner"
+      },
+      "entries": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:The_Beheading_of_St_John_the_Baptist_-_Google_Art_Project.jpg",
+          "artist": "unknown artist",
+          "license": "Public domain",
+          "licenseUrl": "",
+          "changes": {
+            "uk": "Попереднє ручне обрізання полів; перетворення з керуванням кольором на sRGB; зменшення розміру тільки за потреби; кодування WebP; без ґенеративної реставрації.",
+            "en": "Prior manual margin crop; color-managed sRGB conversion; downsample only as necessary; WebP encoding; no generative restoration"
+          }
+        }
+      ]
+    },
+    {
+      "id": "circumcision",
+      "title": {
+        "uk": "Обрізання Господнє",
+        "en": "Circumcision of the Lord"
+      },
+      "entries": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:%D0%90%D0%B1%D1%80%D0%B0%D0%B7%D0%B0%D0%BD%D0%BD%D0%B5_%D0%93%D0%B0%D1%81%D0%BF%D0%BE%D0%B4%D0%BD%D1%8F%D0%B5._%D0%96%D0%B0%D0%B1%D1%96%D0%BD%D0%BA%D0%B0.jpg",
+          "artist": "Не зазначено в метаданих",
+          "license": "Public domain",
+          "licenseUrl": "",
+          "changes": {
+            "uk": "Обрізання сторонніх полів за потреби, оптимізація WebP без збільшення розміру; див. маніфест партії.",
+            "en": "Crop extraneous margins as needed, WebP optimisation without upscaling; see the batch manifest."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "title": {
+        "uk": "Воздвиження Чесного Хреста",
+        "en": "Exaltation of the Precious Cross"
+      },
+      "entries": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:0103Hb._%D0%9A%D1%80%D0%B5%D1%81%D1%82%D0%BE%D0%B2%D0%BE%D0%B7%D0%B4%D0%B2%D0%B8%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5,_XVI.jpg",
+          "artist": "Unknown authorUnknown author",
+          "license": "Public domain",
+          "licenseUrl": "",
+          "changes": {
+            "uk": "Обрізання сторонніх полів за потреби, оптимізація WebP без збільшення розміру; див. маніфест партії.",
+            "en": "Crop extraneous margins as needed, WebP optimisation without upscaling; see the batch manifest."
+          }
+        }
+      ]
+    },
+    {
+      "id": "demetrius",
+      "title": {
+        "uk": "Великомученик Димитрій Солунський",
+        "en": "St Demetrius of Thessalonica"
+      },
+      "entries": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:St_Dimitrios_-_Google_Art_Project.jpg",
+          "artist": "unknown artist",
+          "license": "Public domain",
+          "licenseUrl": "",
+          "changes": {
+            "uk": "Попереднє ручне обрізання полів; перетворення з керуванням кольором на sRGB; зменшення розміру тільки за потреби; кодування WebP; без ґенеративної реставрації.",
+            "en": "Prior manual margin crop; color-managed sRGB conversion; downsample only as necessary; WebP encoding; no generative restoration"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dormition",
+      "title": {
+        "uk": "Успіння Богородиці",
+        "en": "Dormition of the Theotokos"
+      },
+      "entries": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Dormition_of_the_Virgin_Mary_Sinai.jpg",
+          "artist": "Не зазначено в метаданих",
+          "license": "Public domain",
+          "licenseUrl": "",
+          "changes": {
+            "uk": "Попереднє ручне обрізання полів; перетворення з керуванням кольором на sRGB; зменшення розміру тільки за потреби; кодування WebP; без ґенеративної реставрації.",
+            "en": "Prior manual margin crop; color-managed sRGB conversion; downsample only as necessary; WebP encoding; no generative restoration"
+          }
+        }
+      ]
+    },
+    {
+      "id": "elijah",
+      "title": {
+        "uk": "Пророк Ілля",
+        "en": "Prophet Elijah"
+      },
+      "entries": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Grecia,_profeta_elia,_1690-1710_ca.jpg",
+          "artist": "Francesco Bini",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "changes": {
+            "uk": "Попереднє ручне обрізання полів; перетворення з керуванням кольором на sRGB; зменшення розміру тільки за потреби; кодування WebP; без ґенеративної реставрації.",
+            "en": "Prior manual margin crop; color-managed sRGB conversion; downsample only as necessary; WebP encoding; no generative restoration"
+          }
+        }
+      ]
+    },
+    {
+      "id": "george",
+      "title": {
+        "uk": "Святий Георгій",
+        "en": "St George"
+      },
+      "entries": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Chanter_Angelos_Akotandos_-_St_George_on_Horseback,_Slaying_the_Dragon_-_Google_Art_Project.jpg",
+          "artist": "chanter Angelos Akotandos (1400 - 1457) Details on Google Art Project",
+          "license": "Public domain",
+          "licenseUrl": "",
+          "changes": {
+            "uk": "Попереднє ручне обрізання полів; перетворення з керуванням кольором на sRGB; зменшення розміру тільки за потреби; кодування WebP; без ґенеративної реставрації.",
+            "en": "Prior manual margin crop; color-managed sRGB conversion; downsample only as necessary; WebP encoding; no generative restoration"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gregory_palamas",
+      "title": {
+        "uk": "Святитель Григорій Палама",
+        "en": "St Gregory Palamas"
+      },
+      "entries": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:%D0%93%D1%80%D0%B8%D0%B3%D0%BE%D1%80%D0%B8%D0%B9_%D0%9F%D0%B0%D0%BB%D0%B0%D0%BC%D0%B0_14%D0%B2.jpg",
+          "artist": "Unknown",
+          "license": "Public domain",
+          "licenseUrl": "",
+          "changes": {
+            "uk": "Попереднє ручне обрізання полів; перетворення з керуванням кольором на sRGB; зменшення розміру тільки за потреби; кодування WebP; без ґенеративної реставрації.",
+            "en": "Prior manual margin crop; color-managed sRGB conversion; downsample only as necessary; WebP encoding; no generative restoration"
+          }
+        }
+      ]
+    },
+    {
+      "id": "john_climacus",
+      "title": {
+        "uk": "Преподобний Іоан Ліствичник",
+        "en": "St John Climacus"
+      },
+      "entries": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:The_Ladder_of_Divine_Ascent-Sinai.jpg",
+          "artist": "Unknown artist Unknown artist",
+          "license": "Public domain",
+          "licenseUrl": "",
+          "changes": {
+            "uk": "Попереднє ручне обрізання полів; перетворення з керуванням кольором на sRGB; зменшення розміру тільки за потреби; кодування WebP; без ґенеративної реставрації.",
+            "en": "Prior manual margin crop; color-managed sRGB conversion; downsample only as necessary; WebP encoding; no generative restoration"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lazarus_raising",
+      "title": {
+        "uk": "Воскресіння Лазаря",
+        "en": "Raising of Lazarus"
+      },
+      "entries": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:The_Raising_of_Lazarus_(Byzantine_and_Christian_Museum_of_Athens,_1-15-2023).jpg",
+          "artist": "George E. Koronaios",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "changes": {
+            "uk": "Попереднє ручне обрізання полів; перетворення з керуванням кольором на sRGB; зменшення розміру тільки за потреби; кодування WebP; без ґенеративної реставрації.",
+            "en": "Prior manual margin crop; color-managed sRGB conversion; downsample only as necessary; WebP encoding; no generative restoration"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mary_egypt",
+      "title": {
+        "uk": "Преподобна Марія Єгипетська",
+        "en": "St Mary of Egypt"
+      },
+      "entries": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%80%D0%B8%D1%8F_%D0%95%D0%B3%D0%B8%D0%BF%D0%B5%D1%82%D1%81%D0%BA%D0%B0%D1%8F_%D1%81_%D0%B6%D0%B8%D1%82%D0%B8%D0%B5%D0%BC_%D0%B2_16_%D0%BA%D0%BB%D0%B5%D0%B9%D0%BC%D0%B0%D1%85.jpg",
+          "artist": "Богатырев Иван Васильевич",
+          "license": "Public domain",
+          "licenseUrl": "",
+          "changes": {
+            "uk": "Обрізання сторонніх полів за потреби, оптимізація WebP без збільшення розміру; див. маніфест партії.",
+            "en": "Crop extraneous margins as needed, WebP optimisation without upscaling; see the batch manifest."
+          }
+        }
+      ]
+    },
+    {
+      "id": "meeting",
+      "title": {
+        "uk": "Стрітення Господнє",
+        "en": "Meeting of the Lord"
+      },
+      "entries": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:The_Presentation_in_the_Temple_MET_DT242201.jpg",
+          "artist": "anonymous",
+          "license": "CC0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "changes": {
+            "uk": "Попереднє ручне обрізання полів; перетворення з керуванням кольором на sRGB; зменшення розміру тільки за потреби; кодування WebP; без ґенеративної реставрації.",
+            "en": "Prior manual margin crop; color-managed sRGB conversion; downsample only as necessary; WebP encoding; no generative restoration"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nativity",
+      "title": {
+        "uk": "Різдво Христове",
+        "en": "Nativity of Christ"
+      },
+      "entries": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Moskos_Ilias_-_The_Nativity_-_Google_Art_Project.jpg",
+          "artist": "Moskos Ilias (1649 - 1687) Details on Google Art Project",
+          "license": "Public domain",
+          "licenseUrl": "",
+          "changes": {
+            "uk": "Попереднє ручне обрізання полів; перетворення з керуванням кольором на sRGB; зменшення розміру тільки за потреби; кодування WebP; без ґенеративної реставрації.",
+            "en": "Prior manual margin crop; color-managed sRGB conversion; downsample only as necessary; WebP encoding; no generative restoration"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nativity_john_baptist",
+      "title": {
+        "uk": "Різдво Іоана Предтечі",
+        "en": "Nativity of St John the Baptist"
+      },
+      "entries": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:%CE%93%CE%B5%CE%BD%CE%AD%CF%83%CE%B9%CE%BF_%CF%84%CE%BF%CF%85_%CE%A0%CF%81%CE%BF%CE%B4%CF%81%CF%8C%CE%BC%CE%BF%CF%85_(1670)_7692_cropped.jpg",
+          "artist": "C messier",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "changes": {
+            "uk": "Попереднє ручне обрізання полів; перетворення з керуванням кольором на sRGB; зменшення розміру тільки за потреби; кодування WebP; без ґенеративної реставрації.",
+            "en": "Prior manual margin crop; color-managed sRGB conversion; downsample only as necessary; WebP encoding; no generative restoration"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nativity_mary",
+      "title": {
+        "uk": "Різдво Богородиці",
+        "en": "Nativity of the Theotokos"
+      },
+      "entries": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Adrianoupolitis_Konstantinos_-_The_Birth_of_the_Virgin_-_Google_Art_Project.jpg",
+          "artist": "Adrianoupolitis Konstantinos Details on Google Art Project",
+          "license": "Public domain",
+          "licenseUrl": "",
+          "changes": {
+            "uk": "Попереднє ручне обрізання полів; перетворення з керуванням кольором на sRGB; зменшення розміру тільки за потреби; кодування WebP; без ґенеративної реставрації.",
+            "en": "Prior manual margin crop; color-managed sRGB conversion; downsample only as necessary; WebP encoding; no generative restoration"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nicholas",
+      "title": {
+        "uk": "Святитель Миколай",
+        "en": "St Nicholas"
+      },
+      "entries": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Ecole_cr%C3%A9toise_-_Saint_Nicolas_-_PPP4871_-_Mus%C3%A9e_des_Beaux-Arts_de_la_ville_de_Paris.jpg",
+          "artist": "School of Crete",
+          "license": "Public domain",
+          "licenseUrl": "",
+          "changes": {
+            "uk": "Попереднє ручне обрізання полів; перетворення з керуванням кольором на sRGB; зменшення розміру тільки за потреби; кодування WebP; без ґенеративної реставрації.",
+            "en": "Prior manual margin crop; color-managed sRGB conversion; downsample only as necessary; WebP encoding; no generative restoration"
+          }
+        }
+      ]
+    },
+    {
+      "id": "olha",
+      "title": {
+        "uk": "Рівноапостольна княгиня Ольга",
+        "en": "Equal-to-the-Apostles Princess Olga"
+      },
+      "entries": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Princess_Olga_-_Google_Art_Project.jpg",
+          "artist": "Unknown",
+          "license": "Public domain",
+          "licenseUrl": "",
+          "changes": {
+            "uk": "Обрізання сторонніх полів за потреби, оптимізація WebP без збільшення розміру; див. маніфест партії.",
+            "en": "Crop extraneous margins as needed, WebP optimisation without upscaling; see the batch manifest."
+          }
+        }
+      ]
+    },
+    {
+      "id": "palm",
+      "title": {
+        "uk": "Вхід Господній у Єрусалим",
+        "en": "Entry of the Lord into Jerusalem"
+      },
+      "entries": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Icon_depicting_the_Entry_into_Jerusalem_(Byzantine_and_Christian_Museum_of_Athens,_1-15-2023).jpg",
+          "artist": "George E. Koronaios",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "changes": {
+            "uk": "Попереднє ручне обрізання полів; перетворення з керуванням кольором на sRGB; зменшення розміру тільки за потреби; кодування WebP; без ґенеративної реставрації.",
+            "en": "Prior manual margin crop; color-managed sRGB conversion; downsample only as necessary; WebP encoding; no generative restoration"
+          }
+        }
+      ]
+    },
+    {
+      "id": "panteleimon",
+      "title": {
+        "uk": "Великомученик і цілитель Пантелеймон",
+        "en": "St Panteleimon the Healer"
+      },
+      "entries": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:St._Panteleimon_-_Google_Art_Project.jpg",
+          "artist": "Unknown",
+          "license": "Public domain",
+          "licenseUrl": "",
+          "changes": {
+            "uk": "Обрізання сторонніх полів за потреби, оптимізація WebP без збільшення розміру; див. маніфест партії.",
+            "en": "Crop extraneous margins as needed, WebP optimisation without upscaling; see the batch manifest."
+          }
+        }
+      ]
+    },
+    {
+      "id": "pascha",
+      "title": {
+        "uk": "Воскресіння Христове · Зішестя в ад",
+        "en": "Resurrection of Christ · Descent into Hades"
+      },
+      "entries": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Greek_-_Resurrection_of_Christ_-_Google_Art_Project.jpg",
+          "artist": "Greek (-399 - 300) – Artist (Greek) Details on Google Art Project",
+          "license": "Public domain",
+          "licenseUrl": "",
+          "changes": {
+            "uk": "Попереднє ручне обрізання полів; перетворення з керуванням кольором на sRGB; зменшення розміру тільки за потреби; кодування WebP; без ґенеративної реставрації.",
+            "en": "Prior manual margin crop; color-managed sRGB conversion; downsample only as necessary; WebP encoding; no generative restoration"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pentecost",
+      "title": {
+        "uk": "Зіслання Святого Духа",
+        "en": "Descent of the Holy Spirit"
+      },
+      "entries": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Descent_of_the_Holy_Spirit_icon,_12th_century._National_Museum_of_Georgia.jpg",
+          "artist": "Unknown author Unknown author",
+          "license": "Public domain",
+          "licenseUrl": "",
+          "changes": {
+            "uk": "Попереднє ручне обрізання полів; перетворення з керуванням кольором на sRGB; зменшення розміру тільки за потреби; кодування WebP; без ґенеративної реставрації.",
+            "en": "Prior manual margin crop; color-managed sRGB conversion; downsample only as necessary; WebP encoding; no generative restoration"
+          }
+        }
+      ]
+    },
+    {
+      "id": "peter_paul",
+      "title": {
+        "uk": "Апостоли Петро і Павло",
+        "en": "Apostles Peter and Paul"
+      },
+      "entries": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Icon_depicting_the_Apostles_Peter_and_Paul_(Byzantine_and_Christian_Museum_of_Athens,_1-15-2023).jpg",
+          "artist": "George E. Koronaios",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "changes": {
+            "uk": "Попереднє ручне обрізання полів; перетворення з керуванням кольором на sRGB; зменшення розміру тільки за потреби; кодування WebP; без ґенеративної реставрації.",
+            "en": "Prior manual margin crop; color-managed sRGB conversion; downsample only as necessary; WebP encoding; no generative restoration"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pokrov",
+      "title": {
+        "uk": "Покров Пресвятої Богородиці",
+        "en": "Protection of the Theotokos"
+      },
+      "entries": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:IconPokrov_s_PetromKalnyshevskim.png",
+          "artist": "Unknown author Unknown author",
+          "license": "Public domain",
+          "licenseUrl": "",
+          "changes": {
+            "uk": "Попереднє ручне обрізання полів; перетворення з керуванням кольором на sRGB; зменшення розміру тільки за потреби; кодування WebP; без ґенеративної реставрації.",
+            "en": "Prior manual margin crop; color-managed sRGB conversion; downsample only as necessary; WebP encoding; no generative restoration"
+          }
+        }
+      ]
+    },
+    {
+      "id": "presentation",
+      "title": {
+        "uk": "Введення Богородиці у храм",
+        "en": "Entry of the Theotokos into the Temple"
+      },
+      "entries": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Presentation_of_the_Virgin_Mary_(Poulakis).png",
+          "artist": "Theodore Poulakis",
+          "license": "Public domain",
+          "licenseUrl": "",
+          "changes": {
+            "uk": "Обрізання сторонніх полів за потреби, оптимізація WebP без збільшення розміру; див. маніфест партії.",
+            "en": "Crop extraneous margins as needed, WebP optimisation without upscaling; see the batch manifest."
+          }
+        }
+      ]
+    },
+    {
+      "id": "protection_cross",
+      "title": {
+        "uk": "Винесення чесних древ Животворчого Хреста",
+        "en": "Procession of the Precious Wood of the Life-giving Cross"
+      },
+      "entries": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Proishozhdenie_chestnih_drev_(1510).jpeg",
+          "artist": "AnonymousUnknown author",
+          "license": "Public domain",
+          "licenseUrl": "",
+          "changes": {
+            "uk": "Обрізання сторонніх полів за потреби, оптимізація WebP без збільшення розміру; див. маніфест партії.",
+            "en": "Crop extraneous margins as needed, WebP optimisation without upscaling; see the batch manifest."
+          }
+        }
+      ]
+    },
+    {
+      "id": "transfiguration",
+      "title": {
+        "uk": "Преображення Господнє",
+        "en": "Transfiguration of the Lord"
+      },
+      "entries": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:The_Transfiguration_-_Google_Art_Project_(715773).jpg",
+          "artist": "Unknown author Unknown author",
+          "license": "Public domain",
+          "licenseUrl": "",
+          "changes": {
+            "uk": "Попереднє ручне обрізання полів; перетворення з керуванням кольором на sRGB; зменшення розміру тільки за потреби; кодування WebP; без ґенеративної реставрації.",
+            "en": "Prior manual margin crop; color-managed sRGB conversion; downsample only as necessary; WebP encoding; no generative restoration"
+          }
+        }
+      ]
+    },
+    {
+      "id": "triumph_orthodoxy",
+      "title": {
+        "uk": "Торжество Православ’я",
+        "en": "Triumph of Orthodoxy"
+      },
+      "entries": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:The_Restoration_of_the_Icons_-_Google_Art_Project.jpg",
+          "artist": "unknown artist",
+          "license": "Public domain",
+          "licenseUrl": "",
+          "changes": {
+            "uk": "Попереднє ручне обрізання полів; перетворення з керуванням кольором на sRGB; зменшення розміру тільки за потреби; кодування WebP; без ґенеративної реставрації.",
+            "en": "Prior manual margin crop; color-managed sRGB conversion; downsample only as necessary; WebP encoding; no generative restoration"
+          }
+        }
+      ]
+    },
+    {
+      "id": "volodymyr",
+      "title": {
+        "uk": "Рівноапостольний князь Володимир",
+        "en": "Equal-to-the-Apostles Prince Volodymyr"
+      },
+      "entries": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Saint_Vladimir_icon_(GTG,_15_c.).jpg",
+          "artist": "Anonymous Russian icon painter (before 1917) Public domain image (according to PD-Russia-expired )",
+          "license": "Public domain",
+          "licenseUrl": "",
+          "changes": {
+            "uk": "Попереднє ручне обрізання полів; перетворення з керуванням кольором на sRGB; зменшення розміру тільки за потреби; кодування WebP; без ґенеративної реставрації.",
+            "en": "Prior manual margin crop; color-managed sRGB conversion; downsample only as necessary; WebP encoding; no generative restoration"
+          }
+        }
+      ]
+    }
+  ]
+}

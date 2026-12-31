@@ -203,3 +203,15 @@ export function printLivesData({links,editions,copy,builtins,records,style,lang,
  }
  return {days,articles,total};
 }
+
+// The reader and native share menu use the same complete, corrected life.
+export function lifeHeading(title,reviewedPeriod){
+ const name=String(title??'').trim(),period=String(reviewedPeriod??'').trim();
+ if(!period||name===period||name.endsWith(' · '+period))return name;
+ return name?name+' · '+period:period;
+}
+export function lifeShareText(lines,reviewedPeriod){
+ if(!Array.isArray(lines)||!lines.length)return '';
+ return [lifeHeading(lines[0],reviewedPeriod),...lines.slice(1).map(t=>String(t??'').trim()).filter(Boolean)]
+  .filter(Boolean).join('\n\n');
+}

@@ -189,9 +189,6 @@ final class TypikonRules {
         return weekday==1||weekday==3?FastDegree.OIL:FastDegree.STRICT;
     }
     static String fastingGuidance(FastDegree degree,boolean en){
-        String common=en?"This is a traditional dietary guide, not an individual prescription. Local feast and parish rules, seafood and oil practices may differ.":"Це орієнтир традиційного посту, а не особистий припис. Місцеві святкові та храмові правила, вживання морепродуктів і різних олій можуть відрізнятися.";
-        String pastoral=en?"Fasting is joined to prayer, repentance, Scripture, charity and reconciliation (Mt 6:1–18; Is 58:6–7). Avoid judging others. Children, pregnant or nursing women, older people, illness, necessary medicines, demanding work and limited food access call for pastoral and, where appropriate, medical guidance. Do not stop necessary medicines or fluids.":"Піст поєднується з молитвою, покаянням, читанням Писання, милостинею та примиренням (Мф. 6:1–18; Іс. 58:6–7). Не осуджуйте інших. Для дітей, вагітних і матерів, які годують, літніх людей, хворих, за необхідності ліків, важкої праці чи обмеженого доступу до їжі потрібна пастирська, а за потреби й медична порада. Не відмовляйтеся від необхідних ліків чи пиття.";
-        String food=degree==FastDegree.FREE||degree==FastDegree.CHEESE||degree==FastDegree.SPECIAL?"":en?"Fasting food excludes meat, eggs and dairy. Wine permission is not an obligation. ":"Пісна їжа виключає м’ясо, яйця та молочні продукти. Дозвіл вина не є обов’язком його вживати. ";
-        return food+common+"\n\n"+pastoral;
+        return FastingGuidance.forDegree(degree,en);
     }
 }

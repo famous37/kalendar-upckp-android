@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {MAX_JDN,MIN_JDN,gJdn} from '../docs/calendar-core.mjs';
-import {fastingPeriod,countdown,dayFasting,displayFast,visibleRubrics} from '../docs/fasting.mjs';
+import {fastingPeriod,countdown,dayFasting,displayFast,visibleRubrics,guidanceMarkup} from '../docs/fasting.mjs';
 const value=(y,m,d,style='julian')=>fastingPeriod(gJdn(y,m,d),style);
 assert.deepEqual(value(2027,3,14),{active:false,days:1,boundary:gJdn(2027,3,15),name:'Великий піст'});
 assert.deepEqual(value(2027,3,15),{active:true,days:48,boundary:gJdn(2027,5,1),name:'Великий піст'});
@@ -30,7 +30,13 @@ assert(!visibleRubrics(rows,e,'gregorian',tr,true).some(r=>r.text==='Food detail
 const api={tr,fd,esc:String,state:{lang:'en',style:'julian'},androidDetails:()=>JSON.stringify({rows,guidance:'Pastoral care'})};
 assert.match(dayFasting(e,api),/Food detail/);
 assert.match(dayFasting(e,api),/Pastoral care/);
+assert.match(dayFasting(e,{...api,compact:true}),/Pastoral care/);
+const sections='Daily rubric\nOil-free plant food\n\nHydration\nDrink water';
+assert.match(guidanceMarkup(sections,String),/<strong>Daily rubric<\/strong><p>Oil-free plant food<\/p>/);
+assert.match(guidanceMarkup(sections,String),/<strong>Hydration<\/strong><p>Drink water<\/p>/);
+assert.match(guidanceMarkup('A\n<script>',s=>s.replaceAll('<','&lt;')),/&lt;script>/);
 globalThis.localStorage={getItem:()=>'true'};
 assert.doesNotMatch(dayFasting(e,api),/Food detail|no meat|Pastoral care/);
+assert.doesNotMatch(dayFasting(e,{...api,compact:true}),/Food detail|no meat|Pastoral care/);
 delete globalThis.localStorage;
 console.log('Seasonal countdown, inclusive boundaries and dietary privacy passed.');

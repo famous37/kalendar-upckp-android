@@ -117,7 +117,7 @@ export async function linkDay(root,{j,style,lang},tr,esc,fd){
   }catch{/* Optional lives must never block the main calendar. */}
 }
 
-export async function showSaintLibrary({profileKey,lifeTarget,saintRow,state,tr,open,esc,fd,styleLabel,credits,rec,dayHeader,addSaint,back}) {
+export async function showSaintLibrary({profileKey,lifeTarget,saintRow,state,tr,open,esc,fd,styleLabel,credits,rec,dayHeader,addSaint,back,lifeContent,openFullLife}) {
   const {lang,style,j}=state;
   const title=profileKey?tr('Житіє','Life of the saint'):tr('Синаксар','Synaxarion');
   open(title,'<section id="saintLibrary" class="rubrics" style="overflow-wrap:anywhere">'+dayHeader(j)+
@@ -161,11 +161,15 @@ export async function showSaintLibrary({profileKey,lifeTarget,saintRow,state,tr,
       const art=id?'<button type="button" class="result" data-action="plate:'+id+'">'+
         '<img alt="" loading="lazy" width="48" height="60" style="object-fit:contain" src="./data/art/'+id+'.webp">'+
         '<span class="name">'+tr('Відкрити зображення','View artwork')+'<small>'+esc(t.name)+'</small></span></button>':'';
-      const years=(lang==='en'&&s.yearsEn)||s.years;
+      const article=lifeContent?.('@'+s.key),complete=article?.complete===true;
+      const name=complete?article.lines[0]:t.name;
+      const years=complete?(article.period||''):(article?.period||(lang==='en'&&s.yearsEn)||s.years);
+      const completeButton=complete?'<button type="button" class="result" data-library-life="'+esc('@'+s.key)+'">'+
+        '<span class="name">'+tr('Читати повне житіє','Read the full life')+'</span></button>':'';
       const civilDates=byDay?[]:s.dates.map(mmdd=>fixedTarget(today.church[0],mmdd,style))
         .filter(t=>t!==null).map(t=>fd(jdnToGreg(t)));
       const summary=event ? dateLabel(parts(event.date),event.calendar)+'<br>'+esc(event[lang]) :
-        esc(t.name)+' · '+esc(years)+(civilDates.length?'<br><small>'+esc(civilDates.join(' · '))+'</small>':'');
+        esc(name)+(years?' · '+esc(years):'')+(civilDates.length?'<br><small>'+esc(civilDates.join(' · '))+'</small>':'');
       const dates=s.dates.map(mmdd=>{
         const date=[today.church[0],...parts(mmdd)];
         const target=fixedTarget(date[0],mmdd,style);
@@ -180,13 +184,16 @@ export async function showSaintLibrary({profileKey,lifeTarget,saintRow,state,tr,
         return target===null?'':targetLink(target,fd(parts(e.date))+' · '+styleLabel(e.calendar))+'<p>'+esc(e[lang])+'</p>';
       }).join('');
       const content=
-        (event?heading(t.name+' · '+years):'')+art+'<p>'+esc(t.life)+'</p>'+
+        (event?heading(name+(years?' · '+years:'')):'')+art+
+        (complete?completeButton:'<p>'+esc(t.life)+'</p>')+
         heading(tr('Твори та спадщина','Works and legacy'))+'<p>'+esc(t.works)+'</p>'+
         heading(fixed)+dates+(events?heading(history)+events:'');
-      return profileKey?heading(t.name)+line(esc(years))+content:
+      return profileKey?heading(name+(years?' · '+years:''))+content:
         '<details class="rubric-guidance"><summary>'+summary+'</summary>'+content+'</details>';
     };
     root.addEventListener('click',event=>{
+      const full=event.target.closest('button[data-library-life]');
+      if(full){openFullLife?.(full.dataset.libraryLife);return;}
       const button=event.target.closest('button[data-nameday]');
       if(!button)return;
       const {nameday,fixed}=button.dataset;

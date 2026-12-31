@@ -151,7 +151,7 @@ final class LiturgicalDetails {
         TypikonRules.FastDegree guidance=collect(a,date,sections);
         if(sections.showDiet)a.ui.above(sections.body,a.ui.link(R.drawable.ic_leaf,en?"Fasting guidance":"Настанови щодо посту","",()->
             CalendarDialog.message(a,en?"Fasting guidance":"Настанови щодо посту",
-                TypikonRules.fastingGuidance(guidance,en))),12);
+                FastingGuidance.forDay(date,guidance,en))),12);
         CalendarDialog.read(a,en?"Daily readings":"Читання дня",a.ui.scroll(page));
     }
 

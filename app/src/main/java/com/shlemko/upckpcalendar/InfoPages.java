@@ -93,6 +93,7 @@ final class InfoPages {
         page.addView(ui.link(R.drawable.ic_update,a.getString(R.string.updates),BuildConfig.VERSION_NAME,()->UpdateSettings.show(a)));
         ui.rule(page);
         page.addView(ui.link(R.drawable.ic_info,a.getString(R.string.about),"",a::about));
+        page.addView(ui.link(R.drawable.ic_book,a.getString(R.string.licenses),"",()->SourceRegister.show(a)));
         return ui.scroll(root);
     }
     private LinearLayout section(LinearLayout root,int id,int icon,String label,boolean en){
@@ -141,16 +142,9 @@ final class InfoPages {
         aboutSection(page,R.string.about_calendar_heading,R.string.about_traditions);
         aboutSection(page,R.string.about_dedication_heading,R.string.dedication);
         ui.above(page,ui.text(a.getString(R.string.developer_credit),BODY_SP,ui.muted),12);
-        ui.above(page,ui.sectionLabel(a.getString(R.string.about_sources_heading)),16);
         ui.rule(page);
-        ui.above(page,ui.body(CalendarPreferences.language(a).getLanguage().equals("en")?
-                "Lives of the saints · Blahovist, Nasha Parafiia, Orthodox Church in America, Kharkiv Theological Seminary, Kyiv-Pechersk Patericon, Orthodox Encyclopaedia, Athos Guide, Kyiv-Mohyla Academy Museum.\nEnglish edition · Translated from Ukrainian with HPLT and OPUS. Editorial review is ongoing.":
-                "Житія святих · «Благовіст», «Наша Парафія», Православна Церква в Америці, Харківська духовна семінарія, Києво-Печерський патерик, «Православна енциклопедія», Athos Guide, Музей Києво-Могилянської академії.\nАнглійське видання · Переклад з української за допомогою HPLT та OPUS. Триває редакційна перевірка.",ui.ink),10);
-        boolean en=CalendarPreferences.language(a).getLanguage().equals("en");
-        page.addView(ui.link(R.drawable.ic_book,en?"Calendar sources":"Джерела календаря","",()->{
-            a.openArticle();a.showArticleSection(4);
-        }));
-        page.addView(ui.link(R.drawable.ic_book,a.getString(R.string.licenses),"",this::credits));
+        page.addView(ui.link(R.drawable.ic_book,a.getString(R.string.licenses),"",()->SourceRegister.show(a)));
+        page.addView(ui.link(R.drawable.ic_book,CalendarArticle.title(a),"",a::openArticle));
         page.addView(ui.link(R.drawable.ic_info,a.getString(R.string.about_privacy),"",()->ExternalLinks.open(a,ExternalLinks.PRIVACY)));
         return ui.scroll(page);
     }
@@ -161,20 +155,6 @@ final class InfoPages {
         TextView body=ui.text(a.getString(resource),CONTROL_SP,ui.ink);
         body.setLineSpacing(ui.dp(2),1.10f);body.setTextIsSelectable(true);
         ui.above(page,body,spacing);
-    }
-    private void credits() {
-        LinearLayout body=ui.page();ui.pad(body,18,8,18,14);
-        TextView introduction=ui.text(a.getString(R.string.adaptations),CONTROL_SP,ui.ink);
-        introduction.setLineSpacing(ui.dp(2),1.10f);body.addView(introduction);ui.rule(body);
-        java.util.ArrayList<Artwork.Work> works=new java.util.ArrayList<>(Artwork.catalogue(a));
-        java.text.Collator order=java.text.Collator.getInstance(CalendarPreferences.language(a));
-        works.sort((left,right)->order.compare(Artwork.title(left),Artwork.title(right)));
-        for(Artwork.Work work:works)
-            body.addView(ui.link(R.drawable.ic_info,Artwork.title(work),Artwork.credit(work),()->IconViewer.showDetails(a,work)));
-        ui.rule(body);
-        body.addView(ui.link(0,a.getString(R.string.font_credit),"SIL Open Font License 1.1",()->CalendarDialog.message(a,a.getString(R.string.font_credit),Artwork.assetText(a,"fonts/LICENSE.txt"))));
-        body.addView(ui.link(0,a.getString(R.string.liturgical_source),"parafia.org.ua",()->ExternalLinks.open(a,"https://parafia.org.ua/biblioteka/bohosluzhbovi-knyzhky/sluzhebnyk/navchalni-vidomosti/")));
-        CalendarDialog.read(a,a.getString(R.string.licenses),ui.scroll(body));
     }
     static void pascha(MainActivity a,int year) { FeastCalculator.show(a,year); }
 }

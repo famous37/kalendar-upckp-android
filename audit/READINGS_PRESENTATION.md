@@ -1,0 +1,13 @@
+# Source-preserving daily readings presentation
+
+This work changes presentation, not a service appointment. Android and browser share the `ReadingsPresentation` collector over the same `LiturgicalDetails.collect` structured source events already used by print, Gospel widgets and the calendar. Cards are grouped by actual office; rubrics, contextual source qualifiers, parish conditions, and independent supplement sections remain attached. Explicit Finnish source order is preserved; no missing Liturgy is filled by conjecture. Only a genuinely bare Liturgy citation receives the existing language's Apostle/Gospel display label; the original reference passed to the reader is unchanged. The legacy flat export remains available for other consumers.
+
+Android `DailyReadingsUi` and browser `readings-layout.mjs` render service cards with theme-aware type and spacing. Source-only status and notices are outside collapsed sections; general directions are expanded on no-Liturgy dates or when they contain citations. Psalter remains directly linked to its full scheduled-and-offline reader and optional online Bible links. Independent fasting guidance uses the same day's selected source, including Finnish and special Annunciation rules. Hiding dietary detail continues to suppress actual diet text but not marriage, service rank or basic fast summary.
+
+## Checks
+
+* Actual Java modules and locally pinned calendar assets: 30,684 date/style/language presentations for the inclusive 2027–2040 period, all three styles and both languages. Preserved all 284,830 existing source row occurrences and 97,672 exact reference occurrences. Verified 730 Finnish-published and 9,498 Gregorian reference-only status labels; 3,048 cases without a Liturgy section remained as such. Contextual labels were added, not source readings.
+* Five JUnit tests cover the parish condition carried into both services, late conditional Liturgy without falsely qualifying earlier certain Matins, Finnish office order, source-only and omission cues, and non-destructive captions.
+* Three Node tests cover actual HTML serialization semantics: source qualifier deduplication, original composite reference attributes, no fabricated references when no Liturgy is prescribed, offline Psalter route, dietary preference, HTML escaping and guidance structure.
+* Android Java source typecheck (API 36) passed using existing SDK stub/actual dependencies. No Android APK/AAB build or device instrumentation was attempted.
+* `node tools/web-engine/test-readings-presentation.mjs` is an additional integration check for the regenerated browser engine; existing flat details tests remain unchanged.

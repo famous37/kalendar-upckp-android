@@ -90,7 +90,7 @@ final class DayPage {
             }
             if(!layout.visible(section))continue;
             if("readings".equals(section)){
-                target.addView(ui.link(R.drawable.ic_book, en?"Daily readings":"Читання дня","",()->LiturgicalDetails.show(a,date)));
+                target.addView(ui.link(R.drawable.ic_book, en?"Daily readings":"Читання дня","",()->DailyReadingsUi.show(a,date)));
             }else if("service".equals(section)){
                 if(layout.inline()&&!(layout.evening&&date.jdn==ChurchDate.today()&&CalendarMath.supported(date.jdn+1)))
                     target.addView(DayLayout.sheet(a,date));
@@ -104,6 +104,10 @@ final class DayPage {
                     TextView period=ui.metadata(countdown,ui.muted);
                     period.setGravity(Gravity.CENTER);ui.above(target,period,5);
                 }
+                if(!hide)ui.above(target,ui.link(R.drawable.ic_leaf,
+                    en?"Fasting degree and guidance":"Ступінь посту й настанови",
+                    FastingGuidance.dailyLabel(date,en),()->CalendarDialog.message(a,
+                        en?"Fasting guidance":"Настанови щодо посту",FastingGuidance.forDay(date,en))),8);
             }else if("personal".equals(section)){
                 java.util.List<String> events=PersonalCalendar.onDay(a,date);
                 if(!events.isEmpty())ui.above(target,ui.metadata(String.join("\n",events),ui.accent),8);
@@ -124,7 +128,7 @@ final class DayPage {
         LinearLayout actions=ui.row(); actions.setGravity(Gravity.END);
         actions.addView(ui.icon(R.drawable.ic_date_jump,ui.accent,ChurchDate.language.getLanguage().equals("en")?"Go to date":"Перейти до дати",()->a.picker(date.jdn)),ui.box(48,48));
         actions.addView(ui.icon(R.drawable.ic_calculator,ui.accent,a.getString(R.string.feast_calculator),()->FeastCalculator.show(a,date.civil[0])),ui.box(48,48));
-        actions.addView(ui.icon(R.drawable.ic_cross_book,ui.accent,en?"Prayer list and name days":"Пом’яник та іменини",()->PersonalCalendar.show(a)),ui.box(48,48));
+        actions.addView(ui.icon(R.drawable.ic_name_days,ui.accent,en?"Prayer list and name days":"Пом’яник та іменини",()->PersonalCalendar.show(a)),ui.box(48,48));
         actions.addView(ui.icon(R.drawable.ic_share,ui.accent,a.getString(R.string.share_day),a::share),ui.box(48,48));
         footer.addView(actions,ui.box(WRAP,WRAP));
         if(below.getChildCount()==0)return new DayList(a,page,saints,footer);

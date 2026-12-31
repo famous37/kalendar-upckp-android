@@ -141,9 +141,10 @@ final class OfflinePacks {
     }
     private List<Pack> inventory(Context context){
         List<Pack> list=new ArrayList<>();
-        list.add(new Pack(en?"Calendar and rubrics":"Календар та устав",9,"widget-thoughts.json","church-history.json",
+        list.add(new Pack(en?"Calendar and rubrics":"Календар та устав",12,"widget-thoughts.json","church-history.json",
                 "calendar.json","calendar_en_2027.json","lectionary_cycle.json","source_calendar_2018.json",
-                "articles/calendar-uk.json","articles/calendar-en.json","art/credits.json"));
+                "articles/calendar-uk.json","articles/calendar-en.json","art/credits.json",
+                "source-register.json","print-art-attribution.md","qr-license.txt"));
         list.add(new Pack(en?"Built-in lives and links":"Вбудовані житія та покликання",7,
                 "saints-starter.json","saint-links.json","saint-lives-uk.json","saint-lives-en.json","saint-editions.json",
                 "saint-periods.json","saint-life-errata.json"));
@@ -151,7 +152,7 @@ final class OfflinePacks {
         if(shelf!=null)list.add(shelf);
         list.add(new Pack(en?"Readings in Ukrainian":"Читання українською",2,"readings-uk.json","psalter-uk.json"));
         list.add(new Pack(en?"Readings in English":"Читання англійською",2,"readings-en.json","psalter-en.json"));
-        list.add(new Pack(en?"Typefaces":"Шрифти",2,"fonts/NotoSerif-Regular.ttf","fonts/NotoSerif-Bold.ttf"));
+        list.add(new Pack(en?"Typefaces":"Шрифти",3,"fonts/NotoSerif-Regular.ttf","fonts/NotoSerif-Bold.ttf","fonts/LICENSE.txt"));
         for(String lang:new String[]{"uk","en"}){
             String title="uk".equals(lang)?(en?"Commentaries in Ukrainian":"Тлумачення українською"):
                     (en?"Commentaries in English":"Тлумачення англійською");

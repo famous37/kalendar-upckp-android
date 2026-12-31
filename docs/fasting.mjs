@@ -58,13 +58,21 @@ export function visibleRubrics(rows,e,style,tr,hide=hideDiet()){
   }
   return visible;
 }
+// Shared bilingual guidance is exported by the Android engine. Its paragraphs
+// remain selectable and readable offline, without duplicating the fasting rules.
+export function guidanceMarkup(guidance,esc){
+  return String(guidance||'').trim().split(/\n{2,}/).filter(Boolean).map(block=>{
+    const split=block.indexOf('\n');
+    return split<0?'<p>'+esc(block)+'</p>':
+      '<strong>'+esc(block.slice(0,split))+'</strong><p>'+esc(block.slice(split+1))+'</p>';
+  }).join('');
+}
 export function dayFasting(e,{state,tr,esc,fd,androidDetails,compact=false}){
   const hide=hideDiet();
   const general=calendarLabel(e,tr,hide);
   const status=countdown(e.j,state.style,tr,fd);
   let html='<section class="fast-note" data-fasting><p>'+esc(general)+'</p>'+
     (status?'<p style="white-space:pre-line">'+esc(status)+'</p>':'');
-  if(compact)return html+'</section>';
   if(!hide){
     let lines=[],guidance='';
     try{
@@ -77,11 +85,15 @@ export function dayFasting(e,{state,tr,esc,fd,androidDetails,compact=false}){
         if(inFast&&row.kind==='text'&&row.text!==general)lines.push(row.text);
       }
     }catch{/* The calendar and countdown remain available. */}
-    if(lines.length){
+    if(lines.length||guidance){
+      // The full guidance already contains the exact daily rubric; avoid
+      // duplicating it in the compact Day card. Preserve independent row fallback.
+      const rubric=compact&&guidance?'':lines.length?
+        '<strong>'+tr('Типікон · устав дня','Typikon · daily rubric')+'</strong>'+
+        lines.map(value=>'<p>'+esc(value)+'</p>').join(''):'';
       html+='<details class="rubric-guidance"><summary>'+tr('Ступінь посту й настанови','Fasting degree and guidance')+
-        '</summary><strong>'+tr('Типікон · устав дня','Typikon · daily rubric')+'</strong>'+
-        lines.map(value=>'<p>'+esc(value)+'</p>').join('')+
-        (guidance?'<strong>'+tr('Загальні настанови','General guidance')+'</strong><p>'+esc(guidance)+'</p>':'')+'</details>';
+        '</summary><div class="rubrics" style="text-align:start;color:var(--ink);font-size:1rem">'+rubric+
+        guidanceMarkup(guidance,esc)+'</div></details>';
     }
   }
   return html+'</section>';

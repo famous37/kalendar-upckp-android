@@ -86,6 +86,42 @@ public final class WebEngine {
         }
         return b.append("],\"guidance\":").append(q(a.guidance)).append('}').toString();
     }
+    /** The daily reading screen groups the source rows without changing the
+     * legacy flat details export used by other views and tests. */
+    @JSExport public static String readingPresentation(int j,int style,String lang){
+        ChurchDate day=date(j,style,lang);
+        boolean en="en".equals(lang);
+        ReadingsPresentation.Plan plan=ReadingsPresentation.collect(activity,day);
+        StringBuilder out=new StringBuilder("{\"source\":").append(q(plan.source))
+            .append(",\"notices\":").append(strings(plan.notices)).append(",\"offices\":[");
+        boolean first=true;
+        for(int office:plan.offices){
+            if(!first)out.append(',');first=false;
+            out.append("{\"id\":").append(office).append(",\"title\":")
+                .append(q(ReadingsPresentation.title(office,en))).append(",\"groups\":");
+            readingGroups(out,plan.groups(office),en);out.append('}');
+        }
+        out.append("],\"general\":");readingGroups(out,plan.general,en);
+        out.append(",\"supplement\":");readingGroups(out,plan.supplement,en);
+        return out.append(",\"guidance\":").append(q(FastingGuidance.forDay(day,plan.degree,en))).append('}').toString();
+    }
+    private static void readingGroups(StringBuilder out,java.util.List<ReadingsPresentation.Group> groups,boolean en){
+        out.append('[');boolean first=true;
+        for(ReadingsPresentation.Group group:groups){
+            if(!first)out.append(',');first=false;
+            out.append("{\"office\":").append(group.office).append(",\"title\":").append(q(group.title))
+                .append(",\"kind\":").append(q(group.kind)).append(",\"psalter\":").append(ReadingsPresentation.psalter(group,en))
+                .append(",\"fasting\":").append(ReadingsPresentation.fasting(group,en)).append(",\"rows\":[");
+            boolean firstRow=true;
+            for(ReadingsPresentation.Row row:group.rows){
+                if(!firstRow)out.append(',');firstRow=false;
+                out.append("{\"kind\":").append(q(row.kind)).append(",\"text\":").append(q(row.text))
+                    .append(",\"caption\":").append(q(ReadingsPresentation.caption(row.text,group.office,en))).append('}');
+            }
+            out.append("]}");
+        }
+        out.append(']');
+    }
     @JSExport public static String highlights(int j,int style,String lang,int kind){
         return strings(Highlights.rows(activity,activity.data,date(j,style,lang),kind));
     }

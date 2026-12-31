@@ -131,7 +131,7 @@ final class DayLayout {
         ChurchDate next=new ChurchDate(date.jdn+1,date.calendarStyle,date.locale);
         boolean en="en".equals(date.locale.getLanguage());
         LinearLayout link=a.ui.link(R.drawable.ic_article,en?"Tomorrow’s readings":"Читання на завтра",
-                ChurchDate.full(next.civil,next.locale),()->LiturgicalDetails.show(a,next));
+                ChurchDate.full(next.civil,next.locale),()->DailyReadingsUi.show(a,next));
         link.setVisibility(View.GONE);
         LinearLayout inline=layout.inline()?a.ui.column():null;
         // Bind to the virtualised header. No background timer, alarm or notification.
