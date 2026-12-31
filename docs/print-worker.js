@@ -74,6 +74,17 @@ self.onmessage=async({data})=>{
    const file=name+'.ttf';
    const bytes=vfs[file]?Uint8Array.from(atob(vfs[file]),c=>c.charCodeAt(0)).buffer:await load('fonts/'+file,'arrayBuffer');
    p.registerFont(name,bytes);
+   // Fontkit can cache a composite component while measuring an ornament
+   // before that component is drawn as a character. Such a cached glyph has
+   // no Unicode values, so PDFKit emits an empty ToUnicode mapping (e.g.
+   // Greek Alpha's Latin A component). Restore the shaping-provided code
+   // points when that glyph is later used as text. Geometry is unchanged.
+   const font=p.font(name)._font.font,getGlyph=font.getGlyph.bind(font);
+   font.getGlyph=(id,points)=>{
+    const glyph=getGlyph(id,points);
+    if(glyph&&points?.length&&!glyph.codePoints.length)glyph.codePoints=points.slice();
+    return glyph;
+   };
   }
   const chunks=[];
   p.on('data',chunk=>chunks.push(chunk));

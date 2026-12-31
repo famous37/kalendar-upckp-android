@@ -1,0 +1,5 @@
+# Stage 393 — Searchable PDF text without changing print design
+
+The actual browser diagnostic exposed a pre-existing FontKit/PDFKit issue: measuring the Greek decorative Alpha can cache a Latin A component glyph with no Unicode value. The glyph was visually correct, but its PDF ToUnicode mapping could be empty, causing search/extraction to drop or misread A. The fix restores only an empty glyph code-point cache from the font shaper's exact supplied codepoints; the metrics, glyph paths, ornaments and layout are unchanged.
+
+Actual Chromium offline January EN A5 complete lives PDF: 295 pages, 31 dates, 188 dated articles, 1,040 body paragraphs and 380,992 non-whitespace characters matched the exact reviewed source with zero mismatches. All four embedded font maps have zero empty Unicode mappings. Poppler correctly extracts Latin A, Greek Α, Cyrillic А, Ґ, Ї and ligatures. A 24-page LIVES and 22-page normal FULL raster comparison was pixel-identical before and after the correction. Annual output will be rendered afresh with the fix, not from the earlier diagnostic. No APK/AAB, CI or publication.
