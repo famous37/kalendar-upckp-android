@@ -413,6 +413,22 @@ final class LiturgicalDetails {
                             sink.add((en?"Gospel: ":"Євангеліє: ")+LectionaryCycle.localize("Mk 1:9-11",en));
                         }
                     }
+                    // A limited, explicitly source-qualified reference fills
+                    // only an audited blank winter date, not an ordinary or local
+                    // Eucharistic appointment. It retains the local-practice warning.
+                    if(incomplete&&pair==null&&tri==0&&!omitOrdinary&&elapsed>=50&&
+                       weekends.isEmpty()&&fixedReadings.isEmpty()&&seasonal==null&&additional==null&&
+                       !FixedLectionary.lesserWaterBlessing(j,style)){
+                        WinterReferenceReadings.Entry ref=WinterReferenceReadings.at(j,style);
+                        if(ref!=null){
+                            sink.heading(en?"Reference readings · not a UOC-KP appointment":"Довідкові читання · не уставне призначення УПЦ КП");
+                            sink.office(Sink.LITURGY);
+                            sink.cue(ref.label(en),ref.label(en)); // qualifier survives Gospel widgets
+                            for(int index=0;index<ref.refs.length;index++)
+                                sink.add((index%2==0?(en?"Apostle: ":"Апостол: "):(en?"Gospel: ":"Євангеліє: "))+
+                                    LectionaryCycle.localize(ref.refs[index],en));
+                        }
+                    }
                     if(incomplete||unresolvedCollision||(!lordFeast&&(mark!=null||winter)&&!omitOrdinary))sink.note(en?"For the complete order of readings, follow your parish’s liturgical calendar.":"Повний порядок читань — за богослужбовим календарем парафії.");
                 }
             }catch(Exception e){android.util.Log.e("LiturgicalDetails","Unable to load lectionary",e);sink.add(en?"Readings unavailable.":"Читання недоступні.");}
