@@ -4,6 +4,8 @@ import android.app.Dialog;
 import android.content.Context;
 import android.graphics.Matrix;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ColorDrawable;
+import android.os.Build;
 import android.view.*;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.*;
@@ -13,19 +15,29 @@ final class IconViewer {
     static Dialog open(MainActivity a, Artwork.Work work) {
         CalendarUi ui = a.ui;
         Dialog dialog = new Dialog(a,ui.dark?android.R.style.Theme_Material_NoActionBar:android.R.style.Theme_Material_Light_NoActionBar);
-        LinearLayout root = ui.column();
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        LinearLayout root=ui.column();
+        root.setTag("icon_viewer_root");
         root.setBackgroundColor(ui.bg);
-        root.addView(ui.dialogHeader(Artwork.title(work),a.getString(R.string.close),dialog::dismiss));
-        ui.rule(root);
+        GlassFrame shell=new GlassFrame(a,ui.bg,0);
+        root.addView(shell,new LinearLayout.LayoutParams(MATCH,0,1));
+        LinearLayout header=ui.column();header.setTag("icon_viewer_header");
+        header.addView(ui.dialogHeader(Artwork.title(work),a.getString(R.string.close),dialog::dismiss));
+        ui.rule(header);
         ZoomArt art = new ZoomArt(a);
         art.setContentDescription(Artwork.title(work));
         art.setBackgroundColor(ui.dark?0xff100e10:ui.surface);
+        // Fit and pan inside the unobscured area while permitting a zoomed
+        // image to extend beneath the translucent controls (one GlassFrame).
+        art.setCropToPadding(false);
         FrameLayout artworkFrame=new FrameLayout(a);
+        artworkFrame.setTag("icon_viewer_artwork");
         artworkFrame.addView(art,new FrameLayout.LayoutParams(MATCH,MATCH));
         ProgressBar loading=new ProgressBar(a);
         loading.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(ui.accent));
         artworkFrame.addView(loading,new FrameLayout.LayoutParams(ui.dp(40),ui.dp(40),Gravity.CENTER));
-        root.addView(artworkFrame,new LinearLayout.LayoutParams(MATCH,0,1));
+        shell.addView(artworkFrame,new FrameLayout.LayoutParams(MATCH,MATCH));
+        LinearLayout footer=ui.column();footer.setTag("icon_viewer_footer");
         LinearLayout bottom = ui.row();
         ui.pad(bottom,12,0,8,0);
         boolean en=ChurchDate.language.getLanguage().equals("en");
@@ -34,22 +46,45 @@ final class IconViewer {
         bottom.addView(ui.icon(R.drawable.ic_minus,ui.accent,a.getString(R.string.zoom_out),() -> art.zoom(1f/1.5f)),ui.box(48,48));
         bottom.addView(ui.icon(R.drawable.ic_plus,ui.accent,a.getString(R.string.zoom_in),() -> art.zoom(1.5f)),ui.box(48,48));
         bottom.addView(ui.icon(R.drawable.ic_expand,ui.accent,en?"Fit to screen":"Вписати в екран",art::reset),ui.box(TOUCH,TOUCH));
-        ui.rule(root);root.addView(bottom);
+        ui.rule(footer);footer.addView(bottom,ui.box(MATCH,WRAP));
+        CalendarDialog.blockChromeTouches(header);CalendarDialog.blockChromeTouches(footer);
+        shell.panels(header,footer);
+        shell.addView(header,new FrameLayout.LayoutParams(MATCH,WRAP,Gravity.TOP));
+        shell.addView(footer,new FrameLayout.LayoutParams(MATCH,WRAP,Gravity.BOTTOM));
+        Runnable viewport=()->{
+            int top=header.getHeight(),low=footer.getHeight();
+            art.viewport(top,low);
+            // Loading and missing-image messages share the centre of the
+            // safe reading area, without moving the image or chrome.
+            for(int i=1;i<artworkFrame.getChildCount();i++)
+                artworkFrame.getChildAt(i).setTranslationY((top-low)/2f);
+        };
+        shell.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->viewport.run());
+        header.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->viewport.run());
+        footer.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->viewport.run());
         dialog.setContentView(root);
         Window window = dialog.getWindow();
+        window.setBackgroundDrawable(new ColorDrawable(ui.bg));
+        window.setWindowAnimations(R.style.CalendarFullMotion);
         SystemBars.configure(window,ui.dark);
-        SystemBars.listen(root,(left,topInset,right,bottomInset,keyboard)->
-            root.setPadding(left,topInset,right,Math.max(bottomInset,keyboard)));
+        SystemBars.listen(root,(left,topInset,right,bottomInset,keyboard)->{
+            boolean edge=Build.VERSION.SDK_INT>=30;
+            CalendarDialog.padIfChanged(root,left,edge?0:topInset,right,CalendarDialog.rootBottom(bottomInset,keyboard));
+            CalendarDialog.padIfChanged(header,0,edge?topInset:0,0,0);
+            CalendarDialog.padIfChanged(footer,0,0,0,edge&&keyboard<=bottomInset?bottomInset:0);
+        });
         dialog.show();
         window.setLayout(MATCH,MATCH);
         SystemBars.configure(window,ui.dark);
         root.requestApplyInsets();
         Artwork.load(art,work,true,()->{
+            if(!dialog.isShowing())return;
             loading.setVisibility(View.GONE);
             if(art.getDrawable()==null){
                 TextView error=ui.text(en?"Image unavailable":"Зображення недоступне",CONTROL_SP,ui.muted);
                 error.setGravity(Gravity.CENTER);
                 artworkFrame.addView(error,new FrameLayout.LayoutParams(MATCH,WRAP,Gravity.CENTER));
+                viewport.run();
             }
         });
         return dialog;
@@ -99,25 +134,36 @@ final class IconViewer {
                 }
             });
         }
-        void zoom(float by) {scaleAt(by,getWidth()/2f,getHeight()/2f);}
+        private int viewWidth(){return getWidth()-getPaddingLeft()-getPaddingRight();}
+        private int viewHeight(){return getHeight()-getPaddingTop()-getPaddingBottom();}
+        private float centreX(){return getPaddingLeft()+viewWidth()/2f;}
+        private float centreY(){return getPaddingTop()+viewHeight()/2f;}
+        void viewport(int top,int bottom){
+            if(getPaddingTop()==top&&getPaddingBottom()==bottom)return;
+            CalendarDialog.padIfChanged(this,0,top,0,bottom);
+            place();
+        }
+        void zoom(float by) {scaleAt(by,centreX(),centreY());}
         void reset(){factor=1f;dx=dy=0f;place();}
         private void scaleAt(float by,float x,float y) {
-            if(getDrawable()==null||!Float.isFinite(by)||by<=0)return;
+            if(getDrawable()==null||viewWidth()<=0||viewHeight()<=0||!Float.isFinite(by)||by<=0)return;
             float next=Math.max(1f,Math.min(6f,factor*by)), ratio=next/factor;
-            dx=(dx+getWidth()/2f-x)*ratio+x-getWidth()/2f;
-            dy=(dy+getHeight()/2f-y)*ratio+y-getHeight()/2f;
+            dx=(dx+centreX()-x)*ratio+x-centreX();
+            dy=(dy+centreY()-y)*ratio+y-centreY();
             factor=next; place();
         }
         private void place() {
             Drawable image=getDrawable();
-            if (image==null || getWidth()==0 || getHeight()==0 || transform==null) return;
+            int vw=viewWidth(),vh=viewHeight();
+            if (image==null || vw<=0 || vh<=0 || transform==null) return;
             float w=image.getIntrinsicWidth(), h=image.getIntrinsicHeight();
             if (w<=0 || h<=0) return;
-            float scale=Math.min(getWidth()/w,getHeight()/h)*factor;
-            float maxX=Math.max(0,(w*scale-getWidth())/2f), maxY=Math.max(0,(h*scale-getHeight())/2f);
+            float scale=Math.min(vw/w,vh/h)*factor;
+            float maxX=Math.max(0,(w*scale-vw)/2f), maxY=Math.max(0,(h*scale-vh)/2f);
             dx=Math.max(-maxX,Math.min(maxX,dx)); dy=Math.max(-maxY,Math.min(maxY,dy));
             transform.setScale(scale,scale);
-            transform.postTranslate((getWidth()-w*scale)/2f+dx,(getHeight()-h*scale)/2f+dy);
+            // ImageView applies its own padding translation to MATRIX mode.
+            transform.postTranslate((vw-w*scale)/2f+dx,(vh-h*scale)/2f+dy);
             setImageMatrix(transform);
         }
         @Override public void setImageDrawable(Drawable d) {super.setImageDrawable(d); place();}
@@ -145,7 +191,7 @@ final class IconViewer {
         @Override public boolean performClick(){
             if(getDrawable()==null)return super.performClick();
             if(factor>1.01f)reset();
-            else scaleAt(2f,tap?tapX:getWidth()/2f,tap?tapY:getHeight()/2f);
+            else scaleAt(2f,tap?tapX:centreX(),tap?tapY:centreY());
             super.performClick();
             return true;
         }
@@ -171,10 +217,10 @@ final class IconViewer {
                 case KeyEvent.KEYCODE_PLUS:case KeyEvent.KEYCODE_EQUALS:case KeyEvent.KEYCODE_NUMPAD_ADD:zoom(1.5f);return true;
                 case KeyEvent.KEYCODE_MINUS:case KeyEvent.KEYCODE_NUMPAD_SUBTRACT:zoom(1f/1.5f);return true;
                 case KeyEvent.KEYCODE_0:case KeyEvent.KEYCODE_NUMPAD_0:reset();return true;
-                case KeyEvent.KEYCODE_DPAD_LEFT:dx+=getWidth()/5f;break;
-                case KeyEvent.KEYCODE_DPAD_RIGHT:dx-=getWidth()/5f;break;
-                case KeyEvent.KEYCODE_DPAD_UP:dy+=getHeight()/5f;break;
-                case KeyEvent.KEYCODE_DPAD_DOWN:dy-=getHeight()/5f;break;
+                case KeyEvent.KEYCODE_DPAD_LEFT:dx+=viewWidth()/5f;break;
+                case KeyEvent.KEYCODE_DPAD_RIGHT:dx-=viewWidth()/5f;break;
+                case KeyEvent.KEYCODE_DPAD_UP:dy+=viewHeight()/5f;break;
+                case KeyEvent.KEYCODE_DPAD_DOWN:dy-=viewHeight()/5f;break;
                 default:return super.onKeyDown(code,event);
             }
             place();

@@ -1,0 +1,9 @@
+# Stage 392 — Unified edge-to-edge system chrome
+
+The reported full-screen reader's status and navigation strips were dark solid bands because the dialog root reserved top/bottom system insets, placing its blur frame inside the safe area. The icon viewer did the same.
+
+- All full-screen CalendarDialog readers, scroll/list pages and forms now share the main screen GlassFrame: Android 11+ content occupies the edge-to-edge viewport; insets belong to translucent header/footer panels, not the root. Initial/final content reserves measured overlay space; it can scroll behind both panels. The sides and an active keyboard remain safe. On older devices use the same supported fallback policy as the main screen.
+- Padding is updated only when changed; the actual existing GPU blur architecture is reused, with one viewport recording and no duplicate blur. Compact choice dialogs retain bounded geometry. Concealed content does not receive taps behind the chrome, while header controls and actions remain accessible.
+- Icon viewer uses the same header/footer and transition. Fit/pan respects the unobscured viewport, while a zoomed image can scroll behind the chrome. Inset changes are handled without resetting the zoom; detached loads do not update a dismissed viewer. Selection rows use the single stage390 feedback layer.
+- Four instrumented regressions added. **All 113 production Java source files**, including new LIVES provider and the edge patch, passed type compilation at Java 17 against Google's Android API36 SDK, declared AndroidX libraries and generated R/BuildConfig metadata. New test class compiled against actual AndroidX test libraries. No compile errors.
+- No APK/AAB or emulator installation run; real-device transparency, animation frame pacing, IME and touch verification remain part of the next authorized device build. No public deployment or CI.

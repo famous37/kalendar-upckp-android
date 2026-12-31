@@ -2,7 +2,13 @@ package com.shlemko.upckpcalendar;
 
 import android.app.Dialog;
 import android.graphics.drawable.ColorDrawable;
+import android.graphics.Rect;
+import android.os.Build;
 import android.view.Gravity;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ListView;
+import android.widget.ScrollView;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
@@ -55,6 +61,7 @@ final class CalendarDialog {
             }
         };
         root.setOrientation(LinearLayout.VERTICAL);
+        root.setTag("calendar_dialog_root");
         boolean frosted = compact && android.os.Build.VERSION.SDK_INT >= 31
                 && a.getWindowManager().isCrossWindowBlurEnabled();
         int glass=(ui.surface & 0x00ffffff) | (frosted ? 0xd6000000 : 0xf2000000);
@@ -78,40 +85,43 @@ final class CalendarDialog {
         actions.setPadding(gutter,ui.dp(8),gutter,ui.dp(8));
         actions.setVisibility(View.GONE);
         root.addView(actions,ui.box(MATCH,WRAP));
-        // Full-screen readers/forms have the same translucent chrome as the
-        // calendar. Compact selection dialogs keep their own bounded layout.
-        if(!compact && content instanceof android.widget.ScrollView){
-            android.widget.ScrollView scroll=(android.widget.ScrollView)content;
-            int originalTop=scroll.getPaddingTop(),originalBottom=scroll.getPaddingBottom();
+        // Match the main calendar: scrollable content reaches the system
+        // bars, while only the chrome and first/last rows reserve safe areas.
+        // Non-scrolling forms use the same shell but keep their controls clear
+        // of the overlay. Compact selection dialogs retain the bounded layout.
+        final GlassFrame overlay;
+        final LinearLayout headerPanel,footerPanel;
+        final int foot=ui.dp(16);
+        if(!compact){
+            int originalTop=content.getPaddingTop(),originalBottom=content.getPaddingBottom();
             root.removeAllViews();
-            int foot=ui.dp(16);
-            GlassFrame overlay=new GlassFrame(a,ui.bg,foot);
+            overlay=new GlassFrame(a,ui.bg,0);
             root.addView(overlay,new LinearLayout.LayoutParams(MATCH,0,1));
-            overlay.addView(scroll,new android.widget.FrameLayout.LayoutParams(MATCH,MATCH));
-            LinearLayout headerPanel=ui.column();
+            overlay.addView(content,new FrameLayout.LayoutParams(MATCH,MATCH));
+            headerPanel=ui.column();headerPanel.setTag("calendar_dialog_header");
             headerPanel.addView(header,ui.box(MATCH,WRAP));
             headerPanel.addView(headerRule);
-            overlay.panels(headerPanel,actions);
-            View lip=new View(a);
-            lip.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-            lip.setBackground(new android.graphics.drawable.GradientDrawable(
-                    android.graphics.drawable.GradientDrawable.Orientation.BOTTOM_TOP,
-                    new int[]{ui.bg,ui.bg & 0x00ffffff}));
-            overlay.addView(lip,new android.widget.FrameLayout.LayoutParams(MATCH,foot,Gravity.BOTTOM));
-            overlay.addView(headerPanel,new android.widget.FrameLayout.LayoutParams(MATCH,WRAP,Gravity.TOP));
-            overlay.addView(actions,new android.widget.FrameLayout.LayoutParams(MATCH,WRAP,Gravity.BOTTOM));
-            scroll.setClipToPadding(false);
+            footerPanel=ui.column();footerPanel.setTag("calendar_dialog_footer");
+            footerPanel.setMinimumHeight(foot);
+            footerPanel.addView(actions,ui.box(MATCH,WRAP));
+            // Dimmed/blurred content must not be accidentally activated through
+            // the chrome. The visible header buttons and actions stay focusable.
+            blockChromeTouches(headerPanel);blockChromeTouches(footerPanel);
+            overlay.panels(headerPanel,footerPanel);
+            overlay.addView(headerPanel,new FrameLayout.LayoutParams(MATCH,WRAP,Gravity.TOP));
+            overlay.addView(footerPanel,new FrameLayout.LayoutParams(MATCH,WRAP,Gravity.BOTTOM));
+            if(content instanceof ScrollView||content instanceof ListView)
+                ((ViewGroup)content).setClipToPadding(false);
             Runnable update=()->{
                 int top=originalTop+headerPanel.getHeight();
-                boolean hasActions=actions.getVisibility()==View.VISIBLE;
-                lip.setVisibility(hasActions?View.GONE:View.VISIBLE);
-                int bottom=originalBottom+(hasActions?actions.getHeight():foot);
-                if(scroll.getPaddingTop()!=top||scroll.getPaddingBottom()!=bottom)
-                    scroll.setPadding(scroll.getPaddingLeft(),top,scroll.getPaddingRight(),bottom);
+                int bottom=originalBottom+footerPanel.getHeight();
+                padIfChanged(content,content.getPaddingLeft(),top,content.getPaddingRight(),bottom);
             };
             headerPanel.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->update.run());
-            actions.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->update.run());
+            footerPanel.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->update.run());
             overlay.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->update.run());
+        }else{
+            overlay=null;headerPanel=null;footerPanel=null;
         }
         dialog.setContentView(root);
         Window w=dialog.getWindow();
@@ -142,7 +152,7 @@ final class CalendarDialog {
                 boolean shortEdit=ime>b&&room<ui.dp(205);
                 header.setVisibility(shortEdit?View.GONE:View.VISIBLE);
                 headerRule.setVisibility(shortEdit?View.GONE:View.VISIBLE);
-                actions.setPadding(gutter,ui.dp(shortEdit?2:8),gutter,ui.dp(shortEdit?2:8));
+                padIfChanged(actions,gutter,ui.dp(shortEdit?2:8),gutter,ui.dp(shortEdit?2:8));
                 // A landscape IME should not force both 48dp actions onto
                 // separate rows just because optional icons took their room.
                 // Labels stay at the exact chosen type size and keep their roles.
@@ -153,15 +163,50 @@ final class CalendarDialog {
                     ui.actionSymbolVisible(secondary,!noChrome);
                     arrangePair(noChrome||pairNormallyHorizontal);
                 }
-                root.setPadding(l,t,r,Math.max(b,ime));
-                if(ime>b&&editor instanceof android.widget.EditText)editor.post(()->{
-                    if(editor.hasFocus())editor.requestRectangleOnScreen(
-                        new android.graphics.Rect(0,0,editor.getWidth(),editor.getHeight()),true);
+                // On Android 11+ the viewport itself extends behind both
+                // system bars; only the header/footer reserve those areas.
+                // The keyboard is a different surface and must shrink it.
+                boolean keyboard=ime>b,edge=Build.VERSION.SDK_INT>=30;
+                padIfChanged(root,l,edge?0:t,r,rootBottom(b,ime));
+                padIfChanged(headerPanel,0,edge?t:0,0,0);
+                int safeBottom=edge&&!keyboard?b:0;
+                padIfChanged(footerPanel,0,0,0,safeBottom);
+                int min=safeBottom+(keyboard?0:foot);
+                if(footerPanel.getMinimumHeight()!=min)footerPanel.setMinimumHeight(min);
+                if(keyboard&&editor instanceof android.widget.EditText)editor.post(()->{
+                    if(editor.isAttachedToWindow()&&editor.hasFocus()){
+                        editor.requestRectangleOnScreen(new Rect(0,0,editor.getWidth(),editor.getHeight()),true);
+                        // Scrollers can draw under the chrome. The framework's
+                        // focus rectangle alone may still land behind it.
+                        if(content instanceof ScrollView)revealInScroll((ScrollView)content,editor);
+                    }
                 });
                 if(BuildConfig.DEBUG&&ime>b)
                     android.util.Log.i("PersonalCalendarQA","Dialog IME roomPx="+room+" bottomInset="+ime+" compactChrome="+shortEdit);
             });
         }
+    }
+    // Same legacy fallback as MainActivity: Android 7 already fits the
+    // navigation area, Android 8–10 use the root inset; 11+ are edge-to-edge.
+    static int rootBottom(int bottom,int ime){
+        if(Build.VERSION.SDK_INT>=30)return ime>bottom?ime:0;
+        return Build.VERSION.SDK_INT>=26?Math.max(bottom,ime):0;
+    }
+    static void padIfChanged(View v,int l,int t,int r,int b){
+        if(v.getPaddingLeft()!=l||v.getPaddingTop()!=t||v.getPaddingRight()!=r||v.getPaddingBottom()!=b)
+            v.setPadding(l,t,r,b);
+    }
+    static void blockChromeTouches(View panel){
+        panel.setClickable(true);
+        panel.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+    }
+    private static void revealInScroll(ScrollView scroll,View editor){
+        Rect bounds=new Rect();editor.getDrawingRect(bounds);
+        scroll.offsetDescendantRectToMyCoords(editor,bounds);
+        int top=scroll.getScrollY()+scroll.getPaddingTop();
+        int bottom=scroll.getScrollY()+scroll.getHeight()-scroll.getPaddingBottom();
+        int delta=bounds.bottom>bottom?bounds.bottom-bottom:bounds.top<top?bounds.top-top:0;
+        if(delta!=0)scroll.scrollBy(0,delta);
     }
     private static int getWidth(MainActivity a){return a.getResources().getConfiguration().screenWidthDp;}
     TextView action(String label,Runnable run){
@@ -298,6 +343,7 @@ final class CalendarDialog {
             row.setContentDescription(options[i]);
             label.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
             row.setBackground(ui.pressed(i==selected?ui.blush:0,RADIUS_MD,0));
+            ui.singleFeedback(row);
             row.setFocusable(true);
             row.setOnClickListener(v->{sheet.dismiss();callback.accept(index);});
             body.addView(row,ui.box(MATCH,WRAP));
