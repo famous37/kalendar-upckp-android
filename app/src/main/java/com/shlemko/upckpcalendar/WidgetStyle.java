@@ -5,6 +5,13 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.widget.LinearLayout;
+import android.widget.RemoteViews;
+import android.os.Build;
+import android.os.Bundle;
+import android.util.SizeF;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
 import android.widget.Spinner;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -26,6 +33,54 @@ final class WidgetStyle {
         return palette(CalendarPreferences.theme(c))==3?R.drawable.widget_background_black:
             dark?R.drawable.widget_background:R.drawable.widget_background_light;
     }
+    interface SizeFactory { RemoteViews create(int width,int height); }
+    /**
+     * Android 12+ supplies actual paired DP sizes. Deliver a responsive
+     * RemoteViews map so the launcher can select the correct allocation when
+     * rotating or folding, without running the provider for every resize.
+     * Older/unsupported launchers get their two estimated orientation sizes.
+     */
+    static void updateSized(Context c,AppWidgetManager manager,int id,int defaultW,int defaultH,SizeFactory factory){
+        Bundle options=manager.getAppWidgetOptions(id);
+        RemoteViews result=null;
+        if(Build.VERSION.SDK_INT>=31){
+            result=exactViews(options,factory);
+        }
+        if(result==null){
+            WidgetSizePlan.Size[] legacy=WidgetSizePlan.legacy(
+                options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH),
+                options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT),
+                options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH),
+                options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT),defaultW,defaultH);
+            RemoteViews portrait=factory.create(legacy[0].w(),legacy[0].h());
+            result=legacy[0].same(legacy[1])?portrait:
+                new RemoteViews(factory.create(legacy[1].w(),legacy[1].h()),portrait);
+        }
+        manager.updateAppWidget(id,result);
+    }
+    @android.annotation.TargetApi(31)
+    private static RemoteViews exactViews(Bundle options,SizeFactory factory){
+        float[][] values;
+        try{
+            ArrayList<SizeF> supplied=options.getParcelableArrayList(AppWidgetManager.OPTION_APPWIDGET_SIZES);
+            if(supplied==null||supplied.isEmpty())return null;
+            values=new float[supplied.size()][];
+            for(int i=0;i<supplied.size();i++){
+                SizeF size=supplied.get(i);
+                if(size!=null)values[i]=new float[]{size.getWidth(),size.getHeight()};
+            }
+        }catch(RuntimeException invalidOptions){
+            // A malformed or unsupported launcher option must not break the widget.
+            return null;
+        }
+        List<WidgetSizePlan.Size> sizes=WidgetSizePlan.exact(values);
+        if(sizes.isEmpty())return null;
+        if(sizes.size()==1)return factory.create(sizes.get(0).w(),sizes.get(0).h());
+        Map<SizeF,RemoteViews> views=new LinkedHashMap<>();
+        for(WidgetSizePlan.Size size:sizes)views.put(new SizeF(size.width,size.height),factory.create(size.w(),size.h()));
+        return new RemoteViews(views);
+    }
+
     static SharedPreferences prefs(Context c){return c.getSharedPreferences("widget_panels",0);}
     private static String key(int id){return "style_"+id;}
     static WidgetStyle load(Context c,int id){
@@ -93,10 +148,8 @@ final class WidgetStyle {
             int[] ids=manager.getAppWidgetIds(provider);
             for(int id:ids){
                 android.os.Bundle bounds=manager.getAppWidgetOptions(id);
-                int w=bounds.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH);
-                int h=bounds.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT);
                 String name=labels[i]+(ids.length>1?" · № "+id:"");
-                String hint=w>0&&h>0?w+" × "+h+" dp":"";
+                String hint=sizeLabel(a,bounds);
                 page.addView(a.ui.link(R.drawable.ic_preview,name,hint,()->edit(a,provider,name,id,en)));
             }
         }
@@ -104,6 +157,31 @@ final class WidgetStyle {
                 "Add a calendar widget to your home screen first. Each widget can have its own theme and text size.":
                 "Додайте віджет календаря на головний екран. Для кожного віджета можна вибрати окрему тему й розмір тексту.",a.ui.ink));
         sheet.show();
+    }
+    private static String sizeLabel(Context c,Bundle options){
+        int minW=options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH);
+        int minH=options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT);
+        if(Build.VERSION.SDK_INT>=31){
+            try{
+                ArrayList<SizeF> actual=options.getParcelableArrayList(AppWidgetManager.OPTION_APPWIDGET_SIZES);
+                if(actual!=null&&!actual.isEmpty()){
+                    boolean landscape=c.getResources().getConfiguration().orientation==android.content.res.Configuration.ORIENTATION_LANDSCAPE;
+                    SizeF best=null;
+                    for(SizeF size:actual){
+                        if(size==null||!WidgetSizePlan.usable(size.getWidth())||!WidgetSizePlan.usable(size.getHeight()))continue;
+                        if(best==null||(landscape?size.getWidth()/size.getHeight()>best.getWidth()/best.getHeight():size.getWidth()/size.getHeight()<best.getWidth()/best.getHeight()))
+                            best=size;
+                    }
+                    if(best!=null)return Math.round(best.getWidth())+" × "+Math.round(best.getHeight())+" dp";
+                }
+            }catch(RuntimeException ignored){/* legacy launcher */}
+        }
+        if(minW<=0||minH<=0)return "";
+        WidgetSizePlan.Size[] values=WidgetSizePlan.legacy(minW,minH,
+            options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH),
+            options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT),minW,minH);
+        WidgetSizePlan.Size value=values[c.getResources().getConfiguration().orientation==android.content.res.Configuration.ORIENTATION_LANDSCAPE?1:0];
+        return value.w()+" × "+value.h()+" dp";
     }
     private static void edit(MainActivity a,ComponentName provider,String title,int id,boolean en){
         WidgetStyle current=load(a,id);
@@ -118,8 +196,8 @@ final class WidgetStyle {
         Spinner theme=a.ui.selector(themes,current.theme,colours),size=a.ui.selector(sizes,current.scale,font);
         a.ui.heading(page,colours);page.addView(theme);
         a.ui.heading(page,font);page.addView(size);
-        a.ui.above(page,a.ui.metadata(en?"Text may shrink to fit the widget.":
-                "Якщо місця замало, текст автоматично зменшиться.",a.ui.muted),10);
+        a.ui.above(page,a.ui.metadata(en?"The layout adapts to the widget’s actual size. Enlarge the widget to show more content.":
+                "Вигляд пристосовується до справжнього розміру віджета. Збільште його, щоб бачити більше змісту.",a.ui.muted),10);
         sheet.action(en?"Save":"Зберегти",()->{
             AppWidgetManager manager=AppWidgetManager.getInstance(a);
             if(CalendarWidget.ownsWidget(manager.getAppWidgetIds(provider),id)){

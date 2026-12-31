@@ -1,0 +1,325 @@
+package com.shlemko.upckpcalendar;
+
+import android.app.PendingIntent;
+import android.appwidget.AppWidgetManager;
+import android.content.Context;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.util.LruCache;
+import android.util.TypedValue;
+import android.view.View;
+import android.widget.RemoteViews;
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+/** Role-specific, size-adaptive home-screen panels. CalendarWidget supplies
+ * each real launcher size; every returned RemoteViews is self-contained. */
+final class WidgetHighlights {
+    private static final int[] HEADINGS={0,R.string.next_pascha,R.string.next_fasting,
+        R.string.next_upcoming,R.string.next_gospel,R.string.next_icon};
+    private static final LruCache<String,Bitmap> icons=new LruCache<String,Bitmap>(3*1024*1024){
+        @Override protected int sizeOf(String key,Bitmap image){return image.getAllocationByteCount();}
+    };
+    private static final class Panel {
+        final Context c;final int id,width,height,pad,innerW,innerH,ink,accent;
+        final float scale,density;final ChurchDate day;final boolean en,dark,compact;
+        final WidgetStyle style;
+        Panel(Context c,int id,float w,float h,int defaultW,int defaultH,ChurchDate selectedDay){
+            this.c=c;this.id=id;style=WidgetStyle.load(c,id);dark=style.dark(c);
+            density=c.getResources().getDisplayMetrics().density;
+            width=Math.max(1,Math.round(w>0?w:defaultW));
+            height=Math.max(1,Math.round(h>0?h:defaultH));
+            compact=height<96||width<164;
+            day=selectedDay;en="en".equals(day.locale.getLanguage());
+            scale=style.multiplier(CalendarPreferences.fontMultiplier(c));
+            ink=Color.parseColor(ThemeTokens.ink(dark));
+            int color=Color.parseColor(ThemeTokens.accent(dark));
+            accent=CalendarPreferences.readBoolean(CalendarPreferences.prefs(c),"seasonal",false)
+                ?DayAppearance.accent(day,dark,color):color;
+            pad=dp(compact?4:7);
+            // Use a conservative 2dp measurement guard inside host bounds.
+            innerW=Math.max(1,dp(width)-2*pad-dp(2));
+            innerH=Math.max(1,dp(height)-2*pad-dp(2));
+        }
+        int dp(float n){return Math.round(n*density);}
+        int font(float base){return Math.max(11,Math.min(64,Math.round(base*scale)));}
+        int floor(int desired){return Math.max(11,Math.min(desired,font(desired)));}
+        String tr(String uk,String eng){return en?eng:uk;}
+        RemoteViews create(int layout){
+            RemoteViews v=new RemoteViews(c.getPackageName(),layout);
+            v.setInt(R.id.widget_card,"setBackgroundResource",style.background(c,dark));
+            v.setViewPadding(R.id.widget_card,pad,pad,pad,pad);
+            Intent open=new Intent(c,MainActivity.class)
+                .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                .putExtra("open_today",true);
+            v.setOnClickPendingIntent(R.id.widget_card,PendingIntent.getActivity(c,id,open,
+                PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE));
+            return v;
+        }
+        WidgetHighlightText.Measure measure(int pixels){
+            return new WidgetHighlightText.Measure(){
+                private StaticLayout layout(String text,int sp,boolean bold){
+                    TextPaint paint=new TextPaint(Paint.ANTI_ALIAS_FLAG);
+                    paint.setTypeface(Typeface.create("sans-serif",bold?Typeface.BOLD:Typeface.NORMAL));
+                    paint.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP,sp,c.getResources().getDisplayMetrics()));
+                    return StaticLayout.Builder.obtain(text,0,text.length(),paint,Math.max(1,pixels))
+                        .setIncludePad(false).setBreakStrategy(android.text.Layout.BREAK_STRATEGY_SIMPLE)
+                        .setHyphenationFrequency(android.text.Layout.HYPHENATION_FREQUENCY_NONE).build();
+                }
+                public int height(String text,int sp,boolean bold){return text.isEmpty()?0:layout(text,sp,bold).getHeight();}
+                public int lines(String text,int sp,boolean bold){return text.isEmpty()?0:layout(text,sp,bold).getLineCount();}
+            };
+        }
+        void bind(RemoteViews v,int view,WidgetHighlightText.Fit f,int color,String full){
+            v.setTextViewText(view,f.text);v.setTextViewTextSize(view,TypedValue.COMPLEX_UNIT_SP,f.sp);
+            v.setInt(view,"setMaxLines",Math.max(1,f.lines));v.setTextColor(view,color);
+            v.setViewVisibility(view,f.text.isEmpty()?View.GONE:View.VISIBLE);
+            v.setContentDescription(view,full==null?f.text:full);
+        }
+        int height(WidgetHighlightText.Measure m,WidgetHighlightText.Fit f,boolean bold){
+            return m.height(f.text,f.sp,bold);
+        }
+    }
+
+    static RemoteViews views(Context c,int id,float width,float height,int kind){
+        return viewsForDate(c,id,width,height,kind,CalendarPreferences.date(c,ChurchDate.today()));
+    }
+    static RemoteViews viewsForDate(Context c,int id,float width,float height,int kind,ChurchDate day){
+        if(kind<1||kind>5)throw new IllegalArgumentException("Specialized widget kind "+kind);
+        Panel p=new Panel(c,id,width,height,kind==1||kind==5?132:236,
+            kind==1?72:kind==5?150:142,day);
+        return kind==1?pascha(p):kind==5?icon(p):list(p,kind);
+    }
+    private static WidgetHighlightText.Fit heading(Panel p,String value,int width,int room){
+        return WidgetHighlightText.one(value,p.measure(width),p.font(p.compact?13:15),p.floor(12),true,
+            Math.max(0,room));
+    }
+    private static RemoteViews pascha(Panel p){
+        RemoteViews v=p.create(R.layout.widget_pascha);
+        int left=p.day.calendarStyle.pascha(p.day.civil[0])==p.day.jdn?0:
+            SundayCycle.nextPascha(p.day.jdn,p.day.calendarStyle)-p.day.jdn;
+        String title=p.tr("До Пасхи","Until Pascha");
+        String count=left==0?p.tr("Сьогодні Пасха","Pascha today"):WidgetHighlightText.days(left,p.en);
+        String date=CalendarMath.supported(p.day.jdn+left)
+            ?ChurchDate.full(CalendarMath.fromJulianDayGregorian(p.day.jdn+left),p.day.locale):"";
+        String shortDate=CalendarMath.supported(p.day.jdn+left)
+            ?CalendarWidget.shortDate(CalendarMath.fromJulianDayGregorian(p.day.jdn+left)):"";
+        WidgetHighlightText.Measure m=p.measure(p.innerW);
+        WidgetHighlightText.Fit hd=heading(p,title,p.innerW,p.innerH/3);
+        int room=Math.max(0,p.innerH-p.height(m,hd,true));
+        // Reserve a short date only when it can coexist with a genuinely large countdown.
+        WidgetHighlightText.Fit ft=WidgetHighlightText.one(date,m,p.font(14),p.floor(11),false,Math.max(0,room/3));
+        if(ft.shown==0&&!shortDate.isEmpty())ft=WidgetHighlightText.one(shortDate,m,p.font(13),p.floor(11),false,Math.max(0,room/3));
+        if(ft.shown==0||room-p.height(m,ft,false)<m.height(count,p.font(20),true))
+            ft=new WidgetHighlightText.Fit("",11,0,0,1);
+        int bodyRoom=room-p.height(m,ft,false);
+        WidgetHighlightText.Fit body=WidgetHighlightText.one(count,m,p.font(p.compact?30:p.height>=200?52:40),p.floor(16),true,bodyRoom);
+        // Old hosts occasionally resize below the provider minimum; preserve the main number.
+        if(body.text.isEmpty()){
+            hd=new WidgetHighlightText.Fit("",11,0,0,1);
+            ft=hd;body=WidgetHighlightText.one(count,m,p.font(26),p.floor(12),true,p.innerH);
+        }
+        p.bind(v,R.id.widget_highlight_title,hd,p.accent,title);
+        p.bind(v,R.id.widget_highlight_body,body,p.ink,title+" · "+count+(date.isEmpty()?"":" · "+date));
+        p.bind(v,R.id.widget_highlight_footer,ft,p.accent,date);
+        return v;
+    }
+
+    /** Put the exact Gospel reference before longer service descriptors. The
+     * source qualifier is moved to the card heading, never silently discarded. */
+    static String gospelDisplay(String row,boolean en){
+        return WidgetHighlightText.gospelRow(row,GregorianReferenceReadings.label(en),en?"Gospel":"Євангеліє");
+    }
+    private static List<String> rows(Panel p,int kind){
+        try{
+            List<String> values=new ArrayList<>(Highlights.rows(p.c,CalendarData.load(p.c),p.day,kind));
+            if(kind==2&&CalendarPreferences.hideDiet(p.c))
+                for(int i=0;i<values.size();i++)values.set(i,WidgetPanels.fastingRow(values.get(i),true));
+            return values;
+        }catch(Exception failed){return Collections.emptyList();}
+    }
+    private static RemoteViews list(Panel p,int kind){
+        RemoteViews v=p.create(R.layout.widget_highlight);
+        List<String> full=rows(p,kind);
+        if(full.isEmpty())full=Collections.singletonList(p.c.getString(R.string.open_calendar));
+        List<String> display=new ArrayList<>(full);
+        String title=kind==2?p.tr("Пости · 7 днів","Fasting · 7 days"):
+            kind==3?p.tr("Найближчі свята","Next great feasts"):p.tr("Євангеліє дня","Gospel of the day");
+        String description=p.c.getString(HEADINGS[kind]);
+        boolean referenceBody=false;
+        if(kind==4){
+            boolean gregorian=p.day.calendarStyle==CalendarStyle.GREGORIAN;
+            boolean reference=gregorian&&p.day.civil[0]!=2027;
+            String qualifier=GregorianReferenceReadings.label(p.en);
+            for(String row:full)if(row.contains(qualifier)||row.contains("Reference only · ")||
+                    row.contains("Лише довідково · ")){reference=true;break;}
+            // Qualifier must remain visible even when a smallest card can
+            // show just one Gospel citation (also non-Gregorian winter gaps).
+            if(reference){
+                referenceBody=true;
+                title=p.tr("Довідка · Євангеліє","Reference Gospel");
+                description+=p.tr(" · довідкові читання, не уставне призначення"," · reference readings, not an annual appointment");
+                if(gregorian)description+=" · "+qualifier;
+            }else if(gregorian){
+                title=p.tr("Фінляндія · Євангеліє","Finland · Gospel");
+                description+=p.tr(" · календар Православної Церкви Фінляндії"," · Finnish Orthodox calendar");
+            }
+        }else if(kind==2&&p.day.calendarStyle==CalendarStyle.GREGORIAN){
+            boolean reference=p.day.civil[0]!=2027;
+            referenceBody=reference;
+            title=reference?p.tr("Довідка · піст","Reference fasting"):p.tr("Фінляндія · піст","Finland · fasting");
+            description+=reference?p.tr(" · довідково"," · reference"):p.tr(" · православний календар Фінляндії"," · Finnish Orthodox calendar");
+        }
+        if(kind==4)for(int i=0;i<display.size();i++)display.set(i,gospelDisplay(display.get(i),p.en));
+        WidgetHighlightText.Measure m=p.measure(p.innerW);
+        WidgetHighlightText.Fit hd=heading(p,title,p.innerW,Math.max(0,p.innerH/3));
+        if(referenceBody&&hd.shown==0&&!display.isEmpty())
+            display.set(0,p.tr("Дов. · ","Ref. · ")+display.get(0));
+        int room=Math.max(0,p.innerH-p.height(m,hd,true)-p.dp(3));
+        WidgetHighlightText.Fit body=WidgetHighlightText.rows(display,m,
+            p.font(p.compact?15:p.height>=210?(display.size()<=2?26:20):p.height>=160?(display.size()<=2?21:18):17),
+            p.floor(p.compact?12:14),room);
+        if(body.text.isEmpty()){
+            if(referenceBody&&hd.shown>0&&!display.isEmpty())
+                display.set(0,p.tr("Дов. · ","Ref. · ")+display.get(0));
+            hd=new WidgetHighlightText.Fit("",11,0,0,1);
+            body=WidgetHighlightText.rows(display,m,p.font(15),p.floor(11),Math.max(0,p.innerH-p.dp(2)));
+        }
+        p.bind(v,R.id.widget_highlight_title,hd,p.accent,description);
+        p.bind(v,R.id.widget_highlight_body,body,p.ink,description+"\n"+String.join("\n",full));
+        v.setViewVisibility(R.id.widget_highlight_footer,View.GONE);
+        return v;
+    }
+
+    private static Bitmap art(Panel p,Artwork.Work work,int target){
+        int side=target<=144?144:target<=256?256:384;
+        boolean show=CalendarPreferences.readBoolean(CalendarPreferences.prefs(p.c),"show_icons",true);
+        String key=show&&work!=null?work.id+":"+side:"cross:"+p.accent+":"+side;
+        Bitmap cached=icons.get(key);
+        if(cached!=null)return cached;
+        Bitmap bitmap=null;
+        if(show&&work!=null)try(InputStream in=p.c.getAssets().open("art/"+work.id+".webp")){
+            BitmapFactory.Options opts=new BitmapFactory.Options();
+            opts.inSampleSize=Math.max(1,Integer.highestOneBit(Math.max(work.width,work.height)/side));
+            bitmap=BitmapFactory.decodeStream(in,null,opts);
+            if(bitmap!=null&&Math.max(bitmap.getWidth(),bitmap.getHeight())>side){
+                float scale=side/(float)Math.max(bitmap.getWidth(),bitmap.getHeight());
+                Bitmap scaled=Bitmap.createScaledBitmap(bitmap,Math.max(1,Math.round(bitmap.getWidth()*scale)),
+                    Math.max(1,Math.round(bitmap.getHeight()*scale)),true);
+                if(bitmap!=scaled)bitmap.recycle();
+                bitmap=scaled;
+            }
+        }catch(Exception ignored){}
+        if(bitmap==null){
+            int n=Math.min(192,side);
+            bitmap=Bitmap.createBitmap(n,n,Bitmap.Config.ARGB_8888);
+            Drawable cross=p.c.getDrawable(R.drawable.ic_day_cross).mutate();
+            cross.setTint(p.accent);cross.setBounds(n/12,n/12,n-n/12,n-n/12);
+            cross.draw(new Canvas(bitmap));
+        }
+        icons.put(key,bitmap);return bitmap;
+    }
+    private static RemoteViews icon(Panel p){
+        boolean wide=p.width>=p.height*1.35f;
+        RemoteViews v=p.create(wide?R.layout.widget_icon_highlight_wide:R.layout.widget_icon_highlight);
+        Artwork.Work work=Artwork.forDate(p.c,p.day);
+        String title=p.c.getString(R.string.next_icon);
+        String caption=work==null?p.tr("Ікона дня","Icon of the day"):Artwork.title(work,p.day.locale);
+        if(work==null)try{
+            CalendarData.Day d=p.day.record(CalendarData.load(p.c));
+            String name=!p.day.movable().isEmpty()?DayAppearance.title(p.day.movable(),p.day.locale):
+                !d.feast.isEmpty()?DayAppearance.title(d.feast,p.day.locale):d.saints.isEmpty()?"":d.saints.get(0);
+            if(!name.isEmpty())caption=name;
+        }catch(Exception ignored){}
+        int textW=wide?Math.max(1,Math.round(p.innerW*.52f)-p.dp(5)):p.innerW;
+        int textRoom=wide?p.innerH:Math.max(p.dp(22),Math.round(p.innerH*.36f));
+        WidgetHighlightText.Measure m=p.measure(textW);
+        WidgetHighlightText.Fit hd=heading(p,title,textW,textRoom/2);
+        int room=Math.max(0,textRoom-p.height(m,hd,true)-p.dp(2));
+        WidgetHighlightText.Fit cap=WidgetHighlightText.one(caption,m,p.font(p.compact?14:17),p.floor(12),true,room);
+        if(cap.text.isEmpty()){
+            hd=new WidgetHighlightText.Fit("",11,0,0,1);
+            cap=WidgetHighlightText.one(caption,m,p.font(15),p.floor(11),true,textRoom);
+        }
+        p.bind(v,R.id.widget_highlight_title,hd,p.accent,title);
+        p.bind(v,R.id.widget_highlight_body,cap,p.ink,caption);
+        int artSide=wide?Math.min(Math.round(p.innerW*.45f),p.innerH):Math.min(p.innerW,p.innerH-textRoom);
+        v.setImageViewBitmap(R.id.widget_highlight_icon,art(p,work,Math.max(1,artSide)));
+        String credit=work==null?"":p.en&&!work.creditEn.isEmpty()?work.creditEn:work.credit;
+        v.setContentDescription(R.id.widget_highlight_icon,caption+(credit.isEmpty()?"":" · "+credit));
+        return v;
+    }
+
+    static RemoteViews thought(Context c,int id,float width,float height){
+        return thoughtForDate(c,id,width,height,CalendarPreferences.date(c,ChurchDate.today()));
+    }
+    static RemoteViews thoughtForDate(Context c,int id,float width,float height,ChurchDate day){
+        return thoughtForSelection(c,id,width,height,day,
+            WidgetPanels.thoughtSelection(c,day,"en".equals(day.locale.getLanguage())),
+            WidgetPanels.panelAlternate(c,id));
+    }
+    static RemoteViews thoughtForSelection(Context c,int id,float width,float height,ChurchDate day,
+            String[] selected,boolean alternate){
+        Panel p=new Panel(c,id,width,height,236,176,day);
+        String title=p.c.getString(R.string.widget_thought_name);
+        String ref=selected==null?"":WidgetPanels.reference(selected[0],p.en);
+        String source=selected==null?p.tr("До сьогоднішніх читань у збірці немає тлумачення.",
+            "No commentary is available for today’s readings."):selected[1]+"\n"+selected[2]+" · "+selected[3];
+        String excerpt=selected==null?"":selected[4];
+        boolean control=!excerpt.isEmpty(),quote=control&&!alternate;
+        String action=alternate?p.tr("Уривок","Excerpt"):p.tr("Назва","Title");
+        int toggleSize=Math.min(15,p.font(13));
+        TextPaint togglePaint=new TextPaint(Paint.ANTI_ALIAS_FLAG);
+        togglePaint.setTypeface(Typeface.create("sans-serif",Typeface.BOLD));
+        togglePaint.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP,toggleSize,c.getResources().getDisplayMetrics()));
+        int toggleW=control?Math.max(p.dp(48),(int)Math.ceil(togglePaint.measureText(action))+p.dp(12)):0;
+        int headW=Math.max(1,p.innerW-toggleW-p.dp(control?4:0));
+        WidgetHighlightText.Measure hm=p.measure(headW),m=p.measure(p.innerW);
+        String heading=ref.isEmpty()?title:ref;
+        WidgetHighlightText.Fit hd=WidgetHighlightText.one(heading,hm,p.font(16),p.floor(12),true,Math.max(p.dp(28),p.innerH/3));
+        int headH=Math.max(p.height(hm,hd,true),control?p.dp(48):0);
+        int room=Math.max(0,p.innerH-headH-p.dp(2));
+        int sourceRoom=quote?Math.max(0,room-m.height("Aa",p.floor(13),false)-p.dp(5)):room;
+        WidgetHighlightText.Fit sf=WidgetHighlightText.one(source,m,p.font(quote?15:p.height>=210?26:19),p.floor(13),true,sourceRoom);
+        // Never show an anonymous excerpt. If room is too tight for its
+        // complete source attribution, devote the card to the source instead.
+        if(quote&&sf.shown==0){
+            WidgetHighlightText.Fit whole=WidgetHighlightText.one(source,m,p.font(p.height>=210?24:17),p.floor(12),true,room);
+            sf=whole;quote=false;
+        }
+        WidgetHighlightText.Fit xf=quote?WidgetHighlightText.one(excerpt,m,p.font(p.height>=230?19:16),p.floor(13),
+            false,Math.max(0,room-p.height(m,sf,true)-p.dp(3))):new WidgetHighlightText.Fit("",13,0,0,1);
+        if(xf.text.isEmpty()&&quote){
+            sf=WidgetHighlightText.one(source,m,p.font(p.height>=210?24:18),p.floor(12),true,room);
+        }
+        RemoteViews v=p.create(xf.text.isEmpty()?R.layout.widget_thought_title_only:R.layout.widget_thought);
+        p.bind(v,R.id.widget_thought_title,hd,p.accent,title+" · "+ChurchDate.full(p.day.civil,p.day.locale)+(ref.isEmpty()?"":" · "+ref));
+        p.bind(v,R.id.widget_thought_source,sf,p.ink,source);
+        p.bind(v,R.id.widget_thought_excerpt,xf,p.ink,excerpt);
+        v.setViewVisibility(R.id.widget_thought_toggle,control?View.VISIBLE:View.GONE);
+        v.setTextViewText(R.id.widget_thought_toggle,action);
+        v.setTextViewTextSize(R.id.widget_thought_toggle,TypedValue.COMPLEX_UNIT_SP,toggleSize);
+        v.setTextColor(R.id.widget_thought_toggle,p.accent);
+        v.setContentDescription(R.id.widget_thought_toggle,alternate?p.tr("Показати уривок","Show excerpt"):
+            p.tr("Показати лише назву","Show title only"));
+        Intent toggle=new Intent(c,PatristicWidget.class).setAction(WidgetPanels.TOGGLE)
+            .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID,id);
+        v.setOnClickPendingIntent(R.id.widget_thought_toggle,PendingIntent.getBroadcast(c,id,toggle,
+            PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE));
+        // The full quote remains accessible with its source even if a small
+        // card can only render the bibliography or part of the excerpt.
+        v.setContentDescription(R.id.widget_thought_source,source+((excerpt.isEmpty()||!xf.text.isEmpty())?"":"\n"+excerpt));
+        return v;
+    }
+    private WidgetHighlights(){}
+}

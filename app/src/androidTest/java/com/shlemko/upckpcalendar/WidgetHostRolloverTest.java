@@ -33,8 +33,9 @@ public class WidgetHostRolloverTest {
         int[] primary=churchFirst?day.old:day.civil;
         String shortDate = CalendarWidget.shortDate(primary);
         String full = ChurchDate.full(primary,day.locale);
-        String title=(churchFirst?CalendarPreferences.label(CalendarPreferences.localized(context)):
-            CalendarPreferences.localized(context).getString(R.string.civil_date))+": "+full;
+        String monthDay=String.format(java.util.Locale.ROOT,"%02d.%02d",primary[2],primary[1]);
+        String title=CalendarPreferences.dateLabel(CalendarPreferences.localized(context),day,churchFirst)+": "+full
+            +" · "+day.weekday();
         String[] actual=new String[3],labels=new String[3];
         long deadline = SystemClock.elapsedRealtime() + 15000;
         do {
@@ -47,7 +48,8 @@ public class WidgetHostRolloverTest {
             });
             boolean ready = true;
             for(int i=0;i<actual.length;i++)
-                ready&=(shortDate.equals(actual[i])||full.equals(actual[i]))&&title.equals(labels[i]);
+                ready&=(shortDate.equals(actual[i])||full.equals(actual[i])||monthDay.equals(actual[i]))
+                    &&labels[i]!=null&&labels[i].startsWith(title);
             if (ready) return;
             SystemClock.sleep(150);
         } while (SystemClock.elapsedRealtime() < deadline);
@@ -61,6 +63,11 @@ public class WidgetHostRolloverTest {
         size.putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH,width);
         size.putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT,height);
         size.putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT,height);
+        if(android.os.Build.VERSION.SDK_INT>=31){
+            java.util.ArrayList<android.util.SizeF> exact=new java.util.ArrayList<>();
+            exact.add(new android.util.SizeF(width,height));
+            size.putParcelableArrayList(AppWidgetManager.OPTION_APPWIDGET_SIZES,exact);
+        }
         for (int id:ids) manager.updateAppWidgetOptions(id,size);
         long deadline=SystemClock.elapsedRealtime()+15000;
         boolean[] ready=new boolean[views.length];

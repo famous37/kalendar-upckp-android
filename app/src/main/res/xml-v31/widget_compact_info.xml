@@ -3,5 +3,5 @@
     android:minWidth="130dp" android:minHeight="62dp" android:targetCellWidth="2"
     android:targetCellHeight="1" android:updatePeriodMillis="1800000"
     android:initialLayout="@layout/widget_calendar_compact"
-    android:widgetCategory="home_screen" android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen" android:minResizeWidth="130dp" android:minResizeHeight="62dp" android:resizeMode="horizontal|vertical"
     android:description="@string/widget_compact_description"/>
