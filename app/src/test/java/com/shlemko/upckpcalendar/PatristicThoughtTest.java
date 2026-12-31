@@ -61,12 +61,12 @@ public class PatristicThoughtTest {
         throw new AssertionError("Missing fixture: "+path);
     }
     private static String asset()throws Exception{
-        return java.nio.file.Files.readString(file("app/src/main/assets/daily-thoughts.json"));
+        return new String(java.nio.file.Files.readAllBytes(file("app/src/main/assets/daily-thoughts.json")),java.nio.charset.StandardCharsets.UTF_8);
     }
     @Test public void allActualExportsPreserveCitationAndOnlyLicensedPassagesReceiveCredit()throws Exception{
         List<PatristicThought.Quote> corpus=PatristicThought.parse(asset());
-        org.json.JSONArray sources=new org.json.JSONObject(java.nio.file.Files.readString(
-            file("audit/daily-thoughts-provenance.json"))).getJSONArray("quotes");
+        org.json.JSONArray sources=new org.json.JSONObject(new String(java.nio.file.Files.readAllBytes(
+            file("audit/daily-thoughts-provenance.json")),java.nio.charset.StandardCharsets.UTF_8)).getJSONArray("quotes");
         assertEquals(441,corpus.size());assertEquals(corpus.size(),sources.length());
         int licensed=0,project=0,perseus=0,ogl=0;
         for(int i=0;i<corpus.size();i++){

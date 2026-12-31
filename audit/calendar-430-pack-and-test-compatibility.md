@@ -1,0 +1,5 @@
+# Stage 430 — exact pack and host test compatibility
+
+The full stage429 source parity gate verified 1,038 exact Android/browser resources (digest `5a49dae8c45c8e0a808cfa2a0607eead6afbd9b8ebc9b6460a6a05960f7b2917`), all four prayerbook resources, 208 modes and 3,231 unchanged prayer text blocks. Daily thought provenance and centralized source validators passed. Add the new required prayerbook presentation overlay to the Android workflow's comparison copy, web exact-byte `cmp`, and validator, so the next authorized control APK cannot silently omit it.
+
+The actual Android Gradle test compile exposed two uses of Java 11 `Files.readString` in the new exact Fathers attribution test, unavailable on the Android bootclasspath. Replace with explicit UTF-8 decoding of `Files.readAllBytes`; no assertion changed. All project test sources searched for the same API. This is source/test/CI compatibility only; no APK assembled, prior signed APK and private assets untouched. Full no-package Gradle rerun pending.
