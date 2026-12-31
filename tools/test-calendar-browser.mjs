@@ -128,19 +128,23 @@ try {
       const blob=await(await fetch(document.querySelector('#pdfResult a[download]').href)).arrayBuffer(),bytes=blob.byteLength;
       const task=lib.getDocument({data:new Uint8Array(blob),isEvalSupported:false}),pdf=await task.promise;
       try{
-        const outline=await pdf.getOutline(),rule=outline.find(x=>x.items?.some(y=>y.items?.length)),entry=rule?.items[0],section=entry?.items[0];
+        const outline=await pdf.getOutline(),flat=[];function walk(items,depth){for(const item of items){flat.push([depth,item.title]);walk(item.items||[],depth+1)}}walk(outline,1);
         const dest=await pdf.getDestination('section-'+entryId+'-'+sectionId);
-        const idx=await pdf.getPageIndex(dest[0]),publication=await pdf.getDestination('publication'),end=await pdf.getPageIndex(publication[0]),colophon=await pdf.getDestination('colophon'),last=await pdf.getPageIndex(colophon[0]);
-        let body='';for(let i=idx+1;i<=end;i++){
+        const idx=await pdf.getPageIndex(dest[0]),publication=await pdf.getDestination('publication'),colophon=await pdf.getDestination('colophon'),last=await pdf.getPageIndex(colophon[0]);
+        const attachments=await pdf.getAttachments(),names=Object.keys(attachments||{}),license=attachments?.['Licenses-and-attribution.txt'];
+        let body='';for(let i=idx+1;i<=last;i++){
           const lines=(await(await pdf.getPage(i)).getTextContent()).items.filter(x=>x.str?.trim()).map(x=>x.str);
           body+=lines.slice(2).join('');
         }
-        return {title:section?.title,body,bytes,pages:pdf.numPages,sources:end+1,last:last+1};
+        return {flat,body,bytes,pages:pdf.numPages,publication,last:last+1,names,license:license?new TextDecoder('utf-8',{fatal:true}).decode(license.content):''};
       }finally{await task.destroy()}
     },{entryId:p.id,sectionId:section.id});
-    assert.equal(proof.title,section.title);
-    assert.ok(proof.pages>=5&&proof.bytes>1000);
-    assert.equal(proof.sources,proof.pages-1);assert.equal(proof.last,proof.pages);
+    const category=prayerbook.categories.find(c=>c.id===p.category)[lang],entryTitle=p.languages[lang].title,merged=category.trim().toLowerCase()===entryTitle.trim().toLowerCase();
+    assert.deepEqual(proof.flat,[[1,lang==='en'?'Contents':'Зміст'],[1,category],...(merged?[]:[[2,entryTitle]]),[merged?2:3,section.title],[1,lang==='en'?'Publication details':'Вихідні відомості']]);
+    assert.ok(proof.pages>=4&&proof.bytes>1000);
+    assert.equal(proof.publication,null,'No printable bibliography destination');assert.equal(proof.last,proof.pages);
+    assert.deepEqual(proof.names,['Licenses-and-attribution.txt']);
+    assert.ok(proof.license.includes(p.languages[lang].source.license),'Exact original MIT attribution in embedded PDF file');
     const compact=v=>v.normalize('NFC').replace(/\s+/gu,'');
     assert.ok(compact(proof.body).includes(compact(selectedText)),'Exact selected prayer in actual PDF');
     await pg.keyboard.press('Escape');

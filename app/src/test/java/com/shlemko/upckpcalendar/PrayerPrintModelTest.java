@@ -65,6 +65,34 @@ public final class PrayerPrintModelTest {
                 }
             }
             assertEquals(52,seen.size());
+            // Every source section is retained, but identical printed titles
+            // are represented by their parent's single navigation row.
+            List<PrayerPrintPdf.TocRow> rows=PrayerPrintPdf.navigationRows(print);
+            Map<String,PrayerPrintPdf.TocRow> byId=new LinkedHashMap<>();
+            for(PrayerPrintPdf.TocRow row:rows){
+                assertNull(byId.put(row.id,row));
+                if(row.parent==null)assertEquals(0,row.depth);
+                else{assertTrue(byId.containsKey(row.parent));assertEquals(byId.get(row.parent).depth+1,row.depth);}
+            }
+            int expectedBookmarks="uk".equals(mode)?335:"en".equals(mode)?329:336;
+            assertEquals(expectedBookmarks-1,rows.size()); // separate Contents root
+            assertFalse(byId.containsKey(PdfBookNavigation.PUBLICATION));
+            for(PrayerPrintPdf.Group group:print.groups){
+                String categoryId="category-"+group.id;
+                assertEquals(group.title,byId.get(categoryId).title);
+                for(PrayerPrintPdf.Entry entry:group.entries){
+                    String entryId="prayer-"+entry.id;
+                    boolean merged=entry==group.entries.get(0)&&entry.title.trim().equalsIgnoreCase(group.title.trim());
+                    if(merged)assertFalse(byId.containsKey(entryId));
+                    else assertEquals(categoryId,byId.get(entryId).parent);
+                    for(PrayerPrintPdf.Section part:entry.sections){
+                        String sectionId="section-"+entry.id+"-"+part.id;
+                        boolean duplicate=entry.sections.size()==1&&part.title.trim().equalsIgnoreCase(entry.title.trim());
+                        if(duplicate)assertFalse(byId.containsKey(sectionId));
+                        else assertEquals(merged?categoryId:entryId,byId.get(sectionId).parent);
+                    }
+                }
+            }
             int expectedCredits="en".equals(mode)?6:5;
             if("cu-uk".equals(mode))expectedCredits++;
             for(String license:licenses){
@@ -72,17 +100,27 @@ public final class PrayerPrintModelTest {
                     expectedCredits+=2;
                     assertEquals(1,Collections.frequency(print.credits,PrayerPrintPdf.WIKI_ATTRIBUTION));
                     assertEquals(1,Collections.frequency(print.credits,PrayerPrintPdf.CC_LICENSE));
+                    String attachment=PrayerPrintPdf.attributionText(print);
+                    assertTrue(attachment.contains(PrayerPrintPdf.WIKI_ATTRIBUTION+"\nhttps://ru.wikisource.org/w/index.php?oldid=5667455"));
+                    assertTrue(attachment.contains(PrayerPrintPdf.CC_LICENSE+"\nhttps://creativecommons.org/licenses/by-sa/4.0/"));
                 }else{
                     expectedCredits++;
                     assertEquals("License must be retained in full once",1,Collections.frequency(print.credits,license));
-                    String displayed=PrayerPrintPdf.displayCredit(license);
-                    String[] paragraphs=license.split("\n\n",-1),reflowed=displayed.split("\n\n",-1);
-                    assertEquals("Legal notice paragraph boundaries",paragraphs.length,reflowed.length);
-                    for(int p=0;p<paragraphs.length;p++)
-                        assertEquals("Only fixed source line wraps may reflow",paragraphs[p].replace('\n',' '),reflowed[p]);
+                    String attachment=PrayerPrintPdf.attributionText(print);
+                    assertTrue("Exact original legal notice retained, including line breaks",attachment.contains(license));
+                    assertEquals("Single complete legal notice",attachment.indexOf(license),attachment.lastIndexOf(license));
                 }
             }
             assertEquals("One concise row per historical edition family, plus required licences",expectedCredits,print.credits.size());
+            PdfBookNavigation navigation=new PdfBookNavigation(1);
+            navigation.attach(PrayerPrintPdf.ATTRIBUTION_FILE,PrayerPrintPdf.attributionText(print));
+            assertEquals("Licenses-and-attribution.txt",navigation.attachment.name);
+            assertEquals(PrayerPrintPdf.attributionText(print),navigation.attachment.text);
+            for(String credit:print.credits)assertTrue(navigation.attachment.text.contains(credit));
+            try{navigation.attach("duplicate.txt","x");fail("Duplicate attachment accepted");}
+            catch(IllegalArgumentException expected){}
+            try{new PdfBookNavigation(1).attach("../unsafe.txt","x");fail("Unsafe attachment filename accepted");}
+            catch(IllegalArgumentException expected){}
             assertTrue("No displayed per-prayer URLs",print.credits.stream().noneMatch(c->c.contains("https://")||c.contains("http://")));
             if("cu-uk".equals(mode))assertTrue(print.credits.stream().anyMatch(c->c.contains("транслітерація, не переклад")&&c.contains("CC BY-SA 4.0")));
         }

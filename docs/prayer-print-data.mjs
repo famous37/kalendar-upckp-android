@@ -20,7 +20,7 @@ export function verifyPrayerPrintAssets(raw,derivative,presentation,sections){
  const index=validatePrayerSections(sections.data,book,raw.sha,lettering,view,presentation.sha);
  return {book,lettering,presentation:view,index};
 }
-// Compact, edition-level bibliography for the printed penultimate page.
+// Compact, edition-level credits for the embedded PDF attribution file.
 // Full locators, editorial notes and provenance remain in About > Sources.
 export const CC_CREDIT='Wikisource contributors · revision 5667455',CC_PRINT='CC BY-SA 4.0';
 export function compactPrayerSource(source,en){

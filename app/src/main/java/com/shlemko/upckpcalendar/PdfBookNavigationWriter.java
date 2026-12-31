@@ -6,6 +6,11 @@ import com.tom_roush.pdfbox.android.PDFBoxResourceLoader;
 import com.tom_roush.pdfbox.io.MemoryUsageSetting;
 import com.tom_roush.pdfbox.pdmodel.*;
 import com.tom_roush.pdfbox.pdmodel.common.PDRectangle;
+import com.tom_roush.pdfbox.pdmodel.common.filespecification.PDComplexFileSpecification;
+import com.tom_roush.pdfbox.pdmodel.common.filespecification.PDEmbeddedFile;
+import com.tom_roush.pdfbox.cos.COSArray;
+import com.tom_roush.pdfbox.cos.COSName;
+import java.nio.charset.StandardCharsets;
 import com.tom_roush.pdfbox.pdmodel.interactive.annotation.*;
 import com.tom_roush.pdfbox.pdmodel.interactive.action.PDActionURI;
 import com.tom_roush.pdfbox.pdmodel.interactive.documentnavigation.destination.PDPageXYZDestination;
@@ -74,6 +79,30 @@ final class PdfBookNavigationWriter {
             parent.addLast(node);items.put(item.id,node);
         }
         outline.openNode();
+        if(nav.attachment!=null)attach(doc,nav.attachment);
+    }
+    /** A standard embedded file in the Catalog's name tree, available in
+     * ordinary PDF attachment panels. No visible page or text is added. */
+    private static void attach(PDDocument doc,PdfBookNavigation.Attachment attachment)throws IOException{
+        PDDocumentCatalog catalog=doc.getDocumentCatalog();
+        PDDocumentNameDictionary names=catalog.getNames();
+        if(names==null)names=new PDDocumentNameDictionary(catalog);
+        if(names.getEmbeddedFiles()!=null)throw new IOException("Unexpected existing PDF attachment");
+        byte[] bytes=attachment.text.getBytes(StandardCharsets.UTF_8);
+        PDEmbeddedFile embedded=new PDEmbeddedFile(doc,new ByteArrayInputStream(bytes),COSName.FLATE_DECODE);
+        embedded.setSubtype("text/plain");embedded.setSize(bytes.length);
+        PDComplexFileSpecification spec=new PDComplexFileSpecification();
+        spec.setFile(attachment.name);spec.setFileUnicode(attachment.name);
+        spec.setFileDescription("Sources, licences and attribution");
+        spec.setEmbeddedFile(embedded);spec.setEmbeddedFileUnicode(embedded);
+        spec.getCOSObject().setName(COSName.getPDFName("AFRelationship"),"Supplement");
+        PDEmbeddedFilesNameTreeNode tree=new PDEmbeddedFilesNameTreeNode();
+        tree.setNames(Collections.singletonMap(attachment.name,spec));
+        names.setEmbeddedFiles(tree);catalog.setNames(names);
+        // Associated-file relationship supplements standard EmbeddedFiles
+        // name-tree discovery in PDF readers. It never affects printed art.
+        COSArray associated=new COSArray();associated.add(spec.getCOSObject());
+        catalog.getCOSObject().setItem(COSName.getPDFName("AF"),associated);
     }
     private static PDPageXYZDestination destination(List<PDPage> pages,PdfBookNavigation.Anchor target,int h){
         PDPageXYZDestination dest=new PDPageXYZDestination();dest.setPage(pages.get(target.page-1));

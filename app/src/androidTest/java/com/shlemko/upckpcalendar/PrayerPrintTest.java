@@ -12,6 +12,9 @@ import com.tom_roush.pdfbox.android.PDFBoxResourceLoader;
 import com.tom_roush.pdfbox.io.MemoryUsageSetting;
 import com.tom_roush.pdfbox.pdmodel.*;
 import com.tom_roush.pdfbox.pdmodel.interactive.annotation.*;
+import com.tom_roush.pdfbox.pdmodel.common.filespecification.PDComplexFileSpecification;
+import com.tom_roush.pdfbox.pdmodel.common.filespecification.PDEmbeddedFile;
+import java.nio.charset.StandardCharsets;
 import com.tom_roush.pdfbox.pdmodel.interactive.documentnavigation.destination.PDPageXYZDestination;
 import com.tom_roush.pdfbox.pdmodel.interactive.documentnavigation.outline.PDOutlineItem;
 import com.tom_roush.pdfbox.text.PDFTextStripper;
@@ -128,50 +131,65 @@ public final class PrayerPrintTest {
                 assertEquals(model.en?"Contents":"Зміст",toc.getTitle());
                 assertEquals(1,pdf.getPages().indexOf(toc.findDestinationPage(pdf)));
                 PDOutlineItem category=toc.getNextSibling();
-                int firstBody=pdf.getPages().indexOf(category.findDestinationPage(pdf)),rows=2;
+                int firstBody=pdf.getPages().indexOf(category.findDestinationPage(pdf)),rows=1;
                 assertTrue(firstBody>=2);
                 for(PrayerPrintPdf.Group group:model.groups){
                     assertNotNull(category);assertEquals(group.title,category.getTitle());
                     assertTrue(pdf.getPages().indexOf(category.findDestinationPage(pdf))>=firstBody);rows++;
-                    PDOutlineItem entry=category.getFirstChild();
+                    PDOutlineItem child=category.getFirstChild();
                     for(PrayerPrintPdf.Entry prayer:group.entries){
-                        assertNotNull(entry);assertEquals(prayer.title,entry.getTitle());
-                        assertTrue(pdf.getPages().indexOf(entry.findDestinationPage(pdf))>=firstBody);rows++;
-                        if(prayer==group.entries.get(0)&&prayer.title.equals(group.title)){
-                            // One visible heading, two real hierarchical
-                            // bookmarks at the identical source location.
-                            assertEquals(pdf.getPages().indexOf(category.findDestinationPage(pdf)),
-                                pdf.getPages().indexOf(entry.findDestinationPage(pdf)));
-                            assertEquals(((PDPageXYZDestination)category.getDestination()).getTop(),
-                                ((PDPageXYZDestination)entry.getDestination()).getTop());
+                        boolean merged=prayer==group.entries.get(0)&&prayer.title.trim().equalsIgnoreCase(group.title.trim());
+                        PDOutlineItem entry=merged?category:child;
+                        assertNotNull(entry);
+                        if(!merged){
+                            assertEquals(prayer.title,entry.getTitle());
+                            assertTrue(pdf.getPages().indexOf(entry.findDestinationPage(pdf))>=firstBody);rows++;
                         }
-                        PDOutlineItem part=entry.getFirstChild();
+                        PDOutlineItem part=merged?child:entry.getFirstChild();
                         for(PrayerPrintPdf.Section section:prayer.sections){
+                            if(prayer.sections.size()==1&&section.title.trim().equalsIgnoreCase(prayer.title.trim()))continue;
                             assertNotNull(part);assertEquals(section.title,part.getTitle());rows++;
                             int page=pdf.getPages().indexOf(part.findDestinationPage(pdf));
                             assertTrue(page>=firstBody&&page<pdf.getNumberOfPages()-1);
                             part=part.getNextSibling();
                         }
-                        assertNull(part);entry=entry.getNextSibling();
+                        if(merged)child=part; // distinct parts are category children
+                        else{assertNull(part);child=entry.getNextSibling();}
                     }
-                    assertNull(entry);category=category.getNextSibling();
+                    assertNull(child);category=category.getNextSibling();
                 }
-                assertNotNull(category);assertEquals(model.en?"Sources and bibliography":"Джерела та бібліографія",category.getTitle());
-                int credits=pdf.getPages().indexOf(category.findDestinationPage(pdf));
-                assertEquals("One concise penultimate source page",pdf.getNumberOfPages()-2,credits);
-                assertTrue(credits>firstBody);
-                PDOutlineItem colophon=category.getNextSibling();assertNotNull(colophon);
+                // No visible source leaf or source TOC row. The last
+                // destination is the colophon; rights remain readable in
+                // one actual UTF-8 file in the ordinary catalog name tree.
+                PDOutlineItem colophon=category;assertNotNull(colophon);
                 assertEquals(model.en?"Publication details":"Вихідні відомості",colophon.getTitle());
-                assertEquals(pdf.getNumberOfPages()-1,pdf.getPages().indexOf(colophon.findDestinationPage(pdf)));
+                int last=pdf.getNumberOfPages()-1;
+                assertEquals(last,pdf.getPages().indexOf(colophon.findDestinationPage(pdf)));
                 assertNull(colophon.getNextSibling());
-                if(model.credits.contains(PrayerPrintPdf.CC_LICENSE)){
-                    Set<String> uris=new HashSet<>();
-                    for(PDAnnotation a:pdf.getPage(credits).getAnnotations())
-                        if(a instanceof PDAnnotationLink&&((PDAnnotationLink)a).getAction() instanceof com.tom_roush.pdfbox.pdmodel.interactive.action.PDActionURI)
-                            uris.add(((com.tom_roush.pdfbox.pdmodel.interactive.action.PDActionURI)((PDAnnotationLink)a).getAction()).getURI());
-                    assertEquals(new HashSet<>(Arrays.asList("https://ru.wikisource.org/w/index.php?oldid=5667455",
-                        "https://creativecommons.org/licenses/by-sa/4.0/")),uris);
+                PDDocumentNameDictionary names=pdf.getDocumentCatalog().getNames();
+                assertNotNull(names);assertNotNull(names.getEmbeddedFiles());
+                Map<String,PDComplexFileSpecification> attached=names.getEmbeddedFiles().getNames();
+                assertEquals(1,attached.size());
+                PDComplexFileSpecification file=attached.get(PrayerPrintPdf.ATTRIBUTION_FILE);
+                assertNotNull(file);assertEquals(PrayerPrintPdf.ATTRIBUTION_FILE,file.getFilename());
+                PDEmbeddedFile embedded=file.getEmbeddedFileUnicode();
+                assertNotNull(embedded);assertEquals("text/plain",embedded.getSubtype());
+                byte[] expectedNotice=PrayerPrintPdf.attributionText(model).getBytes(StandardCharsets.UTF_8);
+                assertEquals(expectedNotice.length,embedded.getSize());
+                try(InputStream in=embedded.createInputStream();ByteArrayOutputStream out=new ByteArrayOutputStream()){
+                    byte[] chunk=new byte[4096];for(int n;(n=in.read(chunk))!=-1;)out.write(chunk,0,n);
+                    assertArrayEquals("Complete exact legal attachment",expectedNotice,out.toByteArray());
                 }
+                PDFTextStripper frameText=new PDFTextStripper();
+                frameText.setStartPage(1);frameText.setEndPage(1);
+                String cover=ink(frameText.getText(pdf));
+                assertTrue(cover.contains(ink(model.en?"ORTHODOX PRAYER BOOK":"ПРАВОСЛАВНИЙ МОЛИТОВНИК")));
+                assertFalse(cover.contains("drshlemko.com"));
+                frameText.setStartPage(last+1);frameText.setEndPage(last+1);
+                String closing=ink(frameText.getText(pdf));
+                assertTrue(closing.contains(ink(model.en?"Compiled and designed by Vasyl Shlemko":"Уклав і розробив Василь Шлемко")));
+                assertTrue(closing.contains("drshlemko.com"));
+                assertFalse(closing.contains("MITLicense"));
                 int actualRows=0;
                 for(int page=1;page<firstBody;page++)for(PDAnnotation annotation:pdf.getPage(page).getAnnotations()){
                     PDPageXYZDestination dest=destination(annotation);
@@ -183,7 +201,7 @@ public final class PrayerPrintTest {
                 // Real text extraction from body pages, including Slavonic
                 // characters; source model itself is exhaustively exact-tested.
                 PDFTextStripper stripper=new PDFTextStripper();
-                stripper.setStartPage(firstBody+1);stripper.setEndPage(Math.min(credits,firstBody+3));
+                stripper.setStartPage(firstBody+1);stripper.setEndPage(Math.min(last,firstBody+3));
                 String extracted=ink(stripper.getText(pdf));
                 String witness="";
                 for(PrayerPrintPdf.Block block:model.groups.get(0).entries.get(0).sections.get(0).blocks){
@@ -200,6 +218,9 @@ public final class PrayerPrintTest {
             PrayerPrintPdf.Edition rule=PrayerPrintModel.load(ctx,mode,"morning-rule","");
             for(int paper:new int[]{PrayerPrintPdf.A5,PrayerPrintPdf.A4})checkPdf(rule,paper);
         }
+        // This authentic source has the CC BY-SA witness, whose exact URL
+        // and licence must survive the embedded-file transaction as well.
+        checkPdf(PrayerPrintModel.load(ctx,"cu","daily-travel",""),PrayerPrintPdf.A5);
         checkPdf(PrayerPrintModel.load(ctx,"uk","",""),PrayerPrintPdf.A4);
     }
 }

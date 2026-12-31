@@ -22,6 +22,8 @@ final class PdfBookNavigationWriter {
     private static native void link(int page,float x,float y,float w,float h,String id);
     @JSBody(params={"page","x","y","w","h","url"},script="self.pdf.switchToPage(page-1);self.pdf.link(x,y,w,h,url);")
     private static native void external(int page,float x,float y,float w,float h,String url);
+    @JSBody(params={"name","text"},script="self.pdf.file(new TextEncoder().encode(text).buffer,{name,type:'text/plain',description:'Sources, licences and attribution',relationship:'Supplement'});")
+    private static native void attach(String name,String text);
     // PDFKit's outline.addItem binds a bookmark to the current page. Its
     // default Fit destination is replaced by the exact native XYZ position.
     @JSBody(params={"page","id","y","title","parent"},script=
@@ -39,6 +41,7 @@ final class PdfBookNavigationWriter {
         for(PdfBookNavigation.Bookmark b:nav.outline){
             PdfBookNavigation.Anchor a=nav.target(b.id);outline(a.page,b.id,a.y,b.title,b.parent);
         }
+        if(nav.attachment!=null)attach(nav.attachment.name,nav.attachment.text);
         doc.close();
     }
 }

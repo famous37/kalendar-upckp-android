@@ -15,6 +15,9 @@ import java.util.*;
 final class PrayerPrintPdf {
     static final int A5=0,A4=1;
     static final String WIKI_ATTRIBUTION="Wikisource contributors · revision 5667455",CC_LICENSE="CC BY-SA 4.0";
+    static final String ATTRIBUTION_FILE="Licenses-and-attribution.txt";
+    private static final String WIKI_URL="https://ru.wikisource.org/w/index.php?oldid=5667455";
+    private static final String CC_URL="https://creativecommons.org/licenses/by-sa/4.0/";
     private static final String COLOPHON="colophon";
     static final class Block {
         final String type,text;
@@ -65,6 +68,7 @@ final class PrayerPrintPdf {
     private static String groupKey(Group g){return "category-"+g.id;}
     private static String entryKey(Entry e){return "prayer-"+e.id;}
     private static String sectionKey(Entry e,Section s){return "section-"+e.id+"-"+s.id;}
+    static boolean sameTitle(String a,String b){return a.trim().equalsIgnoreCase(b.trim());}
     private static final float MARGIN=28,TOP=39,BOTTOM=32;
     private final Context ctx;private final Edition edition;private final int w,h,paper;
     private final Locale locale;
@@ -75,11 +79,12 @@ final class PrayerPrintPdf {
     private final int ink=0xff302923,wine=0xff5b1b28,red=0xff60242d,gold=0xffa47b40,rule=0xffd3c8b6,green=0xff52664b;
     private final int quiet=0xff665a51;
     private final PdfBookNavigation nav;
+    private final List<TocRow> navigationRows;
     private final List<List<TocRow>> contents;
     private PdfDocument.Page page;private Canvas c;private int n;private float y;private boolean drawingContents;
-    private static final class TocRow {
-        final String id,title;final int depth;
-        TocRow(String id,String title,int depth){this.id=id;this.title=title;this.depth=depth;}
+    static final class TocRow {
+        final String id,title,parent;final int depth;
+        TocRow(String id,String title,int depth,String parent){this.id=id;this.title=title;this.depth=depth;this.parent=parent;}
     }
     private PrayerPrintPdf(Context context,Edition edition,int paper){
         if(paper!=A5&&paper!=A4)throw new IllegalArgumentException("Prayerbook paper size");
@@ -89,7 +94,7 @@ final class PrayerPrintPdf {
         linePaint=pdfTextPaint();
         serif=Typeface.createFromAsset(ctx.getAssets(),"fonts/NotoSerif-Regular.ttf");
         serifBold=Typeface.createFromAsset(ctx.getAssets(),"fonts/NotoSerif-Bold.ttf");
-        contents=planContents();nav=new PdfBookNavigation(contents.size());
+        navigationRows=navigationRows(edition);contents=planContents();nav=new PdfBookNavigation(contents.size());
     }
     static void write(Context ctx,Edition edition,int paper,OutputStream out,Runnable finalizing)throws IOException{
         PrayerPrintPdf p=new PrayerPrintPdf(ctx,edition,paper);boolean transferred=false;
@@ -97,7 +102,8 @@ final class PrayerPrintPdf {
             p.cover();p.finish();
             PdfBookNavigationWriter.reserve(p.doc,p.w,p.h,p.nav.contentsPages);
             p.n+=p.nav.contentsPages;
-            p.body();p.publication();p.colophon();p.finish();int total=p.n;
+            p.body();p.colophon();p.finish();int total=p.n;
+            p.nav.attach(ATTRIBUTION_FILE,attributionText(edition));
             p.drawContents(total);
             if(finalizing!=null)finalizing.run();
             transferred=true;PdfBookNavigationWriter.write(ctx,p.doc,out,p.nav,total,p.w,p.h);
@@ -302,7 +308,7 @@ final class PrayerPrintPdf {
         // The first section may repeat the rule name (including a whole
         // standalone prayer). Keep its distinct navigation destination,
         // not a second adjacent synthetic heading.
-        if(section==e.sections.get(0)&&section.title.equals(e.title))return false;
+        if(section==e.sections.get(0)&&sameTitle(section.title,e.title))return false;
         for(Block b:section.blocks)if("heading".equals(b.type)&&b.text.contains(section.title))return false;
         return true;
     }
@@ -310,7 +316,7 @@ final class PrayerPrintPdf {
         return (sectionHeading(e,s)?height(s.title,sectionSize(),serifBold,1.18f,5):0)+opening(s.blocks,0);
     }
     private float entryOpening(Entry e){return height(e.title,titleSize(),serifBold,1.18f,6)+sectionOpening(e,e.sections.get(0));}
-    private boolean sharedOpening(Group g){return g.title.equals(g.entries.get(0).title);}
+    private boolean sharedOpening(Group g){return sameTitle(g.title,g.entries.get(0).title);}
     private float groupOpening(Group g){
         Entry first=g.entries.get(0);
         return height(g.title,titleSize()+3,serifBold,1.18f,7)+
@@ -343,67 +349,43 @@ final class PrayerPrintPdf {
             y+=8;
         }
     }
-    private void cover(){
-        begin();c.save();c.scale(w/420f,h/595f);
+    /** A5 design coordinates, scaled uniformly on A4; neither the cross
+     * nor the title is distorted. The outer frame/frieze is the only rule. */
+    private void coverFrame(){
+        float scale=Math.min(w/420f,h/595f);
+        c.translate((w-420*scale)/2,(h-595*scale)/2);c.scale(scale,scale);
         printFrame(420,595,13,wine);printFrame(420,595,16,gold);
         int[] seq={3,0,3,1,3,2,3};friezePattern(30,27,360,6,seq);friezePattern(30,568,360,6,seq);
-        sacred(210,91,101,wine,gold);
-        fitCenter(tr("ПРАВОСЛАВНИЙ","ORTHODOX"),210,272,29,360,wine,serifBold);
-        fitCenter(tr("МОЛИТОВНИК","PRAYER BOOK"),210,316,32,360,wine,serifBold);
-        line(66,352,354,352,gold);
-        friezePattern(90,470,240,2.7f,new int[]{3,3,3,3,3});
+    }
+    private void cover(){
+        begin();c.save();coverFrame();
+        // Cross and two title baselines form one centered visual group.
+        sacred(210,145,200,wine,gold);
+        fitCenter(tr("ПРАВОСЛАВНИЙ","ORTHODOX"),210,385,29,360,wine,serifBold);
+        fitCenter(tr("МОЛИТОВНИК","PRAYER BOOK"),210,433,32,360,wine,serifBold);
         c.restore();
     }
-    private String sourceUrl(String credit){
-        if(WIKI_ATTRIBUTION.equals(credit))return "https://ru.wikisource.org/w/index.php?oldid=5667455";
-        if(CC_LICENSE.equals(credit))return "https://creativecommons.org/licenses/by-sa/4.0/";
-        return null;
-    }
-    /** Reflow the MIT notice's fixed source line wrapping within each
-     * paragraph. All words, original paragraph breaks, copyright and
-     * permission terms are retained; only single wrap newlines change. */
-    static String displayCredit(String credit){
-        if(!credit.startsWith("MIT License\n\n"))return credit;
-        StringBuilder reflow=new StringBuilder();
-        for(String paragraph:credit.split("\n\n",-1)){
-            if(reflow.length()>0)reflow.append("\n\n");
-            reflow.append(paragraph.replace('\n',' '));
-        }
-        return reflow.toString();
-    }
-    /** Exactly one readable penultimate source page. No per-prayer
-     * source inventory, long displayed URLs or editorial commentary. */
-    private void publication(){
-        flowPage();nav.anchor(PdfBookNavigation.PUBLICATION,n,y);
-        flow(tr("Джерела та бібліографія","Sources and bibliography"),titleSize()+3,wine,serifBold,1.18f,8);
-        float size=paper==A5?10:11.5f,space=1.05f,gap=2,total;
-        for(;;){
-            total=0;for(String credit:edition.credits)total+=layout(displayCredit(credit),size,ink,serif,space).getHeight()+gap;
-            if(y+total<=h-BOTTOM)break;
-            if(size<=9.0f)throw new IllegalStateException("Prayer bibliography does not fit one readable page");
-            size=Math.max(9.0f,size-.25f);
-        }
+    /** Preserve exact legal notices and attribution as a readable UTF-8
+     * catalog attachment, not as printed pages. Detailed source data
+     * remains in the app. Do not reflow or alter the MIT source notice. */
+    static String attributionText(Edition edition){
+        StringBuilder text=new StringBuilder(edition.en?"Sources, licences and attribution":"Джерела, ліцензії та атрибуція");
         for(String credit:edition.credits){
-            String url=sourceUrl(credit);
-            StaticLayout l=layout(displayCredit(credit),size,url==null?ink:red,serif,space);
-            draw(l,MARGIN,y);
-            if(url!=null)nav.external(n,MARGIN,y,w-2*MARGIN,l.getHeight(),url);
-            y+=l.getHeight()+gap;
+            text.append("\n\n").append(credit);
+            if(WIKI_ATTRIBUTION.equals(credit))text.append("\n").append(WIKI_URL);
+            if(CC_LICENSE.equals(credit))text.append("\n").append(CC_URL);
         }
-        if(y>h-BOTTOM+.01f)throw new IllegalStateException("Prayer bibliography overflow");
+        return text.append("\n").toString();
     }
-    /** Last leaf follows the calendar's framed publication panel and
-     * approved author/contact typography, without a calendar feast or dates. */
+    /** Last leaf: the large central cross and the established author/contact
+     * block only. No extra isolated dividers, sources or printed credits. */
     private void colophon(){
-        begin();nav.anchor(COLOPHON,n,89);
-        float mid=w/2f;printFrame(w,h,13,wine);printFrame(w,h,16,gold);
-        int[] seq={3,0,3,1,3,2,3};
-        friezePattern(30,27,w-60,6,seq);friezePattern(30,h-27,w-60,6,seq);
-        sign(mid,88.5f,11,2,gold);sacred(mid,h*.26f,Math.min(w*.24f,110),wine,gold);
-        friezePattern(w*.22f,h*.78f,w*.56f,2.5f,new int[]{3,3,3,3,3,3,3});
+        begin();nav.anchor(COLOPHON,n,0);c.save();coverFrame();
+        sacred(210,192.5f,210,wine,gold);
         fitCenter(tr("Уклав і розробив Василь Шлемко","Compiled and designed by Vasyl Shlemko"),
-            mid,h*.85f,12,w-60,ink,serif);
-        fitCenter("drvasylshlemko@gmail.com · drshlemko.com",mid,h*.89f,9.7f,w-60,ink,serif);
+            210,595*.85f,12,360,ink,serif);
+        fitCenter("drvasylshlemko@gmail.com · drshlemko.com",210,595*.89f,9.7f,360,ink,serif);
+        c.restore();
     }
     private float tocSize(int depth){return depth==0?bodySize()+.4f:depth==1?bodySize():bodySize()-.6f;}
     private int tocLeft(int depth){return (int)MARGIN+depth*11;}
@@ -412,17 +394,30 @@ final class PrayerPrintPdf {
             row.depth<2?serifBold:serif,1.16f);
     }
     private float tocHeight(TocRow row){return Math.max(17,tocLayout(row).getHeight()+4);}
-    private List<List<TocRow>> planContents(){
+    /** One visible row per distinct prayer title in the same hierarchy.
+     * A category that repeats its first rule becomes the parent of that
+     * rule's distinct sections; a one-section rule repeating its title has
+     * only the rule row. The original body and all anchors are unchanged. */
+    static List<TocRow> navigationRows(Edition edition){
         List<TocRow> rows=new ArrayList<>();
         for(Group g:edition.groups){
-            rows.add(new TocRow(groupKey(g),g.title,0));
+            String group=groupKey(g);
+            rows.add(new TocRow(group,g.title,0,null));
             for(Entry e:g.entries){
-                rows.add(new TocRow(entryKey(e),e.title,1));
-                for(Section s:e.sections)rows.add(new TocRow(sectionKey(e,s),s.title,2));
+                boolean merged=e==g.entries.get(0)&&sameTitle(e.title,g.title);
+                String parent=merged?group:entryKey(e);
+                if(!merged)rows.add(new TocRow(parent,e.title,1,group));
+                for(Section s:e.sections){
+                    if(e.sections.size()==1&&sameTitle(s.title,e.title))continue;
+                    rows.add(new TocRow(sectionKey(e,s),s.title,merged?1:2,parent));
+                }
             }
         }
-        rows.add(new TocRow(PdfBookNavigation.PUBLICATION,tr("Джерела та бібліографія","Sources and bibliography"),0));
-        rows.add(new TocRow(COLOPHON,tr("Вихідні відомості","Publication details"),0));
+        rows.add(new TocRow(COLOPHON,edition.en?"Publication details":"Вихідні відомості",0,null));
+        return Collections.unmodifiableList(rows);
+    }
+    private List<List<TocRow>> planContents(){
+        List<TocRow> rows=navigationRows;
         List<List<TocRow>> result=new ArrayList<>();List<TocRow> current=new ArrayList<>();
         float height=0,available=h-BOTTOM-82;
         for(int i=0;i<rows.size();i++){
@@ -463,15 +458,7 @@ final class PrayerPrintPdf {
             if(n!=1+nav.contentsPages)throw new IllegalStateException("Prayer contents pagination");
             finish();n=total;
             nav.bookmark(PdfBookNavigation.CONTENTS,tr("Зміст","Contents"),null);
-            for(Group g:edition.groups){
-                nav.bookmark(groupKey(g),g.title,null);
-                for(Entry e:g.entries){
-                    nav.bookmark(entryKey(e),e.title,groupKey(g));
-                    for(Section s:e.sections)nav.bookmark(sectionKey(e,s),s.title,entryKey(e));
-                }
-            }
-            nav.bookmark(PdfBookNavigation.PUBLICATION,tr("Джерела та бібліографія","Sources and bibliography"),null);
-            nav.bookmark(COLOPHON,tr("Вихідні відомості","Publication details"),null);
+            for(TocRow row:navigationRows)nav.bookmark(row.id,row.title,row.parent);
         }finally{drawingContents=false;}
     }
 }

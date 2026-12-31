@@ -14,6 +14,7 @@ final class PdfBookNavigation {
     final List<Hotspot> links=new ArrayList<>();
     final List<External> externalLinks=new ArrayList<>();
     final List<Bookmark> outline=new ArrayList<>();
+    Attachment attachment;
     PdfBookNavigation(int first,int last){
         this.first=first;this.last=last;
         contentsPages=first==last?1:1+last-first+1;
@@ -41,6 +42,18 @@ final class PdfBookNavigation {
         External(int page,float x,float y,float w,float h,String url){
             this.page=page;this.x=x;this.y=y;this.w=w;this.h=h;this.url=url;
         }
+    }
+    /** One optional UTF-8 supplement, in the document catalog rather than
+     * a visible print leaf. Calendar PDFs do not add an attachment. */
+    static final class Attachment {
+        final String name,text;
+        Attachment(String name,String text){this.name=name;this.text=text;}
+    }
+    void attach(String name,String text){
+        if(attachment!=null||name==null||!name.matches("[A-Za-z0-9][A-Za-z0-9._-]{0,100}\\.txt")||
+                text==null||text.trim().isEmpty())
+            throw new IllegalArgumentException("Invalid PDF attachment");
+        attachment=new Attachment(name,text);
     }
     static final class Bookmark {
         final String id,title,parent;
