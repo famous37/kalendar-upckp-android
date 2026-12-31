@@ -330,6 +330,14 @@ final class LiturgicalDetails {
                     java.util.List<FixedLectionary.Entry> fixedReadings=FixedLectionary.readings(j,style);
                     fixedReadings.addAll(FixedLectionary.supplementary(j,style));
                     LectionaryCycle.FixedReadingAppointment appointment=LectionaryCycle.fixedReadingAppointment(j,style);
+                    // On Pascha, the fixed remembrance remains in the calendar,
+                    // but ordinary Menaion readings are not appended to the service.
+                    // An Annunciation collision has already been handled separately.
+                    if(!fixedReadings.isEmpty()&&LectionaryCycle.paschaExcludesFixedService(j,style)){
+                        sink.note(en?"Pascha takes precedence over the fixed Menaion service; confirm local transferred appointments.":
+                            "Пасха має перевагу над нерухомою службою Мінеї; перенесені служби звірте в парафії.");
+                        fixedReadings.clear();
+                    }
                     for(FixedLectionary.Entry feast:fixedReadings){
                         if(lordFeast&&feast.key!=fixedKey)continue;
                         if(LectionaryCycle.meetingOnlyLiturgy(j,style)&&feast.key!=202)continue;

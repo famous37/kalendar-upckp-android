@@ -195,7 +195,46 @@ public final class CalendarData {
             }
             return false;
         });
+        orderEnglishDisplay(key,names);
         return new Day(feast,names,String.join(" · ",notes));
+    }
+    /** The supplied English PDF remains intact. Align six translated display
+     * lists with the Ukrainian liturgical order; no saint/date is added or
+     * removed. The Far Caves continuation is placed after the same three
+     * adjacent memories as in the Ukrainian source. */
+    private static void orderEnglishDisplay(String key,List<String> names){
+        switch(key){
+            case "01-04":moveBefore(names,"Venerable Martyr Zosimas and Martyr Athanasius (3rd–4th c.).",
+                "St Eustathius I, Archbishop of Serbia (c. 1285).");break;
+            case "02-28":moveLast(names,"St Arsenius (Matseievych), Metropolitan of Rostov (1772).");break;
+            case "06-15":moveLast(names,"St Michael, first Metropolitan of Kyiv and all Rus’ (992).");break;
+            case "07-10":moveBefore(names,"Deposition of the precious Robe of our Lord Jesus Christ in Moscow (1625).",
+                "The 45 martyrs of Nicopolis in Armenia: Leontius, Maurice, Daniel, Anthony, Alexander, Anicetus, Sisinius, Menaeus, Berylladus and others (c. 319).");break;
+            case "08-28":
+                for(int i=0;i<names.size();i++){
+                    String text=names.get(i);
+                    String boundary=", Acindynus the archimandrite (1235), ";
+                    if(!text.startsWith("Synaxis of the Venerable Fathers of the Kyiv Caves, reposing in the Far Caves"))continue;
+                    int cut=text.indexOf(boundary);
+                    if(cut>0){
+                        // Exact display aliases in saint-links.json retain all
+                        // click offsets on both parts; the raw combined key is
+                        // kept for historical callers.
+                        names.set(i,text.substring(0,cut)+".");
+                        names.add(text.substring(cut+2));
+                    }
+                    break;
+                }
+                break;
+            case "10-01":moveLast(names,"Righteous Peter (Kalnyshevskyi) the Long-suffering (1803).");break;
+        }
+    }
+    private static void moveBefore(List<String> names,String label,String anchor){
+        if(label.equals(anchor)||!names.contains(anchor))return;
+        if(names.remove(label))names.add(names.indexOf(anchor),label);
+    }
+    private static void moveLast(List<String> names,String label){
+        if(names.remove(label))names.add(label);
     }
     private static String clean(String text) {
         return MARKS.matcher(TextCorrections.display(text).trim()).replaceFirst("").trim();

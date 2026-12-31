@@ -194,6 +194,12 @@ final class LectionaryCycle {
         if(d==-7||j==SundayCycle.previousPascha(j,s))return SeasonalLiturgy.CHRYSOSTOM;
         return null;
     }
+    /** Typikon 50: Pascha itself has its own service, with the explicit
+     * Annunciation combination in ch. 48. Calendar commemoration remains;
+     * a fixed Menaion service is not appointed on Pascha by default. */
+    static boolean paschaExcludesFixedService(int j,CalendarStyle s){
+        return s!=CalendarStyle.GREGORIAN&&elapsed(j,s)==0&&fixedKey(j,s)!=325;
+    }
     /** Eucharistic readings of a Menaion commemoration are not automatically
      * appointed at every service. Annunciation has its own explicit rubrics.
      * Keep the Menaion records independent of the service that uses them. */

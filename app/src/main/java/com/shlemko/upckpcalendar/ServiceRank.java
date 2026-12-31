@@ -42,6 +42,7 @@ final class ServiceRank {
     /** Actual service-day rank, not the unchanged civil display of the memorial.
      * Alternative transfers remain possible rather than an asserted appointment. */
     static Rank serviceRank(int j,CalendarStyle s){
+        if(LectionaryCycle.paschaExcludesFixedService(j,s))return null;
         int key=LectionaryCycle.fixedKey(j,s);
         // The Menaion rank alone cannot appoint the Third Finding on Ascension.
         // The +50 transfer to Tuesday Matins remains a definite service.

@@ -261,6 +261,7 @@ final class MenaionHymns {
                 }
             }
             if(!visible)continue;
+            if(service&&LectionaryCycle.paschaExcludesFixedService(j,s))continue;
             if(e.key==508&&key==926)out.add(en?"Repose of Apostle John the Theologian":"Переставлення апостола Іоана Богослова");
             else if(e.key==1113&&key==127)out.add(en?"Translation of the relics of St John Chrysostom":"Перенесення мощей святителя Іоана Золотоустого");
             else if(e.key==102&&key==719)out.add(en?"Uncovering of relics of Venerable Seraphim":"Знайдення мощей преподобного Серафима Саровського");

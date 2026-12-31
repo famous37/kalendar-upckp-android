@@ -3,6 +3,31 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 public class LectionaryCycleTest {
+    @Test public void paschaExcludesUnappointedMenaionButNotAnnunciation(){
+        CalendarStyle revised=CalendarStyle.REVISED_JULIAN;
+        for(int year:new int[]{2027,2032,2038}){
+            int pascha=revised.pascha(year);
+            assertTrue(LectionaryCycle.paschaExcludesFixedService(pascha,revised));
+            assertNull(ServiceRank.serviceRank(pascha,revised));
+            assertFalse(FixedLectionary.readings(pascha,revised).isEmpty()); // preserved index
+            assertFalse(LectionaryCycle.paschaExcludesFixedService(pascha-1,revised));
+            assertFalse(LectionaryCycle.paschaExcludesFixedService(pascha+1,revised));
+        }
+        int mark=revised.pascha(2038);
+        assertTrue(MenaionHymns.notes(mark,revised,true).stream().anyMatch(x->x.contains("Evangelist Mark")));
+        assertTrue(MenaionHymns.serviceNotes(mark,revised,true).isEmpty());
+        CalendarStyle julian=CalendarStyle.JULIAN;
+        int found=0;
+        for(int y=1900;y<=2200;y++){
+            int p=julian.pascha(y);
+            if(LectionaryCycle.fixedKey(p,julian)==325){
+                assertFalse(LectionaryCycle.paschaExcludesFixedService(p,julian));
+                assertNotNull(AnnunciationPaschal.of(p,julian));
+                found++;
+            }
+        }
+        assertTrue(found>0);
+    }
     @Test public void allYearsAndCalendarStyles(){
         for(CalendarStyle s:new CalendarStyle[]{CalendarStyle.JULIAN,CalendarStyle.REVISED_JULIAN}){
             for(int y=1900;y<=2200;y++){
