@@ -273,7 +273,7 @@ public class CalendarWidget extends AppWidgetProvider {
     }
     private static android.text.StaticLayout layoutOf(String s,android.text.TextPaint p,int w){
         return android.text.StaticLayout.Builder.obtain(s,0,s.length(),p,Math.max(1,w))
-            .setIncludePad(false).setBreakStrategy(android.text.Layout.BREAK_STRATEGY_SIMPLE)
+            .setIncludePad(false).setBreakStrategy(android.graphics.text.LineBreaker.BREAK_STRATEGY_SIMPLE)
             .setHyphenationFrequency(android.text.Layout.HYPHENATION_FREQUENCY_NONE).build();
     }
     private static String firstLine(android.text.TextPaint p,int width,String... alternatives){

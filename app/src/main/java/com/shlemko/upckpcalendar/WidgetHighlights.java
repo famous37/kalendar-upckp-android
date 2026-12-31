@@ -73,7 +73,7 @@ final class WidgetHighlights {
                     paint.setTypeface(Typeface.create("sans-serif",bold?Typeface.BOLD:Typeface.NORMAL));
                     paint.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP,sp,c.getResources().getDisplayMetrics()));
                     return StaticLayout.Builder.obtain(text,0,text.length(),paint,Math.max(1,pixels))
-                        .setIncludePad(false).setBreakStrategy(android.text.Layout.BREAK_STRATEGY_SIMPLE)
+                        .setIncludePad(false).setBreakStrategy(android.graphics.text.LineBreaker.BREAK_STRATEGY_SIMPLE)
                         .setHyphenationFrequency(android.text.Layout.HYPHENATION_FREQUENCY_NONE).build();
                 }
                 public int height(String text,int sp,boolean bold){return text.isEmpty()?0:layout(text,sp,bold).getHeight();}
