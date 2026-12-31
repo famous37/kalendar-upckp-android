@@ -27,11 +27,11 @@ final class PdfBookNavigationWriter {
             // PdfDocument owns native page buffers. Release them before
             // loading the finished PDF, even on a failed first-stage write.
             try{
-                raw=File.createTempFile("calendar-print-navigation-",".pdf",ctx.getCacheDir());
+                raw=File.createTempFile("calendar-print-navigation-",".pdf",PrintScratch.directory(ctx.getCacheDir()));
                 try(OutputStream file=new BufferedOutputStream(new FileOutputStream(raw))){drawing.writeTo(file);}
             }finally{drawing.close();}
             PDFBoxResourceLoader.init(ctx);
-            try(PDDocument doc=PDDocument.load(raw,MemoryUsageSetting.setupTempFileOnly().setTempDir(ctx.getCacheDir()))){
+            try(PDDocument doc=PDDocument.load(raw,MemoryUsageSetting.setupTempFileOnly().setTempDir(PrintScratch.directory(ctx.getCacheDir())))){
                 finish(doc,nav,total,w,h);
                 if(Thread.currentThread().isInterrupted())throw new java.util.concurrent.CancellationException("Print preview cancelled");
                 doc.save(out);

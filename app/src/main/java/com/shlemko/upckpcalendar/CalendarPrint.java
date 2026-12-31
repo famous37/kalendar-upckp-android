@@ -270,7 +270,7 @@ final class CalendarPrint {
         task[0]=previewWorker.submit(()->{
             File f=null;Bitmap b=null;int pages=0;String failure=null;
             try{
-                f=File.createTempFile("calendar-preview-",".pdf",ctx.getCacheDir());
+                f=File.createTempFile("calendar-preview-",".pdf",PrintScratch.directory(ctx.getCacheDir()));
                 try(OutputStream out=new BufferedOutputStream(new FileOutputStream(f))){writePdf(ctx,data,o,out);}
                 try(ParcelFileDescriptor fd=ParcelFileDescriptor.open(f,ParcelFileDescriptor.MODE_READ_ONLY);PdfRenderer renderer=new PdfRenderer(fd)){pages=renderer.getPageCount();}
                 b=renderPreview(f,0);
@@ -336,7 +336,7 @@ final class CalendarPrint {
         worker.execute(()->{
             File tmp=null;boolean ok=false;String failure=null;
             try{
-                tmp=File.createTempFile("calendar-print-",".pdf",ctx.getCacheDir());
+                tmp=File.createTempFile("calendar-print-",".pdf",PrintScratch.directory(ctx.getCacheDir()));
                 try(OutputStream out=new BufferedOutputStream(new FileOutputStream(tmp))){writePdf(ctx,data,o,out);}
                 try(InputStream in=new BufferedInputStream(new FileInputStream(tmp));OutputStream out=ctx.getContentResolver().openOutputStream(uri,"wt")){
                     if(out==null)throw new IOException("No output stream");
