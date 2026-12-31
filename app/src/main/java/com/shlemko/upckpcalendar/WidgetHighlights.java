@@ -123,15 +123,22 @@ final class WidgetHighlights {
         if(ft.shown==0||room-p.height(m,ft,false)<m.height(count,p.font(20),true))
             ft=new WidgetHighlightText.Fit("",11,0,0,1);
         int bodyRoom=room-p.height(m,ft,false);
-        WidgetHighlightText.Fit body=WidgetHighlightText.one(count,m,p.font(p.compact?30:p.height>=200?52:40),p.floor(16),true,bodyRoom);
+        WidgetHighlightText.Fit body=WidgetHighlightText.one(count,m,p.font(WidgetNumericLayout.paschaTargetSp(p.width,p.height,p.compact)),p.floor(16),true,bodyRoom);
         // Old hosts occasionally resize below the provider minimum; preserve the main number.
         if(body.text.isEmpty()){
             hd=new WidgetHighlightText.Fit("",11,0,0,1);
-            ft=hd;body=WidgetHighlightText.one(count,m,p.font(26),p.floor(12),true,p.innerH);
+            ft=hd;bodyRoom=p.innerH;
+            body=WidgetHighlightText.one(count,m,p.font(26),p.floor(12),true,bodyRoom);
         }
         p.bind(v,R.id.widget_highlight_title,hd,p.accent,title);
         p.bind(v,R.id.widget_highlight_body,body,p.ink,title+" · "+count+(date.isEmpty()?"":" · "+date));
         p.bind(v,R.id.widget_highlight_footer,ft,p.accent,date);
+        if(!body.text.isEmpty()&&body.lines==1){
+            Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG);
+            paint.setTypeface(Typeface.create("sans-serif",Typeface.BOLD));
+            paint.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP,body.sp,p.c.getResources().getDisplayMetrics()));
+            WidgetOpticalCenter.apply(v,R.id.widget_highlight_body,paint,body.text,p.innerW,bodyRoom);
+        }
         return v;
     }
 

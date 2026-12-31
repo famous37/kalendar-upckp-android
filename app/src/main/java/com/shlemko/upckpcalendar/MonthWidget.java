@@ -69,6 +69,13 @@ public final class MonthWidget extends CalendarWidget {
         String[] digits=new String[31];
         for(int i=0;i<31;i++)digits[i]=Integer.toString(i+1);
         float dayPx=fit(dm,multiplier,metrics.daySp,metrics.cellWidth,metrics.dayHeight,true,digits);
+        // Android centers the line metrics, which need not center the visible
+        // numeral. Measure regular/bold glyph ink against the same cell.
+        Paint digitPaint=new Paint(Paint.ANTI_ALIAS_FLAG);
+        digitPaint.setTextSize(dayPx);
+        Typeface regularDigits=Typeface.create("sans-serif",Typeface.NORMAL);
+        Typeface boldDigits=Typeface.create("sans-serif",Typeface.BOLD);
+        int cellW=(int)Math.floor(metrics.cellWidth*dm.density),cellH=(int)Math.floor(metrics.dayHeight*dm.density);
         float weekPx=fit(dm,multiplier,metrics.weekdaySp,metrics.cellWidth,metrics.weekdayHeight,true,week);
         float titlePx=fit(dm,multiplier,metrics.titleSp,metrics.titleWidth,metrics.headerHeight,true,title);
         float togglePx=fit(dm,multiplier,metrics.toggleSp,MonthWidgetMetrics.TOGGLE_WIDTH-4,metrics.headerHeight,true,toggle);
@@ -105,6 +112,8 @@ public final class MonthWidget extends CalendarWidget {
             views.setInt(target,"setBackgroundResource",selected?
                 (dark?R.drawable.widget_month_today_dark:R.drawable.widget_month_today_light):0);
             label(views,target,value,color,dayPx);
+            digitPaint.setTypeface(selected||great?boldDigits:regularDigits);
+            WidgetOpticalCenter.apply(views,target,digitPaint,Integer.toString(n),cellW,cellH);
             String desc=ChurchDate.full(date.civil,date.locale)+" · "+date.weekday()
                 +(selected?(en?" · Today":" · Сьогодні"):"")+(great?(en?" · Great feast":" · Велике свято"):"");
             views.setContentDescription(target,desc);

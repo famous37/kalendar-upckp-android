@@ -1,6 +1,7 @@
 package com.shlemko.upckpcalendar;
 
 import android.content.Context;
+import android.graphics.Rect;
 import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
@@ -44,6 +45,14 @@ public class WidgetHighlightsLayoutTest {
                         assertTrue(text.getTextSize()>0);
                         assertTrue(root.hasOnClickListeners());
                         assertTrue(root.getBackground()!=null);
+                        if(kind==1&&text.getLayout().getLineCount()==1){
+                            String displayed=text.getText().toString();Rect ink=new Rect();
+                            text.getPaint().getTextBounds(displayed,0,displayed.length(),ink);
+                            float x=text.getTotalPaddingLeft()+text.getLayout().getLineLeft(0)+(ink.left+ink.right)/2f;
+                            float y=text.getBaseline()+(ink.top+ink.bottom)/2f;
+                            assertEquals(text.getWidth()/2f,x,Math.max(2.5f,d));
+                            assertEquals(text.getHeight()/2f,y,Math.max(2.5f,d));
+                        }
                         if(kind==5){
                             ImageView icon=root.findViewById(R.id.widget_highlight_icon);
                             assertNotNull(icon.getDrawable());

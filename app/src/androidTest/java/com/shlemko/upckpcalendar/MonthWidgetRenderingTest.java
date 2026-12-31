@@ -4,7 +4,12 @@ import android.app.Instrumentation;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.Typeface;
 import android.text.Layout;
+import android.text.Spanned;
+import android.text.style.StyleSpan;
 import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.TextView;
@@ -62,6 +67,7 @@ public class MonthWidgetRenderingTest {
                             assertEquals(0,layout.getEllipsisCount(0));
                             assertTrue(layout.getHeight()<=date.getHeight());
                             assertNotNull(date.getContentDescription());
+                            assertInkCentered(date,layout,density);
                             if(Integer.parseInt(text)==today.civil[2]){
                                 assertNotNull(date.getBackground());selected++;
                             }
@@ -83,5 +89,19 @@ public class MonthWidgetRenderingTest {
             if(hadStyle)edit.putInt(styleKey,oldStyle);else edit.remove(styleKey);
             edit.commit();
         }
+    }
+    /** Native layout center plus actual numeral ink; allow device rounding. */
+    private static void assertInkCentered(TextView view,Layout layout,float density){
+        Paint paint=new Paint(view.getPaint());
+        CharSequence displayed=view.getText();
+        if(displayed instanceof Spanned&&((Spanned)displayed).getSpans(0,displayed.length(),StyleSpan.class).length>0)
+            paint.setTypeface(Typeface.create("sans-serif",Typeface.BOLD));
+        String text=displayed.toString();Rect bounds=new Rect();
+        paint.getTextBounds(text,0,text.length(),bounds);
+        float inkX=view.getTotalPaddingLeft()+layout.getLineLeft(0)+(bounds.left+bounds.right)/2f;
+        float inkY=view.getBaseline()+(bounds.top+bounds.bottom)/2f;
+        float tolerance=Math.max(2.5f,density);
+        assertEquals("horizontal center of "+text,view.getWidth()/2f,inkX,tolerance);
+        assertEquals("vertical center of "+text,view.getHeight()/2f,inkY,tolerance);
     }
 }
