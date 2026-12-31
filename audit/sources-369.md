@@ -1,0 +1,5 @@
+# Джерела · етап 369
+
+| ID | Історична й літературна вичитка | Джерела |
+|---|---|---|
+| 1300 | Checked the extant Greek Passion Vaticanus gr. 1660 as edited in Acta Sanctorum (including 3-chapter Latin translation and text-critical notes); preserved named brothers, ring, clergy duties, individual judges/priest/quaestor/Fulvius, both interrogations and books, comprehensive creation/incarnation/Gospel and thanksgiving prayers, conscience, mutual support, ship dream, second baptism, burial and charity. Distinguished late dialogue, polemical material and visions from documented cult and persecution; clarified historical Galerius identification, dates and manuscript variants, removed graphic torture and encouragement of self-endangerment, anti-Jewish collective blame. | [Acta Sanctorum, April 4, Agathopodes and Theodulus](https://www.heiligenlexikon.de/ActaSanctorum/4.April.html) · [OCA, April 5](https://www.oca.org/saints/lives/0578/04/05/100997-martyrs-agathopodes-the-deacon-and-theodulus-the-reader-at-thess) |
