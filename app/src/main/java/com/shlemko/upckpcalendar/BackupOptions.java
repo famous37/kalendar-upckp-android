@@ -93,7 +93,7 @@ final class BackupOptions {
     }
     String displayLabel(boolean en){
         String[] themes=en?new String[]{"System","Light","Dark","Black"}:new String[]{"Системна","Світла","Темна","Чорна"};
-        String[] styles=en?new String[]{"Julian","Revised Julian","Gregorian"}:new String[]{"Юліанський","Новоюліанський","Григоріанський"};
+        String[] styles=en?new String[]{"Julian","Revised Julian","Gregorian"}:new String[]{"Юліянський","Новоюліянський","Григоріянський"};
         String lang="system".equals(language)?(en?"System language":"Мова системи"):"uk".equals(language)?"Українська":"English";
         return lang+" · "+styles[style]+" · "+(church?(en?"Church date":"Церковна дата"):(en?"Civil date":"Цивільна дата"))
             +" · "+themes[theme]+" · "+font(scale)+" sp"+(en?" · Visible sections ":" · Видимих розділів ")+(6-hidden.size())+"/6"

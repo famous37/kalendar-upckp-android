@@ -24,6 +24,17 @@ const known={
     'Prov10:31-11:12','Prov12:23-13:9','Prov15:20-16:9','Prov21:3-21','Prov23:15-24:5',
     'Ezek1:1-20','Acts8:26-39','Acts15:5-34','Lk17:26-37'])
 };
+// New published 2027 Finnish readings (stage 407) have five precise
+// EN edition gaps, documented in audit/finnish-readings-2027.json.
+// Permit context-only navigation ONLY on those published dates, with
+// the exact edition gap and chapter context still checked below.
+const finnishContextOnly={
+ 'Lk17:1-24:3':{gap:['17:36'],count:1},
+ 'Dan3:46-88':{gap:['3:67–70'],count:1},
+ 'Prov10:31-32,11:1-12':{gap:['11:4'],count:3},
+ '1Kgs7:51,8:1,3-7,9-11':{gap:['7:51'],count:1},
+ 'Lk17:26-37,18:8':{gap:['17:36'],count:1}
+};
 for(let s=0;s<styles.length;s++){
   for(let j=gJdn(from,1,1);j<gJdn(to+1,1,1);j++){
     let expected;
@@ -36,7 +47,13 @@ for(let s=0;s<styles.length;s++){
       const info=JSON.parse(details(j,s,lang));
       assert(info.rows.length>0&&!info.rows.some(x=>/^(Readings unavailable|Читання недоступні)/.test(x.text)));
       const services=JSON.parse(serviceTexts(j,s,lang));
-      if(s===2)assert.deepEqual(services,[]);
+      if(s===2){
+        // Stage 407: source-verified Finnish Psalter notes only; no
+        // inferred Slavonic hymn/rank sections in the Gregorian edition.
+        assert.equal(services.length,1);
+        assert.equal(services[0].title,lang==='en'?'Psalter · ordinary rule':'Псалтир · рядовий устав');
+        assert(services[0].rows.length>0);
+      }
       else assert(services.every(group=>group.title&&group.rows.length));
       const shared=[d.great,d.fastDegree,info.rank,info.fast,d.art];
       if(expected)assert.deepEqual(shared,expected,'Language-dependent calendar data at '+d.civil+' '+styles[s]);
@@ -58,7 +75,14 @@ for(let s=0;s<styles.length;s++){
             if(!pack[k])assert.equal(entry[5]?.length,entry[2].length,'Missing offline context for '+k);
           }
           if(notes[k])mapped.add(k);
-          if(!pack[k])missing.set(k,(missing.get(k)||0)+1);
+          if(!pack[k]){
+            if(lang==='en'&&Object.hasOwn(finnishContextOnly,k)){
+              assert.equal(s,2,k);
+              assert.equal(d.civil[0],2027,k);
+              assert.deepEqual(pack.$chapters[k][3],finnishContextOnly[k].gap,k);
+            }
+            missing.set(k,(missing.get(k)||0)+1);
+          }
         }
       }
       bag.days++;
@@ -68,5 +92,7 @@ for(let s=0;s<styles.length;s++){
 for(const {lang,days,groups,ok,edition,comparison,total,codes,mapped,missing} of inventories){
   console.log(JSON.stringify({lang,from,to,days,groups,resolvedRows:ok,withEditionNumbering:edition,includingComparison:comparison,referenceRows:total,
     references:codes.size,withCommentary:mapped.size,unresolved:Object.fromEntries(missing)}));
-  for(const label of missing.keys())assert(known[lang].has(label),'New unrecognised reading '+label);
+  for(const label of missing.keys())assert(known[lang].has(label)||(lang==='en'&&Object.hasOwn(finnishContextOnly,label)),'New unrecognised reading '+label);
+  if(lang==='en'&&from<=2027&&to>=2027)for(const [key,entry] of Object.entries(finnishContextOnly))
+    assert.equal(missing.get(key),entry.count,key);
 }

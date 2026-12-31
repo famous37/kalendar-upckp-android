@@ -46,8 +46,18 @@ public class UiFeedbackAndSettingsTest {
             a.navigate(MainActivity.Screen.DAY);
             LinearLayout nav=a.findViewById(android.R.id.content).findViewWithTag("calendar_bottom");
             assertNotNull(nav);
-            LinearLayout selected=(LinearLayout)nav.getChildAt(0);
+            View top=a.findViewById(android.R.id.content).findViewWithTag("calendar_top");
+            assertTrue("Glass header consumes its blank-space touches",top.isClickable());
+            assertTrue("Glass footer consumes its blank-space touches",nav.isClickable());
+            assertEquals(View.IMPORTANT_FOR_ACCESSIBILITY_NO,top.getImportantForAccessibility());
+            assertEquals(View.IMPORTANT_FOR_ACCESSIBILITY_NO,nav.getImportantForAccessibility());
+            LinearLayout row=nav;
+            if(nav.getChildCount()==1&&nav.getChildAt(0) instanceof android.widget.HorizontalScrollView)
+                row=(LinearLayout)((android.widget.HorizontalScrollView)nav.getChildAt(0)).getChildAt(0);
+            LinearLayout selected=(LinearLayout)row.getChildAt(0);
             assertTrue(selected.isSelected());
+            assertTrue("Child button remains independently tappable",selected.isClickable());
+            assertEquals(View.IMPORTANT_FOR_ACCESSIBILITY_AUTO,selected.getImportantForAccessibility());
             assertTrue(selected.getBackground() instanceof RippleDrawable);
             assertNull(selected.getForeground());
             View glyph=selected.getChildAt(0);
@@ -57,6 +67,15 @@ public class UiFeedbackAndSettingsTest {
             View button=a.ui.button("QA",()->{});
             assertTrue(button.getBackground() instanceof RippleDrawable);
             assertNull(button.getForeground());
+            boolean hadPrayer=a.prefs.contains(PrayerBookState.LANGUAGE_KEY);
+            try{
+                View prayer=a.findViewById(android.R.id.content).findViewWithTag("calendar_tab_prayerbook");
+                assertNotNull(prayer);assertTrue(prayer.isClickable());
+                assertTrue(prayer.performClick());assertEquals(MainActivity.Screen.PRAYERBOOK,a.screen);
+            }finally{
+                a.navigate(MainActivity.Screen.DAY);
+                if(!hadPrayer)a.prefs.edit().remove(PrayerBookState.LANGUAGE_KEY).apply();
+            }
         });
     }
 }

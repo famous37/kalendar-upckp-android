@@ -66,7 +66,7 @@
     <string name="found_count">Знайдено · %d</string>
     <string name="open_calendar">Відкрити календар</string>
     <string name="calendar_style">Календарний стиль</string>
-    <string-array name="calendar_styles"><item>Юліанський</item><item>Новоюліанський</item><item>Григоріанський</item></string-array>
+    <string-array name="calendar_styles"><item>Юліянський</item><item>Новоюліянський</item><item>Григоріянський</item></string-array>
     <string name="switch_language">Переключити на англійську</string>
     <string name="feast_calculator">Калькулятор церковних свят</string>
     <string name="updates">Оновлення</string>

@@ -172,7 +172,7 @@ final class PsalterReader {
                 }
                 addVerses(a.ui,body,text);
             }
-            a.ui.above(body,a.ui.metadata(en?"Updated Brenton English Septuagint":"Біблія в перекладі Патріарха Філарета · УПЦ Київського Патріархату",a.ui.muted),14);
+            a.ui.above(body,a.ui.metadata(en?"Updated Brenton English Septuagint":"Біблія в перекладі Патріярха Філарета · УПЦ Київського Патріярхату",a.ui.muted),14);
         }catch(Exception bad){
             body.removeAllViews();
             body.addView(a.ui.body(en?"Psalter unavailable.":"Псалтир недоступний.",a.ui.ink));

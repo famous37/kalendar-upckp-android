@@ -76,7 +76,7 @@ export async function showPsalter(j,{state,open,esc,tr,dayHeader,styleIndex,psal
       open(title,'<article class="rubrics">'+group.map(([n,rows])=>'<h3>'+tr('Псалом ','Psalm ')+esc(n)+'</h3>'+
         onlineLink(n,tr('Відкрити псалом у Біблії онлайн · Псалом ','Open psalm in the Bible online · Psalm ')+n,lang,esc,'chapter')+
         rows.map(row=>psalmRow(row,esc,tr)).join('')).join('')+
-        '<p class="rubric-meta">'+tr('Біблія в перекладі Патріарха Філарета · УПЦ Київського Патріархату','Updated Brenton English Septuagint')+'</p></article>','kathisma');
+        '<p class="rubric-meta">'+tr('Біблія в перекладі Патріярха Філарета · УПЦ Київського Патріярхату','Updated Brenton English Septuagint')+'</p></article>','kathisma');
     };
     const form=document.querySelector('#openPsalm');
     if(form)form.onsubmit=e=>{

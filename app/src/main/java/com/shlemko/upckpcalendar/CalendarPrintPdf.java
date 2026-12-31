@@ -99,7 +99,7 @@ final class CalendarPrintPdf {
     private String month(int m){return o.en()?new java.text.DateFormatSymbols(Locale.ENGLISH).getMonths()[m-1]:ChurchDate.MONTH_NAMES[m-1];}
     private String title(){return o.mode==FULL||o.mode==LIVES?tr("Православний богослужбовий календар","Orthodox Liturgical Calendar"):tr("Православний календар","Orthodox Calendar");}
     private String period(){return o.month==0?String.valueOf(o.year):month(o.month)+" "+o.year;}
-    private String style(){return o.style==CalendarStyle.JULIAN?tr("Юліанський календар","Julian calendar"):o.style==CalendarStyle.REVISED_JULIAN?tr("Новоюліанський календар","Revised Julian calendar"):tr("Григоріанський календар · фінська пасхалія","Gregorian calendar · Finnish Paschalion");}
+    private String style(){return o.style==CalendarStyle.JULIAN?tr("Юліянський календар","Julian calendar"):o.style==CalendarStyle.REVISED_JULIAN?tr("Новоюліянський календар","Revised Julian calendar"):tr("Григоріянський календар · фінська пасхалія","Gregorian calendar · Finnish Paschalion");}
     private String pascha(){return tr("Пасха Христова: ","Pascha: ")+ChurchDate.full(CalendarMath.fromJulianDayGregorian(o.style.pascha(o.year)),o.locale);}
     private String paschaCaption(){return tr("Пасха Христова · ","Pascha · ")+ChurchDate.full(CalendarMath.fromJulianDayGregorian(o.style.pascha(o.year)),o.locale);}
     private String author(){return tr("Уклав і розробив Василь Шлемко","Compiled and designed by Vasyl Shlemko");}

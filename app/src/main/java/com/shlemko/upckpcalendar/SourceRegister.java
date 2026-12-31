@@ -67,6 +67,10 @@ final class SourceRegister {
                     String title=tr("Джерела та права цитат","Quotation sources and rights");
                     body.addView(ui.link(R.drawable.ic_book,title,"",()->notice(title,"daily-thoughts-rights.md")));
                 }
+                if("prayerbook".equals(group.getString("id"))){
+                    String title=tr("Джерела та права молитовника","Prayer book sources and rights");
+                    body.addView(ui.link(R.drawable.ic_prayerbook,title,"",()->notice(title,"prayerbook-rights.md")));
+                }
                 if("lives".equals(group.getString("id"))){
                     JSONArray stages=register.getJSONArray("lifeStages");
                     String title=tr("Поетапні джерельні реєстри","Stage-by-stage source registers");

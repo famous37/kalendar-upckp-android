@@ -53,6 +53,7 @@ jobs:
         run: |
           python3 tools/check-bilingual-packs.py app/src/main/assets app/build/outputs/apk/debug/app-debug.apk
           cp app/src/main/assets/{saints-starter,saint-links,saint-lives-uk,saint-lives-en,saint-editions,saint-periods,saint-life-errata,widget-thoughts,church-history}.json docs/data/
+          cp app/src/main/assets/{prayerbook.json,prayerbook-rights.md} docs/data/
           python3 tools/check-bilingual-packs.py docs/data app/build/outputs/apk/debug/app-debug.apk
           version=$(python3 tools/test-calendar-version.py --apk-dir app/build/outputs/apk/debug)
           cd app/build/outputs/apk/debug
@@ -152,6 +153,10 @@ jobs:
       - name: Build shared Android calendar engine for browser
         run: |
           python3 tools/web-engine/prepare.py .android-source
+          cmp .android-source/app/src/main/assets/prayerbook.json docs/data/prayerbook.json
+          cmp .android-source/app/src/main/assets/prayerbook-rights.md docs/data/prayerbook-rights.md
+          python3 tools/validate-prayerbook.py docs/data/prayerbook.json --manifest audit/prayerbook-provenance.json
+          node tools/test-prayerbook.mjs docs/data/prayerbook.json
           if ! timeout 90s mvn -B -f tools/web-engine/pom.xml process-classes; then
             echo "Retrying calendar build using the Maven Central mirror"
             cat > "$RUNNER_TEMP/maven-mirror.xml" <<'XML'

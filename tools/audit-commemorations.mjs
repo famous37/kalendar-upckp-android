@@ -7,11 +7,12 @@ const dir=resolve(process.argv[2]||'docs');
 const load=name=>import(pathToFileURL(resolve(dir,name+'.mjs')));
 const data=name=>readFileSync(resolve(dir,'data',name+'.json'),'utf8');
 const {initialize,day,serviceTexts}=await load('android-engine');
-const {fixedTarget,saintIndex,eventTarget}=await load('saint-library');
+const {fixedTarget,saintIndex,eventTarget,dayLifeTarget}=await load('saint-library');
 const {personalDates,validPersonalList}=await load('personal');
-const {styleDate,gJdn}=await load('calendar-core');
+const {styleDate,gJdn,easter}=await load('calendar-core');
 initialize(data('calendar'),data('calendar_en_2027'),data('lectionary_cycle'));
 const records=JSON.parse(data('saints-starter')),milestones=JSON.parse(data('church-history'));
+const livesByDate=JSON.parse(data('saint-links'));
 const events=milestones.concat(records.flatMap(s=>s.history||[]));
 const tones={'01-04':[3,2],'01-16':[4,2],'01-17':[4,2],'01-20':[4,8],'01-25':[1,3],
              '02-24':[4,2],'05-09':[4,3],'05-25':[4,6],'06-11':[3,3,4],'07-11':[1,4],
@@ -23,7 +24,7 @@ const years=[2027,2099,2100,2799,2800];
 const transfers={'2099/julian/05-25':[-2],'2799/julian/05-25':[-3],'2099/revised/02-24':[-2,4]};
 const results={transferDates:0,lives:records.length,dates:records.reduce((n,s)=>n+s.dates.length,0),
   sources:records.reduce((n,s)=>n+s.sources.length,0),portraits:records.filter(s=>s.artId).length,
-  events:events.length,years,nameDayCases:0,historyCases:0,hymnCases:0,restrictedCases:0};
+  events:events.length,years,nameDayCases:0,historyCases:0,hymnCases:0,restrictedCases:0,paschalFixedCases:0};
 for(const [index,style] of ['julian','revised','gregorian'].entries())for(const lang of ['uk','en']){
   const en=lang==='en';
   for(const event of events){
@@ -54,6 +55,19 @@ for(const [index,style] of ['julian','revised','gregorian'].entries())for(const 
       if(style==='gregorian'){
         assert.equal(proper.length,0);
         results.restrictedCases++;
+        continue;
+      }
+      // Typikon ch. 50: ordinary fixed Menaion service is not appended
+      // on Pascha itself. The fixed saint and exact life link must remain.
+      // The only overlapping commemoration in this fixture is St Mark.
+      if(j===easter(year,style)){
+        assert.equal(date,'04-25',[year,style,date].join('/'));
+        assert.equal(proper.length,0,[year,style,date].join('/'));
+        const dayRecord=JSON.parse(day(j,index,lang));
+        const label=en?'Apostle and Evangelist Mark (63).':'Апостола і євангеліста Марка (63)';
+        assert(dayRecord.saints.includes(label),[year,style,lang,label].join('/'));
+        assert.equal(dayLifeTarget(livesByDate,dayRecord.old,label,style),'@mark_evangelist');
+        results.paschalFixedCases++;
         continue;
       }
       assert.equal(proper.length,1);
@@ -89,7 +103,6 @@ for(const [index,style] of ['julian','revised','gregorian'].entries())for(const 
 }
 // Run against the actual Android engine, including names that move with Pascha.
 // A day may consist solely of a feast. Icon and anniversary notices need no biography.
-const livesByDate=JSON.parse(data('saint-links'));
 const personalName=/^(?:Апп?\.|Апостол|Мчч?\.|Мцц?\.|Прпп?\.|Вм[чц]|Сщмч|Прм[чц]|Свтт?\.|Рівноап|Блгв\.|Блж\.|Прав\.|Прор\.|Новомученик|СВЯТИТЕЛЯ |Apostles? |Martyrs? |Hieromartyrs? |(?:Great |Venerable )?Martyrs? |Venerable |Sts? |Prophet |New Martyrs )/u;
 results.linkedDays=0;
 for(let j=gJdn(2026,1,1);j<gJdn(2031,1,1);j++){
@@ -106,4 +119,5 @@ for(let j=gJdn(2026,1,1);j<gJdn(2031,1,1);j++){
     results.linkedDays++;
   }
 }
+assert.equal(results.paschalFixedCases,4);
 console.log(JSON.stringify(results));

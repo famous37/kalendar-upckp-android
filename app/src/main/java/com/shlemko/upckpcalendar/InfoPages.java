@@ -21,7 +21,7 @@ final class InfoPages {
         boolean en=CalendarPreferences.language(a).getLanguage().equals("en");
         page=section(root,0,R.drawable.ic_month,en?"Calendar and language":"Календар і мова",en);
         String[] styles=a.getResources().getStringArray(R.array.calendar_styles).clone();
-        styles[CalendarStyle.GREGORIAN.ordinal()]=en?"Gregorian (Finnish Paschalion)":"Григоріанський (фінська пасхалія)";
+        styles[CalendarStyle.GREGORIAN.ordinal()]=en?"Gregorian (Finnish Paschalion)":"Григоріянський (фінська пасхалія)";
         int style=CalendarPreferences.style(a).ordinal();
         page.addView(ui.link(R.drawable.ic_month,a.getString(R.string.calendar_style),styles[style],()->CalendarDialog.choose(a,a.getString(R.string.calendar_style),styles,style,which->{
                 a.prefs.edit().putInt("calendar_style",which).apply();CalendarWidget.refreshAll(a);a.recreate();

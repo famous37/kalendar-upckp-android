@@ -36,17 +36,25 @@ assert variants[0] == variants[1]
 assert variants[0]['id'] == variants[0]['scope'] == variants[0]['start_url'] == './'
 print(f'{len(providers)} Android widgets, both API ranges and two PWA languages verified')
 
-# The clickable background must cover the whole host, even on Android 7.
-# Keep the icon and padding values aligned with CalendarWidget.render().
+# The clickable background must cover the full host on every API. Default
+# dimensions are legacy fallbacks of the responsive DayWidgetLayout tiers.
+# The compact tier fits a short row; tall cards put the header and fitted art
+# above a full-width body so commemorations do not lose the icon's width.
 expected = {'widget_card', 'widget_icon', 'widget_title', 'widget_date',
             'widget_civil', 'widget_saints'}
-for folder, sizes in [('layout', [(26,6), (36,8), (44,10)]),
-                      ('layout-v26', [(30,4), (42,6), (60,8)])]:
-    for suffix, (icon, padding) in zip(('_compact', '', '_large'), sizes):
+tiers = (
+    ('_compact', 28, 4, 5, 2, 18, 14, 'horizontal', 'center_vertical'),
+    ('',         40, 6, 8, 3, 21, 15, 'vertical',   'top'),
+    ('_large',   56, 8, 8, 3, 26, 17, 'vertical',   'top'),
+)
+for folder in ('layout', 'layout-v26'):
+    for suffix, icon, padding, gap, body_gap, date_size, body_size, orientation, gravity in tiers:
         file = res/folder/('widget_calendar'+suffix+'.xml')
         card = ET.parse(file).getroot()
+        compact = suffix == '_compact'
         assert card.tag == 'LinearLayout' and card.get(prefix+'id') == '@+id/widget_card', file
-        assert card.get(prefix+'gravity') == 'center_vertical', file
+        assert card.get(prefix+'orientation') == orientation, file
+        assert card.get(prefix+'gravity') == gravity, file
         assert card.get(prefix+'padding') == f'{padding}dp', file
         assert card.get(prefix+'background') == '@drawable/widget_background', file
         nodes = [n for n in card.iter() if n.get(prefix+'id')]
@@ -55,10 +63,56 @@ for folder, sizes in [('layout', [(26,6), (36,8), (44,10)]),
         for axis in ('layout_width', 'layout_height'):
             assert card.get(prefix+axis) == 'match_parent', file
             assert ids['widget_icon'].get(prefix+axis) == f'{icon}dp', file
+        art, body = ids['widget_icon'], ids['widget_saints']
+        assert art.get(prefix+'scaleType') == 'fitCenter', file
+        assert art.get(prefix+'layout_marginEnd' if compact else prefix+'layout_marginStart') == f'{gap}dp', file
+        assert art.get(prefix+'importantForAccessibility') == 'no', file
+        assert body.get(prefix+'layout_marginTop') == f'{body_gap}dp', file
+        assert int(body.get(prefix+'maxLines')) >= 10, file
+        # The actual header text column has the remaining width, never
+        # overlap with art. Noncompact body is a direct full-width card child.
+        header = card if compact else list(card)[0]
+        assert header.get(prefix+'orientation') == 'horizontal', file
+        if not compact:
+            assert header.get(prefix+'layout_width') == 'match_parent', file
+            assert body in list(card), file
+        children = list(header)
+        column = children[1] if compact else children[0]
+        assert children[0 if compact else 1] is art, file
+        assert column.get(prefix+'orientation') == 'vertical', file
+        assert column.get(prefix+'layout_width') == '0dp' and column.get(prefix+'layout_weight') == '1', file
+        assert ids['widget_date'] in list(column), file
         for key in ('widget_date', 'widget_title', 'widget_civil', 'widget_saints'):
-            assert ids[key].tag == 'TextView', file
-            font = 'sans-serif' if folder == 'layout' else '@font/calendar_serif'
-            assert ids[key].get(prefix+'fontFamily') == font, file
+            node = ids[key]
+            assert node.tag == 'TextView', file
+            font = '@font/calendar_serif' if folder == 'layout-v26' and key == 'widget_date' else 'sans-serif'
+            assert node.get(prefix+'fontFamily') == font, file
+            assert node.get(prefix+'layout_width') == 'match_parent', file
+            assert node.get(prefix+'layout_height') == 'wrap_content', file
+            assert node.get(prefix+'breakStrategy') == 'simple', file
+        assert ids['widget_date'].get(prefix+'textSize') == f'{date_size}sp', file
+        assert ids['widget_date'].get(prefix+'textStyle') == 'bold', file
+        assert body.get(prefix+'textSize') == f'{body_size}sp', file
+        for key in ('widget_title', 'widget_civil'):
+            assert ids[key].get(prefix+'visibility') == ('gone' if compact else 'visible'), file
+
+# The XML fallbacks above must remain in step with runtime geometry. Actual
+# responsive dimensions are tested by DayWidgetLayoutTest over width/height
+# combinations; check here that the Android widget uses that same plan.
+java = main/'java/com/shlemko/upckpcalendar'
+geometry = (java/'DayWidgetLayout.java').read_text()
+assert 'padding=compact?4:large?8:6;' in geometry
+assert 'gap=compact?5:8;bodyGap=compact?2:3;' in geometry
+assert 'fixed=compact?28:large?56:40;' in geometry
+renderer = (java/'CalendarWidget.java').read_text()
+assert 'WidgetStyle.updateSized(c,manager,id,defaultW,defaultH,' in renderer
+assert 'DayWidgetLayout.of(width,height,' in renderer
+assert 'views.setViewPadding(R.id.widget_card,pad,pad,pad,pad)' in renderer
+assert 'views.setViewLayoutWidth(R.id.widget_icon,plan.icon,' in renderer
+assert 'views.setViewLayoutHeight(R.id.widget_icon,plan.icon,' in renderer
+assert 'views.setViewVisibility(R.id.widget_icon,art?' in renderer
+assert 'views.setTextViewTextSize(R.id.widget_date,' in renderer
+assert 'views.setTextViewTextSize(R.id.widget_saints,' in renderer
 
 # The API 24–25 layer-list is retained. Adaptive definitions must share
 # both colour layers and the themed mask, without using the mask as the mark.

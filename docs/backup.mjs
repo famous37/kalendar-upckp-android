@@ -190,7 +190,7 @@ function previewOptions(plan,tr,esc){
   const opt=(key,label,detail,checked=false)=>'<label style="display:block;margin:.8em 0"><input type="checkbox" style="width:1.25em;min-height:1.25em;vertical-align:middle" data-restore="'+key+'" '+(checked?'checked':'')+'> '+esc(label)+'<br><small>'+esc(detail)+'</small></label>';
   const on=b=>b?tr('увімкнено','on'):tr('вимкнено','off');
   const lang={uk:'Українська',en:'English',system:tr('Системна','System')};
-  const style={julian:tr('Юліанський','Julian'),revised:tr('Новоюліанський','Revised Julian'),gregorian:tr('Григоріанський','Gregorian')};
+  const style={julian:tr('Юліянський','Julian'),revised:tr('Новоюліянський','Revised Julian'),gregorian:tr('Григоріянський','Gregorian')};
   const theme={auto:lang.system,light:tr('Світла','Light'),dark:tr('Темна','Dark'),black:tr('Чорна','Black')};
   const cats=[a.great&&tr('Великі свята','Great feasts'),a.fasts&&tr('Пости','Fasts'),a.bookmarks&&tr('Вибране','Saved dates'),a.personal&&tr('За упокій','For repose'),
     (a.namedays??a.personal)&&tr('Іменини','Name days'),a.memorial&&tr('Поминальні суботи','Memorial Saturdays'),

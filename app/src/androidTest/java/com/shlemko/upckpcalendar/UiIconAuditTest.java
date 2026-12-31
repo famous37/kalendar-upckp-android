@@ -28,7 +28,17 @@ public class UiIconAuditTest {
         ArrayList<Field> icons=new ArrayList<>();
         for(Field f:R.drawable.class.getFields())if(f.getName().startsWith("ic_"))icons.add(f);
         icons.sort(Comparator.comparing(Field::getName));
-        assertEquals("30 interface outlines and the system notification silhouette",31,icons.size());
+        // Guard the exact intended drawable inventory, rather than a stale
+        // total that could hide a missing icon replaced by an unrelated one.
+        java.util.Set<String> expected=new java.util.TreeSet<>(java.util.Arrays.asList(
+            "ic_article","ic_article_contents","ic_bell","ic_book","ic_bookmark","ic_bookmark_saved",
+            "ic_calculator","ic_check","ic_chevron_down","ic_close","ic_compare","ic_cross_book",
+            "ic_date_jump","ic_day_cross","ic_expand","ic_info","ic_leaf","ic_left","ic_minus",
+            "ic_month","ic_name_days","ic_notification","ic_plus","ic_prayerbook","ic_preview",
+            "ic_print","ic_right","ic_search","ic_settings","ic_share","ic_sun","ic_text_size","ic_update"));
+        java.util.Set<String> actual=new java.util.TreeSet<>();
+        for(Field field:icons)actual.add(field.getName());
+        assertEquals("Interface outline and notification drawable identities",expected,actual);
         int side=96, cols=5, rows=(icons.size()+cols-1)/cols;
         Paint label=new Paint(Paint.ANTI_ALIAS_FLAG);label.setTextSize(13);label.setTextAlign(Paint.Align.CENTER);
         for(boolean dark:new boolean[]{false,true}){

@@ -4,14 +4,14 @@ export const sourceTitle=(lang)=>lang==='en'?'Sources and licences':'Джере�
 export const aboutText={
  uk:{
   summary:'Православний календар на основі місяцеслова Української Православної Церкви Київського Патріярхату українською й англійською мовами.',
-  features:'Свята, житія святих, богослужбові читання, пости, уставні настанови, історичні ікони, пошук, нагадування й календарі для друку. Основні календарні матеріяли доступні без мережі; обсяг текстів залежить від установленого офлайн-видання.',
+  features:'Свята, житія святих, богослужбові читання, пости, уставні настанови, історичні ікони, пошук, нагадування, календарі для друку та тримовний православний молитовник. Основні календарні матеріяли доступні без мережі; обсяг текстів залежить від установленого офлайн-видання.',
   traditions:'Юліянський і новоюліянський стилі використовують традиційну православну пасхалію; григоріянський — пасхалію Фінляндської Православної Церкви. Читання й пісні приписи на 2027 рік звірено з фінляндськими джерелами; для інших років подано розрахункові дані. Місяцеслов УПЦ КП збережено в усіх стилях; календар не замінює місцевого уставу.',
   dedication:'Присвячено пам’яті Святійшого Патріярха Філарета, який до останніх днів свого життя дотримувався юліянського календаря.',
   credit:'Розробник: Василь Шлемко',
  },
  en:{
   summary:'An Orthodox calendar in Ukrainian and English based on the menologion of the Ukrainian Orthodox Church of the Kyiv Patriarchate.',
-  features:'Feasts, lives of the saints, liturgical readings, fasting, rubrics, historical icons, search, reminders and printable calendars. Core calendar materials are available without a connection; text coverage depends on the installed offline edition.',
+  features:'Feasts, lives of the saints, liturgical readings, fasting, rubrics, historical icons, search, reminders, printable calendars and a trilingual Orthodox prayer book. Core calendar materials are available without a connection; text coverage depends on the installed offline edition.',
   traditions:'The Julian and Revised Julian systems use the traditional Orthodox Paschalion; the Gregorian system uses that of the Orthodox Church of Finland. Readings and fasting prescriptions for 2027 were checked against Finnish sources; other years use calculated data. The UOC-KP menologion is retained in all systems; the calendar does not replace local rubrics.',
   dedication:'Dedicated to the memory of His Holiness Patriarch Filaret, who remained faithful to the Julian calendar until the final days of his life.',
   credit:'Developer: Vasyl Shlemko',
@@ -41,7 +41,7 @@ export function validateSourceRegister(data){
   for(const l of ['uk','en']){text(row,'title',l);text(row,'text',l)}
   row.links.forEach(link);
  }
- for(const id of ['calendar','finnish','fasting','lives','scripture','patristic-daily-thoughts'])if(!ids.has(id))throw Error('Incomplete source groups');
+ for(const id of ['calendar','finnish','fasting','lives','scripture','patristic-daily-thoughts','prayerbook'])if(!ids.has(id))throw Error('Incomplete source groups');
  data.lifeStages.forEach(link);
  const subjects=new Set();
  for(const row of data.printArt){
@@ -82,6 +82,7 @@ const links=(rows,lang)=>rows.map(row=>'<p>'+link(text(row,'label',lang),row.url
 export const notices={
  font:{title:{uk:'Noto Serif · The Noto Project Authors',en:'Noto Serif · The Noto Project Authors'}, licence:'SIL Open Font License 1.1',path:'./data/fonts/LICENSE.txt'},
  qr:{title:{uk:'QR Code generator · Project Nayuki',en:'QR Code generator · Project Nayuki'},licence:'MIT License',path:'./qr-license.txt'},
+ prayerbook:{title:{uk:'Джерела й права молитовника',en:'Prayer book sources and rights'},path:'./data/prayerbook-rights.md'},
  patristic:{title:{uk:'Джерела та права цитат',en:'Quotation sources and rights'},path:'./data/daily-thoughts-rights.md'},
  print:{title:{uk:'Ориґінальний реєстр з контрольними сумами',en:'Original register with verification hashes'},path:'./data/print-art-attribution.md'},
  pdfmake:{title:{uk:'pdfmake · правовий текст',en:'pdfmake · licence notice'},path:'./pdfmake-LICENSE.txt'},
@@ -92,7 +93,7 @@ export function sourcesHtml(data,lang){
  validateSourceRegister(data);
  const groups=data.groups.map(row=>'<details class="rubric-guidance"><summary>'+escape(text(row,'title',lang))+'</summary>'+
  '<p>'+escape(text(row,'text',lang))+'</p>'+links(row.links,lang)+(row.id==='lives'?
- button('sourceLifeStages',t(lang,'Поетапні джерельні реєстри','Stage-by-stage source registers')+' · '+data.lifeStages.length):row.id==='patristic-daily-thoughts'?button('sourceNotice:patristic',notices.patristic.title[lang]):'')+'</details>').join('');
+ button('sourceLifeStages',t(lang,'Поетапні джерельні реєстри','Stage-by-stage source registers')+' · '+data.lifeStages.length):row.id==='patristic-daily-thoughts'?button('sourceNotice:patristic',notices.patristic.title[lang]):row.id==='prayerbook'?button('sourceNotice:prayerbook',notices.prayerbook.title[lang]):'')+'</details>').join('');
  return '<article class="rubrics"><p>'+escape(text(data,'notice',lang))+'</p>'+groups+
  '<h3>'+t(lang,'Іконографія й репродукції','Iconography and reproductions')+'</h3>'+
  '<p>'+t(lang,'Авторство, джерело, ліцензію та зміни подано для кожного зображення окремо. Списки екранних і друкованих репродукцій різняться.',
@@ -100,7 +101,7 @@ export function sourcesHtml(data,lang){
  button('sourceScreenArt',t(lang,'Ікони на екрані','Screen artwork'))+
  button('sourcePrintArt',t(lang,'Репродукції для друку','Print artwork')+' · '+data.printArt.length)+
  '<h3>'+t(lang,'Шрифти й програмні компоненти','Fonts and software components')+'</h3>'+
- Object.entries(notices).filter(([id])=>id!=='print'&&id!=='patristic').map(([id,spec])=>button('sourceNotice:'+id,spec.title[lang]+(spec.licence?' · '+spec.licence:''))).join('')+'</article>';
+ Object.entries(notices).filter(([id])=>id!=='print'&&id!=='patristic'&&id!=='prayerbook').map(([id,spec])=>button('sourceNotice:'+id,spec.title[lang]+(spec.licence?' · '+spec.licence:''))).join('')+'</article>';
 }
 export function stagesHtml(data,lang){return '<article class="rubrics">'+links(data.lifeStages,lang)+'</article>'}
 export function artworkCreditsHtml(credits,lang,titleEn,artistEn){

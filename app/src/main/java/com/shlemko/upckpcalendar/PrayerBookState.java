@@ -1,0 +1,71 @@
+package com.shlemko.upckpcalendar;
+
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import java.util.Locale;
+
+/** Prayer content preferences do not change the application language or font. */
+final class PrayerBookState {
+    static final String LANGUAGE_KEY="prayerbook_language", FONT_KEY="prayerbook_font";
+    static final int[] FONTS={16,18,20,22,24,28,32};
+    String language,category="",query="",selected="";
+    private boolean establishedLanguage;
+    int font,groupScroll,listScroll,readerScroll;
+    PrayerBookState(SharedPreferences prefs,Locale appLocale){
+        String saved;
+        try{saved=prefs.getString(LANGUAGE_KEY,"");}catch(ClassCastException invalid){saved="";}
+        establishedLanguage=PrayerBookCorpus.language(saved);
+        // Opening the calendar must not silently initialize a different
+        // module's preference. The current interface language is provisional
+        // until the user first enters the verified prayer library.
+        language=establishedLanguage?saved:defaultLanguage(appLocale);
+        int value;
+        try{value=prefs.getInt(FONT_KEY,18);}catch(ClassCastException invalid){value=18;}
+        font=validFont(value);
+    }
+    private static String defaultLanguage(Locale locale){return "en".equals(locale.getLanguage())?"en":"uk";}
+    void begin(SharedPreferences prefs,Locale appLocale){
+        if(establishedLanguage)return;
+        language=defaultLanguage(appLocale);establishedLanguage=true;
+        prefs.edit().putString(LANGUAGE_KEY,language).apply();
+    }
+    static int validFont(int f){for(int option:FONTS)if(option==f)return option;return 18;}
+    int fontStep(int delta){
+        int i=0;while(i<FONTS.length-1&&FONTS[i]!=font)i++;
+        return FONTS[Math.max(0,Math.min(FONTS.length-1,i+delta))];
+    }
+    boolean reading(){return !selected.isEmpty();}
+    boolean groups(){return !reading()&&category.isEmpty()&&PrayerBookCorpus.normalize(query).isEmpty();}
+    boolean nested(){return !groups();}
+    void remember(int y){
+        if(reading())readerScroll=Math.max(0,y);
+        else if(groups())groupScroll=Math.max(0,y);
+        else listScroll=Math.max(0,y);
+    }
+    int offset(){return reading()?readerScroll:groups()?groupScroll:listScroll;}
+    void openCategory(String id){category=id;query="";listScroll=0;close();}
+    void showGroups(){category="";query="";listScroll=0;close();}
+    void select(String id){selected=id;readerScroll=0;}
+    void close(){selected="";readerScroll=0;}
+    void changeLanguage(SharedPreferences prefs,String lang){
+        if(!PrayerBookCorpus.language(lang)||lang.equals(language)&&establishedLanguage)return;
+        language=lang;establishedLanguage=true;
+        prefs.edit().putString(LANGUAGE_KEY,lang).apply();
+        if(reading())readerScroll=0;else if(!groups())listScroll=0;
+    }
+    void changeFont(SharedPreferences prefs,int size){
+        font=validFont(size);prefs.edit().putInt(FONT_KEY,font).apply();
+    }
+    void restore(Bundle b){
+        if(b==null)return;
+        category=safe(b.getString("category",""));query=safe(b.getString("query",""));
+        if(query.length()>256)query=query.substring(0,256);
+        selected=safe(b.getString("selected",""));
+        groupScroll=Math.max(0,b.getInt("groupScroll"));listScroll=Math.max(0,b.getInt("listScroll"));readerScroll=Math.max(0,b.getInt("readerScroll"));
+    }
+    private static String safe(String s){return s==null?"":s;}
+    Bundle save(){
+        Bundle b=new Bundle();b.putString("category",category);b.putString("query",query);b.putString("selected",selected);
+        b.putInt("groupScroll",groupScroll);b.putInt("listScroll",listScroll);b.putInt("readerScroll",readerScroll);return b;
+    }
+}

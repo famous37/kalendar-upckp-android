@@ -1,0 +1,135 @@
+package com.shlemko.upckpcalendar;
+
+import android.view.View;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import androidx.test.ext.junit.rules.ActivityScenarioRule;
+import androidx.test.platform.app.InstrumentationRegistry;
+import org.junit.Rule;
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+public final class PrayerBookNavigationTest {
+    @Rule public ActivityScenarioRule<MainActivity> rule=new ActivityScenarioRule<>(MainActivity.class);
+
+    @Test public void fifthTabOpensOfflinePrayerAndBackRestoresIndex() {
+        rule.getScenario().onActivity(a->{
+            String oldLang=a.prayerBook.language;int oldFont=a.prayerBook.font;
+            boolean hadLang=a.prefs.contains(PrayerBookState.LANGUAGE_KEY),hadFont=a.prefs.contains(PrayerBookState.FONT_KEY);
+            try{
+                a.navigate(MainActivity.Screen.PRAYERBOOK);a.prayerBook.showGroups();a.render();
+                View root=a.getWindow().getDecorView();
+                assertNotNull(root.findViewWithTag("calendar_tab_prayerbook"));
+                assertNotNull(root.findViewWithTag("prayerbook_library"));
+                PrayerBookCorpus book;
+                try{book=PrayerBookCorpus.load(a);}catch(Exception e){throw new AssertionError("Missing verified offline corpus",e);}
+                assertFalse(book.prayers.isEmpty());
+                PrayerBookCorpus.Prayer p=book.prayers.get(0);
+                View group=root.findViewWithTag("prayer_category_"+p.category);
+                assertNotNull(group);assertNull(root.findViewWithTag("prayer_item_"+p.id));
+                group.performClick();assertEquals(p.category,a.prayerBook.category);
+                assertNotNull(root.findViewWithTag("prayer_category_title"));
+                String lang=p.availableLanguage(),appLanguage=ChurchDate.language.getLanguage();
+                a.setPrayerLanguage(lang);
+                assertEquals(appLanguage,ChurchDate.language.getLanguage());
+                View item=root.findViewWithTag("prayer_item_"+p.id);
+                assertNotNull(item);item.performClick();
+                TextView title=root.findViewWithTag("prayer_title");
+                assertEquals(p.in(lang).title,title.getText().toString());
+                assertEquals(lang,title.getTextLocale().getLanguage());
+                LinearLayout body=root.findViewWithTag("prayer_text");
+                assertNotNull(body);assertEquals(p.in(lang).blocks.size(),body.getChildCount());
+                for(int i=0;i<body.getChildCount();i++){
+                    TextView paragraph=(TextView)body.getChildAt(i);
+                    assertEquals(p.in(lang).blocks.get(i).text,paragraph.getText().toString());
+                    assertEquals(lang,paragraph.getTextLocale().getLanguage());
+                }
+                int chosenFont=a.prayerBook.font==24?20:24;
+                a.setPrayerFont(chosenFont);
+                assertEquals(chosenFont,a.prefs.getInt(PrayerBookState.FONT_KEY,0));
+                a.onBackPressed();
+                assertEquals(MainActivity.Screen.PRAYERBOOK,a.screen);assertFalse(a.prayerBook.reading());
+                assertEquals(p.category,a.prayerBook.category);assertNotNull(root.findViewWithTag("prayer_item_"+p.id));
+                a.onBackPressed();assertTrue(a.prayerBook.groups());assertNotNull(root.findViewWithTag("prayer_category_"+p.category));
+                EditText search=root.findViewWithTag("prayer_search");
+                search.setText(p.in(lang).title);
+                assertNotNull(root.findViewWithTag("prayer_item_"+p.id));
+                assertNull(root.findViewWithTag("prayer_category_"+p.category));
+                a.onBackPressed();assertTrue(a.prayerBook.groups());
+                a.onBackPressed();assertEquals(MainActivity.Screen.DAY,a.screen);
+            }finally{
+                a.prayerBook.changeLanguage(a.prefs,oldLang);a.prayerBook.changeFont(a.prefs,oldFont);
+                if(!hadLang)a.prefs.edit().remove(PrayerBookState.LANGUAGE_KEY).apply();
+                if(!hadFont)a.prefs.edit().remove(PrayerBookState.FONT_KEY).apply();
+                a.prayerBook.showGroups();a.navigate(MainActivity.Screen.DAY);
+            }
+        });
+    }
+    @Test public void prayerLanguageAndFontSurviveRecreationWithoutChangingAppLanguage(){
+        final String[] oldLang={null},appLang={null};final int[] oldFont={18};
+        final boolean[] hadLang={false},hadFont={false};
+        try{
+            rule.getScenario().onActivity(a->{
+                hadLang[0]=a.prefs.contains(PrayerBookState.LANGUAGE_KEY);
+                hadFont[0]=a.prefs.contains(PrayerBookState.FONT_KEY);
+                oldLang[0]=a.prayerBook.language;oldFont[0]=a.prayerBook.font;
+                appLang[0]=ChurchDate.language.getLanguage();
+                a.navigate(MainActivity.Screen.PRAYERBOOK);
+                a.setPrayerLanguage("cu");a.prayerBook.changeFont(a.prefs,28);
+            });
+            rule.getScenario().recreate();
+            InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+            rule.getScenario().onActivity(a->{
+                assertEquals(MainActivity.Screen.PRAYERBOOK,a.screen);
+                assertEquals("cu",a.prayerBook.language);assertEquals(28,a.prayerBook.font);
+                assertEquals(appLang[0],ChurchDate.language.getLanguage());
+            });
+        }finally{
+            rule.getScenario().onActivity(a->{
+                android.content.SharedPreferences.Editor edit=a.prefs.edit();
+                if(hadLang[0])edit.putString(PrayerBookState.LANGUAGE_KEY,oldLang[0]);else edit.remove(PrayerBookState.LANGUAGE_KEY);
+                if(hadFont[0])edit.putInt(PrayerBookState.FONT_KEY,oldFont[0]);else edit.remove(PrayerBookState.FONT_KEY);
+                edit.commit();a.navigate(MainActivity.Screen.DAY);
+            });
+        }
+    }
+
+    @Test public void firstEntryFollowsInterfaceLanguageThenChoiceRemainsIndependent(){
+        android.content.Context context=InstrumentationRegistry.getInstrumentation().getTargetContext();
+        android.content.SharedPreferences prefs=CalendarPreferences.prefs(context);
+        String oldLanguage=prefs.getString("language",null),oldPrayer=prefs.getString(PrayerBookState.LANGUAGE_KEY,null);
+        try{
+            rule.getScenario().onActivity(a->a.navigate(MainActivity.Screen.DAY));
+            prefs.edit().remove(PrayerBookState.LANGUAGE_KEY).putString("language","uk").commit();
+            rule.getScenario().recreate();
+            rule.getScenario().onActivity(a->{
+                assertEquals("uk",ChurchDate.language.getLanguage());
+                assertFalse(prefs.contains(PrayerBookState.LANGUAGE_KEY));
+            });
+            prefs.edit().putString("language","en").commit();rule.getScenario().recreate();
+            rule.getScenario().onActivity(a->{
+                assertEquals("en",ChurchDate.language.getLanguage());
+                assertFalse(prefs.contains(PrayerBookState.LANGUAGE_KEY));
+                a.navigate(MainActivity.Screen.PRAYERBOOK);
+                assertEquals("en",prefs.getString(PrayerBookState.LANGUAGE_KEY,""));
+                TextView cs=a.getWindow().getDecorView().findViewWithTag("prayer_language_cu");
+                if(cs!=null){assertEquals("CS",cs.getText().toString());assertEquals("Church Slavonic",cs.getContentDescription());}
+                a.setPrayerLanguage("cu");
+                assertEquals("en",ChurchDate.language.getLanguage());
+            });
+            prefs.edit().putString("language","uk").commit();rule.getScenario().recreate();
+            rule.getScenario().onActivity(a->{
+                assertEquals(MainActivity.Screen.PRAYERBOOK,a.screen);
+                assertEquals("cu",a.prayerBook.language);
+                assertEquals("uk",ChurchDate.language.getLanguage());
+            });
+        }finally{
+            android.content.SharedPreferences.Editor restore=prefs.edit();
+            if(oldLanguage==null)restore.remove("language");else restore.putString("language",oldLanguage);
+            if(oldPrayer==null)restore.remove(PrayerBookState.LANGUAGE_KEY);else restore.putString(PrayerBookState.LANGUAGE_KEY,oldPrayer);
+            rule.getScenario().onActivity(a->a.navigate(MainActivity.Screen.DAY));
+            restore.commit();rule.getScenario().recreate();
+        }
+    }
+}

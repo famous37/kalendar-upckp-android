@@ -14,6 +14,20 @@ import static org.junit.Assert.*;
 @RunWith(AndroidJUnit4.class)
 public class SystemBarsTest {
     @Rule public ActivityScenarioRule<MainActivity> rule=new ActivityScenarioRule<>(MainActivity.class);
+    private static void assertGlass(View panel,String description){
+        assertTrue(panel.getBackground() instanceof android.graphics.drawable.GradientDrawable);
+        int[] colors=((android.graphics.drawable.GradientDrawable)panel.getBackground()).getColors();
+        assertNotNull(colors);assertTrue(colors.length>=2);
+        for(int i=0;i<colors.length;i++){
+            int alpha=Color.alpha(colors[i]);
+            // API 24–30 lacks render-node blur. The outer opaque edge is
+            // an intentional contrast fallback; its inner stops stay glass.
+            if(Build.VERSION.SDK_INT<31&&i==0)assertEquals(description+" legacy contrast edge",255,alpha);
+            else assertTrue(description+" translucent inner glass",alpha>0&&alpha<255);
+        }
+        assertTrue(description+" blocks blank-space touches",panel.isClickable());
+        assertEquals(View.IMPORTANT_FOR_ACCESSIBILITY_NO,panel.getImportantForAccessibility());
+    }
     @Test public void systemBarsAndInteractiveInsets(){
         InstrumentationRegistry.getInstrumentation().waitForIdleSync();
         rule.getScenario().onActivity(a->{
@@ -31,13 +45,7 @@ public class SystemBarsTest {
             assertTrue("First row starts clear of toolbar",list.getPaddingTop()>=top.getHeight());
             assertTrue("Last row ends clear of navigation",list.getPaddingBottom()>=bottom.getHeight());
             assertFalse(((android.view.ViewGroup)list).getClipToPadding());
-            for(View panel:new View[]{top,bottom}){
-                assertTrue(panel.getBackground() instanceof android.graphics.drawable.GradientDrawable);
-                int[] colors=((android.graphics.drawable.GradientDrawable)panel.getBackground()).getColors();
-                assertNotNull(colors);
-                assertTrue(colors.length>=2);
-                for(int color:colors)assertTrue("Panels retain translucency",Color.alpha(color)<255);
-            }
+            for(View panel:new View[]{top,bottom})assertGlass(panel,"Calendar chrome");
             if(Build.VERSION.SDK_INT>=30)assertEquals(0,root.getPaddingTop());
             if(Build.VERSION.SDK_INT<35){
                 assertEquals(Color.TRANSPARENT,a.getWindow().getStatusBarColor());
@@ -54,15 +62,17 @@ public class SystemBarsTest {
             }
         });
     }
-    @Test public void allSevenMainScreensShareTranslucentPanels() throws Exception{
+    @Test public void allMainScreensShareGlassInEveryTheme() throws Exception{
         android.content.SharedPreferences prefs=CalendarPreferences.prefs(InstrumentationRegistry.getInstrumentation().getTargetContext());
         int originalTheme=prefs.getInt("theme",0);
+        boolean hadTheme=prefs.contains("theme"),hadFavorites=prefs.contains("favorite_old_dates");
+        String originalPrayer=prefs.getString(PrayerBookState.LANGUAGE_KEY,null);
         java.util.Set<String> originalFavorites=new java.util.HashSet<>(prefs.getStringSet("favorite_old_dates",java.util.Collections.emptySet()));
         try{
         java.util.Set<String> favorites=new java.util.HashSet<>();
         for(int d=1;d<=25;d++)favorites.add(String.format(java.util.Locale.ROOT,"01-%02d",d));
         assertTrue(prefs.edit().putStringSet("favorite_old_dates",favorites).commit());
-        for(int theme:new int[]{1,2}){
+        for(int theme:new int[]{1,2,3}){
             rule.getScenario().onActivity(a->{
                 a.prefs.edit().putInt("theme",theme).commit();
             });
@@ -85,10 +95,7 @@ public class SystemBarsTest {
                     assertTrue(screen+" first content inset",page.getPaddingTop()>=top.getHeight());
                     assertTrue(screen+" last content inset",page.getPaddingBottom()>=bottom.getHeight());
                     assertFalse(screen+" content must draw into safe padding",((android.view.ViewGroup)page).getClipToPadding());
-                    for(View panel:new View[]{top,bottom}){
-                        int[] colors=((android.graphics.drawable.GradientDrawable)panel.getBackground()).getColors();
-                        for(int color:colors)assertTrue(screen+" panel alpha",Color.alpha(color)<255);
-                    }
+                    for(View panel:new View[]{top,bottom})assertGlass(panel,screen.name());
                     // Long pages must actually scroll under the header, not merely have a transparent background.
                     if(page instanceof android.widget.ScrollView && page.canScrollVertically(1)){
                         page.scrollBy(0,a.ui.dp(32));assertTrue(screen+" content scroll",page.getScrollY()>0);
@@ -111,7 +118,13 @@ public class SystemBarsTest {
                 }finally{frame.recycle();}
             }
         }
-        }finally{prefs.edit().putInt("theme",originalTheme).putStringSet("favorite_old_dates",originalFavorites).commit();}
+        }finally{
+            android.content.SharedPreferences.Editor restore=prefs.edit();
+            if(hadTheme)restore.putInt("theme",originalTheme);else restore.remove("theme");
+            if(hadFavorites)restore.putStringSet("favorite_old_dates",originalFavorites);else restore.remove("favorite_old_dates");
+            if(originalPrayer==null)restore.remove(PrayerBookState.LANGUAGE_KEY);else restore.putString(PrayerBookState.LANGUAGE_KEY,originalPrayer);
+            restore.commit();
+        }
     }
 
 }

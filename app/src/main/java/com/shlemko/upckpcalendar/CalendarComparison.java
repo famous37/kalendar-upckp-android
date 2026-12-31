@@ -45,7 +45,7 @@ final class CalendarComparison {
         CalendarUi ui=a.ui;
         boolean en=CalendarPreferences.language(a).getLanguage().equals("en");
         String[] labels=en ? new String[]{"Julian · traditional Pascha","Revised Julian · traditional Pascha","Gregorian · Finnish Paschalion"} :
-            new String[]{"Юліанський · традиційна пасхалія","Новоюліанський · традиційна пасхалія","Григоріанський · фінська пасхалія"};
+            new String[]{"Юліянський · традиційна пасхалія","Новоюліянський · традиційна пасхалія","Григоріянський · фінська пасхалія"};
         LinearLayout body=ui.page();
         boolean pinned=CalendarDialog.canPinControls(a.getResources().getConfiguration());
         LinearLayout control=pinned?ui.row():ui.column();

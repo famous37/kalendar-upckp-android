@@ -23,6 +23,13 @@
 
 Вебверсія є окремим розгортанням і може відрізнятися від Android.
 
+### Розробницька гілка / Development branch
+
+У `dev/calendar-next` додано офлайн-молитовник: 52 молитви й правила українською, церковнослов’янською та англійською, з окремим вибором мови, пошуком, розміром тексту і джерелами. Див. [джерельний реєстр молитовника](audit/prayerbook-audit.md).
+
+The development branch includes the offline prayer book: 52 prayers and rules in all three languages, with independent text language, search, adjustable reading size and source attribution. These changes are not yet a released APK or deployed browser version.
+
+
 ## Build / Збірка
 
 JDK 17, Gradle 8.11.1, Android SDK 36. Ідентифікатор пакета: `com.shlemko.upckpcalendar.beta`.

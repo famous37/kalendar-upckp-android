@@ -106,7 +106,7 @@ public class CalendarNavigationPolishTest {
             .inRoot(isDialog()).perform(ReaderTestActions.safeScrollTo()).check(matches(isDisplayed()));
         onView(withContentDescription("Вхідний календар")).inRoot(isDialog())
             .perform(ReaderTestActions.safeScrollTo(),click());
-        onData(is("Юліанський")).inRoot(isPlatformPopup()).perform(click());
+        onData(is("Юліянський")).inRoot(isPlatformPopup()).perform(click());
         onView(withText("Обрати")).inRoot(isDialog()).check((v,e)->{
             if(e!=null)throw e;
             assertTrue(v.isEnabled());
@@ -130,7 +130,7 @@ public class CalendarNavigationPolishTest {
             assertArrayEquals(new int[]{nativity},ChurchDate.favoritesInCivilYear("12-25",a.date));
         });
         onView(withContentDescription("Вибране")).perform(click());
-        onView(withContentDescription("Юліанський: 25 грудня 2026 · Цивільна дата: 7 січня 2027"))
+        onView(withContentDescription("Юліянський: 25 грудня 2026 · Цивільна дата: 7 січня 2027"))
             .check(matches(isDisplayed()));
         onData(resultFor(nativity)).perform(click());
         assertDay(nativity);
@@ -162,7 +162,7 @@ public class CalendarNavigationPolishTest {
         onView(withText("Січень 2028")).check(matches(isDisplayed()));
         onView(withContentDescription("Налаштування")).perform(click());
         onView(withText("Календарний стиль")).perform(ReaderTestActions.safeScrollTo(),click());
-        onView(withText("Новоюліанський")).inRoot(isDialog()).perform(ReaderTestActions.safeScrollTo(),click());
+        onView(withText("Новоюліянський")).inRoot(isDialog()).perform(ReaderTestActions.safeScrollTo(),click());
         onView(withText("EN")).perform(click());
         onView(withText("Calendar style")).perform(ReaderTestActions.safeScrollTo()).check(matches(isDisplayed()));
         rule.getScenario().recreate();
@@ -181,7 +181,7 @@ public class CalendarNavigationPolishTest {
         int selected=civil(2027,1,15);
         arrangeDay(selected);
         onView(withContentDescription("Місяць")).perform(click());
-        onView(withContentDescription(containsString("Юліанський: 2 січня 2027 · Цивільна дата: 15 січня 2027")))
+        onView(withContentDescription(containsString("Юліянський: 2 січня 2027 · Цивільна дата: 15 січня 2027")))
             .perform(ReaderTestActions.safeScrollTo()).check(matches(isDisplayed()));
         onView(withContentDescription(startsWith("Місяць і рік,")))
             .perform(ReaderTestActions.safeScrollTo(),click());

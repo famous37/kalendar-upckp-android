@@ -212,7 +212,7 @@ final class ScriptureReader {
                     a.ui.above(body,text,6);
                 }
                 a.ui.above(body,a.ui.metadata(en?"Updated Brenton English Septuagint · American Standard Version Byzantine Text":
-                    "Біблія в перекладі Патріарха Філарета · УПЦ Київського Патріархату",a.ui.muted),18);
+                    "Біблія в перекладі Патріярха Філарета · УПЦ Київського Патріярхату",a.ui.muted),18);
                 chapters.append(a,body,en);
                 PatristicReader.append(a,body,refs,blocks,en);
             });

@@ -9,7 +9,7 @@ assert(Number.isInteger(start)&&start>0&&Number.isInteger(end)&&end>=start&&end<
 const load=name=>import(pathToFileURL(resolve(root,name+'.mjs')));
 const data=name=>readFileSync(resolve(root,'data',name+'.json'),'utf8');
 const {initialize,psalterReadings,serviceTexts,servicePlan,accentHymn}=await load('android-engine');
-const {gJdn}=await load('calendar-core');
+const {gJdn,jdnToGreg,easter}=await load('calendar-core');
 initialize(data('calendar'),data('calendar_en_2027'),data('lectionary_cycle'));
 // Ascension Vespers is on the preceding civil evening. No whole kathisma
 // link for an antiphon or where the local vigil determines the reading.
@@ -52,7 +52,12 @@ for(const [style,name] of ['julian','revised','gregorian'].entries()){
       result.properSections+=hymns(plan).length;
       const readings=JSON.parse(psalterReadings(j,style,lang));
       const schedule=plan.find(p=>p.type===2);
-      if(style===2)assert.deepEqual(readings,[],key);
+      // Finnish 2027 guide directly attests Great Saturday kathisma 17;
+      // no other numerical daily assignment has been verified (stage 407).
+      if(style===2){
+        const greatSaturday=j===easter(jdnToGreg(j)[0],name)-1;
+        assert.deepEqual(readings,greatSaturday?[[en?'Matins':'Утреня',[17]]]:[],key);
+      }
       const numbers=readings.map(r=>r[1]);
       if(en)assert.deepEqual(numbers,ordered,key);
       else ordered=numbers;

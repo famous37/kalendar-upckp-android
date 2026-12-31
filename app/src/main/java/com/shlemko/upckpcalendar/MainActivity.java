@@ -29,16 +29,17 @@ import java.util.Set;
 import static com.shlemko.upckpcalendar.CalendarUi.*;
 
 public final class MainActivity extends Activity {
-    enum Screen { DAY, MONTH, SEARCH, FAVORITES, SETTINGS, ABOUT, ARTICLE }
-    private static final Screen[] TABS = {Screen.DAY, Screen.MONTH, Screen.SEARCH, Screen.FAVORITES};
-    private static final int[] TAB_NAMES = {R.string.day_tab,R.string.month_tab,R.string.search_tab,R.string.favorites_tab};
-    private static final int[] TAB_ICONS = {R.drawable.ic_book, R.drawable.ic_month, R.drawable.ic_search, R.drawable.ic_bookmark};
+    enum Screen { DAY, MONTH, SEARCH, FAVORITES, PRAYERBOOK, SETTINGS, ABOUT, ARTICLE }
+    private static final Screen[] TABS = {Screen.DAY, Screen.MONTH, Screen.SEARCH, Screen.FAVORITES, Screen.PRAYERBOOK};
+    private static final int[] TAB_NAMES = {R.string.day_tab,R.string.month_tab,R.string.search_tab,R.string.favorites_tab,R.string.prayerbook_tab};
+    private static final int[] TAB_ICONS = {R.drawable.ic_book, R.drawable.ic_month, R.drawable.ic_search, R.drawable.ic_bookmark, R.drawable.ic_prayerbook};
     static final Locale UK = Locale.forLanguageTag("uk-UA");
     CalendarUi ui;
     CalendarData data;
     Bundle pendingCalendarPrint;
     java.util.function.Supplier<Bundle> calendarPrintForm;
     SharedPreferences prefs;
+    PrayerBookState prayerBook;
     ChurchDate date;
     int monthAnchor, dayScroll, browseFirst, browseTop;
     private int dayFirst;
@@ -69,7 +70,7 @@ public final class MainActivity extends Activity {
     private LinearLayout root, bar, tabs;
     private FrameLayout stage;
     private int safeTop,safeBottom;
-    private boolean keyboardVisible;
+    private boolean keyboardVisible, horizontalTabs;
     private View pageView;
     private BrowsePage browse;
     private SourceYear2018 readings;
@@ -87,6 +88,8 @@ public final class MainActivity extends Activity {
         prefs = getSharedPreferences("calendar_settings", MODE_PRIVATE);
         ChurchDate.style=CalendarPreferences.style(this);
         ChurchDate.language=CalendarPreferences.language(this);
+        prayerBook=new PrayerBookState(prefs,ChurchDate.language);
+        if(saved!=null)prayerBook.restore(saved.getBundle("prayerbook"));
         articleLastSection=Math.max(-1,Math.min(4,CalendarPreferences.readInt(prefs,"article_last_section",-1)));
         articleLastScroll=Math.max(0,CalendarPreferences.readInt(prefs,"article_last_scroll",0));
         try { data = CalendarData.load(this); }
@@ -166,9 +169,15 @@ public final class MainActivity extends Activity {
         tabs=ui.row();tabs.setTag("calendar_bottom");
         ui.pad(tabs,6,1,6,1);
         shell.addView(tabs,new FrameLayout.LayoutParams(MATCH,WRAP,Gravity.BOTTOM));
+        // Identical to full-reader/dialog glass: the chrome's empty
+        // padding must never activate content visible underneath it.
+        CalendarDialog.blockChromeTouches(bar);CalendarDialog.blockChromeTouches(tabs);
         shell.panels(bar,tabs);
         bar.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->applyPanelInsets());
-        tabs.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->applyPanelInsets());
+        tabs.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->{
+            applyPanelInsets();
+            if(r-l!=or-ol)tabs.post(this::ensureNavigationWidth);
+        });
         SystemBars.configure(getWindow(),ui.dark);
         SystemBars.listen(root,this::applySystemInsets);
         setContentView(root);
@@ -186,7 +195,8 @@ public final class MainActivity extends Activity {
             safeTop=0;safeBottom=0;
         }
         bar.setPadding(ui.dp(12),safeTop,ui.dp(6),0);
-        tabs.setPadding(ui.dp(6),ui.dp(1),ui.dp(6),safeBottom+ui.dp(1));
+        int tabPad=mainTabPaddingPx();
+        tabs.setPadding(tabPad,ui.dp(1),tabPad,safeBottom+ui.dp(1));
         tabs.setVisibility(keyboardVisible?View.GONE:View.VISIBLE);
         applyPanelInsets();
         root.post(this::applyPanelInsets);
@@ -213,9 +223,23 @@ public final class MainActivity extends Activity {
         android.content.res.Configuration config=getResources().getConfiguration();
         return config.screenWidthDp<400&&config.fontScale>=1.55f;
     }
+    private MainNavGeometry mainNavGeometry(){
+        int width=ui.dp(getResources().getConfiguration().screenWidthDp);
+        if(tabs!=null&&tabs.getWidth()>0)width=Math.min(width,tabs.getWidth());
+        return new MainNavGeometry(width,ui.dp(TOUCH),TABS.length,ui.dp(6));
+    }
+    private int mainTabPaddingPx(){return screen==Screen.ARTICLE?ui.dp(6):mainNavGeometry().paddingPx;}
+    private void ensureNavigationWidth(){
+        if(tabs==null||tabs.getWidth()==0||screen==Screen.ARTICLE)return;
+        MainNavGeometry plan=mainNavGeometry();
+        if(horizontalTabs!=plan.scroll){navigation();return;}
+        if(tabs.getPaddingLeft()!=plan.paddingPx||tabs.getPaddingRight()!=plan.paddingPx)
+            tabs.setPadding(plan.paddingPx,ui.dp(1),plan.paddingPx,safeBottom+ui.dp(1));
+    }
     private void toolbar() {
         bar.removeAllViews();
-        boolean nested = screen == Screen.SETTINGS || screen == Screen.ABOUT || screen == Screen.ARTICLE;
+        boolean nested = screen == Screen.SETTINGS || screen == Screen.ABOUT || screen == Screen.ARTICLE
+            ||screen==Screen.PRAYERBOOK&&prayerBook.nested();
         android.content.res.Configuration config=getResources().getConfiguration();
         // Keep the app's cross and identity at large text, but give the
         // records back the space formerly taken by the three-line title.
@@ -230,14 +254,14 @@ public final class MainActivity extends Activity {
                 LinearLayout.LayoutParams lp=ui.box(1,25);lp.leftMargin=ui.dp(10);bar.addView(divider,lp);
             }
         }
-        String title = screen == Screen.ARTICLE ? CalendarArticle.title(this) : screen == Screen.ABOUT ? getString(R.string.about) : screen == Screen.SETTINGS ? getString(R.string.settings) : getString(R.string.app_name);
+        String title = screen == Screen.ARTICLE ? CalendarArticle.title(this) : screen == Screen.ABOUT ? getString(R.string.about) : screen == Screen.SETTINGS ? getString(R.string.settings) : screen==Screen.PRAYERBOOK ? getString(R.string.prayerbook_tab) : getString(R.string.app_name);
         String visibleTitle=title,spokenTitle=title;
         if(compactBrand){
             if(screen==Screen.SEARCH){
                 visibleTitle=getString(R.string.search_tab);spokenTitle=visibleTitle+". "+title;
             }else if(screen==Screen.FAVORITES){
                 visibleTitle=getString(R.string.favorites_tab);spokenTitle=getString(R.string.favorites_title)+". "+title;
-            }else visibleTitle=getString(R.string.toolbar_calendar_compact);
+            }else if(screen!=Screen.PRAYERBOOK)visibleTitle=getString(R.string.toolbar_calendar_compact);
         }
         TextView name = ui.text(visibleTitle,config.screenWidthDp<380?17:18,ui.ink);
         name.setTypeface(CalendarUi.MEDIUM);
@@ -272,7 +296,10 @@ public final class MainActivity extends Activity {
     private void navigation() {
         tabs.removeAllViews();
         tabs.setOrientation(LinearLayout.HORIZONTAL);
+        int pad=mainTabPaddingPx();
+        tabs.setPadding(pad,ui.dp(1),pad,safeBottom+ui.dp(1));
         if(screen==Screen.ARTICLE){
+            horizontalTabs=false;
             boolean en=ChurchDate.language.getLanguage().equals("en");
             if(articleSection<0){
                 articleNav(R.drawable.ic_left,en?"Calendar":"Календар",true,()->navigate(articleOrigin),"article_nav_exit");
@@ -285,6 +312,21 @@ public final class MainActivity extends Activity {
             }
             return;
         }
+        // The normal phone/tablet bar remains five equal icon-only targets.
+        // An exceptionally narrow split-screen can scroll instead of clipping
+        // any 48dp touch target; the glass shell is unchanged.
+        boolean narrow=mainNavGeometry().scroll;
+        horizontalTabs=narrow;
+        LinearLayout strip=tabs;
+        if(narrow){
+            android.widget.HorizontalScrollView scroller=new android.widget.HorizontalScrollView(this);
+            scroller.setHorizontalScrollBarEnabled(false);scroller.setFillViewport(false);
+            strip=ui.row();scroller.addView(strip,new android.widget.FrameLayout.LayoutParams(WRAP,WRAP));
+            tabs.addView(scroller,ui.box(MATCH,WRAP));
+            int selected=0;for(int i=0;i<TABS.length;i++)if(screen==TABS[i])selected=i;
+            final int offset=selected*ui.dp(TOUCH);
+            scroller.post(()->scroller.scrollTo(Math.max(0,offset-(scroller.getWidth()-ui.dp(TOUCH))/2),0));
+        }
         for (int i = 0; i < TABS.length; i++) {
             Screen target = TABS[i];
             boolean active = screen == target;
@@ -294,14 +336,22 @@ public final class MainActivity extends Activity {
             item.setOrientation(LinearLayout.VERTICAL);
             item.setGravity(Gravity.CENTER);
             item.setMinimumHeight(ui.dp(TOUCH));
+            item.setMinimumWidth(ui.dp(TOUCH));
             item.setBackground(ui.pressed(0,RADIUS_MD,0));ui.singleFeedback(item);
             ImageView glyph=navGlyph(TAB_ICONS[i],active,true);
             item.addView(glyph,ui.box(48,38));
             item.setSelected(active);
             item.setFocusable(true);
             item.setContentDescription(getString(TAB_NAMES[i]));
+            if(target==Screen.PRAYERBOOK)item.setTag("calendar_tab_prayerbook");
             item.setOnClickListener(v -> {
-                if (target == screen) return;
+                if (target == screen) {
+                    if(target==Screen.PRAYERBOOK){
+                        if(prayerBook.reading())closePrayer();
+                        else if(prayerBook.nested())showPrayerGroups();
+                    }
+                    return;
+                }
                 detailOrigin = Screen.DAY;
                 relatedHistory.clear();
                 if(target==Screen.SEARCH&&searchYear!=date.civil[0]){
@@ -315,7 +365,7 @@ public final class MainActivity extends Activity {
                 }
                 navigate(target);
             });
-            tabs.addView(item,ui.flex());
+            strip.addView(item,narrow?ui.box(TOUCH,WRAP):ui.flex());
         }
     }
     private ImageView navGlyph(int icon,boolean active,boolean enabled){
@@ -349,6 +399,7 @@ public final class MainActivity extends Activity {
             if(narrow!=null)monthHorizontal=narrow.getScrollX();
         }
         if (screen == Screen.SETTINGS && pageView != null) settingsScroll=pageView.getScrollY();
+        if(screen==Screen.PRAYERBOOK&&pageView!=null)prayerBook.remember(pageView.getScrollY());
         if (screen == Screen.ARTICLE && pageView != null) {
             articleScroll=pageView.getScrollY();
             if(articleSection>=0)saveArticlePosition(articleSection,articleScroll);
@@ -372,13 +423,14 @@ public final class MainActivity extends Activity {
             case SEARCH: case FAVORITES: pageView = browse.build(screen == Screen.SEARCH); break;
             case SETTINGS: pageView = new InfoPages(this).settings(); break;
             case ABOUT: pageView = new InfoPages(this).about(); break;
+            case PRAYERBOOK: pageView = new PrayerBookPage(this).build(); break;
             case ARTICLE: pageView = new CalendarArticle(this).build(); break;
             default: pageView = new DayPage(this).build();
         }
         stage.addView(pageView, new FrameLayout.LayoutParams(MATCH, MATCH));
         applyPanelInsets();
         if(screen==Screen.DAY && pageView instanceof DayList)((DayList)pageView).restore(dayFirst,dayScroll);
-        int offset = screen==Screen.MONTH ? monthScroll : screen==Screen.SETTINGS ? settingsScroll : screen==Screen.ARTICLE ? articleScroll : 0;
+        int offset = screen==Screen.MONTH ? monthScroll : screen==Screen.SETTINGS ? settingsScroll : screen==Screen.ARTICLE ? articleScroll : screen==Screen.PRAYERBOOK ? prayerBook.offset() : 0;
         if (offset > 0) {
             View dayPage = pageView;
             int y = offset;
@@ -525,7 +577,7 @@ public final class MainActivity extends Activity {
         remember();
         if(target==Screen.SEARCH) {browseFirst=searchFirst;browseTop=searchTop;}
         if(target==Screen.FAVORITES) {browseFirst=savedFirst;browseTop=savedTop;}
-        if (screen == Screen.SEARCH) {
+        if (screen == Screen.SEARCH || screen == Screen.PRAYERBOOK) {
             ((InputMethodManager)getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(root.getWindowToken(), 0);
             root.requestFocus();
         }
@@ -569,6 +621,50 @@ public final class MainActivity extends Activity {
         dayFirst=0;dayScroll = 0;
         navigate(Screen.DAY);
     }
+    void rememberPrayerIndexPosition(){
+        if(screen==Screen.PRAYERBOOK&&pageView!=null&&!prayerBook.reading())prayerBook.remember(pageView.getScrollY());
+    }
+    void refreshPrayerIndexNavigation(){
+        if(screen!=Screen.PRAYERBOOK||prayerBook.reading())return;
+        toolbar();
+        if(pageView!=null){View view=pageView;view.post(()->view.scrollTo(0,prayerBook.offset()));}
+    }
+    void openPrayerCategory(String id){
+        if(screen!=Screen.PRAYERBOOK||prayerBook.reading()||id==null||id.isEmpty())return;
+        remember();
+        ((InputMethodManager)getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(root.getWindowToken(),0);
+        root.requestFocus();prayerBook.openCategory(id);render();enter(0);
+    }
+    void showPrayerGroups(){
+        if(screen!=Screen.PRAYERBOOK||prayerBook.reading()||!prayerBook.nested())return;
+        remember();
+        ((InputMethodManager)getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(root.getWindowToken(),0);
+        root.requestFocus();prayerBook.showGroups();render();enter(-1);
+    }
+    void openPrayer(String id){
+        if(screen!=Screen.PRAYERBOOK||id==null||id.isEmpty())return;
+        remember();
+        ((InputMethodManager)getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(root.getWindowToken(),0);
+        root.requestFocus();
+        prayerBook.select(id);render();enter(0);
+    }
+    void closePrayer(){
+        if(screen!=Screen.PRAYERBOOK||!prayerBook.reading())return;
+        remember();prayerBook.close();render();enter(-1);
+    }
+    void setPrayerLanguage(String language){
+        if(screen!=Screen.PRAYERBOOK||!PrayerBookCorpus.language(language)||language.equals(prayerBook.language))return;
+        remember();
+        if(keyboardVisible){
+            ((InputMethodManager)getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(root.getWindowToken(),0);
+            root.requestFocus();
+        }
+        prayerBook.changeLanguage(prefs,language);render();
+    }
+    void setPrayerFont(int size){
+        if(screen!=Screen.PRAYERBOOK||size==prayerBook.font||!prayerBook.reading())return;
+        remember();prayerBook.changeFont(prefs,size);render();
+    }
     void picker(int initial) { DateNavigation.show(this,initial,false); }
     void about() { navigate(Screen.ABOUT); }
     void openArticle() { articleOrigin=screen; articleScroll=0; articleSection=-1; navigate(Screen.ARTICLE); }
@@ -601,6 +697,7 @@ public final class MainActivity extends Activity {
         switch (screen) {
             case ARTICLE: if(articleSection>=0)showArticleSection(-1);else navigate(articleOrigin); break;
             case ABOUT: navigate(Screen.SETTINGS); break;
+            case PRAYERBOOK: if(prayerBook.reading())closePrayer();else if(prayerBook.nested())showPrayerGroups();else navigate(Screen.DAY);break;
             case SETTINGS: navigate(settingsOrigin); break;
             case DAY:
                 if(!relatedHistory.isEmpty()){returnFromRelatedDay();return;}
@@ -700,6 +797,7 @@ public final class MainActivity extends Activity {
         out.putInt("day", date.jdn); out.putInt("month", monthAnchor);
         out.putString("screen", screen.name()); out.putString("detailOrigin", detailOrigin.name());
         out.putString("settingsOrigin", settingsOrigin.name()); out.putInt("scroll", dayScroll); out.putInt("dayFirst",dayFirst);
+        out.putBundle("prayerbook",prayerBook.save());
         out.putString("articleOrigin",articleOrigin.name()); out.putInt("articleScroll",articleScroll); out.putInt("articleSection",articleSection);
         out.putString("query", query); out.putInt("browseFirst", browseFirst); out.putInt("browseTop", browseTop);
     }

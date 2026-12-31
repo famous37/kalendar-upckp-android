@@ -97,7 +97,7 @@
     <string name="update_notification">New version: %s</string>
     <string name="update_policy">Download and installation require your confirmation.</string>
     <string name="about_summary">An Orthodox calendar in Ukrainian and English based on the menologion of the Ukrainian Orthodox Church of the Kyiv Patriarchate.</string>
-    <string name="about_features">Feasts, lives of the saints, liturgical readings, fasting, rubrics, historical icons, search, reminders and printable calendars. Core calendar materials are available without a connection; text coverage depends on the installed offline edition.</string>
+    <string name="about_features">Feasts, lives of the saints, liturgical readings, fasting, rubrics, historical icons, search, reminders, printable calendars and a trilingual Orthodox prayer book. Core calendar materials are available without a connection; text coverage depends on the installed offline edition.</string>
     <string name="about_traditions">The Julian and Revised Julian systems use the traditional Orthodox Paschalion; the Gregorian system uses that of the Orthodox Church of Finland. Readings and fasting prescriptions for 2027 were checked against Finnish sources; other years use calculated data. The UOC-KP menologion is retained in all systems; the calendar does not replace local rubrics.</string>
     <string name="about_calendar_heading">Calendar systems</string>
     <string name="about_content_heading">Features</string>

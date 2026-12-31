@@ -7,7 +7,7 @@ root=Path(__file__).resolve().parents[1]
 assets=root/'app/src/main/assets'
 register=json.loads((assets/'source-register.json').read_text(encoding='utf-8'))
 assert register['version']==1
-assert {'calendar','finnish','fasting','lives','scripture','patristic-daily-thoughts'}=={group['id'] for group in register['groups']}
+assert {'calendar','finnish','fasting','lives','scripture','patristic-daily-thoughts','prayerbook'}=={group['id'] for group in register['groups']}
 def pair(obj,field):
     assert set(obj[field])=={'uk','en'}
     assert all(isinstance(x,str) and x.strip() for x in obj[field].values()),field
@@ -54,10 +54,10 @@ assert count==36
 worker=(root/'docs/sw.js').read_text()
 precache=json.loads(re.search(r'^const PRECACHE = (\[.*\]);$',worker,re.M).group(1))
 required={'./source-register.mjs','./data/source-register.json','./data/print-art-attribution.md',
-          './data/fonts/LICENSE.txt','./qr-license.txt','./pdfmake-LICENSE.txt','./pdfkit-LICENSE.txt','./pdfjs-LICENSE.txt','./data/daily-thoughts-rights.md','./data/daily-thoughts.json'}
+          './data/fonts/LICENSE.txt','./qr-license.txt','./pdfmake-LICENSE.txt','./pdfkit-LICENSE.txt','./pdfjs-LICENSE.txt','./data/daily-thoughts-rights.md','./data/daily-thoughts.json','./data/prayerbook.json','./data/prayerbook-rights.md'}
 assert required<=set(precache)
 prepare=(root/'tools/web-engine/prepare.py').read_text()
-for path in ('source-register.json','print-art-attribution.md','fonts/LICENSE.txt','qr-license.txt','daily-thoughts-rights.md','daily-thoughts.json'):assert path in prepare
+for path in ('source-register.json','print-art-attribution.md','fonts/LICENSE.txt','qr-license.txt','daily-thoughts-rights.md','daily-thoughts.json','prayerbook.json','prayerbook-rights.md'):assert path in prepare
 android=(root/'app/src/main/java/com/shlemko/upckpcalendar/InfoPages.java').read_text()
 assert 'Editorial review is ongoing' not in android
 assert 'Триває редакційна перевірка' not in android

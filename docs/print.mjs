@@ -7,7 +7,7 @@ export function printForm(state,open,tr){
  const field=(label,id,html)=>'<label>'+label+'<select id="'+id+'">'+html+'</select></label>';
  const months=l=>Array.from({length:12},(_,i)=>new Intl.DateTimeFormat(l,{month:'long'}).format(new Date(2024,i,1)));
  const editions=[tr('Богослужбовий календар','Liturgical book'),tr('Перекидний календар','Flip calendar'),tr('Настінний календар','Wall calendar'),tr('Місяцеслов','Calendar of saints'),tr('Богослужбовий календар із житіями','Liturgical book with lives')];
- const labels=[tr('Юліанський','Julian'),tr('Новоюліанський','Revised Julian'),tr('Григоріанський (фінська пасхалія)','Gregorian (Finnish Paschalion)')];
+ const labels=[tr('Юліянський','Julian'),tr('Новоюліянський','Revised Julian'),tr('Григоріянський (фінська пасхалія)','Gregorian (Finnish Paschalion)')];
  open(tr('Календар для друку','Printable calendar'),'<form id="pdfForm"><label>'+tr('Рік','Year')+'<input id="py" type="number" min="2" max="9998" required value="'+year+'"></label>'+
  field(tr('Період','Period'),'pm',option([tr('Увесь рік','Entire year'),...months(state.lang)],0))+
  field(tr('Тип видання','Edition'),'pe',option(editions,0))+field(tr('Формат паперу','Paper size'),'ps','')+

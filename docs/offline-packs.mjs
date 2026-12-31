@@ -154,7 +154,7 @@ export async function auditFiles(cache,base,paths,signal,optional=[],integrity={
 
 export function showOfflinePacks({tr,open,credits}){
   const labels={
-    core:tr('Календар та устав','Calendar and rubrics'),
+    core:tr('Календар, устав і молитовник','Calendar, rubrics and prayer book'),
     uk:tr('Читання українською','Readings in Ukrainian'),
     en:tr('Читання англійською','Readings in English'),
     notesuk:tr('Тлумачення українською','Commentaries in Ukrainian'),
@@ -171,7 +171,7 @@ export function showOfflinePacks({tr,open,credits}){
     '<button type="button" class="text-button" id="packRefresh">'+tr('Перевірити ще раз','Check again')+'</button>'+
     '<button type="button" class="text-button" id="packStop">'+tr('Скасувати','Cancel')+'</button></div>'+
     '<div id="packRows"></div><p class="muted" style="margin-top:1rem">'+
-    tr('Показано обсяг вмісту збережених файлів. Вилучені матеріали можна завантажити знову. Браузер може зберегти їх під час перегляду онлайн.',
+    tr('Показано обсяг вмісту збережених файлів. Вилучені матеріяли можна завантажити знову. Браузер може зберегти їх під час перегляду онлайн.',
        'Sizes refer to saved file contents. You can download removed files again. Viewing them online may also cache them again.')+'</p></section>','offlinePacks');
   const root=document.getElementById('offlinePacks');
   const rows=root.querySelector('#packRows'),status=root.querySelector('#packStatus');

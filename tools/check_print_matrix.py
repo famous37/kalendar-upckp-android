@@ -27,9 +27,9 @@ UK_WEEK = ('Понеділок', 'Вівторок', 'Середа', 'Четве
 RANGES = ('15.03–01.05', '28.06–11.07', '14.08–27.08', '01.01–06.01; 28.11–31.12')
 FAST = {'uk': ('Великий піст і Страсний тиждень', 'Петрів піст', 'Успенський піст', 'Різдвяний піст'),
         'en': ('Great Lent and Holy Week', 'Apostles’ Fast', 'Dormition Fast', 'Nativity Fast')}
-STYLES = {'julian': ('Юліанський календар', 'Julian calendar'),
-          'revised': ('Новоюліанський календар', 'Revised Julian calendar'),
-          'gregorian': ('Григоріанський календар', 'Gregorian calendar')}
+STYLES = {'julian': ('Юліянський календар', 'Julian calendar'),
+          'revised': ('Новоюліянський календар', 'Revised Julian calendar'),
+          'gregorian': ('Григоріянський календар', 'Gregorian calendar')}
 
 
 def cases():

@@ -4,6 +4,7 @@ import {sourceTitle,aboutHtml,sourcesHtml,stagesHtml,artworkCreditsHtml,printCre
 import {attachWeekWidgets} from './week-widgets.mjs';
 import {attachDailyThought} from './daily-thought.mjs';
 import {attachDailyBible} from './daily-bible.mjs';
+import {createPrayerbook} from './prayerbook.mjs';
 import {inlineOffice} from './service-reader.mjs';
 import {targets,localCopy,pairedCopy,combine,lifeHeading,lifeShareText} from './life-copy.mjs';
 import {showOfflinePacks} from './offline-packs.mjs';
@@ -29,6 +30,7 @@ const PREVIEW_VERSION='4.3.0-alpha.11';
 const ICON={"book":"M12,6.1 Q7.3,3.1 2.3,5.1 V18.5 Q7.3,16.7 12,19.8 Q16.7,16.7 21.7,18.5 V5.1 Q16.7,3.1 12,6.1 Z M12,6.1 V19.8 M7.2,8 V14.5 M5.2,10.3 H9.2 M15.2,9.2 L18.5,8.6 M15.2,12.6 L18.5,12","cross_book":"M12,2.75 V21.25 M8.75,6 H15.25 M5,10 H19 M8.25,15 L15.75,18","day_cross":"M12,2.75 V21.25 M8.75,6 H15.25 M5,10 H19 M8.25,15 L15.75,18","month":"M6.5,4.6 H17.5 Q21,4.6 21,8.1 V17.4 Q21,21 17.5,21 H6.5 Q3,21 3,17.4 V8.1 Q3,4.6 6.5,4.6 Z M7.6,2.5 V6.6 M16.4,2.5 V6.6 M3,9.5 H21 M7.5,13.4 H8.1 M11.7,13.4 H12.3 M15.9,13.4 H16.5 M7.5,17 H8.1 M11.7,17 H12.3","settings":"M3,6 H7 M11,6 H21 M3,12 H13 M17,12 H21 M3,18 H6 M10,18 H21 M7,6 A2,2 0,1 0,11,6 A2,2 0,1 0,7,6 M13,12 A2,2 0,1 0,17,12 A2,2 0,1 0,13,12 M6,18 A2,2 0,1 0,10,18 A2,2 0,1 0,6,18","search":"M17.6,10.4 A7.2,7.2 0,1 1,3.2 10.4 A7.2,7.2 0,1 1,17.6 10.4 M15.6,15.6 L21,21","share":"M8.1,10.7 L15.9,6.2 M8.1,13.3 L15.9,17.8 M8.5,12 A2.75,2.75 0,1 1,3,12 A2.75,2.75 0,1 1,8.5,12 M21,4.9 A2.75,2.75 0,1 1,15.5,4.9 A2.75,2.75 0,1 1,21,4.9 M21,19.1 A2.75,2.75 0,1 1,15.5,19.1 A2.75,2.75 0,1 1,21,19.1","bookmark":"M8,3.2 H16 Q19,3.2 19,6.2 V20.1 Q19,21.4 17.9,20.7 L12,16.9 L6.1,20.7 Q5,21.4 5,20.1 V6.2 Q5,3.2 8,3.2 Z","bookmark_saved":"M8,3.2 H16 Q19,3.2 19,6.2 V20.1 Q19,21.4 17.9,20.7 L12,16.9 L6.1,20.7 Q5,21.4 5,20.1 V6.2 Q5,3.2 8,3.2 Z M8.6,10.5 L11,12.9 L15.6,8.2","calculator":"M7,2.8 H17 A3,3 0,0 1,20,5.8 V18.2 A3,3 0,0 1,17,21.2 H7 A3,3 0,0 1,4,18.2 V5.8 A3,3 0,0 1,7,2.8 Z M7.5,7 H16.5 M8,12 H10 M9,11 V13 M14,12 H16 M8,17 L10,19 M10,17 L8,19 M14,17 H16 M14,19 H16","close":"M6,6 L18,18 M18,6 L6,18","expand":"M9,3.5 H5 A1.5,1.5 0,0 0,3.5,5 V9 M15,3.5 H19 A1.5,1.5 0,0 1,20.5,5 V9 M20.5,15 V19 A1.5,1.5 0,0 1,19,20.5 H15 M9,20.5 H5 A1.5,1.5 0,0 1,3.5,19 V15","left":"M15,5 L8,12 L15,19","right":"M9,5 L16,12 L9,19"};
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 ICON.date_jump="M7,2.8V6M17,2.8V6M3.5,8.5H20.5M20.5,11V6.5Q20.5,4.5 18.5,4.5H5.5Q3.5,4.5 3.5,6.5V18.5Q3.5,20.5 5.5,20.5H11M16,13.5L20,17.5L16,21.5M12,17.5H20";
+ICON.prayerbook='M5.5,3.5 H18.5 Q20.5,3.5 20.5,5.5 V19.5 H6.5 Q3.5,19.5 3.5,17 V6 Q3.5,3.5 5.5,3.5 Z M6.5,19.5 Q4.5,19.5 4.5,21 H20.5 M12.5,6.8 V15.8 M10.8,8.6 H14.2 M9.1,10.7 H15.9 M10.5,13.4 L14.5,14.8';
 ICON.print='M6 8V3h12v5 M6 17H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2 M6 14h12v7H6z M17.5 11h1 M9 17.5h6';
 ICON.name_days='M10.1,7 A2.9,2.9 0,1 1,4.3 7 A2.9,2.9 0,1 1,10.1 7 M2.7,20.5 V17.8 Q2.7,13.2 7.2,13.2 Q11.7,13.2 11.7,17.8 V20.5 M17.6,2.9 V14.2 M15.4,5.1 H19.8 M13.9,8.2 H21.3 M15.3,11.7 L19.9,13.5 M15.1,17.5 H21.1 M15.1,20.5 H19.2';
 ICON.info='M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M10.5 11.5H12V17 M10.5 17h3 M12 7.2v.5';
@@ -39,6 +41,7 @@ const tr=(u,e)=>state.lang==='en'?e:u,today=()=>{let d=new Date;return gJdn(d.ge
 function read(k,d){try{return JSON.parse(localStorage.getItem('upckp_'+k))??d}catch{return d}}
 function save(k,v){try{localStorage.setItem('upckp_'+k,JSON.stringify(v))}catch{}}
 const state={lang:read('lang','system')==='system'?systemLanguage(navigator.language):read('lang','system'),langPref:read('lang','system'),style:read('style','julian'),theme:read('theme','auto'),scale:read('scale',100),church:read('church',true),icons:read('icons',true),saved:(Array.isArray(read('saved',[]))?read('saved',[]):[]).filter(x=>typeof x==='string'&&/^(?:\d{1,2}-\d{1,2}|pascha:(?:canon|-?\d{1,2}))$/.test(x)).map(x=>x.startsWith('pascha:')?x:x.split('-').map(y=>y.padStart(2,'0')).join('-')),j:today(),view:'day',month:jdnToGreg(today()).slice(0,2),q:''};
+const prayerbook=createPrayerbook({state,tr,open,ico});
 if(!['julian','revised','gregorian'].includes(state.style))state.style='julian';
 let uk,en,credits,dialogOrigin;
 let preferredStyle=state.style;
@@ -51,7 +54,7 @@ function refreshToday(){
  const j=today();
  if(observedToday===j||document.hidden||$('#dialog').open)return;
  // Keep explicit links, independently browsed months and unfinished forms intact.
- if(state.view==='search'&&document.activeElement?.id==='q')return;
+ if((state.view==='search'&&document.activeElement?.id==='q')||(state.view==='prayerbook'&&document.activeElement?.hasAttribute('data-prayer-search')))return;
  const old=observedToday;
  observedToday=j;
  if(followToday&&state.j===old){
@@ -76,7 +79,7 @@ function watchToday(){
  window.addEventListener('focus',refreshToday);
  $('#dialog').addEventListener('close',refreshToday);
  document.addEventListener('focusout',event=>{
-  if(event.target.id==='q'&&observedToday!==today())setTimeout(refreshToday,0);
+  if((event.target.id==='q'||event.target.hasAttribute?.('data-prayer-search'))&&observedToday!==today())setTimeout(refreshToday,0);
  });
  refreshToday();
 }
@@ -93,7 +96,7 @@ const monthNames=()=>state.lang==='en'?['January','February','March','April','Ma
 const monthNom=()=>state.lang==='en'?monthNames():['Січень','Лютий','Березень','Квітень','Травень','Червень','Липень','Серпень','Вересень','Жовтень','Листопад','Грудень'];
 const fd=(a,y=true)=>a[2]+' '+monthNames()[a[1]-1]+(y?' '+a[0]:'');
 const weekday=j=>(state.lang==='en'?['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']:['Понеділок','Вівторок','Середа','Четвер','П’ятниця','Субота','Неділя'])[mod(j,7)];
-const styleLabel=(style=state.style)=>({julian:tr('Юліанський','Julian'),revised:tr('Новоюліанський','Revised Julian'),gregorian:tr('Григоріанський','Gregorian')}[style]);
+const styleLabel=(style=state.style)=>({julian:tr('Юліянський','Julian'),revised:tr('Новоюліянський','Revised Julian'),gregorian:tr('Григоріянський','Gregorian')}[style]);
 const styleIndex=()=>['julian','revised','gregorian'].indexOf(state.style);
 const recordCache=new Map();
 let articles={};
@@ -248,7 +251,7 @@ async function passage(text){
  }
  node.innerHTML=sections.map(s=>'<h4>'+esc(s.heading)+'</h4>'+s.verses.map(([v,t])=>
   '<p><span class="verse-label">'+esc(v)+'</span> '+esc(t)+'</p>').join('')).join('')+
-  '<p class="rubric-meta">'+tr('Біблія в перекладі Патріарха Філарета · УПЦ Київського Патріархату','Updated Brenton English Septuagint · American Standard Version Byzantine Text')+'</p>';
+  '<p class="rubric-meta">'+tr('Біблія в перекладі Патріярха Філарета · УПЦ Київського Патріярхату','Updated Brenton English Septuagint · American Standard Version Byzantine Text')+'</p>';
  appendChapterLinks(node,context,lang);
  void appendPatristic(node,text,lang,sections);
 }
@@ -263,7 +266,7 @@ function additionalIcon(e){
 }
 
 const btn=(action,icon,label)=>'<button type="button" class="icon-button" data-action="'+action+'" aria-label="'+esc(label)+'" title="'+esc(label)+'">'+ico(icon)+'</button>';
-const nav=()=>[['day','book',tr('День','Day')],['month','month',tr('Місяць','Month')],['search','search',tr('Пошук','Search')],['saved','bookmark',tr('Вибране','Saved')]].map(([v,i,l])=>'<button class="nav-button '+(state.view===v?'active':'')+'" data-view="'+v+'" aria-label="'+esc(l)+'" aria-current="'+(state.view===v?'page':'false')+'"><span class="glyph">'+ico(i)+'</span><span class="label">'+l+'</span></button>').join('');
+const nav=()=>[['day','book',tr('День','Day')],['month','month',tr('Місяць','Month')],['search','search',tr('Пошук','Search')],['saved','bookmark',tr('Вибране','Saved')],['prayerbook','prayerbook',tr('Молитовник','Prayer book')]].map(([v,i,l])=>'<button class="nav-button '+(state.view===v?'active':'')+'" data-view="'+v+'" aria-label="'+esc(l)+'" aria-current="'+(state.view===v?'page':'false')+'"><span class="glyph">'+ico(i)+'</span><span class="label">'+l+'</span></button>').join('');
 function theme(){let t=state.theme==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):state.theme;document.documentElement.dataset.theme=t;document.documentElement.style.setProperty('--scale',Math.max(.85,Math.min(1.5,state.scale/100)));$('meta[name=theme-color]').content=t==='light'?'#f7f3eb':t==='black'?'#000000':'#161416';document.documentElement.lang=state.lang;
  const manifest=$('link[rel="manifest"]'),href=tr('./site.webmanifest','./site-en.webmanifest');
  if(manifest.getAttribute('href')!==href)manifest.setAttribute('href',href);
@@ -334,7 +337,7 @@ function render(){
  const active=document.activeElement;
  const restore=active?.closest('nav')?.id;
  const control=active?.closest('#app button[data-action]');
- theme();$('#brandText').textContent=tr('Церковний календар','Orthodox Church Calendar');$('#mark').innerHTML=ico('cross_book');$('#settings').innerHTML=ico('settings');$('#settings').setAttribute('aria-label',tr('Налаштування','Settings'));$('#language').textContent=state.lang==='en'?'UA':'EN';$('#language').setAttribute('aria-label',tr('Перемкнути на англійську','Switch to Ukrainian'));$('#desktopNav').innerHTML=nav();$('#mobileNav').innerHTML=nav();let a=$('#app');if(state.view==='day')a.innerHTML=day();else if(state.view==='month')a.innerHTML='<section class="wide panel">'+monthHeader(false)+grid(false)+'<button class="result" data-action="overview"><span class="name">'+tr('Огляд року','Year overview')+'<small>'+tr('Тижні, пости, стилі та ICS','Weeks, fasts, styles and ICS')+'</small></span>'+ico('right')+'</button></section>';else if(state.view==='search')a.innerHTML='<section class="wide"><h1>'+tr('Пошук святих і свят','Search saints and feasts')+'</h1><label class="search-field">'+ico('search')+'<input type="search" id="q" aria-label="'+tr('Пошук','Search')+'" value="'+esc(state.q)+'" placeholder="'+tr('Ім’я святого або назва свята','Saint or feast')+'"></label><button type="button" data-action="advanced" class="text-button">'+tr('Розширений пошук','Advanced search')+'</button><div id="results">'+matches()+'</div></section>';else a.innerHTML='<section class="wide"><h1>'+tr('Вибране','Saved')+'</h1>'+savedRows()+'</section>';
+ theme();$('#brandText').textContent=tr('Церковний календар','Orthodox Church Calendar');$('#mark').innerHTML=ico('cross_book');$('#settings').innerHTML=ico('settings');$('#settings').setAttribute('aria-label',tr('Налаштування','Settings'));$('#language').textContent=state.lang==='en'?'UA':'EN';$('#language').setAttribute('aria-label',tr('Перемкнути на англійську','Switch to Ukrainian'));$('#desktopNav').innerHTML=nav();$('#mobileNav').innerHTML=nav();let a=$('#app');if(state.view==='day')a.innerHTML=day();else if(state.view==='month')a.innerHTML='<section class="wide panel">'+monthHeader(false)+grid(false)+'<button class="result" data-action="overview"><span class="name">'+tr('Огляд року','Year overview')+'<small>'+tr('Тижні, пости, стилі та ICS','Weeks, fasts, styles and ICS')+'</small></span>'+ico('right')+'</button></section>';else if(state.view==='search')a.innerHTML='<section class="wide"><h1>'+tr('Пошук святих і свят','Search saints and feasts')+'</h1><label class="search-field">'+ico('search')+'<input type="search" id="q" aria-label="'+tr('Пошук','Search')+'" value="'+esc(state.q)+'" placeholder="'+tr('Ім’я святого або назва свята','Saint or feast')+'"></label><button type="button" data-action="advanced" class="text-button">'+tr('Розширений пошук','Advanced search')+'</button><div id="results">'+matches()+'</div></section>';else if(state.view==='prayerbook'){a.innerHTML='<section class="wide prayerbook" id="prayerbook"></section>';void prayerbook.mount(a.querySelector('#prayerbook'))}else a.innerHTML='<section class="wide"><h1>'+tr('Вибране','Saved')+'</h1>'+savedRows()+'</section>';
  linkDay(document.getElementById('dailyLives'),state,tr,esc,fd);
  if(state.view==='day'){
    const opts={j:state.j,lang:state.lang,style:styleIndex(),tr,esc,fd,highlights,open};
@@ -415,7 +418,7 @@ function settings(){
  const group=(id,icon,name,body)=>'<details data-group="'+id+'" class="pref-group"'+(expanded.has(id)?' open':'')+'><summary>'+ico(icon)+'<span>'+name+'</span>'+ico('right')+'</summary>'+body+'</details>';
  const tool=(action,icon,label)=>'<button type="button" class="pref-tool" data-action="'+action+'"'+
   (action==='offline'?' id="offlineArt"':'')+'>'+ico(icon)+'<span>'+label+'</span>'+ico('right')+'</button>';
- const calendar=field('style',tr('Календарний стиль','Calendar style'),['julian','revised','gregorian'].map(k=>[k,k==='gregorian'?tr('Григоріанський (фінська пасхалія)','Gregorian (Finnish Paschalion)'):styleLabel(k)]))+
+ const calendar=field('style',tr('Календарний стиль','Calendar style'),['julian','revised','gregorian'].map(k=>[k,k==='gregorian'?tr('Григоріянський (фінська пасхалія)','Gregorian (Finnish Paschalion)'):styleLabel(k)]))+
   field('church',tr('Основна дата','Primary date'),[['true',tr('Церковна','Church')],['false',tr('Цивільна','Civil')]])+
   field('lang',tr('Мова','Language'),[['system',tr('За мовою системи','System default')],['uk','Українська'],['en','English']],state.langPref);
  const display=tool('dayLayout','book',tr('Вигляд дня','Day layout'))+
@@ -442,7 +445,7 @@ function settings(){
     tool('sourceRegister','book',sourceTitle(state.lang))+
     tool('article','book',tr('Церковні календарі','Church calendars'))+
     tool('restoreLives','book',tr('Житія офлайн','Offline lives')))+
-  '<footer class="muted">'+tr('Юліанський календар присвячено пам’яті Патріарха Філарета. Розробник: Василь Шлемко.','The Julian calendar is dedicated to the memory of Patriarch Filaret. Developer: Vasyl Shlemko.')+' · ' + PREVIEW_VERSION + '<br><a href="./privacy-calendar.html">'+tr('Політика конфіденційності','Privacy policy')+'</a></footer></div>','settings');
+  '<footer class="muted">'+tr('Юліянський календар присвячено пам’яті Патріярха Філарета. Розробник: Василь Шлемко.','The Julian calendar is dedicated to the memory of Patriarch Filaret. Developer: Vasyl Shlemko.')+' · ' + PREVIEW_VERSION + '<br><a href="./privacy-calendar.html">'+tr('Політика конфіденційности','Privacy policy')+'</a></footer></div>','settings');
 }
 function toast(s){let t=$('#toast');t.textContent=s;t.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display='none',2300)}
 let dateMonth=false,dateInputStyle='gregorian';
@@ -450,7 +453,7 @@ function dateDialog(monthOnly){
  dateMonth=monthOnly;dateInputStyle='gregorian';
  const j=monthOnly?Math.max(MIN_JDN,Math.min(MAX_JDN,gJdn(...state.month,1))):state.j;
  const [y,m,d]=jdnToGreg(j);
- open(tr('Перейти до дати','Go to date'),'<label>'+tr('Вхідний календар','Input calendar')+'<select id="dateStyle">'+options([['julian',tr('Юліанський','Julian')],['revised',tr('Новоюліанський','Revised Julian')],['gregorian',tr('Григоріанський','Gregorian')]],'gregorian')+'</select></label><div class="date-fields">'+[['dateYear',tr('Рік','Year'),y,9999],['dateMonth',tr('Місяць','Month'),m,12],['dateDay',tr('День','Day'),d,31]].map(([id,label,v,max])=>'<label>'+label+'<input type="number" inputmode="numeric" step="1" min="1" max="'+max+'" id="'+id+'" value="'+v+'"></label>').join('')+'</div><div id="dateComparison" aria-live="polite"></div><p class="muted">'+tr('До запровадження відповідного календаря дати є пролептичними. Пам’яті святих не є історичним реєстром.','Dates before a calendar’s introduction are proleptic. Commemorations are not historical records.')+'</p><button id="applyDate" class="text-button" data-action="applyDate">'+tr('Відкрити','Open')+'</button>');
+ open(tr('Перейти до дати','Go to date'),'<label>'+tr('Вхідний календар','Input calendar')+'<select id="dateStyle">'+options([['julian',tr('Юліянський','Julian')],['revised',tr('Новоюліянський','Revised Julian')],['gregorian',tr('Григоріянський','Gregorian')]],'gregorian')+'</select></label><div class="date-fields">'+[['dateYear',tr('Рік','Year'),y,9999],['dateMonth',tr('Місяць','Month'),m,12],['dateDay',tr('День','Day'),d,31]].map(([id,label,v,max])=>'<label>'+label+'<input type="number" inputmode="numeric" step="1" min="1" max="'+max+'" id="'+id+'" value="'+v+'"></label>').join('')+'</div><div id="dateComparison" aria-live="polite"></div><p class="muted">'+tr('До запровадження відповідного календаря дати є пролептичними. Пам’яті святих не є історичним реєстром.','Dates before a calendar’s introduction are proleptic. Commemorations are not historical records.')+'</p><button id="applyDate" class="text-button" data-action="applyDate">'+tr('Відкрити','Open')+'</button>');
  updateComparison();
 }
 function updateComparison(preserve=false){
@@ -464,7 +467,7 @@ function updateComparison(preserve=false){
  const j=convertDate(...fields.map(field=>Number(field.value)),style),out=$('#dateComparison');
  $('#applyDate').disabled=j===null;
  if(j===null){out.textContent=tr('Некоректна дата або дата поза підтримуваним діапазоном.','Invalid date or date outside the supported range.');return null}
- out.innerHTML=[['julian',tr('Юліанський','Julian')],['revised',tr('Новоюліанський','Revised Julian')],['gregorian',tr('Григоріанський','Gregorian')]].map(([s,l])=>'<div class="date-result"><span>'+l+'</span><strong>'+esc(encodeDate(styleDate(j,s)))+'</strong></div>').join('');
+ out.innerHTML=[['julian',tr('Юліянський','Julian')],['revised',tr('Новоюліянський','Revised Julian')],['gregorian',tr('Григоріянський','Gregorian')]].map(([s,l])=>'<div class="date-result"><span>'+l+'</span><strong>'+esc(encodeDate(styleDate(j,s)))+'</strong></div>').join('');
  return j;
 }
 function calc(){let y=jdnToGreg(state.j)[0];open(tr('Калькулятор свят','Feast calculator'),'<div class="calc-controls"><label>'+tr('Рік','Year')+'<input id="calcYear" type="number" inputmode="numeric" step="1" min="1" max="9999" value="'+y+'"></label><label>'+tr('Календарний стиль','Calendar style')+'<select id="calcStyle">'+options(['julian','revised','gregorian'].map(s=>[s,styleLabel(s)]),state.style)+'</select></label></div><div id="calcResults" aria-live="polite"></div>');calcResults()}

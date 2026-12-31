@@ -1,0 +1,1272 @@
+{
+  "runtimeSha256": "a737c53dd1a383d1c4fb38b18bd18476b8e0f41c892ab2d3a2f7932f439d6487",
+  "uniqueIds": 52,
+  "languages": [
+    "uk",
+    "cu",
+    "en"
+  ],
+  "categories": 12,
+  "variantCount": 156,
+  "blocks": {
+    "uk": 1251,
+    "cu": 997,
+    "en": 1057
+  },
+  "bodyWords": {
+    "uk": 25622,
+    "cu": 24637,
+    "en": 33785
+  },
+  "sourceUrls": 21,
+  "variants": {
+    "morning-rule:uk": {
+      "blocks": 57,
+      "bodyWords": 2003,
+      "blockSha256": "4b3ae41656fe4a44b3bcf28e99099452d027fd53677fc031c72c3efc2e0ac8f5",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/15m_utr.html",
+      "locator": "Ранішнє правило: початок, троїчні тропарі, молитва до Тройці після сну (Часослов, 1991, с. 4–5: https://ponomar.net/maktabah/Chasoslov1991/01polunosch.html), Псалом 50, Символ віри, молитви 1–9, заключна Богородична молитва, відпуст; окреме наступне правило від осквернення не змішується з цим правилом.",
+      "sourceSha256": "647adb13ef371eedf8fe9390569156de198ec5aad7e98317c49c980010191518"
+    },
+    "morning-rule:cu": {
+      "blocks": 53,
+      "bodyWords": 1911,
+      "blockSha256": "477f682c7f3d5f7281240845fb6b41f5c294e324f46c5e98d1dd427ba079d105",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/15m_utr.html",
+      "locator": "Morning prayers, lines 3–169; subsequent special prayer separate.; 15m_utr.md",
+      "sourceSha256": "57fcdc9a20aa6180fc99a9aa60cc25dced78e6e9170539ad8ca2a9633d151996"
+    },
+    "morning-rule:en": {
+      "blocks": 55,
+      "bodyWords": 2574,
+      "blockSha256": "80100371710d896fbbb2ca0b8bd2e1c0d0c95af428bfd54d8e2be974ab958d15",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/15m_utr.html",
+      "locator": "Morning prayer rule: opening, Trinitarian troparia, Psalm 50, Creed, prayers 1–9, concluding prayer to the Theotokos and dismissal; the separate rule on nocturnal defilement is not included. Abbreviated prayer on rising expanded from Horologion (1991), ch. 01, pp. 4–5: Ѿ сна̀ воста́въ, бл҃годарю́ тѧ ст҃а́ѧ трⷪ҇це.",
+      "sourceSha256": "43a7af6a352ecf9dc8ec7af3549279fceaf216c0854a87e30a65dbb316dc5669"
+    },
+    "morning-1917-short:uk": {
+      "blocks": 43,
+      "bodyWords": 984,
+      "blockSha256": "71a305f907dc5abb3a44a1439bb05a64abdd4a28ecf2891322cd71e1a3873c32",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Друковані сторінки 8–18",
+      "sourceSha256": "286837eb48ece8b453bb53034b3c278b61adf3271a97b73a9088b74e4c520fa7"
+    },
+    "morning-1917-short:cu": {
+      "blocks": 47,
+      "bodyWords": 952,
+      "blockSha256": "912083e1b5a5f58f9e65040214ace4735cbb22b98cd910e018a21fc8b041893f",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Друковані сторінки 8–18",
+      "sourceSha256": "3416075d4711834249183d3f6e3cdecce84692aff4fe021a0c8b200980aca246"
+    },
+    "morning-1917-short:en": {
+      "blocks": 43,
+      "bodyWords": 1292,
+      "blockSha256": "172dff03d8a3031f6e5cc8ea4b305dad48d3c436cf44524740426788c66cf359",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Printed pp. 8–18",
+      "sourceSha256": "9b67935c66acac254ce96c4a7e500249c52e6c9e89d9740e5a9bb608574d9d8b"
+    },
+    "evening-rule:uk": {
+      "blocks": 100,
+      "bodyWords": 2164,
+      "blockSha256": "7f5c819d51f13121a9e4ff887947a51f412a58979f639e29c7f485d5cd9e3a29",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/16m_vech.html",
+      "locator": "Вечірнє правило: всі молитви 1–10, 24 молитовні прохання, Богородичні молитви, відпуст, молитва св. Іоана Дамаскина, молитва Хрестові, іспит сумління. Вузько монашу аскетичну приписку про тверду постіль відокремлено від молитовного правила для мирян.",
+      "sourceSha256": "7790d21a6b8ba94d993de1ef35a5700071d67fb017b8f99a383ff3e057d88ffe"
+    },
+    "evening-rule:cu": {
+      "blocks": 68,
+      "bodyWords": 2068,
+      "blockSha256": "11e876ccc59f5d8847e141eb06a48e96f6d2347444e23547115263dda62c476c",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/16m_vech.html",
+      "locator": "Evening prayers, lines 3–278; including traditional examination of conscience; separate monastic pillow/stone counsel at lines272–274 excluded for lay prayer.; 16m_vech.md",
+      "sourceSha256": "57a4536a7d21fbf21de963cbf73ceddf38ae63c3b21b9eaca4caee227073a872"
+    },
+    "evening-rule:en": {
+      "blocks": 95,
+      "bodyWords": 2742,
+      "blockSha256": "a60c790f6664c6330cb4ce152e54abbb32bfee72ceb66a6ea5487fc3d0e0a3c5",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/16m_vech.html",
+      "locator": "Prayers before sleep: customary lay beginning, penitential troparia, ten prayers including all 24 petitions of John Chrysostom, Theotokos prayers, dismissal, St John Damascene prayer, Cross prayer and examination of conscience.",
+      "sourceSha256": "347acd2e38973e70b1ef005bbcff5c8f000e83d5a8f166e13f6a0f51165d181d"
+    },
+    "evening-1917-short:uk": {
+      "blocks": 37,
+      "bodyWords": 784,
+      "blockSha256": "d963c3936166c252c22834a1b2086eedf07bde093e18ed61009be3a7282e383f",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Друковані сторінки 8–9, 21–27",
+      "sourceSha256": "5564604562ba9723362ced1f23fd8c56f104df6b90d8d0ecbb8f855b64cb8538"
+    },
+    "evening-1917-short:cu": {
+      "blocks": 33,
+      "bodyWords": 753,
+      "blockSha256": "b23cb6b340d027fd1a018bdbc271fa06a81bdecdea4650a91eac39946286b060",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Друковані сторінки 8–9, 21–27",
+      "sourceSha256": "f2f9225c66f985c00bbdf26dc61280c547e799bd385698f396df0b7ea1495c39"
+    },
+    "evening-1917-short:en": {
+      "blocks": 37,
+      "bodyWords": 992,
+      "blockSha256": "ea3e20ad8699c9f685a5fac83f29414ef9ffe63d1e22a4f0d9acd531b5008744",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Printed pp. 8–9, 21–27",
+      "sourceSha256": "ced9c070ee45b776707296fb82870d72fc2aa8440d581c007e3ce9fe906f1b59"
+    },
+    "daily-initial:uk": {
+      "blocks": 14,
+      "bodyWords": 208,
+      "blockSha256": "3d919829ea2893a4079eab260918958a60df4cc32e40de3f2da799f4f8087fa0",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Друковані сторінки 8–9",
+      "sourceSha256": "44cf2adea8cc5c981a6a008055bd9a812d631341c3c9210e69111219b4405b3e"
+    },
+    "daily-initial:cu": {
+      "blocks": 12,
+      "bodyWords": 208,
+      "blockSha256": "fbdb056b708a771e8ab0ad3ec5e347a579b7106d959aff468e5826451107978f",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Друковані сторінки 8–9",
+      "sourceSha256": "8b6d23afbe79fde9063e1e7ca4c24d34a0f6366aee3cb53b79e58e7d1f6cab2a"
+    },
+    "daily-initial:en": {
+      "blocks": 14,
+      "bodyWords": 262,
+      "blockSha256": "ff21b258d99c5866136d94dc461caab63654cbfc2286b28a218f549161ac052c",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Printed pp. 8–9",
+      "sourceSha256": "0cdd426b8aa69df0a45a9975696796caebe3c441208eb66a5c6bc55c779fe4e2"
+    },
+    "daily-meals:uk": {
+      "blocks": 4,
+      "bodyWords": 42,
+      "blockSha256": "d4995e7fe7cef5104b8af5ee541acd85d438dbe85b691119fb01530c478a8eba",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Друковані сторінки 19",
+      "sourceSha256": "2623d22a4cd9d2292211976c4a8b9f96c71dc740fc133e57b163ce8bc004fee7"
+    },
+    "daily-meals:cu": {
+      "blocks": 4,
+      "bodyWords": 42,
+      "blockSha256": "ea506e4cf848b826af6d100116ab4a6ca7ea1288b0f3dfef40a8e535e5a482e4",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Друковані сторінки 19",
+      "sourceSha256": "4d25f72260a23b99d07ae1ba72720c407374a1f4446bed5ecb2045ec55c1179b"
+    },
+    "daily-meals:en": {
+      "blocks": 4,
+      "bodyWords": 53,
+      "blockSha256": "cafd1b93f4942c48a8b8bd761e12759431d4ea14a4d4b91f2e121a5e4c86effd",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Printed pp. 19",
+      "sourceSha256": "092663953ef206768e18a7741657681187d45bb550259def2d1e84fb80e62374"
+    },
+    "daily-study:uk": {
+      "blocks": 4,
+      "bodyWords": 71,
+      "blockSha256": "8149822c23c1de5f1abab706087d8a09e4736e4e6064e6ceec6f416ce46b0c4a",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Друковані сторінки 18",
+      "sourceSha256": "76db8a351d989efbf86b4eb9891475a841c32c3ae556c2e34a4f2b710dd0d99f"
+    },
+    "daily-study:cu": {
+      "blocks": 4,
+      "bodyWords": 70,
+      "blockSha256": "97c0904f6b6c65d328983fd27b14328bbc553072768fe4150f1fa536bd9e4c41",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Друковані сторінки 18",
+      "sourceSha256": "4491698e76c7dc348a3ac849f8cd41a7d3eaca63652f58074438a853dbd88128"
+    },
+    "daily-study:en": {
+      "blocks": 4,
+      "bodyWords": 106,
+      "blockSha256": "4c3f2b930ea65cb1db4240bc6c97b7d4ec3a603d9f1cb6ad9408df2b2c6a2227",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Printed pp. 18",
+      "sourceSha256": "61001d5f1739a528e0a6e2e1b06141ccb75fcae8576221b0e0e95cdc6b6323f8"
+    },
+    "daily-simeon:uk": {
+      "blocks": 1,
+      "bodyWords": 32,
+      "blockSha256": "e4516fdbe4772eb9715522214f4a9ce808620165039f5eda196a9a4e4e3cb0a9",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Друковані сторінки 21",
+      "sourceSha256": "18c9cd2a26db5c73600ad3317dd182e56fa168426416e1d6f51c88ffc5e44e0a"
+    },
+    "daily-simeon:cu": {
+      "blocks": 1,
+      "bodyWords": 32,
+      "blockSha256": "7b43df981bec6266efb75e965c8c287c08e777556a3f55b9a27c7bcd47ee449d",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Друковані сторінки 21",
+      "sourceSha256": "182ea7440ffb5f898a0ea68763d67be8fc113e7d3a007cce4fcd51384326520b"
+    },
+    "daily-simeon:en": {
+      "blocks": 1,
+      "bodyWords": 44,
+      "blockSha256": "8b7031b319a85d0cd39229a50bae5e91dcae29c924c2d7b81da955c323698ec4",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Printed pp. 21",
+      "sourceSha256": "b80d1b4a82a28c8c0c9875cf0b20a129a5967fed617542268b3b0065da3e9a6f"
+    },
+    "daily-creed:uk": {
+      "blocks": 1,
+      "bodyWords": 160,
+      "blockSha256": "eb799702faa7401dd0e202faa93321c24e46404b018e1f080919a47647e8d70f",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Друковані сторінки 12–14",
+      "sourceSha256": "91c726ea38bd610b46274620a824887ad52ff04eeca107620b1106d35ddb4661"
+    },
+    "daily-creed:cu": {
+      "blocks": 2,
+      "bodyWords": 147,
+      "blockSha256": "9447b326b42a1dc7c925b614ef1c6de959e34866815df954e298f9b061c672d1",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Друковані сторінки 12–14",
+      "sourceSha256": "ad5c4468af399a2f585e453d1e4b33b75f18f4564bebfd7f60456dc4413aff68"
+    },
+    "daily-creed:en": {
+      "blocks": 1,
+      "bodyWords": 211,
+      "blockSha256": "e0ee33b78a20620c5cfb147315ef52d260ed91b8fce1174e2c8c78ef90b48e55",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Printed pp. 12–14",
+      "sourceSha256": "4ccef4966b4d6ba7a19ca7c95f6751af30c6bc187d863cb9c7cc518402e6d98b"
+    },
+    "daily-heavenly-king:uk": {
+      "blocks": 2,
+      "bodyWords": 33,
+      "blockSha256": "9bcc1d15cf95d9337ec5ce0ba6f477bd5b61bb7f2c68241746eae09dd184e08f",
+      "sourceUrl": "https://archive.org/details/cu31924029363128",
+      "locator": "The Third Hour, p. 43.",
+      "sourceSha256": "b889638d41985bea0254b8d11ccc27322e76035f0d5975e9dd302da991d8cc57"
+    },
+    "daily-heavenly-king:cu": {
+      "blocks": 2,
+      "bodyWords": 32,
+      "blockSha256": "105e2baf605981e60db9f9c9f272dd32db911d7e9e1b538b5891d934f839a6ef",
+      "sourceUrl": "https://ponomar.net/maktabah/Chasoslov1991/01polunosch.html",
+      "locator": "ch.01, p.7",
+      "sourceSha256": "8ff042c3669e057dad719790f0df1e5cf5c4421cd6ee534d992cbd3b3cb0d430"
+    },
+    "daily-heavenly-king:en": {
+      "blocks": 2,
+      "bodyWords": 46,
+      "blockSha256": "ae22562f9fcc309780cb8246b6ff96c2cbbd998f40e6d6df9be21645429610bb",
+      "sourceUrl": "https://archive.org/details/cu31924029363128",
+      "locator": "The Third Hour, p. 43.",
+      "sourceSha256": "a4b0a1659b270bd27aed65baad0750a47ab06d0434c4502106a8071fb7194f88"
+    },
+    "daily-trisagion:uk": {
+      "blocks": 2,
+      "bodyWords": 8,
+      "blockSha256": "6753b3583a84bb1d17a6ad326c1ddfd6300ba41acdd3846559b7b6149442dbc5",
+      "sourceUrl": "https://archive.org/details/cu31924029363128",
+      "locator": "The Third Hour, p. 43.",
+      "sourceSha256": "db7eb0693034050e737eea560c22cbe1420a6ea11fa34f74d6e1af0d7fe6401c"
+    },
+    "daily-trisagion:cu": {
+      "blocks": 1,
+      "bodyWords": 9,
+      "blockSha256": "7e1276f3a1378f98683f2a1a081ad9787a8c81dccb4d0468a3093c5cd2ca0bf4",
+      "sourceUrl": "https://ponomar.net/maktabah/Chasoslov1991/01polunosch.html",
+      "locator": "ch.01, p.7",
+      "sourceSha256": "15beae8101e12d86f240395974b3559b1797e44c2cc281665e2b583abbe155bf"
+    },
+    "daily-trisagion:en": {
+      "blocks": 2,
+      "bodyWords": 12,
+      "blockSha256": "4fca899ebfb09ecfe7b6bdd813caf4dba4494c3f48606349a879d370c2d5ba7d",
+      "sourceUrl": "https://archive.org/details/cu31924029363128",
+      "locator": "The Third Hour, p. 43.",
+      "sourceSha256": "ac271784c467c5bdeedd8dffc499cb6dfa45ed74ddc7ac45d59dcb97e8d43e4e"
+    },
+    "daily-trinity:uk": {
+      "blocks": 1,
+      "bodyWords": 21,
+      "blockSha256": "7e37df115998e7c79395810724bc14f0e9d15479a26b7ec19bb714ca141c4bba",
+      "sourceUrl": "https://archive.org/details/cu31924029363128",
+      "locator": "The Third Hour, p. 43.",
+      "sourceSha256": "db7eb0693034050e737eea560c22cbe1420a6ea11fa34f74d6e1af0d7fe6401c"
+    },
+    "daily-trinity:cu": {
+      "blocks": 1,
+      "bodyWords": 21,
+      "blockSha256": "d23a0226785c7de851cafba215fa9e607051dbfd6c77aa0e1cf1aeaf41231ca8",
+      "sourceUrl": "https://ponomar.net/maktabah/Chasoslov1991/01polunosch.html",
+      "locator": "ch.01, pp.7–8",
+      "sourceSha256": "7988a9cdd83257265e7769ec746643298a5f170f98db9cca973e0f2858b2d96d"
+    },
+    "daily-trinity:en": {
+      "blocks": 1,
+      "bodyWords": 30,
+      "blockSha256": "37732af8d8f78d416f99fa6cd4cbd54a1e6b78da42ce734dfb08af8fcdd7e1f0",
+      "sourceUrl": "https://archive.org/details/cu31924029363128",
+      "locator": "The Third Hour, p. 43.",
+      "sourceSha256": "ac271784c467c5bdeedd8dffc499cb6dfa45ed74ddc7ac45d59dcb97e8d43e4e"
+    },
+    "daily-doxology:uk": {
+      "blocks": 1,
+      "bodyWords": 16,
+      "blockSha256": "8c8e8477698ed072b0eb9b36c6dc3753252d640dbfc9487b607765374daf0527",
+      "sourceUrl": "https://archive.org/details/cu31924029363128",
+      "locator": "The Third Hour, p. 43.",
+      "sourceSha256": "db7eb0693034050e737eea560c22cbe1420a6ea11fa34f74d6e1af0d7fe6401c"
+    },
+    "daily-doxology:cu": {
+      "blocks": 1,
+      "bodyWords": 16,
+      "blockSha256": "8e699a7e7d4778644da6fb13223364a3d167178169a0c67aaf2df8573913eda3",
+      "sourceUrl": "https://ponomar.net/maktabah/Chasoslov1991/01polunosch.html",
+      "locator": "ch.01, p.7",
+      "sourceSha256": "15beae8101e12d86f240395974b3559b1797e44c2cc281665e2b583abbe155bf"
+    },
+    "daily-doxology:en": {
+      "blocks": 1,
+      "bodyWords": 22,
+      "blockSha256": "fd8e08af1d6a7903bafe3c0ead7f029ec7e8a996b6fbe85d05961b071c17b2db",
+      "sourceUrl": "https://archive.org/details/cu31924029363128",
+      "locator": "The Third Hour, p. 43.",
+      "sourceSha256": "ac271784c467c5bdeedd8dffc499cb6dfa45ed74ddc7ac45d59dcb97e8d43e4e"
+    },
+    "daily-lords-prayer:uk": {
+      "blocks": 2,
+      "bodyWords": 54,
+      "blockSha256": "e640fd3347b1467248c9908dcf9f09df37831d198c37cf47dd7bb4a8acaeb137",
+      "sourceUrl": "https://archive.org/details/cu31924029363128",
+      "locator": "The Third Hour, p. 43.",
+      "sourceSha256": "a050ef8543df32a9292127fc3f925452da7f58fc321d8dcd4ece5faf2e57c09a"
+    },
+    "daily-lords-prayer:cu": {
+      "blocks": 1,
+      "bodyWords": 52,
+      "blockSha256": "aa9ef060b61b0c6acc25c0f31a500c1027693d6e9db9e7e312fd3269fd6f19eb",
+      "sourceUrl": "https://ponomar.net/maktabah/Chasoslov1991/01polunosch.html",
+      "locator": "ch.01, p.8",
+      "sourceSha256": "dd00c7d7aa84f0c5b8b8ae4b52a2f665152e8ec45cd7dc4c5dd8a0b971df6cdc"
+    },
+    "daily-lords-prayer:en": {
+      "blocks": 2,
+      "bodyWords": 58,
+      "blockSha256": "384ec02d2ba2ca9d62df1cab4c52e1622cb2038b1a643b8750d9515a5f0e2c16",
+      "sourceUrl": "https://archive.org/details/cu31924029363128",
+      "locator": "The Third Hour, p. 43.",
+      "sourceSha256": "cc188c469380e9ac870aff870611f59f8ec6e10f3967da3ed0ed44037b1c650d"
+    },
+    "daily-ephrem:uk": {
+      "blocks": 8,
+      "bodyWords": 50,
+      "blockSha256": "2dd9c3af1747e8ddda7edb9eaa3a1962233fa6f147d74598548c86b2aa9c3e8d",
+      "sourceUrl": "https://archive.org/details/cu31924029363128",
+      "locator": "The First Hour, pp. 41–42; Lenten rubric.",
+      "sourceSha256": "3dd2fb5dc2fe48604af7290fb29c8b016623e3ec91f00e8ef623010f37ed966c"
+    },
+    "daily-ephrem:cu": {
+      "blocks": 13,
+      "bodyWords": 92,
+      "blockSha256": "751d689b0dc132c15d3b458789520f8f3cf87743531475ddaf59ce3ddecb88e9",
+      "sourceUrl": "https://ponomar.net/maktabah/Chasoslov1991/01polunosch.html",
+      "locator": "Ch.01, pp.16–17, lines 222–240: Lenten prayer and full bows",
+      "sourceSha256": "5219226add3d5e388340e918c254db1cd17615112a80d8191739c2ff76f515e2"
+    },
+    "daily-ephrem:en": {
+      "blocks": 8,
+      "bodyWords": 74,
+      "blockSha256": "7616d565e0b6a59c89be1aee9e2522db196a1c1e8424fbcba3738384f07a46e7",
+      "sourceUrl": "https://archive.org/details/cu31924029363128",
+      "locator": "The First Hour, pp. 41–42; Lenten rubric.",
+      "sourceSha256": "b64078a99dd0cabb5e0c8ea955ae4da4bcb07e394f274417c3eadfb48e972eef"
+    },
+    "daily-worship:uk": {
+      "blocks": 1,
+      "bodyWords": 26,
+      "blockSha256": "7bd90dda81befd78c88fa5e39382e62cb82fe76d1e6a30872e47ec13144f1802",
+      "sourceUrl": "https://archive.org/details/cu31924029363128",
+      "locator": "The Third Hour, p. 43.",
+      "sourceSha256": "db7eb0693034050e737eea560c22cbe1420a6ea11fa34f74d6e1af0d7fe6401c"
+    },
+    "daily-worship:cu": {
+      "blocks": 3,
+      "bodyWords": 23,
+      "blockSha256": "ef77d19ff6af34155168a9a021f5ff9a3f9b392e7d5ff068081743a65d8c0d59",
+      "sourceUrl": "https://ponomar.net/maktabah/Chasoslov1991/01polunosch.html",
+      "locator": "ch.01, p.8",
+      "sourceSha256": "dd00c7d7aa84f0c5b8b8ae4b52a2f665152e8ec45cd7dc4c5dd8a0b971df6cdc"
+    },
+    "daily-worship:en": {
+      "blocks": 1,
+      "bodyWords": 40,
+      "blockSha256": "7d107505f866ae122d017f27056edaa57edecd1eb08584ed7ff664691b20a376",
+      "sourceUrl": "https://archive.org/details/cu31924029363128",
+      "locator": "The Third Hour, p. 43.",
+      "sourceSha256": "ac271784c467c5bdeedd8dffc499cb6dfa45ed74ddc7ac45d59dcb97e8d43e4e"
+    },
+    "daily-travel:uk": {
+      "blocks": 1,
+      "bodyWords": 19,
+      "blockSha256": "f8c1c1a3ed24e219450b8422a2b006c78ff73f4308f9b648096da88c00d4607d",
+      "sourceUrl": "https://www.ccel.org/ccel/shann/euchology",
+      "locator": "§ XXVI, Diptychs or Remembrancer, pp.473–475; individual petition.",
+      "sourceSha256": "e4b427c731f398f1c4b3064bdce0e922fe67b316b358e94661b76d1e52444a91"
+    },
+    "daily-travel:cu": {
+      "blocks": 2,
+      "bodyWords": 16,
+      "blockSha256": "21f2123c717f63a46f4b08dfe815552962431ec9b3eb6119dbeee8df05df07d3",
+      "sourceUrl": "https://ru.wikisource.org/w/index.php?title=Молитвы_утренние&oldid=5667455",
+      "locator": "Помянник, О живых; corresponding individual petition in G. V. Shann, Euchology (1891), § XXVI, pp.473–475 confirms the historical wording",
+      "sourceSha256": "53481bd29873cb6014f3e2770a31bbcdc3f2ef269cf65734a017cce94dbd0177"
+    },
+    "daily-travel:en": {
+      "blocks": 1,
+      "bodyWords": 26,
+      "blockSha256": "fbdd8cc8507ededd7b395794b8ffd00a097e271bb10c0840122790673b7536b7",
+      "sourceUrl": "https://www.ccel.org/ccel/shann/euchology",
+      "locator": "§ XXVI, Diptychs or Remembrancer, pp.473–475; individual petition.",
+      "sourceSha256": "473e40699e392fabcfd23a9f91458584049ef502631de306409bf7ce8066bbdf"
+    },
+    "communion-preparation:uk": {
+      "blocks": 70,
+      "bodyWords": 3632,
+      "blockSha256": "4834355263616197065e470cac962a2db48e1c7d494f519ed8d51cc7435abe30",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/17ko_prich.html",
+      "locator": "Розділ 17, рядки 163–600: Псалми 22, 23, 115, тропарі, усі 12 молитов, вірші й молитви під час приступання до Святих Таїн.",
+      "sourceSha256": "8e693877ce67e6817166ded75ccde25d981a8f68b898f7a9a8b0d3b9a771053a"
+    },
+    "communion-preparation:cu": {
+      "blocks": 82,
+      "bodyWords": 3539,
+      "blockSha256": "c078edbcf9dcfab45dc8c0b202cc94d55c9b4518ce241486c893bd5a0ee312be",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/17ko_prich.html",
+      "locator": "Lines 163–600, from the morning sequence to final pre-Communion prayer.; 17ko_prich.md",
+      "sourceSha256": "1b2e106e7bf62e3695ba8cb18607ffb0ce15058e77e21f5b698fb467f69286af"
+    },
+    "communion-preparation:en": {
+      "blocks": 67,
+      "bodyWords": 4933,
+      "blockSha256": "92eac40dcafa93da8bda823b432cd201d9689f6d60b1440ea4e92603c3ecabc8",
+      "sourceUrl": "https://www.ccel.org/ccel/shann/euchology",
+      "locator": "§ XIX A, pp. 231–254; twelve prayers and verses; three preparatory psalms.",
+      "sourceSha256": "f0571f38e0f44a817176a7f3aef478a67d6840d82c30a95eaacdf9ca578a9a22"
+    },
+    "communion-thanksgiving:uk": {
+      "blocks": 12,
+      "bodyWords": 607,
+      "blockSha256": "cddbdd826dfc5379b4eb071baac552861654eb1a6b7c3ec4974a976bd0a30125",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/18po_prich.html",
+      "locator": "Розділ 18 повністю: вступ, усі п’ять подячних молитов.",
+      "sourceSha256": "8dce04dee7d5d47c19a46d113e18cf988564f61d051072b61b28e0b075a9aab9"
+    },
+    "communion-thanksgiving:cu": {
+      "blocks": 15,
+      "bodyWords": 619,
+      "blockSha256": "054e70d4ba8a2880c25ecd5c9e0b0f00ec6e6feeb97b90a9704342690de936b9",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/18po_prich.html",
+      "locator": "Chapter complete, lines 1–82.; 18po_prich.md",
+      "sourceSha256": "5fd581118057daf33dab33f65d6ea96eb2505575d6fd51f2c869aff9b4d7a7bc"
+    },
+    "communion-thanksgiving:en": {
+      "blocks": 12,
+      "bodyWords": 810,
+      "blockSha256": "fa52d2e91d32921c49c35063b28ac705716562d6b9eb0c9b3eee07c8d7dfb7ac",
+      "sourceUrl": "https://www.ccel.org/ccel/shann/euchology",
+      "locator": "§ XIX B, pp.255–259; all five prayers including the Theotokos prayer.",
+      "sourceSha256": "baad2092506d9f34aac7f00e3b7a9cfcd4b3aa85a37ad33beb0ed92f1f795cf5"
+    },
+    "communion-metaphrastes-1917:uk": {
+      "blocks": 1,
+      "bodyWords": 134,
+      "blockSha256": "bc9147f99675fc8102142e695b0e140bc5ad920497b828f636e51866d94691fb",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Друковані сторінки 19–20",
+      "sourceSha256": "bcff94e0145c48c6a62f2c1f65d1cdd470355229fad3f0cc090da5a471d9e566"
+    },
+    "communion-metaphrastes-1917:cu": {
+      "blocks": 3,
+      "bodyWords": 127,
+      "blockSha256": "e3fb3995ef7086b6fe5d5266e1cfc54d2bc4b9890cda719f5fdd171bece6c789",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Друковані сторінки 19–20",
+      "sourceSha256": "cac0555d730e6cf0b2388ffe40b79e379905e60f699fea303cacc250784717a7"
+    },
+    "communion-metaphrastes-1917:en": {
+      "blocks": 1,
+      "bodyWords": 167,
+      "blockSha256": "61d678dca973b184b30407c285f98541425bdfefa2afa1b864b7f3f7f260c569",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Printed pp. 19–20",
+      "sourceSha256": "6ac47f8062795838e975aeebe48d9f93f50e816823527eeb3e7c80f9554926d4"
+    },
+    "repentance-ephrem:uk": {
+      "blocks": 6,
+      "bodyWords": 46,
+      "blockSha256": "7796c0a7a47d2163489fdbb047406f1bf60d17c68cc472b9319c58de291065c5",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Друковані сторінки 20–21",
+      "sourceSha256": "fb0111e389461f09ed7b92b3db33ed7dd8c92c4aad2f7e8351b1ec11d9f669ef"
+    },
+    "repentance-ephrem:cu": {
+      "blocks": 3,
+      "bodyWords": 47,
+      "blockSha256": "c0326e942b7f4fc623731478bdb708baa0ad55cccef1c06e7f022bc27eba8673",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Друковані сторінки 20–21",
+      "sourceSha256": "e1a7aff1b8fd16a1cb73849c88ed1b1caf41d365a01bfe0533d40229dce9b49b"
+    },
+    "repentance-ephrem:en": {
+      "blocks": 6,
+      "bodyWords": 61,
+      "blockSha256": "8ce2ceb30735932436994d031507599e61d1f6f1499894e2d2f2b0a720cf2d08",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Printed pp. 20–21",
+      "sourceSha256": "60813b9cce7ec9bcd2821a3b4aade948caee4d02a5b4fbc8f334b315dffe240d"
+    },
+    "theotokos-angelic-greeting:uk": {
+      "blocks": 1,
+      "bodyWords": 24,
+      "blockSha256": "0b875ed5a681e532f752459f39c9b8f9c4d71d0af8671dfd31b063834bfaf705",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Друковані сторінки 17",
+      "sourceSha256": "842660c64024f083cd1c115411f44576d032f11b52c20bf3546c5aa4779ba3e4"
+    },
+    "theotokos-angelic-greeting:cu": {
+      "blocks": 1,
+      "bodyWords": 23,
+      "blockSha256": "d2b2b1c4cea7a373bc086443cce9a0b439561a054e8325899cb9845657a50f2a",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Друковані сторінки 17",
+      "sourceSha256": "75b9e35c79efbda0384a0152cd804b40bede0429392c459da864ad5a195cde64"
+    },
+    "theotokos-angelic-greeting:en": {
+      "blocks": 1,
+      "bodyWords": 35,
+      "blockSha256": "c0ed03f76178eccee7f5d49a07157f49be1871ff8158797ca9d91d780044ffd6",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Printed pp. 17",
+      "sourceSha256": "11d803b59504e60db13cb027ff43a3faa7198008d74517b1d460e0ce880f49f6"
+    },
+    "theotokos-axion:uk": {
+      "blocks": 1,
+      "bodyWords": 30,
+      "blockSha256": "b3283ae2646463b9b71f6d225bebd959c808e4f0ea1a7aaf396301e913d7570a",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Друковані сторінки 17–18",
+      "sourceSha256": "1bf94025bdfd73236611305260a87d21b0a9849922b70bd68dbbcddcda7ff3b7"
+    },
+    "theotokos-axion:cu": {
+      "blocks": 1,
+      "bodyWords": 30,
+      "blockSha256": "5e91cc3bbf1c151cee6f55f380f46031f610c839a82a348f86189b3bef7c0747",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Друковані сторінки 17–18",
+      "sourceSha256": "d69d763522990c558822f89e2ef8888b5849deb9d6b152f45a481541c95980a8"
+    },
+    "theotokos-axion:en": {
+      "blocks": 1,
+      "bodyWords": 47,
+      "blockSha256": "6fb42f6ce688a14c8a32b77f78fffceae976a0aeb94eb0476e0cf21da52eae0b",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Printed pp. 17–18",
+      "sourceSha256": "3d67af5187e6a0ea029e75829c685a23d23c440c65390bfa585be8a292d80b2b"
+    },
+    "theotokos-more-honourable:uk": {
+      "blocks": 1,
+      "bodyWords": 18,
+      "blockSha256": "85124ae2277c535d5c73927eb5088d853c5a63d35c5fe41ec67ef31ed4953f0a",
+      "sourceUrl": "https://archive.org/details/cu31924029363128",
+      "locator": "The First Hour, p. 41; and many other services.",
+      "sourceSha256": "8df719faf9f46944284457250adb4da1e7400d3d85ab29fc587d96a8d411438c"
+    },
+    "theotokos-more-honourable:cu": {
+      "blocks": 1,
+      "bodyWords": 16,
+      "blockSha256": "1c0e4ec6a6a7fb7a02edd23ddcdb8e3331f43558ccc09bad74fe3bc2318ada9c",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Друковані сторінки 18",
+      "sourceSha256": "4491698e76c7dc348a3ac849f8cd41a7d3eaca63652f58074438a853dbd88128"
+    },
+    "theotokos-more-honourable:en": {
+      "blocks": 1,
+      "bodyWords": 28,
+      "blockSha256": "4462bdf81ae423cd17656287d944a7b59ddf26c04ab32a10498a19ef6688fcee",
+      "sourceUrl": "https://archive.org/details/cu31924029363128",
+      "locator": "The First Hour, p. 41; and many other services.",
+      "sourceSha256": "9f2c18a72e41a179c0edaae71ac268e1f4239bf8c878f63620f29dbddfd0e524"
+    },
+    "canon-communion:uk": {
+      "blocks": 77,
+      "bodyWords": 1776,
+      "blockSha256": "5bc119b76b566f269ee0e588b0faaab07f8dffe800549615c6de08895bfca808",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/17ko_prich.html",
+      "locator": "Розділ 17, рядки 3–161: початок, усі вісім пісень канону голосу 2, кондак, заключні молитви.",
+      "sourceSha256": "bfe83428784caf8b59d07e58135c009bfd94900f66866851217429677408b0a9"
+    },
+    "canon-communion:cu": {
+      "blocks": 74,
+      "bodyWords": 1704,
+      "blockSha256": "427d731bb0c3af82b270bd9e4a67e4e03678ef5a849fd0afb6970bbb866c83f5",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/17ko_prich.html",
+      "locator": "Lines 3–161, canon tone 2 through conclusion.; 17ko_prich.md",
+      "sourceSha256": "b7262dc126aca49caaa45081b101ff7050a025ffaccf8dadfc55d8091ddc4b63"
+    },
+    "canon-communion:en": {
+      "blocks": 38,
+      "bodyWords": 1859,
+      "blockSha256": "f737a17de83fb21c5d90c3f64ceaedeaff9a6f3bc8ebff7ce30522569a45483a",
+      "sourceUrl": "https://www.ccel.org/ccel/shann/euchology",
+      "locator": "§ XIX A, pp.221–228; all eight odes and kontakion, closing references expanded from pp.61,72–73,77–79.",
+      "sourceSha256": "d0e7d32e817dd11355bbd8ab93d8486c7fe9636e6250ae1d91703c9418b576d6"
+    },
+    "canon-guardian-angel:uk": {
+      "blocks": 60,
+      "bodyWords": 1126,
+      "blockSha256": "97330678f55756d8ada19387ea9f243838bb4357aa8ab4a2b3629d406a85e450",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/07k_ang1.html",
+      "locator": "Розділ 7, рядки 3–203: тропарі, усі вісім пісень голосу 8, сідальний, кондак, ікос, заключна молитва.",
+      "sourceSha256": "8a401ffa3f40eb03909b14179e758df85d6a0bb186142521a5bdb91760a2709a"
+    },
+    "canon-guardian-angel:cu": {
+      "blocks": 60,
+      "bodyWords": 1126,
+      "blockSha256": "1d6769ec42f77c710a682093a10b78dc40f11141b011169dabd0e67d301e2452",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/07k_ang1.html",
+      "locator": "Complete canon section from line 3; concluding prayers as printed. Incipits preserved where source uses them.; 07k_ang1.md",
+      "sourceSha256": "4bce4343341168d485bcfe3c3c99066943f8e0ed06ba7a00032635d90239da93"
+    },
+    "canon-guardian-angel:en": {
+      "blocks": 63,
+      "bodyWords": 1477,
+      "blockSha256": "0f5af0df832be9da34adeec0316ea925cd6c148aca175b4c230d4daff5dc0c64",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/07k_ang1.html",
+      "locator": "Full Canon to the Guardian Angel: introductory troparion and Theotokion, Tone 8, eight odes, sessional hymn, kontakion and ikos, final prayer.",
+      "sourceSha256": "1ba3d0d003b11c3e1f471e916b5871463d1490cce278dc857d74793799eff98c"
+    },
+    "canon-theotokos:uk": {
+      "blocks": 84,
+      "bodyWords": 1621,
+      "blockSha256": "84dc4f109ba4ac799902e22cce5842e0ec192251e814b84bf7781cb18f47510a",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/06k_bogor.html",
+      "locator": "Розділ 6, молитовні частини рядків 15–78, 85–148, 151–162, 169–199, 207–265, 270–286: усі вісім пісень, тропарі, кондак, біблійне читання Лк 1:39–49, 56, заключні вірші.",
+      "sourceSha256": "e5f1ab3f467cfbb84972fbb53499aaae5eaa563948fff6bf6cb57ba299924708"
+    },
+    "canon-theotokos:cu": {
+      "blocks": 79,
+      "bodyWords": 1496,
+      "blockSha256": "d7f4f74c15e5a37bc2a265af0c5f74a2b64ecbb3689443e560c7ff931b9021c3",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/06k_bogor.html",
+      "locator": "Lines 15–78, 85–148, 151–162, 169–199, 207–264, 270–286. All odes, supplicatory verses, Gospel as Scripture.; 06k_bogor.md",
+      "sourceSha256": "24b49fc25a67417769b7146510681de7058662a38007964ed740a2b9c3e50cef"
+    },
+    "canon-theotokos:en": {
+      "blocks": 89,
+      "bodyWords": 1941,
+      "blockSha256": "47aaa7dfd90b210405948b7af8463d226c8b6ce6e8c2aad3128a9a2569226a54",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/06k_bogor.html",
+      "locator": "Complete core supplicatory canon of Theosterictus, Tone 8: all eight odes, intermediate prayers and Luke 1:39–49,56, concluding Theotokia; church rubrics distinguished, abbreviated liturgical formulas referenced rather than presented as lay-priest acts.",
+      "sourceSha256": "4ba443502c9319801a97d950c116ecf4365d016bf2bcc67872b20269fc414a4e"
+    },
+    "canon-cross:uk": {
+      "blocks": 67,
+      "bodyWords": 1210,
+      "blockSha256": "b46f5e102e56e726b5e6573a104b51f1db342dad3aac4047abf3de3ec8f348b9",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/13k_krest.html",
+      "locator": "Розділ 13, увесь текст після заголовка, рядки 3–235: стихири, тропар, усі вісім пісень канону, сідальний, кондак та ікос.",
+      "sourceSha256": "14ec6f0d952b1e6b39621ffe25cbcf64bf177c1b98dec3d91f829ba1a54c740f"
+    },
+    "canon-cross:cu": {
+      "blocks": 66,
+      "bodyWords": 1191,
+      "blockSha256": "31c52f12acc94290506a0f6bc588da9cb08a74384d3d88fb88f2b0bc15406404",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/13k_krest.html",
+      "locator": "Complete canon section from line 3; concluding prayers as printed. Incipits preserved where source uses them.; 13k_krest.md",
+      "sourceSha256": "e0985b27f00878baacad0102a68f163f12c7b9fa0f2a9e779fa4c7ba542ffa29"
+    },
+    "canon-cross:en": {
+      "blocks": 65,
+      "bodyWords": 1745,
+      "blockSha256": "ff2b0a4bcaaecb934ac192b4845bcc7e4f4cac064aa5347cd43e8c2c611995df",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/13k_krest.html",
+      "locator": "Complete stichera, troparion and canon attributed to Gregory of Sinai, Tone 4: eight odes, sessional hymn, kontakion and ikos; historical imperial and warfare imagery preserved and identified.",
+      "sourceSha256": "3a553cae654684ac303d9c98ecaba6ee87d3b15eb0125f04a15430eb10f7f210"
+    },
+    "canon-precursor:uk": {
+      "blocks": 61,
+      "bodyWords": 1246,
+      "blockSha256": "67730fd565e039a964f5e991c230fbfc93e7489f0c461cb1340b3f95db613094",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/10k_prdt.html",
+      "locator": "10k_prdt.md, повний канон від рядка 37, усі пісні 1, 3–9, ірмоси, тропарі, сідальний, кондак та ікос; акростих за джерелом. Молитовні звернення за храмозасновника збережено без зміни. Не весь богослужбовий чин.",
+      "sourceSha256": "be21c0e0041195b2f7ca93e9d9712f87b5aa2a0db4c2b2315006299a8bf36e14"
+    },
+    "canon-precursor:cu": {
+      "blocks": 61,
+      "bodyWords": 1137,
+      "blockSha256": "0b2d9317f7e54b09ebd2155db7c5a09a05df7e265ffa272139673a71c9ec3cad",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/10k_prdt.html",
+      "locator": "Complete canon section from line 37; concluding prayers as printed. Incipits preserved where source uses them.; 10k_prdt.md",
+      "sourceSha256": "9bc821b97a62ee7eb513bbd4dd6ded1c8e20634f1005b9cbe48f1f88dc4e5d8e"
+    },
+    "canon-precursor:en": {
+      "blocks": 72,
+      "bodyWords": 1981,
+      "blockSha256": "8ce3c0280b92ea16ebb96109803731d30b2970c6fa53177f5e9a6ab2bfe23a88",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/10k_prdt.html",
+      "locator": "10k_prdt: all stichera, troparion, complete eight-ode canon, sessional hymn, kontakion and ikos; source attribution to Joseph and acrostic preserved.",
+      "sourceSha256": "897db8890f60529a2073f702ea68e77c219993ad7cfc7fb5a76523e7e2babc35"
+    },
+    "canon-archangel:uk": {
+      "blocks": 58,
+      "bodyWords": 977,
+      "blockSha256": "5bded2d15201ebd60fd4972394051c6fac5ee5b0407cdd8f0839eb112e13b530",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/09k_arhang.html",
+      "locator": "Повний канон із 09k_arhang.md, від рядка 34: всі вісім пісень, сідальний, кондак та ікос включно.",
+      "sourceSha256": "28593a23a55936887a78426dbde049957897e91875c47a25830d35c138899684"
+    },
+    "canon-archangel:cu": {
+      "blocks": 58,
+      "bodyWords": 945,
+      "blockSha256": "9782da7d1949d9d63cfe82d44c9e8f8b078adbe80ee88cc33677bcde72126221",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/09k_arhang.html",
+      "locator": "Complete canon section from line 34; concluding prayers as printed. Incipits preserved where source uses them.; 09k_arhang.md",
+      "sourceSha256": "b85754b4dd015db8323f577dba3ed742c8c1473f5e11aeb41d60502ebaf8022c"
+    },
+    "canon-archangel:en": {
+      "blocks": 58,
+      "bodyWords": 1425,
+      "blockSha256": "8b34c004e281f89e01f4c04787c6acf20f582ce1f0bb0ce6ead85bad27eb99c8",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/09k_arhang.html",
+      "locator": "Complete canon section from line 34; concluding prayers as printed. Incipits preserved where source uses them.; 09k_arhang.md",
+      "sourceSha256": "413038494e7c88843f6c2c74eb8f5ccebaa4d295ab4c8cf937bb2154277ae143"
+    },
+    "canon-all-saints:uk": {
+      "blocks": 57,
+      "bodyWords": 1229,
+      "blockSha256": "44d58dbef19a51bfc1a335324e5a9ce2e77bf48de591cf0f5c8c5f178c1640f2",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/14k_cv.html",
+      "locator": "Повний канон із 14k_cv.md, від рядка 41: всі вісім пісень, сідальний, кондак та ікос включно.",
+      "sourceSha256": "c7a216ecab15f01a0d0cc02168103d867c3a2b2d653b2fb0acb5389c842bcdbc"
+    },
+    "canon-all-saints:cu": {
+      "blocks": 57,
+      "bodyWords": 1185,
+      "blockSha256": "34271f95b7a866dd0ed9b667aff66d74cbb71c9479b0eed8928d14181035225e",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/14k_cv.html",
+      "locator": "Complete canon section from line 41; concluding prayers as printed. Incipits preserved where source uses them.; 14k_cv.md",
+      "sourceSha256": "1fcbf8a1de1a0a9bf7373f29f63e7be92df9d3afb9d3679c7d144db6cca890eb"
+    },
+    "canon-all-saints:en": {
+      "blocks": 57,
+      "bodyWords": 1705,
+      "blockSha256": "6d55bd631160a25e40311d68f6a4e5b9c401d4157a2948baf1da545b7af44423",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/14k_cv.html",
+      "locator": "Complete canon section from line 41; concluding prayers as printed. Incipits preserved where source uses them.; 14k_cv.md",
+      "sourceSha256": "80ea9dcec2d5b6b7cea221b0c0dd021fb8842cc76dc9277c7f77ab46805a874d"
+    },
+    "akathist-theotokos:uk": {
+      "blocks": 148,
+      "bodyWords": 1598,
+      "blockSha256": "0523fc76a9f9555e66b0d1fa6f27bef13ef35e2fd9d6d030e2d298e8ee33281b",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/05akaf_bogor.html",
+      "locator": "Кондак 1 — ікос 12, кондак 13 та припис повторення. 13 різних кондаків, 12 різних ікосів, усі 144 вітання. Основний акафіст для домашнього читання, а не весь богослужбовий чин зі стихирами й каноном.",
+      "sourceSha256": "c125a3ae49511d6ee74cc412121b42ecc1337a13ca5268ed717e104bd570be80"
+    },
+    "akathist-theotokos:cu": {
+      "blocks": 29,
+      "bodyWords": 1459,
+      "blockSha256": "cff414b27cf2ff982906b9c5055ec15e5ba71dbdb9505b3923bec10725214317",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/05akaf_bogor.html",
+      "locator": "Kontakia and ikoi from lines 197–392; all 13 kontakia and 12 ikoi, repeat after 13 as rubrics.; 05akaf_bogor.md",
+      "sourceSha256": "5b53dc2639690445b625270b8c4fcee0667ab47c2f8f71c2aee6d70c0e364a16"
+    },
+    "akathist-theotokos:en": {
+      "blocks": 69,
+      "bodyWords": 2174,
+      "blockSha256": "511bcfc59a96f4c404ef55e2e3965f5cbf5c68a09d3317a447c0cbd57395bbae",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/05akaf_bogor.html",
+      "locator": "05akaf_bogor, lines 195–392; thirteen kontakia, twelve ikoi, repeated first ikos and kontakion; all 144 original Rejoice invocations in the twelve ikoi.",
+      "sourceSha256": "22186d2b3ee1c1b7893e564eea5f358b71c8d27e794446e5367b907622bed302"
+    },
+    "akathist-jesus:uk": {
+      "blocks": 148,
+      "bodyWords": 1622,
+      "blockSha256": "12ff8cfa3ad21d0b850326a317beabe13a87a2159f8e3c310ed30b5784711d4c",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/03slad.html",
+      "locator": "Кондак 1 — ікос 12, кондак 13 та припис повторення. 13 різних кондаків, 12 різних ікосів, усі 144 прикликання; основний акафіст для домашнього читання, не весь богослужбовий чин.",
+      "sourceSha256": "223548dd488eb3b8982b282c519d31c7e2c980b6ea39ea3ba6ad52b01591fe08"
+    },
+    "akathist-jesus:cu": {
+      "blocks": 31,
+      "bodyWords": 1603,
+      "blockSha256": "124ee569a101cc1f0d9e19b580541666a0114fdbd96747b9ae734a335a0d11d9",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/03slad.html",
+      "locator": "Kontakia and ikoi from lines 188–381; all 13 kontakia and 12 ikoi, repeat after 13 as rubrics.; 03slad.md",
+      "sourceSha256": "c38e64861adeabe573d57863fc9408c79f7e15a7c25a23c49a8c0bd123284936"
+    },
+    "akathist-jesus:en": {
+      "blocks": 69,
+      "bodyWords": 2060,
+      "blockSha256": "b23f70e947e4d9fe63a64f1b83fad859ae0fc8f64cdff1e964fe9c6c02aae1d5",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/03slad.html",
+      "locator": "03slad, pp. core akathist source lines 188–380; 13 kontakia, 12 ikoi, all 144 invocations, prescribed repetition.",
+      "sourceSha256": "6c68ba71f92458d6febb51dc8abb2bb85bb3150b8be6ed7a8d6c0d38cbb2d87d"
+    },
+    "psalm-50:uk": {
+      "blocks": 1,
+      "bodyWords": 245,
+      "blockSha256": "440cd195ffce42a191e162e1d9adc3b48f4373dca5cc73f88a527d3dfefd32f6",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Друковані сторінки 11–12",
+      "sourceSha256": "4344d932ff914e9ed64fb82b5a0287b78f56d33458744926f7268cad943b6167"
+    },
+    "psalm-50:cu": {
+      "blocks": 5,
+      "bodyWords": 230,
+      "blockSha256": "72f117e9e2021402663b1879d09eb15eb4f716a81e8e023797994f497d99fcc3",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Друковані сторінки 11–12",
+      "sourceSha256": "11bfe0a4c02cd1c5ab8798f727db8090e0ad9f0ccae3921b589d497e40b73043"
+    },
+    "psalm-50:en": {
+      "blocks": 1,
+      "bodyWords": 312,
+      "blockSha256": "bebcb06c3eaa26433e679b59c130e7325e1de4fcaccf7b756c787b06d311334f",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Printed pp. 11–12",
+      "sourceSha256": "45edea9dff405baf732fb7e20c12fd9a5bb52934a9063c86a96ae628fd0d4e72"
+    },
+    "psalm-22:uk": {
+      "blocks": 7,
+      "bodyWords": 103,
+      "blockSha256": "6d6cdf331c8407d992efa7b3f3baac546b7f504c927bc2dae256d966819f9822",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/01ps.html",
+      "locator": "Псалом 22, усі 6 віршів за церковнослов’янською нумерацією Септуагінти; 23 за єврейською нумерацією.",
+      "sourceSha256": "bd6e3e688b11fbb2d8e9cb97c77e5bc3d0c176eb10fe05bdf360145786f42139"
+    },
+    "psalm-22:cu": {
+      "blocks": 7,
+      "bodyWords": 96,
+      "blockSha256": "47f4d0ef0a2e218e4c8697c862acd56db305fdb68d32332de9c96a75ba480df3",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/01ps.html",
+      "locator": "Psalm 22 (Septuagint numeration), lines 923–940.; 01ps.md",
+      "sourceSha256": "bb999d85496fe721e4c9ea8adfb3fdacb3f20fe8e61f38f25909591ebea78a19"
+    },
+    "psalm-22:en": {
+      "blocks": 6,
+      "bodyWords": 149,
+      "blockSha256": "ef7d83341d6da553d46af013374697265c882e5a38ca9002e6b8e830f4876440",
+      "sourceUrl": "https://famous37.github.io/bibliia-upckp-android/",
+      "locator": "Psalm 22 (Septuagint numbering), all 6 source rows. Pinned APK digest 0a9a2bad39c9f6eeb7029f4cb9fd5c07e2a02acb8b5dcc816e89bb7098587d6b.",
+      "sourceSha256": "718c5ffd4a3d5c59e0d36eb949c46b1c0173198988e9240afd85207e16b8fe01"
+    },
+    "psalm-26:uk": {
+      "blocks": 15,
+      "bodyWords": 258,
+      "blockSha256": "24fae8bd67c5862e8d8b9f949e3e0d200ef77defbb921151b72a9d2c69485708",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/01ps.html",
+      "locator": "Псалом 26, усі 14 віршів за церковнослов’янською нумерацією Септуагінти; 27 за єврейською нумерацією.",
+      "sourceSha256": "ee843f409ccb809b45184bedf7ad46b9c732698cb5e0b902a033c057927df8c1"
+    },
+    "psalm-26:cu": {
+      "blocks": 15,
+      "bodyWords": 246,
+      "blockSha256": "e818487691d9d0ce8dd3efdd613f711152b79c97cf3f3ec226c738a3c29b62a7",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/01ps.html",
+      "locator": "Psalm 26 (Septuagint numeration), lines 1055–1096.; 01ps.md",
+      "sourceSha256": "f2e41f2086249e7bc4a52e0a76602c2cc729eea196dd2bc45b8ca02c50dc6733"
+    },
+    "psalm-26:en": {
+      "blocks": 14,
+      "bodyWords": 349,
+      "blockSha256": "6929aaeecadaf113fae379197f82eb38e97d92294cfe0c17f8c5393a873489ad",
+      "sourceUrl": "https://famous37.github.io/bibliia-upckp-android/",
+      "locator": "Psalm 26 (Septuagint numbering), all 14 source rows. Pinned APK digest 0a9a2bad39c9f6eeb7029f4cb9fd5c07e2a02acb8b5dcc816e89bb7098587d6b.",
+      "sourceSha256": "9976784b8c87c5c2f900fc36f1e1ea7bd0e60832f2c943d5696aba4fa4dc45ee"
+    },
+    "psalm-90:uk": {
+      "blocks": 17,
+      "bodyWords": 203,
+      "blockSha256": "60718557321d02c2bf09adf6605901a6db8839d1b749d385ad7b60bb444ae7b2",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/01ps.html",
+      "locator": "Псалом 90, усі 16 віршів за церковнослов’янською нумерацією Септуагінти; 91 за єврейською нумерацією. В. 6: основне читання «від напасти» (срѧща); в. 10: «до тіла твого», варіянт видання «до оселища твого».",
+      "sourceSha256": "c033485b02e070f6574c55f8acd79e6296554370d0d4057380985dd9aadb6cbf"
+    },
+    "psalm-90:cu": {
+      "blocks": 17,
+      "bodyWords": 199,
+      "blockSha256": "82ec90008005348356115394a358640e3cc752eda1ee36a03a8277fe0e5345a2",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/Cathisma_12.html",
+      "locator": "Kathisma 12, Psalm 90, lines 310–350.; Cathisma_12.md",
+      "sourceSha256": "7ab05f19291552083e1f395b0f13ab78cc3052f5a922d0f467272a8cc5ac6284"
+    },
+    "psalm-90:en": {
+      "blocks": 16,
+      "bodyWords": 293,
+      "blockSha256": "51b6a989cb1ad985af1667b022214bfbdca25adc016bd0724121ec5776f012e5",
+      "sourceUrl": "https://famous37.github.io/bibliia-upckp-android/",
+      "locator": "Psalm 90 (Septuagint numbering), all 16 source rows. Pinned APK digest 0a9a2bad39c9f6eeb7029f4cb9fd5c07e2a02acb8b5dcc816e89bb7098587d6b.",
+      "sourceSha256": "3dfcc8fbd7f7ff6210c113e16c4a7a145ec6f1122e1c0835128ce98380018d54"
+    },
+    "psalm-102:uk": {
+      "blocks": 23,
+      "bodyWords": 276,
+      "blockSha256": "98a54a45e636edce2c0ecd61268071910230aba2d4779851606d24ae2451d646",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/01ps.html",
+      "locator": "Псалом 102, усі 22 віршів за церковнослов’янською нумерацією Септуагінти; 103 за єврейською нумерацією.",
+      "sourceSha256": "dd996eb10b927c2b6363df357dd4f347fdb4b433eb0091a14128eca4d681a526"
+    },
+    "psalm-102:cu": {
+      "blocks": 23,
+      "bodyWords": 256,
+      "blockSha256": "ac8f23b6e2072d7b6f1a4ba74c14c54f4b4d763d32b68f821e735513a2169bb0",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/01ps.html",
+      "locator": "Psalm 102 (Septuagint numeration), lines 4592–4649.; 01ps.md",
+      "sourceSha256": "3a0cde9e7e8178572a7327e6ac20c06894864181dca1002834a571529c284400"
+    },
+    "psalm-102:en": {
+      "blocks": 22,
+      "bodyWords": 344,
+      "blockSha256": "b7a781c0178e44c8264f988bf1da6f89a02e2438ef456ffeb0aa343d1aaa6256",
+      "sourceUrl": "https://famous37.github.io/bibliia-upckp-android/",
+      "locator": "Psalm 102 (Septuagint numbering), all 22 source rows. Pinned APK digest 0a9a2bad39c9f6eeb7029f4cb9fd5c07e2a02acb8b5dcc816e89bb7098587d6b.",
+      "sourceSha256": "0a70f3c336b5d2483b61385f445b9ea68362a5a3d30aedc5ff746ab5ae3ba498"
+    },
+    "psalm-130:uk": {
+      "blocks": 4,
+      "bodyWords": 53,
+      "blockSha256": "5e9a1791febcd0ebac5474b62354c4ce960cc9b70b590197871286ab2b2358fc",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/01ps.html",
+      "locator": "Псалом 130, усі 3 віршів за церковнослов’янською нумерацією Септуагінти; 131 за єврейською нумерацією. В. 2 перекладено відповідно до церковнослов’янського/грецького тексту, а не до відмінної єврейської редакції.",
+      "sourceSha256": "1e7465c8aaa35f6687bad042d072cd2a7aefa1264d0897bb75be0b886a3dc6dc"
+    },
+    "psalm-130:cu": {
+      "blocks": 4,
+      "bodyWords": 48,
+      "blockSha256": "b6c81b3502f782c44abe72795df024e73bde0cc562b4a6901c08ab795e404ecd",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/01ps.html",
+      "locator": "Psalm 130 (Septuagint numeration), lines 6109–6118.; 01ps.md",
+      "sourceSha256": "b4b39268ed62f57eafe4b74478ff331d58a72cb755ab6b4f81b9fc1e940d75f7"
+    },
+    "psalm-130:en": {
+      "blocks": 3,
+      "bodyWords": 75,
+      "blockSha256": "5990e317e0b2c8ddd34432f2096cbe00d6d9445653cc30679f13a8227e0ea9be",
+      "sourceUrl": "https://famous37.github.io/bibliia-upckp-android/",
+      "locator": "Psalm 130 (Septuagint numbering), all 3 source rows. Pinned APK digest 0a9a2bad39c9f6eeb7029f4cb9fd5c07e2a02acb8b5dcc816e89bb7098587d6b.",
+      "sourceSha256": "b11ff2feb0ed81dbe6d86942fa770c3a56161e8f0d2180d846251ef57c1c5e84"
+    },
+    "psalm-142:uk": {
+      "blocks": 13,
+      "bodyWords": 204,
+      "blockSha256": "8e3191789d362a73adb3f64be64685ed9a21b5b63c4be4530e17562288b1bf60",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/01ps.html",
+      "locator": "Псалом 142, усі 12 віршів за церковнослов’янською нумерацією Септуагінти; 143 за єврейською нумерацією.",
+      "sourceSha256": "ae02aefd60b71f89500b691baee615428d3d1d3757066442d52fde5dcead1d39"
+    },
+    "psalm-142:cu": {
+      "blocks": 13,
+      "bodyWords": 193,
+      "blockSha256": "1c4460cb8bbe61bc7b73857079ccefb73110afc7fa17ff9b615de85c3a81eab6",
+      "sourceUrl": "https://ponomar.net/maktabah/AugmentedPsalter1978/01ps.html",
+      "locator": "Psalm 142 (Septuagint numeration), lines 6503–6537.; 01ps.md",
+      "sourceSha256": "fe49a58f818f074ccb24844bc400770d6b84a17212466096d6dee5e923206f26"
+    },
+    "psalm-142:en": {
+      "blocks": 12,
+      "bodyWords": 275,
+      "blockSha256": "5886ad1bca9f20b5dc986c2fc61695edbbea81b18b8ce488086a5fe07b4633d5",
+      "sourceUrl": "https://famous37.github.io/bibliia-upckp-android/",
+      "locator": "Psalm 142 (Septuagint numbering), all 12 source rows. Pinned APK digest 0a9a2bad39c9f6eeb7029f4cb9fd5c07e2a02acb8b5dcc816e89bb7098587d6b.",
+      "sourceSha256": "082a7d808c8e055113c40293fe4986277c7e915b8f9cf8f4a36634608c2133ec"
+    },
+    "needs-patron-saint:uk": {
+      "blocks": 1,
+      "bodyWords": 21,
+      "blockSha256": "a9a52e50e307e28c0bd858501b1cd45090c909a556e87a44903b5514112761cd",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Друковані сторінки 16",
+      "sourceSha256": "f42eb590ee66c0fb5090ca9678d58be33c68847cba8ee322543976a83a44cac5"
+    },
+    "needs-patron-saint:cu": {
+      "blocks": 1,
+      "bodyWords": 21,
+      "blockSha256": "159624c23ea5db705595475a09588dcd35822c183edeb873a5450f9c5e8d691a",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Друковані сторінки 16",
+      "sourceSha256": "5a7063fa34c653152289c7146b2d424cc1ce04f3737d1643fe3e19b09d667049"
+    },
+    "needs-patron-saint:en": {
+      "blocks": 1,
+      "bodyWords": 25,
+      "blockSha256": "ef3a3b9a43bf445678f066e3faccca8bdfe4bddc1340970abd47854b31a6228d",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Printed pp. 16",
+      "sourceSha256": "9f48dcc75220a53dc188944feccd6834cd194eca9329b744f16b06382156b71c"
+    },
+    "needs-country:uk": {
+      "blocks": 1,
+      "bodyWords": 21,
+      "blockSha256": "e56de4b5c91417790189b3d361fc5b9c76d45ecc52f74db094c059d9311d3a3d",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Друковані сторінки 16",
+      "sourceSha256": "f42eb590ee66c0fb5090ca9678d58be33c68847cba8ee322543976a83a44cac5"
+    },
+    "needs-country:cu": {
+      "blocks": 1,
+      "bodyWords": 21,
+      "blockSha256": "15e9e02c793a7ee99a5a1968e42bd2b76f58f9ddb709e1651f5ca101dc212de8",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Друковані сторінки 16",
+      "sourceSha256": "5a7063fa34c653152289c7146b2d424cc1ce04f3737d1643fe3e19b09d667049"
+    },
+    "needs-country:en": {
+      "blocks": 2,
+      "bodyWords": 25,
+      "blockSha256": "91bf5c5165c452f827dfdc56bdcd16e53c7e48d5ab0691fbf333c613f7e268ce",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Printed pp. 16",
+      "sourceSha256": "9f48dcc75220a53dc188944feccd6834cd194eca9329b744f16b06382156b71c"
+    },
+    "needs-living:uk": {
+      "blocks": 1,
+      "bodyWords": 26,
+      "blockSha256": "9cd12964fa1274a523b19b395bd2939e517742d5920709df1aeddc7c30a20806",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Друковані сторінки 16–17",
+      "sourceSha256": "17d803d3d4b7aa6e45cfc952852a7e72027ce1ddcf270591542a75163e649f31"
+    },
+    "needs-living:cu": {
+      "blocks": 1,
+      "bodyWords": 30,
+      "blockSha256": "00eaf0faed58a0e7c21843f84b4110b61adca10ee1fb932c480a8046a6d0c5d7",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Друковані сторінки 16–17",
+      "sourceSha256": "a0219dcb90d6fa36138e6c231d27fa498e887740728a9306a30e4d01fa4595d1"
+    },
+    "needs-living:en": {
+      "blocks": 1,
+      "bodyWords": 37,
+      "blockSha256": "65d05616487398b092c421b64b2d2f6bb6caeb48242035125ed8a8f58075d71b",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Printed pp. 16–17",
+      "sourceSha256": "d7e18dbe86196fc94aff7b5868f77f71f62c13e11440f4fa227ae3cbf77df365"
+    },
+    "needs-guardian-angel:uk": {
+      "blocks": 1,
+      "bodyWords": 35,
+      "blockSha256": "df240099ddb2fac815e390f59492c8b7b4fb26e2cd52b168eb0b5e1aa5f59af3",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Друковані сторінки 14–16",
+      "sourceSha256": "b100a148e865520caf94c43dc4249bc00f625a993dd5e05d6c9a6c6449f85835"
+    },
+    "needs-guardian-angel:cu": {
+      "blocks": 1,
+      "bodyWords": 35,
+      "blockSha256": "4725c14d6afaad263e87d036850dbc32bd1a2eef7d0e956b9db60dc918372353",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Друковані сторінки 14–16",
+      "sourceSha256": "ca86679d6e899e0801e53e0daa581e30ea33afb75e23aaea4499e4af38a774ab"
+    },
+    "needs-guardian-angel:en": {
+      "blocks": 1,
+      "bodyWords": 42,
+      "blockSha256": "fa286fee096d411fee52d689e070f4c3ed89821419ca59fef72b3eeed42b8074",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Printed pp. 14–16",
+      "sourceSha256": "dfd4508fa69167dae1da80b34119d68f5c84f2882c1becf0b30469862199ca09"
+    },
+    "needs-family:uk": {
+      "blocks": 1,
+      "bodyWords": 35,
+      "blockSha256": "af71aeeac02286d52218f0776114f396777fbc74011fecbbc5f771b35700b527",
+      "sourceUrl": "https://www.ccel.org/ccel/shann/euchology",
+      "locator": "§ XXVI, Diptychs or Remembrancer, pp.473–475; individual petition.",
+      "sourceSha256": "e4b427c731f398f1c4b3064bdce0e922fe67b316b358e94661b76d1e52444a91"
+    },
+    "needs-family:cu": {
+      "blocks": 2,
+      "bodyWords": 31,
+      "blockSha256": "90d02ab59e12e301b3298b21afc0376ed1f026816d55a2df1a71fd899f92fa12",
+      "sourceUrl": "https://ru.wikisource.org/w/index.php?title=Молитвы_утренние&oldid=5667455",
+      "locator": "Помянник, О живых; corresponding individual petition in G. V. Shann, Euchology (1891), § XXVI, pp.473–475 confirms the historical wording",
+      "sourceSha256": "53481bd29873cb6014f3e2770a31bbcdc3f2ef269cf65734a017cce94dbd0177"
+    },
+    "needs-family:en": {
+      "blocks": 1,
+      "bodyWords": 43,
+      "blockSha256": "07244762eda1acbde3eec4eae56c93eb4124621b8c176e675fab1fd104ddc4dd",
+      "sourceUrl": "https://www.ccel.org/ccel/shann/euchology",
+      "locator": "§ XXVI, Diptychs or Remembrancer, pp.473–475; individual petition.",
+      "sourceSha256": "473e40699e392fabcfd23a9f91458584049ef502631de306409bf7ce8066bbdf"
+    },
+    "needs-sick-afflicted:uk": {
+      "blocks": 1,
+      "bodyWords": 64,
+      "blockSha256": "0e3174161cda84b070955036479d798b934dcf974591a164b2d3e07812b8c04a",
+      "sourceUrl": "https://www.ccel.org/ccel/shann/euchology",
+      "locator": "§ XXVI, Diptychs or Remembrancer, pp.473–475; individual petition.",
+      "sourceSha256": "e4b427c731f398f1c4b3064bdce0e922fe67b316b358e94661b76d1e52444a91"
+    },
+    "needs-sick-afflicted:cu": {
+      "blocks": 2,
+      "bodyWords": 66,
+      "blockSha256": "5acfb1cece221762801a42f778567f7cd665062b6eabdf55e457210324280fee",
+      "sourceUrl": "https://ru.wikisource.org/w/index.php?title=Молитвы_утренние&oldid=5667455",
+      "locator": "Помянник, О живых; corresponding individual petition in G. V. Shann, Euchology (1891), § XXVI, pp.473–475 confirms the historical wording",
+      "sourceSha256": "53481bd29873cb6014f3e2770a31bbcdc3f2ef269cf65734a017cce94dbd0177"
+    },
+    "needs-sick-afflicted:en": {
+      "blocks": 1,
+      "bodyWords": 87,
+      "blockSha256": "19c6944e04549a8130ef511da40e7e2c9b21eda110637c74b75527011aeaa356",
+      "sourceUrl": "https://www.ccel.org/ccel/shann/euchology",
+      "locator": "§ XXVI, Diptychs or Remembrancer, pp.473–475; individual petition.",
+      "sourceSha256": "473e40699e392fabcfd23a9f91458584049ef502631de306409bf7ce8066bbdf"
+    },
+    "needs-enemies:uk": {
+      "blocks": 1,
+      "bodyWords": 21,
+      "blockSha256": "dbcba84a3374b8954c0b8cf109dfe457362c13aac847d7c79c4322d370759d9f",
+      "sourceUrl": "https://www.ccel.org/ccel/shann/euchology",
+      "locator": "§ XXVI, Diptychs or Remembrancer, pp.473–475; individual petition.",
+      "sourceSha256": "e4b427c731f398f1c4b3064bdce0e922fe67b316b358e94661b76d1e52444a91"
+    },
+    "needs-enemies:cu": {
+      "blocks": 2,
+      "bodyWords": 20,
+      "blockSha256": "04f6cb976a1249cefc1987d9b2db71d49aaa451679190275e30d7c7468ac8da4",
+      "sourceUrl": "https://ru.wikisource.org/w/index.php?title=Молитвы_утренние&oldid=5667455",
+      "locator": "Помянник, О живых; corresponding individual petition in G. V. Shann, Euchology (1891), § XXVI, pp.473–475 confirms the historical wording",
+      "sourceSha256": "53481bd29873cb6014f3e2770a31bbcdc3f2ef269cf65734a017cce94dbd0177"
+    },
+    "needs-enemies:en": {
+      "blocks": 1,
+      "bodyWords": 29,
+      "blockSha256": "6bb0faa3c9db6f7b35d23dc50d785c4816bd77669f6037271977b48db724437b",
+      "sourceUrl": "https://www.ccel.org/ccel/shann/euchology",
+      "locator": "§ XXVI, Diptychs or Remembrancer, pp.473–475; individual petition.",
+      "sourceSha256": "473e40699e392fabcfd23a9f91458584049ef502631de306409bf7ce8066bbdf"
+    },
+    "needs-return-to-faith:uk": {
+      "blocks": 1,
+      "bodyWords": 24,
+      "blockSha256": "eb5ecf058fd8564e5d6a87222946416478f50f97bf4a1d3bfed1f46c3ba6793f",
+      "sourceUrl": "https://www.ccel.org/ccel/shann/euchology",
+      "locator": "§ XXVI, Diptychs or Remembrancer, pp.473–475; individual petition.",
+      "sourceSha256": "e4b427c731f398f1c4b3064bdce0e922fe67b316b358e94661b76d1e52444a91"
+    },
+    "needs-return-to-faith:cu": {
+      "blocks": 2,
+      "bodyWords": 19,
+      "blockSha256": "85ce5ebcb307eea3ef37c428ef599e69e7c2fca6ed3cd096145320625bc3b967",
+      "sourceUrl": "https://ru.wikisource.org/w/index.php?title=Молитвы_утренние&oldid=5667455",
+      "locator": "Помянник, О живых; corresponding individual petition in G. V. Shann, Euchology (1891), § XXVI, pp.473–475 confirms the historical wording",
+      "sourceSha256": "53481bd29873cb6014f3e2770a31bbcdc3f2ef269cf65734a017cce94dbd0177"
+    },
+    "needs-return-to-faith:en": {
+      "blocks": 1,
+      "bodyWords": 32,
+      "blockSha256": "6227ab801862b55a7fd3b1c6da5b700f145ef5bad58f85d83589cf9ac351ebe9",
+      "sourceUrl": "https://www.ccel.org/ccel/shann/euchology",
+      "locator": "§ XXVI, Diptychs or Remembrancer, pp.473–475; individual petition.",
+      "sourceSha256": "473e40699e392fabcfd23a9f91458584049ef502631de306409bf7ce8066bbdf"
+    },
+    "departed-prayer:uk": {
+      "blocks": 1,
+      "bodyWords": 36,
+      "blockSha256": "917e9e6dd6ab31662928198260aacab4264f22c5e86dcb868af460af126747f8",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Друковані сторінки 17",
+      "sourceSha256": "842660c64024f083cd1c115411f44576d032f11b52c20bf3546c5aa4779ba3e4"
+    },
+    "departed-prayer:cu": {
+      "blocks": 1,
+      "bodyWords": 35,
+      "blockSha256": "1caacea265321fcf76bce90a88b312b9a3c11798c448c9208559d3e0cece93af",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Друковані сторінки 17",
+      "sourceSha256": "75b9e35c79efbda0384a0152cd804b40bede0429392c459da864ad5a195cde64"
+    },
+    "departed-prayer:en": {
+      "blocks": 1,
+      "bodyWords": 44,
+      "blockSha256": "3002acfd0248c675c82fd6441aaaa44607322f8760e47b19d54c13f140c27a76",
+      "sourceUrl": "https://parafia.org.ua/wp-content/uploads/2012/04/%D0%9C%D0%BE%D0%BB%D0%B8%D1%82%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA-%D0%A6-%D0%A1%D0%9B-%D0%A3%D0%9A%D0%A0_1917.pdf",
+      "locator": "Printed pp. 17",
+      "sourceSha256": "11d803b59504e60db13cb027ff43a3faa7198008d74517b1d460e0ce880f49f6"
+    },
+    "departed-parents:uk": {
+      "blocks": 1,
+      "bodyWords": 36,
+      "blockSha256": "55c0e50d7d5214a2a1e5a4cd0e9f7dd87eedf88d119b8a0c3844d449304c7706",
+      "sourceUrl": "https://www.ccel.org/ccel/shann/euchology",
+      "locator": "§ XXVI, Diptychs or Remembrancer, pp.473–475; individual petition.",
+      "sourceSha256": "e4b427c731f398f1c4b3064bdce0e922fe67b316b358e94661b76d1e52444a91"
+    },
+    "departed-parents:cu": {
+      "blocks": 2,
+      "bodyWords": 38,
+      "blockSha256": "835e30b936c2730439de19fb8eb837680ce3cbc37150b9285c93d3216d331c16",
+      "sourceUrl": "https://ru.wikisource.org/w/index.php?title=Молитвы_утренние&oldid=5667455",
+      "locator": "Помянник, О усопших; corresponding individual petition in G. V. Shann, Euchology (1891), § XXVI, pp.473–475 confirms the historical wording",
+      "sourceSha256": "81446621c6ddca8632f8b7ac7972c9c1f313956a068bf629322d1fc27204285f"
+    },
+    "departed-parents:en": {
+      "blocks": 1,
+      "bodyWords": 48,
+      "blockSha256": "47b9926571e6fdff1e546f8326e285248b1e5dafc89a1423162f5959e44f1392",
+      "sourceUrl": "https://www.ccel.org/ccel/shann/euchology",
+      "locator": "§ XXVI, Diptychs or Remembrancer, pp.473–475; individual petition.",
+      "sourceSha256": "473e40699e392fabcfd23a9f91458584049ef502631de306409bf7ce8066bbdf"
+    },
+    "departed-all:uk": {
+      "blocks": 1,
+      "bodyWords": 46,
+      "blockSha256": "bf191c43ed86fbc8aadeb2c30d974feec7542e267d90991027d5fe32c8b06cb6",
+      "sourceUrl": "https://www.ccel.org/ccel/shann/euchology",
+      "locator": "§ XXVI, Diptychs or Remembrancer, pp.473–475; individual petition.",
+      "sourceSha256": "e4b427c731f398f1c4b3064bdce0e922fe67b316b358e94661b76d1e52444a91"
+    },
+    "departed-all:cu": {
+      "blocks": 2,
+      "bodyWords": 42,
+      "blockSha256": "bb134a05d2f9d4bacec716a3cb74b7a4ba7ee79238b7539c2f347ea1b13bc956",
+      "sourceUrl": "https://ru.wikisource.org/w/index.php?title=Молитвы_утренние&oldid=5667455",
+      "locator": "Помянник, О усопших; corresponding individual petition in G. V. Shann, Euchology (1891), § XXVI, pp.473–475 confirms the historical wording",
+      "sourceSha256": "81446621c6ddca8632f8b7ac7972c9c1f313956a068bf629322d1fc27204285f"
+    },
+    "departed-all:en": {
+      "blocks": 1,
+      "bodyWords": 57,
+      "blockSha256": "bc03b436c5f9ff0ae7e5980a5be03575977d64c6d484e721fe28be1c52c620ed",
+      "sourceUrl": "https://www.ccel.org/ccel/shann/euchology",
+      "locator": "§ XXVI, Diptychs or Remembrancer, pp.473–475; individual petition.",
+      "sourceSha256": "473e40699e392fabcfd23a9f91458584049ef502631de306409bf7ce8066bbdf"
+    },
+    "paschal-hours:uk": {
+      "blocks": 29,
+      "bodyWords": 344,
+      "blockSha256": "aa30d91088060cf69f8e39687cff81f58bf5872e9717dbfaceae04241ad20ecb",
+      "sourceUrl": "https://ponomar.net/maktabah/TsvetnayaTriod1992/02chas.html",
+      "locator": "Розділ 02chas, с. 19–20; усі молитви першого пасхального часу до припису повторення інших часів. Окремий далі чин зображальних не включений.",
+      "sourceSha256": "4899222613281c9655ac61ac8dfadb949a4c24c5221fc79f1d5d865a62fe6ebb"
+    },
+    "paschal-hours:cu": {
+      "blocks": 27,
+      "bodyWords": 320,
+      "blockSha256": "c0c0324cfed4ae8a5e3eff7f6e22ce297d2e9c8021e96c95c628731a892d9eab",
+      "sourceUrl": "https://ponomar.net/maktabah/TsvetnayaTriod1992/02chas.html",
+      "locator": "Chapter 02chas, pp.19–20, lines 3–58; Paschal troparion ch.01 lines72–73. Common prayers from Horologion1991 ch.01 and Poltava1917 pp.17–18.",
+      "sourceSha256": "9c1bd83ff544e50c9ce57089f506ac95bc562762dd976260e437dabea4617546"
+    },
+    "paschal-hours:en": {
+      "blocks": 30,
+      "bodyWords": 487,
+      "blockSha256": "20f066cc4ad1923c130ea6877588637d88757ebd4edcbbefe1bf1a7bf3f30e82",
+      "sourceUrl": "https://ponomar.net/maktabah/TsvetnayaTriod1992/02chas.html",
+      "locator": "Chapter 02, printed pp. 19–20, main Hours before the paragraph “Сим же образом поется”; no additional Typika.",
+      "sourceSha256": "c2172d658ae5e3612b48aea6033c229242054a51a0ed42d09db945900249a25a"
+    }
+  }
+}

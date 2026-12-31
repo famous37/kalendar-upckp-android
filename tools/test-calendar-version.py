@@ -17,7 +17,12 @@ assert re.fullmatch(r'\d+\.\d+\.\d+-(?:alpha|beta|rc)\.\d+', version)
 assert version != '4.3.0-alpha.2' and code > 43002
 ui = (root/'docs/calendar.mjs').read_text()
 assert ui.count("const PREVIEW_VERSION='"+version+"'")==1
-assert ui.count('PREVIEW_VERSION')==3
+# The current version must be used consistently in the public settings,
+# About dialog and the iCalendar export, not only declared.
+assert len(re.findall(r'\bPREVIEW_VERSION\b', ui)) == 4
+assert "'PRODID:-//Calendar//' + PREVIEW_VERSION + '//EN'" in ui
+assert "' · ' + PREVIEW_VERSION + '<br>" in ui
+assert "aboutHtml(state.lang,PREVIEW_VERSION)" in ui
 assert '4.3.0-alpha.2' not in ui
 if args.apk_dir:
     metadata = json.loads((args.apk_dir/'output-metadata.json').read_text())

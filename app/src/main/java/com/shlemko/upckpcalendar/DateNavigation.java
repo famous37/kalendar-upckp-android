@@ -20,7 +20,7 @@ final class DateNavigation {
         return j;
     }
     private static String tr(String uk,String en){return ChurchDate.language.getLanguage().equals("en")?en:uk;}
-    private static String[] labels(){return new String[]{tr("Юліанський","Julian"),tr("Новоюліанський","Revised Julian"),tr("Григоріанський","Gregorian")};}
+    private static String[] labels(){return new String[]{tr("Юліянський","Julian"),tr("Новоюліянський","Revised Julian"),tr("Григоріянський","Gregorian")};}
     private static EditText number(MainActivity a,int value,String label,int digits){
         EditText input=a.ui.field();
         input.setInputType(InputType.TYPE_CLASS_NUMBER);input.setTypeface(a.ui.controlFont());

@@ -1,0 +1,45 @@
+import assert from 'node:assert/strict';
+import {existsSync,readFileSync} from 'node:fs';
+import {validatePrayerbook,visibleTitle,searchPrayers,prayerShareText} from '../docs/prayerbook.mjs';
+import {groupFiles,optionalPaths} from '../docs/offline-packs.mjs';
+
+// Structural data only: these tokens are not prayers or liturgical material.
+const edition=(title,text,shareable=true)=>({title,blocks:[{type:'heading',text:'SECTION'},{type:'rubric',text:'RUBRIC'},{type:'text',text}],source:{title:'TEST SOURCE',edition:'TEST EDITION',locator:'TEST LOCATOR',url:'https://example.com',rights:'TEST RIGHTS',method:'TEST METHOD',shareable}});
+const data={version:1,categories:[{id:'one',uk:'1',en:'One'},{id:'two',uk:'2',en:'Two'}],prayers:[
+ {id:'a',category:'one',languages:{uk:edition('TEST УКА','BODY УКБ'),cu:edition('TEST СЛА','А́БВ'),en:edition('TEST ENA','BODY ENB')}},
+ {id:'b',category:'two',languages:{uk:edition('TEST УКВ','BODY УКГ',false)}}
+]};
+assert.equal(validatePrayerbook(data),data);
+assert.equal(visibleTitle(data.prayers[0],'en','uk').title,'TEST ENA');
+assert.deepEqual(visibleTitle(data.prayers[1],'cu','en'),{title:'TEST УКВ',language:'uk',available:false});
+assert.deepEqual(searchPrayers(data,'one','cu','абв').map(p=>p.id),['a']);
+assert.deepEqual(searchPrayers(data,'all','en','укг'),[]);
+assert.deepEqual(searchPrayers(data,'all','en','укв').map(p=>p.id),['b']);
+assert.deepEqual(searchPrayers(data,'two','en','').map(p=>p.id),['b']);
+assert.equal(prayerShareText(data.prayers[0].languages.uk),'TEST УКА\n\nSECTION\n\nRUBRIC\n\nBODY УКБ\n\nTEST SOURCE\nTEST EDITION\nTEST LOCATOR\nhttps://example.com\nTEST RIGHTS\nTEST METHOD');
+assert.equal(prayerShareText(data.prayers[1].languages.uk),'TEST УКВ\n\nTEST SOURCE\nTEST EDITION\nTEST LOCATOR\nhttps://example.com\nTEST RIGHTS\nTEST METHOD');
+for(const mutate of [
+ d=>d.version=2,d=>d.prayers[0].category='missing',d=>d.prayers[1].id='a',d=>d.prayers[0].languages.fr=edition('X','Y'),
+ d=>d.prayers[0].languages.uk.blocks=[],d=>d.prayers[0].languages.uk.source.url='javascript:alert(1)',d=>delete d.prayers[0].languages.uk.source.rights,
+ d=>d.prayers[0].languages.uk.source.shareable='true',d=>d.prayers[0].languages.uk.title=''
+]){
+ const copy=structuredClone(data);mutate(copy);assert.throws(()=>validatePrayerbook(copy));
+}
+const core=['./prayerbook.mjs','./data/prayerbook.json','./data/prayerbook-rights.md'];
+assert.deepEqual(groupFiles(core,[{id:'test'}],['print-art/test.webp']).core,core);
+assert.deepEqual(optionalPaths('art',core,core),[]);
+console.log('PASS prayerbook structural validation, language isolation, missing editions, search and allowed sharing');
+
+const installed=new URL('../app/src/main/assets/prayerbook.json',import.meta.url);
+if(existsSync(installed)){
+ const book=validatePrayerbook(JSON.parse(readFileSync(installed,'utf8')));
+ const counts={uk:0,cu:0,en:0};
+ for(const p of book.prayers)for(const l of ['uk','cu','en']){
+  const expected=visibleTitle(p,l),v=p.languages[l];
+  assert.equal(expected.available,Boolean(v));
+  assert(searchPrayers(book,p.category,l,expected.title).some(row=>row.id===p.id));
+  if(v)counts[l]++;
+ }
+ for(const count of Object.values(counts))assert(count>0);
+ console.log('PASS installed prayerbook:',book.prayers.length,'prayers,',book.categories.length,'categories, editions',counts);
+}

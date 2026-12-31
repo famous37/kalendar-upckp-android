@@ -137,13 +137,14 @@ try {
     await pg.screenshot({path:'proof/ui/'+locale+'-psalter.png'});
     await pg.keyboard.press('Escape');
     assert.equal(await pg.locator('#dialog .scripture-ref:visible').count(),4);
-    assert.equal(await pg.locator('#dialog .day-more[open]').count(),0);
+    assert.equal(await pg.locator('#dialog .reading-expand[open]').count(),0);
     const context=await pg.locator('#dialog .selected-day').innerText();
     assert(context.includes(uk?'26 грудня 2026':'26 December 2026'));
     assert(context.includes(uk?'8 січня 2027':'8 January 2027'));
     await pg.screenshot({path:'proof/ui/'+locale+'-readings.png'});
-    await pg.locator('.day-more summary').first().click();
-    assert((await pg.locator('#dialog .day-more').innerText()).includes(uk?'Вінчання':'Marriage'));
+    const supplementary=pg.locator('#dialog .reading-expand').filter({has:pg.locator('summary').filter({hasText:uk?'Піст, ранг і вінчання':'Fasting, rank and marriage'})});
+    await supplementary.locator('summary').click();
+    assert((await supplementary.innerText()).includes(uk?'Вінчання':'Marriage'));
     await pg.keyboard.press('Escape');
     await pg.locator('.day-main [data-action=personal]').click();
     assert.equal(await pg.locator('#dialog .selected-day').innerText(),context);
@@ -288,7 +289,7 @@ try {
   console.log('PASS midnight rollover, form preservation and fixed shared dates');
   const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',locale:'uk-UA'});
   const page=await context.newPage();
-  const errors=[];page.on('console',m=>{if(m.type()==='error')console.log(m.text())});page.on('pageerror',e=>console.log(e.message));
+  const errors=[];page.on('console',m=>{if(m.type()==='error')console.log(m.text())});page.on('pageerror',e=>{errors.push(e.message);console.log(e.message)});
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base+'#date=2027-01-07');
   await page.locator('.cover-date').waitFor();
@@ -500,6 +501,11 @@ try {
     await checkGlass('header');
     await page.locator(selector+' [data-view=saved]').click();
     if(selector==='#mobileNav')await checkGlass(selector);
+    assert.deepEqual(await page.locator(selector+' .nav-button').evaluateAll(items=>items.map(el=>el.dataset.view)),['day','month','search','saved','prayerbook']);
+    await page.locator(selector+' [data-view=prayerbook]').click();
+    await page.locator('#prayerbook .prayer-group').first().waitFor();
+    assert.equal(await page.locator(selector+' [data-view=prayerbook]').getAttribute('aria-current'),'page');
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'Prayer book overflow '+width);
     await page.locator(selector+' [data-view=day]').click();
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'Navigation overflow '+width);
   }
@@ -541,10 +547,13 @@ try {
   await page.locator('.related').first().click();
   assert.ok((await page.locator('.cover-date').textContent()).includes('1 квітня'));
   await page.locator('[data-action=rubrics]').click();
-  await page.locator('.rubrics .rubric-heading').first().waitFor();
+  await page.locator('.reading-screen .reading-card h3').first().waitFor();
+  assert.deepEqual(await page.locator('.reading-screen .reading-card h3').allTextContents(),['Вечірня','Часи']);
+  assert.equal(await page.locator('.reading-screen .reading-reference').count(),3);
   await page.locator('#dialog [data-action=close]').first().click();
   await page.locator('[data-action=article]').first().click();
-  await page.locator('.rubrics').waitFor();
+  await page.locator('#dialog article.rubrics').waitFor();
+  assert.match(await page.locator('#dialogTitle').textContent(),/Церковні календарі/);
   await page.locator('#dialog [data-action=close]').first().click();
   assert.equal(await page.locator('link[rel=manifest]').getAttribute('href'),'./site.webmanifest');
   assert.match(await page.title(),/Церковний календар/);
@@ -671,7 +680,9 @@ try {
     'https://famous37.github.io/bibliia-upckp-android/#read/27/150?lang=en');
   await page.locator('#dialog [data-action=close]').click();
   await page.locator('[data-action=rubrics]').click();
-  await page.locator('.rubrics .rubric-heading').first().waitFor();
+  await page.locator('.reading-screen .reading-card h3').first().waitFor();
+  assert.deepEqual(await page.locator('.reading-screen .reading-card h3').allTextContents(),['Vespers','Hours']);
+  assert.equal(await page.locator('.reading-screen .reading-reference').count(),3);
   await page.keyboard.press('Escape');
   await page.locator('.day-main [data-action=print]').click();
   await page.locator('#py').fill('2027');
