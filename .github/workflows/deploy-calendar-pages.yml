@@ -7,6 +7,7 @@ on:
       - 'docs/**'
       - 'tools/build-web-lives.py'
       - 'tools/test-calendar-browser.mjs'
+      - 'tools/test-calendar-launchers.py'
       - '.github/workflows/deploy-calendar-pages.yml'
   workflow_dispatch:
 
@@ -44,7 +45,7 @@ jobs:
           set -euo pipefail
           mv tools .web-tools
           cp -a .android-source/{app,audit,tools,distribution,liturgical-corpus,calendar-next.properties} .
-          cp .web-tools/{build-web-lives.py,test-calendar-browser.mjs} tools/
+          cp .web-tools/{build-web-lives.py,test-calendar-browser.mjs,test-calendar-launchers.py} tools/
       - name: Prepare verified bilingual Scripture passages
         env:
           GH_TOKEN: ${{ github.token }}
