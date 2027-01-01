@@ -8,7 +8,7 @@ import android.view.animation.PathInterpolator;
 
 /** Animate only the incoming content; never move or fade system bars. */
 final class CalendarMotion {
-    static final int PAGE_MS=200, DAY_MS=210, BACK_MS=140;
+    static final int PAGE_MS=190, DAY_MS=190, BACK_MS=140;
     private CalendarMotion(){}
     static boolean enabled(Context c){
         return Build.VERSION.SDK_INT>=26?ValueAnimator.areAnimatorsEnabled():
@@ -25,9 +25,9 @@ final class CalendarMotion {
         reset(v);
         if(!enabled(v.getContext()))return;
         float density=v.getResources().getDisplayMetrics().density;
-        v.setAlpha(.78f);
-        v.setTranslationX(Integer.signum(direction)*14*density);
-        if(direction==0)v.setTranslationY(4*density);
+        v.setAlpha(.88f);
+        v.setTranslationX(Integer.signum(direction)*12*density);
+        if(direction==0)v.setTranslationY(3*density);
         v.animate().alpha(1f).translationX(0).translationY(0)
             .setInterpolator(new PathInterpolator(.2f,0f,0f,1f))
             .setDuration(direction==0?PAGE_MS:DAY_MS).start();

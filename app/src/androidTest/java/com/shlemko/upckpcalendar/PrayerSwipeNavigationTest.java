@@ -276,8 +276,20 @@ public final class PrayerSwipeNavigationTest {
             rule.getScenario().onActivity(a->{
                 assertEquals(selected[0],a.prayerBook.selected);assertTrue("Vertical pan scrolls content",reader(a).getScrollY()>before[0]);
             });
-            // Leftward panning is not Back. Existing text selections also keep priority.
+            boolean[] hasNext={false};
+            rule.getScenario().onActivity(a->hasNext[0]=a.prayerNextAction!=null);
+            // A forward swipe advances exactly one item and never returns to the list.
             onView(withTagValue(is("prayerbook_reader"))).perform(pan(-1,false,false));
+            rule.getScenario().onActivity(a->{
+                assertTrue(a.prayerBook.reading());
+                assertEquals(hasNext[0],!a.prayerBook.readerKey().equals(selected[0]+":"+section[0]));
+                if(hasNext[0]){
+                    a.openPrayer(selected[0]);a.openPrayerSection(section[0]);
+                }
+            });
+            idle();
+            rule.getScenario().onActivity(a->{revealPrayerBody(reader(a));trackSelection(reader(a),activeSelection);});
+            idle();
             rule.getScenario().onActivity(a->{
                 assertEquals(selected[0],a.prayerBook.selected);
                 ScrollView scroll=reader(a);

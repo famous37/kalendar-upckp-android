@@ -44,7 +44,7 @@ public final class MainActivity extends Activity {
     final java.util.Set<Runnable> calendarPrintCleanups=new java.util.LinkedHashSet<>();
     SharedPreferences prefs;
     PrayerBookState prayerBook;
-    Runnable prayerShareAction;
+    Runnable prayerShareAction,prayerNextAction;
     boolean prayerPrintAvailable;
     private int prayerToolbarWidth=-1;
     ChurchDate date;
@@ -495,7 +495,7 @@ public final class MainActivity extends Activity {
         int base=android.graphics.Color.parseColor(ThemeTokens.accent(ui.dark));
         ChurchDate shown=screen==Screen.MONTH ? new ChurchDate(monthAnchor) : date;
         ui.accent=CalendarPreferences.readBoolean(prefs,"seasonal",false)?DayAppearance.accent(shown,ui.dark,base):base;
-        prayerShareAction=null;
+        prayerShareAction=null;prayerNextAction=null;
         prayerPrintAvailable=false;
         if(screen!=Screen.PRAYERBOOK)toolbar();
         navigation();
@@ -662,9 +662,9 @@ public final class MainActivity extends Activity {
                 float x=Math.abs(dx),y=Math.abs(dy);
                 int slop=android.view.ViewConfiguration.get(this).getScaledTouchSlop();
                 if(swipeScreen==Screen.PRAYERBOOK){
-                    // In LTR prayer editions only rightward motion means Back.
-                    // Never consume a leftward drag or a changed/closed reader.
-                    if(swipePrayerId==null||!swipePrayerId.equals(prayerBook.readerKey())||dx<=-slop&&x>y){
+                    // Right returns to the index. Left advances only when
+                    // the displayed edition has another prayer.
+                    if(swipePrayerId==null||!swipePrayerId.equals(prayerBook.readerKey())||dx<=-slop&&x>y&&prayerNextAction==null){
                         swipeEligible=false;break;
                     }
                 }
@@ -690,15 +690,18 @@ public final class MainActivity extends Activity {
             case MotionEvent.ACTION_UP:{
                 if(horizontalGesture){
                     horizontalGesture=false;
-                    boolean prayerBack=screen==Screen.PRAYERBOOK&&swipePrayerId!=null&&swipePrayerId.equals(prayerBook.readerKey());
+                    boolean inPrayer=screen==Screen.PRAYERBOOK&&swipePrayerId!=null&&swipePrayerId.equals(prayerBook.readerKey());
                     boolean turn=swipeEligible && swipeScreen==screen
-                        && (screen!=Screen.PRAYERBOOK||prayerBack)
-                        && (prayerBack?dx:Math.abs(dx))>=ui.dp(screen==Screen.ARTICLE||prayerBack?72:60)
+                        && (screen!=Screen.PRAYERBOOK||inPrayer)
+                        && Math.abs(dx)>=ui.dp(screen==Screen.ARTICLE||inPrayer?72:60)
                         && Math.abs(dx)>1.8f*Math.abs(dy);
                     swipeEligible=false;swipePrayerId=null;
                     if(turn){
                         int direction=dx<0?1:-1;
-                        if(prayerBack)closePrayer();
+                        if(inPrayer){
+                            if(dx>0)closePrayer();
+                            else if(prayerNextAction!=null)prayerNextAction.run();
+                        }
                         else if(screen==Screen.ARTICLE)turnArticle(direction);
                         else if(screen==Screen.DAY)turnDay(direction);else if(screen==Screen.MONTH)turnMonth(direction);
                     }
@@ -774,7 +777,7 @@ public final class MainActivity extends Activity {
         if(screen!=Screen.PRAYERBOOK||prayerBook.entryOpen()||id==null||id.isEmpty())return;
         remember();
         ((InputMethodManager)getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(root.getWindowToken(),0);
-        root.requestFocus();prayerBook.openCategory(id);render();enter(0);
+        root.requestFocus();prayerBook.openCategory(id);render();enter(1);
     }
     void showPrayerGroups(){
         if(screen!=Screen.PRAYERBOOK||prayerBook.entryOpen()||!prayerBook.nested())return;
@@ -787,11 +790,15 @@ public final class MainActivity extends Activity {
         remember();
         ((InputMethodManager)getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(root.getWindowToken(),0);
         root.requestFocus();
-        prayerBook.select(id);render();enter(0);
+        prayerBook.select(id);render();enter(1);
     }
     void openPrayerSection(String id){
         if(screen!=Screen.PRAYERBOOK||!prayerBook.entryOpen()||id==null||id.isEmpty())return;
-        remember();root.requestFocus();prayerBook.selectSection(id);render();enter(0);
+        remember();root.requestFocus();prayerBook.selectSection(id);render();enter(1);
+    }
+    void advancePrayer(String id,String first){
+        if(screen!=Screen.PRAYERBOOK||!prayerBook.reading())return;
+        root.requestFocus();prayerBook.select(id);prayerBook.selectSection(first);render();enter(1);
     }
     void closePrayer(){
         if(screen!=Screen.PRAYERBOOK||!prayerBook.entryOpen())return;

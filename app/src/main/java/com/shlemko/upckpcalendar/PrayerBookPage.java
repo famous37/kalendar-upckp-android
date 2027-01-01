@@ -296,6 +296,40 @@ final class PrayerBookPage {
         }
         page.addView(body);
         prepareShare(reading,prayer.in(state.language).source,code);
+        nextPrayer(page,prayer,part,code);
+    }
+    private void nextPrayer(LinearLayout page,PrayerBookCorpus.Prayer current,
+                            PrayerBookSections.Section part,String code){
+        List<PrayerBookSections.Section> parts=sections.sections(current.id,code);
+        for(int i=0;i+1<parts.size();i++)if(parts.get(i).id.equals(part.id)){
+            PrayerBookSections.Section next=parts.get(i+1);
+            advance(page,next.title,()->a.openPrayerSection(next.id));
+            return;
+        }
+        // At the end of a rule continue in the same category or filtered list.
+        // Never wrap to the first result or silently change languages.
+        boolean found=false;
+        for(PrayerBookCorpus.Prayer p:corpus.search(state.language,state.category,state.query,lettering,presentation)){
+            if(!found){found=p.id.equals(current.id);continue;}
+            if(p.in(state.language)==null)continue;
+            String language=displayCode(p);
+            List<PrayerBookSections.Section> next=sections.sections(p.id,language);
+            if(next.isEmpty())continue;
+            String first=next.get(0).id;
+            advance(page,presentation.reading(p.id,language).title,()->{
+                a.advancePrayer(p.id,first);
+            });
+            return;
+        }
+    }
+    private void advance(LinearLayout page,String title,Runnable action){
+        String key=state.readerKey();
+        a.prayerNextAction=()->{
+            if(a.screen==MainActivity.Screen.PRAYERBOOK&&state.readerKey().equals(key))action.run();
+        };
+        ui.rule(page);
+        LinearLayout link=ui.link(0,tr("Наступна молитва","Next prayer"),title,a.prayerNextAction);
+        link.setTag("prayer_next");ui.cancelClickOnDrag(link);page.addView(link);
     }
     private View fontControls(){
         LinearLayout row=ui.row();row.setGravity(Gravity.CENTER_VERTICAL);
