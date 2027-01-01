@@ -22,7 +22,7 @@ import static org.hamcrest.Matchers.not;
 @RunWith(AndroidJUnit4.class)
 public final class DayQuoteActionsTest {
     @Rule public ActivityScenarioRule<MainActivity> rule=new ActivityScenarioRule<>(MainActivity.class);
-    @Test public void bothShortcutsReadTheSelectedDateWithExactCitationsInBothThemes(){
+    @Test public void oneShortcutReadsTheSelectedDateWithExactCitationsInBothThemes(){
         SharedPreferences prefs=CalendarPreferences.prefs(InstrumentationRegistry.getInstrumentation().getTargetContext());
         String oldLanguage=prefs.getString("language",null);
         boolean hadTheme=prefs.contains("theme"),hadStyle=prefs.contains("calendar_style");
@@ -55,7 +55,7 @@ public final class DayQuoteActionsTest {
                 rule.getScenario().onActivity(a->((DayList)a.getWindow().getDecorView().findViewWithTag("day_list")).showFooter());
                 onView(isRoot()).check(matches(not(hasDescendant(withText(en?"Scripture quotation of the day":"Цитата зі Святого Письма")))));
                 onView(isRoot()).check(matches(not(hasDescendant(withTagValue(is((Object)"daily_thought_card"))))));
-                for(String tag:new String[]{"day_date_jump","day_bible_quote","day_fathers_quote"}){
+                for(String tag:new String[]{"day_date_jump","day_bible_quote","day_name_days"}){
                     onView(withTagValue(is((Object)tag))).check((view,error)->{
                         if(error!=null)throw error;
                         assertTrue(view instanceof ImageButton&&view.isClickable()&&view.isFocusable());
@@ -67,21 +67,23 @@ public final class DayQuoteActionsTest {
                         assertTrue(line.getWidth()>=line.getChildCount()*touch);
                     });
                 }
+                onView(withTagValue(is((Object)"day_fathers_quote"))).check(androidx.test.espresso.assertion.ViewAssertions.doesNotExist());
                 onView(withTagValue(is((Object)"day_bible_quote"))).perform(click());
                 onView(withTagValue(is((Object)"daily_bible_quote_text"))).inRoot(isDialog())
                     .check(matches(withText(bible[0].text)));
                 onView(withTagValue(is((Object)"daily_bible_quote_citation"))).inRoot(isDialog())
                     .check(matches(withText(bible[0].citation(en))));
                 onView(withTagValue(is((Object)"daily_bible_quote_share"))).inRoot(isDialog())
-                    .check(matches(isDisplayed()));
-                pressBack();
-                onView(withTagValue(is((Object)"day_fathers_quote"))).perform(click());
+                    .perform(ReaderTestActions.safeScrollTo()).check(matches(isDisplayed()))
+                    .check(matches(isAssignableFrom(ImageButton.class)));
+
                 onView(withTagValue(is((Object)"daily_fathers_quote_text"))).inRoot(isDialog())
                     .check(matches(withText(fathers[0].text(en))));
                 onView(withTagValue(is((Object)"daily_fathers_quote_citation"))).inRoot(isDialog())
                     .check(matches(withText(fathers[0].citation(en))));
                 onView(withTagValue(is((Object)"daily_fathers_quote_share"))).inRoot(isDialog())
-                    .check(matches(isDisplayed()));
+                    .perform(ReaderTestActions.safeScrollTo()).check(matches(isDisplayed()))
+                    .check(matches(isAssignableFrom(ImageButton.class)));
                 pressBack();
                 rule.getScenario().onActivity(a->assertEquals(jdn,a.date.jdn));
             }

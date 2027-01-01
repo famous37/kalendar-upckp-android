@@ -228,7 +228,7 @@ public class CalendarUiTest {
                 }
             }
             assertEquals(java.util.Arrays.asList("day_article_entry","day_date_jump","day_bible_quote",
-                "day_fathers_quote","day_feast_calculator","day_name_days","day_share"),tags);
+                "day_feast_calculator","day_name_days","day_share"),tags);
             assertEquals("Перейти до дати",view.getContentDescription());
         });
     }

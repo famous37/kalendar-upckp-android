@@ -20,8 +20,7 @@ final class DayFooterActions {
         ImageButton[] buttons={
             icon(ui,R.drawable.ic_article,"day_article_entry",CalendarArticle.title(a),a::openArticle),
             icon(ui,R.drawable.ic_date_jump,"day_date_jump",en?"Go to date":"Перейти до дати",()->a.picker(date.jdn)),
-            icon(ui,R.drawable.ic_bible_quote,"day_bible_quote",en?"Scripture quotation of the day":"Щоденна цитата зі Святого Письма",()->DailyBibleQuote.open(a,date)),
-            icon(ui,R.drawable.ic_fathers_quote,"day_fathers_quote",en?"Patristic thought of the day":"Святоотцівська думка дня",()->PatristicThought.open(a,date)),
+            icon(ui,R.drawable.ic_bible_quote,"day_bible_quote",en?"Scripture and the Church Fathers":"Святе Письмо й Отці Церкви",()->DailyBibleQuote.open(a,date)),
             icon(ui,R.drawable.ic_calculator,"day_feast_calculator",a.getString(R.string.feast_calculator),()->FeastCalculator.show(a,date.civil[0])),
             icon(ui,R.drawable.ic_name_days,"day_name_days",en?"Prayer list and name days":"Пом’яник та іменини",()->PersonalCalendar.show(a)),
             icon(ui,R.drawable.ic_share,"day_share",a.getString(R.string.share_day),a::share)

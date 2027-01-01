@@ -132,7 +132,7 @@ final class PersonalCalendar {
     }
     private void open(){
         body=ui.page();scroll=ui.scroll(body);
-        panel=new CalendarDialog(a,en?"Prayer list and name days":"Пом’яник та іменини",scroll);
+        panel=new CalendarDialog(a,en?"Prayer list and name days":"Пом’яник та іменини",scroll,CalendarDialog.canPinControls(a.getResources().getConfiguration()));
         panel.action(en?"Add a name":"Додати ім’я",()->CalendarDialog.choose(a,en?"Add to":"Додати до списку",
                 new String[]{category(NAME_DAY),category(HEALTH),category(REPOSE)},-1,
                 i->edit(null,TYPES[i],a.date,"")));
@@ -198,7 +198,7 @@ final class PersonalCalendar {
     private void edit(PersonalEntry old,String type,ChurchDate date,String description){
         boolean named=type.equals(NAME_DAY),repose=type.equals(REPOSE);
         LinearLayout form=ui.page();
-        CalendarDialog sheet=new CalendarDialog(a,category(type),ui.scroll(form));
+        CalendarDialog sheet=new CalendarDialog(a,category(type),ui.scroll(form),CalendarDialog.canPinControls(a.getResources().getConfiguration()));
         EditText name=field(form,en?"Name":"Ім’я",old==null?"":old.name,NAME_LIMIT);
         if(!named)ui.above(form,ui.metadata(en?"Enter the name as it should appear on a prayer slip.":
                 "Запишіть ім’я в родовому відмінку, як для церковної записки.",ui.muted),6);
