@@ -853,7 +853,7 @@ public final class MainActivity extends Activity {
     void resumeArticle(){
         if(screen!=Screen.ARTICLE || articleLastSection<0)return;
         int section=articleLastSection,offset=articleLastScroll;
-        articleSection=section;articleScroll=offset;render();
+        articleSection=section;articleScroll=offset;render();enter(1);
     }
     void showArticleSection(int section) {
         if(screen!=Screen.ARTICLE || section < -1 || section > 4)return;

@@ -81,9 +81,9 @@ final class InfoPages {
         page.addView(ui.link(R.drawable.ic_book,en?"Synaxarion":"Синаксар","",()->SaintLibrary.show(a)));
         page.addView(ui.link(R.drawable.ic_preview,en?"Icon gallery":"Галерея ікон","",()->IconGallery.show(a)));
         page.addView(ui.link(R.drawable.ic_share,en?"Create a card":"Створити листівку",ChurchDate.full(a.date.civil,a.date.locale),()->ShareCard.show(a)));
-        page.addView(ui.link(R.drawable.ic_month,en?"Parish bulletin":"Парафіяльний вісник","",()->ParishBulletin.show(a)));
+        page.addView(ui.link(R.drawable.ic_article,en?"Parish bulletin":"Парафіяльний вісник","",()->ParishBulletin.show(a)));
         page.addView(ui.link(R.drawable.ic_print,en?"Printable calendar · PDF":"Календар для друку · PDF","",()->CalendarPrint.show(a,a.date.jdn)));
-        LinearLayout print=ui.link(R.drawable.ic_print,en?"Prayer book PDF":"Молитовник у PDF","",()->PrayerPrint.show(a));
+        LinearLayout print=ui.link(R.drawable.ic_print,en?"Printable prayer book · PDF":"Молитовник для друку · PDF","",()->PrayerPrint.show(a));
         print.setTag("settings_prayer_print");
         page.addView(print);
         page=section(root,5,R.drawable.ic_bookmark,en?"Data and updates":"Дані й оновлення",en);
@@ -108,7 +108,11 @@ final class InfoPages {
         };
         header.setTag("settings_group_"+id);
         if(android.os.Build.VERSION.SDK_INT>=28)header.setAccessibilityHeading(true);
-        header.setOnClickListener(v->{a.settingsGroups^=mask;update.run();});
+        header.setOnClickListener(v->{
+            a.settingsGroups^=mask;update.run();
+            if(content.getVisibility()==View.VISIBLE)CalendarMotion.results(content);
+            else CalendarMotion.reset(content);
+        });
         update.run();
         root.addView(header);
         root.addView(content);

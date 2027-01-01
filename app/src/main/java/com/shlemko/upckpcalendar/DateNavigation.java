@@ -129,7 +129,7 @@ final class DateNavigation {
         android.content.res.Configuration cfg=a.getResources().getConfiguration();
         // A three-field form needs the same protected footer and IME
         // reservations as the print setup on short or magnified displays.
-        boolean compact=cfg.screenWidthDp>=360&&cfg.screenHeightDp>=480&&cfg.fontScale<=1.3f;
+        boolean compact=CalendarDialog.canPinControls(cfg);
         String title=parish==null?tr("Перейти до дати","Go to date"):tr("Храмове свято","Parish feast");
         CalendarDialog sheet=new CalendarDialog(a,title,a.ui.scroll(content),compact);
         confirm[0]=sheet.action(parish==null?a.getString(R.string.choose):tr("Зберегти","Save"),()->{

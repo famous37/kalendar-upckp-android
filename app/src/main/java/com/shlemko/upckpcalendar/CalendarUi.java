@@ -449,6 +449,7 @@ final class CalendarUi {
         singleFeedback(row);
         row.setFocusable(true);
         row.setOnClickListener(v -> action.run());
+        cancelClickOnDrag(row);
         return row;
     }
 }

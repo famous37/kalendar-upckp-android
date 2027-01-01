@@ -151,8 +151,16 @@ run_calendar_checks print "$ns.CalendarPrintTest,$ns.PrintFormTest#realPrintEntr
 # they do not claim a complete annual lives PDF from the sample.
 run_calendar_checks print_links "$ns.CalendarPrintLivesTest,$ns.CalendarPrintNavigationTest,$ns.PrintLivesTest,$ns.PrintFormTest#livesEditionUsesBookFormatsAndSurvivesRecreation" 8
 run_calendar_checks prayer_print "$ns.PrayerPrintTest" 4
+run_calendar_checks menus "$ns.UnifiedMenusTest" 1
+if "$suite_passed"; then
+    for lang in uk en; do
+        for panel in daily feast settings pdf turns; do
+            capture_app_file "files/menu-$lang-$panel.png" "menu-$lang-$panel.png"
+        done
+    done
+fi
 if ! airplane_on; then record_failure airplane "Final airplane-mode invariant failed"; fi
-printf '\nDevice suite results (117 expected tests):\n'
+printf '\nDevice suite results (118 expected tests):\n'
 cat "$summary"
 if ((${#failed[@]})); then
     echo "::error::Failed device checks or required evidence: ${failed[*]}"

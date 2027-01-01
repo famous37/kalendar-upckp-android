@@ -35,7 +35,8 @@ final class PrayerPrint {
         ProgressBar indicator=new ProgressBar(a,null,android.R.attr.progressBarStyleSmall);
         indicator.setIndeterminate(true);indicator.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(ui.accent));
         indicator.setVisibility(View.GONE);indicator.setContentDescription(tr(en,"Створення PDF","Preparing PDF"));ui.above(body,indicator,4);
-        CalendarDialog dialog=new CalendarDialog(a,tr(en,"Молитовник у PDF","Prayer book PDF"),ui.scroll(body),true);
+        CalendarDialog dialog=new CalendarDialog(a,tr(en,"Молитовник у PDF","Prayer book PDF"),ui.scroll(body),
+            CalendarDialog.canPinControls(a.getResources().getConfiguration()));
         final boolean[] closed={false},busy={false};
         final Future<?>[] task={null};
         final TextView[] buttons={null,null};

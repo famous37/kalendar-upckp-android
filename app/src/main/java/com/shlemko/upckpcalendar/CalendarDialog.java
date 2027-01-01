@@ -367,6 +367,7 @@ final class CalendarDialog {
             ui.singleFeedback(row);
             row.setFocusable(true);
             row.setOnClickListener(v->{sheet.dismiss();callback.accept(index);});
+            ui.cancelClickOnDrag(row);
             body.addView(row,ui.box(MATCH,WRAP));
             ui.rule(body);
         }
