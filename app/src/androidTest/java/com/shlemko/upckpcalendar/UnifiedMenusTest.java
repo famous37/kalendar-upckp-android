@@ -19,7 +19,7 @@ import static org.junit.Assert.*;
 
 /** Exercise the same paths in dark Ukrainian and enlarged light English. */
 public final class UnifiedMenusTest {
-    private static void snapshot(String name)throws Exception{
+    static void snapshot(String name)throws Exception{
         if(!"true".equals(InstrumentationRegistry.getArguments().getString("offlineAudit")))return;
         android.app.Instrumentation test=InstrumentationRegistry.getInstrumentation();
         test.waitForIdleSync();android.os.SystemClock.sleep(350);test.waitForIdleSync();
