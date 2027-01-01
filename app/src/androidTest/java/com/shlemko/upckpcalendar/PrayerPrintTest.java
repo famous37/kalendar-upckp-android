@@ -420,7 +420,25 @@ public final class PrayerPrintTest {
                     if("text".equals(block.type)){witness=ink(block.text);break;}
                 }
                 assertFalse(witness.isEmpty());
-                assertTrue("Prayer text must be selectable in the PDF: "+model.language+" paper="+paper+" expected="+witness.substring(0,Math.min(24,witness.length()))+" actual="+extracted.substring(0,Math.min(250,extracted.length())),extracted.contains(witness.substring(0,Math.min(12,witness.length()))));
+                String sample=witness.substring(0,Math.min(12,witness.length()));
+                if(!extracted.contains(sample)){
+                    StringBuilder fonts=new StringBuilder();
+                    PDResources resources=pdf.getPage(firstBody).getResources();
+                    for(com.tom_roush.pdfbox.cos.COSName key:resources.getFontNames()){
+                        com.tom_roush.pdfbox.pdmodel.font.PDFont face=resources.getFont(key);
+                        fonts.append(face.getName()).append(" ").append(face.toUnicode(2048)).append(" ");
+                        Object map=face.getCOSObject().getDictionaryObject(com.tom_roush.pdfbox.cos.COSName.TO_UNICODE);
+                        if(map instanceof com.tom_roush.pdfbox.cos.COSStream){
+                            try(BufferedReader in=new BufferedReader(new InputStreamReader(
+                                    ((com.tom_roush.pdfbox.cos.COSStream)map).createInputStream(),StandardCharsets.US_ASCII))){
+                                for(String row;(row=in.readLine())!=null;)
+                                    if(row.contains("0800")||row.contains("<0000>"))fonts.append(row).append(" ");
+                            }
+                        }
+                    }
+                    fail("Prayer text must be selectable: "+model.language+" paper="+paper+" expected="+sample+
+                        " fonts="+fonts+" actual="+extracted.substring(0,Math.min(180,extracted.length())));
+                }
             }
         }finally{prepared.file.delete();}
     }
