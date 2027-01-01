@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 test "$(adb shell getprop ro.kernel.qemu | tr -d '\r')" = 1
-app=com.shlemko.upckpcalendar.beta.personaltest
+app=com.shlemko.upckpcalendar.beta.alpha15.personaltest
 ns=com.shlemko.upckpcalendar
 out="$RUNNER_TEMP/device"
 mkdir -p "$out"
