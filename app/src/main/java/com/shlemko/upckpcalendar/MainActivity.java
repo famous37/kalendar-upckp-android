@@ -80,6 +80,7 @@ public final class MainActivity extends Activity {
     private int safeTop,safeBottom;
     private boolean keyboardVisible, horizontalTabs;
     private View pageView;
+    private MonthPage monthPage;
     private BrowsePage browse;
     private SourceYear2018 readings;
 
@@ -499,9 +500,9 @@ public final class MainActivity extends Activity {
         if(screen!=Screen.PRAYERBOOK)toolbar();
         navigation();
         CalendarMotion.reset(pageView);
-        stage.removeAllViews();
+        stage.removeAllViews();monthPage=null;
         switch (screen) {
-            case MONTH: pageView = new MonthPage(this).build(); break;
+            case MONTH: monthPage=new MonthPage(this);pageView=monthPage.build(); break;
             case SEARCH: case FAVORITES: pageView = browse.build(screen == Screen.SEARCH); break;
             case SETTINGS: pageView = new InfoPages(this).settings(); break;
             case ABOUT: pageView = new InfoPages(this).about(); break;
@@ -571,6 +572,7 @@ public final class MainActivity extends Activity {
     }
     void previewMonthDay(int jdn) {
         if (!DateNavigation.supported(jdn)) return;
+        if(screen==Screen.MONTH&&monthPage!=null&&monthPage.select(jdn))return;
         remember(); monthAnchor=jdn; render();
     }
     void turnMonth(int step) {
@@ -585,11 +587,12 @@ public final class MainActivity extends Activity {
         monthAnchor=Math.max(DateNavigation.MIN,Math.min(DateNavigation.MAX,candidate));
         monthScroll=0;monthHorizontal=0;render();enter(step);stage.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
     }
-    private boolean inNarrowGrid(float screenY) {
+    private boolean inNarrowGrid(float screenX,float screenY) {
         View grid=stage.findViewById(R.id.narrow_month);
         if(grid==null) return false;
         android.graphics.Rect visible=new android.graphics.Rect();
-        return grid.getGlobalVisibleRect(visible) && screenY>=visible.top && screenY<visible.bottom;
+        int[] origin=new int[2];grid.getRootView().getLocationOnScreen(origin);
+        return grid.getGlobalVisibleRect(visible)&&visible.contains((int)screenX-origin[0],(int)screenY-origin[1]);
     }
     /** Selectable prayer paragraphs keep Android's own selection gestures.
      * A quick rightward pan remains available when nothing is selected. */
@@ -645,7 +648,7 @@ public final class MainActivity extends Activity {
                 swipeEligible=(screen==Screen.DAY||screen==Screen.MONTH||screen==Screen.ARTICLE||prayerReader)
                     && downY>=top && downY<bottom && downX>loc[0]+ui.dp(24)
                     && downX<loc[0]+stage.getWidth()-ui.dp(24)
-                    && (screen!=Screen.MONTH||!inNarrowGrid(downY))
+                    && (screen!=Screen.MONTH||!inNarrowGrid(downX,downY))
                     && (!prayerReader||(!keyboardVisible&&!prayerSelectionActive(pageView)&&!prayerControlAt(pageView,downX,downY)));
                 break;
             }
@@ -670,7 +673,7 @@ public final class MainActivity extends Activity {
                 if(e.getEventTime()-e.getDownTime()>=android.view.ViewConfiguration.getLongPressTimeout()){
                     swipeEligible=false;break;
                 }
-                if(x>=Math.max(slop*2,ui.dp(16)) && x>1.8f*y){
+                if(x>=Math.max(slop*2,ui.dp(screen==Screen.MONTH?30:16)) && x>1.8f*y){
                     horizontalGesture=true;
                     MotionEvent cancel=MotionEvent.obtain(e);cancel.setAction(MotionEvent.ACTION_CANCEL);
                     super.dispatchTouchEvent(cancel);cancel.recycle();

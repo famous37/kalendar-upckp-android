@@ -121,7 +121,7 @@ fi
 
 # Original navigation, actual airplane-mode asset loading and new widget
 # rendering at real Android sizes (including the new daily quotations).
-run_calendar_checks navigation "$ns.CalendarNavigationPolishTest#relatedCommemorationsBackAndReturnAfterRecreation,$ns.CalendarNavigationPolishTest#pickerRejectsCivilCenturyLeapAndAcceptsJulianLeap,$ns.CalendarNavigationPolishTest#searchBackRetainsYearAndFixedBookmarkStaysInThatCivilYear,$ns.CalendarNavigationPolishTest#monthPickerKeepsTheSelectedDayWhenDatesAreConfirmedUnchanged,$ns.OfflineCalendarTest,$ns.LocalePreferenceTest,$ns.CommemorationUiTest,$ns.LifeShareIntentTest,$ns.DayQuoteActionsTest" 11
+run_calendar_checks navigation "$ns.CalendarNavigationPolishTest#relatedCommemorationsBackAndReturnAfterRecreation,$ns.CalendarNavigationPolishTest#pickerRejectsCivilCenturyLeapAndAcceptsJulianLeap,$ns.CalendarNavigationPolishTest#searchBackRetainsYearAndFixedBookmarkStaysInThatCivilYear,$ns.CalendarNavigationPolishTest#monthPickerKeepsTheSelectedDayWhenDatesAreConfirmedUnchanged,$ns.OfflineCalendarTest,$ns.LocalePreferenceTest,$ns.CommemorationUiTest,$ns.LifeShareIntentTest,$ns.DayQuoteActionsTest,$ns.MonthGeometryTest" 13
 run_calendar_checks widgets "$ns.DayWidgetRenderingTest,$ns.MonthWidgetRenderingTest,$ns.WidgetHighlightsLayoutTest,$ns.DailyThoughtWidgetTest,$ns.BibleQuoteWidgetRenderingTest" 7
 
 run_calendar_checks print "$ns.CalendarPrintTest,$ns.PrintFormTest#realPrintEntryKeepsActionsVisibleAndSettingsAcrossRecreation,$ns.PrintFormTest#tallFormAndNumericKeyboardDoNotHideFooter" 15
@@ -131,7 +131,7 @@ run_calendar_checks print "$ns.CalendarPrintTest,$ns.PrintFormTest#realPrintEntr
 run_calendar_checks print_links "$ns.CalendarPrintLivesTest,$ns.CalendarPrintNavigationTest,$ns.PrintLivesTest,$ns.PrintFormTest#livesEditionUsesBookFormatsAndSurvivesRecreation" 8
 run_calendar_checks prayer_print "$ns.PrayerPrintTest" 2
 if ! airplane_on; then record_failure airplane "Final airplane-mode invariant failed"; fi
-printf '\nDevice suite results (111 expected tests):\n'
+printf '\nDevice suite results (113 expected tests):\n'
 cat "$summary"
 if ((${#failed[@]})); then
     echo "::error::Failed device checks or required evidence: ${failed[*]}"

@@ -41,4 +41,23 @@ public class MonthGeometryTest {
             }
         });
     }
+
+    @Test public void repeatedTapsKeepGridAndOpenOnlyTheSelectedDate(){
+        activity.getScenario().onActivity(a->{
+            a.monthAnchor=CalendarMath.gregorianToJdn(2026,12,7);
+            a.navigate(MainActivity.Screen.MONTH);
+        });
+        View[] grid={null};
+        activity.getScenario().onActivity(a->grid[0]=a.findViewById(R.id.month_grid));
+        for(int day:new int[]{8,9,10,9,7}){
+            onView(withTagValue(org.hamcrest.Matchers.is((Object)("month_day_"+day)))).perform(click());
+            activity.getScenario().onActivity(a->{
+                assertSame(grid[0],a.findViewById(R.id.month_grid));
+                assertEquals(CalendarMath.gregorianToJdn(2026,12,day),a.monthAnchor);
+                for(int i=1;i<=31;i++)assertEquals(i==day,grid[0].findViewWithTag("month_day_"+i).isSelected());
+            });
+        }
+        onView(withText(R.string.open_day)).perform(ReaderTestActions.safeScrollTo(),click());
+        activity.getScenario().onActivity(a->assertEquals(CalendarMath.gregorianToJdn(2026,12,7),a.date.jdn));
+    }
 }

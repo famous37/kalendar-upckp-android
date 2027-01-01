@@ -15,6 +15,8 @@ final class MonthPage {
     private final int year,month,start;
     private final boolean fixedCellWidth;
     private final int cellWidth;
+    private final android.util.SparseArray<LinearLayout> dates=new android.util.SparseArray<>();
+    private LinearLayout preview;
     MonthPage(MainActivity a) {
         this.a=a; ui=a.ui;
         int width=a.getResources().getConfiguration().screenWidthDp;
@@ -79,18 +81,8 @@ final class MonthPage {
             narrow.addView(grid,new HorizontalScrollView.LayoutParams(ui.dp(7*cellWidth),WRAP));
             narrow.setHorizontalScrollBarEnabled(true);page.addView(narrow);
         } else page.addView(grid);
-        ChurchDate selected=new ChurchDate(a.monthAnchor);
-        LinearLayout preview=ui.column();ui.pad(preview,14,9,14,5);
-        ui.card(preview);
-        TextView previewDate=ui.metadata(selected.weekday()+" · "+CalendarPreferences.datePair(a,selected,false),ui.accent);
-        previewDate.setContentDescription(selected.weekday()+", "+CalendarPreferences.datePair(a,selected,true));
-        preview.addView(previewDate);
-        CalendarData.Day selectedRecord=selected.record(a.data);
-        for(String name:CommemorationUi.titles(selected,selectedRecord))
-            ui.above(preview,ui.editorialTitle(name,CalendarUi.SECTION_SP,ui.ink),4);
-        TextView open=ui.button(a.getString(R.string.open_day),()->a.selectDay(selected.jdn));
-        open.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);ui.pad(open,0,2,0,2);
-        open.setBackground(ui.pressed(0,RADIUS_SM,0));ui.singleFeedback(open);preview.addView(open);
+        preview=ui.column();ui.pad(preview,14,9,14,5);
+        ui.card(preview);updatePreview();
         ui.above(page,preview,10);
         page.addView(ui.link(R.drawable.ic_info,a.getString(R.string.legend),"",()->CalendarDialog.message(a,a.getString(R.string.legend),a.getString(R.string.legend_text))));
         page.addView(ui.link(R.drawable.ic_calculator,a.getString(R.string.feast_calculator),"",()->InfoPages.pascha(a,year)));
@@ -104,6 +96,43 @@ final class MonthPage {
             ui.rule(page);
         }
         return ui.scroll(page);
+    }
+    private void updatePreview(){
+        ChurchDate selected=new ChurchDate(a.monthAnchor);
+        preview.removeAllViews();
+        TextView previewDate=ui.metadata(selected.weekday()+" · "+CalendarPreferences.datePair(a,selected,false),ui.accent);
+        previewDate.setContentDescription(selected.weekday()+", "+CalendarPreferences.datePair(a,selected,true));
+        preview.addView(previewDate);
+        CalendarData.Day selectedRecord=selected.record(a.data);
+        for(String name:CommemorationUi.titles(selected,selectedRecord))
+            ui.above(preview,ui.editorialTitle(name,CalendarUi.SECTION_SP,ui.ink),4);
+        TextView open=ui.button(a.getString(R.string.open_day),()->a.selectDay(selected.jdn));
+        open.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);ui.pad(open,0,2,0,2);
+        open.setBackground(ui.pressed(0,RADIUS_SM,0));ui.singleFeedback(open);preview.addView(open);
+    }
+    // Keep the live grid, focus, touch targets and both scroll positions.
+    boolean select(int jdn){
+        LinearLayout old=dates.get(a.monthAnchor),next=dates.get(jdn);
+        if(old==null||next==null)return false;
+        if(old==next)return true;
+        ChurchDate day=new ChurchDate(jdn);
+        if(CalendarPreferences.readBoolean(a.prefs,"seasonal",false)&&
+            DayAppearance.accent(day,ui.dark,Color.parseColor(ThemeTokens.accent(ui.dark)))!=ui.accent)return false;
+        ChurchDate previous=new ChurchDate(a.monthAnchor);
+        a.monthAnchor=jdn;
+        int today=ChurchDate.today();
+        style(old,previous,today);style(next,day,today);
+        updatePreview();CalendarMotion.results(preview);
+        return true;
+    }
+    private void style(LinearLayout v,ChurchDate d,int today){
+        boolean selected=d.jdn==a.monthAnchor,current=d.jdn==today,great=DayAppearance.great(d);
+        v.setSelected(selected);
+        v.setBackground(ui.pressed(selected?WINE:0,RADIUS_MD,current?(selected?GOLD:ui.accent):0));
+        ((TextView)v.getChildAt(0)).setTextColor(selected?PAPER:great||Math.floorMod(d.jdn,7)==6?ui.accent:ui.ink);
+        if(v.getChildCount()==3)((TextView)v.getChildAt(1)).setTextColor(selected?PAPER:ui.muted);
+        Marks marks=(Marks)v.getChildAt(v.getChildCount()-1);
+        marks.gold=selected||ui.dark?GOLD:0xff825718;marks.ink=selected?PAPER:ui.muted;marks.invalidate();
     }
     private LinearLayout.LayoutParams cellParams(int height) {
         // A horizontal scroller measures its child with an unspecified width.
@@ -120,12 +149,12 @@ final class MonthPage {
         v.addView(new Marks(a,ui,great,false,false,selected),ui.box(26,6));
         v.setContentDescription(d.weekday()+", "+ChurchDate.full(d.civil)+", "+CalendarPreferences.label(a)+", "+ChurchDate.format(d.old)
             +(current?", "+a.getString(R.string.today):"")+(great?", "+a.getString(R.string.great_feast):""));
-        v.setFocusable(true);v.setSelected(selected);v.setOnClickListener(view->a.previewMonthDay(d.jdn));
+        dates.put(d.jdn,v);v.setTag("month_day_"+d.civil[2]);v.setFocusable(true);v.setSelected(selected);v.setOnClickListener(view->{if(view.isAttachedToWindow())a.previewMonthDay(d.jdn);});
         return v;
     }
     private static final class Marks extends View {
         final boolean great,fast,free;final Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG);final Path diamond=new Path();
-        final int gold,ink;
+        int gold,ink;
         Marks(MainActivity a,CalendarUi ui,boolean great,boolean fast,boolean free,boolean selected) {
             super(a);this.great=great;this.fast=fast;this.free=free;
             gold=selected||ui.dark?GOLD:0xff825718;ink=selected?PAPER:ui.muted;
