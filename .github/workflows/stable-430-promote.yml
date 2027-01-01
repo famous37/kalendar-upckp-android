@@ -1,0 +1,81 @@
+name: Publish verified Calendar 4.3.0
+on:
+  push:
+    branches: ['release/4.3.0']
+    paths: ['.github/workflows/stable-430-promote.yml']
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: publish-calendar-stable-430
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'famous37/kalendar-upckp-android'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      SOURCE: '329dad9a8a2c35ab53decbe458eb8124c74b6d0a'
+      PACKAGE_RUN: '53138898030'
+      TEST_RUN: '53138897960'
+      ARCHIVE_ID: '18401906444'
+      ARCHIVE_SHA256: '74a5bf55cedd31ebcbf92eabed7570383c3aaa85ea6a7dc6e9d251d18481b1e3'
+      PINNED_CERT: '404e1b254a634b5fd4f0c2d5d97dff53524accaf97edb5296fe30243dbc83e49'
+      APK_SHA256: '314b8641d6982dabbb3388ba0cb9395fa7b64d356146ab311af04655cface559'
+      AAB_SHA256: '620f3759a09a64b11aebbb7a73c23e55e2e48e9ac6eae1c8f01a102fadebffe4'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Check source, test results and signed archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "$SOURCE"
+          git diff --exit-code "$SOURCE" HEAD -- . ':(exclude)README.md' ':(exclude).github/workflows/stable-430-promote.yml'
+          repo="repos/$GITHUB_REPOSITORY"
+          for run in "$PACKAGE_RUN" "$TEST_RUN"; do
+            gh api "$repo/actions/runs/$run" | jq -e --arg sha "$SOURCE" \
+              '.head_sha == $sha and .event == "push" and .head_branch == "dev/calendar-next" and .conclusion == "success"'
+          done
+          gh api "$repo/actions/artifacts/$ARCHIVE_ID" | jq -e --arg hash "sha256:$ARCHIVE_SHA256" --arg run "$PACKAGE_RUN" \
+            '.name == "verified-stable-430" and (.workflow_run.id | tostring) == $run and .digest == $hash and .expired == false'
+          gh api "$repo/actions/artifacts/$ARCHIVE_ID/zip" > "$RUNNER_TEMP/verified-430.zip"
+          echo "$ARCHIVE_SHA256  $RUNNER_TEMP/verified-430.zip" | sha256sum --check
+          unzip -qo "$RUNNER_TEMP/verified-430.zip" -d signed
+      - name: Check signatures, offline texts and public filenames
+        run: |
+          set -euo pipefail
+          (cd signed && sha256sum -c SHA256SUMS.txt)
+          echo "$APK_SHA256  signed/calendar.apk" | sha256sum --check
+          echo "$AAB_SHA256  signed/calendar.aab" | sha256sum --check
+          test "$(cat signed/certificate-sha256.txt)" = "$PINNED_CERT"
+          signer="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)"
+          "$signer" verify --print-certs signed/calendar.apk > "$RUNNER_TEMP/cert.txt"
+          grep -F "certificate SHA-256 digest: $PINNED_CERT" "$RUNNER_TEMP/cert.txt"
+          jarsigner -J-Duser.language=en -verify signed/calendar.aab > "$RUNNER_TEMP/bundle.txt"
+          grep -Fq 'jar verified.' "$RUNNER_TEMP/bundle.txt"
+          test "$(keytool -printcert -rfc -jarfile signed/calendar.aab | openssl x509 -outform DER | sha256sum | cut -d' ' -f1)" = "$PINNED_CERT"
+          python3 tools/verify-decade-apk.py signed/calendar.apk
+          mkdir release
+          cp signed/calendar.apk release/Tserkovnyi-Kalendar-4.3.0-signed.apk
+          cp signed/calendar.aab release/Tserkovnyi-Kalendar-4.3.0-signed.aab
+          cp signed/certificate-sha256.txt release/
+          (cd release && sha256sum *.apk *.aab > SHA256SUMS.txt && sha256sum -c SHA256SUMS.txt)
+      - name: Publish the tested packages and bilingual release notes once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)" = v4.2.4-r2
+          if gh release view v4.3.0 >/dev/null 2>&1 || gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v4.3.0" >/dev/null 2>&1; then
+            echo 'Existing release or tag. Will not overwrite.' >&2
+            exit 1
+          fi
+          gh release create v4.3.0 release/*.apk release/*.aab release/SHA256SUMS.txt release/certificate-sha256.txt \
+            --target "$GITHUB_SHA" --latest --title "Церковний календар 4.3.0 · Orthodox Church Calendar" \
+            --notes-file RELEASE_NOTES_4.3.0.md
+          gh release view v4.3.0 --json isDraft,isPrerelease,assets \
+            | jq -e '.isDraft == false and .isPrerelease == false and (.assets | length) == 4'
