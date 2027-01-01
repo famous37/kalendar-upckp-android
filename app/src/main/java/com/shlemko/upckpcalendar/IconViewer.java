@@ -65,7 +65,7 @@ final class IconViewer {
         dialog.setContentView(root);
         Window window = dialog.getWindow();
         window.setBackgroundDrawable(new ColorDrawable(ui.bg));
-        window.setWindowAnimations(R.style.CalendarFullMotion);
+        window.setWindowAnimations(CalendarMotion.enabled(a)?R.style.CalendarFullMotion:0);
         SystemBars.configureFullscreenDialog(window,ui);
         SystemBars.listen(root,(left,topInset,right,bottomInset,keyboard)->{
             boolean edge=Build.VERSION.SDK_INT>=30;
@@ -73,7 +73,7 @@ final class IconViewer {
             CalendarDialog.padIfChanged(header,0,edge?topInset:0,0,0);
             CalendarDialog.padIfChanged(footer,0,0,0,edge&&keyboard<=bottomInset?bottomInset:0);
         });
-        dialog.show();
+        dialog.show();a.trackCalendarDialog(dialog);
         SystemBars.configureFullscreenDialog(window,ui);
         root.requestApplyInsets();
         Artwork.load(art,work,true,()->{
@@ -101,7 +101,7 @@ final class IconViewer {
         credit.setTextIsSelectable(true);body.addView(credit);
         String changes=en?work.changesEn:work.changes;
         if(!changes.isEmpty())a.ui.above(body,a.ui.body(changes,a.ui.muted),8);
-        CalendarDialog details=new CalendarDialog(a,Artwork.title(work),a.ui.scroll(body));
+        CalendarDialog details=CalendarDialog.panel(a,Artwork.title(work),a.ui.scroll(body));
         details.action(en?"Source":"Джерело",()->ExternalLinks.open(a,work.source));
         if(ExternalLinks.allowed(work.licenseUrl,true))details.action(en?"License":"Ліцензія",()->ExternalLinks.open(a,work.licenseUrl));
         details.show();

@@ -197,7 +197,7 @@ public final class LocalBackup {
         boolean en=english(a);
         CalendarUi ui=a.ui;
         LinearLayout body=ui.page();
-        CalendarDialog dialog=new CalendarDialog(a,en?"Local backup":"Резервна копія",ui.scroll(body));
+        CalendarDialog dialog=CalendarDialog.panel(a,en?"Local backup":"Резервна копія",ui.scroll(body));
         ui.heading(body,en?"Prayer list, name days, favourites, settings and reminders":"Пом’яник, іменини, вибране, налаштування й нагадування");
         ui.above(body,ui.body(en?"The calendar stores these records on this device. Save a copy before changing devices, clearing app data or uninstalling the app.":
                 "Календар зберігає записи на цьому пристрої. Перш ніж змінити пристрій, очистити дані чи видалити застосунок, збережіть копію.",ui.ink),10);
@@ -218,7 +218,7 @@ public final class LocalBackup {
         boolean en=english(a);
         CalendarUi ui=a.ui;
         LinearLayout body=ui.page();
-        CalendarDialog sheet=new CalendarDialog(a,en?"Review additions":"Перегляд доповнень",ui.scroll(body));
+        CalendarDialog sheet=CalendarDialog.panel(a,en?"Review additions":"Перегляд доповнень",ui.scroll(body));
         ui.heading(body,(en?"New entries · ":"Нових записів · ")+changes.added);
         int count=changes.combined.entries.size();
         for(int i=count-changes.added;i<Math.min(count,count-changes.added+5);i++){

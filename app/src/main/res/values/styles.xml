@@ -13,7 +13,7 @@
     <style name="AppTheme" parent="@style/AppThemeBase" />
     <style name="AppThemeDark" parent="android:style/Theme.Material.NoActionBar">
         <item name="android:fontFamily">sans-serif</item>
-        <item name="android:colorAccent">#C9AD83</item>
+        <item name="android:colorAccent">#DDC39D</item>
         <item name="android:colorControlHighlight">#28DDC39D</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowActionModeOverlay">true</item>
@@ -32,7 +32,7 @@
     </style>
     <style name="CalendarCompactDark" parent="android:style/Theme.Material.Dialog.NoActionBar">
         <item name="android:fontFamily">sans-serif</item>
-        <item name="android:colorAccent">#C9AD83</item>
+        <item name="android:colorAccent">#DDC39D</item>
         <item name="android:colorControlHighlight">#28DDC39D</item>
         <item name="android:windowLightStatusBar">false</item>
     </style>

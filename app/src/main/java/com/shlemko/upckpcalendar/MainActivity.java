@@ -75,6 +75,10 @@ public final class MainActivity extends Activity {
     int articleSection=-1;
     private int articleLastSection=-1, articleLastScroll;
     private int observedToday, lastMonthDay;
+    private static final long CALENDAR_PROCESS=System.nanoTime();
+    private boolean returnToToday, externalActivity;
+    private final Set<android.app.Dialog> calendarDialogs=
+        Collections.newSetFromMap(new java.util.WeakHashMap<android.app.Dialog,Boolean>());
     private LinearLayout root, bar, tabs;
     private FrameLayout stage;
     private int safeTop,safeBottom;
@@ -108,15 +112,10 @@ public final class MainActivity extends Activity {
             return;
         }
         observedToday = ChurchDate.today();
-        int previous=CalendarPreferences.selectedDay(prefs,observedToday);
-        int last=previous;
-        if (last == CalendarPreferences.readInt(prefs,"seen_today",observedToday) || getIntent().getBooleanExtra("open_today", false)) last = observedToday;
+        // A launch is a fresh calendar, not the last day saved by an older build.
+        // Dated notifications and widgets still have priority over today.
         int reminderDay=DailyReminder.targetDay(getIntent());
-        if (reminderDay!=0) last=reminderDay;
-        date = new ChurchDate(last);
-        boolean sameDay=last==previous;
-        dayFirst=sameDay?Math.max(0,CalendarPreferences.readInt(prefs,"day_first",0)):0;
-        dayScroll=sameDay && prefs.contains("day_first")?CalendarPreferences.readInt(prefs,"last_scroll",0):0;
+        date = new ChurchDate(reminderDay!=0?reminderDay:observedToday);
         monthAnchor = date.jdn;
         lastMonthDay=date.jdn;
         if (saved != null) {
@@ -147,6 +146,10 @@ public final class MainActivity extends Activity {
                     relatedHistory.addLast(new int[]{related[i],Math.max(0,related[i+1]),related[i+2]});
             searchFirst=saved.getInt("searchFirst");searchTop=saved.getInt("searchTop");
             savedFirst=saved.getInt("savedFirst");savedTop=saved.getInt("savedTop");
+            // Android may recreate a stopped task in a new process from its
+            // Bundle. Rotation and theme changes in this process keep position.
+            if(saved.getLong("calendarProcess",CALENDAR_PROCESS)!=CALENDAR_PROCESS
+                    &&saved.getBoolean("plainCalendar",false))resetCalendarDate();
         }
         ui = new CalendarUi(this);
         browse = new BrowsePage(this);
@@ -956,6 +959,8 @@ public final class MainActivity extends Activity {
             out.putBundle("calendarPrintForm",calendarPrintForm.get());
         if (date == null) return;
         remember();
+        out.putLong("calendarProcess",CALENDAR_PROCESS);
+        out.putBoolean("plainCalendar",plainCalendar());
         out.putLong("settingsSession",settingsSession);
         out.putInt("settingsGroups",settingsGroups);
         out.putInt("lastMonthDay",lastMonthDay);out.putInt("monthScroll",monthScroll);out.putInt("settingsScroll",settingsScroll);
@@ -971,8 +976,42 @@ public final class MainActivity extends Activity {
         out.putString("articleOrigin",articleOrigin.name()); out.putInt("articleScroll",articleScroll); out.putInt("articleSection",articleSection);
         out.putString("query", query); out.putInt("browseFirst", browseFirst); out.putInt("browseTop", browseTop);
     }
+    void trackCalendarDialog(android.app.Dialog dialog){calendarDialogs.add(dialog);}
+    private boolean focusedWorkflow(){
+        if(externalActivity||pendingCalendarPrint!=null||calendarPrintForm!=null)return true;
+        for(android.app.Dialog dialog:calendarDialogs)if(dialog.isShowing())return true;
+        return false;
+    }
+    private boolean plainCalendar(){
+        return (screen==Screen.DAY||screen==Screen.MONTH)&&!focusedWorkflow();
+    }
+    private void resetCalendarDate(){
+        observedToday=ChurchDate.today();
+        date=new ChurchDate(observedToday);
+        monthAnchor=lastMonthDay=observedToday;
+        dayFirst=dayScroll=monthScroll=monthHorizontal=0;
+        relatedHistory.clear();
+        screen=detailOrigin=Screen.DAY;
+    }
+    // A chooser, PDF viewer or file picker is part of the current task.
+    // Only mark successful launches, including those owned by export fragments.
+    @Override public void startActivityForResult(Intent intent,int request,Bundle options){
+        super.startActivityForResult(intent,request,options);
+        externalActivity=true;
+    }
+    @Override @SuppressWarnings("deprecation")
+    public void startActivityFromFragment(android.app.Fragment fragment,Intent intent,int request,Bundle options){
+        super.startActivityFromFragment(fragment,intent,request,options);
+        externalActivity=true;
+    }
     @Override protected void onResume() {
         super.onResume();
+        if(returnToToday&&date!=null&&plainCalendar()){
+            resetCalendarDate();
+            render();
+        }
+        returnToToday=false;
+        externalActivity=false;
         if (date!=null) DailyReminder.recoverOnResume(this);
     }
     @Override protected void onPause() {
@@ -987,10 +1026,13 @@ public final class MainActivity extends Activity {
         super.onNewIntent(intent);
         setIntent(intent);
         int target=DailyReminder.targetDay(intent);
+        if(target==0&&Intent.ACTION_MAIN.equals(intent.getAction())&&intent.hasCategory(Intent.CATEGORY_LAUNCHER)
+                &&date!=null&&plainCalendar())returnToToday=true;
         if (target==0 && intent.getBooleanExtra("open_today",false)) target=ChurchDate.today();
         if (target!=0 && date!=null) {
             // The activity might have been stopped across midnight. Do not advance
             // the selected reminder to today's date in onStart().
+            returnToToday=false;
             observedToday=ChurchDate.today();
             detailOrigin = Screen.DAY;
             relatedHistory.clear();
@@ -1007,6 +1049,7 @@ public final class MainActivity extends Activity {
         boolean bible=intent.getBooleanExtra("open_daily_bible_quote",false);
         boolean gospel=intent.getBooleanExtra("open_gospel_readings",false);
         if(!thought&&!bible&&!gospel)return;
+        returnToToday=false;
         intent.removeExtra("open_daily_thought");
         intent.removeExtra("open_daily_bible_quote");
         intent.removeExtra("open_gospel_readings");
@@ -1060,7 +1103,8 @@ public final class MainActivity extends Activity {
         // Background/close starts a fresh settings view next time. During a
         // theme/font/language recreation or a system PDF picker, preserve the
         // active editor's transient state rather than collapsing mid-task.
-        if(!isChangingConfigurations()&&pendingCalendarPrint==null){
+        returnToToday=!isChangingConfigurations()&&!isFinishing()&&plainCalendar();
+        if(!isChangingConfigurations()&&!focusedWorkflow()){
             resetSettingsOnStart=screen==Screen.SETTINGS&&(settingsGroups!=0||settingsScroll!=0);
             settingsGroups=0;settingsScroll=0;settingsSession++;
         }

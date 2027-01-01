@@ -271,7 +271,7 @@ final class PersonalCalendar {
     private void confirm(PersonalEntry e,CalendarDialog editor){
         LinearLayout box=ui.page();
         box.addView(ui.body(e.name+" · "+category(e.type),ui.ink));
-        CalendarDialog check=new CalendarDialog(a,en?"Remove this entry?":"Вилучити цей запис?",ui.scroll(box),true);
+        CalendarDialog check=CalendarDialog.panel(a,en?"Remove this entry?":"Вилучити цей запис?",ui.scroll(box));
         check.action(en?"Remove":"Вилучити",()->{if(write(e,null)){check.dismiss();editor.dismiss();}});
         check.secondaryAction(en?"Cancel":"Скасувати",check::dismiss);
         display(check);

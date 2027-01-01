@@ -11,6 +11,7 @@ import android.widget.FrameLayout;
 
 /** Render the viewport once. Only the strips behind the chrome get GPU blur. */
 final class GlassFrame extends FrameLayout {
+    static final int BLUR_DP=12;
     private final int paper;
     private final int foot;
     private View upper,lower;
@@ -67,7 +68,7 @@ final class GlassFrame extends FrameLayout {
         final RenderNode lower=new RenderNode("Footer frost");
         final int bleed;
         Frost(float density){
-            float radius=11*density;
+            float radius=BLUR_DP*density;
             bleed=(int)Math.ceil(2*radius);
             RenderEffect effect=RenderEffect.createBlurEffect(radius,radius,Shader.TileMode.CLAMP);
             upper.setRenderEffect(effect);

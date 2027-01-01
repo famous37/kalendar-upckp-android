@@ -26,6 +26,10 @@ final class CalendarDialog {
     private final boolean compact;
     private TextView primary,secondary;
     private boolean pairNormallyHorizontal,compactEditing;
+    /** Short decisions stay over their context. Readers use the full viewport. */
+    static CalendarDialog panel(MainActivity a,String title,View content){
+        return new CalendarDialog(a,title,content,canPinControls(a.getResources().getConfiguration()));
+    }
     CalendarDialog(MainActivity a,String title,View content) {
         this(a,title,content,false);
     }
@@ -120,7 +124,7 @@ final class CalendarDialog {
         dialog.setContentView(root);
         Window w=dialog.getWindow();
         w.setBackgroundDrawable(new ColorDrawable(compact?android.graphics.Color.TRANSPARENT:ui.bg));
-        w.setWindowAnimations(compact?R.style.CalendarCompactMotion:R.style.CalendarFullMotion);
+        w.setWindowAnimations(CalendarMotion.enabled(a)?(compact?R.style.CalendarCompactMotion:R.style.CalendarFullMotion):0);
         w.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE|WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN);
         if(compact){
             w.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
@@ -128,7 +132,7 @@ final class CalendarDialog {
             if (android.os.Build.VERSION.SDK_INT >= 31 && frosted) {
                 w.addFlags(WindowManager.LayoutParams.FLAG_BLUR_BEHIND);
                 WindowManager.LayoutParams params=w.getAttributes();
-                params.setBlurBehindRadius(ui.dp(12));
+                params.setBlurBehindRadius(ui.dp(GlassFrame.BLUR_DP));
                 w.setAttributes(params);
             }
             w.setGravity(Gravity.CENTER);
@@ -283,6 +287,10 @@ final class CalendarDialog {
             actions.getChildAt(i).setLayoutParams(p);
         }
     }
+    void beforeActions(View view){
+        LinearLayout footer=(LinearLayout)actions.getParent();
+        footer.addView(view,footer.indexOfChild(actions),ui.box(MATCH,WRAP));
+    }
     void dismiss(){dialog.dismiss();}
     static void time(MainActivity a,int minutes,IntConsumer callback){
         CalendarUi ui=a.ui;
@@ -299,9 +307,9 @@ final class CalendarDialog {
             f.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(2)});
             f.setText(String.format(java.util.Locale.ROOT,"%02d",values[i]));
             f.setContentDescription(labels[i]);f.setSelectAllOnFocus(true);
-            ui.above(body,ui.text(labels[i],BODY_SP,ui.muted),10);ui.above(body,f,4);
+            ui.above(body,ui.metadata(labels[i],ui.muted),10);ui.above(body,f,4);
         }
-        CalendarDialog sheet=new CalendarDialog(a,a.getString(R.string.reminder_time),ui.scroll(body),true);
+        CalendarDialog sheet=panel(a,a.getString(R.string.reminder_time),ui.scroll(body));
         TextView error=ui.text("",BODY_SP,ui.accent);ui.above(body,error,8);
         TextView save=sheet.action(a.getString(R.string.choose),()->{
             int h=Integer.parseInt(hour.getText().toString()),m=Integer.parseInt(minute.getText().toString());
@@ -326,9 +334,12 @@ final class CalendarDialog {
     }
     void show(){
         dialog.show();
+        ((MainActivity)ui.activity).trackCalendarDialog(dialog);
         Window w=dialog.getWindow();
         if(compact){
-            int width=Math.min(ui.dp(480),Math.max(ui.dp(1),ui.activity.getResources().getDisplayMetrics().widthPixels-ui.dp(24)));
+            int available=Math.min(ui.activity.getResources().getDisplayMetrics().widthPixels,
+                ui.dp(ui.activity.getResources().getConfiguration().screenWidthDp));
+            int width=Math.min(ui.dp(480),Math.max(ui.dp(1),available-ui.dp(24)));
             w.setLayout(width,WRAP);
         }else{
             SystemBars.configureFullscreenDialog(w,ui);
@@ -345,12 +356,12 @@ final class CalendarDialog {
         text.setLineSpacing(a.ui.dp(2),1.12f);
         text.setTextIsSelectable(true);
         body.addView(text);
-        new CalendarDialog(a,title,a.ui.scroll(body),message.length()<900).show();
+        new CalendarDialog(a,title,a.ui.scroll(body),message.length()<900&&canPinControls(a.getResources().getConfiguration())).show();
     }
     static void choose(MainActivity a,String title,String[] options,int selected,IntConsumer callback){
         CalendarUi ui=a.ui;
         LinearLayout body=ui.page();
-        CalendarDialog sheet=new CalendarDialog(a,title,ui.scroll(body),true);
+        CalendarDialog sheet=panel(a,title,ui.scroll(body));
         for(int i=0;i<options.length;i++){
             final int index=i;
             LinearLayout row=ui.row();
