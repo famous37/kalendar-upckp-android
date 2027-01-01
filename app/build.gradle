@@ -72,7 +72,8 @@ dependencies {
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.7.0'
 }
 
-// No private reading material is checked into the public source tree.
+// Keep the 42-pair CI fixture isolated. The owner-approved production data
+// is expanded by the release workflow, outside debug fixture generation.
 if (project.hasProperty('personalTest')) {
     def shelf = layout.buildDirectory.dir('generated/readingShelf')
     def copyFile = project.findProperty('personalLives')?.toString()

@@ -6,7 +6,7 @@
 
 ## Попередній огляд 4.3.0
 
-Відкрийте календар, щоб побачити сьогоднішнє свято, церковну та цивільну дати. Торкніться імени святого, щоб прочитати житіє. У меню **Читання дня і піст** знайдете біблійні уривки, порядок богослужінь, Псалтир і пісні приписи.
+Відкрийте календар, щоб побачити сьогоднішнє свято, церковну та цивільну дати. Торкніться імени святого, щоб відкрити житіє. Усі **1 675 житій** доступні українською й англійською без мережі. У меню **Читання дня і піст** знайдете біблійні уривки, порядок богослужінь, Псалтир і пісні приписи.
 
 <p>
 <img src="fastlane/metadata/android/uk/images/phoneScreenshots/01-day.png" alt="Різдво Христове" width="23%">
@@ -30,7 +30,7 @@
 
 **4.3.0 preview**
 
-Follow the church year in Ukrainian or English with the commemorations of the Ukrainian Orthodox Church of the Kyiv Patriarchate. Open a saint’s life from the day page, follow the order of services and read the appointed Scripture passages offline.
+Follow the church year in Ukrainian or English with the commemorations of the Ukrainian Orthodox Church of the Kyiv Patriarchate. Read **1,675 lives of saints** in both languages from the day page, follow the order of services and read the appointed Scripture passages offline.
 
 <p>
 <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/01-day.png" alt="Nativity of Christ" width="23%">
