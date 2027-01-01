@@ -1,0 +1,41 @@
+name: Retire calendar previews
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/retire-calendar-previews.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  cleanup:
+    if: github.repository == 'famous37/kalendar-upckp-android'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Remove verified prereleases and inventory remaining builds
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          test "$(gh api "$repo/releases/latest" --jq .id)" = 506465504
+          gh api --paginate "$repo/tags?per_page=100" --jq '.[] | "TAG " + .name + " " + .commit.sha'
+          gh api --paginate "$repo/releases?per_page=100" > "$RUNNER_TEMP/releases"
+          jq -s 'add|map(select(.prerelease==false)|.id)|sort' "$RUNNER_TEMP/releases" > "$RUNNER_TEMP/stable"
+          while read -r id tag; do
+            jq -es --argjson id "$id" --arg tag "$tag" 'add|any(.id==$id and .tag_name==$tag and .prerelease and (.draft|not))' "$RUNNER_TEMP/releases" >/dev/null || continue
+            gh api "$repo/releases/$id" | jq -e --arg tag "$tag" '.tag_name==$tag and .prerelease and (.draft|not)' >/dev/null
+            gh api -X DELETE "$repo/releases/$id"
+            echo "Removed release $tag"
+          done <<'LIST'
+          504366765 personal-offline-43011-r4
+          504318711 personal-offline-43011-r3
+          504307759 personal-offline-43011-r2
+          504291637 personal-offline-43011
+          504257121 personal-offline-43010-r2
+          504248336 personal-offline-43010
+          504197792 personal-offline-43009
+          504156764 personal-offline-43008
+          LIST
+          gh api --paginate "$repo/releases?per_page=100" | jq -s 'add|map(select(.prerelease==false)|.id)|sort' | diff "$RUNNER_TEMP/stable" -
+          gh api --paginate "$repo/actions/artifacts?per_page=100" --jq '.artifacts[]|select(.expired==false)|.name' | sort | uniq -c | sed 's/^/BUILD /'
+          gh api "$repo/pulls?state=open&per_page=100" --jq '.[]|"OPEN " + .head.ref'
