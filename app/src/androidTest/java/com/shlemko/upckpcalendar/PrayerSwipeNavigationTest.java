@@ -323,9 +323,20 @@ public final class PrayerSwipeNavigationTest {
                 assertEquals("A stationary long press followed by a drag must not turn a page",selected[0]+":"+section[0],a.prayerBook.readerKey());
                 ScrollView scroll=reader(a);finishSelection(scroll,activeSelection);revealPrayerBody(scroll);
             });
+            // ActionMode.finish clears the selection immediately. The OS can
+            // still have a separate selection-handle or toolbar window until
+            // its dismissal and double-tap interval have elapsed. Do not
+            // deliver the sole next swipe to a disappearing selection window.
             idle();
-            rule.getScenario().onActivity(a->{assertNull(activeSelection[0]);
-                assertFalse("The final gesture starts after native selection clearance",selectedText(reader(a)));});
+            android.os.SystemClock.sleep(android.view.ViewConfiguration.getDoubleTapTimeout()+120L);
+            idle();
+            rule.getScenario().onActivity(a->{
+                assertTrue(reader(a).hasWindowFocus());
+                assertNull(activeSelection[0]);
+                assertFalse("The final gesture starts after native selection clearance",selectedText(reader(a)));
+                revealPrayerBody(reader(a));
+            });
+            idle();
             onView(withTagValue(is("prayerbook_reader"))).perform(pan(1,false,false));
             rule.getScenario().onActivity(a->{
                 assertEquals(previous[0],a.prayerBook.section);

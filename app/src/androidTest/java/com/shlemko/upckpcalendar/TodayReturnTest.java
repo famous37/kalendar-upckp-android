@@ -73,14 +73,22 @@ public final class TodayReturnTest {
     @Test public void anOpenReaderOrDatePickerKeepsItsDayUntilDismissed(){
         int selected=ChurchDate.today()+17;
         try(ActivityScenario<MainActivity> task=ActivityScenario.launch(MainActivity.class)){
+            CalendarDialog[] picker={null};
             task.onActivity(a->{
                 a.selectDay(selected);
-                a.picker(selected);
+                picker[0]=DateNavigation.show(a,selected,false);
             });
+            InstrumentationRegistry.getInstrumentation().waitForIdleSync();
             backgroundAndReturn(task);
-            task.onActivity(a->assertEquals(selected,a.date.jdn));
-            androidx.test.espresso.Espresso.pressBack();
+            // The resumed activity window is deliberately unfocused while
+            // its floating picker owns input. Address Back to the dialog.
             task.onActivity(a->{
+                assertEquals(selected,a.date.jdn);
+                android.app.Dialog window=picker[0].dialog;
+                assertTrue(window.isShowing());
+                assertTrue(window.getWindow().getDecorView().isAttachedToWindow());
+                window.onBackPressed();
+                assertFalse(window.isShowing());
                 assertEquals(selected,a.date.jdn);
                 a.navigate(MainActivity.Screen.PRAYERBOOK);
                 a.openPrayerCategory("daily");

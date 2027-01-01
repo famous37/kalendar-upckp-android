@@ -29,8 +29,8 @@ final class DateNavigation {
         input.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(digits)});
         input.setHint(label);input.setContentDescription(label);input.setText(String.valueOf(value));input.setSelectAllOnFocus(true);return input;
     }
-    static void show(MainActivity a,int initial,boolean monthOnly) {
-        show(a,initial,monthOnly?a::previewMonthDay:a::selectDay,null);
+    static CalendarDialog show(MainActivity a,int initial,boolean monthOnly) {
+        return show(a,initial,monthOnly?a::previewMonthDay:a::selectDay,null);
     }
     // Recurring church dates have no stored year. Keep 29 February intact
     // even when the displayed year is not a leap year or lies at a range edge.
@@ -56,7 +56,7 @@ final class DateNavigation {
         final Runnable clear;
         ParishSelection(CalendarStyle church,Runnable clear){this.church=church;this.clear=clear;}
     }
-    private static void show(MainActivity a,int initial,IntConsumer select,ParishSelection parish){
+    private static CalendarDialog show(MainActivity a,int initial,IntConsumer select,ParishSelection parish){
         LinearLayout content=a.ui.page();
         CalendarStyle start=parish==null?CalendarStyle.GREGORIAN:parish.church;
         Spinner styles=a.ui.selector(labels(),start.ordinal(),tr("Вхідний календар","Input calendar"));
@@ -141,6 +141,6 @@ final class DateNavigation {
         else if(parish.clear!=null)sheet.secondaryAction(tr("Вилучити дату","Clear date"),()->{
             sheet.dismiss();parish.clear.run();
         });
-        refresh.run();sheet.show();
+        refresh.run();sheet.show();return sheet;
     }
 }
