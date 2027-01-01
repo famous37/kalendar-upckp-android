@@ -15,6 +15,17 @@ import static androidx.test.espresso.action.ViewActions.click;
 @RunWith(AndroidJUnit4.class)
 public class DayScrollTest {
     @Rule public ActivityScenarioRule<MainActivity> rule=new ActivityScenarioRule<>(MainActivity.class);
+    @Test public void historicalAnniversariesOpenDirectlyAndLeaveTheViewedDateInPlace(){
+        int jdn=CalendarMath.gregorianToJdn(2027,1,1);
+        rule.getScenario().onActivity(a->a.selectDay(jdn));
+        onView(withTagValue(org.hamcrest.Matchers.is((Object)"day_history"))).perform(ReaderTestActions.safeScrollTo(),click());
+        onView(withTagValue(org.hamcrest.Matchers.is((Object)"day_history_events")))
+            .inRoot(androidx.test.espresso.matcher.RootMatchers.isDialog()).check(matches(isDisplayed()));
+        androidx.test.espresso.Espresso.pressBack();
+        rule.getScenario().onActivity(a->assertEquals(jdn,a.date.jdn));
+        onView(withTagValue(org.hamcrest.Matchers.is((Object)"day_center"))).perform(click());
+        rule.getScenario().onActivity(a->assertEquals(ChurchDate.today(),a.date.jdn));
+    }
     @Test public void longDayScrollsWithoutTurningAndFooterRemainsReachable(){
         int[] selected=new int[2];
         rule.getScenario().onActivity(a->{

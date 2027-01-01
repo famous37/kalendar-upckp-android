@@ -15,10 +15,7 @@ final class DayPage {
         LinearLayout page=ui.column();
         ui.pad(page,0,8,0,0);
         page.addView(cover(),ui.box(MATCH,WRAP));
-        page.addView(ui.pageControls("day",a.getString(R.string.previous_day),
-            DateNavigation.supported(date.jdn-1)?()->a.turnDay(-1):null,
-            a.getString(R.string.today),()->a.selectDay(ChurchDate.today()),a.getString(R.string.next_day),
-            DateNavigation.supported(date.jdn+1)?()->a.turnDay(1):null));
+        page.addView(dayNavigation());
         Artwork.Work work=CalendarPreferences.readBoolean(a.prefs,"show_icons",true)?Artwork.forDate(a,date):null;
         CalendarData.Day record=date.record(a.data);
         String movable=date.movable();
@@ -96,16 +93,43 @@ final class DayPage {
                 if(!events.isEmpty())ui.above(target,ui.metadata(String.join("\n",events),ui.accent),8);
             }else if("saints".equals(section)){
                 String dayLink=SaintLibrary.dayLink(a,date);
-                if(!saints.isEmpty()||!dayLink.isEmpty())ui.heading(target,a.getString(R.string.saints));
-                if(!dayLink.isEmpty())target.addView(ui.link(R.drawable.ic_book,dayLink,
-                        ChurchDate.full(date.civil,date.locale),()->SaintLibrary.show(a)));
-                if(!saints.isEmpty())target=below;
+                if(!dayLink.isEmpty()){
+                    LinearLayout history=ui.link(R.drawable.ic_article,dayLink,"",()->SaintLibrary.showHistory(a));
+                    history.setTag("day_history");target.addView(history);
+                }
+                if(!saints.isEmpty()){
+                    ui.heading(target,a.getString(R.string.saints));
+                    target=below;
+                }
             }
         }
         LinearLayout footer=DayFooterActions.build(a,date);
         if(below.getChildCount()==0)return new DayList(a,page,saints,footer);
         below.addView(footer,ui.box(MATCH,WRAP));
         return new DayList(a,page,saints,below);
+    }
+    private LinearLayout dayNavigation(){
+        ChurchDate now=new ChurchDate(ChurchDate.today(),date.calendarStyle,date.locale);
+        boolean current=now.jdn==date.jdn;
+        String today=a.getString(R.string.today);
+        LinearLayout row=ui.pageControls("day",a.getString(R.string.previous_day),
+            DateNavigation.supported(date.jdn-1)?()->a.turnDay(-1):null,
+            today,()->a.selectDay(ChurchDate.today()),a.getString(R.string.next_day),
+            DateNavigation.supported(date.jdn+1)?()->a.turnDay(1):null);
+        TextView center=row.findViewWithTag("day_center");
+        center.setSelected(current);
+        // A date that is not today needs an unambiguous return target.
+        // The civil date matches the phone even if the church year differs.
+        if(!current){
+            String label=today+" · "+ChurchDate.format(now.civil,date.locale);
+            int width=ui.dp(a.getResources().getConfiguration().screenWidthDp-2*TOUCH)
+                -2*ui.page().getPaddingLeft()-center.getPaddingLeft()-center.getPaddingRight();
+            if(center.getPaint().measureText(label)<=width)center.setText(label);
+            center.setBackground(ui.pressed(ui.blush,PILL_RADIUS,0));
+            center.setContentDescription(("en".equals(date.locale.getLanguage())?"Return to today, ":"Повернутися на сьогодні, ")
+                +ChurchDate.full(now.civil,date.locale));
+        }
+        return row;
     }
     private FrameLayout cover() {
         FrameLayout frame=new FrameLayout(a);
@@ -132,7 +156,7 @@ final class DayPage {
         civil.setGravity(Gravity.CENTER_VERTICAL);
         civil.setMinHeight(ui.dp(48));
         civil.setBackground(ui.pressed(0,RADIUS_SM,0));ui.singleFeedback(civil);
-        civil.setFocusable(true);
+        civil.setFocusable(true);ui.cancelClickOnDrag(civil);
         civil.setContentDescription(a.getString(R.string.choose_civil,date.weekday()+", "+CalendarPreferences.datePair(a,date,true)));
         civil.setOnClickListener(v -> a.picker(date.jdn)); row.addView(civil,ui.flex());
         boolean saved=a.isFavorite(date);
@@ -141,7 +165,9 @@ final class DayPage {
         row.addView(bookmark,ui.box(48,48)); content.addView(row);
         TextView headline=ui.editorialTitle(ChurchDate.format(date.primaryDate(primaryOld),date.locale),CalendarUi.DATE_TITLE_SP,dateInk);
         headline.setOnClickListener(v->a.picker(date.jdn));headline.setFocusable(true);
-        content.addView(headline);
+        headline.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);headline.setMinimumHeight(ui.dp(TOUCH));
+        headline.setBackground(ui.pressed(0,RADIUS_SM,0));ui.singleFeedback(headline);ui.cancelClickOnDrag(headline);
+        content.addView(headline,ui.box(MATCH,WRAP));
         TextView caption=ui.text(primaryOld?CalendarPreferences.label(a)+" · "+date.old[0]:a.getString(R.string.civil_year,date.civil[0]),BODY_SP,smallInk);
         ui.above(content,caption,3);
         frame.addView(content,new FrameLayout.LayoutParams(MATCH,WRAP)); return frame;

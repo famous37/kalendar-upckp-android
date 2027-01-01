@@ -75,17 +75,19 @@ final class SaintLibrary {
     static void show(MainActivity a){ new SaintLibrary(a,null).dialog.show(); }
     static void openLife(MainActivity a,String key){new SaintLibrary(a,key);}
 
-    private SaintLibrary(MainActivity a,String requested){
+    static void showHistory(MainActivity a){new SaintLibrary(a,null,true).dialog.show();}
+    private SaintLibrary(MainActivity a,String requested){this(a,requested,false);}
+    private SaintLibrary(MainActivity a,String requested,boolean historyOnly){
         this.a=a;
         ui=a.ui;
         day=a.date;
         en=day.locale.getLanguage().equals("en");
         LinearLayout page=ui.page();
         results=ui.column();
-        String title=tr("Синаксар","Synaxarion");
-        dialog=new CalendarDialog(a,title,ui.scroll(page));
+        String title=historyOnly?tr("Історія Церкви","Church history"):tr("Синаксар","Synaxarion");
+        dialog=historyOnly?CalendarDialog.panel(a,title,ui.scroll(page)):new CalendarDialog(a,title,ui.scroll(page));
         context=ui.column();
-        CalendarUi.dayHeader(a,context,day,true);
+        CalendarUi.dayHeader(a,context,day,!historyOnly);
         page.addView(context);
         try{
             JSONArray data=records(a,false);
@@ -114,6 +116,15 @@ final class SaintLibrary {
             return;
         }
 
+        if(historyOnly){
+            results.setTag("day_history_events");
+            for(Event e:events)if(e.today){
+                if(results.getChildCount()>0)ui.rule(results);
+                results.addView(ui.link(0,e.dateLabel,e.text,()->eventDetails(e)));
+            }
+            ui.above(page,results,8);
+            return;
+        }
         mode=ui.selector(new String[]{tr("На вибраний день","Selected day"),tr("Житія офлайн","Offline lives"),
                 tr("Історія Церкви","Church history")},0,title);
         ui.above(page,mode,12);
