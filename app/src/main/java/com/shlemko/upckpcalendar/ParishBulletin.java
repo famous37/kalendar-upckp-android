@@ -299,14 +299,15 @@ final class ParishBulletin extends PrintDocumentAdapter {
     void writePdf(int size,OutputStream out)throws IOException{
         int width=new int[]{595,420,298}[size],height=new int[]{842,595,420}[size];
         List<List<Block>> sheets=paginate(width-48,height-48,new CancellationSignal());
-        try(PdfDocument doc=new PdfDocument()){
+        PdfDocument doc=new PdfDocument();
+        try{
             for(int i=0;i<sheets.size();i++){
                 if(Thread.currentThread().isInterrupted())throw new java.io.InterruptedIOException();
                 PdfDocument.Page page=doc.startPage(new PdfDocument.PageInfo.Builder(width,height,i+1).create());
                 try{drawPage(page,sheets.get(i),width-48);}finally{doc.finishPage(page);}
             }
             doc.writeTo(out);
-        }
+        }finally{doc.close();}
     }
     private static void drawPage(PdfDocument.Page page,List<Block> rows,int width){
         Paint stroke=new Paint(Paint.ANTI_ALIAS_FLAG);
