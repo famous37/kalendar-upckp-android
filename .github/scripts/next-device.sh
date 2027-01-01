@@ -6,10 +6,17 @@ ns=com.shlemko.upckpcalendar
 out="$RUNNER_TEMP/device"
 mkdir -p "$out"
 trap 'adb logcat -b crash -d > "$out/crash.txt" || true; adb exec-out screencap -p > "$out/last.png" || true' EXIT
-adb shell cmd connectivity airplane-mode enable
-adb shell svc wifi disable
-adb shell svc data disable
-test "$(adb shell settings get global airplane_mode_on | tr -d '\r')" = 1
+# The API 35 emulator can finish provisioning a network after boot.
+# Disable each transport again before the offline assertions. Ethernet
+# control is optional on system images that expose no wired interface.
+isolate_emulator() {
+    adb shell cmd connectivity airplane-mode enable
+    adb shell svc wifi disable
+    adb shell svc data disable
+    adb shell cmd ethernet set-ethernet-enabled disabled || true
+    test "$(adb shell settings get global airplane_mode_on | tr -d '\r')" = 1
+}
+isolate_emulator
 adb install -t app/build/outputs/apk/debug/app-debug.apk
 adb install -t app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 adb logcat -c
@@ -121,6 +128,8 @@ fi
 
 # Original navigation, actual airplane-mode asset loading and new widget
 # rendering at real Android sizes (including the new daily quotations).
+isolate_emulator
+adb shell dumpsys connectivity | grep -E 'Active default network|NetworkAgentInfo.*CONNECTED' | head -12 || true
 run_calendar_checks navigation "$ns.CalendarNavigationPolishTest#relatedCommemorationsBackAndReturnAfterRecreation,$ns.CalendarNavigationPolishTest#pickerRejectsCivilCenturyLeapAndAcceptsJulianLeap,$ns.CalendarNavigationPolishTest#searchBackRetainsYearAndFixedBookmarkStaysInThatCivilYear,$ns.CalendarNavigationPolishTest#monthPickerKeepsTheSelectedDayWhenDatesAreConfirmedUnchanged,$ns.OfflineCalendarTest,$ns.LocalePreferenceTest,$ns.CommemorationUiTest,$ns.LifeShareIntentTest,$ns.DayQuoteActionsTest,$ns.MonthGeometryTest" 13
 run_calendar_checks widgets "$ns.DayWidgetRenderingTest,$ns.MonthWidgetRenderingTest,$ns.WidgetHighlightsLayoutTest,$ns.DailyThoughtWidgetTest,$ns.BibleQuoteWidgetRenderingTest" 7
 
