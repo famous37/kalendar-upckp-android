@@ -115,10 +115,10 @@ else
     record_skip evidence:glass.jpg "GlassReaderTest suite failed"
 fi
 run_calendar_checks delivery "$ns.CalendarDeliveryTest,$ns.ReminderRecoveryTest,$ns.WidgetHostRolloverTest" 8
-run_calendar_checks controls "$ns.CalendarDialogTest,$ns.PreferenceCompatibilityTest,$ns.DayScrollTest" 10
+run_calendar_checks controls "$ns.CalendarDialogTest,$ns.PreferenceCompatibilityTest,$ns.DayScrollTest" 11
 # New reader/shell gates are explicit so the user-approved APK cannot be
 # delivered after only the older calendar smoke selection.
-run_calendar_checks prayerbook "$ns.PrayerBookNavigationTest,$ns.PrayerSwipeNavigationTest,$ns.PrayerBookProvenanceTest" 6
+run_calendar_checks prayerbook "$ns.PrayerBookNavigationTest,$ns.PrayerSwipeNavigationTest,$ns.PrayerBookProvenanceTest" 7
 run_calendar_checks chrome "$ns.SystemBarsTest,$ns.BottomNavigationStyleTest,$ns.UiFeedbackAndSettingsTest,$ns.UiIconAuditTest,$ns.GlobalTypographyTest" 8
 if "$suite_passed"; then
     for theme in 1 2 3; do
@@ -150,9 +150,9 @@ run_calendar_checks print "$ns.CalendarPrintTest,$ns.PrintFormTest#realPrintEntr
 # links, book-format UI and explicit refusal of a partial lives collection;
 # they do not claim a complete annual lives PDF from the sample.
 run_calendar_checks print_links "$ns.CalendarPrintLivesTest,$ns.CalendarPrintNavigationTest,$ns.PrintLivesTest,$ns.PrintFormTest#livesEditionUsesBookFormatsAndSurvivesRecreation" 8
-run_calendar_checks prayer_print "$ns.PrayerPrintTest" 3
+run_calendar_checks prayer_print "$ns.PrayerPrintTest" 4
 if ! airplane_on; then record_failure airplane "Final airplane-mode invariant failed"; fi
-printf '\nDevice suite results (114 expected tests):\n'
+printf '\nDevice suite results (117 expected tests):\n'
 cat "$summary"
 if ((${#failed[@]})); then
     echo "::error::Failed device checks or required evidence: ${failed[*]}"
