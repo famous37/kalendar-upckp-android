@@ -36,6 +36,34 @@ public class ShareCardContentTest {
         }
     }
 
+    @Test public void bothDailySourcesUseSelectedDayAndLanguageAndRenderWithoutTruncation()throws Exception{
+        Context app=InstrumentationRegistry.getInstrumentation().getTargetContext();
+        int jdn=CalendarMath.gregorianToJdn(2027,1,3);
+        for(boolean en:new boolean[]{false,true})for(CalendarStyle style:CalendarStyle.values()){
+            ChurchDate day=new ChurchDate(jdn,style,en?java.util.Locale.ENGLISH:java.util.Locale.forLanguageTag("uk"));
+            BibleQuoteCycle.Quote scripture=BibleQuoteCycle.select(day.jdn,style,en);
+            PatristicThought.Quote fathers=PatristicThought.forDate(app,day);
+            assertNotNull(fathers);
+            Bundle data=new Bundle();
+            data.putString("date",day.weekday()+" · "+ChurchDate.full(day.civil,day.locale));
+            data.putString("church",ChurchDate.full(day.old,day.locale));
+            for(boolean patristic:new boolean[]{true,false}){
+                assertTrue(ShareCard.dailyQuotation(app,day,patristic,data));
+                assertEquals(patristic?fathers.text(en):scripture.text,data.getString("title"));
+                assertEquals(patristic?fathers.citation(en):scripture.citation(en),data.getString("caption"));
+                assertEquals(patristic&&fathers.shareAttribution!=null,data.containsKey("quoteCredit"));
+                if(data.containsKey("quoteCredit"))assertTrue(fathers.shareText(en).contains(data.getString("quoteCredit")));
+                data.putInt("size",style.ordinal());
+                Bitmap b=ShareCard.render(app,data,false);
+                try{
+                    assertEquals(1080,b.getWidth());
+                    assertEquals(new int[]{1080,1350,1920}[style.ordinal()],b.getHeight());
+                    assertEquals(255,android.graphics.Color.alpha(b.getPixel(0,0)));
+                }finally{b.recycle();}
+            }
+        }
+    }
+
     @Test public void fullTroparionFitsEveryPngSize()throws Exception{
         Context app=InstrumentationRegistry.getInstrumentation().getTargetContext();
         int[][] dimensions={{1080,1080},{1080,1350},{1080,1920},{3840,2160}};

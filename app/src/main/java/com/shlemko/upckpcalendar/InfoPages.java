@@ -80,7 +80,7 @@ final class InfoPages {
         page=section(root,4,R.drawable.ic_book,en?"Saints, icons and printing":"Житія, ікони та друк",en);
         page.addView(ui.link(R.drawable.ic_book,en?"Synaxarion":"Синаксар","",()->SaintLibrary.show(a)));
         page.addView(ui.link(R.drawable.ic_preview,en?"Icon gallery":"Галерея ікон","",()->IconGallery.show(a)));
-        page.addView(ui.link(R.drawable.ic_share,en?"Create a card":"Створити листівку",ChurchDate.full(a.date.civil,a.date.locale),()->ShareCard.show(a)));
+        page.addView(ui.link(R.drawable.ic_card,en?"Create a card":"Створити листівку",ChurchDate.full(a.date.civil,a.date.locale),()->ShareCard.show(a)));
         page.addView(ui.link(R.drawable.ic_article,en?"Parish bulletin":"Парафіяльний вісник","",()->ParishBulletin.show(a)));
         page.addView(ui.link(R.drawable.ic_print,en?"Printable calendar · PDF":"Календар для друку · PDF","",()->CalendarPrint.show(a,a.date.jdn)));
         LinearLayout print=ui.link(R.drawable.ic_print,en?"Printable prayer book · PDF":"Молитовник для друку · PDF","",()->PrayerPrint.show(a));

@@ -25,18 +25,18 @@ final class DailyBibleQuote {
         BibleQuoteCycle.Quote quote=BibleQuoteCycle.select(date.jdn,date.calendarStyle,en);
         CalendarUi ui=a.ui;LinearLayout page=ui.page();
         page.addView(ui.metadata(ChurchDate.full(date.civil,date.locale),ui.muted));
-        excerpt(a,page,"daily_bible_quote",en?"Holy Scripture":"Святе Письмо",
+        excerpt(a,page,date,1,"daily_bible_quote",en?"Holy Scripture":"Святе Письмо",
             quote.text,quote.citation(en),quote.shareText(en),en);
         PatristicThought.Quote fathers=PatristicThought.forDate(a,date);
         if(fathers!=null){
             ui.rule(page);
-            excerpt(a,page,"daily_fathers_quote",en?"Church Fathers":"Святі Отці",
+            excerpt(a,page,date,2,"daily_fathers_quote",en?"Church Fathers":"Святі Отці",
                 fathers.text(en),fathers.citation(en),fathers.shareText(en),en);
         }
-        new CalendarDialog(a,en?"Scripture and the Church Fathers":"Святе Письмо й Отці Церкви",
-            ui.scroll(page),CalendarDialog.canPinControls(a.getResources().getConfiguration())).show();
+        CalendarDialog.panel(a,en?"Scripture and the Church Fathers":"Святе Письмо й Отці Церкви",
+            ui.scroll(page)).show();
     }
-    private static void excerpt(MainActivity a,LinearLayout page,String tag,String heading,
+    private static void excerpt(MainActivity a,LinearLayout page,ChurchDate date,int kind,String tag,String heading,
                                 String passage,String reference,String payload,boolean en){
         CalendarUi ui=a.ui;
         ui.heading(page,heading);
@@ -50,8 +50,13 @@ final class DailyBibleQuote {
             a.startActivity(Intent.createChooser(send,label));
         });
         share.setTag(tag+"_share");
-        LinearLayout.LayoutParams params=ui.box(48,48);params.gravity=android.view.Gravity.END;
-        page.addView(share,params);
+        LinearLayout bar=ui.row();
+        bar.setGravity(android.view.Gravity.END|android.view.Gravity.CENTER_VERTICAL);
+        android.widget.ImageButton card=ui.icon(R.drawable.ic_card,ui.accent,
+            (en?"Create a card":"Створити листівку")+" · "+heading,()->ShareCard.show(a,date,kind));
+        card.setTag(tag+"_card");bar.addView(card,ui.box(48,48));
+        bar.addView(share,ui.box(48,48));
+        page.addView(bar,ui.box(CalendarUi.MATCH,CalendarUi.WRAP));
     }
     private DailyBibleQuote(){}
 }

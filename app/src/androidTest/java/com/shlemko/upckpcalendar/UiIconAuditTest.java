@@ -32,7 +32,7 @@ public class UiIconAuditTest {
         // total that could hide a missing icon replaced by an unrelated one.
         java.util.Set<String> expected=new java.util.TreeSet<>(java.util.Arrays.asList(
             "ic_article","ic_article_contents","ic_bell","ic_bible_quote","ic_book","ic_bookmark","ic_bookmark_saved",
-            "ic_calculator","ic_check","ic_chevron_down","ic_close","ic_compare","ic_cross_book",
+            "ic_calculator","ic_card","ic_check","ic_chevron_down","ic_close","ic_compare","ic_cross_book",
             "ic_date_jump","ic_day_cross","ic_expand","ic_fathers_quote","ic_info","ic_leaf","ic_left","ic_minus",
             "ic_month","ic_name_days","ic_notification","ic_plus","ic_prayerbook","ic_preview",
             "ic_print","ic_right","ic_search","ic_settings","ic_share","ic_sun","ic_text_size","ic_update"));
