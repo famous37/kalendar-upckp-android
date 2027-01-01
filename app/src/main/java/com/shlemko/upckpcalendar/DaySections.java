@@ -64,7 +64,7 @@ final class DaySections {
         return order.equals(KEYS)&&visible("service")&&visible("personal")&&visible("readings")
             &&visible("fasting")&&visible("saints");
     }
-    boolean inline(){return visible("service")&&"service".equals(order.get(0));}
+    boolean inline(){return visible("readings")&&visible("service")&&"service".equals(order.get(0));}
     boolean offer(int selected,int today,int now){
         return evening&&selected==today&&now>=minutes&&now<1440&&CalendarMath.supported(selected+1);
     }

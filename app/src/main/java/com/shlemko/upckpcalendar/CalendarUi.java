@@ -294,7 +294,6 @@ final class CalendarUi {
         ImageButton arrow=icon(forward?R.drawable.ic_right:R.drawable.ic_left,ink,label,
             ()->{if(turn!=null)turn.run();});
         if(turn==null){arrow.setEnabled(false);arrow.setAlpha(.38f);}
-        cancelClickOnDrag(arrow);
         return arrow;
     }
     LinearLayout pageControls(String tag,String previousLabel,Runnable previous,
@@ -304,7 +303,6 @@ final class CalendarUi {
         ImageButton right=turnArrow(true,nextLabel,next);
         TextView middle=button(centerLabel,center);
         middle.setBackground(pressed(0,PILL_RADIUS,0));singleFeedback(middle);
-        cancelClickOnDrag(middle);
         left.setTag(tag+"_previous");middle.setTag(tag+"_center");right.setTag(tag+"_next");
         row.addView(left,box(TOUCH,TOUCH));row.addView(middle,flex());row.addView(right,box(TOUCH,TOUCH));
         return row;
@@ -322,10 +320,12 @@ final class CalendarUi {
         b.setBackground(pressed(0, PILL_RADIUS, 0));
         singleFeedback(b);
         b.setOnClickListener(v -> click.run());
+        cancelClickOnDrag(b);
         b.setFocusable(true);
         return b;
     }
-    /** Keep a reader action a button, not a drag-to-activate surface.
+    /** A gesture that moves past touch slop cancels the pending click,
+     * even when it ends inside the same wide button or menu row.
      * Normal taps return false to the platform, so native performClick,
      * keyboard and accessibility activation are unchanged. */
     @android.annotation.SuppressLint("ClickableViewAccessibility")
@@ -395,6 +395,7 @@ final class CalendarUi {
         singleFeedback(b);
         b.setFocusable(true);
         b.setOnClickListener(v -> click.run());
+        cancelClickOnDrag(b);
         return b;
     }
     TextView dialogAction(String label,boolean primary,Runnable click){

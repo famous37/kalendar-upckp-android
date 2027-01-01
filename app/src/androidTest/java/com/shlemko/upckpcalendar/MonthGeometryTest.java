@@ -42,6 +42,10 @@ public class MonthGeometryTest {
         });
     }
 
+    private static float[] point(View cell,float fraction){
+        int[] xy=new int[2];cell.getLocationOnScreen(xy);
+        return new float[]{xy[0]+cell.getWidth()*fraction,xy[1]+cell.getHeight()*.5f};
+    }
     @Test public void repeatedTapsKeepGridAndOpenOnlyTheSelectedDate(){
         activity.getScenario().onActivity(a->{
             a.monthAnchor=CalendarMath.gregorianToJdn(2026,12,7);
@@ -49,6 +53,16 @@ public class MonthGeometryTest {
         });
         View[] grid={null};
         activity.getScenario().onActivity(a->grid[0]=a.findViewById(R.id.month_grid));
+        // Moving inside one date past touch slop but below the page-turn
+        // threshold must cancel the tap, while the very next tap still works.
+        onView(withTagValue(org.hamcrest.Matchers.is((Object)"month_day_9"))).perform(
+            new androidx.test.espresso.action.GeneralSwipeAction(
+                androidx.test.espresso.action.Swipe.FAST,
+                v->point(v,.30f),v->point(v,.70f),androidx.test.espresso.action.Press.FINGER));
+        activity.getScenario().onActivity(a->{
+            assertSame(grid[0],a.findViewById(R.id.month_grid));
+            assertEquals(CalendarMath.gregorianToJdn(2026,12,7),a.monthAnchor);
+        });
         for(int day:new int[]{8,9,10,9,7}){
             onView(withTagValue(org.hamcrest.Matchers.is((Object)("month_day_"+day)))).perform(click());
             activity.getScenario().onActivity(a->{

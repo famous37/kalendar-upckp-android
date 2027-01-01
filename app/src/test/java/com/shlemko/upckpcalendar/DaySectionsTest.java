@@ -45,6 +45,8 @@ public class DaySectionsTest {
         assertTrue(layout.order.containsAll(DaySections.KEYS));
         layout.preset(2);layout.combineDailyLinks();
         assertTrue(layout.inline());assertTrue(layout.visible("readings"));
+        layout.visible("readings",false);assertFalse(layout.inline());
+        layout.visible("readings",true);assertTrue(layout.inline());
     }
     @Test public void eveningIsLocalAndOnlyForToday(){
         DaySections d=new DaySections();int today=CalendarMath.gregorianToJdn(2027,12,31);

@@ -197,7 +197,6 @@ final class CalendarDialog {
     // before Close. No lower duplicate or new panel consumes reading space.
     android.widget.ImageButton headerAction(int icon,String label,Runnable action){
         android.widget.ImageButton button=ui.icon(icon,ui.ink,label,action);
-        ui.cancelClickOnDrag(button);
         headerRow.addView(button,headerRow.getChildCount()-1,ui.box(TOUCH,TOUCH));
         return button;
     }

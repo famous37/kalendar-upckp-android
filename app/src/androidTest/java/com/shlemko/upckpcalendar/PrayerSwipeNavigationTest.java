@@ -125,10 +125,10 @@ public final class PrayerSwipeNavigationTest {
             }
         };
     }
-    private static ViewAction dragTopShare(){
+    private static ViewAction dragInsideButton(){
         return new ViewAction(){
-            public Matcher<View> getConstraints(){return allOf(isAssignableFrom(android.widget.ImageButton.class),isDisplayed());}
-            public String getDescription(){return "Drag inside the pinned prayer Share icon";}
+            public Matcher<View> getConstraints(){return allOf(isClickable(),isDisplayed());}
+            public String getDescription(){return "Drag within a single button without activating it";}
             public void perform(UiController ui,View v){
                 Rect r=screenBounds(v);assertNotNull(r);
                 float d=v.getResources().getDisplayMetrics().density;
@@ -252,7 +252,13 @@ public final class PrayerSwipeNavigationTest {
             // Reopen the same prayer to exercise every negative guard.
             rule.getScenario().onActivity(a->a.openPrayerSection(section[0]));
             idle();android.os.SystemClock.sleep(250);idle();
-            // At the top, a drag starting on a real language control must not navigate Back.
+            // Even a drag ending inside the same, inactive language control must not select it.
+            onView(withTagValue(is("prayer_language_en"))).perform(dragInsideButton());
+            rule.getScenario().onActivity(a->{
+                assertEquals("uk",a.prayerBook.language);
+                assertEquals(selected[0]+":"+section[0],a.prayerBook.readerKey());
+            });
+            // Crossing language controls must not turn the page either.
             onView(withTagValue(is("prayerbook_reader"))).perform(pan(1,false,true));
             rule.getScenario().onActivity(a->{
                 assertEquals(selected[0],a.prayerBook.selected);assertEquals("uk",a.prayerBook.language);
@@ -270,7 +276,7 @@ public final class PrayerSwipeNavigationTest {
                 assertEquals(20,a.prayerBook.font);revealPrayerBody(reader(a));
             });
             idle();
-            onView(withTagValue(is("prayer_share"))).perform(dragTopShare());
+            onView(withTagValue(is("prayer_share"))).perform(dragInsideButton());
             idle();
             assertEquals("Dragging the pinned Share icon cannot launch its chooser",0,chooser.getHits());
             rule.getScenario().onActivity(a->assertEquals(section[0],a.prayerBook.section));

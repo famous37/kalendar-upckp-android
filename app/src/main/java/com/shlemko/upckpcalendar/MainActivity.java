@@ -305,7 +305,7 @@ public final class MainActivity extends Activity {
             boolean en=ChurchDate.language.getLanguage().equals("en");
             ImageButton share=ui.icon(R.drawable.ic_share,ui.ink,
                 en?"Share prayer":"Поділитися молитвою",prayerShareAction);
-            share.setTag("prayer_share");ui.cancelClickOnDrag(share);bar.addView(share,ui.box(48,48));
+            share.setTag("prayer_share");bar.addView(share,ui.box(48,48));
         }
         if (!nested) bar.addView(ui.icon(R.drawable.ic_settings, ui.ink, getString(R.string.settings), () -> {
             settingsOrigin = screen;
@@ -322,7 +322,6 @@ public final class MainActivity extends Activity {
                 print=ui.icon(R.drawable.ic_print,ui.ink,
                     en?"Prayer book PDF":"Молитовник у PDF",()->PrayerPrint.show(this));
                 print.setTag("prayerbook_pdf");
-                ui.cancelClickOnDrag(print);
                 bar.addView(print,ui.box(TOUCH,TOUCH));
             }
             fitPrayerToolbar(name,print);
@@ -446,7 +445,7 @@ public final class MainActivity extends Activity {
         item.setMinimumHeight(ui.dp(TOUCH));item.setMinimumWidth(ui.dp(TOUCH));
         // The whole tab is a generous 48dp input/accessibility target, but
         // only its existing rounded glyph badge ever changes colour.
-        item.setBackground(null);ui.singleFeedback(item);
+        item.setBackground(null);ui.singleFeedback(item);ui.cancelClickOnDrag(item);
         return item;
     }
     private ImageView navGlyph(int icon,boolean active,boolean enabled){

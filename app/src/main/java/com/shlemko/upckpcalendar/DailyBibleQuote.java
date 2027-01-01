@@ -49,7 +49,7 @@ final class DailyBibleQuote {
             Intent send=new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,payload);
             a.startActivity(Intent.createChooser(send,label));
         });
-        share.setTag(tag+"_share");ui.cancelClickOnDrag(share);
+        share.setTag(tag+"_share");
         LinearLayout.LayoutParams params=ui.box(48,48);params.gravity=android.view.Gravity.END;
         page.addView(share,params);
     }

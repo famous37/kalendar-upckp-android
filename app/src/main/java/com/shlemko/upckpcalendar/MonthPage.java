@@ -40,7 +40,7 @@ final class MonthPage {
         TextView heading=ui.screenTitle(monthNames()[month-1]+" "+year);
         heading.setGravity(Gravity.CENTER_VERTICAL); heading.setMinimumHeight(ui.dp(48));
         heading.setContentDescription(a.getString(R.string.month_year)+", "+heading.getText());
-        heading.setFocusable(true); heading.setOnClickListener(v->picker());
+        heading.setFocusable(true); heading.setOnClickListener(v->picker());ui.cancelClickOnDrag(heading);
         title.addView(heading,ui.flex());
         title.addView(ui.turnArrow(false,a.getString(R.string.previous_month),()->a.turnMonth(-1)),ui.box(48,48));
         title.addView(ui.turnArrow(true,a.getString(R.string.next_month),()->a.turnMonth(1)),ui.box(48,48));
@@ -149,6 +149,7 @@ final class MonthPage {
         v.addView(new Marks(a,ui,great,false,false,selected),ui.box(26,6));
         v.setContentDescription(d.weekday()+", "+ChurchDate.full(d.civil)+", "+CalendarPreferences.label(a)+", "+ChurchDate.format(d.old)
             +(current?", "+a.getString(R.string.today):"")+(great?", "+a.getString(R.string.great_feast):""));
+        ui.cancelClickOnDrag(v);
         dates.put(d.jdn,v);v.setTag("month_day_"+d.civil[2]);v.setFocusable(true);v.setSelected(selected);v.setOnClickListener(view->{if(view.isAttachedToWindow())a.previewMonthDay(d.jdn);});
         return v;
     }
