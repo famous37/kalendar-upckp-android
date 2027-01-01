@@ -75,8 +75,8 @@ public final class MainActivity extends Activity {
     int articleSection=-1;
     private int articleLastSection=-1, articleLastScroll;
     private int observedToday, lastMonthDay;
-    private static final long CALENDAR_PROCESS=System.nanoTime();
-    private boolean returnToToday, externalActivity;
+    private static final Object RECONFIGURING=new Object();
+    private boolean returnToToday, freshCalendarOnOpen, externalActivity;
     private final Set<android.app.Dialog> calendarDialogs=
         Collections.newSetFromMap(new java.util.WeakHashMap<android.app.Dialog,Boolean>());
     private LinearLayout root, bar, tabs;
@@ -114,7 +114,7 @@ public final class MainActivity extends Activity {
         observedToday = ChurchDate.today();
         // A launch is a fresh calendar, not the last day saved by an older build.
         // Dated notifications and widgets still have priority over today.
-        int reminderDay=DailyReminder.targetDay(getIntent());
+        int reminderDay=fromHistory(getIntent())?0:DailyReminder.targetDay(getIntent());
         date = new ChurchDate(reminderDay!=0?reminderDay:observedToday);
         monthAnchor = date.jdn;
         lastMonthDay=date.jdn;
@@ -146,10 +146,14 @@ public final class MainActivity extends Activity {
                     relatedHistory.addLast(new int[]{related[i],Math.max(0,related[i+1]),related[i+2]});
             searchFirst=saved.getInt("searchFirst");searchTop=saved.getInt("searchTop");
             savedFirst=saved.getInt("savedFirst");savedTop=saved.getInt("savedTop");
-            // Android may recreate a stopped task in a new process from its
-            // Bundle. Rotation and theme changes in this process keep position.
-            if(saved.getLong("calendarProcess",CALENDAR_PROCESS)!=CALENDAR_PROCESS
-                    &&saved.getBoolean("plainCalendar",false))resetCalendarDate();
+            // Recents can reconstruct a stopped activity in the SAME process.
+            // Only an actual configuration relaunch retains this instance marker.
+            freshCalendarOnOpen=saved.getBoolean("freshCalendarOnOpen");
+            if((getLastNonConfigurationInstance()!=RECONFIGURING||saved.getBoolean("returnToToday"))
+                    &&saved.getBoolean("calendarCanReset",saved.getBoolean("plainCalendar",false))){
+                if(screen==Screen.DAY||screen==Screen.MONTH)resetCalendarDate();
+                else freshCalendarOnOpen=true;
+            }
         }
         ui = new CalendarUi(this);
         browse = new BrowsePage(this);
@@ -166,7 +170,7 @@ public final class MainActivity extends Activity {
             });
         }
         UpdateWorker.schedule(this);
-        consumeDailyContent(getIntent());
+        if(saved==null&&!fromHistory(getIntent()))consumeDailyContent(getIntent());
         if(saved!=null&&saved.containsKey("cardDraft")){
             Bundle draft=saved.getBundle("cardDraft");
             root.post(()->{
@@ -739,6 +743,7 @@ public final class MainActivity extends Activity {
             ((InputMethodManager)getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(root.getWindowToken(), 0);
             root.requestFocus();
         }
+        if(freshCalendarOnOpen&&(target==Screen.DAY||target==Screen.MONTH))resetCalendarDate();
         screen = target;
         render(); enter(direction);
     }
@@ -775,6 +780,8 @@ public final class MainActivity extends Activity {
         render();enter(-1);
     }
     private void navigateToDay(int jdn) {
+        // Explicit search, favourite and notification selections always win.
+        freshCalendarOnOpen=false;
         date = new ChurchDate(jdn);
         dayFirst=0;dayScroll = 0;
         navigate(Screen.DAY);
@@ -959,6 +966,8 @@ public final class MainActivity extends Activity {
         CalendarWidget.refreshAll(getApplicationContext());
         recreate();
     }
+    @Override public Object onRetainNonConfigurationInstance(){return RECONFIGURING;}
+
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         if(pendingCalendarPrint!=null)out.putBundle("pendingCalendarPrint",pendingCalendarPrint);
@@ -970,8 +979,9 @@ public final class MainActivity extends Activity {
         }
         if (date == null) return;
         remember();
-        out.putLong("calendarProcess",CALENDAR_PROCESS);
-        out.putBoolean("plainCalendar",plainCalendar());
+        out.putBoolean("calendarCanReset",!focusedWorkflow());
+        out.putBoolean("returnToToday",returnToToday);
+        out.putBoolean("freshCalendarOnOpen",freshCalendarOnOpen);
         out.putLong("settingsSession",settingsSession);
         out.putInt("settingsGroups",settingsGroups);
         out.putInt("lastMonthDay",lastMonthDay);out.putInt("monthScroll",monthScroll);out.putInt("settingsScroll",settingsScroll);
@@ -993,10 +1003,19 @@ public final class MainActivity extends Activity {
         for(android.app.Dialog dialog:calendarDialogs)if(dialog.isShowing())return true;
         return false;
     }
-    private boolean plainCalendar(){
-        return (screen==Screen.DAY||screen==Screen.MONTH)&&!focusedWorkflow();
+    private static boolean fromHistory(Intent intent){
+        return (intent.getFlags()&Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY)!=0;
+    }
+    private void markCalendarReturn(){
+        if(date!=null&&!isFinishing()&&!isChangingConfigurations()&&!focusedWorkflow())returnToToday=true;
+    }
+    @Override protected void onUserLeaveHint(){
+        super.onUserLeaveHint();
+        // A quick Home → Recents round trip can resume before onStop.
+        markCalendarReturn();
     }
     private void resetCalendarDate(){
+        freshCalendarOnOpen=false;
         observedToday=ChurchDate.today();
         date=new ChurchDate(observedToday);
         monthAnchor=lastMonthDay=observedToday;
@@ -1017,10 +1036,16 @@ public final class MainActivity extends Activity {
     }
     @Override protected void onResume() {
         super.onResume();
-        if(returnToToday&&date!=null&&plainCalendar()){
-            resetCalendarDate();
-            render();
-        }
+        if(returnToToday&&date!=null&&!focusedWorkflow()){
+            if(screen==Screen.DAY||screen==Screen.MONTH){
+                resetCalendarDate();
+                render();
+            }else{
+                // Keep the active reader, search and settings in place. The
+                // next ordinary visit to either calendar tab starts on today.
+                freshCalendarOnOpen=true;
+            }
+        }else if(date!=null&&!focusedWorkflow())checkToday();
         returnToToday=false;
         externalActivity=false;
         if (date!=null) DailyReminder.recoverOnResume(this);
@@ -1036,15 +1061,18 @@ public final class MainActivity extends Activity {
     @Override protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
+        if(fromHistory(intent)){markCalendarReturn();return;}
         int target=DailyReminder.targetDay(intent);
-        if(target==0&&Intent.ACTION_MAIN.equals(intent.getAction())&&intent.hasCategory(Intent.CATEGORY_LAUNCHER)
-                &&date!=null&&plainCalendar())returnToToday=true;
+        if(target==0&&Intent.ACTION_MAIN.equals(intent.getAction())&&intent.hasCategory(Intent.CATEGORY_LAUNCHER))
+            markCalendarReturn();
         if (target==0 && intent.getBooleanExtra("open_today",false)) target=ChurchDate.today();
         if (target!=0 && date!=null) {
             // The activity might have been stopped across midnight. Do not advance
             // the selected reminder to today's date in onStart().
-            returnToToday=false;
+            returnToToday=freshCalendarOnOpen=false;
             observedToday=ChurchDate.today();
+            monthAnchor=lastMonthDay=target;
+            monthScroll=monthHorizontal=0;
             detailOrigin = Screen.DAY;
             relatedHistory.clear();
             if (screen == Screen.DAY) selectDay(target);
@@ -1117,7 +1145,7 @@ public final class MainActivity extends Activity {
         // Background/close starts a fresh settings view next time. During a
         // theme/font/language recreation or a system PDF picker, preserve the
         // active editor's transient state rather than collapsing mid-task.
-        returnToToday=!isChangingConfigurations()&&!isFinishing()&&plainCalendar();
+        markCalendarReturn();
         if(!isChangingConfigurations()&&!focusedWorkflow()){
             resetSettingsOnStart=screen==Screen.SETTINGS&&(settingsGroups!=0||settingsScroll!=0);
             settingsGroups=0;settingsScroll=0;settingsSession++;
