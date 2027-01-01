@@ -5,37 +5,50 @@ on:
     paths: ['.github/workflows/retire-calendar-previews.yml']
 permissions:
   contents: write
-  actions: read
+  actions: write
+  pull-requests: read
 jobs:
   cleanup:
     if: github.repository == 'famous37/kalendar-upckp-android'
     runs-on: ubuntu-24.04
     steps:
-      - name: Remove verified prereleases and inventory remaining builds
+      - name: Remove only reviewed prerelease tags and unprotected delivery refs
         env:
           GH_TOKEN: ${{ github.token }}
+        shell: python
         run: |
-          set -euo pipefail
-          repo="repos/$GITHUB_REPOSITORY"
-          test "$(gh api "$repo/releases/latest" --jq .id)" = 506465504
-          gh api --paginate "$repo/tags?per_page=100" --jq '.[] | "TAG " + .name + " " + .commit.sha'
-          gh api --paginate "$repo/releases?per_page=100" > "$RUNNER_TEMP/releases"
-          jq -s 'add|map(select(.prerelease==false)|.id)|sort' "$RUNNER_TEMP/releases" > "$RUNNER_TEMP/stable"
-          while read -r id tag; do
-            jq -es --argjson id "$id" --arg tag "$tag" 'add|any(.id==$id and .tag_name==$tag and .prerelease and (.draft|not))' "$RUNNER_TEMP/releases" >/dev/null || continue
-            gh api "$repo/releases/$id" | jq -e --arg tag "$tag" '.tag_name==$tag and .prerelease and (.draft|not)' >/dev/null
-            gh api -X DELETE "$repo/releases/$id"
-            echo "Removed release $tag"
-          done <<'LIST'
-          504366765 personal-offline-43011-r4
-          504318711 personal-offline-43011-r3
-          504307759 personal-offline-43011-r2
-          504291637 personal-offline-43011
-          504257121 personal-offline-43010-r2
-          504248336 personal-offline-43010
-          504197792 personal-offline-43009
-          504156764 personal-offline-43008
-          LIST
-          gh api --paginate "$repo/releases?per_page=100" | jq -s 'add|map(select(.prerelease==false)|.id)|sort' | diff "$RUNNER_TEMP/stable" -
-          gh api --paginate "$repo/actions/artifacts?per_page=100" --jq '.artifacts[]|select(.expired==false)|.name' | sort | uniq -c | sed 's/^/BUILD /'
-          gh api "$repo/pulls?state=open&per_page=100" --jq '.[]|"OPEN " + .head.ref'
+          import os, json, urllib.request as u, urllib.error, time
+          base='https://api.github.com/repos/'+os.environ['GITHUB_REPOSITORY']+'/'
+          def api(path,delete=False):
+           for i in range(4):
+            try:
+             req=u.Request(base+path,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'},method='DELETE' if delete else 'GET')
+             with u.urlopen(req,timeout=30) as r:
+              if delete:return r.status
+              return json.load(r)
+            except urllib.error.HTTPError as e:
+             if e.code==404:return None
+             if e.code<500 and e.code!=429:raise
+            except (OSError,ValueError):pass
+            time.sleep(i+1)
+           raise RuntimeError(path)
+          assert api('releases/latest')['id']==506465504
+          releases=api('releases?per_page=100')
+          for r in releases:
+           if r['id']==504156764:
+            assert r['prerelease'] and r['tag_name']=='personal-offline-43008'
+            print('RESULT release',api('releases/504156764',True))
+          releases=api('releases?per_page=100')
+          assert {r['id'] for r in releases}=={506465504,486862734,472835988},[r['tag_name'] for r in releases]
+          tags={"v4.1.0-beta.10":"d621bcf3a8e7dd09ac57d38671ab45aac676538a","v4.1.0-beta.9":"cdc2a6cfea4d46b3560fd5f5fa4ed81bb20cc977","v4.1.0-beta.8":"69367ddf86b1b7b2d642fdc16781e6e8cf22240d","v4.1.0-beta.7":"006c4309bc436c2245f1290aec18d58feb804beb","v4.0.0-beta.2":"78703e0fd09bbda67fb39dda9287b8dbd49b3b9b","v4.0.0-beta.1":"fca3edf36495ba7eb8d91b6877bc4551ea207444","v3.0.0-beta.1":"b91b69c79eefd199ef87d906a6116506e90761f5","personal-offline-43011":"7209390f8930c45beddab2c4c6c1a83273b98f04","personal-offline-43011-r4":"31b135a181775f78f5525ada9520fbcbf5cba873","personal-offline-43011-r3":"259baff28c36e59bd3a8331d77d1b001a76657d9","personal-offline-43011-r2":"dd6c419e7064addf6c6156b0cd200fe927ddcbf0","personal-offline-43010":"1612511391511225d710d49ba97f199bc6b02fb1","personal-offline-43010-r2":"8b3df94b9e56a6eba73a4cc0fceebcad46eb2435","personal-offline-43009":"5d0399e86840a66ad2f07f3a3fdba8471cf85164","personal-offline-43008":"b6b2ca16d0da49ef2367a820e07fc961f6fcf2f8"}
+          branches={"church-calendar-4-beta1":"fca3edf36495ba7eb8d91b6877bc4551ea207444","delivery/alpha9-direct-apk":"2db4b35a6378dbcc24ad76d0ff2db2cbdc56ff6e","delivery/alpha10-direct-apk":"bfee245ea09aeb0b1208631ed2804fb7a1286795","delivery/alpha10-r2-apk":"f75ed8d56059784d8829a5d953777f522147ccf1","delivery/alpha11-apk":"fdc19eef90ddba8563bffff10669fc3632c36f6b","delivery/alpha11-r2-apk":"27f393e4784355ada5ad140f639a25b439c8d08b","delivery/alpha11-r3-apk":"7b43f55a1d079a6566eb2f6e118382bb5e6f69d7","delivery/alpha11-r4-apk":"65a43ffe5405de4270af8c3da80cebf3084709c6","delivery/personal-alpha8":"63f0860c2878dba760047898d3d4855e98375cad","delivery/personal-alpha9":"78bddf38a1c19a0ef721bea4846fbf391024c989","publish/calendar-beta2":"03fb2563ed008cee59cd69211e93879b4e7abc29","publish/church-calendar-4-beta1":"21a5ee60b64ce61ab158629d7c431997920f2a97","test/personal-4.2.2":"25d3e1cee9c5e58d6009e7ca6bc52c9a379a13c7","verify/calendar-beta2":"0bb362c1da663c4535c4e8b25da9b21eb78bc308","verify/calendar-home-beta2":"b2a759a11b362d480e4e96d62d5b6ab8152e7fe0"}
+          opened={r['head']['ref'] for r in api('pulls?state=open&per_page=100')}
+          for kind,allowed in [('tags',tags),('branches',branches)]:
+           for item in api(kind+'?per_page=100'):
+            name=item['name']
+            if name not in allowed:continue
+            if item['commit']['sha']!=allowed[name] or name in opened or item.get('protected'):print("SKIP",name);continue
+            ref='tags/' if kind=='tags' else 'heads/'
+            print('RESULT',name,api('git/refs/'+ref+name,True))
+          print('RESULT retained tags',[t['name'] for t in api('tags?per_page=100')])
+          print('RESULT retained branches',[t['name'] for t in api('branches?per_page=100')])
