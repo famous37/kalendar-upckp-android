@@ -26,7 +26,7 @@ assert "aboutHtml(state.lang,PREVIEW_VERSION)" in ui
 assert '4.3.0-alpha.2' not in ui
 if args.apk_dir:
     metadata = json.loads((args.apk_dir/'output-metadata.json').read_text())
-    assert metadata['applicationId']=='com.shlemko.upckpcalendar.beta.alpha15.personaltest'
+    assert metadata['applicationId']=='com.shlemko.upckpcalendar.beta.alpha18.personaltest'
     assert metadata['variantName']=='debug'
     apk, = metadata['elements']
     assert apk['versionName']==version and apk['versionCode']==code

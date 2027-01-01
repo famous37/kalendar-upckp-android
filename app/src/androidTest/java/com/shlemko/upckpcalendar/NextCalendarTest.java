@@ -336,7 +336,7 @@ public class NextCalendarTest {
                 boolean uk=tag.startsWith("uk-")||tag.startsWith("ru-");
                 assertEquals(tag,uk?"Церковний календар":"Orthodox Church Calendar",
                         local.getString(R.string.launcher_name));
-                assertEquals(tag,uk?"Церковний календар (α17)":"Church Calendar (α17)",
+                assertEquals(tag,uk?"Церковний календар (α18)":"Church Calendar (α18)",
                         local.getString(R.string.launcher_personal));
             }
             android.graphics.drawable.Drawable icon=a.getDrawable(R.mipmap.ic_church_calendar);

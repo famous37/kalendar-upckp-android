@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 test "$(adb shell getprop ro.kernel.qemu | tr -d '\r')" = 1
-app=com.shlemko.upckpcalendar.beta.alpha15.personaltest
+app=com.shlemko.upckpcalendar.beta.alpha18.personaltest
 ns=com.shlemko.upckpcalendar
 out="$RUNNER_TEMP/device"
 mkdir -p "$out"
@@ -36,6 +36,7 @@ adb shell am start -W -n "$app/$ns.MainActivity"
 adb shell uiautomator dump /sdcard/day.xml
 adb pull /sdcard/day.xml "$out/day.xml"
 adb exec-out screencap -p > "$out/day.png"
+python3 tools/test-return-to-today.py "$app" "$ns.MainActivity" "$out"
 # Collect every independent suite, even after a test assertion fails. A partial
 # run is never green: command errors, unexpected counts, ignored/skipped cases,
 # lost airplane mode and missing evidence all make the final step fail.
@@ -105,7 +106,7 @@ capture_app_file() {
         record_failure "evidence:$dest" "Missing device artifact $source"
     fi
 }
-# Preserve the original smoke report and selections. Its exact count is 35.
+# Preserve the original smoke report and selections. Its exact count is 36.
 run_calendar_checks tests "$ns.NextCalendarTest,$ns.EnglishCalendarTest,$ns.LiturgicalSurfaceTest,$ns.BackupFileTest,$ns.ReminderCategoriesTest,$ns.ShareCardContentTest,$ns.ReaderSelectionsTest" 36 false
 
 run_calendar_checks glass "$ns.GlassReaderTest" 1
@@ -114,8 +115,8 @@ if "$suite_passed"; then
 else
     record_skip evidence:glass.jpg "GlassReaderTest suite failed"
 fi
-run_calendar_checks delivery "$ns.CalendarDeliveryTest,$ns.ReminderRecoveryTest,$ns.WidgetHostRolloverTest,$ns.TodayReturnTest" 11
-run_calendar_checks controls "$ns.CalendarDialogTest,$ns.PreferenceCompatibilityTest,$ns.DayScrollTest" 11
+run_calendar_checks delivery "$ns.CalendarDeliveryTest,$ns.ReminderRecoveryTest,$ns.WidgetHostRolloverTest,$ns.TodayReturnTest" 14
+run_calendar_checks controls "$ns.CalendarDialogTest,$ns.PreferenceCompatibilityTest,$ns.DayScrollTest" 12
 # New reader/shell gates are explicit so the user-approved APK cannot be
 # delivered after only the older calendar smoke selection.
 run_calendar_checks prayerbook "$ns.PrayerBookNavigationTest,$ns.PrayerSwipeNavigationTest,$ns.PrayerBookProvenanceTest" 7
@@ -142,7 +143,7 @@ fi
 # rendering at real Android sizes (including the new daily quotations).
 isolate_emulator
 adb shell dumpsys connectivity | grep -E 'Active default network|NetworkAgentInfo.*CONNECTED' | head -12 || true
-run_calendar_checks navigation "$ns.CalendarNavigationPolishTest#relatedCommemorationsBackAndReturnAfterRecreation,$ns.CalendarNavigationPolishTest#pickerRejectsCivilCenturyLeapAndAcceptsJulianLeap,$ns.CalendarNavigationPolishTest#searchBackRetainsYearAndFixedBookmarkStaysInThatCivilYear,$ns.CalendarNavigationPolishTest#monthPickerKeepsTheSelectedDayWhenDatesAreConfirmedUnchanged,$ns.OfflineCalendarTest,$ns.LocalePreferenceTest,$ns.CommemorationUiTest,$ns.LifeShareIntentTest,$ns.DayQuoteActionsTest,$ns.MonthGeometryTest" 13
+run_calendar_checks navigation "$ns.CalendarNavigationPolishTest#relatedCommemorationsBackAndReturnAfterRecreation,$ns.CalendarNavigationPolishTest#pickerRejectsCivilCenturyLeapAndAcceptsJulianLeap,$ns.CalendarNavigationPolishTest#searchBackRetainsYearAndFixedBookmarkStaysInThatCivilYear,$ns.CalendarNavigationPolishTest#monthPickerKeepsTheSelectedDayWhenDatesAreConfirmedUnchanged,$ns.OfflineCalendarTest,$ns.LocalePreferenceTest,$ns.CommemorationUiTest,$ns.LifeShareIntentTest,$ns.DayQuoteActionsTest,$ns.MonthGeometryTest" 14
 run_calendar_checks widgets "$ns.DayWidgetRenderingTest,$ns.MonthWidgetRenderingTest,$ns.WidgetHighlightsLayoutTest,$ns.DailyThoughtWidgetTest,$ns.BibleQuoteWidgetRenderingTest" 7
 
 run_calendar_checks print "$ns.CalendarPrintTest,$ns.PrintFormTest#realPrintEntryKeepsActionsVisibleAndSettingsAcrossRecreation,$ns.PrintFormTest#tallFormAndNumericKeyboardDoNotHideFooter,$ns.PrintFormTest#bulletinSharesPrintControlsAndRetainsDraft" 16
@@ -167,7 +168,7 @@ if "$suite_passed"; then
 fi
 run_calendar_checks windows "$ns.DialogEdgeToEdgeTest#readerChromeIncludesSystemBarsAndBothEndsStayReadable,$ns.DialogEdgeToEdgeTest#galleryListAndNestedFormUseSameChrome,$ns.DialogEdgeToEdgeTest#calculatorsUseOneMeasuredGlassViewportAndNeverHideFirstResult,$ns.DialogEdgeToEdgeTest#controlsScrollAtLargeTypeAndShortHeight,$ns.DialogEdgeToEdgeTest#iconFitsSafeViewportAndZoomsBehindSameChrome" 5
 if ! airplane_on; then record_failure airplane "Final airplane-mode invariant failed"; fi
-printf '\nDevice suite results (131 expected tests):\n'
+printf '\nDevice suite results (136 expected tests):\n'
 cat "$summary"
 if ((${#failed[@]})); then
     echo "::error::Failed device checks or required evidence: ${failed[*]}"

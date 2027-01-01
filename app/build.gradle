@@ -45,7 +45,7 @@ android {
         debug {
             minifyEnabled false
             if (project.hasProperty('personalTest')) {
-                applicationIdSuffix '.alpha15.personaltest'
+                applicationIdSuffix '.alpha18.personaltest'
                 manifestPlaceholders = [calendarLauncherLabel: '@string/launcher_personal']
             }
         }
