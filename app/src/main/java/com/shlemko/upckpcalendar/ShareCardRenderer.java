@@ -75,11 +75,13 @@ final class ShareCardRenderer {
             int size=(lo+hi)/2;
             TextPaint ink=new TextPaint(Paint.ANTI_ALIAS_FLAG|Paint.SUBPIXEL_TEXT_FLAG);
             ink.setColor(color);ink.setTypeface(face);ink.setTextSize(size);ink.setLetterSpacing(tracking);
-            StaticLayout layout=StaticLayout.Builder.obtain(text,0,text.length(),ink,(int)width)
+            StaticLayout.Builder builder=StaticLayout.Builder.obtain(text,0,text.length(),ink,(int)width)
                     .setAlignment(Layout.Alignment.ALIGN_CENTER)
-                    .setBreakStrategy(Layout.BREAK_STRATEGY_BALANCED)
                     .setHyphenationFrequency(Layout.HYPHENATION_FREQUENCY_NONE)
-                    .setIncludePad(true).setLineSpacing(0,1.035f).build();
+                    .setIncludePad(true).setLineSpacing(0,1.035f);
+            if(android.os.Build.VERSION.SDK_INT>=29)
+                builder.setBreakStrategy(android.graphics.text.LineBreaker.BREAK_STRATEGY_BALANCED);
+            StaticLayout layout=builder.build();
             boolean fits=layout.getHeight()<=height;
             for(int i=0;fits&&i<layout.getLineCount();i++)
                 fits=layout.getLineLeft(i)>=-1&&layout.getLineRight(i)<=width+1;

@@ -355,7 +355,7 @@ final class PatristicThought {
         author.setTag("daily_fathers_quote_citation");
         author.setTextIsSelectable(true);ui.above(body,author,10);
         CalendarDialog dialog=CalendarDialog.panel(a,en?"Patristic thought":"Святоотцівська думка",ui.scroll(body));
-        dialog.headerAction(R.drawable.ic_card,en?"Create a card":"Створити листівку",()->ShareCard.show(a,day,2));
+        dialog.headerAction(R.drawable.ic_card,en?"Create a card":"Створити листівку",()->ShareCard.fromThought(a,day));
         TextView share=dialog.action(en?"Share":"Поділитися",()->{
             Intent send=new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,q.shareText(en));
             a.startActivity(Intent.createChooser(send,en?"Share":"Поділитися"));

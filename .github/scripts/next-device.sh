@@ -159,7 +159,7 @@ if "$suite_passed"; then
         done
     done
 fi
-run_calendar_checks publications "$ns.PublicationMenusTest" 2
+run_calendar_checks publications "$ns.PublicationMenusTest" 3
 if "$suite_passed"; then
     for panel in menu-print-calendar menu-print-prayer menu-print-bulletin menu-quotes menu-card-bible menu-card-fathers art-bible art-fathers; do
         capture_app_file "files/$panel.png" "$panel.png"
@@ -167,7 +167,7 @@ if "$suite_passed"; then
 fi
 run_calendar_checks windows "$ns.DialogEdgeToEdgeTest#readerChromeIncludesSystemBarsAndBothEndsStayReadable,$ns.DialogEdgeToEdgeTest#galleryListAndNestedFormUseSameChrome,$ns.DialogEdgeToEdgeTest#calculatorsUseOneMeasuredGlassViewportAndNeverHideFirstResult,$ns.DialogEdgeToEdgeTest#controlsScrollAtLargeTypeAndShortHeight,$ns.DialogEdgeToEdgeTest#iconFitsSafeViewportAndZoomsBehindSameChrome" 5
 if ! airplane_on; then record_failure airplane "Final airplane-mode invariant failed"; fi
-printf '\nDevice suite results (130 expected tests):\n'
+printf '\nDevice suite results (131 expected tests):\n'
 cat "$summary"
 if ((${#failed[@]})); then
     echo "::error::Failed device checks or required evidence: ${failed[*]}"

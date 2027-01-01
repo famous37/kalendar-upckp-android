@@ -33,15 +33,30 @@ public final class ShareCard extends Fragment {
     public ShareCard(){}
 
     static void show(MainActivity a){
-        show(a,a.date,0);
+        edit(a,a.date,0,new Bundle());
     }
     static void show(MainActivity a,ChurchDate date,int selectedContent){
+        Bundle draft=new Bundle();draft.putBoolean("fromQuotes",true);
+        edit(a,date,selectedContent,draft);
+    }
+    static void fromThought(MainActivity a,ChurchDate date){
+        Bundle draft=new Bundle();draft.putBoolean("fromThought",true);
+        edit(a,date,2,draft);
+    }
+    static void restore(MainActivity a,Bundle draft){
+        if(draft==null)return;
+        ChurchDate day=new ChurchDate(CalendarMath.clampSupported(draft.getInt("day",a.date.jdn)));
+        if(draft.getBoolean("fromQuotes"))DailyBibleQuote.open(a,day);
+        else if(draft.getBoolean("fromThought"))PatristicThought.open(a,day);
+        edit(a,day,draft.getInt("mode"),draft);
+    }
+    private static void edit(MainActivity a,ChurchDate date,int selectedContent,Bundle draft){
         Bundle spec=specification(a,date);
         boolean en=spec.getBoolean("en");
         List<String[]> hymns;
         try{hymns=troparia(ServiceTexts.forDay(date.jdn,date.calendarStyle,en),en);}
         catch(RuntimeException unavailable){hymns=Collections.emptyList();}
-        new Preview(a,date,spec,hymns,selectedContent).show();
+        new Preview(a,date,spec,hymns,selectedContent,draft).show();
     }
     static Bundle specification(MainActivity a,ChurchDate date){
         CalendarData.Day record=date.record(a.data);
@@ -151,7 +166,7 @@ public final class ShareCard extends Fragment {
         private final ImageView image;
         private volatile int generation;
         private Bundle rendered;
-        Preview(MainActivity a,ChurchDate date,Bundle spec,List<String[]> hymns,int selectedContent){
+        Preview(MainActivity a,ChurchDate date,Bundle spec,List<String[]> hymns,int selectedContent,Bundle draft){
             this.date=date;
             this.hymns=hymns;
             this.a=a;this.spec=spec;en=spec.getBoolean("en");ui=a.ui;
@@ -160,7 +175,7 @@ public final class ShareCard extends Fragment {
                     new String[]{"Квадрат","Вертикальна","Історія","Альбомна 4K"};
             for(int i=0;i<options.length;i++)options[i]+=" · "+SIZES[i][0]+" × "+SIZES[i][1];
             String label=en?"Format":"Формат";
-            format=ui.selector(options,0,label);format.setTag("card_format");
+            format=ui.selector(options,draft.getInt("format"),label);format.setTag("card_format");
             String content=en?"Content":"Зміст";
             String[] modes=new String[5+hymns.size()];
             modes[0]=en?"Calendar day":"Подія дня";
@@ -170,7 +185,7 @@ public final class ShareCard extends Fragment {
             modes[4]=en?"Name day greeting":"Привітання з іменинами";
             for(int i=0;i<hymns.size();i++)
                 modes[i+5]=hymns.get(i)[0]+(hymns.size()>1?" · "+(i+1)+"/"+hymns.size():"");
-            mode=ui.selector(modes,selectedContent,content);mode.setTag("card_content");
+            mode=ui.selector(modes,selectedContent<modes.length?selectedContent:0,content);mode.setTag("card_content");
             PrintFormUi.addField(ui,body,content,mode);
             quoteFields=ui.column();nameFields=ui.column();
             quoteFields.setVisibility(View.GONE);nameFields.setVisibility(View.GONE);
@@ -181,7 +196,9 @@ public final class ShareCard extends Fragment {
             quotation.setTag("card_quotation");source.setTag("card_source");name.setTag("card_name");
             PrintFormUi.addField(ui,body,label,format);
             icon=ui.toggle(en?"Include icon":"З іконою","",
-                spec.containsKey("art")&&CalendarPreferences.readBoolean(a.prefs,"show_icons",true));
+                spec.containsKey("art")&&draft.getBoolean("icon",CalendarPreferences.readBoolean(a.prefs,"show_icons",true)));
+            quotation.setText(draft.getString("quote",""));source.setText(draft.getString("source",""));
+            name.setText(draft.getString("name",""));
             icon.setTag("card_icon");
             if(spec.containsKey("art"))ui.above(body,icon,6);
             status=ui.metadata("",ui.muted);ui.above(body,status,8);
@@ -191,13 +208,35 @@ public final class ShareCard extends Fragment {
             image.setMaxHeight(ui.dp(Math.max(186,Math.min(520,a.getResources().getConfiguration().screenHeightDp*2/5))));
             image.setOnClickListener(v->inspect());ui.cancelClickOnDrag(image);
             ui.above(body,image,10);
-            panel=PrintFormUi.sheet(a,en?"Card of the day":"Листівка дня",ui.scroll(body));
+            android.widget.ScrollView scroll=ui.scroll(body);
+            panel=PrintFormUi.sheet(a,en?"Card of the day":"Листівка дня",scroll);
+            // Save only the form. Even a 4K preview can be reconstructed without
+            // placing image data or user text in a permanent preferences file.
+            java.util.function.Supplier<Bundle> form=()->{
+                if(!panel.dialog.isShowing())return null;
+                Bundle b=new Bundle();
+                b.putBoolean("fromQuotes",draft.getBoolean("fromQuotes"));
+                b.putBoolean("fromThought",draft.getBoolean("fromThought"));
+                b.putInt("day",date.jdn);
+                b.putInt("mode",mode.getSelectedItemPosition());
+                b.putInt("format",format.getSelectedItemPosition());
+                b.putString("quote",quotation.getText().toString());
+                b.putString("source",source.getText().toString());
+                b.putString("name",name.getText().toString());
+                b.putBoolean("icon",icon.isChecked());b.putInt("scroll",scroll.getScrollY());
+                return b;
+            };
+            a.cardDraft=form;
+            if(draft.getInt("scroll")>0)scroll.post(()->scroll.scrollTo(0,draft.getInt("scroll")));
             save=panel.action(en?"Save PNG":"Зберегти PNG",this::request);
             save.setTag("card_save");ui.buttonSymbol(save,R.drawable.ic_check,save.getCurrentTextColor());
             open=panel.secondaryAction(en?"Preview":"Перегляд",this::inspect);
             open.setTag("card_open_preview");ui.buttonSymbol(open,R.drawable.ic_preview,open.getCurrentTextColor());
             ready(false);
-            panel.dialog.setOnDismissListener(d->{MAIN.removeCallbacks(delayed);generation++;ready(false);});
+            panel.dialog.setOnDismissListener(d->{
+                if(a.cardDraft==form)a.cardDraft=null;
+                MAIN.removeCallbacks(delayed);generation++;ready(false);
+            });
             AdapterView.OnItemSelectedListener listener=new AdapterView.OnItemSelectedListener(){
                 public void onNothingSelected(AdapterView<?> parent){}
                 public void onItemSelected(AdapterView<?> parent,View view,int i,long id){refresh();}
@@ -218,6 +257,9 @@ public final class ShareCard extends Fragment {
             EditText input=ui.field();
             input.setContentDescription(label);
             input.setSaveEnabled(false);
+            // Bound accidental large pastes. Normal field validation below
+            // still reports overlong input instead of silently accepting it.
+            input.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(4096)});
             if(android.os.Build.VERSION.SDK_INT>=26)input.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
             if(multiline){
                 input.setSingleLine(false);input.setHorizontallyScrolling(false);

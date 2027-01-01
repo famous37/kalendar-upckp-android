@@ -40,6 +40,30 @@ public class PublicationMenusTest {
             pressBack();
         }
     }
+    @Test public void rotationPreservesCustomTextAndReturnsToTheSameQuotation(){
+        int day=ReaderTestActions.civilJdn(2027,1,3);
+        rule.getScenario().onActivity(a->{a.selectDay(day);DailyBibleQuote.open(a,a.date);});
+        tagged("daily_bible_quote_card").perform(ReaderTestActions.safeScrollTo(),click());
+        tagged("card_content").perform(ReaderTestActions.safeScrollTo(),click());
+        onData(is("Власна цитата")).inRoot(isPlatformPopup()).perform(click());
+        tagged("card_quotation").perform(ReaderTestActions.safeScrollTo(),
+            androidx.test.espresso.action.ViewActions.replaceText("Текст листівки"),
+            androidx.test.espresso.action.ViewActions.closeSoftKeyboard());
+        tagged("card_source").perform(ReaderTestActions.safeScrollTo(),
+            androidx.test.espresso.action.ViewActions.replaceText("Покликання"),
+            androidx.test.espresso.action.ViewActions.closeSoftKeyboard());
+        rule.getScenario().recreate();
+        tagged("card_quotation").check(matches(withText("Текст листівки")));
+        tagged("card_source").check(matches(withText("Покликання")));
+        tagged("card_content").check((v,err)->{
+            if(err!=null)throw err;
+            assertEquals(3,((Spinner)v).getSelectedItemPosition());
+        });
+        pressBack();
+        tagged("daily_bible_quote_card").perform(ReaderTestActions.safeScrollTo()).check(matches(isDisplayed()));
+        pressBack();
+        rule.getScenario().onActivity(a->{assertNull(a.cardDraft);assertEquals(day,a.date.jdn);});
+    }
     private static Bitmap image(String tag){
         Bitmap[] current={null};
         tagged(tag).check((v,err)->{

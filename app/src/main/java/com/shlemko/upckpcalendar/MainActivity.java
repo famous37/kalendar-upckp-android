@@ -38,7 +38,7 @@ public final class MainActivity extends Activity {
     CalendarUi ui;
     CalendarData data;
     Bundle pendingCalendarPrint;
-    java.util.function.Supplier<Bundle> calendarPrintForm;
+    java.util.function.Supplier<Bundle> calendarPrintForm,cardDraft;
     // UI-owned print preparation/preview tasks must not outlive their activity.
     // A validated pending system-picker request or provider write is separate.
     final java.util.Set<Runnable> calendarPrintCleanups=new java.util.LinkedHashSet<>();
@@ -167,6 +167,13 @@ public final class MainActivity extends Activity {
         }
         UpdateWorker.schedule(this);
         consumeDailyContent(getIntent());
+        if(saved!=null&&saved.containsKey("cardDraft")){
+            Bundle draft=saved.getBundle("cardDraft");
+            root.post(()->{
+                if(!isFinishing()&&!isDestroyed()&&cardDraft==null&&pendingCalendarPrint==null)
+                    ShareCard.restore(this,draft);
+            });
+        }
 
     }
     private void buildShell() {
@@ -957,6 +964,10 @@ public final class MainActivity extends Activity {
         if(pendingCalendarPrint!=null)out.putBundle("pendingCalendarPrint",pendingCalendarPrint);
         if(calendarPrintForm!=null&&pendingCalendarPrint==null)
             out.putBundle("calendarPrintForm",calendarPrintForm.get());
+        if(cardDraft!=null){
+            Bundle draft=cardDraft.get();
+            if(draft!=null)out.putBundle("cardDraft",draft);
+        }
         if (date == null) return;
         remember();
         out.putLong("calendarProcess",CALENDAR_PROCESS);
@@ -1091,6 +1102,9 @@ public final class MainActivity extends Activity {
         render();
     }
     @Override protected void onDestroy() {
+        for(android.app.Dialog window:new java.util.ArrayList<>(calendarDialogs))
+            if(window.isShowing())window.dismiss();
+        calendarDialogs.clear();
         for(Runnable cleanup:new java.util.ArrayList<>(calendarPrintCleanups)){
             try{cleanup.run();}catch(RuntimeException failure){android.util.Log.w("CalendarPrint","Print cleanup failed",failure);}
         }
