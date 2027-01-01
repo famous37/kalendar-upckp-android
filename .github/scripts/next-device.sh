@@ -6,16 +6,28 @@ ns=com.shlemko.upckpcalendar
 out="$RUNNER_TEMP/device"
 mkdir -p "$out"
 trap 'adb logcat -b crash -d > "$out/crash.txt" || true; adb exec-out screencap -p > "$out/last.png" || true' EXIT
-# The API 35 emulator can finish provisioning a network after boot.
-# Disable each transport again before the offline assertions. Ethernet
-# control is optional on system images that expose no wired interface.
+# Let provisioning finish before changing radios. On a fresh AVD, the
+# Wi-Fi service can restore its saved connection after sys.boot_completed.
 isolate_emulator() {
+    adb shell input keyevent KEYCODE_WAKEUP
+    adb shell wm dismiss-keyguard
     adb shell cmd connectivity airplane-mode enable
-    adb shell svc wifi disable
     adb shell svc data disable
-    adb shell cmd ethernet set-ethernet-enabled disabled || true
+    for try in {1..12}; do
+        adb shell svc wifi disable
+        adb shell cmd wifi set-wifi-enabled disabled || true
+        sleep 2
+        if adb shell cmd wifi status | grep -qi 'Wi-Fi is disabled'; then break; fi
+    done
+    adb shell cmd wifi status || true
     test "$(adb shell settings get global airplane_mode_on | tr -d '\r')" = 1
 }
+adb shell svc power stayon true
+adb shell settings put global wifi_wakeup_enabled 0
+adb shell settings put global wifi_scan_always_enabled 0
+adb shell settings put global airplane_mode_radios cell,bluetooth,wifi,nfc,wimax
+adb shell settings put global airplane_mode_toggleable_radios bluetooth
+sleep 12
 isolate_emulator
 adb install -t app/build/outputs/apk/debug/app-debug.apk
 adb install -t app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
