@@ -1,0 +1,158 @@
+name: Verify signed 4.3.0 packages
+on:
+  push:
+    branches: ['dev/calendar-next']
+    paths: ['.github/workflows/stable-430.yml', 'distribution/430/**']
+permissions:
+  contents: read
+jobs:
+  packages:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Prepare verified bilingual Scripture passages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/scripture"
+          mkdir -p "$dir"
+          gh release download v3.2.0 -R famous37/bibliia-upckp-android -p 'Bibliia-UPCKP-3.2.0.apk' -p SHA256SUMS.txt -D "$dir"
+          echo "0a9a2bad39c9f6eeb7029f4cb9fd5c07e2a02acb8b5dcc816e89bb7098587d6b  $dir/Bibliia-UPCKP-3.2.0.apk" | sha256sum --check
+          python3 -B tools/test-calendar-readings.py
+          python3 tools/build-calendar-readings.py "$dir/Bibliia-UPCKP-3.2.0.apk" "$dir/SHA256SUMS.txt" app/src/main/assets docs/data
+          node tools/test-scripture-reader.mjs docs/data
+          python3 tools/build-patristic.py "$dir/Bibliia-UPCKP-3.2.0.apk" app/src/main/assets docs/data --texts
+          python3 tools/build-psalter.py "$dir/Bibliia-UPCKP-3.2.0.apk" app/src/main/assets docs/data
+          python3 tools/audit-verse-labels.py "$dir/Bibliia-UPCKP-3.2.0.apk" "$RUNNER_TEMP/verses.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-verse-labels
+          path: ${{ runner.temp }}/verses.json
+          retention-days: 3
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: gradle/actions/setup-gradle@v4
+        with: {gradle-version: '8.11.1', cache-read-only: true}
+
+      - name: Prepare release data and validate calendar
+        run: |
+          python3 tools/check-bilingual-packs.py app/src/main/assets
+          python3 tools/calendar-bibliography.py app/src/main/assets
+          if test -e distribution/430/shelf.xz; then
+            python3 tools/unpack-430.py
+          fi
+          gradle --no-daemon :app:testDebugUnitTest :app:lintRelease
+      - name: Build and verify permanently signed APK and AAB
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::Required signing secret is missing: $name"
+              exit 1
+            fi
+          done
+          umask 077
+          export ANDROID_KEYSTORE_PATH="$(mktemp "$RUNNER_TEMP/calendar-release.XXXXXX")"
+          trap 'rm -f "$ANDROID_KEYSTORE_PATH"' EXIT
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$ANDROID_KEYSTORE_PATH"
+          unset ANDROID_KEYSTORE_BASE64
+          pinned=404e1b254a634b5fd4f0c2d5d97dff53524accaf97edb5296fe30243dbc83e49
+          # Keep the pinned certificate. Diagnose invalid credentials without exposing them.
+          cert_file="$RUNNER_TEMP/calendar-public-cert.der"
+          export_cert() {
+            keytool -exportcert -storetype JKS -keystore "$ANDROID_KEYSTORE_PATH" -storepass:env ANDROID_KEYSTORE_PASSWORD -alias "$ANDROID_KEY_ALIAS" -file "$cert_file" >/dev/null 2>&1
+          }
+          if ! export_cert; then
+            while [[ "$ANDROID_KEYSTORE_PASSWORD" == *$'\n' || "$ANDROID_KEYSTORE_PASSWORD" == *$'\r' ]]; do
+              ANDROID_KEYSTORE_PASSWORD="${ANDROID_KEYSTORE_PASSWORD%?}"
+            done
+            while [[ "$ANDROID_KEY_ALIAS" == *$'\n' || "$ANDROID_KEY_ALIAS" == *$'\r' ]]; do
+              ANDROID_KEY_ALIAS="${ANDROID_KEY_ALIAS%?}"
+            done
+            export ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS
+            if ! export_cert; then
+              echo '::error::Cannot open original JKS or export configured alias. Verify original keystore, password and alias secrets.'
+              exit 1
+            fi
+          fi
+          while [[ "$ANDROID_KEY_PASSWORD" == *$'\n' || "$ANDROID_KEY_PASSWORD" == *$'\r' ]]; do
+            ANDROID_KEY_PASSWORD="${ANDROID_KEY_PASSWORD%?}"
+          done
+          export ANDROID_KEY_PASSWORD
+          store_cert=$(sha256sum "$cert_file" | awk '{print $1}')
+          if [[ "$store_cert" != "$pinned" ]]; then
+            echo "::error::Keystore certificate $store_cert does not match original $pinned. Restore the original key, do not regenerate."
+            exit 1
+          fi
+          gradle --no-daemon :app:assembleRelease
+          gradle --no-daemon -PplayDistribution :app:bundleRelease
+          apk=$(find app/build/outputs/apk/release -maxdepth 1 -name '*.apk' -type f -print -quit)
+          test -n "$apk"
+          apksigner=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)
+          test -x "$apksigner"
+          "$apksigner" verify --verbose --print-certs "$apk" | tee "$RUNNER_TEMP/calendar-cert.txt"
+          actual=$(python3 - "$RUNNER_TEMP/calendar-cert.txt" <<'PY'
+          import re, sys
+          from pathlib import Path
+          text = Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace")
+          digests = set()
+          for line in text.splitlines():
+              if not re.search(r"certificate\s+sha[\s-]*256", line, re.I):
+                  continue
+              for match in re.finditer(r"(?<![0-9a-f])(?:[0-9a-f]{2}:){31}[0-9a-f]{2}(?![0-9a-f])|(?<![0-9a-f])[0-9a-f]{64}(?![0-9a-f])", line, re.I):
+                  digests.add(match.group().replace(":", "").lower())
+          if len(digests) != 1:
+              sys.exit("Expected exactly one distinct APK certificate SHA-256 digest; got " + str(len(digests)))
+          print(next(iter(digests)))
+          PY
+          )
+          [[ "$actual" == "$pinned" ]] || { echo "::error::APK certificate $actual differs from expected $pinned"; exit 1; }
+          aab=$(find app/build/outputs/bundle/release -maxdepth 1 -name '*.aab' -type f -print -quit)
+          test -s "$aab"
+          jarsigner -J-Duser.language=en -verify "$aab" > "$RUNNER_TEMP/calendar-aab-verify.txt"
+          grep -Fq 'jar verified.' "$RUNNER_TEMP/calendar-aab-verify.txt"
+          bundle_cert=$(keytool -printcert -rfc -jarfile "$aab" | openssl x509 -outform DER | sha256sum | awk '{print $1}')
+          [[ "$bundle_cert" == "$pinned" ]] || { echo 'AAB certificate mismatch'; exit 1; }
+          mkdir -p signed-release
+          cp "$apk" signed-release/calendar.apk
+          cp "$aab" signed-release/calendar.aab
+          printf '%s\n' "$actual" > signed-release/certificate-sha256.txt
+          (cd signed-release && sha256sum calendar.apk calendar.aab > SHA256SUMS.txt)
+
+      - name: Check both production variants
+        run: |
+          set -euo pipefail
+          tools=$(dirname "$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)")
+          "$tools/aapt" dump badging signed-release/calendar.apk > "$RUNNER_TEMP/app.txt"
+          grep -F "name='com.shlemko.upckpcalendar.beta' versionCode='43020' versionName='4.3.0'" "$RUNNER_TEMP/app.txt"
+          ! grep -q application-debuggable "$RUNNER_TEMP/app.txt" || exit 1
+          python3 tools/check-bilingual-packs.py app/src/main/assets signed-release/calendar.apk
+          python3 - <<'PYTHON'
+          from zipfile import ZipFile
+          with ZipFile('signed-release/calendar.apk') as apk,ZipFile('signed-release/calendar.aab') as bundle:
+              assert not apk.testzip() and not bundle.testzip()
+              common=[n for n in apk.namelist() if n.startswith('assets/')]
+              assert len(common)>1000
+              for n in common:
+                  assert apk.read(n)==bundle.read('base/'+n),n
+              print(len(common),'matching assets')
+          PYTHON
+          if test -e distribution/430/shelf.xz; then
+            python3 tools/verify-decade-apk.py signed-release/calendar.apk
+          fi
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('distribution/430/shelf.xz') != ''
+        with:
+          name: verified-stable-430
+          path: signed-release/
+          if-no-files-found: error
+          retention-days: 7
