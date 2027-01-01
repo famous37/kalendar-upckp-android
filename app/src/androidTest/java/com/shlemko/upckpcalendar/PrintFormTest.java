@@ -42,6 +42,8 @@ public class PrintFormTest {
         }
     }
     private void assertFooter(){
+        for(String tag:new String[]{"print_actions","print_create","print_preview"})
+            onView(withTagValue(is((Object)tag))).inRoot(isDialog()).check(matches(isCompletelyDisplayed()));
         for(String name:new String[]{"Перегляд PDF","Створити PDF"}){
             onView(withText(name)).inRoot(isDialog()).check(matches(isCompletelyDisplayed()));
             onView(withText(name)).inRoot(isDialog()).check((v,error)->{
@@ -91,6 +93,54 @@ public class PrintFormTest {
             });
             onView(withContentDescription("Закрити")).inRoot(isDialog()).perform(click());
         }finally{CalendarPreferences.prefs(ctx).edit().putInt("theme",prior).commit();}
+    }
+    @Test public void bulletinSharesPrintControlsAndRetainsDraft(){
+        rule.getScenario().onActivity(ParishBulletin::show);
+        assertFooter();
+        onView(withTagValue(is((Object)"print_period"))).inRoot(isDialog())
+            .perform(ReaderTestActions.safeScrollTo(),click());
+        onData(is("Місяць")).inRoot(isPlatformPopup()).perform(click());
+        onView(withTagValue(is((Object)"print_paper"))).inRoot(isDialog())
+            .perform(ReaderTestActions.safeScrollTo(),click());
+        onData(is("A5")).inRoot(isPlatformPopup()).perform(click());
+        onView(withContentDescription("Назва парафії")).inRoot(isDialog())
+            .perform(ReaderTestActions.safeScrollTo(),replaceText("Собор"),closeSoftKeyboard());
+        onView(withTagValue(is((Object)"bulletin_printer"))).inRoot(isDialog())
+            .perform(ReaderTestActions.safeScrollTo()).check(matches(isDisplayed()));
+        assertFooter();
+        rule.getScenario().recreate();
+        assertFooter();
+        rule.getScenario().onActivity(a->{
+            android.os.Bundle draft=a.calendarPrintForm.get();
+            assertTrue(draft.getBoolean("bulletin"));
+            assertEquals(1,draft.getInt("period"));assertEquals(1,draft.getInt("paper"));
+            assertEquals("Собор",draft.getString("field0"));
+            assertNull(a.pendingCalendarPrint);
+        });
+        onView(withTagValue(is((Object)"print_preview"))).inRoot(isDialog()).perform(click());
+        final boolean[] rendered={false};
+        long deadline=android.os.SystemClock.uptimeMillis()+60000;
+        do{
+            onView(withTagValue(is((Object)"pdf_preview_page"))).inRoot(isDialog()).check((view,error)->{
+                if(error!=null)throw error;
+                android.graphics.drawable.Drawable page=((android.widget.ImageView)view).getDrawable();
+                if(page instanceof android.graphics.drawable.BitmapDrawable){
+                    Bitmap bitmap=((android.graphics.drawable.BitmapDrawable)page).getBitmap();
+                    assertEquals(Math.round(420*1.5f),bitmap.getWidth());
+                    assertEquals(Math.round(595*1.5f),bitmap.getHeight());
+                    rendered[0]=!bitmap.isRecycled();
+                }
+            });
+            if(rendered[0])break;
+            android.os.SystemClock.sleep(100);
+        }while(android.os.SystemClock.uptimeMillis()<deadline);
+        assertTrue("The actual A5 bulletin preview rendered",rendered[0]);
+        androidx.test.espresso.Espresso.pressBack();
+        assertFooter();
+        onView(withContentDescription("Назва парафії")).inRoot(isDialog())
+            .perform(ReaderTestActions.safeScrollTo()).check(matches(withText("Собор")));
+        androidx.test.espresso.Espresso.pressBack();
+        rule.getScenario().onActivity(a->{assertNull(a.calendarPrintForm);assertNull(a.pendingCalendarPrint);});
     }
     @Test public void tallFormAndNumericKeyboardDoNotHideFooter(){
         openFromMonth();

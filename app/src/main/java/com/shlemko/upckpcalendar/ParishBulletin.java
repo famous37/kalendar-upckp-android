@@ -20,6 +20,9 @@ import android.text.StaticLayout;
 import android.text.TextPaint;
 import android.text.TextUtils;
 import android.view.Gravity;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.Spinner;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.Toast;
@@ -72,40 +75,33 @@ final class ParishBulletin extends PrintDocumentAdapter {
     }
     static void show(MainActivity a){show(a,new Bundle());}
     static void show(MainActivity a,Bundle saved){
-        if(CalendarPrint.busy(a))return;
+        if(a.calendarPrintForm!=null||CalendarPrint.busy(a))return;
         ChurchDate anchor=a.date;
-        String[] values={"","",""};
-        ParishBulletin draft=new ParishBulletin(a,anchor,values,0,false);
-        boolean en=draft.en;
+        boolean en="en".equals(anchor.locale.getLanguage());
         CalendarUi ui=a.ui;
-        LinearLayout body=ui.page();
-        CalendarDialog dialog=new CalendarDialog(a,draft.title,ui.scroll(body));
-        int[] choice={saved.getInt("period"),saved.getInt("paper")};
-        String[] options=options(en);
-        TextView period=ui.button(options[choice[0]],()->{}),paper=ui.button(PAPER[choice[1]],()->{});
-        TextView label=ui.body(dates(anchor,choice[0]),ui.ink);
-        period.setOnClickListener(v->CalendarDialog.choose(a,en?"Period":"Період",options,choice[0],i->{
-            choice[0]=i;period.setText(options[i]);label.setText(dates(anchor,i));
-        }));
-        paper.setOnClickListener(v->CalendarDialog.choose(a,en?"Paper size":"Формат паперу",PAPER,choice[1],i->{
-            choice[1]=i;paper.setText(PAPER[i]);
-        }));
-        ui.heading(body,en?"Period":"Період");
-        body.addView(period);ui.above(body,label,6);
-        ui.heading(body,en?"Paper size":"Формат паперу");
-        body.addView(paper);
+        PrintFormUi panel=new PrintFormUi(a,en?"Parish bulletin":"Парафіяльний вісник",en);
+        LinearLayout body=panel.body;
+        CalendarDialog dialog=panel.dialog;
+        Spinner period=panel.period(options(en),saved.getInt("period"));
+        TextView label=ui.metadata(dates(anchor,period.getSelectedItemPosition()),ui.muted);
+        label.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        ui.above(body,label,6);
+        period.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener(){
+            public void onItemSelected(AdapterView<?> parent,View view,int i,long id){label.setText(dates(anchor,i));}
+            public void onNothingSelected(AdapterView<?> parent){}
+        });
+        ui.above(body,ui.metadata(a.getResources().getStringArray(R.array.calendar_styles)[anchor.calendarStyle.ordinal()]
+                +(en?" · Civil dates":" · Цивільні дати"),ui.muted),2);
+        Spinner paper=panel.paper(PAPER,saved.getInt("paper"));
         CalendarToggle qr=ui.toggle(en?"QR code for each day":"QR-код на кожен день",
                 en?"Each code links only to the public date and calendar style.":"Кожен код містить лише посилання на дату й календарний стиль.",saved.getBoolean("qr"));
         ui.above(body,qr,8);
-        ui.above(body,ui.metadata(draft.style,ui.muted),6);
-        ui.above(body,ui.body(en?"All fields are optional. The text you enter appears only in the bulletin.":
-                "Усі поля можна залишити порожніми. Заповнені поля з’являться тільки у віснику.",ui.ink),10);
+        ui.above(body,ui.sectionLabel(en?"Parish details · optional":"Відомості про парафію · за бажанням"),14);
         String[] labels=en?new String[]{"Parish name","Service times","Announcements"}:
                 new String[]{"Назва парафії","Розклад богослужінь","Оголошення"};
         int[] max={90,260,400},lines={1,4,6};
         EditText[] edits=new EditText[3];
         for(int i=0;i<3;i++){
-            ui.above(body,ui.body(labels[i],ui.muted),14);
             EditText edit=edits[i]=ui.field();
             edit.setSaveEnabled(false);edit.setContentDescription(labels[i]);
             edit.setFilters(new InputFilter[]{new InputFilter.LengthFilter(max[i])});
@@ -113,11 +109,13 @@ final class ParishBulletin extends PrintDocumentAdapter {
                 edit.setSingleLine(false);edit.setMinLines(3);edit.setMaxLines(lines[i]+2);
                 edit.setGravity(Gravity.START|Gravity.TOP);
             }
-            edit.setText(saved.getString("field"+i,""));ui.above(body,edit,6);
+            edit.setImeOptions(edit.getImeOptions()|android.view.inputmethod.EditorInfo.IME_FLAG_NO_EXTRACT_UI);
+            edit.setText(saved.getString("field"+i,""));panel.field(labels[i],edit);
         }
         java.util.function.Supplier<Bundle> form=()->{
-            Bundle b=new Bundle();b.putBoolean("bulletin",true);b.putInt("period",choice[0]);
-            b.putInt("paper",choice[1]);b.putBoolean("qr",qr.isChecked());
+            Bundle b=new Bundle();b.putBoolean("bulletin",true);b.putInt("period",period.getSelectedItemPosition());
+            b.putInt("body_y",panel.scroll.getScrollY());
+            b.putInt("paper",paper.getSelectedItemPosition());b.putBoolean("qr",qr.isChecked());
             for(int i=0;i<3;i++)b.putString("field"+i,edits[i].getText().toString());
             return b;
         };
@@ -130,9 +128,8 @@ final class ParishBulletin extends PrintDocumentAdapter {
             cancel.run();a.calendarPrintCleanups.remove(cancel);
             if(a.calendarPrintForm==form)a.calendarPrintForm=null;
         });
-        TextView print=ui.button(en?"Print":"Друк",()->{});
-        ui.above(body,print,14);
-        TextView[] actions=new TextView[2];
+        LinearLayout print=ui.link(R.drawable.ic_print,en?"Print":"Друк",en?"System print service":"Системна служба друку",()->{});
+        print.setTag("bulletin_printer");ui.above(body,print,12);
         java.util.function.IntConsumer run=operation->{
             if(closed[0]||task[0]!=null||CalendarPrint.busy(a))return;
             String[] text=new String[3];
@@ -143,13 +140,13 @@ final class ParishBulletin extends PrintDocumentAdapter {
                     edits[i].requestFocus();return;
                 }
             }
-            int size=choice[1];
+            int size=paper.getSelectedItemPosition();
             Bundle snapshot=form.get();
             ParishBulletin issue;
-            try{issue=new ParishBulletin(a,anchor,text,choice[0],qr.isChecked());}
+            try{issue=new ParishBulletin(a,anchor,text,period.getSelectedItemPosition(),qr.isChecked());}
             catch(RuntimeException error){
                 android.util.Log.e("ParishBulletin","Calendar data",error);
-                Toast.makeText(a,en?"Could not load this period.":"Не вдалося завантажити обраний період.",Toast.LENGTH_LONG).show();return;
+                panel.message(en?"Could not load this period.":"Не вдалося завантажити обраний період.");return;
             }
             CalendarPrint.PdfSource source=out->issue.writePdf(size,out);
             if(operation==1){CalendarPrint.previewDocument(a,en,source);return;}
@@ -162,22 +159,21 @@ final class ParishBulletin extends PrintDocumentAdapter {
                 Toast.makeText(a,en?"No print service. Save the PDF instead.":"Служба друку недоступна. Збережіть PDF.",Toast.LENGTH_LONG).show();
             }
             java.util.function.Consumer<Boolean> busy=working->{
-                for(TextView button:actions)button.setEnabled(!working);
+                panel.busy(working,period,paper,print,qr,qr.control);
                 for(EditText edit:edits)edit.setEnabled(!working);
-                period.setEnabled(!working);paper.setEnabled(!working);print.setEnabled(!working);
-                qr.setEnabled(!working);qr.control.setEnabled(!working);
-                actions[0].setText(working?(en?"Preparing…":"Створення…"):(en?"Create PDF":"Створити PDF"));
             };
             busy.accept(true);
             task[0]=CalendarPrint.submitPreparation(()->{
                 CalendarPrint.Prepared result;
-                try{result=CalendarPrint.prepare(issue.app,source,null);}
-                catch(Exception failure){
+                try{result=CalendarPrint.prepare(issue.app,source,()->a.runOnUiThread(()->{
+                    if(!closed[0])panel.message(en?"Checking the prepared PDF…":"Перевіряємо готовий PDF…");
+                }));}
+                catch(Exception|OutOfMemoryError failure){
                     android.util.Log.e("ParishBulletin","PDF preparation",failure);
                     a.runOnUiThread(()->{
                         if(closed[0]||a.isDestroyed())return;
                         task[0]=null;busy.accept(false);
-                        Toast.makeText(a,en?"Could not create PDF. Try a larger page.":"Не вдалося створити PDF. Оберіть більший формат.",Toast.LENGTH_LONG).show();
+                        panel.message(en?"Could not create PDF. Try a larger page.":"Не вдалося створити PDF. Оберіть більший формат.");
                     });return;
                 }
                 a.runOnUiThread(()->{
@@ -190,15 +186,16 @@ final class ParishBulletin extends PrintDocumentAdapter {
                     try{CalendarPrint.launchPreparedPicker(a,dialog,"Parish-Bulletin-"+PAPER[size]+".pdf",request);}
                     catch(android.content.ActivityNotFoundException|SecurityException missing){
                         result.file.delete();a.pendingCalendarPrint=null;
-                        Toast.makeText(a,en?"No document picker.":"Засіб збереження недоступний.",Toast.LENGTH_LONG).show();
+                        panel.message(en?"No document picker.":"Засіб збереження недоступний.");
                     }
                 });
             });
         };
-        actions[0]=dialog.action(en?"Create PDF":"Створити PDF",()->run.accept(0));
-        actions[1]=dialog.secondaryAction(en?"PDF preview":"Перегляд PDF",()->run.accept(1));
+        panel.create(()->run.accept(0));
+        panel.preview(()->run.accept(1));
         print.setOnClickListener(v->run.accept(2));
         dialog.show();
+        if(saved.containsKey("body_y"))panel.scroll.post(()->panel.scroll.scrollTo(0,saved.getInt("body_y")));
     }
     private static final int WINE=0xff692438, INK=0xff222124, MUTED=0xff494447;
     private static final class Block {

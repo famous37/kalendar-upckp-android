@@ -2,7 +2,6 @@ package com.shlemko.upckpcalendar;
 
 import android.content.Context;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.*;
 import java.util.concurrent.Future;
 
@@ -15,37 +14,25 @@ final class PrayerPrint {
     static void show(MainActivity a){show(a,null);}
     static void show(MainActivity a,Bundle draft){
         if(a.calendarPrintForm!=null||CalendarPrint.busy(a))return;
-        CalendarUi ui=a.ui;boolean en="en".equals(ChurchDate.language.getLanguage());
+        boolean en="en".equals(ChurchDate.language.getLanguage());
         String current=draft!=null?draft.getString("mode","uk"):
             ("cu".equals(a.prayerBook.language)&&a.prayerBook.ukrainianLettering?
                 PrayerBookPresentation.LETTERING:a.prayerBook.language);
         int langIndex=0;for(int i=0;i<LANG.length;i++)if(LANG[i].equals(current))langIndex=i;
-        LinearLayout body=ui.page();
-        Spinner language=ui.selector(new String[]{
+        PrintFormUi panel=new PrintFormUi(a,tr(en,"Молитовник у PDF","Prayer book PDF"),en);
+        CalendarDialog dialog=panel.dialog;
+        Spinner language=panel.language(new String[]{
             tr(en,"Українська","Ukrainian"),
             tr(en,"Церковнослов’янська · ориґінал","Church Slavonic · original"),
             tr(en,"Церковнослов’янська · українські літери","Church Slavonic · Ukrainian lettering"),
-            tr(en,"Англійська","English")},langIndex,tr(en,"Мова видання","Edition language"));
-        add(ui,body,tr(en,"Мова видання","Edition language"),language);
-        Spinner paper=ui.selector(new String[]{"A5","A4"},draft==null?0:Math.max(0,Math.min(1,draft.getInt("paper"))),tr(en,"Формат паперу","Paper size"));
-        add(ui,body,tr(en,"Формат паперу","Paper size"),paper);
-        TextView status=ui.body("",ui.muted);status.setTag("prayer_pdf_status");
-        status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);status.setVisibility(View.GONE);
-        ui.above(body,status,8);
-        ProgressBar indicator=new ProgressBar(a,null,android.R.attr.progressBarStyleSmall);
-        indicator.setIndeterminate(true);indicator.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(ui.accent));
-        indicator.setVisibility(View.GONE);indicator.setContentDescription(tr(en,"Створення PDF","Preparing PDF"));ui.above(body,indicator,4);
-        CalendarDialog dialog=new CalendarDialog(a,tr(en,"Молитовник у PDF","Prayer book PDF"),ui.scroll(body),
-            CalendarDialog.canPinControls(a.getResources().getConfiguration()));
+            tr(en,"Англійська","English")},langIndex);
+        Spinner paper=panel.paper(new String[]{"A5","A4"},draft==null?0:draft.getInt("paper"));
+        panel.status.setTag("prayer_pdf_status");
         final boolean[] closed={false},busy={false};
         final Future<?>[] task={null};
-        final TextView[] buttons={null,null};
-        java.util.function.Consumer<String> message=text->{if(closed[0])return;status.setText(text);status.setVisibility(text.isEmpty()?View.GONE:View.VISIBLE);};
+        java.util.function.Consumer<String> message=text->{if(!closed[0])panel.message(text);};
         java.util.function.Consumer<Boolean> checking=value->{
-            busy[0]=value;indicator.setVisibility(value?View.VISIBLE:View.GONE);
-            language.setEnabled(!value);paper.setEnabled(!value);
-            for(TextView b:buttons)if(b!=null){b.setEnabled(!value);b.setAlpha(value?.45f:1f);}
-            if(buttons[0]!=null)buttons[0].setText(value?tr(en,"Створення…","Preparing…"):tr(en,"Створити PDF","Create PDF"));
+            busy[0]=value;panel.busy(value,language,paper);
         };
         java.util.function.Supplier<Bundle> form=()->{
             Bundle b=new Bundle();b.putBoolean("prayerbook",true);
@@ -55,7 +42,7 @@ final class PrayerPrint {
         Runnable cancel=()->{closed[0]=true;if(task[0]!=null)task[0].cancel(true);};
         a.calendarPrintCleanups.add(cancel);a.calendarPrintForm=form;
         Context ctx=a.getApplicationContext();
-        buttons[0]=dialog.action(tr(en,"Створити PDF","Create PDF"),()->{
+        panel.create(()->{
             if(closed[0]||busy[0])return;
             Bundle selectedForm=form.get();String mode=selectedForm.getString("mode");
             int size=selectedForm.getInt("paper");
@@ -93,7 +80,7 @@ final class PrayerPrint {
                 });
             });
         });
-        buttons[1]=dialog.secondaryAction(tr(en,"Перегляд PDF","PDF preview"),()->{
+        panel.preview(()->{
             if(closed[0]||busy[0])return;
             Bundle b=form.get();String mode=b.getString("mode");
             int size=b.getInt("paper");
@@ -102,8 +89,6 @@ final class PrayerPrint {
                 PrayerPrintPdf.write(ctx,edition,size,out,null);
             });
         });
-        ui.buttonSymbol(buttons[0],R.drawable.ic_print,buttons[0].getCurrentTextColor());
-        ui.buttonSymbol(buttons[1],R.drawable.ic_preview,buttons[1].getCurrentTextColor());
         dialog.dialog.setOnDismissListener(d->{
             cancel.run();a.calendarPrintCleanups.remove(cancel);
             if(a.calendarPrintForm==form)a.calendarPrintForm=null;
@@ -113,10 +98,5 @@ final class PrayerPrint {
     // The reader position, including older restored drafts, never limits the edition.
     private static PrayerPrintPdf.Edition fullBook(Context ctx,String mode)throws Exception{
         return PrayerPrintModel.load(ctx,mode,"","");
-    }
-    private static void add(CalendarUi ui,LinearLayout body,String label,View control){
-        TextView title=ui.metadata(label,ui.muted);
-        if(control.getId()==View.NO_ID)control.setId(View.generateViewId());
-        title.setLabelFor(control.getId());ui.above(body,title,10);ui.above(body,control,4);
     }
 }
