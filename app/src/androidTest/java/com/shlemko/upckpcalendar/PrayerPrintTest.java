@@ -420,7 +420,7 @@ public final class PrayerPrintTest {
                     if("text".equals(block.type)){witness=ink(block.text);break;}
                 }
                 assertFalse(witness.isEmpty());
-                assertTrue("Prayer text must be selectable in the PDF",extracted.contains(witness.substring(0,Math.min(12,witness.length()))));
+                assertTrue("Prayer text must be selectable in the PDF: "+model.language+" paper="+paper+" expected="+witness.substring(0,Math.min(24,witness.length()))+" actual="+extracted.substring(0,Math.min(250,extracted.length())),extracted.contains(witness.substring(0,Math.min(12,witness.length()))));
             }
         }finally{prepared.file.delete();}
     }
