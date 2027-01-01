@@ -42,8 +42,8 @@ final class MonthPage {
         heading.setContentDescription(a.getString(R.string.month_year)+", "+heading.getText());
         heading.setFocusable(true); heading.setOnClickListener(v->picker());
         title.addView(heading,ui.flex());
-        title.addView(ui.icon(R.drawable.ic_left,ui.ink,a.getString(R.string.previous_month),()->a.turnMonth(-1)),ui.box(48,48));
-        title.addView(ui.icon(R.drawable.ic_right,ui.ink,a.getString(R.string.next_month),()->a.turnMonth(1)),ui.box(48,48));
+        title.addView(ui.turnArrow(false,a.getString(R.string.previous_month),()->a.turnMonth(-1)),ui.box(48,48));
+        title.addView(ui.turnArrow(true,a.getString(R.string.next_month),()->a.turnMonth(1)),ui.box(48,48));
         page.addView(title);
         LinearLayout grid=ui.column();
         grid.setId(R.id.month_grid);

@@ -289,6 +289,26 @@ final class CalendarUi {
         v.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         return v;
     }
+    // Identical hit areas and drag cancellation for day, month and prayer turns.
+    ImageButton turnArrow(boolean forward,String label,Runnable turn){
+        ImageButton arrow=icon(forward?R.drawable.ic_right:R.drawable.ic_left,ink,label,
+            ()->{if(turn!=null)turn.run();});
+        if(turn==null){arrow.setEnabled(false);arrow.setAlpha(.38f);}
+        cancelClickOnDrag(arrow);
+        return arrow;
+    }
+    LinearLayout pageControls(String tag,String previousLabel,Runnable previous,
+                              String centerLabel,Runnable center,String nextLabel,Runnable next){
+        LinearLayout row=row();row.setGravity(Gravity.CENTER_VERTICAL);
+        ImageButton left=turnArrow(false,previousLabel,previous);
+        ImageButton right=turnArrow(true,nextLabel,next);
+        TextView middle=button(centerLabel,center);
+        middle.setBackground(pressed(0,PILL_RADIUS,0));singleFeedback(middle);
+        cancelClickOnDrag(middle);
+        left.setTag(tag+"_previous");middle.setTag(tag+"_center");right.setTag(tag+"_next");
+        row.addView(left,box(TOUCH,TOUCH));row.addView(middle,flex());row.addView(right,box(TOUCH,TOUCH));
+        return row;
+    }
     ImageButton icon(int resource, int color, String description, Runnable click) {
         ImageButton b = new ImageButton(activity);
         b.setImageResource(resource);

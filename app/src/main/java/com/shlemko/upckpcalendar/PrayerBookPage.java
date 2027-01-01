@@ -296,40 +296,44 @@ final class PrayerBookPage {
         }
         page.addView(body);
         prepareShare(reading,prayer.in(state.language).source,code);
-        nextPrayer(page,prayer,part,code);
+        pageTurns(page,prayer,part,code);
     }
-    private void nextPrayer(LinearLayout page,PrayerBookCorpus.Prayer current,
-                            PrayerBookSections.Section part,String code){
-        List<PrayerBookSections.Section> parts=sections.sections(current.id,code);
-        for(int i=0;i+1<parts.size();i++)if(parts.get(i).id.equals(part.id)){
-            PrayerBookSections.Section next=parts.get(i+1);
-            advance(page,next.title,()->a.openPrayerSection(next.id));
-            return;
+    private final class Turn implements Runnable {
+        final String from=state.readerKey(),target;
+        final PrayerBookSections.Section part;
+        final int direction;
+        Turn(String target,PrayerBookSections.Section part,int direction){
+            this.target=target;this.part=part;this.direction=direction;
         }
-        // At the end of a rule continue in the same category or filtered list.
-        // Never wrap to the first result or silently change languages.
-        boolean found=false;
-        for(PrayerBookCorpus.Prayer p:corpus.search(state.language,state.category,state.query,lettering,presentation)){
-            if(!found){found=p.id.equals(current.id);continue;}
-            if(p.in(state.language)==null)continue;
-            String language=displayCode(p);
-            List<PrayerBookSections.Section> next=sections.sections(p.id,language);
-            if(next.isEmpty())continue;
-            String first=next.get(0).id;
-            advance(page,presentation.reading(p.id,language).title,()->{
-                a.advancePrayer(p.id,first);
-            });
-            return;
-        }
+        @Override public void run(){a.turnPrayer(from,target,part.id,direction);}
     }
-    private void advance(LinearLayout page,String title,Runnable action){
-        String key=state.readerKey();
-        a.prayerNextAction=()->{
-            if(a.screen==MainActivity.Screen.PRAYERBOOK&&state.readerKey().equals(key))action.run();
-        };
+    private Turn adjacent(PrayerBookCorpus.Prayer current,List<PrayerBookSections.Section> parts,
+                          int index,int direction,List<PrayerBookCorpus.Prayer> entries){
+        if(index<0)return null;
+        int target=index+direction;
+        if(target>=0&&target<parts.size())return new Turn(current.id,parts.get(target),direction);
+        // Crossing a collection boundary is reversible, including in filtered
+        // search results. Skip unavailable translations and never wrap.
+        int start=entries.indexOf(current);
+        if(start<0)return null;
+        for(int i=start+direction;i>=0&&i<entries.size();i+=direction){
+            PrayerBookCorpus.Prayer entry=entries.get(i);
+            if(entry.in(state.language)==null)continue;
+            List<PrayerBookSections.Section> available=sections.sections(entry.id,displayCode(entry));
+            if(!available.isEmpty())return new Turn(entry.id,available.get(direction>0?0:available.size()-1),direction);
+        }
+        return null;
+    }
+    private void pageTurns(LinearLayout page,PrayerBookCorpus.Prayer prayer,PrayerBookSections.Section part,String code){
+        List<PrayerBookSections.Section> parts=sections.sections(prayer.id,code);
+        List<PrayerBookCorpus.Prayer> entries=corpus.search(state.language,state.category,state.query,lettering,presentation);
+        int index=parts.indexOf(part);
+        Turn previous=adjacent(prayer,parts,index,-1,entries),next=adjacent(prayer,parts,index,1,entries);
+        a.prayerPreviousAction=previous;a.prayerNextAction=next;
+        String prevLabel=tr("Попередня молитва","Previous prayer"),nextLabel=tr("Наступна молитва","Next prayer");
         ui.rule(page);
-        LinearLayout link=ui.link(0,tr("Наступна молитва","Next prayer"),title,a.prayerNextAction);
-        link.setTag("prayer_next");ui.cancelClickOnDrag(link);page.addView(link);
+        page.addView(ui.pageControls("prayer",prevLabel+(previous==null?"":" · "+previous.part.title),previous,
+            tr("До списку","Back to list"),a::closePrayer,nextLabel+(next==null?"":" · "+next.part.title),next));
     }
     private View fontControls(){
         LinearLayout row=ui.row();row.setGravity(Gravity.CENTER_VERTICAL);

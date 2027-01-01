@@ -15,13 +15,10 @@ final class DayPage {
         LinearLayout page=ui.column();
         ui.pad(page,0,8,0,0);
         page.addView(cover(),ui.box(MATCH,WRAP));
-        LinearLayout controls=ui.row();
-        controls.addView(ui.icon(R.drawable.ic_left,ui.ink,a.getString(R.string.previous_day),() -> a.turnDay(-1)),ui.box(48,48));
-        TextView today=ui.button(a.getString(R.string.today),() -> a.selectDay(ChurchDate.today()));
-        today.setBackground(ui.pressed(0,PILL_RADIUS,0));ui.singleFeedback(today);
-        controls.addView(today,ui.flex());
-        controls.addView(ui.icon(R.drawable.ic_right,ui.ink,a.getString(R.string.next_day),() -> a.turnDay(1)),ui.box(48,48));
-        page.addView(controls);
+        page.addView(ui.pageControls("day",a.getString(R.string.previous_day),
+            DateNavigation.supported(date.jdn-1)?()->a.turnDay(-1):null,
+            a.getString(R.string.today),()->a.selectDay(ChurchDate.today()),a.getString(R.string.next_day),
+            DateNavigation.supported(date.jdn+1)?()->a.turnDay(1):null));
         Artwork.Work work=CalendarPreferences.readBoolean(a.prefs,"show_icons",true)?Artwork.forDate(a,date):null;
         CalendarData.Day record=date.record(a.data);
         String movable=date.movable();

@@ -44,7 +44,7 @@ public final class MainActivity extends Activity {
     final java.util.Set<Runnable> calendarPrintCleanups=new java.util.LinkedHashSet<>();
     SharedPreferences prefs;
     PrayerBookState prayerBook;
-    Runnable prayerShareAction,prayerNextAction;
+    Runnable prayerShareAction,prayerPreviousAction,prayerNextAction;
     boolean prayerPrintAvailable;
     private int prayerToolbarWidth=-1;
     ChurchDate date;
@@ -496,7 +496,7 @@ public final class MainActivity extends Activity {
         int base=android.graphics.Color.parseColor(ThemeTokens.accent(ui.dark));
         ChurchDate shown=screen==Screen.MONTH ? new ChurchDate(monthAnchor) : date;
         ui.accent=CalendarPreferences.readBoolean(prefs,"seasonal",false)?DayAppearance.accent(shown,ui.dark,base):base;
-        prayerShareAction=null;prayerNextAction=null;
+        prayerShareAction=null;prayerPreviousAction=null;prayerNextAction=null;
         prayerPrintAvailable=false;
         if(screen!=Screen.PRAYERBOOK)toolbar();
         navigation();
@@ -566,10 +566,12 @@ public final class MainActivity extends Activity {
     }
     private boolean animations() { return CalendarMotion.enabled(this); }
     private void enter(int direction) { CalendarMotion.enter(pageView,direction); }
+    private void turnFeedback(){stage.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);}
+    private Runnable prayerTurn(int direction){return direction<0?prayerPreviousAction:prayerNextAction;}
     void turnDay(int direction) {
         if (!DateNavigation.supported(date.jdn+direction)) return;
         selectDay(date.jdn+direction);
-        stage.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
+        turnFeedback();
     }
     void previewMonthDay(int jdn) {
         if (!DateNavigation.supported(jdn)) return;
@@ -586,7 +588,7 @@ public final class MainActivity extends Activity {
         int last=first+MonthGrid.daysInMonth(nextYear,nextMonth)-1;
         if(last<DateNavigation.MIN||first>DateNavigation.MAX)return;
         monthAnchor=Math.max(DateNavigation.MIN,Math.min(DateNavigation.MAX,candidate));
-        monthScroll=0;monthHorizontal=0;render();enter(step);stage.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
+        monthScroll=0;monthHorizontal=0;render();enter(step);turnFeedback();
     }
     private boolean inNarrowGrid(float screenX,float screenY) {
         View grid=stage.findViewById(R.id.narrow_month);
@@ -596,7 +598,7 @@ public final class MainActivity extends Activity {
         return grid.getGlobalVisibleRect(visible)&&visible.contains((int)screenX-origin[0],(int)screenY-origin[1]);
     }
     /** Selectable prayer paragraphs keep Android's own selection gestures.
-     * A quick rightward pan remains available when nothing is selected. */
+     * Only quick horizontal pans on unselected prose may turn a page. */
     private static boolean prayerSelectionActive(View view){
         if(view instanceof TextView){
             TextView text=(TextView)view;
@@ -663,9 +665,9 @@ public final class MainActivity extends Activity {
                 float x=Math.abs(dx),y=Math.abs(dy);
                 int slop=android.view.ViewConfiguration.get(this).getScaledTouchSlop();
                 if(swipeScreen==Screen.PRAYERBOOK){
-                    // Right returns to the index. Left advances only when
-                    // the displayed edition has another prayer.
-                    if(swipePrayerId==null||!swipePrayerId.equals(prayerBook.readerKey())||dx<=-slop&&x>y&&prayerNextAction==null){
+                    // Both directions turn pages. Screen edges remain reserved for system Back.
+                    if(swipePrayerId==null||!swipePrayerId.equals(prayerBook.readerKey())
+                            ||x>=slop&&x>y&&prayerTurn(dx<0?1:-1)==null){
                         swipeEligible=false;break;
                     }
                 }
@@ -694,14 +696,14 @@ public final class MainActivity extends Activity {
                     boolean inPrayer=screen==Screen.PRAYERBOOK&&swipePrayerId!=null&&swipePrayerId.equals(prayerBook.readerKey());
                     boolean turn=swipeEligible && swipeScreen==screen
                         && (screen!=Screen.PRAYERBOOK||inPrayer)
-                        && Math.abs(dx)>=ui.dp(screen==Screen.ARTICLE||inPrayer?72:60)
+                        && Math.abs(dx)>=ui.dp(screen==Screen.ARTICLE?72:60)
                         && Math.abs(dx)>1.8f*Math.abs(dy);
                     swipeEligible=false;swipePrayerId=null;
                     if(turn){
                         int direction=dx<0?1:-1;
                         if(inPrayer){
-                            if(dx>0)closePrayer();
-                            else if(prayerNextAction!=null)prayerNextAction.run();
+                            Runnable action=prayerTurn(direction);
+                            if(action!=null)action.run();
                         }
                         else if(screen==Screen.ARTICLE)turnArticle(direction);
                         else if(screen==Screen.DAY)turnDay(direction);else if(screen==Screen.MONTH)turnMonth(direction);
@@ -719,6 +721,8 @@ public final class MainActivity extends Activity {
     }
     void refreshSettings() { remember(); render(); }
     void navigate(Screen target) {
+        // Screens are ordered like the tabs, then by navigation depth.
+        int direction=Integer.compare(target.ordinal(),screen.ordinal());
         remember();
         if(target==Screen.SEARCH) {browseFirst=searchFirst;browseTop=searchTop;}
         if(target==Screen.FAVORITES) {browseFirst=savedFirst;browseTop=savedTop;}
@@ -727,7 +731,7 @@ public final class MainActivity extends Activity {
             root.requestFocus();
         }
         screen = target;
-        render(); enter(0);
+        render(); enter(direction);
     }
     void selectDay(int jdn) {
         if(!DateNavigation.supported(jdn)) return;
@@ -797,9 +801,12 @@ public final class MainActivity extends Activity {
         if(screen!=Screen.PRAYERBOOK||!prayerBook.entryOpen()||id==null||id.isEmpty())return;
         remember();root.requestFocus();prayerBook.selectSection(id);render();enter(1);
     }
-    void advancePrayer(String id,String first){
-        if(screen!=Screen.PRAYERBOOK||!prayerBook.reading())return;
-        root.requestFocus();prayerBook.select(id);prayerBook.selectSection(first);render();enter(1);
+    void turnPrayer(String from,String id,String part,int direction){
+        if(screen!=Screen.PRAYERBOOK||!prayerBook.reading()||!prayerBook.readerKey().equals(from))return;
+        root.requestFocus();
+        if(!prayerBook.selected.equals(id))prayerBook.select(id);
+        prayerBook.selectSection(part);
+        render();enter(direction);turnFeedback();
     }
     void closePrayer(){
         if(screen!=Screen.PRAYERBOOK||!prayerBook.entryOpen())return;
@@ -837,8 +844,6 @@ public final class MainActivity extends Activity {
         int target=articleSection+direction;
         if(target < -1 || target > 4)return;
         showArticleSection(target);
-        stage.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
-        enter(direction);
     }
     int lastArticleSection(){return articleLastSection;}
     private void saveArticlePosition(int section,int offset){
@@ -853,9 +858,11 @@ public final class MainActivity extends Activity {
     void showArticleSection(int section) {
         if(screen!=Screen.ARTICLE || section < -1 || section > 4)return;
         if(articleSection>=0 && pageView!=null)saveArticlePosition(articleSection,pageView.getScrollY());
+        int direction=Integer.compare(section,articleSection);
         articleSection=section;articleScroll=0;
         if(section>=0)saveArticlePosition(section,0);
         render();
+        if(direction!=0){enter(direction);turnFeedback();}
     }
     private void back() {
         switch (screen) {

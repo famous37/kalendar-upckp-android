@@ -31,8 +31,8 @@ import static androidx.test.espresso.matcher.ViewMatchers.*;
 import static org.hamcrest.Matchers.*;
 import static org.junit.Assert.*;
 
-/** Real injected touches: a prayer reader can go back, but controls, text
- * selection, and vertical reading scroll are never converted into Back. */
+/** Real injected touches: the reader turns both ways, while controls, text
+ * selection, and vertical reading scroll never turn a page. */
 public final class PrayerSwipeNavigationTest {
     @Rule public ActivityScenarioRule<MainActivity> rule=new ActivityScenarioRule<>(MainActivity.class);
     private static ScrollView reader(MainActivity a){
@@ -188,7 +188,7 @@ public final class PrayerSwipeNavigationTest {
     }
     private static void assertClosed(MainActivity a,String id,String section,String category,String appLanguage){
         assertEquals(MainActivity.Screen.PRAYERBOOK,a.screen);
-        assertFalse("A rightward pan on unselected reading text returns to individual prayer choices",a.prayerBook.reading());
+        assertFalse("Back returns to individual prayer choices",a.prayerBook.reading());
         assertEquals(id,a.prayerBook.selected);assertEquals(category,a.prayerBook.category);assertEquals("uk",a.prayerBook.language);
         assertEquals(appLanguage,ChurchDate.language.getLanguage());
         View root=a.getWindow().getDecorView();
@@ -196,7 +196,8 @@ public final class PrayerSwipeNavigationTest {
         assertNotNull(root.findViewWithTag("prayer_section_"+section));
         assertNull(root.findViewWithTag("prayer_share"));
     }
-    @Test public void horizontalBackPreservesCategoryAndSelectionOrScrollCannotCloseReader(){
+    @Test public void horizontalTurnsPreserveCategoryAndSelectionOrScrollCannotTurnReader(){
+        final String[] previous={""},next={""};
         final String[] priorLanguage={null},selected={""},section={""},category={""},appLanguage={""};
         final boolean[] hadLanguage={false},hadFont={false};final int[] before={0},priorFont={18};
         final ActionMode[] activeSelection={null};
@@ -220,9 +221,11 @@ public final class PrayerSwipeNavigationTest {
                     for(PrayerBookCorpus.Prayer p:book.prayers){
                         java.util.List<PrayerBookSections.Section> parts=sections.sections(p.id,"uk");
                         if(parts.size()<2)continue;
-                        for(PrayerBookSections.Section part:parts){
+                        for(int i=1;i+1<parts.size();i++){
+                            PrayerBookSections.Section part=parts.get(i);
                             int length=0;for(PrayerBookCorpus.Block block:part.blocks)length+=block.text.length();
-                            if(length>longest){longest=length;selected[0]=p.id;section[0]=part.id;category[0]=p.category;}
+                            if(length>longest){longest=length;selected[0]=p.id;section[0]=part.id;category[0]=p.category;
+                                previous[0]=parts.get(i-1).id;next[0]=parts.get(i+1).id;}
                         }
                     }
                     assertTrue("A complete individual prayer can scroll",longest>2000);
@@ -237,6 +240,14 @@ public final class PrayerSwipeNavigationTest {
                 revealPrayerBody(scroll);assertFalse(selectedText(scroll));});
             idle();
             onView(withTagValue(is("prayerbook_reader"))).perform(pan(1,false,false));
+            rule.getScenario().onActivity(a->{
+                assertEquals(selected[0],a.prayerBook.selected);
+                assertEquals(previous[0],a.prayerBook.section);
+                assertEquals(0,reader(a).getScrollY());
+                assertTrue(reader(a).findViewWithTag("prayer_next").performClick());
+                assertEquals(section[0],a.prayerBook.section);
+            });
+            androidx.test.espresso.Espresso.pressBack();
             rule.getScenario().onActivity(a->assertClosed(a,selected[0],section[0],category[0],appLanguage[0]));
             // Reopen the same prayer to exercise every negative guard.
             rule.getScenario().onActivity(a->a.openPrayerSection(section[0]));
@@ -276,16 +287,13 @@ public final class PrayerSwipeNavigationTest {
             rule.getScenario().onActivity(a->{
                 assertEquals(selected[0],a.prayerBook.selected);assertTrue("Vertical pan scrolls content",reader(a).getScrollY()>before[0]);
             });
-            boolean[] hasNext={false};
-            rule.getScenario().onActivity(a->hasNext[0]=a.prayerNextAction!=null);
-            // A forward swipe advances exactly one item and never returns to the list.
             onView(withTagValue(is("prayerbook_reader"))).perform(pan(-1,false,false));
             rule.getScenario().onActivity(a->{
-                assertTrue(a.prayerBook.reading());
-                assertEquals(hasNext[0],!a.prayerBook.readerKey().equals(selected[0]+":"+section[0]));
-                if(hasNext[0]){
-                    a.openPrayer(selected[0]);a.openPrayerSection(section[0]);
-                }
+                assertEquals(selected[0],a.prayerBook.selected);
+                assertEquals(next[0],a.prayerBook.section);
+                assertEquals(0,reader(a).getScrollY());
+                assertTrue(reader(a).findViewWithTag("prayer_previous").performClick());
+                assertEquals(section[0],a.prayerBook.section);
             });
             idle();
             rule.getScenario().onActivity(a->{revealPrayerBody(reader(a));trackSelection(reader(a),activeSelection);});
@@ -300,19 +308,23 @@ public final class PrayerSwipeNavigationTest {
             });
             onView(withTagValue(is("prayerbook_reader"))).perform(pan(1,false,false));
             rule.getScenario().onActivity(a->{
-                assertEquals("Active selection owns the gesture",selected[0],a.prayerBook.selected);
+                assertEquals("Active selection owns the gesture",selected[0]+":"+section[0],a.prayerBook.readerKey());
                 ScrollView scroll=reader(a);finishSelection(scroll,activeSelection);revealPrayerBody(scroll);
             });
             idle();
             onView(withTagValue(is("prayerbook_reader"))).perform(pan(1,false,false,true));
             rule.getScenario().onActivity(a->{
-                assertEquals("A stationary long press followed by a drag is not Back",selected[0],a.prayerBook.selected);
+                assertEquals("A stationary long press followed by a drag must not turn a page",selected[0]+":"+section[0],a.prayerBook.readerKey());
                 ScrollView scroll=reader(a);finishSelection(scroll,activeSelection);revealPrayerBody(scroll);
             });
             idle();
             rule.getScenario().onActivity(a->{assertNull(activeSelection[0]);
                 assertFalse("The final gesture starts after native selection clearance",selectedText(reader(a)));});
             onView(withTagValue(is("prayerbook_reader"))).perform(pan(1,false,false));
+            rule.getScenario().onActivity(a->{
+                assertEquals(previous[0],a.prayerBook.section);
+                assertTrue(reader(a).findViewWithTag("prayer_center").performClick());
+            });
             rule.getScenario().onActivity(a->assertClosed(a,selected[0],section[0],category[0],appLanguage[0]));
         }finally{
             instrumentation.removeMonitor(chooser);
@@ -324,5 +336,42 @@ public final class PrayerSwipeNavigationTest {
                 if(!hadFont[0])a.prefs.edit().remove(PrayerBookState.FONT_KEY).apply();
             });
         }
+    }
+
+    @Test public void categoryBoundariesAreReversibleAndNeverWrap(){
+        rule.getScenario().onActivity(a->{
+            PrayerBookState state=a.prayerBook;
+            boolean saved=a.prefs.contains(PrayerBookState.LANGUAGE_KEY);
+            String language=state.language;
+            try{
+                a.navigate(MainActivity.Screen.PRAYERBOOK);a.setPrayerLanguage("uk");
+                PrayerBookCorpus book=PrayerBookCorpus.load(a);
+                PrayerBookTranslit letters=PrayerBookTranslit.load(a,book);
+                PrayerBookSections sections=PrayerBookSections.load(a,book,letters,PrayerBookPresentation.load(a,book,letters));
+                a.openPrayerCategory("morning");
+                java.util.List<PrayerBookCorpus.Prayer> group=book.search("uk","morning","");
+                String first=group.get(0).id,second=group.get(1).id;
+                java.util.List<PrayerBookSections.Section> parts=sections.sections(first,"uk");
+                a.openPrayer(first);a.openPrayerSection(parts.get(0).id);
+                assertFalse(reader(a).findViewWithTag("prayer_previous").isEnabled());
+                a.openPrayerSection(parts.get(parts.size()-1).id);
+                String start=state.readerKey();
+                View next=reader(a).findViewWithTag("prayer_next");
+                assertTrue(next.isEnabled());assertTrue(next.performClick());
+                assertEquals(second+":"+sections.sections(second,"uk").get(0).id,state.readerKey());
+                assertTrue(reader(a).findViewWithTag("prayer_previous").performClick());
+                assertEquals(start,state.readerKey());
+                a.openPrayer(group.get(group.size()-1).id);
+                parts=sections.sections(state.selected,"uk");
+                a.openPrayerSection(parts.get(parts.size()-1).id);
+                assertFalse(reader(a).findViewWithTag("prayer_next").isEnabled());
+                assertEquals("morning",state.category);
+            }catch(Exception failure){throw new AssertionError(failure);}
+            finally{
+                state.showGroups();a.navigate(MainActivity.Screen.DAY);
+                state.changeLanguage(a.prefs,language);
+                if(!saved)a.prefs.edit().remove(PrayerBookState.LANGUAGE_KEY).apply();
+            }
+        });
     }
 }
