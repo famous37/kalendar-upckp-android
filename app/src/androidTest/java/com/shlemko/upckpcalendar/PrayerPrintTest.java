@@ -38,6 +38,7 @@ import static androidx.test.espresso.action.ViewActions.*;
 import static androidx.test.espresso.matcher.RootMatchers.isDialog;
 import static androidx.test.espresso.matcher.ViewMatchers.*;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
+import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.allOf;
 import static org.junit.Assert.*;
@@ -110,20 +111,49 @@ public final class PrayerPrintTest {
             }
         });
     }
-    private void menu(String prayer,String section,int scope){
+    private static void completeEdition(android.os.Bundle form){
+        assertNotNull(form);
+        assertTrue(form.getBoolean("prayerbook"));
+        for(String key:new String[]{"prayer","section","scope"})
+            assertFalse("Print must be independent of the reader: "+key,form.containsKey(key));
+    }
+    private void menu(){
         toolbarIcon();
         onView(withTagValue(is((Object)"prayerbook_pdf"))).perform(click());
+        checkFullBookForm();
+    }
+    private void checkFullBookForm(){
         onView(withText("Молитовник у PDF")).inRoot(isDialog()).check(matches(isDisplayed()));
-        String[] scopes={"Увесь молитовник","Обрана молитва або правило","Обрана частина"};
-        choices("Обсяг видання",Arrays.copyOf(scopes,scope+1));
+        onView(withText("Обсяг видання")).inRoot(isDialog()).check(doesNotExist());
+        onView(withContentDescription("Обсяг видання")).inRoot(isDialog()).check(doesNotExist());
+        onView(withText("Увесь молитовник")).inRoot(isDialog()).check(doesNotExist());
         choices("Мова видання","Українська","Церковнослов’янська · ориґінал",
             "Церковнослов’янська · українські літери","Англійська");
         choices("Формат паперу","A5","A4");
         rule.getScenario().onActivity(a->{
             assertNotNull(a.calendarPrintForm);android.os.Bundle b=a.calendarPrintForm.get();
-            assertTrue(b.getBoolean("prayerbook"));assertEquals(prayer,b.getString("prayer"));
-            assertEquals(section,b.getString("section"));assertEquals(scope,b.getInt("scope"));
+            completeEdition(b);
             assertEquals(0,b.getInt("paper"));assertNull("Print opens options, not an automatic export",a.pendingCalendarPrint);
+        });
+    }
+    @Test public void settingsOpensTheSameFullBookFormAndReturnsToPrinting(){
+        rule.getScenario().onActivity(a->{
+            a.navigate(MainActivity.Screen.SETTINGS);
+            View root=a.findViewById(android.R.id.content);
+            View group=root.findViewWithTag("settings_group_4");
+            View print=root.findViewWithTag("settings_prayer_print");
+            assertNotNull(group);assertNotNull(print);assertFalse(print.isShown());
+            assertTrue(group.performClick());assertTrue(print.isShown());
+            assertTrue(print.performClick());
+        });
+        checkFullBookForm();
+        onView(withText("Перегляд PDF")).inRoot(isDialog()).check(matches(isDisplayed()));
+        onView(withText("Створити PDF")).inRoot(isDialog()).check(matches(isDisplayed()));
+        androidx.test.espresso.Espresso.pressBack();
+        rule.getScenario().onActivity(a->{
+            assertEquals(MainActivity.Screen.SETTINGS,a.screen);
+            assertTrue((a.settingsGroups&(1<<4))!=0);
+            assertNull(a.calendarPrintForm);
         });
     }
     @Test public void prayerbookFormPreviewAndCancelledDocumentPickerRetainSelection()throws Exception{
@@ -137,13 +167,13 @@ public final class PrayerPrintTest {
             toolbarIcon();
             onView(withTagValue(is((Object)"prayerbook_pdf"))).perform(dragPrint());
             rule.getScenario().onActivity(a->{assertNull(a.calendarPrintForm);assertNull(a.pendingCalendarPrint);});
-            menu("","",0);androidx.test.espresso.Espresso.pressBack();
+            menu();androidx.test.espresso.Espresso.pressBack();
             rule.getScenario().onActivity(a->{assertTrue(a.prayerBook.groups());a.openPrayerCategory("morning");});
-            menu("","",0);androidx.test.espresso.Espresso.pressBack();
+            menu();androidx.test.espresso.Espresso.pressBack();
             rule.getScenario().onActivity(a->{assertEquals("morning",a.prayerBook.category);a.openPrayer("morning-rule");});
-            menu("morning-rule","",1);androidx.test.espresso.Espresso.pressBack();
+            menu();androidx.test.espresso.Espresso.pressBack();
             rule.getScenario().onActivity(a->{assertEquals("morning-rule",a.prayerBook.selected);a.openPrayerSection("prayer-1");});
-            menu("morning-rule","prayer-1",2);
+            menu();
             choose("Мова видання",3);choose("Формат паперу",1);
             rule.getScenario().onActivity(a->{
                 android.os.Bundle b=a.calendarPrintForm.get();assertEquals("en",b.getString("mode"));
@@ -155,8 +185,8 @@ public final class PrayerPrintTest {
             rule.getScenario().recreate();
             onView(withText("Молитовник у PDF")).inRoot(isDialog()).check(matches(isDisplayed()));
             rule.getScenario().onActivity(a->{
-                android.os.Bundle b=a.calendarPrintForm.get();assertEquals("morning-rule",b.getString("prayer"));
-                assertEquals("prayer-1",b.getString("section"));assertEquals(2,b.getInt("scope"));
+                android.os.Bundle b=a.calendarPrintForm.get();completeEdition(b);
+                assertEquals("morning-rule",a.prayerBook.selected);
                 assertEquals("en",b.getString("mode"));assertEquals(1,b.getInt("paper"));
                 assertEquals("prayer-1",a.prayerBook.section);assertEquals("uk",a.prayerBook.language);
                 assertNull(a.pendingCalendarPrint);
@@ -195,11 +225,11 @@ public final class PrayerPrintTest {
             a.prayerBook.showGroups();a.render();a.openPrayerCategory("daily");a.openPrayer("daily-creed");
             assertTrue(a.prayerBook.reading());
         });
-        menu("daily-creed","whole",1);
-        // Parse the same exact selected native edition independently.
+        menu();
+        // Opening Print from a single Creed must still preview the full edition.
         // The actual preview must display that page count and rendered ink;
         // a dialog opening or a placeholder/old counter is not enough.
-        int expectedPages=creedPreviewPageCount();
+        int expectedPages=fullBookPreviewPageCount();
         onView(withText("Перегляд PDF")).inRoot(isDialog()).perform(click());
         android.graphics.Bitmap first=waitForRenderedPrayerPage(1,expectedPages);
         onView(withText("Наступна сторінка")).inRoot(isDialog()).perform(click());
@@ -211,10 +241,10 @@ public final class PrayerPrintTest {
         rule.getScenario().onActivity(a->{
             assertNotNull(a.calendarPrintForm);
             android.os.Bundle draft=a.calendarPrintForm.get();
-            assertEquals("daily-creed",draft.getString("prayer"));
-            assertEquals("whole",draft.getString("section"));
-            assertEquals("uk",draft.getString("mode"));
-            assertEquals(1,draft.getInt("scope"));assertEquals(0,draft.getInt("paper"));
+            completeEdition(draft);
+            assertEquals("daily-creed",a.prayerBook.selected);
+            assertEquals("whole",a.prayerBook.section);
+            assertEquals("uk",draft.getString("mode"));assertEquals(0,draft.getInt("paper"));
             assertNull(a.pendingCalendarPrint);
         });
         onView(withText("Створити PDF")).inRoot(isDialog()).perform(click());
@@ -230,13 +260,17 @@ public final class PrayerPrintTest {
         rule.getScenario().onActivity(a->{
             assertNotNull(a.pendingCalendarPrint);
             android.os.Bundle request=a.pendingCalendarPrint;
-            assertTrue(request.getBundle("form").getBoolean("prayerbook"));
+            completeEdition(request.getBundle("form"));
             name[0]=request.getString("preparedPdf");
             try{
                 File ready=PrintScratch.prepared(a.getCacheDir(),name[0]);
                 PrintFileTransaction.Fingerprint fingerprint=PrintFileTransaction.inspect(ready);
                 assertEquals(request.getLong("preparedBytes"),fingerprint.bytes);
                 assertEquals(request.getString("preparedSha256"),fingerprint.sha256);
+                try(ParcelFileDescriptor fd=ParcelFileDescriptor.open(ready,ParcelFileDescriptor.MODE_READ_ONLY);
+                    android.graphics.pdf.PdfRenderer pdf=new android.graphics.pdf.PdfRenderer(fd)){
+                    assertEquals("Saved edition must match the full preview",expectedPages,pdf.getPageCount());
+                }
             }catch(IOException invalid){throw new AssertionError(invalid);}
         });
         shell("input keyevent KEYCODE_BACK");
@@ -254,20 +288,21 @@ public final class PrayerPrintTest {
         rule.getScenario().onActivity(a->{
             assertNull(a.pendingCalendarPrint);assertNotNull(a.calendarPrintForm);
             android.os.Bundle form=a.calendarPrintForm.get();
-            assertTrue(form.getBoolean("prayerbook"));assertEquals("daily-creed",form.getString("prayer"));
+            completeEdition(form);assertEquals("daily-creed",a.prayerBook.selected);
             try{PrintScratch.prepared(a.getCacheDir(),name[0]);fail("Cancelled prayer PDF remained");}
             catch(IOException expected){}
         });
         androidx.test.espresso.Espresso.pressBack();
     }
-    private static int creedPreviewPageCount()throws Exception{
+    private static int fullBookPreviewPageCount()throws Exception{
         Context ctx=context();
-        PrayerPrintPdf.Edition edition=PrayerPrintModel.load(ctx,"uk","daily-creed","");
+        PrayerPrintPdf.Edition edition=PrayerPrintModel.load(ctx,"uk","","");
+        assertEquals(12,edition.groups.size());
         CalendarPrint.Prepared prepared=CalendarPrint.prepare(ctx,
             out->PrayerPrintPdf.write(ctx,edition,PrayerPrintPdf.A5,out,null),null);
         try(ParcelFileDescriptor fd=ParcelFileDescriptor.open(prepared.file,ParcelFileDescriptor.MODE_READ_ONLY);
                 android.graphics.pdf.PdfRenderer pdf=new android.graphics.pdf.PdfRenderer(fd)){
-            int pages=pdf.getPageCount();assertTrue("Creed includes cover, contents, prayer and colophon",pages>=4);
+            int pages=pdf.getPageCount();assertTrue("Full book includes all groups and contents",pages>edition.groups.size());
             return pages;
         }finally{prepared.file.delete();}
     }
@@ -444,8 +479,7 @@ public final class PrayerPrintTest {
     }
     @Test public void actualNativePdfInFourRepresentationsAndBothBookSizesPlusFullBook()throws Exception{
         Context ctx=context();
-        // The selected Creed used by the actual preview must itself
-        // render a valid, exact native TOC before exercising longer rules.
+        // Keep focused renderer fixtures alongside the complete edition.
         checkPdf(PrayerPrintModel.load(ctx,"uk","daily-creed",""),PrayerPrintPdf.A5);
         for(String mode:new String[]{"uk","en","cu","cu-uk"}){
             PrayerPrintPdf.Edition rule=PrayerPrintModel.load(ctx,mode,"morning-rule","");
@@ -478,8 +512,8 @@ public final class PrayerPrintTest {
             if(Build.VERSION.SDK_INT>=29)saveAndReopen(bulletin);
         }finally{bulletin.file.delete();}
         if(Build.VERSION.SDK_INT>=29){
-            PrayerPrintPdf.Edition creed=PrayerPrintModel.load(ctx,"uk","daily-creed","");
-            CalendarPrint.Prepared prayer=CalendarPrint.prepare(ctx,out->PrayerPrintPdf.write(ctx,creed,0,out,null),null);
+            PrayerPrintPdf.Edition book=PrayerPrintModel.load(ctx,"uk","","");
+            CalendarPrint.Prepared prayer=CalendarPrint.prepare(ctx,out->PrayerPrintPdf.write(ctx,book,PrayerPrintPdf.A5,out,null),null);
             try{saveAndReopen(prayer);}finally{prayer.file.delete();}
         }
     }
