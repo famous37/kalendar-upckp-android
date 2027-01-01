@@ -1,0 +1,23 @@
+.personal { line-height:1.48; overflow-wrap:anywhere }
+.personal .muted { color:var(--muted); font-size:.92rem; margin:0 0 .9rem }
+.personal-section { margin-top:1.15rem; border-top:1px solid var(--border); padding-top:1rem }
+.personal-line,.personal-dates button,.personal-controls { display:flex; align-items:center; justify-content:space-between; gap:.65rem; min-width:0 }
+.personal h3,.personal h4 { margin:0; line-height:1.35; text-align:start; min-width:0 }
+.personal h3 { color:var(--accent); font:600 1.13rem/1.35 var(--serif) }
+.personal h4 { font-size:1.05rem }
+.personal .personal-line button { flex-shrink:0; max-width:48%; white-space:normal; overflow-wrap:anywhere }
+.personal-entry { padding:.6rem 0 0 }
+.personal-entry .muted { margin:.2rem 0 }
+.personal-entry + .personal-entry { margin-top:.65rem; border-top:1px solid var(--border) }
+.personal-entry .text-button,.personal [data-personal=cancel] { background:transparent }
+.personal-dates button { width:100%; min-height:44px; color:var(--accent); font-size:.94rem; padding:.45rem 0; text-align:start; border-radius:8px; white-space:normal }
+.personal-dates button span:last-child { text-align:end }
+.personal-dates button:hover { background:var(--badge) }
+.personal-controls { flex-wrap:wrap; justify-content:flex-start; margin-top:1rem }
+.personal [data-personal=remove] { margin-inline-start:auto; background:transparent; color:var(--ink); border:1px solid var(--border) }
+.personal summary { min-height:44px; cursor:pointer; color:var(--accent); padding-block:.55rem }
+.personal textarea { resize:vertical }
+.personal [data-personal=choose] { display:block; width:100%; text-align:start; margin-bottom:.35rem; overflow-wrap:anywhere }
+.personal-error:empty { display:none }
+.personal-error { background:var(--badge); border-inline-start:3px solid var(--accent); padding:.8rem; border-radius:8px }
+@media print { .personal-day,.personal { display:none!important } }

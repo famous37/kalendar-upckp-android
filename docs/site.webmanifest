@@ -28,5 +28,23 @@
       "purpose": "maskable"
     }
   ],
-  "id": "./"
+  "id": "./",
+  "shortcuts": [
+    {
+      "name": "Місяць",
+      "url": "./#month"
+    },
+    {
+      "name": "Пошук",
+      "url": "./#search"
+    },
+    {
+      "name": "Молитовник",
+      "url": "./#prayerbook"
+    },
+    {
+      "name": "Вибране",
+      "url": "./#saved"
+    }
+  ]
 }

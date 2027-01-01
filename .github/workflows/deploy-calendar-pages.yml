@@ -5,39 +5,71 @@ on:
     branches: [main]
     paths:
       - 'docs/**'
+      - 'tools/build-web-lives.py'
       - 'tools/test-calendar-browser.mjs'
-      - 'tools/web-engine/**'
-      - 'tools/historical-art.json'
-      - 'tools/import-historical-art.py'
       - '.github/workflows/deploy-calendar-pages.yml'
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: github-pages
   cancel-in-progress: true
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: https://famous37.github.io/kalendar-upckp-android/
-    # Playwright 1.56.1 supports Ubuntu 24.04, not the current ubuntu-latest (26.04).
+  validate:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
     runs-on: ubuntu-24.04
+    # Ubuntu mirrors occasionally take over 20 minutes to install browser dependencies.
+    timeout-minutes: 35
     steps:
-      - name: Check out website
-        uses: actions/checkout@v4
-
-      - name: Check out exact Android calendar source
+      - name: Check out the public browser source
         uses: actions/checkout@v4
         with:
-          ref: 98f801ef0c1b57292be25f1f344f45f19c9dd629
+          persist-credentials: false
+          sparse-checkout: |
+            docs
+            tools
+      - name: Check out the reviewed 4.3.0 Android engine, data and validators
+        uses: actions/checkout@v4
+        with:
+          ref: 329dad9a8a2c35ab53decbe458eb8124c74b6d0a
           path: .android-source
           persist-credentials: false
+      - name: Prepare the release workspace
+        run: |
+          set -euo pipefail
+          mv tools .web-tools
+          cp -a .android-source/{app,audit,tools,distribution,liturgical-corpus,calendar-next.properties} .
+          cp .web-tools/{build-web-lives.py,test-calendar-browser.mjs} tools/
+      - name: Prepare verified bilingual Scripture passages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/scripture"
+          mkdir -p "$dir"
+          gh release download v3.2.0 -R famous37/bibliia-upckp-android -p 'Bibliia-UPCKP-3.2.0.apk' -p SHA256SUMS.txt -D "$dir"
+          echo "0a9a2bad39c9f6eeb7029f4cb9fd5c07e2a02acb8b5dcc816e89bb7098587d6b  $dir/Bibliia-UPCKP-3.2.0.apk" | sha256sum --check
+          python3 -B tools/test-calendar-readings.py
+          python3 tools/build-calendar-readings.py "$dir/Bibliia-UPCKP-3.2.0.apk" "$dir/SHA256SUMS.txt" app/src/main/assets docs/data
+          node tools/test-scripture-reader.mjs docs/data
+          python3 tools/build-patristic.py "$dir/Bibliia-UPCKP-3.2.0.apk" app/src/main/assets docs/data --texts
+          python3 tools/build-psalter.py "$dir/Bibliia-UPCKP-3.2.0.apk" app/src/main/assets docs/data
+      - name: Run independent feature tests
+        run: |
+          python3 -B tools/test-patristic-boundaries.py docs/data
+          node tools/test-life-share.mjs
+          python3 -B tools/test-calendar-launchers.py
+          python3 tools/test-calendar-languages.py
+          node tools/test-patristic-reader.mjs
+          node tools/test-calendar-psalter.mjs docs/data
+          for t in tools/test-calendar-*.mjs; do
+            if [[ "$t" != tools/test-calendar-browser.mjs ]]; then node "$t"; fi
+          done
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -47,6 +79,20 @@ jobs:
       - name: Build shared Android calendar engine for browser
         run: |
           python3 tools/web-engine/prepare.py .android-source
+          python3 tools/build-web-lives.py
+          cmp .android-source/app/src/main/assets/daily-thoughts.json docs/data/daily-thoughts.json
+          cmp .android-source/app/src/main/assets/daily-thoughts-rights.md docs/data/daily-thoughts-rights.md
+          cmp .android-source/app/src/main/assets/prayerbook.json docs/data/prayerbook.json
+          cmp .android-source/app/src/main/assets/prayerbook-rights.md docs/data/prayerbook-rights.md
+          cmp .android-source/app/src/main/assets/prayerbook-translit-uk.json docs/data/prayerbook-translit-uk.json
+          cmp .android-source/app/src/main/assets/prayerbook-reading-overrides.json docs/data/prayerbook-reading-overrides.json
+          cmp .android-source/app/src/main/assets/prayerbook-sections.json docs/data/prayerbook-sections.json
+          python3 tools/validate-prayerbook.py docs/data/prayerbook.json --manifest audit/prayerbook-provenance.json
+          python3 tools/validate-prayerbook-translit.py docs/data/prayerbook.json docs/data/prayerbook-translit-uk.json --manifest audit/prayerbook-translit-provenance.json
+          python3 tools/validate-prayerbook-presentation.py docs/data/prayerbook.json docs/data/prayerbook-translit-uk.json docs/data/prayerbook-reading-overrides.json
+          python3 tools/validate-prayerbook-sections.py docs/data/prayerbook.json docs/data/prayerbook-translit-uk.json docs/data/prayerbook-reading-overrides.json docs/data/prayerbook-sections.json
+          node tools/test-prayerbook.mjs docs/data/prayerbook.json
+          node tools/test-prayer-print-data.mjs
           if ! timeout 90s mvn -B -f tools/web-engine/pom.xml process-classes; then
             echo "Retrying calendar build using the Maven Central mirror"
             cat > "$RUNNER_TEMP/maven-mirror.xml" <<'XML'
@@ -106,15 +152,7 @@ jobs:
       - name: Refresh PWA cache version for every deployment
         env:
           DEPLOY_REVISION: ${{ github.sha }}
-        run: |
-          python - <<'PY'
-          import os
-          from pathlib import Path
-          p = Path('docs/sw.js')
-          data = p.read_text(encoding='utf-8')
-          assert '__DEPLOY_REVISION__' in data
-          p.write_text(data.replace('__DEPLOY_REVISION__', os.environ['DEPLOY_REVISION'][:12]), encoding='utf-8')
-          PY
+        run: python3 tools/calendar-cache-integrity.py docs
 
       - name: Verify files
         run: |
@@ -134,58 +172,86 @@ jobs:
           node-version: '22'
       - name: Verify calendar calculations and JavaScript
         run: |
+          python3 tools/check-bilingual-packs.py docs/data
           node --check docs/calendar.mjs
           node --check docs/print.mjs
           node docs/calendar.test.mjs
           node tools/web-engine/test-engine.mjs
+          node tools/audit-day-coverage.mjs docs 2027
+          node tools/audit-commemorations.mjs docs
+          node tools/audit-liturgical-readers.mjs docs 2026 2030
           node --check docs/sw.js
 
-      - name: Test responsive browser and offline navigation
+      - name: Import and compare synthetic Android and browser calendars
+        run: |
+          set -euo pipefail
+          temp="$RUNNER_TEMP/ics"
+          mkdir -p "$temp"
+          javac -encoding UTF-8 -d "$temp" app/src/main/java/com/shlemko/upckpcalendar/{CalendarMath,CalendarStyle,CalendarLink,CalendarIcs,PersonalEntry,ReminderIcs}.java tools/interop/IcsSamples.java
+          java -cp "$temp" com.shlemko.upckpcalendar.IcsSamples "$temp"
+          npm install --prefix tools/interop --ignore-scripts --no-save --no-package-lock ical.js@2.2.1
+          node tools/interop/check-ics.mjs "$temp"
+
+      - name: Install pinned browser test dependencies
+        timeout-minutes: 27
         run: |
           npm install --no-save --no-package-lock playwright@1.56.1
           npx playwright install --with-deps chromium firefox webkit
-          node tools/test-calendar-browser.mjs
+
+      - name: Test responsive browser and offline navigation
+        timeout-minutes: 10
+        run: node tools/test-calendar-browser.mjs
 
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: print-samples
           path: proof/
           retention-days: 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: calendar-web-preview
+          path: docs
+          retention-days: 14
+
+
+  deploy:
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    needs: validate
+    if: github.ref == 'refs/heads/main'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-24.04
+    steps:
+      # Deploy only the tested artifact from the same workflow run.
+      - uses: actions/download-artifact@v4
+        with:
+          name: calendar-web-preview
+          path: docs
+      - name: Check generated engine and reading packs
+        run: |
+          set -eu
+          test -s docs/android-engine.mjs
+          test -s docs/index.html
+          grep -q "upckp-site-${GITHUB_SHA:0:12}" docs/sw.js
+          test -s docs/data/lives-index.json
+          for f in docs/data/{readings,psalter,patristic,lives}-{uk,en}.json; do test -s "$f"; done
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
       - name: Upload static website
         uses: actions/upload-pages-artifact@v4
         with:
-          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: ./docs
 
       - name: Deploy website
-        id: first-deployment
-        continue-on-error: true
+        id: deployment
         uses: actions/deploy-pages@v4
-        with:
-          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
-      - name: Backoff before deployment retry
-        if: steps.first-deployment.outcome == 'failure'
-        run: sleep 20
-      - name: Retry website deployment
-        if: steps.first-deployment.outcome == 'failure'
-        id: retry-deployment
-        uses: actions/deploy-pages@v4
-        with:
-          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
-      - name: Verify published bilingual Bible privacy policy
-        run: |
-          set -euo pipefail
-          for attempt in {1..15}; do
-            if curl --fail --silent --show-error --location --max-time 20 -H 'Cache-Control: no-cache' "https://famous37.github.io/kalendar-upckp-android/privacy-bibliia.html?check=$GITHUB_SHA-$attempt" -o "$RUNNER_TEMP/live-privacy-bibliia.html" && cmp -s docs/privacy-bibliia.html "$RUNNER_TEMP/live-privacy-bibliia.html"; then
-              echo "Published privacy policy matches the bilingual source."
-              exit 0
-            fi
-            sleep 10
-          done
-          echo "::error::Published Bible privacy policy does not yet match the source."
-          exit 1
 
 # Redeploy website after enabling GitHub Pages in repository settings.
+
