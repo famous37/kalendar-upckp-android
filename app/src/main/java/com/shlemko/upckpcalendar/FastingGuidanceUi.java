@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.LinkedHashSet;
 
-/** One selected-day fasting entrance; reading appointments remain separate. */
+/** Fasting summary in the day menu and full guidance for the same date. */
 final class FastingGuidanceUi {
     private FastingGuidanceUi(){}
     static String title(ChurchDate day,boolean hide){
@@ -26,7 +26,10 @@ final class FastingGuidanceUi {
     }
     static LinearLayout row(MainActivity a,ChurchDate day){
         boolean hide=CalendarPreferences.hideDiet(a);
-        LinearLayout row=a.ui.link(R.drawable.ic_leaf,title(day,hide),detail(day,hide),()->show(a,day));
+        String summary=title(day,hide),details=detail(day,hide);
+        if(!details.isEmpty())summary+="\n"+details;
+        boolean en="en".equals(day.locale.getLanguage());
+        LinearLayout row=a.ui.link(R.drawable.ic_leaf,en?"Fasting":"Піст",summary,()->show(a,day));
         row.setTag("day_fasting_guidance");
         return row;
     }

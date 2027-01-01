@@ -1,7 +1,6 @@
 package com.shlemko.upckpcalendar;
 
 import android.os.Build;
-import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.List;
@@ -10,6 +9,20 @@ import java.util.List;
  * printed text and linked chapter/Psalter readers remain unchanged. */
 final class DailyReadingsUi {
     private static String tr(boolean en,String uk,String english){return en?english:uk;}
+    static String menuTitle(boolean en){return tr(en,"Читання дня і піст","Daily readings and fasting");}
+    static void menu(MainActivity a,ChurchDate day){
+        CalendarUi ui=a.ui;
+        boolean en="en".equals(day.locale.getLanguage());
+        LinearLayout body=ui.page();
+        body.addView(ui.metadata(CalendarPreferences.datePair(a,day,false),ui.muted));
+        body.addView(ui.link(R.drawable.ic_book,tr(en,"Читання дня","Daily readings"),
+                tr(en,"Порядок богослужінь і Псалтир","Order of services and Psalter"),()->show(a,day)));
+        ui.rule(body);
+        body.addView(FastingGuidanceUi.row(a,day));
+        // Keep the menu underneath each reader so Back returns to both choices.
+        new CalendarDialog(a,menuTitle(en),ui.scroll(body),
+                CalendarDialog.canPinControls(a.getResources().getConfiguration())).show();
+    }
     static void show(MainActivity a,ChurchDate day){
         CalendarUi ui=a.ui;
         boolean en="en".equals(day.locale.getLanguage());
@@ -41,12 +54,11 @@ final class DailyReadingsUi {
         }
         // Don't hide unclassified readings or legitimate no-Liturgy directions.
         if(!plan.general.isEmpty()){
-            boolean generalReadings=false;
-            for(ReadingsPresentation.Group group:plan.general)generalReadings|=hasReading(group);
-            LinearLayout extra=expandable(ui,page,tr(en,"Порядок богослужінь і примітки","Order of services and notes"),
-                !readings||generalReadings||!plan.offices.contains(LiturgicalDetails.Sink.LITURGY),en);
-            for(ReadingsPresentation.Group group:plan.general)group(a,extra,group,en,"");
-            readings|=generalReadings;
+            LinearLayout extra=card(ui,page,tr(en,"Порядок богослужінь і примітки","Order of services and notes"));
+            for(ReadingsPresentation.Group group:plan.general){
+                group(a,extra,group,en,"");
+                readings|=hasReading(group);
+            }
         }
         if(!readings)ui.above(page,ui.metadata(tr(en,
             "На цей день окремих біблійних читань не зазначено.",
@@ -72,17 +84,6 @@ final class DailyReadingsUi {
         box.addView(heading);
         ui.above(page,box,12);
         return box;
-    }
-    private static LinearLayout expandable(CalendarUi ui,LinearLayout page,String label,boolean open,boolean en){
-        LinearLayout card=ui.column();ui.card(card);ui.pad(card,12,2,12,8);
-        LinearLayout body=ui.column();body.setVisibility(open?View.VISIBLE:View.GONE);
-        TextView button=ui.button(open?label+" · "+tr(en,"згорнути","collapse"):label+" · "+tr(en,"розгорнути","expand"),()->{});
-        button.setOnClickListener(v->{
-            boolean expand=body.getVisibility()!=View.VISIBLE;body.setVisibility(expand?View.VISIBLE:View.GONE);
-            button.setText(label+" · "+(expand?tr(en,"згорнути","collapse"):tr(en,"розгорнути","expand")));
-            button.setContentDescription(button.getText());
-        });
-        card.addView(button);card.addView(body);ui.above(page,card,12);return body;
     }
     static void group(MainActivity a,LinearLayout box,ReadingsPresentation.Group group,boolean en,String parent){
         CalendarUi ui=a.ui;

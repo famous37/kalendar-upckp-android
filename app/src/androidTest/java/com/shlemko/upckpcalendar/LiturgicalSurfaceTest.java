@@ -24,7 +24,11 @@ public class LiturgicalSurfaceTest {
         rule.getScenario().onActivity(a->a.selectDay(ReaderTestActions.civilJdn(year,month,day)));
     }
     private void rubrics(){
-        onView(withText("Читання дня")).perform(ReaderTestActions.safeScrollTo(),click());
+        onView(withText("Читання дня")).check(doesNotExist());
+        onView(withTagValue(is((Object)"day_fasting_guidance"))).check(doesNotExist());
+        onView(withText("Читання дня і піст")).perform(ReaderTestActions.safeScrollTo(),click());
+        onView(withText("Піст")).inRoot(isDialog()).check(matches(isDisplayed()));
+        onView(withText("Читання дня")).inRoot(isDialog()).perform(ReaderTestActions.safeScrollTo(),click());
         onView(withText("Читання дня")).inRoot(isDialog()).check(matches(isDisplayed()));
         onView(withText("Вінчання")).inRoot(isDialog()).check(doesNotExist());
         onView(withText("Ранг богослужіння")).inRoot(isDialog()).check(doesNotExist());
@@ -34,11 +38,9 @@ public class LiturgicalSurfaceTest {
         // Kyiv Patriarchate calendar 2018, printed folios 92–93.
         date(2018,4,7);rubrics();
         onView(withText(containsString("7 квітня 2018"))).inRoot(isDialog()).check(matches(isDisplayed()));
-        // Service-order notes are intentionally collapsed, independently of the readings cards.
-        onView(withText("Порядок богослужінь і примітки · розгорнути")).inRoot(isDialog())
-            .perform(ReaderTestActions.safeScrollTo(),click());
-        onView(withText("Порядок богослужінь і примітки · згорнути")).inRoot(isDialog())
-            .check(matches(isDisplayed()));
+        // The heading and the actual notes are available without an expansion tap.
+        onView(withText("Порядок богослужінь і примітки")).inRoot(isDialog())
+            .perform(ReaderTestActions.safeScrollTo()).check(matches(allOf(isDisplayed(),not(isClickable()))));
         onView(withText(startsWith("Божественна літургія святителя Василія Великого")))
             .inRoot(isDialog()).perform(ReaderTestActions.safeScrollTo()).check(matches(isDisplayed()));
         onView(withText("Літургія · Апостол дня: Рим. 6:3–11")).inRoot(isDialog())
@@ -46,11 +48,13 @@ public class LiturgicalSurfaceTest {
         onView(withText("Літургія · Апостол свята: Євр. 2:11–18")).inRoot(isDialog())
             .perform(ReaderTestActions.safeScrollTo()).check(matches(isDisplayed()));
         pressBack();
-        // The fasting entrance is one actual row. It now owns the complete
-        // daily supplementary wedding/rank information, not the readings.
-        onView(withTagValue(is((Object)"day_fasting_guidance"))).perform(ReaderTestActions.safeScrollTo(),click());
+        onView(withText("Читання дня і піст")).inRoot(isDialog()).check(matches(isDisplayed()));
+        onView(withTagValue(is((Object)"day_fasting_guidance"))).inRoot(isDialog())
+            .perform(ReaderTestActions.safeScrollTo(),click());
         onView(withTagValue(is((Object)"fasting_guidance_page"))).inRoot(isDialog()).check(matches(isDisplayed()));
         onView(withText("Вінчання")).inRoot(isDialog()).perform(ReaderTestActions.safeScrollTo()).check(matches(isDisplayed()));
+        pressBack();
+        onView(withText("Читання дня і піст")).inRoot(isDialog()).check(matches(isDisplayed()));
         pressBack();
         onView(withContentDescription("Наступний день")).perform(ReaderTestActions.safeScrollTo(),click());
         rubrics();

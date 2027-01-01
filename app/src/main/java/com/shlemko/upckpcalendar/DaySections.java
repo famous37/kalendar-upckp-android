@@ -34,6 +34,16 @@ final class DaySections {
     void visible(String key,boolean visible){
         if(visible)hidden.remove(key);else hidden.add(key);
     }
+    // Keep the six stored slots readable by older installations. In the
+    // editor and on the day page, use the first previously visible link.
+    void combineDailyLinks(){
+        if(visible("fasting")){
+            int fast=order.indexOf("fasting"),readings=order.indexOf("readings");
+            if(!visible("readings")||fast<readings)Collections.swap(order,fast,readings);
+            visible("readings",true);
+            visible("fasting",false);
+        }
+    }
     void move(String key,int target){
         if(target>=0&&target<order.size()&&order.remove(key))order.add(target,key);
     }

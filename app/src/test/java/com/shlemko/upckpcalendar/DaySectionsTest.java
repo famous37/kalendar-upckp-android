@@ -27,6 +27,25 @@ public class DaySectionsTest {
         d.preset(2);assertFalse(d.groupExtras());
         d.preset(0);d.move("saints",0);assertFalse(d.groupExtras());
     }
+    @Test public void combinedDailyEntryKeepsFirstVisiblePositionAndHiddenState(){
+        DaySections layout=new DaySections();
+        layout.move("fasting",0);
+        layout.combineDailyLinks();
+        assertEquals("readings",layout.order.get(0));
+        assertTrue(layout.visible("readings"));assertFalse(layout.visible("fasting"));
+        layout.visible("readings",false);
+        layout.combineDailyLinks();
+        assertFalse(layout.visible("readings"));assertFalse(layout.visible("fasting"));
+        layout.preset(1);
+        int slot=layout.order.indexOf("fasting");
+        layout.combineDailyLinks();
+        assertEquals("readings",layout.order.get(slot));
+        assertTrue(layout.visible("readings"));assertFalse(layout.visible("fasting"));
+        assertEquals(DaySections.KEYS.size(),layout.order.size());
+        assertTrue(layout.order.containsAll(DaySections.KEYS));
+        layout.preset(2);layout.combineDailyLinks();
+        assertTrue(layout.inline());assertTrue(layout.visible("readings"));
+    }
     @Test public void eveningIsLocalAndOnlyForToday(){
         DaySections d=new DaySections();int today=CalendarMath.gregorianToJdn(2027,12,31);
         assertFalse(d.offer(today,today,1081));d.evening=true;

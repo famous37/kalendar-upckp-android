@@ -21,17 +21,20 @@ final class DayLayout {
     private final ScrollView scroll;
     private DayLayout(MainActivity activity){
         a=activity;ui=a.ui;draft=read(a);en="en".equals(a.date.locale.getLanguage());
-        labels=en?new String[]{"Icons","Daily readings","Psalter","Fasting","Prayer list and name days","Saints and commemorations"}:
-            new String[]{"Ікони","Читання дня","Псалтир","Піст","Пом’яник та іменини","Святі та пам’яті дня"};
+        labels=en?new String[]{"Icons",DailyReadingsUi.menuTitle(en),"Psalter","Fasting","Prayer list and name days","Saints and commemorations"}:
+            new String[]{"Ікони",DailyReadingsUi.menuTitle(en),"Псалтир","Піст","Пом’яник та іменини","Святі та пам’яті дня"};
         rows=ui.column();scroll=ui.scroll(ui.page());
     }
     static DaySections read(MainActivity a){
+        DaySections layout;
         try{
-            return DaySections.restore(a.prefs.getString("day_order_v1",null),
+            layout=DaySections.restore(a.prefs.getString("day_order_v1",null),
                     a.prefs.getStringSet("day_hidden_v1",Collections.emptySet()),
                     a.prefs.getBoolean("show_icons",true),a.prefs.getBoolean("day_evening",false),
                     a.prefs.getInt("day_evening_minutes",1080));
-        }catch(ClassCastException invalid){return new DaySections();}
+        }catch(ClassCastException invalid){layout=new DaySections();}
+        layout.combineDailyLinks();
+        return layout;
     }
     static void show(MainActivity a){new DayLayout(a).open();}
     private void open(){
@@ -41,7 +44,7 @@ final class DayLayout {
                 new String[]{"Звичайний","Стислий","З читаннями"};
         String title=en?"Choose a preset":"Вибрати готовий вигляд";
         body.addView(ui.link(R.drawable.ic_preview,title,android.text.TextUtils.join(" · ",presets),
-                ()->CalendarDialog.choose(a,title,presets,-1,which->{draft.preset(which);sections();})));
+                ()->CalendarDialog.choose(a,title,presets,-1,which->{draft.preset(which);draft.combineDailyLinks();sections();})));
         ui.heading(body,en?"Sections":"Розділи");
         ui.above(body,ui.metadata(en?"Choose what to display. Tap a number to move a section.":
                 "Виберіть, що показувати. Торкніться числа, щоб пересунути розділ.",ui.muted),6);
@@ -83,7 +86,7 @@ final class DayLayout {
         rows.removeAllViews();
         // Keep legacy slots in backups and preserve the inline-reading preset.
         java.util.List<String> movable=new java.util.ArrayList<>(draft.order);
-        movable.remove("service");movable.remove("personal");
+        movable.remove("service");movable.remove("personal");movable.remove("fasting");
         String[] choices=new String[movable.size()];
         for(int i=0;i<choices.length;i++)choices[i]=(i+1)+" · "+label(movable.get(i));
         for(int i=0;i<choices.length;i++){

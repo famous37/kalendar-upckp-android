@@ -90,12 +90,10 @@ final class DayPage {
             }
             if(!layout.visible(section))continue;
             if("readings".equals(section)){
-                target.addView(ui.link(R.drawable.ic_book, en?"Daily readings":"Читання дня","",()->DailyReadingsUi.show(a,date)));
+                target.addView(ui.link(R.drawable.ic_book,DailyReadingsUi.menuTitle(en),"",()->DailyReadingsUi.menu(a,date)));
             }else if("service".equals(section)){
                 if(layout.inline()&&!(layout.evening&&date.jdn==ChurchDate.today()&&CalendarMath.supported(date.jdn+1)))
                     target.addView(DayLayout.sheet(a,date));
-            }else if("fasting".equals(section)){
-                ui.above(target,FastingGuidanceUi.row(a,date),8);
             }else if("personal".equals(section)){
                 java.util.List<String> events=PersonalCalendar.onDay(a,date);
                 if(!events.isEmpty())ui.above(target,ui.metadata(String.join("\n",events),ui.accent),8);
