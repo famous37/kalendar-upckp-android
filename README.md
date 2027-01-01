@@ -1,70 +1,50 @@
 # Церковний календар · Orthodox Church Calendar
 
-**Універсальний православний церковний календар українською та англійською мовами.**
+[Завантажити для Android](https://github.com/famous37/kalendar-upckp-android/releases/latest) · [Google Play](https://play.google.com/store/apps/details?id=com.shlemko.upckpcalendar.beta) · [Вебкалендар](https://famous37.github.io/kalendar-upckp-android/) · [English](#orthodox-church-calendar)
 
-Створено на основі календарних видань Української Православної Церкви Київського Патріархату та присвячено пам’яті Святійшого Патріарха Філарета. Призначений для православних християн різних помісних Церков і календарних традицій.
+Календар за місяцесловом Української Православної Церкви Київського Патріярхату. Українською й англійською мовами. Присвячено пам’яті Святійшого Патріярха Філарета.
 
-**Розробник / Developer: Василь Шлемко · Vasyl Shlemko**
+## Попередній огляд 4.3.0
 
-[![Google Play](https://img.shields.io/badge/Google_Play-Download-414141?logo=google-play&logoColor=white)](https://play.google.com/store/apps/details?id=com.shlemko.upckpcalendar.beta)
-[![Android](https://img.shields.io/badge/Android-7.0%2B-3DDC84?logo=android&logoColor=white)](https://github.com/famous37/kalendar-upckp-android/releases/latest)
-[![Web](https://img.shields.io/badge/Web-PWA-476582)](https://famous37.github.io/kalendar-upckp-android/)
+Відкрийте календар, щоб побачити сьогоднішнє свято, церковну та цивільну дати. Торкніться імени святого, щоб прочитати житіє. У меню **Читання дня і піст** знайдете біблійні уривки, порядок богослужінь, Псалтир і пісні приписи.
 
-**[Google Play](https://play.google.com/store/apps/details?id=com.shlemko.upckpcalendar.beta) · [Завантажити APK / Download APK](https://github.com/famous37/kalendar-upckp-android/releases/latest) · [Відкрити вебкалендар / Open web calendar](https://famous37.github.io/kalendar-upckp-android/)**
+<p>
+<img src="fastlane/metadata/android/uk/images/phoneScreenshots/01-day.png" alt="Різдво Христове" width="23%">
+<img src="fastlane/metadata/android/uk/images/phoneScreenshots/02-month.png" alt="Місяць" width="23%">
+<img src="fastlane/metadata/android/uk/images/phoneScreenshots/03-prayerbook.png" alt="Молитовник" width="23%">
+<img src="fastlane/metadata/android/uk/images/phoneScreenshots/04-readings.png" alt="Читання дня" width="23%">
+</p>
 
-## Українська
+- **Церковний рік.** Юліянський, новоюліянський і григоріянський стилі. Порівняння дат, огляд місяця й року, обчислення Пасхи та рухомих свят.
+- **Молитовник.** 52 молитви й правила українською, церковнослов’янською та англійською. Церковнослов’янський текст можна також читати українськими літерами.
+- **Дім і парафія.** Пом’яник, іменини, храмове свято, нагадування й віджети. Листівки зі словами Святого Письма й Отців Церкви.
+- **Друк.** Календар, молитовник і парафіяльний вісник із попереднім переглядом та збереженням у PDF.
 
-Церковний календар поєднує православний місяцеслов, календарні обчислення та зручний сучасний інтерфейс для щоденного користування. Дата рухомих свят обчислюється для вибраного року; календар не обмежений одним друкованим виданням.
+[Усі зміни 4.3.0](RELEASE_NOTES_4.3.0.md) · [Знімки екрана](fastlane/metadata/android/uk/images/phoneScreenshots) · [Джерела молитовника](https://github.com/famous37/kalendar-upckp-android/blob/dev/calendar-next/audit/prayerbook-audit.md)
 
-### Можливості
+Для Android 7.0 і новіших версій. На сторінці випуску виберіть файл `-signed.apk`. Щоб перенести записи з окремої тестової версії, відкрийте **Налаштування → Дані й оновлення → Резервна копія**. Збережіть копію у приватній теці й виберіть її в новому застосунку.
 
-- Великі, дванадесяті, рухомі та нерухомі свята.
-- Щоденні пам’яті святих, церковні пости та календарні періоди.
-- Юліанський (усталено), новоюліанський і григоріанський календарні стилі; відображення цивільної та церковної дат.
-- Місячний огляд, перехід до потрібної дати, калькулятор свят, пошук і вибране.
-- Історичні православні ікони та літургійні кольори.
-- Українська й англійська мови; світле, темне та AMOLED-оформлення.
-- Автономний доступ до календарних даних, віджети й нагадування в Android.
-- Адаптивна браузерна версія (PWA) для телефонів, планшетів і комп’ютерів.
+## Orthodox Church Calendar
 
-Календар розрахований на широке православне користування. Водночас місцеві пам’яті святих, окремі богослужбові приписи та практика посту можуть відрізнятися між помісними Церквами. Для богослужбового використання слід враховувати чинний устав своєї Церкви.
+[Android releases](https://github.com/famous37/kalendar-upckp-android/releases/latest) · [Google Play](https://play.google.com/store/apps/details?id=com.shlemko.upckpcalendar.beta) · [Web calendar](https://famous37.github.io/kalendar-upckp-android/) · [Screenshots](fastlane/metadata/android/en-US/images/phoneScreenshots)
 
-## English
+**4.3.0 preview**
 
-A universal Orthodox Christian calendar in Ukrainian and English, based on calendar publications of the Ukrainian Orthodox Church – Kyiv Patriarchate and dedicated to the memory of Patriarch Filaret. Designed for Orthodox Christians across local Churches and calendar traditions.
+Follow the church year in Ukrainian or English with the commemorations of the Ukrainian Orthodox Church of the Kyiv Patriarchate. Open a saint’s life from the day page, follow the order of services and read the appointed Scripture passages offline.
 
-### Features
+<p>
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/01-day.png" alt="Nativity of Christ" width="23%">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/02-month.png" alt="Month" width="23%">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/03-prayerbook.png" alt="Prayer book" width="23%">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/04-readings.png" alt="Daily readings" width="23%">
+</p>
 
-- Great feasts, the Twelve Great Feasts, movable and fixed celebrations.
-- Daily commemorations of saints, fasting periods and liturgical seasons.
-- Julian (default), Revised Julian and Gregorian calendar styles, with civil and ecclesiastical dates.
-- Monthly overview, date navigation, feast calculator, search and bookmarks.
-- Historical Orthodox icons and liturgical colours.
-- Ukrainian and English; light, dark and AMOLED themes.
-- Offline calendar data, Android home-screen widgets and reminders.
-- Responsive progressive web app for phones, tablets and computers.
+Compare Julian, Revised Julian and Gregorian dates, calculate movable feasts and keep a personal prayer list. The prayer book includes 52 prayers and rules in Ukrainian, Church Slavonic and English. Prepare cards with daily quotations, publish a parish bulletin or save the calendar and prayer book as PDFs.
 
-Movable feasts are calculated for the selected year. Local commemorations, liturgical rubrics and fasting practices may vary among Orthodox Churches; consult the applicable local liturgical calendar and typikon when necessary.
+Requires Android 7.0 or later. If you used a separate test app, use **Settings → Data and updates → Local backup** to transfer your personal entries. The web edition is deployed separately.
 
-## Інтерфейс / Interface
+**Уклав і розробив Василь Шлемко · Compiled and developed by Vasyl Shlemko**
 
-Знімки попередньої версії Android / Screenshots from an earlier Android version.
-
-| Світла / Light | Темна / Dark | AMOLED |
-| --- | --- | --- |
-| ![Світла тема](screenshots/day-light.webp) | ![Темна тема](screenshots/day-dark.webp) | ![AMOLED](screenshots/day-amoled.webp) |
-
-| Місяць / Month | Пошук / Search | Налаштування / Settings |
-| --- | --- | --- |
-| ![Календар місяця](screenshots/month.webp) | ![Пошук](screenshots/search.webp) | ![Налаштування](screenshots/settings.webp) |
-
-[Вибране / Favourites](screenshots/favorites.webp) · [Про застосунок / About](screenshots/about.webp)
-
-## Завантаження та посилання / Downloads and links
-
-- [Google Play — Церковний календар / Orthodox Church Calendar](https://play.google.com/store/apps/details?id=com.shlemko.upckpcalendar.beta)
-- [Android — GitHub Releases (APK / AAB)](https://github.com/famous37/kalendar-upckp-android/releases/latest)
-- [Вебкалендар / Web calendar](https://famous37.github.io/kalendar-upckp-android/)
 - [Політика конфіденційності / Privacy policy](https://famous37.github.io/kalendar-upckp-android/privacy-calendar.html)
 - [Відгуки та повідомлення про помилки / Feedback and issues](https://github.com/famous37/kalendar-upckp-android/issues)
 - [Документація перевірок попередніх збірок / Previous build validation](VALIDATION.md)
@@ -85,3 +65,4 @@ Release signing uses `ANDROID_KEYSTORE_PATH`, `ANDROID_KEYSTORE_PASSWORD`, `ANDR
 The web application is maintained in [`docs/`](https://github.com/famous37/kalendar-upckp-android/tree/main/docs), with a web manifest and service worker for offline access.
 
 [GitHub Pages deployment workflow](https://github.com/famous37/kalendar-upckp-android/actions/workflows/deploy-calendar-pages.yml)
+
