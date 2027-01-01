@@ -57,13 +57,12 @@ final class SourceRegister {
         try{
             JSONObject register=new JSONObject(Artwork.assetText(a,"source-register.json"));
             if(register.getInt("version")!=1)throw new JSONException("Unsupported source register");
-            paragraph(body,text(register,"notice"));
             JSONArray groups=register.getJSONArray("groups");
             for(int i=0;i<groups.length();i++){
                 JSONObject group=groups.getJSONObject(i);
-                heading(body,text(group,"title"));
-                paragraph(body,text(group,"text"));
-                links(body,group.getJSONArray("links"));
+                String category=text(group,"title");
+                JSONArray references=group.getJSONArray("links");
+                body.addView(ui.link(R.drawable.ic_book,category,"",()->sourceList(category,references)));
                 if("patristic-daily-thoughts".equals(group.getString("id"))){
                     String title=tr("Джерела та права цитат","Quotation sources and rights");
                     body.addView(ui.link(R.drawable.ic_book,title,"",()->notice(title,"daily-thoughts-rights.md")));
@@ -81,15 +80,13 @@ final class SourceRegister {
                 }
                 if("lives".equals(group.getString("id"))){
                     JSONArray stages=register.getJSONArray("lifeStages");
-                    String title=tr("Поетапні джерельні реєстри","Stage-by-stage source registers");
-                    body.addView(ui.link(R.drawable.ic_book,title,String.valueOf(stages.length()),()->stageSources(title,stages)));
+                    String title=tr("Джерела житій","Sources for the lives of the saints");
+                    body.addView(ui.link(R.drawable.ic_book,title,"",()->sourceList(title,stages)));
                     body.addView(ui.link(R.drawable.ic_book,tr("Джерела церковної історії та житій","Church history and profile sources"),"",this::historySources));
                 }
             }
             JSONArray print=register.getJSONArray("printArt");
             heading(body,tr("Іконографія й репродукції","Iconography and reproductions"));
-            paragraph(body,tr("Авторство, джерело, ліцензію та зміни подано для кожного зображення окремо. Списки екранних і друкованих репродукцій різняться.",
-                    "Attribution, source, licence and adaptations are recorded for each image. The screen and print reproduction catalogues are distinct."));
             body.addView(ui.link(R.drawable.ic_info,tr("Ікони на екрані","Screen artwork"),"",this::artCredits));
             body.addView(ui.link(R.drawable.ic_info,tr("Репродукції для друку","Print artwork"),String.valueOf(print.length()),()->printCredits(print)));
         }catch(JSONException | RuntimeException ex){
@@ -98,7 +95,7 @@ final class SourceRegister {
             body.addView(ui.link(R.drawable.ic_info,tr("Ориґінальний реєстр друкованих репродукцій","Original print artwork register"),"",
                     ()->notice(tr("Ориґінальний реєстр друкованих репродукцій","Original print artwork register"),"print-art-attribution.md")));
         }
-        heading(body,tr("Шрифти й програмні компоненти","Fonts and software components"));
+        heading(body,tr("Ліцензії","Licences"));
         body.addView(ui.link(0,a.getString(R.string.font_credit),"SIL Open Font License 1.1",
                 ()->notice(a.getString(R.string.font_credit),"fonts/LICENSE.txt")));
         body.addView(ui.link(0,"QR Code generator · Project Nayuki","MIT License",
@@ -146,14 +143,6 @@ final class SourceRegister {
                 if(!source.licenseUrl.isEmpty())link(body,tr("Ліцензія","Licence"),source.licenseUrl);
                 for(String address:source.editorialSources)link(body,tr("Редакційна звірка","Editorial comparison"),address);
                 for(String address:source.additionalSources)link(body,tr("Додаткове джерело","Additional source"),address);
-                if(!source.sourceBlob.isEmpty())paragraph(body,tr("Джерельна версія · ","Source revision · ")+source.sourceBlob);
-                if(presentation!=null){
-                    List<String> notes=presentation.sourceNotes(prayer.id,code);
-                    if(!notes.isEmpty()){
-                        heading(body,tr("Примітки до джерела й видання","Source and edition notes"));
-                        for(String note:notes)paragraph(body,note);
-                    }
-                }
                 if("cu".equals(code)&&trans!=null){
                     heading(body,tr("Українські літери","Ukrainian lettering"));
                     PrayerBookTranslit.Entry entry=trans.entry(prayer.id);
@@ -220,7 +209,7 @@ final class SourceRegister {
         }catch(JSONException | RuntimeException ex){body.removeAllViews();error(body);}
         CalendarDialog.read(a,tr("Джерела церковної історії та житій","Church history and profile sources"),ui.scroll(body));
     }
-    private void stageSources(String title,JSONArray rows){
+    private void sourceList(String title,JSONArray rows){
         LinearLayout body=ui.page();
         try{links(body,rows);}catch(JSONException ex){body.removeAllViews();error(body);}
         CalendarDialog.read(a,title,ui.scroll(body));
@@ -238,8 +227,6 @@ final class SourceRegister {
     private void printCredits(JSONArray rows){
         LinearLayout body=ui.page();
         try{
-            String original=tr("Ориґінальний реєстр з контрольними сумами","Original register with verification hashes");
-            body.addView(ui.link(0,original,"",()->notice(original,"print-art-attribution.md")));
             for(int i=0;i<rows.length();i++){
                 JSONObject subject=rows.getJSONObject(i);
                 heading(body,text(subject,"title"));

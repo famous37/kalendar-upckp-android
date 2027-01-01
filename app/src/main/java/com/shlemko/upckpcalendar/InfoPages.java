@@ -140,6 +140,7 @@ final class InfoPages {
         header.addView(identity,ui.flex());page.addView(header);
         aboutText(page,R.string.about_summary,12);
         aboutSection(page,R.string.about_content_heading,R.string.about_features);
+        aboutSection(page,R.string.about_prayer_heading,R.string.about_prayer);
         aboutSection(page,R.string.about_calendar_heading,R.string.about_traditions);
         aboutSection(page,R.string.about_dedication_heading,R.string.dedication);
         ui.above(page,ui.text(a.getString(R.string.developer_credit),BODY_SP,ui.muted),12);
