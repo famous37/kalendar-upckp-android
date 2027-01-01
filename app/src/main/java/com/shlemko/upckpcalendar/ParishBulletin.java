@@ -53,7 +53,7 @@ final class ParishBulletin extends PrintDocumentAdapter {
     private PrintAttributes attributes;
     private List<List<Block>> pages;
 
-    private ParishBulletin(MainActivity a,ChurchDate anchor,String[] fields,int mode,boolean qr){
+    ParishBulletin(MainActivity a,ChurchDate anchor,String[] fields,int mode,boolean qr){
         app=a.getApplicationContext();en="en".equals(anchor.locale.getLanguage());
         title=en?"Parish bulletin":"Парафіяльний вісник";
         this.fields=fields;
@@ -70,7 +70,9 @@ final class ParishBulletin extends PrintDocumentAdapter {
             week.add(new String[]{d.weekday(),ChurchDate.format(d.civil,d.locale),name,fast});
         }
     }
-    static void show(MainActivity a){
+    static void show(MainActivity a){show(a,new Bundle());}
+    static void show(MainActivity a,Bundle saved){
+        if(CalendarPrint.busy(a))return;
         ChurchDate anchor=a.date;
         String[] values={"","",""};
         ParishBulletin draft=new ParishBulletin(a,anchor,values,0,false);
@@ -78,10 +80,10 @@ final class ParishBulletin extends PrintDocumentAdapter {
         CalendarUi ui=a.ui;
         LinearLayout body=ui.page();
         CalendarDialog dialog=new CalendarDialog(a,draft.title,ui.scroll(body));
-        int[] choice={0,0};
+        int[] choice={saved.getInt("period"),saved.getInt("paper")};
         String[] options=options(en);
-        TextView period=ui.button(options[0],()->{}),paper=ui.button(PAPER[0],()->{});
-        TextView label=ui.body(dates(anchor,0),ui.ink);
+        TextView period=ui.button(options[choice[0]],()->{}),paper=ui.button(PAPER[choice[1]],()->{});
+        TextView label=ui.body(dates(anchor,choice[0]),ui.ink);
         period.setOnClickListener(v->CalendarDialog.choose(a,en?"Period":"Період",options,choice[0],i->{
             choice[0]=i;period.setText(options[i]);label.setText(dates(anchor,i));
         }));
@@ -93,7 +95,7 @@ final class ParishBulletin extends PrintDocumentAdapter {
         ui.heading(body,en?"Paper size":"Формат паперу");
         body.addView(paper);
         CalendarToggle qr=ui.toggle(en?"QR code for each day":"QR-код на кожен день",
-                en?"Each code links only to the public date and calendar style.":"Кожен код містить лише посилання на дату й календарний стиль.",false);
+                en?"Each code links only to the public date and calendar style.":"Кожен код містить лише посилання на дату й календарний стиль.",saved.getBoolean("qr"));
         ui.above(body,qr,8);
         ui.above(body,ui.metadata(draft.style,ui.muted),6);
         ui.above(body,ui.body(en?"All fields are optional. The text you enter appears only in the bulletin.":
@@ -111,27 +113,91 @@ final class ParishBulletin extends PrintDocumentAdapter {
                 edit.setSingleLine(false);edit.setMinLines(3);edit.setMaxLines(lines[i]+2);
                 edit.setGravity(Gravity.START|Gravity.TOP);
             }
-            ui.above(body,edit,6);
+            edit.setText(saved.getString("field"+i,""));ui.above(body,edit,6);
         }
-        dialog.action(en?"Print or save PDF":"Друк або PDF",()->{
+        java.util.function.Supplier<Bundle> form=()->{
+            Bundle b=new Bundle();b.putBoolean("bulletin",true);b.putInt("period",choice[0]);
+            b.putInt("paper",choice[1]);b.putBoolean("qr",qr.isChecked());
+            for(int i=0;i<3;i++)b.putString("field"+i,edits[i].getText().toString());
+            return b;
+        };
+        a.calendarPrintForm=form;
+        final java.util.concurrent.Future<?>[] task={null};
+        final boolean[] closed={false};
+        Runnable cancel=()->{closed[0]=true;if(task[0]!=null)task[0].cancel(true);};
+        a.calendarPrintCleanups.add(cancel);
+        dialog.dialog.setOnDismissListener(d->{
+            cancel.run();a.calendarPrintCleanups.remove(cancel);
+            if(a.calendarPrintForm==form)a.calendarPrintForm=null;
+        });
+        TextView print=ui.button(en?"Print":"Друк",()->{});
+        ui.above(body,print,14);
+        TextView[] actions=new TextView[2];
+        java.util.function.IntConsumer run=operation->{
+            if(closed[0]||task[0]!=null||CalendarPrint.busy(a))return;
             String[] text=new String[3];
             for(int i=0;i<3;i++){
                 text[i]=edits[i].getText().toString().trim();
-                if(text[i].split("\\r\\n?|\\n",-1).length>lines[i]){
+                if(text[i].split("\r\n?|\n",-1).length>lines[i]){
                     edits[i].setError((en?"Maximum lines · ":"Допустима кількість рядків · ")+lines[i]);
                     edits[i].requestFocus();return;
                 }
             }
-            try{
-                PrintManager printer=(PrintManager)a.getSystemService(Context.PRINT_SERVICE);
-                if(printer!=null){
-                    printer.print(draft.title,new ParishBulletin(a,anchor,text,choice[0],qr.isChecked()),
-                            new PrintAttributes.Builder().setMediaSize(MEDIA[choice[1]]).build());
-                    return;
+            int size=choice[1];
+            Bundle snapshot=form.get();
+            ParishBulletin issue;
+            try{issue=new ParishBulletin(a,anchor,text,choice[0],qr.isChecked());}
+            catch(RuntimeException error){
+                android.util.Log.e("ParishBulletin","Calendar data",error);
+                Toast.makeText(a,en?"Could not load this period.":"Не вдалося завантажити обраний період.",Toast.LENGTH_LONG).show();return;
+            }
+            CalendarPrint.PdfSource source=out->issue.writePdf(size,out);
+            if(operation==1){CalendarPrint.previewDocument(a,en,source);return;}
+            if(operation==2){
+                try{
+                    PrintManager printer=(PrintManager)a.getSystemService(Context.PRINT_SERVICE);
+                    if(printer!=null&&printer.print(issue.title,issue,new PrintAttributes.Builder()
+                            .setMediaSize(MEDIA[size]).build())!=null)return;
+                }catch(RuntimeException unavailable){android.util.Log.w("ParishBulletin","Printer unavailable",unavailable);}
+                Toast.makeText(a,en?"No print service. Save the PDF instead.":"Служба друку недоступна. Збережіть PDF.",Toast.LENGTH_LONG).show();
+            }
+            java.util.function.Consumer<Boolean> busy=working->{
+                for(TextView button:actions)button.setEnabled(!working);
+                for(EditText edit:edits)edit.setEnabled(!working);
+                period.setEnabled(!working);paper.setEnabled(!working);print.setEnabled(!working);
+                qr.setEnabled(!working);qr.control.setEnabled(!working);
+                actions[0].setText(working?(en?"Preparing…":"Створення…"):(en?"Create PDF":"Створити PDF"));
+            };
+            busy.accept(true);
+            task[0]=CalendarPrint.submitPreparation(()->{
+                CalendarPrint.Prepared result;
+                try{result=CalendarPrint.prepare(issue.app,source,null);}
+                catch(Exception failure){
+                    android.util.Log.e("ParishBulletin","PDF preparation",failure);
+                    a.runOnUiThread(()->{
+                        if(closed[0]||a.isDestroyed())return;
+                        task[0]=null;busy.accept(false);
+                        Toast.makeText(a,en?"Could not create PDF. Try a larger page.":"Не вдалося створити PDF. Оберіть більший формат.",Toast.LENGTH_LONG).show();
+                    });return;
                 }
-            }catch(RuntimeException unavailable){/* No compatible print service. */}
-            Toast.makeText(a,en?"Printing unavailable.":"Друк недоступний.",Toast.LENGTH_LONG).show();
-        });
+                a.runOnUiThread(()->{
+                    if(closed[0]||a.isDestroyed()||a.isFinishing()||a.isChangingConfigurations()){
+                        result.file.delete();return;
+                    }
+                    task[0]=null;busy.accept(false);
+                    Bundle request=new Bundle();request.putBundle("form",snapshot);
+                    request.putString("locale",en?"en":"uk-UA");result.bind(request);
+                    try{CalendarPrint.launchPreparedPicker(a,dialog,"Parish-Bulletin-"+PAPER[size]+".pdf",request);}
+                    catch(android.content.ActivityNotFoundException|SecurityException missing){
+                        result.file.delete();a.pendingCalendarPrint=null;
+                        Toast.makeText(a,en?"No document picker.":"Засіб збереження недоступний.",Toast.LENGTH_LONG).show();
+                    }
+                });
+            });
+        };
+        actions[0]=dialog.action(en?"Create PDF":"Створити PDF",()->run.accept(0));
+        actions[1]=dialog.secondaryAction(en?"PDF preview":"Перегляд PDF",()->run.accept(1));
+        print.setOnClickListener(v->run.accept(2));
         dialog.show();
     }
     private static final int WINE=0xff692438, INK=0xff222124, MUTED=0xff494447;
@@ -211,27 +277,53 @@ final class ParishBulletin extends PrintDocumentAdapter {
         credit.add(en?"Orthodox Church Calendar · Vasyl Shlemko":"Церковний календар · Василь Шлемко",0,6,w,9,MUTED,false,false);
         list.add(credit);return list;
     }
+    private List<List<Block>> paginate(int w,int h,CancellationSignal cancel){
+        List<List<Block>> sheets=new ArrayList<>();
+        if(w<175||h<248||w>=h)throw new IllegalArgumentException();
+        sizes: for(float size:new float[]{12,11.5f,11,10.5f,10,9.5f}){
+            if(cancel.isCanceled())return null;
+            sheets.clear();
+            List<Block> sheet=new ArrayList<>();sheets.add(sheet);int used=0;
+            for(Block row:blocks(w,size)){
+                if(row.height>h){if(size<=9.5f)throw new IllegalArgumentException();continue sizes;}
+                if(used+row.height>h){
+                    sheet=new ArrayList<>();sheets.add(sheet);used=0;
+                }
+                sheet.add(row);used+=row.height+7;
+            }
+            if(sheets.size()==1||week.size()>7&&size<=10.5f)break;
+        }
+        return sheets;
+    }
+    // Standalone document: no printer, spooler or print service required.
+    void writePdf(int size,OutputStream out)throws IOException{
+        int width=new int[]{595,420,298}[size],height=new int[]{842,595,420}[size];
+        List<List<Block>> sheets=paginate(width-48,height-48,new CancellationSignal());
+        try(PdfDocument doc=new PdfDocument()){
+            for(int i=0;i<sheets.size();i++){
+                if(Thread.currentThread().isInterrupted())throw new java.io.InterruptedIOException();
+                PdfDocument.Page page=doc.startPage(new PdfDocument.PageInfo.Builder(width,height,i+1).create());
+                try{drawPage(page,sheets.get(i),width-48);}finally{doc.finishPage(page);}
+            }
+            doc.writeTo(out);
+        }
+    }
+    private static void drawPage(PdfDocument.Page page,List<Block> rows,int width){
+        Paint stroke=new Paint(Paint.ANTI_ALIAS_FLAG);
+        stroke.setColor(0xffb9aaa2);stroke.setStrokeWidth(.6f);
+        int top=24;
+        for(Block block:rows){
+            block.draw(page.getCanvas(),24,top,width,stroke);top+=block.height+7;
+        }
+    }
     @Override public void onLayout(PrintAttributes old,PrintAttributes next,CancellationSignal cancel,
             LayoutResultCallback result,Bundle extras){
         PrintedPdfDocument doc=null;
         try{
             doc=new PrintedPdfDocument(app,next);
             int w=doc.getPageContentRect().width()-48,h=doc.getPageContentRect().height()-48;
-            List<List<Block>> sheets=new ArrayList<>();
-            if(w<175||h<248||w>=h)throw new IllegalArgumentException();
-            sizes: for(float size:new float[]{12,11.5f,11,10.5f,10,9.5f}){
-                if(cancel.isCanceled()){result.onLayoutCancelled();return;}
-                sheets.clear();
-                List<Block> sheet=new ArrayList<>();sheets.add(sheet);int used=0;
-                for(Block row:blocks(w,size)){
-                    if(row.height>h){if(size<=9.5f)throw new IllegalArgumentException();continue sizes;}
-                    if(used+row.height>h){
-                        sheet=new ArrayList<>();sheets.add(sheet);used=0;
-                    }
-                    sheet.add(row);used+=row.height+7;
-                }
-                if(sheets.size()==1||week.size()>7&&size<=10.5f)break;
-            }
+            List<List<Block>> sheets=paginate(w,h,cancel);
+            if(sheets==null){result.onLayoutCancelled();return;}
             pages=sheets;attributes=next;
             result.onLayoutFinished(new PrintDocumentInfo.Builder(en?"Parish-bulletin.pdf":"Парафіяльний-вісник.pdf")
                     .setContentType(PrintDocumentInfo.CONTENT_TYPE_DOCUMENT).setPageCount(sheets.size()).build(),!next.equals(old));
@@ -252,16 +344,11 @@ final class ParishBulletin extends PrintDocumentAdapter {
                 PrintedPdfDocument doc=new PrintedPdfDocument(app,options);
                 try{
                     int w=doc.getPageContentRect().width()-48;
-                    Paint stroke=new Paint(Paint.ANTI_ALIAS_FLAG);
-                    stroke.setColor(0xffb9aaa2);stroke.setStrokeWidth(.6f);
                     for(int i=0;i<snapshot.size()&&!cancel.isCanceled();i++){
                         if(!requested(ranges,i))continue;
                         PdfDocument.Page page=doc.startPage(i);
                         try{
-                            int top=24;
-                            for(Block block:snapshot.get(i)){
-                                block.draw(page.getCanvas(),24,top,w,stroke);top+=block.height+7;
-                            }
+                            drawPage(page,snapshot.get(i),w);
                         }finally{doc.finishPage(page);}
                         written.add(new PageRange(i,i));
                     }

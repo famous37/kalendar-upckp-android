@@ -395,6 +395,7 @@ final class CalendarPrint {
         if(draft!=null&&!a.isFinishing()&&!a.isDestroyed())a.getWindow().getDecorView().post(()->{
             if(a.pendingCalendarPrint==null&&!a.isFinishing()&&!a.isDestroyed()){
                 if(draft.getBoolean("prayerbook"))PrayerPrint.show(a,draft);
+                else if(draft.getBoolean("bulletin"))ParishBulletin.show(a,draft);
                 else show(a,a.monthAnchor,draft);
             }
         });

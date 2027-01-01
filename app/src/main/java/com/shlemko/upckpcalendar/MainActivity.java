@@ -157,6 +157,7 @@ public final class MainActivity extends Activity {
             if(restored!=null)root.post(()->{
                 if(!isFinishing()&&!isDestroyed()){
                     if(restored.getBoolean("prayerbook"))PrayerPrint.show(this,restored);
+                    else if(restored.getBoolean("bulletin"))ParishBulletin.show(this,restored);
                     else CalendarPrint.show(this,monthAnchor,restored);
                 }
             });

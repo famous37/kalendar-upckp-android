@@ -129,9 +129,9 @@ run_calendar_checks print "$ns.CalendarPrintTest,$ns.PrintFormTest#realPrintEntr
 # links, book-format UI and explicit refusal of a partial lives collection;
 # they do not claim a complete annual lives PDF from the sample.
 run_calendar_checks print_links "$ns.CalendarPrintLivesTest,$ns.CalendarPrintNavigationTest,$ns.PrintLivesTest,$ns.PrintFormTest#livesEditionUsesBookFormatsAndSurvivesRecreation" 8
-run_calendar_checks prayer_print "$ns.PrayerPrintTest" 2
+run_calendar_checks prayer_print "$ns.PrayerPrintTest" 3
 if ! airplane_on; then record_failure airplane "Final airplane-mode invariant failed"; fi
-printf '\nDevice suite results (113 expected tests):\n'
+printf '\nDevice suite results (114 expected tests):\n'
 cat "$summary"
 if ((${#failed[@]})); then
     echo "::error::Failed device checks or required evidence: ${failed[*]}"

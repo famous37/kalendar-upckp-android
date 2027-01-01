@@ -438,4 +438,63 @@ public final class PrayerPrintTest {
         checkPdf(PrayerPrintModel.load(ctx,"cu","daily-travel",""),PrayerPrintPdf.A5);
         checkPdf(PrayerPrintModel.load(ctx,"uk","",""),PrayerPrintPdf.A4);
     }
+
+    @Test public void parishMonthAndPrayerSaveRoundTripThroughAndroidProvider()throws Exception{
+        Context ctx=context();
+        ParishBulletin[] issue=new ParishBulletin[1];
+        rule.getScenario().onActivity(a->{
+            ChurchDate jan=new ChurchDate(CalendarMath.gregorianToJdn(2027,1,1),CalendarStyle.JULIAN,new Locale("uk","UA"));
+            issue[0]=new ParishBulletin(a,jan,new String[]{"Собор","Літургія 9:00","Збори громади"},1,true);
+        });
+        CalendarPrint.Prepared bulletin=CalendarPrint.prepare(ctx,out->issue[0].writePdf(1,out),null);
+        try{
+            PDFBoxResourceLoader.init(ctx);
+            try(PDDocument doc=PDDocument.load(bulletin.file)){
+                assertTrue(doc.getNumberOfPages()>1);
+                assertEquals(420,doc.getPage(0).getMediaBox().getWidth(),.1);
+                assertEquals(595,doc.getPage(0).getMediaBox().getHeight(),.1);
+                String text=ink(new PDFTextStripper().getText(doc));
+                for(String word:new String[]{"Собор","Літургія","Збори громади","31 січня 2027"})
+                    assertTrue(word,text.contains(ink(word)));
+            }
+            if(Build.VERSION.SDK_INT>=29)saveAndReopen(bulletin);
+        }finally{bulletin.file.delete();}
+        if(Build.VERSION.SDK_INT>=29){
+            PrayerPrintPdf.Edition creed=PrayerPrintModel.load(ctx,"uk","daily-creed","");
+            CalendarPrint.Prepared prayer=CalendarPrint.prepare(ctx,out->PrayerPrintPdf.write(ctx,creed,0,out,null),null);
+            try{saveAndReopen(prayer);}finally{prayer.file.delete();}
+        }
+    }
+    @androidx.annotation.RequiresApi(29)
+    private void saveAndReopen(CalendarPrint.Prepared prepared)throws Exception{
+        android.content.ContentResolver resolver=context().getContentResolver();
+        android.content.ContentValues values=new android.content.ContentValues();
+        values.put(android.provider.MediaStore.MediaColumns.DISPLAY_NAME,"Calendar-QA-"+UUID.randomUUID()+".pdf");
+        values.put(android.provider.MediaStore.MediaColumns.MIME_TYPE,"application/pdf");
+        values.put(android.provider.MediaStore.MediaColumns.IS_PENDING,1);
+        android.net.Uri uri=resolver.insert(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI,values);
+        assertNotNull(uri);
+        android.app.Instrumentation inst=InstrumentationRegistry.getInstrumentation();
+        android.content.IntentFilter filter=new android.content.IntentFilter(android.content.Intent.ACTION_VIEW);
+        filter.addDataType("application/pdf");filter.addDataScheme("content");
+        android.app.Instrumentation.ActivityMonitor monitor=inst.addMonitor(filter,
+            new android.app.Instrumentation.ActivityResult(android.app.Activity.RESULT_CANCELED,null),true);
+        try{
+            rule.getScenario().onActivity(a->{
+                android.os.Bundle b=new android.os.Bundle();prepared.bind(b);a.pendingCalendarPrint=b;
+                CalendarPrint.result(a,android.app.Activity.RESULT_OK,new android.content.Intent().setData(uri));
+            });
+            long end=SystemClock.uptimeMillis()+30000;
+            while(monitor.getHits()==0&&SystemClock.uptimeMillis()<end)SystemClock.sleep(100);
+            assertEquals("Open the verified document exactly once",1,monitor.getHits());
+            assertFalse("Temporary file cleared after save",prepared.file.exists());
+            try(InputStream stream=resolver.openInputStream(uri)){
+                PrintFileTransaction.verify(stream,prepared.fingerprint);
+            }
+            try(ParcelFileDescriptor fd=resolver.openFileDescriptor(uri,"r");
+                android.graphics.pdf.PdfRenderer renderer=new android.graphics.pdf.PdfRenderer(fd)){
+                assertTrue(renderer.getPageCount()>1);
+            }
+        }finally{inst.removeMonitor(monitor);resolver.delete(uri,null,null);}
+    }
 }
