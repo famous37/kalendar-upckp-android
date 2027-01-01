@@ -92,3 +92,17 @@ if (project.hasProperty('personalTest')) {
     }
     tasks.named('preBuild').configure { dependsOn pack }
 }
+
+// Only direct bibliographic links are presented in the reader.
+if (project.hasProperty('personalTest')) {
+    def directory = layout.buildDirectory.dir('generated/lifeBibliography')
+    android.sourceSets.debug.assets.srcDir directory
+    def bibliography = tasks.register('generateLifeBibliography', Exec) {
+        def script = rootProject.file('tools/calendar-bibliography.py')
+        inputs.file script
+        inputs.files rootProject.fileTree('audit') { include 'sources-*.md' }
+        outputs.dir directory
+        commandLine 'python3', script, directory.get().asFile
+    }
+    tasks.named('preBuild').configure { dependsOn bibliography }
+}

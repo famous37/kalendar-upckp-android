@@ -62,6 +62,12 @@ final class SourceRegister {
                 JSONObject group=groups.getJSONObject(i);
                 String category=text(group,"title");
                 JSONArray references=group.getJSONArray("links");
+                if("lives".equals(group.getString("id"))){
+                    body.addView(ui.link(R.drawable.ic_book,category,"",this::historySources));
+                    body.addView(ui.link(R.drawable.ic_book,tr("Джерела житій","Sources for the lives of the saints"),
+                        "",this::lifeBibliography));
+                    continue;
+                }
                 body.addView(ui.link(R.drawable.ic_book,category,"",()->sourceList(category,references)));
                 if("patristic-daily-thoughts".equals(group.getString("id"))){
                     String title=tr("Джерела та права цитат","Quotation sources and rights");
@@ -77,12 +83,6 @@ final class SourceRegister {
                 }
                 if("calendar".equals(group.getString("id"))){
                     body.addView(ui.link(R.drawable.ic_book,tr("Джерела та видання статті про календарі","Sources and edition of the calendar article"),"",this::articleSources));
-                }
-                if("lives".equals(group.getString("id"))){
-                    JSONArray stages=register.getJSONArray("lifeStages");
-                    String title=tr("Джерела житій","Sources for the lives of the saints");
-                    body.addView(ui.link(R.drawable.ic_book,title,"",()->sourceList(title,stages)));
-                    body.addView(ui.link(R.drawable.ic_book,tr("Джерела церковної історії та житій","Church history and profile sources"),"",this::historySources));
                 }
             }
             JSONArray print=register.getJSONArray("printArt");
@@ -208,6 +208,53 @@ final class SourceRegister {
             }
         }catch(JSONException | RuntimeException ex){body.removeAllViews();error(body);}
         CalendarDialog.read(a,tr("Джерела церковної історії та житій","Church history and profile sources"),ui.scroll(body));
+    }
+    private void lifeBibliography(){
+        LinearLayout page=ui.page(),rows=ui.column();
+        String title=tr("Джерела житій","Sources for the lives of the saints");
+        String data=Artwork.assetText(a,"life-bibliography.json");
+        if(data.isEmpty()){historySources();return;}
+        android.widget.EditText query=ui.field();
+        query.setHint(tr("Назва, автор або видання","Title, author or publication"));
+        page.addView(query);page.addView(rows);
+        android.widget.ScrollView scroll=ui.scroll(page);
+        class Catalogue implements android.text.TextWatcher {
+            final List<String[]> all=new ArrayList<>();
+            int cursor;
+            String words;
+            final TextView more=ui.button(tr("Показати ще","Show more"),this::append);
+            void append(){
+                rows.removeView(more);
+                int remaining=24;
+                while(cursor<all.size()){
+                    String[] entry=all.get(cursor++);
+                    if(!entry[3].contains(words))continue;
+                    LinearLayout item=ui.link(0,entry[0],entry[1],()->ExternalLinks.open(a,entry[2]));
+                    item.setTag(entry[2]);rows.addView(item);
+                    if(--remaining==0)break;
+                }
+                while(cursor<all.size()&&!all.get(cursor)[3].contains(words))cursor++;
+                if(cursor<all.size())rows.addView(more);
+                if(rows.getChildCount()==0)ui.above(rows,ui.metadata(tr("Нічого не знайдено","No matches"),ui.muted),12);
+            }
+            public void beforeTextChanged(CharSequence s,int start,int count,int after){}
+            public void onTextChanged(CharSequence s,int start,int before,int count){}
+            public void afterTextChanged(android.text.Editable text){
+                words=text.toString().trim().toLowerCase(java.util.Locale.ROOT);cursor=0;
+                rows.removeAllViews();scroll.scrollTo(0,0);append();
+            }
+        }
+        Catalogue books=new Catalogue();
+        try{
+            JSONArray items=new JSONArray(data);
+            for(int i=0;i<items.length();i++){
+                JSONArray item=items.getJSONArray(i);
+                String name=item.getString(0),host=item.getString(1),url=item.getString(2);
+                books.all.add(new String[]{name,host,url,(name+" "+host+" "+url).toLowerCase(java.util.Locale.ROOT)});
+            }
+            query.addTextChangedListener(books);books.afterTextChanged(query.getText());
+        }catch(JSONException missing){error(rows);}
+        CalendarDialog.read(a,title,scroll);
     }
     private void sourceList(String title,JSONArray rows){
         LinearLayout body=ui.page();

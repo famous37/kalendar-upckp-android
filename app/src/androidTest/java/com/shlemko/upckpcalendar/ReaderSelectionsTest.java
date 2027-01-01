@@ -193,13 +193,21 @@ public class ReaderSelectionsTest {
                 .perform(ReaderTestActions.safeScrollTo(),click());
         contains("Джерела та ліцензії");
         contains("Житія святих і церковна історія");
-        contains("Повний реєстр вичитки");
-        contains("Реєстр дат і століть");
+        excludes("Повний реєстр вичитки");
+        excludes("Реєстр дат і століть");
         excludes("Не вдалося прочитати джерельний реєстр цього видання.");
-        openRow("Поетапні джерельні реєстри");
-        contains("Поетапні джерельні реєстри");
-        contains("Етап 313");
-        contains("Етап 383");
+        openRow("Джерела житій");
+        contains("Джерела житій");
+        // Reach the actual editions from both earlier and final source
+        // registers without presenting stage numbers to the reader.
+        for(String url:new String[]{"https://tertullian.org/fathers/gregory_macrina_1_life.htm",
+                "https://www.brepols.net/products/IS-9782503402512-1"}){
+            onView(withHint("Назва, автор або видання")).inRoot(isDialog())
+                .perform(replaceText(url),closeSoftKeyboard());
+            onView(withTagValue(is((Object)url))).inRoot(isDialog())
+                .check(matches(allOf(isDisplayed(),isClickable())));
+        }
+        excludes("Етап 313");excludes("Етап 383");
         excludes("Не вдалося прочитати джерельний реєстр цього видання.");
         pressBack();pressBack();
         onView(withText("Джерела та ліцензії")).check(matches(isDisplayed()));
