@@ -12,8 +12,8 @@ android {
         manifestPlaceholders = [calendarLauncherLabel: '@string/launcher_name']
         minSdk 24
         targetSdk 36
-        versionCode (project.hasProperty('personalTest') ? calendarPreview.getProperty('versionCode').toInteger() : 42041)
-        versionName (project.hasProperty('personalTest') ? calendarPreview.getProperty('versionName') : '4.2.4')
+        versionCode (project.hasProperty('personalTest') ? calendarPreview.getProperty('versionCode').toInteger() : 43020)
+        versionName (project.hasProperty('personalTest') ? calendarPreview.getProperty('versionName') : '4.3.0')
         buildConfigField 'boolean', 'PLAY_DISTRIBUTION', (project.hasProperty('playDistribution') || project.hasProperty('personalTest')) ? 'true' : 'false'
         testInstrumentationRunner 'com.shlemko.upckpcalendar.CalendarTestRunner'
     }

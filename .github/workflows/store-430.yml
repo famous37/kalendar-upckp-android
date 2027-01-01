@@ -1,0 +1,56 @@
+name: Store screenshots 4.3.0
+on:
+  push:
+    branches: ['dev/calendar-next']
+    paths: ['.github/workflows/store-430.yml', '.github/scripts/store-screens.sh', '**/StoreScreensTest.java']
+permissions:
+  contents: read
+jobs:
+  screens:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Prepare verified bilingual Scripture passages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/scripture"
+          mkdir -p "$dir"
+          gh release download v3.2.0 -R famous37/bibliia-upckp-android -p 'Bibliia-UPCKP-3.2.0.apk' -p SHA256SUMS.txt -D "$dir"
+          echo "0a9a2bad39c9f6eeb7029f4cb9fd5c07e2a02acb8b5dcc816e89bb7098587d6b  $dir/Bibliia-UPCKP-3.2.0.apk" | sha256sum --check
+          python3 -B tools/test-calendar-readings.py
+          python3 tools/build-calendar-readings.py "$dir/Bibliia-UPCKP-3.2.0.apk" "$dir/SHA256SUMS.txt" app/src/main/assets docs/data
+          node tools/test-scripture-reader.mjs docs/data
+          python3 tools/build-patristic.py "$dir/Bibliia-UPCKP-3.2.0.apk" app/src/main/assets docs/data --texts
+          python3 tools/build-psalter.py "$dir/Bibliia-UPCKP-3.2.0.apk" app/src/main/assets docs/data
+          python3 tools/audit-verse-labels.py "$dir/Bibliia-UPCKP-3.2.0.apk" "$RUNNER_TEMP/verses.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-verse-labels
+          path: ${{ runner.temp }}/verses.json
+          retention-days: 3
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: gradle/actions/setup-gradle@v4
+        with: {gradle-version: '8.11.1'}
+      - run: gradle --no-daemon -PplayDistribution :app:assembleDebug :app:assembleDebugAndroidTest
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          script: bash .github/scripts/store-screens.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: store-430
+          path: ${{ runner.temp }}/store
+          if-no-files-found: error
