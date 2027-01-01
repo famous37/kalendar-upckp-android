@@ -158,6 +158,29 @@ jobs:
           if test -e distribution/430/shelf.xz; then
             python3 tools/verify-decade-apk.py signed-release/calendar.apk
           fi
+      - name: Verify previous public build and enable emulator
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v4.2.4-r2 -p 'Tserkovnyi-Kalendar-4.2.4-r2-signed.apk' -O "$RUNNER_TEMP/previous.apk"
+          echo "a1fbcd35fd69f439ffaea8a6adb2da06c96592a94051727b52ea27d8e6c2c88b  $RUNNER_TEMP/previous.apk" | sha256sum -c
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          script: bash .github/scripts/upgrade-430.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: upgrade-430
+          path: ${{ runner.temp }}/upgrade
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         if: hashFiles('distribution/430/shelf.xz') != ''
         with:
