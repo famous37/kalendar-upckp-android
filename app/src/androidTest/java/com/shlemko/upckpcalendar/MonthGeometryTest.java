@@ -42,6 +42,34 @@ public class MonthGeometryTest {
         });
     }
 
+    @Test public void measuredViewportKeepsTheLastColumnReachableWhenResized(){
+        activity.getScenario().onActivity(a->{
+            int previous=a.monthAnchor;
+            try{
+                a.monthAnchor=CalendarMath.gregorianToJdn(2027,1,3); // Sunday
+                View page=new MonthPage(a).build();
+                LinearLayout grid=page.findViewById(R.id.month_grid);
+                View sunday=grid.findViewWithTag("month_day_3");
+                assertEquals(android.widget.Button.class.getName(),sunday.getAccessibilityClassName());
+                assertTrue(sunday.isSelected());
+                assertTrue(page.findViewWithTag("month_preview").isClickable());
+                for(int width:new int[]{270,620,290}){
+                    page.measure(View.MeasureSpec.makeMeasureSpec(a.ui.dp(width),View.MeasureSpec.EXACTLY),
+                        View.MeasureSpec.makeMeasureSpec(a.ui.dp(740),View.MeasureSpec.EXACTLY));
+                    page.layout(0,0,page.getMeasuredWidth(),page.getMeasuredHeight());
+                    View viewport=(View)grid.getParent();
+                    assertTrue(sunday.getWidth()>=a.ui.dp(48)-1);
+                    assertTrue(sunday.getLeft()>=viewport.getScrollX());
+                    assertTrue(sunday.getRight()<=viewport.getScrollX()+viewport.getWidth());
+                    boolean overflow=grid.getWidth()>viewport.getWidth();
+                    assertEquals(overflow,viewport.getId()==R.id.narrow_month);
+                    if(width<300)assertTrue(overflow);
+                    else if(!overflow)assertEquals(0,viewport.getScrollX());
+                }
+            }finally{a.monthAnchor=previous;}
+        });
+    }
+
     private static float[] point(View cell,float fraction){
         int[] xy=new int[2];cell.getLocationOnScreen(xy);
         return new float[]{xy[0]+cell.getWidth()*fraction,xy[1]+cell.getHeight()*.5f};

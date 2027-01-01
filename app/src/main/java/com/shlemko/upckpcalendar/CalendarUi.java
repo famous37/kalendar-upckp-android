@@ -126,11 +126,27 @@ final class CalendarUi {
         v.setGravity(Gravity.CENTER_VERTICAL);
         return v;
     }
+    /** A row is one action with a spoken role, even when it contains a
+     * heading, supporting text, and a purely decorative icon. */
+    LinearLayout actionRow(){
+        LinearLayout row=new LinearLayout(activity){
+            @Override public CharSequence getAccessibilityClassName(){
+                return android.widget.Button.class.getName();
+            }
+        };
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setFocusable(true);
+        if(Build.VERSION.SDK_INT>=28)row.setScreenReaderFocusable(true);
+        return row;
+    }
+    int pageGutter(){
+        int width = activity.getResources().getConfiguration().screenWidthDp;
+        return dp(Math.max(width < 360 ? 14 : 20, (width - 640) / 2));
+    }
     LinearLayout page() {
         LinearLayout v = column();
-        int width = activity.getResources().getConfiguration().screenWidthDp;
-        int gutter = Math.max(width < 360 ? 14 : 20, (width - 640) / 2);
-        pad(v, gutter, 8, gutter, 12);
+        int gutter=pageGutter();
+        v.setPadding(gutter,dp(SM),gutter,dp(SM+XS));
         return v;
     }
     ScrollView scroll(LinearLayout body) {
@@ -173,7 +189,7 @@ final class CalendarUi {
     }
     LinearLayout dialogHeader(String title,String closeLabel,Runnable close){
         LinearLayout header=row();
-        int gutter=page().getPaddingLeft();
+        int gutter=pageGutter();
         header.setPadding(gutter,dp(4),Math.max(dp(8),gutter-dp(12)),dp(4));
         TextView heading=text(title,SECTION_SP,ink);
         heading.setTypeface(MEDIUM);
@@ -199,7 +215,12 @@ final class CalendarUi {
         v.setTextColor(ink);
         v.setHintTextColor(muted);
         v.setSingleLine(true);
-        v.setBackground(shape(surface,FIELD_RADIUS,Color.parseColor(ThemeTokens.controlOutline(dark))));
+        StateListDrawable field=new StateListDrawable();
+        field.addState(new int[]{android.R.attr.state_focused,android.R.attr.state_enabled},
+                shape(surface,FIELD_RADIUS,accent));
+        field.addState(new int[]{},shape(surface,FIELD_RADIUS,Color.parseColor(ThemeTokens.controlOutline(dark))));
+        v.setBackground(field);
+        singleFeedback(v);
         pad(v,10,6,10,6);
         // setSingleLine/setInputType may change TextView line constraints; retain a View-level touch minimum.
         v.setMinimumHeight(dp(TOUCH));v.setMinHeight(dp(TOUCH));
@@ -442,7 +463,7 @@ final class CalendarUi {
         above(parent, h, 14);
     }
     LinearLayout link(int symbol, String title, String detail, Runnable action) {
-        LinearLayout row = row();
+        LinearLayout row = actionRow();
         rowMetrics(row);
         if (symbol != 0) {
             row.addView(image(symbol, accent), box(ICON,ICON));
@@ -450,6 +471,7 @@ final class CalendarUi {
         LinearLayout words = column();
         pad(words, symbol == 0 ? 0 : 10, 0, 8, 0);
         TextView label = text(title, CONTROL_SP, ink);
+        balance(label);
         words.addView(label);
         if (!detail.isEmpty()) above(words, metadata(detail,muted), 3);
         row.addView(words, flex());

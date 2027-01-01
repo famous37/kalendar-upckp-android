@@ -38,6 +38,7 @@ final class CalendarDialog {
         int theme=SystemBars.dialogTheme(ui,compact);
         dialog=new Dialog(a,theme);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setTitle(title);
         root=new LinearLayout(a){
             @Override protected void onMeasure(int widthSpec,int heightSpec){
                 if(compact){
@@ -72,7 +73,7 @@ final class CalendarDialog {
         if(compact)root.setClipToOutline(true);
         root.setFocusableInTouchMode(true);
         root.setDescendantFocusability(android.view.ViewGroup.FOCUS_BEFORE_DESCENDANTS);
-        int gutter=compact?ui.dp(16):ui.page().getPaddingLeft();
+        int gutter=compact?ui.dp(16):ui.pageGutter();
         LinearLayout header=ui.dialogHeader(title,a.getString(R.string.close),dialog::dismiss);
         headerRow=header;
         if(compact)ui.pad(header,16,4,4,4);
@@ -364,10 +365,10 @@ final class CalendarDialog {
         CalendarDialog sheet=panel(a,title,ui.scroll(body));
         for(int i=0;i<options.length;i++){
             final int index=i;
-            LinearLayout row=ui.row();
+            LinearLayout row=ui.actionRow();
             ui.pad(row,8,8,8,8);
             row.setMinimumHeight(ui.dp(52));
-            TextView label=ui.text(options[i],CONTROL_SP,ui.ink);
+            TextView label=ui.text(options[i],CONTROL_SP,i==selected?ui.accent:ui.ink);
             row.addView(label,ui.flex());
             if(i==selected)row.addView(ui.image(R.drawable.ic_check,ui.accent),ui.box(24,24));
             row.setSelected(i==selected);

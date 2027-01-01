@@ -1,6 +1,5 @@
 package com.shlemko.upckpcalendar;
 
-import android.app.AlertDialog;
 import android.graphics.*;
 import android.view.Gravity;
 import android.view.View;
@@ -13,39 +12,45 @@ final class MonthPage {
     private final MainActivity a;
     private final CalendarUi ui;
     private final int year,month,start;
-    private final boolean fixedCellWidth;
-    private final int cellWidth;
+    private final int minGridWidth;
+    private GridViewport viewport;
     private final android.util.SparseArray<LinearLayout> dates=new android.util.SparseArray<>();
     private LinearLayout preview;
     MonthPage(MainActivity a) {
         this.a=a; ui=a.ui;
-        int width=a.getResources().getConfiguration().screenWidthDp;
-        int gutter=width<384?Math.min(20,Math.max(4,(width-336)/2)):Math.max(20,(width-640)/2);
-        float density=a.getResources().getDisplayMetrics().density;
         float dateWidth=ui.text("30",SECTION_SP,ui.ink).getPaint().measureText("30");
         float weekdayWidth=0;
         for(String label:new String[]{"Mon","Tue","Wed","Thu","Fri","Sat","Sun","Пн","Вт","Ср","Чт","Пт","Сб","Нд"})
             weekdayWidth=Math.max(weekdayWidth,ui.text(label,META_SP,ui.ink).getPaint().measureText(label));
-        cellWidth=Math.max(48,(int)Math.ceil(Math.max(dateWidth,weekdayWidth)/density)+8);
-        fixedCellWidth=width-2*gutter<7*cellWidth;
+        // Round each target independently. Seven rounded columns can
+        // otherwise exceed a grid rounded only once at fractional densities.
+        minGridWidth=7*Math.max(ui.dp(TOUCH),(int)Math.ceil(Math.max(dateWidth,weekdayWidth))+ui.dp(8));
         int[] civil=CalendarMath.fromJulianDayGregorian(a.monthAnchor);
         year=civil[0];month=civil[1];start=CalendarMath.gregorianToJdn(year,month,1);
     }
     View build() {
         LinearLayout page=ui.page();
         int width=a.getResources().getConfiguration().screenWidthDp;
-        int gutter=Math.min(ui.dp(20),Math.max(ui.dp(4),(ui.dp(width)-ui.dp(336))/2));
+        int gutter=Math.min(ui.dp(20),Math.max(ui.dp(4),(ui.dp(width)-minGridWidth)/2));
         if(width<384) page.setPadding(gutter,ui.dp(8),gutter,ui.dp(22));
         LinearLayout title=ui.row();
         TextView heading=ui.screenTitle(monthNames()[month-1]+" "+year);
         heading.setGravity(Gravity.CENTER_VERTICAL); heading.setMinimumHeight(ui.dp(48));
         heading.setContentDescription(a.getString(R.string.month_year)+", "+heading.getText());
+        android.graphics.drawable.Drawable arrow=a.getDrawable(R.drawable.ic_chevron_down).mutate();
+        arrow.setTint(ui.accent);arrow.setBounds(0,0,ui.dp(20),ui.dp(20));
+        heading.setCompoundDrawablesRelative(null,null,arrow,null);
+        heading.setCompoundDrawablePadding(ui.dp(6));ui.balance(heading);
+        heading.setBackground(ui.pressed(0,RADIUS_SM,0));ui.singleFeedback(heading);
         heading.setFocusable(true); heading.setOnClickListener(v->picker());ui.cancelClickOnDrag(heading);
         title.addView(heading,ui.flex());
-        title.addView(ui.turnArrow(false,a.getString(R.string.previous_month),()->a.turnMonth(-1)),ui.box(48,48));
-        title.addView(ui.turnArrow(true,a.getString(R.string.next_month),()->a.turnMonth(1)),ui.box(48,48));
+        title.addView(ui.turnArrow(false,a.getString(R.string.previous_month),
+                start>DateNavigation.MIN?()->a.turnMonth(-1):null),ui.box(TOUCH,TOUCH));
+        title.addView(ui.turnArrow(true,a.getString(R.string.next_month),
+                start+MonthGrid.daysInMonth(year,month)<=DateNavigation.MAX?()->a.turnMonth(1):null),ui.box(TOUCH,TOUCH));
         page.addView(title);
-        LinearLayout grid=ui.column();
+        viewport=new GridViewport();
+        LinearLayout grid=viewport.grid;
         grid.setId(R.id.month_grid);
         LinearLayout weekhead=ui.row();
         for(int i=0;i<7;i++) {
@@ -66,23 +71,19 @@ final class MonthPage {
                     row.addView(new Space(a),cellParams(0));
                     continue;
                 }
-                if(!CalendarMath.supported(start+d-1)){row.addView(new Space(a),cellParams(fixedCellWidth?52:ui.dp(52)));continue;}
+                if(!CalendarMath.supported(start+d-1)){row.addView(new Space(a),cellParams(0));continue;}
                 ChurchDate day=new ChurchDate(start+d-1);
                 if(!day.movable().isEmpty()||!day.record(a.data).feast.isEmpty())feasts.add(day);
                 row.addView(cell(day,today),cellParams(WRAP));
             }
             grid.addView(row);ui.rule(grid);
         }
-        if(fixedCellWidth) {
-            HorizontalScrollView narrow=new HorizontalScrollView(a);
-            narrow.setId(R.id.narrow_month);
-            narrow.setFillViewport(true);
-            grid.setMinimumWidth(ui.dp(7*cellWidth));
-            narrow.addView(grid,new HorizontalScrollView.LayoutParams(ui.dp(7*cellWidth),WRAP));
-            narrow.setHorizontalScrollBarEnabled(true);page.addView(narrow);
-        } else page.addView(grid);
-        preview=ui.column();ui.pad(preview,14,9,14,5);
-        ui.card(preview);updatePreview();
+        page.addView(viewport,ui.box(MATCH,WRAP));
+        preview=ui.actionRow();preview.setOrientation(LinearLayout.VERTICAL);ui.pad(preview,14,9,14,5);
+        preview.setBackground(ui.pressed(ui.surface,CARD_RADIUS,ui.border));ui.singleFeedback(preview);
+        preview.setTag("month_preview");
+        preview.setOnClickListener(v->a.selectDay(a.monthAnchor));ui.cancelClickOnDrag(preview);
+        updatePreview();
         ui.above(page,preview,10);
         page.addView(ui.link(R.drawable.ic_info,a.getString(R.string.legend),"",()->CalendarDialog.message(a,a.getString(R.string.legend),a.getString(R.string.legend_text))));
         page.addView(ui.link(R.drawable.ic_calculator,a.getString(R.string.feast_calculator),"",()->InfoPages.pascha(a,year)));
@@ -106,15 +107,17 @@ final class MonthPage {
         CalendarData.Day selectedRecord=selected.record(a.data);
         for(String name:CommemorationUi.titles(selected,selectedRecord))
             ui.above(preview,ui.editorialTitle(name,CalendarUi.SECTION_SP,ui.ink),4);
-        TextView open=ui.button(a.getString(R.string.open_day),()->a.selectDay(selected.jdn));
-        open.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);ui.pad(open,0,2,0,2);
-        open.setBackground(ui.pressed(0,RADIUS_SM,0));ui.singleFeedback(open);preview.addView(open);
+        LinearLayout action=ui.row();action.setMinimumHeight(ui.dp(TOUCH));
+        TextView open=ui.text(a.getString(R.string.open_day),CONTROL_SP,ui.accent);
+        open.setTypeface(CalendarUi.MEDIUM);
+        action.addView(open,ui.flex());action.addView(ui.image(R.drawable.ic_right,ui.accent),ui.box(18,18));
+        preview.addView(action,ui.box(MATCH,WRAP));
     }
     // Keep the live grid, focus, touch targets and both scroll positions.
     boolean select(int jdn){
         LinearLayout old=dates.get(a.monthAnchor),next=dates.get(jdn);
         if(old==null||next==null)return false;
-        if(old==next)return true;
+        if(old==next){viewport.revealSelected();return true;}
         ChurchDate day=new ChurchDate(jdn);
         if(CalendarPreferences.readBoolean(a.prefs,"seasonal",false)&&
             DayAppearance.accent(day,ui.dark,Color.parseColor(ThemeTokens.accent(ui.dark)))!=ui.accent)return false;
@@ -122,6 +125,7 @@ final class MonthPage {
         a.monthAnchor=jdn;
         int today=ChurchDate.today();
         style(old,previous,today);style(next,day,today);
+        viewport.revealSelected();
         updatePreview();CalendarMotion.results(preview);
         return true;
     }
@@ -135,19 +139,61 @@ final class MonthPage {
         marks.gold=selected||ui.dark?GOLD:0xff825718;marks.ink=selected?PAPER:ui.muted;marks.invalidate();
     }
     private LinearLayout.LayoutParams cellParams(int height) {
-        // A horizontal scroller measures its child with an unspecified width.
-        // Give each of the seven columns a real touch target in that mode.
-        return fixedCellWidth ? ui.box(cellWidth,height) : new LinearLayout.LayoutParams(0,height,1);
+        return new LinearLayout.LayoutParams(0,height,1);
+    }
+    /** Base narrow mode on the *measured* content area, after insets,
+     * split-screen and page padding. Only an overflowing grid owns pans. */
+    private final class GridViewport extends HorizontalScrollView {
+        private int available;
+        final LinearLayout grid;
+        GridViewport(){
+            super(a);
+            // MainActivity restores the offset posted after first measure.
+            setId(R.id.narrow_month);
+            setSaveEnabled(false);
+            setFocusable(false);
+            setOverScrollMode(OVER_SCROLL_IF_CONTENT_SCROLLS);
+            grid=new LinearLayout(a){
+                @Override protected void onMeasure(int widthSpec,int heightSpec){
+                    super.onMeasure(MeasureSpec.makeMeasureSpec(Math.max(minGridWidth,available),MeasureSpec.EXACTLY),heightSpec);
+                }
+            };
+            grid.setOrientation(LinearLayout.VERTICAL);
+            addView(grid,new FrameLayout.LayoutParams(WRAP,WRAP));
+        }
+        @Override protected void onMeasure(int widthSpec,int heightSpec){
+            available=MeasureSpec.getSize(widthSpec)-getPaddingLeft()-getPaddingRight();
+            boolean narrow=available<minGridWidth;
+            int id=narrow?R.id.narrow_month:View.NO_ID;
+            if(getId()!=id)setId(id);
+            if(isHorizontalScrollBarEnabled()!=narrow)setHorizontalScrollBarEnabled(narrow);
+            super.onMeasure(widthSpec,heightSpec);
+        }
+        @Override public boolean onInterceptTouchEvent(android.view.MotionEvent e){
+            return available<minGridWidth&&super.onInterceptTouchEvent(e);
+        }
+        @Override protected void onLayout(boolean changed,int l,int t,int r,int b){
+            super.onLayout(changed,l,t,r,b);
+            if(changed)revealSelected();
+        }
+        void revealSelected(){
+            View selected=dates.get(a.monthAnchor);
+            if(selected==null||getWidth()==0||available>=minGridWidth)return;
+            int left=selected.getLeft(),right=selected.getRight();
+            if(left<getScrollX())scrollTo(left,0);
+            else if(right>getScrollX()+available)scrollTo(right-available,0);
+        }
     }
     private View cell(ChurchDate d,int today) {
-        LinearLayout v=ui.column();v.setGravity(Gravity.CENTER);ui.pad(v,0,4,0,3);v.setMinimumHeight(ui.dp(52));
+        LinearLayout v=ui.actionRow();v.setOrientation(LinearLayout.VERTICAL);v.setGravity(Gravity.CENTER);ui.pad(v,0,4,0,3);v.setMinimumHeight(ui.dp(52));
         boolean selected=d.jdn==a.monthAnchor, current=d.jdn==today, great=DayAppearance.great(d);
         int ink=selected?PAPER:great||Math.floorMod(d.jdn,7)==6?ui.accent:ui.ink;
         v.setBackground(ui.pressed(selected?WINE:0,RADIUS_MD,current?(selected?GOLD:ui.accent):0));ui.singleFeedback(v);
         v.addView(ui.text(String.valueOf(d.civil[2]),SECTION_SP,ink),ui.box(WRAP,WRAP));
         if(d.old[2]!=d.civil[2] || d.old[1]!=d.civil[1]) v.addView(ui.text(String.valueOf(d.old[2]),SMALL_SP,selected?PAPER:ui.muted),ui.box(WRAP,WRAP));
         v.addView(new Marks(a,ui,great,false,false,selected),ui.box(26,6));
-        v.setContentDescription(d.weekday()+", "+ChurchDate.full(d.civil)+", "+CalendarPreferences.label(a)+", "+ChurchDate.format(d.old)
+        for(int i=0;i<v.getChildCount();i++)v.getChildAt(i).setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        v.setContentDescription(d.weekday()+", "+ChurchDate.full(d.civil)+", "+CalendarPreferences.label(a)+", "+ChurchDate.full(d.old)
             +(current?", "+a.getString(R.string.today):"")+(great?", "+a.getString(R.string.great_feast):""));
         ui.cancelClickOnDrag(v);
         dates.put(d.jdn,v);v.setTag("month_day_"+d.civil[2]);v.setFocusable(true);v.setSelected(selected);v.setOnClickListener(view->{if(view.isAttachedToWindow())a.previewMonthDay(d.jdn);});
