@@ -61,9 +61,16 @@ Requires Android 7.0 or later. If you installed 4.2.4 from GitHub, open the sign
 
 Use the [tagged source](https://github.com/famous37/kalendar-upckp-android/tree/v4.3.0) with JDK 17, Gradle 8.11.1 and Android SDK 36. Follow the [release workflow](https://github.com/famous37/kalendar-upckp-android/blob/v4.3.0/.github/workflows/stable-430.yml) on a clean checkout to prepare the offline texts before building. The Google Play bundle uses `-PplayDistribution` and disables the GitHub updater. Both editions use `com.shlemko.upckpcalendar.beta` and version code `43020`.
 
-### Вебверсія / Web edition
+### Вебверсія 4.3.0 / Web edition 4.3.0
 
-The web application is maintained in [`docs/`](https://github.com/famous37/kalendar-upckp-android/tree/main/docs), with a web manifest and service worker for offline access.
+[Українська](https://famous37.github.io/kalendar-upckp-android/?lang=uk) · [English](https://famous37.github.io/kalendar-upckp-android/?lang=en) · [Молитовник / Prayer book](https://famous37.github.io/kalendar-upckp-android/#prayerbook)
+
+Календар використовує обчислення з Android і містить 1 675 житій обома мовами. Торкніться імени святого або відкрийте **Налаштування → Житія, ікони та друк → Усі житія**. Для пошуку введіть ім’я чи слова з тексту.
+
+Для першого запуску потрібен інтернет. У розділі **Налаштування → Дані й довідка → Матеріяли офлайн** можна перевірити готовність календаря й окремо зберегти всі ікони, ілюстрації та тлумачення. Особисті дані зберігаються в цьому браузері. Перед очищенням його сховища зробіть резервну копію.
+
+The [web app](https://github.com/famous37/kalendar-upckp-android/tree/main/docs) uses the Android calendar calculations. Tap a saint’s name to read the life in either language. Search all 1,675 lives under **Settings → Saints, icons and printing → All lives**.
+
+Connect to the internet for the first visit. Check **Settings → Data and help → Offline content** to verify the core files or download all icons, print illustrations and commentaries. Back up your personal entries before clearing browser storage.
 
 [GitHub Pages deployment workflow](https://github.com/famous37/kalendar-upckp-android/actions/workflows/deploy-calendar-pages.yml)
-

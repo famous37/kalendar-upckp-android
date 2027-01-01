@@ -336,7 +336,7 @@ export function createPrayerbook({state,tr,open,ico,close,back,print}){
    list.innerHTML=data.categories.map(c=>{
     const rows=data.prayers.filter(p=>p.category===c.id),available=rows.filter(p=>p.languages[language]).length;
     return '<button type="button" class="result prayer-group" data-prayer-category="'+c.id+'"><span class="name">'+escape(localizedCategory(c))+
-     '<small>'+escape(tr('Доступно вибраною мовою','Available in selected language'))+' · '+available+'/'+rows.length+'</small></span>'+ico('right')+'</button>';
+     '<small>'+(available===rows.length?String(available):escape(tr('Доступно вибраною мовою','Available in selected language'))+' · '+available+'/'+rows.length)+'</small></span>'+ico('right')+'</button>';
    }).join('');
    return;
   }

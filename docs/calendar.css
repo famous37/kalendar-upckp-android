@@ -762,3 +762,34 @@ header button:disabled,nav button:disabled{opacity:.55;cursor:wait}
   #pdfForm label{font-size:.88rem;color:var(--muted)}
   #pdfForm :is(input,select){color:var(--ink)}
 }
+
+/* Two calendar dates, a focused commemoration and an explicit way into the day. */
+.month-detail{display:grid;width:100%;text-align:left;gap:.3rem;padding:.72rem .85rem .3rem;margin:.68rem 0 .2rem;background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow-wrap:anywhere}
+.month-detail span:first-child{font-size:.82rem;color:var(--muted)}
+.month-detail strong{font:700 1.1rem/1.35 var(--serif,Georgia,serif)}
+.month-detail span:last-child,.month-key summary{display:flex;align-items:center;gap:.65rem;min-height:44px;color:var(--accent);font-weight:550}
+.month-detail span:last-child{justify-content:space-between}
+.month-detail svg,.month-key svg{width:20px;height:20px;flex:0 0 auto}
+.month-key{padding:.1rem .4rem;border-bottom:1px solid var(--border)}
+.month-key summary{color:inherit;cursor:pointer;list-style:none}
+.month-key summary::-webkit-details-marker{display:none}
+.month-key summary::after{content:"›";margin-left:auto;font-size:1.25rem}
+.month-key[open] summary::after{transform:rotate(90deg)}
+.month-key p{font-size:.89rem;color:var(--muted);margin:.3rem 0 .9rem}
+@media(max-width:600px){
+ .grid:not(.mini) .cell.out{visibility:hidden}
+ .grid:not(.mini) .cell{min-height:46px}
+}
+@media(min-width:601px){.grid:not(.mini) .cell.holiday .number::after{content:" ◆";font-size:.52em;vertical-align:middle}}
+#dayQuotes>div{padding-block:.65rem;overflow-wrap:anywhere}
+#dayQuotes>div+div{border-top:1px solid var(--border)}
+#dayQuotes h3{font:600 1.04rem/1.4 var(--ui-font);margin:0}
+#dayQuotes blockquote{font:1.12rem/1.6 var(--serif);margin:.5rem 0}
+#dayQuotes p{color:var(--accent);font-size:.9rem;margin:.35rem 0}
+#dayQuotes>div>div{display:flex;justify-content:flex-end;align-items:center;gap:.35rem;flex-wrap:wrap;color:var(--accent)}
+#dayQuotes button{width:auto;min-width:44px}
+.life-sources{margin-block:.5rem 1rem}
+.life-sources summary{min-height:44px;cursor:pointer;color:var(--accent);font-weight:600}
+.life-sources a{display:block;padding-block:.7rem;color:var(--accent);overflow-wrap:anywhere;border-bottom:1px solid var(--border)}
+
+.pref-tool[hidden],#packAll[hidden]{display:none!important}

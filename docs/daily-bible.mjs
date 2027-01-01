@@ -1,13 +1,13 @@
 import {jdnToGreg} from './calendar-core.mjs';
 // Read the same generated, source-exact text and date selection as Android.
-function quotation({j,lang,style,tr,highlights}){
+export function quotation({j,lang,style,tr,highlights}){
  let row;try{row=JSON.parse(highlights(j,style,lang,8))}catch{return null}
  if(!Array.isArray(row)||row.length!==5||row.some(v=>typeof v!=='string'||!v))return null;
  const [ref,text,theme,edition,kind]=row;
  if(!['verse','excerpt'].includes(kind))return null;
  return {text,theme,citation:ref+(kind==='excerpt'?tr(' · уривок',' · excerpt'):'')};
 }
-async function share(button,text,tr){
+export async function share(button,text,tr){
  try{
   if(navigator.share){await navigator.share({text});return}
   await navigator.clipboard.writeText(text);button.textContent=tr('Скопійовано','Copied');

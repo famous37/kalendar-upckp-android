@@ -81,6 +81,8 @@ jobs:
         run: |
           python3 tools/web-engine/prepare.py .android-source
           python3 tools/build-web-lives.py
+          python3 tools/calendar-bibliography.py docs/data
+          echo "85571587076571253bc3c6b07b7d6c3cd5725712b2ccab97763963d524e9ed42  docs/data/life-bibliography.json" | sha256sum --check
           cmp .android-source/app/src/main/assets/daily-thoughts.json docs/data/daily-thoughts.json
           cmp .android-source/app/src/main/assets/daily-thoughts-rights.md docs/data/daily-thoughts-rights.md
           cmp .android-source/app/src/main/assets/prayerbook.json docs/data/prayerbook.json
@@ -254,5 +256,20 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-# Redeploy website after enabling GitHub Pages in repository settings.
 
+      - name: Verify the published application and both complete books
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          base='https://famous37.github.io/kalendar-upckp-android/'
+          for file in sw.js calendar.mjs data/lives-index.json data/lives-uk.json data/lives-en.json; do
+            for attempt in {1..10}; do
+              if curl -fsSL --max-time 25 --compressed "$base$file?v=$GITHUB_SHA" -o "$RUNNER_TEMP/published" &&
+                 cmp -s "$RUNNER_TEMP/published" "docs/$file"; then
+                echo "Verified published $file"
+                break
+              fi
+              if ((attempt==10)); then exit 1; fi
+              sleep 5
+            done
+          done

@@ -75,7 +75,25 @@ try {
     await pg.screenshot({path:'proof/ui/lives-library.png'});
     await pg.locator('#dialog [data-action=close]').click();
     await pg.locator('nav:visible [data-view=month]').click();
+    await pg.locator('[data-month-day="'+gJdn(2027,1,7)+'"]').click();
+    assert.match(await pg.locator('#monthSummary').innerText(),/Різдво/);
     await pg.screenshot({path:'proof/ui/month-uk.png'});
+    await pg.locator('#monthSummary button').click();
+    await pg.locator('.actions [data-action=quotes]').click();
+    const cards=pg.locator('#dayQuotes [data-quote-card]');
+    await cards.nth(1).waitFor();
+    await pg.screenshot({path:'proof/ui/quotes-uk.png'});
+    for(const [index,id] of [[0,'scripture'],[1,'fathers']]){
+      await cards.nth(index).click();
+      await pg.locator('.share-card button:enabled').waitFor();
+      assert.equal(await pg.locator('.share-card [data-mode]').inputValue(),id);
+      const caption=await pg.locator('.share-card canvas').getAttribute('aria-label');
+      assert(caption.includes('— '));
+      await pg.screenshot({path:'proof/ui/card-'+id+'.png'});
+      await pg.keyboard.press('Escape');
+    }
+    await pg.keyboard.press('Escape');
+    await pg.locator('nav:visible [data-view=month]').click();
     await pg.locator('.grid').evaluate(grid=>{
       for(const [type,x] of [['touchstart',297],['touchend',72]]){
         const e=new Event(type,{bubbles:true}),point={clientX:x,clientY:350};
@@ -115,6 +133,9 @@ try {
     const pg=await browser.newPage({locale,viewport:{width:390,height:840},serviceWorkers:'block',reducedMotion:'reduce'});
     await pg.goto(base+'#date=2027-04-07&style=julian');
     await pg.locator('.actions [data-action=personal]').waitFor();
+    await pg.emulateMedia({colorScheme:'dark'});
+    await pg.screenshot({path:'proof/ui/'+locale+'-dark.png'});
+    await pg.emulateMedia({colorScheme:'light'});
     assert.equal(await pg.locator('.day-main [data-action=personal]').count(),1);
     assert.equal(await pg.locator('.day-main [data-action^="psalter:"]').count(),0);
     assert.equal(await pg.locator('.day-main [data-daily-bible],.day-main [data-daily-thought]').count(),0);
@@ -598,6 +619,10 @@ try {
   await historySources.evaluate(el=>el.closest('details').open=true);
   await historySources.click();
   await page.locator('#sourceRegisterBody article').waitFor();
+  await page.locator('.life-sources summary').click();
+  await page.locator('.life-sources input').fill('oca.org');
+  assert((await page.locator('.life-sources a').count())>0);
+  await page.locator('.life-sources summary').click();
   for(const event of history1995){
     const summary=page.getByText(event.uk,{exact:true}).or(page.getByText(event.en,{exact:true}));
     const sourceRow=page.locator('#sourceRegisterBody > article > details').filter({has:summary});
@@ -708,7 +733,7 @@ try {
   for(const [width,height] of [[320,568],[980,2020],[1200,850]]){
     await page.setViewportSize({width,height});
     const buttons=page.locator('.day-main .actions button');
-    assert.deepEqual(await buttons.evaluateAll(items=>items.map(el=>el.dataset.action)),['article','pick','bibleQuote','fathersQuote','calculator','print','personal','share']);
+    assert.deepEqual(await buttons.evaluateAll(items=>items.map(el=>el.dataset.action)),['article','pick','quotes','dayCard','calculator','print','personal','share']);
     assert.equal(await page.locator('.day-main [data-action=print]').count(),1);
     assert.ok(await buttons.evaluateAll(items=>items.every(el=>{
       const r=el.getBoundingClientRect();
@@ -846,6 +871,7 @@ try {
   await repair.click();
   await page.waitForFunction(()=>document.querySelector('#packRefresh')?.disabled===false);
   assert.equal(await repair.count(),0);
+  assert(await page.locator('#packAll').isVisible());
   assert.equal(await page.locator('[data-collection="octoechos"]').count(),0);
   assert.match(await page.locator('[data-collection="en"]').innerText(),/2 \/ 2/);
   await page.locator('#dialog [data-action=close]').click();

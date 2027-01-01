@@ -93,7 +93,8 @@ export function drawCard(canvas,data,image,size,preview=false){
   }else block(c,data.title,cx,(wide?.456:story?.70:.694)*H,tw,(wide?.268:story?.129:.145)*H,wide?68:58,ivory);
   block(c,data.date,cx,(wide?(custom?.728:.681):story?.805:.816)*H,tw,.061*H,wide?45:37,gold);
   block(c,data.church,cx,(wide?(custom?.81:.771):story?.849:.869)*H,tw,.045*H,wide?32:27,ivory);
-  if(image)block(c,data.credit,W/2,H*.925,W*.855,H*.056,wide?20:18,muted,'system-ui, sans-serif');
+  const credits=[image&&data.credit,data.textCredit].filter(Boolean).join(' · ');
+  if(credits)block(c,credits,W/2,H*.925,W*.855,H*.056,wide?20:18,muted,'system-ui, sans-serif');
 }
 
 // Only a tagged troparion followed by its complete text is eligible.
@@ -133,7 +134,7 @@ export function cardMessage(mode,en,{quote,source,name},hymns=[]){
   return hymns[mode-3]||{error:en?'Troparion unavailable.':'Тропар недоступний.'};
 }
 
-export function showCard({state,tr,open,esc,credits,rec,exactTitles,styleLabel,fd,weekday,serviceTexts,styleIndex}){
+export function showCard({state,tr,open,esc,credits,rec,exactTitles,styleLabel,fd,weekday,serviceTexts,styleIndex,citations,preset}){
   const e=rec(state.j),en=state.lang==='en';
   const art=credits.find(w=>w.id===e.art&&/^[a-z0-9_]+$/.test(w.id));
   const brand=tr('Церковний календар','Orthodox Church Calendar');
@@ -161,13 +162,26 @@ export function showCard({state,tr,open,esc,credits,rec,exactTitles,styleLabel,f
   const size=field('size'),mode=field('mode'),check=box.querySelector('input[type=checkbox]'),save=box.querySelector('button');
   const canvas=box.querySelector('canvas'),status=box.querySelector('[role=status]');
   let generation=0,ready=null,imagePromise=null,timer;
+  const daily=new Map();
+  function addCitation(id,item){
+    if(!item||!box.isConnected)return;
+    daily.set(id,item);
+    mode.add(new Option(item.label,id),mode.options[id==='scripture'?1:(daily.has('scripture')?2:1)]);
+    if(preset?.label===item.label)mode.value=id;
+  }
+  if(citations){
+    addCitation('scripture',citations.scripture);
+    if(preset&&preset.label!==citations.scripture?.label)addCitation('fathers',preset);
+    else citations.fathers.then(item=>addCitation('fathers',item));
+  }
   const failure=tr('Не вдалося створити листівку. Спробуйте менший формат.','The card could not be created. Try a smaller size.');
   async function preview(){
     clearTimeout(timer);
     const token=++generation;
     save.disabled=true;ready=null;
     field('quotation').hidden=+mode.value!==1;field('greeting').hidden=+mode.value!==2;
-    const message=cardMessage(+mode.value,en,{quote:field('quote').value,source:field('source').value,name:field('name').value},hymns);
+    const item=daily.get(mode.value);
+    const message=item?{title:en?'“'+item.text+'”':'«'+item.text+'»',caption:'— '+item.source,textCredit:item.credit||''}:cardMessage(+mode.value,en,{quote:field('quote').value,source:field('source').value,name:field('name').value},hymns);
     if(message.error){status.textContent=message.error;canvas.hidden=true;canvas.removeAttribute('aria-label');return}
     const data={...base,...message},index=+size.value;
     status.textContent=tr('Підготовка…','Preparing…');
