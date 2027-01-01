@@ -140,7 +140,16 @@ jobs:
           from zipfile import ZipFile
           with ZipFile('signed-release/calendar.apk') as apk,ZipFile('signed-release/calendar.aab') as bundle:
               assert not apk.testzip() and not bundle.testzip()
-              common=[n for n in apk.namelist() if n.startswith('assets/')]
+              # AGP packages compiled runtime profiles in APK dexopt and
+              # bundle metadata respectively. Compare app assets separately.
+              profiles={'assets/dexopt/baseline.prof','assets/dexopt/baseline.profm'}
+              common={n for n in apk.namelist() if n.startswith('assets/')} - profiles
+              bundled={n[5:] for n in bundle.namelist() if n.startswith('base/assets/')} - profiles
+              assert common==bundled,common^bundled
+              for profile in profiles.intersection(apk.namelist()):
+                  assert apk.getinfo(profile).file_size>0
+                  assert any(name.endswith('/'+profile.split('/')[-1]) and bundle.getinfo(name).file_size>0
+                             for name in bundle.namelist()),profile
               assert len(common)>1000
               for n in common:
                   assert apk.read(n)==bundle.read('base/'+n),n
