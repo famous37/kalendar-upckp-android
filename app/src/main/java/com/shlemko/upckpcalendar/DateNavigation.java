@@ -1,6 +1,6 @@
 package com.shlemko.upckpcalendar;
 
-import android.app.AlertDialog;
+import java.util.function.IntConsumer;
 import android.text.InputType;
 import android.view.View;
 import android.widget.*;
@@ -30,12 +30,40 @@ final class DateNavigation {
         input.setHint(label);input.setContentDescription(label);input.setText(String.valueOf(value));input.setSelectAllOnFocus(true);return input;
     }
     static void show(MainActivity a,int initial,boolean monthOnly) {
+        show(a,initial,monthOnly?a::previewMonthDay:a::selectDay,null);
+    }
+    // Recurring church dates have no stored year. Keep 29 February intact
+    // even when the displayed year is not a leap year or lies at a range edge.
+    static int feastOccurrence(ChurchDate anchor,int mmdd){
+        int month=mmdd/100,day=mmdd%100;
+        CalendarStyle style=anchor.calendarStyle;
+        if(month<1||month>12||day<1||day>style.daysInMonth(2000,month))return 0;
+        for(int offset=0;offset<=8;offset++)for(int direction:new int[]{1,-1}){
+            int year=anchor.old[0]+direction*offset;
+            if(year<1||year>9999||day>style.daysInMonth(year,month))continue;
+            int j=style.jdn(year,month,day);
+            if(supported(j))return j;
+        }
+        return 0;
+    }
+    static void parish(MainActivity a,int saved,IntConsumer save){
+        CalendarStyle church=a.date.calendarStyle;
+        show(a,saved==0?a.date.jdn:saved,j->save.accept(RubricGuide.key(church.date(j))),
+            new ParishSelection(church,saved==0?null:()->save.accept(0)));
+    }
+    private static final class ParishSelection {
+        final CalendarStyle church;
+        final Runnable clear;
+        ParishSelection(CalendarStyle church,Runnable clear){this.church=church;this.clear=clear;}
+    }
+    private static void show(MainActivity a,int initial,IntConsumer select,ParishSelection parish){
         LinearLayout content=a.ui.page();
-        Spinner styles=a.ui.selector(labels(),2,tr("Вхідний календар","Input calendar"));
-        int[] civil=CalendarMath.fromJulianDayGregorian(initial);
-        EditText year=number(a,civil[0],tr("Рік","Year"),4);
-        EditText month=number(a,civil[1],tr("Місяць","Month"),2);
-        EditText day=number(a,civil[2],tr("День","Day"),2);
+        CalendarStyle start=parish==null?CalendarStyle.GREGORIAN:parish.church;
+        Spinner styles=a.ui.selector(labels(),start.ordinal(),tr("Вхідний календар","Input calendar"));
+        int[] fieldsDate=start.date(initial);
+        EditText year=number(a,fieldsDate[0],tr("Рік","Year"),4);
+        EditText month=number(a,fieldsDate[1],tr("Місяць","Month"),2);
+        EditText day=number(a,fieldsDate[2],tr("День","Day"),2);
         TextView label=a.ui.text(tr("Вхідний календар","Input calendar"),CalendarUi.BODY_SP,a.ui.muted);content.addView(label);a.ui.above(content,styles,4);
         String[] fields={tr("Рік","Year"),tr("Місяць","Month"),tr("День","Day")};
         EditText[] entries={year,month,day};
@@ -51,33 +79,48 @@ final class DateNavigation {
         comparison.setLineSpacing(a.ui.dp(4),1.08f);
         comparison.setBackground(a.ui.shape(a.ui.bg,CalendarUi.RADIUS_MD,a.ui.border));
         a.ui.pad(comparison,12,10,12,10);a.ui.above(content,comparison,8);
-        content.addView(a.ui.link(R.drawable.ic_info,tr("Про календарні дати","About calendar dates"),"",()->
+        if(parish==null)content.addView(a.ui.link(R.drawable.ic_info,tr("Про календарні дати","About calendar dates"),"",()->
             CalendarDialog.message(a,tr("Про календарні дати","About calendar dates"),
                 tr("Дати до запровадження відповідного календаря — пролептичні. Пам’яті святих не є історичним реєстром.","Dates before a calendar's introduction are proleptic. Commemorations are not historical records."))));
         final int[] chosen={initial};final boolean[] valid={true};
         final TextView[] confirm={null};
-        final int[] inputStyle={2};final boolean[] converting={false};
+        final int[] inputStyle={start.ordinal()};final boolean[] converting={false};
         Runnable refresh=()->{
             if(converting[0])return;
             try{
                 int j=convert(CalendarStyle.of(styles.getSelectedItemPosition()),Integer.parseInt(year.getText().toString()),Integer.parseInt(month.getText().toString()),Integer.parseInt(day.getText().toString()));
                 chosen[0]=j;valid[0]=true;StringBuilder out=new StringBuilder();
-                for(CalendarStyle s:CalendarStyle.values()){int[] d=s.date(j);if(out.length()>0)out.append("\n");out.append(labels()[s.ordinal()]).append(": ").append(String.format(Locale.ROOT,"%02d.%02d.%04d",d[2],d[1],d[0]));}
+                if(parish!=null){
+                    out.append(tr("Щороку · ","Every year · "))
+                        .append(ChurchDate.format(parish.church.date(j),a.date.locale))
+                        .append(" · ").append(labels()[parish.church.ordinal()])
+                        .append("\n").append(a.getString(R.string.civil_date)).append(" · ")
+                        .append(ChurchDate.full(CalendarStyle.GREGORIAN.date(j),a.date.locale));
+                }else for(CalendarStyle s:CalendarStyle.values()){
+                    int[] d=s.date(j);if(out.length()>0)out.append("\n");
+                    out.append(labels()[s.ordinal()]).append(": ").append(String.format(Locale.ROOT,"%02d.%02d.%04d",d[2],d[1],d[0]));
+                }
                 comparison.setText(out);comparison.setTextColor(a.ui.ink);
             }catch(IllegalArgumentException e){valid[0]=false;comparison.setTextColor(a.ui.accent);comparison.setText(tr("Некоректна дата або дата поза підтримуваним діапазоном.","Invalid date or date outside the supported range."));}
             if(confirm[0]!=null){confirm[0].setEnabled(valid[0]);confirm[0].setAlpha(valid[0]?1f:.45f);}
         };
         android.text.TextWatcher watcher=new android.text.TextWatcher(){public void beforeTextChanged(CharSequence s,int start,int count,int after){}public void onTextChanged(CharSequence s,int start,int before,int count){refresh.run();}public void afterTextChanged(android.text.Editable s){}};
         for(EditText e:entries)e.addTextChangedListener(watcher);
+        IntConsumer fill=j->{
+            int[] d=CalendarStyle.of(inputStyle[0]).date(j);
+            converting[0]=true;
+            for(int i=0;i<entries.length;i++)entries[i].setText(String.valueOf(d[i]));
+            converting[0]=false;
+            refresh.run();
+        };
+        if(parish!=null)content.addView(a.ui.link(R.drawable.ic_month,
+            tr("Взяти дату з календаря","Use selected calendar day"),
+            ChurchDate.full(a.date.old,a.date.locale)+" · "+labels()[parish.church.ordinal()],()->fill.accept(a.date.jdn)));
         styles.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener(){
             public void onItemSelected(AdapterView<?> parent,View v,int pos,long id){
                 if(pos!=inputStyle[0]){
                     inputStyle[0]=pos;
-                    if(valid[0]){
-                        int[] d=CalendarStyle.of(pos).date(chosen[0]);converting[0]=true;
-                        year.setText(String.valueOf(d[0]));month.setText(String.valueOf(d[1]));day.setText(String.valueOf(d[2]));
-                        converting[0]=false;
-                    }
+                    if(valid[0]){fill.accept(chosen[0]);return;}
                 }
                 refresh.run();
             }
@@ -87,12 +130,16 @@ final class DateNavigation {
         // A three-field form needs the same protected footer and IME
         // reservations as the print setup on short or magnified displays.
         boolean compact=cfg.screenWidthDp>=360&&cfg.screenHeightDp>=480&&cfg.fontScale<=1.3f;
-        CalendarDialog sheet=new CalendarDialog(a,tr("Перейти до дати","Go to date"),a.ui.scroll(content),compact);
-        confirm[0]=sheet.action(a.getString(R.string.choose),()->{
-            refresh.run();if(valid[0]){sheet.dismiss();if(monthOnly)a.previewMonthDay(chosen[0]);else a.selectDay(chosen[0]);}
+        String title=parish==null?tr("Перейти до дати","Go to date"):tr("Храмове свято","Parish feast");
+        CalendarDialog sheet=new CalendarDialog(a,title,a.ui.scroll(content),compact);
+        confirm[0]=sheet.action(parish==null?a.getString(R.string.choose):tr("Зберегти","Save"),()->{
+            refresh.run();if(valid[0]){sheet.dismiss();select.accept(chosen[0]);}
         });
-        sheet.secondaryAction(a.getString(R.string.today),()->{
-            sheet.dismiss();if(monthOnly)a.previewMonthDay(ChurchDate.today());else a.selectDay(ChurchDate.today());
+        if(parish==null)sheet.secondaryAction(a.getString(R.string.today),()->{
+            sheet.dismiss();select.accept(ChurchDate.today());
+        });
+        else if(parish.clear!=null)sheet.secondaryAction(tr("Вилучити дату","Clear date"),()->{
+            sheet.dismiss();parish.clear.run();
         });
         refresh.run();sheet.show();
     }

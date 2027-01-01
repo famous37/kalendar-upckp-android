@@ -60,22 +60,18 @@ final class InfoPages {
                 })));
         }
         page.addView(ui.link(R.drawable.ic_bell,en?"Selected reminders":"Вибрані нагадування","",()->ReminderExport.show(a)));
-        ChurchDate day=a.date;
-        int parish=CalendarPreferences.readInt(a.prefs,"parish_date",0),key=RubricGuide.key(day.old);
-        String parishName=en?"Parish feast":"Храмове свято";
-        String churchLabel=CalendarPreferences.dateLabel(a,day,true);
-        String current=parish==0?(en?"Not set":"Не вибрано"):
-                ChurchDate.format(new int[]{2000,parish/100,parish%100},day.locale)+" · "+churchLabel;
-        page.addView(ui.link(R.drawable.ic_month,parishName,current,()->{
-            String option=(en?"Use the selected day":"Вибрати цей день")+"\n"+
-                    CalendarPreferences.datePair(a,day,true);
-            String clear=en?"Clear date":"Скасувати вибір";
-            CalendarDialog.choose(a,parishName,parish==0?new String[]{option}:new String[]{option,clear},
-                parish==key?0:-1,choice->{
-                    a.prefs.edit().putInt("parish_date",choice==0?key:0).apply();
+        int parish=CalendarPreferences.readInt(a.prefs,"parish_date",0);
+        int initial=DateNavigation.feastOccurrence(a.date,parish);
+        String detail=initial==0?(en?"Choose a date":"Вибрати дату"):
+                ChurchDate.format(a.date.calendarStyle.date(initial),a.date.locale)+" · "+
+                CalendarPreferences.dateLabel(a,a.date,true)+(en?" · Change date":" · Змінити дату");
+        LinearLayout feast=ui.link(R.drawable.ic_date_jump,en?"Parish feast":"Храмове свято",detail,
+                ()->DateNavigation.parish(a,initial,value->{
+                    a.prefs.edit().putInt("parish_date",value).apply();
                     a.refreshSettings();
-                });
-        }));
+                }));
+        feast.setTag("settings_parish_feast");
+        page.addView(feast);
         page=section(root,3,R.drawable.ic_calculator,en?"Overviews and dates":"Огляди й обчислення",en);
         page.addView(ui.link(R.drawable.ic_month,en?"Year overview":"Огляд року",en?"Feasts, fasts and ICS":"Свята, пости та ICS",()->YearOverview.show(a)));
         page.addView(ui.link(R.drawable.ic_calculator,a.getString(R.string.feast_calculator),"",()->FeastCalculator.show(a,a.date.civil[0])));
@@ -87,6 +83,9 @@ final class InfoPages {
         page.addView(ui.link(R.drawable.ic_share,en?"Create a card":"Створити листівку",ChurchDate.full(a.date.civil,a.date.locale),()->ShareCard.show(a)));
         page.addView(ui.link(R.drawable.ic_month,en?"Parish bulletin":"Парафіяльний вісник","",()->ParishBulletin.show(a)));
         page.addView(ui.link(R.drawable.ic_print,en?"Printable calendar · PDF":"Календар для друку · PDF","",()->CalendarPrint.show(a,a.date.jdn)));
+        LinearLayout print=ui.link(R.drawable.ic_print,en?"Prayer book PDF":"Молитовник у PDF","",()->PrayerPrint.show(a));
+        print.setTag("settings_prayer_print");
+        page.addView(print);
         page=section(root,5,R.drawable.ic_bookmark,en?"Data and updates":"Дані й оновлення",en);
         page.addView(ui.link(R.drawable.ic_bookmark,en?"Local backup":"Резервна копія",en?"Prayer list, name days and favourites":"Пом’яник, іменини та вибране",()->LocalBackup.show(a)));
         page.addView(ui.link(R.drawable.ic_book,en?"Offline content":"Матеріяли офлайн","",()->OfflinePacks.show(a)));
